@@ -1,7 +1,13 @@
 #!/usr/bin/env node
 
 /**
- * Is a bulk `entities` writer running right now? (the pre-merge interlock)
+ * Is a bulk `entities` writer running right now? (the pre-RELEASE interlock)
+ *
+ * WHERE IT RUNS (since 2026-11-24, #837): release.yml, before it pushes `release`
+ * (the only production build since #7008). The two merge paths (safe-merge.sh,
+ * auto-merge.mjs) run it only with --interlock: a merge builds nothing, and the
+ * enrichment lane's entity writes kept the check closed about 9 hours a day.
+ * The text below is the history of why it was written.
  *
  * WHY THIS EXISTS
  * `/explore` is ISR and prerenders at BUILD time, and its counts run

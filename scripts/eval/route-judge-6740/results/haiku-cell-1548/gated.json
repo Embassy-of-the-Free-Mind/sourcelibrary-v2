@@ -1,0 +1,65 @@
+[
+ {
+  "cell": "latin-lite/print",
+  "page_id": "69b655b518b87551bfcd70a0",
+  "book_id": "69b655b518b87551bfcd7079",
+  "from": "draw",
+  "why": "image-set shifted"
+ },
+ {
+  "cell": "latin-flash3/print",
+  "page_id": "69af119823aa4b6749dc3aa4",
+  "book_id": "69af119823aa4b6749dc34ee",
+  "from": "draw",
+  "why": "image-set mixed"
+ },
+ {
+  "cell": "latin-flash3/print",
+  "page_id": "6a097186bf2196cdca906d85",
+  "book_id": "6a097186bf2196cdca906be1",
+  "from": "draw",
+  "why": "image-set shifted"
+ },
+ {
+  "cell": "english-lite/print",
+  "page_id": "6a4a2154fd99a02b9370121c",
+  "book_id": "6a4a2154fd99a02b937011a5",
+  "from": "draw",
+  "why": "image-set shifted"
+ },
+ {
+  "cell": "english-lite/print",
+  "page_id": "6a4a3f08f0f4a3b75e9100b9",
+  "book_id": "6a4a3f08f0f4a3b75e90ff3e",
+  "from": "draw",
+  "why": "image-set shifted"
+ },
+ {
+  "cell": "english-lite/print",
+  "page_id": "69b99dd21f30176bf4d37699",
+  "book_id": "69b99dd21f30176bf4d3760f",
+  "from": "draw",
+  "why": "image-set shifted"
+ },
+ {
+  "cell": "english-lite/print",
+  "page_id": "69d14a001c2a66dc094b35a7",
+  "book_id": "69d14a001c2a66dc094b3509",
+  "from": "draw",
+  "why": "image-set shifted"
+ },
+ {
+  "cell": "latin-lite/print",
+  "page_id": "69d8ca66a09828f83ddcad29",
+  "book_id": "69d8ca66a09828f83ddcac68",
+  "from": "topup",
+  "why": "image-set shifted"
+ },
+ {
+  "cell": "english-lite/print",
+  "page_id": "6a4a17f7fd99a02b936fa5be",
+  "book_id": "6a4a17f7fd99a02b936fa4f0",
+  "from": "topup",
+  "why": "image-set shifted"
+ }
+]

@@ -1,0 +1,48 @@
+{
+  "checked": 4076,
+  "unchecked": 0,
+  "bad": [
+    {
+      "_id": "hertel-jacob",
+      "canonical_name": "Hertel, Jacob",
+      "wikidata_id": "Q109832574",
+      "books": 5,
+      "why": "no P31 (deleted, redirected, or bad QID)"
+    },
+    {
+      "_id": "helius-johann-beatus",
+      "canonical_name": "Helius, Johann Beatus",
+      "wikidata_id": "Q132907638",
+      "books": 4,
+      "why": "no P31 (deleted, redirected, or bad QID)"
+    },
+    {
+      "_id": "ochsner-hans-jakob",
+      "canonical_name": "Ochsner, Hans Jakob",
+      "wikidata_id": "Q72929007",
+      "books": 2,
+      "why": "no P31 (deleted, redirected, or bad QID)"
+    },
+    {
+      "_id": "bourgogne-jacques-de",
+      "canonical_name": "Bourgogne, Jacques de",
+      "wikidata_id": "Q111671338",
+      "books": 2,
+      "why": "no P31 (deleted, redirected, or bad QID)"
+    },
+    {
+      "_id": "enter-marcus",
+      "canonical_name": "Enter, Marcus",
+      "wikidata_id": "Q137307580",
+      "books": 1,
+      "why": "no P31 (deleted, redirected, or bad QID)"
+    },
+    {
+      "_id": "senarclaeus-claudius",
+      "canonical_name": "Senarclaeus, Claudius",
+      "wikidata_id": "Q132927182",
+      "books": 1,
+      "why": "no P31 (deleted, redirected, or bad QID)"
+    }
+  ]
+}

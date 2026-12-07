@@ -8,6 +8,13 @@ import type { Db } from 'mongodb';
 
 export type CheckVerdict = 'show' | 'caveat' | 'fix';
 
+/**
+ * Checks of page TEXT only (#1869). A catalogue check (`frame.subject: 'catalogue'`: ustc-imprint-byeye,
+ * ustc-edition-byeye) compared the imprint with the catalogue record; its `fix` means the record was wrong, not the
+ * text, so it must not be shown or counted as a text check. Same filter as scripts/lib/book-checks.mjs TEXT_CHECK_FILTER.
+ */
+export const TEXT_CHECK_FILTER = { 'frame.subject': { $ne: 'catalogue' } } as const;
+
 export interface CheckProvenance {
   page_number: number;
   page_id?: string | null;
@@ -110,7 +117,7 @@ const HISTORY_LIMIT = 500;
  */
 export async function getBookChecks(db: Db, bookIds: string[]) {
   const history = (await db.collection('book_checks')
-    .find({ book_id: { $in: bookIds } }, { projection: { _id: 0, recorded_at: 0, recorded_by: 0 } })
+    .find({ book_id: { $in: bookIds }, ...TEXT_CHECK_FILTER }, { projection: { _id: 0, recorded_at: 0, recorded_by: 0 } })
     .sort({ checked_at: -1 })
     .limit(HISTORY_LIMIT)
     .toArray()) as unknown as BookCheck[];

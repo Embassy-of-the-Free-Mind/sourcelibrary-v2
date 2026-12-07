@@ -1,6 +1,13 @@
 #!/usr/bin/env node
 /**
- * ntfy-morning-digest — the ONE default-priority ntfy message of the day (#6181).
+ * ntfy-morning-digest — the night's job and spend detail, posted SILENT (priority min) since 2026-12-03 (#1431).
+ *
+ * The one message with sound each morning is the brief (scripts/maintenance/situation.mjs --brief --send, 07:23
+ * Amsterdam). Two morning messages at default priority overlapped, and on 2026-12-03 they disagreed ("dial UNSET" /
+ * "Stuck: nothing" here, "dial $0/day" / 12 broken there). What only this digest knew (jobs that did not land, the
+ * spend check, the edge cache, feedback, stops) is now a Broke line in the brief when it is not fine; this message
+ * stays in the topic's list at min, for the job names and decision links, and makes no sound. Nothing reads it back
+ * from the topic (classifyNtfy reads job titles, not this one).
  *
  * PRIOR ART: scripts/maintenance/daily-digest.mjs on branch job-daily-digest (PR #5445, #5441,
  *   unmerged, tier:hold since 2026-10-01) — delivers by Telegram/GitHub, scans a month of
@@ -21,6 +28,9 @@
  *   - untriaged decisions: rows with no mark on every box (main's file + `box.sh others decisions`) (#8551)
  *   - anything stuck: LIVE jobs with a stale heartbeat, DIED jobs, waiter scripts still running
  *   - tier:hold PRs waiting on Derek
+ *   - yesterday's edge-cache share, one line (scripts/workers/edge-cache-daily.mjs, v3 #1051)
+ *   - feedback: open rows nobody routed, drafted or closed after 48 h, and reply drafts waiting
+ *     (scripts/audit/feedback-untriaged.mjs, v3 #1286)
  *
  * Every source is read independently; one that fails prints "<section>: unreadable (<why>)" and the
  * digest still goes out. Reads only; no model call; writes nothing but the one ntfy message.
@@ -35,14 +45,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { ntfyFetch, ntfyUrl } from '../lib/ntfy-send.mjs';
 
 export const MAX_BODY_LINES = 15;
-const TOPIC = process.env.NTFY_DIGEST_TOPIC || 'https://ntfy.sh/sourcelibrary-uptime';
-// Issues opened before 2026-11-12 stay on the public v2 repo; PRs moved to the private v3 (v3#1).
+const TOPIC = process.env.NTFY_DIGEST_TOPIC || ntfyUrl();
+// Issues opened before 2026-11-12 stay on the public v2 repo; work moved to the private v3 that day (v3#1).
 const REPO = 'Embassy-of-the-Free-Mind/sourcelibrary-v2';
 const GH = `https://github.com/${REPO}`;
 const PR_REPO = 'Embassy-of-the-Free-Mind/sourcelibrary-v3';
 const PR_GH = `https://github.com/${PR_REPO}`;
+/** From this day a bare #N written by a job is a v3 issue (CLAUDE.md: "a bare #N means v3"). */
+export const V3_FROM = '2026-11-12';
 const JOB_SH = '/root/bin/claude-job.sh';
 const DECISIONS = '/root/claude-jobs/decisions.txt';
 const HB_STALE_MIN = 15;
@@ -53,8 +66,23 @@ const SUPABASE_URL = process.env.SUPABASE_URL || 'https://ykhxaecbbxaaqlujuzde.s
 const clip = (s, n) => { s = String(s ?? '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
 const money = (n) => '$' + (n >= 1000 ? Math.round(n).toLocaleString('en-US') : n.toFixed(2));
 const list = (names, n = 4) => names.slice(0, n).join(', ') + (names.length > n ? ` +${names.length - n}` : '');
-/** "(#5660)" → full URL, so the phone can tap it. */
-export const issueUrl = (s) => { const m = String(s).match(/#(\d{3,5})/); return m ? `${GH}/issues/${m[1]}` : null; };
+/**
+ * A row's issue ref → full URL, so the phone can tap it. The ref is the row's trailing "(#N)" when it has one, else
+ * its last #N. "v2#N" / "v3#N" say their repo. A bare #N is v3 when the row is dated on or after V3_FROM; on an older
+ * row, or with no date, it could be either repo, so it is left unlinked rather than guessed (#1431: on 2026-12-03 all
+ * three links, #1613, #1409 and #380, opened the wrong v2 issue).
+ */
+export const issueUrl = (s, day = null) => {
+  const refs = [...String(s).matchAll(/(?:\b(v[23]) ?)?#(\d{1,5})\b/g)];
+  if (!refs.length) return null;
+  const tail = String(s).match(/\((?:(v[23]) ?)?#(\d{1,5})\)\s*$/);
+  const [, repo, n] = tail || refs[refs.length - 1];
+  const where = repo === 'v2' ? REPO : repo === 'v3' || (day && day >= V3_FROM) ? PR_REPO : null;
+  return where ? `https://github.com/${where}/issues/${n}` : null;
+};
+
+/** A job notice that is not "landed": group 1 the outcome, group 2 "<job> (<box>)". The brief reads it too (#1431). */
+export const NOT_LANDED_TITLE = /^Job (finished but did NOT land|GAVE UP|DIED twice, not resumed|done, report not found): (.+)$/;
 
 /** Bucket the topic's history (ntfy JSON lines) into job outcomes and decision pages. */
 export function classifyNtfy(jsonl) {
@@ -67,7 +95,7 @@ export function classifyNtfy(jsonl) {
     const t = m.title || '';
     let x;
     if ((x = t.match(/^Job done \+ landed: (.+)$/))) out.landed.push(x[1]);
-    else if ((x = t.match(/^Job (?:finished but did NOT land|GAVE UP|DIED twice, not resumed): (.+)$/))) out.notLanded.push(x[1]);
+    else if ((x = t.match(NOT_LANDED_TITLE))) out.notLanded.push(x[2]);
     else if ((x = t.match(/^Job (.+): (\d+) decision\(s\) for Derek$/))) out.decisions.push({ name: x[1], n: Number(x[2]) });
   }
   return out;
@@ -150,7 +178,7 @@ export function formatDigest(d) {
 
   const s = d.spend;
   if (s?.error) L.push(un(`Spend ${d.yesterday}`, s.error));
-  else L.push(`Spend ${d.yesterday}: ${money(s.usd)} metered (both stores${s.partial ? ', PARTIAL' : ''}) · dial ${s.dial == null ? 'UNSET' : money(s.dial) + '/day outside envelopes'}`);
+  else L.push(`Spend ${d.yesterday}: ${money(s.usd)} metered (both stores${s.partial ? ', PARTIAL' : ''}) · ${s.dial}`);
   const r = d.spendDaily;
   if (r?.error) L.push(un('Spend check', r.error));
   else {
@@ -158,13 +186,17 @@ export function formatDigest(d) {
     if (r.nearCap.length) L.push(`  envelopes ≥90% of cap: ${list(r.nearCap, 3)}`);
   }
 
+  // Edge cache (v3 #1051): the newest daily row. Omitted when the caller has no `edgeCache` key; unreadable says so.
+  if (d.edgeCache?.error) L.push(un('Edge cache', d.edgeCache.error));
+  else if (d.edgeCache) L.push(clip(d.edgeCache.line, 200));
+
   const dec = d.decisions;
   if (dec?.error) L.push(un('Decisions', dec.error));
   else {
     const pages = d.ntfy?.error ? '' : ` · ${d.ntfy.decisions.reduce((a, x) => a + x.n, 0)} paged from both boxes since ${d.ntfyFrom}`;
     L.push(`Decisions logged since ${dec.sinceDay}: ${dec.rows.length} on hetzner${pages}`);
     for (const x of dec.rows.slice(0, 3)) {
-      const url = issueUrl(x.text);
+      const url = issueUrl(x.text, x.day);
       L.push(`  ${x.job}: ${clip(x.text.replace(/\s*\(#\d+\)\s*$/, ''), 150)}${url ? ' ' + url : ''}`);
     }
   }
@@ -187,6 +219,10 @@ export function formatDigest(d) {
   if (h?.error) L.push(un('tier:hold PRs', h.error));
   else L.push(`tier:hold PRs waiting: ${h.length} ${PR_GH}/pulls?q=is%3Aopen+label%3Atier%3Ahold`);
 
+  // Feedback (v3 #1286): omitted when the caller has no `feedback` key; an unreadable read says so.
+  if (d.feedback?.error) L.push(un('Feedback', d.feedback.error));
+  else if (d.feedback) L.push(clip(d.feedback.line, 200));
+
   // Stops (#8283, STOP_ROWS): omitted when the caller has no `stops` key; an unreadable read says so.
   if (d.stops?.error) L.push(un('Stops', d.stops.error));
   else if (d.stops) {
@@ -204,14 +240,14 @@ const sh = (cmd, args) => execFileSync(cmd, args, { encoding: 'utf8', stdio: ['i
 const settle = async (fn) => { try { return await fn(); } catch (e) { return { error: e.message || String(e) }; } };
 
 async function readNtfy() {
-  const res = await fetch(`${TOPIC}/json?poll=1&since=24h`, { signal: AbortSignal.timeout(20000) });
+  const res = await ntfyFetch(`${TOPIC}/json?poll=1&since=24h`, { signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`ntfy HTTP ${res.status}`);
   return classifyNtfy(await res.text());
 }
 
 /** Yesterday's metered Gemini spend, BOTH stores (they are disjoint per row — sum, never pick). */
 async function readSpend(db, ObjectId, dayStart, dayEnd) {
-  const { readDailyBudgetUsd } = await import('../lib/spend-guard.mjs');
+  const { dialText } = await import('../lib/spend-guard.mjs');
   const control = await db.collection('system_config').findOne({ _id: 'processing_control' });
   const id = (d) => ObjectId.createFromTime(Math.floor(d.getTime() / 1000));
   const [m] = await db.collection('gemini_usage').aggregate([
@@ -230,7 +266,7 @@ async function readSpend(db, ObjectId, dayStart, dayEnd) {
     for (const r of rows) supa += r.cost_usd || 0;
     if (rows.length < 1000) break;
   }
-  return { usd: (m?.usd || 0) + supa, partial, dial: readDailyBudgetUsd(control) };
+  return { usd: (m?.usd || 0) + supa, partial, dial: dialText(control) };
 }
 
 async function readSpendDaily(db) {
@@ -264,13 +300,28 @@ function readWaiters() {
     .map((a) => path.basename(a.split(/\s+/)[1]));
 }
 
+/** The newest edge-cache row (scripts/workers/edge-cache-daily.mjs), as its one digest line. */
+export async function readEdgeCache(db) {
+  if (!db) throw new Error('no db');
+  const { TYPE, digestLine } = await import('../workers/edge-cache-daily.mjs');
+  const row = await db.collection('ops_reports').find({ type: TYPE }).sort({ day: -1 }).limit(1).next();
+  return { line: digestLine(row) };
+}
+
 /** Stops the pipeline-now reports flag (unregistered / unowned / past review / stale), stop-files and gates before holds. */
-async function readStops(db) {
+export async function readStops(db) {
   if (!db) throw new Error('no db');
   const docs = await db.collection('ops_reports').find({ type: 'pipeline-now' }, { projection: { stops: 1 } }).toArray();
   const bad = new Set(['UNREGISTERED', 'NO OWNER', 'PAST REVIEW', 'STALE ROW']);
   const flagged = docs.flatMap((x) => x.stops ?? []).filter((s) => s.flags?.some((f) => bad.has(f.flag)));
   return flagged.sort((a, b) => Number(a.kind === 'hold-reason') - Number(b.kind === 'hold-reason'));
+}
+
+/** Untriaged feedback and reply drafts (scripts/audit/feedback-untriaged.mjs), as its one digest line. */
+export async function readFeedback(db) {
+  if (!db) throw new Error('no db');
+  const { measureFeedbackTriage, digestLine } = await import('../audit/feedback-untriaged.mjs');
+  return { line: digestLine(await measureFeedbackTriage(db)) };
 }
 
 function readHolds() {
@@ -309,6 +360,8 @@ async function main() {
     waiters: await settle(readWaiters),
     holds: await settle(readHolds),
     stops: await settle(() => readStops(db)),
+    edgeCache: await settle(() => readEdgeCache(db)),
+    feedback: await settle(() => readFeedback(db)),
   };
   if (client) await client.close().catch(() => {});
 
@@ -317,9 +370,11 @@ async function main() {
   console.log(`${title}\n${body}`);
   if (dry) return;
   try {
-    const res = await fetch(TOPIC, {
+    // min, not default: the brief is the one morning message with sound (#1431). min, not unsent: it keeps the job
+    // names and decision links one scroll away in the app, which the brief has no room for.
+    const res = await ntfyFetch(TOPIC, {
       method: 'POST',
-      headers: { Title: title, Priority: 'default', Tags: 'sunrise' },
+      headers: { Title: title, Priority: 'min', Tags: 'sunrise' },
       body, signal: AbortSignal.timeout(20000),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);

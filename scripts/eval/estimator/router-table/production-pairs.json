@@ -1,0 +1,267 @@
+{
+ "_about": "Production pairs (v3 #1381): pages of new books read by the live route AND an admitted challenger, each arm judged by the paired-fifths book check (Opus, image open, no arm named). PAIRED evidence in the score-file shape build.py reads for a cell `paired` entry (a = live, b = challenger). decide: false for the first month: no route changes from it until it reproduces a decided cell's known answer.",
+ "generated_at": "2026-12-03T13:45:23.286Z",
+ "decide": false,
+ "pages_one_armed": 0,
+ "cells": {
+  "latin-blank/print": {
+   "fn": "ocr",
+   "paired": {
+    "agy-h4-low@4-written|haiku-read": {
+     "routes": [
+      "agy-h4-low@4-written",
+      "haiku-read"
+     ],
+     "fn": "ocr",
+     "n": 9,
+     "books": 5,
+     "both": 3,
+     "a_only": 4,
+     "b_only": 0,
+     "neither": 2,
+     "a": {
+      "route": "agy-h4-low@4-written",
+      "pages": 9,
+      "words": 4333,
+      "cosmetic": 12,
+      "misleads": 3,
+      "wrong_text": 2,
+      "per_1k": {
+       "cosmetic": 2.769,
+       "misleads": 0.692,
+       "wrong_text": 0.462
+      }
+     },
+     "b": {
+      "route": "haiku-read",
+      "pages": 9,
+      "words": 4507,
+      "cosmetic": 25,
+      "misleads": 25,
+      "wrong_text": 8,
+      "per_1k": {
+       "cosmetic": 5.547,
+       "misleads": 5.547,
+       "wrong_text": 1.775
+      }
+     }
+    }
+   }
+  },
+  "german-blank/print": {
+   "fn": "ocr",
+   "paired": {
+    "agy-h4-low@4-written|haiku-read": {
+     "routes": [
+      "agy-h4-low@4-written",
+      "haiku-read"
+     ],
+     "fn": "ocr",
+     "n": 3,
+     "books": 3,
+     "both": 0,
+     "a_only": 3,
+     "b_only": 0,
+     "neither": 0,
+     "a": {
+      "route": "agy-h4-low@4-written",
+      "pages": 3,
+      "words": 1007,
+      "cosmetic": 2,
+      "misleads": 1,
+      "wrong_text": 0,
+      "per_1k": {
+       "cosmetic": 1.986,
+       "misleads": 0.993,
+       "wrong_text": 0
+      }
+     },
+     "b": {
+      "route": "haiku-read",
+      "pages": 3,
+      "words": 1006,
+      "cosmetic": 12,
+      "misleads": 1,
+      "wrong_text": 3,
+      "per_1k": {
+       "cosmetic": 11.928,
+       "misleads": 0.994,
+       "wrong_text": 2.982
+      }
+     }
+    }
+   }
+  },
+  "italian-cli-agy4": {
+   "fn": "translation",
+   "paired": {
+    "italian-cli-agy4:gemini-4-hydrogen-low+agy-cli|sonnet-translate@1": {
+     "routes": [
+      "italian-cli-agy4:gemini-4-hydrogen-low+agy-cli",
+      "sonnet-translate@1"
+     ],
+     "fn": "translation",
+     "n": 2,
+     "books": 1,
+     "both": 2,
+     "a_only": 0,
+     "b_only": 0,
+     "neither": 0,
+     "a": {
+      "route": "italian-cli-agy4:gemini-4-hydrogen-low+agy-cli",
+      "pages": 2,
+      "words": 417,
+      "cosmetic": 0,
+      "misleads": 0,
+      "wrong_text": 0,
+      "per_1k": {
+       "cosmetic": 0,
+       "misleads": 0,
+       "wrong_text": 0
+      }
+     },
+     "b": {
+      "route": "sonnet-translate@1",
+      "pages": 2,
+      "words": 468,
+      "cosmetic": 0,
+      "misleads": 0,
+      "wrong_text": 0,
+      "per_1k": {
+       "cosmetic": 0,
+       "misleads": 0,
+       "wrong_text": 0
+      }
+     }
+    }
+   }
+  },
+  "latin-cli-agy4": {
+   "fn": "translation",
+   "paired": {
+    "latin-cli-agy4:gemini-4-hydrogen-low+agy-cli|sonnet-translate@1": {
+     "routes": [
+      "latin-cli-agy4:gemini-4-hydrogen-low+agy-cli",
+      "sonnet-translate@1"
+     ],
+     "fn": "translation",
+     "n": 26,
+     "books": 15,
+     "both": 23,
+     "a_only": 1,
+     "b_only": 0,
+     "neither": 2,
+     "a": {
+      "route": "latin-cli-agy4:gemini-4-hydrogen-low+agy-cli",
+      "pages": 26,
+      "words": 11386,
+      "cosmetic": 14,
+      "misleads": 5,
+      "wrong_text": 1,
+      "per_1k": {
+       "cosmetic": 1.23,
+       "misleads": 0.439,
+       "wrong_text": 0.088
+      }
+     },
+     "b": {
+      "route": "sonnet-translate@1",
+      "pages": 26,
+      "words": 12152,
+      "cosmetic": 19,
+      "misleads": 7,
+      "wrong_text": 3,
+      "per_1k": {
+       "cosmetic": 1.564,
+       "misleads": 0.576,
+       "wrong_text": 0.247
+      }
+     }
+    }
+   }
+  },
+  "german-cli-agy4": {
+   "fn": "translation",
+   "paired": {
+    "german-cli-agy4:gemini-4-hydrogen-low+agy-cli|sonnet-translate@1": {
+     "routes": [
+      "german-cli-agy4:gemini-4-hydrogen-low+agy-cli",
+      "sonnet-translate@1"
+     ],
+     "fn": "translation",
+     "n": 32,
+     "books": 17,
+     "both": 27,
+     "a_only": 2,
+     "b_only": 2,
+     "neither": 1,
+     "a": {
+      "route": "german-cli-agy4:gemini-4-hydrogen-low+agy-cli",
+      "pages": 32,
+      "words": 10716,
+      "cosmetic": 18,
+      "misleads": 3,
+      "wrong_text": 2,
+      "per_1k": {
+       "cosmetic": 1.68,
+       "misleads": 0.28,
+       "wrong_text": 0.187
+      }
+     },
+     "b": {
+      "route": "sonnet-translate@1",
+      "pages": 32,
+      "words": 11356,
+      "cosmetic": 12,
+      "misleads": 6,
+      "wrong_text": 1,
+      "per_1k": {
+       "cosmetic": 1.057,
+       "misleads": 0.528,
+       "wrong_text": 0.088
+      }
+     }
+    },
+    "german-cli-agy4:gemini-3.8-flash+agy-cli|sonnet-translate@1": {
+     "routes": [
+      "german-cli-agy4:gemini-3.8-flash+agy-cli",
+      "sonnet-translate@1"
+     ],
+     "fn": "translation",
+     "n": 2,
+     "books": 1,
+     "both": 1,
+     "a_only": 0,
+     "b_only": 1,
+     "neither": 0,
+     "a": {
+      "route": "german-cli-agy4:gemini-3.8-flash+agy-cli",
+      "pages": 2,
+      "words": 438,
+      "cosmetic": 1,
+      "misleads": 3,
+      "wrong_text": 0,
+      "per_1k": {
+       "cosmetic": 2.283,
+       "misleads": 6.849,
+       "wrong_text": 0
+      }
+     },
+     "b": {
+      "route": "sonnet-translate@1",
+      "pages": 2,
+      "words": 501,
+      "cosmetic": 0,
+      "misleads": 1,
+      "wrong_text": 0,
+      "per_1k": {
+       "cosmetic": 0,
+       "misleads": 1.996,
+       "wrong_text": 0
+      }
+     }
+    }
+   }
+  }
+ }
+}

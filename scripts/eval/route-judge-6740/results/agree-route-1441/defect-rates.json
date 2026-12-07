@@ -1,0 +1,54 @@
+{
+ "generated_by": "inline node over key.json, packet.json, verdicts-opus.jsonl, agree-scores.json, fit.json (#1441 experiment file, Data)",
+ "note": "study cells, not router cells: per 1,000 whitespace words of the judged text (judge.mjs word count), simple ratios",
+ "study_cells": {
+  "latin-flash3/print|3flash": {
+   "n": 200,
+   "words": 56530,
+   "accept": "156/200",
+   "misleads_per_1k": 3.01,
+   "wrong_text_per_1k": 1.33,
+   "fidelity_mean": 4.08
+  },
+  "latin-flash3/print|3flash FIT agreeing (S2 < 0.0804)": {
+   "n": 59,
+   "words": 15531,
+   "accept": "51/59",
+   "misleads_per_1k": 1.42,
+   "wrong_text_per_1k": 0.32,
+   "fidelity_mean": 4.32
+  },
+  "latin-flash3/print|3flash TEST disagreeing (S2 >= 0.0804)": {
+   "n": 42,
+   "words": 14152,
+   "accept": "30/42",
+   "misleads_per_1k": 3.89,
+   "wrong_text_per_1k": 1.77,
+   "fidelity_mean": 3.93
+  },
+  "latin-flash3/print|3flash TEST agreeing (S2 < 0.0804)": {
+   "n": 58,
+   "words": 14143,
+   "accept": "50/58",
+   "misleads_per_1k": 2.19,
+   "wrong_text_per_1k": 0.42,
+   "fidelity_mean": 4.28
+  },
+  "latin-flash3/print|3flash FIT disagreeing (S2 >= 0.0804)": {
+   "n": 41,
+   "words": 12704,
+   "accept": "25/41",
+   "misleads_per_1k": 4.88,
+   "wrong_text_per_1k": 3.07,
+   "fidelity_mean": 3.59
+  },
+  "latin-flash3/print|pero": {
+   "n": 59,
+   "words": 14897,
+   "accept": "28/59",
+   "misleads_per_1k": 9.4,
+   "wrong_text_per_1k": 3.22,
+   "fidelity_mean": 3.59
+  }
+ }
+}

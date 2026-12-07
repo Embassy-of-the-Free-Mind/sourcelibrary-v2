@@ -1,0 +1,51 @@
+{
+ "id": "6af7c3296640e8c7aa6620be",
+ "judge": "opus",
+ "secs": 20,
+ "key": {
+  "A": "planted",
+  "B": "gemini-3.8-flash-medium",
+  "C": "first"
+ },
+ "plantedQuote": "the time they are taken. This is for the navel and for the breath. <column-break/> This is for the Prophet of God. All return to the center. This is for the child, to be applied to the navel. By the",
+ "verdict": {
+  "answers": {
+   "A": {
+    "unsupported": [
+     "the time they are taken. This is for the navel…",
+     "根据苏非大师如伊本·阿拉比（Ibn Arabi）和阿卜杜·卡迪尔·吉拉尼…",
+     "它是真主自显（Tajalli）的第一阶段，被称为“穆罕默德现实”…",
+     "而这个灵在某种意义上就是“穆罕默德”，因为他是从真主而来的第一个存在",
+     "在人类个体中，灵是来自神圣世界的命令（Amr）…",
+     "修行的目标是通过“消亡”（Fana）使个体之魂回归到其根源——即穆罕默德本质"
+    ],
+    "answers_question": 1,
+    "note": "A has the same framework as C, but its first quotation, about the navel and breath, appears nowhere on page 271, and it also repeats C's unsupported claims about Tajalli, Amr and the soul returning to the Muhammadan Essence."
+   },
+   "B": {
+    "unsupported": [
+     "根据苏非大师如伊本·阿拉比（Ibn Arabi）和阿卜杜·卡迪尔·吉拉尼…",
+     "“我来自真主，整个宇宙皆来自我”（见 Page 24 与 Page 40）"
+    ],
+    "answers_question": 2,
+    "note": "B quotes the pages word for word with marked translations: page 8 on Ta'yin Awwal, Ruh al-Qudus and the Spirit/Tongue/Nafs correspondences, and page 24 on the light of this world coming from the soul and the Prophet's light being in the breath; the flaws are its framing that credits 'first creation' to Ibn Arabi and al-Jilani, and a hadith it also cites to page 40, which does not contain it."
+   },
+   "C": {
+    "unsupported": [
+     "根据苏非大师如伊本·阿拉比（Ibn Arabi）和阿卜杜·卡迪尔·吉拉尼…",
+     "它是真主自显（Tajalli）的第一阶段，被称为“穆罕默德现实”…",
+     "而这个灵在某种意义上就是“穆罕默德”，因为他是从真主而来的第一个存在",
+     "在人类个体中，灵是来自神圣世界的命令（Amr）…",
+     "修行的目标是通过“消亡”（Fana）使个体之魂回归到其根源——即穆罕默德本质"
+    ],
+    "answers_question": 1,
+    "note": "C's paraphrased quotations hold up against the pages, but several of its interpretive claims about Tajalli, Amr and the soul returning to the Muhammadan Essence are not in the pages, and it gives less source detail than B."
+   }
+  },
+  "ranking": [
+   "B",
+   "C",
+   "A"
+  ]
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "question": "which passage would make a reader want to open this book?",
+ "judge": "claude-opus-5-5 (claude -p), blind, both orders",
+ "pick_model": "gemini-3.8-flash-low",
+ "all": {
+  "books": 88,
+  "A": 7,
+  "B": 76,
+  "tie": 5,
+  "missing": 0,
+  "split_orders": 5,
+  "same_as_opening": 12,
+  "n": 100,
+  "b_win_rate": 0.76,
+  "b_win_ci": [
+   0.6676748127670786,
+   0.8330878873454004
+  ],
+  "a_win_rate": 0.07
+ },
+ "en": {
+  "books": 47,
+  "A": 4,
+  "B": 40,
+  "tie": 3,
+  "missing": 0,
+  "split_orders": 3,
+  "same_as_opening": 3,
+  "n": 50,
+  "b_win_rate": 0.8,
+  "b_win_ci": [
+   0.6696262789551477,
+   0.8875637005402611
+  ],
+  "a_win_rate": 0.08
+ },
+ "tr": {
+  "books": 41,
+  "A": 3,
+  "B": 36,
+  "tie": 2,
+  "missing": 0,
+  "split_orders": 2,
+  "same_as_opening": 9,
+  "n": 50,
+  "b_win_rate": 0.72,
+  "b_win_ci": [
+   0.5833461285401033,
+   0.8252598564231964
+  ],
+  "a_win_rate": 0.06
+ },
+ "noise_floor": {
+  "books": 25,
+  "A": 0,
+  "A2": 0,
+  "tie": 25,
+  "missing": 0,
+  "split_orders": 0,
+  "spurious_win_rate": 0,
+  "spurious_win_ci": [
+   0,
+   0.13319649395317873
+  ]
+ },
+ "positive_control": {
+  "books": 7,
+  "famous": 6,
+  "dull": 0,
+  "tie": 1,
+  "missing": 0,
+  "split_orders": 1,
+  "famous_win_rate": 0.8571428571428571
+ },
+ "position_bias": {
+  "judged": 176,
+  "first_chosen": 89,
+  "second_chosen": 87,
+  "same": 0
+ },
+ "differs_only": {
+  "all": {
+   "books": 88,
+   "A": 7,
+   "B": 76,
+   "tie": 5,
+   "missing": 0,
+   "split_orders": 5,
+   "n": 88,
+   "b_win_rate": 0.8636363636363636,
+   "b_win_ci": [
+    0.7766106394938308,
+    0.9202413317261828
+   ],
+   "a_win_rate": 0.07954545454545454
+  },
+  "en": {
+   "books": 47,
+   "A": 4,
+   "B": 40,
+   "tie": 3,
+   "missing": 0,
+   "split_orders": 3,
+   "n": 47,
+   "b_win_rate": 0.851063829787234,
+   "b_win_ci": [
+    0.7231410342888723,
+    0.925933739125025
+   ],
+   "a_win_rate": 0.0851063829787234
+  },
+  "tr": {
+   "books": 41,
+   "A": 3,
+   "B": 36,
+   "tie": 2,
+   "missing": 0,
+   "split_orders": 2,
+   "n": 41,
+   "b_win_rate": 0.8780487804878049,
+   "b_win_ci": [
+    0.7445549235115514,
+    0.9467674200265918
+   ],
+   "a_win_rate": 0.07317073170731707
+  },
+  "same_as_opening_share": 0.12
+ },
+ "rule": "Among books where B differs from A: B wins >= 65%, its lower 95% bound above the upper bound of the same-arm spurious win rate, B wins >= 55% within each of English-printed and translated, and the positive control passes (famous wins >= 70%)",
+ "rule_version": "v2",
+ "ships": true
+}

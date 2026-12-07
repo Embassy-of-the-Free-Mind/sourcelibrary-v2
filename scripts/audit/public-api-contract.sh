@@ -106,9 +106,11 @@ t "facets global for anonymous" \
   j "$BASE/api/books/facets?counts=true&$CB" \
   "import json,sys; d=json.load(sys.stdin); print(1 if d.get('total',0)>1000 and len(d.get('vocabulary',[]))==6 else (d.get('total'), len(d.get('vocabulary',[]))))"
 
-# 8b. …and a tenant header still SCOPES it (lockdown invariant must hold).
+# 8b. …and a tenant context still SCOPES it (lockdown invariant must hold).
+#     The context comes from a BPH page as the referer, which the proxy resolves
+#     to the BPH tenant; a client-sent x-tenant-id is removed by the proxy.
 t "facets still tenant-scoped with header" \
-  sh -c "curl -s --max-time 60 -A '$UA' -H 'x-tenant-id: bce03f71-c18d-4460-b8ad-224c817f9aa0' '$BASE/api/books/facets?counts=true' | python3 -c \"
+  sh -c "curl -s --max-time 60 -A '$UA' -e '$BASE/bph/' '$BASE/api/books/facets?counts=true' | python3 -c \"
 import json,sys
 d=json.load(sys.stdin); t=d.get('total',0)
 print(1 if 0 < t < 5000 else t)\""

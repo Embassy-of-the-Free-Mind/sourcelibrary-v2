@@ -44,6 +44,7 @@ import { computeSegmentMoves, parseSegments, SHIFT_FIELDS } from '../lib/text-sh
 import { labelNumber, ordinalLabels, slotOffsets, bookVerdict, offsetRuns, segmentGate } from '../lib/canvas-label-alignment.mjs';
 import { recountBook } from '../lib/page-counts.mjs';
 import { isHumanEditedTranslation, resyncMirrors } from '../lib/translation-text-repair.mjs';
+import { fetchMindingErara } from '../lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 const args = process.argv.slice(2);
 const flag = (n, d) => { const i = args.indexOf(`--${n}`); return i === -1 ? d : args[i + 1]; };
@@ -159,7 +160,7 @@ try {
   let labels = null;
   if (!manifest) console.log('  no IIIF manifest: gating by eye');
   else try {
-    const mj = await (await fetch(manifest, { signal: AbortSignal.timeout(60000) })).json();
+    const mj = await (await fetchMindingErara(manifest, { signal: AbortSignal.timeout(60000) })).json();
     labels = (mj.sequences?.[0]?.canvases ?? mj.items ?? []).map((c) => labelNumber(c.label));
     // Ordinal labels (every IA manifest) are not printed numbers: the labels cannot score this book.
     if (ordinalLabels(labels)) { console.log('  manifest labels are canvas ordinals, not printed numbers: the labels cannot score'); labels = null; }

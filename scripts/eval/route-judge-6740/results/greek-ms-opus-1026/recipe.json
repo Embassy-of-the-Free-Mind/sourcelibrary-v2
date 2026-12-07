@@ -1,0 +1,26 @@
+{
+ "question": "route",
+ "issue": 1026,
+ "stage": "ocr",
+ "languages": [
+  "grc"
+ ],
+ "baseline": null,
+ "arms": [
+  "opus-img@1"
+ ],
+ "batch": {
+  "pages_per_call": 1,
+  "tested": null
+ },
+ "noise_floor": {
+  "repeat_kind": "repeat",
+  "from": null
+ },
+ "feeds": "route",
+ "router_evidence": [
+  "greek-ms-held"
+ ],
+ "waive": {},
+ "note": "One arm: Opus 5.5 first read (claude-ocr.mjs, live OCR prompt v19.3, one page a call) of unread pages in held Greek manuscripts. No baseline: agy out of quota, no paid API (brief). Judge: Opus via judge.mjs judge, image attached, blind."
+}

@@ -85,6 +85,23 @@ describe('--week', () => {
     expect(S.weekOf('a', [d(10, 1), d(0, 2.5), { checks: {} }])).toEqual({ pages_week: 10, paid_week_usd: 3.5, days_counted: 2 });
     expect(S.weekOf('b', [d(10, 1)], { pages24: 4, paid24_usd: 0.2 })).toMatchObject({ pages_week: 4, days_counted: 1, from_today_only: true });
   });
+
+  it('throughput: sums pages per 7-day window and takes the readable gain from the day before the window', () => {
+    const led = (day: string, ocr: number, tr: number) => ({ day, got: { ocr: { gemini_pages: 1, other_pages: ocr - 1 }, translation: { gemini_pages: 0, other_pages: tr } } });
+    const rs = (day: string, readable: number, complete: number) => ({ day, states: { readable: { books: readable - complete }, complete: { books: complete } } });
+    const ledgers = [led('2026-11-30', 100, 50), led('2026-12-06', 10, 5), led('2026-11-29', 999, 999), { day: '2026-12-01', got: {} }];
+    const readerStates = [rs('2026-11-29', 1000, 400), rs('2026-12-03', 1100, 450), rs('2026-12-06', 1300, 500)];
+    const [w, prev] = S.throughputWeeks({ ledgers, readerStates, lastDay: '2026-12-06', weeks: 2 });
+    expect(w).toMatchObject({ window: '2026-11-30 .. 2026-12-06', days_counted: 2, ocr_pages: 110, translation_pages: 55, pages: 165,
+      readable_from: '2026-11-29', readable_to: '2026-12-06', readable_books: 1300, readable_added: 300, complete_added: 100 });
+    // A stored reader-state day in the window but none the day before it: a part-week gain is not claimed.
+    expect(prev).toMatchObject({ window: '2026-11-23 .. 2026-11-29', days_counted: 1, pages: 1998, readable_to: '2026-11-29', readable_added: null });
+  });
+
+  it('throughput: a week with no stored rows is null, never zero', () => {
+    const [w] = S.throughputWeeks({ ledgers: [], readerStates: [], lastDay: '2026-12-06', weeks: 1 });
+    expect(w).toMatchObject({ days_counted: 0, pages: null, readable_added: null });
+  });
 });
 
 describe('(d) dial', () => {
@@ -187,18 +204,32 @@ describe('(e) vercel (#345)', () => {
     byDay['2026-11-13'] = { total: y, byProject: { app: y * 0.7, docs: y * 0.2, x: y * 0.1 } };
     return { byDay };
   };
+  // The fixture's three projects stand for the ones expected to cost money, so the small-project rule stays out of these cases.
+  const main = { mainProjects: ['app', 'docs', 'x'] };
   it('FAILs a spike: more than 1.5 x the median and $10 above it, naming the top two projects', () => {
-    const r = S.vercelCheck({ charges: mk([30, 30, 30, 30, 30, 30, 30], 62), day: '2026-11-13', budget: 99999 });
+    const r = S.vercelCheck({ charges: mk([30, 30, 30, 30, 30, 30, 30], 62), day: '2026-11-13', budget: 99999, ...main });
     expect(r.status).toBe('FAIL');
     expect(r.lines.join('\n')).toMatch(/app \$43\.40, docs \$12\.40/);
   });
   it('PASSes a steady day, and a rise under $10 even when over 1.5 x', () => {
-    expect(S.vercelCheck({ charges: mk([60, 62, 61, 63, 60, 62, 61], 63), day: '2026-11-13', budget: 99999 }).status).toBe('PASS');
-    expect(S.vercelCheck({ charges: mk([4, 4, 4, 4, 4, 4, 4], 9), day: '2026-11-13', budget: 99999 }).status).toBe('PASS');
+    expect(S.vercelCheck({ charges: mk([60, 62, 61, 63, 60, 62, 61], 63), day: '2026-11-13', budget: 99999, ...main }).status).toBe('PASS');
+    expect(S.vercelCheck({ charges: mk([4, 4, 4, 4, 4, 4, 4], 9), day: '2026-11-13', budget: 99999, ...main }).status).toBe('PASS');
   });
   it('WARNs on a month-to-date pace over budget without a spike', () => {
-    const r = S.vercelCheck({ charges: mk([60, 62, 61, 63, 60, 62, 61], 63), day: '2026-11-13', budget: 1000 });
+    const r = S.vercelCheck({ charges: mk([60, 62, 61, 63, 60, 62, 61], 63), day: '2026-11-13', budget: 1000, ...main });
     expect(r.status).toBe('WARN');
+  });
+  it('FAILs a small project over its daily limit that the team spike rule cannot see (v3#774)', () => {
+    const charges = mk([60, 62, 61, 63, 60, 62, 61], 63);
+    charges.byDay['2026-11-13'].byProject = { 'sourcelibrary-v2': 55, 'nature-library': 4.03, 'old-prototype': 0.4, '(team)': 3.2 };
+    const r = S.vercelCheck({ charges, day: '2026-11-13', budget: 99999 });
+    expect(r.status).toBe('FAIL');
+    expect(r.spike).toBe(false);
+    expect(r.small_projects).toEqual([{ name: 'nature-library', usd: 4.03 }]);
+    expect(r.lines.join('\n')).toMatch(/FAIL 2026-11-13: 1 small project\(s\) billed over \$1\.50 for the day: nature-library \$4\.03/);
+    // the main project and the team's seat lines are never "small", and a prototype under the limit is quiet
+    charges.byDay['2026-11-13'].byProject = { 'sourcelibrary-v2': 55, 'old-prototype': 0.4, '(team)': 3.2 };
+    expect(S.vercelCheck({ charges, day: '2026-11-13', budget: 99999 }).status).toBe('PASS');
   });
   it('is UNKNOWN, never zero, when the token is missing or the history is too short', () => {
     expect(S.vercelCheck({ charges: { error: 'no VERCEL_API_TOKEN' }, day: '2026-11-13' }).status).toBe('UNKNOWN');
@@ -239,5 +270,7 @@ describe('headline carries the new checks only when not PASS (#345)', () => {
     expect(S.summaryLine('PASS', { ...base, vercel: C('PASS'), r2: C('PASS') })).toBe('spend check: PASS');
     expect(S.summaryLine('WARN', { ...base, vercel: C('PASS'), r2: C('WARN', { room_days: 6.3 }) })).toMatch(/R2 room 6\.3 days/);
     expect(S.summaryLine('FAIL', { ...base, vercel: C('FAIL', { yesterday_usd: 62, median_usd: 30 }), r2: C('PASS') })).toMatch(/Vercel spike \$62\.00 vs median \$30\.00/);
+    const small = C('FAIL', { spike: false, over_budget: true, pace_usd: 1610.57, small_projects: [{ name: 'nature-library', usd: 4.03 }], small_projects_text: 'nature-library $4.03' });
+    expect(S.summaryLine('FAIL', { ...base, vercel: small, r2: C('PASS') })).toMatch(/Vercel pace \$1610\.57\/mo over budget.*Vercel small project\(s\) over a day's limit: nature-library \$4\.03/);
   });
 });

@@ -1,0 +1,6758 @@
+{
+ "source": "PostHog EU project 148667, HogQL query API",
+ "exported": "2026-11-23",
+ "range": {
+  "from": "2026-03-01",
+  "to_exclusive": "2026-11-24"
+ },
+ "note": "Pageviews by GeoIP country code and month, main site hosts.",
+ "reader_like": "device type Mobile, or a referring domain other than none and our own (the PH_READER rule in scripts/analytics/snapshot-metrics.mjs). Pageviews outside it are mostly automated desktop loads.",
+ "query": "select formatDateTime(toStartOfMonth(timestamp), '%Y-%m') ym, coalesce(properties.$geoip_country_code, '') country, count() pageviews, countIf((properties.$device_type = 'Mobile' or properties.$referring_domain not in ('$direct', 'sourcelibrary.org', 'www.sourcelibrary.org'))) reader_like_pageviews from events where event = '$pageview' and timestamp >= '2026-03-01' and timestamp < '2026-11-24' and properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') group by ym, country order by ym, pageviews desc limit 20000",
+ "row_count": 1124,
+ "rows": [
+  {
+   "ym": "2026-03",
+   "country": "NL",
+   "pageviews": 173,
+   "reader_like_pageviews": 29
+  },
+  {
+   "ym": "2026-03",
+   "country": "AU",
+   "pageviews": 68,
+   "reader_like_pageviews": 44
+  },
+  {
+   "ym": "2026-03",
+   "country": "GB",
+   "pageviews": 18,
+   "reader_like_pageviews": 17
+  },
+  {
+   "ym": "2026-03",
+   "country": "PK",
+   "pageviews": 5,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-03",
+   "country": "FR",
+   "pageviews": 5,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-03",
+   "country": "US",
+   "pageviews": 3,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-03",
+   "country": "IN",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-03",
+   "country": "SG",
+   "pageviews": 3,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-03",
+   "country": "CA",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-03",
+   "country": "ES",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-04",
+   "country": "NL",
+   "pageviews": 1273,
+   "reader_like_pageviews": 175
+  },
+  {
+   "ym": "2026-04",
+   "country": "US",
+   "pageviews": 593,
+   "reader_like_pageviews": 119
+  },
+  {
+   "ym": "2026-04",
+   "country": "AU",
+   "pageviews": 176,
+   "reader_like_pageviews": 27
+  },
+  {
+   "ym": "2026-04",
+   "country": "PK",
+   "pageviews": 108,
+   "reader_like_pageviews": 26
+  },
+  {
+   "ym": "2026-04",
+   "country": "GB",
+   "pageviews": 77,
+   "reader_like_pageviews": 34
+  },
+  {
+   "ym": "2026-04",
+   "country": "FR",
+   "pageviews": 51,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "country": "IN",
+   "pageviews": 34,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-04",
+   "country": "HK",
+   "pageviews": 29,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "country": "BE",
+   "pageviews": 21,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-04",
+   "country": "TR",
+   "pageviews": 13,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-04",
+   "country": "CN",
+   "pageviews": 9,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-04",
+   "country": "CA",
+   "pageviews": 8,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-04",
+   "country": "EG",
+   "pageviews": 8,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-04",
+   "country": "IT",
+   "pageviews": 7,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-04",
+   "country": "DE",
+   "pageviews": 7,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-04",
+   "country": "ZA",
+   "pageviews": 6,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-04",
+   "country": "BR",
+   "pageviews": 5,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-04",
+   "country": "GW",
+   "pageviews": 4,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-04",
+   "country": "BT",
+   "pageviews": 4,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-04",
+   "country": "ID",
+   "pageviews": 3,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-04",
+   "country": "CZ",
+   "pageviews": 3,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-04",
+   "country": "SE",
+   "pageviews": 3,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-04",
+   "country": "IE",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-04",
+   "country": "ZM",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-04",
+   "country": "ES",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-04",
+   "country": "BW",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-04",
+   "country": "LT",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-04",
+   "country": "VE",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-05",
+   "country": "US",
+   "pageviews": 4,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-05",
+   "country": "CA",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "country": "CN",
+   "pageviews": 22338,
+   "reader_like_pageviews": 151
+  },
+  {
+   "ym": "2026-06",
+   "country": "MX",
+   "pageviews": 8799,
+   "reader_like_pageviews": 6013
+  },
+  {
+   "ym": "2026-06",
+   "country": "US",
+   "pageviews": 4712,
+   "reader_like_pageviews": 2832
+  },
+  {
+   "ym": "2026-06",
+   "country": "ES",
+   "pageviews": 4302,
+   "reader_like_pageviews": 3300
+  },
+  {
+   "ym": "2026-06",
+   "country": "CL",
+   "pageviews": 3315,
+   "reader_like_pageviews": 2762
+  },
+  {
+   "ym": "2026-06",
+   "country": "CO",
+   "pageviews": 2808,
+   "reader_like_pageviews": 2537
+  },
+  {
+   "ym": "2026-06",
+   "country": "SG",
+   "pageviews": 2679,
+   "reader_like_pageviews": 37
+  },
+  {
+   "ym": "2026-06",
+   "country": "AR",
+   "pageviews": 2606,
+   "reader_like_pageviews": 2058
+  },
+  {
+   "ym": "2026-06",
+   "country": "HK",
+   "pageviews": 2139,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-06",
+   "country": "NL",
+   "pageviews": 1408,
+   "reader_like_pageviews": 615
+  },
+  {
+   "ym": "2026-06",
+   "country": "VE",
+   "pageviews": 809,
+   "reader_like_pageviews": 732
+  },
+  {
+   "ym": "2026-06",
+   "country": "BR",
+   "pageviews": 783,
+   "reader_like_pageviews": 562
+  },
+  {
+   "ym": "2026-06",
+   "country": "CR",
+   "pageviews": 765,
+   "reader_like_pageviews": 522
+  },
+  {
+   "ym": "2026-06",
+   "country": "PA",
+   "pageviews": 695,
+   "reader_like_pageviews": 593
+  },
+  {
+   "ym": "2026-06",
+   "country": "GB",
+   "pageviews": 684,
+   "reader_like_pageviews": 325
+  },
+  {
+   "ym": "2026-06",
+   "country": "PE",
+   "pageviews": 610,
+   "reader_like_pageviews": 528
+  },
+  {
+   "ym": "2026-06",
+   "country": "UY",
+   "pageviews": 554,
+   "reader_like_pageviews": 440
+  },
+  {
+   "ym": "2026-06",
+   "country": "EC",
+   "pageviews": 514,
+   "reader_like_pageviews": 426
+  },
+  {
+   "ym": "2026-06",
+   "country": "DE",
+   "pageviews": 489,
+   "reader_like_pageviews": 253
+  },
+  {
+   "ym": "2026-06",
+   "country": "JP",
+   "pageviews": 469,
+   "reader_like_pageviews": 431
+  },
+  {
+   "ym": "2026-06",
+   "country": "UA",
+   "pageviews": 443,
+   "reader_like_pageviews": 440
+  },
+  {
+   "ym": "2026-06",
+   "country": "IT",
+   "pageviews": 429,
+   "reader_like_pageviews": 193
+  },
+  {
+   "ym": "2026-06",
+   "country": "CA",
+   "pageviews": 333,
+   "reader_like_pageviews": 283
+  },
+  {
+   "ym": "2026-06",
+   "country": "FR",
+   "pageviews": 321,
+   "reader_like_pageviews": 265
+  },
+  {
+   "ym": "2026-06",
+   "country": "PY",
+   "pageviews": 304,
+   "reader_like_pageviews": 261
+  },
+  {
+   "ym": "2026-06",
+   "country": "GT",
+   "pageviews": 251,
+   "reader_like_pageviews": 232
+  },
+  {
+   "ym": "2026-06",
+   "country": "IE",
+   "pageviews": 228,
+   "reader_like_pageviews": 49
+  },
+  {
+   "ym": "2026-06",
+   "country": "PT",
+   "pageviews": 224,
+   "reader_like_pageviews": 176
+  },
+  {
+   "ym": "2026-06",
+   "country": "PR",
+   "pageviews": 219,
+   "reader_like_pageviews": 196
+  },
+  {
+   "ym": "2026-06",
+   "country": "CH",
+   "pageviews": 185,
+   "reader_like_pageviews": 159
+  },
+  {
+   "ym": "2026-06",
+   "country": "DO",
+   "pageviews": 169,
+   "reader_like_pageviews": 148
+  },
+  {
+   "ym": "2026-06",
+   "country": "IN",
+   "pageviews": 168,
+   "reader_like_pageviews": 54
+  },
+  {
+   "ym": "2026-06",
+   "country": "SV",
+   "pageviews": 138,
+   "reader_like_pageviews": 112
+  },
+  {
+   "ym": "2026-06",
+   "country": "GR",
+   "pageviews": 133,
+   "reader_like_pageviews": 94
+  },
+  {
+   "ym": "2026-06",
+   "country": "AU",
+   "pageviews": 128,
+   "reader_like_pageviews": 106
+  },
+  {
+   "ym": "2026-06",
+   "country": "PK",
+   "pageviews": 127,
+   "reader_like_pageviews": 43
+  },
+  {
+   "ym": "2026-06",
+   "country": "PH",
+   "pageviews": 101,
+   "reader_like_pageviews": 88
+  },
+  {
+   "ym": "2026-06",
+   "country": "BO",
+   "pageviews": 99,
+   "reader_like_pageviews": 89
+  },
+  {
+   "ym": "2026-06",
+   "country": "TR",
+   "pageviews": 84,
+   "reader_like_pageviews": 43
+  },
+  {
+   "ym": "2026-06",
+   "country": "AE",
+   "pageviews": 78,
+   "reader_like_pageviews": 39
+  },
+  {
+   "ym": "2026-06",
+   "country": "NI",
+   "pageviews": 75,
+   "reader_like_pageviews": 75
+  },
+  {
+   "ym": "2026-06",
+   "country": "NO",
+   "pageviews": 67,
+   "reader_like_pageviews": 24
+  },
+  {
+   "ym": "2026-06",
+   "country": "SE",
+   "pageviews": 67,
+   "reader_like_pageviews": 59
+  },
+  {
+   "ym": "2026-06",
+   "country": "BE",
+   "pageviews": 61,
+   "reader_like_pageviews": 52
+  },
+  {
+   "ym": "2026-06",
+   "country": "HU",
+   "pageviews": 61,
+   "reader_like_pageviews": 21
+  },
+  {
+   "ym": "2026-06",
+   "country": "AT",
+   "pageviews": 56,
+   "reader_like_pageviews": 39
+  },
+  {
+   "ym": "2026-06",
+   "country": "ID",
+   "pageviews": 53,
+   "reader_like_pageviews": 45
+  },
+  {
+   "ym": "2026-06",
+   "country": "RO",
+   "pageviews": 53,
+   "reader_like_pageviews": 37
+  },
+  {
+   "ym": "2026-06",
+   "country": "DK",
+   "pageviews": 50,
+   "reader_like_pageviews": 22
+  },
+  {
+   "ym": "2026-06",
+   "country": "RS",
+   "pageviews": 47,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-06",
+   "country": "HN",
+   "pageviews": 46,
+   "reader_like_pageviews": 46
+  },
+  {
+   "ym": "2026-06",
+   "country": "LK",
+   "pageviews": 43,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-06",
+   "country": "ZA",
+   "pageviews": 41,
+   "reader_like_pageviews": 13
+  },
+  {
+   "ym": "2026-06",
+   "country": "PL",
+   "pageviews": 38,
+   "reader_like_pageviews": 25
+  },
+  {
+   "ym": "2026-06",
+   "country": "FI",
+   "pageviews": 28,
+   "reader_like_pageviews": 26
+  },
+  {
+   "ym": "2026-06",
+   "country": "AW",
+   "pageviews": 24,
+   "reader_like_pageviews": 24
+  },
+  {
+   "ym": "2026-06",
+   "country": "CU",
+   "pageviews": 24,
+   "reader_like_pageviews": 21
+  },
+  {
+   "ym": "2026-06",
+   "country": "IQ",
+   "pageviews": 23,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "country": "NZ",
+   "pageviews": 21,
+   "reader_like_pageviews": 19
+  },
+  {
+   "ym": "2026-06",
+   "country": "SI",
+   "pageviews": 20,
+   "reader_like_pageviews": 20
+  },
+  {
+   "ym": "2026-06",
+   "country": "MT",
+   "pageviews": 20,
+   "reader_like_pageviews": 16
+  },
+  {
+   "ym": "2026-06",
+   "country": "SD",
+   "pageviews": 19,
+   "reader_like_pageviews": 19
+  },
+  {
+   "ym": "2026-06",
+   "country": "MA",
+   "pageviews": 19,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-06",
+   "country": "SA",
+   "pageviews": 19,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-06",
+   "country": "VN",
+   "pageviews": 16,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "country": "LV",
+   "pageviews": 16,
+   "reader_like_pageviews": 9
+  },
+  {
+   "ym": "2026-06",
+   "country": "BD",
+   "pageviews": 16,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "country": "CZ",
+   "pageviews": 14,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-06",
+   "country": "KR",
+   "pageviews": 13,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-06",
+   "country": "IL",
+   "pageviews": 12,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-06",
+   "country": "GH",
+   "pageviews": 11,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-06",
+   "country": "TH",
+   "pageviews": 11,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-06",
+   "country": "DZ",
+   "pageviews": 10,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "country": "",
+   "pageviews": 9,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-06",
+   "country": "TW",
+   "pageviews": 9,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-06",
+   "country": "KE",
+   "pageviews": 8,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-06",
+   "country": "ET",
+   "pageviews": 8,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-06",
+   "country": "BY",
+   "pageviews": 8,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-06",
+   "country": "BG",
+   "pageviews": 8,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-06",
+   "country": "IM",
+   "pageviews": 7,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-06",
+   "country": "KZ",
+   "pageviews": 7,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "country": "LT",
+   "pageviews": 6,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-06",
+   "country": "MY",
+   "pageviews": 6,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-06",
+   "country": "AL",
+   "pageviews": 6,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-06",
+   "country": "EG",
+   "pageviews": 6,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-06",
+   "country": "LU",
+   "pageviews": 6,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-06",
+   "country": "NP",
+   "pageviews": 6,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "country": "JO",
+   "pageviews": 5,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "country": "GI",
+   "pageviews": 5,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-06",
+   "country": "UZ",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "country": "LB",
+   "pageviews": 4,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-06",
+   "country": "TT",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "country": "ZW",
+   "pageviews": 4,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-06",
+   "country": "BA",
+   "pageviews": 3,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "country": "EE",
+   "pageviews": 3,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-06",
+   "country": "CD",
+   "pageviews": 3,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "country": "KH",
+   "pageviews": 3,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "country": "AZ",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "country": "TN",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "country": "HR",
+   "pageviews": 3,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-06",
+   "country": "OM",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "country": "PS",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "country": "MN",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "country": "SN",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "country": "AM",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "country": "BH",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "country": "MM",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "country": "QA",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "country": "BS",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "country": "SK",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "country": "IR",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "country": "HT",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "country": "ME",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "country": "MV",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "country": "NG",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "country": "BB",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "country": "GE",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "country": "KG",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "country": "IS",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "country": "BJ",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "country": "MD",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "CN",
+   "pageviews": 323036,
+   "reader_like_pageviews": 1004
+  },
+  {
+   "ym": "2026-07",
+   "country": "MX",
+   "pageviews": 31373,
+   "reader_like_pageviews": 3956
+  },
+  {
+   "ym": "2026-07",
+   "country": "SG",
+   "pageviews": 22943,
+   "reader_like_pageviews": 48
+  },
+  {
+   "ym": "2026-07",
+   "country": "US",
+   "pageviews": 12062,
+   "reader_like_pageviews": 3886
+  },
+  {
+   "ym": "2026-07",
+   "country": "HK",
+   "pageviews": 10954,
+   "reader_like_pageviews": 67
+  },
+  {
+   "ym": "2026-07",
+   "country": "CL",
+   "pageviews": 4405,
+   "reader_like_pageviews": 3191
+  },
+  {
+   "ym": "2026-07",
+   "country": "ES",
+   "pageviews": 3080,
+   "reader_like_pageviews": 1541
+  },
+  {
+   "ym": "2026-07",
+   "country": "CO",
+   "pageviews": 2083,
+   "reader_like_pageviews": 1046
+  },
+  {
+   "ym": "2026-07",
+   "country": "AR",
+   "pageviews": 2000,
+   "reader_like_pageviews": 1071
+  },
+  {
+   "ym": "2026-07",
+   "country": "BR",
+   "pageviews": 1974,
+   "reader_like_pageviews": 345
+  },
+  {
+   "ym": "2026-07",
+   "country": "NL",
+   "pageviews": 1937,
+   "reader_like_pageviews": 910
+  },
+  {
+   "ym": "2026-07",
+   "country": "VE",
+   "pageviews": 1513,
+   "reader_like_pageviews": 345
+  },
+  {
+   "ym": "2026-07",
+   "country": "BD",
+   "pageviews": 1418,
+   "reader_like_pageviews": 24
+  },
+  {
+   "ym": "2026-07",
+   "country": "DE",
+   "pageviews": 1183,
+   "reader_like_pageviews": 478
+  },
+  {
+   "ym": "2026-07",
+   "country": "GB",
+   "pageviews": 1129,
+   "reader_like_pageviews": 534
+  },
+  {
+   "ym": "2026-07",
+   "country": "AU",
+   "pageviews": 925,
+   "reader_like_pageviews": 186
+  },
+  {
+   "ym": "2026-07",
+   "country": "VN",
+   "pageviews": 875,
+   "reader_like_pageviews": 13
+  },
+  {
+   "ym": "2026-07",
+   "country": "TR",
+   "pageviews": 812,
+   "reader_like_pageviews": 324
+  },
+  {
+   "ym": "2026-07",
+   "country": "IN",
+   "pageviews": 780,
+   "reader_like_pageviews": 244
+  },
+  {
+   "ym": "2026-07",
+   "country": "EC",
+   "pageviews": 776,
+   "reader_like_pageviews": 190
+  },
+  {
+   "ym": "2026-07",
+   "country": "CA",
+   "pageviews": 766,
+   "reader_like_pageviews": 410
+  },
+  {
+   "ym": "2026-07",
+   "country": "ID",
+   "pageviews": 635,
+   "reader_like_pageviews": 104
+  },
+  {
+   "ym": "2026-07",
+   "country": "FR",
+   "pageviews": 582,
+   "reader_like_pageviews": 192
+  },
+  {
+   "ym": "2026-07",
+   "country": "PK",
+   "pageviews": 558,
+   "reader_like_pageviews": 66
+  },
+  {
+   "ym": "2026-07",
+   "country": "PA",
+   "pageviews": 531,
+   "reader_like_pageviews": 204
+  },
+  {
+   "ym": "2026-07",
+   "country": "PE",
+   "pageviews": 503,
+   "reader_like_pageviews": 314
+  },
+  {
+   "ym": "2026-07",
+   "country": "IT",
+   "pageviews": 493,
+   "reader_like_pageviews": 247
+  },
+  {
+   "ym": "2026-07",
+   "country": "UY",
+   "pageviews": 437,
+   "reader_like_pageviews": 227
+  },
+  {
+   "ym": "2026-07",
+   "country": "PH",
+   "pageviews": 426,
+   "reader_like_pageviews": 27
+  },
+  {
+   "ym": "2026-07",
+   "country": "BO",
+   "pageviews": 423,
+   "reader_like_pageviews": 109
+  },
+  {
+   "ym": "2026-07",
+   "country": "SA",
+   "pageviews": 410,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-07",
+   "country": "UA",
+   "pageviews": 325,
+   "reader_like_pageviews": 170
+  },
+  {
+   "ym": "2026-07",
+   "country": "MY",
+   "pageviews": 294,
+   "reader_like_pageviews": 15
+  },
+  {
+   "ym": "2026-07",
+   "country": "TH",
+   "pageviews": 292,
+   "reader_like_pageviews": 20
+  },
+  {
+   "ym": "2026-07",
+   "country": "SE",
+   "pageviews": 285,
+   "reader_like_pageviews": 245
+  },
+  {
+   "ym": "2026-07",
+   "country": "CR",
+   "pageviews": 272,
+   "reader_like_pageviews": 222
+  },
+  {
+   "ym": "2026-07",
+   "country": "IQ",
+   "pageviews": 271,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "AT",
+   "pageviews": 253,
+   "reader_like_pageviews": 82
+  },
+  {
+   "ym": "2026-07",
+   "country": "IL",
+   "pageviews": 234,
+   "reader_like_pageviews": 135
+  },
+  {
+   "ym": "2026-07",
+   "country": "NP",
+   "pageviews": 208,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-07",
+   "country": "IE",
+   "pageviews": 204,
+   "reader_like_pageviews": 36
+  },
+  {
+   "ym": "2026-07",
+   "country": "MA",
+   "pageviews": 200,
+   "reader_like_pageviews": 9
+  },
+  {
+   "ym": "2026-07",
+   "country": "BE",
+   "pageviews": 199,
+   "reader_like_pageviews": 111
+  },
+  {
+   "ym": "2026-07",
+   "country": "PY",
+   "pageviews": 196,
+   "reader_like_pageviews": 79
+  },
+  {
+   "ym": "2026-07",
+   "country": "PL",
+   "pageviews": 178,
+   "reader_like_pageviews": 111
+  },
+  {
+   "ym": "2026-07",
+   "country": "AE",
+   "pageviews": 176,
+   "reader_like_pageviews": 22
+  },
+  {
+   "ym": "2026-07",
+   "country": "DK",
+   "pageviews": 171,
+   "reader_like_pageviews": 49
+  },
+  {
+   "ym": "2026-07",
+   "country": "CH",
+   "pageviews": 168,
+   "reader_like_pageviews": 137
+  },
+  {
+   "ym": "2026-07",
+   "country": "GT",
+   "pageviews": 165,
+   "reader_like_pageviews": 103
+  },
+  {
+   "ym": "2026-07",
+   "country": "DO",
+   "pageviews": 163,
+   "reader_like_pageviews": 59
+  },
+  {
+   "ym": "2026-07",
+   "country": "ZA",
+   "pageviews": 150,
+   "reader_like_pageviews": 25
+  },
+  {
+   "ym": "2026-07",
+   "country": "RU",
+   "pageviews": 142,
+   "reader_like_pageviews": 21
+  },
+  {
+   "ym": "2026-07",
+   "country": "RO",
+   "pageviews": 129,
+   "reader_like_pageviews": 79
+  },
+  {
+   "ym": "2026-07",
+   "country": "TW",
+   "pageviews": 128,
+   "reader_like_pageviews": 22
+  },
+  {
+   "ym": "2026-07",
+   "country": "GR",
+   "pageviews": 128,
+   "reader_like_pageviews": 65
+  },
+  {
+   "ym": "2026-07",
+   "country": "JP",
+   "pageviews": 126,
+   "reader_like_pageviews": 73
+  },
+  {
+   "ym": "2026-07",
+   "country": "SV",
+   "pageviews": 126,
+   "reader_like_pageviews": 113
+  },
+  {
+   "ym": "2026-07",
+   "country": "EG",
+   "pageviews": 126,
+   "reader_like_pageviews": 19
+  },
+  {
+   "ym": "2026-07",
+   "country": "KZ",
+   "pageviews": 116,
+   "reader_like_pageviews": 9
+  },
+  {
+   "ym": "2026-07",
+   "country": "PT",
+   "pageviews": 105,
+   "reader_like_pageviews": 77
+  },
+  {
+   "ym": "2026-07",
+   "country": "JO",
+   "pageviews": 89,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "country": "UZ",
+   "pageviews": 88,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-07",
+   "country": "FI",
+   "pageviews": 85,
+   "reader_like_pageviews": 82
+  },
+  {
+   "ym": "2026-07",
+   "country": "ET",
+   "pageviews": 83,
+   "reader_like_pageviews": 26
+  },
+  {
+   "ym": "2026-07",
+   "country": "NO",
+   "pageviews": 79,
+   "reader_like_pageviews": 46
+  },
+  {
+   "ym": "2026-07",
+   "country": "CZ",
+   "pageviews": 77,
+   "reader_like_pageviews": 41
+  },
+  {
+   "ym": "2026-07",
+   "country": "PR",
+   "pageviews": 67,
+   "reader_like_pageviews": 49
+  },
+  {
+   "ym": "2026-07",
+   "country": "SY",
+   "pageviews": 59,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "AZ",
+   "pageviews": 59,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "country": "HU",
+   "pageviews": 57,
+   "reader_like_pageviews": 25
+  },
+  {
+   "ym": "2026-07",
+   "country": "DZ",
+   "pageviews": 55,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-07",
+   "country": "AM",
+   "pageviews": 53,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-07",
+   "country": "OM",
+   "pageviews": 52,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "KE",
+   "pageviews": 46,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-07",
+   "country": "TN",
+   "pageviews": 45,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "country": "LB",
+   "pageviews": 42,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "country": "PS",
+   "pageviews": 40,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "country": "KR",
+   "pageviews": 37,
+   "reader_like_pageviews": 31
+  },
+  {
+   "ym": "2026-07",
+   "country": "MM",
+   "pageviews": 36,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "GE",
+   "pageviews": 35,
+   "reader_like_pageviews": 26
+  },
+  {
+   "ym": "2026-07",
+   "country": "LT",
+   "pageviews": 35,
+   "reader_like_pageviews": 19
+  },
+  {
+   "ym": "2026-07",
+   "country": "HN",
+   "pageviews": 33,
+   "reader_like_pageviews": 24
+  },
+  {
+   "ym": "2026-07",
+   "country": "NG",
+   "pageviews": 32,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-07",
+   "country": "LA",
+   "pageviews": 32,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "country": "NZ",
+   "pageviews": 31,
+   "reader_like_pageviews": 23
+  },
+  {
+   "ym": "2026-07",
+   "country": "KG",
+   "pageviews": 31,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "KW",
+   "pageviews": 30,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "LV",
+   "pageviews": 29,
+   "reader_like_pageviews": 18
+  },
+  {
+   "ym": "2026-07",
+   "country": "SI",
+   "pageviews": 26,
+   "reader_like_pageviews": 17
+  },
+  {
+   "ym": "2026-07",
+   "country": "HR",
+   "pageviews": 25,
+   "reader_like_pageviews": 19
+  },
+  {
+   "ym": "2026-07",
+   "country": "IR",
+   "pageviews": 24,
+   "reader_like_pageviews": 23
+  },
+  {
+   "ym": "2026-07",
+   "country": "RS",
+   "pageviews": 24,
+   "reader_like_pageviews": 21
+  },
+  {
+   "ym": "2026-07",
+   "country": "KH",
+   "pageviews": 23,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "SK",
+   "pageviews": 22,
+   "reader_like_pageviews": 19
+  },
+  {
+   "ym": "2026-07",
+   "country": "LK",
+   "pageviews": 20,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "country": "AL",
+   "pageviews": 20,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-07",
+   "country": "BG",
+   "pageviews": 18,
+   "reader_like_pageviews": 14
+  },
+  {
+   "ym": "2026-07",
+   "country": "CY",
+   "pageviews": 16,
+   "reader_like_pageviews": 15
+  },
+  {
+   "ym": "2026-07",
+   "country": "NI",
+   "pageviews": 14,
+   "reader_like_pageviews": 13
+  },
+  {
+   "ym": "2026-07",
+   "country": "LY",
+   "pageviews": 13,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "MT",
+   "pageviews": 13,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-07",
+   "country": "BY",
+   "pageviews": 13,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "country": "MO",
+   "pageviews": 10,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "country": "",
+   "pageviews": 9,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "country": "BA",
+   "pageviews": 8,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-07",
+   "country": "SN",
+   "pageviews": 7,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "AO",
+   "pageviews": 7,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "ZM",
+   "pageviews": 7,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "AD",
+   "pageviews": 7,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-07",
+   "country": "BH",
+   "pageviews": 6,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "IS",
+   "pageviews": 6,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-07",
+   "country": "EE",
+   "pageviews": 6,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-07",
+   "country": "JE",
+   "pageviews": 6,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-07",
+   "country": "BJ",
+   "pageviews": 5,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "MN",
+   "pageviews": 5,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "JM",
+   "pageviews": 5,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "country": "AW",
+   "pageviews": 4,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-07",
+   "country": "LU",
+   "pageviews": 4,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "country": "MK",
+   "pageviews": 3,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "country": "TG",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "GA",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "NA",
+   "pageviews": 3,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-07",
+   "country": "MZ",
+   "pageviews": 3,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-07",
+   "country": "XK",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "IM",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "country": "BQ",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "country": "LI",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "country": "UG",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "BB",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "BN",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "MD",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "CI",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "ME",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "country": "TT",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "country": "MQ",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "QA",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "BF",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "MR",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "ZW",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "country": "BL",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "AI",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "BZ",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "MC",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "country": "SL",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "CU",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "country": "CW",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "KY",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "BW",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "country": "AG",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "CG",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "ML",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "country": "RW",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "country": "GI",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "country": "CN",
+   "pageviews": 200475,
+   "reader_like_pageviews": 778
+  },
+  {
+   "ym": "2026-08",
+   "country": "BR",
+   "pageviews": 42243,
+   "reader_like_pageviews": 205
+  },
+  {
+   "ym": "2026-08",
+   "country": "MX",
+   "pageviews": 30712,
+   "reader_like_pageviews": 3034
+  },
+  {
+   "ym": "2026-08",
+   "country": "SG",
+   "pageviews": 19128,
+   "reader_like_pageviews": 77
+  },
+  {
+   "ym": "2026-08",
+   "country": "US",
+   "pageviews": 17197,
+   "reader_like_pageviews": 2985
+  },
+  {
+   "ym": "2026-08",
+   "country": "ES",
+   "pageviews": 12556,
+   "reader_like_pageviews": 1416
+  },
+  {
+   "ym": "2026-08",
+   "country": "AR",
+   "pageviews": 10873,
+   "reader_like_pageviews": 758
+  },
+  {
+   "ym": "2026-08",
+   "country": "CO",
+   "pageviews": 9950,
+   "reader_like_pageviews": 1017
+  },
+  {
+   "ym": "2026-08",
+   "country": "VE",
+   "pageviews": 9186,
+   "reader_like_pageviews": 191
+  },
+  {
+   "ym": "2026-08",
+   "country": "CA",
+   "pageviews": 8431,
+   "reader_like_pageviews": 311
+  },
+  {
+   "ym": "2026-08",
+   "country": "ZA",
+   "pageviews": 7032,
+   "reader_like_pageviews": 19
+  },
+  {
+   "ym": "2026-08",
+   "country": "CL",
+   "pageviews": 7019,
+   "reader_like_pageviews": 879
+  },
+  {
+   "ym": "2026-08",
+   "country": "IT",
+   "pageviews": 6983,
+   "reader_like_pageviews": 367
+  },
+  {
+   "ym": "2026-08",
+   "country": "GB",
+   "pageviews": 6792,
+   "reader_like_pageviews": 403
+  },
+  {
+   "ym": "2026-08",
+   "country": "TR",
+   "pageviews": 6156,
+   "reader_like_pageviews": 385
+  },
+  {
+   "ym": "2026-08",
+   "country": "DE",
+   "pageviews": 5777,
+   "reader_like_pageviews": 570
+  },
+  {
+   "ym": "2026-08",
+   "country": "NL",
+   "pageviews": 5397,
+   "reader_like_pageviews": 2573
+  },
+  {
+   "ym": "2026-08",
+   "country": "UA",
+   "pageviews": 5158,
+   "reader_like_pageviews": 198
+  },
+  {
+   "ym": "2026-08",
+   "country": "RU",
+   "pageviews": 5132,
+   "reader_like_pageviews": 289
+  },
+  {
+   "ym": "2026-08",
+   "country": "FR",
+   "pageviews": 4907,
+   "reader_like_pageviews": 211
+  },
+  {
+   "ym": "2026-08",
+   "country": "HK",
+   "pageviews": 4506,
+   "reader_like_pageviews": 19
+  },
+  {
+   "ym": "2026-08",
+   "country": "EC",
+   "pageviews": 4110,
+   "reader_like_pageviews": 120
+  },
+  {
+   "ym": "2026-08",
+   "country": "AU",
+   "pageviews": 3853,
+   "reader_like_pageviews": 121
+  },
+  {
+   "ym": "2026-08",
+   "country": "BD",
+   "pageviews": 3729,
+   "reader_like_pageviews": 19
+  },
+  {
+   "ym": "2026-08",
+   "country": "IN",
+   "pageviews": 3597,
+   "reader_like_pageviews": 150
+  },
+  {
+   "ym": "2026-08",
+   "country": "MA",
+   "pageviews": 3373,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-08",
+   "country": "UY",
+   "pageviews": 3003,
+   "reader_like_pageviews": 181
+  },
+  {
+   "ym": "2026-08",
+   "country": "SA",
+   "pageviews": 2892,
+   "reader_like_pageviews": 10
+  },
+  {
+   "ym": "2026-08",
+   "country": "PK",
+   "pageviews": 2799,
+   "reader_like_pageviews": 42
+  },
+  {
+   "ym": "2026-08",
+   "country": "PH",
+   "pageviews": 2669,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-08",
+   "country": "DO",
+   "pageviews": 2616,
+   "reader_like_pageviews": 83
+  },
+  {
+   "ym": "2026-08",
+   "country": "KE",
+   "pageviews": 2558,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-08",
+   "country": "IQ",
+   "pageviews": 2406,
+   "reader_like_pageviews": 28
+  },
+  {
+   "ym": "2026-08",
+   "country": "TN",
+   "pageviews": 2217,
+   "reader_like_pageviews": 13
+  },
+  {
+   "ym": "2026-08",
+   "country": "DZ",
+   "pageviews": 2170,
+   "reader_like_pageviews": 9
+  },
+  {
+   "ym": "2026-08",
+   "country": "EG",
+   "pageviews": 2106,
+   "reader_like_pageviews": 16
+  },
+  {
+   "ym": "2026-08",
+   "country": "BO",
+   "pageviews": 1961,
+   "reader_like_pageviews": 56
+  },
+  {
+   "ym": "2026-08",
+   "country": "ID",
+   "pageviews": 1909,
+   "reader_like_pageviews": 41
+  },
+  {
+   "ym": "2026-08",
+   "country": "PY",
+   "pageviews": 1777,
+   "reader_like_pageviews": 28
+  },
+  {
+   "ym": "2026-08",
+   "country": "PL",
+   "pageviews": 1721,
+   "reader_like_pageviews": 132
+  },
+  {
+   "ym": "2026-08",
+   "country": "PT",
+   "pageviews": 1665,
+   "reader_like_pageviews": 92
+  },
+  {
+   "ym": "2026-08",
+   "country": "NG",
+   "pageviews": 1649,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-08",
+   "country": "PE",
+   "pageviews": 1631,
+   "reader_like_pageviews": 189
+  },
+  {
+   "ym": "2026-08",
+   "country": "VN",
+   "pageviews": 1608,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-08",
+   "country": "ET",
+   "pageviews": 1505,
+   "reader_like_pageviews": 18
+  },
+  {
+   "ym": "2026-08",
+   "country": "MY",
+   "pageviews": 1335,
+   "reader_like_pageviews": 13
+  },
+  {
+   "ym": "2026-08",
+   "country": "BY",
+   "pageviews": 1242,
+   "reader_like_pageviews": 76
+  },
+  {
+   "ym": "2026-08",
+   "country": "IE",
+   "pageviews": 1154,
+   "reader_like_pageviews": 59
+  },
+  {
+   "ym": "2026-08",
+   "country": "AO",
+   "pageviews": 1122,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "AL",
+   "pageviews": 1101,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-08",
+   "country": "SN",
+   "pageviews": 1060,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "country": "BE",
+   "pageviews": 1041,
+   "reader_like_pageviews": 109
+  },
+  {
+   "ym": "2026-08",
+   "country": "JM",
+   "pageviews": 1041,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "CR",
+   "pageviews": 1038,
+   "reader_like_pageviews": 252
+  },
+  {
+   "ym": "2026-08",
+   "country": "KZ",
+   "pageviews": 921,
+   "reader_like_pageviews": 37
+  },
+  {
+   "ym": "2026-08",
+   "country": "TH",
+   "pageviews": 918,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-08",
+   "country": "BF",
+   "pageviews": 836,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "AT",
+   "pageviews": 823,
+   "reader_like_pageviews": 65
+  },
+  {
+   "ym": "2026-08",
+   "country": "AE",
+   "pageviews": 794,
+   "reader_like_pageviews": 45
+  },
+  {
+   "ym": "2026-08",
+   "country": "IL",
+   "pageviews": 792,
+   "reader_like_pageviews": 60
+  },
+  {
+   "ym": "2026-08",
+   "country": "UZ",
+   "pageviews": 789,
+   "reader_like_pageviews": 20
+  },
+  {
+   "ym": "2026-08",
+   "country": "PA",
+   "pageviews": 714,
+   "reader_like_pageviews": 51
+  },
+  {
+   "ym": "2026-08",
+   "country": "GH",
+   "pageviews": 679,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "KG",
+   "pageviews": 677,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-08",
+   "country": "CI",
+   "pageviews": 674,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "country": "HN",
+   "pageviews": 660,
+   "reader_like_pageviews": 32
+  },
+  {
+   "ym": "2026-08",
+   "country": "TG",
+   "pageviews": 647,
+   "reader_like_pageviews": 130
+  },
+  {
+   "ym": "2026-08",
+   "country": "CG",
+   "pageviews": 631,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "SY",
+   "pageviews": 627,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-08",
+   "country": "LY",
+   "pageviews": 605,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "JO",
+   "pageviews": 584,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "country": "CH",
+   "pageviews": 584,
+   "reader_like_pageviews": 105
+  },
+  {
+   "ym": "2026-08",
+   "country": "TZ",
+   "pageviews": 539,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "country": "BG",
+   "pageviews": 533,
+   "reader_like_pageviews": 26
+  },
+  {
+   "ym": "2026-08",
+   "country": "GT",
+   "pageviews": 531,
+   "reader_like_pageviews": 113
+  },
+  {
+   "ym": "2026-08",
+   "country": "RO",
+   "pageviews": 518,
+   "reader_like_pageviews": 54
+  },
+  {
+   "ym": "2026-08",
+   "country": "AZ",
+   "pageviews": 510,
+   "reader_like_pageviews": 15
+  },
+  {
+   "ym": "2026-08",
+   "country": "SE",
+   "pageviews": 502,
+   "reader_like_pageviews": 154
+  },
+  {
+   "ym": "2026-08",
+   "country": "UG",
+   "pageviews": 496,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "CD",
+   "pageviews": 494,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "country": "SV",
+   "pageviews": 467,
+   "reader_like_pageviews": 35
+  },
+  {
+   "ym": "2026-08",
+   "country": "OM",
+   "pageviews": 455,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "country": "BA",
+   "pageviews": 443,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-08",
+   "country": "GR",
+   "pageviews": 402,
+   "reader_like_pageviews": 45
+  },
+  {
+   "ym": "2026-08",
+   "country": "PR",
+   "pageviews": 394,
+   "reader_like_pageviews": 82
+  },
+  {
+   "ym": "2026-08",
+   "country": "RS",
+   "pageviews": 391,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-08",
+   "country": "TT",
+   "pageviews": 391,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "CZ",
+   "pageviews": 380,
+   "reader_like_pageviews": 46
+  },
+  {
+   "ym": "2026-08",
+   "country": "NP",
+   "pageviews": 367,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-08",
+   "country": "LB",
+   "pageviews": 358,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-08",
+   "country": "CM",
+   "pageviews": 347,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-08",
+   "country": "ZW",
+   "pageviews": 345,
+   "reader_like_pageviews": 17
+  },
+  {
+   "ym": "2026-08",
+   "country": "MD",
+   "pageviews": 343,
+   "reader_like_pageviews": 17
+  },
+  {
+   "ym": "2026-08",
+   "country": "HU",
+   "pageviews": 295,
+   "reader_like_pageviews": 28
+  },
+  {
+   "ym": "2026-08",
+   "country": "NI",
+   "pageviews": 279,
+   "reader_like_pageviews": 24
+  },
+  {
+   "ym": "2026-08",
+   "country": "BJ",
+   "pageviews": 262,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "PS",
+   "pageviews": 261,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "country": "LV",
+   "pageviews": 259,
+   "reader_like_pageviews": 51
+  },
+  {
+   "ym": "2026-08",
+   "country": "SC",
+   "pageviews": 256,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "country": "HR",
+   "pageviews": 256,
+   "reader_like_pageviews": 18
+  },
+  {
+   "ym": "2026-08",
+   "country": "SK",
+   "pageviews": 237,
+   "reader_like_pageviews": 20
+  },
+  {
+   "ym": "2026-08",
+   "country": "ZM",
+   "pageviews": 235,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "MK",
+   "pageviews": 224,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-08",
+   "country": "NO",
+   "pageviews": 216,
+   "reader_like_pageviews": 97
+  },
+  {
+   "ym": "2026-08",
+   "country": "CU",
+   "pageviews": 212,
+   "reader_like_pageviews": 9
+  },
+  {
+   "ym": "2026-08",
+   "country": "XK",
+   "pageviews": 205,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "country": "MM",
+   "pageviews": 199,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "country": "BW",
+   "pageviews": 192,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "GY",
+   "pageviews": 192,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "MZ",
+   "pageviews": 188,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-08",
+   "country": "FI",
+   "pageviews": 181,
+   "reader_like_pageviews": 96
+  },
+  {
+   "ym": "2026-08",
+   "country": "ML",
+   "pageviews": 173,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "LT",
+   "pageviews": 173,
+   "reader_like_pageviews": 17
+  },
+  {
+   "ym": "2026-08",
+   "country": "LK",
+   "pageviews": 172,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-08",
+   "country": "SR",
+   "pageviews": 167,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "HT",
+   "pageviews": 167,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "GA",
+   "pageviews": 165,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "GE",
+   "pageviews": 162,
+   "reader_like_pageviews": 21
+  },
+  {
+   "ym": "2026-08",
+   "country": "JP",
+   "pageviews": 154,
+   "reader_like_pageviews": 47
+  },
+  {
+   "ym": "2026-08",
+   "country": "DK",
+   "pageviews": 153,
+   "reader_like_pageviews": 30
+  },
+  {
+   "ym": "2026-08",
+   "country": "MU",
+   "pageviews": 151,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "NE",
+   "pageviews": 149,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "MG",
+   "pageviews": 143,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-08",
+   "country": "MW",
+   "pageviews": 142,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "EE",
+   "pageviews": 136,
+   "reader_like_pageviews": 31
+  },
+  {
+   "ym": "2026-08",
+   "country": "BB",
+   "pageviews": 134,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "MR",
+   "pageviews": 134,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "AM",
+   "pageviews": 127,
+   "reader_like_pageviews": 18
+  },
+  {
+   "ym": "2026-08",
+   "country": "SL",
+   "pageviews": 120,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "MT",
+   "pageviews": 106,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-08",
+   "country": "LU",
+   "pageviews": 100,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-08",
+   "country": "RW",
+   "pageviews": 97,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "RE",
+   "pageviews": 92,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "SI",
+   "pageviews": 91,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-08",
+   "country": "IR",
+   "pageviews": 90,
+   "reader_like_pageviews": 67
+  },
+  {
+   "ym": "2026-08",
+   "country": "SD",
+   "pageviews": 89,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-08",
+   "country": "GM",
+   "pageviews": 89,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "SO",
+   "pageviews": 87,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "PG",
+   "pageviews": 87,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "CY",
+   "pageviews": 83,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-08",
+   "country": "BS",
+   "pageviews": 82,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "GN",
+   "pageviews": 76,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "MQ",
+   "pageviews": 75,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "NA",
+   "pageviews": 68,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "GP",
+   "pageviews": 66,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "BZ",
+   "pageviews": 63,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "LR",
+   "pageviews": 62,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "KW",
+   "pageviews": 59,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "country": "AD",
+   "pageviews": 59,
+   "reader_like_pageviews": 38
+  },
+  {
+   "ym": "2026-08",
+   "country": "CW",
+   "pageviews": 54,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "LS",
+   "pageviews": 54,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "CV",
+   "pageviews": 54,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "KH",
+   "pageviews": 53,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "country": "SZ",
+   "pageviews": 53,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "ME",
+   "pageviews": 51,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "country": "AG",
+   "pageviews": 45,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "TD",
+   "pageviews": 44,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "NZ",
+   "pageviews": 44,
+   "reader_like_pageviews": 21
+  },
+  {
+   "ym": "2026-08",
+   "country": "GF",
+   "pageviews": 43,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "LC",
+   "pageviews": 41,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "LA",
+   "pageviews": 38,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "TW",
+   "pageviews": 37,
+   "reader_like_pageviews": 13
+  },
+  {
+   "ym": "2026-08",
+   "country": "",
+   "pageviews": 35,
+   "reader_like_pageviews": 23
+  },
+  {
+   "ym": "2026-08",
+   "country": "DM",
+   "pageviews": 33,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "YT",
+   "pageviews": 32,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "KR",
+   "pageviews": 31,
+   "reader_like_pageviews": 16
+  },
+  {
+   "ym": "2026-08",
+   "country": "ST",
+   "pageviews": 30,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "GD",
+   "pageviews": 29,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "IS",
+   "pageviews": 28,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "country": "KN",
+   "pageviews": 26,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "SX",
+   "pageviews": 26,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "JE",
+   "pageviews": 25,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "VI",
+   "pageviews": 21,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "VC",
+   "pageviews": 21,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "GG",
+   "pageviews": 20,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "QA",
+   "pageviews": 20,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "BQ",
+   "pageviews": 19,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "country": "VG",
+   "pageviews": 19,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "GW",
+   "pageviews": 19,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "BI",
+   "pageviews": 18,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "IM",
+   "pageviews": 15,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "MF",
+   "pageviews": 14,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "MN",
+   "pageviews": 13,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "country": "BH",
+   "pageviews": 13,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "country": "GI",
+   "pageviews": 13,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-08",
+   "country": "DJ",
+   "pageviews": 11,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "TM",
+   "pageviews": 10,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "KM",
+   "pageviews": 9,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "SS",
+   "pageviews": 9,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "AF",
+   "pageviews": 9,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-08",
+   "country": "CF",
+   "pageviews": 8,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "GQ",
+   "pageviews": 8,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "FM",
+   "pageviews": 7,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "AW",
+   "pageviews": 7,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "TC",
+   "pageviews": 7,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "BM",
+   "pageviews": 7,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "BT",
+   "pageviews": 6,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "AI",
+   "pageviews": 6,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "MC",
+   "pageviews": 5,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "country": "KI",
+   "pageviews": 5,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "BN",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "TJ",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "KY",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "MO",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "PF",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "YE",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "MV",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "WF",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "NC",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "country": "AS",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "SM",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "country": "TO",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "GL",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "CK",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "FK",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "PM",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "IO",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "MP",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "LI",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "TL",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "FJ",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "country": "TV",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "US",
+   "pageviews": 61479,
+   "reader_like_pageviews": 3767
+  },
+  {
+   "ym": "2026-09",
+   "country": "BR",
+   "pageviews": 20214,
+   "reader_like_pageviews": 244
+  },
+  {
+   "ym": "2026-09",
+   "country": "CO",
+   "pageviews": 13008,
+   "reader_like_pageviews": 394
+  },
+  {
+   "ym": "2026-09",
+   "country": "EC",
+   "pageviews": 8715,
+   "reader_like_pageviews": 182
+  },
+  {
+   "ym": "2026-09",
+   "country": "CN",
+   "pageviews": 5928,
+   "reader_like_pageviews": 411
+  },
+  {
+   "ym": "2026-09",
+   "country": "MX",
+   "pageviews": 5782,
+   "reader_like_pageviews": 1669
+  },
+  {
+   "ym": "2026-09",
+   "country": "VE",
+   "pageviews": 5552,
+   "reader_like_pageviews": 83
+  },
+  {
+   "ym": "2026-09",
+   "country": "AR",
+   "pageviews": 5181,
+   "reader_like_pageviews": 353
+  },
+  {
+   "ym": "2026-09",
+   "country": "GB",
+   "pageviews": 4830,
+   "reader_like_pageviews": 361
+  },
+  {
+   "ym": "2026-09",
+   "country": "ES",
+   "pageviews": 3593,
+   "reader_like_pageviews": 678
+  },
+  {
+   "ym": "2026-09",
+   "country": "ID",
+   "pageviews": 2758,
+   "reader_like_pageviews": 45
+  },
+  {
+   "ym": "2026-09",
+   "country": "CA",
+   "pageviews": 2450,
+   "reader_like_pageviews": 290
+  },
+  {
+   "ym": "2026-09",
+   "country": "BD",
+   "pageviews": 2399,
+   "reader_like_pageviews": 10
+  },
+  {
+   "ym": "2026-09",
+   "country": "TR",
+   "pageviews": 2345,
+   "reader_like_pageviews": 205
+  },
+  {
+   "ym": "2026-09",
+   "country": "SG",
+   "pageviews": 2274,
+   "reader_like_pageviews": 43
+  },
+  {
+   "ym": "2026-09",
+   "country": "AU",
+   "pageviews": 2011,
+   "reader_like_pageviews": 138
+  },
+  {
+   "ym": "2026-09",
+   "country": "IN",
+   "pageviews": 1986,
+   "reader_like_pageviews": 230
+  },
+  {
+   "ym": "2026-09",
+   "country": "FR",
+   "pageviews": 1858,
+   "reader_like_pageviews": 185
+  },
+  {
+   "ym": "2026-09",
+   "country": "PH",
+   "pageviews": 1701,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-09",
+   "country": "NL",
+   "pageviews": 1688,
+   "reader_like_pageviews": 750
+  },
+  {
+   "ym": "2026-09",
+   "country": "DE",
+   "pageviews": 1617,
+   "reader_like_pageviews": 244
+  },
+  {
+   "ym": "2026-09",
+   "country": "MY",
+   "pageviews": 1600,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-09",
+   "country": "CL",
+   "pageviews": 1522,
+   "reader_like_pageviews": 469
+  },
+  {
+   "ym": "2026-09",
+   "country": "IT",
+   "pageviews": 1522,
+   "reader_like_pageviews": 128
+  },
+  {
+   "ym": "2026-09",
+   "country": "VN",
+   "pageviews": 1391,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-09",
+   "country": "PK",
+   "pageviews": 1331,
+   "reader_like_pageviews": 90
+  },
+  {
+   "ym": "2026-09",
+   "country": "ZA",
+   "pageviews": 1248,
+   "reader_like_pageviews": 13
+  },
+  {
+   "ym": "2026-09",
+   "country": "UY",
+   "pageviews": 974,
+   "reader_like_pageviews": 123
+  },
+  {
+   "ym": "2026-09",
+   "country": "SA",
+   "pageviews": 944,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "country": "UA",
+   "pageviews": 891,
+   "reader_like_pageviews": 28
+  },
+  {
+   "ym": "2026-09",
+   "country": "KE",
+   "pageviews": 786,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "country": "BO",
+   "pageviews": 756,
+   "reader_like_pageviews": 34
+  },
+  {
+   "ym": "2026-09",
+   "country": "TH",
+   "pageviews": 742,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "country": "RU",
+   "pageviews": 690,
+   "reader_like_pageviews": 107
+  },
+  {
+   "ym": "2026-09",
+   "country": "CR",
+   "pageviews": 647,
+   "reader_like_pageviews": 79
+  },
+  {
+   "ym": "2026-09",
+   "country": "PA",
+   "pageviews": 632,
+   "reader_like_pageviews": 44
+  },
+  {
+   "ym": "2026-09",
+   "country": "DO",
+   "pageviews": 618,
+   "reader_like_pageviews": 34
+  },
+  {
+   "ym": "2026-09",
+   "country": "PE",
+   "pageviews": 550,
+   "reader_like_pageviews": 135
+  },
+  {
+   "ym": "2026-09",
+   "country": "PT",
+   "pageviews": 511,
+   "reader_like_pageviews": 46
+  },
+  {
+   "ym": "2026-09",
+   "country": "PL",
+   "pageviews": 428,
+   "reader_like_pageviews": 89
+  },
+  {
+   "ym": "2026-09",
+   "country": "IL",
+   "pageviews": 396,
+   "reader_like_pageviews": 27
+  },
+  {
+   "ym": "2026-09",
+   "country": "JM",
+   "pageviews": 392,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "country": "NP",
+   "pageviews": 388,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "country": "DZ",
+   "pageviews": 387,
+   "reader_like_pageviews": 87
+  },
+  {
+   "ym": "2026-09",
+   "country": "HN",
+   "pageviews": 376,
+   "reader_like_pageviews": 17
+  },
+  {
+   "ym": "2026-09",
+   "country": "AL",
+   "pageviews": 375,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-09",
+   "country": "BE",
+   "pageviews": 359,
+   "reader_like_pageviews": 97
+  },
+  {
+   "ym": "2026-09",
+   "country": "LB",
+   "pageviews": 340,
+   "reader_like_pageviews": 16
+  },
+  {
+   "ym": "2026-09",
+   "country": "SE",
+   "pageviews": 332,
+   "reader_like_pageviews": 81
+  },
+  {
+   "ym": "2026-09",
+   "country": "IE",
+   "pageviews": 312,
+   "reader_like_pageviews": 51
+  },
+  {
+   "ym": "2026-09",
+   "country": "JP",
+   "pageviews": 311,
+   "reader_like_pageviews": 204
+  },
+  {
+   "ym": "2026-09",
+   "country": "PS",
+   "pageviews": 287,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-09",
+   "country": "PY",
+   "pageviews": 281,
+   "reader_like_pageviews": 15
+  },
+  {
+   "ym": "2026-09",
+   "country": "AT",
+   "pageviews": 255,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-09",
+   "country": "BF",
+   "pageviews": 246,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "country": "KZ",
+   "pageviews": 245,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-09",
+   "country": "NI",
+   "pageviews": 242,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-09",
+   "country": "GT",
+   "pageviews": 241,
+   "reader_like_pageviews": 42
+  },
+  {
+   "ym": "2026-09",
+   "country": "MA",
+   "pageviews": 232,
+   "reader_like_pageviews": 16
+  },
+  {
+   "ym": "2026-09",
+   "country": "RS",
+   "pageviews": 232,
+   "reader_like_pageviews": 15
+  },
+  {
+   "ym": "2026-09",
+   "country": "TN",
+   "pageviews": 222,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "LY",
+   "pageviews": 212,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "BG",
+   "pageviews": 209,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-09",
+   "country": "CI",
+   "pageviews": 209,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "AE",
+   "pageviews": 209,
+   "reader_like_pageviews": 32
+  },
+  {
+   "ym": "2026-09",
+   "country": "JO",
+   "pageviews": 202,
+   "reader_like_pageviews": 76
+  },
+  {
+   "ym": "2026-09",
+   "country": "CG",
+   "pageviews": 200,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "NG",
+   "pageviews": 197,
+   "reader_like_pageviews": 17
+  },
+  {
+   "ym": "2026-09",
+   "country": "SV",
+   "pageviews": 180,
+   "reader_like_pageviews": 30
+  },
+  {
+   "ym": "2026-09",
+   "country": "CH",
+   "pageviews": 179,
+   "reader_like_pageviews": 52
+  },
+  {
+   "ym": "2026-09",
+   "country": "KG",
+   "pageviews": 169,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "country": "ET",
+   "pageviews": 166,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-09",
+   "country": "EG",
+   "pageviews": 164,
+   "reader_like_pageviews": 22
+  },
+  {
+   "ym": "2026-09",
+   "country": "BH",
+   "pageviews": 161,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "country": "QA",
+   "pageviews": 159,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "country": "MD",
+   "pageviews": 150,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "country": "BY",
+   "pageviews": 145,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "country": "PR",
+   "pageviews": 139,
+   "reader_like_pageviews": 49
+  },
+  {
+   "ym": "2026-09",
+   "country": "OM",
+   "pageviews": 134,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "SY",
+   "pageviews": 133,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "TT",
+   "pageviews": 130,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "country": "BA",
+   "pageviews": 126,
+   "reader_like_pageviews": 9
+  },
+  {
+   "ym": "2026-09",
+   "country": "RO",
+   "pageviews": 120,
+   "reader_like_pageviews": 25
+  },
+  {
+   "ym": "2026-09",
+   "country": "TG",
+   "pageviews": 116,
+   "reader_like_pageviews": 25
+  },
+  {
+   "ym": "2026-09",
+   "country": "GY",
+   "pageviews": 114,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "country": "LT",
+   "pageviews": 111,
+   "reader_like_pageviews": 19
+  },
+  {
+   "ym": "2026-09",
+   "country": "GE",
+   "pageviews": 111,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-09",
+   "country": "AM",
+   "pageviews": 109,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "country": "GR",
+   "pageviews": 105,
+   "reader_like_pageviews": 29
+  },
+  {
+   "ym": "2026-09",
+   "country": "MN",
+   "pageviews": 100,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "country": "XK",
+   "pageviews": 99,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "CZ",
+   "pageviews": 98,
+   "reader_like_pageviews": 18
+  },
+  {
+   "ym": "2026-09",
+   "country": "NZ",
+   "pageviews": 93,
+   "reader_like_pageviews": 26
+  },
+  {
+   "ym": "2026-09",
+   "country": "KR",
+   "pageviews": 93,
+   "reader_like_pageviews": 39
+  },
+  {
+   "ym": "2026-09",
+   "country": "SN",
+   "pageviews": 86,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "country": "TW",
+   "pageviews": 85,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-09",
+   "country": "DK",
+   "pageviews": 83,
+   "reader_like_pageviews": 33
+  },
+  {
+   "ym": "2026-09",
+   "country": "NO",
+   "pageviews": 83,
+   "reader_like_pageviews": 18
+  },
+  {
+   "ym": "2026-09",
+   "country": "HK",
+   "pageviews": 82,
+   "reader_like_pageviews": 19
+  },
+  {
+   "ym": "2026-09",
+   "country": "GH",
+   "pageviews": 75,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "CM",
+   "pageviews": 74,
+   "reader_like_pageviews": 39
+  },
+  {
+   "ym": "2026-09",
+   "country": "MK",
+   "pageviews": 72,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "country": "HU",
+   "pageviews": 70,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-09",
+   "country": "EE",
+   "pageviews": 67,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-09",
+   "country": "AO",
+   "pageviews": 59,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "HR",
+   "pageviews": 59,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-09",
+   "country": "MV",
+   "pageviews": 58,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "LV",
+   "pageviews": 58,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-09",
+   "country": "MM",
+   "pageviews": 55,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "CU",
+   "pageviews": 54,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-09",
+   "country": "VI",
+   "pageviews": 53,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "CY",
+   "pageviews": 50,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "UG",
+   "pageviews": 50,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "country": "MT",
+   "pageviews": 50,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-09",
+   "country": "SK",
+   "pageviews": 50,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-09",
+   "country": "KH",
+   "pageviews": 50,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "IQ",
+   "pageviews": 49,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-09",
+   "country": "KW",
+   "pageviews": 49,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "BB",
+   "pageviews": 47,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "FI",
+   "pageviews": 46,
+   "reader_like_pageviews": 18
+  },
+  {
+   "ym": "2026-09",
+   "country": "VG",
+   "pageviews": 44,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "GN",
+   "pageviews": 43,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "country": "BS",
+   "pageviews": 41,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "TZ",
+   "pageviews": 40,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "country": "ZW",
+   "pageviews": 38,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "country": "MZ",
+   "pageviews": 38,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "UZ",
+   "pageviews": 37,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-09",
+   "country": "CK",
+   "pageviews": 37,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "SR",
+   "pageviews": 37,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "IR",
+   "pageviews": 35,
+   "reader_like_pageviews": 28
+  },
+  {
+   "ym": "2026-09",
+   "country": "BM",
+   "pageviews": 33,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "CD",
+   "pageviews": 31,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "country": "CW",
+   "pageviews": 29,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "FJ",
+   "pageviews": 29,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "GA",
+   "pageviews": 28,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "SC",
+   "pageviews": 27,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "SI",
+   "pageviews": 25,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-09",
+   "country": "ZM",
+   "pageviews": 24,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "country": "LU",
+   "pageviews": 24,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "country": "MU",
+   "pageviews": 24,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "LA",
+   "pageviews": 24,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "country": "MW",
+   "pageviews": 21,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "country": "AG",
+   "pageviews": 21,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "RE",
+   "pageviews": 19,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "LC",
+   "pageviews": 18,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "MQ",
+   "pageviews": 17,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "country": "ML",
+   "pageviews": 16,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "country": "MG",
+   "pageviews": 16,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "country": "VU",
+   "pageviews": 16,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "LK",
+   "pageviews": 16,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "BW",
+   "pageviews": 16,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "BN",
+   "pageviews": 15,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "GF",
+   "pageviews": 15,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "LR",
+   "pageviews": 15,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "BZ",
+   "pageviews": 15,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "BJ",
+   "pageviews": 15,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "AW",
+   "pageviews": 14,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-09",
+   "country": "ME",
+   "pageviews": 14,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "country": "MF",
+   "pageviews": 14,
+   "reader_like_pageviews": 14
+  },
+  {
+   "ym": "2026-09",
+   "country": "CV",
+   "pageviews": 14,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "GD",
+   "pageviews": 14,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "YE",
+   "pageviews": 13,
+   "reader_like_pageviews": 13
+  },
+  {
+   "ym": "2026-09",
+   "country": "HT",
+   "pageviews": 12,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "GP",
+   "pageviews": 12,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "SO",
+   "pageviews": 12,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-09",
+   "country": "VC",
+   "pageviews": 12,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "PG",
+   "pageviews": 12,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "AZ",
+   "pageviews": 12,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-09",
+   "country": "AD",
+   "pageviews": 11,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-09",
+   "country": "NA",
+   "pageviews": 11,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "MR",
+   "pageviews": 11,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "AF",
+   "pageviews": 11,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-09",
+   "country": "LS",
+   "pageviews": 10,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "SL",
+   "pageviews": 10,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "YT",
+   "pageviews": 9,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "",
+   "pageviews": 8,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "country": "SX",
+   "pageviews": 8,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "ST",
+   "pageviews": 7,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "KN",
+   "pageviews": 7,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "NE",
+   "pageviews": 6,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "JE",
+   "pageviews": 6,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "DM",
+   "pageviews": 6,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "BT",
+   "pageviews": 6,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "AI",
+   "pageviews": 5,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "SD",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "GM",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "IM",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "IS",
+   "pageviews": 4,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "country": "GW",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "TL",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "DJ",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "BQ",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "RW",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "TD",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "KY",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "BI",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "TC",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "MC",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "country": "PF",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "GG",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "FO",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "country": "GI",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "MO",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "GL",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "country": "TJ",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "country": "CF",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "MS",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "country": "SS",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "US",
+   "pageviews": 45759,
+   "reader_like_pageviews": 5408
+  },
+  {
+   "ym": "2026-10",
+   "country": "CN",
+   "pageviews": 12159,
+   "reader_like_pageviews": 654
+  },
+  {
+   "ym": "2026-10",
+   "country": "BR",
+   "pageviews": 4402,
+   "reader_like_pageviews": 373
+  },
+  {
+   "ym": "2026-10",
+   "country": "AU",
+   "pageviews": 2858,
+   "reader_like_pageviews": 111
+  },
+  {
+   "ym": "2026-10",
+   "country": "MX",
+   "pageviews": 2830,
+   "reader_like_pageviews": 1295
+  },
+  {
+   "ym": "2026-10",
+   "country": "NL",
+   "pageviews": 2305,
+   "reader_like_pageviews": 993
+  },
+  {
+   "ym": "2026-10",
+   "country": "CO",
+   "pageviews": 2230,
+   "reader_like_pageviews": 279
+  },
+  {
+   "ym": "2026-10",
+   "country": "GB",
+   "pageviews": 1663,
+   "reader_like_pageviews": 524
+  },
+  {
+   "ym": "2026-10",
+   "country": "IN",
+   "pageviews": 1636,
+   "reader_like_pageviews": 796
+  },
+  {
+   "ym": "2026-10",
+   "country": "DE",
+   "pageviews": 1468,
+   "reader_like_pageviews": 611
+  },
+  {
+   "ym": "2026-10",
+   "country": "FR",
+   "pageviews": 1439,
+   "reader_like_pageviews": 388
+  },
+  {
+   "ym": "2026-10",
+   "country": "ES",
+   "pageviews": 1353,
+   "reader_like_pageviews": 625
+  },
+  {
+   "ym": "2026-10",
+   "country": "AR",
+   "pageviews": 1311,
+   "reader_like_pageviews": 344
+  },
+  {
+   "ym": "2026-10",
+   "country": "EC",
+   "pageviews": 1286,
+   "reader_like_pageviews": 103
+  },
+  {
+   "ym": "2026-10",
+   "country": "VE",
+   "pageviews": 966,
+   "reader_like_pageviews": 67
+  },
+  {
+   "ym": "2026-10",
+   "country": "IT",
+   "pageviews": 955,
+   "reader_like_pageviews": 465
+  },
+  {
+   "ym": "2026-10",
+   "country": "ID",
+   "pageviews": 876,
+   "reader_like_pageviews": 156
+  },
+  {
+   "ym": "2026-10",
+   "country": "TR",
+   "pageviews": 860,
+   "reader_like_pageviews": 281
+  },
+  {
+   "ym": "2026-10",
+   "country": "CA",
+   "pageviews": 795,
+   "reader_like_pageviews": 396
+  },
+  {
+   "ym": "2026-10",
+   "country": "RU",
+   "pageviews": 700,
+   "reader_like_pageviews": 282
+  },
+  {
+   "ym": "2026-10",
+   "country": "BD",
+   "pageviews": 697,
+   "reader_like_pageviews": 119
+  },
+  {
+   "ym": "2026-10",
+   "country": "SG",
+   "pageviews": 594,
+   "reader_like_pageviews": 51
+  },
+  {
+   "ym": "2026-10",
+   "country": "PL",
+   "pageviews": 581,
+   "reader_like_pageviews": 294
+  },
+  {
+   "ym": "2026-10",
+   "country": "SA",
+   "pageviews": 530,
+   "reader_like_pageviews": 268
+  },
+  {
+   "ym": "2026-10",
+   "country": "MY",
+   "pageviews": 515,
+   "reader_like_pageviews": 41
+  },
+  {
+   "ym": "2026-10",
+   "country": "UA",
+   "pageviews": 508,
+   "reader_like_pageviews": 184
+  },
+  {
+   "ym": "2026-10",
+   "country": "JP",
+   "pageviews": 493,
+   "reader_like_pageviews": 203
+  },
+  {
+   "ym": "2026-10",
+   "country": "PK",
+   "pageviews": 445,
+   "reader_like_pageviews": 105
+  },
+  {
+   "ym": "2026-10",
+   "country": "PH",
+   "pageviews": 427,
+   "reader_like_pageviews": 33
+  },
+  {
+   "ym": "2026-10",
+   "country": "CL",
+   "pageviews": 412,
+   "reader_like_pageviews": 232
+  },
+  {
+   "ym": "2026-10",
+   "country": "SE",
+   "pageviews": 402,
+   "reader_like_pageviews": 97
+  },
+  {
+   "ym": "2026-10",
+   "country": "BE",
+   "pageviews": 373,
+   "reader_like_pageviews": 122
+  },
+  {
+   "ym": "2026-10",
+   "country": "VN",
+   "pageviews": 345,
+   "reader_like_pageviews": 44
+  },
+  {
+   "ym": "2026-10",
+   "country": "NG",
+   "pageviews": 340,
+   "reader_like_pageviews": 279
+  },
+  {
+   "ym": "2026-10",
+   "country": "KZ",
+   "pageviews": 315,
+   "reader_like_pageviews": 92
+  },
+  {
+   "ym": "2026-10",
+   "country": "DZ",
+   "pageviews": 283,
+   "reader_like_pageviews": 179
+  },
+  {
+   "ym": "2026-10",
+   "country": "TH",
+   "pageviews": 265,
+   "reader_like_pageviews": 30
+  },
+  {
+   "ym": "2026-10",
+   "country": "IL",
+   "pageviews": 256,
+   "reader_like_pageviews": 104
+  },
+  {
+   "ym": "2026-10",
+   "country": "EG",
+   "pageviews": 223,
+   "reader_like_pageviews": 167
+  },
+  {
+   "ym": "2026-10",
+   "country": "KE",
+   "pageviews": 222,
+   "reader_like_pageviews": 51
+  },
+  {
+   "ym": "2026-10",
+   "country": "KR",
+   "pageviews": 218,
+   "reader_like_pageviews": 55
+  },
+  {
+   "ym": "2026-10",
+   "country": "CR",
+   "pageviews": 208,
+   "reader_like_pageviews": 83
+  },
+  {
+   "ym": "2026-10",
+   "country": "IQ",
+   "pageviews": 204,
+   "reader_like_pageviews": 139
+  },
+  {
+   "ym": "2026-10",
+   "country": "UY",
+   "pageviews": 204,
+   "reader_like_pageviews": 37
+  },
+  {
+   "ym": "2026-10",
+   "country": "CH",
+   "pageviews": 191,
+   "reader_like_pageviews": 126
+  },
+  {
+   "ym": "2026-10",
+   "country": "ZA",
+   "pageviews": 189,
+   "reader_like_pageviews": 88
+  },
+  {
+   "ym": "2026-10",
+   "country": "BO",
+   "pageviews": 180,
+   "reader_like_pageviews": 58
+  },
+  {
+   "ym": "2026-10",
+   "country": "IR",
+   "pageviews": 170,
+   "reader_like_pageviews": 128
+  },
+  {
+   "ym": "2026-10",
+   "country": "PA",
+   "pageviews": 159,
+   "reader_like_pageviews": 30
+  },
+  {
+   "ym": "2026-10",
+   "country": "PE",
+   "pageviews": 159,
+   "reader_like_pageviews": 78
+  },
+  {
+   "ym": "2026-10",
+   "country": "NO",
+   "pageviews": 157,
+   "reader_like_pageviews": 23
+  },
+  {
+   "ym": "2026-10",
+   "country": "AE",
+   "pageviews": 155,
+   "reader_like_pageviews": 66
+  },
+  {
+   "ym": "2026-10",
+   "country": "BY",
+   "pageviews": 154,
+   "reader_like_pageviews": 85
+  },
+  {
+   "ym": "2026-10",
+   "country": "CY",
+   "pageviews": 150,
+   "reader_like_pageviews": 131
+  },
+  {
+   "ym": "2026-10",
+   "country": "MA",
+   "pageviews": 149,
+   "reader_like_pageviews": 93
+  },
+  {
+   "ym": "2026-10",
+   "country": "AM",
+   "pageviews": 142,
+   "reader_like_pageviews": 106
+  },
+  {
+   "ym": "2026-10",
+   "country": "DO",
+   "pageviews": 141,
+   "reader_like_pageviews": 31
+  },
+  {
+   "ym": "2026-10",
+   "country": "LV",
+   "pageviews": 128,
+   "reader_like_pageviews": 81
+  },
+  {
+   "ym": "2026-10",
+   "country": "FI",
+   "pageviews": 128,
+   "reader_like_pageviews": 91
+  },
+  {
+   "ym": "2026-10",
+   "country": "IE",
+   "pageviews": 125,
+   "reader_like_pageviews": 44
+  },
+  {
+   "ym": "2026-10",
+   "country": "CZ",
+   "pageviews": 125,
+   "reader_like_pageviews": 63
+  },
+  {
+   "ym": "2026-10",
+   "country": "PT",
+   "pageviews": 119,
+   "reader_like_pageviews": 51
+  },
+  {
+   "ym": "2026-10",
+   "country": "GR",
+   "pageviews": 116,
+   "reader_like_pageviews": 76
+  },
+  {
+   "ym": "2026-10",
+   "country": "AL",
+   "pageviews": 114,
+   "reader_like_pageviews": 16
+  },
+  {
+   "ym": "2026-10",
+   "country": "TW",
+   "pageviews": 107,
+   "reader_like_pageviews": 43
+  },
+  {
+   "ym": "2026-10",
+   "country": "RO",
+   "pageviews": 102,
+   "reader_like_pageviews": 51
+  },
+  {
+   "ym": "2026-10",
+   "country": "JO",
+   "pageviews": 95,
+   "reader_like_pageviews": 63
+  },
+  {
+   "ym": "2026-10",
+   "country": "LT",
+   "pageviews": 95,
+   "reader_like_pageviews": 54
+  },
+  {
+   "ym": "2026-10",
+   "country": "HN",
+   "pageviews": 94,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-10",
+   "country": "BG",
+   "pageviews": 93,
+   "reader_like_pageviews": 21
+  },
+  {
+   "ym": "2026-10",
+   "country": "AT",
+   "pageviews": 93,
+   "reader_like_pageviews": 55
+  },
+  {
+   "ym": "2026-10",
+   "country": "UZ",
+   "pageviews": 92,
+   "reader_like_pageviews": 51
+  },
+  {
+   "ym": "2026-10",
+   "country": "DK",
+   "pageviews": 92,
+   "reader_like_pageviews": 26
+  },
+  {
+   "ym": "2026-10",
+   "country": "NP",
+   "pageviews": 92,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-10",
+   "country": "LB",
+   "pageviews": 87,
+   "reader_like_pageviews": 28
+  },
+  {
+   "ym": "2026-10",
+   "country": "LK",
+   "pageviews": 83,
+   "reader_like_pageviews": 28
+  },
+  {
+   "ym": "2026-10",
+   "country": "SK",
+   "pageviews": 79,
+   "reader_like_pageviews": 16
+  },
+  {
+   "ym": "2026-10",
+   "country": "PS",
+   "pageviews": 76,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-10",
+   "country": "TN",
+   "pageviews": 75,
+   "reader_like_pageviews": 26
+  },
+  {
+   "ym": "2026-10",
+   "country": "GN",
+   "pageviews": 75,
+   "reader_like_pageviews": 75
+  },
+  {
+   "ym": "2026-10",
+   "country": "RS",
+   "pageviews": 72,
+   "reader_like_pageviews": 23
+  },
+  {
+   "ym": "2026-10",
+   "country": "AF",
+   "pageviews": 72,
+   "reader_like_pageviews": 71
+  },
+  {
+   "ym": "2026-10",
+   "country": "GT",
+   "pageviews": 69,
+   "reader_like_pageviews": 20
+  },
+  {
+   "ym": "2026-10",
+   "country": "NI",
+   "pageviews": 69,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-10",
+   "country": "QA",
+   "pageviews": 61,
+   "reader_like_pageviews": 16
+  },
+  {
+   "ym": "2026-10",
+   "country": "HK",
+   "pageviews": 61,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-10",
+   "country": "GE",
+   "pageviews": 61,
+   "reader_like_pageviews": 29
+  },
+  {
+   "ym": "2026-10",
+   "country": "ET",
+   "pageviews": 60,
+   "reader_like_pageviews": 49
+  },
+  {
+   "ym": "2026-10",
+   "country": "TZ",
+   "pageviews": 59,
+   "reader_like_pageviews": 54
+  },
+  {
+   "ym": "2026-10",
+   "country": "HU",
+   "pageviews": 56,
+   "reader_like_pageviews": 32
+  },
+  {
+   "ym": "2026-10",
+   "country": "OM",
+   "pageviews": 53,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-10",
+   "country": "HR",
+   "pageviews": 52,
+   "reader_like_pageviews": 32
+  },
+  {
+   "ym": "2026-10",
+   "country": "BF",
+   "pageviews": 48,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-10",
+   "country": "JM",
+   "pageviews": 45,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "country": "BH",
+   "pageviews": 44,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-10",
+   "country": "SV",
+   "pageviews": 44,
+   "reader_like_pageviews": 9
+  },
+  {
+   "ym": "2026-10",
+   "country": "YE",
+   "pageviews": 44,
+   "reader_like_pageviews": 44
+  },
+  {
+   "ym": "2026-10",
+   "country": "MM",
+   "pageviews": 43,
+   "reader_like_pageviews": 34
+  },
+  {
+   "ym": "2026-10",
+   "country": "LY",
+   "pageviews": 43,
+   "reader_like_pageviews": 14
+  },
+  {
+   "ym": "2026-10",
+   "country": "EE",
+   "pageviews": 43,
+   "reader_like_pageviews": 25
+  },
+  {
+   "ym": "2026-10",
+   "country": "CI",
+   "pageviews": 42,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-10",
+   "country": "MD",
+   "pageviews": 41,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-10",
+   "country": "PR",
+   "pageviews": 40,
+   "reader_like_pageviews": 24
+  },
+  {
+   "ym": "2026-10",
+   "country": "MT",
+   "pageviews": 40,
+   "reader_like_pageviews": 10
+  },
+  {
+   "ym": "2026-10",
+   "country": "CM",
+   "pageviews": 40,
+   "reader_like_pageviews": 37
+  },
+  {
+   "ym": "2026-10",
+   "country": "IM",
+   "pageviews": 37,
+   "reader_like_pageviews": 36
+  },
+  {
+   "ym": "2026-10",
+   "country": "KH",
+   "pageviews": 37,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "country": "BA",
+   "pageviews": 37,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-10",
+   "country": "PY",
+   "pageviews": 36,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-10",
+   "country": "GH",
+   "pageviews": 36,
+   "reader_like_pageviews": 16
+  },
+  {
+   "ym": "2026-10",
+   "country": "NZ",
+   "pageviews": 35,
+   "reader_like_pageviews": 16
+  },
+  {
+   "ym": "2026-10",
+   "country": "AZ",
+   "pageviews": 34,
+   "reader_like_pageviews": 16
+  },
+  {
+   "ym": "2026-10",
+   "country": "XK",
+   "pageviews": 32,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "country": "KW",
+   "pageviews": 32,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-10",
+   "country": "CG",
+   "pageviews": 31,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "country": "MN",
+   "pageviews": 25,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "country": "KG",
+   "pageviews": 24,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "country": "FJ",
+   "pageviews": 23,
+   "reader_like_pageviews": 17
+  },
+  {
+   "ym": "2026-10",
+   "country": "SI",
+   "pageviews": 23,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-10",
+   "country": "GY",
+   "pageviews": 21,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "DJ",
+   "pageviews": 20,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "ME",
+   "pageviews": 18,
+   "reader_like_pageviews": 9
+  },
+  {
+   "ym": "2026-10",
+   "country": "TG",
+   "pageviews": 16,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "country": "MF",
+   "pageviews": 15,
+   "reader_like_pageviews": 15
+  },
+  {
+   "ym": "2026-10",
+   "country": "MO",
+   "pageviews": 15,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "SN",
+   "pageviews": 15,
+   "reader_like_pageviews": 9
+  },
+  {
+   "ym": "2026-10",
+   "country": "MK",
+   "pageviews": 15,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "CD",
+   "pageviews": 14,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-10",
+   "country": "CW",
+   "pageviews": 14,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-10",
+   "country": "CU",
+   "pageviews": 13,
+   "reader_like_pageviews": 10
+  },
+  {
+   "ym": "2026-10",
+   "country": "HT",
+   "pageviews": 12,
+   "reader_like_pageviews": 10
+  },
+  {
+   "ym": "2026-10",
+   "country": "SC",
+   "pageviews": 12,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-10",
+   "country": "LA",
+   "pageviews": 10,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "BB",
+   "pageviews": 8,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-10",
+   "country": "TJ",
+   "pageviews": 7,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-10",
+   "country": "TT",
+   "pageviews": 7,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "country": "UG",
+   "pageviews": 7,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-10",
+   "country": "LU",
+   "pageviews": 7,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "country": "SD",
+   "pageviews": 7,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-10",
+   "country": "NC",
+   "pageviews": 6,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "MR",
+   "pageviews": 6,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "country": "BS",
+   "pageviews": 6,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "GA",
+   "pageviews": 6,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "country": "MV",
+   "pageviews": 5,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "country": "MG",
+   "pageviews": 5,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "country": "PF",
+   "pageviews": 5,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-10",
+   "country": "SY",
+   "pageviews": 5,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "country": "CV",
+   "pageviews": 5,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "BN",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "MZ",
+   "pageviews": 4,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-10",
+   "country": "SO",
+   "pageviews": 4,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-10",
+   "country": "ST",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "country": "CF",
+   "pageviews": 4,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-10",
+   "country": "GD",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "GF",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "LC",
+   "pageviews": 4,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "country": "AO",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "country": "YT",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "ZM",
+   "pageviews": 3,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "country": "MW",
+   "pageviews": 3,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "country": "MU",
+   "pageviews": 3,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "country": "VC",
+   "pageviews": 3,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "country": "SR",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "IS",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "country": "GU",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "country": "BW",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "GP",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "country": "BT",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "LR",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "SX",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "VI",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "MQ",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "country": "LI",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "AW",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "ML",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "RW",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "BM",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "LS",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "WS",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "PG",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "country": "JE",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "BJ",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "country": "NE",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "country": "KI",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "KY",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "country": "AG",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "RE",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "country": "BZ",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "SL",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "country": "DM",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "country": "BQ",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "country": "SZ",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "country": "US",
+   "pageviews": 36690,
+   "reader_like_pageviews": 6846
+  },
+  {
+   "ym": "2026-11",
+   "country": "CN",
+   "pageviews": 6894,
+   "reader_like_pageviews": 714
+  },
+  {
+   "ym": "2026-11",
+   "country": "DE",
+   "pageviews": 5868,
+   "reader_like_pageviews": 1956
+  },
+  {
+   "ym": "2026-11",
+   "country": "NL",
+   "pageviews": 3428,
+   "reader_like_pageviews": 1925
+  },
+  {
+   "ym": "2026-11",
+   "country": "GB",
+   "pageviews": 3215,
+   "reader_like_pageviews": 1235
+  },
+  {
+   "ym": "2026-11",
+   "country": "BR",
+   "pageviews": 2882,
+   "reader_like_pageviews": 614
+  },
+  {
+   "ym": "2026-11",
+   "country": "ES",
+   "pageviews": 2820,
+   "reader_like_pageviews": 1024
+  },
+  {
+   "ym": "2026-11",
+   "country": "UA",
+   "pageviews": 2461,
+   "reader_like_pageviews": 1914
+  },
+  {
+   "ym": "2026-11",
+   "country": "FR",
+   "pageviews": 1949,
+   "reader_like_pageviews": 623
+  },
+  {
+   "ym": "2026-11",
+   "country": "MX",
+   "pageviews": 1889,
+   "reader_like_pageviews": 1031
+  },
+  {
+   "ym": "2026-11",
+   "country": "AU",
+   "pageviews": 1782,
+   "reader_like_pageviews": 366
+  },
+  {
+   "ym": "2026-11",
+   "country": "VN",
+   "pageviews": 1714,
+   "reader_like_pageviews": 132
+  },
+  {
+   "ym": "2026-11",
+   "country": "RU",
+   "pageviews": 1597,
+   "reader_like_pageviews": 765
+  },
+  {
+   "ym": "2026-11",
+   "country": "IN",
+   "pageviews": 1563,
+   "reader_like_pageviews": 926
+  },
+  {
+   "ym": "2026-11",
+   "country": "IT",
+   "pageviews": 1559,
+   "reader_like_pageviews": 703
+  },
+  {
+   "ym": "2026-11",
+   "country": "CO",
+   "pageviews": 1448,
+   "reader_like_pageviews": 176
+  },
+  {
+   "ym": "2026-11",
+   "country": "CA",
+   "pageviews": 1310,
+   "reader_like_pageviews": 825
+  },
+  {
+   "ym": "2026-11",
+   "country": "ID",
+   "pageviews": 1297,
+   "reader_like_pageviews": 296
+  },
+  {
+   "ym": "2026-11",
+   "country": "MY",
+   "pageviews": 1095,
+   "reader_like_pageviews": 138
+  },
+  {
+   "ym": "2026-11",
+   "country": "EC",
+   "pageviews": 979,
+   "reader_like_pageviews": 59
+  },
+  {
+   "ym": "2026-11",
+   "country": "PL",
+   "pageviews": 878,
+   "reader_like_pageviews": 621
+  },
+  {
+   "ym": "2026-11",
+   "country": "AR",
+   "pageviews": 794,
+   "reader_like_pageviews": 262
+  },
+  {
+   "ym": "2026-11",
+   "country": "SE",
+   "pageviews": 791,
+   "reader_like_pageviews": 441
+  },
+  {
+   "ym": "2026-11",
+   "country": "TR",
+   "pageviews": 789,
+   "reader_like_pageviews": 379
+  },
+  {
+   "ym": "2026-11",
+   "country": "KZ",
+   "pageviews": 737,
+   "reader_like_pageviews": 628
+  },
+  {
+   "ym": "2026-11",
+   "country": "BD",
+   "pageviews": 646,
+   "reader_like_pageviews": 74
+  },
+  {
+   "ym": "2026-11",
+   "country": "TH",
+   "pageviews": 625,
+   "reader_like_pageviews": 135
+  },
+  {
+   "ym": "2026-11",
+   "country": "PH",
+   "pageviews": 614,
+   "reader_like_pageviews": 62
+  },
+  {
+   "ym": "2026-11",
+   "country": "VE",
+   "pageviews": 601,
+   "reader_like_pageviews": 16
+  },
+  {
+   "ym": "2026-11",
+   "country": "JP",
+   "pageviews": 596,
+   "reader_like_pageviews": 288
+  },
+  {
+   "ym": "2026-11",
+   "country": "BY",
+   "pageviews": 539,
+   "reader_like_pageviews": 471
+  },
+  {
+   "ym": "2026-11",
+   "country": "PT",
+   "pageviews": 504,
+   "reader_like_pageviews": 348
+  },
+  {
+   "ym": "2026-11",
+   "country": "SG",
+   "pageviews": 503,
+   "reader_like_pageviews": 124
+  },
+  {
+   "ym": "2026-11",
+   "country": "AE",
+   "pageviews": 503,
+   "reader_like_pageviews": 178
+  },
+  {
+   "ym": "2026-11",
+   "country": "IR",
+   "pageviews": 489,
+   "reader_like_pageviews": 413
+  },
+  {
+   "ym": "2026-11",
+   "country": "FI",
+   "pageviews": 456,
+   "reader_like_pageviews": 305
+  },
+  {
+   "ym": "2026-11",
+   "country": "RS",
+   "pageviews": 447,
+   "reader_like_pageviews": 206
+  },
+  {
+   "ym": "2026-11",
+   "country": "CY",
+   "pageviews": 445,
+   "reader_like_pageviews": 416
+  },
+  {
+   "ym": "2026-11",
+   "country": "IL",
+   "pageviews": 440,
+   "reader_like_pageviews": 265
+  },
+  {
+   "ym": "2026-11",
+   "country": "RO",
+   "pageviews": 434,
+   "reader_like_pageviews": 304
+  },
+  {
+   "ym": "2026-11",
+   "country": "BE",
+   "pageviews": 401,
+   "reader_like_pageviews": 170
+  },
+  {
+   "ym": "2026-11",
+   "country": "IQ",
+   "pageviews": 390,
+   "reader_like_pageviews": 332
+  },
+  {
+   "ym": "2026-11",
+   "country": "KR",
+   "pageviews": 371,
+   "reader_like_pageviews": 109
+  },
+  {
+   "ym": "2026-11",
+   "country": "PK",
+   "pageviews": 370,
+   "reader_like_pageviews": 158
+  },
+  {
+   "ym": "2026-11",
+   "country": "CH",
+   "pageviews": 367,
+   "reader_like_pageviews": 250
+  },
+  {
+   "ym": "2026-11",
+   "country": "BG",
+   "pageviews": 322,
+   "reader_like_pageviews": 193
+  },
+  {
+   "ym": "2026-11",
+   "country": "IE",
+   "pageviews": 311,
+   "reader_like_pageviews": 131
+  },
+  {
+   "ym": "2026-11",
+   "country": "LT",
+   "pageviews": 309,
+   "reader_like_pageviews": 150
+  },
+  {
+   "ym": "2026-11",
+   "country": "NO",
+   "pageviews": 295,
+   "reader_like_pageviews": 150
+  },
+  {
+   "ym": "2026-11",
+   "country": "LV",
+   "pageviews": 293,
+   "reader_like_pageviews": 202
+  },
+  {
+   "ym": "2026-11",
+   "country": "CL",
+   "pageviews": 289,
+   "reader_like_pageviews": 176
+  },
+  {
+   "ym": "2026-11",
+   "country": "AT",
+   "pageviews": 284,
+   "reader_like_pageviews": 192
+  },
+  {
+   "ym": "2026-11",
+   "country": "ZA",
+   "pageviews": 279,
+   "reader_like_pageviews": 181
+  },
+  {
+   "ym": "2026-11",
+   "country": "EG",
+   "pageviews": 272,
+   "reader_like_pageviews": 199
+  },
+  {
+   "ym": "2026-11",
+   "country": "HK",
+   "pageviews": 265,
+   "reader_like_pageviews": 37
+  },
+  {
+   "ym": "2026-11",
+   "country": "UZ",
+   "pageviews": 260,
+   "reader_like_pageviews": 193
+  },
+  {
+   "ym": "2026-11",
+   "country": "NP",
+   "pageviews": 251,
+   "reader_like_pageviews": 21
+  },
+  {
+   "ym": "2026-11",
+   "country": "GE",
+   "pageviews": 233,
+   "reader_like_pageviews": 169
+  },
+  {
+   "ym": "2026-11",
+   "country": "CZ",
+   "pageviews": 232,
+   "reader_like_pageviews": 184
+  },
+  {
+   "ym": "2026-11",
+   "country": "AL",
+   "pageviews": 228,
+   "reader_like_pageviews": 78
+  },
+  {
+   "ym": "2026-11",
+   "country": "SA",
+   "pageviews": 220,
+   "reader_like_pageviews": 114
+  },
+  {
+   "ym": "2026-11",
+   "country": "DZ",
+   "pageviews": 208,
+   "reader_like_pageviews": 166
+  },
+  {
+   "ym": "2026-11",
+   "country": "MA",
+   "pageviews": 208,
+   "reader_like_pageviews": 139
+  },
+  {
+   "ym": "2026-11",
+   "country": "AM",
+   "pageviews": 193,
+   "reader_like_pageviews": 85
+  },
+  {
+   "ym": "2026-11",
+   "country": "TN",
+   "pageviews": 183,
+   "reader_like_pageviews": 147
+  },
+  {
+   "ym": "2026-11",
+   "country": "EE",
+   "pageviews": 176,
+   "reader_like_pageviews": 124
+  },
+  {
+   "ym": "2026-11",
+   "country": "GR",
+   "pageviews": 160,
+   "reader_like_pageviews": 95
+  },
+  {
+   "ym": "2026-11",
+   "country": "DK",
+   "pageviews": 158,
+   "reader_like_pageviews": 84
+  },
+  {
+   "ym": "2026-11",
+   "country": "TW",
+   "pageviews": 143,
+   "reader_like_pageviews": 36
+  },
+  {
+   "ym": "2026-11",
+   "country": "CR",
+   "pageviews": 136,
+   "reader_like_pageviews": 65
+  },
+  {
+   "ym": "2026-11",
+   "country": "NG",
+   "pageviews": 125,
+   "reader_like_pageviews": 106
+  },
+  {
+   "ym": "2026-11",
+   "country": "SK",
+   "pageviews": 124,
+   "reader_like_pageviews": 66
+  },
+  {
+   "ym": "2026-11",
+   "country": "MK",
+   "pageviews": 123,
+   "reader_like_pageviews": 105
+  },
+  {
+   "ym": "2026-11",
+   "country": "SI",
+   "pageviews": 119,
+   "reader_like_pageviews": 102
+  },
+  {
+   "ym": "2026-11",
+   "country": "BF",
+   "pageviews": 119,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-11",
+   "country": "DO",
+   "pageviews": 112,
+   "reader_like_pageviews": 14
+  },
+  {
+   "ym": "2026-11",
+   "country": "PE",
+   "pageviews": 110,
+   "reader_like_pageviews": 73
+  },
+  {
+   "ym": "2026-11",
+   "country": "MD",
+   "pageviews": 106,
+   "reader_like_pageviews": 80
+  },
+  {
+   "ym": "2026-11",
+   "country": "HU",
+   "pageviews": 106,
+   "reader_like_pageviews": 75
+  },
+  {
+   "ym": "2026-11",
+   "country": "AZ",
+   "pageviews": 105,
+   "reader_like_pageviews": 82
+  },
+  {
+   "ym": "2026-11",
+   "country": "BO",
+   "pageviews": 100,
+   "reader_like_pageviews": 30
+  },
+  {
+   "ym": "2026-11",
+   "country": "KE",
+   "pageviews": 99,
+   "reader_like_pageviews": 58
+  },
+  {
+   "ym": "2026-11",
+   "country": "ET",
+   "pageviews": 95,
+   "reader_like_pageviews": 85
+  },
+  {
+   "ym": "2026-11",
+   "country": "KG",
+   "pageviews": 88,
+   "reader_like_pageviews": 82
+  },
+  {
+   "ym": "2026-11",
+   "country": "NZ",
+   "pageviews": 87,
+   "reader_like_pageviews": 67
+  },
+  {
+   "ym": "2026-11",
+   "country": "LK",
+   "pageviews": 76,
+   "reader_like_pageviews": 33
+  },
+  {
+   "ym": "2026-11",
+   "country": "UY",
+   "pageviews": 75,
+   "reader_like_pageviews": 37
+  },
+  {
+   "ym": "2026-11",
+   "country": "OM",
+   "pageviews": 73,
+   "reader_like_pageviews": 26
+  },
+  {
+   "ym": "2026-11",
+   "country": "ME",
+   "pageviews": 70,
+   "reader_like_pageviews": 56
+  },
+  {
+   "ym": "2026-11",
+   "country": "AF",
+   "pageviews": 70,
+   "reader_like_pageviews": 68
+  },
+  {
+   "ym": "2026-11",
+   "country": "PA",
+   "pageviews": 69,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-11",
+   "country": "HR",
+   "pageviews": 64,
+   "reader_like_pageviews": 50
+  },
+  {
+   "ym": "2026-11",
+   "country": "GT",
+   "pageviews": 61,
+   "reader_like_pageviews": 23
+  },
+  {
+   "ym": "2026-11",
+   "country": "SC",
+   "pageviews": 61,
+   "reader_like_pageviews": 48
+  },
+  {
+   "ym": "2026-11",
+   "country": "KH",
+   "pageviews": 59,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "country": "LB",
+   "pageviews": 51,
+   "reader_like_pageviews": 22
+  },
+  {
+   "ym": "2026-11",
+   "country": "PR",
+   "pageviews": 51,
+   "reader_like_pageviews": 47
+  },
+  {
+   "ym": "2026-11",
+   "country": "JO",
+   "pageviews": 50,
+   "reader_like_pageviews": 41
+  },
+  {
+   "ym": "2026-11",
+   "country": "KW",
+   "pageviews": 48,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-11",
+   "country": "TZ",
+   "pageviews": 47,
+   "reader_like_pageviews": 40
+  },
+  {
+   "ym": "2026-11",
+   "country": "SV",
+   "pageviews": 46,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-11",
+   "country": "YE",
+   "pageviews": 44,
+   "reader_like_pageviews": 44
+  },
+  {
+   "ym": "2026-11",
+   "country": "BA",
+   "pageviews": 43,
+   "reader_like_pageviews": 34
+  },
+  {
+   "ym": "2026-11",
+   "country": "MM",
+   "pageviews": 42,
+   "reader_like_pageviews": 31
+  },
+  {
+   "ym": "2026-11",
+   "country": "LY",
+   "pageviews": 35,
+   "reader_like_pageviews": 21
+  },
+  {
+   "ym": "2026-11",
+   "country": "BH",
+   "pageviews": 34,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-11",
+   "country": "LU",
+   "pageviews": 34,
+   "reader_like_pageviews": 20
+  },
+  {
+   "ym": "2026-11",
+   "country": "GH",
+   "pageviews": 31,
+   "reader_like_pageviews": 22
+  },
+  {
+   "ym": "2026-11",
+   "country": "HN",
+   "pageviews": 28,
+   "reader_like_pageviews": 14
+  },
+  {
+   "ym": "2026-11",
+   "country": "RW",
+   "pageviews": 28,
+   "reader_like_pageviews": 19
+  },
+  {
+   "ym": "2026-11",
+   "country": "MT",
+   "pageviews": 28,
+   "reader_like_pageviews": 22
+  },
+  {
+   "ym": "2026-11",
+   "country": "SY",
+   "pageviews": 26,
+   "reader_like_pageviews": 22
+  },
+  {
+   "ym": "2026-11",
+   "country": "PY",
+   "pageviews": 26,
+   "reader_like_pageviews": 16
+  },
+  {
+   "ym": "2026-11",
+   "country": "QA",
+   "pageviews": 26,
+   "reader_like_pageviews": 10
+  },
+  {
+   "ym": "2026-11",
+   "country": "MN",
+   "pageviews": 25,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "country": "XK",
+   "pageviews": 24,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-11",
+   "country": "PS",
+   "pageviews": 23,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-11",
+   "country": "TT",
+   "pageviews": 20,
+   "reader_like_pageviews": 17
+  },
+  {
+   "ym": "2026-11",
+   "country": "MU",
+   "pageviews": 19,
+   "reader_like_pageviews": 9
+  },
+  {
+   "ym": "2026-11",
+   "country": "CI",
+   "pageviews": 19,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-11",
+   "country": "TJ",
+   "pageviews": 17,
+   "reader_like_pageviews": 14
+  },
+  {
+   "ym": "2026-11",
+   "country": "NE",
+   "pageviews": 16,
+   "reader_like_pageviews": 16
+  },
+  {
+   "ym": "2026-11",
+   "country": "JM",
+   "pageviews": 15,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "country": "CG",
+   "pageviews": 15,
+   "reader_like_pageviews": 13
+  },
+  {
+   "ym": "2026-11",
+   "country": "NI",
+   "pageviews": 13,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-11",
+   "country": "IS",
+   "pageviews": 13,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-11",
+   "country": "LA",
+   "pageviews": 12,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-11",
+   "country": "CM",
+   "pageviews": 11,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-11",
+   "country": "CD",
+   "pageviews": 10,
+   "reader_like_pageviews": 10
+  },
+  {
+   "ym": "2026-11",
+   "country": "UG",
+   "pageviews": 9,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-11",
+   "country": "GY",
+   "pageviews": 9,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-11",
+   "country": "CW",
+   "pageviews": 8,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "country": "MG",
+   "pageviews": 8,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-11",
+   "country": "ML",
+   "pageviews": 8,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-11",
+   "country": "TG",
+   "pageviews": 8,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "country": "SD",
+   "pageviews": 8,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-11",
+   "country": "IM",
+   "pageviews": 8,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-11",
+   "country": "SN",
+   "pageviews": 7,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-11",
+   "country": "MR",
+   "pageviews": 7,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-11",
+   "country": "CU",
+   "pageviews": 6,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-11",
+   "country": "GA",
+   "pageviews": 6,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "country": "HT",
+   "pageviews": 6,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-11",
+   "country": "FJ",
+   "pageviews": 6,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-11",
+   "country": "BN",
+   "pageviews": 5,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "country": "SO",
+   "pageviews": 5,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-11",
+   "country": "GN",
+   "pageviews": 5,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "country": "SR",
+   "pageviews": 5,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "country": "TD",
+   "pageviews": 5,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-11",
+   "country": "YT",
+   "pageviews": 5,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-11",
+   "country": "MZ",
+   "pageviews": 5,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "country": "MO",
+   "pageviews": 4,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "country": "GG",
+   "pageviews": 4,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "country": "AD",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "country": "BI",
+   "pageviews": 4,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-11",
+   "country": "BT",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "country": "VC",
+   "pageviews": 4,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "country": "MV",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "country": "RE",
+   "pageviews": 3,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "country": "LS",
+   "pageviews": 3,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "country": "BW",
+   "pageviews": 3,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "country": "AO",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "country": "BB",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "country": "JE",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "country": "BS",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "country": "ZM",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "country": "BJ",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "country": "AW",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "country": "VG",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "country": "TL",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "country": "MC",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "country": "GI",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "country": "VI",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "country": "SL",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "country": "LR",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "country": "SX",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "country": "LC",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "country": "KY",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "country": "MW",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "country": "GP",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "country": "BM",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "country": "DJ",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "country": "NA",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "country": "VA",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "country": "MQ",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "country": "ZW",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "country": "LI",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "country": "CV",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "about": "Defect rates per 1,000 words by cell and route, from paired-score.json (#851 persian-makhzan-851, test 3). Opus judge and the Gemini 3.8 Flash-low second judge, both on every item. two-read is test 2's, carried over.",
+ "cells": {
+  "gemini/print": {
+   "two-read": {
+    "n": 30,
+    "words": 13335,
+    "misleads_per_1k": 5.32,
+    "wrong_text_per_1k": 6.45,
+    "fidelity_mean": 3.7,
+    "accept": "12/30",
+    "wrong_text_pages": "17/30"
+   },
+   "makhzan": {
+    "n": 30,
+    "words": 11407,
+    "misleads_per_1k": 17.53,
+    "wrong_text_per_1k": 32.79,
+    "fidelity_mean": 1.97,
+    "accept": "0/30",
+    "wrong_text_pages": "30/30"
+   },
+   "makhzan>opus": {
+    "n": 30,
+    "words": 13363,
+    "misleads_per_1k": 5.46,
+    "wrong_text_per_1k": 10.1,
+    "fidelity_mean": 3.5,
+    "accept": "9/30",
+    "wrong_text_pages": "20/30"
+   }
+  },
+  "gemini/manuscript": {
+   "two-read": {
+    "n": 30,
+    "words": 8956,
+    "misleads_per_1k": 11.05,
+    "wrong_text_per_1k": 16.19,
+    "fidelity_mean": 2.97,
+    "accept": "2/30",
+    "wrong_text_pages": "27/30"
+   },
+   "makhzan": {
+    "n": 30,
+    "words": 6157,
+    "misleads_per_1k": 12.51,
+    "wrong_text_per_1k": 61.56,
+    "fidelity_mean": 1.87,
+    "accept": "0/30",
+    "wrong_text_pages": "30/30"
+   },
+   "makhzan>opus": {
+    "n": 30,
+    "words": 8602,
+    "misleads_per_1k": 9.65,
+    "wrong_text_per_1k": 15.93,
+    "fidelity_mean": 3.5,
+    "accept": "12/30",
+    "wrong_text_pages": "18/30"
+   }
+  },
+  "opus/print": {
+   "two-read": {
+    "n": 30,
+    "words": 13335,
+    "misleads_per_1k": 2.1,
+    "wrong_text_per_1k": 0.3,
+    "fidelity_mean": 4.23,
+    "accept": "25/30",
+    "wrong_text_pages": "2/30"
+   },
+   "makhzan": {
+    "n": 30,
+    "words": 11407,
+    "misleads_per_1k": 17.53,
+    "wrong_text_per_1k": 31.12,
+    "fidelity_mean": 2,
+    "accept": "0/30",
+    "wrong_text_pages": "30/30"
+   },
+   "makhzan>opus": {
+    "n": 30,
+    "words": 13363,
+    "misleads_per_1k": 2.47,
+    "wrong_text_per_1k": 0.52,
+    "fidelity_mean": 4.2,
+    "accept": "25/30",
+    "wrong_text_pages": "6/30"
+   }
+  },
+  "opus/manuscript": {
+   "two-read": {
+    "n": 30,
+    "words": 8956,
+    "misleads_per_1k": 2.01,
+    "wrong_text_per_1k": 0.11,
+    "fidelity_mean": 4.07,
+    "accept": "25/30",
+    "wrong_text_pages": "1/30"
+   },
+   "makhzan": {
+    "n": 30,
+    "words": 6157,
+    "misleads_per_1k": 20.95,
+    "wrong_text_per_1k": 54.08,
+    "fidelity_mean": 1.93,
+    "accept": "0/30",
+    "wrong_text_pages": "30/30"
+   },
+   "makhzan>opus": {
+    "n": 30,
+    "words": 8602,
+    "misleads_per_1k": 2.67,
+    "wrong_text_per_1k": 0.35,
+    "fidelity_mean": 4.17,
+    "accept": "26/30",
+    "wrong_text_pages": "3/30"
+   }
+  }
+ }
+}

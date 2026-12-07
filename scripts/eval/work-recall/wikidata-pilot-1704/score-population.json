@@ -1,0 +1,628 @@
+{
+ "frame": 13406,
+ "evaluable": 13406,
+ "fetch_failed": 0,
+ "entity_gap_clusters": 0,
+ "zero_works": {
+  "clusters": 9045,
+  "authors": 3194,
+  "authors_total": 4070
+ },
+ "arms": {
+  "en": {
+   "HIGH": 441,
+   "MEDIUM": 101,
+   "ambiguous": 109,
+   "neg_HIGH": 10,
+   "neg_MEDIUM": 2,
+   "neg_scored": 13406,
+   "new_or_changed_HIGH": null,
+   "lost_HIGH": null
+  },
+  "en+la": {
+   "HIGH": 610,
+   "MEDIUM": 138,
+   "ambiguous": 146,
+   "neg_HIGH": 15,
+   "neg_MEDIUM": 5,
+   "neg_scored": 13406,
+   "new_or_changed_HIGH": 181,
+   "lost_HIGH": 10
+  },
+  "en+la+alias": {
+   "HIGH": 712,
+   "MEDIUM": 152,
+   "ambiguous": 204,
+   "neg_HIGH": 20,
+   "neg_MEDIUM": 4,
+   "neg_scored": 13406,
+   "new_or_changed_HIGH": 122,
+   "lost_HIGH": 16
+  },
+  "en+la+alias+p1476": {
+   "HIGH": 726,
+   "MEDIUM": 168,
+   "ambiguous": 209,
+   "neg_HIGH": 20,
+   "neg_MEDIUM": 4,
+   "neg_scored": 13406,
+   "new_or_changed_HIGH": 18,
+   "lost_HIGH": 3
+  }
+ },
+ "would_merge": {
+  "carried": 188,
+  "carried_high": 160,
+  "frame_collisions": 420,
+  "split_refused": 3,
+  "by_carrier": {
+   "work_id_live": 188
+  },
+  "top": [
+   {
+    "qid": "Q1180701",
+    "label": "De legibus",
+    "carrier": "work_id_live",
+    "clusters": [
+     "local:a:cicero:ciceronis-epistolarum-libri-marci-quatuor-tullii [MEDIUM]",
+     "local:n:aldo-andreas-asula-manuz:1-cicero-marcus-orations-part-tullius [MEDIUM]",
+     "local:a:cicero:1-tullius-vol-works [MEDIUM]",
+     "local:a:cicero:ciceronis-opera-tullii [MEDIUM]",
+     "local:a:cicero:1-rhetoric-vol-works [MEDIUM]",
+     "local:a:cicero:1-orations-vol [MEDIUM]",
+     "local:a:cicero:3-orations-part [MEDIUM]",
+     "local:n:cicero-marcus-tullius:ciceronis-epistolarum-iv-libri-tullii [MEDIUM]",
+     "local:a:cicero:ciceronis-omnia-opera-tullii [MEDIUM]",
+     "local:n:cicero-marcus-tullius:1-2-3-ad-ciceronis-consulatus-deorum-diuinatione-est-fato-fratrem-id [HIGH]",
+     "local:a:cicero:2-rhetoric-vol-works [MEDIUM]",
+     "local:a:cicero:marcus-orations-tullius-two-volume [MEDIUM]",
+     "local:n:aldo-andreas-asula-manuz:3-cicero-marcus-orations-tullius-volume [MEDIUM]",
+     "local:a:cicero:ciceronis-orationum-tullii-volumen [MEDIUM]",
+     "local:n:aldo-andreas-asula-manuz:2-aldi-ciceronis-corrigente-filio-manutio-orationum-pars-paulo-tullii [MEDIUM]",
+     "local:a:cicero:ciceronis-epistolarum-libri-marci-quatuor-tullii [MEDIUM]",
+     "local:n:aldo-andreas-asula-manuz:1-cicero-marcus-orations-part-tullius [MEDIUM]",
+     "local:a:cicero:1-tullius-vol-works [MEDIUM]",
+     "local:a:cicero:ciceronis-opera-tullii [MEDIUM]",
+     "local:a:cicero:1-rhetoric-vol-works [MEDIUM]",
+     "local:a:cicero:1-orations-vol [MEDIUM]",
+     "local:a:cicero:3-orations-part [MEDIUM]",
+     "local:n:cicero-marcus-tullius:ciceronis-epistolarum-iv-libri-tullii [MEDIUM]",
+     "local:a:cicero:ciceronis-omnia-opera-tullii [MEDIUM]",
+     "local:n:cicero-marcus-tullius:1-2-3-ad-ciceronis-consulatus-deorum-diuinatione-est-fato-fratrem-id [HIGH]",
+     "local:a:cicero:2-rhetoric-vol-works [MEDIUM]",
+     "local:a:cicero:marcus-orations-tullius-two-volume [MEDIUM]",
+     "local:n:aldo-andreas-asula-manuz:3-cicero-marcus-orations-tullius-volume [MEDIUM]",
+     "local:a:cicero:ciceronis-orationum-tullii-volumen [MEDIUM]",
+     "local:n:aldo-andreas-asula-manuz:2-aldi-ciceronis-corrigente-filio-manutio-orationum-pars-paulo-tullii [MEDIUM]"
+    ]
+   },
+   {
+    "qid": "Q842337",
+    "label": "Parallel Lives",
+    "carrier": "work_id_live",
+    "clusters": [
+     "local:a:plutarch:1 [HIGH]",
+     "local:a:plutarch:avrevm-cheronei-opvscvlvm-parallelia-plane-plvtarchi [HIGH]",
+     "local:a:plutarch:2-illustrious-lives-men-parallel-vol [HIGH]",
+     "local:a:plutarch:parallel-stories [HIGH]",
+     "local:a:plutarch:1-lives-vol [HIGH]",
+     "local:a:plutarch:compendium-corvm-epitome-est-et-gestae-gr-hoc-illustrium-plvtarchi-redactae-res [HIGH]",
+     "local:a:plutarch:ac-appellant-atq-comparantur-doctissimaq-et-exponuntur-graecorum-historia-histor [HIGH]",
+     "local:a:plutarch:12-adiunxit-annotationibus-chaeronensis-codicibus-comparatarum-cum-emendata-ex-e [HIGH]",
+     "local:a:plutarch:3-comparatae-illustrium-virorum-vitae [HIGH]",
+     "local:a:plutarch:chaeronei-comparatae-et-graecorum-gravissimi-historici-illustrium-philosophi-plu [HIGH]",
+     "local:a:plutarch:1 [HIGH]",
+     "local:a:plutarch:avrevm-cheronei-opvscvlvm-parallelia-plane-plvtarchi [HIGH]",
+     "local:a:plutarch:2-illustrious-lives-men-parallel-vol [HIGH]",
+     "local:a:plutarch:parallel-stories [HIGH]",
+     "local:a:plutarch:1-lives-vol [HIGH]",
+     "local:a:plutarch:compendium-corvm-epitome-est-et-gestae-gr-hoc-illustrium-plvtarchi-redactae-res [HIGH]",
+     "local:a:plutarch:ac-appellant-atq-comparantur-doctissimaq-et-exponuntur-graecorum-historia-histor [HIGH]",
+     "local:a:plutarch:12-adiunxit-annotationibus-chaeronensis-codicibus-comparatarum-cum-emendata-ex-e [HIGH]",
+     "local:a:plutarch:3-comparatae-illustrium-virorum-vitae [HIGH]",
+     "local:a:plutarch:chaeronei-comparatae-et-graecorum-gravissimi-historici-illustrium-philosophi-plu [HIGH]"
+    ]
+   },
+   {
+    "qid": "Q500930",
+    "label": "Organon",
+    "carrier": "work_id_live",
+    "clusters": [
+     "local:a:aristotle:aristotle-books-is-logic-organon-pertaining-stagirite-that [HIGH]",
+     "local:a:aristotle:1-aristotelis-aristotelus-autu-biblion-biblo-duo-eisagoge-eiusdem-en-enesti-haec [HIGH]",
+     "local:a:aristotle:1-appellant-aristotelis-diuisa-logicam-omnia-opera-organum-partes-peripateticorv [HIGH]",
+     "local:a:aristotle:aristotelous-organon [HIGH]",
+     "local:a:aristotle:aristotle-logic-organon-stagirite-they-which [HIGH]",
+     "local:a:aristotle:ad-aliorum-archetypos-aristotelis-commentariis-communiter-cum-felices-ferantque- [HIGH]",
+     "local:a:aristotle:7-absolutissimus-appellant-aristotelis-aritstotelis-continentur-index-logicam-om [HIGH]",
+     "local:a:aristotle:aristotle-books-is-logic-organon-pertaining-stagirite-that [HIGH]",
+     "local:a:aristotle:1-aristotelis-aristotelus-autu-biblion-biblo-duo-eisagoge-eiusdem-en-enesti-haec [HIGH]",
+     "local:a:aristotle:1-appellant-aristotelis-diuisa-logicam-omnia-opera-organum-partes-peripateticorv [HIGH]",
+     "local:a:aristotle:aristotelous-organon [HIGH]",
+     "local:a:aristotle:aristotle-logic-organon-stagirite-they-which [HIGH]",
+     "local:a:aristotle:ad-aliorum-archetypos-aristotelis-commentariis-communiter-cum-felices-ferantque- [HIGH]",
+     "local:a:aristotle:7-absolutissimus-appellant-aristotelis-aritstotelis-continentur-index-logicam-om [HIGH]"
+    ]
+   },
+   {
+    "qid": "Q651941",
+    "label": "Moralia",
+    "carrier": "work_id_live",
+    "clusters": [
+     "local:a:plutarch:moralia [HIGH]",
+     "local:a:plutarch:chaeronensis-moralia-plutarchi-quae-usurpantur [HIGH]",
+     "local:a:plutarch:1-moralia-vol [HIGH]",
+     "local:a:plutarch:chaeronei-ethica-extant-moralia-omnia-opera-plutarchi-quae-sive [HIGH]",
+     "local:a:plutarch:1-accesserunt-annotationes-avgvstano-avtem-chaeronensis-cuius-doctrinae-eduntur- [HIGH]",
+     "local:a:plutarch:chaeronei-ethica-gravissimi-historici-moralia-opera-philosophi-plutarchi-sive [HIGH]",
+     "local:a:plutarch:moralia [HIGH]",
+     "local:a:plutarch:chaeronensis-moralia-plutarchi-quae-usurpantur [HIGH]",
+     "local:a:plutarch:1-moralia-vol [HIGH]",
+     "local:a:plutarch:chaeronei-ethica-extant-moralia-omnia-opera-plutarchi-quae-sive [HIGH]",
+     "local:a:plutarch:1-accesserunt-annotationes-avgvstano-avtem-chaeronensis-cuius-doctrinae-eduntur- [HIGH]",
+     "local:a:plutarch:chaeronei-ethica-gravissimi-historici-moralia-opera-philosophi-plutarchi-sive [HIGH]"
+    ]
+   },
+   {
+    "qid": "Q1180721",
+    "label": "De Officiis",
+    "carrier": "work_id_live",
+    "clusters": [
+     "local:a:cicero:ciceronis-iii-libri-officiis-tullii [HIGH]",
+     "local:a:cicero:ciceronis-iii-lib-officiis [HIGH]",
+     "local:a:cicero:ciceronis-libri-officiis-tres [HIGH]",
+     "local:a:cicero:books-duties-three [HIGH]",
+     "local:n:cicero-marcus-tullius:age-duties-friendship-old-paradoxes-stoic [HIGH]",
+     "local:a:cicero:ciceronis-iii-libri-officiis-tullii [HIGH]",
+     "local:a:cicero:ciceronis-iii-lib-officiis [HIGH]",
+     "local:a:cicero:ciceronis-libri-officiis-tres [HIGH]",
+     "local:a:cicero:books-duties-three [HIGH]",
+     "local:n:cicero-marcus-tullius:age-duties-friendship-old-paradoxes-stoic [HIGH]"
+    ]
+   },
+   {
+    "qid": "Q346677",
+    "label": "Adagia",
+    "carrier": "work_id_live",
+    "clusters": [
+     "local:a:erasmus:1533-adagiorum-chiliades [HIGH]",
+     "local:a:erasmus:adagiorum-chiliades-communes-digestae-erasmi-juxta-locos-roterodami [HIGH]",
+     "local:a:erasmus:adagiorum-chiliades-cum-diligentia-emendatae-erasmi-et-expurgatae-judicio-magna- [HIGH]",
+     "local:a:erasmus:adages-all-both-golden-greek-latin-stream [HIGH]",
+     "local:a:erasmus:adages-epitome-rotterdam [HIGH]",
+     "local:a:erasmus:1533-adagiorum-chiliades [HIGH]",
+     "local:a:erasmus:adagiorum-chiliades-communes-digestae-erasmi-juxta-locos-roterodami [HIGH]",
+     "local:a:erasmus:adagiorum-chiliades-cum-diligentia-emendatae-erasmi-et-expurgatae-judicio-magna- [HIGH]",
+     "local:a:erasmus:adages-all-both-golden-greek-latin-stream [HIGH]",
+     "local:a:erasmus:adages-epitome-rotterdam [HIGH]"
+    ]
+   },
+   {
+    "qid": "Q653871",
+    "label": "Summa Theologica",
+    "carrier": "work_id_live",
+    "clusters": [
+     "local:a:thomas-aquinas:aristotle-entire-logic-summa [HIGH]",
+     "local:n:aquinas-thomas:part-summa-theologica-third [HIGH]",
+     "local:a:thomas-aquinas:ad-angelici-aquinatis-complectens-diligenter-divisa-doctoris-exemplarum-fratrum- [HIGH]",
+     "local:n:aquinas-thomas:first-part-second-summa-theologica [HIGH]",
+     "local:a:thomas-aquinas:summary-theology [HIGH]",
+     "local:a:thomas-aquinas:aristotle-entire-logic-summa [HIGH]",
+     "local:n:aquinas-thomas:part-summa-theologica-third [HIGH]",
+     "local:a:thomas-aquinas:ad-angelici-aquinatis-complectens-diligenter-divisa-doctoris-exemplarum-fratrum- [HIGH]",
+     "local:n:aquinas-thomas:first-part-second-summa-theologica [HIGH]",
+     "local:a:thomas-aquinas:summary-theology [HIGH]"
+    ]
+   },
+   {
+    "qid": "Q1155892",
+    "label": "History of Rome",
+    "carrier": null,
+    "clusters": [
+     "local:a:livy:1-10-decade-history-rome [HIGH]",
+     "local:a:livy:ab-condita-historiarum-libri-livii-omnes-patavini-qui-supersunt-urbe [HIGH]",
+     "local:a:livy:et-exstant-historiae-librorum-livii-qui-quinque-romanae-titi-triginta [MEDIUM]",
+     "local:a:livy:extat-historiarum-livii-quod-titi [MEDIUM]",
+     "local:a:livy:cum-decades-dimidia-historiae-latinae-livii-patavini-principis-tres [MEDIUM]",
+     "local:n:livius-titus:decadis-libri-quinque-quintae [HIGH]",
+     "local:a:livy:all-books-historian-livius-roman-surviving-titus [HIGH]",
+     "local:n:livius-titus:10-14-3-5-ab-compendium-continentur-decadibus-decadum-donati-epitome-etiam [MEDIUM]",
+     "local:a:livy:artificivm-cicerone-dialecticvm-et-ex-liuio-orationes-praeclarissimas-rhetoricum [HIGH]"
+    ]
+   },
+   {
+    "qid": "Q137810185",
+    "label": "Joco-seriorum naturae et artis",
+    "carrier": null,
+    "clusters": [
+     "local:a:gaspar-schott:1-ac-ad-aeri-angelis-animalibus-arcana-artis-carolum-circumferentur-comprehensa- [MEDIUM]",
+     "local:a:gaspar-schott:artis-curiosa-et-gasparis-libris-mirabilia-naturae-physica-schotti-sive-xii [MEDIUM]",
+     "local:a:gaspar-schott:allerhand-artis-au-centuri-das-der-drey-ernst-et-genommen-hundert-ist [HIGH]",
+     "local:a:gaspar-schott:2-acoustics-art-magic-nature-universal-vol [MEDIUM]",
+     "local:a:gaspar-schott:art-magic-nature-universal [MEDIUM]",
+     "local:a:gaspar-schott:3-abditarumq-activorum-ad-admirandorum-aeri-applicationem-artificialium-artis-cu [MEDIUM]",
+     "local:a:gaspar-schott:1-abditarumque-acoustica-activorum-ad-admirandorum-applicationem-artificialium-a [MEDIUM]",
+     "local:a:gaspar-schott:4-abditarumq-activorum-ad-admirandorum-aeri-applicationem-artificialium-artis-cu [MEDIUM]",
+     "local:a:gaspar-schott:2-abditarumque-acoustica-activorum-acustica-ad-admirandorum-applicationem-artifi [MEDIUM]"
+    ]
+   },
+   {
+    "qid": "Q142230621",
+    "label": "For Marcus Tullius",
+    "carrier": null,
+    "clusters": [
+     "local:a:cicero:all-orations [HIGH]",
+     "local:a:cicero:4-manuzio-paolo-vol-works [HIGH]",
+     "local:a:cicero:6-friends-letters-vol-works [HIGH]",
+     "local:a:cicero:5-manuzio-paolo-vol-works [HIGH]",
+     "local:a:cicero:3-manuzio-paolo-vol-works [HIGH]",
+     "local:a:cicero:bookes-bothe-by-corrected-dyligently-englysshe-late-latyn-luewr-offyce-poete-rob [HIGH]",
+     "local:a:cicero:epithets [HIGH]",
+     "local:a:cicero:7-atticus-brutus-letters-quintus-vol-works [HIGH]",
+     "local:a:cicero:1-orations-volume [HIGH]"
+    ]
+   },
+   {
+    "qid": "Q1232238",
+    "label": "De architectura",
+    "carrier": "work_id_live",
+    "clusters": [
+     "local:a:vitruvius:1513 [HIGH]",
+     "local:a:vitruvius:annotationes-architectura-castilionii-civis-decem-galli-gulielmi-libros-philandr [HIGH]",
+     "local:a:vitruvius:architectura-decem-libri-pollionis-vitruvii [HIGH]",
+     "local:a:vitruvius:architecture-books-ten [HIGH]",
+     "local:a:vitruvius:1513 [HIGH]",
+     "local:a:vitruvius:annotationes-architectura-castilionii-civis-decem-galli-gulielmi-libros-philandr [HIGH]",
+     "local:a:vitruvius:architectura-decem-libri-pollionis-vitruvii [HIGH]",
+     "local:a:vitruvius:architecture-books-ten [HIGH]"
+    ]
+   },
+   {
+    "qid": "Q17264499",
+    "label": "Historia Plantarum",
+    "carrier": "work_id_live",
+    "clusters": [
+     "local:a:john-ray:ab-amicis-cibo-communicatas-complectens-cum-duorum-editas-est-et-evulgata-fere [HIGH]",
+     "local:a:john-ray:historia-plantarum [HIGH]",
+     "local:a:john-ray:accidentibus-accurate-ad-adjiciuntur-agitur-aliasque-certis-characteristicis-com [HIGH]",
+     "local:a:john-ray:accessit-affectuum-altero-anglo-botanicus-cum-generali-historia-historiae-indice [HIGH]",
+     "local:a:john-ray:ab-amicis-cibo-communicatas-complectens-cum-duorum-editas-est-et-evulgata-fere [HIGH]",
+     "local:a:john-ray:historia-plantarum [HIGH]",
+     "local:a:john-ray:accidentibus-accurate-ad-adjiciuntur-agitur-aliasque-certis-characteristicis-com [HIGH]",
+     "local:a:john-ray:accessit-affectuum-altero-anglo-botanicus-cum-generali-historia-historiae-indice [HIGH]"
+    ]
+   },
+   {
+    "qid": "Q27146590",
+    "label": "Testamentum Raymundi Lulli",
+    "carrier": null,
+    "clusters": [
+     "local:a:ramon-llull:5-blessed-doctor-enlightened-martyr-vol-works [MEDIUM]",
+     "local:a:ramon-llull:9-blessed-doctor-enlightened-martyr-vol-works [MEDIUM]",
+     "local:a:ramon-llull:4-blessed-doctor-enlightened-martyr-vol-works [MEDIUM]",
+     "local:a:ramon-llull:algebra-art-demonstration-great-introduction-knowledge-precursor-specious-univer [MEDIUM]",
+     "local:a:ramon-llull:1-blessed-doctor-enlightened-martyr-vol-works [MEDIUM]",
+     "local:a:ramon-llull:3-blessed-doctor-enlightened-martyr-vol-works [MEDIUM]",
+     "local:a:ramon-llull:6-blessed-doctor-enlightened-martyr-vol-works [MEDIUM]",
+     "local:a:ramon-llull:2-blessed-doctor-enlightened-martyr-vol-works [MEDIUM]"
+    ]
+   },
+   {
+    "qid": "Q428132",
+    "label": "Epistulae ad Familiares",
+    "carrier": null,
+    "clusters": [
+     "local:a:cicero:collected-familiar-letters-n-shorter-use-youth [HIGH]",
+     "local:a:cicero:friends-letters [HIGH]",
+     "local:n:aldo-andreas-asula-manuz:cicero-familiar-letters-marcus-tullius [HIGH]",
+     "local:a:cicero:174-ad-cambridge-ceteros-ciceronis-epistolarum-houghton-lentulum-liber-manuscrip [HIGH]",
+     "local:a:cicero:friends-letters-manuzio-paolo-scholia [HIGH]",
+     "local:a:cicero:annotations-friends-letters-manuzio-paolo-scholia [HIGH]",
+     "local:a:cicero:ciceronis-epistolarum-familiarium-libri-xvi [HIGH]",
+     "local:n:aldo-andreas-asula-manuz:auttore-cicerone-con-dell-della-epistole-et-famigliari-figure-lingua-proprie-sec [HIGH]"
+    ]
+   },
+   {
+    "qid": "Q110814418",
+    "label": "Progymnasmata",
+    "carrier": "work_id_live",
+    "clusters": [
+     "local:a:aphthonius:aphthonii-progymnasmata [HIGH]",
+     "local:a:aphthonius:aphthoniou-kai-mythoi-progymnasmata-sophistou [HIGH]",
+     "local:a:aphthonius:aphthonii-progymnasmata-sophistae [HIGH]",
+     "local:a:aphthonius:aphthonii-progymnasmata [HIGH]",
+     "local:a:aphthonius:aphthoniou-kai-mythoi-progymnasmata-sophistou [HIGH]",
+     "local:a:aphthonius:aphthonii-progymnasmata-sophistae [HIGH]"
+    ]
+   },
+   {
+    "qid": "Q1135155",
+    "label": "Hippocratic Corpus",
+    "carrier": "work_id_live",
+    "clusters": [
+     "local:a:hippocrates:coi-hippocratis-longe-medicorum-omnium-opera-principis [HIGH]",
+     "local:a:hippocrates:aphorisms [HIGH]",
+     "local:a:hippocrates:works-ed-6a22da7868f6a1498e300f2c [HIGH]",
+     "local:a:hippocrates:coi-hippocratis-longe-medicorum-omnium-opera-principis [HIGH]",
+     "local:a:hippocrates:aphorisms [HIGH]",
+     "local:a:hippocrates:works-ed-6a22da7868f6a1498e300f2c [HIGH]"
+    ]
+   },
+   {
+    "qid": "Q1246541",
+    "label": "De re militari",
+    "carrier": "work_id_live",
+    "clusters": [
+     "local:a:vegetius:flavii-inl-libri-militari-quatuor-re-renat-vegetii-viri [HIGH]",
+     "local:n:flavius-renatus-vegetius:fl-libri-militari-quatuor-re-renati-vegetii [HIGH]",
+     "local:a:vegetius:aliorumque-aliquot-comitis-fl-libri-militari-re-renati-vegetii-veterum [HIGH]",
+     "local:a:vegetius:flavii-inl-libri-militari-quatuor-re-renat-vegetii-viri [HIGH]",
+     "local:n:flavius-renatus-vegetius:fl-libri-militari-quatuor-re-renati-vegetii [HIGH]",
+     "local:a:vegetius:aliorumque-aliquot-comitis-fl-libri-militari-re-renati-vegetii-veterum [HIGH]"
+    ]
+   },
+   {
+    "qid": "Q127603730",
+    "label": "Elegantiarum linguae latinae libri sex",
+    "carrier": "work_id_live",
+    "clusters": [
+     "local:a:lorenzo-valla:language-latin-lucubrations-pertaining-restoration [MEDIUM]",
+     "local:a:lorenzo-valla:elegantiae-terminorum [HIGH]",
+     "local:a:lorenzo-valla:annotationes-novum-testamentum [MEDIUM]",
+     "local:a:lorenzo-valla:language-latin-lucubrations-pertaining-restoration [MEDIUM]",
+     "local:a:lorenzo-valla:elegantiae-terminorum [HIGH]",
+     "local:a:lorenzo-valla:annotationes-novum-testamentum [MEDIUM]"
+    ]
+   },
+   {
+    "qid": "Q134005762",
+    "label": "Utriusque cosmi maioris scilicet et minoris metaphysica, physica atqve technica historia : in duo volumina secundum cosmi differentiam diuisa",
+    "carrier": "work_id_live",
+    "clusters": [
+     "local:a:robert-fludd:atque-cosmi-differentiam-divisa-duo-et-historia-maioris-metaphysica-minoris-phys [HIGH]",
+     "local:a:robert-fludd:atque-cosmi-divisa-duo-et-historia-maioris-metaphysica-minoris-physica-scilicet- [HIGH]",
+     "local:a:robert-fludd:atqve-cosmi-creaturaru-differentiam-diuisa-duo-et-historia-illius-m-macrocosmi-m [HIGH]",
+     "local:a:robert-fludd:atque-cosmi-differentiam-divisa-duo-et-historia-maioris-metaphysica-minoris-phys [HIGH]",
+     "local:a:robert-fludd:atque-cosmi-divisa-duo-et-historia-maioris-metaphysica-minoris-physica-scilicet- [HIGH]",
+     "local:a:robert-fludd:atqve-cosmi-creaturaru-differentiam-diuisa-duo-et-historia-illius-m-macrocosmi-m [HIGH]"
+    ]
+   },
+   {
+    "qid": "Q136389046",
+    "label": "Comoediae",
+    "carrier": null,
+    "clusters": [
+     "local:a:terence:accedit-afri-annotatione-bipontinae-comoediae-cum-et-index-interpretatione-latin [HIGH]",
+     "local:a:terence:comoediae-elegantissimae-sex-terentii [MEDIUM]",
+     "local:a:terence:comoediae [MEDIUM]",
+     "local:a:terence:comoediae-sex-terentii [MEDIUM]",
+     "local:a:terence:afri-comoediae-pub-sex-terentii [HIGH]",
+     "local:a:terence:comedies-terence [HIGH]"
+    ]
+   }
+  ]
+ },
+ "positive": {
+  "clusters": 397,
+  "scorable": 392,
+  "known_in_candidates": 382,
+  "arms": {
+   "en": {
+    "HIGH": 324,
+    "HIGH_correct": 314,
+    "recall_all": 0.8010204081632653,
+    "recall_findable": 0.8219895287958116,
+    "precision": 0.9691358024691358,
+    "recall_found_by_old_resolver": [
+     174,
+     194
+    ],
+    "recall_other_sources": [
+     140,
+     188
+    ]
+   },
+   "en+la": {
+    "HIGH": 329,
+    "HIGH_correct": 317,
+    "recall_all": 0.8086734693877551,
+    "recall_findable": 0.8298429319371727,
+    "precision": 0.9635258358662614,
+    "recall_found_by_old_resolver": [
+     171,
+     194
+    ],
+    "recall_other_sources": [
+     146,
+     188
+    ]
+   },
+   "en+la+alias": {
+    "HIGH": 325,
+    "HIGH_correct": 314,
+    "recall_all": 0.8010204081632653,
+    "recall_findable": 0.8219895287958116,
+    "precision": 0.9661538461538461,
+    "recall_found_by_old_resolver": [
+     169,
+     194
+    ],
+    "recall_other_sources": [
+     145,
+     188
+    ]
+   },
+   "en+la+alias+p1476": {
+    "HIGH": 325,
+    "HIGH_correct": 314,
+    "recall_all": 0.8010204081632653,
+    "recall_findable": 0.8219895287958116,
+    "precision": 0.9661538461538461,
+    "recall_found_by_old_resolver": [
+     170,
+     194
+    ],
+    "recall_other_sources": [
+     144,
+     188
+    ]
+   }
+  }
+ },
+ "judge": {
+  "packets": 260,
+  "judged": 260,
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "strata": {
+   "high": {
+    "n": 150,
+    "correct": 101,
+    "rels": {
+     "same_work": 90,
+     "translation": 11,
+     "part": 15,
+     "volume": 13,
+     "different": 11,
+     "unsure": 10
+    },
+    "wilson": [
+     0.5947685280582136,
+     0.7432417870943695
+    ],
+    "exact_lower": 0.5920672049881853
+   },
+   "medium": {
+    "n": 50,
+    "correct": 18,
+    "rels": {
+     "same_work": 16,
+     "translation": 2,
+     "part": 4,
+     "volume": 0,
+     "different": 23,
+     "unsure": 5
+    },
+    "wilson": [
+     0.2413874957171047,
+     0.4985898323329072
+    ],
+    "exact_lower": 0.22915706682058737
+   },
+   "planted_wrong": {
+    "n": 40,
+    "correct": 1,
+    "rels": {
+     "same_work": 0,
+     "translation": 1,
+     "part": 7,
+     "volume": 0,
+     "different": 31,
+     "unsure": 1
+    },
+    "wilson": [
+     0.004426831453704344,
+     0.12881369088183614
+    ],
+    "exact_lower": 0.0006327449320494309
+   },
+   "known_right": {
+    "n": 20,
+    "correct": 16,
+    "rels": {
+     "same_work": 15,
+     "translation": 1,
+     "part": 4,
+     "volume": 0,
+     "different": 0,
+     "unsure": 0
+    },
+    "wilson": [
+     0.583982565906683,
+     0.9193423379822393
+    ],
+    "exact_lower": 0.5633859970033316
+   }
+  },
+  "high_by_arm": {
+   "en": {
+    "n": 85,
+    "correct": 57
+   },
+   "en+la": {
+    "n": 121,
+    "correct": 80
+   },
+   "en+la+alias": {
+    "n": 148,
+    "correct": 99
+   },
+   "en+la+alias+p1476": {
+    "n": 150,
+    "correct": 101
+   }
+  },
+  "high2": {
+   "n": 101,
+   "correct": 70,
+   "wilson": [
+    0.5974265166646796,
+    0.774563728569858
+   ],
+   "exact_lower": 0.593443231211802,
+   "one_token": {
+    "n": 49,
+    "correct": 31
+   }
+  }
+ },
+ "high2_yield": {
+  "HIGH2": 504,
+  "of": 13406,
+  "negative_HIGH2": 1
+ },
+ "gate": {
+  "arm": "en+la+alias+p1476",
+  "high_wilson_lower": 0.5947685280582136,
+  "high_exact_lower": 0.5920672049881853,
+  "negative_HIGH": 20,
+  "negative_scored": 13406,
+  "negative_rate": 0.001491869312248247,
+  "negative_clean": true,
+  "pass": false
+ },
+ "projection": {
+  "latin_population": 13406,
+  "latin": {
+   "high": 726,
+   "high_ci": [
+    676,
+    779
+   ],
+   "correct": 489,
+   "correct_ci": [
+    402,
+    579
+   ]
+  },
+  "latin_high_or_medium": [
+   894,
+   839,
+   952
+  ],
+  "all_languages": 21535,
+  "all": {
+   "high": 1166,
+   "high_ci": [
+    1086,
+    1252
+   ],
+   "correct": 785,
+   "correct_ci": [
+    646,
+    930
+   ]
+  }
+ }
+}

@@ -1,0 +1,710 @@
+{
+ "issue": 1310,
+ "part_of": 954,
+ "generated_by": "scripts/analysis/catalog-frames-1310/build-frames.py",
+ "note": "Raw downloads live on gex45 under /root/data/catalog-frames/<source>/ and are not committed.",
+ "sources": [
+  {
+   "source": "nijl-kokusho",
+   "name": "国書データベース (NIJL Kokusho Database), work (著作) records",
+   "url": "https://kokusho.nijl.ac.jp/api/workAdvanceSearch?searchkbn=advance&keyword=&page=N ; /api/workDetail/{wid}",
+   "terms": "https://kokusho.nijl.ac.jp/page/terms.html §6: NIJL bibliographic and authority data (著作・著者) 'ご自由にお使いいただけます' (free to use); credit 国書データベース. No login; robots allow all.",
+   "licence": "free use with credit (NIJL terms §6)",
+   "date_fetched": "2026-11-28",
+   "bytes_raw": 139698008,
+   "records": 513798,
+   "unit": "work (著作), with held editions/copies attached",
+   "fields_present": [
+    "wid",
+    "name",
+    "kokusho (in 国書総目録 K/S/N)",
+    "keyword (genre)",
+    "year (era string)",
+    "shubetsu (J 和書 / C 漢籍 / A other)",
+    "bibliocount",
+    "author list",
+    "kansha (刊 printed / 写 manuscript per held copy)",
+    "bshubetsu",
+    "detail: bibliolist[] with syear/eyear CE, collection, kansha"
+   ],
+   "frame_file": "nijl-kokusho-works.jsonl.gz",
+   "stats": {
+    "works": 513798,
+    "works_with_holding_editions": 247677,
+    "editions_total": 929311,
+    "in_kokusho_somokuroku": 385785,
+    "date_kind": {
+     "year": 128379,
+     "none": 376628,
+     "period": 2081,
+     "era": 6710
+    },
+    "share_dated_year_pct": 25.0,
+    "share_dated_any_pct": 26.7,
+    "date_basis_of_dated": {
+     "null": 81453,
+     "printed": 33593,
+     "colophon": 4306,
+     "performed": 7629,
+     "preface": 9971,
+     "composed": 205,
+     "copied": 13
+    },
+    "works_with_printed_edition": 80696,
+    "works_with_manuscript": 182218,
+    "works_with_both": 15602,
+    "printed_pct_of_works_with_editions": 32.6,
+    "manuscript_pct_of_works_with_editions": 73.6,
+    "work_year_1400_1700": 20819,
+    "work_year_1400_1700_pct": 4.1,
+    "work_date_overlaps_1400_1700": 22807,
+    "printed_and_work_year_1400_1700": 4626,
+    "by_century_of_work_year": {
+     "700": 580,
+     "800": 241,
+     "900": 175,
+     "1000": 242,
+     "1100": 637,
+     "1200": 1699,
+     "1300": 1710,
+     "1400": 2024,
+     "1500": 3088,
+     "1600": 15342,
+     "1700": 46952,
+     "1800": 55405,
+     "1900": 284
+    },
+    "shubetsu": {
+     "Western/other": 6523,
+     "Japanese (和書)": 502373,
+     "Chinese (漢籍)": 4902
+    },
+    "top_genres": [
+     [
+      "記録",
+      29713
+     ],
+     [
+      "俳諧",
+      20816
+     ],
+     [
+      "真言",
+      19756
+     ],
+     [
+      "和歌",
+      19313
+     ],
+     [
+      "仏教",
+      15123
+     ],
+     [
+      "医学",
+      14351
+     ],
+     [
+      "天台",
+      11052
+     ],
+     [
+      "和算",
+      10178
+     ],
+     [
+      "神社",
+      9900
+     ],
+     [
+      "有職故実",
+      9509
+     ],
+     [
+      "漢学",
+      9448
+     ],
+     [
+      "真宗",
+      8752
+     ],
+     [
+      "地誌",
+      7948
+     ],
+     [
+      "伝記",
+      7473
+     ],
+     [
+      "法制",
+      7252
+     ],
+     [
+      "漢詩",
+      6717
+     ],
+     [
+      "神道",
+      5893
+     ],
+     [
+      "連歌",
+      5570
+     ],
+     [
+      "寺院",
+      5483
+     ],
+     [
+      "武家故実",
+      5280
+     ],
+     [
+      "脚本",
+      5097
+     ],
+     [
+      "祭祀",
+      5051
+     ],
+     [
+      "兵法",
+      4863
+     ],
+     [
+      "雑記",
+      4777
+     ],
+     [
+      "往来物",
+      4168
+     ]
+    ],
+    "detail_sample": {
+     "n": 1000,
+     "ed_1400_1700": 27,
+     "printed_ed_1400_1700": 18,
+     "ms_ed_1400_1700": 11,
+     "with_dated_ed": 148,
+     "editions": 1564,
+     "editions_dated": 613,
+     "with_holdings": 909,
+     "kokushoshozai_present": 680,
+     "kokushoshozai_printed": 119,
+     "kokushoshozai_ms": 580,
+     "printed_any_source": 185,
+     "ms_any_source": 764,
+     "work_year_ce_in_detail": 260,
+     "dated_work_or_edition": 329,
+     "work_or_edition_1400_1700": 60,
+     "printed_work_or_edition_1400_1700": 23
+    }
+   }
+  },
+  {
+   "source": "siku-zongmu",
+   "name": "四庫全書總目提要, copied (著錄) and 存目 entries",
+   "url": "zh.wikisource (see scripts/analysis/siku-census-784/)",
+   "licence": "public-domain text; Wikisource CC BY-SA",
+   "date_fetched": "2026 (#784; reused, not refetched)",
+   "records": 10254,
+   "records_cunmu": 6765,
+   "unit": "work (one 提要 per title)",
+   "fields_present": [
+    "title",
+    "juan_count",
+    "author",
+    "dynasty",
+    "dynasty_group",
+    "part (部)",
+    "class (類)",
+    "cunmu",
+    "source_copy"
+   ],
+   "frame_file": "../siku-census-784/zongmu-frame.json (already committed)",
+   "stats": {
+    "dated_by_dynasty_pct_all": 92.3,
+    "dated_by_dynasty_pct_cunmu": 92.1,
+    "ming_all": 4229,
+    "ming_cunmu": 3572,
+    "dynasty_group_all": {
+     "unknown": 787,
+     "Song-Yuan": 2110,
+     "Qing": 2673,
+     "Ming": 4229,
+     "pre-Song": 455
+    }
+   }
+  },
+  {
+   "source": "mingshi-yiwenzhi",
+   "name": "明史·藝文志 (juan 96-99)",
+   "url": "https://zh.wikisource.org/wiki/明史/卷96 .. 卷99 (action=raw)",
+   "licence": "public-domain text (1739); Wikisource transcription CC BY-SA 4.0",
+   "date_fetched": "2026-11-28",
+   "bytes_raw": 215840,
+   "records": 4714,
+   "records_stated_by_classes": 4633,
+   "unit": "work (title with juan count and author)",
+   "fields_present": [
+    "title",
+    "juan_count",
+    "author",
+    "part",
+    "class",
+    "dynasty (all 明)"
+   ],
+   "frame_file": "mingshi-yiwenzhi.jsonl.gz",
+   "class_checks": [
+    {
+     "juan": "96",
+     "class": "易",
+     "stated": 222,
+     "parsed": 233,
+     "section": "易"
+    },
+    {
+     "juan": "96",
+     "class": "書",
+     "stated": 88,
+     "parsed": 104,
+     "section": "書"
+    },
+    {
+     "juan": "96",
+     "class": "詩",
+     "stated": 87,
+     "parsed": 87,
+     "section": "詩"
+    },
+    {
+     "juan": "96",
+     "class": "禮",
+     "stated": 107,
+     "parsed": 118,
+     "section": "禮"
+    },
+    {
+     "juan": "96",
+     "class": "樂",
+     "stated": 54,
+     "parsed": 55,
+     "section": "樂"
+    },
+    {
+     "juan": "96",
+     "class": "春秋",
+     "stated": 131,
+     "parsed": 136,
+     "section": "春秋"
+    },
+    {
+     "juan": "96",
+     "class": "孝經",
+     "stated": 35,
+     "parsed": 35,
+     "section": "孝經"
+    },
+    {
+     "juan": "96",
+     "class": "諸經",
+     "stated": 43,
+     "parsed": 43,
+     "section": "諸經"
+    },
+    {
+     "juan": "96",
+     "class": "四書",
+     "stated": 59,
+     "parsed": 59,
+     "section": "四書"
+    },
+    {
+     "juan": "96",
+     "class": "小學",
+     "stated": 123,
+     "parsed": 127,
+     "section": "小學"
+    },
+    {
+     "juan": "97",
+     "class": "正史",
+     "stated": 110,
+     "parsed": 112,
+     "section": "正史"
+    },
+    {
+     "juan": "97",
+     "class": "雜史",
+     "stated": 217,
+     "parsed": 218,
+     "section": "雜史"
+    },
+    {
+     "juan": "97",
+     "class": "史鈔",
+     "stated": 34,
+     "parsed": 34,
+     "section": "史鈔"
+    },
+    {
+     "juan": "97",
+     "class": "故事",
+     "stated": 106,
+     "parsed": 107,
+     "section": "故事"
+    },
+    {
+     "juan": "97",
+     "class": "職官",
+     "stated": 93,
+     "parsed": 94,
+     "section": "職官"
+    },
+    {
+     "juan": "97",
+     "class": "儀注",
+     "stated": 57,
+     "parsed": 57,
+     "section": "儀注"
+    },
+    {
+     "juan": "97",
+     "class": "刑法",
+     "stated": 46,
+     "parsed": 47,
+     "section": "刑法"
+    },
+    {
+     "juan": "97",
+     "class": "傳記",
+     "stated": 144,
+     "parsed": 145,
+     "section": "傳記"
+    },
+    {
+     "juan": "97",
+     "class": "地理",
+     "stated": 471,
+     "parsed": 474,
+     "section": "地理"
+    },
+    {
+     "juan": "97",
+     "class": "譜牒",
+     "stated": 38,
+     "parsed": 38,
+     "section": "譜牒"
+    },
+    {
+     "juan": "98",
+     "class": "儒家",
+     "stated": 140,
+     "parsed": 141,
+     "section": "儒家"
+    },
+    {
+     "juan": "98",
+     "class": "雜家",
+     "stated": 67,
+     "parsed": 67,
+     "section": "雜家"
+    },
+    {
+     "juan": "98",
+     "class": "農家",
+     "stated": 23,
+     "parsed": 23,
+     "section": "農家"
+    },
+    {
+     "juan": "98",
+     "class": "小說家",
+     "stated": 127,
+     "parsed": 127,
+     "section": "小說"
+    },
+    {
+     "juan": "98",
+     "class": "兵書",
+     "stated": 58,
+     "parsed": 59,
+     "section": "兵書"
+    },
+    {
+     "juan": "98",
+     "class": "天文",
+     "stated": 50,
+     "parsed": 50,
+     "section": "天文"
+    },
+    {
+     "juan": "98",
+     "class": "歷數",
+     "stated": 31,
+     "parsed": 65,
+     "section": "歷數"
+    },
+    {
+     "juan": "98",
+     "class": "五行",
+     "stated": 104,
+     "parsed": 107,
+     "section": "五行"
+    },
+    {
+     "juan": "98",
+     "class": "藝術",
+     "stated": 116,
+     "parsed": 122,
+     "section": "藝術"
+    },
+    {
+     "juan": "98",
+     "class": "類書",
+     "stated": 83,
+     "parsed": 86,
+     "section": "類書"
+    },
+    {
+     "juan": "98",
+     "class": "道家",
+     "stated": 56,
+     "parsed": 56,
+     "section": "道家"
+    },
+    {
+     "juan": "98",
+     "class": "釋家",
+     "stated": 115,
+     "parsed": 116,
+     "section": "釋家"
+    },
+    {
+     "juan": "99",
+     "class": "別集",
+     "stated": 1188,
+     "parsed": 1158,
+     "section": "別集"
+    },
+    {
+     "juan": "99",
+     "class": "總集",
+     "stated": 162,
+     "parsed": 166,
+     "section": "總集"
+    },
+    {
+     "juan": "99",
+     "class": "文史",
+     "stated": 48,
+     "parsed": 48,
+     "section": "文史"
+    }
+   ]
+  },
+  {
+   "source": "nlc-guji-pucha",
+   "name": "全国古籍普查登记基本数据库 (NLC national census of ancient books)",
+   "url": "http://202.96.31.78/xlsworkbench/publish",
+   "licence": "no terms page found; search interface only, no export",
+   "date_fetched": "2026-11-28",
+   "records": 991408,
+   "records_note": "991,408 records / 9,498,068 册 from 341 institutions (site banner, 2026-04-22)",
+   "unit": "holding (copy in an institution)",
+   "frame_file": null
+  },
+  {
+   "source": "zhongguo-guji-zongmu",
+   "name": "中國古籍總目 (Zhonghua / Shanghai guji, 2009-13)",
+   "url": null,
+   "licence": "copyrighted print; no open data release found",
+   "records": null,
+   "frame_file": null
+  },
+  {
+   "source": "openiti",
+   "name": "OpenITI corpus metadata (kitab-metadata-automation all_book_meta)",
+   "url": "https://github.com/OpenITI/kitab-metadata-automation/tree/master/output ; Zenodo release 2025.1.9",
+   "licence": "CC BY-NC-SA 4.0",
+   "date_fetched": "2026-11-28",
+   "bytes_raw": 20739964,
+   "records": 8880,
+   "unit": "work (URI), digitised texts only",
+   "fields_present": [
+    "uri (author death AH + author + title)",
+    "title_ar",
+    "title_lat",
+    "genre_tags",
+    "versions",
+    "relations"
+   ],
+   "frame_file": "openiti-works.jsonl.gz",
+   "stats": {
+    "death_803_1112_ah": 1263,
+    "with_gal_tag": 3721,
+    "june_works_catalog_note": "scripts/works-catalog/ingest-openiti.mjs read the same all_book_meta.json (~8.9K works) in June"
+   }
+  },
+  {
+   "source": "kashf-al-zunun",
+   "name": "Kâtib Çelebi, Kashf al-ẓunūn (OpenITI 1067HajjiKhalifa.KashfZunun.JK000468-ara1)",
+   "url": "https://raw.githubusercontent.com/OpenITI/1075AH/master/data/1067HajjiKhalifa/1067HajjiKhalifa.KashfZunun/1067HajjiKhalifa.KashfZunun.JK000468-ara1",
+   "licence": "CC BY-NC-SA 4.0 (OpenITI); text public domain",
+   "date_fetched": "2026-11-28",
+   "bytes_raw": 8822323,
+   "records": 14903,
+   "unit": "headword (a work; commentaries listed inside, not split)",
+   "fields_present": [
+    "title (headword)",
+    "death_ah (first المتوفى سنة N)",
+    "any_year_ah",
+    "commentary_mentions"
+   ],
+   "frame_file": "kashf-zunun-entries.jsonl.gz",
+   "stats": {
+    "entries": 14903,
+    "with_death_date": 5139,
+    "share_dated": 0.3448,
+    "death_803_1112_ah": 1477,
+    "share_window_of_all": 0.0991,
+    "share_window_of_dated": 0.2874,
+    "entries_mentioning_commentaries": 1507,
+    "death_dates_cited_total": 7606
+   },
+   "flugel": "Lexicon bibliographicum (1835-58, 7 vols) on IA: lexiconbibliogr00-08elgoog, 00flgoog (Google scans, NOT_IN_COPYRIGHT), dli.ministry.02461/02462/03756; vol 6 entry numbers end ~14,997"
+  },
+  {
+   "source": "brockelmann-gal-1898",
+   "name": "Brockelmann, Geschichte der arabischen Litteratur (1898-1902)",
+   "url": "https://archive.org/details/geschichtederar01brocgoog",
+   "licence": "public domain",
+   "date_fetched": "2026-11-28",
+   "bytes_raw": 11869166,
+   "records": null,
+   "unit": "author with numbered works",
+   "frame_file": null,
+   "feasibility": [
+    {
+     "leaf": 66,
+     "page": "52",
+     "chars": 2581,
+     "entries_regex": 0,
+     "death_regex": 1,
+     "ah_ce_pairs": 1,
+     "ah_ce_pairs_consistent": 1
+    },
+    {
+     "leaf": 409,
+     "page": "387",
+     "chars": 2892,
+     "entries_regex": 2,
+     "death_regex": 0,
+     "ah_ce_pairs": 1,
+     "ah_ce_pairs_consistent": 0
+    },
+    {
+     "leaf": 509,
+     "page": "481",
+     "chars": 3927,
+     "entries_regex": 1,
+     "death_regex": 0,
+     "ah_ce_pairs": 0,
+     "ah_ce_pairs_consistent": 0
+    },
+    {
+     "leaf": 696,
+     "page": "130",
+     "chars": 2629,
+     "entries_regex": 5,
+     "death_regex": 2,
+     "ah_ce_pairs": 2,
+     "ah_ce_pairs_consistent": 2
+    },
+    {
+     "leaf": 821,
+     "page": "254",
+     "chars": 2374,
+     "entries_regex": 3,
+     "death_regex": 1,
+     "ah_ce_pairs": 2,
+     "ah_ce_pairs_consistent": 0
+    },
+    {
+     "leaf": 840,
+     "page": "273",
+     "chars": 2568,
+     "entries_regex": 2,
+     "death_regex": 0,
+     "ah_ce_pairs": 4,
+     "ah_ce_pairs_consistent": 2
+    },
+    {
+     "leaf": 858,
+     "page": "291",
+     "chars": 2877,
+     "entries_regex": 0,
+     "death_regex": 0,
+     "ah_ce_pairs": 1,
+     "ah_ce_pairs_consistent": 1
+    },
+    {
+     "leaf": 952,
+     "page": "393",
+     "chars": 2426,
+     "entries_regex": 2,
+     "death_regex": 1,
+     "ah_ce_pairs": 2,
+     "ah_ce_pairs_consistent": 1
+    },
+    {
+     "leaf": 1149,
+     "page": "592",
+     "chars": 4250,
+     "entries_regex": 0,
+     "death_regex": 0,
+     "ah_ce_pairs": 0,
+     "ah_ce_pairs_consistent": 0
+    },
+    {
+     "leaf": 1243,
+     "page": "687",
+     "chars": 3970,
+     "entries_regex": 0,
+     "death_regex": 0,
+     "ah_ce_pairs": 0,
+     "ah_ce_pairs_consistent": 0
+    }
+   ],
+   "supplements": "Supplementbände 1937-42 (Brill): in copyright; DLI scans exist on IA; terms only, not fetched"
+  },
+  {
+   "source": "pandit",
+   "name": "PANDiT (panditproject.org)",
+   "url": "https://www.panditproject.org/",
+   "licence": "CC BY-NC-SA (site)",
+   "access": "Cloudflare 403 to scripted fetch (3 URLs); export needs an authenticated browser session (scripts/works-catalog/README.md). STOP per brief: login.",
+   "records": null,
+   "frame_file": null
+  },
+  {
+   "source": "ncc-madras",
+   "name": "New Catalogus Catalogorum (Univ. of Madras, 1949-)",
+   "url": "https://archive.org/search?query=New+Catalogus+Catalogorum",
+   "licence": "© University of Madras / NMM (IA uploads by users, labelled CC0 by uploaders)",
+   "access": "vols 1-38 on IA; vol 38 (2015) reaches samāṃsaśrāddhanirṇaya–sārahālāhala; ~42 vols by 2019",
+   "records": null,
+   "frame_file": null
+  },
+  {
+   "source": "cess-pingree",
+   "name": "Pingree, Census of the Exact Sciences in Sanskrit, Series A vols 1-5 (APS 1970-94)",
+   "url": "https://archive.org/details/PingreeCESS",
+   "licence": "CC BY-NC-ND 3.0 (IA upload); also NYU ISAW AWDL",
+   "access": "authors a..v; ś ṣ s h never published; subject-selected (jyotiḥśāstra)",
+   "records": null,
+   "frame_file": null
+  }
+ ]
+}

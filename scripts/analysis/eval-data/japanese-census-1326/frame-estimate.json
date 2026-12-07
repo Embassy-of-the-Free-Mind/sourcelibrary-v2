@@ -1,0 +1,113 @@
+{
+ "seed": 1326,
+ "rule": "printed held copy syear 1400-1700 OR work year is a printing date 1400-1700",
+ "strata": {
+  "P_out": {
+   "N_list": 36384,
+   "fetched": 1500,
+   "in_union": 9,
+   "in_a": 9,
+   "in_a_only": 9,
+   "share_in": 0.006,
+   "share_in_wilson": [
+    0.0031597815370737,
+    0.011364088530092948
+   ],
+   "share_in_a": 0.006,
+   "share_in_a_wilson": [
+    0.0031597815370737,
+    0.011364088530092948
+   ],
+   "N_in_est": 218
+  },
+  "NP": {
+   "N_list": 432007,
+   "fetched": 500,
+   "in_union": 0,
+   "in_a": 0,
+   "in_a_only": 0,
+   "share_in": 0.0,
+   "share_in_wilson": [
+    0.0,
+    0.007624618530903363
+   ],
+   "share_in_a": 0.0,
+   "share_in_a_wilson": [
+    0.0,
+    0.007624618530903363
+   ],
+   "N_in_est": 0
+  },
+  "P_und": {
+   "N_list": 33720,
+   "fetched": 5000,
+   "in_union": 390,
+   "in_a": 390,
+   "in_a_only": 390,
+   "share_in": 0.078,
+   "share_in_wilson": [
+    0.07088643917787543,
+    0.08576152505824267
+   ],
+   "share_in_a": 0.078,
+   "share_in_a_wilson": [
+    0.07088643917787543,
+    0.08576152505824267
+   ],
+   "N_in_est": 2630
+  },
+  "P_win": {
+   "N_list": 7557,
+   "fetched": 1200,
+   "in_union": 151,
+   "in_a": 151,
+   "in_a_only": 151,
+   "share_in": 0.12583333333333332,
+   "share_in_wilson": [
+    0.10825378809801228,
+    0.14580089816636
+   ],
+   "share_in_a": 0.12583333333333332,
+   "share_in_a_wilson": [
+    0.10825378809801228,
+    0.14580089816636
+   ],
+   "N_in_est": 951
+  },
+  "L": {
+   "N_list": 4130,
+   "fetched": 701,
+   "in_union": 701,
+   "in_a": 417,
+   "in_a_only": 0,
+   "share_in": 1.0,
+   "share_in_wilson": [
+    0.9945496974071905,
+    0.9999999999999999
+   ],
+   "share_in_a": 0.5948644793152639,
+   "share_in_a_wilson": [
+    0.5581011395638414,
+    0.6305937388315314
+   ],
+   "N_in_est": 4130
+  }
+ },
+ "frame_union_est": 7929,
+ "frame_union_95": [
+  7630,
+  8229
+ ],
+ "frame_strict_a_est": 6256,
+ "frame_strict_a_95": [
+  5927,
+  6586
+ ],
+ "pool": 1251,
+ "pool_by_stratum": {
+  "L": 701,
+  "P_und": 390,
+  "P_win": 151,
+  "P_out": 9
+ }
+}

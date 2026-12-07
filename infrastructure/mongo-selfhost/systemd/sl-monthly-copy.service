@@ -1,0 +1,10 @@
+[Unit]
+Description=Monthly copy of the newest fallback dump to monthly/, kept 13 months (v3 #942)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/sl-mongo/backup/monthly-copy.sh
+Nice=10
+# waits up to 3 h for a dump still running, then a server-side copy of ~40 GB
+TimeoutStartSec=5h

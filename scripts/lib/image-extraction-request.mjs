@@ -69,6 +69,12 @@ export function neighborsFor(pageNumber, pagesByNumber) {
   return out;
 }
 
+/**
+ * `books.summary` is a string on older books and `{ data, … }` on books the enrich lanes wrote; the grounding slices
+ * it as text, so an object threw `bookSummary.slice is not a function` and the page failed (Papin 1695, 2026-11-18).
+ */
+export const summaryText = (s) => (typeof s === 'string' ? s : typeof s?.data === 'string' ? s.data : '');
+
 /** The whole text part of one page's request: book context + prompt + page grounding. */
 export function buildImageExtractionText({ book, page, pagesByNumber, bookSummary }) {
   const grounding = buildPageGrounding({
@@ -76,7 +82,7 @@ export function buildImageExtractionText({ book, page, pagesByNumber, bookSummar
     translation: page?.translation?.data,
     pageNumber: page?.page_number,
     neighbors: neighborsFor(page?.page_number, pagesByNumber),
-    bookSummary: bookSummary ?? book?.summary ?? '',
+    bookSummary: summaryText(bookSummary ?? book?.summary),
     radius: GROUNDING_RADIUS,
   });
   return buildBookContextPrefix(book) + IMAGE_EXTRACTION_PROMPT + grounding;

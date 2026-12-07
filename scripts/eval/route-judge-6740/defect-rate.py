@@ -10,7 +10,7 @@
       (repo root; stdlib only, no model calls; --recheck: defect-rate.mjs recheck's output, for amendment S1)
   python3 scripts/eval/route-judge-6740/defect-rate.py --add-pooled scripts/eval/route-judge-6740/results/defect-rate-2026-10-30
       (pools the later studies in ADD into that score.json's router cells and rewrites defect-rates.json; no --rows)
-  python3 scripts/eval/route-judge-6740/defect-rate.py --store-rows <route-evidence.mjs rows.jsonl.gz> [--coverage <its coverage.json>]
+  python3 scripts/eval/route-judge-6740/defect-rate.py --store-rows <route-evidence.mjs rows.jsonl.gz> [--coverage <its coverage.json>] [--served-rows <served-rows.jsonl.gz>]
       (#8283: the rates build.py decides on, per router cell (with script type) x route, from the whole evidence store)
 
 The rule is RULE.md in --out, committed before this ran (950d1cb75). Writes score.json (everything; prices as Claude points / agy calls,
@@ -602,10 +602,39 @@ def store_rates(cov_path=None, recheck_from='scripts/eval/route-judge-6740/resul
                 for sc in ('print', 'unknown'):
                     cells.setdefault(f'{base}/{sc}', {})[route] = dict(d, carried='2026-10-30 inventory')
     S = json.load(open(recheck_from))
+    served = served_rates(arg('--served-rows'), PR, PH) if arg('--served-rows') else None
     json.dump(dict(_about='Defect rates per 1,000 words of the judged text, per router cell (with script type) x route: scripts/eval/route-evidence.mjs export, the whole evidence store (lanes, tests, QA draws), rows with no tie to the judged text left out (#8283). build.py decides on them. Severity weights and the re-check are rules.json decision_rule and `recheck`.',
                    coverage=json.load(open(cov_path)) if cov_path and os.path.exists(cov_path) else None, recheck=dict(misleads=S['recheck']['misleads']['confirmed_rate'], wrong_text=S['recheck']['wrong_text']['confirmed_rate']),
-                   priors={f'{t}/{s}': v for (t, s), v in PR.items()}, cells=cells), open(RT + 'defect-rates.json', 'w'), indent=1, ensure_ascii=False)
-    print(f"{sum(len(v) for v in cells.values())} routes rated in {len(cells)} cells, from {len(rows)} rows")
+                   priors={f'{t}/{s}': v for (t, s), v in PR.items()}, cells=cells, **({'served_sample': served} if served is not None else {})), open(RT + 'defect-rates.json', 'w'), indent=1, ensure_ascii=False)
+    print(f"{sum(len(v) for v in cells.values())} routes rated in {len(cells)} cells, from {len(rows)} rows" + (f"; served_sample: {sum(len(v) for v in served['cells'].values())} routes in {len(served['cells'])} cells" if served else ''))
+
+
+def served_rates(path, PR, PH):
+    """#1354: served pages (route-evidence.mjs served-rows.jsonl.gz), rated as cells are (the same per-1K counts, the
+    cells' pooled prior per task x severity, a phi of their own, else the task's median), but kept in a block of their
+    own: each page was read under ONE route, on books the check queue chose, so they are UNPAIRED (eval-design.md §7) and
+    build.py only shows them. Every group is kept; `thin` marks one under MIN_PAGES pages with words."""
+    rows, G = [json.loads(l) for l in gzip.open(path, 'rt') if l.strip()], collections.defaultdict(list)
+    for r in rows:
+        G[(r['cell'], r['route'])].append(r)
+    med = {(t, s): PR[(t, s)].get('phi_median', 1.0) for t in ('ocr', 'translation') for s in SEV}
+    rng, cells = random.Random(SEED + 1354), {}
+    for k in sorted(G):
+        rs, task = G[k], task_of(G[k])
+        rw = [r for r in rs if r.get('words')]
+        d = dict(task=task, **summary(rs, SEED + 1354 + sh(k) % 1000))
+        E = sum(r['words'] for r in rw) / 1000
+        for sev in SEV:
+            ph = phi_of(rw, sev) or med[(task, sev)]
+            a, b = posterior(sum(r[f'n_{sev}'] for r in rw), E, ph, PR[(task, sev)])
+            d[sev]['posterior'] = dict(mean=round(a / b, 4), q05=round(gq(a, b, .05, rng), 4), q95=round(gq(a, b, .95, rng), 4), a=round(a, 3), b=round(b, 3), phi=round(ph, 3))
+        n = len(rs)
+        cl = collections.Counter(c for r in rs for c in {x.split(':')[0] for x in r['classes']})
+        cells.setdefault(k[0], {})[k[1]] = dict(task=task, **fields_of(d), accept=d['accept'], wrong_text_pages=d['wrong_text_pages'], classes_k_of_n={c: f'{v}/{n}' for c, v in cl.items()},
+                                                listed=all(r.get('served', {}).get('listed', True) for r in rs), how=dict(collections.Counter(r.get('served', {}).get('how') for r in rs)),
+                                                sources=dict(collections.Counter(r['source'] for r in rs)), thin=len(rw) < MIN_PAGES)
+    return dict(_about='Served pages (#1354): book_checks verdicts (Opus against the image) on pages served at check time, credited to the route that wrote the text the check read (route-evidence.mjs servedCell). UNPAIRED: one route a page, books chosen by the check queue. build.py shows them beside the decision and may hold a cell for a paired test; they never enter `cells` or a decision.',
+                pages=len(rows), cells=cells)
 
 
 def fields_of(d):

@@ -38,6 +38,8 @@
  *        books that already have rights.status=stated) · --concurrency N hosts
  *        (default 6) · --host-interval MS between requests to one host (default 400)
  *        · --all-books (include hidden / artwork; default = visible && pages_count>0)
+ *        · --artworks (museum artworks only, visible and hidden; stored lane; a Commons import's
+ *          licence lives in top-level `commons_license`, read when image_source.license is empty — #1344)
  *        · --per-host N (sample at most N books per manifest host — smoke runs)
  *
  * Sweep rows: one `sweep_log` row per manifest-lane book (sweep
@@ -64,6 +66,7 @@ const FORCE = flag('force');
 const CONCURRENCY = parseInt(opt('concurrency', '6'), 10);
 const HOST_INTERVAL = parseInt(opt('host-interval', '400'), 10);
 const ALL_BOOKS = flag('all-books');
+const ARTWORKS = flag('artworks');
 const PER_HOST = parseInt(opt('per-host', '0'), 10) || 0; // sampling: at most N books per host (spot-checks, smoke runs)
 const SWEEP = 'rights-provenance-2026-09';
 const UA = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org) rights-provenance-backfill';
@@ -76,7 +79,7 @@ await client.connect();
 const db = client.db(process.env.MONGODB_DB || 'bookstore');
 const books = db.collection('books');
 
-const scope = ALL_BOOKS ? { image_source: { $exists: true } } : { visible: true, pages_count: { $gt: 0 }, image_source: { $exists: true } };
+const scope = ARTWORKS ? { resource_type: { $exists: true }, content_type: { $ne: 'book' } } : ALL_BOOKS ? { image_source: { $exists: true } } : { visible: true, pages_count: { $gt: 0 }, image_source: { $exists: true } };
 if (PROVIDERS) scope['image_source.provider'] = { $in: PROVIDERS };
 if (EXCLUDE.length) scope['image_source.provider'] = { ...(scope['image_source.provider'] || {}), $nin: EXCLUDE };
 
@@ -96,7 +99,7 @@ if (LANE === 'stored' || LANE === 'all') {
   // --force re-folds only what THIS lane wrote; it never clobbers a manifest read
   if (FORCE) q['image_source.rights_normalized.source'] = 'importer-license-field'; // never a manifest read
   else q['image_source.rights_normalized'] = { $exists: false };
-  const cursor = books.find(q, { projection: { id: 1, image_source: 1 } }).batchSize(1000);
+  const cursor = books.find(q, { projection: { id: 1, image_source: 1, commons_license: 1 } }).batchSize(1000);
   let n = 0, written = 0;
   const ops = [];
   const flush = async () => { if (!ops.length) return; const r = await books.bulkWrite(ops, { ordered: false }); written += r.modifiedCount; ops.length = 0; };
@@ -104,7 +107,10 @@ if (LANE === 'stored' || LANE === 'all') {
     if (LIMIT && n >= LIMIT) break;
     n++;
     const s = b.image_source || {};
-    const r = classifyStored({ license: s.license, license_url: s.license_url, attribution: s.attribution, rights: s.rights, provider: s.provider });
+    // An artwork imported from Commons states its licence in `commons_license` (LicenseShortName), not image_source.
+    const fromCommons = ARTWORKS && !(typeof s.license === 'string' && s.license.trim()) && typeof b.commons_license === 'string' && b.commons_license.trim();
+    const r = classifyStored({ license: fromCommons ? b.commons_license : s.license, license_url: s.license_url, attribution: s.attribution, rights: s.rights, provider: s.provider });
+    if (fromCommons && r.class_from) r.class_from = 'commons_license';
     // a no-manifest verdict (manifest lane) stands unless the stored value actually classifies
     if (s.rights_normalized?.status === 'no-manifest' && r.class === 'unknown') continue;
     const doc = { ...r, source: 'importer-license-field', manifest_url: null, read_at: now() };

@@ -34,7 +34,7 @@ set -uo pipefail
 REPO_DIR="${REPO_DIR:-/root/sourcelibrary}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 LOG="${LOG:-/var/log/sourcelibrary/backup-mongo-rest.log}"
-NTFY="https://ntfy.sh/sourcelibrary-uptime"
+for NTFY_LIB in "$(cd "$(dirname "$0")" 2>/dev/null && pwd)/../lib/ntfy.sh" /root/sourcelibrary/scripts/lib/ntfy.sh /data/scratch/sl/sourcelibrary/scripts/lib/ntfy.sh; do [ -f "$NTFY_LIB" ] && break; done  # alarm topic + token (#444)
 TAG=mongo-rest
 FILE=bookstore-rest.archive
 mkdir -p "$(dirname "$LOG")"
@@ -47,17 +47,23 @@ COVERED=(books deleted_books pages page_revisions chapter_texts entities first_t
 log() { echo "[$(date -Is)] $1" >> "$LOG"; }
 alert() {
   log "ALERT: $1"
-  curl -s -m 10 -H "Title: Mongo rest backup FAILED ($(hostname))" -H "Priority: high" \
-       -d "$1" "$NTFY" > /dev/null 2>&1 || log "  (ntfy push failed too)"
+  bash "$NTFY_LIB" -s -m 10 -H "Title: Mongo rest backup FAILED ($(hostname))" -H "Priority: high" \
+       -d "$1" > /dev/null 2>&1 || log "  (ntfy push failed too)"
 }
 die() { alert "$1"; log "=== $TAG backup FAILED ==="; exit 1; }
+# The snapshot is good but old ones were not pruned: worth a page, not a FAILED one (v3 #519).
+notice() {
+  log "WARN: $1"
+  bash "$NTFY_LIB" -s -m 10 -H "Title: Mongo rest backup retention did not run ($(hostname))" \
+       -d "$1" > /dev/null 2>&1 || log "  (ntfy push failed too)"
+}
 
 log "=== $TAG backup start ==="
 
 # shellcheck disable=SC1091
 set -a; source "$REPO_DIR/.env.production.local"; set +a
 # shellcheck disable=SC1091
-source /root/.config/restic-hetzner.env
+source "${RESTIC_ENV_FILE:-/root/.config/restic-hetzner.env}"
 [ -n "${MONGODB_URI:-}" ] || die "MONGODB_URI unset"
 [ -n "${RESTIC_REPOSITORY:-}" ] || die "RESTIC_REPOSITORY unset"
 DB="${MONGODB_DB:-bookstore}"
@@ -87,11 +93,22 @@ for c in "${COVERED[@]}"; do ex_args+=(--excludeCollection "$c"); done
 # dump uploads as a clean snapshot.
 # The URI goes in a 0600 --config file, not argv, where `ps` would show the password.
 ( umask 077; printf 'uri: "%s"\n' "$MONGODB_URI" > "$WORK/mongodump.yaml" )
-mongodump --config "$WORK/mongodump.yaml" --db "$DB" "${ex_args[@]}" --numParallelCollections=1 --archive 2>>"$LOG" \
-  | restic backup --stdin --stdin-filename "$FILE" --tag "$TAG" --host "$(hostname)" \
-      --retry-lock 30m --json 2>>"$LOG" | tee "$WORK/restic.json" | grep -v '"status"' >>"$LOG"
-st=("${PIPESTATUS[@]}")
-[ "${st[0]}" -eq 0 ] && [ "${st[1]}" -eq 0 ] || die "mongodump=${st[0]} restic=${st[1]}"
+# A storage error partway through kills restic (the dump then ends on SIGPIPE, 141). It is usually over in
+# minutes, and without a retry the week's backup waits for someone to rerun it (v3 #519). A failing dump is not retried.
+ATTEMPTS="${BACKUP_ATTEMPTS:-3}"
+attempt=1
+while :; do
+  mongodump --config "$WORK/mongodump.yaml" --db "$DB" "${ex_args[@]}" --numParallelCollections=1 --archive 2>>"$LOG" \
+    | restic backup --stdin --stdin-filename "$FILE" --tag "$TAG" --host "$(hostname)" \
+        --retry-lock 30m --json 2>>"$LOG" | tee "$WORK/restic.json" | grep -v '"status"' >>"$LOG"
+  st=("${PIPESTATUS[@]}")
+  [ "${st[0]}" -eq 0 ] && [ "${st[1]}" -eq 0 ] && break
+  [ "${st[1]}" -ne 0 ] && [ "$attempt" -lt "$ATTEMPTS" ] || die "mongodump=${st[0]} restic=${st[1]} (attempt $attempt of $ATTEMPTS)"
+  log "attempt $attempt of $ATTEMPTS failed (mongodump=${st[0]} restic=${st[1]}); retrying in ${BACKUP_RETRY_WAIT_S:-900}s"
+  restic unlock >>"$LOG" 2>&1 || true   # only removes stale locks: this attempt's own, left by the crash
+  sleep "${BACKUP_RETRY_WAIT_S:-900}"
+  attempt=$((attempt + 1))
+done
 snap=$(grep '"message_type":"summary"' "$WORK/restic.json" | sed -E 's/.*"snapshot_id":"([0-9a-f]+)".*/\1/')
 [ -n "$snap" ] || die "restic reported no snapshot id"
 log "snapshot $snap written"
@@ -103,14 +120,17 @@ restic dump --retry-lock 30m "$snap" "$FILE" 2>>"$LOG" \
 vst=("${PIPESTATUS[@]}")
 summary=$(node -e 'const v=JSON.parse(require("fs").readFileSync(process.argv[1]));console.log(`ok=${v.ok} collections=${v.names} docs=${v.total} bytes=${v.bytes} problems=${JSON.stringify(v.problems)}`)' "$WORK/verify.json" 2>/dev/null)
 log "rehearsal $snap: $summary"
-mkdir -p /var/log/sourcelibrary/backup-rehearsals
-cp "$WORK/verify.json" "/var/log/sourcelibrary/backup-rehearsals/$TAG-$(date -u +%F)-$snap.json"
+REHEARSALS="${REHEARSAL_DIR:-/var/log/sourcelibrary/backup-rehearsals}"
+mkdir -p "$REHEARSALS"
+cp "$WORK/verify.json" "$REHEARSALS/$TAG-$(date -u +%F)-$snap.json"
 [ "${vst[0]}" -eq 0 ] && [ "${vst[1]}" -eq 0 ] || die "rehearsal failed for $snap: restic-dump=${vst[0]} verify=${vst[1]} $summary"
 
 # Retention for THIS tag only. Never a bare `restic forget`: other tags in this
 # repo have their own policies, and `transcripts` is never pruned.
+# A crashed run anywhere leaves a lock that blocks every prune until removed; unlock takes only stale ones (v3 #519).
+restic unlock >>"$LOG" 2>&1 || log "WARN: restic unlock returned non-zero"
 restic forget --tag "$TAG" --host "$(hostname)" --keep-weekly 8 --keep-monthly 12 --prune --retry-lock 30m >>"$LOG" 2>&1 \
-  || log "WARN: forget/prune returned non-zero"
+  || notice "restic forget/prune for $TAG returned non-zero; snapshot $snap is fine, old snapshots were not pruned. See $LOG"
 restic snapshots --tag "$TAG" --compact >>"$LOG" 2>&1 || true
 
 log "=== $TAG backup OK — $snap ==="

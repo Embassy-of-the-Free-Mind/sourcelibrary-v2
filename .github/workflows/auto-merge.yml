@@ -2,7 +2,8 @@ name: Auto-merge tier:auto PRs
 
 # Merges ONE green `tier:auto` PR per run (scripts/maintenance/auto-merge.mjs):
 # test + DCO green, next-build not failed, no `blocked`, settled ≥10 min (main-quiet gap removed 2026-11-13: merges build nothing since #7008; was: one
-# Vercel build at a time), entities-sweep interlock clear. `tier:hold` PRs are
+# Vercel build at a time; the entities interlock left the merge on 2026-11-24, #837:
+# release.yml runs it before the build). `tier:hold` PRs are
 # never touched — a human merges those. Labels come from pr-tier.yml.
 #
 # To stop a specific PR: add the `blocked` label. To stop everything: disable

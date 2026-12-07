@@ -1,0 +1,29 @@
+{
+ "apply": true,
+ "strips": {
+  "verdicts": 60,
+  "rows": 60,
+  "inserted": 60,
+  "already": 0,
+  "n_failed": 0,
+  "failed": [],
+  "verdict_counts": {
+   "show": 31,
+   "caveat": 19,
+   "fix": 10
+  }
+ },
+ "two-read": {
+  "verdicts": 60,
+  "rows": 60,
+  "inserted": 60,
+  "already": 0,
+  "n_failed": 0,
+  "failed": [],
+  "verdict_counts": {
+   "caveat": 22,
+   "show": 35,
+   "fix": 3
+  }
+ }
+}

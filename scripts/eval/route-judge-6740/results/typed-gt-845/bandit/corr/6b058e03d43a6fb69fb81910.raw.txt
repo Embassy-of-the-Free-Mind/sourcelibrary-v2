@@ -1,0 +1,18 @@
+<<<BEGIN>>>
+<scan-quality>good</scan-quality>
+<language>Literary Chinese (hanmun)</language>
+<script>printed</script>
+<page-type>text</page-type>
+<warning>Only part of the fold strip (版心) shows at the left edge, so the title and leaf number cannot be read reliably and are not recorded.</warning>
+金州韋指揮宅畫鷹馬走筆
+坐客咨嗟看畫鷹風霜滿壁欲揚翎君王羽獵
+鍾山下賤介何時獻海青
+聞角
+畫角吹殘入渺茫髙空過鴈亦回翔一聲半夜
+梅花弄斷盡遼東壯士膓
+安市城懷古
+黄金殿上坐𡸁衣百戰雄心不自持想見太宗
+親駕日宛如馮婦下車時
+揚子江
+<vocab>金州, 韋指揮, 畫鷹, 鍾山, 海青, 畫角, 梅花弄, 遼東, 安市城, 太宗, 馮婦, 揚子江</vocab>
+<<<END>>>

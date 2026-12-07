@@ -113,19 +113,19 @@ describe('/text: a protected partner book', () => {
     expect(numbers((await call('b', '', browser)).body).length).toBe(100);
   });
 
-  it('is the first 20% for a crawler that names itself, wherever it asks to start', async () => {
+  it('is the free sample (10 pages of 100) for a crawler that names itself, wherever it asks to start', async () => {
     // A key-less script is refused before the book is read (see below); a declared
-    // crawler with a verified identity is not anon, so it still meets the 20% clamp.
+    // crawler with a verified identity is not anon, so it still meets the free-sample clamp.
     const crawler = { 'user-agent': 'GPTBot/1.2' };
     const whole = await call('b', '', crawler, { kind: 'bot', bot: 'gptbot' });
-    expect(Math.max(...numbers(whole.body))).toBe(20);
+    expect(Math.max(...numbers(whole.body))).toBe(10);
     expect(whole.body.bot_access).toBeTruthy();
     expect(numbers((await call('b', 'from=50&to=90', crawler, { kind: 'bot', bot: 'gptbot' })).body)).toEqual([]);
   });
 
   it('gets no whole book by asking for its one chapter', async () => {
     const { body } = await call('b', 'chapter=0', { 'user-agent': 'GPTBot/1.2' }, { kind: 'bot', bot: 'gptbot' });
-    expect(Math.max(...numbers(body))).toBe(20);
+    expect(Math.max(...numbers(body))).toBe(10);
   });
 
   it('comes a window at a time to a proven assistant reading for a person, which is told where to go next', async () => {

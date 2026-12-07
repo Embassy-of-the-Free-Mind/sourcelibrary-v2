@@ -1,0 +1,9 @@
+[Unit]
+Description=Guard for the first copy from Supabase every 10 minutes (v3 #969)
+
+[Timer]
+OnCalendar=*:02/10
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

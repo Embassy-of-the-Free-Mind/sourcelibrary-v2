@@ -1,0 +1,313 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "route",
+  "issue": 1548,
+  "stage": "ocr",
+  "languages": [
+   "la",
+   "en"
+  ],
+  "baseline": "hydrogen",
+  "arms": [
+   "hydrogen",
+   "haiku"
+  ],
+  "_arms": "hydrogen = Gemini 4 Hydrogen Low, fresh read from the image, the page inside its block of 4 consecutive scans, 4 pages a call (cli-ocr.mjs read --per-call=4, the live re-read lane's read), through agy-guard on l7a's derek pool. haiku = claude-ocr.mjs --model=haiku, 1 page a call, the production-pairs challenger reader, on l7a's Claude login (team@). Both --fresh, no apply.",
+  "cells": {
+   "latin-lite/print": 32,
+   "latin-flash3/print": 28,
+   "english-lite/print": 60
+  },
+  "batch": {
+   "pages_per_call": 4,
+   "tested": "scripts/eval/experiments/2026-10-27-agy-ocr-pages-per-call-6740.md",
+   "_note": "the hydrogen arm reads 4 a call as its lane does (V4, PR #8000); the haiku arm 1 a call, as production pairs runs it"
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": null
+  },
+  "judge": "Opus 5.5 through claude -p (judge.mjs judge --judge=claude-p), MAX_THINKING_TOKENS=0, one output a call, page image open, arm names blind; a page whose two reads are identical after whitespace folding is judged once and the verdict counted for both arms",
+  "rule": "#1548, stated before the run: Haiku passes in a cell when its acceptance is not more than 5 points below Hydrogen's and its wrong text is not above the bar's by more than 0.15 per 1,000 words (router-optimization-paper.md), AND it costs at least a third less per usable page",
+  "feeds": "route",
+  "router_evidence": "latin-lite/print, latin-flash3/print, english-lite/print (new row): haiku-read@1 and agy-h4-low@4-read, both off-menu stages",
+  "seed": "1548",
+  "waive": {}
+ },
+ "judges": {
+  "opus": {
+   "cells": {
+    "latin-lite/print": {
+     "routes": {
+      "hydrogen": {
+       "n": 32,
+       "books": 32,
+       "unjudged": 0,
+       "accept": "27/32",
+       "accept_wilson": [
+        0.682,
+        0.931
+       ],
+       "accept_by_book": [
+        0.719,
+        0.969
+       ],
+       "wrong_text_pages": "5/32",
+       "wrong_text_wilson": [
+        0.069,
+        0.318
+       ],
+       "fidelity_mean": 4.22,
+       "counts": true,
+       "words": 15541,
+       "misleads_per_1k": 2.83,
+       "wrong_text_per_1k": 0.71
+      },
+      "haiku": {
+       "n": 32,
+       "books": 32,
+       "unjudged": 0,
+       "accept": "11/32",
+       "accept_wilson": [
+        0.204,
+        0.517
+       ],
+       "accept_by_book": [
+        0.188,
+        0.5
+       ],
+       "wrong_text_pages": "19/32",
+       "wrong_text_wilson": [
+        0.423,
+        0.745
+       ],
+       "fidelity_mean": 3.53,
+       "counts": true,
+       "words": 16567,
+       "misleads_per_1k": 4.89,
+       "wrong_text_per_1k": 2.47
+      }
+     },
+     "controls": {
+      "hydrogen": {
+       "n": 2,
+       "passed": true
+      },
+      "haiku": {
+       "n": 2,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 6,
+      "accept_flips": "0/6",
+      "flip_rate": 0,
+      "fidelity_abs_diff": 0.33
+     },
+     "against_baseline": {
+      "hydrogen -> haiku": {
+       "shared_pages": 32,
+       "better": "1/32",
+       "worse": "19/32",
+       "accept_gained": 0,
+       "accept_lost": 16,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": -0.69
+      }
+     }
+    },
+    "latin-flash3/print": {
+     "routes": {
+      "hydrogen": {
+       "n": 28,
+       "books": 28,
+       "unjudged": 0,
+       "accept": "26/28",
+       "accept_wilson": [
+        0.774,
+        0.98
+       ],
+       "accept_by_book": [
+        0.821,
+        1
+       ],
+       "wrong_text_pages": "1/28",
+       "wrong_text_wilson": [
+        0.006,
+        0.177
+       ],
+       "fidelity_mean": 4.54,
+       "counts": true,
+       "words": 8070,
+       "misleads_per_1k": 0.62,
+       "wrong_text_per_1k": 0.12
+      },
+      "haiku": {
+       "n": 27,
+       "books": 27,
+       "unjudged": 0,
+       "accept": "18/27",
+       "accept_wilson": [
+        0.478,
+        0.814
+       ],
+       "accept_by_book": [
+        0.481,
+        0.815
+       ],
+       "wrong_text_pages": "2/27",
+       "wrong_text_wilson": [
+        0.021,
+        0.234
+       ],
+       "fidelity_mean": 4.11,
+       "counts": true,
+       "words": 8344,
+       "misleads_per_1k": 4.31,
+       "wrong_text_per_1k": 0.36
+      }
+     },
+     "controls": {
+      "hydrogen": {
+       "n": 2,
+       "passed": true
+      },
+      "haiku": {
+       "n": 2,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 6,
+      "accept_flips": "0/6",
+      "flip_rate": 0,
+      "fidelity_abs_diff": 0
+     },
+     "against_baseline": {
+      "hydrogen -> haiku": {
+       "shared_pages": 27,
+       "better": "2/27",
+       "worse": "14/27",
+       "accept_gained": 2,
+       "accept_lost": 9,
+       "accept_sign_test_p": 0.07,
+       "fidelity_diff": -0.44
+      }
+     }
+    },
+    "english-lite/print": {
+     "routes": {
+      "hydrogen": {
+       "n": 60,
+       "books": 60,
+       "unjudged": 0,
+       "accept": "53/60",
+       "accept_wilson": [
+        0.778,
+        0.942
+       ],
+       "accept_by_book": [
+        0.8,
+        0.95
+       ],
+       "wrong_text_pages": "4/60",
+       "wrong_text_wilson": [
+        0.026,
+        0.159
+       ],
+       "fidelity_mean": 4.7,
+       "counts": true,
+       "words": 22566,
+       "misleads_per_1k": 0.35,
+       "wrong_text_per_1k": 0.18
+      },
+      "haiku": {
+       "n": 59,
+       "books": 59,
+       "unjudged": 0,
+       "accept": "50/59",
+       "accept_wilson": [
+        0.735,
+        0.918
+       ],
+       "accept_by_book": [
+        0.746,
+        0.932
+       ],
+       "wrong_text_pages": "5/59",
+       "wrong_text_wilson": [
+        0.037,
+        0.184
+       ],
+       "fidelity_mean": 4.54,
+       "counts": true,
+       "words": 23446,
+       "misleads_per_1k": 1.54,
+       "wrong_text_per_1k": 0.47
+      }
+     },
+     "controls": {
+      "hydrogen": {
+       "n": 2,
+       "passed": true
+      },
+      "haiku": {
+       "n": 2,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 6,
+      "accept_flips": "0/6",
+      "flip_rate": 0,
+      "fidelity_abs_diff": 0
+     },
+     "against_baseline": {
+      "hydrogen -> haiku": {
+       "shared_pages": 59,
+       "better": "4/59",
+       "worse": "19/59",
+       "accept_gained": 4,
+       "accept_lost": 7,
+       "accept_sign_test_p": 0.55,
+       "fidelity_diff": -0.17
+      }
+     }
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "6 arm(s), one page per book each",
+   "waived": false
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque, packet fields carry no arm name",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "controls for all 6 arm(s)",
+   "waived": false
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "18 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "4 pages a call; tested: scripts/eval/experiments/2026-10-27-agy-ocr-pages-per-call-6740.md",
+   "waived": false
+  }
+ ]
+}

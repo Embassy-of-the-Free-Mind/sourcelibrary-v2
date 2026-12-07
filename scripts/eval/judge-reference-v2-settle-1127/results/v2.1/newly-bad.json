@@ -1,0 +1,151 @@
+{
+ "opus": {
+  "newly_bad_on_v2": 11,
+  "stay_bad_on_v21": 7,
+  "stay": [
+   {
+    "key": "ch-c24085ace29bd",
+    "A_rej": false,
+    "B_rej": false
+   },
+   {
+    "key": "ch-ca05bceee77db",
+    "A_rej": false,
+    "B_rej": true
+   },
+   {
+    "key": "ch-c13b35f86eb46",
+    "A_rej": false,
+    "B_rej": true
+   },
+   {
+    "key": "ch-c5e55a2edb3d8",
+    "A_rej": false,
+    "B_rej": false
+   },
+   {
+    "key": "ty-la-6a432b29e797132cc665b266",
+    "A_rej": true,
+    "B_rej": true
+   },
+   {
+    "key": "ty-zh-6a3cbfedf9474f825c16c6aa",
+    "A_rej": false,
+    "B_rej": false
+   },
+   {
+    "key": "ty-zh-6a3cea6e1b8b95f7c4221e2a",
+    "A_rej": false,
+    "B_rej": false
+   }
+  ],
+  "left": [
+   {
+    "key": "ch-c3723f31430c8",
+    "A_rej": false,
+    "B_rej": true
+   },
+   {
+    "key": "ch-c6a83a49495ce",
+    "A_rej": false,
+    "B_rej": false
+   },
+   {
+    "key": "ty-ge-6a426abd28e9db2e39bfe99e",
+    "A_rej": false,
+    "B_rej": false
+   },
+   {
+    "key": "ty-en-69e75402095c302d3fddcd4b",
+    "A_rej": true,
+    "B_rej": false
+   }
+  ],
+  "flips_v2_to_v21": {
+   "bad_to_good": 5,
+   "good_to_bad": 0
+  }
+ },
+ "flash": {
+  "newly_bad_on_v2": 14,
+  "stay_bad_on_v21": 9,
+  "stay": [
+   {
+    "key": "ch-caba7900f4980",
+    "A_rej": true,
+    "B_rej": false
+   },
+   {
+    "key": "ch-c24085ace29bd",
+    "A_rej": false,
+    "B_rej": false
+   },
+   {
+    "key": "ch-ccedda3931036",
+    "A_rej": true,
+    "B_rej": false
+   },
+   {
+    "key": "ty-en-695690527df2d231f8f9a858",
+    "A_rej": false,
+    "B_rej": true
+   },
+   {
+    "key": "ty-la-6a432b29e797132cc665b266",
+    "A_rej": true,
+    "B_rej": true
+   },
+   {
+    "key": "ty-zh-6a3cbfedf9474f825c16c6aa",
+    "A_rej": false,
+    "B_rej": false
+   },
+   {
+    "key": "ty-zh-6a3c68daaf3c49b59c5dd161",
+    "A_rej": false,
+    "B_rej": true
+   },
+   {
+    "key": "ty-zh-6a3c73a801fe4f593c1ea429",
+    "A_rej": false,
+    "B_rej": true
+   },
+   {
+    "key": "ty-zh-6a3c645e39b4508b04e2672d",
+    "A_rej": true,
+    "B_rej": true
+   }
+  ],
+  "left": [
+   {
+    "key": "ch-cb9ea2f464dbb",
+    "A_rej": true,
+    "B_rej": false
+   },
+   {
+    "key": "ch-c57ae17885fba",
+    "A_rej": false,
+    "B_rej": true
+   },
+   {
+    "key": "ch-cd3eab25d98fb",
+    "A_rej": false,
+    "B_rej": false
+   },
+   {
+    "key": "ch-cfb647f769a0a",
+    "A_rej": false,
+    "B_rej": false
+   },
+   {
+    "key": "ty-en-69e75402095c302d3fddcd4b",
+    "A_rej": true,
+    "B_rej": false
+   }
+  ],
+  "flips_v2_to_v21": {
+   "bad_to_good": 7,
+   "good_to_bad": 0
+  }
+ }
+}

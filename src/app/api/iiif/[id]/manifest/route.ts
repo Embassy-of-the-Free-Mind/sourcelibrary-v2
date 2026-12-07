@@ -24,8 +24,10 @@ import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 import { API_LIMITS } from '@/lib/api-limits';
 import { extractImageService } from '@/lib/iiif-image-service';
 import { iiifCanvasId } from '@/lib/iiif-refs';
+import { buildManifestSeeAlso } from '@/lib/iiif-see-also';
 import { getBookIndexFields, type BookIndexProjectionField } from '@/lib/book-index';
 import { displayedImageRights, libraryRightsUri } from '@/lib/types/image-source';
+import { citableUstcId, type UstcCitationInput } from '@/lib/ustc-citation';
 
 /** The manifest's `summary` reads `index.bookSummary.brief` and nothing else off the index (#5184). */
 const MANIFEST_INDEX_FIELDS: readonly BookIndexProjectionField[] = ['bookSummary'];
@@ -330,10 +332,12 @@ export async function GET(
         value: { none: [book.format] },
       });
     }
-    if (book.ustc_id) {
+    // Edition-verified USTC numbers only (#1685).
+    const ustcId = citableUstcId(book as UstcCitationInput);
+    if (ustcId) {
       metadata.push({
         label: { en: ['USTC'] },
-        value: { none: [`<a href="https://www.ustc.ac.uk/editions/${book.ustc_id}">${book.ustc_id}</a>`] },
+        value: { none: [`<a href="https://www.ustc.ac.uk/editions/${ustcId}">${ustcId}</a>`] },
       });
     }
     if (book.doi) {
@@ -575,14 +579,7 @@ export async function GET(
         },
       ],
 
-      seeAlso: [
-        {
-          id: `${BASE}/api/books/${id}`,
-          type: 'Dataset',
-          label: { en: ['Book metadata (JSON)'] },
-          format: 'application/json',
-        },
-      ],
+      seeAlso: buildManifestSeeAlso(id, book.image_source?.iiif_manifest),
 
       items: canvases,
     };
@@ -616,16 +613,6 @@ export async function GET(
           format: 'image/jpeg',
         },
       ];
-    }
-
-    // Link to original IIIF manifest if we imported from one
-    if (book.image_source?.iiif_manifest) {
-      (manifest.seeAlso as unknown[]).push({
-        id: book.image_source.iiif_manifest,
-        type: 'Manifest',
-        label: { en: ['Original IIIF manifest'] },
-        format: 'application/ld+json',
-      });
     }
 
     // Content Search service (only if book has OCR)

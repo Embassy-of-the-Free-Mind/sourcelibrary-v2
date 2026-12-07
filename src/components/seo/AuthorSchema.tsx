@@ -1,5 +1,6 @@
 import { BASE_URL } from './schema-utils';
 import { jsonLdHtml } from '@/lib/json-ld';
+import { bookNodeId, personNodeId } from '@/lib/jsonld';
 
 interface AuthorSchemaProps {
   authorName: string;
@@ -12,7 +13,8 @@ interface AuthorSchemaProps {
   wikidataId?: string;
   viafId?: string;
   lcnafId?: string;
-  gndId?: string;
+  /** GND ids from the author thesaurus (`authors.gnd_ids`); a person can carry more than one. */
+  gndIds?: string[];
   portraitUrl?: string | null;
   workCount: number;
   sampleWorks?: Array<{ id: string; slug?: string; title: string; published?: string }>;
@@ -45,7 +47,7 @@ export default function AuthorSchema({
   wikidataId,
   viafId,
   lcnafId,
-  gndId,
+  gndIds,
   portraitUrl,
   workCount,
   sampleWorks,
@@ -58,20 +60,20 @@ export default function AuthorSchema({
   if (wikidataId) sameAs.push(`https://www.wikidata.org/wiki/${wikidataId}`);
   if (viafId) sameAs.push(`https://viaf.org/viaf/${viafId}`);
   if (lcnafId) sameAs.push(`https://id.loc.gov/authorities/names/${lcnafId}`);
-  if (gndId) sameAs.push(`https://d-nb.info/gnd/${gndId}`);
+  for (const g of gndIds ?? []) sameAs.push(`https://d-nb.info/gnd/${g}`);
 
   const identifiers: Array<Record<string, string>> = [];
   if (wikidataId) identifiers.push({ '@type': 'PropertyValue', propertyID: 'wikidata', value: wikidataId });
   if (viafId) identifiers.push({ '@type': 'PropertyValue', propertyID: 'viaf', value: viafId });
   if (lcnafId) identifiers.push({ '@type': 'PropertyValue', propertyID: 'lcnaf', value: lcnafId });
-  if (gndId) identifiers.push({ '@type': 'PropertyValue', propertyID: 'gnd', value: gndId });
+  for (const g of gndIds ?? []) identifiers.push({ '@type': 'PropertyValue', propertyID: 'gnd', value: g });
 
   // Life dates and a portrait are claims about a human being; an Organization
   // gets neither, even when the underlying entity row happens to carry them.
   const isPerson = entityType === 'Person';
   const person: Record<string, unknown> = {
     '@type': isPerson ? 'Person' : 'Organization',
-    '@id': `${pageUrl}#person`,
+    '@id': personNodeId(authorSlug),
     name: authorName,
     ...(description && { description }),
     ...(aliases && aliases.length > 0 && { alternateName: aliases }),
@@ -85,7 +87,8 @@ export default function AuthorSchema({
   if (sampleWorks && sampleWorks.length > 0) {
     person.subjectOf = sampleWorks.slice(0, 10).map(w => ({
       '@type': 'Book',
-      '@id': `${BASE_URL}/book/${w.slug || w.id}`,
+      '@id': bookNodeId(w.id),
+      url: `${BASE_URL}/book/${w.slug || w.id}`,
       name: w.title,
       ...(w.published && { datePublished: w.published }),
     }));
@@ -100,7 +103,7 @@ export default function AuthorSchema({
     url: pageUrl,
     name: `${authorName} | Source Library`,
     ...(description && { description }),
-    ...(entityType !== 'none' && { mainEntity: { '@id': `${pageUrl}#person` } }),
+    ...(entityType !== 'none' && { mainEntity: { '@id': personNodeId(authorSlug) } }),
   };
 
   const breadcrumbList = {

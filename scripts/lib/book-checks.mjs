@@ -10,7 +10,9 @@
  *     scripts/eval/methods/<method_id>.md (the registry; a check of an unregistered method is not recorded);
  *   - which pages were read: pages_read, page numbers;
  *   - who read them, and how: reader { kind: model | human | detector, model | role, image_opened: true | false |
- *     'unrecorded' } — a model's verdict must never read as a person's, nor a text-only read as an image read;
+ *     'unrecorded', via?, pool? } — a model's verdict must never read as a person's, nor a text-only read as an image
+ *     read; `via` (claude-p | agy) and `pool` (the agy account) say how a model was reached (v3 #553);
+ *     `calls` is the number of judge calls the row cost, failed attempts included (v3 #604; absent on rows before it);
  *   - the verdict: show | caveat | fix;
  *   - where the evidence is: evidence_path (repo-relative, `ops:<path>` for the private ops repo, or `box:<host>:<path>`
  *     for a cron lane that cannot commit: the file has a lifetime, so such a row carries the record itself in page_notes);
@@ -51,8 +53,15 @@ import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { exposureProblems, kindProblems, pageExposure as livePageExposure } from './review-vocabulary.mjs';
 import { contentHash } from './write-provenance.mjs';
+import { SEVERITY_V2, severityV2Problems } from './severity-rubric.mjs';
 
 export const COLLECTION = 'book_checks';
+/**
+ * Rows that judged page TEXT (#1869). A catalogue check (`frame.subject: 'catalogue'`: ustc-imprint-byeye,
+ * ustc-edition-byeye) read the imprint against the record, not the text, so QA coverage and QA draws must not count
+ * it as a book whose text was checked. Add it to any query that asks "has this book's text been checked?".
+ */
+export const TEXT_CHECK_FILTER = Object.freeze({ 'frame.subject': { $ne: 'catalogue' } });
 export const VERDICTS = ['show', 'caveat', 'fix'];
 export const READER_KINDS = ['model', 'human', 'detector'];
 export const FINDING_STAGES = ['ocr', 'translation', 'other'];
@@ -105,6 +114,10 @@ export function buildBookCheck(input = {}, { methodsDir = METHODS_DIR } = {}) {
     if (!READER_KINDS.includes(reader.kind)) p.push(`reader.kind (${READER_KINDS.join(' | ')})`);
     if (!nonEmpty(reader.model) && !nonEmpty(reader.role)) p.push('reader.model or reader.role');
     if (![true, false, 'unrecorded'].includes(reader.image_opened)) p.push("reader.image_opened (true | false | 'unrecorded')");
+    // v3 #553: how a model reader was reached (`via`: claude-p | agy) and on which account (`pool`), when recorded.
+    for (const k of ['via', 'pool']) if (reader[k] !== undefined && !nonEmpty(reader[k])) p.push(`reader.${k}, when given, is a non-empty string`);
+    // v3 #604: how many judge calls this row cost (failed attempts included), so QA spend is counted, not estimated.
+    if (reader.calls !== undefined && !(Number.isInteger(reader.calls) && reader.calls > 0)) p.push('reader.calls, when given, is a positive integer');
   }
   if (!VERDICTS.includes(verdict)) p.push(`verdict (${VERDICTS.join(' | ')})`);
   if (!nonEmpty(evidence_path)) p.push('evidence_path');
@@ -135,7 +148,7 @@ export function buildBookCheck(input = {}, { methodsDir = METHODS_DIR } = {}) {
     run_id,
     ...(frame !== undefined ? { frame } : {}),
     pages_read: [...pages_read],
-    reader: { kind: reader.kind, ...(reader.model ? { model: reader.model } : {}), ...(reader.role ? { role: reader.role } : {}), image_opened: reader.image_opened },
+    reader: { kind: reader.kind, ...(reader.model ? { model: reader.model } : {}), ...(reader.role ? { role: reader.role } : {}), image_opened: reader.image_opened, ...(reader.via ? { via: reader.via } : {}), ...(reader.pool ? { pool: reader.pool } : {}), ...(reader.calls ? { calls: reader.calls } : {}) },
     verdict,
     ...(verdict_source ? { verdict_source } : {}),
     ...(classes ? { classes: [...new Set(classes)] } : {}),
@@ -184,6 +197,8 @@ export const PAGE_OUTCOMES = ['clean', 'minor', 'serious'];
  * What is wrong with a page_notes value (#7896), as a list of strings (empty = valid). page_notes is the qualitative
  * record: one entry per page read, clean pages included — the reader's own note on the page and every defect it named,
  * minor ones too — { page_number, note?, fidelity?, accepted?, outcome?, verdict?, defects: [{ severity, what, class?, quote? }] }.
+ * From #656 a defect may instead carry the rubric grade, severity_v2 (critical | major | minor) and severity_v2_sure
+ * (scripts/lib/severity-rubric.mjs): paired-fifths-check v3 writes only those; the back-score adds them beside severity.
  * outcome (clean | minor | serious) and verdict (the method's own word for the page) are what a page-level reader of this
  * collection counts (#6557); recordPageVerdicts() always writes them.
  */
@@ -205,7 +220,10 @@ export function pageNoteProblems(notes, pagesRead) {
     if (n.verdict !== undefined && !nonEmpty(n.verdict)) p.push(`${at}: verdict, when given, is a non-empty string`);
     if (!Array.isArray(n.defects)) { p.push(`${at}: defects must be a list ([] for none)`); continue; }
     for (const d of n.defects) {
-      if (!d || !NOTE_SEVERITIES.includes(d.severity)) p.push(`${at}: defects[].severity (${NOTE_SEVERITIES.join(' | ')})`);
+      // #656: a defect graded on the rubric at check time (paired-fifths-check v3) carries severity_v2 + severity_v2_sure
+      // and no old-scale severity; a back-scored one carries both. Either way it has one valid scale.
+      if (!d || !(NOTE_SEVERITIES.includes(d.severity) || (d.severity === undefined && d.severity_v2 !== undefined))) p.push(`${at}: defects[].severity (${NOTE_SEVERITIES.join(' | ')}) or a severity_v2 grade`);
+      if (d) p.push(...severityV2Problems(d, `${at}: defects[]`));
       if (!d || !nonEmpty(d.what)) p.push(`${at}: defects[].what`);
       else for (const k of ['class', 'quote']) if (d[k] !== undefined && !nonEmpty(d[k])) p.push(`${at}: defects[].${k}, when given, is a non-empty string`);
     }
@@ -227,6 +245,31 @@ export async function attachPageFindings(db, { book_id, method_id, run_id, pages
     { $set: { page_findings, page_findings_attached_at: new Date(), page_findings_attached_by: basename(process.argv[1] || 'unknown') } },
   );
   return { attached: r.modifiedCount === 1 };
+}
+
+/**
+ * Add the #656 severity grade to stored defects (the back-score of rows written before the rubric). Write-once, as
+ * attachPageFindings: each write requires the defect to have no severity_v2 yet, and requires its stored quote and what
+ * to be the ones the grade was given, so an index can never land on another defect. The old `severity` is never
+ * touched. items: [{ row (the row's _id), pi, di, quote, what, severity_v2, severity_v2_sure, severity_v2_by: { model,
+ * method, at } }]. Returns { attached, not_written } (not_written: already graded, or the defect is not the one graded).
+ */
+export async function attachSeverityV2(db, items) {
+  if (!db || typeof db.collection !== 'function') throw new TypeError('attachSeverityV2: first argument must be a connected Mongo db handle');
+  const { ObjectId } = await import('mongodb');
+  const ops = items.map((it, i) => {
+    const bad = [...severityV2Problems(it, `item ${i}`), !(Number.isInteger(it.pi) && Number.isInteger(it.di)) && `item ${i}: pi and di`,
+      !(it.severity_v2_by && nonEmpty(it.severity_v2_by.method) && it.severity_v2_by.at instanceof Date) && `item ${i}: severity_v2_by { model, method, at }`].filter(Boolean);
+    if (bad.length) throw new TypeError(`severity_v2 refused: ${bad.join('; ')}`);
+    const at = `page_notes.${it.pi}.defects.${it.di}`;
+    const same = (k) => (it[k] == null ? { [`${at}.${k}`]: { $exists: false } } : { [`${at}.${k}`]: it[k] });
+    const id = /^[0-9a-f]{24}$/.test(String(it.row)) ? { $in: [new ObjectId(String(it.row)), String(it.row)] } : it.row;
+    return { updateOne: { filter: { _id: id, ...same('quote'), ...same('what'), [`${at}.severity`]: { $exists: true }, [`${at}.severity_v2`]: { $exists: false } },
+      update: { $set: { [`${at}.severity_v2`]: it.severity_v2, [`${at}.severity_v2_sure`]: it.severity_v2_sure, [`${at}.severity_v2_by`]: it.severity_v2_by } } } };
+  });
+  if (!ops.length) return { attached: 0, not_written: 0 };
+  const r = await db.collection(COLLECTION).bulkWrite(ops, { ordered: false });
+  return { attached: r.modifiedCount, not_written: ops.length - r.modifiedCount };
 }
 
 /**
@@ -288,8 +331,126 @@ export function provenanceFromPage(r, source) {
 }
 
 const WORST = (verdicts) => VERDICTS.filter((v) => verdicts.includes(v)).pop();
-const PAGE_RECORD = { _id: 0, id: 1, book_id: 1, page_number: 1, 'ocr.data': 1, 'ocr.model': 1, 'ocr.source': 1, 'ocr.updated_at': 1, 'ocr.prompt_version': 1,
-  'translation.data': 1, 'translation.model': 1, 'translation.source': 1, 'translation.updated_at': 1, 'translation.content_hash': 1 };
+/** The subfields pageProvenanceEntry() reads: the grader's (GRADE_SUBFIELDS) plus the correction markers. */
+const PROVENANCE_SUBFIELDS = ['source', 'model', 'prompt_version', 'prompt_id', 'prompt_hash', 'batch_job_id', 'engine', 'updated_at', 'generated_at', 'edited_at', 'edited_by',
+  'correction', 'ia', 'text_edition', 'text_source', 'pipeline', 'code_version', 'content_hash', 'lane', 'corrected_from'];
+export const PAGE_PROVENANCE_PROJECTION = Object.fromEntries(['ocr', 'translation'].flatMap((f) => [`${f}.data`, ...PROVENANCE_SUBFIELDS.map((k) => `${f}.${k}`)]).map((k) => [k, 1]));
+const PAGE_RECORD = { _id: 0, id: 1, book_id: 1, page_number: 1, 'translation.text': 1, ...PAGE_PROVENANCE_PROJECTION };
+
+// ── frame.page_provenance (v3 #581): what wrote the text of each page judged, for the by-model analysis ──
+
+/** Grades (scripts/audit/provenance-grades.mjs, #201) under which the page itself names what wrote the text. */
+export const KNOWN_GRADES = new Set(['recorded', 'recorded_on_page', 'imported', 'human']);
+/** Pages written before this have thin provenance (#201): their model counts only when the page itself records it. */
+export const PROVENANCE_FLOOR = new Date('2026-09-28T00:00:00Z');
+const CORRECTION_LABEL = /correct|repair|adjudicat|fix/i;
+
+/**
+ * The correction passes that touched a field, from the field itself: a correction pipeline or lane label
+ * (agy-correct-lite-7558, tib-correct-6560), a repair sweep's source, `corrected_from` (the grounded corrector), a
+ * volunteer `correction` block, an engine's adjudication. [] = none recorded. Labels, not a judgement of the pass.
+ */
+export function correctionPasses(sub) {
+  if (!sub || typeof sub !== 'object') return [];
+  const out = [];
+  for (const k of ['pipeline', 'lane', 'source']) if (typeof sub[k] === 'string' && CORRECTION_LABEL.test(sub[k])) out.push(sub[k]);
+  if (sub.source === 'volunteer-correction' || (sub.correction && typeof sub.correction === 'object')) out.push('volunteer-correction');
+  if (typeof sub.corrected_from === 'string' && sub.corrected_from) out.push(`corrected from ${sub.corrected_from}`);
+  const e = sub.engine;
+  if (e && typeof e === 'object') {
+    if (e.adjudication) out.push('adjudication');
+    if (e.corrected === true) out.push(`${e.name ?? 'engine'} corrected`);
+  }
+  return [...new Set(out)];
+}
+
+/** The dominant writing system of a text: the script most of its letters are in ('Latin', 'Han', 'Hebrew', …), or null. */
+export function dominantScript(text, scriptOf) {
+  const n = new Map();
+  for (const ch of String(text ?? '').replace(/<[^>]*>/g, ' ')) {
+    if (!/\p{L}/u.test(ch)) continue;
+    const s = scriptOf(ch) ?? 'Latin';
+    n.set(s, (n.get(s) ?? 0) + 1);
+  }
+  let best = null, k = 0;
+  for (const [s, c] of n) if (c > k) { best = s; k = c; }
+  return best;
+}
+
+/**
+ * One field's attribution: { model, source, written_at, grade, known, unknown_reason? }, or null when the field holds no
+ * text. `known` is true only when a model id is recorded AND the page's own record names a model as the writer (grade
+ * recorded, recorded on page or imported; human is a person's text, so unknown for the by-model analysis); a grade of inferred or not recorded is unknown however plausible the model id
+ * looks (#201: pages before 28 Sep carry thin provenance), so it is never credited to a model.
+ */
+export function fieldAttribution(field, sub, gradeField) {
+  const g = gradeField(field, sub);
+  if (!g) return null;
+  // When the model wrote it (generated_at) before the field's last touch (updated_at), which a re-save moves.
+  const at = sub.generated_at ?? sub.updated_at ?? sub.edited_at ?? null;
+  // An assistant-drafted correction was written by the assistant, not the model that wrote the field first.
+  const asst = sub.correction && typeof sub.correction === 'object' && typeof sub.correction.assistant_model === 'string' ? sub.correction.assistant_model : null;
+  const model = asst ?? (typeof sub.model === 'string' && sub.model ? sub.model : (sub.source && g.grade === 'imported' ? `source:${sub.source}` : null));
+  const reasons = [!model && 'no model recorded on the page', g.grade === 'human' && 'a person wrote or corrected the text',
+    !KNOWN_GRADES.has(g.grade) && `provenance ${g.grade.replace('_', ' ')}${at && new Date(at) < PROVENANCE_FLOOR ? ', written before 28 Sep (#201)' : ''}`].filter(Boolean);
+  return {
+    model, source: sub.source ?? null, written_at: at ? new Date(at) : null, grade: g.grade,
+    ...(sub.prompt_version != null && sub.prompt_version !== '' ? { prompt_version: String(sub.prompt_version) } : {}),
+    ...(typeof sub.pipeline === 'string' && sub.pipeline ? { pipeline: sub.pipeline } : {}),
+    known: reasons.length === 0, ...(reasons.length ? { unknown_reason: reasons.join('; ') } : {}),
+  };
+}
+
+/** An entry for a page whose provenance at the check cannot be read: every field unknown, with the reason. */
+export function unknownProvenance(page_number, page_id, reason, extra = {}) {
+  const u = { model: null, known: false, unknown_reason: reason };
+  return { page_number, page_id: page_id ?? null, ocr: u, translation: u, correction: { touched: null, passes: [] }, image_provider: extra.image_provider ?? null, script: null, as_of: extra.as_of ?? 'check' };
+}
+
+/**
+ * The frame.page_provenance entry for one page as it stood when it was judged (#581 item 1): the OCR model, its source
+ * label and when it was written; the translation model and when it was written; whether a correction pass touched either
+ * field, and which; the book's image provider; the dominant script of the transcription. `page` must hold the text that
+ * was judged (the caller checks this: a page rewritten since gets unknownProvenance()). `deps` = { gradeField, scriptOf }.
+ */
+export function pageProvenanceEntry(page, { image_provider = null, as_of = 'check' } = {}, deps) {
+  const ocr = fieldAttribution('ocr', page.ocr, deps.gradeField);
+  const translation = fieldAttribution('translation', page.translation, deps.gradeField);
+  const passes = [...correctionPasses(page.ocr).map((p) => `ocr: ${p}`), ...correctionPasses(page.translation).map((p) => `translation: ${p}`)];
+  return {
+    page_number: page.page_number, page_id: page.id ?? null,
+    ocr: ocr ?? { model: null, known: false, unknown_reason: 'no transcription on the page' },
+    translation,
+    correction: { touched: passes.length > 0, passes },
+    image_provider, script: dominantScript(page.ocr?.data, deps.scriptOf), as_of,
+  };
+}
+
+let provenanceDeps = null;
+/** The grader and the script classifier, loaded once (dynamic so book-checks.mjs keeps no hard dependency on them). */
+export async function loadProvenanceDeps() {
+  if (!provenanceDeps) {
+    const [{ gradeField }, { scriptOf }] = await Promise.all([import('../audit/provenance-grades.mjs'), import('./stray-script.mjs')]);
+    provenanceDeps = { gradeField, scriptOf };
+  }
+  return provenanceDeps;
+}
+
+/**
+ * Add frame.page_provenance to a row that has none (#581 item 2, the backfill). Write-once, as attachPageFindings: the
+ * filter requires the field to be absent, so a second call changes nothing and a recorded provenance is never replaced.
+ */
+export async function attachPageProvenance(db, { book_id, method_id, run_id, page_provenance }) {
+  if (!db || typeof db.collection !== 'function') throw new TypeError('attachPageProvenance: first argument must be a connected Mongo db handle');
+  const bad = [!nonEmpty(book_id) && 'book_id', !nonEmpty(method_id) && 'method_id', !nonEmpty(run_id) && 'run_id',
+    !(Array.isArray(page_provenance) && page_provenance.length && page_provenance.every((e) => isNum(e?.page_number))) && 'page_provenance (one entry per page)'].filter(Boolean);
+  if (bad.length) throw new TypeError(`page_provenance refused (${book_id ?? '?'}): ${bad.join('; ')}`);
+  const r = await db.collection(COLLECTION).updateOne(
+    { book_id, method_id, run_id, 'frame.page_provenance': { $exists: false } },
+    { $set: { 'frame.page_provenance': page_provenance, 'frame.page_provenance_attached_at': new Date(), 'frame.page_provenance_attached_by': basename(process.argv[1] || 'unknown') } },
+  );
+  return { attached: r.modifiedCount === 1 };
+}
 
 /**
  * One provenance entry for a page a verdict judged, with the hashes of the text it judged (contentHash, comparable with
@@ -324,10 +485,16 @@ export function judgedProvenance(page, judged, checkedAt) {
  *            reader, evidence_path, reader_warning, frame?, exposure?: 'live' | 'unrecorded', note?,
  *            verdicts: [{ page_id, outcome, page_verdict: show|caveat|fix, verdict?, note?, wrong_page?,
  *                         errors?: [{ stage, class?, kind?, problem? }], defects?: [...], judged?: { ocr, translation } }] }
- *   returns { rows, inserted, already, failed: [{ book_id|page_id, error }] }. It never throws for a bad page or a failed
- *   write: the caller gets the failure and must report it. With { apply: false } nothing is written.
+ *   returns { rows, inserted, already, failed: [{ book_id|page_id, error }], containment? }. It never throws for a bad
+ *   page or a failed write: the caller gets the failure and must report it. With { apply: false } nothing is written.
+ *
+ * CONTAIN ON FINDING (v3#627). When the method file says `contain_wrong_leaf: true` and the row can reach readers
+ * (reader_warning true), a `wrong_page` verdict on a served page whose text is the text judged is contained in this
+ * step: the book is held `wrong-leaf-auto` and that page's English withheld (scripts/lib/wrong-leaf-containment.mjs).
+ * Only for rows this call inserted, so a re-run of a recorded run contains nothing twice. `containment` in the result
+ * says what was contained, skipped and failed; `{ contain: false }` turns it off (a calibration, a test).
  */
-export async function recordPageVerdicts(db, input, { apply = true, methodsDir } = {}) {
+export async function recordPageVerdicts(db, input, { apply = true, methodsDir, contain } = {}) {
   const { method_id, method_version, run_id, checked_at, selection, stages, reader, evidence_path, reader_warning, frame = {}, exposure = 'live', note, verdicts } = input;
   if (!['random', 'picked'].includes(selection)) throw new TypeError(`recordPageVerdicts: selection must be random or picked, got ${JSON.stringify(selection)}`);
   if (typeof reader_warning !== 'boolean') throw new TypeError('recordPageVerdicts: reader_warning must be chosen, true or false');
@@ -335,7 +502,14 @@ export async function recordPageVerdicts(db, input, { apply = true, methodsDir }
   const out = { rows: [], inserted: 0, already: 0, failed: [] };
   const ids = [...new Set(verdicts.map((v) => v.page_id))];
   const pages = new Map((await db.collection('pages').find({ id: { $in: ids } }, { projection: PAGE_RECORD }).toArray()).map((p) => [p.id, p]));
-  const books = new Map();
+  const deps = await loadProvenanceDeps();
+  const bookIds = [...new Set([...pages.values()].map((p) => p.book_id))];
+  const providers = new Map();
+  // A book is looked up by id OR _id (book-deletion-and-identity.md: 16K books carry a re-minted _id).
+  for (const b of await db.collection('books').find({ $or: [{ id: { $in: bookIds } }, { _id: { $in: bookIds } }] }, { projection: { _id: 1, id: 1, 'image_source.provider': 1 } }).toArray()) {
+    for (const k of [b.id, String(b._id)]) if (k && !providers.has(k)) providers.set(k, b.image_source?.provider ?? null);
+  }
+  const books = new Map(), newBooks = new Set();
   for (const v of verdicts) {
     const page = pages.get(v.page_id);
     if (!page) { out.failed.push({ page_id: v.page_id, error: 'no page record' }); continue; }
@@ -353,19 +527,40 @@ export async function recordPageVerdicts(db, input, { apply = true, methodsDir }
       const pages_read = entries.map((e) => e.page.page_number);
       const row = {
         book_id, checked_at, method_id, method_version, run_id, pages_read, reader, evidence_path, note,
-        frame: { ...frame, selection, stages },
         verdict: WORST(entries.map((e) => e.v.page_verdict)), verdict_source: 'rule',
         page_findings: entries.filter((e) => e.v.outcome === 'serious').map(({ v, page }) => ({ page_number: page.page_number, ...(v.wrong_page ? { wrong_page: true } : {}), errors: v.errors ?? [] })),
         page_notes: entries.map(({ v, page }) => ({ page_number: page.page_number, ...(v.note?.trim() ? { note: v.note.trim() } : {}), outcome: v.outcome, ...(v.verdict ? { verdict: v.verdict } : {}), defects: v.defects ?? [] })),
         text_provenance: entries.map(({ v, page }) => judgedProvenance(page, v.judged, checked_at)),
+        // v3 #581: what wrote each judged page, read from the page as it stands now, which is the text judged; a page
+        // whose text differs from what the reader was given is unknown, never credited to the model now on it.
+        frame: { ...frame, selection, stages, page_provenance: entries.map(({ v, page }) => (judgedProvenance(page, v.judged, checked_at).changed_since_check
+          ? unknownProvenance(page.page_number, page.id, 'unknown — rewritten after check', { image_provider: providers.get(book_id) ?? null })
+          : pageProvenanceEntry(page, { image_provider: providers.get(book_id) ?? null }, deps))) },
         exposure: exposure === 'live' ? await livePageExposure(db, book_id, pages_read) : pages_read.map((page_number) => ({ page_number, exposure: 'unrecorded' })),
         ...(reader_warning ? {} : { reader_warning: false }),
       };
       if (!apply) { out.rows.push(buildBookCheck(row, { methodsDir })); continue; }
       const r = await recordBookCheck(db, row, { methodsDir });
       out.rows.push(r.row);
-      if (r.inserted) out.inserted++; else out.already++;
+      if (r.inserted) { out.inserted++; newBooks.add(book_id); } else out.already++;
     } catch (e) { out.failed.push({ book_id, error: e.message }); }
   }
+  if (contain !== false && reader_warning && containsWrongLeaf(method_id, methodsDir)) {
+    try {
+      const { containWrongLeaf } = await import('./wrong-leaf-containment.mjs');
+      const rowOf = new Map(out.rows.map((r) => [r.book_id, r]));
+      const scope = apply ? newBooks : new Set(rowOf.keys());
+      const exposureOf = (b, n) => rowOf.get(b)?.exposure?.find((e) => e.page_number === n)?.exposure ?? 'unrecorded';
+      out.containment = await containWrongLeaf(db, {
+        method_id, run_id, exposureOf, pagesById: pages,
+        verdicts: verdicts.filter((v) => scope.has(pages.get(v.page_id)?.book_id)),
+      }, { apply, ...(typeof contain === 'object' ? contain : {}) });
+    } catch (e) { out.containment = { contained: [], skipped: [], failed: [{ error: `containment did not run: ${e.message}` }] }; }
+  }
   return out;
+}
+
+/** Does this method contain its wrong-page findings on record (front matter `contain_wrong_leaf: true`, v3#627)? */
+export function containsWrongLeaf(methodId, dir = METHODS_DIR) {
+  try { return readMethod(methodId, dir).contain_wrong_leaf === 'true'; } catch { return false; }
 }

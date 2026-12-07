@@ -19,7 +19,7 @@ name: Quality Center watch
 #
 # Exit 1 is a finding, exit 2 is the instrument (for example a missing MONGODB_URI). Only a
 # finding files the issue; an instrument failure fails the job instead, so a broken secret
-# can never read as "the page is stale" (.claude/docs/invariants/measurement-instruments.md).
+# can never read as "the page is stale" (.claude/docs/invariants/detectors-that-file-issues.md).
 
 on:
   schedule:

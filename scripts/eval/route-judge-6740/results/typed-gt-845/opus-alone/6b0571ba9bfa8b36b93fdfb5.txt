@@ -1,0 +1,20 @@
+<scan-quality>fair</scan-quality>
+<language>Literary Chinese (hanmun)</language>
+<script>printed</script>
+<page-type>text</page-type>
+<header>牧隱先生集</header>
+<page-num>二</page-num>
+<warning>Woodblock print with dark staining, some blurred strokes, and brown foxing along the right edge. The fold strip at the left edge is only partly visible. In the header, 牧隱先生集 is a partial reading, and the page number may be incomplete. In the last column, the first character is partly cut off at the frame.</warning>
+縈六和充塞天地中仰觀俯察敬授時入攺豈有先
+於農可憐彼氓不在田南畆徭役方連延鞭朴狼籍
+箕家口誰肯念及天之天欽<unclear>烝</unclear>乃欲迎天休術數異
+端吾<unclear>儕</unclear>然闇闕九門既契闊雖有管見難強聒閑居
+亦畏謗讒興屛跡閑口圖爲浩漫憑盃酒<unclear>醻</unclear>唐虞時
+與兒童詠風月詩成自笑技止此潤色須將待東里
+喜公篆端風雨快萬斛泉源深竆已驪江乞退累有
+底我亦<unclear>願</unclear>川歸洗耳
+　　爲門生設酌邀牧隱先生
+東風習習翦微和設酌南樓賞歲華雜錯盤中無玉
+食婆娑帽上欠<unclear>緣</unclear>花光榮賴是高軒過談笑從他比
+<unclear>斗</unclear>斛更喜氷輪十分滿免教列炬散林鴉
+<vocab>牧隱, 門生, 設酌, 南樓, 驪江, 乞退, 唐虞, 敬授時, 術數, 東里, 高軒, 氷輪</vocab>

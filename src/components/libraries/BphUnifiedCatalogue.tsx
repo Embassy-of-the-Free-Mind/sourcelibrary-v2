@@ -158,6 +158,10 @@ export default function BphUnifiedCatalogue({
         catalogTotal={catalogTotal}
         lockDigitized={effectiveLockDigitized}
         display={display}
+        // An empty search in the digitised view can offer the works the full
+        // catalogue holds. makeHref reads the live URL, where the browser has
+        // just written the search to carry over.
+        onShowFullCatalogue={() => router.push(embedHref(makeHref(basePath, 'catalog', 'list')))}
       />
     </>
   );

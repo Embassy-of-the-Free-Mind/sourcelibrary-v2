@@ -1,0 +1,10 @@
+# Daily summary for ustc-links-1779 (#1779), 23:55 UTC.
+[Unit]
+Description=USTC scan-link harvest: daily summary (#1779)
+
+[Timer]
+OnCalendar=*-*-* 23:55:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,253 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "route",
+  "issue": 1409,
+  "stage": "ocr",
+  "languages": [
+   "Latin"
+  ],
+  "about": "v3#1409 spare-route test of router cell latin-lite/manuscript (job spare-route-20261202-main). Pages: the Monday repair queue's no-route pages of the cell (flagged by the QA streams; queue built 2026-11-30, 226 no-route pages), one a book, most-read books first, 30 books; none human-edited or rewritten since the queue, one book held and dropped. Replicates the 2026-12-01 latin-flash3/manuscript test (same queue frame, fc template, correct.mjs, one output a judge call) on the cell's earlier router-test arms (router-tests-2026-10-26 / #5924: lite, lite>opus-correct, lite>agy-flash-low, agy-flash-low fresh read). The agy model is gemini-4-hydrogen-low, not 3.8 Flash low: flash-low was withdrawn from the agy lanes (#1472), so lite>hydrogen-low stands for lite>agy-flash-low and hydrogen-low (fresh read, one page a call) for agy-flash-low-read. Not run: lite>agy-flash-low+diffqa (its span judge is 3.8 Flash high, withdrawn, and its read-off prompt is for printed pages) and gpu>agy-flash-low (a GLM-OCR draft on gex45; stock GLM on medieval hands was not in scope of a one-box spare test). Judge: Opus through claude -p, blind, one output a call, the image open. Repeats: 2 items per arm judged twice (seeded pick).",
+  "baseline": "lite",
+  "arms": [
+   "lite",
+   "lite>opus-correct",
+   "lite>hydrogen-low",
+   "hydrogen-low"
+  ],
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": null
+  },
+  "feeds": "route",
+  "router_evidence": [
+   "latin-lite"
+  ],
+  "waive": {}
+ },
+ "judges": {
+  "opus": {
+   "cells": {
+    "latin-lite-manuscript": {
+     "routes": {
+      "lite": {
+       "n": 30,
+       "books": 30,
+       "unjudged": 0,
+       "accept": "3/30",
+       "accept_wilson": [
+        0.035,
+        0.256
+       ],
+       "accept_by_book": [
+        0,
+        0.2
+       ],
+       "wrong_text_pages": "21/30",
+       "wrong_text_wilson": [
+        0.521,
+        0.833
+       ],
+       "fidelity_mean": 2.8,
+       "counts": true,
+       "words": 10618,
+       "misleads_per_1k": 14.69,
+       "wrong_text_per_1k": 9.04
+      },
+      "lite>opus-correct": {
+       "n": 30,
+       "books": 30,
+       "unjudged": 0,
+       "accept": "25/30",
+       "accept_wilson": [
+        0.664,
+        0.927
+       ],
+       "accept_by_book": [
+        0.7,
+        0.967
+       ],
+       "wrong_text_pages": "4/30",
+       "wrong_text_wilson": [
+        0.053,
+        0.297
+       ],
+       "fidelity_mean": 4.27,
+       "counts": true,
+       "words": 12429,
+       "misleads_per_1k": 1.85,
+       "wrong_text_per_1k": 0.48
+      },
+      "lite>hydrogen-low": {
+       "n": 30,
+       "books": 30,
+       "unjudged": 0,
+       "accept": "17/30",
+       "accept_wilson": [
+        0.392,
+        0.726
+       ],
+       "accept_by_book": [
+        0.4,
+        0.733
+       ],
+       "wrong_text_pages": "13/30",
+       "wrong_text_wilson": [
+        0.274,
+        0.608
+       ],
+       "fidelity_mean": 3.67,
+       "counts": true,
+       "words": 11357,
+       "misleads_per_1k": 4.31,
+       "wrong_text_per_1k": 6.16
+      },
+      "hydrogen-low": {
+       "n": 30,
+       "books": 30,
+       "unjudged": 0,
+       "accept": "16/30",
+       "accept_wilson": [
+        0.361,
+        0.698
+       ],
+       "accept_by_book": [
+        0.367,
+        0.733
+       ],
+       "wrong_text_pages": "10/30",
+       "wrong_text_wilson": [
+        0.192,
+        0.512
+       ],
+       "fidelity_mean": 3.83,
+       "counts": true,
+       "words": 11521,
+       "misleads_per_1k": 5.64,
+       "wrong_text_per_1k": 3.3
+      }
+     },
+     "controls": {
+      "lite": {
+       "n": 2,
+       "passed": true
+      },
+      "lite>opus-correct": {
+       "n": 2,
+       "passed": true
+      },
+      "lite>hydrogen-low": {
+       "n": 2,
+       "passed": true
+      },
+      "hydrogen-low": {
+       "n": 2,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 8,
+      "accept_flips": "0/8",
+      "flip_rate": 0,
+      "fidelity_abs_diff": 0
+     },
+     "against_baseline": {
+      "lite -> lite>opus-correct": {
+       "shared_pages": 30,
+       "better": "29/30",
+       "worse": "0/30",
+       "accept_gained": 22,
+       "accept_lost": 0,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": 1.47,
+       "within_margin": {
+        "diff_points": 73.33,
+        "ci95_points": [
+         57.51,
+         89.16
+        ],
+        "p_within": 1,
+        "margin_points": 5,
+        "verdict": "stop-pass"
+       }
+      },
+      "lite -> lite>hydrogen-low": {
+       "shared_pages": 30,
+       "better": "23/30",
+       "worse": "1/30",
+       "accept_gained": 15,
+       "accept_lost": 1,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": 0.87,
+       "within_margin": {
+        "diff_points": 46.67,
+        "ci95_points": [
+         26.56,
+         66.77
+        ],
+        "p_within": 1,
+        "margin_points": 5,
+        "verdict": "stop-pass"
+       }
+      },
+      "lite -> hydrogen-low": {
+       "shared_pages": 30,
+       "better": "25/30",
+       "worse": "0/30",
+       "accept_gained": 13,
+       "accept_lost": 0,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": 1.03,
+       "within_margin": {
+        "diff_points": 43.33,
+        "ci95_points": [
+         25.6,
+         61.07
+        ],
+        "p_within": 1,
+        "margin_points": 5,
+        "verdict": "stop-pass"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "4 arm(s), one page per book each",
+   "waived": false
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque, packet fields carry no arm name",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "controls for all 4 arm(s)",
+   "waived": false
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "8 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

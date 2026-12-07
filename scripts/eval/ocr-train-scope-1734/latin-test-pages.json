@@ -1,0 +1,2021 @@
+{
+"note": "The 288 typed, leaf-checked Latin print reference pages (latin-blank/print 169, latin-flash3/print 119) that pass the #264 rules on 2026-12-03: the frozen test pages of the #1734 prereg.",
+"pages": [
+{
+"slug": "ed-606a74d72ac1420b924dde761439fb3f-p27",
+"book_id": "606a74d7-2ac1-420b-924d-de761439fb3f",
+"page_id": "695004fcf426a210d109b9ab",
+"router_cell": "latin-flash3/print",
+"source": "la.wikisource Liber:Nicolai Copernici torinensis De revolutionibus orbium coelestium.djvu"
+},
+{
+"slug": "ed-6953e4fa77f38f6761bef1dc-p53",
+"book_id": "6953e4fa77f38f6761bef1dc",
+"page_id": "6953e4fa77f38f6761bef211",
+"router_cell": "latin-flash3/print",
+"source": "la.wikisource Liber:Principia newton la.djvu"
+},
+{
+"slug": "ed-6958e912d3a8928334814c19-p8",
+"book_id": "6958e912d3a8928334814c19",
+"page_id": "6958e912d3a8928334814c21",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A51379"
+},
+{
+"slug": "ed-6970e3599b09d309d780a252-p61",
+"book_id": "6970e3599b09d309d780a252",
+"page_id": "697373b6c5577db63f3f339c",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA historicapolitica/besold7"
+},
+{
+"slug": "ed-697a6e5cb981745f5fac1d7e-p31",
+"book_id": "697a6e5cb981745f5fac1d7e",
+"page_id": "697a79e2dd7446d3ed26ae10",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA historicapolitica/besold4"
+},
+{
+"slug": "ed-697a8014e680cef7cedae395-p31",
+"book_id": "697a8014e680cef7cedae395",
+"page_id": "697a870d315c18b00451f1b0",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA historicapolitica/besold2"
+},
+{
+"slug": "ed-6990505e7d19f3f2aac1e2b7-p72",
+"book_id": "6990505e7d19f3f2aac1e2b7",
+"page_id": "6990505e7d19f3f2aac1e2ff",
+"router_cell": "latin-flash3/print",
+"source": "la.wikisource Liber:Athanasius Kircher - Turris Babel - 1679.djvu"
+},
+{
+"slug": "ed-69b51e69768235dc65992e2f-p15",
+"book_id": "69b51e69768235dc65992e2f",
+"page_id": "69b51e69768235dc65992e3e",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA thesaurus/spener1"
+},
+{
+"slug": "ed-69b64da218b87551bfc7fe19-p70",
+"book_id": "69b64da218b87551bfc7fe19",
+"page_id": "69b64da218b87551bfc7fe5f",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/naogeorg4"
+},
+{
+"slug": "ed-69b64f1818b87551bfc907fb-p125",
+"book_id": "69b64f1818b87551bfc907fb",
+"page_id": "69b64f1818b87551bfc90878",
+"router_cell": "latin-blank/print",
+"source": "CAMENA thesaurus/witzel1"
+},
+{
+"slug": "ed-69b660aeb3f4fc0441533e16-p29",
+"book_id": "69b660aeb3f4fc0441533e16",
+"page_id": "69b660aeb3f4fc0441533e33",
+"router_cell": "latin-blank/print",
+"source": "la.wikisource Liber:Sphaera Ioannis de Sacrobosco emendata. Elia Vineti Santonis scholia in eandem Sphaeram, ab ipso authore restituta. Adiunximus huic libro compendium in Sphaeram (IA bub gb hZh9BYVGr7wC 3).pdf"
+},
+{
+"slug": "ed-69b6e47ea8d7b8d17a676440-p218",
+"book_id": "69b6e47ea8d7b8d17a676440",
+"page_id": "69b6e47ea8d7b8d17a67651a",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/schurzfleisch2"
+},
+{
+"slug": "ed-69b6f32ab1a3146c05278d5a-p72",
+"book_id": "69b6f32ab1a3146c05278d5a",
+"page_id": "69b6f32bb1a3146c05278da2",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/baier1"
+},
+{
+"slug": "ed-6a0b351d688e6a8e15f6759f-p18",
+"book_id": "6a0b351d688e6a8e15f6759f",
+"page_id": "6a0b351d688e6a8e15f675b1",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA historicapolitica/welser1"
+},
+{
+"slug": "ed-6a26bc6cd6b178e5aad8300b-p18",
+"book_id": "6a26bc6cd6b178e5aad8300b",
+"page_id": "6a26bc6cd6b178e5aad8301d",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA poemata/corvi1"
+},
+{
+"slug": "ed-6a26beae0e247ebad6de8612-p18",
+"book_id": "6a26beae0e247ebad6de8612",
+"page_id": "6a26beae0e247ebad6de8624",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA cera/scholz1"
+},
+{
+"slug": "ed-6a26c136aad44c98627bfb47-p21",
+"book_id": "6a26c136aad44c98627bfb47",
+"page_id": "6a26c136aad44c98627bfb5c",
+"router_cell": "latin-flash3/print",
+"source": "la.wikisource Liber:Johannes Kepler - Harmonices Mundi Libri V.pdf"
+},
+{
+"slug": "ed-6a4252e5343d756d34e33e36-p10",
+"book_id": "6a4252e5343d756d34e33e36",
+"page_id": "6a4252e5343d756d34e33e40",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A27552"
+},
+{
+"slug": "ed-6a4252e5343d756d34e33e36-p9",
+"book_id": "6a4252e5343d756d34e33e36",
+"page_id": "6a4252e5343d756d34e33e3f",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A27552"
+},
+{
+"slug": "ed-6a425310343d756d34e34ea7-p15",
+"book_id": "6a425310343d756d34e34ea7",
+"page_id": "6a425310343d756d34e34eb6",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A06769"
+},
+{
+"slug": "ed-6a4253fe343d756d34e37966-p18",
+"book_id": "6a4253fe343d756d34e37966",
+"page_id": "6a4253fe343d756d34e37978",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA cera/lange1"
+},
+{
+"slug": "ed-6a425634dfbbb4d07aa5382e-p15",
+"book_id": "6a425634dfbbb4d07aa5382e",
+"page_id": "6a425634dfbbb4d07aa5383d",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A03932"
+},
+{
+"slug": "ed-6a425bef744db9e3105a3b00-p18",
+"book_id": "6a425bef744db9e3105a3b00",
+"page_id": "6a425bef744db9e3105a3b12",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA cera/reinesius4"
+},
+{
+"slug": "ed-6a425df3dfbbb4d07aa634cb-p21",
+"book_id": "6a425df3dfbbb4d07aa634cb",
+"page_id": "6a425df3dfbbb4d07aa634e0",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA thesaurus/bd1"
+},
+{
+"slug": "ed-6a4263b1744db9e3105b1125-p10",
+"book_id": "6a4263b1744db9e3105b1125",
+"page_id": "6a4263b1744db9e3105b112f",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A32705"
+},
+{
+"slug": "ed-6a4263b1744db9e3105b1125-p23",
+"book_id": "6a4263b1744db9e3105b1125",
+"page_id": "6a4263b1744db9e3105b113c",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A32705"
+},
+{
+"slug": "ed-6a426869aedf4c943f91eac4-p14",
+"book_id": "6a426869aedf4c943f91eac4",
+"page_id": "6a426869aedf4c943f91ead2",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A44021"
+},
+{
+"slug": "ed-6a4270ed62d175ca9e4e1aa5-p15",
+"book_id": "6a4270ed62d175ca9e4e1aa5",
+"page_id": "6a4270ed62d175ca9e4e1ab4",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A42103"
+},
+{
+"slug": "ed-6a429a398e351c27eb859980-p20",
+"book_id": "6a429a398e351c27eb859980",
+"page_id": "6a429a398e351c27eb859994",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA thesaurus/thesaurus/Cartari_imagines.xml"
+},
+{
+"slug": "ed-6a429c378e351c27eb85cd66-p6",
+"book_id": "6a429c378e351c27eb85cd66",
+"page_id": "6a429c378e351c27eb85cd6c",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA poemata/poemata/Fabricius_poemata_1.xml"
+},
+{
+"slug": "ed-6a42a33fdec0f9e2ecca5a38-p11",
+"book_id": "6a42a33fdec0f9e2ecca5a38",
+"page_id": "6a42a33fdec0f9e2ecca5a43",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A30431"
+},
+{
+"slug": "ed-6a42abe85207af7c42f4b6d7-p10",
+"book_id": "6a42abe85207af7c42f4b6d7",
+"page_id": "6a42abe85207af7c42f4b6e1",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA thesaurus/thesaurus/Cluever_epitome_1.xml"
+},
+{
+"slug": "ed-6a42acc65207af7c42f4db34-p13",
+"book_id": "6a42acc65207af7c42f4db34",
+"page_id": "6a42acc65207af7c42f4db41",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A07382"
+},
+{
+"slug": "ed-6a42acc65207af7c42f4db34-p14",
+"book_id": "6a42acc65207af7c42f4db34",
+"page_id": "6a42acc65207af7c42f4db42",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A07382"
+},
+{
+"slug": "ed-6a42aecb5207af7c42f5333c-p17",
+"book_id": "6a42aecb5207af7c42f5333c",
+"page_id": "6a42aecb5207af7c42f53404",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A43130"
+},
+{
+"slug": "ed-6a42b1d25207af7c42f57a9c-p25",
+"book_id": "6a42b1d25207af7c42f57a9c",
+"page_id": "6a42b1d25207af7c42f57ab5",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA historicapolitica/wassenberg1"
+},
+{
+"slug": "ed-6a42b7ee5207af7c42f63a27-p21",
+"book_id": "6a42b7ee5207af7c42f63a27",
+"page_id": "6a42b7ee5207af7c42f63a3c",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA historicapolitica/weyhe1"
+},
+{
+"slug": "ed-6a42bbf75207af7c42f6f607-p6",
+"book_id": "6a42bbf75207af7c42f6f607",
+"page_id": "6a42bbf75207af7c42f6f60d",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A67147"
+},
+{
+"slug": "ed-6a42c73497284560a2b10fee-p1",
+"book_id": "6a42c73497284560a2b10fee",
+"page_id": "6a42c73497284560a2b10fef",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A20710"
+},
+{
+"slug": "ed-6a42ca0be76baa13aa84c734-p23",
+"book_id": "6a42ca0be76baa13aa84c734",
+"page_id": "6a42ca0be76baa13aa84c74b",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA thesaurus/thesaurus/Beze_icones.xml"
+},
+{
+"slug": "ed-6a42ce3be76baa13aa851af5-p10",
+"book_id": "6a42ce3be76baa13aa851af5",
+"page_id": "6a42ce3be76baa13aa851aff",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A14631"
+},
+{
+"slug": "ed-6a42d56d1894955eb725e97f-p22",
+"book_id": "6a42d56d1894955eb725e97f",
+"page_id": "6a42d56d1894955eb725e995",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A20623"
+},
+{
+"slug": "ed-6a42d8f7e76baa13aa85e9b9-p9",
+"book_id": "6a42d8f7e76baa13aa85e9b9",
+"page_id": "6a42d8f7e76baa13aa85e9c2",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A12223"
+},
+{
+"slug": "ed-6a42d91f1894955eb72629fe-p10",
+"book_id": "6a42d91f1894955eb72629fe",
+"page_id": "6a42d91f1894955eb7262a08",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A33731"
+},
+{
+"slug": "ed-6a42d91f1894955eb72629fe-p18",
+"book_id": "6a42d91f1894955eb72629fe",
+"page_id": "6a42d91f1894955eb7262a10",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A33731"
+},
+{
+"slug": "ed-6a42eb2806e6ead3ac541e30-p21",
+"book_id": "6a42eb2806e6ead3ac541e30",
+"page_id": "6a42eb2806e6ead3ac541e45",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA thesaurus/thesaurus/Koenig_bibliotheca_1.xml"
+},
+{
+"slug": "ed-6a42ebca06e6ead3ac543887-p8",
+"book_id": "6a42ebca06e6ead3ac543887",
+"page_id": "6a42ebca06e6ead3ac54388f",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA historicapolitica/neugebauer1"
+},
+{
+"slug": "ed-6a42ec4006e6ead3ac544b8f-p14",
+"book_id": "6a42ec4006e6ead3ac544b8f",
+"page_id": "6a42ec4006e6ead3ac544b9d",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A36017"
+},
+{
+"slug": "ed-6a42f62b3ad4d80da1237aed-p15",
+"book_id": "6a42f62b3ad4d80da1237aed",
+"page_id": "6a42f62b3ad4d80da1237afc",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A16626"
+},
+{
+"slug": "ed-6a42f62b3ad4d80da1237aed-p18",
+"book_id": "6a42f62b3ad4d80da1237aed",
+"page_id": "6a42f62b3ad4d80da1237aff",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A16626"
+},
+{
+"slug": "ed-6a43001a4e06bc233ecf5ef6-p16",
+"book_id": "6a43001a4e06bc233ecf5ef6",
+"page_id": "6a43001a4e06bc233ecf5f06",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A67819"
+},
+{
+"slug": "ed-6a430a2a22c0c8edb0f8c8d4-p16",
+"book_id": "6a430a2a22c0c8edb0f8c8d4",
+"page_id": "6a430a2a22c0c8edb0f8c8e4",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A42256"
+},
+{
+"slug": "ed-6a432b29e797132cc665b266-p10",
+"book_id": "6a432b29e797132cc665b266",
+"page_id": "6a432b2ae797132cc665b270",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A01809"
+},
+{
+"slug": "ed-6a434778201f98f53c3efe9d-p16",
+"book_id": "6a434778201f98f53c3efe9d",
+"page_id": "6a434778201f98f53c3efeae",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A53895"
+},
+{
+"slug": "ed-6a434784201f98f53c3eff29-p17",
+"book_id": "6a434784201f98f53c3eff29",
+"page_id": "6a434784201f98f53c3eff3a",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA poemata/camer1"
+},
+{
+"slug": "ed-6a437b6257a09c2c0fcb48d7-p10",
+"book_id": "6a437b6257a09c2c0fcb48d7",
+"page_id": "6a437b6257a09c2c0fcb48e1",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A16649"
+},
+{
+"slug": "ed-6a43851557a09c2c0fcc0005-p17",
+"book_id": "6a43851557a09c2c0fcc0005",
+"page_id": "6a43851557a09c2c0fcc0016",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A62554"
+},
+{
+"slug": "ed-6a4388a857a09c2c0fcc46bb-p8",
+"book_id": "6a4388a857a09c2c0fcc46bb",
+"page_id": "6a4388a857a09c2c0fcc46c3",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA historicapolitica/bornitz3"
+},
+{
+"slug": "ed-6a448ab6bd67d80f01c767fe-p18",
+"book_id": "6a448ab6bd67d80f01c767fe",
+"page_id": "6a448ab6bd67d80f01c76810",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA poemata/bald3"
+},
+{
+"slug": "ed-6a46062f896a4826cccdf873-p7",
+"book_id": "6a46062f896a4826cccdf873",
+"page_id": "6a46062f896a4826cccdf87a",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A19129"
+},
+{
+"slug": "ed-6a4710ef9e05dee59fe3cae8-p10",
+"book_id": "6a4710ef9e05dee59fe3cae8",
+"page_id": "6a4710ef9e05dee59fe3cbed",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A05302"
+},
+{
+"slug": "ed-6a48d782df05f7ea342b7309-p21",
+"book_id": "6a48d782df05f7ea342b7309",
+"page_id": "6a48d783df05f7ea342b7320",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA poemata/bald10"
+},
+{
+"slug": "ed-6a48d783df05f7ea342b730a-p21",
+"book_id": "6a48d783df05f7ea342b730a",
+"page_id": "6a48d783df05f7ea342b7420",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA cera/richter1"
+},
+{
+"slug": "ed-6a48d985df05f7ea342b77fb-p16",
+"book_id": "6a48d985df05f7ea342b77fb",
+"page_id": "6a48d985df05f7ea342b7829",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A65140"
+},
+{
+"slug": "ed-6a48e1881e36bf8015227aa8-p21",
+"book_id": "6a48e1881e36bf8015227aa8",
+"page_id": "6a48e1881e36bf8015227abd",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA poemata/bald6"
+},
+{
+"slug": "ed-6a4e46a4dc886f1f5abb5d80-p9",
+"book_id": "6a4e46a4dc886f1f5abb5d80",
+"page_id": "6a4e46a4dc886f1f5abb5e05",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA poemata/hayne1"
+},
+{
+"slug": "ed-6a4f22748afd506469a564d5-p18",
+"book_id": "6a4f22748afd506469a564d5",
+"page_id": "6a4f22748afd506469a564e7",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA historicapolitica/knipschild1"
+},
+{
+"slug": "ed-6a4f71ca1cba01ec54e763c3-p15",
+"book_id": "6a4f71ca1cba01ec54e763c3",
+"page_id": "6a4f71ca1cba01ec54e763d2",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A29060"
+},
+{
+"slug": "ed-6a4f7c25a13ff00e22df18f1-p10",
+"book_id": "6a4f7c25a13ff00e22df18f1",
+"page_id": "6a4f7c25a13ff00e22df18fb",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A19865"
+},
+{
+"slug": "ed-6a4f92c0d7f4f9119ff22b41-p9",
+"book_id": "6a4f92c0d7f4f9119ff22b41",
+"page_id": "6a4f92c0d7f4f9119ff22b4a",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA poemata/bider1"
+},
+{
+"slug": "ed-6a4fa9cdb5772a3dacaac6a6-p9",
+"book_id": "6a4fa9cdb5772a3dacaac6a6",
+"page_id": "6a4fa9cdb5772a3dacaac6af",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A17090"
+},
+{
+"slug": "ed-6a503c772f6539fb38937d92-p15",
+"book_id": "6a503c772f6539fb38937d92",
+"page_id": "6a503c772f6539fb38937da1",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A09349"
+},
+{
+"slug": "ed-6a506fd980b7658fae261d6e-p16",
+"book_id": "6a506fd980b7658fae261d6e",
+"page_id": "6a506fd980b7658fae261d7f",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A14289"
+},
+{
+"slug": "ed-6a509b82ad1859a71f41b8d6-p18",
+"book_id": "6a509b82ad1859a71f41b8d6",
+"page_id": "6a509b82ad1859a71f41b8e8",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA cera/vossius1"
+},
+{
+"slug": "ed-6a51d78d612243b274118e89-p9",
+"book_id": "6a51d78d612243b274118e89",
+"page_id": "6a51d78d612243b274118e92",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A04717"
+},
+{
+"slug": "ed-6a9057a0ab26ecd307a0cd7c-p10",
+"book_id": "6a9057a0ab26ecd307a0cd7c",
+"page_id": "6a9057a0ab26ecd307a0cd86",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A44008"
+},
+{
+"slug": "ed-6a9057a0ab26ecd307a0cd7c-p9",
+"book_id": "6a9057a0ab26ecd307a0cd7c",
+"page_id": "6a9057a0ab26ecd307a0cd85",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A44008"
+},
+{
+"slug": "ed-6a906153ce57ddf536207e42-p9",
+"book_id": "6a906153ce57ddf536207e42",
+"page_id": "6a906153ce57ddf536207e4b",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA poemata/avan1"
+},
+{
+"slug": "ed-6a9061f6c21b989bffd757b3-p8",
+"book_id": "6a9061f6c21b989bffd757b3",
+"page_id": "6a9061f6c21b989bffd7585d",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA cera/puteanus2"
+},
+{
+"slug": "ed-6a90658feb8fb726ee3b3f2a-p18",
+"book_id": "6a90658feb8fb726ee3b3f2a",
+"page_id": "6a90658feb8fb726ee3b43e8",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA poemata/frisc2"
+},
+{
+"slug": "ed-6a9066caeb8fb726ee3b6d69-p6",
+"book_id": "6a9066caeb8fb726ee3b6d69",
+"page_id": "6a9066caeb8fb726ee3b6d70",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA historicapolitica/fritsch17"
+},
+{
+"slug": "ed-6a906748eb8fb726ee3b7bad-p18",
+"book_id": "6a906748eb8fb726ee3b7bad",
+"page_id": "6a906748eb8fb726ee3b7bbf",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA cera/scaliger1"
+},
+{
+"slug": "ed-6a90675ceb8fb726ee3b7f5a-p9",
+"book_id": "6a90675ceb8fb726ee3b7f5a",
+"page_id": "6a90675ceb8fb726ee3b7f63",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA historicapolitica/besold18"
+},
+{
+"slug": "ed-6a906bf4336010794b0d2ab0-p18",
+"book_id": "6a906bf4336010794b0d2ab0",
+"page_id": "6a906bf4336010794b0d2bcd",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA poemata/naogeorg6"
+},
+{
+"slug": "ed-6a9078467f9d520dd42e41e2-p18",
+"book_id": "6a9078467f9d520dd42e41e2",
+"page_id": "6a9078467f9d520dd42e41f4",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA cera/hessus2"
+},
+{
+"slug": "ed-6a9085af8696e74449c320be-p21",
+"book_id": "6a9085af8696e74449c320be",
+"page_id": "6a9085af8696e74449c320d3",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA historicapolitica/fritsch02"
+},
+{
+"slug": "ed-6a909914b7feee6e9c427a2a-p21",
+"book_id": "6a909914b7feee6e9c427a2a",
+"page_id": "6a909914b7feee6e9c427a3f",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA poemata/naogeorg1"
+},
+{
+"slug": "ed-6a90991fb7feee6e9c427bf0-p18",
+"book_id": "6a90991fb7feee6e9c427bf0",
+"page_id": "6a90991fb7feee6e9c427c02",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA cera/witzel1"
+},
+{
+"slug": "ed-6a9099bbb7feee6e9c42915e-p9",
+"book_id": "6a9099bbb7feee6e9c42915e",
+"page_id": "6a9099bbb7feee6e9c4292d1",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA poemata/naogeorg3"
+},
+{
+"slug": "ed-6a909b5ab7feee6e9c429605-p18",
+"book_id": "6a909b5ab7feee6e9c429605",
+"page_id": "6a909b5ab7feee6e9c4297af",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA cera/hessus1"
+},
+{
+"slug": "ed-6a90a3b93a69baad5d30cf72-p9",
+"book_id": "6a90a3b93a69baad5d30cf72",
+"page_id": "6a90a3b93a69baad5d30cf7b",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA poemata/del1"
+},
+{
+"slug": "ed-6a90a3c03a69baad5d30d34e-p21",
+"book_id": "6a90a3c03a69baad5d30d34e",
+"page_id": "6a90a3c03a69baad5d30d363",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA historicapolitica/bornitz4"
+},
+{
+"slug": "ed-6a90b8fdfea824c8068281d6-p18",
+"book_id": "6a90b8fdfea824c8068281d6",
+"page_id": "6a90b8fdfea824c806828200",
+"router_cell": "latin-flash3/print",
+"source": "la.wikisource Liber:PRAETORIUS, Michael - Syntagma musicum 1.djvu"
+},
+{
+"slug": "ed-6a90ce08354ec8f981e30277-p9",
+"book_id": "6a90ce08354ec8f981e30277",
+"page_id": "6a90ce08354ec8f981e30280",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA cera/conring2"
+},
+{
+"slug": "ed-6a90ce1d2efcf696ead70a9b-p23",
+"book_id": "6a90ce1d2efcf696ead70a9b",
+"page_id": "6a90ce1d2efcf696ead70ab2",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA cera/p1"
+},
+{
+"slug": "ed-6a90e2d81a02a5cb2d7325f2-p21",
+"book_id": "6a90e2d81a02a5cb2d7325f2",
+"page_id": "6a90e2d81a02a5cb2d732607",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA poemata/locher2"
+},
+{
+"slug": "ed-6a90e7e5544007b776b3806a-p10",
+"book_id": "6a90e7e5544007b776b3806a",
+"page_id": "6a90e7e5544007b776b38090",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A04814"
+},
+{
+"slug": "ed-6a94341a7680120fac24d808-p15",
+"book_id": "6a94341a7680120fac24d808",
+"page_id": "6a94341a7680120fac24d818",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A21194"
+},
+{
+"slug": "ed-6a94341a7680120fac24d808-p18",
+"book_id": "6a94341a7680120fac24d808",
+"page_id": "6a94341a7680120fac24d81b",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A21194"
+},
+{
+"slug": "ed-6a9437f67e41ac276318823e-p10",
+"book_id": "6a9437f67e41ac276318823e",
+"page_id": "6a9437f77e41ac276318826e",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A66675"
+},
+{
+"slug": "ed-6a9437f67e41ac276318823e-p21",
+"book_id": "6a9437f67e41ac276318823e",
+"page_id": "6a9437f77e41ac2763188279",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A66675"
+},
+{
+"slug": "ed-6a94390b45a4780cb83dba46-p10",
+"book_id": "6a94390b45a4780cb83dba46",
+"page_id": "6a94390b45a4780cb83dba50",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A69934"
+},
+{
+"slug": "r4l-6953e4fa77f38f6761bef1dc-p494",
+"book_id": "6953e4fa77f38f6761bef1dc",
+"page_id": "6953e4fa77f38f6761bef3ca",
+"router_cell": "latin-flash3/print",
+"source": "la.wikisource Liber:Principia newton la.djvu"
+},
+{
+"slug": "r4l-6953e4fa77f38f6761bef1dc-p495",
+"book_id": "6953e4fa77f38f6761bef1dc",
+"page_id": "6953e4fa77f38f6761bef3cb",
+"router_cell": "latin-flash3/print",
+"source": "la.wikisource Liber:Principia newton la.djvu"
+},
+{
+"slug": "r4l-69b63e841c1c21a3738655d6-p138",
+"book_id": "69b63e841c1c21a3738655d6",
+"page_id": "69b63e841c1c21a373865660",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/gwalt1"
+},
+{
+"slug": "r4l-69b63e841c1c21a3738655d6-p139",
+"book_id": "69b63e841c1c21a3738655d6",
+"page_id": "69b63e841c1c21a373865661",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/gwalt1"
+},
+{
+"slug": "r4l-69b63e841c1c21a3738655d6-p140",
+"book_id": "69b63e841c1c21a3738655d6",
+"page_id": "69b63e841c1c21a373865662",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/gwalt1"
+},
+{
+"slug": "r4l-69b6419e1c1c21a3738868c2-p70",
+"book_id": "69b6419e1c1c21a3738868c2",
+"page_id": "69b6419e1c1c21a373886908",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/gwalt2"
+},
+{
+"slug": "r4l-69b6419e1c1c21a3738868c2-p71",
+"book_id": "69b6419e1c1c21a3738868c2",
+"page_id": "69b6419e1c1c21a373886909",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/gwalt2"
+},
+{
+"slug": "r4l-69b6419e1c1c21a3738868c2-p72",
+"book_id": "69b6419e1c1c21a3738868c2",
+"page_id": "69b6419e1c1c21a37388690a",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/gwalt2"
+},
+{
+"slug": "r4l-69b6446b18b87551bfc38978-p123",
+"book_id": "69b6446b18b87551bfc38978",
+"page_id": "69b6446b18b87551bfc389f3",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/naogeorg7"
+},
+{
+"slug": "r4l-69b6446b18b87551bfc38978-p124",
+"book_id": "69b6446b18b87551bfc38978",
+"page_id": "69b6446b18b87551bfc389f4",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/naogeorg7"
+},
+{
+"slug": "r4l-69b6446b18b87551bfc38978-p125",
+"book_id": "69b6446b18b87551bfc38978",
+"page_id": "69b6446b18b87551bfc389f5",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/naogeorg7"
+},
+{
+"slug": "r4l-69b64a0b18b87551bfc6261e-p28",
+"book_id": "69b64a0b18b87551bfc6261e",
+"page_id": "69b64a0b18b87551bfc6263a",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/celtis2"
+},
+{
+"slug": "r4l-69b64d3d18b87551bfc7bb8d-p858",
+"book_id": "69b64d3d18b87551bfc7bb8d",
+"page_id": "69b64d3d18b87551bfc7bee7",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/drama"
+},
+{
+"slug": "r4l-69b64d3d18b87551bfc7bb8d-p859",
+"book_id": "69b64d3d18b87551bfc7bb8d",
+"page_id": "69b64d3d18b87551bfc7bee8",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/drama"
+},
+{
+"slug": "r4l-69b64da218b87551bfc7fe19-p165",
+"book_id": "69b64da218b87551bfc7fe19",
+"page_id": "69b64da218b87551bfc7febe",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/naogeorg4"
+},
+{
+"slug": "r4l-69b64da218b87551bfc7fe19-p166",
+"book_id": "69b64da218b87551bfc7fe19",
+"page_id": "69b64da218b87551bfc7febf",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/naogeorg4"
+},
+{
+"slug": "r4l-69b64da218b87551bfc7fe19-p167",
+"book_id": "69b64da218b87551bfc7fe19",
+"page_id": "69b64da218b87551bfc7fec0",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/naogeorg4"
+},
+{
+"slug": "r4l-69b64f1818b87551bfc907fb-p104",
+"book_id": "69b64f1818b87551bfc907fb",
+"page_id": "69b64f1818b87551bfc90863",
+"router_cell": "latin-blank/print",
+"source": "CAMENA thesaurus/witzel1"
+},
+{
+"slug": "r4l-69b64f1818b87551bfc907fb-p105",
+"book_id": "69b64f1818b87551bfc907fb",
+"page_id": "69b64f1818b87551bfc90864",
+"router_cell": "latin-blank/print",
+"source": "CAMENA thesaurus/witzel1"
+},
+{
+"slug": "r4l-69b64f1818b87551bfc907fb-p106",
+"book_id": "69b64f1818b87551bfc907fb",
+"page_id": "69b64f1818b87551bfc90865",
+"router_cell": "latin-blank/print",
+"source": "CAMENA thesaurus/witzel1"
+},
+{
+"slug": "r4l-69b6564d18b87551bfcde9eb-p68",
+"book_id": "69b6564d18b87551bfcde9eb",
+"page_id": "69b6564d18b87551bfcdea2f",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/locher2"
+},
+{
+"slug": "r4l-69b6564d18b87551bfcde9eb-p70",
+"book_id": "69b6564d18b87551bfcde9eb",
+"page_id": "69b6564d18b87551bfcdea31",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/locher2"
+},
+{
+"slug": "r4l-69b658d818b87551bfcf6b7c-p277",
+"book_id": "69b658d818b87551bfcf6b7c",
+"page_id": "69b658d818b87551bfcf6c91",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/gesner1"
+},
+{
+"slug": "r4l-69b658d818b87551bfcf6b7c-p278",
+"book_id": "69b658d818b87551bfcf6b7c",
+"page_id": "69b658d818b87551bfcf6c92",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/gesner1"
+},
+{
+"slug": "r4l-69b658d818b87551bfcf6b7c-p279",
+"book_id": "69b658d818b87551bfcf6b7c",
+"page_id": "69b658d818b87551bfcf6c93",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/gesner1"
+},
+{
+"slug": "r4l-69b65a0418b87551bfcffe7a-p5",
+"book_id": "69b65a0418b87551bfcffe7a",
+"page_id": "69b65a0418b87551bfcffe7f",
+"router_cell": "latin-blank/print",
+"source": "CAMENA historicapolitica/Beze_vindiciae"
+},
+{
+"slug": "r4l-69b65a0418b87551bfcffe7a-p6",
+"book_id": "69b65a0418b87551bfcffe7a",
+"page_id": "69b65a0418b87551bfcffe80",
+"router_cell": "latin-blank/print",
+"source": "CAMENA historicapolitica/Beze_vindiciae"
+},
+{
+"slug": "r4l-69b65bc918b87551bfd0f087-p133",
+"book_id": "69b65bc918b87551bfd0f087",
+"page_id": "69b65bc918b87551bfd0f10c",
+"router_cell": "latin-blank/print",
+"source": "CAMENA thesaurus/Beze_icones"
+},
+{
+"slug": "r4l-69b65c3218b87551bfd12324-p116",
+"book_id": "69b65c3218b87551bfd12324",
+"page_id": "69b65c3218b87551bfd12398",
+"router_cell": "latin-blank/print",
+"source": "CAMENA historicapolitica/Pantaleon_res_memorabiles_1"
+},
+{
+"slug": "r4l-69b65c3218b87551bfd12324-p117",
+"book_id": "69b65c3218b87551bfd12324",
+"page_id": "69b65c3218b87551bfd12399",
+"router_cell": "latin-blank/print",
+"source": "CAMENA historicapolitica/Pantaleon_res_memorabiles_1"
+},
+{
+"slug": "r4l-69b65c3218b87551bfd12324-p118",
+"book_id": "69b65c3218b87551bfd12324",
+"page_id": "69b65c3218b87551bfd1239a",
+"router_cell": "latin-blank/print",
+"source": "CAMENA historicapolitica/Pantaleon_res_memorabiles_1"
+},
+{
+"slug": "r4l-69b660aeb3f4fc0441533e16-p66",
+"book_id": "69b660aeb3f4fc0441533e16",
+"page_id": "69b660aeb3f4fc0441533e58",
+"router_cell": "latin-blank/print",
+"source": "la.wikisource Liber:Sphaera Ioannis de Sacrobosco emendata. Elia Vineti Santonis scholia in eandem Sphaeram, ab ipso authore restituta. Adiunximus huic libro compendium in Sphaeram (IA bub gb hZh9BYVGr7wC 3).pdf"
+},
+{
+"slug": "r4l-69b660aeb3f4fc0441533e16-p67",
+"book_id": "69b660aeb3f4fc0441533e16",
+"page_id": "69b660aeb3f4fc0441533e59",
+"router_cell": "latin-blank/print",
+"source": "la.wikisource Liber:Sphaera Ioannis de Sacrobosco emendata. Elia Vineti Santonis scholia in eandem Sphaeram, ab ipso authore restituta. Adiunximus huic libro compendium in Sphaeram (IA bub gb hZh9BYVGr7wC 3).pdf"
+},
+{
+"slug": "r4l-69b660aeb3f4fc0441533e16-p68",
+"book_id": "69b660aeb3f4fc0441533e16",
+"page_id": "69b660aeb3f4fc0441533e5a",
+"router_cell": "latin-blank/print",
+"source": "la.wikisource Liber:Sphaera Ioannis de Sacrobosco emendata. Elia Vineti Santonis scholia in eandem Sphaeram, ab ipso authore restituta. Adiunximus huic libro compendium in Sphaeram (IA bub gb hZh9BYVGr7wC 3).pdf"
+},
+{
+"slug": "r4l-69b673ddb3f4fc04415af91d-p182",
+"book_id": "69b673ddb3f4fc04415af91d",
+"page_id": "69b673ddb3f4fc04415af9d3",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/pont1"
+},
+{
+"slug": "r4l-69b673ddb3f4fc04415af91d-p184",
+"book_id": "69b673ddb3f4fc04415af91d",
+"page_id": "69b673ddb3f4fc04415af9d5",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/pont1"
+},
+{
+"slug": "r4l-69b6766cb3f4fc04415c2bba-p972",
+"book_id": "69b6766cb3f4fc04415c2bba",
+"page_id": "69b6766cb3f4fc04415c2f86",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/lange1"
+},
+{
+"slug": "r4l-69b6766cb3f4fc04415c2bba-p973",
+"book_id": "69b6766cb3f4fc04415c2bba",
+"page_id": "69b6766cb3f4fc04415c2f87",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/lange1"
+},
+{
+"slug": "r4l-69b689fb2368e1fad3217ffa-p150",
+"book_id": "69b689fb2368e1fad3217ffa",
+"page_id": "69b689fb2368e1fad3218090",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/bider1"
+},
+{
+"slug": "r4l-69b694f8080b19f98fcee93f-p35",
+"book_id": "69b694f8080b19f98fcee93f",
+"page_id": "69b694f8080b19f98fcee962",
+"router_cell": "latin-blank/print",
+"source": "CAMENA historicapolitica/besold16"
+},
+{
+"slug": "r4l-69b694f8080b19f98fcee93f-p36",
+"book_id": "69b694f8080b19f98fcee93f",
+"page_id": "69b694f8080b19f98fcee963",
+"router_cell": "latin-blank/print",
+"source": "CAMENA historicapolitica/besold16"
+},
+{
+"slug": "r4l-69b694f8080b19f98fcee93f-p37",
+"book_id": "69b694f8080b19f98fcee93f",
+"page_id": "69b694f8080b19f98fcee964",
+"router_cell": "latin-blank/print",
+"source": "CAMENA historicapolitica/besold16"
+},
+{
+"slug": "r4l-69b69ef5080b19f98fd0f8ca-p115",
+"book_id": "69b69ef5080b19f98fd0f8ca",
+"page_id": "69b69ef5080b19f98fd0f93d",
+"router_cell": "latin-blank/print",
+"source": "CAMENA thesaurus/Jonston_historia_naturalis_3"
+},
+{
+"slug": "r4l-69b6a321080b19f98fd195a6-p67",
+"book_id": "69b6a321080b19f98fd195a6",
+"page_id": "69b6a321080b19f98fd195e9",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A67566"
+},
+{
+"slug": "r4l-69b6a321080b19f98fd195a6-p68",
+"book_id": "69b6a321080b19f98fd195a6",
+"page_id": "69b6a321080b19f98fd195ea",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A67566"
+},
+{
+"slug": "r4l-69b6a321080b19f98fd195a6-p69",
+"book_id": "69b6a321080b19f98fd195a6",
+"page_id": "69b6a321080b19f98fd195eb",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A67566"
+},
+{
+"slug": "r4l-69b6a4f3080b19f98fd2132c-p46",
+"book_id": "69b6a4f3080b19f98fd2132c",
+"page_id": "69b6a4f3080b19f98fd2135a",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/barza1"
+},
+{
+"slug": "r4l-69b6a4f3080b19f98fd2132c-p47",
+"book_id": "69b6a4f3080b19f98fd2132c",
+"page_id": "69b6a4f3080b19f98fd2135b",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/barza1"
+},
+{
+"slug": "r4l-69b6b5c696dc15d4a16e974e-p380",
+"book_id": "69b6b5c696dc15d4a16e974e",
+"page_id": "69b6b5c696dc15d4a16e98ca",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A51379"
+},
+{
+"slug": "r4l-69b6b5c696dc15d4a16e974e-p381",
+"book_id": "69b6b5c696dc15d4a16e974e",
+"page_id": "69b6b5c696dc15d4a16e98cb",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A51379"
+},
+{
+"slug": "r4l-69b6b5c696dc15d4a16e974e-p382",
+"book_id": "69b6b5c696dc15d4a16e974e",
+"page_id": "69b6b5c696dc15d4a16e98cc",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A51379"
+},
+{
+"slug": "r4l-69b6b65896dc15d4a16ecf0e-p938",
+"book_id": "69b6b65896dc15d4a16ecf0e",
+"page_id": "69b6b65896dc15d4a16ed2b8",
+"router_cell": "latin-blank/print",
+"source": "CAMENA thesaurus/masen6"
+},
+{
+"slug": "r4l-69b6b65896dc15d4a16ecf0e-p940",
+"book_id": "69b6b65896dc15d4a16ecf0e",
+"page_id": "69b6b65896dc15d4a16ed2ba",
+"router_cell": "latin-blank/print",
+"source": "CAMENA thesaurus/masen6"
+},
+{
+"slug": "r4l-69b6b9618566c8381462b415-p107",
+"book_id": "69b6b9618566c8381462b415",
+"page_id": "69b6b9618566c8381462b480",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A52251"
+},
+{
+"slug": "r4l-69b6b9618566c8381462b415-p108",
+"book_id": "69b6b9618566c8381462b415",
+"page_id": "69b6b9618566c8381462b481",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A52251"
+},
+{
+"slug": "r4l-69b6b9618566c8381462b415-p109",
+"book_id": "69b6b9618566c8381462b415",
+"page_id": "69b6b9618566c8381462b482",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A52251"
+},
+{
+"slug": "r4l-69b6ba018566c8381462e8fa-p476",
+"book_id": "69b6ba018566c8381462e8fa",
+"page_id": "69b6ba018566c8381462ead6",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A52251"
+},
+{
+"slug": "r4l-69b6ba018566c8381462e8fa-p477",
+"book_id": "69b6ba018566c8381462e8fa",
+"page_id": "69b6ba018566c8381462ead7",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A52251"
+},
+{
+"slug": "r4l-69b6ba018566c8381462e8fa-p478",
+"book_id": "69b6ba018566c8381462e8fa",
+"page_id": "69b6ba018566c8381462ead8",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A52251"
+},
+{
+"slug": "r4l-69b6c2018566c8381465699b-p80",
+"book_id": "69b6c2018566c8381465699b",
+"page_id": "69b6c2018566c838146569eb",
+"router_cell": "latin-blank/print",
+"source": "CAMENA thesaurus/Boschius_symbolographia"
+},
+{
+"slug": "r4l-69b6c2018566c8381465699b-p81",
+"book_id": "69b6c2018566c8381465699b",
+"page_id": "69b6c2018566c838146569ec",
+"router_cell": "latin-blank/print",
+"source": "CAMENA thesaurus/Boschius_symbolographia"
+},
+{
+"slug": "r4l-69b6e47ea8d7b8d17a676440-p484",
+"book_id": "69b6e47ea8d7b8d17a676440",
+"page_id": "69b6e47ea8d7b8d17a676624",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/schurzfleisch2"
+},
+{
+"slug": "r4l-69b6f0d9b1a3146c05270a07-p164",
+"book_id": "69b6f0d9b1a3146c05270a07",
+"page_id": "69b6f0d9b1a3146c05270aab",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/Weitenauer_carmina"
+},
+{
+"slug": "r4l-69b6f0d9b1a3146c05270a07-p165",
+"book_id": "69b6f0d9b1a3146c05270a07",
+"page_id": "69b6f0d9b1a3146c05270aac",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/Weitenauer_carmina"
+},
+{
+"slug": "r4l-69b6f0d9b1a3146c05270a07-p166",
+"book_id": "69b6f0d9b1a3146c05270a07",
+"page_id": "69b6f0d9b1a3146c05270aad",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/Weitenauer_carmina"
+},
+{
+"slug": "r4l-69b6f32ab1a3146c05278d5a-p154",
+"book_id": "69b6f32ab1a3146c05278d5a",
+"page_id": "69b6f32bb1a3146c05278df4",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/baier1"
+},
+{
+"slug": "r4l-69b6f32ab1a3146c05278d5a-p155",
+"book_id": "69b6f32ab1a3146c05278d5a",
+"page_id": "69b6f32bb1a3146c05278df5",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/baier1"
+},
+{
+"slug": "r4l-69b6f32ab1a3146c05278d5a-p156",
+"book_id": "69b6f32ab1a3146c05278d5a",
+"page_id": "69b6f32bb1a3146c05278df6",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/baier1"
+},
+{
+"slug": "r4l-6a0b351d688e6a8e15f6759f-p880",
+"book_id": "6a0b351d688e6a8e15f6759f",
+"page_id": "6a0b351d688e6a8e15f6790f",
+"router_cell": "latin-blank/print",
+"source": "CAMENA historicapolitica/welser1"
+},
+{
+"slug": "r4l-6a26beae0e247ebad6de8612-p208",
+"book_id": "6a26beae0e247ebad6de8612",
+"page_id": "6a26beae0e247ebad6de86e2",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/scholz1"
+},
+{
+"slug": "r4l-6a26beae0e247ebad6de8612-p210",
+"book_id": "6a26beae0e247ebad6de8612",
+"page_id": "6a26beae0e247ebad6de86e4",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/scholz1"
+},
+{
+"slug": "r4l-6a425af0744db9e3105a14b7-p118",
+"book_id": "6a425af0744db9e3105a14b7",
+"page_id": "6a425af0744db9e3105a1750",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A34333"
+},
+{
+"slug": "r4l-6a425af0744db9e3105a14b7-p119",
+"book_id": "6a425af0744db9e3105a14b7",
+"page_id": "6a425af0744db9e3105a1751",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A34333"
+},
+{
+"slug": "r4l-6a425af0744db9e3105a14b7-p120",
+"book_id": "6a425af0744db9e3105a14b7",
+"page_id": "6a425af0744db9e3105a1752",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A34333"
+},
+{
+"slug": "r4l-6a4263b1744db9e3105b1125-p212",
+"book_id": "6a4263b1744db9e3105b1125",
+"page_id": "6a4263b1744db9e3105b11f9",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A32705"
+},
+{
+"slug": "r4l-6a4263b1744db9e3105b1125-p213",
+"book_id": "6a4263b1744db9e3105b1125",
+"page_id": "6a4263b1744db9e3105b11fa",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A32705"
+},
+{
+"slug": "r4l-6a4263b1744db9e3105b1125-p214",
+"book_id": "6a4263b1744db9e3105b1125",
+"page_id": "6a4263b1744db9e3105b11fb",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A32705"
+},
+{
+"slug": "r4l-6a4270ed62d175ca9e4e1aa5-p8",
+"book_id": "6a4270ed62d175ca9e4e1aa5",
+"page_id": "6a4270ed62d175ca9e4e1aad",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A42103"
+},
+{
+"slug": "r4l-6a4270ed62d175ca9e4e1aa5-p9",
+"book_id": "6a4270ed62d175ca9e4e1aa5",
+"page_id": "6a4270ed62d175ca9e4e1aae",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A42103"
+},
+{
+"slug": "r4l-6a42777528e9db2e39c1ece8-p26",
+"book_id": "6a42777528e9db2e39c1ece8",
+"page_id": "6a42777528e9db2e39c1ed02",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A50530"
+},
+{
+"slug": "r4l-6a42777528e9db2e39c1ece8-p27",
+"book_id": "6a42777528e9db2e39c1ece8",
+"page_id": "6a42777528e9db2e39c1ed03",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A50530"
+},
+{
+"slug": "r4l-6a42777528e9db2e39c1ece8-p28",
+"book_id": "6a42777528e9db2e39c1ece8",
+"page_id": "6a42777528e9db2e39c1ed04",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A50530"
+},
+{
+"slug": "r4l-6a429b2139deb1e8af694e06-p318",
+"book_id": "6a429b2139deb1e8af694e06",
+"page_id": "6a429b2139deb1e8af694f44",
+"router_cell": "latin-blank/print",
+"source": "CAMENA historicapolitica/Pantaleon_res_memorabiles_2"
+},
+{
+"slug": "r4l-6a42acc65207af7c42f4db34-p7",
+"book_id": "6a42acc65207af7c42f4db34",
+"page_id": "6a42acc65207af7c42f4db3b",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A07382"
+},
+{
+"slug": "r4l-6a42acc65207af7c42f4db34-p9",
+"book_id": "6a42acc65207af7c42f4db34",
+"page_id": "6a42acc65207af7c42f4db3d",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A07382"
+},
+{
+"slug": "r4l-6a42aecb5207af7c42f5333c-p20",
+"book_id": "6a42aecb5207af7c42f5333c",
+"page_id": "6a42aecb5207af7c42f53407",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A43130"
+},
+{
+"slug": "r4l-6a42aecb5207af7c42f5333c-p21",
+"book_id": "6a42aecb5207af7c42f5333c",
+"page_id": "6a42aecb5207af7c42f53408",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A43130"
+},
+{
+"slug": "r4l-6a42aecb5207af7c42f5333c-p22",
+"book_id": "6a42aecb5207af7c42f5333c",
+"page_id": "6a42aecb5207af7c42f53409",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A43130"
+},
+{
+"slug": "r4l-6a42bb105207af7c42f6d163-p35",
+"book_id": "6a42bb105207af7c42f6d163",
+"page_id": "6a42bb105207af7c42f6d186",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A52079"
+},
+{
+"slug": "r4l-6a42bb105207af7c42f6d163-p36",
+"book_id": "6a42bb105207af7c42f6d163",
+"page_id": "6a42bb105207af7c42f6d187",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A52079"
+},
+{
+"slug": "r4l-6a42bbf75207af7c42f6f607-p723",
+"book_id": "6a42bbf75207af7c42f6f607",
+"page_id": "6a42bbf75207af7c42f6f8da",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A67147"
+},
+{
+"slug": "r4l-6a42bbf75207af7c42f6f607-p724",
+"book_id": "6a42bbf75207af7c42f6f607",
+"page_id": "6a42bbf75207af7c42f6f8db",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A67147"
+},
+{
+"slug": "r4l-6a42bbf75207af7c42f6f607-p725",
+"book_id": "6a42bbf75207af7c42f6f607",
+"page_id": "6a42bbf75207af7c42f6f8dc",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A67147"
+},
+{
+"slug": "r4l-6a42ca0be76baa13aa84c734-p106",
+"book_id": "6a42ca0be76baa13aa84c734",
+"page_id": "6a42ca0be76baa13aa84c79e",
+"router_cell": "latin-blank/print",
+"source": "CAMENA thesaurus/Beze_icones"
+},
+{
+"slug": "r4l-6a42ca0be76baa13aa84c734-p107",
+"book_id": "6a42ca0be76baa13aa84c734",
+"page_id": "6a42ca0be76baa13aa84c79f",
+"router_cell": "latin-blank/print",
+"source": "CAMENA thesaurus/Beze_icones"
+},
+{
+"slug": "r4l-6a42ca0be76baa13aa84c734-p108",
+"book_id": "6a42ca0be76baa13aa84c734",
+"page_id": "6a42ca0be76baa13aa84c7a0",
+"router_cell": "latin-blank/print",
+"source": "CAMENA thesaurus/Beze_icones"
+},
+{
+"slug": "r4l-6a42d56d1894955eb725e97f-p47",
+"book_id": "6a42d56d1894955eb725e97f",
+"page_id": "6a42d56d1894955eb725e9ae",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A20623"
+},
+{
+"slug": "r4l-6a42d56d1894955eb725e97f-p49",
+"book_id": "6a42d56d1894955eb725e97f",
+"page_id": "6a42d56d1894955eb725e9b0",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A20623"
+},
+{
+"slug": "r4l-6a42d91f1894955eb72629fe-p198",
+"book_id": "6a42d91f1894955eb72629fe",
+"page_id": "6a42d91f1894955eb7262ac4",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A33731"
+},
+{
+"slug": "r4l-6a42d91f1894955eb72629fe-p199",
+"book_id": "6a42d91f1894955eb72629fe",
+"page_id": "6a42d91f1894955eb7262ac5",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A33731"
+},
+{
+"slug": "r4l-6a42d91f1894955eb72629fe-p200",
+"book_id": "6a42d91f1894955eb72629fe",
+"page_id": "6a42d91f1894955eb7262ac6",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A33731"
+},
+{
+"slug": "r4l-6a42ec4006e6ead3ac544b8f-p51",
+"book_id": "6a42ec4006e6ead3ac544b8f",
+"page_id": "6a42ec4006e6ead3ac544bc2",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A36017"
+},
+{
+"slug": "r4l-6a42ec4006e6ead3ac544b8f-p52",
+"book_id": "6a42ec4006e6ead3ac544b8f",
+"page_id": "6a42ec4006e6ead3ac544bc3",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A36017"
+},
+{
+"slug": "r4l-6a42ec4006e6ead3ac544b8f-p53",
+"book_id": "6a42ec4006e6ead3ac544b8f",
+"page_id": "6a42ec4006e6ead3ac544bc4",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A36017"
+},
+{
+"slug": "r4l-6a42f62b3ad4d80da1237aed-p456",
+"book_id": "6a42f62b3ad4d80da1237aed",
+"page_id": "6a42f62b3ad4d80da1237cb5",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A16626"
+},
+{
+"slug": "r4l-6a42f62b3ad4d80da1237aed-p457",
+"book_id": "6a42f62b3ad4d80da1237aed",
+"page_id": "6a42f62b3ad4d80da1237cb6",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A16626"
+},
+{
+"slug": "r4l-6a42f62b3ad4d80da1237aed-p458",
+"book_id": "6a42f62b3ad4d80da1237aed",
+"page_id": "6a42f62b3ad4d80da1237cb7",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A16626"
+},
+{
+"slug": "r4l-6a43001a4e06bc233ecf5ef6-p11",
+"book_id": "6a43001a4e06bc233ecf5ef6",
+"page_id": "6a43001a4e06bc233ecf5f01",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A67819"
+},
+{
+"slug": "r4l-6a43001a4e06bc233ecf5ef6-p12",
+"book_id": "6a43001a4e06bc233ecf5ef6",
+"page_id": "6a43001a4e06bc233ecf5f02",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A67819"
+},
+{
+"slug": "r4l-6a43001a4e06bc233ecf5ef6-p13",
+"book_id": "6a43001a4e06bc233ecf5ef6",
+"page_id": "6a43001a4e06bc233ecf5f03",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A67819"
+},
+{
+"slug": "r4l-6a432b29e797132cc665b266-p3",
+"book_id": "6a432b29e797132cc665b266",
+"page_id": "6a432b2ae797132cc665b269",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A01809"
+},
+{
+"slug": "r4l-6a432b29e797132cc665b266-p4",
+"book_id": "6a432b29e797132cc665b266",
+"page_id": "6a432b2ae797132cc665b26a",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A01809"
+},
+{
+"slug": "r4l-6a434778201f98f53c3efe9d-p91",
+"book_id": "6a434778201f98f53c3efe9d",
+"page_id": "6a434778201f98f53c3efef9",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A53895"
+},
+{
+"slug": "r4l-6a434778201f98f53c3efe9d-p92",
+"book_id": "6a434778201f98f53c3efe9d",
+"page_id": "6a434778201f98f53c3efefa",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A53895"
+},
+{
+"slug": "r4l-6a434778201f98f53c3efe9d-p93",
+"book_id": "6a434778201f98f53c3efe9d",
+"page_id": "6a434778201f98f53c3efefb",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A53895"
+},
+{
+"slug": "r4l-6a434784201f98f53c3eff29-p5",
+"book_id": "6a434784201f98f53c3eff29",
+"page_id": "6a434784201f98f53c3eff2e",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/camer1"
+},
+{
+"slug": "r4l-6a434784201f98f53c3eff29-p6",
+"book_id": "6a434784201f98f53c3eff29",
+"page_id": "6a434784201f98f53c3eff2f",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/camer1"
+},
+{
+"slug": "r4l-6a43779193aef4a7d61477df-p190",
+"book_id": "6a43779193aef4a7d61477df",
+"page_id": "6a43779193aef4a7d614789d",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/melis1"
+},
+{
+"slug": "r4l-6a43779193aef4a7d61477df-p191",
+"book_id": "6a43779193aef4a7d61477df",
+"page_id": "6a43779193aef4a7d614789e",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/melis1"
+},
+{
+"slug": "r4l-6a463e29b000203b37d3e7b5-p136",
+"book_id": "6a463e29b000203b37d3e7b5",
+"page_id": "6a463e29b000203b37d3e83d",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A68344"
+},
+{
+"slug": "r4l-6a463e29b000203b37d3e7b5-p137",
+"book_id": "6a463e29b000203b37d3e7b5",
+"page_id": "6a463e29b000203b37d3e83e",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A68344"
+},
+{
+"slug": "r4l-6a463e29b000203b37d3e7b5-p138",
+"book_id": "6a463e29b000203b37d3e7b5",
+"page_id": "6a463e29b000203b37d3e83f",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A68344"
+},
+{
+"slug": "r4l-6a48d782df05f7ea342b7309-p161",
+"book_id": "6a48d782df05f7ea342b7309",
+"page_id": "6a48d783df05f7ea342b73ac",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/bald10"
+},
+{
+"slug": "r4l-6a48d782df05f7ea342b7309-p162",
+"book_id": "6a48d782df05f7ea342b7309",
+"page_id": "6a48d783df05f7ea342b73ad",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/bald10"
+},
+{
+"slug": "r4l-6a48d782df05f7ea342b7309-p163",
+"book_id": "6a48d782df05f7ea342b7309",
+"page_id": "6a48d783df05f7ea342b73ae",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/bald10"
+},
+{
+"slug": "r4l-6a48e2591e36bf8015227d14-p3",
+"book_id": "6a48e2591e36bf8015227d14",
+"page_id": "6a48e2591e36bf8015227d17",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A58151"
+},
+{
+"slug": "r4l-6a48e2591e36bf8015227d14-p4",
+"book_id": "6a48e2591e36bf8015227d14",
+"page_id": "6a48e2591e36bf8015227d18",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A58151"
+},
+{
+"slug": "r4l-6a491369ac0c339f55337854-p3",
+"book_id": "6a491369ac0c339f55337854",
+"page_id": "6a491369ac0c339f55337857",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A21113"
+},
+{
+"slug": "r4l-6a491369ac0c339f55337854-p4",
+"book_id": "6a491369ac0c339f55337854",
+"page_id": "6a491369ac0c339f55337858",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A21113"
+},
+{
+"slug": "r4l-6a496e86ff00b397e11984f3-p61",
+"book_id": "6a496e86ff00b397e11984f3",
+"page_id": "6a496e86ff00b397e1198530",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A05225"
+},
+{
+"slug": "r4l-6a496e86ff00b397e11984f3-p62",
+"book_id": "6a496e86ff00b397e11984f3",
+"page_id": "6a496e86ff00b397e1198531",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A05225"
+},
+{
+"slug": "r4l-6a496e86ff00b397e11984f3-p63",
+"book_id": "6a496e86ff00b397e11984f3",
+"page_id": "6a496e86ff00b397e1198532",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A05225"
+},
+{
+"slug": "r4l-6a4a5d159050f0b434323f0b-p651",
+"book_id": "6a4a5d159050f0b434323f0b",
+"page_id": "6a4a5d159050f0b434324196",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/languet3"
+},
+{
+"slug": "r4l-6a4a5d159050f0b434323f0b-p652",
+"book_id": "6a4a5d159050f0b434323f0b",
+"page_id": "6a4a5d159050f0b434324197",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/languet3"
+},
+{
+"slug": "r4l-6a4a5d159050f0b434323f0b-p653",
+"book_id": "6a4a5d159050f0b434323f0b",
+"page_id": "6a4a5d159050f0b434324198",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/languet3"
+},
+{
+"slug": "r4l-6a4a5d1f9050f0b434324995-p112",
+"book_id": "6a4a5d1f9050f0b434324995",
+"page_id": "6a4a5d1f9050f0b434324a05",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/languet3"
+},
+{
+"slug": "r4l-6a4a5d549050f0b434326b99-p447",
+"book_id": "6a4a5d549050f0b434326b99",
+"page_id": "6a4a5d549050f0b434326d58",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/languet3"
+},
+{
+"slug": "r4l-6a4a5d549050f0b434326b99-p448",
+"book_id": "6a4a5d549050f0b434326b99",
+"page_id": "6a4a5d549050f0b434326d59",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/languet3"
+},
+{
+"slug": "r4l-6a4a5d549050f0b434326b99-p449",
+"book_id": "6a4a5d549050f0b434326b99",
+"page_id": "6a4a5d549050f0b434326d5a",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/languet3"
+},
+{
+"slug": "r4l-6a4f22748afd506469a564d5-p278",
+"book_id": "6a4f22748afd506469a564d5",
+"page_id": "6a4f22748afd506469a565eb",
+"router_cell": "latin-blank/print",
+"source": "CAMENA historicapolitica/knipschild1"
+},
+{
+"slug": "r4l-6a4f22748afd506469a564d5-p279",
+"book_id": "6a4f22748afd506469a564d5",
+"page_id": "6a4f22748afd506469a565ec",
+"router_cell": "latin-blank/print",
+"source": "CAMENA historicapolitica/knipschild1"
+},
+{
+"slug": "r4l-6a4f92c0d7f4f9119ff22b41-p143",
+"book_id": "6a4f92c0d7f4f9119ff22b41",
+"page_id": "6a4f92c0d7f4f9119ff22bd0",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/bider1"
+},
+{
+"slug": "r4l-6a4f92c0d7f4f9119ff22b41-p144",
+"book_id": "6a4f92c0d7f4f9119ff22b41",
+"page_id": "6a4f92c0d7f4f9119ff22bd1",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/bider1"
+},
+{
+"slug": "r4l-6a4f92c0d7f4f9119ff22b41-p145",
+"book_id": "6a4f92c0d7f4f9119ff22b41",
+"page_id": "6a4f92c0d7f4f9119ff22bd2",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/bider1"
+},
+{
+"slug": "r4l-6a4fa9cdb5772a3dacaac6a6-p22",
+"book_id": "6a4fa9cdb5772a3dacaac6a6",
+"page_id": "6a4fa9cdb5772a3dacaac6bc",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A17090"
+},
+{
+"slug": "r4l-6a4fa9cdb5772a3dacaac6a6-p23",
+"book_id": "6a4fa9cdb5772a3dacaac6a6",
+"page_id": "6a4fa9cdb5772a3dacaac6bd",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A17090"
+},
+{
+"slug": "r4l-6a4fa9cdb5772a3dacaac6a6-p24",
+"book_id": "6a4fa9cdb5772a3dacaac6a6",
+"page_id": "6a4fa9cdb5772a3dacaac6be",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A17090"
+},
+{
+"slug": "r4l-6a503c772f6539fb38937d92-p49",
+"book_id": "6a503c772f6539fb38937d92",
+"page_id": "6a503c772f6539fb38937dc3",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A09349"
+},
+{
+"slug": "r4l-6a5043b28b9a6870c42fcef8-p60",
+"book_id": "6a5043b28b9a6870c42fcef8",
+"page_id": "6a5043b28b9a6870c42fcf34",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A04023"
+},
+{
+"slug": "r4l-6a5043b28b9a6870c42fcef8-p61",
+"book_id": "6a5043b28b9a6870c42fcef8",
+"page_id": "6a5043b28b9a6870c42fcf35",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A04023"
+},
+{
+"slug": "r4l-6a5043b28b9a6870c42fcef8-p62",
+"book_id": "6a5043b28b9a6870c42fcef8",
+"page_id": "6a5043b28b9a6870c42fcf36",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A04023"
+},
+{
+"slug": "r4l-6a50496478825bd7fdd8515a-p487",
+"book_id": "6a50496478825bd7fdd8515a",
+"page_id": "6a50496478825bd7fdd85341",
+"router_cell": "latin-blank/print",
+"source": "CAMENA historicapolitica/welser1"
+},
+{
+"slug": "r4l-6a50496478825bd7fdd8515a-p488",
+"book_id": "6a50496478825bd7fdd8515a",
+"page_id": "6a50496478825bd7fdd85342",
+"router_cell": "latin-blank/print",
+"source": "CAMENA historicapolitica/welser1"
+},
+{
+"slug": "r4l-6a50496478825bd7fdd8515a-p489",
+"book_id": "6a50496478825bd7fdd8515a",
+"page_id": "6a50496478825bd7fdd85343",
+"router_cell": "latin-blank/print",
+"source": "CAMENA historicapolitica/welser1"
+},
+{
+"slug": "r4l-6a505e9078825bd7fddd2c18-p243",
+"book_id": "6a505e9078825bd7fddd2c18",
+"page_id": "6a505e9078825bd7fddd2d0b",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/naogeorg7"
+},
+{
+"slug": "r4l-6a505e9078825bd7fddd2c18-p244",
+"book_id": "6a505e9078825bd7fddd2c18",
+"page_id": "6a505e9078825bd7fddd2d0c",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/naogeorg7"
+},
+{
+"slug": "r4l-6a505e9078825bd7fddd2c18-p245",
+"book_id": "6a505e9078825bd7fddd2c18",
+"page_id": "6a505e9078825bd7fddd2d0d",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/naogeorg7"
+},
+{
+"slug": "r4l-6a506fd980b7658fae261d6e-p70",
+"book_id": "6a506fd980b7658fae261d6e",
+"page_id": "6a506fd980b7658fae261db5",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A14289"
+},
+{
+"slug": "r4l-6a506fd980b7658fae261d6e-p71",
+"book_id": "6a506fd980b7658fae261d6e",
+"page_id": "6a506fd980b7658fae261db6",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A14289"
+},
+{
+"slug": "r4l-6a506fd980b7658fae261d6e-p72",
+"book_id": "6a506fd980b7658fae261d6e",
+"page_id": "6a506fd980b7658fae261db7",
+"router_cell": "latin-blank/print",
+"source": "EEBO-TCP A14289"
+},
+{
+"slug": "r4l-6a50ed6dc39423579e0cd6c6-p134",
+"book_id": "6a50ed6dc39423579e0cd6c6",
+"page_id": "6a50ed6fc39423579e0cd75f",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/p2"
+},
+{
+"slug": "r4l-6a50ed6dc39423579e0cd6c6-p135",
+"book_id": "6a50ed6dc39423579e0cd6c6",
+"page_id": "6a50ed6fc39423579e0cd760",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/p2"
+},
+{
+"slug": "r4l-6a906153ce57ddf536207e42-p372",
+"book_id": "6a906153ce57ddf536207e42",
+"page_id": "6a906153ce57ddf536207fb6",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/avan1"
+},
+{
+"slug": "r4l-6a906153ce57ddf536207e42-p373",
+"book_id": "6a906153ce57ddf536207e42",
+"page_id": "6a906153ce57ddf536207fb7",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/avan1"
+},
+{
+"slug": "r4l-6a906153ce57ddf536207e42-p374",
+"book_id": "6a906153ce57ddf536207e42",
+"page_id": "6a906153ce57ddf536207fb8",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/avan1"
+},
+{
+"slug": "r4l-6a9061f6c21b989bffd757b3-p572",
+"book_id": "6a9061f6c21b989bffd757b3",
+"page_id": "6a9061f6c21b989bffd75a91",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/puteanus2"
+},
+{
+"slug": "r4l-6a9061f6c21b989bffd757b3-p573",
+"book_id": "6a9061f6c21b989bffd757b3",
+"page_id": "6a9061f6c21b989bffd75a92",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/puteanus2"
+},
+{
+"slug": "r4l-6a90658feb8fb726ee3b3f2a-p206",
+"book_id": "6a90658feb8fb726ee3b3f2a",
+"page_id": "6a90658feb8fb726ee3b44a4",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/frisc2"
+},
+{
+"slug": "r4l-6a90658feb8fb726ee3b3f2a-p207",
+"book_id": "6a90658feb8fb726ee3b3f2a",
+"page_id": "6a90658feb8fb726ee3b44a5",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/frisc2"
+},
+{
+"slug": "r4l-6a90658feb8fb726ee3b3f2a-p208",
+"book_id": "6a90658feb8fb726ee3b3f2a",
+"page_id": "6a90658feb8fb726ee3b44a6",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/frisc2"
+},
+{
+"slug": "r4l-6a906bf4336010794b0d2ab0-p56",
+"book_id": "6a906bf4336010794b0d2ab0",
+"page_id": "6a906bf4336010794b0d2bf3",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/naogeorg6"
+},
+{
+"slug": "r4l-6a906bf4336010794b0d2ab0-p57",
+"book_id": "6a906bf4336010794b0d2ab0",
+"page_id": "6a906bf4336010794b0d2bf4",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/naogeorg6"
+},
+{
+"slug": "r4l-6a9078467f9d520dd42e41e2-p76",
+"book_id": "6a9078467f9d520dd42e41e2",
+"page_id": "6a9078467f9d520dd42e422e",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/hessus2"
+},
+{
+"slug": "r4l-6a9078467f9d520dd42e41e2-p77",
+"book_id": "6a9078467f9d520dd42e41e2",
+"page_id": "6a9078467f9d520dd42e422f",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/hessus2"
+},
+{
+"slug": "r4l-6a9078467f9d520dd42e41e2-p78",
+"book_id": "6a9078467f9d520dd42e41e2",
+"page_id": "6a9078467f9d520dd42e4230",
+"router_cell": "latin-blank/print",
+"source": "CAMENA cera/hessus2"
+},
+{
+"slug": "r4l-6a9085af8696e74449c320be-p104",
+"book_id": "6a9085af8696e74449c320be",
+"page_id": "6a9085af8696e74449c32126",
+"router_cell": "latin-blank/print",
+"source": "CAMENA historicapolitica/fritsch02"
+},
+{
+"slug": "r4l-6a9085af8696e74449c320be-p105",
+"book_id": "6a9085af8696e74449c320be",
+"page_id": "6a9085af8696e74449c32127",
+"router_cell": "latin-blank/print",
+"source": "CAMENA historicapolitica/fritsch02"
+},
+{
+"slug": "r4l-6a9099bbb7feee6e9c42915e-p16",
+"book_id": "6a9099bbb7feee6e9c42915e",
+"page_id": "6a9099bbb7feee6e9c4292d8",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA poemata/naogeorg3"
+},
+{
+"slug": "r4l-6a9099bbb7feee6e9c42915e-p17",
+"book_id": "6a9099bbb7feee6e9c42915e",
+"page_id": "6a9099bbb7feee6e9c4292d9",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA poemata/naogeorg3"
+},
+{
+"slug": "r4l-6a9099bbb7feee6e9c42915e-p18",
+"book_id": "6a9099bbb7feee6e9c42915e",
+"page_id": "6a9099bbb7feee6e9c4292da",
+"router_cell": "latin-flash3/print",
+"source": "CAMENA poemata/naogeorg3"
+},
+{
+"slug": "r4l-6a90a3c03a69baad5d30d34e-p90",
+"book_id": "6a90a3c03a69baad5d30d34e",
+"page_id": "6a90a3c03a69baad5d30d3a8",
+"router_cell": "latin-blank/print",
+"source": "CAMENA historicapolitica/bornitz4"
+},
+{
+"slug": "r4l-6a90a3c03a69baad5d30d34e-p91",
+"book_id": "6a90a3c03a69baad5d30d34e",
+"page_id": "6a90a3c03a69baad5d30d3a9",
+"router_cell": "latin-blank/print",
+"source": "CAMENA historicapolitica/bornitz4"
+},
+{
+"slug": "r4l-6a94184aa4ed5935447a82d2-p168",
+"book_id": "6a94184aa4ed5935447a82d2",
+"page_id": "6a94184aa4ed5935447a837a",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/drama"
+},
+{
+"slug": "r4l-6a94184aa4ed5935447a82d2-p169",
+"book_id": "6a94184aa4ed5935447a82d2",
+"page_id": "6a94184aa4ed5935447a837b",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/drama"
+},
+{
+"slug": "r4l-6a94184aa4ed5935447a82d2-p170",
+"book_id": "6a94184aa4ed5935447a82d2",
+"page_id": "6a94184aa4ed5935447a837c",
+"router_cell": "latin-blank/print",
+"source": "CAMENA poemata/drama"
+},
+{
+"slug": "r4l-6a94390b45a4780cb83dba46-p2",
+"book_id": "6a94390b45a4780cb83dba46",
+"page_id": "6a94390b45a4780cb83dba48",
+"router_cell": "latin-flash3/print",
+"source": "EEBO-TCP A69934"
+}
+]
+}

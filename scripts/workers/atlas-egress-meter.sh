@@ -39,7 +39,7 @@
 set -uo pipefail
 MAX_GB="${ATLAS_EGRESS_DAILY_GB_MAX:-40}"
 LOG="${LOG:-/var/log/sourcelibrary/atlas-egress-meter.log}"
-NTFY="https://ntfy.sh/sourcelibrary-uptime"
+for NTFY_LIB in "$(cd "$(dirname "$0")" 2>/dev/null && pwd)/../lib/ntfy.sh" /root/sourcelibrary/scripts/lib/ntfy.sh /data/scratch/sl/sourcelibrary/scripts/lib/ntfy.sh; do [ -f "$NTFY_LIB" ] && break; done  # alarm topic + token (#444)
 STATE=/var/lib/sl-atlas-egress-meter.last
 SAMPLES="${SAMPLES:-/var/log/sourcelibrary/atlas-egress-samples}"
 # The checkout this script lives in (main/gex45: /root/sourcelibrary; cloudlayer/l7a: /data/scratch/sl/...).
@@ -94,9 +94,9 @@ report() {
   local top; top=$(top_readers "$(date -u -d yesterday +%F)")
   echo "[$now] $(hostname) $gb GB since $prev | top: ${top:-no samples}" >> "$LOG"
   if awk -v g="$gb" -v m="$MAX_GB" 'BEGIN{exit !(g>m)}'; then
-    curl -s -m 10 -H "Title: Atlas egress over budget on $(hostname)" -H "Priority: high" -H "Tags: moneybag" \
+    bash "$NTFY_LIB" -s -m 10 -H "Title: Atlas egress over budget on $(hostname)" -H "Priority: high" -H "Tags: moneybag" \
       -d "$gb GB from Atlas since $prev (budget $MAX_GB GB/day, \$0.09/GB = \$$(awk -v g="$gb" 'BEGIN{printf "%.0f", g*0.09}')). Top readers (sampled): ${top:-no samples, is the hourly sample line running?}. Log: $LOG (#5189)." \
-      "$NTFY" >/dev/null 2>&1 || echo "[$now] ntfy push failed" >> "$LOG"
+      >/dev/null 2>&1 || echo "[$now] ntfy push failed" >> "$LOG"
   fi
 }
 

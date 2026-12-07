@@ -1,0 +1,21 @@
+[Unit]
+Description=PostgREST in front of the local Postgres (v3 #632)
+# Wants=, not Requires= (v3 #1179). Requires= passed a Postgres STOP on to PostgREST and never the START after it:
+# on 26 Nov 2026 a stop and start of Postgres left the front answering 502 for 72 minutes. PostgREST does not need
+# to be stopped with Postgres: it keeps running while the database is away and reconnects by itself (27 Nov: 23 s
+# after a 42 s stop; drill C, #1148). Wants= still starts Postgres first when PostgREST is started; After= orders boot.
+After=postgresql@17-main.service
+Wants=postgresql@17-main.service
+# keep trying: a start limit would leave it stopped after a few fast failures, the state #1179 was about
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/local/bin/postgrest /etc/sl-postgres/postgrest.conf
+# always, not on-failure: a clean exit is a stopped front too
+Restart=always
+RestartSec=5
+DynamicUser=no
+User=postgres
+
+[Install]
+WantedBy=multi-user.target

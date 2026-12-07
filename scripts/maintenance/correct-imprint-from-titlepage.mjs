@@ -9,10 +9,12 @@
  * Correct one book's imprint (year, place, printer) from its own title page, and record who read what, where.
  *
  * WHO RUNS IT: a person or a session that has opened the title-page scan and read the imprint off the image.
- * WHAT IT CHANGES: `published`, `year`, `year_source`, `place_published`, `publisher` on `books` (only the ones
+ * WHAT IT CHANGES: `published`, `year`, `year_source`, `place_published`, `publisher`, and (#1787) `title` /
+ * `display_title` / `english_title` when the title page shows the record is mislabelled (a wrong volume number), on `books` (only the ones
  * passed), the matching `books.field_provenance.<field>` stamps, and the `books_catalog` row in Supabase.
  * WHAT IT DOES NOT CHANGE: `edition_key` (run scripts/maintenance/materialize-edition-keys.ts afterwards — a changed
- * year moves the key), the title, the author, the slug, visibility, or any page.
+ * year or title moves the key), the author, the slug (a relabelled volume keeps its URL), derived fields (they
+ * were derived from the page text, which a wrong label never changed), visibility, or any page.
  *
  * `place_published` and `publisher` are the fields the citation surfaces read (#4053). They hold the STATED imprint:
  * what the title page says. A catalogue's different determination belongs in `publication_place` / `printer`, not here.
@@ -35,6 +37,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { recordSweepAction } from '../lib/sweep-log.mjs';
 import { setCatalogueFields, assertCatalogueStamp } from '../lib/catalogue-fields.mjs';
+import { computeIdentityFields } from '../lib/identity-fields.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SCRIPT = 'scripts/maintenance/correct-imprint-from-titlepage.mjs';
@@ -67,13 +70,18 @@ async function supabaseMirror(id, values) {
   const out = await res.json().catch(() => null);
   return { ok: res.ok, status: res.status, rows: Array.isArray(out) ? out.length : 0, set: body };
 }
+// `normalized_title` is derived from `title` and read by dedup; a retitle that leaves it behind keeps matching the old label.
+const syncNormalizedTitle = async (books, id, title) => {
+  const r = await books.updateOne({ id }, { $set: { normalized_title: computeIdentityFields({ title }).normalized_title } });
+  return r.matchedCount;
+};
 const readBackup = () => (existsSync(BACKUP) ? JSON.parse(readFileSync(BACKUP, 'utf8')) : { entries: [] });
 
 const mc = new MongoClient(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 60000 });
 await mc.connect();
 const db = mc.db('bookstore');
 const books = db.collection('books');
-const FIELDS = ['published', 'year', 'year_source', 'place_published', 'publisher'];
+const FIELDS = ['published', 'year', 'year_source', 'place_published', 'publisher', 'title', 'display_title', 'english_title'];
 const b = await books.findOne({ $or: [{ id: BOOK }, { _id: BOOK }] }, { projection: { id: 1, title: 1, field_provenance: 1, ...Object.fromEntries(FIELDS.map((f) => [f, 1])) } });
 if (!b) { console.error(`book ${BOOK} not found (looked up by id and _id)`); await mc.close(); process.exit(1); }
 
@@ -89,6 +97,7 @@ if (REVERT) {
     }
     const r = await books.updateOne({ id: b.id }, { ...(Object.keys(set).length ? { $set: { ...set, updated_at: new Date() } } : {}), ...(Object.keys(unset).length ? { $unset: unset } : {}) });
     console.log('  modifiedCount', r.modifiedCount, '| supabase', JSON.stringify(await supabaseMirror(b.id, entry.before)));
+    if (typeof entry.before.title === 'string') console.log('  normalized_title synced:', await syncNormalizedTitle(books, b.id, entry.before.title));
     await recordSweepAction(db, { sweep: SWEEP, book_id: b.id, action: 'imprint-correction-reverted', detail: { restored: entry.before } });
   }
   await mc.close(); process.exit(0);
@@ -100,9 +109,13 @@ const after = {
   ...(year ? { published: String(year), year, year_source: 'titlepage' } : {}),
   ...(arg('place') ? { place_published: arg('place') } : {}),
   ...(arg('publisher') ? { publisher: arg('publisher') } : {}),
+  // #1787: a title-page read can also show the LABEL is wrong (Diehl's Proclus: volume III catalogued as "Vol. I").
+  ...(arg('title') ? { title: arg('title') } : {}),
+  ...(arg('display-title') ? { display_title: arg('display-title') } : {}),
+  ...(arg('english-title') ? { english_title: arg('english-title') } : {}),
 };
 const evidence = { page_number: arg('page') ? Number(arg('page')) : null, as_printed: arg('quote') ?? null, method: arg('method') ?? null, reader: arg('reader') ?? null, issue: arg('issue') ? `#${arg('issue')}` : null, note: arg('note') ?? null };
-if (!Object.keys(after).length) { console.error('nothing to change: pass --year, --place and/or --publisher'); process.exit(1); }
+if (!Object.keys(after).length) { console.error('nothing to change: pass --year, --place, --publisher, --title, --display-title and/or --english-title'); process.exit(1); }
 for (const k of ['page_number', 'as_printed', 'method', 'reader']) {
   if (!evidence[k]) { console.error(`--${{ page_number: 'page', as_printed: 'quote' }[k] ?? k} is required: a correction without its evidence is not recorded`); process.exit(1); }
 }
@@ -132,6 +145,7 @@ writeFileSync(BACKUP, JSON.stringify(bk, null, 1));
 const r = await setCatalogueFields(db, b.id, changed, stamp).catch((e) => ({ error: e }));
 if (r.error) { console.error(`!! ${r.error.message}`); await mc.close(); process.exit(1); }
 console.log(`\nbooks.modifiedCount ${r.modified}`);
+if (typeof changed.title === 'string') console.log('normalized_title synced:', await syncNormalizedTitle(books, b.id, changed.title));
 console.log('supabase', JSON.stringify(await supabaseMirror(b.id, changed)));
 await recordSweepAction(db, { sweep: SWEEP, book_id: b.id, action: 'imprint-corrected-from-titlepage', detail: { from: before, to: changed, evidence } });
 console.log('sweep_log row written. Next: npx tsx scripts/maintenance/materialize-edition-keys.ts (dry run) to restamp edition_key.');

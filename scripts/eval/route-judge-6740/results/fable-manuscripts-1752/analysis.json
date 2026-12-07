@@ -1,0 +1,6754 @@
+{
+ "judges": {
+  "opus": {
+   "verdicts": 547,
+   "cells": {
+    "arabic-flash3-ms-1752": {
+     "arms": {
+      "stored": {
+       "n": 30,
+       "accept": 10,
+       "accept_ci": [
+        0.192,
+        0.512
+       ],
+       "wrong_text": 19,
+       "accept_no_wrong_text": 10,
+       "clean_ci": [
+        0.192,
+        0.512
+       ],
+       "fidelity": 3.33
+      },
+      "opus-correct": {
+       "n": 30,
+       "accept": 28,
+       "accept_ci": [
+        0.787,
+        0.982
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 28,
+       "clean_ci": [
+        0.787,
+        0.982
+       ],
+       "fidelity": 4.2
+      },
+      "fable-correct": {
+       "n": 30,
+       "accept": 26,
+       "accept_ci": [
+        0.703,
+        0.947
+       ],
+       "wrong_text": 4,
+       "accept_no_wrong_text": 26,
+       "clean_ci": [
+        0.703,
+        0.947
+       ],
+       "fidelity": 3.9
+      },
+      "fable-read": {
+       "n": 30,
+       "accept": 26,
+       "accept_ci": [
+        0.703,
+        0.947
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 26,
+       "clean_ci": [
+        0.703,
+        0.947
+       ],
+       "fidelity": 4.2
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 30,
+       "accept_gained": 18,
+       "accept_lost": 0,
+       "sign_p": 0.0,
+       "fidelity_diff": [
+        0.867,
+        0.667,
+        1.1
+       ],
+       "better": 22,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 30,
+       "accept_gained": 16,
+       "accept_lost": 0,
+       "sign_p": 0.0,
+       "fidelity_diff": [
+        0.567,
+        0.367,
+        0.767
+       ],
+       "better": 16,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 30,
+       "accept_gained": 18,
+       "accept_lost": 2,
+       "sign_p": 0.0004,
+       "fidelity_diff": [
+        0.867,
+        0.633,
+        1.1
+       ],
+       "better": 22,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 30,
+       "accept_gained": 0,
+       "accept_lost": 2,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        -0.3,
+        -0.5,
+        -0.1
+       ],
+       "better": 1,
+       "worse": 9
+      },
+      "fable-read vs opus-correct": {
+       "n": 30,
+       "accept_gained": 1,
+       "accept_lost": 3,
+       "sign_p": 0.625,
+       "fidelity_diff": [
+        0,
+        -0.233,
+        0.233
+       ],
+       "better": 6,
+       "worse": 6
+      },
+      "fable-read vs fable-correct": {
+       "n": 30,
+       "accept_gained": 3,
+       "accept_lost": 3,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0.3,
+        0.1,
+        0.533
+       ],
+       "better": 9,
+       "worse": 1
+      }
+     },
+     "wrong_page_controls": {
+      "n": 8,
+      "rejected": 8,
+      "fidelity_le_2": 8
+     },
+     "repeats": {
+      "n": 4,
+      "accept_flips": 0,
+      "mean_abs_fidelity_change": 0.25
+     }
+    },
+    "greek-flash3-ms-1752": {
+     "arms": {
+      "stored": {
+       "n": 30,
+       "accept": 3,
+       "accept_ci": [
+        0.035,
+        0.256
+       ],
+       "wrong_text": 27,
+       "accept_no_wrong_text": 3,
+       "clean_ci": [
+        0.035,
+        0.256
+       ],
+       "fidelity": 2.57
+      },
+      "opus-correct": {
+       "n": 28,
+       "accept": 20,
+       "accept_ci": [
+        0.529,
+        0.847
+       ],
+       "wrong_text": 5,
+       "accept_no_wrong_text": 20,
+       "clean_ci": [
+        0.529,
+        0.847
+       ],
+       "fidelity": 3.86
+      },
+      "fable-correct": {
+       "n": 28,
+       "accept": 26,
+       "accept_ci": [
+        0.774,
+        0.98
+       ],
+       "wrong_text": 2,
+       "accept_no_wrong_text": 26,
+       "clean_ci": [
+        0.774,
+        0.98
+       ],
+       "fidelity": 4.14
+      },
+      "fable-read": {
+       "n": 30,
+       "accept": 25,
+       "accept_ci": [
+        0.664,
+        0.927
+       ],
+       "wrong_text": 3,
+       "accept_no_wrong_text": 25,
+       "clean_ci": [
+        0.664,
+        0.927
+       ],
+       "fidelity": 4.07
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 28,
+       "accept_gained": 17,
+       "accept_lost": 0,
+       "sign_p": 0.0,
+       "fidelity_diff": [
+        1.214,
+        0.929,
+        1.5
+       ],
+       "better": 23,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 28,
+       "accept_gained": 23,
+       "accept_lost": 0,
+       "sign_p": 0.0,
+       "fidelity_diff": [
+        1.5,
+        1.286,
+        1.714
+       ],
+       "better": 27,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 30,
+       "accept_gained": 22,
+       "accept_lost": 0,
+       "sign_p": 0.0,
+       "fidelity_diff": [
+        1.5,
+        1.233,
+        1.767
+       ],
+       "better": 27,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 27,
+       "accept_gained": 7,
+       "accept_lost": 1,
+       "sign_p": 0.0703,
+       "fidelity_diff": [
+        0.259,
+        0.037,
+        0.481
+       ],
+       "better": 9,
+       "worse": 2
+      },
+      "fable-read vs opus-correct": {
+       "n": 28,
+       "accept_gained": 6,
+       "accept_lost": 2,
+       "sign_p": 0.2891,
+       "fidelity_diff": [
+        0.286,
+        0.071,
+        0.5
+       ],
+       "better": 8,
+       "worse": 1
+      },
+      "fable-read vs fable-correct": {
+       "n": 28,
+       "accept_gained": 1,
+       "accept_lost": 3,
+       "sign_p": 0.625,
+       "fidelity_diff": [
+        0,
+        -0.179,
+        0.179
+       ],
+       "better": 3,
+       "worse": 3
+      }
+     },
+     "wrong_page_controls": {
+      "n": 8,
+      "rejected": 8,
+      "fidelity_le_2": 8
+     },
+     "repeats": {
+      "n": 4,
+      "accept_flips": 1,
+      "mean_abs_fidelity_change": 0.25
+     }
+    },
+    "hebrew-flash3-ms-1752": {
+     "arms": {
+      "stored": {
+       "n": 7,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.354
+       ],
+       "wrong_text": 6,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.354
+       ],
+       "fidelity": 2.29
+      },
+      "opus-correct": {
+       "n": 6,
+       "accept": 5,
+       "accept_ci": [
+        0.436,
+        0.97
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 5,
+       "clean_ci": [
+        0.436,
+        0.97
+       ],
+       "fidelity": 3.83
+      },
+      "fable-correct": {
+       "n": 6,
+       "accept": 5,
+       "accept_ci": [
+        0.436,
+        0.97
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 5,
+       "clean_ci": [
+        0.436,
+        0.97
+       ],
+       "fidelity": 4.33
+      },
+      "fable-read": {
+       "n": 7,
+       "accept": 6,
+       "accept_ci": [
+        0.487,
+        0.974
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 6,
+       "clean_ci": [
+        0.487,
+        0.974
+       ],
+       "fidelity": 3.86
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 6,
+       "accept_gained": 5,
+       "accept_lost": 0,
+       "sign_p": 0.0625,
+       "fidelity_diff": [
+        1.333,
+        0.667,
+        1.833
+       ],
+       "better": 5,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 6,
+       "accept_gained": 5,
+       "accept_lost": 0,
+       "sign_p": 0.0625,
+       "fidelity_diff": [
+        1.833,
+        1,
+        2.667
+       ],
+       "better": 5,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 7,
+       "accept_gained": 6,
+       "accept_lost": 0,
+       "sign_p": 0.0312,
+       "fidelity_diff": [
+        1.571,
+        1,
+        2
+       ],
+       "better": 6,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 6,
+       "accept_gained": 1,
+       "accept_lost": 1,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0.5,
+        0,
+        1.167
+       ],
+       "better": 2,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 6,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0.167,
+        0,
+        0.5
+       ],
+       "better": 1,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 6,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        -0.333,
+        -0.667,
+        0
+       ],
+       "better": 0,
+       "worse": 2
+      }
+     },
+     "wrong_page_controls": {
+      "n": 8,
+      "rejected": 8,
+      "fidelity_le_2": 8
+     },
+     "repeats": {
+      "n": 4,
+      "accept_flips": 0,
+      "mean_abs_fidelity_change": 0
+     }
+    },
+    "latin-flash3-ms-1752": {
+     "arms": {
+      "stored": {
+       "n": 30,
+       "accept": 4,
+       "accept_ci": [
+        0.053,
+        0.297
+       ],
+       "wrong_text": 23,
+       "accept_no_wrong_text": 4,
+       "clean_ci": [
+        0.053,
+        0.297
+       ],
+       "fidelity": 3
+      },
+      "opus-correct": {
+       "n": 30,
+       "accept": 25,
+       "accept_ci": [
+        0.664,
+        0.927
+       ],
+       "wrong_text": 5,
+       "accept_no_wrong_text": 25,
+       "clean_ci": [
+        0.664,
+        0.927
+       ],
+       "fidelity": 4.13
+      },
+      "fable-correct": {
+       "n": 30,
+       "accept": 28,
+       "accept_ci": [
+        0.787,
+        0.982
+       ],
+       "wrong_text": 2,
+       "accept_no_wrong_text": 28,
+       "clean_ci": [
+        0.787,
+        0.982
+       ],
+       "fidelity": 4.4
+      },
+      "fable-read": {
+       "n": 30,
+       "accept": 26,
+       "accept_ci": [
+        0.703,
+        0.947
+       ],
+       "wrong_text": 3,
+       "accept_no_wrong_text": 26,
+       "clean_ci": [
+        0.703,
+        0.947
+       ],
+       "fidelity": 4.27
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 30,
+       "accept_gained": 21,
+       "accept_lost": 0,
+       "sign_p": 0.0,
+       "fidelity_diff": [
+        1.133,
+        0.867,
+        1.4
+       ],
+       "better": 24,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 30,
+       "accept_gained": 24,
+       "accept_lost": 0,
+       "sign_p": 0.0,
+       "fidelity_diff": [
+        1.4,
+        1.133,
+        1.7
+       ],
+       "better": 27,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 30,
+       "accept_gained": 22,
+       "accept_lost": 0,
+       "sign_p": 0.0,
+       "fidelity_diff": [
+        1.267,
+        1.033,
+        1.5
+       ],
+       "better": 27,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 30,
+       "accept_gained": 3,
+       "accept_lost": 0,
+       "sign_p": 0.25,
+       "fidelity_diff": [
+        0.267,
+        0.033,
+        0.5
+       ],
+       "better": 10,
+       "worse": 3
+      },
+      "fable-read vs opus-correct": {
+       "n": 30,
+       "accept_gained": 3,
+       "accept_lost": 2,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0.133,
+        -0.067,
+        0.333
+       ],
+       "better": 7,
+       "worse": 3
+      },
+      "fable-read vs fable-correct": {
+       "n": 30,
+       "accept_gained": 0,
+       "accept_lost": 2,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        -0.133,
+        -0.333,
+        0.067
+       ],
+       "better": 3,
+       "worse": 7
+      }
+     },
+     "wrong_page_controls": {
+      "n": 8,
+      "rejected": 8,
+      "fidelity_le_2": 8
+     },
+     "repeats": {
+      "n": 4,
+      "accept_flips": 0,
+      "mean_abs_fidelity_change": 0
+     }
+    },
+    "latin-lite-ms-1752": {
+     "arms": {
+      "stored": {
+       "n": 27,
+       "accept": 2,
+       "accept_ci": [
+        0.021,
+        0.234
+       ],
+       "wrong_text": 20,
+       "accept_no_wrong_text": 2,
+       "clean_ci": [
+        0.021,
+        0.234
+       ],
+       "fidelity": 2.78
+      },
+      "opus-correct": {
+       "n": 27,
+       "accept": 25,
+       "accept_ci": [
+        0.766,
+        0.979
+       ],
+       "wrong_text": 2,
+       "accept_no_wrong_text": 25,
+       "clean_ci": [
+        0.766,
+        0.979
+       ],
+       "fidelity": 4.37
+      },
+      "fable-correct": {
+       "n": 27,
+       "accept": 27,
+       "accept_ci": [
+        0.875,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 27,
+       "clean_ci": [
+        0.875,
+        1.0
+       ],
+       "fidelity": 4.59
+      },
+      "fable-read": {
+       "n": 27,
+       "accept": 27,
+       "accept_ci": [
+        0.875,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 27,
+       "clean_ci": [
+        0.875,
+        1.0
+       ],
+       "fidelity": 4.59
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 27,
+       "accept_gained": 23,
+       "accept_lost": 0,
+       "sign_p": 0.0,
+       "fidelity_diff": [
+        1.593,
+        1.333,
+        1.852
+       ],
+       "better": 25,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 27,
+       "accept_gained": 25,
+       "accept_lost": 0,
+       "sign_p": 0.0,
+       "fidelity_diff": [
+        1.815,
+        1.519,
+        2.111
+       ],
+       "better": 25,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 27,
+       "accept_gained": 25,
+       "accept_lost": 0,
+       "sign_p": 0.0,
+       "fidelity_diff": [
+        1.815,
+        1.556,
+        2.074
+       ],
+       "better": 26,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 27,
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        0.222,
+        -0.037,
+        0.481
+       ],
+       "better": 8,
+       "worse": 3
+      },
+      "fable-read vs opus-correct": {
+       "n": 27,
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        0.222,
+        0,
+        0.444
+       ],
+       "better": 9,
+       "worse": 3
+      },
+      "fable-read vs fable-correct": {
+       "n": 27,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        0,
+        -0.222,
+        0.222
+       ],
+       "better": 5,
+       "worse": 5
+      }
+     },
+     "wrong_page_controls": {
+      "n": 8,
+      "rejected": 8,
+      "fidelity_le_2": 8
+     },
+     "repeats": {
+      "n": 4,
+      "accept_flips": 0,
+      "mean_abs_fidelity_change": 0.5
+     }
+    }
+   },
+   "hands": {
+    "capitals": {
+     "arms": {
+      "stored": {
+       "n": 1,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.793
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.793
+       ],
+       "fidelity": 3
+      },
+      "opus-correct": {
+       "n": 1,
+       "accept": 1,
+       "accept_ci": [
+        0.207,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.207,
+        1.0
+       ],
+       "fidelity": 4
+      },
+      "fable-correct": {
+       "n": 1,
+       "accept": 1,
+       "accept_ci": [
+        0.207,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.207,
+        1.0
+       ],
+       "fidelity": 4
+      },
+      "fable-read": {
+       "n": 1,
+       "accept": 1,
+       "accept_ci": [
+        0.207,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.207,
+        1.0
+       ],
+       "fidelity": 4
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 1,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 1,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 1,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 1,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": null,
+       "better": 0,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 1,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": null,
+       "better": 0,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 1,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": null,
+       "better": 0,
+       "worse": 0
+      }
+     }
+    },
+    "caroline": {
+     "arms": {
+      "stored": {
+       "n": 8,
+       "accept": 2,
+       "accept_ci": [
+        0.071,
+        0.591
+       ],
+       "wrong_text": 6,
+       "accept_no_wrong_text": 2,
+       "clean_ci": [
+        0.071,
+        0.591
+       ],
+       "fidelity": 2.88
+      },
+      "opus-correct": {
+       "n": 8,
+       "accept": 7,
+       "accept_ci": [
+        0.529,
+        0.978
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 7,
+       "clean_ci": [
+        0.529,
+        0.978
+       ],
+       "fidelity": 4.12
+      },
+      "fable-correct": {
+       "n": 8,
+       "accept": 8,
+       "accept_ci": [
+        0.676,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 8,
+       "clean_ci": [
+        0.676,
+        1.0
+       ],
+       "fidelity": 4.38
+      },
+      "fable-read": {
+       "n": 8,
+       "accept": 7,
+       "accept_ci": [
+        0.529,
+        0.978
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 7,
+       "clean_ci": [
+        0.529,
+        0.978
+       ],
+       "fidelity": 4.12
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 8,
+       "accept_gained": 5,
+       "accept_lost": 0,
+       "sign_p": 0.0625,
+       "fidelity_diff": [
+        1.25,
+        0.75,
+        1.75
+       ],
+       "better": 7,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 8,
+       "accept_gained": 6,
+       "accept_lost": 0,
+       "sign_p": 0.0312,
+       "fidelity_diff": [
+        1.5,
+        0.875,
+        2.125
+       ],
+       "better": 7,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 8,
+       "accept_gained": 5,
+       "accept_lost": 0,
+       "sign_p": 0.0625,
+       "fidelity_diff": [
+        1.25,
+        0.75,
+        1.75
+       ],
+       "better": 7,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 8,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0.25,
+        0,
+        0.625
+       ],
+       "better": 2,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 8,
+       "accept_gained": 1,
+       "accept_lost": 1,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0,
+        0,
+        0
+       ],
+       "better": 0,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 8,
+       "accept_gained": 0,
+       "accept_lost": 1,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        -0.25,
+        -0.5,
+        0
+       ],
+       "better": 0,
+       "worse": 2
+      }
+     }
+    },
+    "cursive": {
+     "arms": {
+      "stored": {
+       "n": 1,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.793
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.793
+       ],
+       "fidelity": 1
+      },
+      "fable-read": {
+       "n": 1,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.793
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.793
+       ],
+       "fidelity": 3
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 0
+      },
+      "fable-correct vs stored": {
+       "n": 0
+      },
+      "fable-read vs stored": {
+       "n": 1,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 0
+      }
+     }
+    },
+    "early-modern-cursive": {
+     "arms": {
+      "stored": {
+       "n": 14,
+       "accept": 2,
+       "accept_ci": [
+        0.04,
+        0.399
+       ],
+       "wrong_text": 7,
+       "accept_no_wrong_text": 2,
+       "clean_ci": [
+        0.04,
+        0.399
+       ],
+       "fidelity": 3.29
+      },
+      "opus-correct": {
+       "n": 14,
+       "accept": 13,
+       "accept_ci": [
+        0.685,
+        0.987
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 13,
+       "clean_ci": [
+        0.685,
+        0.987
+       ],
+       "fidelity": 4.5
+      },
+      "fable-correct": {
+       "n": 14,
+       "accept": 13,
+       "accept_ci": [
+        0.685,
+        0.987
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 13,
+       "clean_ci": [
+        0.685,
+        0.987
+       ],
+       "fidelity": 4.57
+      },
+      "fable-read": {
+       "n": 14,
+       "accept": 13,
+       "accept_ci": [
+        0.685,
+        0.987
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 13,
+       "clean_ci": [
+        0.685,
+        0.987
+       ],
+       "fidelity": 4.64
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 14,
+       "accept_gained": 11,
+       "accept_lost": 0,
+       "sign_p": 0.001,
+       "fidelity_diff": [
+        1.214,
+        0.714,
+        1.714
+       ],
+       "better": 10,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 14,
+       "accept_gained": 11,
+       "accept_lost": 0,
+       "sign_p": 0.001,
+       "fidelity_diff": [
+        1.286,
+        0.857,
+        1.714
+       ],
+       "better": 12,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 14,
+       "accept_gained": 11,
+       "accept_lost": 0,
+       "sign_p": 0.001,
+       "fidelity_diff": [
+        1.357,
+        0.929,
+        1.786
+       ],
+       "better": 12,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 14,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        0.071,
+        -0.143,
+        0.357
+       ],
+       "better": 2,
+       "worse": 1
+      },
+      "fable-read vs opus-correct": {
+       "n": 14,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        0.143,
+        -0.143,
+        0.429
+       ],
+       "better": 3,
+       "worse": 1
+      },
+      "fable-read vs fable-correct": {
+       "n": 14,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        0.071,
+        -0.214,
+        0.357
+       ],
+       "better": 3,
+       "worse": 2
+      }
+     }
+    },
+    "gothic-cursive": {
+     "arms": {
+      "stored": {
+       "n": 12,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.243
+       ],
+       "wrong_text": 12,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.243
+       ],
+       "fidelity": 2.17
+      },
+      "opus-correct": {
+       "n": 12,
+       "accept": 8,
+       "accept_ci": [
+        0.391,
+        0.862
+       ],
+       "wrong_text": 4,
+       "accept_no_wrong_text": 8,
+       "clean_ci": [
+        0.391,
+        0.862
+       ],
+       "fidelity": 3.58
+      },
+      "fable-correct": {
+       "n": 12,
+       "accept": 11,
+       "accept_ci": [
+        0.646,
+        0.985
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 11,
+       "clean_ci": [
+        0.646,
+        0.985
+       ],
+       "fidelity": 4.17
+      },
+      "fable-read": {
+       "n": 12,
+       "accept": 10,
+       "accept_ci": [
+        0.552,
+        0.953
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 10,
+       "clean_ci": [
+        0.552,
+        0.953
+       ],
+       "fidelity": 4
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 12,
+       "accept_gained": 8,
+       "accept_lost": 0,
+       "sign_p": 0.0078,
+       "fidelity_diff": [
+        1.417,
+        1.083,
+        1.75
+       ],
+       "better": 11,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 12,
+       "accept_gained": 11,
+       "accept_lost": 0,
+       "sign_p": 0.001,
+       "fidelity_diff": [
+        2,
+        1.5,
+        2.5
+       ],
+       "better": 11,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 12,
+       "accept_gained": 10,
+       "accept_lost": 0,
+       "sign_p": 0.002,
+       "fidelity_diff": [
+        1.833,
+        1.417,
+        2.25
+       ],
+       "better": 12,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 12,
+       "accept_gained": 3,
+       "accept_lost": 0,
+       "sign_p": 0.25,
+       "fidelity_diff": [
+        0.583,
+        0.167,
+        1
+       ],
+       "better": 5,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 12,
+       "accept_gained": 3,
+       "accept_lost": 1,
+       "sign_p": 0.625,
+       "fidelity_diff": [
+        0.417,
+        0.083,
+        0.75
+       ],
+       "better": 6,
+       "worse": 1
+      },
+      "fable-read vs fable-correct": {
+       "n": 12,
+       "accept_gained": 0,
+       "accept_lost": 1,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        -0.167,
+        -0.583,
+        0.25
+       ],
+       "better": 2,
+       "worse": 4
+      }
+     }
+    },
+    "humanist": {
+     "arms": {
+      "stored": {
+       "n": 16,
+       "accept": 2,
+       "accept_ci": [
+        0.035,
+        0.36
+       ],
+       "wrong_text": 11,
+       "accept_no_wrong_text": 2,
+       "clean_ci": [
+        0.035,
+        0.36
+       ],
+       "fidelity": 3.19
+      },
+      "opus-correct": {
+       "n": 16,
+       "accept": 15,
+       "accept_ci": [
+        0.717,
+        0.989
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 15,
+       "clean_ci": [
+        0.717,
+        0.989
+       ],
+       "fidelity": 4.56
+      },
+      "fable-correct": {
+       "n": 16,
+       "accept": 16,
+       "accept_ci": [
+        0.806,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 16,
+       "clean_ci": [
+        0.806,
+        1.0
+       ],
+       "fidelity": 4.69
+      },
+      "fable-read": {
+       "n": 16,
+       "accept": 16,
+       "accept_ci": [
+        0.806,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 16,
+       "clean_ci": [
+        0.806,
+        1.0
+       ],
+       "fidelity": 4.56
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 16,
+       "accept_gained": 13,
+       "accept_lost": 0,
+       "sign_p": 0.0002,
+       "fidelity_diff": [
+        1.375,
+        1.062,
+        1.688
+       ],
+       "better": 14,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 16,
+       "accept_gained": 14,
+       "accept_lost": 0,
+       "sign_p": 0.0001,
+       "fidelity_diff": [
+        1.5,
+        1.125,
+        1.875
+       ],
+       "better": 15,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 16,
+       "accept_gained": 14,
+       "accept_lost": 0,
+       "sign_p": 0.0001,
+       "fidelity_diff": [
+        1.375,
+        1.062,
+        1.688
+       ],
+       "better": 15,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 16,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0.125,
+        -0.25,
+        0.5
+       ],
+       "better": 6,
+       "worse": 4
+      },
+      "fable-read vs opus-correct": {
+       "n": 16,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0,
+        -0.312,
+        0.375
+       ],
+       "better": 4,
+       "worse": 4
+      },
+      "fable-read vs fable-correct": {
+       "n": 16,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        -0.125,
+        -0.438,
+        0.188
+       ],
+       "better": 2,
+       "worse": 4
+      }
+     }
+    },
+    "jawi": {
+     "arms": {
+      "stored": {
+       "n": 1,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.793
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.793
+       ],
+       "fidelity": 3
+      },
+      "opus-correct": {
+       "n": 1,
+       "accept": 1,
+       "accept_ci": [
+        0.207,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.207,
+        1.0
+       ],
+       "fidelity": 4
+      },
+      "fable-correct": {
+       "n": 1,
+       "accept": 1,
+       "accept_ci": [
+        0.207,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.207,
+        1.0
+       ],
+       "fidelity": 4
+      },
+      "fable-read": {
+       "n": 1,
+       "accept": 1,
+       "accept_ci": [
+        0.207,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.207,
+        1.0
+       ],
+       "fidelity": 4
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 1,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 1,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 1,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 1,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": null,
+       "better": 0,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 1,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": null,
+       "better": 0,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 1,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": null,
+       "better": 0,
+       "worse": 0
+      }
+     }
+    },
+    "maghrebi": {
+     "arms": {
+      "stored": {
+       "n": 1,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.793
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.793
+       ],
+       "fidelity": 3
+      },
+      "opus-correct": {
+       "n": 1,
+       "accept": 1,
+       "accept_ci": [
+        0.207,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.207,
+        1.0
+       ],
+       "fidelity": 4
+      },
+      "fable-correct": {
+       "n": 1,
+       "accept": 1,
+       "accept_ci": [
+        0.207,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.207,
+        1.0
+       ],
+       "fidelity": 4
+      },
+      "fable-read": {
+       "n": 1,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.793
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.793
+       ],
+       "fidelity": 3
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 1,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 1,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 1,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": null,
+       "better": 0,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 1,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": null,
+       "better": 0,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 1,
+       "accept_gained": 0,
+       "accept_lost": 1,
+       "sign_p": 1.0,
+       "fidelity_diff": null,
+       "better": 0,
+       "worse": 1
+      },
+      "fable-read vs fable-correct": {
+       "n": 1,
+       "accept_gained": 0,
+       "accept_lost": 1,
+       "sign_p": 1.0,
+       "fidelity_diff": null,
+       "better": 0,
+       "worse": 1
+      }
+     }
+    },
+    "majuscule": {
+     "arms": {
+      "stored": {
+       "n": 5,
+       "accept": 1,
+       "accept_ci": [
+        0.036,
+        0.624
+       ],
+       "wrong_text": 4,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.036,
+        0.624
+       ],
+       "fidelity": 3
+      },
+      "opus-correct": {
+       "n": 5,
+       "accept": 4,
+       "accept_ci": [
+        0.376,
+        0.964
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 4,
+       "clean_ci": [
+        0.376,
+        0.964
+       ],
+       "fidelity": 4
+      },
+      "fable-correct": {
+       "n": 5,
+       "accept": 5,
+       "accept_ci": [
+        0.566,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 5,
+       "clean_ci": [
+        0.566,
+        1.0
+       ],
+       "fidelity": 4
+      },
+      "fable-read": {
+       "n": 5,
+       "accept": 4,
+       "accept_ci": [
+        0.376,
+        0.964
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 4,
+       "clean_ci": [
+        0.376,
+        0.964
+       ],
+       "fidelity": 4
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 5,
+       "accept_gained": 3,
+       "accept_lost": 0,
+       "sign_p": 0.25,
+       "fidelity_diff": [
+        1,
+        0.4,
+        1.6
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 5,
+       "accept_gained": 4,
+       "accept_lost": 0,
+       "sign_p": 0.125,
+       "fidelity_diff": [
+        1,
+        0.4,
+        1.6
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 5,
+       "accept_gained": 3,
+       "accept_lost": 0,
+       "sign_p": 0.25,
+       "fidelity_diff": [
+        1,
+        0.4,
+        1.6
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 5,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0,
+        -0.6,
+        0.6
+       ],
+       "better": 1,
+       "worse": 1
+      },
+      "fable-read vs opus-correct": {
+       "n": 5,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        0,
+        -0.6,
+        0.6
+       ],
+       "better": 1,
+       "worse": 1
+      },
+      "fable-read vs fable-correct": {
+       "n": 5,
+       "accept_gained": 0,
+       "accept_lost": 1,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0,
+        -0.6,
+        0.6
+       ],
+       "better": 1,
+       "worse": 1
+      }
+     }
+    },
+    "minuscule-early": {
+     "arms": {
+      "stored": {
+       "n": 8,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.324
+       ],
+       "wrong_text": 8,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.324
+       ],
+       "fidelity": 2.38
+      },
+      "opus-correct": {
+       "n": 8,
+       "accept": 5,
+       "accept_ci": [
+        0.306,
+        0.863
+       ],
+       "wrong_text": 2,
+       "accept_no_wrong_text": 5,
+       "clean_ci": [
+        0.306,
+        0.863
+       ],
+       "fidelity": 3.75
+      },
+      "fable-correct": {
+       "n": 7,
+       "accept": 6,
+       "accept_ci": [
+        0.487,
+        0.974
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 6,
+       "clean_ci": [
+        0.487,
+        0.974
+       ],
+       "fidelity": 4.14
+      },
+      "fable-read": {
+       "n": 8,
+       "accept": 5,
+       "accept_ci": [
+        0.306,
+        0.863
+       ],
+       "wrong_text": 2,
+       "accept_no_wrong_text": 5,
+       "clean_ci": [
+        0.306,
+        0.863
+       ],
+       "fidelity": 4.25
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 8,
+       "accept_gained": 5,
+       "accept_lost": 0,
+       "sign_p": 0.0625,
+       "fidelity_diff": [
+        1.375,
+        0.75,
+        2
+       ],
+       "better": 7,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 7,
+       "accept_gained": 6,
+       "accept_lost": 0,
+       "sign_p": 0.0312,
+       "fidelity_diff": [
+        1.714,
+        1.429,
+        2
+       ],
+       "better": 7,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 8,
+       "accept_gained": 5,
+       "accept_lost": 0,
+       "sign_p": 0.0625,
+       "fidelity_diff": [
+        1.875,
+        1.5,
+        2.25
+       ],
+       "better": 8,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 7,
+       "accept_gained": 2,
+       "accept_lost": 1,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0.143,
+        -0.286,
+        0.571
+       ],
+       "better": 2,
+       "worse": 1
+      },
+      "fable-read vs opus-correct": {
+       "n": 8,
+       "accept_gained": 2,
+       "accept_lost": 2,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0.5,
+        0.125,
+        1
+       ],
+       "better": 3,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 7,
+       "accept_gained": 0,
+       "accept_lost": 2,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        0.143,
+        0,
+        0.429
+       ],
+       "better": 1,
+       "worse": 0
+      }
+     }
+    },
+    "minuscule-late": {
+     "arms": {
+      "stored": {
+       "n": 13,
+       "accept": 1,
+       "accept_ci": [
+        0.014,
+        0.333
+       ],
+       "wrong_text": 12,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.014,
+        0.333
+       ],
+       "fidelity": 2.31
+      },
+      "opus-correct": {
+       "n": 11,
+       "accept": 8,
+       "accept_ci": [
+        0.434,
+        0.903
+       ],
+       "wrong_text": 2,
+       "accept_no_wrong_text": 8,
+       "clean_ci": [
+        0.434,
+        0.903
+       ],
+       "fidelity": 3.91
+      },
+      "fable-correct": {
+       "n": 12,
+       "accept": 11,
+       "accept_ci": [
+        0.646,
+        0.985
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 11,
+       "clean_ci": [
+        0.646,
+        0.985
+       ],
+       "fidelity": 4.17
+      },
+      "fable-read": {
+       "n": 13,
+       "accept": 12,
+       "accept_ci": [
+        0.667,
+        0.986
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 12,
+       "clean_ci": [
+        0.667,
+        0.986
+       ],
+       "fidelity": 4.08
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 11,
+       "accept_gained": 7,
+       "accept_lost": 0,
+       "sign_p": 0.0156,
+       "fidelity_diff": [
+        1.455,
+        1.091,
+        1.818
+       ],
+       "better": 10,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 12,
+       "accept_gained": 10,
+       "accept_lost": 0,
+       "sign_p": 0.002,
+       "fidelity_diff": [
+        1.75,
+        1.5,
+        2
+       ],
+       "better": 12,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 13,
+       "accept_gained": 11,
+       "accept_lost": 0,
+       "sign_p": 0.001,
+       "fidelity_diff": [
+        1.769,
+        1.538,
+        2
+       ],
+       "better": 13,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 11,
+       "accept_gained": 3,
+       "accept_lost": 0,
+       "sign_p": 0.25,
+       "fidelity_diff": [
+        0.364,
+        0.091,
+        0.636
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 11,
+       "accept_gained": 3,
+       "accept_lost": 0,
+       "sign_p": 0.25,
+       "fidelity_diff": [
+        0.364,
+        0.091,
+        0.636
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 12,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0.083,
+        0,
+        0.25
+       ],
+       "better": 1,
+       "worse": 0
+      }
+     }
+    },
+    "naskh": {
+     "arms": {
+      "stored": {
+       "n": 16,
+       "accept": 4,
+       "accept_ci": [
+        0.102,
+        0.495
+       ],
+       "wrong_text": 12,
+       "accept_no_wrong_text": 4,
+       "clean_ci": [
+        0.102,
+        0.495
+       ],
+       "fidelity": 3.19
+      },
+      "opus-correct": {
+       "n": 16,
+       "accept": 14,
+       "accept_ci": [
+        0.64,
+        0.965
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 14,
+       "clean_ci": [
+        0.64,
+        0.965
+       ],
+       "fidelity": 4.12
+      },
+      "fable-correct": {
+       "n": 16,
+       "accept": 12,
+       "accept_ci": [
+        0.505,
+        0.898
+       ],
+       "wrong_text": 4,
+       "accept_no_wrong_text": 12,
+       "clean_ci": [
+        0.505,
+        0.898
+       ],
+       "fidelity": 3.81
+      },
+      "fable-read": {
+       "n": 16,
+       "accept": 14,
+       "accept_ci": [
+        0.64,
+        0.965
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 14,
+       "clean_ci": [
+        0.64,
+        0.965
+       ],
+       "fidelity": 4.25
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 16,
+       "accept_gained": 10,
+       "accept_lost": 0,
+       "sign_p": 0.002,
+       "fidelity_diff": [
+        0.938,
+        0.625,
+        1.25
+       ],
+       "better": 12,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 16,
+       "accept_gained": 8,
+       "accept_lost": 0,
+       "sign_p": 0.0078,
+       "fidelity_diff": [
+        0.625,
+        0.312,
+        0.938
+       ],
+       "better": 9,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 16,
+       "accept_gained": 11,
+       "accept_lost": 1,
+       "sign_p": 0.0063,
+       "fidelity_diff": [
+        1.062,
+        0.75,
+        1.375
+       ],
+       "better": 13,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 16,
+       "accept_gained": 0,
+       "accept_lost": 2,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        -0.312,
+        -0.688,
+        0
+       ],
+       "better": 1,
+       "worse": 5
+      },
+      "fable-read vs opus-correct": {
+       "n": 16,
+       "accept_gained": 1,
+       "accept_lost": 1,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0.125,
+        -0.188,
+        0.438
+       ],
+       "better": 5,
+       "worse": 3
+      },
+      "fable-read vs fable-correct": {
+       "n": 16,
+       "accept_gained": 3,
+       "accept_lost": 1,
+       "sign_p": 0.625,
+       "fidelity_diff": [
+        0.438,
+        0.188,
+        0.75
+       ],
+       "better": 6,
+       "worse": 0
+      }
+     }
+    },
+    "naskh-vocalized": {
+     "arms": {
+      "stored": {
+       "n": 9,
+       "accept": 5,
+       "accept_ci": [
+        0.267,
+        0.811
+       ],
+       "wrong_text": 3,
+       "accept_no_wrong_text": 5,
+       "clean_ci": [
+        0.267,
+        0.811
+       ],
+       "fidelity": 3.67
+      },
+      "opus-correct": {
+       "n": 9,
+       "accept": 9,
+       "accept_ci": [
+        0.701,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 9,
+       "clean_ci": [
+        0.701,
+        1.0
+       ],
+       "fidelity": 4.33
+      },
+      "fable-correct": {
+       "n": 9,
+       "accept": 9,
+       "accept_ci": [
+        0.701,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 9,
+       "clean_ci": [
+        0.701,
+        1.0
+       ],
+       "fidelity": 4
+      },
+      "fable-read": {
+       "n": 9,
+       "accept": 9,
+       "accept_ci": [
+        0.701,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 9,
+       "clean_ci": [
+        0.701,
+        1.0
+       ],
+       "fidelity": 4.33
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 9,
+       "accept_gained": 4,
+       "accept_lost": 0,
+       "sign_p": 0.125,
+       "fidelity_diff": [
+        0.667,
+        0.333,
+        0.889
+       ],
+       "better": 6,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 9,
+       "accept_gained": 4,
+       "accept_lost": 0,
+       "sign_p": 0.125,
+       "fidelity_diff": [
+        0.333,
+        0,
+        0.667
+       ],
+       "better": 3,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 9,
+       "accept_gained": 4,
+       "accept_lost": 0,
+       "sign_p": 0.125,
+       "fidelity_diff": [
+        0.667,
+        0.333,
+        1
+       ],
+       "better": 6,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 9,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        -0.333,
+        -0.667,
+        0
+       ],
+       "better": 0,
+       "worse": 3
+      },
+      "fable-read vs opus-correct": {
+       "n": 9,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        0,
+        -0.333,
+        0.333
+       ],
+       "better": 1,
+       "worse": 1
+      },
+      "fable-read vs fable-correct": {
+       "n": 9,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        0.333,
+        0,
+        0.667
+       ],
+       "better": 3,
+       "worse": 0
+      }
+     }
+    },
+    "nastaliq": {
+     "arms": {
+      "stored": {
+       "n": 3,
+       "accept": 1,
+       "accept_ci": [
+        0.061,
+        0.792
+       ],
+       "wrong_text": 2,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.061,
+        0.792
+       ],
+       "fidelity": 3.33
+      },
+      "opus-correct": {
+       "n": 3,
+       "accept": 3,
+       "accept_ci": [
+        0.438,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 3,
+       "clean_ci": [
+        0.438,
+        1.0
+       ],
+       "fidelity": 4.33
+      },
+      "fable-correct": {
+       "n": 3,
+       "accept": 3,
+       "accept_ci": [
+        0.438,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 3,
+       "clean_ci": [
+        0.438,
+        1.0
+       ],
+       "fidelity": 4
+      },
+      "fable-read": {
+       "n": 3,
+       "accept": 2,
+       "accept_ci": [
+        0.208,
+        0.939
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 2,
+       "clean_ci": [
+        0.208,
+        0.939
+       ],
+       "fidelity": 4
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 3,
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        1,
+        0,
+        2
+       ],
+       "better": 2,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 3,
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        0.667,
+        0,
+        1
+       ],
+       "better": 2,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 3,
+       "accept_gained": 2,
+       "accept_lost": 1,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0.667,
+        0,
+        1
+       ],
+       "better": 2,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 3,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        -0.333,
+        -1,
+        0
+       ],
+       "better": 0,
+       "worse": 1
+      },
+      "fable-read vs opus-correct": {
+       "n": 3,
+       "accept_gained": 0,
+       "accept_lost": 1,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        -0.333,
+        -1,
+        0
+       ],
+       "better": 0,
+       "worse": 1
+      },
+      "fable-read vs fable-correct": {
+       "n": 3,
+       "accept_gained": 0,
+       "accept_lost": 1,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0,
+        0,
+        0
+       ],
+       "better": 0,
+       "worse": 0
+      }
+     }
+    },
+    "renaissance": {
+     "arms": {
+      "stored": {
+       "n": 4,
+       "accept": 1,
+       "accept_ci": [
+        0.046,
+        0.699
+       ],
+       "wrong_text": 3,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.046,
+        0.699
+       ],
+       "fidelity": 3.25
+      },
+      "opus-correct": {
+       "n": 4,
+       "accept": 3,
+       "accept_ci": [
+        0.301,
+        0.954
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 3,
+       "clean_ci": [
+        0.301,
+        0.954
+       ],
+       "fidelity": 3.75
+      },
+      "fable-correct": {
+       "n": 4,
+       "accept": 4,
+       "accept_ci": [
+        0.51,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 4,
+       "clean_ci": [
+        0.51,
+        1.0
+       ],
+       "fidelity": 4.25
+      },
+      "fable-read": {
+       "n": 4,
+       "accept": 4,
+       "accept_ci": [
+        0.51,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 4,
+       "clean_ci": [
+        0.51,
+        1.0
+       ],
+       "fidelity": 3.75
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 4,
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        0.5,
+        0,
+        1
+       ],
+       "better": 2,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 4,
+       "accept_gained": 3,
+       "accept_lost": 0,
+       "sign_p": 0.25,
+       "fidelity_diff": [
+        1,
+        1,
+        1
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 4,
+       "accept_gained": 3,
+       "accept_lost": 0,
+       "sign_p": 0.25,
+       "fidelity_diff": [
+        0.5,
+        0,
+        1
+       ],
+       "better": 2,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 4,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0.5,
+        0,
+        1
+       ],
+       "better": 2,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 4,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0,
+        0,
+        0
+       ],
+       "better": 0,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 4,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        -0.5,
+        -1,
+        0
+       ],
+       "better": 0,
+       "worse": 2
+      }
+     }
+    },
+    "semi-cursive": {
+     "arms": {
+      "stored": {
+       "n": 4,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.49
+       ],
+       "wrong_text": 4,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.49
+       ],
+       "fidelity": 2.25
+      },
+      "opus-correct": {
+       "n": 4,
+       "accept": 4,
+       "accept_ci": [
+        0.51,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 4,
+       "clean_ci": [
+        0.51,
+        1.0
+       ],
+       "fidelity": 4
+      },
+      "fable-correct": {
+       "n": 4,
+       "accept": 3,
+       "accept_ci": [
+        0.301,
+        0.954
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 3,
+       "clean_ci": [
+        0.301,
+        0.954
+       ],
+       "fidelity": 4.25
+      },
+      "fable-read": {
+       "n": 4,
+       "accept": 4,
+       "accept_ci": [
+        0.51,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 4,
+       "clean_ci": [
+        0.51,
+        1.0
+       ],
+       "fidelity": 4
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 4,
+       "accept_gained": 4,
+       "accept_lost": 0,
+       "sign_p": 0.125,
+       "fidelity_diff": [
+        1.75,
+        1.25,
+        2
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 4,
+       "accept_gained": 3,
+       "accept_lost": 0,
+       "sign_p": 0.25,
+       "fidelity_diff": [
+        2,
+        1.25,
+        2.75
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 4,
+       "accept_gained": 4,
+       "accept_lost": 0,
+       "sign_p": 0.125,
+       "fidelity_diff": [
+        1.75,
+        1.25,
+        2
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 4,
+       "accept_gained": 0,
+       "accept_lost": 1,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0.25,
+        0,
+        0.75
+       ],
+       "better": 1,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 4,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        0,
+        0,
+        0
+       ],
+       "better": 0,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 4,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        -0.25,
+        -0.75,
+        0
+       ],
+       "better": 0,
+       "worse": 1
+      }
+     }
+    },
+    "square": {
+     "arms": {
+      "stored": {
+       "n": 2,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.658
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.658
+       ],
+       "fidelity": 3
+      },
+      "opus-correct": {
+       "n": 2,
+       "accept": 1,
+       "accept_ci": [
+        0.095,
+        0.905
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.095,
+        0.905
+       ],
+       "fidelity": 3.5
+      },
+      "fable-correct": {
+       "n": 2,
+       "accept": 2,
+       "accept_ci": [
+        0.342,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 2,
+       "clean_ci": [
+        0.342,
+        1.0
+       ],
+       "fidelity": 4.5
+      },
+      "fable-read": {
+       "n": 2,
+       "accept": 2,
+       "accept_ci": [
+        0.342,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 2,
+       "clean_ci": [
+        0.342,
+        1.0
+       ],
+       "fidelity": 4
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 2,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0.5,
+        0,
+        1
+       ],
+       "better": 1,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 2,
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        1.5,
+        0,
+        3
+       ],
+       "better": 1,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 2,
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        1,
+        0,
+        2
+       ],
+       "better": 1,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 2,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        1,
+        0,
+        2
+       ],
+       "better": 1,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 2,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0.5,
+        0,
+        1
+       ],
+       "better": 1,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 2,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        -0.5,
+        -1,
+        0
+       ],
+       "better": 0,
+       "worse": 1
+      }
+     }
+    },
+    "textualis": {
+     "arms": {
+      "stored": {
+       "n": 6,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.39
+       ],
+       "wrong_text": 6,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.39
+       ],
+       "fidelity": 2.67
+      },
+      "opus-correct": {
+       "n": 6,
+       "accept": 6,
+       "accept_ci": [
+        0.61,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 6,
+       "clean_ci": [
+        0.61,
+        1.0
+       ],
+       "fidelity": 4.33
+      },
+      "fable-correct": {
+       "n": 6,
+       "accept": 6,
+       "accept_ci": [
+        0.61,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 6,
+       "clean_ci": [
+        0.61,
+        1.0
+       ],
+       "fidelity": 4.67
+      },
+      "fable-read": {
+       "n": 6,
+       "accept": 6,
+       "accept_ci": [
+        0.61,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 6,
+       "clean_ci": [
+        0.61,
+        1.0
+       ],
+       "fidelity": 4.83
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 6,
+       "accept_gained": 6,
+       "accept_lost": 0,
+       "sign_p": 0.0312,
+       "fidelity_diff": [
+        1.667,
+        1.333,
+        2
+       ],
+       "better": 6,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 6,
+       "accept_gained": 6,
+       "accept_lost": 0,
+       "sign_p": 0.0312,
+       "fidelity_diff": [
+        2,
+        1.5,
+        2.5
+       ],
+       "better": 6,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 6,
+       "accept_gained": 6,
+       "accept_lost": 0,
+       "sign_p": 0.0312,
+       "fidelity_diff": [
+        2.167,
+        2,
+        2.5
+       ],
+       "better": 6,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 6,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        0.333,
+        -0.333,
+        0.833
+       ],
+       "better": 3,
+       "worse": 1
+      },
+      "fable-read vs opus-correct": {
+       "n": 6,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        0.5,
+        0.167,
+        0.833
+       ],
+       "better": 3,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 6,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        0.167,
+        0,
+        0.5
+       ],
+       "better": 1,
+       "worse": 0
+      }
+     }
+    }
+   },
+   "all": {
+    "arms": {
+     "stored": {
+      "n": 124,
+      "accept": 19,
+      "accept_ci": [
+       0.1,
+       0.227
+      ],
+      "wrong_text": 95,
+      "accept_no_wrong_text": 19,
+      "clean_ci": [
+       0.1,
+       0.227
+      ],
+      "fidelity": 2.89
+     },
+     "opus-correct": {
+      "n": 121,
+      "accept": 103,
+      "accept_ci": [
+       0.777,
+       0.904
+      ],
+      "wrong_text": 14,
+      "accept_no_wrong_text": 103,
+      "clean_ci": [
+       0.777,
+       0.904
+      ],
+      "fidelity": 4.12
+     },
+     "fable-correct": {
+      "n": 121,
+      "accept": 112,
+      "accept_ci": [
+       0.865,
+       0.96
+      ],
+      "wrong_text": 9,
+      "accept_no_wrong_text": 112,
+      "clean_ci": [
+       0.865,
+       0.96
+      ],
+      "fidelity": 4.26
+     },
+     "fable-read": {
+      "n": 124,
+      "accept": 110,
+      "accept_ci": [
+       0.819,
+       0.932
+      ],
+      "wrong_text": 7,
+      "accept_no_wrong_text": 110,
+      "clean_ci": [
+       0.819,
+       0.932
+      ],
+      "fidelity": 4.25
+     }
+    },
+    "pairs": {
+     "opus-correct vs stored": {
+      "n": 121,
+      "accept_gained": 84,
+      "accept_lost": 0,
+      "sign_p": 0.0,
+      "fidelity_diff": [
+       1.198,
+       1.066,
+       1.331
+      ],
+      "better": 99,
+      "worse": 0
+     },
+     "fable-correct vs stored": {
+      "n": 121,
+      "accept_gained": 93,
+      "accept_lost": 0,
+      "sign_p": 0.0,
+      "fidelity_diff": [
+       1.331,
+       1.174,
+       1.479
+      ],
+      "better": 100,
+      "worse": 0
+     },
+     "fable-read vs stored": {
+      "n": 124,
+      "accept_gained": 93,
+      "accept_lost": 2,
+      "sign_p": 0.0,
+      "fidelity_diff": [
+       1.363,
+       1.234,
+       1.5
+      ],
+      "better": 108,
+      "worse": 0
+     },
+     "fable-correct vs opus-correct": {
+      "n": 120,
+      "accept_gained": 13,
+      "accept_lost": 4,
+      "sign_p": 0.049,
+      "fidelity_diff": [
+       0.125,
+       0,
+       0.242
+      ],
+      "better": 30,
+      "worse": 17
+     },
+     "fable-read vs opus-correct": {
+      "n": 121,
+      "accept_gained": 13,
+      "accept_lost": 7,
+      "sign_p": 0.2632,
+      "fidelity_diff": [
+       0.157,
+       0.05,
+       0.264
+      ],
+      "better": 31,
+      "worse": 13
+     },
+     "fable-read vs fable-correct": {
+      "n": 121,
+      "accept_gained": 5,
+      "accept_lost": 8,
+      "sign_p": 0.5811,
+      "fidelity_diff": [
+       0.025,
+       -0.074,
+       0.132
+      ],
+      "better": 20,
+      "worse": 18
+     }
+    }
+   },
+   "noise_floor": {
+    "n": 20,
+    "accept_flips": 1,
+    "mean_abs_fidelity_change": 0.2
+   }
+  },
+  "fable": {
+   "verdicts": 547,
+   "cells": {
+    "arabic-flash3-ms-1752": {
+     "arms": {
+      "stored": {
+       "n": 30,
+       "accept": 7,
+       "accept_ci": [
+        0.118,
+        0.409
+       ],
+       "wrong_text": 23,
+       "accept_no_wrong_text": 7,
+       "clean_ci": [
+        0.118,
+        0.409
+       ],
+       "fidelity": 3
+      },
+      "opus-correct": {
+       "n": 30,
+       "accept": 20,
+       "accept_ci": [
+        0.488,
+        0.808
+       ],
+       "wrong_text": 9,
+       "accept_no_wrong_text": 19,
+       "clean_ci": [
+        0.455,
+        0.781
+       ],
+       "fidelity": 3.73
+      },
+      "fable-correct": {
+       "n": 30,
+       "accept": 23,
+       "accept_ci": [
+        0.591,
+        0.882
+       ],
+       "wrong_text": 6,
+       "accept_no_wrong_text": 23,
+       "clean_ci": [
+        0.591,
+        0.882
+       ],
+       "fidelity": 3.9
+      },
+      "fable-read": {
+       "n": 30,
+       "accept": 27,
+       "accept_ci": [
+        0.744,
+        0.965
+       ],
+       "wrong_text": 3,
+       "accept_no_wrong_text": 27,
+       "clean_ci": [
+        0.744,
+        0.965
+       ],
+       "fidelity": 4.13
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 30,
+       "accept_gained": 16,
+       "accept_lost": 3,
+       "sign_p": 0.0044,
+       "fidelity_diff": [
+        0.733,
+        0.433,
+        1.033
+       ],
+       "better": 20,
+       "worse": 3
+      },
+      "fable-correct vs stored": {
+       "n": 30,
+       "accept_gained": 16,
+       "accept_lost": 0,
+       "sign_p": 0.0,
+       "fidelity_diff": [
+        0.9,
+        0.667,
+        1.133
+       ],
+       "better": 22,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 30,
+       "accept_gained": 20,
+       "accept_lost": 0,
+       "sign_p": 0.0,
+       "fidelity_diff": [
+        1.133,
+        0.9,
+        1.367
+       ],
+       "better": 26,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 30,
+       "accept_gained": 5,
+       "accept_lost": 2,
+       "sign_p": 0.4531,
+       "fidelity_diff": [
+        0.167,
+        -0.1,
+        0.433
+       ],
+       "better": 8,
+       "worse": 3
+      },
+      "fable-read vs opus-correct": {
+       "n": 30,
+       "accept_gained": 10,
+       "accept_lost": 3,
+       "sign_p": 0.0923,
+       "fidelity_diff": [
+        0.4,
+        0.133,
+        0.667
+       ],
+       "better": 15,
+       "worse": 4
+      },
+      "fable-read vs fable-correct": {
+       "n": 30,
+       "accept_gained": 6,
+       "accept_lost": 2,
+       "sign_p": 0.2891,
+       "fidelity_diff": [
+        0.233,
+        -0.067,
+        0.5
+       ],
+       "better": 12,
+       "worse": 6
+      }
+     },
+     "wrong_page_controls": {
+      "n": 8,
+      "rejected": 8,
+      "fidelity_le_2": 8
+     },
+     "repeats": {
+      "n": 4,
+      "accept_flips": 0,
+      "mean_abs_fidelity_change": 0
+     }
+    },
+    "greek-flash3-ms-1752": {
+     "arms": {
+      "stored": {
+       "n": 30,
+       "accept": 2,
+       "accept_ci": [
+        0.018,
+        0.213
+       ],
+       "wrong_text": 28,
+       "accept_no_wrong_text": 2,
+       "clean_ci": [
+        0.018,
+        0.213
+       ],
+       "fidelity": 2.33
+      },
+      "opus-correct": {
+       "n": 28,
+       "accept": 8,
+       "accept_ci": [
+        0.153,
+        0.471
+       ],
+       "wrong_text": 21,
+       "accept_no_wrong_text": 7,
+       "clean_ci": [
+        0.127,
+        0.434
+       ],
+       "fidelity": 3.21
+      },
+      "fable-correct": {
+       "n": 28,
+       "accept": 26,
+       "accept_ci": [
+        0.774,
+        0.98
+       ],
+       "wrong_text": 4,
+       "accept_no_wrong_text": 24,
+       "clean_ci": [
+        0.685,
+        0.943
+       ],
+       "fidelity": 4.25
+      },
+      "fable-read": {
+       "n": 30,
+       "accept": 22,
+       "accept_ci": [
+        0.556,
+        0.858
+       ],
+       "wrong_text": 9,
+       "accept_no_wrong_text": 21,
+       "clean_ci": [
+        0.521,
+        0.833
+       ],
+       "fidelity": 3.97
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 28,
+       "accept_gained": 6,
+       "accept_lost": 0,
+       "sign_p": 0.0312,
+       "fidelity_diff": [
+        0.821,
+        0.607,
+        1.036
+       ],
+       "better": 20,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 28,
+       "accept_gained": 24,
+       "accept_lost": 0,
+       "sign_p": 0.0,
+       "fidelity_diff": [
+        1.857,
+        1.571,
+        2.143
+       ],
+       "better": 26,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 30,
+       "accept_gained": 20,
+       "accept_lost": 0,
+       "sign_p": 0.0,
+       "fidelity_diff": [
+        1.633,
+        1.4,
+        1.9
+       ],
+       "better": 29,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 27,
+       "accept_gained": 18,
+       "accept_lost": 0,
+       "sign_p": 0.0,
+       "fidelity_diff": [
+        1.074,
+        0.815,
+        1.333
+       ],
+       "better": 22,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 28,
+       "accept_gained": 15,
+       "accept_lost": 1,
+       "sign_p": 0.0005,
+       "fidelity_diff": [
+        0.857,
+        0.571,
+        1.143
+       ],
+       "better": 19,
+       "worse": 1
+      },
+      "fable-read vs fable-correct": {
+       "n": 28,
+       "accept_gained": 0,
+       "accept_lost": 5,
+       "sign_p": 0.0625,
+       "fidelity_diff": [
+        -0.214,
+        -0.429,
+        0
+       ],
+       "better": 2,
+       "worse": 8
+      }
+     },
+     "wrong_page_controls": {
+      "n": 8,
+      "rejected": 8,
+      "fidelity_le_2": 8
+     },
+     "repeats": {
+      "n": 4,
+      "accept_flips": 1,
+      "mean_abs_fidelity_change": 0.25
+     }
+    },
+    "hebrew-flash3-ms-1752": {
+     "arms": {
+      "stored": {
+       "n": 7,
+       "accept": 1,
+       "accept_ci": [
+        0.026,
+        0.513
+       ],
+       "wrong_text": 6,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.026,
+        0.513
+       ],
+       "fidelity": 2.14
+      },
+      "opus-correct": {
+       "n": 6,
+       "accept": 1,
+       "accept_ci": [
+        0.03,
+        0.564
+       ],
+       "wrong_text": 5,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.03,
+        0.564
+       ],
+       "fidelity": 3
+      },
+      "fable-correct": {
+       "n": 6,
+       "accept": 5,
+       "accept_ci": [
+        0.436,
+        0.97
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 5,
+       "clean_ci": [
+        0.436,
+        0.97
+       ],
+       "fidelity": 4.33
+      },
+      "fable-read": {
+       "n": 7,
+       "accept": 5,
+       "accept_ci": [
+        0.359,
+        0.918
+       ],
+       "wrong_text": 2,
+       "accept_no_wrong_text": 5,
+       "clean_ci": [
+        0.359,
+        0.918
+       ],
+       "fidelity": 3.86
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 6,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        0.667,
+        0.333,
+        1
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 6,
+       "accept_gained": 4,
+       "accept_lost": 0,
+       "sign_p": 0.125,
+       "fidelity_diff": [
+        2,
+        1,
+        2.833
+       ],
+       "better": 5,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 7,
+       "accept_gained": 4,
+       "accept_lost": 0,
+       "sign_p": 0.125,
+       "fidelity_diff": [
+        1.714,
+        1,
+        2.286
+       ],
+       "better": 6,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 6,
+       "accept_gained": 4,
+       "accept_lost": 0,
+       "sign_p": 0.125,
+       "fidelity_diff": [
+        1.333,
+        0.5,
+        2.167
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 6,
+       "accept_gained": 4,
+       "accept_lost": 0,
+       "sign_p": 0.125,
+       "fidelity_diff": [
+        1,
+        0.333,
+        1.667
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 6,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        -0.333,
+        -0.667,
+        0
+       ],
+       "better": 0,
+       "worse": 2
+      }
+     },
+     "wrong_page_controls": {
+      "n": 8,
+      "rejected": 8,
+      "fidelity_le_2": 8
+     },
+     "repeats": {
+      "n": 4,
+      "accept_flips": 1,
+      "mean_abs_fidelity_change": 0.25
+     }
+    },
+    "latin-flash3-ms-1752": {
+     "arms": {
+      "stored": {
+       "n": 30,
+       "accept": 2,
+       "accept_ci": [
+        0.018,
+        0.213
+       ],
+       "wrong_text": 28,
+       "accept_no_wrong_text": 2,
+       "clean_ci": [
+        0.018,
+        0.213
+       ],
+       "fidelity": 2.77
+      },
+      "opus-correct": {
+       "n": 30,
+       "accept": 16,
+       "accept_ci": [
+        0.361,
+        0.698
+       ],
+       "wrong_text": 16,
+       "accept_no_wrong_text": 14,
+       "clean_ci": [
+        0.302,
+        0.639
+       ],
+       "fidelity": 3.63
+      },
+      "fable-correct": {
+       "n": 30,
+       "accept": 26,
+       "accept_ci": [
+        0.703,
+        0.947
+       ],
+       "wrong_text": 3,
+       "accept_no_wrong_text": 26,
+       "clean_ci": [
+        0.703,
+        0.947
+       ],
+       "fidelity": 4.2
+      },
+      "fable-read": {
+       "n": 30,
+       "accept": 27,
+       "accept_ci": [
+        0.744,
+        0.965
+       ],
+       "wrong_text": 2,
+       "accept_no_wrong_text": 27,
+       "clean_ci": [
+        0.744,
+        0.965
+       ],
+       "fidelity": 4.37
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 30,
+       "accept_gained": 14,
+       "accept_lost": 0,
+       "sign_p": 0.0001,
+       "fidelity_diff": [
+        0.867,
+        0.633,
+        1.1
+       ],
+       "better": 21,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 30,
+       "accept_gained": 24,
+       "accept_lost": 0,
+       "sign_p": 0.0,
+       "fidelity_diff": [
+        1.433,
+        1.2,
+        1.667
+       ],
+       "better": 28,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 30,
+       "accept_gained": 25,
+       "accept_lost": 0,
+       "sign_p": 0.0,
+       "fidelity_diff": [
+        1.6,
+        1.4,
+        1.8
+       ],
+       "better": 30,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 30,
+       "accept_gained": 11,
+       "accept_lost": 1,
+       "sign_p": 0.0063,
+       "fidelity_diff": [
+        0.567,
+        0.3,
+        0.867
+       ],
+       "better": 15,
+       "worse": 2
+      },
+      "fable-read vs opus-correct": {
+       "n": 30,
+       "accept_gained": 11,
+       "accept_lost": 0,
+       "sign_p": 0.001,
+       "fidelity_diff": [
+        0.733,
+        0.467,
+        1
+       ],
+       "better": 16,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 30,
+       "accept_gained": 2,
+       "accept_lost": 1,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0.167,
+        -0.033,
+        0.367
+       ],
+       "better": 8,
+       "worse": 3
+      }
+     },
+     "wrong_page_controls": {
+      "n": 8,
+      "rejected": 8,
+      "fidelity_le_2": 8
+     },
+     "repeats": {
+      "n": 4,
+      "accept_flips": 1,
+      "mean_abs_fidelity_change": 0.25
+     }
+    },
+    "latin-lite-ms-1752": {
+     "arms": {
+      "stored": {
+       "n": 27,
+       "accept": 2,
+       "accept_ci": [
+        0.021,
+        0.234
+       ],
+       "wrong_text": 25,
+       "accept_no_wrong_text": 2,
+       "clean_ci": [
+        0.021,
+        0.234
+       ],
+       "fidelity": 2.63
+      },
+      "opus-correct": {
+       "n": 27,
+       "accept": 20,
+       "accept_ci": [
+        0.553,
+        0.868
+       ],
+       "wrong_text": 7,
+       "accept_no_wrong_text": 20,
+       "clean_ci": [
+        0.553,
+        0.868
+       ],
+       "fidelity": 3.89
+      },
+      "fable-correct": {
+       "n": 27,
+       "accept": 27,
+       "accept_ci": [
+        0.875,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 27,
+       "clean_ci": [
+        0.875,
+        1.0
+       ],
+       "fidelity": 4.56
+      },
+      "fable-read": {
+       "n": 27,
+       "accept": 26,
+       "accept_ci": [
+        0.817,
+        0.993
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 26,
+       "clean_ci": [
+        0.817,
+        0.993
+       ],
+       "fidelity": 4.44
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 27,
+       "accept_gained": 18,
+       "accept_lost": 0,
+       "sign_p": 0.0,
+       "fidelity_diff": [
+        1.259,
+        1,
+        1.481
+       ],
+       "better": 24,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 27,
+       "accept_gained": 25,
+       "accept_lost": 0,
+       "sign_p": 0.0,
+       "fidelity_diff": [
+        1.926,
+        1.63,
+        2.222
+       ],
+       "better": 25,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 27,
+       "accept_gained": 24,
+       "accept_lost": 0,
+       "sign_p": 0.0,
+       "fidelity_diff": [
+        1.815,
+        1.519,
+        2.111
+       ],
+       "better": 25,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 27,
+       "accept_gained": 7,
+       "accept_lost": 0,
+       "sign_p": 0.0156,
+       "fidelity_diff": [
+        0.667,
+        0.444,
+        0.889
+       ],
+       "better": 17,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 27,
+       "accept_gained": 7,
+       "accept_lost": 1,
+       "sign_p": 0.0703,
+       "fidelity_diff": [
+        0.556,
+        0.333,
+        0.778
+       ],
+       "better": 15,
+       "worse": 1
+      },
+      "fable-read vs fable-correct": {
+       "n": 27,
+       "accept_gained": 0,
+       "accept_lost": 1,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        -0.111,
+        -0.296,
+        0.074
+       ],
+       "better": 2,
+       "worse": 5
+      }
+     },
+     "wrong_page_controls": {
+      "n": 8,
+      "rejected": 8,
+      "fidelity_le_2": 8
+     },
+     "repeats": {
+      "n": 4,
+      "accept_flips": 0,
+      "mean_abs_fidelity_change": 0.5
+     }
+    }
+   },
+   "hands": {
+    "capitals": {
+     "arms": {
+      "stored": {
+       "n": 1,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.793
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.793
+       ],
+       "fidelity": 3
+      },
+      "opus-correct": {
+       "n": 1,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.793
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.793
+       ],
+       "fidelity": 3
+      },
+      "fable-correct": {
+       "n": 1,
+       "accept": 1,
+       "accept_ci": [
+        0.207,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.207,
+        1.0
+       ],
+       "fidelity": 4
+      },
+      "fable-read": {
+       "n": 1,
+       "accept": 1,
+       "accept_ci": [
+        0.207,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.207,
+        1.0
+       ],
+       "fidelity": 4
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 1,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": null,
+       "better": 0,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 1,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 1,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 1,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 1,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 1,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": null,
+       "better": 0,
+       "worse": 0
+      }
+     }
+    },
+    "caroline": {
+     "arms": {
+      "stored": {
+       "n": 8,
+       "accept": 1,
+       "accept_ci": [
+        0.022,
+        0.471
+       ],
+       "wrong_text": 7,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.022,
+        0.471
+       ],
+       "fidelity": 2.62
+      },
+      "opus-correct": {
+       "n": 8,
+       "accept": 6,
+       "accept_ci": [
+        0.409,
+        0.929
+       ],
+       "wrong_text": 3,
+       "accept_no_wrong_text": 5,
+       "clean_ci": [
+        0.306,
+        0.863
+       ],
+       "fidelity": 3.75
+      },
+      "fable-correct": {
+       "n": 8,
+       "accept": 8,
+       "accept_ci": [
+        0.676,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 8,
+       "clean_ci": [
+        0.676,
+        1.0
+       ],
+       "fidelity": 4.25
+      },
+      "fable-read": {
+       "n": 8,
+       "accept": 8,
+       "accept_ci": [
+        0.676,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 8,
+       "clean_ci": [
+        0.676,
+        1.0
+       ],
+       "fidelity": 4.38
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 8,
+       "accept_gained": 5,
+       "accept_lost": 0,
+       "sign_p": 0.0625,
+       "fidelity_diff": [
+        1.125,
+        0.625,
+        1.625
+       ],
+       "better": 6,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 8,
+       "accept_gained": 7,
+       "accept_lost": 0,
+       "sign_p": 0.0156,
+       "fidelity_diff": [
+        1.625,
+        1.125,
+        2.125
+       ],
+       "better": 8,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 8,
+       "accept_gained": 7,
+       "accept_lost": 0,
+       "sign_p": 0.0156,
+       "fidelity_diff": [
+        1.75,
+        1.25,
+        2.25
+       ],
+       "better": 8,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 8,
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        0.5,
+        0.125,
+        0.875
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 8,
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        0.625,
+        0.125,
+        1.125
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 8,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        0.125,
+        0,
+        0.375
+       ],
+       "better": 1,
+       "worse": 0
+      }
+     }
+    },
+    "cursive": {
+     "arms": {
+      "stored": {
+       "n": 1,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.793
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.793
+       ],
+       "fidelity": 1
+      },
+      "fable-read": {
+       "n": 1,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.793
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.793
+       ],
+       "fidelity": 3
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 0
+      },
+      "fable-correct vs stored": {
+       "n": 0
+      },
+      "fable-read vs stored": {
+       "n": 1,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 0
+      }
+     }
+    },
+    "early-modern-cursive": {
+     "arms": {
+      "stored": {
+       "n": 14,
+       "accept": 2,
+       "accept_ci": [
+        0.04,
+        0.399
+       ],
+       "wrong_text": 12,
+       "accept_no_wrong_text": 2,
+       "clean_ci": [
+        0.04,
+        0.399
+       ],
+       "fidelity": 2.93
+      },
+      "opus-correct": {
+       "n": 14,
+       "accept": 11,
+       "accept_ci": [
+        0.524,
+        0.924
+       ],
+       "wrong_text": 3,
+       "accept_no_wrong_text": 11,
+       "clean_ci": [
+        0.524,
+        0.924
+       ],
+       "fidelity": 4
+      },
+      "fable-correct": {
+       "n": 14,
+       "accept": 13,
+       "accept_ci": [
+        0.685,
+        0.987
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 13,
+       "clean_ci": [
+        0.685,
+        0.987
+       ],
+       "fidelity": 4.5
+      },
+      "fable-read": {
+       "n": 14,
+       "accept": 13,
+       "accept_ci": [
+        0.685,
+        0.987
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 13,
+       "clean_ci": [
+        0.685,
+        0.987
+       ],
+       "fidelity": 4.5
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 14,
+       "accept_gained": 9,
+       "accept_lost": 0,
+       "sign_p": 0.0039,
+       "fidelity_diff": [
+        1.071,
+        0.571,
+        1.5
+       ],
+       "better": 9,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 14,
+       "accept_gained": 11,
+       "accept_lost": 0,
+       "sign_p": 0.001,
+       "fidelity_diff": [
+        1.571,
+        1.143,
+        2
+       ],
+       "better": 12,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 14,
+       "accept_gained": 11,
+       "accept_lost": 0,
+       "sign_p": 0.001,
+       "fidelity_diff": [
+        1.571,
+        1.214,
+        1.929
+       ],
+       "better": 13,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 14,
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        0.5,
+        0.214,
+        0.857
+       ],
+       "better": 6,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 14,
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        0.5,
+        0.214,
+        0.857
+       ],
+       "better": 6,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 14,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        0,
+        -0.286,
+        0.286
+       ],
+       "better": 2,
+       "worse": 2
+      }
+     }
+    },
+    "gothic-cursive": {
+     "arms": {
+      "stored": {
+       "n": 12,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.243
+       ],
+       "wrong_text": 12,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.243
+       ],
+       "fidelity": 2.17
+      },
+      "opus-correct": {
+       "n": 12,
+       "accept": 2,
+       "accept_ci": [
+        0.047,
+        0.448
+       ],
+       "wrong_text": 10,
+       "accept_no_wrong_text": 2,
+       "clean_ci": [
+        0.047,
+        0.448
+       ],
+       "fidelity": 3.17
+      },
+      "fable-correct": {
+       "n": 12,
+       "accept": 9,
+       "accept_ci": [
+        0.468,
+        0.911
+       ],
+       "wrong_text": 3,
+       "accept_no_wrong_text": 9,
+       "clean_ci": [
+        0.468,
+        0.911
+       ],
+       "fidelity": 3.92
+      },
+      "fable-read": {
+       "n": 12,
+       "accept": 10,
+       "accept_ci": [
+        0.552,
+        0.953
+       ],
+       "wrong_text": 2,
+       "accept_no_wrong_text": 10,
+       "clean_ci": [
+        0.552,
+        0.953
+       ],
+       "fidelity": 4.17
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 12,
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        1,
+        0.75,
+        1.25
+       ],
+       "better": 11,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 12,
+       "accept_gained": 9,
+       "accept_lost": 0,
+       "sign_p": 0.0039,
+       "fidelity_diff": [
+        1.75,
+        1.167,
+        2.333
+       ],
+       "better": 10,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 12,
+       "accept_gained": 10,
+       "accept_lost": 0,
+       "sign_p": 0.002,
+       "fidelity_diff": [
+        2,
+        1.583,
+        2.417
+       ],
+       "better": 12,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 12,
+       "accept_gained": 8,
+       "accept_lost": 1,
+       "sign_p": 0.0391,
+       "fidelity_diff": [
+        0.75,
+        0.167,
+        1.25
+       ],
+       "better": 9,
+       "worse": 2
+      },
+      "fable-read vs opus-correct": {
+       "n": 12,
+       "accept_gained": 8,
+       "accept_lost": 0,
+       "sign_p": 0.0078,
+       "fidelity_diff": [
+        1,
+        0.583,
+        1.417
+       ],
+       "better": 9,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 12,
+       "accept_gained": 2,
+       "accept_lost": 1,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0.25,
+        -0.167,
+        0.583
+       ],
+       "better": 5,
+       "worse": 2
+      }
+     }
+    },
+    "humanist": {
+     "arms": {
+      "stored": {
+       "n": 16,
+       "accept": 1,
+       "accept_ci": [
+        0.011,
+        0.283
+       ],
+       "wrong_text": 15,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.011,
+        0.283
+       ],
+       "fidelity": 2.94
+      },
+      "opus-correct": {
+       "n": 16,
+       "accept": 13,
+       "accept_ci": [
+        0.57,
+        0.934
+       ],
+       "wrong_text": 4,
+       "accept_no_wrong_text": 12,
+       "clean_ci": [
+        0.505,
+        0.898
+       ],
+       "fidelity": 4
+      },
+      "fable-correct": {
+       "n": 16,
+       "accept": 16,
+       "accept_ci": [
+        0.806,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 16,
+       "clean_ci": [
+        0.806,
+        1.0
+       ],
+       "fidelity": 4.62
+      },
+      "fable-read": {
+       "n": 16,
+       "accept": 15,
+       "accept_ci": [
+        0.717,
+        0.989
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 15,
+       "clean_ci": [
+        0.717,
+        0.989
+       ],
+       "fidelity": 4.56
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 16,
+       "accept_gained": 12,
+       "accept_lost": 0,
+       "sign_p": 0.0005,
+       "fidelity_diff": [
+        1.062,
+        0.812,
+        1.312
+       ],
+       "better": 14,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 16,
+       "accept_gained": 15,
+       "accept_lost": 0,
+       "sign_p": 0.0001,
+       "fidelity_diff": [
+        1.688,
+        1.375,
+        2
+       ],
+       "better": 16,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 16,
+       "accept_gained": 14,
+       "accept_lost": 0,
+       "sign_p": 0.0001,
+       "fidelity_diff": [
+        1.625,
+        1.312,
+        1.938
+       ],
+       "better": 15,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 16,
+       "accept_gained": 3,
+       "accept_lost": 0,
+       "sign_p": 0.25,
+       "fidelity_diff": [
+        0.625,
+        0.312,
+        1
+       ],
+       "better": 8,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 16,
+       "accept_gained": 3,
+       "accept_lost": 1,
+       "sign_p": 0.625,
+       "fidelity_diff": [
+        0.562,
+        0.188,
+        0.938
+       ],
+       "better": 8,
+       "worse": 1
+      },
+      "fable-read vs fable-correct": {
+       "n": 16,
+       "accept_gained": 0,
+       "accept_lost": 1,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        -0.062,
+        -0.312,
+        0.188
+       ],
+       "better": 2,
+       "worse": 3
+      }
+     }
+    },
+    "jawi": {
+     "arms": {
+      "stored": {
+       "n": 1,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.793
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.793
+       ],
+       "fidelity": 2
+      },
+      "opus-correct": {
+       "n": 1,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.793
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.793
+       ],
+       "fidelity": 3
+      },
+      "fable-correct": {
+       "n": 1,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.793
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.793
+       ],
+       "fidelity": 3
+      },
+      "fable-read": {
+       "n": 1,
+       "accept": 1,
+       "accept_ci": [
+        0.207,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.207,
+        1.0
+       ],
+       "fidelity": 4
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 1,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 1,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 1,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 1,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": null,
+       "better": 0,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 1,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 1,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      }
+     }
+    },
+    "maghrebi": {
+     "arms": {
+      "stored": {
+       "n": 1,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.793
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.793
+       ],
+       "fidelity": 2
+      },
+      "opus-correct": {
+       "n": 1,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.793
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.793
+       ],
+       "fidelity": 3
+      },
+      "fable-correct": {
+       "n": 1,
+       "accept": 1,
+       "accept_ci": [
+        0.207,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.207,
+        1.0
+       ],
+       "fidelity": 4
+      },
+      "fable-read": {
+       "n": 1,
+       "accept": 1,
+       "accept_ci": [
+        0.207,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.207,
+        1.0
+       ],
+       "fidelity": 4
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 1,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 1,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 1,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 1,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 1,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": null,
+       "better": 1,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 1,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": null,
+       "better": 0,
+       "worse": 0
+      }
+     }
+    },
+    "majuscule": {
+     "arms": {
+      "stored": {
+       "n": 5,
+       "accept": 1,
+       "accept_ci": [
+        0.036,
+        0.624
+       ],
+       "wrong_text": 4,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.036,
+        0.624
+       ],
+       "fidelity": 3
+      },
+      "opus-correct": {
+       "n": 5,
+       "accept": 2,
+       "accept_ci": [
+        0.118,
+        0.769
+       ],
+       "wrong_text": 3,
+       "accept_no_wrong_text": 2,
+       "clean_ci": [
+        0.118,
+        0.769
+       ],
+       "fidelity": 3.4
+      },
+      "fable-correct": {
+       "n": 5,
+       "accept": 4,
+       "accept_ci": [
+        0.376,
+        0.964
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 4,
+       "clean_ci": [
+        0.376,
+        0.964
+       ],
+       "fidelity": 4
+      },
+      "fable-read": {
+       "n": 5,
+       "accept": 4,
+       "accept_ci": [
+        0.376,
+        0.964
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 4,
+       "clean_ci": [
+        0.376,
+        0.964
+       ],
+       "fidelity": 3.8
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 5,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0.4,
+        0,
+        0.8
+       ],
+       "better": 2,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 5,
+       "accept_gained": 3,
+       "accept_lost": 0,
+       "sign_p": 0.25,
+       "fidelity_diff": [
+        1,
+        0.4,
+        1.6
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 5,
+       "accept_gained": 3,
+       "accept_lost": 0,
+       "sign_p": 0.25,
+       "fidelity_diff": [
+        0.8,
+        0.4,
+        1
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 5,
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        0.6,
+        0.2,
+        1
+       ],
+       "better": 3,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 5,
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        0.4,
+        0,
+        0.8
+       ],
+       "better": 2,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 5,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        -0.2,
+        -0.6,
+        0
+       ],
+       "better": 0,
+       "worse": 1
+      }
+     }
+    },
+    "minuscule-early": {
+     "arms": {
+      "stored": {
+       "n": 8,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.324
+       ],
+       "wrong_text": 8,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.324
+       ],
+       "fidelity": 2.12
+      },
+      "opus-correct": {
+       "n": 8,
+       "accept": 1,
+       "accept_ci": [
+        0.022,
+        0.471
+       ],
+       "wrong_text": 7,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.022,
+        0.471
+       ],
+       "fidelity": 3
+      },
+      "fable-correct": {
+       "n": 7,
+       "accept": 7,
+       "accept_ci": [
+        0.646,
+        1.0
+       ],
+       "wrong_text": 2,
+       "accept_no_wrong_text": 5,
+       "clean_ci": [
+        0.359,
+        0.918
+       ],
+       "fidelity": 4.29
+      },
+      "fable-read": {
+       "n": 8,
+       "accept": 6,
+       "accept_ci": [
+        0.409,
+        0.929
+       ],
+       "wrong_text": 2,
+       "accept_no_wrong_text": 6,
+       "clean_ci": [
+        0.409,
+        0.929
+       ],
+       "fidelity": 4
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 8,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0.875,
+        0.5,
+        1.25
+       ],
+       "better": 6,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 7,
+       "accept_gained": 7,
+       "accept_lost": 0,
+       "sign_p": 0.0156,
+       "fidelity_diff": [
+        2.143,
+        2,
+        2.429
+       ],
+       "better": 7,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 8,
+       "accept_gained": 6,
+       "accept_lost": 0,
+       "sign_p": 0.0312,
+       "fidelity_diff": [
+        1.875,
+        1.625,
+        2
+       ],
+       "better": 8,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 7,
+       "accept_gained": 6,
+       "accept_lost": 0,
+       "sign_p": 0.0312,
+       "fidelity_diff": [
+        1.143,
+        0.714,
+        1.571
+       ],
+       "better": 6,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 8,
+       "accept_gained": 5,
+       "accept_lost": 0,
+       "sign_p": 0.0625,
+       "fidelity_diff": [
+        1,
+        0.5,
+        1.5
+       ],
+       "better": 6,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 7,
+       "accept_gained": 0,
+       "accept_lost": 2,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        -0.286,
+        -0.571,
+        0
+       ],
+       "better": 0,
+       "worse": 2
+      }
+     }
+    },
+    "minuscule-late": {
+     "arms": {
+      "stored": {
+       "n": 13,
+       "accept": 1,
+       "accept_ci": [
+        0.014,
+        0.333
+       ],
+       "wrong_text": 12,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.014,
+        0.333
+       ],
+       "fidelity": 2.23
+      },
+      "opus-correct": {
+       "n": 11,
+       "accept": 5,
+       "accept_ci": [
+        0.213,
+        0.72
+       ],
+       "wrong_text": 7,
+       "accept_no_wrong_text": 4,
+       "clean_ci": [
+        0.152,
+        0.646
+       ],
+       "fidelity": 3.45
+      },
+      "fable-correct": {
+       "n": 12,
+       "accept": 11,
+       "accept_ci": [
+        0.646,
+        0.985
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 11,
+       "clean_ci": [
+        0.646,
+        0.985
+       ],
+       "fidelity": 4.25
+      },
+      "fable-read": {
+       "n": 13,
+       "accept": 9,
+       "accept_ci": [
+        0.424,
+        0.873
+       ],
+       "wrong_text": 5,
+       "accept_no_wrong_text": 8,
+       "clean_ci": [
+        0.355,
+        0.823
+       ],
+       "fidelity": 3.85
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 11,
+       "accept_gained": 4,
+       "accept_lost": 0,
+       "sign_p": 0.125,
+       "fidelity_diff": [
+        1.091,
+        0.818,
+        1.364
+       ],
+       "better": 10,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 12,
+       "accept_gained": 10,
+       "accept_lost": 0,
+       "sign_p": 0.002,
+       "fidelity_diff": [
+        1.917,
+        1.5,
+        2.333
+       ],
+       "better": 11,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 13,
+       "accept_gained": 8,
+       "accept_lost": 0,
+       "sign_p": 0.0078,
+       "fidelity_diff": [
+        1.615,
+        1.308,
+        2
+       ],
+       "better": 13,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 11,
+       "accept_gained": 6,
+       "accept_lost": 0,
+       "sign_p": 0.0312,
+       "fidelity_diff": [
+        1,
+        0.636,
+        1.364
+       ],
+       "better": 9,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 11,
+       "accept_gained": 5,
+       "accept_lost": 1,
+       "sign_p": 0.2188,
+       "fidelity_diff": [
+        0.636,
+        0.182,
+        1.091
+       ],
+       "better": 7,
+       "worse": 1
+      },
+      "fable-read vs fable-correct": {
+       "n": 12,
+       "accept_gained": 0,
+       "accept_lost": 2,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        -0.25,
+        -0.583,
+        0.083
+       ],
+       "better": 1,
+       "worse": 4
+      }
+     }
+    },
+    "naskh": {
+     "arms": {
+      "stored": {
+       "n": 16,
+       "accept": 3,
+       "accept_ci": [
+        0.066,
+        0.43
+       ],
+       "wrong_text": 13,
+       "accept_no_wrong_text": 3,
+       "clean_ci": [
+        0.066,
+        0.43
+       ],
+       "fidelity": 2.88
+      },
+      "opus-correct": {
+       "n": 16,
+       "accept": 12,
+       "accept_ci": [
+        0.505,
+        0.898
+       ],
+       "wrong_text": 4,
+       "accept_no_wrong_text": 11,
+       "clean_ci": [
+        0.444,
+        0.858
+       ],
+       "fidelity": 3.81
+      },
+      "fable-correct": {
+       "n": 16,
+       "accept": 11,
+       "accept_ci": [
+        0.444,
+        0.858
+       ],
+       "wrong_text": 5,
+       "accept_no_wrong_text": 11,
+       "clean_ci": [
+        0.444,
+        0.858
+       ],
+       "fidelity": 3.75
+      },
+      "fable-read": {
+       "n": 16,
+       "accept": 13,
+       "accept_ci": [
+        0.57,
+        0.934
+       ],
+       "wrong_text": 3,
+       "accept_no_wrong_text": 13,
+       "clean_ci": [
+        0.57,
+        0.934
+       ],
+       "fidelity": 4.12
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 16,
+       "accept_gained": 9,
+       "accept_lost": 0,
+       "sign_p": 0.0039,
+       "fidelity_diff": [
+        0.938,
+        0.562,
+        1.312
+       ],
+       "better": 11,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 16,
+       "accept_gained": 8,
+       "accept_lost": 0,
+       "sign_p": 0.0078,
+       "fidelity_diff": [
+        0.875,
+        0.562,
+        1.188
+       ],
+       "better": 11,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 16,
+       "accept_gained": 10,
+       "accept_lost": 0,
+       "sign_p": 0.002,
+       "fidelity_diff": [
+        1.25,
+        1,
+        1.5
+       ],
+       "better": 15,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 16,
+       "accept_gained": 1,
+       "accept_lost": 2,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        -0.062,
+        -0.375,
+        0.25
+       ],
+       "better": 2,
+       "worse": 2
+      },
+      "fable-read vs opus-correct": {
+       "n": 16,
+       "accept_gained": 4,
+       "accept_lost": 3,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0.312,
+        -0.062,
+        0.688
+       ],
+       "better": 8,
+       "worse": 3
+      },
+      "fable-read vs fable-correct": {
+       "n": 16,
+       "accept_gained": 4,
+       "accept_lost": 2,
+       "sign_p": 0.6875,
+       "fidelity_diff": [
+        0.375,
+        -0.062,
+        0.812
+       ],
+       "better": 8,
+       "worse": 3
+      }
+     }
+    },
+    "naskh-vocalized": {
+     "arms": {
+      "stored": {
+       "n": 9,
+       "accept": 3,
+       "accept_ci": [
+        0.121,
+        0.646
+       ],
+       "wrong_text": 6,
+       "accept_no_wrong_text": 3,
+       "clean_ci": [
+        0.121,
+        0.646
+       ],
+       "fidelity": 3.33
+      },
+      "opus-correct": {
+       "n": 9,
+       "accept": 7,
+       "accept_ci": [
+        0.453,
+        0.937
+       ],
+       "wrong_text": 2,
+       "accept_no_wrong_text": 7,
+       "clean_ci": [
+        0.453,
+        0.937
+       ],
+       "fidelity": 3.89
+      },
+      "fable-correct": {
+       "n": 9,
+       "accept": 9,
+       "accept_ci": [
+        0.701,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 9,
+       "clean_ci": [
+        0.701,
+        1.0
+       ],
+       "fidelity": 4.22
+      },
+      "fable-read": {
+       "n": 9,
+       "accept": 9,
+       "accept_ci": [
+        0.701,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 9,
+       "clean_ci": [
+        0.701,
+        1.0
+       ],
+       "fidelity": 4.22
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 9,
+       "accept_gained": 6,
+       "accept_lost": 2,
+       "sign_p": 0.2891,
+       "fidelity_diff": [
+        0.556,
+        -0.111,
+        1.111
+       ],
+       "better": 6,
+       "worse": 2
+      },
+      "fable-correct vs stored": {
+       "n": 9,
+       "accept_gained": 6,
+       "accept_lost": 0,
+       "sign_p": 0.0312,
+       "fidelity_diff": [
+        0.889,
+        0.556,
+        1.222
+       ],
+       "better": 7,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 9,
+       "accept_gained": 6,
+       "accept_lost": 0,
+       "sign_p": 0.0312,
+       "fidelity_diff": [
+        0.889,
+        0.556,
+        1.222
+       ],
+       "better": 7,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 9,
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        0.333,
+        -0.111,
+        0.778
+       ],
+       "better": 4,
+       "worse": 1
+      },
+      "fable-read vs opus-correct": {
+       "n": 9,
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        0.333,
+        -0.222,
+        0.889
+       ],
+       "better": 3,
+       "worse": 1
+      },
+      "fable-read vs fable-correct": {
+       "n": 9,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        0,
+        -0.444,
+        0.444
+       ],
+       "better": 2,
+       "worse": 2
+      }
+     }
+    },
+    "nastaliq": {
+     "arms": {
+      "stored": {
+       "n": 3,
+       "accept": 1,
+       "accept_ci": [
+        0.061,
+        0.792
+       ],
+       "wrong_text": 2,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.061,
+        0.792
+       ],
+       "fidelity": 3.33
+      },
+      "opus-correct": {
+       "n": 3,
+       "accept": 1,
+       "accept_ci": [
+        0.061,
+        0.792
+       ],
+       "wrong_text": 2,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.061,
+        0.792
+       ],
+       "fidelity": 3.33
+      },
+      "fable-correct": {
+       "n": 3,
+       "accept": 2,
+       "accept_ci": [
+        0.208,
+        0.939
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 2,
+       "clean_ci": [
+        0.208,
+        0.939
+       ],
+       "fidelity": 4
+      },
+      "fable-read": {
+       "n": 3,
+       "accept": 3,
+       "accept_ci": [
+        0.438,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 3,
+       "clean_ci": [
+        0.438,
+        1.0
+       ],
+       "fidelity": 4
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 3,
+       "accept_gained": 1,
+       "accept_lost": 1,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0,
+        -1,
+        1
+       ],
+       "better": 1,
+       "worse": 1
+      },
+      "fable-correct vs stored": {
+       "n": 3,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0.667,
+        0,
+        1
+       ],
+       "better": 2,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 3,
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        0.667,
+        0,
+        1
+       ],
+       "better": 2,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 3,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0.667,
+        0,
+        2
+       ],
+       "better": 1,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 3,
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        0.667,
+        0,
+        1
+       ],
+       "better": 2,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 3,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0,
+        -1,
+        1
+       ],
+       "better": 1,
+       "worse": 1
+      }
+     }
+    },
+    "renaissance": {
+     "arms": {
+      "stored": {
+       "n": 4,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.49
+       ],
+       "wrong_text": 4,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.49
+       ],
+       "fidelity": 2.25
+      },
+      "opus-correct": {
+       "n": 4,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.49
+       ],
+       "wrong_text": 4,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.49
+       ],
+       "fidelity": 2.75
+      },
+      "fable-correct": {
+       "n": 4,
+       "accept": 4,
+       "accept_ci": [
+        0.51,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 4,
+       "clean_ci": [
+        0.51,
+        1.0
+       ],
+       "fidelity": 4.5
+      },
+      "fable-read": {
+       "n": 4,
+       "accept": 3,
+       "accept_ci": [
+        0.301,
+        0.954
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 3,
+       "clean_ci": [
+        0.301,
+        0.954
+       ],
+       "fidelity": 4.5
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 4,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        0.5,
+        0,
+        1
+       ],
+       "better": 2,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 4,
+       "accept_gained": 4,
+       "accept_lost": 0,
+       "sign_p": 0.125,
+       "fidelity_diff": [
+        2.25,
+        2,
+        2.75
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 4,
+       "accept_gained": 3,
+       "accept_lost": 0,
+       "sign_p": 0.25,
+       "fidelity_diff": [
+        2.25,
+        1.5,
+        3
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 4,
+       "accept_gained": 4,
+       "accept_lost": 0,
+       "sign_p": 0.125,
+       "fidelity_diff": [
+        1.75,
+        1.25,
+        2
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 4,
+       "accept_gained": 3,
+       "accept_lost": 0,
+       "sign_p": 0.25,
+       "fidelity_diff": [
+        1.75,
+        1.25,
+        2
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 4,
+       "accept_gained": 0,
+       "accept_lost": 1,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        0,
+        -0.75,
+        0.75
+       ],
+       "better": 1,
+       "worse": 1
+      }
+     }
+    },
+    "semi-cursive": {
+     "arms": {
+      "stored": {
+       "n": 4,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.49
+       ],
+       "wrong_text": 4,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.49
+       ],
+       "fidelity": 2
+      },
+      "opus-correct": {
+       "n": 4,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.49
+       ],
+       "wrong_text": 4,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.49
+       ],
+       "fidelity": 3
+      },
+      "fable-correct": {
+       "n": 4,
+       "accept": 3,
+       "accept_ci": [
+        0.301,
+        0.954
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 3,
+       "clean_ci": [
+        0.301,
+        0.954
+       ],
+       "fidelity": 4.25
+      },
+      "fable-read": {
+       "n": 4,
+       "accept": 3,
+       "accept_ci": [
+        0.301,
+        0.954
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 3,
+       "clean_ci": [
+        0.301,
+        0.954
+       ],
+       "fidelity": 4
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 4,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        1,
+        1,
+        1
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 4,
+       "accept_gained": 3,
+       "accept_lost": 0,
+       "sign_p": 0.25,
+       "fidelity_diff": [
+        2.25,
+        1.5,
+        3
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 4,
+       "accept_gained": 3,
+       "accept_lost": 0,
+       "sign_p": 0.25,
+       "fidelity_diff": [
+        2,
+        1.25,
+        2.75
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 4,
+       "accept_gained": 3,
+       "accept_lost": 0,
+       "sign_p": 0.25,
+       "fidelity_diff": [
+        1.25,
+        0.5,
+        2
+       ],
+       "better": 3,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 4,
+       "accept_gained": 3,
+       "accept_lost": 0,
+       "sign_p": 0.25,
+       "fidelity_diff": [
+        1,
+        0.25,
+        1.75
+       ],
+       "better": 3,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 4,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        -0.25,
+        -0.75,
+        0
+       ],
+       "better": 0,
+       "worse": 1
+      }
+     }
+    },
+    "square": {
+     "arms": {
+      "stored": {
+       "n": 2,
+       "accept": 1,
+       "accept_ci": [
+        0.095,
+        0.905
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.095,
+        0.905
+       ],
+       "fidelity": 3
+      },
+      "opus-correct": {
+       "n": 2,
+       "accept": 1,
+       "accept_ci": [
+        0.095,
+        0.905
+       ],
+       "wrong_text": 1,
+       "accept_no_wrong_text": 1,
+       "clean_ci": [
+        0.095,
+        0.905
+       ],
+       "fidelity": 3
+      },
+      "fable-correct": {
+       "n": 2,
+       "accept": 2,
+       "accept_ci": [
+        0.342,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 2,
+       "clean_ci": [
+        0.342,
+        1.0
+       ],
+       "fidelity": 4.5
+      },
+      "fable-read": {
+       "n": 2,
+       "accept": 2,
+       "accept_ci": [
+        0.342,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 2,
+       "clean_ci": [
+        0.342,
+        1.0
+       ],
+       "fidelity": 4
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 2,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        0,
+        0,
+        0
+       ],
+       "better": 0,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 2,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        1.5,
+        0,
+        3
+       ],
+       "better": 1,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 2,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        1,
+        0,
+        2
+       ],
+       "better": 1,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 2,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        1.5,
+        0,
+        3
+       ],
+       "better": 1,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 2,
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "sign_p": 1.0,
+       "fidelity_diff": [
+        1,
+        0,
+        2
+       ],
+       "better": 1,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 2,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        -0.5,
+        -1,
+        0
+       ],
+       "better": 0,
+       "worse": 1
+      }
+     }
+    },
+    "textualis": {
+     "arms": {
+      "stored": {
+       "n": 6,
+       "accept": 0,
+       "accept_ci": [
+        0.0,
+        0.39
+       ],
+       "wrong_text": 6,
+       "accept_no_wrong_text": 0,
+       "clean_ci": [
+        0.0,
+        0.39
+       ],
+       "fidelity": 2.67
+      },
+      "opus-correct": {
+       "n": 6,
+       "accept": 4,
+       "accept_ci": [
+        0.3,
+        0.903
+       ],
+       "wrong_text": 2,
+       "accept_no_wrong_text": 4,
+       "clean_ci": [
+        0.3,
+        0.903
+       ],
+       "fidelity": 3.83
+      },
+      "fable-correct": {
+       "n": 6,
+       "accept": 6,
+       "accept_ci": [
+        0.61,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 6,
+       "clean_ci": [
+        0.61,
+        1.0
+       ],
+       "fidelity": 4.5
+      },
+      "fable-read": {
+       "n": 6,
+       "accept": 6,
+       "accept_ci": [
+        0.61,
+        1.0
+       ],
+       "wrong_text": 0,
+       "accept_no_wrong_text": 6,
+       "clean_ci": [
+        0.61,
+        1.0
+       ],
+       "fidelity": 4.33
+      }
+     },
+     "pairs": {
+      "opus-correct vs stored": {
+       "n": 6,
+       "accept_gained": 4,
+       "accept_lost": 0,
+       "sign_p": 0.125,
+       "fidelity_diff": [
+        1.167,
+        0.667,
+        1.667
+       ],
+       "better": 5,
+       "worse": 0
+      },
+      "fable-correct vs stored": {
+       "n": 6,
+       "accept_gained": 6,
+       "accept_lost": 0,
+       "sign_p": 0.0312,
+       "fidelity_diff": [
+        1.833,
+        1.5,
+        2
+       ],
+       "better": 6,
+       "worse": 0
+      },
+      "fable-read vs stored": {
+       "n": 6,
+       "accept_gained": 6,
+       "accept_lost": 0,
+       "sign_p": 0.0312,
+       "fidelity_diff": [
+        1.667,
+        1.333,
+        2
+       ],
+       "better": 6,
+       "worse": 0
+      },
+      "fable-correct vs opus-correct": {
+       "n": 6,
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        0.667,
+        0.333,
+        1
+       ],
+       "better": 4,
+       "worse": 0
+      },
+      "fable-read vs opus-correct": {
+       "n": 6,
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "sign_p": 0.5,
+       "fidelity_diff": [
+        0.5,
+        0.167,
+        0.833
+       ],
+       "better": 3,
+       "worse": 0
+      },
+      "fable-read vs fable-correct": {
+       "n": 6,
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "sign_p": null,
+       "fidelity_diff": [
+        -0.167,
+        -0.5,
+        0
+       ],
+       "better": 0,
+       "worse": 1
+      }
+     }
+    }
+   },
+   "all": {
+    "arms": {
+     "stored": {
+      "n": 124,
+      "accept": 14,
+      "accept_ci": [
+       0.068,
+       0.181
+      ],
+      "wrong_text": 110,
+      "accept_no_wrong_text": 14,
+      "clean_ci": [
+       0.068,
+       0.181
+      ],
+      "fidelity": 2.65
+     },
+     "opus-correct": {
+      "n": 121,
+      "accept": 65,
+      "accept_ci": [
+       0.449,
+       0.624
+      ],
+      "wrong_text": 58,
+      "accept_no_wrong_text": 61,
+      "clean_ci": [
+       0.416,
+       0.592
+      ],
+      "fidelity": 3.59
+     },
+     "fable-correct": {
+      "n": 121,
+      "accept": 107,
+      "accept_ci": [
+       0.815,
+       0.93
+      ],
+      "wrong_text": 14,
+      "accept_no_wrong_text": 105,
+      "clean_ci": [
+       0.796,
+       0.917
+      ],
+      "fidelity": 4.22
+     },
+     "fable-read": {
+      "n": 124,
+      "accept": 107,
+      "accept_ci": [
+       0.791,
+       0.913
+      ],
+      "wrong_text": 17,
+      "accept_no_wrong_text": 106,
+      "clean_ci": [
+       0.782,
+       0.906
+      ],
+      "fidelity": 4.2
+     }
+    },
+    "pairs": {
+     "opus-correct vs stored": {
+      "n": 121,
+      "accept_gained": 54,
+      "accept_lost": 3,
+      "sign_p": 0.0,
+      "fidelity_diff": [
+       0.901,
+       0.769,
+       1.033
+      ],
+      "better": 89,
+      "worse": 3
+     },
+     "fable-correct vs stored": {
+      "n": 121,
+      "accept_gained": 93,
+      "accept_lost": 0,
+      "sign_p": 0.0,
+      "fidelity_diff": [
+       1.537,
+       1.388,
+       1.686
+      ],
+      "better": 106,
+      "worse": 0
+     },
+     "fable-read vs stored": {
+      "n": 124,
+      "accept_gained": 93,
+      "accept_lost": 0,
+      "sign_p": 0.0,
+      "fidelity_diff": [
+       1.548,
+       1.419,
+       1.677
+      ],
+      "better": 116,
+      "worse": 0
+     },
+     "fable-correct vs opus-correct": {
+      "n": 120,
+      "accept_gained": 45,
+      "accept_lost": 3,
+      "sign_p": 0.0,
+      "fidelity_diff": [
+       0.642,
+       0.5,
+       0.783
+      ],
+      "better": 66,
+      "worse": 5
+     },
+     "fable-read vs opus-correct": {
+      "n": 121,
+      "accept_gained": 47,
+      "accept_lost": 5,
+      "sign_p": 0.0,
+      "fidelity_diff": [
+       0.653,
+       0.521,
+       0.793
+      ],
+      "better": 69,
+      "worse": 6
+     },
+     "fable-read vs fable-correct": {
+      "n": 121,
+      "accept_gained": 8,
+      "accept_lost": 9,
+      "sign_p": 1.0,
+      "fidelity_diff": [
+       0.008,
+       -0.107,
+       0.124
+      ],
+      "better": 24,
+      "worse": 24
+     }
+    }
+   },
+   "noise_floor": {
+    "n": 20,
+    "accept_flips": 3,
+    "mean_abs_fidelity_change": 0.25
+   }
+  }
+ },
+ "judge_pair": {
+  "items": 490,
+  "accept_agree": 415,
+  "fable_judge_minus_opus_judge_fidelity": {
+   "stored": [
+    -0.234,
+    -0.306,
+    -0.153
+   ],
+   "opus-correct": [
+    -0.537,
+    -0.653,
+    -0.413
+   ],
+   "fable-correct": [
+    -0.033,
+    -0.124,
+    0.058
+   ],
+   "fable-read": [
+    -0.048,
+    -0.145,
+    0.048
+   ]
+  }
+ }
+}

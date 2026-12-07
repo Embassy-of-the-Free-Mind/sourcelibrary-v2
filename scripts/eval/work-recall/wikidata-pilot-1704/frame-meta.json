@@ -1,0 +1,23 @@
+{
+ "built_at": "2026-12-03T11:24:37.851Z",
+ "seed": "1704",
+ "n": 1000,
+ "latin_local_clusters": 26800,
+ "anchored_before_anchor_check": 13413,
+ "bad_anchor_qids": 6,
+ "dropped_bad_anchor_clusters": 7,
+ "dropped_bad_anchor_books": 9,
+ "dropped_bad_anchor_in_draw": 1,
+ "dropped_examples": [
+  "enter-marcus Q137307580",
+  "hertel-jacob Q109832574",
+  "helius-johann-beatus Q132907638",
+  "ochsner-hans-jakob Q72929007",
+  "bourgogne-jacques-de Q111671338",
+  "senarclaeus-claudius Q132927182"
+ ],
+ "population_anchored": 13406,
+ "population_books": 17358,
+ "distinct_author_qids": 4070,
+ "positive_qid_clusters": 416
+}

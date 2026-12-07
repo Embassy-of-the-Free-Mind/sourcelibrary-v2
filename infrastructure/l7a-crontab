@@ -16,7 +16,7 @@
 # slack) against 1.27 GB capped at 1.5 GB, same wall time (2026-10-17).
 # All three share one flock (text-fingerprints.mjs, run once by hand, takes it too), so the nightly save never overlaps a delta and no two deltas run at once; the
 # half-hourly one skips (-n) when the lock is held, the nightly one waits up to 15 min for it.
-# :10 and :40: freshness-check.mjs — ntfy sourcelibrary-uptime once per state change when the service is
+# :10 and :40: freshness-check.mjs — the ntfy alarm topic once per state change when the service is
 # down, the last delta is older than 2 h, the last reconcile older than 6 h, or the row count drifts more
 # than 0.5% from the reconcile's Supabase count. It reads no database.
 */30 * * * * flock -n /tmp/vector-search-delta.lock systemd-run --quiet --scope --slice=sourcelibrary.slice /usr/bin/node --no-warnings --env-file=/root/sourcelibrary/.env.production.local /data/vector-search/app/sync-delta.mjs >> /data/vector-search/logs/delta.log 2>&1
@@ -27,7 +27,7 @@
 # Mondays 06:00 UTC: the Librarian page-link gauge (#6946, scripts/audit/librarian-citation-gauge.ts). INSTALLED
 # 2026-10-18 in root's crontab on l7a (backup: /root/backups/crontab-20261018-215139). Samples 20 readers' first turns of
 # the last 7 days, Opus judges (claude -p, subscription; at most 25 calls, no Gemini) label every page link; one JSON line
-# to /var/log/sourcelibrary/librarian-quality.jsonl and a row in librarian-quality.md beside it. ntfy sourcelibrary-uptime
+# to /var/log/sourcelibrary/librarian-quality.jsonl and a row in librarian-quality.md beside it. the ntfy alarm topic
 # and a #6946 comment only when the wrong-page rate moves 10 points above (or back under) its trailing 4-run median.
 # Guarded on the file so it waits for the merge; flock -n so two never overlap; timeout 2h.
 0 6 * * 1 f=/data/scratch/sl/sourcelibrary/scripts/audit/librarian-citation-gauge.ts; [ -f $f ] && cd /data/scratch/sl/sourcelibrary && flock -n /tmp/librarian-citation-gauge.lock timeout 2h systemd-run --quiet --scope --slice=sourcelibrary.slice /usr/bin/npx tsx --env-file=/root/sourcelibrary/.env.production.local $f >> /data/scratch/sl/logs/librarian-citation-gauge.log 2>&1  # weekly page-link gauge, #6946
@@ -59,9 +59,9 @@
 # down until /data/scratch/sl/archive-lanes/<name>.blocked is deleted. Logs: /data/scratch/sl/logs/lane-<name>.log.
 */10 * * * * f=/data/scratch/sl/sourcelibrary/scripts/catalog-coverage/archive-lanes-revive.sh; [ -x $f ] && ARCHIVE_LANES_BOX=l7a ARCHIVE_LANES_SLICE=sourcelibrary.slice ARCHIVE_LANES_LOGDIR=/data/scratch/sl/logs ARCHIVE_LANES_STATE=/data/scratch/sl/archive-lanes $f >> /data/scratch/sl/logs/archive-lanes-revive.log 2>&1  # #5448
 # INSTALLED 2026-10-25 by archive-scale-5448 (both #5448 lines). Archive progress per lane (#5448 step 6): hourly snapshot of pages archived per provider (counters + manifest ledgers) to
-# ops_reports, then ntfy sourcelibrary-uptime ONCE for a lane that archived 0 pages in 6 h with a backlog above 0.
+# ops_reports, then the ntfy alarm topic ONCE for a lane that archived 0 pages in 6 h with a backlog above 0.
 7 * * * * f=/data/scratch/sl/sourcelibrary/scripts/audit/archive-coverage.mjs; [ -f $f ] && grep -q -- "--progress" $f && cd /data/scratch/sl/sourcelibrary && flock -n /tmp/sl-archive-progress.lock timeout 15m systemd-run --quiet --scope --slice=sourcelibrary.slice /usr/bin/node --no-warnings --env-file=/root/sourcelibrary/.env.production.local $f --progress --record --alert >> /data/scratch/sl/logs/archive-progress.log 2>&1  # #5448
-# Disk alarm on every mount (#6223, 2026-10-26): pages ntfy sourcelibrary-uptime at 85%/95%. Same line on cloudlayer (no crontab file in git).
+# Disk alarm on every mount (#6223, 2026-10-26): pages the ntfy alarm topic at 85%/95%. Same line on cloudlayer (no crontab file in git).
 */15 * * * * f=/data/scratch/sl/sourcelibrary/scripts/workers/disk-alarm.sh; [ -x $f ] && mkdir -p /var/log/sourcelibrary && $f >> /var/log/sourcelibrary/disk-alarm.log 2>&1
 # Disk steward, hourly (#6223): HF cache to 50 GB; idle /data/scratch/sl/jobs/* and /data/scratch/moved-from-*/* archived to R2
 # while their disk is above 75%. It never scans /root here (the box is a guest of a live service).
@@ -71,7 +71,8 @@
 # (Opus via claude -p on this box's subscription, hard cap 1% of the account-week, pace guard on the meter), export the store, rebuild the
 # router table with build.py on origin/main, publish ops_reports router-table:lane-judge, comment on #7263 only when a cell's decision flips.
 # Read-only on page text. Inert until the script is on main. Weekly (Mon 04:20): the repo copy as a PR (never main).
-50 2 * * * f=/data/scratch/sl/sourcelibrary/scripts/eval/lane-judge-sampler.mjs; [ -f $f ] && cd /data/scratch/sl/sourcelibrary && PATH=/usr/local/bin:/usr/bin:/bin flock -n /tmp/sl-lane-judge.lock timeout 4h node --env-file=/root/sourcelibrary/.env.production.local $f nightly --out=/data/scratch/sl/lane-judge --cap-points=5 >> /data/scratch/sl/logs/lane-judge-sampler.log 2>&1  # #7611
+# STOPPED 2026-11-25 on l7a (Derek, v3 #604: 403 Opus calls a week, 0 router evidence in the week to 11-23; backup /root/backups/crontab-20261124T2317Z-before-lane-judge-stop). To restart, uncomment.
+# 50 2 * * * f=/data/scratch/sl/sourcelibrary/scripts/eval/lane-judge-sampler.mjs; [ -f $f ] && cd /data/scratch/sl/sourcelibrary && PATH=/usr/local/bin:/usr/bin:/bin flock -n /tmp/sl-lane-judge.lock timeout 4h node --env-file=/root/sourcelibrary/.env.production.local $f nightly --out=/data/scratch/sl/lane-judge --cap-points=5 --flagged-share=0.1 >> /data/scratch/sl/logs/lane-judge-sampler.log 2>&1  # #7611
 20 4 * * 1 f=/data/scratch/sl/sourcelibrary/scripts/eval/lane-judge-sampler.mjs; [ -f $f ] && cd /data/scratch/sl/sourcelibrary && PATH=/usr/local/bin:/usr/bin:/bin flock -w 900 /tmp/sl-lane-judge.lock timeout 30m node --env-file=/root/sourcelibrary/.env.production.local $f weekly-pr --out=/data/scratch/sl/lane-judge >> /data/scratch/sl/logs/lane-judge-sampler.log 2>&1  # #7611 weekly repo copy
 
 # Pipeline now (#7759): this box's cron lanes, agy pools and lane switches -> ops_reports, rendered at /admin/pipeline/now.
@@ -86,6 +87,33 @@
 1 * * * * f=/data/scratch/sl/sourcelibrary/scripts/workers/atlas-egress-meter.sh; [ -x $f ] || f=/root/bin/atlas-egress-meter.sh; [ -x $f ] && $f sample
 # Token use for /admin/tokens (#8201): reads local transcripts, calls no model.
 48 * * * * flock -n /tmp/sl-token-usage.lock nice -n 19 bash -c 'cd /data/scratch/sl/sourcelibrary && node --env-file=/root/sourcelibrary/.env.production.local scripts/maintenance/token-usage-push.mjs --box l7a' >> /data/scratch/sl/logs/token-usage-push.log 2>&1
-# CI-queue alarm (#239, 2026-11-13): ntfy sourcelibrary-uptime HIGH when the oldest queued Actions run or job is over 60 min old,
+# Pipeline cost per book and runway (v3 #1577): this box's agy/Claude tokens per stage for the last 8 days -> ops_reports
+# spend-vs-output:<box>:<day>, read by main's Monday pipeline-runway line. Reads local logs, calls no model.
+25 2 * * 1 flock -n /tmp/sl-spend-vs-output.lock nice -n 19 bash -c 'cd /data/scratch/sl/sourcelibrary && timeout 30m node --env-file=/root/sourcelibrary/.env.production.local scripts/analytics/spend-vs-output.mjs --box=l7a --days=8 --apply' >> /data/scratch/sl/logs/spend-vs-output.log 2>&1
+# v3 #1585: the same rows daily (yesterday and today), with the calls each lane log ties to a book, for the
+# per-book cost ledger (book-cost-ledger.mjs on l7a, 06:10). Reads local logs, calls no model.
+15 5 * * * flock -n /tmp/sl-spend-vs-output.lock nice -n 19 bash -c 'cd /data/scratch/sl/sourcelibrary && timeout 20m node --env-file=/root/sourcelibrary/.env.production.local scripts/analytics/spend-vs-output.mjs --box=l7a --days=2 --apply' >> /data/scratch/sl/logs/spend-vs-output.log 2>&1
+# v3 #1585: the per-book cost ledger of new books -> ops_reports book-cost-ledger:latest, read by /admin/spend. Reads
+# ops_reports, books and pages; calls no model. Here, not on main: main refuses new jobs under its disk floor (#1577).
+10 6 * * * flock -n /tmp/sl-book-cost-ledger.lock nice -n 19 bash -c 'cd /data/scratch/sl/sourcelibrary && timeout 20m node --env-file=/root/sourcelibrary/.env.production.local scripts/maintenance/book-cost-ledger.mjs --apply' >> /data/scratch/sl/logs/book-cost-ledger.log 2>&1
+# CI-queue alarm (#239, 2026-11-13): the ntfy alarm topic HIGH when the oldest queued Actions run or job is over 60 min old,
 # repeat at most every 3 h while it stays so. Here because gh is logged in on this box. Calls no model.
 */15 * * * * f=/data/scratch/sl/sourcelibrary/scripts/workers/ci-queue-alarm.sh; [ -x $f ] && $f >> /data/scratch/sl/logs/ci-queue-alarm.log 2>&1
+
+# Continuous quality sample (v3#550, 2026-11-19). Weekly round, Wednesdays 08:30 UTC: 80 served books drawn uniformly inside
+# language x print/manuscript cells (the paired-fifths daily lane's own draw and check, run with other settings: no risk
+# stratum, its own qs-weekly run ids, <= 400 calls, pace guard at weekly 85% / 5-hour 95%, never bypassed), then 10 planted
+# controls recorded on the round. Opus via claude -p on this box's login; writes book_checks rows and quality_sample_rounds.
+30 8 * * 3 export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin; f=/data/scratch/sl/sourcelibrary/scripts/audit/paired-fifths-daily.sh; [ -f $f ] && PF_DAILY_BASE=/data/scratch/sl/quality-sample-weekly PF_DAILY_PREFIX=qs-weekly PF_DAILY_ALLOC=hybrid PF_DAILY_UNIFORM=80 PF_DAILY_RISK=0 PF_DAILY_MAX_CALLS=440 PF_DAILY_CONTROLS=10 systemd-run --quiet --scope --slice=sourcelibrary.slice -- nice -n 10 bash $f day >> /data/scratch/sl/logs/quality-sample-weekly.log 2>&1  # v3#550
+# Daily 06:35 UTC: the snapshot (scripts/audit/quality-sample-snapshot.mjs) -> ops_reports/quality-sample, read by
+# /admin/quality/sample. Reads book_checks and served books' catalogue fields; calls no model.
+35 6 * * * f=/data/scratch/sl/sourcelibrary/scripts/audit/quality-sample-snapshot.mjs; [ -f $f ] && cd /data/scratch/sl/sourcelibrary && flock -n /tmp/sl-quality-sample.lock timeout 20m systemd-run --quiet --scope --slice=sourcelibrary.slice /usr/bin/node --no-warnings --env-file=/root/sourcelibrary/.env.production.local $f --apply >> /data/scratch/sl/logs/quality-sample-snapshot.log 2>&1  # v3#550
+
+# Book Map weekly rebuild (#559, installed 2026-11-20): builds book-map/vN from book_embeddings + Mongo, checks it (90% of the
+# last version's books, measures within 3 points, enough clusters), uploads to R2, points book-map/latest.json at it, keeps the
+# newest 3. Fails loud on ntfy and publishes nothing. Reads ~230 MB from Supabase and ~150 MB from Atlas per run (~0.6 GB/month).
+10 15 * * 5 f=/data/scratch/sl/sourcelibrary/scripts/maps/book-map-weekly.sh; [ -f $f ] && mkdir -p /data/scratch/sl/book-map && flock -n /tmp/sl-book-map.lock bash $f >> /data/scratch/sl/book-map/weekly.log 2>&1  # #559
+
+# Claude transcripts -> restic (Hetzner Object Storage), never pruned; sourcelibrary #7673 (2026-10-29). Tags snapshots
+# `transcripts` --host $(hostname), which disk-steward step 1i checks before it moves a finished job's transcripts to R2 (v3#367).
+0 3 * * * f=/data/scratch/sl/sourcelibrary/scripts/workers/restic-transcripts.sh; [ -x $f ] || f=/root/restic-transcripts.sh; $f  # v3#367: the repo copy once on main, else the hand copy

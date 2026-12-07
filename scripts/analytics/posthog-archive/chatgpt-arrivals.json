@@ -1,0 +1,3252 @@
+{
+ "source": "PostHog EU project 148667 (second round, #822)",
+ "exported": "2026-11-24",
+ "range": {
+  "from": "2026-06-01",
+  "to": "2026-11-24"
+ },
+ "note": "Loads whose landing address carried utm_source=chatgpt.com, main site. month and books cover 2026-06-01 to 2026-11-23; landing_type, click labels, language and country cover 2026-09-01 to 2026-11-23. In landing_type each count is loads that did the thing at least once. books lists books with 5 or more loads. reader-like = a phone, or a referrer from another site, or a utm_source in the address (the rule in the first learnings doc). \"clicked\" = the load had at least one autocapture click. A load is one full page load (one PostHog session) until the visitor pressed Accept.",
+ "mongo_cross_check": {
+  "utm_values": [
+   {
+    "utm": "{\"source\":\"chatgpt.com\"}",
+    "n": 11362
+   },
+   {
+    "utm": "{\"source\":\"ig\",\"medium\":\"social\",\"content\":\"link_in_bio\"}",
+    "n": 892
+   },
+   {
+    "utm": "{\"source\":\"ig_text_post_permalink\"}",
+    "n": 114
+   },
+   {
+    "utm": "{\"source\":\"Pinterest\",\"medium\":\"organic\"}",
+    "n": 28
+   },
+   {
+    "utm": "{\"source\":\"substack\",\"medium\":\"email\"}",
+    "n": 13
+   },
+   {
+    "utm": "{\"source\":\"perplexity\"}",
+    "n": 7
+   },
+   {
+    "utm": "{\"source\":\"--sanitized--\",\"medium\":\"--sanitized--\",\"content\":\"--sanitized--\"}",
+    "n": 2
+   },
+   {
+    "utm": "{\"source\":\"threads\",\"medium\":\"social\",\"content\":\"link_in_bio\"}",
+    "n": 2
+   }
+  ],
+  "chatgpt_landing": [
+   {
+    "page_type": "reader page",
+    "pageviews": 6716
+   },
+   {
+    "page_type": "book front page",
+    "pageviews": 3022
+   },
+   {
+    "page_type": "other",
+    "pageviews": 554
+   },
+   {
+    "page_type": "collection",
+    "pageviews": 499
+   },
+   {
+    "page_type": "gallery or image",
+    "pageviews": 450
+   },
+   {
+    "page_type": "homepage",
+    "pageviews": 82
+   },
+   {
+    "page_type": "read view",
+    "pageviews": 40
+   }
+  ],
+  "chatgpt_books": [
+   {
+    "book": "ghayat-al-hakim-arabic-ms-al-majriti",
+    "pageviews": 1215
+   },
+   {
+    "book": "book",
+    "pageviews": 938
+   },
+   {
+    "book": "giordano-bruno-de-umbris-idearum-1582-first-edition-bruno",
+    "pageviews": 623
+   },
+   {
+    "book": "picatrix-ghayat-al-hakim-attrib",
+    "pageviews": 369
+   },
+   {
+    "book": "recueil-sur-les-sciences-occultes-occult-sciences-manuscript-anonymous",
+    "pageviews": 309
+   },
+   {
+    "book": "thresor-de-l-histoire-des-langues-de-cest-univers-duret-2",
+    "pageviews": 267
+   },
+   {
+    "book": "history-of-both-worlds-macrocosm-fludd",
+    "pageviews": 266
+   },
+   {
+    "book": "occult-philosophy-agrippa",
+    "pageviews": 259
+   },
+   {
+    "book": "book-of-wonders-al-isfahani",
+    "pageviews": 242
+   },
+   {
+    "book": "de-revolutionibus-1543-first-edition-copernicus",
+    "pageviews": 188
+   },
+   {
+    "book": "the-english-physitian-enlarged-culpeper",
+    "pageviews": 156
+   },
+   {
+    "book": "the-book-of-the-angel-raziel",
+    "pageviews": 150
+   },
+   {
+    "book": "three-books-of-occult-philosophy-1533-latin-agrippa",
+    "pageviews": 132
+   },
+   {
+    "book": "wirtschaft-und-gesellschaft-weber",
+    "pageviews": 111
+   },
+   {
+    "book": "al-rawd-al-atir-fi-nuzhat-al-khatir-the-perfumed-garden",
+    "pageviews": 97
+   }
+  ],
+  "note": "analytics_pageviews, 2026-11-11 to 2026-11-23 (utm stored since 11-11); rows carrying utm=chatgpt.com. These are landing pageviews only: later pages in the visit do not carry the utm.",
+  "device": [
+   {
+    "device": "tablet",
+    "pageviews": 2635
+   },
+   {
+    "device": "phone",
+    "pageviews": 186733
+   },
+   {
+    "device": "desktop",
+    "pageviews": 38547
+   }
+  ]
+ },
+ "month": {
+  "query": "select formatDateTime(toStartOfMonth(timestamp),'%Y-%m') ym, count() loads, countIf(properties.$device_type='Mobile') phone, uniq(extract(properties.$pathname, '^(?:/[a-z]{2})?/book/([^/?#]+)')) books from events where event='$pageview' and properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp>='2026-06-01' and timestamp<'2026-11-24' and extract(properties.$current_url, '[?&]utm_source=([A-Za-z0-9_.-]+)')='chatgpt.com' group by ym order by ym",
+  "rows": [
+   {
+    "ym": "2026-06",
+    "loads": 76,
+    "phone": 57,
+    "books": 7
+   },
+   {
+    "ym": "2026-07",
+    "loads": 63,
+    "phone": 46,
+    "books": 12
+   },
+   {
+    "ym": "2026-08",
+    "loads": 475,
+    "phone": 349,
+    "books": 43
+   },
+   {
+    "ym": "2026-09",
+    "loads": 785,
+    "phone": 518,
+    "books": 119
+   },
+   {
+    "ym": "2026-10",
+    "loads": 4772,
+    "phone": 3313,
+    "books": 658
+   },
+   {
+    "ym": "2026-11",
+    "loads": 6611,
+    "phone": 4280,
+    "books": 1201
+   }
+  ]
+ },
+ "landing_type": {
+  "query": "select multiIf(match(p,'^(/[a-z]{2})?/book/[^/]+/?$'),'book front page', match(p,'^(/[a-z]{2})?/book/[^/]+/page/'),'reader page', match(p,'^(/[a-z]{2})?/book/[^/]+/read'),'read view', match(p,'^(/[a-z]{2})?/book/'),'other book page', match(p,'^(/[a-z]{2})?/collections/'),'collection', match(p,'^(/[a-z]{2})?/?$'),'homepage', match(p,'^(/[a-z]{2})?/search'),'search', match(p,'^(/[a-z]{2})?/(author|people|person)/'),'author', match(p,'^(/[a-z]{2})?/(gallery|artwork|image)'),'gallery or image', match(p,'^/(s|q|b)/'),'short link', 'other') page_type, dev, count() loads, countIf(clicks>0) clicked, countIf(turns>0) turned_page, countIf(turns>=5) turned_5plus, countIf(readbtn>0) pressed_read, countIf(dl>0) pressed_download, countIf(signin>0) pressed_signin, countIf(acc>0) pressed_accept, quantile(0.5)(secs) median_secs, quantileIf(0.5)(secs, clicks>0) median_secs_clicked from ( select properties.$session_id sid, argMinIf(properties.$pathname, timestamp, event='$pageview') p, if(argMinIf(properties.$device_type, timestamp, event='$pageview')='Mobile','phone','desktop or tablet') dev, countIf(event='$autocapture') clicks, countIf(event='$autocapture' and extract(elements_chain, 'attr__aria-label=\"([^\"]+)\"') in ('Next page','Página siguiente','Следующая страница','下一页','Pagina sequens','Наступна сторінка','Page suivante','الصفحة التالية','Próxima página','Nächste Seite','Sonraki sayfa','Pagina successiva','صفحه بعد')) turns, countIf(event='$autocapture' and (properties.$el_text ilike 'Read this book%' or properties.$el_text ilike 'Read%book%' or properties.$el_text ilike 'Start reading%' or properties.$el_text ilike 'Continue reading%')) readbtn, countIf(event='$autocapture' and properties.$el_text ilike '%Download%') dl, countIf(event='$autocapture' and (properties.$el_text ilike 'Sign in%' or properties.$el_text ilike 'Join%' or properties.$el_text ilike 'Sign up%' or properties.$el_text ilike '%free account%')) signin, countIf(event='$autocapture' and elements_chain like '%Cookie consent%' and elements_chain like 'button.bg-white/15%') acc, least(dateDiff('second', min(timestamp), max(timestamp)), 1800) secs from events where properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp>='2026-09-01' and timestamp<'2026-11-24' and event in ('$pageview','$autocapture','$pageleave') and properties.$session_id in (select properties.$session_id from events where event='$pageview' and properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp>='2026-06-01' and timestamp<'2026-11-24' and extract(properties.$current_url, '[?&]utm_source=([A-Za-z0-9_.-]+)')='chatgpt.com') group by sid) group by page_type, dev order by loads desc",
+  "rows": [
+   {
+    "page_type": "book front page",
+    "dev": "phone",
+    "loads": 3384,
+    "clicked": 2166,
+    "turned_page": 686,
+    "turned_5plus": 409,
+    "pressed_read": 764,
+    "pressed_download": 183,
+    "pressed_signin": 247,
+    "pressed_accept": 537,
+    "median_secs": 15,
+    "median_secs_clicked": 37
+   },
+   {
+    "page_type": "book front page",
+    "dev": "desktop or tablet",
+    "loads": 1901,
+    "clicked": 1313,
+    "turned_page": 395,
+    "turned_5plus": 279,
+    "pressed_read": 428,
+    "pressed_download": 382,
+    "pressed_signin": 218,
+    "pressed_accept": 142,
+    "median_secs": 29,
+    "median_secs_clicked": 52
+   },
+   {
+    "page_type": "gallery or image",
+    "dev": "phone",
+    "loads": 1204,
+    "clicked": 597,
+    "turned_page": 10,
+    "turned_5plus": 6,
+    "pressed_read": 1,
+    "pressed_download": 11,
+    "pressed_signin": 1,
+    "pressed_accept": 106,
+    "median_secs": 9,
+    "median_secs_clicked": 24
+   },
+   {
+    "page_type": "collection",
+    "dev": "phone",
+    "loads": 915,
+    "clicked": 568,
+    "turned_page": 115,
+    "turned_5plus": 60,
+    "pressed_read": 85,
+    "pressed_download": 18,
+    "pressed_signin": 26,
+    "pressed_accept": 200,
+    "median_secs": 26,
+    "median_secs_clicked": 63
+   },
+   {
+    "page_type": "reader page",
+    "dev": "phone",
+    "loads": 814,
+    "clicked": 424,
+    "turned_page": 265,
+    "turned_5plus": 143,
+    "pressed_read": 19,
+    "pressed_download": 23,
+    "pressed_signin": 15,
+    "pressed_accept": 128,
+    "median_secs": 17,
+    "median_secs_clicked": 87.5
+   },
+   {
+    "page_type": "reader page",
+    "dev": "desktop or tablet",
+    "loads": 596,
+    "clicked": 361,
+    "turned_page": 212,
+    "turned_5plus": 117,
+    "pressed_read": 7,
+    "pressed_download": 37,
+    "pressed_signin": 32,
+    "pressed_accept": 69,
+    "median_secs": 52.5,
+    "median_secs_clicked": 162
+   },
+   {
+    "page_type": "other",
+    "dev": "phone",
+    "loads": 580,
+    "clicked": 245,
+    "turned_page": 36,
+    "turned_5plus": 20,
+    "pressed_read": 37,
+    "pressed_download": 11,
+    "pressed_signin": 16,
+    "pressed_accept": 117,
+    "median_secs": 14,
+    "median_secs_clicked": 60
+   },
+   {
+    "page_type": "gallery or image",
+    "dev": "desktop or tablet",
+    "loads": 565,
+    "clicked": 217,
+    "turned_page": 4,
+    "turned_5plus": 3,
+    "pressed_read": 2,
+    "pressed_download": 25,
+    "pressed_signin": 1,
+    "pressed_accept": 35,
+    "median_secs": 15,
+    "median_secs_clicked": 51
+   },
+   {
+    "page_type": "other",
+    "dev": "desktop or tablet",
+    "loads": 322,
+    "clicked": 126,
+    "turned_page": 18,
+    "turned_5plus": 15,
+    "pressed_read": 20,
+    "pressed_download": 13,
+    "pressed_signin": 5,
+    "pressed_accept": 19,
+    "median_secs": 28,
+    "median_secs_clicked": 97.5
+   },
+   {
+    "page_type": "collection",
+    "dev": "desktop or tablet",
+    "loads": 301,
+    "clicked": 160,
+    "turned_page": 50,
+    "turned_5plus": 28,
+    "pressed_read": 39,
+    "pressed_download": 20,
+    "pressed_signin": 11,
+    "pressed_accept": 25,
+    "median_secs": 50,
+    "median_secs_clicked": 119
+   },
+   {
+    "page_type": "homepage",
+    "dev": "phone",
+    "loads": 106,
+    "clicked": 70,
+    "turned_page": 17,
+    "turned_5plus": 9,
+    "pressed_read": 15,
+    "pressed_download": 0,
+    "pressed_signin": 13,
+    "pressed_accept": 25,
+    "median_secs": 35,
+    "median_secs_clicked": 112.5
+   },
+   {
+    "page_type": "read view",
+    "dev": "phone",
+    "loads": 87,
+    "clicked": 25,
+    "turned_page": 2,
+    "turned_5plus": 2,
+    "pressed_read": 1,
+    "pressed_download": 1,
+    "pressed_signin": 0,
+    "pressed_accept": 9,
+    "median_secs": 5,
+    "median_secs_clicked": 72
+   },
+   {
+    "page_type": "homepage",
+    "dev": "desktop or tablet",
+    "loads": 58,
+    "clicked": 49,
+    "turned_page": 9,
+    "turned_5plus": 7,
+    "pressed_read": 11,
+    "pressed_download": 8,
+    "pressed_signin": 9,
+    "pressed_accept": 7,
+    "median_secs": 349,
+    "median_secs_clicked": 408
+   },
+   {
+    "page_type": "read view",
+    "dev": "desktop or tablet",
+    "loads": 45,
+    "clicked": 18,
+    "turned_page": 0,
+    "turned_5plus": 0,
+    "pressed_read": 0,
+    "pressed_download": 2,
+    "pressed_signin": 1,
+    "pressed_accept": 2,
+    "median_secs": 41,
+    "median_secs_clicked": 76
+   },
+   {
+    "page_type": "author",
+    "dev": "desktop or tablet",
+    "loads": 5,
+    "clicked": 2,
+    "turned_page": 1,
+    "turned_5plus": 0,
+    "pressed_read": 0,
+    "pressed_download": 0,
+    "pressed_signin": 0,
+    "pressed_accept": 1,
+    "median_secs": 259,
+    "median_secs_clicked": 1702.5
+   },
+   {
+    "page_type": "author",
+    "dev": "phone",
+    "loads": 4,
+    "clicked": 0,
+    "turned_page": 0,
+    "turned_5plus": 0,
+    "pressed_read": 0,
+    "pressed_download": 0,
+    "pressed_signin": 0,
+    "pressed_accept": 0,
+    "median_secs": 11,
+    "median_secs_clicked": null
+   },
+   {
+    "page_type": "other book page",
+    "dev": "phone",
+    "loads": 2,
+    "clicked": 2,
+    "turned_page": 2,
+    "turned_5plus": 2,
+    "pressed_read": 0,
+    "pressed_download": 1,
+    "pressed_signin": 1,
+    "pressed_accept": 2,
+    "median_secs": 1466.5,
+    "median_secs_clicked": 1466.5
+   },
+   {
+    "page_type": "search",
+    "dev": "desktop or tablet",
+    "loads": 2,
+    "clicked": 2,
+    "turned_page": 0,
+    "turned_5plus": 0,
+    "pressed_read": 0,
+    "pressed_download": 0,
+    "pressed_signin": 0,
+    "pressed_accept": 1,
+    "median_secs": 381.5,
+    "median_secs_clicked": 381.5
+   },
+   {
+    "page_type": "other book page",
+    "dev": "desktop or tablet",
+    "loads": 1,
+    "clicked": 0,
+    "turned_page": 0,
+    "turned_5plus": 0,
+    "pressed_read": 0,
+    "pressed_download": 0,
+    "pressed_signin": 0,
+    "pressed_accept": 0,
+    "median_secs": 894,
+    "median_secs_clicked": null
+   },
+   {
+    "page_type": "search",
+    "dev": "phone",
+    "loads": 1,
+    "clicked": 1,
+    "turned_page": 1,
+    "turned_5plus": 0,
+    "pressed_read": 1,
+    "pressed_download": 0,
+    "pressed_signin": 0,
+    "pressed_accept": 1,
+    "median_secs": 727,
+    "median_secs_clicked": 727
+   }
+  ]
+ },
+ "books": {
+  "query": "select extract(properties.$pathname, '^(?:/[a-z]{2})?/book/([^/?#]+)') book, count() loads, countIf(properties.$device_type='Mobile') phone, uniq(lower(substring(coalesce(properties.$browser_language,''),1,2))) langs, countIf(lower(substring(coalesce(properties.$browser_language,''),1,2))!='en') non_english_browser from events where event='$pageview' and properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp>='2026-06-01' and timestamp<'2026-11-24' and extract(properties.$current_url, '[?&]utm_source=([A-Za-z0-9_.-]+)')='chatgpt.com' group by book order by loads desc limit 400",
+  "rows": [
+   {
+    "book": "",
+    "loads": 4973,
+    "phone": 3492,
+    "langs": 47,
+    "non_english_browser": 3039
+   },
+   {
+    "book": "picatrix-ghayat-al-hakim-attrib",
+    "loads": 572,
+    "phone": 520,
+    "langs": 17,
+    "non_english_browser": 347
+   },
+   {
+    "book": "ghayat-al-hakim-arabic-ms-al-majriti",
+    "loads": 431,
+    "phone": 394,
+    "langs": 15,
+    "non_english_browser": 259
+   },
+   {
+    "book": "nuremberg-celestial-phenomenon-1561-broadsheet",
+    "loads": 216,
+    "phone": 187,
+    "langs": 16,
+    "non_english_browser": 91
+   },
+   {
+    "book": "the-book-of-the-angel-raziel",
+    "loads": 208,
+    "phone": 171,
+    "langs": 16,
+    "non_english_browser": 132
+   },
+   {
+    "book": "nuzhat-al-albab-promenade-of-hearts",
+    "loads": 155,
+    "phone": 146,
+    "langs": 7,
+    "non_english_browser": 98
+   },
+   {
+    "book": "book-of-wonders-al-isfahani",
+    "loads": 125,
+    "phone": 86,
+    "langs": 13,
+    "non_english_browser": 78
+   },
+   {
+    "book": "makhzan-al-adviyah-persian-materia-medica-khurasani",
+    "loads": 93,
+    "phone": 82,
+    "langs": 4,
+    "non_english_browser": 28
+   },
+   {
+    "book": "three-books-of-occult-philosophy-1533-latin-agrippa",
+    "loads": 84,
+    "phone": 57,
+    "langs": 15,
+    "non_english_browser": 54
+   },
+   {
+    "book": "original-writings-of-the-order-of-the-illuminati-zwack",
+    "loads": 83,
+    "phone": 67,
+    "langs": 12,
+    "non_english_browser": 25
+   },
+   {
+    "book": "recueil-sur-les-sciences-occultes-occult-sciences-manuscript-anonymous",
+    "loads": 76,
+    "phone": 57,
+    "langs": 11,
+    "non_english_browser": 46
+   },
+   {
+    "book": "the-english-physitian-enlarged-culpeper",
+    "loads": 68,
+    "phone": 27,
+    "langs": 3,
+    "non_english_browser": 29
+   },
+   {
+    "book": "ihya-ulum-al-din-al-ghazali",
+    "loads": 58,
+    "phone": 32,
+    "langs": 3,
+    "non_english_browser": 27
+   },
+   {
+    "book": "devil-s-bible-codex-gigas-attr",
+    "loads": 54,
+    "phone": 49,
+    "langs": 10,
+    "non_english_browser": 26
+   },
+   {
+    "book": "muqaddimah-khaldun",
+    "loads": 53,
+    "phone": 41,
+    "langs": 4,
+    "non_english_browser": 24
+   },
+   {
+    "book": "directorium-inquisitorum-comm",
+    "loads": 48,
+    "phone": 40,
+    "langs": 6,
+    "non_english_browser": 7
+   },
+   {
+    "book": "vrksayurveda-science-of-plant-life-surapala",
+    "loads": 47,
+    "phone": 30,
+    "langs": 3,
+    "non_english_browser": 4
+   },
+   {
+    "book": "kitab-al-hind-al-biruni",
+    "loads": 46,
+    "phone": 33,
+    "langs": 9,
+    "non_english_browser": 12
+   },
+   {
+    "book": "astangahrdayam-vagbhata",
+    "loads": 37,
+    "phone": 30,
+    "langs": 3,
+    "non_english_browser": 3
+   },
+   {
+    "book": "marcianus-graecus-299-greek-alchemists",
+    "loads": 36,
+    "phone": 20,
+    "langs": 11,
+    "non_english_browser": 20
+   },
+   {
+    "book": "canon-of-medicine-first-arabic-printing-1593-avicenna",
+    "loads": 34,
+    "phone": 28,
+    "langs": 8,
+    "non_english_browser": 16
+   },
+   {
+    "book": "kitab-surat-al-ard-bga-ii-goeje",
+    "loads": 33,
+    "phone": 26,
+    "langs": 7,
+    "non_english_browser": 16
+   },
+   {
+    "book": "meshaf-resh-the-black-book-yazidi",
+    "loads": 31,
+    "phone": 29,
+    "langs": 9,
+    "non_english_browser": 29
+   },
+   {
+    "book": "banu-musa-ibn-shakir-kitab-al-hiyal-book-of-ingenious-banu-musa-ibn",
+    "loads": 31,
+    "phone": 23,
+    "langs": 3,
+    "non_english_browser": 7
+   },
+   {
+    "book": "rihlat-ibn-battuta-battuta",
+    "loads": 31,
+    "phone": 22,
+    "langs": 7,
+    "non_english_browser": 14
+   },
+   {
+    "book": "the-delight-of-hearts-nuzhat-al-albab-arabic-original-al-tifashi",
+    "loads": 31,
+    "phone": 27,
+    "langs": 5,
+    "non_english_browser": 14
+   },
+   {
+    "book": "the-grand-grimoire-with-the-great-key-of-solomon-anonymous",
+    "loads": 30,
+    "phone": 26,
+    "langs": 7,
+    "non_english_browser": 22
+   },
+   {
+    "book": "the-book-of-jubilees-ethiopic-text",
+    "loads": 30,
+    "phone": 27,
+    "langs": 4,
+    "non_english_browser": 3
+   },
+   {
+    "book": "compendium-of-chronicles-first-world-history-hamadani",
+    "loads": 30,
+    "phone": 15,
+    "langs": 6,
+    "non_english_browser": 19
+   },
+   {
+    "book": "sarngadhara-samhita-madhya-khanda-sarngadhara",
+    "loads": 30,
+    "phone": 20,
+    "langs": 2,
+    "non_english_browser": 3
+   },
+   {
+    "book": "caraka-samhita-charaka",
+    "loads": 29,
+    "phone": 22,
+    "langs": 3,
+    "non_english_browser": 2
+   },
+   {
+    "book": "lizah-al-nisa-persian-erotic-manual-mughal-illuminated-nakhshabi",
+    "loads": 27,
+    "phone": 24,
+    "langs": 3,
+    "non_english_browser": 9
+   },
+   {
+    "book": "the-rhind-mathematical-papyrus-vol-ii-photographs-and-ed",
+    "loads": 26,
+    "phone": 6,
+    "langs": 7,
+    "non_english_browser": 11
+   },
+   {
+    "book": "the-laws-of-manu-manusmrti-trans",
+    "loads": 26,
+    "phone": 16,
+    "langs": 3,
+    "non_english_browser": 3
+   },
+   {
+    "book": "al-qanun-fi-al-tibb-canon-of-medicine-sina",
+    "loads": 25,
+    "phone": 23,
+    "langs": 7,
+    "non_english_browser": 12
+   },
+   {
+    "book": "tahqiq-ma-li-l-hind-arabic-al-biruni",
+    "loads": 24,
+    "phone": 15,
+    "langs": 2,
+    "non_english_browser": 3
+   },
+   {
+    "book": "al-filaha-al-nabatiyya-nabatean-agriculture-wahshiyya",
+    "loads": 24,
+    "phone": 16,
+    "langs": 6,
+    "non_english_browser": 17
+   },
+   {
+    "book": "ratib-rifai-or-7614",
+    "loads": 24,
+    "phone": 23,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "the-serpent-power-woodroffe",
+    "loads": 23,
+    "phone": 21,
+    "langs": 5,
+    "non_english_browser": 7
+   },
+   {
+    "book": "einige-originalschriften-des-illuminatenordens-zwack",
+    "loads": 23,
+    "phone": 18,
+    "langs": 7,
+    "non_english_browser": 10
+   },
+   {
+    "book": "ratib-rifai-or-7613",
+    "loads": 23,
+    "phone": 22,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "al-yawaqit-al-thamina-fi-sifat-al-samina-jalal-al-din-al-al-suyuti",
+    "loads": 22,
+    "phone": 20,
+    "langs": 3,
+    "non_english_browser": 11
+   },
+   {
+    "book": "the-admonitions-of-an-egyptian-sage-gardiner",
+    "loads": 22,
+    "phone": 18,
+    "langs": 3,
+    "non_english_browser": 3
+   },
+   {
+    "book": "shiva-svarodaya-with-commentary-chandra",
+    "loads": 22,
+    "phone": 19,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "three-books-of-occult-philosophy-nettesheim-2",
+    "loads": 21,
+    "phone": 15,
+    "langs": 1,
+    "non_english_browser": 21
+   },
+   {
+    "book": "il-teatro-delle-favole-rappresentative-50-commedia-dell-scala",
+    "loads": 21,
+    "phone": 6,
+    "langs": 7,
+    "non_english_browser": 14
+   },
+   {
+    "book": "de-revolutionibus-1543-first-edition-copernicus",
+    "loads": 21,
+    "phone": 9,
+    "langs": 9,
+    "non_english_browser": 12
+   },
+   {
+    "book": "jawami-al-ladhdha-encyclopedia-of-pleasure",
+    "loads": 21,
+    "phone": 19,
+    "langs": 6,
+    "non_english_browser": 17
+   },
+   {
+    "book": "makhzan-i-afghani-ni-mat-allah",
+    "loads": 20,
+    "phone": 17,
+    "langs": 4,
+    "non_english_browser": 13
+   },
+   {
+    "book": "the-occult-anatomy-of-man-hall",
+    "loads": 20,
+    "phone": 16,
+    "langs": 6,
+    "non_english_browser": 13
+   },
+   {
+    "book": "ratib-rifai-or-7624",
+    "loads": 20,
+    "phone": 20,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "the-rhind-mathematical-papyrus-ed",
+    "loads": 20,
+    "phone": 6,
+    "langs": 8,
+    "non_english_browser": 9
+   },
+   {
+    "book": "vesalius-de-humani-corporis-fabrica-1555-vesalius",
+    "loads": 19,
+    "phone": 9,
+    "langs": 5,
+    "non_english_browser": 5
+   },
+   {
+    "book": "de-divina-proportione-illust",
+    "loads": 19,
+    "phone": 5,
+    "langs": 8,
+    "non_english_browser": 16
+   },
+   {
+    "book": "alberuni-s-india-sachau",
+    "loads": 19,
+    "phone": 16,
+    "langs": 4,
+    "non_english_browser": 3
+   },
+   {
+    "book": "instruction-in-measurement-durer",
+    "loads": 19,
+    "phone": 7,
+    "langs": 8,
+    "non_english_browser": 9
+   },
+   {
+    "book": "rihlat-ibn-jubayr-jubayr",
+    "loads": 19,
+    "phone": 12,
+    "langs": 4,
+    "non_english_browser": 10
+   },
+   {
+    "book": "opera-dell-arte-del-cucinare-scappi",
+    "loads": 19,
+    "phone": 11,
+    "langs": 8,
+    "non_english_browser": 13
+   },
+   {
+    "book": "muhurta-chintamani-the-gem-of-auspicious-moments",
+    "loads": 19,
+    "phone": 14,
+    "langs": 2,
+    "non_english_browser": 2
+   },
+   {
+    "book": "de-materia-medica-greek-manuscript-grec-2179-dioscorides",
+    "loads": 18,
+    "phone": 8,
+    "langs": 6,
+    "non_english_browser": 8
+   },
+   {
+    "book": "les-prolegomenes-d-ibn-khaldoun-muqaddimah-trans",
+    "loads": 18,
+    "phone": 17,
+    "langs": 2,
+    "non_english_browser": 18
+   },
+   {
+    "book": "the-five-astronomical-canons-panchasiddhantika-varahamihira",
+    "loads": 18,
+    "phone": 9,
+    "langs": 3,
+    "non_english_browser": 6
+   },
+   {
+    "book": "susruta-samhita-sushruta",
+    "loads": 17,
+    "phone": 11,
+    "langs": 4,
+    "non_english_browser": 6
+   },
+   {
+    "book": "nueva-coronica-y-buen-gobierno-ayala",
+    "loads": 17,
+    "phone": 12,
+    "langs": 4,
+    "non_english_browser": 7
+   },
+   {
+    "book": "the-collection-of-bhrigu-string-of-planetary-combinations-sastri",
+    "loads": 17,
+    "phone": 9,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "economic-table-tableau-oeconomique-quesnay",
+    "loads": 17,
+    "phone": 5,
+    "langs": 8,
+    "non_english_browser": 11
+   },
+   {
+    "book": "ananga-ranga-the-hindu-art-of-love",
+    "loads": 16,
+    "phone": 14,
+    "langs": 4,
+    "non_english_browser": 4
+   },
+   {
+    "book": "daemonologie-in-forme-of-a-dialogue-vi-i",
+    "loads": 16,
+    "phone": 13,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "al-rawd-al-atir-fi-nuzhat-al-khatir-the-perfumed-garden",
+    "loads": 16,
+    "phone": 15,
+    "langs": 6,
+    "non_english_browser": 10
+   },
+   {
+    "book": "kitab-al-musiqa-al-kabir-grand-book-of-music",
+    "loads": 16,
+    "phone": 13,
+    "langs": 5,
+    "non_english_browser": 9
+   },
+   {
+    "book": "summa-de-arithmetica-geometria-proportioni-et-proportionalit",
+    "loads": 16,
+    "phone": 9,
+    "langs": 6,
+    "non_english_browser": 7
+   },
+   {
+    "book": "steganography-the-art-of-secret-writing-trithemius",
+    "loads": 16,
+    "phone": 8,
+    "langs": 6,
+    "non_english_browser": 12
+   },
+   {
+    "book": "tajika-neelakanthi-neelakantha-s-persian-astrology-anonymous",
+    "loads": 16,
+    "phone": 8,
+    "langs": 5,
+    "non_english_browser": 5
+   },
+   {
+    "book": "codex-mendoza",
+    "loads": 15,
+    "phone": 1,
+    "langs": 3,
+    "non_english_browser": 3
+   },
+   {
+    "book": "codex-borgia",
+    "loads": 15,
+    "phone": 10,
+    "langs": 2,
+    "non_english_browser": 10
+   },
+   {
+    "book": "kepler-astronomia-nova-1609-prague-kepler",
+    "loads": 15,
+    "phone": 4,
+    "langs": 4,
+    "non_english_browser": 6
+   },
+   {
+    "book": "illustrated-six-chakras-swaroop",
+    "loads": 15,
+    "phone": 7,
+    "langs": 7,
+    "non_english_browser": 6
+   },
+   {
+    "book": "history-of-both-worlds-macrocosm-fludd",
+    "loads": 15,
+    "phone": 11,
+    "langs": 3,
+    "non_english_browser": 8
+   },
+   {
+    "book": "pratica-della-mercatura-pegolotti",
+    "loads": 15,
+    "phone": 3,
+    "langs": 2,
+    "non_english_browser": 2
+   },
+   {
+    "book": "picatrix-ghayat-al-hakim-pseudo-maslama",
+    "loads": 15,
+    "phone": 14,
+    "langs": 7,
+    "non_english_browser": 13
+   },
+   {
+    "book": "ratirahasya-koka-shastra",
+    "loads": 14,
+    "phone": 12,
+    "langs": 2,
+    "non_english_browser": 1
+   },
+   {
+    "book": "canon-medicinae-latin-lib-i-iii-fen-1-22-iv-fen-1-tr-gerardu-avicenna",
+    "loads": 14,
+    "phone": 10,
+    "langs": 6,
+    "non_english_browser": 12
+   },
+   {
+    "book": "the-book-of-arda-viraf-west",
+    "loads": 14,
+    "phone": 9,
+    "langs": 4,
+    "non_english_browser": 6
+   },
+   {
+    "book": "grimorium-verum-the-true-grimoire-attr",
+    "loads": 14,
+    "phone": 11,
+    "langs": 4,
+    "non_english_browser": 7
+   },
+   {
+    "book": "tiangong-kaiwu-exploitation-of-works-of-nature-vol-1-yingxing",
+    "loads": 13,
+    "phone": 6,
+    "langs": 3,
+    "non_english_browser": 6
+   },
+   {
+    "book": "reg-lat-1300-raziel",
+    "loads": 13,
+    "phone": 9,
+    "langs": 5,
+    "non_english_browser": 11
+   },
+   {
+    "book": "supplement-of-further-original-writings-concerning-the",
+    "loads": 13,
+    "phone": 11,
+    "langs": 3,
+    "non_english_browser": 3
+   },
+   {
+    "book": "firmicus-maternus-mathesis-second-copy-maternus",
+    "loads": 13,
+    "phone": 13,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "muruj-al-dhahab-meadows-of-gold-al-masudi",
+    "loads": 13,
+    "phone": 7,
+    "langs": 3,
+    "non_english_browser": 5
+   },
+   {
+    "book": "ni-m-ganjav-layl-va-majn-n",
+    "loads": 13,
+    "phone": 4,
+    "langs": 6,
+    "non_english_browser": 8
+   },
+   {
+    "book": "comentarios-reales-de-los-incas-inca",
+    "loads": 13,
+    "phone": 11,
+    "langs": 2,
+    "non_english_browser": 8
+   },
+   {
+    "book": "key-of-solomon-latin-ms-18th-c-colorni",
+    "loads": 13,
+    "phone": 7,
+    "langs": 5,
+    "non_english_browser": 8
+   },
+   {
+    "book": "the-catalogue-al-nadim",
+    "loads": 13,
+    "phone": 6,
+    "langs": 2,
+    "non_english_browser": 1
+   },
+   {
+    "book": "canon-medicinae-latin-lib-i-v-tr-gerardus-cremonensis-ed-pet-avicenna-5",
+    "loads": 13,
+    "phone": 8,
+    "langs": 7,
+    "non_english_browser": 8
+   },
+   {
+    "book": "tibetan-book-of-the-dead-bardo-thodol-evans-wentz",
+    "loads": 13,
+    "phone": 6,
+    "langs": 5,
+    "non_english_browser": 9
+   },
+   {
+    "book": "baburnama-mawsum-bi-tuzuk-i-baburi-persian-recension-of-tr",
+    "loads": 12,
+    "phone": 12,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "de-bello-melitensi-ad-carolum-caesarem-commentarius-villegagnon",
+    "loads": 12,
+    "phone": 12,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "ratib-rifai-or-7627",
+    "loads": 12,
+    "phone": 10,
+    "langs": 2,
+    "non_english_browser": 1
+   },
+   {
+    "book": "summa-de-arithmetica-geometria-proportioni-et-pacioli",
+    "loads": 12,
+    "phone": 12,
+    "langs": 4,
+    "non_english_browser": 7
+   },
+   {
+    "book": "the-key-of-solomon-pseudo-solomon",
+    "loads": 12,
+    "phone": 10,
+    "langs": 7,
+    "non_english_browser": 11
+   },
+   {
+    "book": "essence-of-astrology-hora-sara-and-ashtavarga-jataka-prithuyashas",
+    "loads": 12,
+    "phone": 4,
+    "langs": 3,
+    "non_english_browser": 4
+   },
+   {
+    "book": "the-sun-of-gnosis-al-buni",
+    "loads": 12,
+    "phone": 4,
+    "langs": 3,
+    "non_english_browser": 3
+   },
+   {
+    "book": "al-wishah-fi-fawa-id-al-nikah-treatise-on-the-benefits-of",
+    "loads": 12,
+    "phone": 10,
+    "langs": 5,
+    "non_english_browser": 5
+   },
+   {
+    "book": "aja-ib-al-makhluqat-ms-nn-3-74-al-qazwini",
+    "loads": 12,
+    "phone": 10,
+    "langs": 2,
+    "non_english_browser": 1
+   },
+   {
+    "book": "chumayel",
+    "loads": 12,
+    "phone": 12,
+    "langs": 2,
+    "non_english_browser": 12
+   },
+   {
+    "book": "les-120-journes-de-sodome",
+    "loads": 11,
+    "phone": 9,
+    "langs": 5,
+    "non_english_browser": 6
+   },
+   {
+    "book": "huangji-jingshi-shu-juan-slice-1-of-24-shao-yong-neo-yong",
+    "loads": 11,
+    "phone": 0,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "three-books-on-life-1489-first-edition-ficino",
+    "loads": 11,
+    "phone": 3,
+    "langs": 8,
+    "non_english_browser": 8
+   },
+   {
+    "book": "elementa-magica-heptameron-cum-agrippa-liber-quartus-agrippa",
+    "loads": 11,
+    "phone": 11,
+    "langs": 2,
+    "non_english_browser": 2
+   },
+   {
+    "book": "giordano-bruno-de-umbris-idearum-1582-first-edition-bruno",
+    "loads": 11,
+    "phone": 5,
+    "langs": 5,
+    "non_english_browser": 5
+   },
+   {
+    "book": "bencao-gangmu-compendium-of-materia-medica",
+    "loads": 11,
+    "phone": 4,
+    "langs": 5,
+    "non_english_browser": 6
+   },
+   {
+    "book": "de-occulta-philosophia-complete-edition-agrippa",
+    "loads": 11,
+    "phone": 8,
+    "langs": 3,
+    "non_english_browser": 4
+   },
+   {
+    "book": "sharafnama-ganjavi",
+    "loads": 11,
+    "phone": 8,
+    "langs": 4,
+    "non_english_browser": 3
+   },
+   {
+    "book": "xingming-guizhi-principles-of-joint-cultivation-of-nature-and-life",
+    "loads": 11,
+    "phone": 2,
+    "langs": 4,
+    "non_english_browser": 11
+   },
+   {
+    "book": "the-secret-of-mental-magic-atkinson",
+    "loads": 11,
+    "phone": 6,
+    "langs": 5,
+    "non_english_browser": 6
+   },
+   {
+    "book": "two-treatises-of-government-john-locke",
+    "loads": 11,
+    "phone": 8,
+    "langs": 3,
+    "non_english_browser": 11
+   },
+   {
+    "book": "alchemica-german-ms-1-anonymous",
+    "loads": 11,
+    "phone": 9,
+    "langs": 2,
+    "non_english_browser": 7
+   },
+   {
+    "book": "risala-of-ibn-fadlan-fadlan",
+    "loads": 11,
+    "phone": 9,
+    "langs": 4,
+    "non_english_browser": 8
+   },
+   {
+    "book": "malleus-maleficarum-the-hammer-of-witches-institoris",
+    "loads": 11,
+    "phone": 4,
+    "langs": 5,
+    "non_english_browser": 7
+   },
+   {
+    "book": "instruction-on-the-fortification-of-cities-durer",
+    "loads": 11,
+    "phone": 0,
+    "langs": 2,
+    "non_english_browser": 9
+   },
+   {
+    "book": "pactianae-conjurationis-commentarium-poliziano",
+    "loads": 11,
+    "phone": 5,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "primer-nueva-coronica-y-buen-gobierno-felipe-guaman-poma-de-ayala",
+    "loads": 11,
+    "phone": 5,
+    "langs": 1,
+    "non_english_browser": 11
+   },
+   {
+    "book": "ramon-llull-ars-magna-1686-ms-copy-llull",
+    "loads": 10,
+    "phone": 10,
+    "langs": 4,
+    "non_english_browser": 4
+   },
+   {
+    "book": "liber-incantationum-exorcismorum-et-fascinationum-munich-anonymous",
+    "loads": 10,
+    "phone": 7,
+    "langs": 5,
+    "non_english_browser": 9
+   },
+   {
+    "book": "compendium-rarissimum-totius-artis-magicae-anonymous",
+    "loads": 10,
+    "phone": 6,
+    "langs": 2,
+    "non_english_browser": 10
+   },
+   {
+    "book": "theologia-platonica-editio-princeps-1482-ficino",
+    "loads": 10,
+    "phone": 7,
+    "langs": 5,
+    "non_english_browser": 8
+   },
+   {
+    "book": "kathasaritsagara-somadeva",
+    "loads": 10,
+    "phone": 7,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "sakadeva-sastiram-anonymous",
+    "loads": 10,
+    "phone": 10,
+    "langs": 2,
+    "non_english_browser": 1
+   },
+   {
+    "book": "golestan-shirazi",
+    "loads": 10,
+    "phone": 10,
+    "langs": 4,
+    "non_english_browser": 4
+   },
+   {
+    "book": "asclepius-12th-century-hermetic-manuscript-apuleius",
+    "loads": 10,
+    "phone": 7,
+    "langs": 3,
+    "non_english_browser": 3
+   },
+   {
+    "book": "bustan-shirazi",
+    "loads": 10,
+    "phone": 9,
+    "langs": 4,
+    "non_english_browser": 7
+   },
+   {
+    "book": "thresor-de-l-histoire-des-langues-de-cest-univers-duret-2",
+    "loads": 10,
+    "phone": 0,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "original-writings-of-the-illuminati-zwack",
+    "loads": 10,
+    "phone": 9,
+    "langs": 2,
+    "non_english_browser": 1
+   },
+   {
+    "book": "der-zerbrochne-krug-kleist",
+    "loads": 10,
+    "phone": 0,
+    "langs": 1,
+    "non_english_browser": 10
+   },
+   {
+    "book": "polygraphia-nova-et-universalis-ex-combinatoria-arte-detecta-kircher",
+    "loads": 10,
+    "phone": 10,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "de-praestigiis-daemonum-et-incantationibus-ac-veneficiis-weyer",
+    "loads": 10,
+    "phone": 3,
+    "langs": 3,
+    "non_english_browser": 5
+   },
+   {
+    "book": "hebrew-sefer-ha-bahir-hakana",
+    "loads": 10,
+    "phone": 5,
+    "langs": 2,
+    "non_english_browser": 10
+   },
+   {
+    "book": "rasa-il-ikhwan-al-safa-epistles-of-the-brethren-of-purity-al-safa",
+    "loads": 9,
+    "phone": 3,
+    "langs": 3,
+    "non_english_browser": 3
+   },
+   {
+    "book": "the-sushruta-samhita-vol-1-english-translation-sushruta",
+    "loads": 9,
+    "phone": 6,
+    "langs": 2,
+    "non_english_browser": 1
+   },
+   {
+    "book": "die-kunst-der-chiromantzey-indagine",
+    "loads": 9,
+    "phone": 9,
+    "langs": 1,
+    "non_english_browser": 9
+   },
+   {
+    "book": "utriusque-cosmi-historia-1617-fludd",
+    "loads": 9,
+    "phone": 5,
+    "langs": 4,
+    "non_english_browser": 7
+   },
+   {
+    "book": "tuba-stentoro-phonica-morland",
+    "loads": 9,
+    "phone": 0,
+    "langs": 2,
+    "non_english_browser": 9
+   },
+   {
+    "book": "mundus-subterraneus-kircher",
+    "loads": 9,
+    "phone": 6,
+    "langs": 2,
+    "non_english_browser": 2
+   },
+   {
+    "book": "sharada-tilaka-tantra-laxmanacharya-laxmanacharya",
+    "loads": 9,
+    "phone": 4,
+    "langs": 2,
+    "non_english_browser": 2
+   },
+   {
+    "book": "bibliotheca-myriobiblon-photius-i",
+    "loads": 9,
+    "phone": 0,
+    "langs": 2,
+    "non_english_browser": 9
+   },
+   {
+    "book": "the-projection-of-the-astral-body-sylvan-joseph-muldoon",
+    "loads": 9,
+    "phone": 4,
+    "langs": 2,
+    "non_english_browser": 1
+   },
+   {
+    "book": "la-poule-noire-the-black-pullet-anonymous",
+    "loads": 9,
+    "phone": 8,
+    "langs": 3,
+    "non_english_browser": 3
+   },
+   {
+    "book": "the-art-of-cookery-made-plain-and-easy-glasse",
+    "loads": 9,
+    "phone": 8,
+    "langs": 4,
+    "non_english_browser": 6
+   },
+   {
+    "book": "ctesias-indica-et-persica-fragments-estienne",
+    "loads": 9,
+    "phone": 7,
+    "langs": 3,
+    "non_english_browser": 3
+   },
+   {
+    "book": "bulla-confirmationis-et-novae-concessionis-privilegiorum-pius-v",
+    "loads": 9,
+    "phone": 0,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "course-on-the-book-of-thoth-alliette",
+    "loads": 9,
+    "phone": 1,
+    "langs": 2,
+    "non_english_browser": 1
+   },
+   {
+    "book": "kularnava-tantra-traditional",
+    "loads": 8,
+    "phone": 6,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "de-occulta-philosophia-libri-tres-agrippa",
+    "loads": 8,
+    "phone": 6,
+    "langs": 4,
+    "non_english_browser": 5
+   },
+   {
+    "book": "a-translation-of-the-four-gospels-from-the-syriac-of-the-lewis",
+    "loads": 8,
+    "phone": 8,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "herons-belopoiika-schrift-vom-geschutzbau-diels-schramm-1918-eds",
+    "loads": 8,
+    "phone": 2,
+    "langs": 3,
+    "non_english_browser": 5
+   },
+   {
+    "book": "weyer-de-praestigiis-daemonum-1568-weyer",
+    "loads": 8,
+    "phone": 2,
+    "langs": 3,
+    "non_english_browser": 7
+   },
+   {
+    "book": "the-witches-of-northamptonshire-anonymous",
+    "loads": 8,
+    "phone": 1,
+    "langs": 3,
+    "non_english_browser": 2
+   },
+   {
+    "book": "the-examination-of-john-walsh-anonymous",
+    "loads": 8,
+    "phone": 5,
+    "langs": 2,
+    "non_english_browser": 1
+   },
+   {
+    "book": "hieroglyphic-texts-from-egyptian-stelae-part-ii",
+    "loads": 8,
+    "phone": 0,
+    "langs": 3,
+    "non_english_browser": 7
+   },
+   {
+    "book": "ioannis-wieri-de-praestigiis-daemonum-et-incantationibus-ac-wier",
+    "loads": 8,
+    "phone": 3,
+    "langs": 4,
+    "non_english_browser": 5
+   },
+   {
+    "book": "nova-reperta-straet",
+    "loads": 8,
+    "phone": 8,
+    "langs": 1,
+    "non_english_browser": 8
+   },
+   {
+    "book": "900-theses-1486-rome-edition-pico-della-mirandola",
+    "loads": 8,
+    "phone": 6,
+    "langs": 6,
+    "non_english_browser": 7
+   },
+   {
+    "book": "shakti-and-shakta-3rd-ed-1927-woodroffe",
+    "loads": 8,
+    "phone": 8,
+    "langs": 2,
+    "non_english_browser": 1
+   },
+   {
+    "book": "book-of-jubilees-ethiopic-ed",
+    "loads": 8,
+    "phone": 6,
+    "langs": 4,
+    "non_english_browser": 5
+   },
+   {
+    "book": "kitab-al-buldan-al-yaqubi",
+    "loads": 8,
+    "phone": 4,
+    "langs": 3,
+    "non_english_browser": 2
+   },
+   {
+    "book": "oedipus-aegyptiacus-volume-i-1652-kircher",
+    "loads": 8,
+    "phone": 3,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "liber-abaci-scritti-di-leonardo-pisano-fibonacci",
+    "loads": 8,
+    "phone": 7,
+    "langs": 4,
+    "non_english_browser": 8
+   },
+   {
+    "book": "bhaisajya-ratnavali-govindadasa",
+    "loads": 8,
+    "phone": 8,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "universal-music-making-musurgia-universalis-volume-i-kircher",
+    "loads": 8,
+    "phone": 0,
+    "langs": 4,
+    "non_english_browser": 6
+   },
+   {
+    "book": "das-fliessende-licht-der-gottheit-the-flowing-light-of-the-magdeburg",
+    "loads": 8,
+    "phone": 0,
+    "langs": 2,
+    "non_english_browser": 8
+   },
+   {
+    "book": "de-harmonia-mundi-totius-zorzi",
+    "loads": 8,
+    "phone": 3,
+    "langs": 3,
+    "non_english_browser": 4
+   },
+   {
+    "book": "sepher-maphteah-shelomo-book-of-the-key-of-solomon-anonymous",
+    "loads": 8,
+    "phone": 5,
+    "langs": 4,
+    "non_english_browser": 8
+   },
+   {
+    "book": "deliverance-from-error-al-ghazali",
+    "loads": 8,
+    "phone": 4,
+    "langs": 3,
+    "non_english_browser": 4
+   },
+   {
+    "book": "codex-sinaiticus-old-testament-facsimile-lake",
+    "loads": 8,
+    "phone": 0,
+    "langs": 3,
+    "non_english_browser": 7
+   },
+   {
+    "book": "hugh-of-santalla-geomancy-arabic-divination-santalla",
+    "loads": 8,
+    "phone": 7,
+    "langs": 3,
+    "non_english_browser": 8
+   },
+   {
+    "book": "heronis-alexandrini-spiritalium-liber-a-federico-commandino-trans",
+    "loads": 8,
+    "phone": 1,
+    "langs": 1,
+    "non_english_browser": 8
+   },
+   {
+    "book": "-al",
+    "loads": 8,
+    "phone": 0,
+    "langs": 1,
+    "non_english_browser": 8
+   },
+   {
+    "book": "codex-alexandrinus-greek-museum",
+    "loads": 8,
+    "phone": 2,
+    "langs": 4,
+    "non_english_browser": 3
+   },
+   {
+    "book": "monas-hieroglyphica-dee",
+    "loads": 8,
+    "phone": 3,
+    "langs": 4,
+    "non_english_browser": 6
+   },
+   {
+    "book": "ratib-rifai-or-7616",
+    "loads": 8,
+    "phone": 8,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "trithemius-steganography-post-1787-french-translation-ms-trithemius",
+    "loads": 8,
+    "phone": 2,
+    "langs": 2,
+    "non_english_browser": 3
+   },
+   {
+    "book": "theologumena-arithmeticae-ast",
+    "loads": 7,
+    "phone": 4,
+    "langs": 3,
+    "non_english_browser": 3
+   },
+   {
+    "book": "academie-de-l-espee-d-anvers",
+    "loads": 7,
+    "phone": 5,
+    "langs": 3,
+    "non_english_browser": 7
+   },
+   {
+    "book": "die-akustik-chladni",
+    "loads": 7,
+    "phone": 6,
+    "langs": 3,
+    "non_english_browser": 5
+   },
+   {
+    "book": "khordadbeh",
+    "loads": 7,
+    "phone": 5,
+    "langs": 2,
+    "non_english_browser": 3
+   },
+   {
+    "book": "a-guide-to-mediumship-and-psychical-unfoldment-e-w-edward-walter-walli",
+    "loads": 7,
+    "phone": 7,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "an-essay-towards-a-real-character-and-a-philosophical-wilkins",
+    "loads": 7,
+    "phone": 1,
+    "langs": 3,
+    "non_english_browser": 3
+   },
+   {
+    "book": "taoist-canon-daozang-masters",
+    "loads": 7,
+    "phone": 7,
+    "langs": 3,
+    "non_english_browser": 5
+   },
+   {
+    "book": "akbarnamah-va-a-in-i-akbari-abu-al-fazl-ibn",
+    "loads": 7,
+    "phone": 7,
+    "langs": 3,
+    "non_english_browser": 4
+   },
+   {
+    "book": "bencao-gangmu-volume-upper-middle",
+    "loads": 7,
+    "phone": 6,
+    "langs": 3,
+    "non_english_browser": 6
+   },
+   {
+    "book": "majma-al-ansab-shabankarah-i",
+    "loads": 7,
+    "phone": 5,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "al-athar-al-baqiya-chronology-of-ancient-nations-al-biruni",
+    "loads": 7,
+    "phone": 5,
+    "langs": 4,
+    "non_english_browser": 6
+   },
+   {
+    "book": "de-humani-corporis-fabrica-1543-first-edition-vesalius",
+    "loads": 7,
+    "phone": 0,
+    "langs": 3,
+    "non_english_browser": 5
+   },
+   {
+    "book": "the-nectar-of-time-uttara-kalamrita-kalidasa",
+    "loads": 7,
+    "phone": 3,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "agrippa-de-occulta-philosophia-book-ii-1531-nettesheim",
+    "loads": 7,
+    "phone": 2,
+    "langs": 3,
+    "non_english_browser": 7
+   },
+   {
+    "book": "al-risala-al-qushayriyya-treatise-on-sufism-al-qushayri",
+    "loads": 7,
+    "phone": 5,
+    "langs": 3,
+    "non_english_browser": 2
+   },
+   {
+    "book": "man-visible-and-invisible-leadbeater",
+    "loads": 7,
+    "phone": 5,
+    "langs": 4,
+    "non_english_browser": 4
+   },
+   {
+    "book": "kakawin-sutasoma-old-javanese-buddhist-epic",
+    "loads": 7,
+    "phone": 5,
+    "langs": 3,
+    "non_english_browser": 6
+   },
+   {
+    "book": "avadana-kalpalata-das",
+    "loads": 7,
+    "phone": 7,
+    "langs": 2,
+    "non_english_browser": 7
+   },
+   {
+    "book": "iatromathematica-hermetis-trismegisti-ad-ammonem-aegyptium-hermes",
+    "loads": 7,
+    "phone": 0,
+    "langs": 2,
+    "non_english_browser": 6
+   },
+   {
+    "book": "avicenna-canon-medicinae-c-1280-ms-cremona",
+    "loads": 7,
+    "phone": 2,
+    "langs": 2,
+    "non_english_browser": 1
+   },
+   {
+    "book": "rasaratnakara-manuscript-attrib",
+    "loads": 7,
+    "phone": 7,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "de-occulta-philosophia-libri-i-latin-1531-agrippa",
+    "loads": 7,
+    "phone": 0,
+    "langs": 4,
+    "non_english_browser": 5
+   },
+   {
+    "book": "wirtschaft-und-gesellschaft-weber",
+    "loads": 7,
+    "phone": 1,
+    "langs": 3,
+    "non_english_browser": 7
+   },
+   {
+    "book": "kitab-al-tabikh-annals-of-the-caliphs-kitchens-al-warraq",
+    "loads": 7,
+    "phone": 5,
+    "langs": 4,
+    "non_english_browser": 3
+   },
+   {
+    "book": "dialogo-sopra-i-due-massimi-sistemi-del-mondo-galilei",
+    "loads": 7,
+    "phone": 0,
+    "langs": 3,
+    "non_english_browser": 4
+   },
+   {
+    "book": "eight-books-on-astronomy-maternus",
+    "loads": 7,
+    "phone": 0,
+    "langs": 2,
+    "non_english_browser": 7
+   },
+   {
+    "book": "syntagma-musicum-ii-de-organographia-praetorius",
+    "loads": 7,
+    "phone": 0,
+    "langs": 3,
+    "non_english_browser": 5
+   },
+   {
+    "book": "alberti-de-re-aedificatoria-1512-paris-alberti",
+    "loads": 7,
+    "phone": 1,
+    "langs": 5,
+    "non_english_browser": 4
+   },
+   {
+    "book": "bayaz-jang",
+    "loads": 7,
+    "phone": 7,
+    "langs": 2,
+    "non_english_browser": 6
+   },
+   {
+    "book": "propaedeumata-aphoristica-de-praestantioribus-quibusdam-dee-2",
+    "loads": 7,
+    "phone": 5,
+    "langs": 3,
+    "non_english_browser": 6
+   },
+   {
+    "book": "wubei-zhi-treatise-on-armament-technology",
+    "loads": 7,
+    "phone": 3,
+    "langs": 3,
+    "non_english_browser": 2
+   },
+   {
+    "book": "maqamat-al-hariri-al-hariri",
+    "loads": 7,
+    "phone": 7,
+    "langs": 4,
+    "non_english_browser": 3
+   },
+   {
+    "book": "the-loves-of-laili-and-majnun-atkinson",
+    "loads": 7,
+    "phone": 5,
+    "langs": 2,
+    "non_english_browser": 1
+   },
+   {
+    "book": "corpus-hermeticum-pimander-ficino-translation-translator",
+    "loads": 7,
+    "phone": 7,
+    "langs": 3,
+    "non_english_browser": 6
+   },
+   {
+    "book": "micrologus-de-disciplina-artis-musicae-arezzo",
+    "loads": 7,
+    "phone": 1,
+    "langs": 2,
+    "non_english_browser": 7
+   },
+   {
+    "book": "libro-de-agricultura-vol-1-banqueri",
+    "loads": 6,
+    "phone": 1,
+    "langs": 3,
+    "non_english_browser": 2
+   },
+   {
+    "book": "sancai-tuhui-juan-92",
+    "loads": 6,
+    "phone": 6,
+    "langs": 4,
+    "non_english_browser": 5
+   },
+   {
+    "book": "description-of-the-six-chakras-satchakranirupanam-yati",
+    "loads": 6,
+    "phone": 4,
+    "langs": 2,
+    "non_english_browser": 1
+   },
+   {
+    "book": "lesser-key-of-solomon-goetia-de-laurence-edition-attr",
+    "loads": 6,
+    "phone": 6,
+    "langs": 4,
+    "non_english_browser": 5
+   },
+   {
+    "book": "hypnerotomachia-poliphili-1499-aldine-colonna",
+    "loads": 6,
+    "phone": 1,
+    "langs": 3,
+    "non_english_browser": 3
+   },
+   {
+    "book": "tiangong-kaiwu-exploitation-of-the-works-of-nature-complete-yingxing",
+    "loads": 6,
+    "phone": 4,
+    "langs": 4,
+    "non_english_browser": 3
+   },
+   {
+    "book": "ancient-records-of-egypt-vol-i-the-first-to-the-seventeenth-breasted",
+    "loads": 6,
+    "phone": 1,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "sangita-ratnakara-sarangadeva",
+    "loads": 6,
+    "phone": 3,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "fama-fraternitatis-1615-danzig-attr",
+    "loads": 6,
+    "phone": 5,
+    "langs": 3,
+    "non_english_browser": 2
+   },
+   {
+    "book": "hypnerotomachia-poliphili-ubi-humana-omnia-non-nisi-somnium--2",
+    "loads": 6,
+    "phone": 6,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "de-casibus-illustrium-virorum-libri-novem-boccaccio",
+    "loads": 6,
+    "phone": 5,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "apollonii-pergaei-quae-graece-exstant-vol-i-heiberg-1891-heiberg",
+    "loads": 6,
+    "phone": 6,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "soushen-ji-vols-11-20-bao",
+    "loads": 6,
+    "phone": 5,
+    "langs": 2,
+    "non_english_browser": 1
+   },
+   {
+    "book": "bodleian-library-ms-bodl-rolls-1-attributed",
+    "loads": 6,
+    "phone": 6,
+    "langs": 4,
+    "non_english_browser": 5
+   },
+   {
+    "book": "book-of-supreme-world-ordering-principles-juan-1-1-siku-yong",
+    "loads": 6,
+    "phone": 0,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "on-the-nature-and-virtues-of-foods-galen",
+    "loads": 6,
+    "phone": 0,
+    "langs": 1,
+    "non_english_browser": 6
+   },
+   {
+    "book": "avicennae-canon-medicinae-vol-ii-1595-latin-sina",
+    "loads": 6,
+    "phone": 6,
+    "langs": 2,
+    "non_english_browser": 6
+   },
+   {
+    "book": "yingzao-fashi-7",
+    "loads": 6,
+    "phone": 2,
+    "langs": 4,
+    "non_english_browser": 5
+   },
+   {
+    "book": "natya-shastra-with-abhinava-bharati-commentary-comm",
+    "loads": 6,
+    "phone": 3,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "hayyei-ha-olam-ha-ba-life-of-the-world-to-come-braginsky-abulafia",
+    "loads": 6,
+    "phone": 3,
+    "langs": 2,
+    "non_english_browser": 1
+   },
+   {
+    "book": "perspectiva-corporum-regularium-illust",
+    "loads": 6,
+    "phone": 0,
+    "langs": 3,
+    "non_english_browser": 2
+   },
+   {
+    "book": "de-bodhisattwa-s-van-den-mendut",
+    "loads": 6,
+    "phone": 0,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "on-the-perennial-philosophy-steuco",
+    "loads": 6,
+    "phone": 2,
+    "langs": 4,
+    "non_english_browser": 5
+   },
+   {
+    "book": "morgan-m788-matali-al-saadet",
+    "loads": 6,
+    "phone": 6,
+    "langs": 3,
+    "non_english_browser": 4
+   },
+   {
+    "book": "69905e292fd6a039938a15ce",
+    "loads": 6,
+    "phone": 6,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "shams-al-ma-arif-sun-of-knowledge-talismans-magic-squares-al-buni",
+    "loads": 6,
+    "phone": 6,
+    "langs": 3,
+    "non_english_browser": 3
+   },
+   {
+    "book": "instructionum-fabricae-et-supellectilis-ecclesiasticae-1577-borromeo",
+    "loads": 6,
+    "phone": 3,
+    "langs": 4,
+    "non_english_browser": 5
+   },
+   {
+    "book": "formicarius-nider",
+    "loads": 6,
+    "phone": 5,
+    "langs": 3,
+    "non_english_browser": 6
+   },
+   {
+    "book": "vat-lat-7286-anonymous",
+    "loads": 6,
+    "phone": 5,
+    "langs": 4,
+    "non_english_browser": 6
+   },
+   {
+    "book": "bijak-of-kabir-with-sara-bodhini-tika-of-hanuman-das-kabir-kabir",
+    "loads": 6,
+    "phone": 6,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "narrative-of-the-life-of-frederick-douglass-an-american-douglass",
+    "loads": 6,
+    "phone": 3,
+    "langs": 2,
+    "non_english_browser": 1
+   },
+   {
+    "book": "iqbal-nama-i-jahangiri-mu-tamad-khan-asiatic-society-of-khan",
+    "loads": 6,
+    "phone": 3,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "dersana-mika-el-anonymous",
+    "loads": 6,
+    "phone": 5,
+    "langs": 2,
+    "non_english_browser": 1
+   },
+   {
+    "book": "salim-shahnamah-idris-bitlisi",
+    "loads": 6,
+    "phone": 3,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "the-ramayana-book-7-uttara-kanda-dutt-prose-translation-dutt",
+    "loads": 6,
+    "phone": 0,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "an-english-translation-of-the-sushruta-samhita-based-on-trans",
+    "loads": 6,
+    "phone": 4,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "de-vita-libri-tres-three-books-on-life-ficino",
+    "loads": 6,
+    "phone": 6,
+    "langs": 1,
+    "non_english_browser": 6
+   },
+   {
+    "book": "history-of-the-microcosm-volume-ii-fludd",
+    "loads": 6,
+    "phone": 0,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "kitab-al-qanun-fi-al-tibb-canon-of-medicine-arabic-ms-c-1100-avicenna",
+    "loads": 6,
+    "phone": 5,
+    "langs": 4,
+    "non_english_browser": 5
+   },
+   {
+    "book": "on-witches-and-female-soothsayers-molitor",
+    "loads": 6,
+    "phone": 1,
+    "langs": 2,
+    "non_english_browser": 2
+   },
+   {
+    "book": "the-pilgrimage-of-etheria-egeria",
+    "loads": 6,
+    "phone": 3,
+    "langs": 2,
+    "non_english_browser": 3
+   },
+   {
+    "book": "de-dignitate-et-excellentia-hominis-manetti",
+    "loads": 6,
+    "phone": 3,
+    "langs": 3,
+    "non_english_browser": 4
+   },
+   {
+    "book": "kalhana-s-rajatarangini-a-chronicle-of-the-kings-of-kashmir-kalhana",
+    "loads": 6,
+    "phone": 5,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "hokusai-manga-vol-1",
+    "loads": 5,
+    "phone": 0,
+    "langs": 2,
+    "non_english_browser": 5
+   },
+   {
+    "book": "common-sense-addressed-to-the-inhabitants-of-america-thomas-paine",
+    "loads": 5,
+    "phone": 3,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "brahma-sutra-bhasya-shankara",
+    "loads": 5,
+    "phone": 5,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "avium-praecipuarum-quarum-apud-plinium-et-aristotelem-turner",
+    "loads": 5,
+    "phone": 0,
+    "langs": 1,
+    "non_english_browser": 5
+   },
+   {
+    "book": "mathematicall-magick-wilkins",
+    "loads": 5,
+    "phone": 3,
+    "langs": 2,
+    "non_english_browser": 5
+   },
+   {
+    "book": "zurich-zentralbibliothek-ms-rh-172-aquinas",
+    "loads": 5,
+    "phone": 0,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "theatrum-chemicum-vol-iii-1602-zetzner",
+    "loads": 5,
+    "phone": 2,
+    "langs": 2,
+    "non_english_browser": 2
+   },
+   {
+    "book": "stanze-di-messer-angelo-politiano-cominciate-per-la-giostra-",
+    "loads": 5,
+    "phone": 1,
+    "langs": 3,
+    "non_english_browser": 5
+   },
+   {
+    "book": "kitab-al-fihrist-catalogue-of-all-books-known-to-islam-al-nadim",
+    "loads": 5,
+    "phone": 4,
+    "langs": 2,
+    "non_english_browser": 4
+   },
+   {
+    "book": "prognostication-auff-24-jar-zukunftig-paracelsus",
+    "loads": 5,
+    "phone": 0,
+    "langs": 2,
+    "non_english_browser": 5
+   },
+   {
+    "book": "prayers-gospel-quotations-charms-italian-ms-18th-c",
+    "loads": 5,
+    "phone": 5,
+    "langs": 1,
+    "non_english_browser": 5
+   },
+   {
+    "book": "radiant-sparks-al-buni",
+    "loads": 5,
+    "phone": 5,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "de-medicina-praecepta-saluberrima-serenus-sammonicus",
+    "loads": 5,
+    "phone": 4,
+    "langs": 2,
+    "non_english_browser": 5
+   },
+   {
+    "book": "vat-gr-1613-anonymous",
+    "loads": 5,
+    "phone": 0,
+    "langs": 2,
+    "non_english_browser": 5
+   },
+   {
+    "book": "daqaiq-al-haqaiq-or-7008",
+    "loads": 5,
+    "phone": 5,
+    "langs": 2,
+    "non_english_browser": 1
+   },
+   {
+    "book": "atalanta-fleeing-new-chemical-emblems-of-the-secrets-of-maier",
+    "loads": 5,
+    "phone": 4,
+    "langs": 3,
+    "non_english_browser": 3
+   },
+   {
+    "book": "de-superstitione-vinculis-daemonum-secundum-aegyptiorum-et-grippis",
+    "loads": 5,
+    "phone": 5,
+    "langs": 1,
+    "non_english_browser": 5
+   },
+   {
+    "book": "utriusque-cosmi-historia-tomus-primus-de-macrocosmi-fludd",
+    "loads": 5,
+    "phone": 5,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "admonitions-ipuwer",
+    "loads": 5,
+    "phone": 3,
+    "langs": 3,
+    "non_english_browser": 2
+   },
+   {
+    "book": "mengxi-bitan-dream-pool-essays-vols-19-24-kuo",
+    "loads": 5,
+    "phone": 2,
+    "langs": 2,
+    "non_english_browser": 3
+   },
+   {
+    "book": "sefer-makor-ha-shemot-ascribed-to-moses-zacuto-anonymous",
+    "loads": 5,
+    "phone": 3,
+    "langs": 2,
+    "non_english_browser": 5
+   },
+   {
+    "book": "compendium-maleficarum-in-tres-libros-distinctum-guazzo",
+    "loads": 5,
+    "phone": 3,
+    "langs": 4,
+    "non_english_browser": 3
+   },
+   {
+    "book": "exposition-on-the-apocalypse-fiore",
+    "loads": 5,
+    "phone": 3,
+    "langs": 2,
+    "non_english_browser": 2
+   },
+   {
+    "book": "haft-paykar-ganjavi",
+    "loads": 5,
+    "phone": 5,
+    "langs": 2,
+    "non_english_browser": 2
+   },
+   {
+    "book": "cosmographey-das-ist-beschreibung-aller-laender-munster",
+    "loads": 5,
+    "phone": 5,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "pinax-theatri-botanici-bauhin",
+    "loads": 5,
+    "phone": 4,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "libri-tre-delle-cose-de-turchi-nel-primo-si-descriue-il-uiag-2",
+    "loads": 5,
+    "phone": 0,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "dio-cassius-roman-history-vol-v-books-46-50-cary",
+    "loads": 5,
+    "phone": 5,
+    "langs": 1,
+    "non_english_browser": 5
+   },
+   {
+    "book": "avrevm-vellvs-oder-guldin-schatz-vnd-kunstkammer-darinnen-solis",
+    "loads": 5,
+    "phone": 0,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "nine-chapters-on-the-mathematical-art-vols-1-3",
+    "loads": 5,
+    "phone": 0,
+    "langs": 3,
+    "non_english_browser": 3
+   },
+   {
+    "book": "guest-star-1054-history-of-song",
+    "loads": 5,
+    "phone": 4,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "de-simplicium-medicamentorum-facultatibus-1561-galen",
+    "loads": 5,
+    "phone": 1,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "kamaratnam-nityanatha",
+    "loads": 5,
+    "phone": 5,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "koptische-kunst-strzygowski",
+    "loads": 5,
+    "phone": 0,
+    "langs": 2,
+    "non_english_browser": 3
+   },
+   {
+    "book": "the-mathnawi-of-jalalu-ddin-rumi-vols-1-2-trans",
+    "loads": 5,
+    "phone": 0,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "adagiorum-chiliades-erasmus",
+    "loads": 5,
+    "phone": 0,
+    "langs": 1,
+    "non_english_browser": 5
+   },
+   {
+    "book": "hortus-eystettensis-besler",
+    "loads": 5,
+    "phone": 3,
+    "langs": 4,
+    "non_english_browser": 4
+   },
+   {
+    "book": "the-glass-palace-chronicle-of-the-kings-of-burma-trans",
+    "loads": 5,
+    "phone": 3,
+    "langs": 3,
+    "non_english_browser": 2
+   },
+   {
+    "book": "empon-shunga-erotic-prints",
+    "loads": 5,
+    "phone": 5,
+    "langs": 2,
+    "non_english_browser": 3
+   },
+   {
+    "book": "an-inquiry-into-the-nature-and-causes-of-the-wealth-of-smith",
+    "loads": 5,
+    "phone": 3,
+    "langs": 2,
+    "non_english_browser": 1
+   },
+   {
+    "book": "the-principles-of-nature-davis",
+    "loads": 5,
+    "phone": 1,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "graha-shanti-paddhati-mishra",
+    "loads": 5,
+    "phone": 5,
+    "langs": 2,
+    "non_english_browser": 2
+   },
+   {
+    "book": "da-tang-xi-yu-ji-xuanzang-s-record-of-his-pilgrimage-to-the",
+    "loads": 5,
+    "phone": 2,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "kamaratnam-tantric-alchemy-attrib",
+    "loads": 5,
+    "phone": 5,
+    "langs": 2,
+    "non_english_browser": 2
+   },
+   {
+    "book": "canon-of-medicine-c-1100-andalusian-provenance-avicenna",
+    "loads": 5,
+    "phone": 0,
+    "langs": 2,
+    "non_english_browser": 1
+   },
+   {
+    "book": "secrets-of-secrets-egyptian-greek-hieroglyphics-maier",
+    "loads": 5,
+    "phone": 1,
+    "langs": 3,
+    "non_english_browser": 4
+   },
+   {
+    "book": "meccan-revelations-al-arabi",
+    "loads": 5,
+    "phone": 0,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "chymischer-oder-alchymistischer-particular-zeiger-neithold",
+    "loads": 5,
+    "phone": 5,
+    "langs": 1,
+    "non_english_browser": 5
+   },
+   {
+    "book": "699067e68da6face82f779a6",
+    "loads": 5,
+    "phone": 5,
+    "langs": 1,
+    "non_english_browser": 5
+   },
+   {
+    "book": "orationes-octo-ienae-potissimum-habitae-e-tenebris-erutae-lipsius",
+    "loads": 5,
+    "phone": 0,
+    "langs": 1,
+    "non_english_browser": 5
+   },
+   {
+    "book": "liber-piccatriciae-picatrix-astrological-magic-al-majriti",
+    "loads": 5,
+    "phone": 5,
+    "langs": 2,
+    "non_english_browser": 3
+   },
+   {
+    "book": "the-teaching-of-the-twelve-apostles-didache-bryennios-hitchcock",
+    "loads": 5,
+    "phone": 1,
+    "langs": 3,
+    "non_english_browser": 3
+   },
+   {
+    "book": "biblia-sacra-hebr-a-correcta-collata-cum-antiquissimis-leusden",
+    "loads": 5,
+    "phone": 0,
+    "langs": 1,
+    "non_english_browser": 5
+   },
+   {
+    "book": "hubanname-ve-zenanname-enderunlu-faz-l-huseyin-bey-erotic-faz-l",
+    "loads": 5,
+    "phone": 3,
+    "langs": 4,
+    "non_english_browser": 4
+   },
+   {
+    "book": "elemente-der-psychophysik-vol-i-fechner",
+    "loads": 5,
+    "phone": 0,
+    "langs": 3,
+    "non_english_browser": 3
+   },
+   {
+    "book": "mirror-of-the-wisdom-of-the-rosy-cross-mogling",
+    "loads": 5,
+    "phone": 4,
+    "langs": 4,
+    "non_english_browser": 5
+   },
+   {
+    "book": "herons-von-alexandria-druckwerke-und-automatentheater-ed",
+    "loads": 5,
+    "phone": 1,
+    "langs": 3,
+    "non_english_browser": 2
+   },
+   {
+    "book": "the-lost-keys-of-freemasonry-hall",
+    "loads": 5,
+    "phone": 5,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "de-iustitia-et-iure-libri-decem-soto",
+    "loads": 5,
+    "phone": 4,
+    "langs": 3,
+    "non_english_browser": 4
+   },
+   {
+    "book": "alchemical-and-astrological-texts-cambridge-university-morienus-romanus",
+    "loads": 5,
+    "phone": 0,
+    "langs": 1,
+    "non_english_browser": 5
+   },
+   {
+    "book": "the-keys-of-solomon-1634-manuscript-barault",
+    "loads": 5,
+    "phone": 4,
+    "langs": 4,
+    "non_english_browser": 3
+   },
+   {
+    "book": "ijtima-al-shaml-fi-tariq-al-raml-geomancy-anonymous",
+    "loads": 5,
+    "phone": 4,
+    "langs": 2,
+    "non_english_browser": 1
+   },
+   {
+    "book": "select-cases-of-conscience-touching-witches-and-witchcraft-gaule",
+    "loads": 5,
+    "phone": 4,
+    "langs": 2,
+    "non_english_browser": 4
+   },
+   {
+    "book": "geometria-indivisibilibus-continuorum-cavalieri",
+    "loads": 5,
+    "phone": 3,
+    "langs": 3,
+    "non_english_browser": 2
+   },
+   {
+    "book": "kircher-ars-magna-sciendi-1669-kircher",
+    "loads": 5,
+    "phone": 3,
+    "langs": 3,
+    "non_english_browser": 3
+   },
+   {
+    "book": "digenes-akrites-greek-epic-byzantine",
+    "loads": 5,
+    "phone": 3,
+    "langs": 3,
+    "non_english_browser": 5
+   },
+   {
+    "book": "oedipus-aegyptiacus-tomus-ii-kircher",
+    "loads": 5,
+    "phone": 5,
+    "langs": 1,
+    "non_english_browser": 0
+   },
+   {
+    "book": "le-livre-du-prefet-ou-l-edit-de-l-empereur-leon-le-sage-sur-nicole",
+    "loads": 5,
+    "phone": 0,
+    "langs": 2,
+    "non_english_browser": 1
+   }
+  ]
+ },
+ "click_labels": {
+  "query": "select coalesce(properties.$el_text,'') t, extract(elements_chain, 'attr__aria-label=\"([^\"]+)\"') aria, count() n, uniq(properties.$session_id) loads from events where event='$autocapture' and properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp>='2026-09-01' and timestamp<'2026-11-24' and properties.$session_id in (select properties.$session_id from events where event='$pageview' and properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp>='2026-06-01' and timestamp<'2026-11-24' and extract(properties.$current_url, '[?&]utm_source=([A-Za-z0-9_.-]+)')='chatgpt.com') group by t, aria order by loads desc limit 40",
+  "rows": [
+   {
+    "t": "",
+    "aria": "",
+    "n": 28728,
+    "loads": 3905
+   },
+   {
+    "t": "Read this book",
+    "aria": "",
+    "n": 1820,
+    "loads": 1426
+   },
+   {
+    "t": "",
+    "aria": "Next page",
+    "n": 32760,
+    "loads": 1417
+   },
+   {
+    "t": "Accept",
+    "aria": "Cookie consent",
+    "n": 1248,
+    "loads": 1248
+   },
+   {
+    "t": "",
+    "aria": "Previous page",
+    "n": 5898,
+    "loads": 715
+   },
+   {
+    "t": "Download",
+    "aria": "",
+    "n": 793,
+    "loads": 513
+   },
+   {
+    "t": "English",
+    "aria": "Scan, text or translation",
+    "n": 1069,
+    "loads": 408
+   },
+   {
+    "t": "Sign in to download",
+    "aria": "",
+    "n": 324,
+    "loads": 307
+   },
+   {
+    "t": "",
+    "aria": "Close",
+    "n": 361,
+    "loads": 277
+   },
+   {
+    "t": "Next",
+    "aria": "Next page",
+    "n": 1033,
+    "loads": 274
+   },
+   {
+    "t": "Decline",
+    "aria": "Cookie consent",
+    "n": 252,
+    "loads": 252
+   },
+   {
+    "t": "",
+    "aria": "Menu",
+    "n": 275,
+    "loads": 210
+   },
+   {
+    "t": "",
+    "aria": "View the scan full screen",
+    "n": 297,
+    "loads": 207
+   },
+   {
+    "t": "Scan",
+    "aria": "Scan, text or translation",
+    "n": 292,
+    "loads": 171
+   },
+   {
+    "t": "",
+    "aria": "Navigation menu",
+    "n": 238,
+    "loads": 167
+   },
+   {
+    "t": "More",
+    "aria": "Reader tools",
+    "n": 291,
+    "loads": 164
+   },
+   {
+    "t": "Sign in",
+    "aria": "Notifications alt+T",
+    "n": 168,
+    "loads": 163
+   },
+   {
+    "t": "Continue with Google",
+    "aria": "",
+    "n": 165,
+    "loads": 155
+   },
+   {
+    "t": "Save & start reading",
+    "aria": "",
+    "n": 144,
+    "loads": 138
+   },
+   {
+    "t": "Leer este libro",
+    "aria": "",
+    "n": 180,
+    "loads": 137
+   },
+   {
+    "t": "Original Text (OCR)",
+    "aria": "",
+    "n": 171,
+    "loads": 121
+   },
+   {
+    "t": "Arabic",
+    "aria": "Scan, text or translation",
+    "n": 223,
+    "loads": 118
+   },
+   {
+    "t": "",
+    "aria": "Página siguiente",
+    "n": 1114,
+    "loads": 98
+   },
+   {
+    "t": "Aceptar",
+    "aria": "Cookie consent",
+    "n": 94,
+    "loads": 94
+   },
+   {
+    "t": "English Translation (PDF)",
+    "aria": "",
+    "n": 120,
+    "loads": 90
+   },
+   {
+    "t": "Source Library",
+    "aria": "Source Library home",
+    "n": 132,
+    "loads": 90
+   },
+   {
+    "t": "Search",
+    "aria": "",
+    "n": 166,
+    "loads": 88
+   },
+   {
+    "t": "English Translation",
+    "aria": "",
+    "n": 103,
+    "loads": 83
+   },
+   {
+    "t": "Read as one document",
+    "aria": "",
+    "n": 91,
+    "loads": 83
+   },
+   {
+    "t": "",
+    "aria": "Close download",
+    "n": 95,
+    "loads": 80
+   },
+   {
+    "t": "Continue with Email",
+    "aria": "",
+    "n": 99,
+    "loads": 76
+   },
+   {
+    "t": "Sign in",
+    "aria": "",
+    "n": 84,
+    "loads": 75
+   },
+   {
+    "t": "Facsimile PDF",
+    "aria": "",
+    "n": 95,
+    "loads": 74
+   },
+   {
+    "t": "Share",
+    "aria": "Reader tools",
+    "n": 90,
+    "loads": 73
+   },
+   {
+    "t": "Accipe",
+    "aria": "Cookie consent",
+    "n": 69,
+    "loads": 69
+   },
+   {
+    "t": "Download",
+    "aria": "Reader tools",
+    "n": 111,
+    "loads": 68
+   },
+   {
+    "t": "English",
+    "aria": "Visible panes",
+    "n": 131,
+    "loads": 66
+   },
+   {
+    "t": "Download Scans (ZIP)",
+    "aria": "",
+    "n": 83,
+    "loads": 63
+   },
+   {
+    "t": "",
+    "aria": "Pagina sequens",
+    "n": 1071,
+    "loads": 63
+   },
+   {
+    "t": "Pages",
+    "aria": "Reader tools",
+    "n": 104,
+    "loads": 62
+   }
+  ]
+ },
+ "browser_language": {
+  "query": "select lower(substring(coalesce(properties.$browser_language,''),1,2)) lang, count() loads from events where event='$pageview' and properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp>='2026-09-01' and timestamp<'2026-11-24' and extract(properties.$current_url, '[?&]utm_source=([A-Za-z0-9_.-]+)')='chatgpt.com' group by lang order by loads desc limit 15",
+  "rows": [
+   {
+    "lang": "en",
+    "loads": 5599
+   },
+   {
+    "lang": "es",
+    "loads": 1507
+   },
+   {
+    "lang": "ar",
+    "loads": 649
+   },
+   {
+    "lang": "ru",
+    "loads": 614
+   },
+   {
+    "lang": "fr",
+    "loads": 573
+   },
+   {
+    "lang": "fa",
+    "loads": 410
+   },
+   {
+    "lang": "de",
+    "loads": 373
+   },
+   {
+    "lang": "pt",
+    "loads": 365
+   },
+   {
+    "lang": "zh",
+    "loads": 357
+   },
+   {
+    "lang": "it",
+    "loads": 280
+   },
+   {
+    "lang": "tr",
+    "loads": 241
+   },
+   {
+    "lang": "ja",
+    "loads": 145
+   },
+   {
+    "lang": "ko",
+    "loads": 138
+   },
+   {
+    "lang": "pl",
+    "loads": 116
+   },
+   {
+    "lang": "id",
+    "loads": 110
+   }
+  ]
+ },
+ "country": {
+  "query": "select coalesce(properties.$geoip_country_code,'') cc, count() loads from events where event='$pageview' and properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp>='2026-09-01' and timestamp<'2026-11-24' and extract(properties.$current_url, '[?&]utm_source=([A-Za-z0-9_.-]+)')='chatgpt.com' group by cc order by loads desc limit 15",
+  "rows": [
+   {
+    "cc": "US",
+    "loads": 1852
+   },
+   {
+    "cc": "IN",
+    "loads": 993
+   },
+   {
+    "cc": "DE",
+    "loads": 515
+   },
+   {
+    "cc": "MX",
+    "loads": 412
+   },
+   {
+    "cc": "FR",
+    "loads": 375
+   },
+   {
+    "cc": "ES",
+    "loads": 368
+   },
+   {
+    "cc": "BR",
+    "loads": 336
+   },
+   {
+    "cc": "IT",
+    "loads": 313
+   },
+   {
+    "cc": "GB",
+    "loads": 312
+   },
+   {
+    "cc": "IR",
+    "loads": 277
+   },
+   {
+    "cc": "TR",
+    "loads": 259
+   },
+   {
+    "cc": "JP",
+    "loads": 257
+   },
+   {
+    "cc": "NL",
+    "loads": 240
+   },
+   {
+    "cc": "CA",
+    "loads": 239
+   },
+   {
+    "cc": "SA",
+    "loads": 226
+   }
+  ]
+ },
+ "other_assistants": {
+  "query": "select extract(properties.$current_url, '[?&]utm_source=([A-Za-z0-9_.-]+)') utm, properties.$referring_domain ref, count() loads from events where event='$pageview' and properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp>='2026-06-01' and timestamp<'2026-11-24' and (extract(properties.$current_url, '[?&]utm_source=([A-Za-z0-9_.-]+)') in ('chatgpt.com','perplexity','perplexity.ai','claude.ai','copilot','gemini') or properties.$referring_domain in ('chatgpt.com','www.perplexity.ai','perplexity.ai','claude.ai','gemini.google.com','copilot.microsoft.com','chat.deepseek.com','grok.com','chat.mistral.ai','www.kimi.com','yuanbao.tencent.com','www.doubao.com')) group by utm, ref order by loads desc limit 20",
+  "rows": [
+   {
+    "utm": "chatgpt.com",
+    "ref": "$direct",
+    "loads": 11159
+   },
+   {
+    "utm": "chatgpt.com",
+    "ref": "sourcelibrary.org",
+    "loads": 952
+   },
+   {
+    "utm": "chatgpt.com",
+    "ref": "chatgpt.com",
+    "loads": 436
+   },
+   {
+    "utm": "",
+    "ref": "chatgpt.com",
+    "loads": 253
+   },
+   {
+    "utm": "",
+    "ref": "claude.ai",
+    "loads": 140
+   },
+   {
+    "utm": "chatgpt.com",
+    "ref": "accounts.google.com",
+    "loads": 129
+   },
+   {
+    "utm": "copilot.com",
+    "ref": "copilot.microsoft.com",
+    "loads": 70
+   },
+   {
+    "utm": "",
+    "ref": "yuanbao.tencent.com",
+    "loads": 40
+   },
+   {
+    "utm": "",
+    "ref": "www.perplexity.ai",
+    "loads": 32
+   },
+   {
+    "utm": "perplexity",
+    "ref": "$direct",
+    "loads": 32
+   },
+   {
+    "utm": "chatgpt.com",
+    "ref": "teams.public.onecdn.static.microsoft",
+    "loads": 30
+   },
+   {
+    "utm": "chatgpt.com",
+    "ref": "www.embassyofthefreemind.com",
+    "loads": 22
+   },
+   {
+    "utm": "",
+    "ref": "copilot.microsoft.com",
+    "loads": 21
+   },
+   {
+    "utm": "chatgpt.com",
+    "ref": "www.google.com",
+    "loads": 18
+   },
+   {
+    "utm": "chatgpt.com",
+    "ref": "l.facebook.com",
+    "loads": 15
+   },
+   {
+    "utm": "chatgpt.com",
+    "ref": "www.facebook.com",
+    "loads": 7
+   },
+   {
+    "utm": "",
+    "ref": "gemini.google.com",
+    "loads": 4
+   },
+   {
+    "utm": "chatgpt.com",
+    "ref": "l.instagram.com",
+    "loads": 2
+   },
+   {
+    "utm": "chatgpt.com",
+    "ref": "lm.facebook.com",
+    "loads": 2
+   },
+   {
+    "utm": "chatgpt.com",
+    "ref": "www.satannet.com",
+    "loads": 2
+   }
+  ]
+ }
+}

@@ -28,12 +28,37 @@ import { stripMarkupTags } from './strip-markup-tags.mjs';
 // #6420: the same agent failures on an OCR reply, where the shape is stricter: a transcription in the OCR prompt's
 // format opens with its tags and carries exactly one <page-type>. Plan-mode markers are the #6361 ones (no page of a
 // printed book carries a file:/// link to the CLI's own brain folder); the refusal/summary regex is cli-ocr.mjs's.
-const OCR_PLAN = /file:\/\/\/|\.gemini\/|implementation plan|\bplan\.md\b|output contract|please (?:review|confirm|approve) the|once (?:you )?approv/i;
+// #1256: a bare `once approv` also hit printed prose (Dio XIII, Loeb 37 p.75: "give up in dismay the plan once
+// approved"), so it now needs the agent's own shape: "once you approve" or "once approved, I …".
+const OCR_PLAN = /file:\/\/\/|\.gemini\/|implementation plan|\bplan\.md\b|output contract|please (?:review|confirm|approve) the|once (?:you approv|approved,\s*I\b)/i;
 const OCR_REFUSAL = /\bI (cannot|can't|am unable to) (provide|transcribe|reproduce)|content restrictions|safety filters|^#{2,3} Summary\b|overview and summary of the text|This request was blocked by Gemini's filters/im;
+
+// #1256: a recitation-filter stub. On a page the model takes for a copy of a known edition (Loeb English, a reprinted
+// 17th-century tract), agy writes the header tags, a <warning> saying the text "cannot be transcribed / reproduced"
+// because of a content, safety or recitation filter, and no body; cli-ocr apply wrote 12 of these as page text on
+// the Loeb waves. The warning is the agent's sentence, not the page's: it must both decline (cannot / omitted / not
+// transcribed / restrict) and name a filter or copyright. Real prose that says "cannot be reproduced" is untouched,
+// since it sits in the body, not in a <warning>. A stub may carry a few margin notes or <unclear> placeholders, so
+// "no body" is fewer than FILTER_STUB_BODY letters outside the header, warning, meta and placeholder elements.
+const FILTER_WARNING = /<warning>((?:(?!<\/warning>)[\s\S])*)<\/warning>/gi;
+const FILTER_DECLINE = /\b(?:cannot|can ?not|can['’]t|could not|couldn['’]t|unable|omitted|blocked|not (?:be )?(?:transcribed|reproduced|output)|restrict\w*|withheld)\b/i;
+// The cause must be the model's own: a bare "filter" (a red scanner filter) or "copyright" (a copyright line on a
+// short page) is page talk.
+const FILTER_CAUSE = /\b(?:(?:content|safety|recitation|automated|model|output)[- ](?:safety )?filters?|recitation|content[- ]safety|safety (?:filters?|polic\w*)|content polic\w*|copyrighted (?:publications?|texts?|editions?|material|works?|sources?|modern)|(?:similarity|resembl\w*|match\w*) to (?:a )?copyrighted)\b/i;
+const NOT_BODY = /<(warning|meta|vocab|image-desc|unclear|header|page-num|sig|margin|scan-quality|language|script|page-type|columns|footnote-ref)(?=[\s>])[^>]*>[\s\S]*?<\/\1>/gi;
+const FILTER_STUB_BODY = 200;
+
+export function isFilterStub(text) {
+  const t = String(text || '');
+  const warns = [...t.matchAll(FILTER_WARNING)].map((m) => m[1]);
+  if (!warns.some((w) => FILTER_DECLINE.test(w) && FILTER_CAUSE.test(w))) return false;
+  const body = stripMarkupTags(t.replace(NOT_BODY, ' '));
+  return (body.match(/\p{L}/gu) || []).length < FILTER_STUB_BODY;
+}
 
 /**
  * Why an OCR reply from the CLI is not a transcription of the page, or null. Reasons: empty, plan-mode reply,
- * refusal or summary, no <page-type> tag, restarted read (two headers), duplicated reply (the same long block twice),
+ * refusal or summary, filter stub (#1256), no <page-type> tag, restarted read (two headers), duplicated reply (the same long block twice),
  * conversational opener before the tags.
  */
 // `header: false` is for a reply that is plain text by design (cli-ocr.mjs correct mode, #6560: the draft it corrects
@@ -43,6 +68,7 @@ export function ocrReadProblem(text, { header = true } = {}) {
   if (t.length < 5) return 'empty';
   if (OCR_PLAN.test(t)) return 'plan-mode reply';
   if (OCR_REFUSAL.test(t)) return 'refusal or summary';
+  if (isFilterStub(t)) return 'filter stub';
   const headers = (t.match(/<page-type>/g) || []).length;
   if (headers === 0 && header) return 'no <page-type> tag';
   if (headers > 1 || (t.match(/<scan-quality>/g) || []).length > 1) return 'restarted read';

@@ -285,14 +285,144 @@ class JudgeValidity(unittest.TestCase):
         tr = {'id': 'tibetan-tr/manuscript', 'base': 'tibetan-tr', 'script': 'manuscript'}
         self.assertEqual(self.gate(tr, 'keep', self.opus)[0], 'keep')   # translate/manuscript not in strata: unmeasured
 
-    def test_a_second_judge_of_another_family_can_clear_it(self):
+    def test_a_persons_planned_decision_stands_and_records_the_hold(self):
+        # #1359: Derek's #380 decision binds lite>opus on greek-lite/manuscript and arabic-lite/manuscript
+        ms = {'id': 'x/manuscript', 'base': 'x', 'script': 'manuscript', 'planned': {'route': 'paddle>opus', 'decision': 'switch (Derek)'}}
+        dec, info = self.gate(ms, 'switch (Derek)', self.opus)
+        self.assertEqual(dec, 'switch (Derek)')
+        self.assertEqual(info['would_hold'], 'switch paddle>opus')
+        self.assertNotIn('held', info)
+        plain = dict(ms, planned={'route': 'paddle>opus'})   # negative control: a plain planned is no decision
+        self.assertEqual(self.gate(plain, 'switch', self.opus)[0], 'HOLD (judge not valid: self-preference)')
+
+    def test_a_second_judge_is_recorded_never_a_gate(self):
+        """#1015: Opus is the one judge. A Gemini row that agrees does not clear the hold; one that disagrees does not
+        hold a route the Opus judge passes in a valid stratum."""
         ms = {'id': 'x/manuscript', 'base': 'x', 'script': 'manuscript'}
         jv = lambda e: dict(self.Q, judge_validity=dict(self.Q['judge_validity'], second_judges=[e]))
         ok = dict(cell='x/manuscript', route='paddle>opus', judge='gemini-3.8-pro', family='gemini', accept='29/30')
         dec, info = self.gate(ms, 'keep', self.opus, jv(ok))
-        self.assertEqual(dec, 'keep'); self.assertTrue(info['second_judge']['agrees'])
-        self.assertEqual(self.gate(ms, 'keep', self.opus, jv(dict(ok, accept='20/30')))[0], 'HOLD (judge not valid: self-preference)')
-        self.assertEqual(self.gate(ms, 'keep', self.opus, jv(dict(ok, family='claude', judge='sonnet')))[0], 'HOLD (judge not valid: self-preference)')
+        self.assertEqual(dec, 'HOLD (judge not valid: self-preference)')
+        self.assertEqual(info['second_judges_recorded'][0]['accept'], '29/30')
+        pr = {'id': 'x/print', 'base': 'x', 'script': 'print'}
+        self.assertEqual(self.gate(pr, 'keep', self.opus, jv(dict(ok, cell='x/print', accept='0/30')))[0], 'keep')
+
+
+class TypedEdition(unittest.TestCase):
+    """#1015: measured CER against a typed edition decides where a cell has enough edition-matched pages."""
+    TE = {'in_force': True, 'min_pages': 10, 'min_books': 10, 'margin': 0.02, 'margin_sensitivity': [0.01, 0.03], 'p': 0.9, 'draws': 2000}
+    P = {'typed_edition': TE, 'menu': {'in_force': True, 'off_menu_stages': ['sonnet']}, 'hard_floor': {'in_force': True}, 'seed': 1}
+
+    def st(self, n=13, up=0.01, inv=0, usable=True, mean=0.03):
+        return dict(n=n, books=n, floor_pages=n, excess_up=up, invented_lines=inv, invented_lines_usable=usable, mean_cer=mean)
+
+    def route(self, id, channel, usd, cer=None, block=False):
+        return dict(id=id, stage='agy' if channel == 'agy' else 'opus-img@1', channel=channel, _usd_raw=usd, cer=cer, hard_floor_block=block)
+
+    def test_pass_needs_pages_margin_and_no_invented_line(self):
+        self.assertTrue(B.cer_pass(self.st(), self.TE))
+        self.assertFalse(B.cer_pass(self.st(n=9), self.TE))
+        self.assertFalse(B.cer_pass(self.st(up=0.021), self.TE))
+        self.assertFalse(B.cer_pass(self.st(inv=1), self.TE))
+        self.assertFalse(B.cer_pass(self.st(usable=False), self.TE))
+        self.assertTrue(B.cer_pass(self.st(up=0.025), self.TE, margin=0.03))
+        self.assertFalse(B.cer_pass(dict(self.st(), books=3), self.TE))           # 13 pages of 3 books: too few books
+        # #1043: a stored read on 232 pages of 10 books, floored on 17 pages of 7: the floored books are what count
+        self.assertFalse(B.cer_decides(dict(self.st(n=232), floor_pages=17, books=10, floor_books=7), self.TE))
+        self.assertTrue(B.cer_decides(dict(self.st(n=232), floor_pages=17, books=10, floor_books=10), self.TE))
+
+    def test_a_stored_read_off_the_menu_does_not_make_cer_decide(self):
+        P = dict(self.P, menu={'in_force': True, 'off_menu_stages': ['none']})
+        r = dict(self.route('paddle', 'agy', 0.0, self.st()), stage='none', channel=None)
+        self.assertIsNone(B.decide_cer({'id': 'x/print'}, [r, self.route('a', 'agy', 0.001)], r, P))
+
+    def test_cer_does_not_decide_under_min_pages(self):
+        rs = [self.route('a', 'agy', 0.001, self.st(n=2)), self.route('o', 'claude', 0.01, self.st(n=2))]
+        self.assertIsNone(B.decide_cer({'id': 'x/print'}, rs, rs[0], self.P))
+        rs = [self.route('a', 'agy', 0.001, self.st(usable=False))]
+        self.assertIsNone(B.decide_cer({'id': 'x/print'}, rs, rs[0], self.P))   # an unusable invented-line count: no decision
+
+    def test_agy_before_opus_then_price(self):
+        a1, a2, o = self.route('a1', 'agy', 0.002, self.st()), self.route('a2', 'agy', 0.001, self.st()), self.route('o', 'claude', 0.0001, self.st())
+        dec, pk, info = B.decide_cer({'id': 'x/print'}, [o, a1, a2], o, self.P)
+        self.assertEqual(pk['id'], 'a2'); self.assertTrue(dec.startswith('switch (CER'))
+        dec, pk, _ = B.decide_cer({'id': 'x/print'}, [o, self.route('a', 'agy', 0.001, self.st(up=0.05))], o, self.P)
+        self.assertEqual((dec.split(' (')[0], pk['id']), ('keep', 'o'))   # Opus only where no agy route passes
+
+    def test_no_pass_holds_and_floor_still_blocks(self):
+        a = self.route('a', 'agy', 0.001, self.st(up=0.05))
+        dec, _, info = B.decide_cer({'id': 'x/print'}, [a], a, self.P)
+        self.assertTrue(dec.startswith('HOLD (CER')); self.assertEqual(info['failed'], ['a'])
+        b = self.route('b', 'agy', 0.001, self.st(), block=True)
+        self.assertTrue(B.decide_cer({'id': 'x/print'}, [b], b, self.P)[0].startswith('HOLD (CER'))
+
+    def test_a_record_row_beside_a_deciding_one_is_neither_failed_nor_a_crash(self):
+        rec = dict(self.st(), floor_pages=0, excess_up=None, invented_lines=None, invented_lines_usable=False)
+        a, r = self.route('a', 'agy', 0.002, self.st()), self.route('r', 'agy', 0.001, rec)
+        dec, pk, info = B.decide_cer({'id': 'x/print'}, [a, r], r, self.P)
+        self.assertEqual((pk['id'], info['failed']), ('a', []))
+
+    def test_a_route_with_no_cer_row_is_not_a_candidate(self):
+        a, n = self.route('a', 'agy', 0.002, self.st()), self.route('n', 'agy', 0.0001)
+        dec, pk, info = B.decide_cer({'id': 'x/print'}, [a, n], n, self.P)
+        self.assertEqual(pk['id'], 'a'); self.assertEqual(info['not_measured'], ['n'])
+
+    def test_cer_rows_floor_is_the_best_arm_on_the_page(self):
+        import tempfile
+        S = [dict(page_id=f'p{i}', cell='k', route=r, cer_fold=c + i * 0.001, invented_lines=0) for i in range(12) for r, c in (('x', 0.03), ('y', 0.02))]
+        f = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False); json.dump(S, f); f.close()
+        P = dict(self.P, typed_edition=dict(self.TE, sources=[dict(id='s', score=f.name, editions='e', experiment='x.md')],
+                 rows=[dict(cell='c', script='print', route='rx', source='s', score_cell='k', score_route='x'), dict(cell='c', script='print', route='ry', source='s', score_cell='k', score_route='y')]))
+        out = B.cer_rows(P)[('c', 'print')]
+        self.assertAlmostEqual(out['rx']['mean_excess'], 0.01, places=4); self.assertEqual(out['ry']['mean_excess'], 0)
+        self.assertEqual(out['rx']['n'], 12)
+        # one arm a page: no edition floor, so no excess and no decision; invented_lines None = not measured
+        json.dump([dict(page_id=f'p{i}', cell='k', route='x', cer_fold=0.03, invented_lines=None, book_id=f'b{i % 3}') for i in range(12)], open(f.name, 'w'))
+        one = B.cer_rows(P)[('c', 'print')]['rx']
+        self.assertEqual((one['floor_pages'], one['excess_up'], one['books'], one['invented_lines_usable']), (0, None, 3, False))
+        self.assertFalse(B.cer_decides(one, self.TE)); os.unlink(f.name)
+
+    # ── #1126: the reference check ──
+    def ref(self, checked=True, valid=True, covered=True, canonical=True, upper=0.03):
+        return dict(checked=checked, valid=valid, covered=covered, canonical=canonical, recitation=None if upper is None else dict(n=80, k=0, rate=0.0, upper=upper))
+
+    def test_a_source_with_no_valid_covering_check_does_not_decide(self):
+        TE = dict(self.TE, recitation_line=0.05)
+        self.assertTrue(B.cer_decides(dict(self.st(), reference=self.ref()), TE))
+        for bad in (self.ref(checked=False, upper=None), self.ref(valid=False), self.ref(covered=False)):
+            self.assertFalse(B.cer_decides(dict(self.st(), reference=bad), TE))
+        # canonical with no recitation rate for the route: recorded, does not decide; a non-canonical source may
+        self.assertFalse(B.cer_decides(dict(self.st(), reference=self.ref(upper=None)), TE))
+        self.assertTrue(B.cer_decides(dict(self.st(), reference=self.ref(canonical=False, upper=None)), TE))
+        # and in a cell: the only route on an unchecked source leaves CER out of the decision (judge evidence decides)
+        a = self.route('a', 'agy', 0.001, dict(self.st(), reference=self.ref(checked=False, upper=None)))
+        self.assertIsNone(B.decide_cer({'id': 'x/print'}, [a], a, dict(self.P, typed_edition=TE)))
+
+    def test_cer_rows_attach_the_sources_check(self):
+        import tempfile
+        S = [dict(page_id=f'p{i}', cell='k', route=r, cer_fold=0.02, invented_lines=0, book_id=f'b{i}') for i in range(12) for r in ('x', 'y')]
+        f = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False); json.dump(S, f); f.close()
+        rows = [dict(cell='c', script='print', route='rx', source='s', score_cell='k', score_route='x'), dict(cell='c', script='print', route='ry', source='s', score_cell='k', score_route='y')]
+        TE = dict(self.TE, recitation_line=0.05, rows=rows, sources=[dict(id='s', score=f.name, editions='e', experiment='x.md')])
+        out = B.cer_rows(dict(self.P, typed_edition=TE))[('c', 'print')]
+        self.assertFalse(out['rx']['reference']['checked']); self.assertFalse(B.cer_decides(out['rx'], TE))
+        TE['sources'][0]['reference_check'] = dict(valid=True, canonical=True, cells=['k'], recitation={'x': dict(n=70, k=0, rate=0, upper=0.038)})
+        out = B.cer_rows(dict(self.P, typed_edition=TE))[('c', 'print')]
+        self.assertTrue(B.cer_pass(out['rx'], TE))
+        self.assertFalse(B.cer_decides(out['ry'], TE))   # canonical, y has no recitation rate
+        os.unlink(f.name)
+
+    def test_a_route_over_the_recitation_line_cannot_pass(self):
+        TE = dict(self.TE, recitation_line=0.05); P = dict(self.P, typed_edition=TE)
+        self.assertTrue(B.cer_pass(dict(self.st(), reference=self.ref(upper=0.05)), TE))      # at the line passes
+        self.assertFalse(B.cer_pass(dict(self.st(), reference=self.ref(upper=0.051)), TE))
+        a = self.route('a', 'agy', 0.001, dict(self.st(), reference=self.ref(upper=0.09)))
+        o = self.route('o', 'claude', 0.01, dict(self.st(), reference=self.ref(upper=0.02)))
+        dec, pk, info = B.decide_cer({'id': 'x/print'}, [a, o], a, P)
+        self.assertEqual((dec.split(' (')[0], pk['id']), ('switch', 'o'))    # the agy route recites: Opus, not it
+        self.assertEqual((info['failed'], info['recitation_over']), (['a'], ['a']))
+        dec, _, info = B.decide_cer({'id': 'x/print'}, [a], a, P)
+        self.assertTrue(dec.startswith('HOLD (CER') and 'recitation line' in dec)
 
 
 class HardFloor(unittest.TestCase):
@@ -458,6 +588,9 @@ class Bind(unittest.TestCase):
         self.assertIsNone(self.bound('held', 'lite', rs, cell=dict(self.C, held='x')))
         self.assertIsNone(self.bound('planned', 'lite', rs, cell=dict(self.C, planned={'route': 'lite'})))
         self.assertEqual(self.bound('switch (Derek)', 'lite', rs, cell=dict(self.C, planned={'route': 'agy-read', 'decision': 'switch (Derek)'}), pk=rs[2]), 'agy-read')
+        # #1359: a planned decision binds over a cell-level hold; a held cell with a plain planned still binds nothing
+        self.assertEqual(self.bound('switch (Derek)', 'lite', rs, cell=dict(self.C, held='x', planned={'route': 'agy-read', 'decision': 'switch (Derek)'}), pk=rs[2]), 'agy-read')
+        self.assertIsNone(self.bound('planned', 'lite', rs, cell=dict(self.C, held='x', planned={'route': 'agy-read'})))
 
 
 class OverDrawn(unittest.TestCase):
@@ -479,6 +612,63 @@ class OverDrawn(unittest.TestCase):
         pw = B.pool_sources([self.y], True); pt = B.pool_sources([B.over_drawn(self.y, '18/30')], True)
         self.assertGreater(pw['eff'][0] / pw['eff'][1], pt['eff'][0] / pt['eff'][1])
         self.assertAlmostEqual(pt['eff'][0] / pt['eff'][1], 0.6)
+
+
+class ServedSample(unittest.TestCase):
+    """#1354: served-page verdicts are unpaired (eval-design.md §7). A served-sample source alone cannot switch a route,
+    move a binding or change any route's acceptance or defect rate; it shows a rate per 1,000 words and holds a cell for
+    a paired test. The source is defect-rates.json `served_sample` (route-evidence.mjs export, defect-rate.py)."""
+    P = {'seed': 7, 'hard_floor': {'rate': 0.02, 'p': 0.9, 'prior': [0.5, 0.5], 'min_pages': 1, 'draws': 4000, 'classes': ['O1', 'I1']},
+         'decision_rule': {'wrong_text_weight': 3}}
+    CAL = {'misleads': 0.5, 'wrong_text': 0.8}
+    DECISION_KEYS = ('decision', 'route', 'bound_route', 'bound_why', 'live', 'current', 'rule', 'test_next')
+    ROUTE_KEYS = ('tested', 'k', 'n', 'mean', 'ci90', 'p80', 'eff', 'inv', 'hard_floor_block', 'defects')
+
+    def rows(self):
+        r = lambda rid, tested, k, n: dict(id=rid, tested=tested, k=k, n=n, mean=k / n if n else 0.5, ci90=[0.1, 0.9], p80=0.5, eff=None, inv=None, hard_floor_block=False, defects=None)
+        return [dict(id='x-lite/print', decision='keep', route='lite', bound_route='lite', bound_why='decided', live='lite', current='lite', rule='defects',
+                     routes=[r('lite', True, 25, 30), r('lite>agy-flash-low', True, 20, 30)]),
+                dict(id='y-lite/print', decision='keep (UNTESTED)', route='lite', bound_route='lite', bound_why='undecided', live='lite', current='lite', rule='defects',
+                     routes=[r('lite', False, None, None), r('agy-flash-low-read', False, None, None)])]
+
+    @staticmethod
+    def d(pages, books, m, w, classes=None, accept='0/0'):
+        # a defect-rates.json served_sample entry (defect-rate.py served_rates)
+        return dict(pages=pages, books=books, words=pages * 300, misleads_per_1k_posterior=[0, m, 2 * m], wrong_text_per_1k_posterior=[0, w, 2 * w],
+                    classes_k_of_n={c: f'{k}/{pages}' for c, k in (classes or {}).items()}, accept=accept, thin=pages < 10, listed=True)
+
+    def served(self):
+        # the live route looks terrible on served pages and the other route perfect: still nothing may switch
+        return {'cells': {'x-lite/print': {'lite': self.d(200, 40, 4.0, 6.0, {'O1': 40, 'I1': 20, 'O6': 90}), 'lite>agy-flash-low': self.d(100, 50, 0.1, 0.0)},
+                          'y-lite/print': {'lite': self.d(100, 20, 1.0, 0.5, {'O6': 30}), 'gpu': self.d(5, 1, 0.0, 0.0)}}}
+
+    def test_served_sample_alone_cannot_switch_a_route(self):
+        import copy
+        before = self.rows(); after = B.attach_served(copy.deepcopy(before), self.served(), self.P, self.CAL)
+        for b, a in zip(before, after):
+            self.assertEqual([b.get(k) for k in self.DECISION_KEYS], [a.get(k) for k in self.DECISION_KEYS])
+            for rb, ra in zip(b['routes'], a['routes']):
+                self.assertEqual([rb.get(k) for k in self.ROUTE_KEYS], [ra.get(k) for k in self.ROUTE_KEYS])
+
+    def test_live_route_failing_the_floor_holds_for_a_paired_test(self):
+        x, y = B.attach_served(self.rows(), self.served(), self.P, self.CAL)
+        self.assertEqual(x['hold'], 'served-sample'); self.assertIn('lite (live)', x['served_sample_hold'])
+        self.assertTrue(x['routes'][0]['served_sample']['floor_fail']); self.assertEqual(x['routes'][0]['served_sample']['inv'], 60)   # O1 + I1, capped at n
+        self.assertFalse(x['routes'][1]['served_sample']['floor_fail'])
+        self.assertNotIn('hold', y)   # no invented page served: nothing to hold
+
+    def test_fills_an_untested_live_route_and_lists_unknown_routes(self):
+        x, y = B.attach_served(self.rows(), self.served(), self.P, self.CAL)
+        self.assertEqual(y['served_sample_fills'], 'lite'); self.assertNotIn('served_sample_fills', x)   # x's live route was tested
+        # weighted = misleads x 0.5 + 3 x wrong text x 0.8; O6 is not a floor class
+        self.assertAlmostEqual(y['routes'][0]['served_sample']['weighted_per_1k'], 0.5 + 3 * 0.5 * 0.8); self.assertFalse(y['routes'][0]['tested'])
+        self.assertEqual(y['routes'][0]['served_sample']['inv'], 0)
+        self.assertIn('gpu', y['served_sample_other'])
+
+    def test_no_source_changes_nothing(self):
+        import copy
+        before = self.rows()
+        self.assertEqual(B.attach_served(copy.deepcopy(before), None, self.P, self.CAL), before)
 
 
 if __name__ == '__main__':

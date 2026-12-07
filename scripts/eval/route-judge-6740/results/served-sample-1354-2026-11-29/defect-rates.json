@@ -1,0 +1,6713 @@
+{
+ "_about": "Served pages (#1354): book_checks verdicts (Opus against the image) on pages served at check time, credited to the route that wrote the text the check read (route-evidence.mjs servedCell). UNPAIRED: one route a page, books chosen by the check queue. build.py shows them beside the decision and may hold a cell for a paired test; they never enter `cells` or a decision.",
+ "pages": 15497,
+ "cells": {
+  "arabic-flash3/manuscript": {
+   "3flash": {
+    "task": "ocr",
+    "pages": 562,
+    "books": 67,
+    "words": 144659,
+    "words_own_text_share": 0.87,
+    "fidelity_mean": 3.2,
+    "median_words_per_page": 217.0,
+    "cosmetic_per_1k": 6.132,
+    "misleads_per_1k": 9.388,
+    "wrong_text_per_1k": 4.632,
+    "cosmetic_per_1k_ci95_by_book": [
+     5.131,
+     7.392
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     8.219,
+     10.477
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     3.855,
+     5.461
+    ],
+    "cosmetic_per_1k_posterior": [
+     5.3239,
+     6.1021,
+     6.9097
+    ],
+    "misleads_per_1k_posterior": [
+     8.3895,
+     9.3553,
+     10.3436
+    ],
+    "wrong_text_per_1k_posterior": [
+     3.9371,
+     4.633,
+     5.3421
+    ],
+    "cosmetic_per_1k_gamma": [
+     166.093,
+     27.219
+    ],
+    "misleads_per_1k_gamma": [
+     252.695,
+     27.011
+    ],
+    "wrong_text_per_1k_gamma": [
+     115.726,
+     24.978
+    ],
+    "class_mix": {
+     "O6:misleads": 971,
+     "O6:wrong_text": 394,
+     "O1:wrong_text": 81,
+     "O12:misleads": 77,
+     "O5:misleads": 57,
+     "O7:misleads": 55
+    },
+    "accept": "228/562",
+    "wrong_text_pages": "292/562",
+    "classes_k_of_n": {
+     "O7": "73/562",
+     "O5": "145/562",
+     "O6": "443/562",
+     "O12": "186/562",
+     "O14": "9/562",
+     "O1": "81/562",
+     "O8": "95/562",
+     "E2": "62/562",
+     "I4": "10/562",
+     "O11": "112/562",
+     "O9": "35/562",
+     "I1": "1/562",
+     "O3": "29/562",
+     "O16": "3/562",
+     "O10": "12/562",
+     "O13": "16/562",
+     "I6": "70/562",
+     "O4": "36/562",
+     "I3": "97/562",
+     "O17": "9/562",
+     "O2": "4/562",
+     "I5": "2/562",
+     "D1": "2/562"
+    },
+    "listed": true,
+    "how": {
+     "model": 562
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w0": 21,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w2": 20,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w1": 30,
+     "test:qa:paired-fifths-check:pf-daily-20261115-uniform": 19,
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-uniform": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261117-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-uniform": 22,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-uniform": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261117-5-uniform": 10,
+     "test:qa:paired-fifths-check:agy-cal-553-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261117-1-uniform": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261119-7-uniform": 20,
+     "test:qa:paired-fifths-check:pf-daily-20261124-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-3-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261118-2-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261118-3-uniform": 9,
+     "test:qa:paired-fifths-check:pf-daily-20261118-uniform": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261119-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261119-1-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261119-1-risk": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261119-3-risk": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261119-5-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261119-5-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261119-6-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-8-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-9-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-2-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261119-10-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261120-2-uniform": 5,
+     "test:qa:paired-fifths-check:pf-daily-20261120-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-uniform": 12,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-8-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261125-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261122-2-risk": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261124-risk": 8,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 20,
+     "test:qa:paired-fifths-check:pf-daily-20261126-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-1-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261126-gex45-1-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261127-main-1-risk": 34
+    },
+    "thin": false
+   }
+  },
+  "arabic-flash3/print": {
+   "3flash": {
+    "task": "ocr",
+    "pages": 102,
+    "books": 20,
+    "words": 29487,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 3.76,
+    "median_words_per_page": 251.0,
+    "cosmetic_per_1k": 4.273,
+    "misleads_per_1k": 5.087,
+    "wrong_text_per_1k": 3.154,
+    "cosmetic_per_1k_ci95_by_book": [
+     3.13,
+     5.608
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     2.627,
+     8.603
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     1.041,
+     5.679
+    ],
+    "cosmetic_per_1k_posterior": [
+     3.4491,
+     4.3935,
+     5.4262
+    ],
+    "misleads_per_1k_posterior": [
+     3.201,
+     5.1136,
+     7.3449
+    ],
+    "wrong_text_per_1k_posterior": [
+     1.6988,
+     3.2213,
+     5.0623
+    ],
+    "cosmetic_per_1k_gamma": [
+     53.522,
+     12.182
+    ],
+    "misleads_per_1k_gamma": [
+     16.63,
+     3.252
+    ],
+    "wrong_text_per_1k_gamma": [
+     9.528,
+     2.958
+    ],
+    "class_mix": {
+     "O6:misleads": 90,
+     "O6:wrong_text": 42,
+     "O7:misleads": 25,
+     "O12:misleads": 20,
+     "O5:wrong_text": 14,
+     "O1:wrong_text": 9
+    },
+    "accept": "73/102",
+    "wrong_text_pages": "31/102",
+    "classes_k_of_n": {
+     "O6": "51/102",
+     "O8": "16/102",
+     "O13": "1/102",
+     "O14": "2/102",
+     "O5": "16/102",
+     "O16": "1/102",
+     "O9": "9/102",
+     "O15": "1/102",
+     "O11": "15/102",
+     "D1": "1/102",
+     "I2": "1/102",
+     "O1": "10/102",
+     "E2": "14/102",
+     "I1": "7/102",
+     "I3": "5/102",
+     "O7": "17/102",
+     "O12": "26/102",
+     "O4": "3/102",
+     "O10": "1/102",
+     "I7": "2/102",
+     "O3": "1/102"
+    },
+    "listed": true,
+    "how": {
+     "model": 102
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-2026-11-10-8478-w0": 7,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w1": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261115-uniform": 1,
+     "test:qa:paired-fifths-check:pf-daily-20261117-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261117-1-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261117-5-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-uniform": 6,
+     "test:qa:paired-fifths-check:pf-daily-20261118-uniform": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261119-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-4-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261119-8-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-uniform": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261123-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-2-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261126-gex45-1-risk": 2
+    },
+    "thin": false
+   }
+  },
+  "arabic-flash3/unknown": {
+   "3flash": {
+    "task": "ocr",
+    "pages": 239,
+    "books": 24,
+    "words": 56517,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 3.49,
+    "median_words_per_page": 213,
+    "cosmetic_per_1k": 6.175,
+    "misleads_per_1k": 8.422,
+    "wrong_text_per_1k": 3.963,
+    "cosmetic_per_1k_ci95_by_book": [
+     4.764,
+     7.94
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     5.991,
+     11.59
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     2.084,
+     6.419
+    ],
+    "cosmetic_per_1k_posterior": [
+     4.8008,
+     6.079,
+     7.452
+    ],
+    "misleads_per_1k_posterior": [
+     6.1365,
+     8.268,
+     10.654
+    ],
+    "wrong_text_per_1k_posterior": [
+     2.0768,
+     4.0141,
+     6.4556
+    ],
+    "cosmetic_per_1k_gamma": [
+     54.152,
+     8.908
+    ],
+    "misleads_per_1k_gamma": [
+     35.243,
+     4.263
+    ],
+    "wrong_text_per_1k_gamma": [
+     8.688,
+     2.164
+    ],
+    "class_mix": {
+     "O6:misleads": 341,
+     "O6:wrong_text": 166,
+     "O12:misleads": 23,
+     "O7:misleads": 21,
+     "I6:misleads": 21,
+     "O5:misleads": 19
+    },
+    "accept": "131/239",
+    "wrong_text_pages": "96/239",
+    "classes_k_of_n": {
+     "E2": "30/239",
+     "O11": "45/239",
+     "O6": "178/239",
+     "O8": "41/239",
+     "O9": "11/239",
+     "O12": "47/239",
+     "O5": "48/239",
+     "O15": "3/239",
+     "O3": "2/239",
+     "O1": "24/239",
+     "O7": "34/239",
+     "O13": "3/239",
+     "I6": "23/239",
+     "O10": "4/239",
+     "I4": "3/239",
+     "D1": "1/239",
+     "O4": "4/239",
+     "I3": "7/239",
+     "I2": "2/239",
+     "O14": "6/239",
+     "I1": "3/239",
+     "O18": "2/239",
+     "O2": "1/239"
+    },
+    "listed": true,
+    "how": {
+     "model": 239
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-uniform": 10,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w0": 9,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-6-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261119-6-risk": 10,
+     "test:qa:paired-fifths-check:qs-weekly-20261119-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-10-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-2-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261121-risk": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261122-2-risk": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261123-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261125-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261126-gex45-1-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-main-1-risk": 20
+    },
+    "thin": false
+   }
+  },
+  "arabic-lite/manuscript": {
+   "lite": {
+    "task": "ocr",
+    "pages": 187,
+    "books": 27,
+    "words": 49267,
+    "words_own_text_share": 0.86,
+    "fidelity_mean": 2.42,
+    "median_words_per_page": 237,
+    "cosmetic_per_1k": 3.451,
+    "misleads_per_1k": 13.133,
+    "wrong_text_per_1k": 12.077,
+    "cosmetic_per_1k_ci95_by_book": [
+     2.152,
+     5.347
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     10.381,
+     16.537
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     9.282,
+     15.857
+    ],
+    "cosmetic_per_1k_posterior": [
+     2.6662,
+     3.806,
+     5.1331
+    ],
+    "misleads_per_1k_posterior": [
+     10.7384,
+     12.8855,
+     15.1436
+    ],
+    "wrong_text_per_1k_posterior": [
+     9.5827,
+     11.9256,
+     14.481
+    ],
+    "cosmetic_per_1k_gamma": [
+     26.467,
+     6.954
+    ],
+    "misleads_per_1k_gamma": [
+     89.103,
+     6.915
+    ],
+    "wrong_text_per_1k_gamma": [
+     62.168,
+     5.213
+    ],
+    "class_mix": {
+     "O6:misleads": 495,
+     "O6:wrong_text": 384,
+     "O5:wrong_text": 89,
+     "O5:misleads": 39,
+     "O1:wrong_text": 38,
+     "O12:misleads": 34
+    },
+    "accept": "17/187",
+    "wrong_text_pages": "164/187",
+    "classes_k_of_n": {
+     "O5": "105/187",
+     "O6": "175/187",
+     "O12": "64/187",
+     "O4": "22/187",
+     "O11": "32/187",
+     "O1": "39/187",
+     "O7": "49/187",
+     "O15": "2/187",
+     "O8": "11/187",
+     "O17": "6/187",
+     "I1": "2/187",
+     "I4": "7/187",
+     "I6": "9/187",
+     "I3": "10/187",
+     "E2": "13/187",
+     "O14": "5/187",
+     "O16": "1/187",
+     "O13": "2/187",
+     "O18": "2/187",
+     "O10": "4/187",
+     "I5": "1/187"
+    },
+    "listed": true,
+    "how": {
+     "model": 187
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w1": 20,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w0": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261115-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-uniform": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261116-uniform": 10,
+     "test:qa:paired-fifths-check:agy-cal-553-uniform": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-uniform": 9,
+     "test:qa:paired-fifths-check:pf-daily-20261117-risk": 7,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-uniform": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-1-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261118-2-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-7-uniform": 5,
+     "test:qa:paired-fifths-check:pf-daily-20261118-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261119-1-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261119-3-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261119-5-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-2-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261123-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261126-gex45-1-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261127-main-1-risk": 4
+    },
+    "thin": false
+   }
+  },
+  "arabic-lite/print": {
+   "lite": {
+    "task": "ocr",
+    "pages": 229,
+    "books": 31,
+    "words": 70222,
+    "words_own_text_share": 0.97,
+    "fidelity_mean": 3.4,
+    "median_words_per_page": 291.0,
+    "cosmetic_per_1k": 5.881,
+    "misleads_per_1k": 8.032,
+    "wrong_text_per_1k": 4.472,
+    "cosmetic_per_1k_ci95_by_book": [
+     4.655,
+     7.37
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     6.697,
+     9.271
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     3.276,
+     5.75
+    ],
+    "cosmetic_per_1k_posterior": [
+     4.7673,
+     5.8409,
+     7.0438
+    ],
+    "misleads_per_1k_posterior": [
+     6.9652,
+     8.0009,
+     9.073
+    ],
+    "wrong_text_per_1k_posterior": [
+     3.534,
+     4.4759,
+     5.4917
+    ],
+    "cosmetic_per_1k_gamma": [
+     71.838,
+     12.299
+    ],
+    "misleads_per_1k_gamma": [
+     148.337,
+     18.54
+    ],
+    "wrong_text_per_1k_gamma": [
+     54.468,
+     12.169
+    ],
+    "class_mix": {
+     "O6:misleads": 313,
+     "O6:wrong_text": 155,
+     "O5:wrong_text": 91,
+     "O5:misleads": 86,
+     "O12:misleads": 74,
+     "O7:misleads": 43
+    },
+    "accept": "92/229",
+    "wrong_text_pages": "133/229",
+    "classes_k_of_n": {
+     "O5": "119/229",
+     "O6": "171/229",
+     "E2": "37/229",
+     "O4": "18/229",
+     "O9": "12/229",
+     "O10": "7/229",
+     "O7": "57/229",
+     "O12": "80/229",
+     "O14": "7/229",
+     "O11": "35/229",
+     "O17": "3/229",
+     "O8": "21/229",
+     "I4": "3/229",
+     "O1": "10/229",
+     "I6": "12/229",
+     "D1": "4/229",
+     "O3": "1/229",
+     "I1": "2/229"
+    },
+    "listed": true,
+    "how": {
+     "model": 229
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w2": 10,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w1": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-risk": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261125-uniform": 4,
+     "test:qa:paired-fifths-check:pf-daily-20261116-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-1-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-uniform": 14,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-uniform": 14,
+     "test:qa:paired-fifths-check:spare-pf-20261118-2-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-7-uniform": 3,
+     "test:qa:paired-fifths-check:pf-daily-20261118-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261119-1-risk": 5,
+     "test:qa:paired-fifths-check:spare-pf-20261127-main-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-4-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261119-8-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-uniform": 3,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261120-9-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-uniform": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261123-risk": 7,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-2-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261126-gex45-1-risk": 36
+    },
+    "thin": false
+   }
+  },
+  "arabic-lite/unknown": {
+   "lite": {
+    "task": "ocr",
+    "pages": 1,
+    "books": 1,
+    "words": 86,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 2,
+    "median_words_per_page": 86,
+    "cosmetic_per_1k": 11.628,
+    "misleads_per_1k": 23.256,
+    "wrong_text_per_1k": 34.884,
+    "cosmetic_per_1k_ci95_by_book": null,
+    "misleads_per_1k_ci95_by_book": null,
+    "wrong_text_per_1k_ci95_by_book": null,
+    "cosmetic_per_1k_posterior": [
+     2.6839,
+     5.6706,
+     9.3183
+    ],
+    "misleads_per_1k_posterior": [
+     1.3439,
+     7.7621,
+     17.8595
+    ],
+    "wrong_text_per_1k_posterior": [
+     1.5249,
+     11.6631,
+     29.4742
+    ],
+    "cosmetic_per_1k_gamma": [
+     7.155,
+     1.262
+    ],
+    "misleads_per_1k_gamma": [
+     1.987,
+     0.256
+    ],
+    "wrong_text_per_1k_gamma": [
+     1.666,
+     0.143
+    ],
+    "class_mix": {
+     "O6:wrong_text": 3,
+     "O6:misleads": 2
+    },
+    "accept": "0/1",
+    "wrong_text_pages": "1/1",
+    "classes_k_of_n": {
+     "O6": "1/1",
+     "O12": "1/1"
+    },
+    "listed": true,
+    "how": {
+     "model": 1
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:spare-pf-20261119-1-risk": 1
+    },
+    "thin": true
+   }
+  },
+  "chinese-flash3/manuscript": {
+   "3flash": {
+    "task": "ocr",
+    "pages": 37,
+    "books": 10,
+    "words": 7773,
+    "words_own_text_share": 0.98,
+    "fidelity_mean": 3.27,
+    "median_words_per_page": 136,
+    "cosmetic_per_1k": 4.76,
+    "misleads_per_1k": 7.59,
+    "wrong_text_per_1k": 7.076,
+    "cosmetic_per_1k_ci95_by_book": [
+     2.537,
+     5.997
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     3.536,
+     9.477
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     3.424,
+     16.39
+    ],
+    "cosmetic_per_1k_posterior": [
+     3.7163,
+     4.8587,
+     6.1432
+    ],
+    "misleads_per_1k_posterior": [
+     5.7102,
+     7.5038,
+     9.5112
+    ],
+    "wrong_text_per_1k_posterior": [
+     3.199,
+     6.8519,
+     11.3881
+    ],
+    "cosmetic_per_1k_gamma": [
+     42.954,
+     8.841
+    ],
+    "misleads_per_1k_gamma": [
+     40.889,
+     5.449
+    ],
+    "wrong_text_per_1k_gamma": [
+     7.198,
+     1.051
+    ],
+    "class_mix": {
+     "O6:misleads": 31,
+     "O6:wrong_text": 30,
+     "O1:wrong_text": 9,
+     "O5:wrong_text": 9,
+     "O7:wrong_text": 6,
+     "O5:misleads": 5
+    },
+    "accept": "16/37",
+    "wrong_text_pages": "17/37",
+    "classes_k_of_n": {
+     "O1": "9/37",
+     "O6": "23/37",
+     "O14": "3/37",
+     "O5": "11/37",
+     "O7": "4/37",
+     "O16": "2/37",
+     "O12": "7/37",
+     "O8": "6/37",
+     "I4": "2/37",
+     "O15": "2/37",
+     "O4": "3/37",
+     "I6": "4/37",
+     "O11": "7/37",
+     "O9": "1/37",
+     "E2": "3/37",
+     "O13": "1/37"
+    },
+    "listed": true,
+    "how": {
+     "model": 37
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-2026-11-10-8478-w0": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-2-uniform": 10,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w1": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261118-1-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-1-risk": 1,
+     "test:qa:paired-fifths-check:qs-weekly-20261119-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261119-9-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261122-2-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261123-4-uniform": 2,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-5-repeat": 3
+    },
+    "thin": false
+   }
+  },
+  "chinese-flash3/print": {
+   "3flash": {
+    "task": "ocr",
+    "pages": 69,
+    "books": 16,
+    "words": 21334,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 3.54,
+    "median_words_per_page": 227,
+    "cosmetic_per_1k": 3.703,
+    "misleads_per_1k": 3.562,
+    "wrong_text_per_1k": 5.015,
+    "cosmetic_per_1k_ci95_by_book": [
+     2.507,
+     5.149
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     2.49,
+     4.194
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     2.921,
+     7.056
+    ],
+    "cosmetic_per_1k_posterior": [
+     2.9478,
+     3.9006,
+     4.9318
+    ],
+    "misleads_per_1k_posterior": [
+     2.8355,
+     3.5893,
+     4.4086
+    ],
+    "wrong_text_per_1k_posterior": [
+     3.2928,
+     5.0137,
+     6.9741
+    ],
+    "cosmetic_per_1k_gamma": [
+     42.692,
+     10.945
+    ],
+    "misleads_per_1k_gamma": [
+     56.968,
+     15.872
+    ],
+    "wrong_text_per_1k_gamma": [
+     19.185,
+     3.827
+    ],
+    "class_mix": {
+     "O6:misleads": 39,
+     "O6:wrong_text": 39,
+     "O7:wrong_text": 22,
+     "O5:wrong_text": 14,
+     "O4:wrong_text": 13,
+     "O1:wrong_text": 8
+    },
+    "accept": "33/69",
+    "wrong_text_pages": "37/69",
+    "classes_k_of_n": {
+     "I4": "1/69",
+     "O9": "5/69",
+     "O6": "38/69",
+     "O12": "17/69",
+     "O5": "23/69",
+     "O4": "10/69",
+     "I6": "3/69",
+     "O8": "12/69",
+     "O11": "14/69",
+     "O15": "2/69",
+     "O1": "7/69",
+     "E2": "15/69",
+     "I3": "1/69",
+     "O7": "8/69",
+     "O17": "5/69",
+     "O14": "3/69",
+     "D1": "1/69",
+     "O10": "1/69"
+    },
+    "listed": true,
+    "how": {
+     "model": 69
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-risk": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261118-3-uniform": 2,
+     "test:qa:paired-fifths-check:agy-cal-553-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261119-1-risk": 10,
+     "test:qa:paired-fifths-check:qs-weekly-20261119-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261119-9-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-risk": 7,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261122-1-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261122-5-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261123-5-uniform": 2,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261127-main-1-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-4-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-5-uniform": 4
+    },
+    "thin": false
+   }
+  },
+  "chinese-flash3/unknown": {
+   "3flash": {
+    "task": "ocr",
+    "pages": 106,
+    "books": 11,
+    "words": 45131,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 2.89,
+    "median_words_per_page": 413.5,
+    "cosmetic_per_1k": 3.368,
+    "misleads_per_1k": 6.891,
+    "wrong_text_per_1k": 5.451,
+    "cosmetic_per_1k_ci95_by_book": [
+     2.601,
+     4.082
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     5.11,
+     9.122
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     3.38,
+     7.773
+    ],
+    "cosmetic_per_1k_posterior": [
+     2.8411,
+     3.4894,
+     4.1743
+    ],
+    "misleads_per_1k_posterior": [
+     5.3247,
+     6.8463,
+     8.5295
+    ],
+    "wrong_text_per_1k_posterior": [
+     3.7962,
+     5.439,
+     7.2905
+    ],
+    "cosmetic_per_1k_gamma": [
+     73.908,
+     21.18
+    ],
+    "misleads_per_1k_gamma": [
+     48.3,
+     7.055
+    ],
+    "wrong_text_per_1k_gamma": [
+     25.398,
+     4.67
+    ],
+    "class_mix": {
+     "O6:misleads": 188,
+     "O6:wrong_text": 111,
+     "O5:wrong_text": 32,
+     "O7:wrong_text": 30,
+     "O5:misleads": 28,
+     "O1:wrong_text": 25
+    },
+    "accept": "29/106",
+    "wrong_text_pages": "78/106",
+    "classes_k_of_n": {
+     "E2": "16/106",
+     "O5": "50/106",
+     "O6": "89/106",
+     "O11": "12/106",
+     "O7": "32/106",
+     "I4": "4/106",
+     "O8": "20/106",
+     "O12": "32/106",
+     "O1": "18/106",
+     "I1": "1/106",
+     "O13": "6/106",
+     "O4": "11/106",
+     "O2": "1/106",
+     "O17": "4/106",
+     "O15": "2/106",
+     "O9": "6/106",
+     "O18": "1/106",
+     "D1": "2/106",
+     "I6": "17/106",
+     "O3": "3/106",
+     "I3": "6/106",
+     "O14": "4/106"
+    },
+    "listed": true,
+    "how": {
+     "model": 106
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w2": 10,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w1": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-1-risk": 29,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-risk": 19,
+     "test:qa:paired-fifths-check:spare-pf-20261123-3-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261126-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261126-gex45-1-risk": 18
+    },
+    "thin": false
+   }
+  },
+  "french-blank/print": {
+   "agy-flash-low@4-written": {
+    "task": "ocr",
+    "pages": 65,
+    "books": 7,
+    "words": 13934,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 4.49,
+    "median_words_per_page": 210,
+    "cosmetic_per_1k": 4.88,
+    "misleads_per_1k": 1.507,
+    "wrong_text_per_1k": 0.215,
+    "cosmetic_per_1k_ci95_by_book": [
+     3.958,
+     6.061
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     0.793,
+     2.077
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     0.045,
+     0.569
+    ],
+    "cosmetic_per_1k_posterior": [
+     4.0378,
+     4.928,
+     5.8872
+    ],
+    "misleads_per_1k_posterior": [
+     1.0728,
+     1.5696,
+     2.1349
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.0675,
+     0.2695,
+     0.5834
+    ],
+    "cosmetic_per_1k_gamma": [
+     74.686,
+     15.155
+    ],
+    "misleads_per_1k_gamma": [
+     22.221,
+     14.157
+    ],
+    "wrong_text_per_1k_gamma": [
+     2.609,
+     9.682
+    ],
+    "class_mix": {
+     "O6:misleads": 19,
+     "O5:wrong_text": 1,
+     "O2:wrong_text": 1,
+     "O6:wrong_text": 1,
+     "O8:misleads": 1,
+     "O7:misleads": 1
+    },
+    "accept": "62/65",
+    "wrong_text_pages": "3/65",
+    "classes_k_of_n": {
+     "E2": "14/65",
+     "O11": "14/65",
+     "O8": "16/65",
+     "O6": "20/65",
+     "O9": "5/65",
+     "O5": "4/65",
+     "O2": "1/65",
+     "O12": "1/65",
+     "O7": "1/65"
+    },
+    "listed": true,
+    "how": {
+     "agy-first-read-7701": 65
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-5-uniform": 7,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-9-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-3-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-4-uniform": 10
+    },
+    "thin": false
+   }
+  },
+  "french-lite/manuscript": {
+   "lite": {
+    "task": "ocr",
+    "pages": 47,
+    "books": 7,
+    "words": 18800,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 3,
+    "median_words_per_page": 332,
+    "cosmetic_per_1k": 3.191,
+    "misleads_per_1k": 4.309,
+    "wrong_text_per_1k": 4.043,
+    "cosmetic_per_1k_ci95_by_book": [
+     1.393,
+     5.74
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     2.763,
+     5.535
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     3.357,
+     5.165
+    ],
+    "cosmetic_per_1k_posterior": [
+     2.4624,
+     3.8561,
+     5.4998
+    ],
+    "misleads_per_1k_posterior": [
+     3.2109,
+     4.3408,
+     5.6143
+    ],
+    "wrong_text_per_1k_posterior": [
+     2.8591,
+     4.0575,
+     5.3997
+    ],
+    "cosmetic_per_1k_gamma": [
+     16.176,
+     4.195
+    ],
+    "misleads_per_1k_gamma": [
+     34.984,
+     8.059
+    ],
+    "wrong_text_per_1k_gamma": [
+     27.351,
+     6.741
+    ],
+    "class_mix": {
+     "O6:misleads": 50,
+     "O6:wrong_text": 39,
+     "O5:wrong_text": 12,
+     "O12:misleads": 10,
+     "O1:wrong_text": 10,
+     "O7:misleads": 5
+    },
+    "accept": "14/47",
+    "wrong_text_pages": "32/47",
+    "classes_k_of_n": {
+     "E2": "4/47",
+     "O6": "37/47",
+     "O12": "20/47",
+     "O7": "10/47",
+     "O4": "5/47",
+     "O1": "9/47",
+     "O11": "9/47",
+     "O10": "5/47",
+     "I4": "2/47",
+     "O13": "5/47",
+     "O5": "13/47",
+     "O8": "9/47",
+     "O17": "1/47",
+     "I1": "1/47"
+    },
+    "listed": true,
+    "how": {
+     "model": 47
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pf-daily-20261116-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261119-9-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261120-2-risk": 7,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261122-5-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-3-uniform": 5
+    },
+    "thin": false
+   }
+  },
+  "french-lite/print": {
+   "agy-flash-low-read": {
+    "task": "ocr",
+    "pages": 2,
+    "books": 2,
+    "words": 431,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 5,
+    "median_words_per_page": 215.5,
+    "cosmetic_per_1k": 2.32,
+    "misleads_per_1k": 0.0,
+    "wrong_text_per_1k": 0.0,
+    "cosmetic_per_1k_ci95_by_book": null,
+    "misleads_per_1k_ci95_by_book": null,
+    "wrong_text_per_1k_ci95_by_book": null,
+    "cosmetic_per_1k_posterior": [
+     2.3572,
+     5.0263,
+     8.4439
+    ],
+    "misleads_per_1k_posterior": [
+     0.2185,
+     3.1466,
+     8.7632
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.013,
+     2.0231,
+     7.3947
+    ],
+    "cosmetic_per_1k_gamma": [
+     7.155,
+     1.423
+    ],
+    "misleads_per_1k_gamma": [
+     1.221,
+     0.388
+    ],
+    "wrong_text_per_1k_gamma": [
+     0.549,
+     0.271
+    ],
+    "class_mix": {},
+    "accept": "2/2",
+    "wrong_text_pages": "0/2",
+    "classes_k_of_n": {
+     "O8": "1/2"
+    },
+    "listed": true,
+    "how": {
+     "agy-reread-lite-7853": 2
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:spare-pf-20261120-2-uniform": 1,
+     "test:qa:paired-fifths-check:pf-daily-20261125-repeat": 1
+    },
+    "thin": true
+   },
+   "agy-flash-low@4-read": {
+    "task": "ocr",
+    "pages": 1,
+    "books": 1,
+    "words": 195,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 5,
+    "median_words_per_page": 195,
+    "cosmetic_per_1k": 10.256,
+    "misleads_per_1k": 0.0,
+    "wrong_text_per_1k": 0.0,
+    "cosmetic_per_1k_ci95_by_book": null,
+    "misleads_per_1k_ci95_by_book": null,
+    "wrong_text_per_1k_ci95_by_book": null,
+    "cosmetic_per_1k_posterior": [
+     2.8441,
+     5.807,
+     9.5926
+    ],
+    "misleads_per_1k_posterior": [
+     0.3493,
+     4.1016,
+     11.6948
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.0149,
+     2.9924,
+     10.9791
+    ],
+    "cosmetic_per_1k_gamma": [
+     7.624,
+     1.313
+    ],
+    "misleads_per_1k_gamma": [
+     1.221,
+     0.298
+    ],
+    "wrong_text_per_1k_gamma": [
+     0.549,
+     0.183
+    ],
+    "class_mix": {},
+    "accept": "1/1",
+    "wrong_text_pages": "0/1",
+    "classes_k_of_n": {
+     "O9": "1/1",
+     "O11": "1/1"
+    },
+    "listed": true,
+    "how": {
+     "agy-reread-lite-7853": 1
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-uniform": 1
+    },
+    "thin": true
+   },
+   "lite": {
+    "task": "ocr",
+    "pages": 314,
+    "books": 44,
+    "words": 80524,
+    "words_own_text_share": 0.9,
+    "fidelity_mean": 4.31,
+    "median_words_per_page": 219.0,
+    "cosmetic_per_1k": 4.62,
+    "misleads_per_1k": 1.975,
+    "wrong_text_per_1k": 1.093,
+    "cosmetic_per_1k_ci95_by_book": [
+     3.762,
+     5.757
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     1.293,
+     2.71
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     0.598,
+     1.76
+    ],
+    "cosmetic_per_1k_posterior": [
+     3.8134,
+     4.689,
+     5.6418
+    ],
+    "misleads_per_1k_posterior": [
+     1.5055,
+     2.0135,
+     2.5548
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.6618,
+     1.1304,
+     1.6851
+    ],
+    "cosmetic_per_1k_gamma": [
+     70.682,
+     15.074
+    ],
+    "misleads_per_1k_gamma": [
+     40.405,
+     20.067
+    ],
+    "wrong_text_per_1k_gamma": [
+     12.863,
+     11.379
+    ],
+    "class_mix": {
+     "O6:misleads": 71,
+     "O7:misleads": 35,
+     "O5:wrong_text": 22,
+     "O6:wrong_text": 20,
+     "O1:wrong_text": 14,
+     "O12:misleads": 12
+    },
+    "accept": "267/314",
+    "wrong_text_pages": "47/314",
+    "classes_k_of_n": {
+     "O16": "1/314",
+     "O6": "99/314",
+     "O11": "66/314",
+     "O8": "56/314",
+     "O7": "43/314",
+     "O12": "31/314",
+     "O5": "52/314",
+     "O17": "5/314",
+     "I4": "11/314",
+     "O1": "9/314",
+     "E2": "54/314",
+     "O4": "10/314",
+     "O13": "11/314",
+     "O9": "22/314",
+     "T6": "1/314",
+     "O10": "5/314",
+     "I6": "5/314",
+     "D1": "2/314",
+     "I1": "1/314",
+     "I3": "1/314"
+    },
+    "listed": true,
+    "how": {
+     "model": 314
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-2026-11-10-8478-w0": 7,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w0": 8,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w2": 14,
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-risk": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261116-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-risk": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261119-3-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-5-risk": 5,
+     "test:qa:paired-fifths-check:qs-weekly-20261119-uniform": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261119-7-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-9-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-2-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261120-2-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-uniform": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-uniform": 12,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-8-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-9-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261123-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-2-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261124-risk": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261125-uniform": 9,
+     "test:qa:paired-fifths-check:pf-daily-20261125-repeat": 3,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 16,
+     "test:qa:paired-fifths-check:spare-pf-20261126-gex45-1-uniform": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261127-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261127-main-1-uniform": 7
+    },
+    "thin": false
+   },
+   "lite>agy-flash-low": {
+    "task": "ocr",
+    "pages": 13,
+    "books": 3,
+    "words": 4310,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 4.54,
+    "median_words_per_page": 401,
+    "cosmetic_per_1k": 4.64,
+    "misleads_per_1k": 0.928,
+    "wrong_text_per_1k": 0.464,
+    "cosmetic_per_1k_ci95_by_book": [
+     1.221,
+     7.353
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     0.394,
+     2.101
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     0.0,
+     0.788
+    ],
+    "cosmetic_per_1k_posterior": [
+     3.1707,
+     4.9544,
+     7.1775
+    ],
+    "misleads_per_1k_posterior": [
+     0.3594,
+     1.4694,
+     3.072
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.0691,
+     0.754,
+     2.0418
+    ],
+    "cosmetic_per_1k_gamma": [
+     16.062,
+     3.242
+    ],
+    "misleads_per_1k_gamma": [
+     2.753,
+     1.874
+    ],
+    "wrong_text_per_1k_gamma": [
+     1.293,
+     1.715
+    ],
+    "class_mix": {
+     "O6:misleads": 3,
+     "O7:wrong_text": 2,
+     "O12:misleads": 1
+    },
+    "accept": "11/13",
+    "wrong_text_pages": "2/13",
+    "classes_k_of_n": {
+     "O11": "5/13",
+     "O9": "2/13",
+     "O6": "2/13",
+     "O8": "5/13",
+     "O7": "2/13",
+     "E2": "2/13",
+     "O12": "2/13",
+     "O5": "1/13"
+    },
+    "listed": true,
+    "how": {
+     "agy-correct-lite-7558": 13
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-uniform": 5,
+     "test:qa:paired-fifths-check:pf-daily-20261125-repeat": 6,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 2
+    },
+    "thin": false
+   }
+  },
+  "german-blank/print": {
+   "agy-flash-low@4-written": {
+    "task": "ocr",
+    "pages": 282,
+    "books": 33,
+    "words": 62156,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 4.39,
+    "median_words_per_page": 212.5,
+    "cosmetic_per_1k": 8.817,
+    "misleads_per_1k": 1.271,
+    "wrong_text_per_1k": 0.193,
+    "cosmetic_per_1k_ci95_by_book": [
+     7.623,
+     10.112
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     0.816,
+     1.789
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     0.103,
+     0.303
+    ],
+    "cosmetic_per_1k_posterior": [
+     7.6855,
+     8.6439,
+     9.6817
+    ],
+    "misleads_per_1k_posterior": [
+     0.9388,
+     1.3118,
+     1.7357
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.1147,
+     0.2026,
+     0.3119
+    ],
+    "cosmetic_per_1k_gamma": [
+     204.399,
+     23.647
+    ],
+    "misleads_per_1k_gamma": [
+     30.119,
+     22.959
+    ],
+    "wrong_text_per_1k_gamma": [
+     11.159,
+     55.071
+    ],
+    "class_mix": {
+     "O6:misleads": 61,
+     "O7:misleads": 11,
+     "O6:wrong_text": 6,
+     "O7:wrong_text": 5,
+     "O5:misleads": 3,
+     "O13:misleads": 2
+    },
+    "accept": "272/282",
+    "wrong_text_pages": "12/282",
+    "classes_k_of_n": {
+     "E2": "82/282",
+     "O11": "128/282",
+     "O8": "118/282",
+     "O6": "106/282",
+     "O12": "12/282",
+     "O7": "17/282",
+     "O9": "4/282",
+     "O5": "13/282",
+     "O13": "11/282",
+     "T6": "1/282"
+    },
+    "listed": true,
+    "how": {
+     "agy-first-read-7701": 282
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261118-1-uniform": 10,
+     "test:qa:paired-fifths-check:agy-cal-553-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-uniform": 16,
+     "test:qa:paired-fifths-check:qs-weekly-20261119-uniform": 16,
+     "test:qa:paired-fifths-check:spare-pf-20261120-2-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261120-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-9-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261121-uniform": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261122-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261122-2-uniform": 14,
+     "test:qa:paired-fifths-check:spare-pf-20261122-5-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261123-uniform": 19,
+     "test:qa:paired-fifths-check:spare-pf-20261123-2-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261123-1-uniform": 16,
+     "test:qa:paired-fifths-check:spare-pf-20261123-5-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261123-4-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261123-3-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261123-6-uniform": 9,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261126-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261126-gex45-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-2-uniform": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261127-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-3-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261127-main-1-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-5-uniform": 10
+    },
+    "thin": false
+   },
+   "agy-flash-low@4>agy-flash-low-written": {
+    "task": "ocr",
+    "pages": 8,
+    "books": 1,
+    "words": 1757,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 4.62,
+    "median_words_per_page": 241.5,
+    "cosmetic_per_1k": 6.83,
+    "misleads_per_1k": 0.569,
+    "wrong_text_per_1k": 0.0,
+    "cosmetic_per_1k_ci95_by_book": null,
+    "misleads_per_1k_ci95_by_book": null,
+    "wrong_text_per_1k_ci95_by_book": null,
+    "cosmetic_per_1k_posterior": [
+     3.5305,
+     6.0201,
+     9.1185
+    ],
+    "misleads_per_1k_posterior": [
+     0.2256,
+     1.7906,
+     4.5572
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.004,
+     0.7174,
+     2.5412
+    ],
+    "cosmetic_per_1k_gamma": [
+     12.312,
+     2.045
+    ],
+    "misleads_per_1k_gamma": [
+     1.604,
+     0.896
+    ],
+    "wrong_text_per_1k_gamma": [
+     0.549,
+     0.765
+    ],
+    "class_mix": {
+     "O1:misleads": 1
+    },
+    "accept": "8/8",
+    "wrong_text_pages": "0/8",
+    "classes_k_of_n": {
+     "E2": "3/8",
+     "O8": "1/8",
+     "O11": "4/8",
+     "O1": "1/8",
+     "O6": "2/8"
+    },
+    "listed": true,
+    "how": {
+     "agy-first-read-correct-7701": 8
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:qs-weekly-20261119-uniform": 8
+    },
+    "thin": true
+   }
+  },
+  "german-flash3/manuscript": {
+   "3flash": {
+    "task": "ocr",
+    "pages": 54,
+    "books": 12,
+    "words": 10569,
+    "words_own_text_share": 0.79,
+    "fidelity_mean": 3.76,
+    "median_words_per_page": 179.5,
+    "cosmetic_per_1k": 6.339,
+    "misleads_per_1k": 6.15,
+    "wrong_text_per_1k": 3.406,
+    "cosmetic_per_1k_ci95_by_book": [
+     4.718,
+     7.816
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     4.163,
+     7.857
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     1.429,
+     5.594
+    ],
+    "cosmetic_per_1k_posterior": [
+     4.9167,
+     6.2235,
+     7.6377
+    ],
+    "misleads_per_1k_posterior": [
+     4.7913,
+     6.1327,
+     7.6137
+    ],
+    "wrong_text_per_1k_posterior": [
+     1.9231,
+     3.4643,
+     5.4452
+    ],
+    "cosmetic_per_1k_gamma": [
+     56.8,
+     9.127
+    ],
+    "misleads_per_1k_gamma": [
+     53.325,
+     8.695
+    ],
+    "wrong_text_per_1k_gamma": [
+     10.211,
+     2.947
+    ],
+    "class_mix": {
+     "O6:misleads": 42,
+     "O6:wrong_text": 17,
+     "O12:misleads": 10,
+     "O5:wrong_text": 9,
+     "O1:wrong_text": 5,
+     "O17:misleads": 4
+    },
+    "accept": "36/54",
+    "wrong_text_pages": "19/54",
+    "classes_k_of_n": {
+     "E2": "13/54",
+     "O6": "37/54",
+     "O5": "6/54",
+     "O7": "4/54",
+     "O17": "3/54",
+     "O11": "4/54",
+     "O12": "15/54",
+     "O8": "7/54",
+     "O1": "3/54",
+     "I1": "1/54",
+     "I4": "1/54",
+     "O18": "1/54",
+     "O9": "2/54",
+     "D1": "1/54"
+    },
+    "listed": true,
+    "how": {
+     "model": 54
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w0": 11,
+     "test:qa:paired-fifths-check:pf-daily-20261115-uniform": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261116-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261117-1-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261118-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-3-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261119-4-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261119-10-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261122-3-risk": 10
+    },
+    "thin": false
+   }
+  },
+  "german-flash3/print": {
+   "3flash": {
+    "task": "ocr",
+    "pages": 542,
+    "books": 82,
+    "words": 169713,
+    "words_own_text_share": 0.95,
+    "fidelity_mean": 4.26,
+    "median_words_per_page": 249.0,
+    "cosmetic_per_1k": 4.997,
+    "misleads_per_1k": 1.273,
+    "wrong_text_per_1k": 0.754,
+    "cosmetic_per_1k_ci95_by_book": [
+     4.156,
+     6.003
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     0.914,
+     1.655
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     0.488,
+     1.08
+    ],
+    "cosmetic_per_1k_posterior": [
+     4.3773,
+     5.0158,
+     5.7191
+    ],
+    "misleads_per_1k_posterior": [
+     1.0096,
+     1.2957,
+     1.6024
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.142,
+     1.054,
+     2.6235
+    ],
+    "cosmetic_per_1k_gamma": [
+     152.977,
+     30.499
+    ],
+    "misleads_per_1k_gamma": [
+     52.788,
+     40.739
+    ],
+    "wrong_text_per_1k_gamma": [
+     1.636,
+     1.552
+    ],
+    "class_mix": {
+     "O6:misleads": 113,
+     "O7:misleads": 37,
+     "O6:wrong_text": 36,
+     "O5:wrong_text": 25,
+     "O7:wrong_text": 20,
+     "O10:misleads": 18
+    },
+    "accept": "463/542",
+    "wrong_text_pages": "78/542",
+    "classes_k_of_n": {
+     "O6": "153/542",
+     "O16": "5/542",
+     "O8": "214/542",
+     "O5": "59/542",
+     "O7": "42/542",
+     "O11": "177/542",
+     "I4": "10/542",
+     "O17": "7/542",
+     "O10": "22/542",
+     "O15": "3/542",
+     "O9": "27/542",
+     "O12": "53/542",
+     "E2": "90/542",
+     "I6": "4/542",
+     "O13": "4/542",
+     "O1": "9/542",
+     "O4": "5/542",
+     "I1": "12/542",
+     "D1": "5/542",
+     "T6": "2/542",
+     "O3": "1/542",
+     "O14": "6/542",
+     "I2": "2/542"
+    },
+    "listed": true,
+    "how": {
+     "model": 542
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-2026-11-10-8478-w1": 11,
+     "test:qa:paired-fifths-check:pfc-2026-11-10-8478-w0": 14,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w1": 21,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w2": 21,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w0": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261116-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261117-1-risk": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-uniform": 22,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-uniform": 11,
+     "test:qa:paired-fifths-check:spare-pf-20261117-5-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-5-risk": 15,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-risk": 10,
+     "test:qa:paired-fifths-check:agy-cal-553-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261119-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261119-3-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-4-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-4-risk": 10,
+     "test:qa:paired-fifths-check:qs-weekly-20261119-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261119-9-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-10-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-risk": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261120-uniform": 7,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-8-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261120-8-risk": 8,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261121-1-uniform": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261122-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261122-2-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261122-3-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261122-4-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261122-5-risk": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261123-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261123-1-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261123-6-uniform": 16,
+     "test:qa:paired-fifths-check:spare-pf-20261123-5-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261123-4-uniform": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261124-risk": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261125-risk": 23,
+     "test:qa:paired-fifths-check:pf-daily-20261126-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261126-gex45-1-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-2-uniform": 16,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-2-uniform": 12,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-2-risk": 48,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-3-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261127-main-1-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-4-uniform": 10
+    },
+    "thin": false
+   }
+  },
+  "german-flash3/unknown": {
+   "3flash": {
+    "task": "ocr",
+    "pages": 814,
+    "books": 84,
+    "words": 197334,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 4.31,
+    "median_words_per_page": 222.0,
+    "cosmetic_per_1k": 6.872,
+    "misleads_per_1k": 2.265,
+    "wrong_text_per_1k": 0.851,
+    "cosmetic_per_1k_ci95_by_book": [
+     6.047,
+     7.73
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     1.449,
+     3.229
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     0.491,
+     1.321
+    ],
+    "cosmetic_per_1k_posterior": [
+     6.1599,
+     6.8294,
+     7.5092
+    ],
+    "misleads_per_1k_posterior": [
+     1.676,
+     2.3224,
+     3.0816
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.5315,
+     0.8798,
+     1.3041
+    ],
+    "cosmetic_per_1k_gamma": [
+     276.457,
+     40.48
+    ],
+    "misleads_per_1k_gamma": [
+     29.051,
+     12.509
+    ],
+    "wrong_text_per_1k_gamma": [
+     14.053,
+     15.973
+    ],
+    "class_mix": {
+     "O6:misleads": 297,
+     "O6:wrong_text": 104,
+     "O7:misleads": 45,
+     "O7:wrong_text": 22,
+     "O12:misleads": 20,
+     "O1:misleads": 16
+    },
+    "accept": "719/814",
+    "wrong_text_pages": "93/814",
+    "classes_k_of_n": {
+     "O16": "4/814",
+     "O6": "278/814",
+     "O8": "275/814",
+     "O12": "70/814",
+     "E2": "164/814",
+     "O7": "62/814",
+     "O5": "84/814",
+     "O9": "61/814",
+     "O11": "327/814",
+     "I6": "9/814",
+     "O10": "18/814",
+     "O13": "17/814",
+     "O1": "21/814",
+     "D1": "18/814",
+     "I4": "6/814",
+     "I1": "2/814",
+     "I2": "5/814",
+     "O17": "6/814",
+     "O3": "1/814",
+     "O14": "5/814",
+     "O4": "7/814",
+     "T6": "3/814",
+     "O15": "3/814",
+     "I3": "18/814"
+    },
+    "listed": true,
+    "how": {
+     "model": 814
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-2026-11-10-8478-w1": 7,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w2": 47,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w1": 59,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w0": 68,
+     "test:qa:paired-fifths-check:spare-pf-20261119-10-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261115-uniform": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261127-repeat": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-risk": 27,
+     "test:qa:paired-fifths-check:pf-daily-20261116-risk": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261117-risk": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261117-1-risk": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-risk": 30,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-risk": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-risk": 29,
+     "test:qa:paired-fifths-check:spare-pf-20261117-5-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261118-2-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261118-3-risk": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261118-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-3-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-4-risk": 40,
+     "test:qa:paired-fifths-check:spare-pf-20261119-5-risk": 30,
+     "test:qa:paired-fifths-check:spare-pf-20261119-6-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261119-8-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-9-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-2-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-risk": 30,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-risk": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261121-1-uniform": 9,
+     "test:qa:paired-fifths-check:pf-daily-20261121-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261123-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261123-2-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261123-6-risk": 30,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-2-risk": 20,
+     "test:qa:paired-fifths-check:pf-daily-20261124-risk": 7,
+     "test:qa:paired-fifths-check:pf-daily-20261125-risk": 10,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261126-gex45-1-uniform": 17,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-2-risk": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-5-uniform": 10
+    },
+    "thin": false
+   }
+  },
+  "german-lite/manuscript": {
+   "lite": {
+    "task": "ocr",
+    "pages": 108,
+    "books": 13,
+    "words": 24218,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 2.84,
+    "median_words_per_page": 218.5,
+    "cosmetic_per_1k": 5.946,
+    "misleads_per_1k": 15.319,
+    "wrong_text_per_1k": 10.405,
+    "cosmetic_per_1k_ci95_by_book": [
+     4.407,
+     7.641
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     11.792,
+     19.053
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     7.285,
+     14.819
+    ],
+    "cosmetic_per_1k_posterior": [
+     4.7468,
+     5.8925,
+     7.1924
+    ],
+    "misleads_per_1k_posterior": [
+     12.0998,
+     14.8552,
+     17.8581
+    ],
+    "wrong_text_per_1k_posterior": [
+     6.933,
+     10.1458,
+     13.7777
+    ],
+    "cosmetic_per_1k_gamma": [
+     63.459,
+     10.769
+    ],
+    "misleads_per_1k_gamma": [
+     70.316,
+     4.733
+    ],
+    "wrong_text_per_1k_gamma": [
+     23.601,
+     2.326
+    ],
+    "class_mix": {
+     "O6:misleads": 270,
+     "O6:wrong_text": 200,
+     "O10:misleads": 30,
+     "O7:misleads": 28,
+     "O5:misleads": 17,
+     "O7:wrong_text": 13
+    },
+    "accept": "25/108",
+    "wrong_text_pages": "75/108",
+    "classes_k_of_n": {
+     "O7": "29/108",
+     "O12": "19/108",
+     "O14": "2/108",
+     "O1": "12/108",
+     "O6": "103/108",
+     "O5": "36/108",
+     "O17": "2/108",
+     "E2": "15/108",
+     "O11": "7/108",
+     "O9": "1/108",
+     "O10": "26/108",
+     "O8": "10/108",
+     "I4": "6/108",
+     "O16": "1/108",
+     "O4": "2/108",
+     "O3": "1/108",
+     "I3": "1/108"
+    },
+    "listed": true,
+    "how": {
+     "model": 108
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pf-daily-20261115-uniform": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261116-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261117-1-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261117-1-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261119-3-risk": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261119-4-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261119-7-risk": 8,
+     "test:qa:paired-fifths-check:qs-weekly-20261119-uniform": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261122-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261123-6-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-risk": 8
+    },
+    "thin": false
+   }
+  },
+  "german-lite/print": {
+   "agy-flash-low-read": {
+    "task": "ocr",
+    "pages": 2,
+    "books": 1,
+    "words": 485,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 5,
+    "median_words_per_page": 242.5,
+    "cosmetic_per_1k": 4.124,
+    "misleads_per_1k": 0.0,
+    "wrong_text_per_1k": 0.0,
+    "cosmetic_per_1k_ci95_by_book": null,
+    "misleads_per_1k_ci95_by_book": null,
+    "wrong_text_per_1k_ci95_by_book": null,
+    "cosmetic_per_1k_posterior": [
+     2.5364,
+     5.262,
+     8.7475
+    ],
+    "misleads_per_1k_posterior": [
+     0.2386,
+     2.9874,
+     8.3594
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.0121,
+     1.8835,
+     7.4422
+    ],
+    "cosmetic_per_1k_gamma": [
+     7.624,
+     1.449
+    ],
+    "misleads_per_1k_gamma": [
+     1.221,
+     0.409
+    ],
+    "wrong_text_per_1k_gamma": [
+     0.549,
+     0.291
+    ],
+    "class_mix": {},
+    "accept": "2/2",
+    "wrong_text_pages": "0/2",
+    "classes_k_of_n": {
+     "O8": "1/2"
+    },
+    "listed": true,
+    "how": {
+     "agy-reread-lite-7853": 2
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w1": 2
+    },
+    "thin": true
+   },
+   "agy-flash-low@4-read": {
+    "task": "ocr",
+    "pages": 9,
+    "books": 2,
+    "words": 1947,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 4.78,
+    "median_words_per_page": 220,
+    "cosmetic_per_1k": 4.622,
+    "misleads_per_1k": 0.514,
+    "wrong_text_per_1k": 0.0,
+    "cosmetic_per_1k_ci95_by_book": null,
+    "misleads_per_1k_ci95_by_book": null,
+    "wrong_text_per_1k_ci95_by_book": null,
+    "cosmetic_per_1k_posterior": [
+     2.8404,
+     5.1098,
+     7.8841
+    ],
+    "misleads_per_1k_posterior": [
+     0.235,
+     1.6561,
+     4.1136
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.0045,
+     0.6567,
+     2.4902
+    ],
+    "cosmetic_per_1k_gamma": [
+     10.905,
+     2.134
+    ],
+    "misleads_per_1k_gamma": [
+     1.604,
+     0.969
+    ],
+    "wrong_text_per_1k_gamma": [
+     0.549,
+     0.836
+    ],
+    "class_mix": {
+     "O7:misleads": 1
+    },
+    "accept": "9/9",
+    "wrong_text_pages": "0/9",
+    "classes_k_of_n": {
+     "O8": "4/9",
+     "O7": "1/9",
+     "O6": "1/9",
+     "T6": "1/9",
+     "O11": "1/9"
+    },
+    "listed": true,
+    "how": {
+     "agy-reread-lite-7853": 9
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w1": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261123-5-uniform": 3
+    },
+    "thin": true
+   },
+   "lite": {
+    "task": "ocr",
+    "pages": 492,
+    "books": 73,
+    "words": 118249,
+    "words_own_text_share": 0.86,
+    "fidelity_mean": 4.1,
+    "median_words_per_page": 226.0,
+    "cosmetic_per_1k": 7.408,
+    "misleads_per_1k": 2.452,
+    "wrong_text_per_1k": 1.387,
+    "cosmetic_per_1k_ci95_by_book": [
+     6.369,
+     8.538
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     1.976,
+     3.003
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     0.934,
+     1.881
+    ],
+    "cosmetic_per_1k_posterior": [
+     6.518,
+     7.326,
+     8.1677
+    ],
+    "misleads_per_1k_posterior": [
+     2.0188,
+     2.4745,
+     2.9638
+    ],
+    "wrong_text_per_1k_posterior": [
+     1.0885,
+     1.3982,
+     1.7512
+    ],
+    "cosmetic_per_1k_gamma": [
+     210.918,
+     28.79
+    ],
+    "misleads_per_1k_gamma": [
+     75.508,
+     30.514
+    ],
+    "wrong_text_per_1k_gamma": [
+     48.801,
+     34.902
+    ],
+    "class_mix": {
+     "O6:misleads": 161,
+     "O6:wrong_text": 57,
+     "O7:misleads": 36,
+     "O5:wrong_text": 28,
+     "O7:wrong_text": 27,
+     "O12:misleads": 23
+    },
+    "accept": "397/492",
+    "wrong_text_pages": "89/492",
+    "classes_k_of_n": {
+     "O16": "1/492",
+     "O8": "151/492",
+     "O6": "231/492",
+     "O12": "44/492",
+     "O11": "142/492",
+     "O1": "12/492",
+     "E2": "114/492",
+     "O10": "20/492",
+     "O5": "74/492",
+     "O4": "9/492",
+     "O9": "26/492",
+     "O7": "36/492",
+     "O17": "8/492",
+     "I4": "17/492",
+     "D1": "4/492",
+     "O15": "2/492",
+     "I6": "2/492",
+     "I1": "7/492",
+     "O2": "1/492",
+     "O18": "1/492",
+     "T6": "1/492",
+     "I2": "1/492",
+     "O13": "5/492",
+     "I3": "2/492"
+    },
+    "listed": true,
+    "how": {
+     "model": 492
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-2026-11-10-8478-w0": 1,
+     "test:qa:paired-fifths-check:pfc-2026-11-10-8478-w2": 7,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w2": 2,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w1": 24,
+     "test:qa:paired-fifths-check:pf-daily-20261115-risk": 12,
+     "test:qa:paired-fifths-check:pf-daily-20261116-uniform": 12,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261117-5-risk": 3,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261118-1-risk": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261118-uniform": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261119-uniform": 3,
+     "test:qa:paired-fifths-check:pf-daily-20261119-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-risk": 14,
+     "test:qa:paired-fifths-check:spare-pf-20261119-4-uniform": 10,
+     "test:qa:paired-fifths-check:qs-weekly-20261119-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-8-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-risk": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-uniform": 16,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-uniform": 17,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-risk": 11,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 17,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-risk": 16,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-8-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261120-9-risk": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261121-1-uniform": 13,
+     "test:qa:paired-fifths-check:pf-daily-20261121-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261122-1-uniform": 19,
+     "test:qa:paired-fifths-check:spare-pf-20261122-3-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261122-4-uniform": 21,
+     "test:qa:paired-fifths-check:spare-pf-20261123-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261123-3-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261123-5-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261123-4-uniform": 6,
+     "test:qa:paired-fifths-check:pf-daily-20261124-risk": 27,
+     "test:qa:paired-fifths-check:pf-daily-20261125-risk": 10,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261126-uniform": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261126-repeat": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-1-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-2-risk": 25,
+     "test:qa:paired-fifths-check:pf-daily-20261127-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-4-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-4-repeat": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-5-uniform": 10
+    },
+    "thin": false
+   },
+   "lite>agy-flash-low": {
+    "task": "ocr",
+    "pages": 79,
+    "books": 17,
+    "words": 20380,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 4.52,
+    "median_words_per_page": 223,
+    "cosmetic_per_1k": 5.692,
+    "misleads_per_1k": 1.521,
+    "wrong_text_per_1k": 0.196,
+    "cosmetic_per_1k_ci95_by_book": [
+     4.213,
+     7.944
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     0.686,
+     2.528
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     0.0,
+     0.614
+    ],
+    "cosmetic_per_1k_posterior": [
+     4.4082,
+     5.6629,
+     6.9981
+    ],
+    "misleads_per_1k_posterior": [
+     0.9885,
+     1.62,
+     2.3674
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.0483,
+     0.2677,
+     0.6337
+    ],
+    "cosmetic_per_1k_gamma": [
+     52.099,
+     9.2
+    ],
+    "misleads_per_1k_gamma": [
+     14.442,
+     8.915
+    ],
+    "wrong_text_per_1k_gamma": [
+     1.975,
+     7.376
+    ],
+    "class_mix": {
+     "O6:misleads": 22,
+     "O8:misleads": 4,
+     "O6:wrong_text": 3,
+     "O7:misleads": 2,
+     "O17:misleads": 2,
+     "E2:misleads": 1
+    },
+    "accept": "75/79",
+    "wrong_text_pages": "4/79",
+    "classes_k_of_n": {
+     "O6": "25/79",
+     "O12": "9/79",
+     "O8": "25/79",
+     "E2": "13/79",
+     "O7": "3/79",
+     "O5": "8/79",
+     "O11": "36/79",
+     "O9": "3/79",
+     "O13": "2/79",
+     "O17": "3/79",
+     "O10": "1/79",
+     "D1": "1/79"
+    },
+    "listed": true,
+    "how": {
+     "agy-correct-lite-7558": 79
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w2": 5,
+     "test:qa:paired-fifths-check:pf-daily-20261115-risk": 7,
+     "test:qa:paired-fifths-check:pf-daily-20261116-risk": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261117-5-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261118-1-risk": 6,
+     "test:qa:paired-fifths-check:pf-daily-20261119-uniform": 7,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-risk": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261119-8-risk": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-risk": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 3,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-risk": 5,
+     "test:qa:paired-fifths-check:spare-pf-20261120-9-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261121-1-uniform": 5,
+     "test:qa:paired-fifths-check:pf-daily-20261122-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261122-4-uniform": 7,
+     "test:qa:paired-fifths-check:spare-pf-20261123-5-uniform": 3
+    },
+    "thin": false
+   }
+  },
+  "greek-flash3/manuscript": {
+   "3flash": {
+    "task": "ocr",
+    "pages": 360,
+    "books": 49,
+    "words": 123703,
+    "words_own_text_share": 0.9,
+    "fidelity_mean": 2.45,
+    "median_words_per_page": 302.5,
+    "cosmetic_per_1k": 2.692,
+    "misleads_per_1k": 8.415,
+    "wrong_text_per_1k": 10.242,
+    "cosmetic_per_1k_ci95_by_book": [
+     2.076,
+     3.429
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     7.015,
+     10.053
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     8.426,
+     12.172
+    ],
+    "cosmetic_per_1k_posterior": [
+     2.2894,
+     2.8296,
+     3.405
+    ],
+    "misleads_per_1k_posterior": [
+     7.0853,
+     8.3652,
+     9.689
+    ],
+    "wrong_text_per_1k_posterior": [
+     8.6964,
+     10.1919,
+     11.7639
+    ],
+    "cosmetic_per_1k_gamma": [
+     69.823,
+     24.676
+    ],
+    "misleads_per_1k_gamma": [
+     109.535,
+     13.094
+    ],
+    "wrong_text_per_1k_gamma": [
+     118.491,
+     11.626
+    ],
+    "class_mix": {
+     "O6:wrong_text": 697,
+     "O6:misleads": 663,
+     "O1:wrong_text": 302,
+     "O12:misleads": 105,
+     "O1:misleads": 79,
+     "O5:wrong_text": 69
+    },
+    "accept": "59/360",
+    "wrong_text_pages": "300/360",
+    "classes_k_of_n": {
+     "O11": "56/360",
+     "O12": "159/360",
+     "O5": "103/360",
+     "O8": "56/360",
+     "O7": "74/360",
+     "O6": "288/360",
+     "O9": "13/360",
+     "O3": "38/360",
+     "I4": "17/360",
+     "O1": "186/360",
+     "O4": "42/360",
+     "I1": "28/360",
+     "O15": "5/360",
+     "O10": "3/360",
+     "E2": "28/360",
+     "D1": "6/360",
+     "T5": "3/360",
+     "O13": "9/360",
+     "O17": "8/360",
+     "O18": "1/360",
+     "I3": "24/360",
+     "O14": "4/360",
+     "O2": "2/360"
+    },
+    "listed": true,
+    "how": {
+     "model": 360
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-2026-11-10-8478-w2": 6,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w1": 20,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w2": 17,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w0": 16,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-uniform": 13,
+     "test:qa:paired-fifths-check:spare-pf-20261120-2-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261116-risk": 3,
+     "test:qa:paired-fifths-check:spare-pf-20261120-9-uniform": 12,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261117-5-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-risk": 7,
+     "test:qa:paired-fifths-check:spare-pf-20261118-1-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261118-2-uniform": 16,
+     "test:qa:paired-fifths-check:spare-pf-20261118-2-risk": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261118-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261118-risk": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261119-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-6-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261119-7-uniform": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-uniform": 9,
+     "test:qa:paired-fifths-check:pf-daily-20261120-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 13,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-risk": 9,
+     "test:qa:paired-fifths-check:pf-daily-20261125-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261122-1-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261122-4-risk": 30,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-2-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-3-uniform": 16,
+     "test:qa:paired-fifths-check:pf-daily-20261124-uniform": 11
+    },
+    "thin": false
+   }
+  },
+  "greek-flash3/print": {
+   "3flash": {
+    "task": "ocr",
+    "pages": 666,
+    "books": 77,
+    "words": 272525,
+    "words_own_text_share": 0.96,
+    "fidelity_mean": 3.99,
+    "median_words_per_page": 361.0,
+    "cosmetic_per_1k": 3.574,
+    "misleads_per_1k": 3.141,
+    "wrong_text_per_1k": 1.504,
+    "cosmetic_per_1k_ci95_by_book": [
+     3.08,
+     4.117
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     2.404,
+     3.895
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     1.037,
+     1.973
+    ],
+    "cosmetic_per_1k_posterior": [
+     3.1463,
+     3.629,
+     4.1068
+    ],
+    "misleads_per_1k_posterior": [
+     2.5712,
+     3.1631,
+     3.8249
+    ],
+    "wrong_text_per_1k_posterior": [
+     1.1632,
+     1.5172,
+     1.8934
+    ],
+    "cosmetic_per_1k_gamma": [
+     153.112,
+     42.192
+    ],
+    "misleads_per_1k_gamma": [
+     74.621,
+     23.591
+    ],
+    "wrong_text_per_1k_gamma": [
+     45.612,
+     30.064
+    ],
+    "class_mix": {
+     "O6:misleads": 666,
+     "O6:wrong_text": 276,
+     "O12:misleads": 50,
+     "O7:wrong_text": 46,
+     "O7:misleads": 45,
+     "O5:wrong_text": 28
+    },
+    "accept": "471/666",
+    "wrong_text_pages": "181/666",
+    "classes_k_of_n": {
+     "O6": "337/666",
+     "O10": "8/666",
+     "O7": "65/666",
+     "O12": "158/666",
+     "E2": "112/666",
+     "O17": "4/666",
+     "O8": "122/666",
+     "O11": "114/666",
+     "O15": "6/666",
+     "O5": "93/666",
+     "I4": "11/666",
+     "O9": "20/666",
+     "T6": "3/666",
+     "O1": "25/666",
+     "O14": "3/666",
+     "O4": "9/666",
+     "D1": "17/666",
+     "O13": "7/666",
+     "I1": "8/666",
+     "O3": "5/666",
+     "I6": "10/666",
+     "I2": "2/666"
+    },
+    "listed": true,
+    "how": {
+     "model": 666
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w0": 3,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w1": 30,
+     "test:qa:paired-fifths-check:pf-daily-20261115-uniform": 3,
+     "test:qa:paired-fifths-check:pf-daily-20261115-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261116-risk": 7,
+     "test:qa:paired-fifths-check:pf-daily-20261117-risk": 16,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-uniform": 7,
+     "test:qa:paired-fifths-check:agy-cal-553-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-uniform": 14,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-risk": 3,
+     "test:qa:paired-fifths-check:spare-pf-20261118-3-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261118-uniform": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261119-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-risk": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261119-3-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261119-6-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-7-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261119-8-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-10-uniform": 10,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 37,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-risk": 60,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-uniform": 17,
+     "test:qa:paired-fifths-check:spare-pf-20261120-2-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-uniform": 19,
+     "test:qa:paired-fifths-check:pf-daily-20261120-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-3-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261120-8-uniform": 19,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-risk": 27,
+     "test:qa:paired-fifths-check:pf-daily-20261121-risk": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261122-1-risk": 78,
+     "test:qa:paired-fifths-check:spare-pf-20261122-3-risk": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261124-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-2-uniform": 9,
+     "test:qa:paired-fifths-check:pf-daily-20261125-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261126-gex45-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-2-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-1-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-3-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-main-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-5-uniform": 10
+    },
+    "thin": false
+   }
+  },
+  "greek-flash3/unknown": {
+   "3flash": {
+    "task": "ocr",
+    "pages": 968,
+    "books": 99,
+    "words": 346778,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 3.05,
+    "median_words_per_page": 303.0,
+    "cosmetic_per_1k": 3.518,
+    "misleads_per_1k": 6.044,
+    "wrong_text_per_1k": 5.785,
+    "cosmetic_per_1k_ci95_by_book": [
+     3.004,
+     4.144
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     5.079,
+     7.165
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     4.74,
+     6.859
+    ],
+    "cosmetic_per_1k_posterior": [
+     3.1081,
+     3.5781,
+     4.081
+    ],
+    "misleads_per_1k_posterior": [
+     5.1448,
+     6.0378,
+     6.9588
+    ],
+    "wrong_text_per_1k_posterior": [
+     4.8625,
+     5.7793,
+     6.7662
+    ],
+    "cosmetic_per_1k_gamma": [
+     142.516,
+     39.83
+    ],
+    "misleads_per_1k_gamma": [
+     119.977,
+     19.871
+    ],
+    "wrong_text_per_1k_gamma": [
+     98.597,
+     17.06
+    ],
+    "class_mix": {
+     "O6:misleads": 1419,
+     "O6:wrong_text": 1062,
+     "O1:wrong_text": 461,
+     "O12:misleads": 179,
+     "O7:wrong_text": 137,
+     "O5:wrong_text": 113
+    },
+    "accept": "364/968",
+    "wrong_text_pages": "578/968",
+    "classes_k_of_n": {
+     "O7": "156/968",
+     "O17": "15/968",
+     "O14": "12/968",
+     "O4": "63/968",
+     "O5": "221/968",
+     "O6": "686/968",
+     "O11": "164/968",
+     "O12": "332/968",
+     "O1": "295/968",
+     "I4": "13/968",
+     "O16": "12/968",
+     "O3": "54/968",
+     "O10": "4/968",
+     "O8": "177/968",
+     "D1": "27/968",
+     "O9": "24/968",
+     "E2": "103/968",
+     "O13": "28/968",
+     "O15": "6/968",
+     "I1": "37/968",
+     "I3": "38/968",
+     "O18": "1/968",
+     "T5": "1/968",
+     "T6": "4/968",
+     "I6": "8/968",
+     "I7": "6/968",
+     "I2": "2/968"
+    },
+    "listed": true,
+    "how": {
+     "model": 968
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-2026-11-10-8478-w1": 8,
+     "test:qa:paired-fifths-check:pfc-2026-11-10-8478-w2": 8,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w0": 17,
+     "test:qa:paired-fifths-check:spare-pf-20261119-10-uniform": 8,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w2": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261115-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-risk": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261116-risk": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261117-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261117-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-uniform": 30,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-uniform": 50,
+     "test:qa:paired-fifths-check:qs-weekly-20261119-uniform": 28,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-risk": 5,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-2-uniform": 5,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-5-risk": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-risk": 40,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-risk": 15,
+     "test:qa:paired-fifths-check:spare-pf-20261118-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261118-2-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261118-risk": 20,
+     "test:qa:paired-fifths-check:pf-daily-20261119-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261119-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-3-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-4-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261119-5-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-6-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-uniform": 30,
+     "test:qa:paired-fifths-check:spare-pf-20261119-6-risk": 40,
+     "test:qa:paired-fifths-check:spare-pf-20261119-8-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-9-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261119-9-risk": 10,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 39,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-risk": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-uniform": 40,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 30,
+     "test:qa:paired-fifths-check:spare-pf-20261120-8-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-risk": 20,
+     "test:qa:paired-fifths-check:pf-daily-20261121-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261122-1-risk": 30,
+     "test:qa:paired-fifths-check:spare-pf-20261122-2-risk": 47,
+     "test:qa:paired-fifths-check:spare-pf-20261122-4-risk": 38,
+     "test:qa:paired-fifths-check:pf-daily-20261124-uniform": 19,
+     "test:qa:paired-fifths-check:pf-daily-20261126-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-4-uniform": 10
+    },
+    "thin": false
+   }
+  },
+  "greek-lite/manuscript": {
+   "lite": {
+    "task": "ocr",
+    "pages": 129,
+    "books": 34,
+    "words": 34155,
+    "words_own_text_share": 0.91,
+    "fidelity_mean": 2.05,
+    "median_words_per_page": 261,
+    "cosmetic_per_1k": 2.254,
+    "misleads_per_1k": 10.657,
+    "wrong_text_per_1k": 15.576,
+    "cosmetic_per_1k_ci95_by_book": [
+     1.419,
+     3.28
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     8.165,
+     13.358
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     11.303,
+     20.407
+    ],
+    "cosmetic_per_1k_posterior": [
+     1.8825,
+     2.5541,
+     3.3371
+    ],
+    "misleads_per_1k_posterior": [
+     7.8406,
+     10.3689,
+     13.1655
+    ],
+    "wrong_text_per_1k_posterior": [
+     11.0318,
+     15.0733,
+     19.4932
+    ],
+    "cosmetic_per_1k_gamma": [
+     33.515,
+     13.122
+    ],
+    "misleads_per_1k_gamma": [
+     41.566,
+     4.009
+    ],
+    "wrong_text_per_1k_gamma": [
+     35.291,
+     2.341
+    ],
+    "class_mix": {
+     "O6:wrong_text": 386,
+     "O6:misleads": 241,
+     "O1:wrong_text": 64,
+     "O12:misleads": 43,
+     "O5:wrong_text": 31,
+     "O1:misleads": 23
+    },
+    "accept": "9/129",
+    "wrong_text_pages": "120/129",
+    "classes_k_of_n": {
+     "E2": "6/129",
+     "O6": "113/129",
+     "O1": "60/129",
+     "O12": "50/129",
+     "O5": "50/129",
+     "O11": "9/129",
+     "O7": "20/129",
+     "O9": "3/129",
+     "I4": "5/129",
+     "O4": "25/129",
+     "O14": "4/129",
+     "O15": "6/129",
+     "O8": "11/129",
+     "O13": "4/129",
+     "O17": "2/129",
+     "I3": "6/129",
+     "I1": "5/129",
+     "I6": "1/129",
+     "O18": "1/129",
+     "D1": "1/129"
+    },
+    "listed": true,
+    "how": {
+     "model": 129
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w1": 10,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w0": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-2-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-uniform": 7,
+     "test:qa:paired-fifths-check:spare-pf-20261117-5-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261118-1-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261118-2-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261118-2-risk": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261118-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261119-5-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261119-6-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261119-7-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261119-8-uniform": 5,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-uniform": 11,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-uniform": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261120-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 5,
+     "test:qa:paired-fifths-check:spare-pf-20261120-9-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-risk": 1,
+     "test:qa:paired-fifths-check:pf-daily-20261125-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261122-4-risk": 19,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-3-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-2-uniform": 2
+    },
+    "thin": false
+   }
+  },
+  "greek-lite/print": {
+   "lite": {
+    "task": "ocr",
+    "pages": 29,
+    "books": 11,
+    "words": 12356,
+    "words_own_text_share": 0.96,
+    "fidelity_mean": 3.55,
+    "median_words_per_page": 440,
+    "cosmetic_per_1k": 5.099,
+    "misleads_per_1k": 2.994,
+    "wrong_text_per_1k": 2.914,
+    "cosmetic_per_1k_ci95_by_book": [
+     2.935,
+     6.84
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     0.705,
+     8.487
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     0.768,
+     8.296
+    ],
+    "cosmetic_per_1k_posterior": [
+     3.8406,
+     5.1613,
+     6.628
+    ],
+    "misleads_per_1k_posterior": [
+     1.2186,
+     3.4812,
+     6.6468
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.8924,
+     3.1409,
+     6.3447
+    ],
+    "cosmetic_per_1k_gamma": [
+     37.792,
+     7.322
+    ],
+    "misleads_per_1k_gamma": [
+     3.958,
+     1.137
+    ],
+    "wrong_text_per_1k_gamma": [
+     3.122,
+     0.994
+    ],
+    "class_mix": {
+     "O6:wrong_text": 28,
+     "O6:misleads": 26,
+     "O5:misleads": 7,
+     "O5:wrong_text": 5,
+     "O1:wrong_text": 1,
+     "O12:misleads": 1
+    },
+    "accept": "14/29",
+    "wrong_text_pages": "15/29",
+    "classes_k_of_n": {
+     "O11": "7/29",
+     "O12": "10/29",
+     "O1": "2/29",
+     "O5": "14/29",
+     "O6": "19/29",
+     "E2": "7/29",
+     "O7": "2/29",
+     "O8": "1/29",
+     "T6": "1/29",
+     "O9": "1/29",
+     "O10": "1/29"
+    },
+    "listed": true,
+    "how": {
+     "model": 29
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w1": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261115-uniform": 1,
+     "test:qa:paired-fifths-check:pf-daily-20261117-risk": 3,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-uniform": 3,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261122-1-risk": 1,
+     "test:qa:paired-fifths-check:pf-daily-20261124-uniform": 9
+    },
+    "thin": false
+   }
+  },
+  "hebrew-flash3/manuscript": {
+   "3flash": {
+    "task": "ocr",
+    "pages": 208,
+    "books": 28,
+    "words": 62513,
+    "words_own_text_share": 0.86,
+    "fidelity_mean": 1.97,
+    "median_words_per_page": 307.5,
+    "cosmetic_per_1k": 1.712,
+    "misleads_per_1k": 6.287,
+    "wrong_text_per_1k": 12.061,
+    "cosmetic_per_1k_ci95_by_book": [
+     1.114,
+     2.453
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     4.555,
+     8.275
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     9.835,
+     14.898
+    ],
+    "cosmetic_per_1k_posterior": [
+     1.4537,
+     2.0014,
+     2.6182
+    ],
+    "misleads_per_1k_posterior": [
+     4.8205,
+     6.2618,
+     7.8737
+    ],
+    "wrong_text_per_1k_posterior": [
+     9.8015,
+     11.9389,
+     14.246
+    ],
+    "cosmetic_per_1k_gamma": [
+     31.743,
+     15.861
+    ],
+    "misleads_per_1k_gamma": [
+     45.594,
+     7.281
+    ],
+    "wrong_text_per_1k_gamma": [
+     76.698,
+     6.424
+    ],
+    "class_mix": {
+     "O6:wrong_text": 260,
+     "O6:misleads": 253,
+     "O1:wrong_text": 224,
+     "O5:wrong_text": 66,
+     "O3:wrong_text": 53,
+     "O4:wrong_text": 47
+    },
+    "accept": "7/208",
+    "wrong_text_pages": "194/208",
+    "classes_k_of_n": {
+     "O1": "126/208",
+     "O17": "5/208",
+     "O5": "87/208",
+     "O3": "49/208",
+     "O6": "135/208",
+     "O8": "22/208",
+     "O12": "60/208",
+     "O14": "1/208",
+     "O2": "8/208",
+     "I1": "41/208",
+     "O18": "4/208",
+     "O11": "36/208",
+     "O7": "34/208",
+     "O4": "42/208",
+     "O9": "3/208",
+     "E2": "20/208",
+     "O13": "6/208",
+     "O10": "4/208",
+     "O15": "5/208",
+     "I4": "2/208",
+     "I3": "6/208",
+     "I6": "2/208",
+     "D1": "2/208",
+     "O16": "2/208"
+    },
+    "listed": true,
+    "how": {
+     "model": 208
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w0": 27,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-uniform": 14,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w2": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-uniform": 11,
+     "test:qa:paired-fifths-check:pf-daily-20261117-risk": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261117-1-uniform": 13,
+     "test:qa:paired-fifths-check:spare-pf-20261117-5-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261118-1-uniform": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261118-2-uniform": 6,
+     "test:qa:paired-fifths-check:pf-daily-20261119-uniform": 11,
+     "test:qa:paired-fifths-check:spare-pf-20261119-4-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261119-5-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261119-8-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 13,
+     "test:qa:paired-fifths-check:pf-daily-20261124-risk": 1,
+     "test:qa:paired-fifths-check:pf-daily-20261125-uniform": 7
+    },
+    "thin": false
+   }
+  },
+  "hebrew-flash3/print": {
+   "3flash": {
+    "task": "ocr",
+    "pages": 69,
+    "books": 9,
+    "words": 42571,
+    "words_own_text_share": 0.94,
+    "fidelity_mean": 3.06,
+    "median_words_per_page": 561,
+    "cosmetic_per_1k": 2.466,
+    "misleads_per_1k": 4.745,
+    "wrong_text_per_1k": 3.03,
+    "cosmetic_per_1k_ci95_by_book": [
+     1.636,
+     3.941
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     2.715,
+     6.53
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     1.754,
+     4.344
+    ],
+    "cosmetic_per_1k_posterior": [
+     2.0022,
+     3.118,
+     4.4264
+    ],
+    "misleads_per_1k_posterior": [
+     3.5297,
+     4.7683,
+     6.162
+    ],
+    "wrong_text_per_1k_posterior": [
+     2.1754,
+     3.053,
+     4.0433
+    ],
+    "cosmetic_per_1k_gamma": [
+     17.579,
+     5.638
+    ],
+    "misleads_per_1k_gamma": [
+     33.284,
+     6.98
+    ],
+    "wrong_text_per_1k_gamma": [
+     28.624,
+     9.376
+    ],
+    "class_mix": {
+     "O6:misleads": 143,
+     "O6:wrong_text": 63,
+     "O7:wrong_text": 23,
+     "O7:misleads": 20,
+     "O5:wrong_text": 18,
+     "O12:misleads": 10
+    },
+    "accept": "21/69",
+    "wrong_text_pages": "44/69",
+    "classes_k_of_n": {
+     "O6": "51/69",
+     "E2": "21/69",
+     "O11": "26/69",
+     "O5": "22/69",
+     "O7": "24/69",
+     "O8": "13/69",
+     "D1": "2/69",
+     "I3": "10/69",
+     "O12": "14/69",
+     "I4": "1/69",
+     "O4": "7/69",
+     "O1": "8/69",
+     "O10": "1/69",
+     "O9": "1/69",
+     "I6": "1/69",
+     "O3": "4/69",
+     "O14": "1/69",
+     "O17": "1/69",
+     "O15": "1/69",
+     "O2": "1/69"
+    },
+    "listed": true,
+    "how": {
+     "model": 69
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-uniform": 9,
+     "test:qa:paired-fifths-check:agy-cal-553-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261119-5-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-2-repeat": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261124-uniform": 6,
+     "test:qa:paired-fifths-check:pf-daily-20261124-risk": 9
+    },
+    "thin": false
+   }
+  },
+  "hebrew-flash3/unknown": {
+   "3flash": {
+    "task": "ocr",
+    "pages": 527,
+    "books": 54,
+    "words": 170283,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 2.54,
+    "median_words_per_page": 243,
+    "cosmetic_per_1k": 3.148,
+    "misleads_per_1k": 7.675,
+    "wrong_text_per_1k": 9.155,
+    "cosmetic_per_1k_ci95_by_book": [
+     2.42,
+     4.002
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     6.117,
+     9.619
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     7.138,
+     11.538
+    ],
+    "cosmetic_per_1k_posterior": [
+     2.6024,
+     3.3182,
+     4.0745
+    ],
+    "misleads_per_1k_posterior": [
+     6.0485,
+     7.6116,
+     9.2725
+    ],
+    "wrong_text_per_1k_posterior": [
+     7.4372,
+     9.0999,
+     10.9017
+    ],
+    "cosmetic_per_1k_gamma": [
+     55.308,
+     16.668
+    ],
+    "misleads_per_1k_gamma": [
+     58.559,
+     7.693
+    ],
+    "wrong_text_per_1k_gamma": [
+     76.423,
+     8.398
+    ],
+    "class_mix": {
+     "O6:misleads": 811,
+     "O6:wrong_text": 753,
+     "O1:wrong_text": 352,
+     "O12:misleads": 103,
+     "O5:wrong_text": 92,
+     "O7:misleads": 89
+    },
+    "accept": "120/527",
+    "wrong_text_pages": "381/527",
+    "classes_k_of_n": {
+     "O11": "176/527",
+     "O1": "213/527",
+     "O16": "6/527",
+     "O7": "128/527",
+     "O6": "377/527",
+     "O12": "158/527",
+     "I6": "27/527",
+     "I3": "32/527",
+     "O14": "5/527",
+     "O5": "168/527",
+     "O15": "12/527",
+     "O17": "16/527",
+     "O3": "73/527",
+     "O4": "59/527",
+     "O13": "15/527",
+     "I1": "58/527",
+     "O2": "10/527",
+     "E2": "61/527",
+     "O8": "69/527",
+     "O9": "18/527",
+     "D1": "8/527",
+     "I4": "10/527",
+     "T5": "2/527",
+     "O10": "12/527",
+     "T14": "1/527",
+     "I7": "1/527"
+    },
+    "listed": true,
+    "how": {
+     "model": 527
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-2026-11-10-8478-w2": 10,
+     "test:qa:paired-fifths-check:spare-pf-smoke-197-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261117-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-uniform": 19,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261117-5-uniform": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261117-1-uniform": 40,
+     "test:qa:paired-fifths-check:spare-pf-20261118-1-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261118-2-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261118-3-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261118-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261119-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-1-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261120-2-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-4-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-7-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261119-9-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261119-10-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-10-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-2-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-uniform": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-9-uniform": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261125-uniform": 10,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 29,
+     "test:qa:paired-fifths-check:spare-pf-20261122-5-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-2-risk": 9,
+     "test:qa:paired-fifths-check:pf-daily-20261126-risk": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-2-risk": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261127-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-3-risk": 8
+    },
+    "thin": false
+   }
+  },
+  "italian-lite/manuscript": {
+   "lite": {
+    "task": "ocr",
+    "pages": 54,
+    "books": 7,
+    "words": 9725,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 3.26,
+    "median_words_per_page": 160.5,
+    "cosmetic_per_1k": 9.871,
+    "misleads_per_1k": 9.46,
+    "wrong_text_per_1k": 6.067,
+    "cosmetic_per_1k_ci95_by_book": [
+     6.319,
+     14.14
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     6.71,
+     11.914
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     4.209,
+     7.121
+    ],
+    "cosmetic_per_1k_posterior": [
+     6.0671,
+     8.3635,
+     11.0441
+    ],
+    "misleads_per_1k_posterior": [
+     6.9554,
+     9.2527,
+     11.8165
+    ],
+    "wrong_text_per_1k_posterior": [
+     4.6674,
+     6.0507,
+     7.6595
+    ],
+    "cosmetic_per_1k_gamma": [
+     29.788,
+     3.562
+    ],
+    "misleads_per_1k_gamma": [
+     39.654,
+     4.286
+    ],
+    "wrong_text_per_1k_gamma": [
+     46.199,
+     7.635
+    ],
+    "class_mix": {
+     "O6:misleads": 65,
+     "O6:wrong_text": 32,
+     "O7:wrong_text": 14,
+     "O7:misleads": 10,
+     "O5:misleads": 7,
+     "O5:wrong_text": 6
+    },
+    "accept": "21/54",
+    "wrong_text_pages": "32/54",
+    "classes_k_of_n": {
+     "E2": "4/54",
+     "O6": "40/54",
+     "O7": "16/54",
+     "O5": "14/54",
+     "I4": "8/54",
+     "O17": "3/54",
+     "O12": "10/54",
+     "O11": "4/54",
+     "O8": "8/54",
+     "O4": "1/54",
+     "O15": "1/54",
+     "O9": "1/54",
+     "O1": "1/54"
+    },
+    "listed": true,
+    "how": {
+     "model": 54
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w0": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261115-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-2-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-1-risk": 4
+    },
+    "thin": false
+   }
+  },
+  "italian-lite/print": {
+   "agy-flash-low-read": {
+    "task": "ocr",
+    "pages": 1,
+    "books": 1,
+    "words": 253,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 5,
+    "median_words_per_page": 253,
+    "cosmetic_per_1k": 3.953,
+    "misleads_per_1k": 0.0,
+    "wrong_text_per_1k": 0.0,
+    "cosmetic_per_1k_ci95_by_book": null,
+    "misleads_per_1k_ci95_by_book": null,
+    "wrong_text_per_1k_ci95_by_book": null,
+    "cosmetic_per_1k_posterior": [
+     2.5251,
+     5.3393,
+     9.1681
+    ],
+    "misleads_per_1k_posterior": [
+     0.3183,
+     3.8169,
+     10.4863
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.0179,
+     2.6772,
+     10.0386
+    ],
+    "cosmetic_per_1k_gamma": [
+     7.155,
+     1.34
+    ],
+    "misleads_per_1k_gamma": [
+     1.221,
+     0.32
+    ],
+    "wrong_text_per_1k_gamma": [
+     0.549,
+     0.205
+    ],
+    "class_mix": {},
+    "accept": "1/1",
+    "wrong_text_pages": "0/1",
+    "classes_k_of_n": {
+     "O6": "1/1"
+    },
+    "listed": true,
+    "how": {
+     "agy-reread-lite-7853": 1
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-3-uniform": 1
+    },
+    "thin": true
+   },
+   "lite": {
+    "task": "ocr",
+    "pages": 164,
+    "books": 30,
+    "words": 51665,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 3.74,
+    "median_words_per_page": 267.0,
+    "cosmetic_per_1k": 5.652,
+    "misleads_per_1k": 2.613,
+    "wrong_text_per_1k": 2.148,
+    "cosmetic_per_1k_ci95_by_book": [
+     4.526,
+     7.258
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     1.817,
+     3.457
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     0.918,
+     3.622
+    ],
+    "cosmetic_per_1k_posterior": [
+     4.6226,
+     5.6369,
+     6.7271
+    ],
+    "misleads_per_1k_posterior": [
+     2.0387,
+     2.6499,
+     3.3154
+    ],
+    "wrong_text_per_1k_posterior": [
+     1.3944,
+     2.1898,
+     3.1073
+    ],
+    "cosmetic_per_1k_gamma": [
+     81.967,
+     14.541
+    ],
+    "misleads_per_1k_gamma": [
+     45.853,
+     17.304
+    ],
+    "wrong_text_per_1k_gamma": [
+     16.443,
+     7.509
+    ],
+    "class_mix": {
+     "O6:misleads": 57,
+     "O7:misleads": 42,
+     "O7:wrong_text": 42,
+     "O5:wrong_text": 27,
+     "O5:misleads": 16,
+     "O6:wrong_text": 15
+    },
+    "accept": "110/164",
+    "wrong_text_pages": "49/164",
+    "classes_k_of_n": {
+     "E2": "46/164",
+     "I4": "8/164",
+     "O6": "83/164",
+     "I1": "10/164",
+     "O5": "57/164",
+     "O7": "33/164",
+     "O11": "47/164",
+     "O18": "1/164",
+     "O8": "48/164",
+     "O12": "11/164",
+     "O9": "12/164",
+     "D1": "2/164",
+     "O1": "3/164",
+     "O17": "6/164",
+     "O13": "3/164",
+     "O4": "3/164",
+     "O10": "2/164"
+    },
+    "listed": true,
+    "how": {
+     "model": 164
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pf-daily-20261115-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261116-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261119-3-uniform": 9,
+     "test:qa:paired-fifths-check:qs-weekly-20261119-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-3-uniform": 13,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261120-2-uniform": 11,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-uniform": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261120-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261120-8-uniform": 16,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-risk": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261121-risk": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-uniform": 4,
+     "test:qa:paired-fifths-check:pf-daily-20261124-uniform": 1,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-2-risk": 8
+    },
+    "thin": false
+   }
+  },
+  "japanese-manuscript-845/manuscript": {
+   "ndl-koten-v3": {
+    "task": "ocr",
+    "pages": 5,
+    "books": 1,
+    "words": 46,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 3.2,
+    "median_words_per_page": 9,
+    "cosmetic_per_1k": 65.217,
+    "misleads_per_1k": 130.435,
+    "wrong_text_per_1k": 108.696,
+    "cosmetic_per_1k_ci95_by_book": null,
+    "misleads_per_1k_ci95_by_book": null,
+    "wrong_text_per_1k_ci95_by_book": null,
+    "cosmetic_per_1k_posterior": [
+     3.3152,
+     6.5105,
+     10.5696
+    ],
+    "misleads_per_1k_posterior": [
+     4.4787,
+     14.6203,
+     29.4868
+    ],
+    "wrong_text_per_1k_posterior": [
+     4.0267,
+     18.8414,
+     42.3708
+    ],
+    "cosmetic_per_1k_gamma": [
+     8.092,
+     1.243
+    ],
+    "misleads_per_1k_gamma": [
+     3.519,
+     0.241
+    ],
+    "wrong_text_per_1k_gamma": [
+     2.41,
+     0.128
+    ],
+    "class_mix": {
+     "O6:wrong_text": 5,
+     "O6:misleads": 4,
+     "O12:misleads": 1,
+     "O5:misleads": 1
+    },
+    "accept": "1/5",
+    "wrong_text_pages": "4/5",
+    "classes_k_of_n": {
+     "O6": "5/5",
+     "E2": "1/5",
+     "O5": "1/5",
+     "O12": "1/5"
+    },
+    "listed": true,
+    "how": {
+     "ndl-koten-2026-09": 5
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pf-daily-20261115-uniform": 5
+    },
+    "thin": true
+   }
+  },
+  "korean-lite/manuscript": {
+   "lite": {
+    "task": "ocr",
+    "pages": 200,
+    "books": 36,
+    "words": 39431,
+    "words_own_text_share": 0.99,
+    "fidelity_mean": 2.62,
+    "median_words_per_page": 172.5,
+    "cosmetic_per_1k": 4.54,
+    "misleads_per_1k": 13.213,
+    "wrong_text_per_1k": 12.199,
+    "cosmetic_per_1k_ci95_by_book": [
+     3.458,
+     5.842
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     11.222,
+     15.624
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     9.885,
+     15.063
+    ],
+    "cosmetic_per_1k_posterior": [
+     3.8471,
+     4.5985,
+     5.3823
+    ],
+    "misleads_per_1k_posterior": [
+     11.0705,
+     13.0182,
+     15.1148
+    ],
+    "wrong_text_per_1k_posterior": [
+     9.6429,
+     12.0496,
+     14.7182
+    ],
+    "cosmetic_per_1k_gamma": [
+     89.031,
+     19.361
+    ],
+    "misleads_per_1k_gamma": [
+     115.405,
+     8.865
+    ],
+    "wrong_text_per_1k_gamma": [
+     64.954,
+     5.391
+    ],
+    "class_mix": {
+     "O6:misleads": 379,
+     "O6:wrong_text": 211,
+     "O5:wrong_text": 138,
+     "O5:misleads": 59,
+     "O1:wrong_text": 37,
+     "O7:wrong_text": 31
+    },
+    "accept": "24/200",
+    "wrong_text_pages": "160/200",
+    "classes_k_of_n": {
+     "O5": "135/200",
+     "O6": "171/200",
+     "O12": "43/200",
+     "O11": "4/200",
+     "O7": "32/200",
+     "E2": "17/200",
+     "O2": "4/200",
+     "O1": "28/200",
+     "O4": "29/200",
+     "D1": "2/200",
+     "O15": "8/200",
+     "I1": "2/200",
+     "O8": "19/200",
+     "O17": "9/200",
+     "O9": "4/200",
+     "O10": "11/200",
+     "O3": "3/200",
+     "I6": "1/200",
+     "I3": "2/200",
+     "O16": "1/200",
+     "O14": "1/200"
+    },
+    "listed": true,
+    "how": {
+     "model": 200
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w0": 5,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-5-uniform": 4,
+     "test:qa:paired-fifths-check:agy-cal-553-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261118-2-uniform": 1,
+     "test:qa:paired-fifths-check:pf-daily-20261119-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261119-1-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-4-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261119-6-uniform": 7,
+     "test:qa:paired-fifths-check:qs-weekly-20261119-uniform": 5,
+     "test:qa:paired-fifths-check:spare-pf-20261119-8-uniform": 7,
+     "test:qa:paired-fifths-check:spare-pf-20261119-9-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-uniform": 3,
+     "test:qa:paired-fifths-check:spare-pf-20261120-2-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-uniform": 25,
+     "test:qa:paired-fifths-check:pf-daily-20261120-uniform": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261124-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261120-8-uniform": 7,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261120-9-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-uniform": 13,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-2-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-3-uniform": 4
+    },
+    "thin": false
+   }
+  },
+  "korean-lite/print": {
+   "lite": {
+    "task": "ocr",
+    "pages": 188,
+    "books": 33,
+    "words": 37254,
+    "words_own_text_share": 0.98,
+    "fidelity_mean": 2.83,
+    "median_words_per_page": 191.0,
+    "cosmetic_per_1k": 5.261,
+    "misleads_per_1k": 9.314,
+    "wrong_text_per_1k": 11.006,
+    "cosmetic_per_1k_ci95_by_book": [
+     3.983,
+     6.674
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     7.237,
+     11.63
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     8.332,
+     14.475
+    ],
+    "cosmetic_per_1k_posterior": [
+     4.2703,
+     5.2822,
+     6.4102
+    ],
+    "misleads_per_1k_posterior": [
+     7.0499,
+     9.1447,
+     11.5924
+    ],
+    "wrong_text_per_1k_posterior": [
+     7.8782,
+     10.7729,
+     14.2584
+    ],
+    "cosmetic_per_1k_gamma": [
+     65.157,
+     12.335
+    ],
+    "misleads_per_1k_gamma": [
+     46.146,
+     5.046
+    ],
+    "wrong_text_per_1k_gamma": [
+     31.056,
+     2.883
+    ],
+    "class_mix": {
+     "O6:misleads": 199,
+     "O6:wrong_text": 125,
+     "O5:wrong_text": 116,
+     "O5:misleads": 75,
+     "O7:wrong_text": 69,
+     "O1:wrong_text": 30
+    },
+    "accept": "34/188",
+    "wrong_text_pages": "145/188",
+    "classes_k_of_n": {
+     "O5": "133/188",
+     "O6": "148/188",
+     "O3": "2/188",
+     "O7": "34/188",
+     "E2": "20/188",
+     "O9": "6/188",
+     "O11": "12/188",
+     "O8": "17/188",
+     "O15": "7/188",
+     "O4": "21/188",
+     "O1": "20/188",
+     "O12": "38/188",
+     "O14": "3/188",
+     "O10": "22/188",
+     "O13": "3/188",
+     "O17": "17/188",
+     "T5": "3/188",
+     "I3": "4/188",
+     "I6": "1/188",
+     "D1": "2/188",
+     "I4": "2/188"
+    },
+    "listed": true,
+    "how": {
+     "model": 188
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pf-daily-20261115-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-uniform": 6,
+     "test:qa:paired-fifths-check:pf-daily-20261116-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-uniform": 12,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-uniform": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261118-2-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261118-3-uniform": 3,
+     "test:qa:paired-fifths-check:pf-daily-20261119-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261119-3-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261119-4-uniform": 6,
+     "test:qa:paired-fifths-check:qs-weekly-20261119-uniform": 5,
+     "test:qa:paired-fifths-check:spare-pf-20261119-8-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261119-9-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-uniform": 17,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261120-2-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-uniform": 7,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-uniform": 13,
+     "test:qa:paired-fifths-check:pf-daily-20261124-uniform": 16,
+     "test:qa:paired-fifths-check:spare-pf-20261120-8-uniform": 3,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261120-9-uniform": 4
+    },
+    "thin": false
+   }
+  },
+  "latin-blank/print": {
+   "agy-flash-low@4-written": {
+    "task": "ocr",
+    "pages": 414,
+    "books": 73,
+    "words": 108415,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 4.47,
+    "median_words_per_page": 257.5,
+    "cosmetic_per_1k": 4.815,
+    "misleads_per_1k": 1.153,
+    "wrong_text_per_1k": 0.489,
+    "cosmetic_per_1k_ci95_by_book": [
+     4.267,
+     5.43
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     0.793,
+     1.628
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     0.226,
+     0.864
+    ],
+    "cosmetic_per_1k_posterior": [
+     4.3769,
+     4.8281,
+     5.3045
+    ],
+    "misleads_per_1k_posterior": [
+     0.86,
+     1.1932,
+     1.5784
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.2309,
+     0.5334,
+     0.9176
+    ],
+    "cosmetic_per_1k_gamma": [
+     293.621,
+     60.815
+    ],
+    "misleads_per_1k_gamma": [
+     28.607,
+     23.975
+    ],
+    "wrong_text_per_1k_gamma": [
+     5.923,
+     11.104
+    ],
+    "class_mix": {
+     "O6:misleads": 75,
+     "O6:wrong_text": 31,
+     "O7:misleads": 19,
+     "O5:wrong_text": 10,
+     "O9:misleads": 7,
+     "O7:wrong_text": 7
+    },
+    "accept": "382/414",
+    "wrong_text_pages": "30/414",
+    "classes_k_of_n": {
+     "O9": "21/414",
+     "E2": "64/414",
+     "O11": "144/414",
+     "O5": "23/414",
+     "O12": "15/414",
+     "O6": "137/414",
+     "O8": "89/414",
+     "O7": "24/414",
+     "O10": "17/414",
+     "O17": "4/414",
+     "D1": "17/414",
+     "O1": "3/414",
+     "I1": "1/414",
+     "O13": "4/414",
+     "O4": "1/414",
+     "T6": "7/414",
+     "O2": "1/414",
+     "O3": "1/414",
+     "O14": "1/414"
+    },
+    "listed": true,
+    "how": {
+     "agy-first-read-7701": 414
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:agy-cal-553-uniform": 7,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-uniform": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261119-uniform": 3,
+     "test:qa:paired-fifths-check:spare-pf-20261119-3-uniform": 5,
+     "test:qa:paired-fifths-check:spare-pf-20261119-6-uniform": 2,
+     "test:qa:paired-fifths-check:qs-weekly-20261119-uniform": 24,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261121-1-uniform": 5,
+     "test:qa:paired-fifths-check:spare-pf-20261121-2-uniform": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261121-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261122-1-uniform": 28,
+     "test:qa:paired-fifths-check:spare-pf-20261122-2-uniform": 14,
+     "test:qa:paired-fifths-check:spare-pf-20261122-3-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261122-4-uniform": 21,
+     "test:qa:paired-fifths-check:spare-pf-20261122-5-uniform": 13,
+     "test:qa:paired-fifths-check:pf-daily-20261123-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261123-1-uniform": 38,
+     "test:qa:paired-fifths-check:spare-pf-20261123-2-uniform": 13,
+     "test:qa:paired-fifths-check:spare-pf-20261123-5-uniform": 27,
+     "test:qa:paired-fifths-check:spare-pf-20261123-3-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261123-4-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261123-6-uniform": 2,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 24,
+     "test:qa:paired-fifths-check:pf-daily-20261126-uniform": 30,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-1-uniform": 19,
+     "test:qa:paired-fifths-check:spare-pf-20261126-gex45-1-uniform": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-2-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-1-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-2-uniform": 15,
+     "test:qa:paired-fifths-check:pf-daily-20261127-uniform": 3,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-3-uniform": 16,
+     "test:qa:paired-fifths-check:spare-pf-20261127-main-1-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-4-uniform": 24,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-5-uniform": 20
+    },
+    "thin": false
+   },
+   "pero>agy-flash-low-written": {
+    "task": "ocr",
+    "pages": 2,
+    "books": 1,
+    "words": 858,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 4,
+    "median_words_per_page": 429.0,
+    "cosmetic_per_1k": 3.497,
+    "misleads_per_1k": 2.331,
+    "wrong_text_per_1k": 0.0,
+    "cosmetic_per_1k_ci95_by_book": null,
+    "misleads_per_1k_ci95_by_book": null,
+    "wrong_text_per_1k_ci95_by_book": null,
+    "cosmetic_per_1k_posterior": [
+     2.5051,
+     4.9841,
+     8.2049
+    ],
+    "misleads_per_1k_posterior": [
+     0.6158,
+     3.6022,
+     8.6323
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.0071,
+     1.2756,
+     4.9284
+    ],
+    "cosmetic_per_1k_gamma": [
+     8.092,
+     1.624
+    ],
+    "misleads_per_1k_gamma": [
+     1.987,
+     0.552
+    ],
+    "wrong_text_per_1k_gamma": [
+     0.549,
+     0.43
+    ],
+    "class_mix": {
+     "O6:misleads": 2
+    },
+    "accept": "2/2",
+    "wrong_text_pages": "0/2",
+    "classes_k_of_n": {
+     "O6": "2/2",
+     "E2": "1/2"
+    },
+    "listed": true,
+    "how": {
+     "pero-agy-first-read-7701": 2
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:spare-pf-20261123-5-uniform": 2
+    },
+    "thin": true
+   }
+  },
+  "latin-flash3/manuscript": {
+   "3flash": {
+    "task": "ocr",
+    "pages": 633,
+    "books": 99,
+    "words": 249968,
+    "words_own_text_share": 0.8,
+    "fidelity_mean": 2.82,
+    "median_words_per_page": 313,
+    "cosmetic_per_1k": 3.188,
+    "misleads_per_1k": 6.849,
+    "wrong_text_per_1k": 5.933,
+    "cosmetic_per_1k_ci95_by_book": [
+     2.565,
+     3.97
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     5.885,
+     8.015
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     5.192,
+     6.774
+    ],
+    "cosmetic_per_1k_posterior": [
+     2.754,
+     3.2873,
+     3.8651
+    ],
+    "misleads_per_1k_posterior": [
+     6.052,
+     6.8382,
+     7.6687
+    ],
+    "wrong_text_per_1k_posterior": [
+     5.3789,
+     5.9306,
+     6.515
+    ],
+    "cosmetic_per_1k_gamma": [
+     92.753,
+     28.215
+    ],
+    "misleads_per_1k_gamma": [
+     195.613,
+     28.606
+    ],
+    "wrong_text_per_1k_gamma": [
+     294.95,
+     49.734
+    ],
+    "class_mix": {
+     "O6:misleads": 1156,
+     "O6:wrong_text": 809,
+     "O1:wrong_text": 283,
+     "O12:misleads": 155,
+     "O7:misleads": 139,
+     "O7:wrong_text": 126
+    },
+    "accept": "162/633",
+    "wrong_text_pages": "438/633",
+    "classes_k_of_n": {
+     "O12": "227/633",
+     "O14": "14/633",
+     "O5": "173/633",
+     "O7": "157/633",
+     "O6": "524/633",
+     "O1": "183/633",
+     "O11": "68/633",
+     "I4": "14/633",
+     "O8": "107/633",
+     "O4": "62/633",
+     "O16": "11/633",
+     "O17": "16/633",
+     "O10": "8/633",
+     "I3": "39/633",
+     "D1": "11/633",
+     "O2": "4/633",
+     "O9": "16/633",
+     "E2": "76/633",
+     "I1": "20/633",
+     "I2": "1/633",
+     "O3": "22/633",
+     "O13": "10/633",
+     "T6": "2/633",
+     "O15": "4/633",
+     "O18": "1/633",
+     "T5": "2/633",
+     "T16": "1/633"
+    },
+    "listed": true,
+    "how": {
+     "model": 633
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-2026-11-10-8478-w1": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261119-9-uniform": 10,
+     "test:qa:paired-fifths-check:pfc-2026-11-10-8478-w0": 35,
+     "test:qa:paired-fifths-check:pfc-2026-11-10-8478-w2": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261119-8-uniform": 6,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w0": 68,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w2": 76,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w1": 23,
+     "test:qa:paired-fifths-check:qs-weekly-20261119-uniform": 14,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-uniform": 13,
+     "test:qa:paired-fifths-check:pf-daily-20261115-risk": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261116-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261117-uniform": 5,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-uniform": 12,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-risk": 19,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-uniform": 12,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261117-5-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261118-1-risk": 5,
+     "test:qa:paired-fifths-check:spare-pf-20261120-2-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261119-3-uniform": 11,
+     "test:qa:paired-fifths-check:spare-pf-20261119-3-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261119-4-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-5-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261119-6-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-7-uniform": 5,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261119-8-risk": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261119-10-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261119-10-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-8-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-9-uniform": 8,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 11,
+     "test:qa:paired-fifths-check:spare-pf-20261121-1-uniform": 1,
+     "test:qa:paired-fifths-check:pf-daily-20261121-risk": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261122-1-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261122-2-risk": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261122-3-risk": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261122-4-risk": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261122-5-risk": 4,
+     "test:qa:paired-fifths-check:pf-daily-20261123-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261123-1-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-uniform": 15,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-2-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-3-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261124-uniform": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261125-uniform": 18,
+     "test:qa:paired-fifths-check:pf-daily-20261125-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-1-repeat": 1,
+     "test:qa:paired-fifths-check:pf-daily-20261127-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-3-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261127-main-1-uniform": 1
+    },
+    "thin": false
+   }
+  },
+  "latin-flash3/print": {
+   "3flash": {
+    "task": "ocr",
+    "pages": 1929,
+    "books": 272,
+    "words": 618054,
+    "words_own_text_share": 0.96,
+    "fidelity_mean": 4.17,
+    "median_words_per_page": 269,
+    "cosmetic_per_1k": 5.069,
+    "misleads_per_1k": 1.754,
+    "wrong_text_per_1k": 0.765,
+    "cosmetic_per_1k_ci95_by_book": [
+     4.724,
+     5.429
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     1.572,
+     1.941
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     0.638,
+     0.907
+    ],
+    "cosmetic_per_1k_posterior": [
+     4.7958,
+     5.072,
+     5.3561
+    ],
+    "misleads_per_1k_posterior": [
+     1.5969,
+     1.7586,
+     1.9283
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.3866,
+     0.8148,
+     1.3483
+    ],
+    "cosmetic_per_1k_gamma": [
+     890.407,
+     175.555
+    ],
+    "misleads_per_1k_gamma": [
+     310.943,
+     176.814
+    ],
+    "wrong_text_per_1k_gamma": [
+     7.644,
+     9.382
+    ],
+    "class_mix": {
+     "O6:misleads": 610,
+     "O6:wrong_text": 160,
+     "O7:misleads": 126,
+     "O12:misleads": 78,
+     "O5:wrong_text": 76,
+     "O7:wrong_text": 76
+    },
+    "accept": "1642/1929",
+    "wrong_text_pages": "291/1929",
+    "classes_k_of_n": {
+     "O11": "622/1929",
+     "O8": "501/1929",
+     "O16": "3/1929",
+     "O6": "841/1929",
+     "O5": "273/1929",
+     "O12": "230/1929",
+     "I4": "31/1929",
+     "I2": "2/1929",
+     "E2": "430/1929",
+     "D1": "37/1929",
+     "T6": "12/1929",
+     "O4": "46/1929",
+     "O10": "63/1929",
+     "O1": "49/1929",
+     "O7": "180/1929",
+     "O9": "126/1929",
+     "O17": "32/1929",
+     "O14": "13/1929",
+     "O13": "37/1929",
+     "I1": "21/1929",
+     "O18": "4/1929",
+     "O15": "7/1929",
+     "I7": "3/1929",
+     "O3": "6/1929",
+     "T5": "2/1929",
+     "I6": "1/1929"
+    },
+    "listed": true,
+    "how": {
+     "model": 1929
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-2026-11-10-8478-w0": 11,
+     "test:qa:paired-fifths-check:pfc-2026-11-10-8478-w2": 4,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w0": 108,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w2": 84,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w1": 66,
+     "test:qa:paired-fifths-check:pf-daily-20261115-uniform": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261115-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-risk": 16,
+     "test:qa:paired-fifths-check:pf-daily-20261116-risk": 2,
+     "test:qa:paired-fifths-check:agy-cal-553-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261117-1-risk": 22,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-uniform": 7,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-risk": 19,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-risk": 27,
+     "test:qa:paired-fifths-check:spare-pf-20261117-5-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-5-risk": 22,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-uniform": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261118-1-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261118-2-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261118-3-uniform": 19,
+     "test:qa:paired-fifths-check:spare-pf-20261118-3-risk": 43,
+     "test:qa:paired-fifths-check:pf-daily-20261118-risk": 34,
+     "test:qa:paired-fifths-check:pf-daily-20261119-uniform": 7,
+     "test:qa:paired-fifths-check:pf-daily-20261119-risk": 30,
+     "test:qa:paired-fifths-check:spare-pf-20261119-1-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-risk": 15,
+     "test:qa:paired-fifths-check:spare-pf-20261119-3-uniform": 11,
+     "test:qa:paired-fifths-check:spare-pf-20261119-3-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-4-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-5-risk": 34,
+     "test:qa:paired-fifths-check:spare-pf-20261119-6-uniform": 16,
+     "test:qa:paired-fifths-check:qs-weekly-20261119-uniform": 112,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-4-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261119-7-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261119-8-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-9-risk": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261119-10-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-risk": 44,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-risk": 26,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-risk": 21,
+     "test:qa:paired-fifths-check:pf-daily-20261120-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-risk": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-uniform": 15,
+     "test:qa:paired-fifths-check:spare-pf-20261120-8-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-9-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-9-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-risk": 28,
+     "test:qa:paired-fifths-check:spare-pf-20261121-1-uniform": 35,
+     "test:qa:paired-fifths-check:pf-daily-20261121-risk": 12,
+     "test:qa:paired-fifths-check:spare-pf-20261121-2-uniform": 32,
+     "test:qa:paired-fifths-check:pf-daily-20261121-uniform": 26,
+     "test:qa:paired-fifths-check:pf-daily-20261122-uniform": 43,
+     "test:qa:paired-fifths-check:spare-pf-20261122-1-uniform": 27,
+     "test:qa:paired-fifths-check:spare-pf-20261122-2-uniform": 23,
+     "test:qa:paired-fifths-check:spare-pf-20261122-2-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261122-3-uniform": 22,
+     "test:qa:paired-fifths-check:spare-pf-20261122-4-uniform": 46,
+     "test:qa:paired-fifths-check:spare-pf-20261122-5-uniform": 28,
+     "test:qa:paired-fifths-check:spare-pf-20261122-5-risk": 11,
+     "test:qa:paired-fifths-check:pf-daily-20261123-uniform": 38,
+     "test:qa:paired-fifths-check:spare-pf-20261123-1-uniform": 22,
+     "test:qa:paired-fifths-check:spare-pf-20261123-2-uniform": 17,
+     "test:qa:paired-fifths-check:spare-pf-20261123-3-uniform": 24,
+     "test:qa:paired-fifths-check:spare-pf-20261123-5-uniform": 27,
+     "test:qa:paired-fifths-check:spare-pf-20261123-4-uniform": 28,
+     "test:qa:paired-fifths-check:spare-pf-20261123-6-risk": 3,
+     "test:qa:paired-fifths-check:spare-pf-20261123-6-uniform": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-risk": 19,
+     "test:qa:paired-fifths-check:pf-daily-20261124-uniform": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261125-risk": 14,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 39,
+     "test:qa:paired-fifths-check:pf-daily-20261126-uniform": 14,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-1-uniform": 27,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-1-repeat": 7,
+     "test:qa:paired-fifths-check:spare-pf-20261126-gex45-1-uniform": 32,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-2-uniform": 38,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-1-uniform": 21,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-1-repeat": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-2-uniform": 16,
+     "test:qa:paired-fifths-check:pf-daily-20261127-uniform": 24,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-3-uniform": 22,
+     "test:qa:paired-fifths-check:spare-pf-20261127-main-1-uniform": 48,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-5-uniform": 10
+    },
+    "thin": false
+   }
+  },
+  "latin-flash3/unknown": {
+   "3flash": {
+    "task": "ocr",
+    "pages": 2131,
+    "books": 218,
+    "words": 682314,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 3.96,
+    "median_words_per_page": 259,
+    "cosmetic_per_1k": 4.892,
+    "misleads_per_1k": 3.402,
+    "wrong_text_per_1k": 2.018,
+    "cosmetic_per_1k_ci95_by_book": [
+     4.467,
+     5.348
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     2.833,
+     3.983
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     1.567,
+     2.519
+    ],
+    "cosmetic_per_1k_posterior": [
+     4.5827,
+     4.898,
+     5.2384
+    ],
+    "misleads_per_1k_posterior": [
+     2.9571,
+     3.4127,
+     3.8942
+    ],
+    "wrong_text_per_1k_posterior": [
+     1.6806,
+     2.0259,
+     2.4154
+    ],
+    "cosmetic_per_1k_gamma": [
+     593.099,
+     121.089
+    ],
+    "misleads_per_1k_gamma": [
+     143.336,
+     42.001
+    ],
+    "wrong_text_per_1k_gamma": [
+     84.915,
+     41.915
+    ],
+    "class_mix": {
+     "O6:misleads": 1636,
+     "O6:wrong_text": 796,
+     "O7:wrong_text": 183,
+     "O7:misleads": 179,
+     "O12:misleads": 150,
+     "O1:wrong_text": 134
+    },
+    "accept": "1577/2131",
+    "wrong_text_pages": "519/2131",
+    "classes_k_of_n": {
+     "O7": "237/2131",
+     "O5": "358/2131",
+     "O6": "1116/2131",
+     "O12": "336/2131",
+     "O11": "608/2131",
+     "O1": "119/2131",
+     "O16": "14/2131",
+     "I4": "34/2131",
+     "O4": "65/2131",
+     "O8": "371/2131",
+     "O14": "39/2131",
+     "O15": "12/2131",
+     "O17": "30/2131",
+     "I3": "21/2131",
+     "E2": "470/2131",
+     "I1": "6/2131",
+     "I2": "2/2131",
+     "O9": "130/2131",
+     "O13": "50/2131",
+     "D1": "31/2131",
+     "O18": "2/2131",
+     "T6": "7/2131",
+     "O3": "6/2131",
+     "O10": "50/2131",
+     "I6": "6/2131",
+     "O2": "3/2131"
+    },
+    "listed": true,
+    "how": {
+     "model": 2131
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-2026-11-10-8478-w1": 9,
+     "test:qa:paired-fifths-check:pfc-2026-11-10-8478-w2": 19,
+     "test:qa:paired-fifths-check:pfc-2026-11-10-8478-w0": 17,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w1": 98,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w2": 94,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w0": 56,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-4-uniform": 9,
+     "test:qa:paired-fifths-check:pf-daily-20261115-risk": 40,
+     "test:qa:paired-fifths-check:pf-daily-20261116-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261116-risk": 30,
+     "test:qa:paired-fifths-check:pf-daily-20261117-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261117-risk": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-1-risk": 60,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-risk": 40,
+     "test:qa:paired-fifths-check:agy-cal-553-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-risk": 89,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-risk": 99,
+     "test:qa:paired-fifths-check:spare-pf-20261117-5-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-5-risk": 28,
+     "test:qa:paired-fifths-check:spare-pf-20261117-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261118-1-risk": 30,
+     "test:qa:paired-fifths-check:spare-pf-20261118-2-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261118-3-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261118-3-risk": 30,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-uniform": 30,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261118-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261118-risk": 30,
+     "test:qa:paired-fifths-check:pf-daily-20261119-risk": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261119-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-2-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261119-3-risk": 59,
+     "test:qa:paired-fifths-check:spare-pf-20261119-4-risk": 30,
+     "test:qa:paired-fifths-check:spare-pf-20261119-5-risk": 30,
+     "test:qa:paired-fifths-check:spare-pf-20261119-6-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261119-8-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-6-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-7-risk": 30,
+     "test:qa:paired-fifths-check:spare-pf-20261119-8-risk": 30,
+     "test:qa:paired-fifths-check:spare-pf-20261119-9-risk": 50,
+     "test:qa:paired-fifths-check:spare-pf-20261119-10-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-10-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-risk": 50,
+     "test:qa:paired-fifths-check:spare-pf-20261120-2-risk": 50,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-risk": 40,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-risk": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-risk": 30,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-risk": 30,
+     "test:qa:paired-fifths-check:spare-pf-20261120-8-risk": 40,
+     "test:qa:paired-fifths-check:spare-pf-20261120-9-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261120-9-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-risk": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261121-1-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261121-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261121-1-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261121-2-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261121-uniform": 20,
+     "test:qa:paired-fifths-check:pf-daily-20261122-risk": 40,
+     "test:qa:paired-fifths-check:spare-pf-20261122-2-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261122-3-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261122-3-risk": 50,
+     "test:qa:paired-fifths-check:spare-pf-20261122-4-risk": 19,
+     "test:qa:paired-fifths-check:spare-pf-20261122-5-risk": 45,
+     "test:qa:paired-fifths-check:pf-daily-20261123-risk": 48,
+     "test:qa:paired-fifths-check:spare-pf-20261123-6-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261123-6-risk": 48,
+     "test:qa:paired-fifths-check:spare-pf-20261123-3-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261123-4-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-risk": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-2-risk": 50,
+     "test:qa:paired-fifths-check:pf-daily-20261125-risk": 10,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261126-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261126-gex45-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-1-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-2-risk": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261127-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-3-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-main-1-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-5-uniform": 10
+    },
+    "thin": false
+   }
+  },
+  "latin-lite/manuscript": {
+   "lite": {
+    "task": "ocr",
+    "pages": 371,
+    "books": 62,
+    "words": 137970,
+    "words_own_text_share": 0.9,
+    "fidelity_mean": 2.63,
+    "median_words_per_page": 266,
+    "cosmetic_per_1k": 3.486,
+    "misleads_per_1k": 8.038,
+    "wrong_text_per_1k": 6.429,
+    "cosmetic_per_1k_ci95_by_book": [
+     2.525,
+     4.87
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     6.178,
+     10.271
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     5.065,
+     7.948
+    ],
+    "cosmetic_per_1k_posterior": [
+     2.7915,
+     3.7254,
+     4.7402
+    ],
+    "misleads_per_1k_posterior": [
+     6.621,
+     7.9837,
+     9.4584
+    ],
+    "wrong_text_per_1k_posterior": [
+     5.3139,
+     6.4167,
+     7.6275
+    ],
+    "cosmetic_per_1k_gamma": [
+     37.826,
+     10.153
+    ],
+    "misleads_per_1k_gamma": [
+     84.113,
+     10.536
+    ],
+    "wrong_text_per_1k_gamma": [
+     85.685,
+     13.353
+    ],
+    "class_mix": {
+     "O6:misleads": 813,
+     "O6:wrong_text": 547,
+     "O5:wrong_text": 109,
+     "O12:misleads": 75,
+     "O1:wrong_text": 73,
+     "O5:misleads": 49
+    },
+    "accept": "82/371",
+    "wrong_text_pages": "269/371",
+    "classes_k_of_n": {
+     "O6": "326/371",
+     "O12": "116/371",
+     "O10": "12/371",
+     "O8": "56/371",
+     "O16": "5/371",
+     "O11": "53/371",
+     "E2": "44/371",
+     "O4": "51/371",
+     "O5": "150/371",
+     "O1": "68/371",
+     "O7": "63/371",
+     "O14": "6/371",
+     "O15": "10/371",
+     "I4": "35/371",
+     "D1": "3/371",
+     "O13": "11/371",
+     "O9": "3/371",
+     "I5": "8/371",
+     "I1": "6/371",
+     "O3": "15/371",
+     "I2": "1/371",
+     "I3": "13/371",
+     "T6": "3/371",
+     "O17": "8/371",
+     "O18": "1/371"
+    },
+    "listed": true,
+    "how": {
+     "model": 371
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-2026-11-10-8478-w2": 7,
+     "test:qa:paired-fifths-check:spare-pf-20261119-8-uniform": 13,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w1": 23,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w0": 32,
+     "test:qa:paired-fifths-check:spare-pf-20261120-8-uniform": 6,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w2": 11,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-uniform": 3,
+     "test:qa:paired-fifths-check:pf-daily-20261115-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261115-risk": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261117-uniform": 3,
+     "test:qa:paired-fifths-check:spare-pf-20261117-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261117-1-risk": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261118-1-risk": 5,
+     "test:qa:paired-fifths-check:spare-pf-20261118-2-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261118-3-risk": 1,
+     "test:qa:paired-fifths-check:pf-daily-20261118-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-2-uniform": 12,
+     "test:qa:paired-fifths-check:pf-daily-20261119-risk": 7,
+     "test:qa:paired-fifths-check:spare-pf-20261120-2-uniform": 13,
+     "test:qa:paired-fifths-check:spare-pf-20261119-5-uniform": 5,
+     "test:qa:paired-fifths-check:spare-pf-20261119-6-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261119-6-risk": 10,
+     "test:qa:paired-fifths-check:qs-weekly-20261119-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261119-7-uniform": 3,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261119-8-risk": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261119-10-uniform": 7,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-uniform": 12,
+     "test:qa:paired-fifths-check:pf-daily-20261120-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261120-9-uniform": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261121-risk": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261122-2-risk": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261122-5-risk": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-uniform": 5,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-3-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261124-uniform": 7,
+     "test:qa:paired-fifths-check:pf-daily-20261125-uniform": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261125-risk": 8,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-1-risk": 9,
+     "test:qa:paired-fifths-check:pf-daily-20261127-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-3-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-4-uniform": 10
+    },
+    "thin": false
+   }
+  },
+  "latin-lite/print": {
+   "agy-flash-low-read": {
+    "task": "ocr",
+    "pages": 45,
+    "books": 28,
+    "words": 17489,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 4.33,
+    "median_words_per_page": 296,
+    "cosmetic_per_1k": 4.003,
+    "misleads_per_1k": 1.487,
+    "wrong_text_per_1k": 0.457,
+    "cosmetic_per_1k_ci95_by_book": [
+     3.069,
+     5.162
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     0.842,
+     2.193
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     0.122,
+     0.934
+    ],
+    "cosmetic_per_1k_posterior": [
+     3.3438,
+     4.1033,
+     4.9195
+    ],
+    "misleads_per_1k_posterior": [
+     1.015,
+     1.5609,
+     2.2302
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.1943,
+     0.5106,
+     0.9452
+    ],
+    "cosmetic_per_1k_gamma": [
+     73.188,
+     17.836
+    ],
+    "misleads_per_1k_gamma": [
+     18.693,
+     11.976
+    ],
+    "wrong_text_per_1k_gamma": [
+     4.786,
+     9.373
+    ],
+    "class_mix": {
+     "O6:misleads": 19,
+     "O6:wrong_text": 5,
+     "O8:misleads": 2,
+     "O7:wrong_text": 2,
+     "O5:misleads": 1,
+     "O12:misleads": 1
+    },
+    "accept": "40/45",
+    "wrong_text_pages": "5/45",
+    "classes_k_of_n": {
+     "O11": "14/45",
+     "O6": "18/45",
+     "O8": "9/45",
+     "O5": "3/45",
+     "O9": "7/45",
+     "E2": "5/45",
+     "O12": "5/45",
+     "D1": "2/45",
+     "O7": "2/45",
+     "O10": "2/45",
+     "T6": "1/45"
+    },
+    "listed": true,
+    "how": {
+     "agy-reread-lite-7853": 45
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pf-daily-20261116-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-risk": 3,
+     "test:qa:paired-fifths-check:spare-pf-20261119-5-risk": 2,
+     "test:qa:paired-fifths-check:qs-weekly-20261119-uniform": 5,
+     "test:qa:paired-fifths-check:spare-pf-20261119-7-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-risk": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-risk": 3,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-8-risk": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261122-risk": 3,
+     "test:qa:paired-fifths-check:spare-pf-20261122-5-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261122-5-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261123-2-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261123-4-uniform": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261124-risk": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261125-risk": 2,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-repeat": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261127-main-1-uniform": 3
+    },
+    "thin": false
+   },
+   "agy-flash-low@2-read": {
+    "task": "ocr",
+    "pages": 18,
+    "books": 15,
+    "words": 7311,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 4.22,
+    "median_words_per_page": 334.0,
+    "cosmetic_per_1k": 2.462,
+    "misleads_per_1k": 2.052,
+    "wrong_text_per_1k": 1.094,
+    "cosmetic_per_1k_ci95_by_book": [
+     1.558,
+     3.685
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     0.377,
+     4.306
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     0.0,
+     2.142
+    ],
+    "cosmetic_per_1k_posterior": [
+     2.0091,
+     2.9278,
+     3.9942
+    ],
+    "misleads_per_1k_posterior": [
+     1.0913,
+     2.2945,
+     3.8258
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.4563,
+     1.2002,
+     2.1955
+    ],
+    "cosmetic_per_1k_gamma": [
+     23.127,
+     7.899
+    ],
+    "misleads_per_1k_gamma": [
+     7.218,
+     3.146
+    ],
+    "wrong_text_per_1k_gamma": [
+     4.842,
+     4.035
+    ],
+    "class_mix": {
+     "O6:misleads": 13,
+     "O6:wrong_text": 4,
+     "O17:wrong_text": 1,
+     "O8:wrong_text": 1,
+     "O17:misleads": 1,
+     "O7:misleads": 1
+    },
+    "accept": "15/18",
+    "wrong_text_pages": "4/18",
+    "classes_k_of_n": {
+     "O6": "9/18",
+     "O5": "2/18",
+     "O8": "4/18",
+     "O17": "1/18",
+     "O7": "2/18",
+     "O11": "5/18",
+     "O12": "1/18",
+     "O14": "1/18",
+     "E2": "1/18"
+    },
+    "listed": false,
+    "how": {
+     "agy-reread-lite-7853": 18
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261119-1-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261119-7-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261123-2-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261123-1-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261123-6-risk": 1,
+     "test:qa:paired-fifths-check:pf-daily-20261125-risk": 1,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-repeat": 1
+    },
+    "thin": false
+   },
+   "agy-flash-low@3-read": {
+    "task": "ocr",
+    "pages": 19,
+    "books": 14,
+    "words": 12704,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 4,
+    "median_words_per_page": 341,
+    "cosmetic_per_1k": 2.204,
+    "misleads_per_1k": 1.496,
+    "wrong_text_per_1k": 0.866,
+    "cosmetic_per_1k_ci95_by_book": [
+     1.287,
+     3.907
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     0.912,
+     2.418
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     0.155,
+     1.384
+    ],
+    "cosmetic_per_1k_posterior": [
+     1.8124,
+     2.6571,
+     3.6076
+    ],
+    "misleads_per_1k_posterior": [
+     0.9361,
+     1.6055,
+     2.3774
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.514,
+     0.9021,
+     1.3737
+    ],
+    "cosmetic_per_1k_gamma": [
+     23.423,
+     8.815
+    ],
+    "misleads_per_1k_gamma": [
+     12.965,
+     8.075
+    ],
+    "wrong_text_per_1k_gamma": [
+     11.267,
+     12.489
+    ],
+    "class_mix": {
+     "O6:misleads": 16,
+     "O6:wrong_text": 7,
+     "O5:wrong_text": 3,
+     "O7:misleads": 2,
+     "O9:misleads": 1,
+     "O1:wrong_text": 1
+    },
+    "accept": "14/19",
+    "wrong_text_pages": "6/19",
+    "classes_k_of_n": {
+     "O11": "3/19",
+     "O5": "3/19",
+     "O6": "13/19",
+     "O12": "3/19",
+     "E2": "3/19",
+     "O9": "2/19",
+     "O8": "2/19",
+     "O1": "1/19",
+     "O7": "2/19"
+    },
+    "listed": false,
+    "how": {
+     "agy-reread-lite-7853": 19
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w0": 1,
+     "test:qa:paired-fifths-check:pf-daily-20261115-uniform": 1,
+     "test:qa:paired-fifths-check:pf-daily-20261117-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261117-1-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261120-8-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-9-risk": 1,
+     "test:qa:paired-fifths-check:pf-daily-20261122-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261122-5-risk": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261124-risk": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261125-risk": 1
+    },
+    "thin": false
+   },
+   "agy-flash-low@4-read": {
+    "task": "ocr",
+    "pages": 335,
+    "books": 75,
+    "words": 129575,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 4.46,
+    "median_words_per_page": 293,
+    "cosmetic_per_1k": 3.89,
+    "misleads_per_1k": 1.212,
+    "wrong_text_per_1k": 0.34,
+    "cosmetic_per_1k_ci95_by_book": [
+     3.323,
+     4.601
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     0.833,
+     1.745
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     0.164,
+     0.55
+    ],
+    "cosmetic_per_1k_posterior": [
+     3.4835,
+     3.9283,
+     4.4125
+    ],
+    "misleads_per_1k_posterior": [
+     0.9728,
+     1.2332,
+     1.5212
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.227,
+     0.3488,
+     0.4903
+    ],
+    "cosmetic_per_1k_gamma": [
+     196.774,
+     50.092
+    ],
+    "misleads_per_1k_gamma": [
+     54.409,
+     44.12
+    ],
+    "wrong_text_per_1k_gamma": [
+     19.253,
+     55.191
+    ],
+    "class_mix": {
+     "O6:misleads": 103,
+     "O6:wrong_text": 18,
+     "O12:misleads": 15,
+     "O7:misleads": 15,
+     "O7:wrong_text": 12,
+     "O5:wrong_text": 8
+    },
+    "accept": "306/335",
+    "wrong_text_pages": "28/335",
+    "classes_k_of_n": {
+     "O9": "21/335",
+     "O8": "51/335",
+     "O7": "14/335",
+     "O6": "129/335",
+     "E2": "69/335",
+     "O5": "29/335",
+     "O11": "114/335",
+     "O12": "55/335",
+     "D1": "5/335",
+     "I4": "3/335",
+     "O10": "11/335",
+     "O2": "1/335",
+     "O17": "2/335",
+     "O13": "2/335",
+     "O4": "2/335",
+     "O14": "2/335",
+     "O1": "3/335"
+    },
+    "listed": true,
+    "how": {
+     "agy-reread-lite-7853": 335
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w1": 6,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w0": 3,
+     "test:qa:paired-fifths-check:pf-daily-20261115-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-risk": 2,
+     "test:qa:paired-fifths-check:pf-daily-20261116-risk": 6,
+     "test:qa:paired-fifths-check:pf-daily-20261117-risk": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-risk": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261117-1-risk": 5,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-risk": 5,
+     "test:qa:paired-fifths-check:spare-pf-20261118-3-risk": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261118-risk": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-risk": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261119-5-risk": 4,
+     "test:qa:paired-fifths-check:qs-weekly-20261119-uniform": 13,
+     "test:qa:paired-fifths-check:spare-pf-20261119-7-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-risk": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-risk": 28,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-risk": 22,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-risk": 21,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-risk": 7,
+     "test:qa:paired-fifths-check:spare-pf-20261120-8-risk": 22,
+     "test:qa:paired-fifths-check:spare-pf-20261120-9-risk": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261122-risk": 17,
+     "test:qa:paired-fifths-check:spare-pf-20261122-2-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261122-3-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261122-5-risk": 3,
+     "test:qa:paired-fifths-check:pf-daily-20261123-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261123-2-uniform": 23,
+     "test:qa:paired-fifths-check:spare-pf-20261123-1-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261123-6-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261123-4-uniform": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261124-risk": 9,
+     "test:qa:paired-fifths-check:pf-daily-20261125-risk": 3,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-repeat": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-2-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-3-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-5-uniform": 4
+    },
+    "thin": false
+   },
+   "lite": {
+    "task": "ocr",
+    "pages": 808,
+    "books": 157,
+    "words": 316150,
+    "words_own_text_share": 0.87,
+    "fidelity_mean": 3.45,
+    "median_words_per_page": 283.0,
+    "cosmetic_per_1k": 5.07,
+    "misleads_per_1k": 4.03,
+    "wrong_text_per_1k": 3.236,
+    "cosmetic_per_1k_ci95_by_book": [
+     4.361,
+     5.956
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     3.525,
+     4.563
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     2.708,
+     3.79
+    ],
+    "cosmetic_per_1k_posterior": [
+     4.5099,
+     5.0831,
+     5.6958
+    ],
+    "misleads_per_1k_posterior": [
+     3.6857,
+     4.0335,
+     4.3977
+    ],
+    "wrong_text_per_1k_posterior": [
+     2.8837,
+     3.2385,
+     3.5848
+    ],
+    "cosmetic_per_1k_gamma": [
+     196.261,
+     38.61
+    ],
+    "misleads_per_1k_gamma": [
+     349.047,
+     86.538
+    ],
+    "wrong_text_per_1k_gamma": [
+     229.926,
+     70.998
+    ],
+    "class_mix": {
+     "O6:misleads": 827,
+     "O5:wrong_text": 392,
+     "O6:wrong_text": 363,
+     "O5:misleads": 145,
+     "O7:wrong_text": 95,
+     "O12:misleads": 77
+    },
+    "accept": "427/808",
+    "wrong_text_pages": "374/808",
+    "classes_k_of_n": {
+     "O6": "565/808",
+     "O8": "125/808",
+     "E2": "179/808",
+     "O9": "34/808",
+     "O10": "64/808",
+     "O12": "152/808",
+     "O11": "202/808",
+     "O5": "340/808",
+     "O1": "21/808",
+     "O13": "26/808",
+     "O4": "63/808",
+     "O7": "136/808",
+     "O17": "19/808",
+     "I4": "40/808",
+     "O3": "3/808",
+     "T6": "6/808",
+     "O2": "3/808",
+     "D1": "12/808",
+     "O16": "2/808",
+     "I2": "1/808",
+     "I3": "2/808",
+     "O14": "7/808",
+     "I1": "14/808",
+     "I7": "2/808",
+     "O15": "5/808",
+     "T16": "1/808",
+     "O18": "1/808"
+    },
+    "listed": true,
+    "how": {
+     "model": 808
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-2026-11-10-8478-w0": 1,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w1": 12,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w2": 1,
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w0": 18,
+     "test:qa:paired-fifths-check:pf-daily-20261115-uniform": 5,
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-risk": 10,
+     "test:qa:paired-fifths-check:agy-cal-553-uniform": 5,
+     "test:qa:paired-fifths-check:pf-daily-20261117-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-risk": 11,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261117-1-risk": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261117-3-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261118-1-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261118-2-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261118-2-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261118-3-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261118-3-risk": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261119-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261119-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-1-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-risk": 12,
+     "test:qa:paired-fifths-check:spare-pf-20261119-6-uniform": 9,
+     "test:qa:paired-fifths-check:qs-weekly-20261119-uniform": 39,
+     "test:qa:paired-fifths-check:spare-pf-20261119-7-risk": 3,
+     "test:qa:paired-fifths-check:spare-pf-20261119-9-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261119-10-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261120-1-risk": 15,
+     "test:qa:paired-fifths-check:spare-pf-20261120-2-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-risk": 15,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-risk": 16,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-risk": 40,
+     "test:qa:paired-fifths-check:pf-daily-20261120-uniform": 3,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-risk": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-risk": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261120-8-risk": 7,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-9-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-9-risk": 17,
+     "test:qa:paired-fifths-check:spare-pf-20261121-1-uniform": 18,
+     "test:qa:paired-fifths-check:pf-daily-20261121-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261121-2-uniform": 17,
+     "test:qa:paired-fifths-check:pf-daily-20261121-uniform": 18,
+     "test:qa:paired-fifths-check:pf-daily-20261122-uniform": 24,
+     "test:qa:paired-fifths-check:pf-daily-20261122-risk": 16,
+     "test:qa:paired-fifths-check:spare-pf-20261122-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261122-2-uniform": 17,
+     "test:qa:paired-fifths-check:spare-pf-20261122-2-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261122-3-uniform": 30,
+     "test:qa:paired-fifths-check:spare-pf-20261122-5-uniform": 24,
+     "test:qa:paired-fifths-check:spare-pf-20261122-5-risk": 3,
+     "test:qa:paired-fifths-check:pf-daily-20261123-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261123-2-uniform": 5,
+     "test:qa:paired-fifths-check:spare-pf-20261123-1-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261123-3-uniform": 20,
+     "test:qa:paired-fifths-check:spare-pf-20261123-6-risk": 13,
+     "test:qa:paired-fifths-check:spare-pf-20261123-5-uniform": 12,
+     "test:qa:paired-fifths-check:spare-pf-20261123-4-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261123-6-uniform": 28,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-risk": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-2-risk": 16,
+     "test:qa:paired-fifths-check:pf-daily-20261124-risk": 4,
+     "test:qa:paired-fifths-check:pf-daily-20261125-risk": 9,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-repeat": 3,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 16,
+     "test:qa:paired-fifths-check:pf-daily-20261126-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261126-gex45-1-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-2-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-1-uniform": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-2-uniform": 3,
+     "test:qa:paired-fifths-check:pf-daily-20261127-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-3-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-main-1-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-5-uniform": 20
+    },
+    "thin": false
+   }
+  },
+  "mhg-lite/manuscript": {
+   "lite": {
+    "task": "ocr",
+    "pages": 7,
+    "books": 1,
+    "words": 2920,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 2,
+    "median_words_per_page": 409,
+    "cosmetic_per_1k": 0.685,
+    "misleads_per_1k": 8.562,
+    "wrong_text_per_1k": 19.178,
+    "cosmetic_per_1k_ci95_by_book": null,
+    "misleads_per_1k_ci95_by_book": null,
+    "wrong_text_per_1k_ci95_by_book": null,
+    "cosmetic_per_1k_posterior": [
+     1.4365,
+     2.943,
+     4.9584
+    ],
+    "misleads_per_1k_posterior": [
+     4.4652,
+     8.0482,
+     12.4541
+    ],
+    "wrong_text_per_1k_posterior": [
+     11.9732,
+     17.8624,
+     24.847
+    ],
+    "cosmetic_per_1k_gamma": [
+     7.624,
+     2.59
+    ],
+    "misleads_per_1k_gamma": [
+     10.796,
+     1.341
+    ],
+    "wrong_text_per_1k_gamma": [
+     21.398,
+     1.198
+    ],
+    "class_mix": {
+     "O6:wrong_text": 50,
+     "O6:misleads": 24,
+     "O1:wrong_text": 4,
+     "O1:misleads": 1,
+     "O5:wrong_text": 1,
+     "O7:wrong_text": 1
+    },
+    "accept": "0/7",
+    "wrong_text_pages": "7/7",
+    "classes_k_of_n": {
+     "O1": "4/7",
+     "O6": "7/7",
+     "O15": "1/7",
+     "O12": "1/7",
+     "O5": "1/7",
+     "O7": "1/7"
+    },
+    "listed": true,
+    "how": {
+     "model": 7
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:spare-pf-20261122-3-uniform": 7
+    },
+    "thin": true
+   }
+  },
+  "mhg-lite/print": {
+   "lite": {
+    "task": "ocr",
+    "pages": 2,
+    "books": 1,
+    "words": 773,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 2,
+    "median_words_per_page": 386.5,
+    "cosmetic_per_1k": 1.294,
+    "misleads_per_1k": 12.937,
+    "wrong_text_per_1k": 19.405,
+    "cosmetic_per_1k_ci95_by_book": null,
+    "misleads_per_1k_ci95_by_book": null,
+    "wrong_text_per_1k_ci95_by_book": null,
+    "cosmetic_per_1k_posterior": [
+     2.129,
+     4.5174,
+     7.643
+    ],
+    "misleads_per_1k_posterior": [
+     3.8425,
+     9.7299,
+     17.7081
+    ],
+    "wrong_text_per_1k_posterior": [
+     6.8619,
+     15.3876,
+     25.9858
+    ],
+    "cosmetic_per_1k_gamma": [
+     7.155,
+     1.584
+    ],
+    "misleads_per_1k_gamma": [
+     5.051,
+     0.519
+    ],
+    "wrong_text_per_1k_gamma": [
+     6.133,
+     0.399
+    ],
+    "class_mix": {
+     "O6:wrong_text": 9,
+     "O6:misleads": 9,
+     "O1:wrong_text": 6,
+     "O3:misleads": 1
+    },
+    "accept": "0/2",
+    "wrong_text_pages": "2/2",
+    "classes_k_of_n": {
+     "O1": "2/2",
+     "O6": "2/2",
+     "O3": "1/2",
+     "O12": "1/2"
+    },
+    "listed": true,
+    "how": {
+     "model": 2
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:spare-pf-20261122-3-uniform": 2
+    },
+    "thin": true
+   }
+  },
+  "old-french-lite/manuscript": {
+   "lite": {
+    "task": "ocr",
+    "pages": 10,
+    "books": 1,
+    "words": 7101,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 2,
+    "median_words_per_page": 721.0,
+    "cosmetic_per_1k": 0.704,
+    "misleads_per_1k": 3.661,
+    "wrong_text_per_1k": 11.125,
+    "cosmetic_per_1k_ci95_by_book": null,
+    "misleads_per_1k_ci95_by_book": null,
+    "wrong_text_per_1k_ci95_by_book": null,
+    "cosmetic_per_1k_posterior": [
+     1.0451,
+     1.9844,
+     3.2026
+    ],
+    "misleads_per_1k_posterior": [
+     2.172,
+     3.7989,
+     5.8322
+    ],
+    "wrong_text_per_1k_posterior": [
+     7.7954,
+     10.8769,
+     14.2777
+    ],
+    "cosmetic_per_1k_gamma": [
+     9.03,
+     4.551
+    ],
+    "misleads_per_1k_gamma": [
+     11.179,
+     2.943
+    ],
+    "wrong_text_per_1k_gamma": [
+     29.961,
+     2.755
+    ],
+    "class_mix": {
+     "O6:wrong_text": 48,
+     "O6:misleads": 19,
+     "O5:wrong_text": 16,
+     "O7:wrong_text": 12,
+     "O12:misleads": 4,
+     "O1:wrong_text": 2
+    },
+    "accept": "0/10",
+    "wrong_text_pages": "10/10",
+    "classes_k_of_n": {
+     "O7": "8/10",
+     "O5": "7/10",
+     "O6": "10/10",
+     "O12": "5/10",
+     "O11": "3/10",
+     "O1": "1/10",
+     "O4": "1/10"
+    },
+    "listed": true,
+    "how": {
+     "model": 10
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-1-risk": 10
+    },
+    "thin": false
+   }
+  },
+  "russian-lite/print": {
+   "agy-flash-low-read": {
+    "task": "ocr",
+    "pages": 4,
+    "books": 4,
+    "words": 1118,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 5,
+    "median_words_per_page": 274.5,
+    "cosmetic_per_1k": 0.0,
+    "misleads_per_1k": 0.0,
+    "wrong_text_per_1k": 0.0,
+    "cosmetic_per_1k_ci95_by_book": [
+     0.0,
+     0.0
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     0.0,
+     0.0
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     0.0,
+     0.0
+    ],
+    "cosmetic_per_1k_posterior": [
+     1.7635,
+     3.8303,
+     6.581
+    ],
+    "misleads_per_1k_posterior": [
+     0.1602,
+     1.8754,
+     5.4774
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.0076,
+     1.0413,
+     3.883
+    ],
+    "cosmetic_per_1k_gamma": [
+     6.686,
+     1.746
+    ],
+    "misleads_per_1k_gamma": [
+     1.221,
+     0.651
+    ],
+    "wrong_text_per_1k_gamma": [
+     0.549,
+     0.527
+    ],
+    "class_mix": {},
+    "accept": "4/4",
+    "wrong_text_pages": "0/4",
+    "classes_k_of_n": {},
+    "listed": true,
+    "how": {
+     "agy-reread-lite-7853": 4
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-repeat": 1
+    },
+    "thin": true
+   },
+   "lite": {
+    "task": "ocr",
+    "pages": 113,
+    "books": 20,
+    "words": 26179,
+    "words_own_text_share": 0.89,
+    "fidelity_mean": 4.34,
+    "median_words_per_page": 298,
+    "cosmetic_per_1k": 3.973,
+    "misleads_per_1k": 0.382,
+    "wrong_text_per_1k": 1.413,
+    "cosmetic_per_1k_ci95_by_book": [
+     2.883,
+     5.454
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     0.14,
+     0.639
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     0.094,
+     4.028
+    ],
+    "cosmetic_per_1k_posterior": [
+     2.9993,
+     4.2951,
+     5.807
+    ],
+    "misleads_per_1k_posterior": [
+     0.2423,
+     0.425,
+     0.6494
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.4551,
+     1.6037,
+     3.2822
+    ],
+    "cosmetic_per_1k_gamma": [
+     24.422,
+     5.686
+    ],
+    "misleads_per_1k_gamma": [
+     11.221,
+     26.402
+    ],
+    "wrong_text_per_1k_gamma": [
+     3.304,
+     2.06
+    ],
+    "class_mix": {
+     "I7:wrong_text": 16,
+     "I1:wrong_text": 10,
+     "O6:misleads": 8,
+     "O5:wrong_text": 7,
+     "O6:wrong_text": 3,
+     "O7:misleads": 1
+    },
+    "accept": "100/113",
+    "wrong_text_pages": "14/113",
+    "classes_k_of_n": {
+     "O11": "18/113",
+     "O6": "26/113",
+     "O8": "24/113",
+     "O12": "2/113",
+     "E2": "28/113",
+     "O7": "1/113",
+     "O5": "13/113",
+     "I1": "10/113",
+     "I7": "10/113",
+     "O9": "1/113",
+     "I4": "1/113",
+     "O4": "1/113",
+     "O10": "1/113"
+    },
+    "listed": true,
+    "how": {
+     "model": 113
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pfc-p5-2026-11-10-8518-w2": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261117-2-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261118-3-uniform": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261119-1-uniform": 8,
+     "test:qa:paired-fifths-check:agy-cal-553-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-uniform": 19,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-8-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-repeat": 3,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-2-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261124-uniform": 2,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 14
+    },
+    "thin": false
+   }
+  },
+  "sanskrit-lite/manuscript": {
+   "lite": {
+    "task": "ocr",
+    "pages": 43,
+    "books": 8,
+    "words": 4437,
+    "words_own_text_share": 0.96,
+    "fidelity_mean": 2.37,
+    "median_words_per_page": 83,
+    "cosmetic_per_1k": 11.269,
+    "misleads_per_1k": 28.848,
+    "wrong_text_per_1k": 21.411,
+    "cosmetic_per_1k_ci95_by_book": [
+     3.318,
+     21.805
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     15.939,
+     38.6
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     16.863,
+     28.824
+    ],
+    "cosmetic_per_1k_posterior": [
+     4.3777,
+     7.326,
+     11.0237
+    ],
+    "misleads_per_1k_posterior": [
+     17.0755,
+     24.1798,
+     32.249
+    ],
+    "wrong_text_per_1k_posterior": [
+     15.4718,
+     20.4641,
+     25.8797
+    ],
+    "cosmetic_per_1k_gamma": [
+     13.151,
+     1.795
+    ],
+    "misleads_per_1k_gamma": [
+     27.008,
+     1.117
+    ],
+    "wrong_text_per_1k_gamma": [
+     39.414,
+     1.926
+    ],
+    "class_mix": {
+     "O6:misleads": 87,
+     "O6:wrong_text": 45,
+     "O5:wrong_text": 14,
+     "O7:misleads": 13,
+     "O1:wrong_text": 9,
+     "O5:misleads": 5
+    },
+    "accept": "3/43",
+    "wrong_text_pages": "36/43",
+    "classes_k_of_n": {
+     "O6": "33/43",
+     "O5": "17/43",
+     "O11": "4/43",
+     "O12": "16/43",
+     "O8": "4/43",
+     "E2": "7/43",
+     "O14": "6/43",
+     "O17": "3/43",
+     "O18": "3/43",
+     "O15": "3/43",
+     "O1": "8/43",
+     "O7": "15/43",
+     "I4": "1/43",
+     "O4": "3/43",
+     "O3": "2/43",
+     "I1": "5/43",
+     "O9": "1/43",
+     "O2": "2/43",
+     "O13": "1/43",
+     "O10": "1/43"
+    },
+    "listed": true,
+    "how": {
+     "model": 43
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261118-3-uniform": 7,
+     "test:qa:paired-fifths-check:spare-pf-20261118-3-risk": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261119-1-risk": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261119-5-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-uniform": 3,
+     "test:qa:paired-fifths-check:spare-pf-20261120-8-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-2-risk": 1
+    },
+    "thin": false
+   }
+  },
+  "sanskrit-lite/print": {
+   "agy-flash-low-read": {
+    "task": "ocr",
+    "pages": 3,
+    "books": 2,
+    "words": 563,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 3,
+    "median_words_per_page": 113,
+    "cosmetic_per_1k": 15.986,
+    "misleads_per_1k": 14.21,
+    "wrong_text_per_1k": 3.552,
+    "cosmetic_per_1k_ci95_by_book": null,
+    "misleads_per_1k_ci95_by_book": null,
+    "wrong_text_per_1k_ci95_by_book": null,
+    "cosmetic_per_1k_posterior": [
+     4.0667,
+     7.3419,
+     11.3238
+    ],
+    "misleads_per_1k_posterior": [
+     3.4435,
+     9.7677,
+     18.7818
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.3529,
+     4.0368,
+     11.079
+    ],
+    "cosmetic_per_1k_gamma": [
+     10.905,
+     1.485
+    ],
+    "misleads_per_1k_gamma": [
+     4.285,
+     0.439
+    ],
+    "wrong_text_per_1k_gamma": [
+     1.293,
+     0.32
+    ],
+    "class_mix": {
+     "O6:misleads": 7,
+     "E2:misleads": 1,
+     "O8:wrong_text": 1,
+     "O6:wrong_text": 1
+    },
+    "accept": "0/3",
+    "wrong_text_pages": "2/3",
+    "classes_k_of_n": {
+     "E2": "3/3",
+     "O6": "2/3",
+     "O8": "1/3",
+     "O12": "1/3",
+     "D1": "1/3"
+    },
+    "listed": true,
+    "how": {
+     "agy-reread-lite-7853": 3
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 1,
+     "test:qa:paired-fifths-check:pf-daily-20261125-uniform": 2
+    },
+    "thin": true
+   },
+   "lite": {
+    "task": "ocr",
+    "pages": 416,
+    "books": 50,
+    "words": 59771,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 3.37,
+    "median_words_per_page": 128.0,
+    "cosmetic_per_1k": 19.859,
+    "misleads_per_1k": 15.543,
+    "wrong_text_per_1k": 6.006,
+    "cosmetic_per_1k_ci95_by_book": [
+     16.299,
+     23.721
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     12.327,
+     18.928
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     4.565,
+     7.816
+    ],
+    "cosmetic_per_1k_posterior": [
+     15.3201,
+     17.6959,
+     20.1973
+    ],
+    "misleads_per_1k_posterior": [
+     13.0009,
+     15.2629,
+     17.5706
+    ],
+    "wrong_text_per_1k_posterior": [
+     4.7623,
+     5.9943,
+     7.3415
+    ],
+    "cosmetic_per_1k_gamma": [
+     143.729,
+     8.122
+    ],
+    "misleads_per_1k_gamma": [
+     122.542,
+     8.029
+    ],
+    "wrong_text_per_1k_gamma": [
+     58.369,
+     9.737
+    ],
+    "class_mix": {
+     "O6:misleads": 723,
+     "O6:wrong_text": 247,
+     "O7:misleads": 82,
+     "O7:wrong_text": 58,
+     "O5:misleads": 44,
+     "O12:misleads": 32
+    },
+    "accept": "175/416",
+    "wrong_text_pages": "203/416",
+    "classes_k_of_n": {
+     "O7": "107/416",
+     "O6": "357/416",
+     "O11": "46/416",
+     "O5": "94/416",
+     "E2": "151/416",
+     "I4": "1/416",
+     "O1": "7/416",
+     "O10": "4/416",
+     "O8": "130/416",
+     "O12": "64/416",
+     "O4": "19/416",
+     "O17": "8/416",
+     "O14": "3/416",
+     "O9": "10/416",
+     "D1": "3/416",
+     "O2": "1/416",
+     "O13": "6/416",
+     "O15": "4/416",
+     "O16": "1/416",
+     "O3": "1/416"
+    },
+    "listed": true,
+    "how": {
+     "model": 416
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pf-daily-20261115-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261124-l7a-1-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-uniform": 17,
+     "test:qa:paired-fifths-check:spare-pf-20261117-1-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261118-2-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261118-3-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261119-1-risk": 4,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-8-risk": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261120-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-2-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261120-5-uniform": 18,
+     "test:qa:paired-fifths-check:spare-pf-20261120-6-risk": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261124-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 17,
+     "test:qa:paired-fifths-check:pf-daily-20261124-risk": 18,
+     "test:qa:paired-fifths-check:pf-daily-20261125-uniform": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261125-risk": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261126-risk": 38,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-1-risk": 17,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-2-risk": 27,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-4-risk": 89,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-5-risk": 54
+    },
+    "thin": false
+   }
+  },
+  "spanish-lite/manuscript": {
+   "lite": {
+    "task": "ocr",
+    "pages": 2,
+    "books": 1,
+    "words": 770,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 2.5,
+    "median_words_per_page": 385.0,
+    "cosmetic_per_1k": 11.688,
+    "misleads_per_1k": 9.091,
+    "wrong_text_per_1k": 10.39,
+    "cosmetic_per_1k_ci95_by_book": null,
+    "misleads_per_1k_ci95_by_book": null,
+    "wrong_text_per_1k_ci95_by_book": null,
+    "cosmetic_per_1k_posterior": [
+     3.7642,
+     6.8917,
+     10.7234
+    ],
+    "misleads_per_1k_posterior": [
+     2.4786,
+     7.5334,
+     14.8498
+    ],
+    "wrong_text_per_1k_posterior": [
+     2.825,
+     8.8741,
+     17.7039
+    ],
+    "cosmetic_per_1k_gamma": [
+     10.905,
+     1.582
+    ],
+    "misleads_per_1k_gamma": [
+     3.902,
+     0.518
+    ],
+    "wrong_text_per_1k_gamma": [
+     3.527,
+     0.397
+    ],
+    "class_mix": {
+     "O6:misleads": 7,
+     "O6:wrong_text": 6,
+     "O1:wrong_text": 1,
+     "O8:wrong_text": 1
+    },
+    "accept": "0/2",
+    "wrong_text_pages": "2/2",
+    "classes_k_of_n": {
+     "O6": "2/2",
+     "O8": "2/2",
+     "O1": "1/2"
+    },
+    "listed": true,
+    "how": {
+     "model": 2
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-2-uniform": 2
+    },
+    "thin": true
+   }
+  },
+  "spanish-lite/print": {
+   "lite": {
+    "task": "ocr",
+    "pages": 162,
+    "books": 20,
+    "words": 61872,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 4.1,
+    "median_words_per_page": 368.5,
+    "cosmetic_per_1k": 5.107,
+    "misleads_per_1k": 1.794,
+    "wrong_text_per_1k": 0.97,
+    "cosmetic_per_1k_ci95_by_book": [
+     3.778,
+     6.512
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     0.734,
+     3.413
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     0.429,
+     1.637
+    ],
+    "cosmetic_per_1k_posterior": [
+     4.1457,
+     5.1431,
+     6.2272
+    ],
+    "misleads_per_1k_posterior": [
+     1.1005,
+     1.9415,
+     2.9972
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.5597,
+     1.0112,
+     1.5668
+    ],
+    "cosmetic_per_1k_gamma": [
+     64.421,
+     12.526
+    ],
+    "misleads_per_1k_gamma": [
+     10.81,
+     5.568
+    ],
+    "wrong_text_per_1k_gamma": [
+     10.775,
+     10.656
+    ],
+    "class_mix": {
+     "O6:misleads": 79,
+     "O6:wrong_text": 36,
+     "O5:wrong_text": 15,
+     "O5:misleads": 11,
+     "O12:misleads": 10,
+     "O7:misleads": 4
+    },
+    "accept": "132/162",
+    "wrong_text_pages": "38/162",
+    "classes_k_of_n": {
+     "O6": "71/162",
+     "E2": "36/162",
+     "O5": "49/162",
+     "O8": "45/162",
+     "O11": "34/162",
+     "O1": "2/162",
+     "O12": "28/162",
+     "O9": "9/162",
+     "O7": "8/162",
+     "O4": "3/162",
+     "D1": "2/162",
+     "I4": "4/162",
+     "I1": "1/162",
+     "I2": "1/162",
+     "O15": "1/162",
+     "O13": "2/162"
+    },
+    "listed": true,
+    "how": {
+     "model": 162
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:pf-daily-20261115-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261115-1-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261116-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261117-5-risk": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261117-4-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261118-1-uniform": 10,
+     "test:qa:paired-fifths-check:agy-cal-553-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261119-2-uniform": 6,
+     "test:qa:paired-fifths-check:spare-pf-20261119-4-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261119-6-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-risk": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261121-uniform": 10,
+     "test:qa:paired-fifths-check:pf-daily-20261122-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261122-5-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261123-5-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-1-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-1-risk": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-2-uniform": 28
+    },
+    "thin": false
+   }
+  },
+  "tibetan-yigdzin/manuscript": {
+   "yigdzin": {
+    "task": "ocr",
+    "pages": 6,
+    "books": 5,
+    "words": 3003,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 4,
+    "median_words_per_page": 519.0,
+    "cosmetic_per_1k": 3.663,
+    "misleads_per_1k": 0.999,
+    "wrong_text_per_1k": 0.0,
+    "cosmetic_per_1k_ci95_by_book": [
+     2.352,
+     5.556
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     0.0,
+     3.143
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     0.0,
+     0.0
+    ],
+    "cosmetic_per_1k_posterior": [
+     2.6766,
+     4.1866,
+     5.9546
+    ],
+    "misleads_per_1k_posterior": [
+     0.3514,
+     1.874,
+     4.3663
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.0028,
+     0.4466,
+     1.6238
+    ],
+    "cosmetic_per_1k_gamma": [
+     17.686,
+     4.224
+    ],
+    "misleads_per_1k_gamma": [
+     2.139,
+     1.141
+    ],
+    "wrong_text_per_1k_gamma": [
+     0.549,
+     1.229
+    ],
+    "class_mix": {
+     "O6:misleads": 2,
+     "O5:misleads": 1
+    },
+    "accept": "6/6",
+    "wrong_text_pages": "0/6",
+    "classes_k_of_n": {
+     "E2": "5/6",
+     "O6": "2/6",
+     "O12": "2/6",
+     "O4": "1/6",
+     "I5": "1/6",
+     "O5": "1/6"
+    },
+    "listed": true,
+    "how": {
+     "reocr_bdrc_4523": 6
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:spare-pf-20261119-4-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-4-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-7-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261120-9-uniform": 2,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 1
+    },
+    "thin": true
+   },
+   "yigdzin>agy-flash-low": {
+    "task": "ocr",
+    "pages": 2,
+    "books": 2,
+    "words": 1342,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 4,
+    "median_words_per_page": 671.0,
+    "cosmetic_per_1k": 1.49,
+    "misleads_per_1k": 0.0,
+    "wrong_text_per_1k": 0.0,
+    "cosmetic_per_1k_ci95_by_book": null,
+    "misleads_per_1k_ci95_by_book": null,
+    "wrong_text_per_1k_ci95_by_book": null,
+    "cosmetic_per_1k_posterior": [
+     2.0276,
+     4.1196,
+     6.9015
+    ],
+    "misleads_per_1k_posterior": [
+     0.1264,
+     1.6571,
+     4.5565
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.0052,
+     0.899,
+     3.2833
+    ],
+    "cosmetic_per_1k_gamma": [
+     7.624,
+     1.851
+    ],
+    "misleads_per_1k_gamma": [
+     1.221,
+     0.737
+    ],
+    "wrong_text_per_1k_gamma": [
+     0.549,
+     0.61
+    ],
+    "class_mix": {},
+    "accept": "2/2",
+    "wrong_text_pages": "0/2",
+    "classes_k_of_n": {
+     "O12": "1/2",
+     "I5": "1/2"
+    },
+    "listed": true,
+    "how": {
+     "tib-correct-6560": 2
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:qs-weekly-20261125-uniform": 1,
+     "test:qa:paired-fifths-check:spare-pf-20261126-cloudlayer-1-uniform": 1
+    },
+    "thin": true
+   }
+  },
+  "zh-frame-6871/manuscript": {
+   "paddle": {
+    "task": "ocr",
+    "pages": 34,
+    "books": 4,
+    "words": 3969,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 3.56,
+    "median_words_per_page": 114.0,
+    "cosmetic_per_1k": 4.283,
+    "misleads_per_1k": 9.574,
+    "wrong_text_per_1k": 9.07,
+    "cosmetic_per_1k_ci95_by_book": [
+     2.359,
+     7.223
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     2.574,
+     17.728
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     2.949,
+     17.267
+    ],
+    "cosmetic_per_1k_posterior": [
+     2.9159,
+     4.7551,
+     6.9852
+    ],
+    "misleads_per_1k_posterior": [
+     5.7524,
+     9.0495,
+     13.2905
+    ],
+    "wrong_text_per_1k_posterior": [
+     5.398,
+     8.7831,
+     12.842
+    ],
+    "cosmetic_per_1k_gamma": [
+     14.656,
+     3.082
+    ],
+    "misleads_per_1k_gamma": [
+     15.775,
+     1.743
+    ],
+    "wrong_text_per_1k_gamma": [
+     13.952,
+     1.588
+    ],
+    "class_mix": {
+     "O6:misleads": 27,
+     "O6:wrong_text": 12,
+     "O5:wrong_text": 9,
+     "O7:wrong_text": 6,
+     "O8:misleads": 4,
+     "O5:misleads": 3
+    },
+    "accept": "15/34",
+    "wrong_text_pages": "18/34",
+    "classes_k_of_n": {
+     "O6": "19/34",
+     "O11": "4/34",
+     "O8": "7/34",
+     "D1": "2/34",
+     "E2": "4/34",
+     "O5": "9/34",
+     "O1": "3/34",
+     "O17": "3/34",
+     "O9": "2/34",
+     "O4": "3/34",
+     "O7": "3/34",
+     "O12": "3/34"
+    },
+    "listed": true,
+    "how": {
+     "paddle-zh-guarded-2026-10": 34
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:qs-weekly-20261119-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261123-1-uniform": 8,
+     "test:qa:paired-fifths-check:pf-daily-20261126-uniform": 10,
+     "test:qa:paired-fifths-check:spare-pf-20261127-cloudlayer-4-uniform": 8
+    },
+    "thin": false
+   }
+  },
+  "zh-lite/manuscript": {
+   "lite": {
+    "task": "ocr",
+    "pages": 7,
+    "books": 1,
+    "words": 32242,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 1.71,
+    "median_words_per_page": 538,
+    "cosmetic_per_1k": 0.062,
+    "misleads_per_1k": 0.124,
+    "wrong_text_per_1k": 1.117,
+    "cosmetic_per_1k_ci95_by_book": null,
+    "misleads_per_1k_ci95_by_book": null,
+    "wrong_text_per_1k_ci95_by_book": null,
+    "cosmetic_per_1k_posterior": [
+     0.2307,
+     0.4666,
+     0.7803
+    ],
+    "misleads_per_1k_posterior": [
+     0.0529,
+     0.219,
+     0.4777
+    ],
+    "wrong_text_per_1k_posterior": [
+     0.7035,
+     1.1516,
+     1.6915
+    ],
+    "cosmetic_per_1k_gamma": [
+     7.624,
+     16.337
+    ],
+    "misleads_per_1k_gamma": [
+     2.753,
+     12.572
+    ],
+    "wrong_text_per_1k_gamma": [
+     13.952,
+     12.115
+    ],
+    "class_mix": {
+     "O5:wrong_text": 14,
+     "O6:wrong_text": 12,
+     "O1:wrong_text": 6,
+     "O4:wrong_text": 4,
+     "O6:misleads": 2,
+     "I4:misleads": 1
+    },
+    "accept": "0/7",
+    "wrong_text_pages": "7/7",
+    "classes_k_of_n": {
+     "O5": "7/7",
+     "O1": "4/7",
+     "O6": "5/7",
+     "O4": "5/7",
+     "I4": "1/7",
+     "O7": "1/7"
+    },
+    "listed": true,
+    "how": {
+     "model": 7
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:spare-pf-20261122-2-risk": 7
+    },
+    "thin": true
+   }
+  },
+  "zh-lite/print": {
+   "lite": {
+    "task": "ocr",
+    "pages": 49,
+    "books": 8,
+    "words": 12758,
+    "words_own_text_share": 1.0,
+    "fidelity_mean": 2.92,
+    "median_words_per_page": 183,
+    "cosmetic_per_1k": 4.546,
+    "misleads_per_1k": 6.662,
+    "wrong_text_per_1k": 7.681,
+    "cosmetic_per_1k_ci95_by_book": [
+     2.933,
+     5.875
+    ],
+    "misleads_per_1k_ci95_by_book": [
+     4.302,
+     12.359
+    ],
+    "wrong_text_per_1k_ci95_by_book": [
+     5.04,
+     14.747
+    ],
+    "cosmetic_per_1k_posterior": [
+     3.5812,
+     4.6704,
+     5.8963
+    ],
+    "misleads_per_1k_posterior": [
+     3.7084,
+     6.509,
+     9.9494
+    ],
+    "wrong_text_per_1k_posterior": [
+     3.994,
+     7.4537,
+     11.7668
+    ],
+    "cosmetic_per_1k_gamma": [
+     42.586,
+     9.118
+    ],
+    "misleads_per_1k_gamma": [
+     11.234,
+     1.726
+    ],
+    "wrong_text_per_1k_gamma": [
+     9.893,
+     1.327
+    ],
+    "class_mix": {
+     "O6:misleads": 47,
+     "O6:wrong_text": 38,
+     "O5:wrong_text": 30,
+     "O5:misleads": 18,
+     "O7:wrong_text": 15,
+     "O17:misleads": 10
+    },
+    "accept": "12/49",
+    "wrong_text_pages": "37/49",
+    "classes_k_of_n": {
+     "O6": "31/49",
+     "E2": "4/49",
+     "O5": "27/49",
+     "O8": "6/49",
+     "O1": "4/49",
+     "O3": "1/49",
+     "O12": "8/49",
+     "O15": "3/49",
+     "O17": "12/49",
+     "I6": "1/49",
+     "O7": "12/49",
+     "O11": "7/49",
+     "O9": "1/49",
+     "O4": "3/49"
+    },
+    "listed": true,
+    "how": {
+     "model": 49
+    },
+    "sources": {
+     "test:qa:paired-fifths-check:spare-pf-20261118-3-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261120-3-uniform": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261120-10-uniform": 4,
+     "test:qa:paired-fifths-check:pf-daily-20261122-uniform": 9,
+     "test:qa:paired-fifths-check:spare-pf-20261122-1-uniform": 8,
+     "test:qa:paired-fifths-check:spare-pf-20261122-5-uniform": 8,
+     "test:qa:paired-fifths-check:qs-weekly-20261125-repeat": 2,
+     "test:qa:paired-fifths-check:spare-pf-20261127-main-1-uniform": 8
+    },
+    "thin": false
+   }
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+  "about": "Wikidata ids carried as books.work_id that a work page must not claim as sameAs (#1689). Read by src/lib/work-wikidata.ts and checked by scripts/audit/work-id-qid-class.mjs --exposed. Remove a row when its books are re-keyed. PRIOR ART: none — scripts/eval/work-recall/qid-nonwork-scan-8293.jsonl is a dated scan of the same ids, not a list the site reads.",
+  "ids": [
+    {"qid": "Q1778761", "kind": "edition", "label": "Tattvartha Sutra", "why": "typed as a manuscript on Wikidata, not as the work"},
+    {"qid": "Q16547641", "kind": "edition", "label": "The Iliad of Homer", "why": "an edition item (edition of Q8275), not the work"},
+    {"qid": "Q17307543", "kind": "no_p31", "label": "Karana-kutuhala", "why": "the item has no type on Wikidata"},
+    {"qid": "Q19136009", "kind": "edition", "label": "Strix", "why": "an edition item, not the work"},
+    {"qid": "Q28051283", "kind": "no_p31", "label": "Kabbala Denudata", "why": "the item has no type on Wikidata"},
+    {"qid": "Q42425573", "kind": "edition", "label": "Arcana Coelestia", "why": "an edition item (edition of Q4785210), not the work"},
+    {"qid": "Q51440404", "kind": "edition", "label": "Anatome plantarum [...] [pars prima]", "why": "an edition item, not the work"},
+    {"qid": "Q51441007", "kind": "edition", "label": "Animalcula infusoria fluviatilia et marina", "why": "an edition item, not the work"},
+    {"qid": "Q51469462", "kind": "edition", "label": "Epistolae physiologicae super compluribus naturae arcanis", "why": "an edition item, not the work"},
+    {"qid": "Q51524240", "kind": "edition", "label": "Rariorum aliquot stirpium, per Pannoniam", "why": "an edition item, not the work"},
+    {"qid": "Q63408548", "kind": "edition", "label": "Apologia", "why": "an edition of a translation (edition of Q273668), not the work"},
+    {"qid": "Q100388853", "kind": "edition", "label": "Ílias", "why": "an edition item (edition of Q8275), not the work"},
+    {"qid": "Q106691509", "kind": "edition", "label": "Homeri Opera", "why": "an edition item, not the work"},
+    {"qid": "Q108375276", "kind": "edition", "label": "Historia Animalium", "why": "an edition item (edition of Q1620799), not the work"},
+    {"qid": "Q126895889", "kind": "edition", "label": "Euripidis Tragoediae", "why": "an edition item, not the work"},
+    {"qid": "Q130945359", "kind": "redirected", "label": "The Virgin Birth", "why": "a redirect to Q107263974: the id is retired on Wikidata"},
+    {"qid": "Q131421421", "kind": "edition", "label": "Claudii Ptolemaei Geographicae (1525 edition)", "why": "an edition item (edition of Q1194350), not the work"},
+    {"qid": "Q136035389", "kind": "edition", "label": "The Meditations of Marcus Aurelius", "why": "an edition item, not the work"},
+    {"qid": "Q137041586", "kind": "edition", "label": "Luciani Samosatensis Opera (ed. 1687)", "why": "a critical edition (edition of Q51846295), not the work"},
+    {"qid": "Q139383862", "kind": "wrong_item", "label": "Versio operum sancti Dionysii Areopagitae", "why": "the books are Corderius's Dionysius, not Eriugena's version (v2#8325)"}
+  ]
+}

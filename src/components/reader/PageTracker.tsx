@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { viewportClass } from '@/lib/ua-summary';
 
 export default function PageTracker() {
   const pathname = usePathname();
@@ -22,6 +23,10 @@ export default function PageTracker() {
             userAgent: navigator.userAgent,
             // Campaign tags (utm_*) from newsletter links; /api/track keeps only those keys.
             ...(window.location.search.includes('utm_') ? { search: window.location.search } : {}),
+            // The width class of the window (xs to xl), never the width itself (#850).
+            vw: viewportClass(window.innerWidth) ?? undefined,
+            // A browser driven by an automation tool says so. The route counts it as a bot (#850).
+            ...(navigator.webdriver === true ? { wd: true } : {}),
           },
         })], { type: 'application/json' });
         navigator.sendBeacon('/api/track', blob);

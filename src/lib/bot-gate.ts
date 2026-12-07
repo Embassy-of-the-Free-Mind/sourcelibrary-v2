@@ -1,7 +1,7 @@
 /**
  * Bot gating — page-percentage access control for AI crawlers.
  *
- * Every book is discoverable: bots can read the first 20% of pages from any book.
+ * Every book is discoverable: bots can read the free sample of any book (20%, at most 10 pages; free-preview.ts).
  * Full text requires the MCP server (whitelisted), a valid API key, or a partnership.
  *
  * This is better than the old model (100% of 20% of books) because:
@@ -51,7 +51,10 @@ const ALWAYS_ALLOW = ['sourcelibrary-mcp'];
 // NB: ccbot/bytespider appear in KNOWN_BOTS above but are hard-403'd at the
 // edge (proxy.ts BLOCKED_BOT_RE), so their entries here are unreachable
 // defense-in-depth — kept deliberately in case the edge rule changes (#4366).
-const SEARCH_CRAWLERS = ['googlebot', 'bingbot', 'duckduckbot', 'claude-searchbot', 'oai-searchbot'];
+// PerplexityBot joined on 2026-11-22 (Derek, #79): it fills Perplexity's search
+// index and Perplexity states it is not used to train models. robots.txt has
+// allowed it since 2026-11-12, but the page wall still held it to the sample.
+const SEARCH_CRAWLERS = ['googlebot', 'bingbot', 'duckduckbot', 'claude-searchbot', 'oai-searchbot', 'perplexitybot'];
 
 // User-INITIATED assistant fetches: an AI assistant retrieving a page because a
 // human asked it to (not a crawler). These get full access too — reading on a
@@ -127,8 +130,8 @@ export function isTrustedByUserAgent(request: Request): boolean {
  *
  * Every name needs proof (#4357): reverse DNS for Googlebot, Bingbot and
  * Applebot (#8098); the operator's published address list for Claude-User,
- * ChatGPT-User, Perplexity-User, Claude-SearchBot and OAI-SearchBot
- * (assistant-fetchers.ts); an in-process call or the proof header for our
+ * ChatGPT-User, Perplexity-User, Claude-SearchBot, OAI-SearchBot and
+ * PerplexityBot (assistant-fetchers.ts); an in-process call or the proof header for our
  * hosted MCP (mcp-self-proof.ts). Names with no published proof (DuckDuckBot,
  * NotebookLM, Grok and the other small fetchers) are not trusted.
  */

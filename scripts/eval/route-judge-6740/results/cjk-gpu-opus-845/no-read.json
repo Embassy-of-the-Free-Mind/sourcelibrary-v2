@@ -1,0 +1,65 @@
+[
+ {
+  "cell": "kor",
+  "page_id": "6b0570997a83ff96322f3dce",
+  "book_id": "6b0570997a83ff96322f3db6",
+  "why": "paddle draft under 30 letters: corrector not called",
+  "route": "base-p"
+ },
+ {
+  "cell": "jpr",
+  "page_id": "6b05704d7a83ff96322f35d2",
+  "book_id": "6b05704d7a83ff96322f35c4",
+  "why": "paddle draft under 30 letters: corrector not called",
+  "route": "base-p"
+ },
+ {
+  "cell": "kor",
+  "route": "p-opus",
+  "page_id": "6b0570997a83ff96322f3dce",
+  "book_id": "6b0570997a83ff96322f3db6",
+  "why": "no output (no draft, CONTAIN, or unparsed)"
+ },
+ {
+  "cell": "jpr",
+  "route": "p-opus",
+  "page_id": "6b05704d7a83ff96322f35d2",
+  "book_id": "6b05704d7a83ff96322f35c4",
+  "why": "no output (no draft, CONTAIN, or unparsed)"
+ },
+ {
+  "cell": "jpr",
+  "route": "p-opus",
+  "page_id": "6b0583cc19926f67739f5ea8",
+  "book_id": "6b0583c419926f67739f5e89",
+  "why": "no output (no draft, CONTAIN, or unparsed)"
+ },
+ {
+  "cell": "jpr",
+  "route": "pL-opus",
+  "page_id": "6b05704d7a83ff96322f35d2",
+  "book_id": "6b05704d7a83ff96322f35c4",
+  "why": "no output (no draft, CONTAIN, or unparsed)"
+ },
+ {
+  "cell": "kor",
+  "route": "p-agy",
+  "page_id": "6b0570997a83ff96322f3dce",
+  "book_id": "6b0570997a83ff96322f3db6",
+  "why": "no output (no draft, CONTAIN, or unparsed)"
+ },
+ {
+  "cell": "jpr",
+  "route": "p-agy",
+  "page_id": "6b05704d7a83ff96322f35d2",
+  "book_id": "6b05704d7a83ff96322f35c4",
+  "why": "no output (no draft, CONTAIN, or unparsed)"
+ },
+ {
+  "cell": "jpr",
+  "route": "p-agy",
+  "page_id": "6b0583cc19926f67739f5ea8",
+  "book_id": "6b0583c419926f67739f5e89",
+  "why": "no output (no draft, CONTAIN, or unparsed)"
+ }
+]

@@ -61,7 +61,7 @@ async function main() {
     { content_type: { $ne: 'artwork' } },
     { projection: {
       id: 1, slug: 1, title: 1, display_title: 1, author: 1, year: 1, published: 1,
-      visible: 1, work_id: 1, ustc_id: 1, 'ustc_match.ustc_year': 1, 'ustc_match.confidence': 1,
+      visible: 1, work_id: 1, ustc_id: 1, 'ustc_match.ustc_year': 1, 'ustc_match.confidence': 1, 'ustc_match.imprint_check': 1,
       edition_key: 1, edition_key_quality: 1, edition_external_ids: 1,
     } }
   ).batchSize(1000);

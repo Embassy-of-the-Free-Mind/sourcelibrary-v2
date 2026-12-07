@@ -1,0 +1,15 @@
+{
+ "note": "Nine Loeb Classical Library volumes whose first import kept one page (v2#4442; v3#1203, #1216). The Archive items are complete but carry no imagecount. scripts/import/ia-fill-truncated.mjs fills pages 2..N into each existing record (id, shortlinks and work links kept), clears what was derived from the one page, and requeues the book. The books stay hidden until QA. Left out: 6a08a3ba8fae3d3f19b7906d 'Xenophon: Anabasis (Loeb 90)', whose Archive item L090XenophonHellenicaII67Anabasis13 is a second scan of Loeb 89's contents (contents page, leaf n5, read by eye 2026-11-27: Hellenica VI-VII, Anabasis I-III), not Loeb 90.",
+ "sweep": "loeb-fill-1216",
+ "issue": 1216,
+ "BOOKS": [
+  { "id": "L089XenophonIIHellenica67Anabasis13pdf", "book_id": "6a08a3b68fae3d3f19b79053", "note": "Loeb 89" },
+  { "id": "L129CallimachusLycophronAratus", "book_id": "6a08a5b9326db1e02eb7fe8b", "note": "Loeb 129" },
+  { "id": "L006CatullusPoemsTibullusPervigiliumVeneris", "book_id": "6a08a4f5326db1e02eb7fb9c", "note": "Loeb 6" },
+  { "id": "L183XenophonVIIScriptaMinoraConstitutionWaysMeansHorsemanshipHunting", "book_id": "6a08a3cafc6cdaefe240bd28", "note": "Loeb 183" },
+  { "id": "L108ThucycidesHistoryOfThePeloponnesianWarI12", "book_id": "69937a31b0a84a5763967a35", "note": "Loeb 108" },
+  { "id": "L110ThucydidesHistoryOfThePeloponnesianWarIII56", "book_id": "69937a3bb0a84a5763967c0f", "note": "Loeb 110" },
+  { "id": "L056PindarIOlympianPythianOdes", "book_id": "69937dc1d85e1d5bbdf32957", "note": "Loeb 56" },
+  { "id": "L091JuvenalPersiusCollectedSatires", "book_id": "69de0cbf80210ba13d79f4a3", "note": "Loeb 91" }
+ ]
+}

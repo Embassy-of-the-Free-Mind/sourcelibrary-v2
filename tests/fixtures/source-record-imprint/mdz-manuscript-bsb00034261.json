@@ -1,0 +1,320 @@
+{
+ "@id": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00034261/manifest",
+ "metadata": [
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Creator"
+    },
+    {
+     "@language": "de",
+     "@value": "Urheber"
+    },
+    {
+     "@language": "zh",
+     "@value": "作者"
+    }
+   ],
+   "value": "<span>Polybius -- (GND: <a href='http://d-nb.info/gnd/118595571'>118595571</a>)</span>"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Title"
+    },
+    {
+     "@language": "de",
+     "@value": "Titel"
+    },
+    {
+     "@language": "zh",
+     "@value": "書名"
+    }
+   ],
+   "value": "Historiae libri I-V. Ab excessu divi Marci libri VIII. Aethiopica - BSB Cod.graec. 157"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "By"
+    },
+    {
+     "@language": "de",
+     "@value": "Von"
+    },
+    {
+     "@language": "zh",
+     "@value": "由"
+    }
+   ],
+   "value": "Polybius. Herodianus Historicus. Heliodorus Emesenus"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Creation"
+    },
+    {
+     "@language": "de",
+     "@value": "Entstehung"
+    },
+    {
+     "@language": "zh",
+     "@value": "生成"
+    }
+   ],
+   "value": "Konstantinopel<br/>1. Drittel 15. Jh."
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Extent"
+    },
+    {
+     "@language": "de",
+     "@value": "Umfang"
+    },
+    {
+     "@language": "zh",
+     "@value": "範疇"
+    }
+   ],
+   "value": "VII+168+I Bl. - Pergament"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Dimensions"
+    },
+    {
+     "@language": "de",
+     "@value": "Maße"
+    },
+    {
+     "@language": "zh",
+     "@value": "尺寸"
+    }
+   ],
+   "value": "28 x 21,2 cm"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Language"
+    },
+    {
+     "@language": "de",
+     "@value": "Sprache"
+    },
+    {
+     "@language": "zh",
+     "@value": "語言"
+    }
+   ],
+   "value": [
+    {
+     "@language": "en",
+     "@value": "Ancient Greek"
+    },
+    {
+     "@language": "de",
+     "@value": "Altgriechisch"
+    },
+    {
+     "@language": "zh",
+     "@value": "古希腊语"
+    }
+   ]
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Note"
+    },
+    {
+     "@language": "de",
+     "@value": "Anmerkung"
+    },
+    {
+     "@language": "zh",
+     "@value": "說明"
+    }
+   ],
+   "value": "Sammelhandschrift"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Note"
+    },
+    {
+     "@language": "de",
+     "@value": "Anmerkung"
+    },
+    {
+     "@language": "zh",
+     "@value": "說明"
+    }
+   ],
+   "value": "Foliierung springt von Bl. 122 auf Bl. 124"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Note"
+    },
+    {
+     "@language": "de",
+     "@value": "Anmerkung"
+    },
+    {
+     "@language": "zh",
+     "@value": "說明"
+    }
+   ],
+   "value": "Kurzaufnahme einer Handschrift"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Location"
+    },
+    {
+     "@language": "de",
+     "@value": "Standort"
+    },
+    {
+     "@language": "zh",
+     "@value": "位置"
+    }
+   ],
+   "value": "München, Bayerische Staatsbibliothek -- Cod.graec. 157"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Identifier"
+    },
+    {
+     "@language": "de",
+     "@value": "Identifikator"
+    },
+    {
+     "@language": "zh",
+     "@value": "標識"
+    }
+   ],
+   "value": "BSB-ID 991008062079707356"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Identifier"
+    },
+    {
+     "@language": "de",
+     "@value": "Identifikator"
+    },
+    {
+     "@language": "zh",
+     "@value": "標識"
+    }
+   ],
+   "value": "BV035279207"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Identifier"
+    },
+    {
+     "@language": "de",
+     "@value": "Identifikator"
+    },
+    {
+     "@language": "zh",
+     "@value": "標識"
+    }
+   ],
+   "value": "<span><a href='https://search.worldcat.org/title/643988553'>WorldCat: 643988553</a></span>"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Identifier"
+    },
+    {
+     "@language": "de",
+     "@value": "Identifikator"
+    },
+    {
+     "@language": "zh",
+     "@value": "標識"
+    }
+   ],
+   "value": "BSB-Hss Cod.graec. 157"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "URN"
+    },
+    {
+     "@language": "de",
+     "@value": "URN"
+    },
+    {
+     "@language": "zh",
+     "@value": "數位物件標識"
+    }
+   ],
+   "value": "<a href='https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb00034261-6'>urn:nbn:de:bvb:12-bsb00034261-6</a>"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Media type"
+    },
+    {
+     "@language": "de",
+     "@value": "Medienart"
+    },
+    {
+     "@language": "zh",
+     "@value": "資料類型"
+    }
+   ],
+   "value": [
+    {
+     "@language": "en",
+     "@value": "Book"
+    },
+    {
+     "@language": "de",
+     "@value": "Buch"
+    },
+    {
+     "@language": "zh",
+     "@value": "书"
+    }
+   ]
+  }
+ ]
+}

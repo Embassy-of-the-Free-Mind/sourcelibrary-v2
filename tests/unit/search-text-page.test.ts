@@ -89,12 +89,12 @@ describe('who reaches it', () => {
 
   it('is allowed for assistant fetchers and disallowed for everything else in robots.txt', async () => {
     const groups = (await (robots() as Response).text()).split(/\n\n/);
-    const group = (ua: string) => groups.find((g) => g.startsWith(`User-agent: ${ua}\n`))!;
+    const group = (ua: string) => groups.find((g) => g.split('\n').includes(`User-agent: ${ua}`))!;
     for (const ua of ['Claude-User', 'ChatGPT-User', 'Perplexity-User']) {
-      expect(group(ua), ua).toContain('Allow: /search/text\n');
+      expect(group(ua).split('\n'), ua).toContain('Allow: /search/text');
       expect(group(ua), ua).not.toMatch(/^Disallow: \/search\/text$/m);
     }
-    for (const ua of ['*', 'Claude-SearchBot', 'OAI-SearchBot', 'Sogou web spider']) {
+    for (const ua of ['*', 'Claude-SearchBot', 'OAI-SearchBot']) {
       expect(group(ua), ua).toMatch(/^Disallow: \/search\/text$/m);
       expect(group(ua), ua).not.toContain('Allow: /search/text');
     }

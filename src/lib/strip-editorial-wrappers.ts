@@ -30,6 +30,9 @@
  * can't reopen on one surface.
  */
 import { repairLeakedMarkup } from '../../scripts/lib/leaked-markup.mjs';
+import { applyNotesOff } from '../../scripts/lib/notes-off.mjs';
+import { normalizeAnnotationSpans } from '../../scripts/lib/normalize-annotation-spans.mjs';
+import { stripMarkupTags } from './strip-markup-tags';
 
 // Translation-side page-description blocks ∪ OCR-side page-level metadata
 // envelope ∪ AI image descriptions. All *describe* the page; none are verbatim
@@ -342,3 +345,40 @@ export function stripEditorialWrappers(
     ),
   );
 }
+
+/**
+ * The page's own WORDS as plain text, for a search snippet (#594).
+ *
+ * `stripEditorialWrappers` drops the page-level description blocks but leaves the
+ * inline annotation family for the caller, and every snippet cleaner then ran a
+ * generic tag strip that kept the words of a `<note>`. A `<note>` is the
+ * translator model's own gloss (src/lib/types/prompt.ts), so the snippet read
+ * "even the aphelion the point in an orbit furthest from the sun of Mars" — our
+ * definition served, and quoted by agents, as Kepler's sentence.
+ *
+ * Order, as the reader's notes-off path runs it (NotesRenderer
+ * `prepareNotesMarkdown`): wrapper blocks out, annotation spans normalised
+ * (balanced, non-nested — a lazy note regex on raw model output strands the tail
+ * of a nested note as body text), then `applyNotesOff` — the one rule for what is
+ * commentary: `<note>`/`<image-desc>` content-and-all, a model definition inside
+ * a `<term>`, a `<gloss>` straight after a `<term>`; page marks (`<margin>`,
+ * `<gloss>`, `<insert>`, `<unclear>`, `<footnote>`) and `<term>` words are
+ * unwrapped and KEPT. Then the remaining tags, each to a space (`stripMarkupTags`,
+ * #5564); callers collapse whitespace.
+ *
+ * For excerpt surfaces only. The quote route (`parseTranslationLayers`, which
+ * serves the commentary beside the text), `/text`, IIIF and the exports have their
+ * own rules. Parity with scripts/lib/strip-editorial-wrappers.mjs — change both.
+ */
+export function pageWordsForSnippet(text: string): string {
+  if (!text) return '';
+  return stripMarkupTags(applyNotesOff(normalizeAnnotationSpans(stripEditorialWrappers(text)).replace(BLOCK_MARK_EDGE, (m: string) => ` ${m} `)));
+}
+
+/**
+ * A marginal note or footnote is never part of the next word, but `applyNotesOff` unwraps it
+ * with no space, so `<margin>31</margin>->Do that` read "31Do that" in a snippet (#594 backfill
+ * dry run, 2026-11-20). `pageWordsForSnippet` pads their edges before the unwrap. Inline marks
+ * (`<gloss>`, `<insert>`, `<unclear>`) can sit inside a word and are left alone. Parity with the twin.
+ */
+const BLOCK_MARK_EDGE = /<\/?(?:margin|footnote)(?:\s[^>]*)?>/gi;

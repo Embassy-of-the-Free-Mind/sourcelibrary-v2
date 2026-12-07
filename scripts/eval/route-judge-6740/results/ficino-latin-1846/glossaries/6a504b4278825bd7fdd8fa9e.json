@@ -1,0 +1,135 @@
+{
+ "book_id": "6a504b4278825bd7fdd8fa9e",
+ "page_id": "6a504b4278825bd7fdd8fb8d",
+ "title": "Oraculum de novo saeculo :mit Widmungsvorrede des Autors an Johannes Franciscus Picus de Mirandula",
+ "author": "Nesius, Johannes",
+ "year": 1497,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 0,
+  "chars": 6921,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "doctrina",
+   "concept": "instruction"
+  }
+ ],
+ "terms": [
+  {
+   "la": "theologia",
+   "en": "theology"
+  },
+  {
+   "la": "philosophia",
+   "en": "philosophy"
+  },
+  {
+   "la": "Cabala",
+   "en": "Kabbalah"
+  },
+  {
+   "la": "Cabalista",
+   "en": "Kabbalist"
+  },
+  {
+   "la": "scientia",
+   "en": "knowledge"
+  },
+  {
+   "la": "doctrina",
+   "en": "learning"
+  },
+  {
+   "la": "astrologia",
+   "en": "astrology"
+  },
+  {
+   "la": "mathesis",
+   "en": "mathematics"
+  },
+  {
+   "la": "sacrae litterae",
+   "en": "Holy Scripture"
+  },
+  {
+   "la": "scriptura",
+   "en": "Scripture"
+  },
+  {
+   "la": "sensus",
+   "en": "sense"
+  },
+  {
+   "la": "tropologicus",
+   "en": "tropological"
+  },
+  {
+   "la": "allegoricus",
+   "en": "allegorical"
+  },
+  {
+   "la": "anagogicus",
+   "en": "anagogical"
+  },
+  {
+   "la": "litterarius",
+   "en": "literal"
+  },
+  {
+   "la": "oratio",
+   "en": "speech"
+  },
+  {
+   "la": "sermo",
+   "en": "discourse"
+  },
+  {
+   "la": "dictio",
+   "en": "diction"
+  },
+  {
+   "la": "persuasio",
+   "en": "persuasion"
+  },
+  {
+   "la": "energia",
+   "en": "force"
+  },
+  {
+   "la": "ueritas",
+   "en": "truth"
+  },
+  {
+   "la": "sobrietas",
+   "en": "sobriety"
+  },
+  {
+   "la": "sanctimonia",
+   "en": "holiness"
+  },
+  {
+   "la": "castitas",
+   "en": "purity"
+  },
+  {
+   "la": "mens",
+   "en": "mind"
+  },
+  {
+   "la": "spiritus",
+   "en": "spirit"
+  },
+  {
+   "la": "numen",
+   "en": "divine power"
+  },
+  {
+   "la": "ius",
+   "en": "law"
+  }
+ ],
+ "at": "2026-12-04T02:02:56.692Z"
+}

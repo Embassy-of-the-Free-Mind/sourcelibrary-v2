@@ -37,7 +37,6 @@ const TWO_PHASE = 'two-phase renumber: the negative number is a placeholder and 
 const EXEMPT: Record<string, string> = {
   'scripts/lib/delete-book.mjs': WHOLE_BOOK,
   'src/lib/delete-book.ts': WHOLE_BOOK,
-  'scripts/maintenance/purge-artwork-duplicates.mjs': WHOLE_BOOK,
   'scripts/maintenance/remove-403-post1930.mjs': WHOLE_BOOK,
   'scripts/import-naj-sancai.mjs': WHOLE_BOOK + ' (the superseded NCL import)',
   'scripts/fix-scan-order.mjs': TWO_PHASE,

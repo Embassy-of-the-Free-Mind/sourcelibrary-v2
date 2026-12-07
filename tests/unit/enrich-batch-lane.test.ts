@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 // @ts-expect-error — .mjs worker lib, no types
-import { gapFilter, REALTIME_LANE_STATUSES, enrichPauseMode, READABLE_ENOUGH_TO_ENRICH, hasWithheldPages, enrichmentSkip, ENRICHABLE_HOLD_REASONS, WITHHELD_MAX_SHARE } from '../../scripts/workers/lib/enrich-batch-lane.mjs';
+import { gapFilter, REALTIME_LANE_STATUSES, enrichPauseMode, READABLE_ENOUGH_TO_ENRICH, hasWithheldPages, enrichmentSkip, ENRICHABLE_HOLD_REASONS, WITHHELD_MAX_SHARE, countSkip, formatSkips } from '../../scripts/workers/lib/enrich-batch-lane.mjs';
 
 /**
  * A tiny matcher for the handful of Mongo operators these filters use, so the assertions below EXERCISE the predicate
@@ -200,6 +200,7 @@ describe('enrichmentSkip — withheld share and lane holds', () => {
     collection: () => ({
       find: () => ({ toArray: async () => withheldIds.map((id) => ({ id })) }),
       findOne: async () => (untranslated ? { _id: 1 } : null),
+      countDocuments: async () => 0,
     }),
   });
   const book = (over: Record<string, unknown> = {}) => ({ id: 'b', pages_translatable: 100, pages_count: 100, ...over });
@@ -227,7 +228,16 @@ describe('enrichmentSkip — withheld share and lane holds', () => {
     expect((await enrichmentSkip(dbOf([], false), book({ pipeline_auto: { hold: { reason } } }), { allowHeld: false })).skip).toBe(`held:${reason}`);
   });
   it('the allowlist names no containment, rights or approval-pending hold', () => {
-    for (const r of Object.keys(ENRICHABLE_HOLD_REASONS)) expect(r).not.toMatch(/invent|wrong-leaf|contain|leak|tengyur|unsettled|scans-only/);
+    for (const r of Object.keys(ENRICHABLE_HOLD_REASONS)) expect(r).not.toMatch(/invent|wrong-leaf|contain|leak|tengyur|unsettled|text-shift/);
+  });
+  it('publication holds are admitted once nothing is left untranslated; a not-acquired wave is not (v3#518)', async () => {
+    for (const reason of ['scans-only-publish-7270', 'scans-only-publish-7176', 'acquisition-wave-2026-10-images-only']) {
+      const held = book({ pipeline_auto: { hold: { reason } } });
+      expect((await enrichmentSkip(dbOf([], false), held, opts)).skip).toBeNull();
+      expect((await enrichmentSkip(dbOf([], true), held, opts)).skip).toBe(`held-untranslated:${reason}`);
+    }
+    expect(ENRICHABLE_HOLD_REASONS['acquisition-wave-2026-10b']).toBeUndefined();
+    expect(ENRICHABLE_HOLD_REASONS['text-shift-erara-5803']).toBeUndefined();
   });
   it('kangyur-import is admitted (published 2026-11-11, #8482), but only once no page is left untranslated', async () => {
     expect(ENRICHABLE_HOLD_REASONS['kangyur-import']).toBeTruthy();
@@ -235,5 +245,58 @@ describe('enrichmentSkip — withheld share and lane holds', () => {
     expect((await enrichmentSkip(dbOf([], false), held, opts)).skip).toBeNull();
     expect((await enrichmentSkip(dbOf([], true), held, opts)).skip).toBe('held-untranslated:kangyur-import');
     expect(ENRICHABLE_HOLD_REASONS['tengyur-import-5497']).toBeUndefined();
+  });
+});
+
+/**
+ * #1374: enrichment waits for the English to settle. A book with pages still waiting on re-translation
+ * (translation_stale) is skipped with the count as its reason, unless a reader asked for its guide.
+ */
+describe('enrichmentSkip — retranslation pending', () => {
+  type Q = Record<string, unknown>;
+  const calls: Array<{ q: Q; o: Q }> = [];
+  const dbOf = (pages: Q[]) => ({
+    collection: (name: string) => {
+      if (name !== 'pages') throw new Error(`unexpected collection ${name}`);
+      return {
+        find: () => ({ toArray: async () => [] }),
+        findOne: async () => null,
+        countDocuments: async (q: Q, o: Q) => { calls.push({ q, o }); return pages.filter((p) => matches(q, p)).length; },
+      };
+    },
+  });
+  const stale = (id: string, book_id = 'b') => ({ id, book_id, translation_stale: { reason: 'ocr_rewritten' }, translation: { data: 'old English' } });
+  const book = { id: 'b', pages_translatable: 100, pages_count: 100 };
+
+  it('skips a book with stale pages, naming how many', async () => {
+    const db = dbOf([stale('p1'), stale('p2'), stale('p3'), { id: 'p4', book_id: 'b', translation: { data: 'x' } }]);
+    expect(await enrichmentSkip(db, book, { allowHeld: true, tolerateWithheld: true })).toEqual({ skip: 'retranslation-pending:3', withheldIds: [] });
+    expect((await enrichmentSkip(db, book)).skip).toBe('retranslation-pending:3'); // the batch lane too
+  });
+  it('reads through the partial stale index with a time limit', async () => {
+    calls.length = 0;
+    await enrichmentSkip(dbOf([]), book);
+    expect(calls[0].o).toMatchObject({ hint: 'pages_translation_stale_partial' });
+    expect(Number(calls[0].o.maxTimeMS)).toBeGreaterThan(0);
+    expect(calls[0].q).toMatchObject({ book_id: 'b', 'translation_stale.reason': { $exists: true } });
+  });
+  it('another book\'s stale page is not ours', async () => {
+    expect((await enrichmentSkip(dbOf([stale('p1', 'other')]), book)).skip).toBeNull();
+  });
+  it('a reader\'s guide request is answered now', async () => {
+    expect((await enrichmentSkip(dbOf([stale('p1')]), book, { allowHeld: true, guideRequested: true })).skip).toBeNull();
+  });
+  it('the write-time recheck does not throw a finished call away', async () => {
+    expect((await enrichmentSkip(dbOf([stale('p1')]), book, { allowHeld: true, checkStale: false })).skip).toBeNull();
+  });
+  it('a hold not on the allowlist is still reported as the hold', async () => {
+    expect((await enrichmentSkip(dbOf([stale('p1')]), { ...book, pipeline_auto: { hold: { reason: 'invented-page-7991' } } }, { allowHeld: true })).skip).toBe('held:invented-page-7991');
+  });
+  it('the run log counts skips by reason, never one line per page count', () => {
+    const t = {};
+    for (const s of ['retranslation-pending:3', 'retranslation-pending:40', 'withheld>2%', 'retranslation-pending:7']) countSkip(t, s);
+    expect(t).toEqual({ 'retranslation-pending': 3, 'retranslation-pending-pages': 50, 'withheld>2%': 1 });
+    expect(formatSkips(t)).toBe('retranslation-pending 3 (50 pages), withheld>2% 1');
+    expect(formatSkips({})).toBe('none');
   });
 });

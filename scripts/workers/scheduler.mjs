@@ -52,6 +52,9 @@ const MAX_CONNECTIONS = 65;
 //   - healthMin: minimum health grade required ('healthy', 'degraded', 'critical')
 //   - log: log file path
 
+// Retired from the scheduler 2026-11-20 (#403): pipeline-preview-ocr (--phase 1.5), pipeline-ocr-submit
+// (--phase 2), translate-worker and enrich-worker (realtime). Every run was refused at the $0 dial and wrote
+// nothing; the subscription and GPU lanes do the work. The lane code stays. To bring one back, revert the PR.
 export const WORKERS = [
   // Tier 1: Core pipeline — must always run
   {
@@ -85,26 +88,6 @@ export const WORKERS = [
     log: '/var/log/sourcelibrary/archive-check.log',
   },
   {
-    name: 'pipeline-preview-ocr',
-    cmd: 'node scripts/workers/pipeline-orchestrator.mjs --phase 1.5',
-    lock: '/tmp/sl-preview-ocr.lock',
-    connections: 5,
-    tier: 1,
-    interval: 120,      // every 2 min
-    healthMin: 'degraded',
-    log: '/var/log/sourcelibrary/preview-ocr.log',
-  },
-  {
-    name: 'pipeline-ocr-submit',
-    cmd: 'node scripts/workers/pipeline-orchestrator.mjs --phase 2',
-    lock: '/tmp/sl-pipeline.lock', // Share lock with main orchestrator — both run phase 2 (OCR submit)
-    connections: 5,
-    tier: 1,
-    interval: 600,      // every 10 min
-    healthMin: 'degraded',
-    log: '/var/log/sourcelibrary/ocr-submit.log',
-  },
-  {
     name: 'pipeline-ocr-complete',
     cmd: 'node scripts/workers/pipeline-orchestrator.mjs --phase 3',
     lock: '/tmp/sl-ocr-complete.lock',
@@ -116,16 +99,6 @@ export const WORKERS = [
   },
 
   // Tier 2: Translation — the heaviest single worker
-  {
-    name: 'translate-worker',
-    cmd: 'node scripts/workers/translate-worker.mjs',
-    lock: '/tmp/sl-translate.lock',
-    connections: 20,
-    tier: 2,
-    interval: 120,      // every 2 min
-    healthMin: 'healthy',
-    log: '/var/log/sourcelibrary/translate.log',
-  },
   {
     name: 'pipeline-translate-complete',
     cmd: 'node scripts/workers/pipeline-orchestrator.mjs --phase 5',
@@ -157,21 +130,6 @@ export const WORKERS = [
   },
 
   // Tier 3: Enrichment — Gemini API bound, moderate Atlas reads
-  {
-    name: 'enrich-worker',
-    cmd: 'node scripts/workers/enrich-worker.mjs --limit=30',
-    lock: '/tmp/sl-enrich.lock',
-    connections: 5,
-    tier: 3,
-    interval: 300,      // every 5 min
-    healthMin: 'degraded',
-    log: '/var/log/sourcelibrary/enrich.log',
-    // Liveness (#4837). The worker beats every 60s from an unref'd timer, so silence means a
-    // blocked event loop or a run that finished without exiting — both killed the lane for 5 days.
-    // 10 min is well clear of any legitimate wait: every Gemini call is awaited, not blocking.
-    heartbeat: '/tmp/sl-enrich.heartbeat',
-    maxSilenceMin: 10,
-  },
   {
     name: 'enrich-scoring',
     cmd: 'node scripts/workers/enrich-worker.mjs --phase=7.5 --limit=50',

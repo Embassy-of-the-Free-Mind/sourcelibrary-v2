@@ -3,11 +3,16 @@ import { getReadDb } from '@/lib/mongodb';
 import ContentPageLayout, { ContentHeader } from '@/components/layout/ContentPageLayout';
 import TranslationLagViz from '@/components/research/TranslationLagViz';
 import { isPublishedFirstTranslation } from '@/lib/book';
+import { buildLagCells } from '@/lib/translation-lag-cells';
 
-// One hour, not one minute: each render reads every dated visible book (~19K docs), so a
-// 60 s window under crawler traffic pulled ~28 GB/day out of Atlas (measured 2026-11-09).
-// Kept short of a day because the query falls back to an empty chart on error, and ISR
-// would serve that fallback for the whole window.
+// One hour, not one minute: each render reads every dated visible book (38K docs on
+// 2026-11-25), so a 60 s window under crawler traffic pulled ~28 GB/day out of Atlas
+// (measured 2026-11-09). Kept short of a day because the query falls back to an empty
+// chart on error, and ISR would serve that fallback for the whole window.
+//
+// This page is prerendered, and Vercel fails the whole production build when a
+// prerendered page is over 20 MB. Nothing here may put one record per book into the
+// page: the chart gets `buildLagCells`, the tables get their top rows.
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
@@ -85,12 +90,28 @@ async function fetchLagData(): Promise<LagDataPoint[]> {
 }
 
 export default async function TranslationLagPage() {
+  // Longest lag first; the table below shows the top of this list.
   const data = await fetchLagData();
 
-  // Compute summary stats
+  // Compute summary stats. Sorted copies: an in-place sort here reversed `data`, and
+  // the "Longest Waiting Works" table then listed the 25 shortest lags.
   const firstTranslations = data.filter((d) => d.is_first_translation);
   const avgLag = Math.round(data.reduce((sum, d) => sum + d.lag, 0) / data.length);
-  const medianLag = data.sort((a, b) => a.lag - b.lag)[Math.floor(data.length / 2)]?.lag || 0;
+  const medianLag = data.map((d) => d.lag).sort((a, b) => a - b)[Math.floor(data.length / 2)] || 0;
+
+  const chart = buildLagCells(
+    data.map((d) => ({
+      title: d.title,
+      author: d.author,
+      slug: d.slug,
+      year: d.year,
+      language: d.language,
+      composed: d.composed,
+      composed_display: d.composed_display,
+      is_first_translation: d.is_first_translation,
+      published_first_translation: isPublishedFirstTranslation(d),
+    })),
+  );
 
   // Language stats (min 5 books)
   const byLang: Record<string, number[]> = {};
@@ -148,10 +169,10 @@ export default async function TranslationLagPage() {
       <div className="bg-white rounded-lg border border-[var(--border-light)] p-4 sm:p-6 mb-8">
         <h2 className="font-serif text-xl mb-1">Composition Date vs. Publication Date</h2>
         <p className="text-[var(--text-muted)] text-sm mb-4">
-          Each dot is a book. Distance from the diagonal line = how long the work waited.
-          Hover for details. Click to visit.
+          Each dot is a book, or several books with the same two dates. Distance from the
+          diagonal line = how long the work waited. Hover for details. Click to visit.
         </p>
-        <TranslationLagViz data={data} />
+        <TranslationLagViz data={chart} />
       </div>
 
       {/* Two-column breakdown */}

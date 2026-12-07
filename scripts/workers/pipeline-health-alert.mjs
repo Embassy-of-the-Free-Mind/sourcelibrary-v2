@@ -39,7 +39,8 @@ import { statfsSync, readFileSync } from 'node:fs';
 import { MongoClient } from 'mongodb';
 import { computeIndexDrift } from '../maintenance/ensure-indexes.mjs';
 import { checkWorkerDrift } from '../audit/worker-code-drift.mjs';
-import { facetsOf, queueOf, subjectOf, formatText, formatHtml } from '../lib/facet-day.mjs';
+import { facetsOf, queueOf, subjectOf, formatText, formatHtml, enrichStepsOf } from '../lib/facet-day.mjs';
+import { readerStatesToday, READER_STATES_DAILY } from '../lib/reader-state.mjs';
 import { RULE_LABEL } from '../lib/stale-routes.mjs';
 
 const DRY = process.argv.includes('--dry-run');
@@ -415,12 +416,21 @@ async function run() {
   // The daily mail (v3#460): one a UTC day, every day, whatever the checks say.
   const day = new Date(now.getTime() - 864e5).toISOString().slice(0, 10);
   const today = now.toISOString().slice(0, 10);
+  // The day's reader-state count (v3#461): counted here when the mail is the first job of the day to ask, and stored
+  // for the 08:00 snapshot, /admin/pipeline and the brief. A dry run counts and stores nothing.
+  let states = null;
+  try {
+    states = await readerStatesToday(db, { now, write: !DRY });
+  } catch (err) {
+    console.error(`[health] reader states not counted: ${err.message}`);
+  }
   const inputs = await readFacetInputs(db, day);
+  if (states) inputs.readerStates = [states, ...(inputs.readerStates ?? []).filter((d) => d.day !== states.day)];
   const facets = facetsOf(inputs, day);
   const board = inputs.board;
   const stale = Array.isArray(board?.stale) ? board.stale : null;
   const boardAge = board?.generated_at ? Math.round((now - new Date(board.generated_at)) / 60000) : null;
-  const view = { day, facets, queue: queueOf(inputs.nextDaily), stale, staleLabel: RULE_LABEL, boardAge, alerts, retired: RETIRED };
+  const view = { day, facets, states, enrich: enrichStepsOf(inputs.snapshots), queue: queueOf(inputs.nextDaily), stale, staleLabel: RULE_LABEL, boardAge, alerts, retired: RETIRED };
   const subject = subjectOf({ day, facets, stale, critical: alerts.filter(a => a.level === 'critical') });
   if (DRY) {
     console.log(`\nSubject: ${subject}\n`);
@@ -469,8 +479,8 @@ async function readFacetInputs(db, day) {
   const ops = db.collection('ops_reports');
   const got = await Promise.allSettled([
     CORPUS_JSON ? JSON.parse(readFileSync(CORPUS_JSON, 'utf8')) : ops.findOne({ _id: 'pipeline-now:corpus' }, { projection: { since: 1, generated_at: 1, ocr_per_day: 1, translated_per_day: 1, ocr_work_per_day: 1, translated_work_per_day: 1, handoffs_per_day: 1 } }),
-    db.collection('stage_coverage_snapshots').find({}, { projection: { timestamp: 1, 'stages.stage': 1, 'stages.delta': 1, 'stages.status': 1 } }).sort({ timestamp: -1 }).limit(9).maxTimeMS(20_000).toArray(),
-    ops.find({ type: 'pipeline_next_daily' }, { projection: { day: 1, steps: 1 } }).sort({ day: -1 }).limit(9).maxTimeMS(20_000).toArray(),
+    db.collection('stage_coverage_snapshots').find({}, { projection: { timestamp: 1, 'stages.stage': 1, 'stages.delta': 1, 'stages.status': 1, 'stages.covered': 1, 'stages.total': 1, 'stages.per_day.n': 1, 'stages.per_day.day': 1, 'stages.stale.n': 1, 'stages.stale.why': 1 } }).sort({ timestamp: -1 }).limit(9).maxTimeMS(20_000).toArray(),
+    ops.find({ type: 'pipeline_next_daily' }, { projection: { day: 1, steps: 1 } }).sort({ day: -1 }).limit(1).maxTimeMS(20_000).toArray(),
     db.collection('book_checks').aggregate([
       { $project: { book_id: 1, method_id: 1, d: { $substrBytes: [{ $toString: '$checked_at' }, 0, 10] } } },
       { $match: { d: { $gte: from.toISOString().slice(0, 10) } } },
@@ -481,8 +491,9 @@ async function readFacetInputs(db, day) {
       { $group: { _id: { d: { $dateToString: { format: '%Y-%m-%d', date: '$created_at' } }, p: { $ifNull: ['$image_source.provider', 'unknown'] } }, books: { $sum: 1 }, pages: { $sum: { $ifNull: ['$pages_count', 0] } } } },
     ], { maxTimeMS: 60_000 }).toArray(),
     BOARD_JSON ? JSON.parse(readFileSync(BOARD_JSON, 'utf8')) : ops.findOne({ _id: 'router-board:latest' }, { projection: { stale: 1, generated_at: 1 } }),
+    ops.find({ type: READER_STATES_DAILY }, { projection: { day: 1, change: 1 } }).sort({ day: -1 }).limit(9).maxTimeMS(20_000).toArray(),
   ]);
-  const [corpus, snapshots, nextDaily, checkRows, importRows, board] = got.map((r, i) => {
+  const [corpus, snapshots, nextDaily, checkRows, importRows, board, readerStates] = got.map((r, i) => {
     if (r.status === 'fulfilled') return r.value;
     console.error(`[health] facet read ${i} failed: ${r.reason?.message}`);
     return null;
@@ -506,7 +517,7 @@ async function readFacetInputs(db, day) {
     for (const c of checks) c.pages = null;
   }
   const imports = fold(importRows, 'providers', (r) => r._id.p, (r) => r.books);
-  return { corpus, snapshots, nextDaily, checks, imports, board };
+  return { corpus, snapshots, nextDaily, readerStates, checks, imports, board };
 }
 
 run().catch(err => { console.error(err); process.exit(1); });

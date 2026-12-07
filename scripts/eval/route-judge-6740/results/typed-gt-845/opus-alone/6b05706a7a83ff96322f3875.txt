@@ -1,0 +1,17 @@
+<scan-quality>good</scan-quality>
+<language>Literary Chinese (hanmun)</language>
+<script>printed</script>
+<page-type>text</page-type>
+<warning>The fold strip (版心) at the left edge is cut off and blurred, so its title and leaf number cannot be read. Some characters are uncertain and are marked unclear.</warning>
+而附勢兮紛變化其難推全純愚以靖處兮將與彼而
+異宜欲奔走以及事兮顧初心而自非朝<unclear>騁</unclear><unclear>騖</unclear>乎書林
+兮夕翺翔乎藝苑諒却步以圖前兮不<unclear>寖</unclear>近而逾遠哀
+白日之不與吾謀兮至今十年其猶初豈不登名於一
+科兮曾不<unclear>霑</unclear>其遺餘進旣不獲其志願兮退將遁而窮
+居兹國門而東出兮慨余行之<unclear>寄寄</unclear>時懸高以廻顧兮
+涕泣下之交如<unclear>瞻</unclear>洛師而悵望兮聊浮遊以<unclear>譽譽</unclear>假大
+龜以視兆兮求<unclear>鼎</unclear>貞之所廬背潛伏以<unclear>菟兎</unclear>兮不顯著
+其名譽兹夫子之洵美兮吾何爲乎浚之都小人之懷
+惠兮猶知厭其至愚固余異於牛馬兮寧止乎飮水而
+求芻伏門下之默默兮竟歲年以康娛時春間以獲進
+<vocab>賦, 兮, 書林, 藝苑, 白日, 登名, 國門, 洛師, 龜兆, 夫子, 小人, 懷惠, 門下</vocab>

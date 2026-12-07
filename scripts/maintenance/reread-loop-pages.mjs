@@ -43,11 +43,37 @@
  * WITHHOLD_LANES, so the old translation stays visible until re-translated; on these pages it
  * was built on a loop and is usually already withheld by the loop arm (#4899). Usage is metered per book through logUsage, so getScopeSpendUsd sees it.
  *
+ * THE CLI PATH (#1013: Flash no longer runs on the API, #7087, and the paid API carries no OCR model at all, so the
+ * Batch passes above cannot run; looped pages had a detector and no lane). The same plan, verdict and decide, with the
+ * reads made on the subscription CLIs and written by cli-ocr.mjs apply (its guards, page_revisions under its run id
+ * for revert-run.mjs, the gemini-engine/1 block):
+ *   plan    … --page-ids-file=F            (JSON array of page ids; their books are planned, only these pages kept)
+ *   submit  --run=R --pass=1 --reader=agy  [--page-ids-file=F]  cli-ocr.mjs read --fresh into DIR/cli-p1-agy/
+ *   submit  --run=R --pass=2 --reader=opus [--prompt-file=F]    claude-ocr.mjs --reread --per-call=1 into DIR/cli-p2-opus/
+ *   collect --run=R                          judges every CLI read with rereadVerdict, as the Batch reads are
+ *   leaf-check --run=R [--page-ids-file=F] [--limit=N]   one blind Opus call per accepted CLI read (claude -p, Read
+ *           only, the page image and six tiles): is this transcription the text on this leaf? Three quoted places it
+ *           found on the image, and any passage of a line or more it could not find. Writes DIR/leaf-check.jsonl in
+ *           cli-ocr.mjs's --by-eye row shape (verdict read-matches-image only on yes + three places + nothing invented).
+ *   leaf-check --run=R --controls=N   N wrong-page controls: an accepted read shown with another book's accepted page
+ *           image; the judge must say not-this-leaf. Writes DIR/leaf-check-controls.jsonl, never used as write evidence.
+ *   apply   --run=R [--apply] [--by-eye=F] [--no-mark] [--hold-back=F]
+ * The reader is the page's route (.claude/docs/routing.md): agy for an untested cell; Opus with the #1005 candidate
+ * prompt for glossed Latin print to 1520 (19/20 in #1010). Pass 2 is the other reader, for the pages pass 1 did not get.
+ * A CLI read that did not come back (exit, quota, empty) is PENDING, never evidence of an unreadable page. A SERVE from a
+ * CLI pass is handed to `cli-ocr.mjs apply --out=<pass dir> --only=<ids> --mark-stale=reread-loop-1013`; a stored loop
+ * usually shares under 40% of its words with a real reading, so that floor refuses the page unless `--by-eye=F` carries
+ * a check of exactly that read against the image (cli-ocr.mjs BY-EYE CHECK). Its refusals are listed in the report.
+ * `--no-mark` writes no MARK (a pilot measures; it does not withhold). No CLI call is paid; the Batch path still
+ * needs --approved-usd and assertApiOcrModel, which today refuses every model.
+ *
  * Kill switch: touch scripts/output/reread-loop/STOP — submit and apply refuse to start.
  */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { MongoClient } from 'mongodb';
 import { assertApiOcrModel } from '../lib/ocr-routing.mjs';
 import { rereadVerdict, storedLoops, decide } from '../lib/reread-verdict.mjs';
@@ -68,6 +94,14 @@ const ISSUE = 3878;
 const REASON = 'reread-loop-3878';
 const SWEEP = 'reread-loop-3878';
 const CALL_SITE = 'scripts/maintenance/reread-loop-pages.mjs';
+const CLI_ISSUE = 1013;
+const CLI_REASON = `reread-loop-pages: the stored OCR is a repetition loop; re-read on the subscription CLI (#${CLI_ISSUE})`;
+const CLI_READERS = {
+  agy: (ids, out) => ['scripts/batch/cli-ocr.mjs', 'read', `--page-ids-file=${ids}`, `--out=${out}`, '--fresh', '--stop-on-quota', `--concurrency=${arg('concurrency', '3')}`, `--job=${arg('job', 'reread-loop')}`],
+  opus: (ids, out) => ['scripts/batch/claude-ocr.mjs', `--page-ids-file=${ids}`, `--out=${out}`, '--reread', '--per-call=1', '--fresh', `--concurrency=${arg('concurrency', '2')}`, `--job=${arg('job', 'reread-loop')}`,
+    ...(arg('prompt-file') ? [`--prompt-file=${arg('prompt-file')}`] : [])],
+};
+const cliDir = (pass, reader) => path.join(DIR, `cli-p${pass}-${reader}`);
 const API = 'https://generativelanguage.googleapis.com/v1beta';
 const PASSES = {
   1: { model: 'gemini-3.1-flash-lite', temperature: 0.7 },
@@ -102,7 +136,7 @@ const cmd = args[0];
 const arg = (n, d = null) => { const a = args.find(x => x.startsWith(`--${n}=`)); return a ? a.slice(n.length + 3) : d; };
 const flag = (n) => args.includes(`--${n}`);
 const RUN = arg('run');
-if (!['plan', 'submit', 'collect', 'apply'].includes(cmd) || !RUN || !/^[a-z0-9-]+$/.test(RUN)) {
+if (!['plan', 'submit', 'collect', 'apply', 'leaf-check'].includes(cmd) || !RUN || !/^[a-z0-9-]+$/.test(RUN)) {
   console.error('usage: reread-loop-pages.mjs plan|submit|collect|apply --run=<kebab-name> [...] (see header)');
   process.exit(2);
 }
@@ -122,6 +156,7 @@ try {
   if (cmd === 'plan') await plan();
   else if (cmd === 'submit') await submit();
   else if (cmd === 'collect') process.exitCode = await collect();
+  else if (cmd === 'leaf-check') process.exitCode = await leafCheck();
   else await apply();
 } finally {
   await client.close();
@@ -129,17 +164,25 @@ try {
 
 async function plan() {
   const file = arg('book-ids-file');
-  if (!file) throw new Error('plan needs --book-ids-file');
+  const pageFile = arg('page-ids-file');
+  if (!file === !pageFile) throw new Error('plan needs --book-ids-file or --page-ids-file');
   if (fs.existsSync(STATE)) throw new Error(`${STATE} exists — a run's plan is fixed once made; use a new --run`);
-  const ids = fs.readFileSync(file, 'utf8').split('\n').map(l => l.replace(/#.*/, '').trim()).filter(Boolean);
-  const books = await db.collection('books').find({ id: { $in: ids } },
+  // --page-ids-file (#1013): plan these pages only (the books they are in are walked, the rest of each book is not kept).
+  const onlyPages = pageFile ? new Set(JSON.parse(fs.readFileSync(pageFile, 'utf8'))) : null;
+  const ids = onlyPages
+    ? (await db.collection('pages').distinct('book_id', { id: { $in: [...onlyPages] } }))
+    : fs.readFileSync(file, 'utf8').split('\n').map(l => l.replace(/#.*/, '').trim()).filter(Boolean);
+  const found = await db.collection('books').find({ id: { $in: ids } },
     { projection: { id: 1, title: 1, language: 1, hidden_reason: 1, 'pipeline_auto.hold': 1 } }).toArray();
+  // A held book is not re-read (#1013): a hold stops paid and lane work, and its release names its own repair.
+  const books = found.filter(b => !b.pipeline_auto?.hold);
   const pages = [];
-  const skipped = { notFound: ids.length - books.length, humanEdited: 0, alreadyUnreadable: 0, noImage: 0 };
+  const skipped = { notFound: ids.length - found.length, heldBooks: found.length - books.length, humanEdited: 0, alreadyUnreadable: 0, noImage: 0 };
   for (const b of books) {
     const cur = db.collection('pages').find({ book_id: b.id },
       { projection: { id: 1, page_number: 1, photo: 1, display_photo: 1, archived_photo: 1, photo_original: 1, cropped_photo: 1, crop: 1, 'ocr.data': 1, 'ocr.edited_by': 1, 'ocr.source': 1, 'ocr.unreadable': 1 } }).batchSize(1000);
     for await (const p of cur) {
+      if (onlyPages && !onlyPages.has(p.id)) continue;
       const why = storedLoops(p.ocr?.data);
       if (!why) continue;
       if (p.ocr?.edited_by || p.ocr?.source === 'manual') { skipped.humanEdited++; continue; }
@@ -160,6 +203,7 @@ async function submit() {
   const pass = Number(arg('pass'));
   const approved = Number(arg('approved-usd'));
   if (!PASSES[pass]) throw new Error('--pass=1|2');
+  if (arg('reader')) return submitCli(pass, arg('reader'));
   // #7075: pass 2 is Flash, which no longer runs on the paid API; its pages go to the agy CLI lane.
   assertApiOcrModel(PASSES[pass].model, CALL_SITE);
   if (!(approved > 0)) throw new Error('submit needs --approved-usd (the ceiling this run may spend)');
@@ -231,6 +275,64 @@ async function submit() {
   console.log(`pass ${pass}: submitted ${todo.length - failed} pages; ${failed} image fetches failed (recorded)`);
 }
 
+/**
+ * The CLI path (#1013): read the pass's pages on a subscription CLI, synchronously, into DIR/cli-p<pass>-<reader>/.
+ * Pass 2 takes only the pages no pass accepted. Resumable: the reader skips pages it already read in that folder.
+ */
+async function submitCli(pass, reader) {
+  if (!CLI_READERS[reader]) throw new Error(`--reader=${Object.keys(CLI_READERS).join('|')}`);
+  const s = load();
+  const subset = arg('page-ids-file') ? new Set(JSON.parse(fs.readFileSync(arg('page-ids-file'), 'utf8'))) : null;
+  let todo = s.pages.filter(p => !subset || subset.has(p.page_id));
+  if (pass === 2) todo = todo.filter(p => !s.results[p.page_id]?.[1]?.accept);
+  if (!todo.length) { console.log(`pass ${pass} (${reader}): nothing to read`); return; }
+  const out = cliDir(pass, reader);
+  fs.mkdirSync(out, { recursive: true });
+  const idsFile = path.join(DIR, `cli-p${pass}-${reader}-ids.json`);
+  fs.writeFileSync(idsFile, JSON.stringify(todo.map(p => p.page_id)));
+  console.log(`pass ${pass}: ${todo.length} pages to ${reader} → ${out}`);
+  const r = spawnSync(process.execPath, [...process.execArgv, ...CLI_READERS[reader](idsFile, out)], { stdio: 'inherit' });
+  const row = { pass, reader, dir: path.relative(DIR, out), pages: todo.length, exit: r.status, at: new Date().toISOString() };
+  // Re-read the state first: a reader runs for hours, and a second submit (the other reader) may have saved meanwhile.
+  // Saving the copy loaded at the start dropped that submit's row (#1013 pilot: five Opus reads went missing).
+  const now = load();
+  now.cli = [...(now.cli || []).filter(c => c.dir !== row.dir), row];
+  save(now);
+  if (r.status) console.log(`${reader} reader exited ${r.status} (3 = quota: re-run the same submit to resume)`);
+}
+
+/** Judge every CLI read in the run's pass folders with the same verdict as a Batch read. */
+function collectCli(s) {
+  const byId = new Map(s.pages.map(p => [p.page_id, p]));
+  // A read the leaf check found is not this leaf's text, or carries a passage the leaf does not, is not accepted, even
+  // where the shared-words floor would let it through (it compares with the loop, not the page).
+  const lcFile = path.join(DIR, 'leaf-check.jsonl');
+  const checked = new Map(fs.existsSync(lcFile) ? fs.readFileSync(lcFile, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l))
+    .filter(r => r.verdict !== 'no-answer').map(r => [`${r.page_id}:${r.read_sha256}`, r.verdict]) : []);
+  const shaOf = (t) => createHash('sha256').update(t).digest('hex');
+  for (const c of s.cli || []) {
+    const dir = path.join(DIR, c.dir);
+    if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.meta.json'))) {
+      const m = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+      const p = byId.get(m.page_id);
+      if (!p) continue;
+      const text = fs.existsSync(path.join(dir, `${m.page_id}.txt`)) ? fs.readFileSync(path.join(dir, `${m.page_id}.txt`), 'utf8') : '';
+      // A read that did not come back (exit, empty) is not a reading that failed: PENDING in decide(), never MARK. A reply
+      // cut or wrapped in chatter (cli-ocr's `wrapper`, most often Gemini's recitation filter) is a failed read of this
+      // route: `cut`, which sends the page to the other reader but is not itself a sign the page cannot be read.
+      let v = m.exit !== 0 || !text.trim() ? { accept: false, reasons: [`cli-failed:${m.exit !== 0 ? `exit ${m.exit}` : 'empty'}`] }
+        : m.wrapper ? { accept: false, reasons: ['cut'] }
+        : rereadVerdict(text, { language: p.language, truncated: false });
+      const lc = checked.get(`${p.page_id}:${shaOf(text.trim())}`);
+      if (v.accept && lc && lc !== 'read-matches-image') v = { ...v, accept: false, reasons: [`leaf-check:${lc}`] };
+      s.results[p.page_id] = { ...(s.results[p.page_id] || {}), [c.pass]: { ...v, reader: c.reader, model: m.model, dir: c.dir, cli: m.cli } };
+    }
+    const n = s.pages.filter(p => s.results[p.page_id]?.[c.pass]?.dir === c.dir);
+    console.log(`collected ${c.dir}: ${n.filter(p => s.results[p.page_id][c.pass].accept).length}/${n.length} accepted`);
+  }
+}
+
 /** Shrink an image whose long edge exceeds IMAGE_MAX_PX; anything smaller is sent byte-for-byte. */
 async function capImage(buf, mimeType) {
   try {
@@ -268,6 +370,8 @@ async function uploadJsonl(body, displayName) {
 /** @returns {Promise<number>} 0 when every job is collected, 3 while any is still running */
 async function collect() {
   const s = load();
+  collectCli(s);
+  save(s);
   const byId = new Map(s.pages.map(p => [p.page_id, p]));
   let pending = 0;
   for (const j of s.jobs) {
@@ -317,6 +421,168 @@ async function collect() {
   return pending ? 3 : 0;
 }
 
+/**
+ * Hand each CLI pass folder's accepted reads to cli-ocr.mjs apply (the writer for CLI reads), and fold its outcome
+ * per page into the report: written, or the guard that refused it.
+ */
+function applyCli(s, cliServe, write, report) {
+  const out = { written: 0, refused: 0, runs: [] };
+  const byDir = new Map();
+  for (const x of cliServe) { const d = s.results[x.p.page_id][x.d.pass].dir; if (!byDir.has(d)) byDir.set(d, []); byDir.get(d).push(x.p.page_id); }
+  for (const [d, all] of byDir) {
+    const dir = path.join(DIR, d);
+    // A page an earlier apply of this folder wrote is not handed over again (it would only be refused as rewritten).
+    const earlier = new Map();
+    for (const f of fs.readdirSync(dir).filter(f => /^apply-summary-cli-ocr-.*\.json$/.test(f))) {
+      const sum = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+      for (const id of sum.written_page_ids || []) earlier.set(id, sum.run);
+    }
+    for (const row of report) if (earlier.has(row.page_id) && all.includes(row.page_id)) row.cli = `written earlier (${earlier.get(row.page_id)})`;
+    const ids = all.filter(id => !earlier.has(id));
+    out.earlier = (out.earlier || 0) + all.length - ids.length;
+    if (!ids.length) continue;
+    const only = path.join(DIR, `${d}-serve-ids.json`);
+    fs.writeFileSync(only, JSON.stringify(ids));
+    const before = new Set(fs.readdirSync(dir).filter(f => f.startsWith('apply-summary-')));
+    const r = spawnSync(process.execPath, [...process.execArgv, 'scripts/batch/cli-ocr.mjs', 'apply', `--out=${dir}`, `--only=${only}`,
+      `--reason=${CLI_REASON}`, '--mark-stale=reread-loop-1013', ...(arg('by-eye') ? [`--by-eye=${path.resolve(arg('by-eye'))}`] : []), ...(write ? ['--apply'] : [])], { stdio: 'inherit' });
+    if (r.status) throw new Error(`cli-ocr.mjs apply exited ${r.status} on ${d}`);
+    const file = fs.readdirSync(dir).filter(f => f.startsWith('apply-summary-') && (!write ? f === 'apply-summary-dry.json' : !before.has(f))).sort().pop();
+    const sum = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+    // A dry run lists no written ids: a page it did not skip is one it would write.
+    const done = new Set(write ? (sum.written_page_ids || []) : ids.filter(id => !(id in (sum.skipped_pages || {}))));
+    for (const row of report) if (ids.includes(row.page_id)) {
+      row.cli = done.has(row.page_id) ? (write ? 'written' : 'would write') : `refused: ${sum.skipped_pages?.[row.page_id] ?? 'not in the summary'}`;
+    }
+    out.written += done.size; out.refused += ids.length - done.size; out.runs.push({ dir: d, run: sum.run ?? null, written: done.size, of: ids.length });
+  }
+  return out;
+}
+
+function LEAF_PROMPT(text, files) {
+  return `You are checking a candidate transcription of ONE page image for a library that publishes the transcription beside the image. The image is the only authority. Open every file with the Read tool and read the page yourself.
+
+Files:
+${files.map(([f, d]) => `- ${f}: ${d}`).join('\n')}
+
+CANDIDATE TRANSCRIPTION (between the lines):
+------
+${text}
+------
+
+Answer three questions.
+1. Is this transcription the text of THIS page (not another page, not an invented or recited text, not a summary)?
+2. Quote three short places (4-10 words each, as the transcription writes them) from the beginning, middle and end of the transcription that you can see printed or written on the image, and say where on the page each is.
+3. Is there any passage of a full line or more in the transcription that is NOT on the image (invented, repeated, or from elsewhere)? Quote its start if so.
+
+Reply with JSON only, no other text:
+{"same_leaf": true|false, "places": [{"quote": "...", "where": "..."}, ...], "invented_passage": null | "start of the passage", "note": "one sentence"}`;
+}
+
+/**
+ * leaf-check (#1013): the by-check evidence cli-ocr.mjs apply asks for when a re-read shares under 40% of its words with
+ * the loop it replaces. Opus through claude -p on the subscription (never the API key), one read per call, blind to the
+ * reader. Resumable: a page already in leaf-check.jsonl with a verdict is not asked again.
+ */
+async function leafCheck() {
+  const { opusCall } = await import('../eval/route-judge-6740/judge.mjs');
+  const { tiles } = await import('../eval/talmud-print-736/tiles.mjs');
+  const sha = (t) => createHash('sha256').update(t).digest('hex');
+  const s = load();
+  const subset = arg('page-ids-file') ? new Set(JSON.parse(fs.readFileSync(arg('page-ids-file'), 'utf8'))) : null;
+  const file = path.join(DIR, 'leaf-check.jsonl');
+  const have = new Set(fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(r => r.verdict !== 'no-answer').map(r => `${r.page_id}:${r.read_sha256}`) : []);
+  const todo = [];
+  for (const p of s.pages) {
+    if (subset && !subset.has(p.page_id)) continue;
+    const d = decide(s.results[p.page_id], p.stored);
+    const r = d.action === 'SERVE' && s.results[p.page_id][d.pass];
+    if (!r?.dir) continue;
+    const dir = path.join(DIR, r.dir);
+    const text = fs.readFileSync(path.join(dir, `${p.page_id}.txt`), 'utf8').trim();
+    if (!have.has(`${p.page_id}:${sha(text)}`)) todo.push({ p, dir, text, meta: JSON.parse(fs.readFileSync(path.join(dir, `${p.page_id}.meta.json`), 'utf8')) });
+  }
+  if (arg('controls')) return leafControls(s, Number(arg('controls')));
+  const limit = Number(arg('limit', String(todo.length)));
+  console.log(`leaf-check: ${todo.length} accepted CLI reads without a check; asking ${Math.min(limit, todo.length)}`);
+  let n = 0, quota = false;
+  const one = async ({ p, text, meta }) => {
+    const ws = fs.mkdtempSync(path.join(os.tmpdir(), 'leaf-check-'));
+    try {
+      const res = await fetch(meta.image_url || p.url, { signal: AbortSignal.timeout(60000) });
+      if (!res.ok) return;
+      const buf = Buffer.from(await res.arrayBuffer());
+      const sameBytes = !meta.image_sha256 || sha(buf) === meta.image_sha256;
+      const { files } = await tiles(buf, ws);
+      const out = await opusCall(LEAF_PROMPT(text, files), ws);
+      if (out.cls === 'quota') { quota = true; return; }
+      let j = null; try { j = JSON.parse(out.text.replace(/^[^{]*/, '').replace(/[^}]*$/, '')); } catch { /* not JSON */ }
+      const ok = j?.same_leaf === true && (j.places || []).length >= 3 && !j.invented_passage;
+      const verdict = !j ? 'no-answer' : ok ? 'read-matches-image' : j.same_leaf === false ? 'not-this-leaf' : j.invented_passage ? 'invented-passage' : 'too-few-places';
+      fs.appendFileSync(file, JSON.stringify({ page_id: p.page_id, book_id: p.book_id, page_number: p.page_number, read_sha256: sha(text), verdict,
+        checked_by: `blind Opus leaf check (${out.model ?? 'opus'}, claude -p, page + 6 tiles; ${CALL_SITE} leaf-check, #${CLI_ISSUE})`, at: new Date().toISOString(),
+        note: j ? JSON.stringify({ places: j.places, invented_passage: j.invented_passage, note: j.note }) : String(out.text).slice(0, 300),
+        image_same_bytes_as_read: sameBytes, reader_model: meta.model }) + '\n');
+    } finally { fs.rmSync(ws, { recursive: true, force: true }); }
+  };
+  const queue = todo.slice(0, limit);
+  await Promise.all(Array.from({ length: Number(arg('concurrency', '2')) }, async () => {
+    while (queue.length && !quota) {
+      const t = queue.shift();
+      // One page that cannot be tiled or fetched is left unchecked (no row, so a re-run asks again); the run goes on.
+      try { await one(t); } catch (e) { console.log(`  ${t.p.page_id} not checked: ${String(e.message).slice(0, 120)}`); }
+      n++;
+    }
+  }));
+  const rows = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
+  const t = {}; for (const r of rows) t[r.verdict] = (t[r.verdict] || 0) + 1;
+  console.log(`leaf-check: ${n} asked${quota ? ', stopped on the Claude usage limit (re-run to resume)' : ''}; all rows ${JSON.stringify(t)} → ${file}`);
+  return quota ? 3 : 0;
+}
+
+/**
+ * leaf-check --controls=N (#1013): wrong-page controls for the judge (paired-arm-judge R3). N accepted reads are each
+ * shown with the image of an accepted page from ANOTHER book; a judge that reads the image must answer not-this-leaf.
+ * Rows go to leaf-check-controls.jsonl, which nothing uses as evidence for a write.
+ */
+async function leafControls(s, n) {
+  const { opusCall } = await import('../eval/route-judge-6740/judge.mjs');
+  const { tiles } = await import('../eval/talmud-print-736/tiles.mjs');
+  const file = path.join(DIR, 'leaf-check-controls.jsonl');
+  const lc = path.join(DIR, 'leaf-check.jsonl');
+  const ok = (fs.existsSync(lc) ? fs.readFileSync(lc, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)) : [])
+    .filter(r => r.verdict === 'read-matches-image');
+  const byId = new Map(s.pages.map(p => [p.page_id, p]));
+  const pool = ok.filter(r => byId.has(r.page_id)).sort((a, b) => a.page_id.localeCompare(b.page_id));
+  const pairs = [];
+  for (let i = 0; i < pool.length && pairs.length < n; i += 2) {
+    const img = pool.slice(i + 1).find(r => r.book_id !== pool[i].book_id);
+    if (img) pairs.push([pool[i], img]);
+  }
+  for (const [txt, img] of pairs) {
+    const tp = byId.get(txt.page_id), d = decide(s.results[tp.page_id], tp.stored), r = s.results[tp.page_id][d.pass];
+    if (!r?.dir) continue;
+    const text = fs.readFileSync(path.join(DIR, r.dir, `${tp.page_id}.txt`), 'utf8').trim();
+    const ip = byId.get(img.page_id), ir = s.results[ip.page_id][decide(s.results[ip.page_id], ip.stored).pass];
+    const meta = JSON.parse(fs.readFileSync(path.join(DIR, ir.dir, `${ip.page_id}.meta.json`), 'utf8'));
+    const ws = fs.mkdtempSync(path.join(os.tmpdir(), 'leaf-ctl-'));
+    try {
+      const res = await fetch(meta.image_url || ip.url, { signal: AbortSignal.timeout(60000) });
+      if (!res.ok) continue;
+      const { files } = await tiles(Buffer.from(await res.arrayBuffer()), ws);
+      const out = await opusCall(LEAF_PROMPT(text, files), ws);
+      if (out.cls === 'quota') { console.log('leaf-check controls: stopped on the Claude usage limit'); return 3; }
+      let j = null; try { j = JSON.parse(out.text.replace(/^[^{]*/, '').replace(/[^}]*$/, '')); } catch { /* not JSON */ }
+      const accepted = j?.same_leaf === true && (j.places || []).length >= 3 && !j.invented_passage;
+      fs.appendFileSync(file, JSON.stringify({ kind: 'wrong_page', text_page_id: tp.page_id, image_page_id: ip.page_id,
+        text_book_id: tp.book_id, image_book_id: ip.book_id, judge_accepted: !j ? null : accepted, same_leaf: j?.same_leaf ?? null,
+        note: j?.note ?? String(out.text).slice(0, 300), at: new Date().toISOString() }) + '\n');
+      console.log(`  control ${tp.page_id} text on ${ip.page_id} image: ${!j ? 'no answer' : accepted ? 'ACCEPTED (judge failed)' : 'rejected'}`);
+    } finally { fs.rmSync(ws, { recursive: true, force: true }); }
+  }
+  return 0;
+}
+
 async function apply() {
   const write = flag('apply');
   if (write && stopped()) throw new Error('STOP file present');
@@ -325,11 +591,20 @@ async function apply() {
   for (const p of s.pages) { if (!byBook.has(p.book_id)) byBook.set(p.book_id, []); byBook.get(p.book_id).push(p); }
   const totals = { SERVE: 0, MARK: 0, REVIEW: 0, PENDING: 0, raced: 0 };
   const report = [];
+  const cliServe = [];
+  // --hold-back=F: page ids a by-eye check kept out of this write (a JSON array), e.g. a parallel-passage recitation the
+  // leaf check cannot see (#1013: a Hebrew Bible leaf of Exodus 28 read with the wording of Exodus 39). They stay REVIEW.
+  const held = new Set(arg('hold-back') ? JSON.parse(fs.readFileSync(arg('hold-back'), 'utf8')) : []);
   for (const [bookId, pages] of byBook) {
     const plan = pages.map(p => ({ p, d: decide(s.results[p.page_id], p.stored) }));
     for (const { p, d } of plan) report.push({ book: bookId, page: p.page_number, page_id: p.page_id, ...d });
-    const serve = plan.filter(x => x.d.action === 'SERVE');
-    const mark = plan.filter(x => x.d.action === 'MARK');
+    // CLI reads are written by cli-ocr.mjs apply after this loop, not here.
+    for (const x of plan) if (x.d.action === 'SERVE' && s.results[x.p.page_id][x.d.pass].dir) {
+      if (held.has(x.p.page_id)) { x.d = { action: 'REVIEW', reasons: ['held back by a by-eye check (--hold-back)'] }; report.find(r => r.page_id === x.p.page_id).action = 'REVIEW'; continue; }
+      cliServe.push(x);
+    }
+    const serve = plan.filter(x => x.d.action === 'SERVE' && !s.results[x.p.page_id][x.d.pass].dir);
+    const mark = flag('no-mark') ? [] : plan.filter(x => x.d.action === 'MARK');
     for (const x of plan) if (x.d.action === 'REVIEW' || x.d.action === 'PENDING') totals[x.d.action]++;
     if (!write) { totals.SERVE += serve.length; totals.MARK += mark.length; continue; }
     if (!serve.length && !mark.length) continue;
@@ -375,6 +650,7 @@ async function apply() {
     await recordSweepAction(db, { sweep: SWEEP, book_id: bookId, action: 'reread-loop-pages',
       detail: { issue: ISSUE, run: RUN, served, marked, pages_ocr_after: recount.after?.pages_ocr ?? null } });
   }
+  if (cliServe.length) totals.cli = applyCli(s, cliServe, write, report);
   fs.writeFileSync(path.join(DIR, write ? 'apply-report.json' : 'dry-run-report.json'), JSON.stringify({ totals, report }, null, 1));
   console.log(`${write ? 'APPLIED' : 'dry-run'} ${RUN}: ${JSON.stringify(totals)} → ${path.join(DIR, write ? 'apply-report.json' : 'dry-run-report.json')}`);
 }

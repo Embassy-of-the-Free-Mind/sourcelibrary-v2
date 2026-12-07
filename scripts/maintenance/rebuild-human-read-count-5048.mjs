@@ -21,7 +21,7 @@
  *
  * Usage: node --env-file=.env.production.local scripts/maintenance/rebuild-human-read-count-5048.mjs [--apply]
  */
-import pg from 'pg';
+import { newPgClient } from '../lib/pg-client.mjs';
 import { MongoClient } from 'mongodb';
 import FP from '../lib/human-read-fingerprints.json' with { type: 'json' };
 import { recordSweepActions } from '../lib/sweep-log.mjs';
@@ -35,7 +35,7 @@ const isPool = (ua) => POOL.some((re) => re.test(ua || ''));
 const mongo = new MongoClient(process.env.MONGODB_URI);
 await mongo.connect();
 const db = mongo.db('bookstore');
-const pgc = new pg.Client({ connectionString: process.env.SUPABASE_DB_URL, ssl: { rejectUnauthorized: false } });
+const pgc = newPgClient({ connectionString: process.env.SUPABASE_DB_URL });
 await pgc.connect();
 
 async function mirror(pairs) {

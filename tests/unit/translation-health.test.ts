@@ -19,6 +19,7 @@ import {
   isRecited,
   sourceWeight,
   COLLAPSE_ABS_CAP,
+  EXCESS_ABS_CAP,
   BLOCK_TAGS,
   writePageTranslation,
   // eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -86,9 +87,31 @@ describe('runaway page', () => {
     expect(assessTranslationHealth('x'.repeat(300), 'x'.repeat(901)).healthy).toBe(false);
   });
 
-  it('raw length > 20000 is always a runaway, regardless of OCR', () => {
+  it('raw length > 20000 with no source to measure against is a runaway', () => {
     expect(assessTranslationHealth('', 'x'.repeat(20001)))
       .toEqual({ healthy: false, reason: 'runaway' });
+  });
+
+  // #739: past 20,000 characters a page is judged on what the characters are, not on length alone.
+  const sentences = (n: number, w: string) => Array.from({ length: n }, (_, i) => `${w} ${i} speaks of matter ${i * 7} and of form ${i * 13}, then of the ${i * 3}rd gloss.`).join(' ');
+  const denseSource = sentences(160, 'Versus');                      // ~11K characters: a full glossed page
+  it('a dense page whose English runs past 20,000 but within 3x is healthy (Ein Yaakov p23: 11.4K source, 23.7K English)', () => {
+    const english = sentences(320, 'Line');
+    expect(english.length).toBeGreaterThan(EXCESS_ABS_CAP);
+    expect(isExcess(denseSource, english)).toBe(false);
+    expect(assessTranslationHealth(denseSource, english).healthy).toBe(true);
+  });
+  it('past the cap, English that loops is still a runaway on a dense page', () => {
+    const loop = 'From point P., let a line be drawn perpendicular to H.L., which intersects I.E. at point P. '.repeat(260);
+    expect(loop.length).toBeGreaterThan(EXCESS_ABS_CAP);
+    expect(isExcess(denseSource, loop)).toBe(true);
+  });
+  it('past the cap, English made from a looping source is still a runaway', () => {
+    const loopSource = 'ወይቤሎሙ ኢየሱስ አማን እብለክሙ '.repeat(500);
+    expect(isExcess(loopSource, sentences(320, 'Line'))).toBe(true);
+  });
+  it('past the cap, English that is mostly filler is still a runaway', () => {
+    expect(isExcess(denseSource, `| [Column 1] ${' '.repeat(30000)} ${sentences(20, 'Line')}`)).toBe(true);
   });
 
   it('a Han-dominant source is judged at 16x, not 3x (CJK→English runs p50 6.6x, max 12.75x on healthy pages, #5566)', () => {

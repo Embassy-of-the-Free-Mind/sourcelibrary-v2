@@ -1,0 +1,127 @@
+{
+ "book_id": "6a504d2c78825bd7fdd9aa62",
+ "page_id": "6a504d2c78825bd7fdd9aa7f",
+ "title": "Oratio in funere divae Margaritae Austriacorum & Burgundionum principis aeterna memoria dignissimae habita",
+ "author": "Agrippa von Nettesheim, Heinrich Cornelius",
+ "year": 1531,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 0,
+  "chars": 4768,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "virtute",
+   "concept": "virtue"
+  },
+  {
+   "la": "mentem",
+   "concept": "mind"
+  }
+ ],
+ "terms": [
+  {
+   "la": "imperium",
+   "en": "rule"
+  },
+  {
+   "la": "respublica",
+   "en": "commonwealth"
+  },
+  {
+   "la": "virtus",
+   "en": "virtue"
+  },
+  {
+   "la": "mens",
+   "en": "mind"
+  },
+  {
+   "la": "animus",
+   "en": "spirit"
+  },
+  {
+   "la": "pietas",
+   "en": "devotion"
+  },
+  {
+   "la": "iustitia",
+   "en": "justice"
+  },
+  {
+   "la": "misericordia",
+   "en": "mercy"
+  },
+  {
+   "la": "clementia",
+   "en": "clemency"
+  },
+  {
+   "la": "severitas",
+   "en": "severity"
+  },
+  {
+   "la": "fortuna",
+   "en": "fortune"
+  },
+  {
+   "la": "auctoritas",
+   "en": "authority"
+  },
+  {
+   "la": "dignitas",
+   "en": "dignity"
+  },
+  {
+   "la": "patria",
+   "en": "homeland"
+  },
+  {
+   "la": "provincia",
+   "en": "province"
+  },
+  {
+   "la": "gubernatrix",
+   "en": "regent"
+  },
+  {
+   "la": "rector",
+   "en": "ruler"
+  },
+  {
+   "la": "ordo",
+   "en": "order"
+  },
+  {
+   "la": "optimates",
+   "en": "aristocracy"
+  },
+  {
+   "la": "plebs",
+   "en": "populace"
+  },
+  {
+   "la": "oratio",
+   "en": "oration"
+  },
+  {
+   "la": "ingenium",
+   "en": "talent"
+  },
+  {
+   "la": "gravitas",
+   "en": "gravity"
+  },
+  {
+   "la": "consilium",
+   "en": "counsel"
+  },
+  {
+   "la": "praesidium",
+   "en": "garrison"
+  }
+ ],
+ "at": "2026-12-04T02:06:10.848Z"
+}

@@ -11,6 +11,7 @@
  *   node scripts/backfill-erara-libraries.mjs               # apply
  */
 import { MongoClient } from 'mongodb';
+import { fetchMindingErara } from './lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 const DRY_RUN = process.env.DRY_RUN === '1';
 
@@ -52,7 +53,7 @@ async function fetchSetIdentifiers(setCode) {
   let pages = 0;
 
   while (url) {
-    const resp = await fetch(url, { signal: AbortSignal.timeout(30000) });
+    const resp = await fetchMindingErara(url, { signal: AbortSignal.timeout(30000) });
     if (!resp.ok) {
       console.log(`  [${setCode}] HTTP ${resp.status} — stopping`);
       break;

@@ -1,0 +1,4 @@
+[
+ {"run": "spare-route-20261202-main-ocr", "field": "ocr", "written": 25, "skipped": {}, "by": "scripts/batch/cli-ocr.mjs apply --only --by-eye (21 Opus correction reads from correct.mjs, 3 Hydrogen low fresh reads, 1 Hydrogen low correction; by-eye rows = the blind Opus judge's acceptance, byeye-written.jsonl; 6 of the Opus reads needed it past the 40% shared-words floor; 2 Hydrogen corrections refused by the 50%-changed guard took the page's next qualifying read, write-selection.json guard_refused)", "mark_stale": "spare-route-1409", "undo": "scripts/maintenance/revert-run.mjs --run-id spare-route-20261202-main-ocr"},
+ {"run": "spare-route-20261202-main", "field": "translation", "written": 25, "skipped": {}, "by": "scripts/batch/cli-translate.mjs read+apply, gemini-4-hydrogen-low through agy (.agy-milo), the live rows latin-cli-agy4 (22 books) and bph-cli-agy (3 books)", "undo": "scripts/maintenance/revert-run.mjs --run-id spare-route-20261202-main"}
+]

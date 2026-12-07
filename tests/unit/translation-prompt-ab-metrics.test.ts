@@ -4,7 +4,7 @@
  * Every one of these is a POSITIVE CONTROL: a hand-built page on which the
  * metric MUST fire, paired with a clean page on which it must not. A scorecard
  * whose metric cannot fire reports effort, not quality — the whole reason the
- * house rule exists (.claude/docs/invariants/measurement-instruments.md), and
+ * house rule exists (.claude/docs/invariants/ranked-lists-and-counts.md), and
  * the reason the first pass at the OCR prompt A/B had to be thrown away.
  *
  * The note verifier is NOT re-tested here; it is `parseTranslationTerms` from

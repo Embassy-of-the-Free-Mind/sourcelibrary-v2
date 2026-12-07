@@ -27,6 +27,7 @@
 import { withMongo } from '../lib/mongo.mjs';
 import { measureAllStages, computeStageDeltas, findStalled, buildAlertPushes, formatSummaryLine } from '../lib/stage-coverage.mjs';
 import { getTodaySpendUsd, readDailyBudgetUsd } from '../lib/spend-guard.mjs';
+import { ntfyFetch, ntfyUrl } from '../lib/ntfy-send.mjs';
 
 const DRY_RUN = process.argv.includes('--dry-run');
 const NO_PUSH = process.argv.includes('--no-push');
@@ -36,11 +37,11 @@ const NO_PUSH = process.argv.includes('--no-push');
 // daily for weeks unread. An alert nobody sees is a dead instrument (the
 // archaeology's core finding: zero expensive incidents were caught by
 // monitoring).
-const NTFY_TOPIC = 'https://ntfy.sh/sourcelibrary-uptime';
+const NTFY_TOPIC = ntfyUrl();
 async function pushNtfy(title, message, priority = 'high') {
   if (NO_PUSH || DRY_RUN) return;
   try {
-    await fetch(NTFY_TOPIC, {
+    await ntfyFetch(NTFY_TOPIC, {
       method: 'POST',
       headers: { Title: title, Priority: priority, Tags: 'factory' },
       body: message,

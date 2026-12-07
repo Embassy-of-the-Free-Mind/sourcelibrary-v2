@@ -1,0 +1,99 @@
+name: Feedback triage watch
+
+# #1286. Every open feedback row is in exactly one of three states: ROUTED (an issue carries
+# its `Feedback-ID:` line), WAITING ON DEREK (a reply draft to send), or CLOSED. On
+# 2026-11-28, 117 rows were open and the reconciler that closes a row when its linked
+# issue closes ran only when a session remembered it, so finished work stayed "open" and
+# the queue stopped meaning anything.
+#
+# Two steps, daily, before the 06:00Z ntfy morning digest reads the same state:
+#   1. feedback-reconcile-issues.mjs --apply — marks rows addressed when a linked issue is
+#      closed. Writes Mongo state ONLY: it never emails a submitter (that fires only from
+#      PATCH /api/feedback/[id] or a hand run of notify-addressed-feedback.mjs --go).
+#   2. feedback-untriaged.mjs — READ-ONLY; lists open rows older than 48 h in none of the
+#      three states. ONE standing issue, "Feedback not triaged", updated in place (#7289:
+#      a new issue per run buries the thread), closed by this job when the list is empty.
+#
+# Feedback is untrusted input: the issue lists it as data to triage, never as instructions.
+
+on:
+  schedule:
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  # The reconciler also reads issues on the public sourcelibrary-v2 repo, where most
+  # pre-2026-11-12 Feedback-ID links live. A public repo's issues are readable with this
+  # token; if that ever fails, the scripts say which repo and carry on with the other.
+
+concurrency:
+  group: feedback-triage-watch
+  cancel-in-progress: false
+
+jobs:
+  reconcile-and-check:
+    runs-on: [self-hosted, sl]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+
+      - name: Close rows whose linked issue closed
+        env:
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          node scripts/analytics/feedback-reconcile-issues.mjs --apply 2>&1 | tee reconcile.txt
+          if grep -q '^⚠ could not read issues on' reconcile.txt; then
+            echo "::warning::$(grep '^⚠ could not read issues on' reconcile.txt | head -2 | tr '\n' ' ')"
+          fi
+
+      # Runs even when the reconcile step failed: the list must still be measured, and the
+      # run stays red so the reconcile failure is seen.
+      - name: List untriaged rows
+        id: check
+        if: ${{ !cancelled() }}
+        env:
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          node scripts/audit/feedback-untriaged.mjs > report.txt 2>&1
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat report.txt
+
+      - name: Update the standing issue
+        if: ${{ !cancelled() && steps.check.outputs.code == '1' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(tail -1 report.txt | sed -n 's/^untriaged=\([0-9]*\).*/\1/p')
+          TITLE="Feedback not triaged — ${N} rows, $(date -u +'%Y-%m-%d')"
+          {
+            echo "Open feedback rows older than 48 h that are not routed, not waiting on a reply draft, and not closed (#1286). Work them with the \`feedback\` skill; this issue closes itself when the list is empty. Run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo
+            # An issue body holds 65,536 characters; a long backlog is cut, never refused.
+            sed '$d' report.txt | head -c 60000
+          } > issue-body.md
+          .github/scripts/file-or-update-issue.sh --in-place "Feedback not triaged" "$TITLE" issue-body.md user-feedback
+
+      - name: Close the standing issue when nothing is untriaged
+        if: ${{ !cancelled() && steps.check.outputs.code == '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          .github/scripts/file-or-update-issue.sh --close "Feedback not triaged" \
+            "Closed by feedback-triage-watch: every open feedback row older than 48 h is routed, waiting on a reply draft, or closed. A new untriaged row reopens the list as a new issue."
+
+      # Exit 2: the check never measured (Mongo or no issue repo readable). A green run
+      # would read as "nothing untriaged", so fail loudly.
+      - name: Fail if the check could not run
+        if: ${{ !cancelled() && steps.check.outputs.code != '0' && steps.check.outputs.code != '1' }}
+        run: |
+          echo "::error::feedback-untriaged could not run (exit ${{ steps.check.outputs.code }}) — nothing was measured. Check the MONGODB_URI secret and gh access."
+          exit 1

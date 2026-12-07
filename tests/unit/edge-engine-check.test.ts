@@ -18,9 +18,12 @@ import {
   // @ts-expect-error — plain .mjs worker, no types
 } from '../../scripts/workers/edge-stops-daily.mjs';
 
-type Group = { count: number; dimensions: { clientAsn: string; edgeResponseStatus: number; securityAction: string } };
+type Group = { count: number; avg?: { sampleInterval: number }; dimensions: { clientAsn: string; edgeResponseStatus: number; securityAction: string } };
+// No `avg`: an unsampled row, as the 2026-11-12 fixtures were read (Yandex's rows were at interval 1.0 to 1.1).
 const group = (clientAsn: number, edgeResponseStatus: number, securityAction: string, count: number): Group =>
   ({ count, dimensions: { clientAsn: String(clientAsn), edgeResponseStatus, securityAction } });
+const sampled = (clientAsn: number, edgeResponseStatus: number, securityAction: string, count: number, sampleInterval: number): Group =>
+  ({ ...group(clientAsn, edgeResponseStatus, securityAction, count), avg: { sampleInterval } });
 
 const DAY = '2026-11-12';
 const engine = (agent: string, requests: number, asns: number[] | null, groups: Group[] = []) => ({
@@ -35,11 +38,17 @@ const FORGED = [group(45899, 403, 'block', 150), group(7922, 403, 'block', 100),
 
 describe('ownNetworkCounts', () => {
   it('counts a challenge and a refusal by the site as turned away, and keeps them apart', () => {
-    expect(ownNetworkCounts(YANDEX, [13238])).toEqual({ requests: 236, turned_away: 202, at_edge: 170, by_status: { 200: 32, 308: 2, 403: 202 } });
+    expect(ownNetworkCounts(YANDEX, [13238])).toEqual({ requests: 236, logged: 236, turned_away: 202, at_edge: 170, by_status: { 200: 32, 308: 2, 403: 202 } });
   });
 
   it('ignores requests from any other network, even if Cloudflare returned them', () => {
     expect(ownNetworkCounts([...GOOGLE, ...FORGED], [15169])).toMatchObject({ requests: 866, turned_away: 0 });
+  });
+
+  it('keeps the estimate and stores the logged requests behind it', () => {
+    // bingbot on 2026-11-19: own-network rows at intervals of 10 to 15, so the estimate is ~11 times the evidence.
+    const own = ownNetworkCounts([sampled(8075, 200, 'skip', 6000, 10), sampled(8075, 304, 'skip', 860, 15)], [8075]);
+    expect(own).toMatchObject({ requests: 6860, logged: 657 });
   });
 
   it('counts a rate-limit 429 and a redirect or a not-found differently', () => {
@@ -73,6 +82,27 @@ describe('checkEngines', () => {
     expect(checkEngines(DAY, [engine('Qwantbot', 24, [199064], few)])).toEqual([]);
     const enough = [group(199064, 403, 'managed_challenge', 48), group(199064, 200, 'skip', 2)];
     expect(checkEngines(DAY, [engine('Qwantbot', 50, [199064], enough)]).map((f: { key: string }) => f.key)).toEqual(['Qwantbot']);
+  });
+
+  it('is not set off by one logged request, however large Cloudflare estimates it', () => {
+    // One request at a sample interval of 100 is an "estimate" of 100 requests, all refused. Nothing is the
+    // right answer: it is one request's status code, and a crawler turned away for a day leaves dozens of
+    // logged refusals, not one. Paging on it is how the hourly detector paged twice on 2026-11-19 (#567).
+    const one = [sampled(8075, 403, 'managed_challenge', 100, 100)];
+    const bing = { ...engine('bingbot', 100, [8075], one), logged: 1 };
+    expect(bing.own_network).toMatchObject({ requests: 100, logged: 1, turned_away: 100 });
+    expect(checkEngines(DAY, [engine('Googlebot', 866, [15169], GOOGLE), bing])).toEqual([]);
+    // The same share over 50 logged requests is a crawler turned away.
+    const fifty = [sampled(8075, 403, 'managed_challenge', 5000, 100)];
+    expect(checkEngines(DAY, [engine('bingbot', 5000, [8075], fifty)]).map((f: { key: string }) => f.key)).toEqual(['bingbot']);
+  });
+
+  it('does not call a network stale on a coarse total', () => {
+    // Applebot's total on 2026-11-19 was 5,000 from 4 logged requests. Four requests carrying the name
+    // and none from Apple's network is forgery or noise, not evidence the network list is out of date.
+    const applebot = { ...engine('Applebot', 5000, [714, 6185], []), logged: 4 };
+    expect(checkEngines(DAY, [engine('Googlebot', 866, [15169], GOOGLE), applebot])).toEqual([]);
+    expect(checkEngines(DAY, [engine('Googlebot', 866, [15169], GOOGLE), { ...applebot, logged: 60 }]).map((f: { key: string }) => f.key)).toEqual(['network:Applebot']);
   });
 
   it('needs more than a fifth: exactly 20% is quiet', () => {
@@ -145,12 +175,31 @@ describe('the alarm speaks on a change of state only', () => {
   });
 });
 
+describe('the queries', () => {
+  it('ask Cloudflare for the sample interval in total, all and own', async () => {
+    const { readFileSync } = await import('node:fs');
+    const src = readFileSync(new URL('../../scripts/workers/edge-stops-daily.mjs', import.meta.url), 'utf8');
+    for (const name of ['total', 'all', 'own']) {
+      // The first field each query asks for, after its filter.
+      const query = src.split(`${name}: httpRequestsAdaptiveGroups`)[1] ?? '';
+      expect(query.slice(query.indexOf(' count '), query.indexOf(' count ') + 30), name).toBe(' count avg { sampleInterval } ');
+    }
+  });
+});
+
 describe('SEARCH_ENGINES', () => {
-  it('records the ten crawlers under one role', () => {
+  it('records the ten search crawlers and four link checkers under one role', () => {
     expect(SEARCH_ENGINES.map((e: { agent: string }) => e.agent).sort()).toEqual(
-      ['Amzn-SearchBot', 'Applebot', 'Baiduspider', 'DuckDuckBot', 'ExaSearchBot', 'Googlebot', 'Qwantbot', 'SeznamBot', 'YandexBot', 'bingbot'],
+      ['Amzn-SearchBot', 'Applebot', 'Baiduspider', 'DuckDuckBot', 'ExaSearchBot', 'Googlebot', 'IABot', 'InternetArchiveBot', 'Qwantbot', 'SeznamBot', 'Wikidata', 'YandexBot', 'archive.org_bot', 'bingbot'],
     );
     expect(new Set(SEARCH_ENGINES.map((e: { role: string }) => e.role))).toEqual(new Set(['engine']));
+  });
+
+  it('records the link checkers on the networks the edge skip rule names', () => {
+    const byAgent = Object.fromEntries((SEARCH_ENGINES as { agent: string; asns: number[] | null }[]).map((e) => [e.agent, e.asns]));
+    expect(byAgent['Wikidata']).toEqual([14907]);
+    expect(byAgent['archive.org_bot']).toEqual([7941, 399784]);
+    for (const name of ['IABot', 'InternetArchiveBot']) expect(byAgent[name], name).toEqual(expect.arrayContaining([14907, 7941, 399784]));
   });
 
   it('gives each crawler a network or an explicit null, never an empty list', () => {

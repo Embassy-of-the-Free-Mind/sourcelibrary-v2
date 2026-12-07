@@ -1,0 +1,108 @@
+{
+ "sources": {
+  "4925-refs": {
+   "pages": 114,
+   "books": 114,
+   "edition_letters": 133591,
+   "spans": 1460,
+   "spans_per_1k": 10.93,
+   "best_route_cer": 0.0733,
+   "judged": 80,
+   "a": 15,
+   "b_variant": 38,
+   "b_error": 22,
+   "neither": 5,
+   "unclear": 0,
+   "b_edit_share": 0.644,
+   "b_error_edit_share": 0.397,
+   "edition_diff_rate": 0.0472,
+   "edition_error_rate": 0.0291,
+   "edition_diff_rate_ci90": [
+    0.0314,
+    0.0767
+   ],
+   "kinds": {
+    "orthography": 9,
+    "reading": 26,
+    "order": 3,
+    "typo": 6,
+    "dropped": 13,
+    "added": 3
+   }
+  }
+ },
+ "controls": {
+  "n": 20,
+  "caught": 20,
+  "error_kind": 11
+ },
+ "repeats": {
+  "n": 24,
+  "same_class": 22,
+  "same_side": 22,
+  "spans": [
+   [
+    "b-error",
+    "b-error",
+    "b-error",
+    "b-error"
+   ],
+   [
+    "a",
+    "a",
+    "n",
+    "n"
+   ],
+   [
+    "b-error",
+    "b-error",
+    "b-error",
+    "b-error"
+   ],
+   [
+    "b-variant",
+    "b-variant",
+    "b-variant",
+    "b-variant"
+   ],
+   [
+    "a",
+    "a",
+    "a",
+    "a"
+   ],
+   [
+    "b-variant",
+    "b-variant",
+    "b-variant",
+    "b-variant"
+   ],
+   [
+    "b-variant",
+    "b-variant",
+    "b-variant",
+    "b-variant"
+   ],
+   [
+    "b-variant",
+    "b-variant",
+    "b-variant",
+    "b-variant"
+   ]
+  ]
+ },
+ "controls_read_side": {
+  "n": 10,
+  "right": 10
+ },
+ "controls_by_kind": {
+  "glyph": {
+   "n": 10,
+   "caught": 10
+  },
+  "word": {
+   "n": 10,
+   "caught": 10
+  }
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "book_id": "6a504a9178825bd7fdd87cab",
+ "page_id": "6a504a9278825bd7fdd87eb8",
+ "title": "Marsilii Ficini ... opera :& quae hactenus extitere & quae in lucem nunc primum prodiere omnia ... ; in duos tomos digesta. 1",
+ "author": "Ficinus, Marsilius",
+ "year": 1576,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 0,
+  "chars": 12454,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "anima",
+   "concept": "soul"
+  },
+  {
+   "la": "virtute",
+   "concept": "virtue"
+  },
+  {
+   "la": "mente",
+   "concept": "mind"
+  }
+ ],
+ "terms": [
+  {
+   "la": "anima",
+   "en": "soul"
+  },
+  {
+   "la": "mens",
+   "en": "mind"
+  },
+  {
+   "la": "ratio",
+   "en": "reason"
+  },
+  {
+   "la": "intelligentia",
+   "en": "intelligence"
+  },
+  {
+   "la": "spiritus",
+   "en": "spirit"
+  },
+  {
+   "la": "sensus",
+   "en": "sense"
+  },
+  {
+   "la": "forma",
+   "en": "form"
+  },
+  {
+   "la": "materia",
+   "en": "matter"
+  },
+  {
+   "la": "corpus",
+   "en": "body"
+  },
+  {
+   "la": "elementum",
+   "en": "element"
+  },
+  {
+   "la": "humor",
+   "en": "humor"
+  },
+  {
+   "la": "virtus",
+   "en": "virtue"
+  },
+  {
+   "la": "potestas",
+   "en": "power"
+  },
+  {
+   "la": "causa",
+   "en": "cause"
+  },
+  {
+   "la": "motus",
+   "en": "motion"
+  },
+  {
+   "la": "quies",
+   "en": "rest"
+  },
+  {
+   "la": "fatum",
+   "en": "fate"
+  },
+  {
+   "la": "signum",
+   "en": "sign"
+  },
+  {
+   "la": "facies",
+   "en": "face"
+  },
+  {
+   "la": "planeta",
+   "en": "planet"
+  },
+  {
+   "la": "cometa",
+   "en": "comet"
+  },
+  {
+   "la": "lumen",
+   "en": "light"
+  },
+  {
+   "la": "gratia",
+   "en": "grace"
+  },
+  {
+   "la": "uoluntas",
+   "en": "will"
+  },
+  {
+   "la": "charitas",
+   "en": "charity"
+  },
+  {
+   "la": "pax",
+   "en": "peace"
+  },
+  {
+   "la": "salus",
+   "en": "salvation"
+  },
+  {
+   "la": "mysterium",
+   "en": "mystery"
+  },
+  {
+   "la": "prophetia",
+   "en": "prophecy"
+  },
+  {
+   "la": "opinio",
+   "en": "opinion"
+  }
+ ],
+ "at": "2026-12-04T02:06:49.587Z"
+}

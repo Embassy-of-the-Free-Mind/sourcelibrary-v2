@@ -1,0 +1,419 @@
+{
+ "tasks": {
+  "ocr": {
+   "all": {
+    "n": 62,
+    "books": 7,
+    "live": {
+     "k": 60,
+     "ci": [
+      0.8897932286898178,
+      0.9911088150029237
+     ],
+     "usable": 60,
+     "accept": 57,
+     "fix": 0,
+     "mean_fidelity": 4.69,
+     "words": 17968,
+     "defects_per_1k": {
+      "critical_sure": 0.1113,
+      "critical_unsure": 0.1113,
+      "major": 0.3896,
+      "minor": 3.9515
+     },
+     "defects": {
+      "critical_sure": 2,
+      "critical_unsure": 2,
+      "major": 7,
+      "minor": 71
+     },
+     "major_up_by_class_per_1k": {
+      "O6": 0.3896,
+      "O7": 0.0557,
+      "O8": 0.0557,
+      "O9": 0.0557,
+      "O5": 0.0557
+     },
+     "invented": {
+      "pages": 0,
+      "defects": 0,
+      "per_1k": 0
+     },
+     "breaks": 0
+    },
+    "hydrogen": {
+     "k": 59,
+     "ci": [
+      0.8671174961524586,
+      0.9834086149991539
+     ],
+     "usable": 59,
+     "accept": 58,
+     "fix": 0,
+     "mean_fidelity": 4.76,
+     "words": 17795,
+     "defects_per_1k": {
+      "critical_sure": 0.1686,
+      "critical_unsure": 0,
+      "major": 0.2248,
+      "minor": 2.4164
+     },
+     "defects": {
+      "critical_sure": 3,
+      "critical_unsure": 0,
+      "major": 4,
+      "minor": 43
+     },
+     "major_up_by_class_per_1k": {
+      "O6": 0.2248,
+      "O7": 0.1124,
+      "O8": 0.0562
+     },
+     "invented": {
+      "pages": 0,
+      "defects": 0,
+      "per_1k": 0
+     },
+     "breaks": 0
+    },
+    "discordant": {
+     "live_only": 3,
+     "hydrogen_only": 2,
+     "p": 0.9999999999999999
+    }
+   },
+   "cells": {
+    "German/print": {
+     "n": 32,
+     "books": 4,
+     "live": {
+      "k": 32,
+      "ci": [
+       0.8928172849426366,
+       1
+      ],
+      "usable": 32,
+      "accept": 32,
+      "fix": 0,
+      "mean_fidelity": 4.84,
+      "words": 8871,
+      "defects_per_1k": {
+       "critical_sure": 0,
+       "critical_unsure": 0.1127,
+       "major": 0.1127,
+       "minor": 3.2691
+      },
+      "defects": {
+       "critical_sure": 0,
+       "critical_unsure": 1,
+       "major": 1,
+       "minor": 29
+      },
+      "major_up_by_class_per_1k": {
+       "O7": 0.1127,
+       "O6": 0.1127
+      },
+      "invented": {
+       "pages": 0,
+       "defects": 0,
+       "per_1k": 0
+      },
+      "breaks": 0
+     },
+     "hydrogen": {
+      "k": 32,
+      "ci": [
+       0.8928172849426366,
+       1
+      ],
+      "usable": 32,
+      "accept": 31,
+      "fix": 0,
+      "mean_fidelity": 4.84,
+      "words": 8764,
+      "defects_per_1k": {
+       "critical_sure": 0,
+       "critical_unsure": 0,
+       "major": 0.1141,
+       "minor": 2.5103
+      },
+      "defects": {
+       "critical_sure": 0,
+       "critical_unsure": 0,
+       "major": 1,
+       "minor": 22
+      },
+      "major_up_by_class_per_1k": {
+       "O6": 0.1141
+      },
+      "invented": {
+       "pages": 0,
+       "defects": 0,
+       "per_1k": 0
+      },
+      "breaks": 0
+     },
+     "discordant": {
+      "live_only": 0,
+      "hydrogen_only": 0,
+      "p": 1
+     }
+    },
+    "Latin/print": {
+     "n": 30,
+     "books": 3,
+     "live": {
+      "k": 28,
+      "ci": [
+       0.7867618227892791,
+       0.9815233646723066
+      ],
+      "usable": 28,
+      "accept": 25,
+      "fix": 0,
+      "mean_fidelity": 4.53,
+      "words": 9097,
+      "defects_per_1k": {
+       "critical_sure": 0.2199,
+       "critical_unsure": 0.1099,
+       "major": 0.6596,
+       "minor": 4.6169
+      },
+      "defects": {
+       "critical_sure": 2,
+       "critical_unsure": 1,
+       "major": 6,
+       "minor": 42
+      },
+      "major_up_by_class_per_1k": {
+       "O6": 0.6596,
+       "O8": 0.1099,
+       "O9": 0.1099,
+       "O5": 0.1099
+      },
+      "invented": {
+       "pages": 0,
+       "defects": 0,
+       "per_1k": 0
+      },
+      "breaks": 0
+     },
+     "hydrogen": {
+      "k": 27,
+      "ci": [
+       0.7437855868473339,
+       0.9654007400402839
+      ],
+      "usable": 27,
+      "accept": 27,
+      "fix": 0,
+      "mean_fidelity": 4.67,
+      "words": 9031,
+      "defects_per_1k": {
+       "critical_sure": 0.3322,
+       "critical_unsure": 0,
+       "major": 0.3322,
+       "minor": 2.3253
+      },
+      "defects": {
+       "critical_sure": 3,
+       "critical_unsure": 0,
+       "major": 3,
+       "minor": 21
+      },
+      "major_up_by_class_per_1k": {
+       "O6": 0.3322,
+       "O7": 0.2215,
+       "O8": 0.1107
+      },
+      "invented": {
+       "pages": 0,
+       "defects": 0,
+       "per_1k": 0
+      },
+      "breaks": 0
+     },
+     "discordant": {
+      "live_only": 3,
+      "hydrogen_only": 2,
+      "p": 0.9999999999999999
+     }
+    }
+   }
+  },
+  "translation": {
+   "all": {
+    "n": 20,
+    "books": 2,
+    "live": {
+     "k": 19,
+     "ci": [
+      0.7638641064874331,
+      0.9911187805671268
+     ],
+     "usable": 19,
+     "accept": 19,
+     "fix": 0,
+     "mean_fidelity": 4.7,
+     "words": 7810,
+     "defects_per_1k": {
+      "critical_sure": 0.128,
+      "critical_unsure": 0,
+      "major": 0.2561,
+      "minor": 1.2804
+     },
+     "defects": {
+      "critical_sure": 1,
+      "critical_unsure": 0,
+      "major": 2,
+      "minor": 10
+     },
+     "major_up_by_class_per_1k": {
+      "T8": 0.2561,
+      "T9": 0.128
+     },
+     "invented": {
+      "pages": 0,
+      "defects": 0,
+      "per_1k": 0
+     },
+     "breaks": 0
+    },
+    "hydrogen": {
+     "k": 20,
+     "ci": [
+      0.8388698745050667,
+      1
+     ],
+     "usable": 20,
+     "accept": 19,
+     "fix": 0,
+     "mean_fidelity": 4.75,
+     "words": 7826,
+     "defects_per_1k": {
+      "critical_sure": 0,
+      "critical_unsure": 0,
+      "major": 0.2556,
+      "minor": 2.1722
+     },
+     "defects": {
+      "critical_sure": 0,
+      "critical_unsure": 0,
+      "major": 2,
+      "minor": 17
+     },
+     "major_up_by_class_per_1k": {
+      "T9": 0.2556
+     },
+     "invented": {
+      "pages": 0,
+      "defects": 0,
+      "per_1k": 0
+     },
+     "breaks": 0
+    },
+    "discordant": {
+     "live_only": 0,
+     "hydrogen_only": 1,
+     "p": 1
+    }
+   },
+   "cells": {
+    "Latin/print": {
+     "n": 20,
+     "books": 2,
+     "live": {
+      "k": 19,
+      "ci": [
+       0.7638641064874331,
+       0.9911187805671268
+      ],
+      "usable": 19,
+      "accept": 19,
+      "fix": 0,
+      "mean_fidelity": 4.7,
+      "words": 7810,
+      "defects_per_1k": {
+       "critical_sure": 0.128,
+       "critical_unsure": 0,
+       "major": 0.2561,
+       "minor": 1.2804
+      },
+      "defects": {
+       "critical_sure": 1,
+       "critical_unsure": 0,
+       "major": 2,
+       "minor": 10
+      },
+      "major_up_by_class_per_1k": {
+       "T8": 0.2561,
+       "T9": 0.128
+      },
+      "invented": {
+       "pages": 0,
+       "defects": 0,
+       "per_1k": 0
+      },
+      "breaks": 0
+     },
+     "hydrogen": {
+      "k": 20,
+      "ci": [
+       0.8388698745050667,
+       1
+      ],
+      "usable": 20,
+      "accept": 19,
+      "fix": 0,
+      "mean_fidelity": 4.75,
+      "words": 7826,
+      "defects_per_1k": {
+       "critical_sure": 0,
+       "critical_unsure": 0,
+       "major": 0.2556,
+       "minor": 2.1722
+      },
+      "defects": {
+       "critical_sure": 0,
+       "critical_unsure": 0,
+       "major": 2,
+       "minor": 17
+      },
+      "major_up_by_class_per_1k": {
+       "T9": 0.2556
+      },
+      "invented": {
+       "pages": 0,
+       "defects": 0,
+       "per_1k": 0
+      },
+      "breaks": 0
+     },
+     "discordant": {
+      "live_only": 0,
+      "hydrogen_only": 1,
+      "p": 1
+     }
+    }
+   }
+  }
+ },
+ "controls": {
+  "carry_over": {
+   "caught": 0,
+   "n": 0
+  },
+  "wrong_leaf": {
+   "caught": 0,
+   "n": 0
+  }
+ },
+ "repeats": {
+  "pages": 0,
+  "agree": 0
+ },
+ "judged": {
+  "items": 158,
+  "with_verdict": 75
+ }
+}

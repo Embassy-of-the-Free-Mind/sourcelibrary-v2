@@ -1,0 +1,144 @@
+{"at":"2026-11-29T23:41:57.401Z","claude":{"account":"cloudlayer-login","percent":1,"utilization":1,"resets_at":"2026-12-05T15:00:00.309109+00:00","five_hour":null}}
+{"at":"2026-11-29T23:42:00.858Z","agy":{"weekly":0.09291718900203705,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":1}}
+{"at":"2026-11-29T23:43:31.289Z","claude":{"account":"cloudlayer-login","percent":2,"utilization":2,"resets_at":"2026-12-05T15:00:00.186296+00:00","five_hour":null}}
+{"at":"2026-11-29T23:45:01.716Z","claude":{"account":"cloudlayer-login","percent":2,"utilization":2,"resets_at":"2026-12-05T14:59:59.607918+00:00","five_hour":null}}
+{"at":"2026-11-29T23:46:32.142Z","claude":{"account":"cloudlayer-login","percent":2,"utilization":2,"resets_at":"2026-12-05T15:00:00.050769+00:00","five_hour":null}}
+{"at":"2026-11-29T23:48:02.503Z","claude":{"account":"cloudlayer-login","percent":2,"utilization":2,"resets_at":"2026-12-05T15:00:00.375892+00:00","five_hour":null}}
+{"at":"2026-11-29T23:48:06.179Z","agy":{"weekly":0.09278593957424164,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9994750022888184}}
+{"at":"2026-11-29T23:49:36.568Z","claude":{"account":"cloudlayer-login","percent":2,"utilization":2,"resets_at":"2026-12-05T15:00:00.466483+00:00","five_hour":null}}
+{"at":"2026-11-29T23:51:06.903Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-29T23:11:01.928Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-29T23:52:37.179Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-29T23:11:01.928Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-29T23:54:07.446Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-29T23:11:01.928Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-29T23:54:11.572Z","agy":{"weekly":0.09290184825658798,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9999386668205261}}
+{"at":"2026-11-29T23:55:41.746Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-29T23:11:01.928Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-29T23:57:12.032Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-29T23:11:01.928Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-29T23:58:42.318Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-29T23:11:01.928Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:00:12.565Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-29T23:11:01.928Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:00:18.134Z","agy":{"weekly":0.0926409363746643,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9988949298858643}}
+{"at":"2026-11-30T00:01:48.385Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-29T23:11:01.928Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:03:18.642Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-29T23:11:01.928Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:04:49.286Z","claude":{"account":"cloudlayer-login","percent":2,"utilization":2,"resets_at":"2026-12-05T15:00:00.165962+00:00","five_hour":null}}
+{"at":"2026-11-30T00:06:19.665Z","claude":{"account":"cloudlayer-login","percent":2,"utilization":2,"resets_at":"2026-12-05T14:59:59.573062+00:00","five_hour":null}}
+{"at":"2026-11-30T00:06:23.623Z","agy":{"weekly":0.09259578585624695,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9987144470214844}}
+{"at":"2026-11-30T00:07:54.190Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-29T23:11:01.928Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:09:24.734Z","claude":{"account":"cloudlayer-login","percent":2,"utilization":2,"resets_at":"2026-12-05T14:59:59.561616+00:00","five_hour":null}}
+{"at":"2026-11-30T00:10:55.017Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-29T23:11:01.928Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:12:25.284Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:12:29.296Z","agy":{"weekly":0.09259313344955444,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9987037777900696}}
+{"at":"2026-11-30T00:13:59.554Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:15:29.743Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:17:00.164Z","claude":{"account":"cloudlayer-login","percent":2,"utilization":2,"resets_at":"2026-12-05T15:00:00.064035+00:00","five_hour":null}}
+{"at":"2026-11-30T00:18:30.608Z","claude":{"account":"cloudlayer-login","percent":2,"utilization":2,"resets_at":"2026-12-05T15:00:00.492168+00:00","five_hour":null}}
+{"at":"2026-11-30T00:18:34.671Z","agy":{"weekly":0.0924849659204483,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9982711672782898}}
+{"at":"2026-11-30T00:20:04.987Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:21:35.203Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:23:05.429Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:24:35.877Z","claude":{"account":"cloudlayer-login","percent":2,"utilization":2,"resets_at":"2026-12-05T14:59:59.775825+00:00","five_hour":null}}
+{"at":"2026-11-30T00:24:40.963Z","agy":{"weekly":0.09239379316568375,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9979064464569092}}
+{"at":"2026-11-30T00:26:11.395Z","claude":{"account":"cloudlayer-login","percent":2,"utilization":2,"resets_at":"2026-12-05T15:00:00.289483+00:00","five_hour":null}}
+{"at":"2026-11-30T00:27:41.736Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:29:12.176Z","claude":{"account":"cloudlayer-login","percent":3,"utilization":3,"resets_at":"2026-12-05T15:00:00.066619+00:00","five_hour":null}}
+{"at":"2026-11-30T00:30:42.496Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:30:50.274Z","agy":{"weekly":0.09208868443965912,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9966859817504883}}
+{"at":"2026-11-30T00:32:20.701Z","claude":{"account":"cloudlayer-login","percent":3,"utilization":3,"resets_at":"2026-12-05T14:59:59.585195+00:00","five_hour":null}}
+{"at":"2026-11-30T00:33:50.961Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:35:21.153Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:36:51.594Z","claude":{"account":"cloudlayer-login","percent":3,"utilization":3,"resets_at":"2026-12-05T15:00:00.491064+00:00","five_hour":null}}
+{"at":"2026-11-30T00:36:56.936Z","agy":{"weekly":0.0917995497584343,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9955294728279114}}
+{"at":"2026-11-30T00:38:27.417Z","claude":{"account":"cloudlayer-login","percent":3,"utilization":3,"resets_at":"2026-12-05T15:00:00.290811+00:00","five_hour":null}}
+{"at":"2026-11-30T00:39:57.647Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:41:27.910Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:42:58.224Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:43:06.273Z","agy":{"weekly":0.09147140383720398,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9942168593406677}}
+{"at":"2026-11-30T00:44:36.641Z","claude":{"account":"cloudlayer-login","percent":3,"utilization":3,"resets_at":"2026-12-05T14:59:59.526073+00:00","five_hour":null}}
+{"at":"2026-11-30T00:46:07.069Z","claude":{"account":"cloudlayer-login","percent":3,"utilization":3,"resets_at":"2026-12-05T14:59:59.971607+00:00","five_hour":null}}
+{"at":"2026-11-30T00:47:37.366Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:49:07.809Z","claude":{"account":"cloudlayer-login","percent":4,"utilization":4,"resets_at":"2026-12-05T14:59:59.696124+00:00","five_hour":null}}
+{"at":"2026-11-30T00:49:11.613Z","agy":{"weekly":0.09139255434274673,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9939014315605164}}
+{"at":"2026-11-30T00:50:41.804Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:52:12.155Z","claude":{"account":"cloudlayer-login","percent":4,"utilization":4,"resets_at":"2026-12-05T15:00:00.041033+00:00","five_hour":null}}
+{"at":"2026-11-30T00:53:42.340Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:55:12.560Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:55:16.340Z","agy":{"weekly":0.09142932295799255,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.994048535823822}}
+{"at":"2026-11-30T00:56:46.757Z","claude":{"account":"cloudlayer-login","percent":4,"utilization":4,"resets_at":"2026-12-05T14:59:59.645749+00:00","five_hour":null}}
+{"at":"2026-11-30T00:58:16.992Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T00:59:47.172Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T01:01:17.433Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T01:01:21.214Z","agy":{"weekly":0.09126081317663193,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9933745265007019}}
+{"at":"2026-11-30T01:02:51.574Z","claude":{"account":"cloudlayer-login","percent":4,"utilization":4,"resets_at":"2026-12-05T15:00:00.463895+00:00","five_hour":null}}
+{"at":"2026-11-30T01:04:22.005Z","claude":{"account":"cloudlayer-login","percent":4,"utilization":4,"resets_at":"2026-12-05T14:59:59.898576+00:00","five_hour":null}}
+{"at":"2026-11-30T01:05:52.263Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T01:07:22.749Z","claude":{"account":"cloudlayer-login","percent":4,"utilization":4,"resets_at":"2026-12-05T14:59:59.629861+00:00","five_hour":null}}
+{"at":"2026-11-30T01:07:27.792Z","agy":{"weekly":0.09126081317663193,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9933745265007019}}
+{"at":"2026-11-30T01:08:58.051Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T01:10:28.377Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T00:11:01.688Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T01:11:58.640Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T01:11:02.453Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T01:13:29.097Z","claude":{"account":"cloudlayer-login","percent":4,"utilization":4,"resets_at":"2026-12-05T14:59:59.983962+00:00","five_hour":null}}
+{"at":"2026-11-30T01:13:33.413Z","agy":{"weekly":0.09126081317663193,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9933745265007019}}
+{"at":"2026-11-30T01:15:03.605Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T01:11:02.453Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T01:16:34.050Z","claude":{"account":"cloudlayer-login","percent":4,"utilization":4,"resets_at":"2026-12-05T14:59:59.941346+00:00","five_hour":null}}
+{"at":"2026-11-30T01:18:04.501Z","claude":{"account":"cloudlayer-login","percent":4,"utilization":4,"resets_at":"2026-12-05T15:00:00.389559+00:00","five_hour":null}}
+{"at":"2026-11-30T01:19:34.788Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T01:11:02.453Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T01:19:39.415Z","agy":{"weekly":0.09142932295799255,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.994048535823822}}
+{"at":"2026-11-30T01:21:09.642Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T01:11:02.453Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T01:22:40.038Z","claude":{"account":"cloudlayer-login","percent":4,"utilization":4,"resets_at":"2026-12-05T14:59:59.928599+00:00","five_hour":null}}
+{"at":"2026-11-30T01:24:10.424Z","claude":{"account":"cloudlayer-login","percent":4,"utilization":4,"resets_at":"2026-12-05T15:00:00.335990+00:00","five_hour":null}}
+{"at":"2026-11-30T01:25:40.681Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T01:11:02.453Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T01:25:44.320Z","agy":{"weekly":0.09126081317663193,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9933745265007019}}
+{"at":"2026-11-30T01:27:14.833Z","claude":{"account":"cloudlayer-login","percent":4,"utilization":4,"resets_at":"2026-12-05T14:59:59.704921+00:00","five_hour":null}}
+{"at":"2026-11-30T01:28:45.238Z","claude":{"account":"cloudlayer-login","percent":4,"utilization":4,"resets_at":"2026-12-05T15:00:00.122935+00:00","five_hour":null}}
+{"at":"2026-11-30T01:30:15.597Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T01:11:02.453Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T01:31:45.827Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T01:11:02.453Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T01:31:49.357Z","agy":{"weekly":0.09140606969594955,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9939554929733276}}
+{"at":"2026-11-30T01:33:19.875Z","claude":{"account":"cloudlayer-login","percent":4,"utilization":4,"resets_at":"2026-12-05T14:59:59.762498+00:00","five_hour":null}}
+{"at":"2026-11-30T01:34:50.129Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T01:11:02.453Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T01:36:20.489Z","claude":{"account":"cloudlayer-login","percent":4,"utilization":4,"resets_at":"2026-12-05T15:00:00.379921+00:00","five_hour":null}}
+{"at":"2026-11-30T01:37:50.716Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T01:11:02.453Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T01:37:54.854Z","agy":{"weekly":0.09140606969594955,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9939554929733276}}
+{"at":"2026-11-30T01:39:25.071Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T01:11:02.453Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T01:40:55.332Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T01:11:02.453Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T01:42:25.780Z","claude":{"account":"cloudlayer-login","percent":4,"utilization":4,"resets_at":"2026-12-05T14:59:59.676911+00:00","five_hour":null}}
+{"at":"2026-11-30T01:43:56.070Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T01:11:02.453Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T01:43:59.556Z","agy":{"weekly":0.09140606969594955,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9939554929733276}}
+{"at":"2026-11-30T01:45:29.815Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T01:11:02.453Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T01:47:00.211Z","claude":{"account":"cloudlayer-login","percent":5,"utilization":5,"resets_at":"2026-12-05T15:00:00.096972+00:00","five_hour":null}}
+{"at":"2026-11-30T01:48:30.656Z","claude":{"account":"cloudlayer-login","percent":5,"utilization":5,"resets_at":"2026-12-05T14:59:59.547276+00:00","five_hour":null}}
+{"at":"2026-11-30T01:50:00.948Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T01:11:02.453Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T01:50:06.223Z","agy":{"weekly":0.09157457202672958,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9946295619010925}}
+{"at":"2026-11-30T01:51:36.553Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T01:11:02.453Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T01:53:07.002Z","claude":{"account":"cloudlayer-login","percent":5,"utilization":5,"resets_at":"2026-12-05T14:59:59.878693+00:00","five_hour":null}}
+{"at":"2026-11-30T01:54:37.489Z","claude":{"account":"cloudlayer-login","percent":5,"utilization":5,"resets_at":"2026-12-05T15:00:00.349220+00:00","five_hour":null}}
+{"at":"2026-11-30T01:56:07.882Z","claude":{"account":"cloudlayer-login","percent":5,"utilization":5,"resets_at":"2026-12-05T14:59:59.773617+00:00","five_hour":null}}
+{"at":"2026-11-30T01:56:11.380Z","agy":{"weekly":0.09140606969594955,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9939554929733276}}
+{"at":"2026-11-30T01:57:41.654Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T01:11:02.453Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T01:59:12.104Z","claude":{"account":"cloudlayer-login","percent":5,"utilization":5,"resets_at":"2026-12-05T14:59:59.988344+00:00","five_hour":null}}
+{"at":"2026-11-30T02:00:42.300Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T01:11:02.453Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T02:02:12.685Z","claude":{"account":"cloudlayer-login","percent":5,"utilization":5,"resets_at":"2026-12-05T14:59:59.579291+00:00","five_hour":null}}
+{"at":"2026-11-30T02:02:16.306Z","agy":{"weekly":0.09157457202672958,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9946295619010925}}
+{"at":"2026-11-30T02:03:46.565Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T01:11:02.453Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T02:05:16.829Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T01:11:02.453Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T02:06:47.205Z","claude":{"account":"cloudlayer-login","percent":6,"utilization":6,"resets_at":"2026-12-05T15:00:00.099216+00:00","five_hour":null}}
+{"at":"2026-11-30T02:08:17.628Z","claude":{"account":"cloudlayer-login","percent":6,"utilization":6,"resets_at":"2026-12-05T14:59:59.517089+00:00","five_hour":null}}
+{"at":"2026-11-30T02:08:21.284Z","agy":{"weekly":0.0917220339179039,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9952194094657898}}
+{"at":"2026-11-30T02:09:51.531Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T01:11:02.453Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T02:11:21.804Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T02:11:02.340Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T02:12:52.206Z","claude":{"account":"cloudlayer-login","percent":6,"utilization":6,"resets_at":"2026-12-05T15:00:00.105260+00:00","five_hour":null}}
+{"at":"2026-11-30T02:14:22.638Z","claude":{"account":"cloudlayer-login","percent":6,"utilization":6,"resets_at":"2026-12-05T14:59:59.538004+00:00","five_hour":null}}
+{"at":"2026-11-30T02:14:26.361Z","agy":{"weekly":0.0917220339179039,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9952194094657898}}
+{"at":"2026-11-30T02:15:56.622Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T02:11:02.340Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T02:17:27.098Z","claude":{"account":"cloudlayer-login","percent":6,"utilization":6,"resets_at":"2026-12-05T14:59:59.988368+00:00","five_hour":null}}
+{"at":"2026-11-30T02:18:57.473Z","claude":{"account":"cloudlayer-login","percent":6,"utilization":6,"resets_at":"2026-12-05T15:00:00.347256+00:00","five_hour":null}}
+{"at":"2026-11-30T02:20:27.793Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T02:11:02.340Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T02:20:32.425Z","agy":{"weekly":0.0917220339179039,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9952194094657898}}
+{"at":"2026-11-30T02:22:02.853Z","claude":{"account":"cloudlayer-login","percent":6,"utilization":6,"resets_at":"2026-12-05T14:59:59.746706+00:00","five_hour":null}}
+{"at":"2026-11-30T02:23:33.075Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T02:11:02.340Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T02:25:03.346Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T02:11:02.340Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T02:26:33.723Z","claude":{"account":"cloudlayer-login","percent":6,"utilization":6,"resets_at":"2026-12-05T14:59:59.623014+00:00","five_hour":null}}
+{"at":"2026-11-30T02:26:37.235Z","agy":{"weekly":0.0917220339179039,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9952194094657898}}
+{"at":"2026-11-30T02:28:07.693Z","claude":{"account":"cloudlayer-login","percent":6,"utilization":6,"resets_at":"2026-12-05T14:59:59.585696+00:00","five_hour":null}}
+{"at":"2026-11-30T02:29:37.967Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T02:11:02.340Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T02:31:08.230Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T02:11:02.340Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}
+{"at":"2026-11-30T02:32:38.656Z","claude":{"account":"cloudlayer-login","percent":7,"utilization":7,"resets_at":"2026-12-05T14:59:59.552824+00:00","five_hour":null}}
+{"at":"2026-11-30T02:32:42.094Z","agy":{"weekly":0.0917220339179039,"weekly_reset":"2026-12-03T07:01:51Z","five_hour":0.9952194094657898}}
+{"at":"2026-11-30T02:34:12.529Z","claude":{"account":"cloudlayer-login","percent":7,"utilization":7,"resets_at":"2026-12-05T15:00:00.427394+00:00","five_hour":null}}
+{"at":"2026-11-30T02:35:42.783Z","claude":{"error":"(meter read error; text dropped)"box\": \"cloudlayer\", \"generated_at\": \"2026-11-30T02:11:02.340Z\", \"pools\": [{\"pool\": \"default\", \"busy\": false, \"weekly\": 0.001440768362954259, \"wee"}}

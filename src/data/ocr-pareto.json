@@ -53,10 +53,11 @@
       "band": null,
       "why": "it ran on 2026-10-03, by another route than the read it repeats (2026-09-16)"
      },
-     "date": "2026-10-12",
+     "date": "2026-11-30",
      "files": [
       "scripts/eval/results/benchmark/ref-ws-2026-09-16.json",
       "scripts/eval/results/engine-wave2-6011/scored/ref-ws-2026-10-07.json",
+      "scripts/eval/results/haiku-panels-1397/scored/ref-ws-2026-11-30.json",
       "scripts/eval/results/ocr-pareto-6293/scored/ref-ws-2026-10-12.json",
       "scripts/eval/results/open-engine-print-5660/scored-olmocr/ref-ws-2026-10-03.json",
       "scripts/eval/results/open-engine-print-5660/scored/ref-ws-2026-10-03.json"
@@ -427,6 +428,50 @@
        "on_frontier": true
       },
       {
+       "engine": "claude-haiku-5-5+claude-cli",
+       "label": "Claude Haiku 5.5 (Claude CLI)",
+       "production": false,
+       "mean_cer": 0.037,
+       "accuracy": 0.963,
+       "accuracy_ci95": [
+        0.909,
+        0.991
+       ],
+       "fail_share": 0.023,
+       "did_not_read": {
+        "k": 0,
+        "n": 44,
+        "kinds": {}
+       },
+       "unplaced": 1,
+       "words_not_in_ref": null,
+       "cost": {
+        "usd_per_1k": 0.986,
+        "basis": "quota",
+        "detail": "run through claude -p on the Claude subscription, billed to the plan and not per page; placed at Haiku 5.5's API Batch price (half the list cost the CLI reported for these 919 requests)",
+        "source": "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+       },
+       "route": "subscription",
+       "secs_per_page": {
+        "median": 14.8,
+        "n": 44,
+        "files": [
+         "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+        ]
+       },
+       "vs_in_use": {
+        "diff": 0.001,
+        "ci95": [
+         -0.059,
+         0.053
+        ],
+        "n_pages": 44,
+        "n_works": 44
+       },
+       "verdict": "same",
+       "on_frontier": false
+      },
+      {
        "engine": "gemini-3.1-flash-lite",
        "label": "Gemini 3.1 Flash-Lite",
        "production": true,
@@ -696,7 +741,7 @@
      ],
      "frontier": false,
      "noise": null,
-     "date": "2026-10-12",
+     "date": "2026-11-30",
      "files": [
       "scripts/eval/results/benchmark/eebo-tcp-5488-2026-10-01.json",
       "scripts/eval/results/benchmark/latin-period-5126-2026-10-04.json",
@@ -704,6 +749,8 @@
       "scripts/eval/results/engine-wave1-6011/scored/latin-period-5126-2026-10-06.json",
       "scripts/eval/results/engine-wave2-6011/scored/eebo-tcp-5488-2026-10-07.json",
       "scripts/eval/results/engine-wave2-6011/scored/latin-period-5126-2026-10-07.json",
+      "scripts/eval/results/haiku-panels-1397/scored/eebo-tcp-5488-2026-11-30.json",
+      "scripts/eval/results/haiku-panels-1397/scored/latin-period-5126-2026-11-30.json",
       "scripts/eval/results/ocr-pareto-6293/scored/eebo-tcp-5488-2026-10-12.json",
       "scripts/eval/results/ocr-pareto-6293/scored/latin-period-5126-2026-10-12.json"
      ],
@@ -944,6 +991,51 @@
        "on_frontier": false
       },
       {
+       "engine": "claude-haiku-5-5+claude-cli",
+       "label": "Claude Haiku 5.5 (Claude CLI)",
+       "production": false,
+       "mean_cer": 0.092,
+       "accuracy": 0.908,
+       "accuracy_ci95": [
+        0.898,
+        0.916
+       ],
+       "fail_share": 0,
+       "did_not_read": {
+        "k": 6,
+        "n": 93,
+        "kinds": {
+         "empty": 6
+        }
+       },
+       "unplaced": 0,
+       "words_not_in_ref": 0.157,
+       "cost": {
+        "usd_per_1k": 0.986,
+        "basis": "quota",
+        "detail": "run through claude -p on the Claude subscription, billed to the plan and not per page; placed at Haiku 5.5's API Batch price (half the list cost the CLI reported for these 919 requests)",
+        "source": "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+       },
+       "route": "subscription",
+       "secs_per_page": {
+        "median": 12.6,
+        "n": 93,
+        "files": [
+         "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+        ]
+       },
+       "vs_in_use": {
+        "diff": -0.001,
+        "ci95": [
+         -0.012,
+         0.015
+        ],
+        "n_pages": 87,
+        "n_works": 87
+       },
+       "on_frontier": false
+      },
+      {
        "engine": "chandra-ocr-2",
        "label": "Chandra OCR 2",
        "production": false,
@@ -1169,11 +1261,12 @@
       "band": null,
       "why": "it ran on 2026-10-03, by another route than the read it repeats (2026-10-01)"
      },
-     "date": "2026-10-12",
+     "date": "2026-11-30",
      "files": [
       "scripts/eval/results/benchmark/eebo-tcp-5488-2026-10-01.json",
       "scripts/eval/results/engine-wave1-6011/scored/eebo-tcp-5488-2026-10-06.json",
       "scripts/eval/results/engine-wave2-6011/scored/eebo-tcp-5488-2026-10-07.json",
+      "scripts/eval/results/haiku-panels-1397/scored/eebo-tcp-5488-2026-11-30.json",
       "scripts/eval/results/ocr-pareto-6293/scored/eebo-tcp-5488-2026-10-12.json",
       "scripts/eval/results/open-engine-print-5660/scored-olmocr/eebo-tcp-5488-2026-10-03.json",
       "scripts/eval/results/open-engine-print-5660/scored/eebo-tcp-5488-2026-10-03.json"
@@ -1382,6 +1475,49 @@
         "ci95": [
          0.007,
          0.024
+        ],
+        "n_pages": 14,
+        "n_works": 14
+       },
+       "on_frontier": false
+      },
+      {
+       "engine": "claude-haiku-5-5+claude-cli",
+       "label": "Claude Haiku 5.5 (Claude CLI)",
+       "production": false,
+       "mean_cer": 0.083,
+       "accuracy": 0.917,
+       "accuracy_ci95": [
+        0.887,
+        0.938
+       ],
+       "fail_share": 0,
+       "did_not_read": {
+        "k": 0,
+        "n": 14,
+        "kinds": {}
+       },
+       "unplaced": 0,
+       "words_not_in_ref": 0.114,
+       "cost": {
+        "usd_per_1k": 0.986,
+        "basis": "quota",
+        "detail": "run through claude -p on the Claude subscription, billed to the plan and not per page; placed at Haiku 5.5's API Batch price (half the list cost the CLI reported for these 919 requests)",
+        "source": "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+       },
+       "route": "subscription",
+       "secs_per_page": {
+        "median": 10.6,
+        "n": 14,
+        "files": [
+         "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+        ]
+       },
+       "vs_in_use": {
+        "diff": 0.014,
+        "ci95": [
+         0.006,
+         0.021
         ],
         "n_pages": 14,
         "n_works": 14
@@ -1707,10 +1843,11 @@
       "band": null,
       "why": "it ran on 2026-10-03, by another route than the read it repeats (2026-10-01)"
      },
-     "date": "2026-10-12",
+     "date": "2026-11-30",
      "files": [
       "scripts/eval/results/benchmark/eebo-tcp-5488-2026-10-01.json",
       "scripts/eval/results/engine-wave1-6011/scored/eebo-tcp-5488-2026-10-06.json",
+      "scripts/eval/results/haiku-panels-1397/scored/eebo-tcp-5488-2026-11-30.json",
       "scripts/eval/results/ocr-pareto-6293/scored/eebo-tcp-5488-2026-10-12.json",
       "scripts/eval/results/open-engine-print-5660/scored-olmocr/eebo-tcp-5488-2026-10-03.json",
       "scripts/eval/results/open-engine-print-5660/scored/eebo-tcp-5488-2026-10-03.json"
@@ -1861,6 +1998,51 @@
         ],
         "n_pages": 44,
         "n_works": 43
+       },
+       "on_frontier": false
+      },
+      {
+       "engine": "claude-haiku-5-5+claude-cli",
+       "label": "Claude Haiku 5.5 (Claude CLI)",
+       "production": false,
+       "mean_cer": 0.052,
+       "accuracy": 0.948,
+       "accuracy_ci95": [
+        0.935,
+        0.959
+       ],
+       "fail_share": 0,
+       "did_not_read": {
+        "k": 1,
+        "n": 44,
+        "kinds": {
+         "empty": 1
+        }
+       },
+       "unplaced": 0,
+       "words_not_in_ref": 0.042,
+       "cost": {
+        "usd_per_1k": 0.986,
+        "basis": "quota",
+        "detail": "run through claude -p on the Claude subscription, billed to the plan and not per page; placed at Haiku 5.5's API Batch price (half the list cost the CLI reported for these 919 requests)",
+        "source": "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+       },
+       "route": "subscription",
+       "secs_per_page": {
+        "median": 11.2,
+        "n": 44,
+        "files": [
+         "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+        ]
+       },
+       "vs_in_use": {
+        "diff": 0.008,
+        "ci95": [
+         0,
+         0.015
+        ],
+        "n_pages": 43,
+        "n_works": 42
        },
        "on_frontier": false
       },
@@ -2250,10 +2432,11 @@
       "band": null,
       "why": "it ran on 2026-10-03, by another route than the read it repeats (2026-09-16)"
      },
-     "date": "2026-10-12",
+     "date": "2026-11-30",
      "files": [
       "scripts/eval/results/benchmark/ref-ws-2026-09-16.json",
       "scripts/eval/results/engine-wave2-6011/scored/ref-ws-2026-10-07.json",
+      "scripts/eval/results/haiku-panels-1397/scored/ref-ws-2026-11-30.json",
       "scripts/eval/results/ocr-pareto-6293/scored/ref-ws-2026-10-12.json",
       "scripts/eval/results/open-engine-print-5660/scored-olmocr/ref-ws-2026-10-03.json",
       "scripts/eval/results/open-engine-print-5660/scored/ref-ws-2026-10-03.json"
@@ -2428,6 +2611,50 @@
        "on_frontier": true
       },
       {
+       "engine": "claude-haiku-5-5+claude-cli",
+       "label": "Claude Haiku 5.5 (Claude CLI)",
+       "production": false,
+       "mean_cer": 0.008,
+       "accuracy": 0.992,
+       "accuracy_ci95": [
+        0.986,
+        0.996
+       ],
+       "fail_share": 0,
+       "did_not_read": {
+        "k": 0,
+        "n": 22,
+        "kinds": {}
+       },
+       "unplaced": 0,
+       "words_not_in_ref": null,
+       "cost": {
+        "usd_per_1k": 0.986,
+        "basis": "quota",
+        "detail": "run through claude -p on the Claude subscription, billed to the plan and not per page; placed at Haiku 5.5's API Batch price (half the list cost the CLI reported for these 919 requests)",
+        "source": "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+       },
+       "route": "subscription",
+       "secs_per_page": {
+        "median": 14,
+        "n": 22,
+        "files": [
+         "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+        ]
+       },
+       "vs_in_use": {
+        "diff": 0.002,
+        "ci95": [
+         -0.002,
+         0.006
+        ],
+        "n_pages": 22,
+        "n_works": 22
+       },
+       "verdict": "same",
+       "on_frontier": true
+      },
+      {
        "engine": "gemini-3.1-flash-lite",
        "label": "Gemini 3.1 Flash-Lite",
        "production": true,
@@ -2453,7 +2680,7 @@
        },
        "route": "api",
        "secs_per_page": null,
-       "on_frontier": true
+       "on_frontier": false
       },
       {
        "engine": "mistral-ocr-4-1",
@@ -3192,10 +3419,11 @@
      ],
      "frontier": true,
      "noise": null,
-     "date": "2026-10-12",
+     "date": "2026-11-30",
      "files": [
       "scripts/eval/results/benchmark/ref-ws-2026-09-16.json",
       "scripts/eval/results/engine-wave2-6011/scored/ref-ws-2026-10-07.json",
+      "scripts/eval/results/haiku-panels-1397/scored/ref-ws-2026-11-30.json",
       "scripts/eval/results/ocr-pareto-6293/scored/ref-ws-2026-10-12.json",
       "scripts/eval/results/open-engine-print-5660/scored-olmocr/ref-ws-2026-10-03.json",
       "scripts/eval/results/open-engine-print-5660/scored/ref-ws-2026-10-03.json"
@@ -3436,6 +3664,50 @@
        },
        "verdict": "worse",
        "on_frontier": false
+      },
+      {
+       "engine": "claude-haiku-5-5+claude-cli",
+       "label": "Claude Haiku 5.5 (Claude CLI)",
+       "production": false,
+       "mean_cer": 0.012,
+       "accuracy": 0.988,
+       "accuracy_ci95": [
+        0.979,
+        0.996
+       ],
+       "fail_share": 0,
+       "did_not_read": {
+        "k": 0,
+        "n": 12,
+        "kinds": {}
+       },
+       "unplaced": 0,
+       "words_not_in_ref": null,
+       "cost": {
+        "usd_per_1k": 0.986,
+        "basis": "quota",
+        "detail": "run through claude -p on the Claude subscription, billed to the plan and not per page; placed at Haiku 5.5's API Batch price (half the list cost the CLI reported for these 919 requests)",
+        "source": "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+       },
+       "route": "subscription",
+       "secs_per_page": {
+        "median": 17.5,
+        "n": 12,
+        "files": [
+         "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+        ]
+       },
+       "vs_in_use": {
+        "diff": -0.006,
+        "ci95": [
+         -0.013,
+         -0.001
+        ],
+        "n_pages": 12,
+        "n_works": 12
+       },
+       "verdict": "worse",
+       "on_frontier": true
       },
       {
        "engine": "qwen3-vl-8b",
@@ -3754,7 +4026,7 @@
      ],
      "frontier": true,
      "noise": null,
-     "date": "2026-10-14",
+     "date": "2026-11-30",
      "files": [
       "scripts/eval/results/benchmark/greek-2026-09-21.json",
       "scripts/eval/results/benchmark/greek-ext-2026-09-21.json",
@@ -3763,6 +4035,9 @@
       "scripts/eval/results/engine-wave1-6011/scored/greek-ext-2026-10-06.json",
       "scripts/eval/results/engine-wave2-6011/scored/greek-ext-2026-10-07.json",
       "scripts/eval/results/engine-wave2-6011/scored/greek-ext2-2026-10-07.json",
+      "scripts/eval/results/haiku-panels-1397/scored/greek-2026-11-30.json",
+      "scripts/eval/results/haiku-panels-1397/scored/greek-ext-2026-11-30.json",
+      "scripts/eval/results/haiku-panels-1397/scored/greek-ext2-2026-11-30.json",
       "scripts/eval/results/ocr-pareto-6293/scored/greek-2026-10-14.json",
       "scripts/eval/results/ocr-pareto-6293/scored/greek-ext-2026-10-14.json",
       "scripts/eval/results/ocr-pareto-6293/scored/greek-ext2-2026-10-14.json",
@@ -3976,6 +4251,52 @@
        },
        "verdict": "worse",
        "on_frontier": false
+      },
+      {
+       "engine": "claude-haiku-5-5+claude-cli",
+       "label": "Claude Haiku 5.5 (Claude CLI)",
+       "production": false,
+       "mean_cer": 0.236,
+       "accuracy": 0.764,
+       "accuracy_ci95": [
+        0.729,
+        0.794
+       ],
+       "fail_share": 0.074,
+       "did_not_read": {
+        "k": 1,
+        "n": 109,
+        "kinds": {
+         "empty": 1
+        }
+       },
+       "unplaced": 0,
+       "words_not_in_ref": 0.358,
+       "cost": {
+        "usd_per_1k": 0.986,
+        "basis": "quota",
+        "detail": "run through claude -p on the Claude subscription, billed to the plan and not per page; placed at Haiku 5.5's API Batch price (half the list cost the CLI reported for these 919 requests)",
+        "source": "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+       },
+       "route": "subscription",
+       "secs_per_page": {
+        "median": 18.4,
+        "n": 109,
+        "files": [
+         "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+        ]
+       },
+       "vs_in_use": {
+        "diff": -0.139,
+        "ci95": [
+         -0.173,
+         -0.112
+        ],
+        "n_pages": 108,
+        "n_works": 96
+       },
+       "verdict": "worse",
+       "on_frontier": true
       },
       {
        "engine": "chandra-ocr-2",
@@ -4264,10 +4585,11 @@
      ],
      "frontier": true,
      "noise": null,
-     "date": "2026-10-14",
+     "date": "2026-11-30",
      "files": [
       "scripts/eval/results/benchmark/greek-2026-09-21.json",
       "scripts/eval/results/engine-wave1-6011/scored/greek-2026-10-06.json",
+      "scripts/eval/results/haiku-panels-1397/scored/greek-2026-11-30.json",
       "scripts/eval/results/ocr-pareto-6293/scored/greek-2026-10-14.json",
       "scripts/eval/results/open-engine-print-5660/scored-olmocr/greek-2026-10-03.json",
       "scripts/eval/results/open-engine-print-5660/scored/greek-2026-10-03.json"
@@ -4458,6 +4780,50 @@
         "ci95": [
          -0.053,
          -0.013
+        ],
+        "n_pages": 10,
+        "n_works": 10
+       },
+       "verdict": "worse",
+       "on_frontier": true
+      },
+      {
+       "engine": "claude-haiku-5-5+claude-cli",
+       "label": "Claude Haiku 5.5 (Claude CLI)",
+       "production": false,
+       "mean_cer": 0.203,
+       "accuracy": 0.797,
+       "accuracy_ci95": [
+        0.71,
+        0.886
+       ],
+       "fail_share": 0,
+       "did_not_read": {
+        "k": 0,
+        "n": 10,
+        "kinds": {}
+       },
+       "unplaced": 0,
+       "words_not_in_ref": 0.299,
+       "cost": {
+        "usd_per_1k": 0.986,
+        "basis": "quota",
+        "detail": "run through claude -p on the Claude subscription, billed to the plan and not per page; placed at Haiku 5.5's API Batch price (half the list cost the CLI reported for these 919 requests)",
+        "source": "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+       },
+       "route": "subscription",
+       "secs_per_page": {
+        "median": 15.8,
+        "n": 10,
+        "files": [
+         "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+        ]
+       },
+       "vs_in_use": {
+        "diff": -0.106,
+        "ci95": [
+         -0.171,
+         -0.044
         ],
         "n_pages": 10,
         "n_works": 10
@@ -4945,7 +5311,7 @@
      ],
      "frontier": true,
      "noise": null,
-     "date": "2026-10-14",
+     "date": "2026-11-30",
      "files": [
       "scripts/eval/results/benchmark/chinese-2026-09-18.json",
       "scripts/eval/results/benchmark/chinese-cohort-5547-2026-10-01.json",
@@ -4955,6 +5321,9 @@
       "scripts/eval/results/engine-wave2-6011/scored/chinese-2026-10-07.json",
       "scripts/eval/results/engine-wave2-6011/scored/chinese-cohort-5547-2026-10-07.json",
       "scripts/eval/results/engine-wave2-6011/scored/chinese-ext-2026-10-07.json",
+      "scripts/eval/results/haiku-panels-1397/scored/chinese-2026-11-30.json",
+      "scripts/eval/results/haiku-panels-1397/scored/chinese-cohort-5547-2026-11-30.json",
+      "scripts/eval/results/haiku-panels-1397/scored/chinese-ext-2026-11-30.json",
       "scripts/eval/results/ocr-pareto-6293/scored/chinese-2026-10-14.json",
       "scripts/eval/results/ocr-pareto-6293/scored/chinese-cohort-5547-2026-10-14.json",
       "scripts/eval/results/ocr-pareto-6293/scored/chinese-ext-2026-10-14.json"
@@ -5191,6 +5560,50 @@
        "on_frontier": false
       },
       {
+       "engine": "claude-haiku-5-5+claude-cli",
+       "label": "Claude Haiku 5.5 (Claude CLI)",
+       "production": false,
+       "mean_cer": 0.268,
+       "accuracy": 0.732,
+       "accuracy_ci95": [
+        0.706,
+        0.753
+       ],
+       "fail_share": 0.052,
+       "did_not_read": {
+        "k": 0,
+        "n": 498,
+        "kinds": {}
+       },
+       "unplaced": 0,
+       "words_not_in_ref": 0.194,
+       "cost": {
+        "usd_per_1k": 0.986,
+        "basis": "quota",
+        "detail": "run through claude -p on the Claude subscription, billed to the plan and not per page; placed at Haiku 5.5's API Batch price (half the list cost the CLI reported for these 919 requests)",
+        "source": "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+       },
+       "route": "subscription",
+       "secs_per_page": {
+        "median": 12.4,
+        "n": 498,
+        "files": [
+         "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+        ]
+       },
+       "vs_in_use": {
+        "diff": -0.058,
+        "ci95": [
+         -0.084,
+         -0.038
+        ],
+        "n_pages": 497,
+        "n_works": 261
+       },
+       "verdict": "worse",
+       "on_frontier": true
+      },
+      {
        "engine": "gemini-3.1-flash-lite",
        "label": "Gemini 3.1 Flash-Lite",
        "production": false,
@@ -5332,11 +5745,12 @@
      ],
      "frontier": true,
      "noise": null,
-     "date": "2026-10-14",
+     "date": "2026-11-30",
      "files": [
       "scripts/eval/results/benchmark/chinese-2026-09-18.json",
       "scripts/eval/results/engine-wave1-6011/scored/chinese-2026-10-06.json",
       "scripts/eval/results/engine-wave2-6011/scored/chinese-2026-10-07.json",
+      "scripts/eval/results/haiku-panels-1397/scored/chinese-2026-11-30.json",
       "scripts/eval/results/ocr-pareto-6293/scored/chinese-2026-10-14.json"
      ],
      "placed": [
@@ -5643,6 +6057,50 @@
        "on_frontier": false
       },
       {
+       "engine": "claude-haiku-5-5+claude-cli",
+       "label": "Claude Haiku 5.5 (Claude CLI)",
+       "production": false,
+       "mean_cer": 0.258,
+       "accuracy": 0.742,
+       "accuracy_ci95": [
+        0.661,
+        0.801
+       ],
+       "fail_share": 0.048,
+       "did_not_read": {
+        "k": 0,
+        "n": 21,
+        "kinds": {}
+       },
+       "unplaced": 0,
+       "words_not_in_ref": 0.235,
+       "cost": {
+        "usd_per_1k": 0.986,
+        "basis": "quota",
+        "detail": "run through claude -p on the Claude subscription, billed to the plan and not per page; placed at Haiku 5.5's API Batch price (half the list cost the CLI reported for these 919 requests)",
+        "source": "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+       },
+       "route": "subscription",
+       "secs_per_page": {
+        "median": 10.3,
+        "n": 21,
+        "files": [
+         "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+        ]
+       },
+       "vs_in_use": {
+        "diff": -0.079,
+        "ci95": [
+         -0.159,
+         -0.022
+        ],
+        "n_pages": 21,
+        "n_works": 19
+       },
+       "verdict": "worse",
+       "on_frontier": true
+      },
+      {
        "engine": "gemini-3.1-flash-lite",
        "label": "Gemini 3.1 Flash-Lite",
        "production": false,
@@ -5893,7 +6351,7 @@
      ],
      "frontier": true,
      "noise": null,
-     "date": "2026-10-14",
+     "date": "2026-11-30",
      "files": [
       "scripts/eval/results/benchmark/chinese-2026-09-18.json",
       "scripts/eval/results/benchmark/chinese-cohort-5547-2026-10-01.json",
@@ -5903,6 +6361,9 @@
       "scripts/eval/results/engine-wave2-6011/scored/chinese-2026-10-07.json",
       "scripts/eval/results/engine-wave2-6011/scored/chinese-cohort-5547-2026-10-07.json",
       "scripts/eval/results/engine-wave2-6011/scored/chinese-ext-2026-10-07.json",
+      "scripts/eval/results/haiku-panels-1397/scored/chinese-2026-11-30.json",
+      "scripts/eval/results/haiku-panels-1397/scored/chinese-cohort-5547-2026-11-30.json",
+      "scripts/eval/results/haiku-panels-1397/scored/chinese-ext-2026-11-30.json",
       "scripts/eval/results/ocr-pareto-6293/scored/chinese-2026-10-14.json",
       "scripts/eval/results/ocr-pareto-6293/scored/chinese-cohort-5547-2026-10-14.json",
       "scripts/eval/results/ocr-pareto-6293/scored/chinese-ext-2026-10-14.json"
@@ -6184,6 +6645,50 @@
        "on_frontier": false
       },
       {
+       "engine": "claude-haiku-5-5+claude-cli",
+       "label": "Claude Haiku 5.5 (Claude CLI)",
+       "production": false,
+       "mean_cer": 0.271,
+       "accuracy": 0.729,
+       "accuracy_ci95": [
+        0.686,
+        0.767
+       ],
+       "fail_share": 0.068,
+       "did_not_read": {
+        "k": 0,
+        "n": 148,
+        "kinds": {}
+       },
+       "unplaced": 0,
+       "words_not_in_ref": 0.183,
+       "cost": {
+        "usd_per_1k": 0.986,
+        "basis": "quota",
+        "detail": "run through claude -p on the Claude subscription, billed to the plan and not per page; placed at Haiku 5.5's API Batch price (half the list cost the CLI reported for these 919 requests)",
+        "source": "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+       },
+       "route": "subscription",
+       "secs_per_page": {
+        "median": 11.5,
+        "n": 148,
+        "files": [
+         "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+        ]
+       },
+       "vs_in_use": {
+        "diff": -0.067,
+        "ci95": [
+         -0.116,
+         -0.03
+        ],
+        "n_pages": 148,
+        "n_works": 101
+       },
+       "verdict": "worse",
+       "on_frontier": true
+      },
+      {
        "engine": "gemini-3.1-flash-lite",
        "label": "Gemini 3.1 Flash-Lite",
        "production": false,
@@ -6425,7 +6930,7 @@
      ],
      "frontier": false,
      "noise": null,
-     "date": "2026-10-14",
+     "date": "2026-11-30",
      "files": [
       "scripts/eval/results/benchmark/chinese-2026-09-18.json",
       "scripts/eval/results/benchmark/chinese-ext-2026-09-18.json",
@@ -6433,6 +6938,8 @@
       "scripts/eval/results/engine-wave1-6011/scored/chinese-ext-2026-10-06.json",
       "scripts/eval/results/engine-wave2-6011/scored/chinese-2026-10-07.json",
       "scripts/eval/results/engine-wave2-6011/scored/chinese-ext-2026-10-07.json",
+      "scripts/eval/results/haiku-panels-1397/scored/chinese-2026-11-30.json",
+      "scripts/eval/results/haiku-panels-1397/scored/chinese-ext-2026-11-30.json",
       "scripts/eval/results/ocr-pareto-6293/scored/chinese-2026-10-14.json",
       "scripts/eval/results/ocr-pareto-6293/scored/chinese-ext-2026-10-14.json"
      ],
@@ -6856,6 +7363,49 @@
        "on_frontier": false
       },
       {
+       "engine": "claude-haiku-5-5+claude-cli",
+       "label": "Claude Haiku 5.5 (Claude CLI)",
+       "production": false,
+       "mean_cer": 0.383,
+       "accuracy": 0.617,
+       "accuracy_ci95": [
+        0.415,
+        0.775
+       ],
+       "fail_share": 0.25,
+       "did_not_read": {
+        "k": 0,
+        "n": 12,
+        "kinds": {}
+       },
+       "unplaced": 0,
+       "words_not_in_ref": 0.123,
+       "cost": {
+        "usd_per_1k": 0.986,
+        "basis": "quota",
+        "detail": "run through claude -p on the Claude subscription, billed to the plan and not per page; placed at Haiku 5.5's API Batch price (half the list cost the CLI reported for these 919 requests)",
+        "source": "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+       },
+       "route": "subscription",
+       "secs_per_page": {
+        "median": 15.9,
+        "n": 12,
+        "files": [
+         "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+        ]
+       },
+       "vs_in_use": {
+        "diff": -0.219,
+        "ci95": [
+         -0.444,
+         -0.022
+        ],
+        "n_pages": 12,
+        "n_works": 11
+       },
+       "on_frontier": false
+      },
+      {
        "engine": "deepseek-ocr",
        "label": "DeepSeek-OCR",
        "production": false,
@@ -6970,10 +7520,11 @@
      ],
      "frontier": false,
      "noise": null,
-     "date": "2026-10-12",
+     "date": "2026-11-30",
      "files": [
       "scripts/eval/results/benchmark/ref-pinned-2026-09-16.json",
       "scripts/eval/results/engine-wave2-6011/scored/ref-pinned-2026-10-07.json",
+      "scripts/eval/results/haiku-panels-1397/scored/ref-pinned-2026-11-30.json",
       "scripts/eval/results/ocr-pareto-6293/scored/ref-pinned-2026-10-12.json"
      ],
      "placed": [
@@ -7237,6 +7788,45 @@
         "diff": -0.436,
         "ci95": null,
         "n_pages": 5,
+        "n_works": 2
+       },
+       "on_frontier": false
+      },
+      {
+       "engine": "claude-haiku-5-5+claude-cli",
+       "label": "Claude Haiku 5.5 (Claude CLI)",
+       "production": false,
+       "mean_cer": 1,
+       "accuracy": 0,
+       "accuracy_ci95": null,
+       "fail_share": 1,
+       "did_not_read": {
+        "k": 1,
+        "n": 5,
+        "kinds": {
+         "empty": 1
+        }
+       },
+       "unplaced": 4,
+       "words_not_in_ref": null,
+       "cost": {
+        "usd_per_1k": 0.986,
+        "basis": "quota",
+        "detail": "run through claude -p on the Claude subscription, billed to the plan and not per page; placed at Haiku 5.5's API Batch price (half the list cost the CLI reported for these 919 requests)",
+        "source": "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+       },
+       "route": "subscription",
+       "secs_per_page": {
+        "median": 20.6,
+        "n": 5,
+        "files": [
+         "scripts/eval/results/haiku-panels-1397/meter-haiku.jsonl"
+        ]
+       },
+       "vs_in_use": {
+        "diff": -0.975,
+        "ci95": null,
+        "n_pages": 4,
         "n_works": 2
        },
        "on_frontier": false
@@ -8643,6 +9233,925 @@
      "role": "primary",
      "heading": null,
      "verdict": "No verdict."
+    }
+   ]
+  }
+ ],
+ "usable_charts": [
+  {
+   "id": "usable-ocr",
+   "title": "Page read",
+   "production_engine": "gemini-4-hydrogen-low+antigravity-cli+production",
+   "production_label": "Gemini 4 Hydrogen low — production (#1514)",
+   "caption": "The Claude figures are #1380 rows. Haiku is priced at the rate #1397 measured on 2026-11-30 ($8.19 of list-price calls per weekly point, against $20.80 for Sonnet and Opus), 2.54 times #1380's assumed rate. Gemini 4 Hydrogen low is the production engine since 2026-12-01 (#1472). Gemini 3.8 Flash low is the engine #1380 measured; Google withdrew it on 2026-12-01 and it is drawn as the baseline the Gemini 4 arms replace. The bench Gemini 4 costs are provisional (#1476): one rate per model pooled over its clean meter blocks on one pool, times each task's tokens; the production point is priced from live lanes over 24 h (#1514).",
+   "stored_now": null,
+   "mentions": [],
+   "panels": [
+    {
+     "kind": "primary",
+     "role": "primary",
+     "heading": null,
+     "n_pages": 57,
+     "n_works": 57,
+     "sample": "57 pages · typed transcriptions of 57 pages, one per book (sealed frame test-set-264); usable is a character error rate at or under the quality bar (0.15 print, 0.25 manuscript), an empty or failed read counts as unusable",
+     "reference": "typed transcriptions of 57 pages, one per book (sealed frame test-set-264); usable is a character error rate at or under the quality bar (0.15 print, 0.25 manuscript), an empty or failed read counts as unusable",
+     "grade": {
+      "level": "directional",
+      "why": "one measure (the share of items that clear the bar) and every engine on the same 57 pages, but the 95% intervals are wide: about 11 points either side"
+     },
+     "to_decide": null,
+     "frontier": true,
+     "noise": null,
+     "date": "2026-12-01",
+     "verdict": "Page read: Claude Haiku 5.5 (Claude CLI) at 70% usable and $0.23 per 1,000 usable and Gemini 4 Hydrogen low — production (#1514) at 75% usable and $0.45 per 1,000 usable sit on the price frontier (listed from cheapest). Cheapest: Claude Haiku 5.5 (Claude CLI); dearest: Gemini 4 Neon medium (CLI). No arm's usable share is shown to differ from Gemini 3.8 Flash low's (70%): the paired sign test is above 0.05 for each Gemini 4 arm and the 95% intervals overlap for the Claude arms.",
+     "notes": [
+      "Cost per 1,000 usable items is on one basis for every point: $46.15 a pool-week (one $200 plan) x share of a pool-week per item / usable share, from #1380's conversion (scripts/eval/capacity-1380/results/capacity.json). Nothing is billed.",
+      "Gemini 4 bench costs: one rate per model, pooled over its clean #1476 meter blocks (each block alone is good only to a factor of two to four), times each task's tokens a call; measured on one pool (root). #1514 measures Hydrogen's production cost from live lanes."
+     ],
+     "placed": [
+      {
+       "engine": "gemini-4-hydrogen-low+antigravity-cli",
+       "label": "Gemini 4 Hydrogen low (CLI)",
+       "production": false,
+       "usable": {
+        "k": 43,
+        "n": 57
+       },
+       "accuracy": 0.754,
+       "accuracy_ci95": [
+        0.629,
+        0.848
+       ],
+       "median_cer": 0.0821,
+       "failed": 0,
+       "paired_vs_flash": {
+        "arm_only": 4,
+        "flash_only": 1,
+        "p": 0.375
+       },
+       "usd_per_1k_range": null,
+       "cost": {
+        "usd_per_1k": 0.737,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $0.74: a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); one pooled rate for this model, 0.093% of a week per 1M tokens over its 2 clean #1476 meter blocks, x this task's 12.9K tokens a call",
+        "source": "scripts/eval/gemini4-1476/results/scores.json"
+       },
+       "route": "subscription",
+       "on_frontier": false
+      },
+      {
+       "engine": "gemini-4-hydrogen-low+antigravity-cli+production",
+       "label": "Gemini 4 Hydrogen low — production (#1514)",
+       "production": true,
+       "usable": {
+        "k": 43,
+        "n": 57
+       },
+       "accuracy": 0.754,
+       "accuracy_ci95": [
+        0.629,
+        0.848
+       ],
+       "median_cer": 0.0821,
+       "failed": null,
+       "paired_vs_flash": {
+        "arm_only": 4,
+        "flash_only": 1,
+        "p": 0.375
+       },
+       "usd_per_1k_range": {
+        "lo": 0.426,
+        "hi": 0.472
+       },
+       "cost": {
+        "usd_per_1k": 0.448,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $0.43 to $0.47 (drawn at the geometric middle): a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); priced from live lanes (2026-12-01T14:05Z to 2026-12-02T14:05Z, 4 boxes, 4 pools): 7.35e-4% of an account-week per first-read page written, at one pooled rate (pool burn / tokens); quality from typed-reference CER on the same pages (#1514 Part A)",
+        "source": "scripts/eval/hydrogen-pf-1514/results/scores.json"
+       },
+       "route": "subscription",
+       "on_frontier": true
+      },
+      {
+       "engine": "gemini-4-neon-low+antigravity-cli",
+       "label": "Gemini 4 Neon low (CLI)",
+       "production": false,
+       "usable": {
+        "k": 43,
+        "n": 57
+       },
+       "accuracy": 0.754,
+       "accuracy_ci95": [
+        0.629,
+        0.848
+       ],
+       "median_cer": 0.0816,
+       "failed": 1,
+       "paired_vs_flash": {
+        "arm_only": 5,
+        "flash_only": 2,
+        "p": 0.453
+       },
+       "usd_per_1k_range": null,
+       "cost": {
+        "usd_per_1k": 2.023,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $2.02: a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); one pooled rate for this model, 0.246% of a week per 1M tokens over its 3 clean #1476 meter blocks, x this task's 13.4K tokens a call",
+        "source": "scripts/eval/gemini4-1476/results/scores.json"
+       },
+       "route": "subscription",
+       "on_frontier": false
+      },
+      {
+       "engine": "claude-haiku-5-5+claude-cli",
+       "label": "Claude Haiku 5.5 (Claude CLI)",
+       "production": false,
+       "usable": {
+        "k": 40,
+        "n": 57
+       },
+       "accuracy": 0.702,
+       "accuracy_ci95": [
+        0.573,
+        0.805
+       ],
+       "median_cer": null,
+       "failed": null,
+       "paired_vs_flash": null,
+       "usd_per_1k_range": {
+        "lo": 0.178,
+        "hi": 0.457
+       },
+       "cost": {
+        "usd_per_1k": 0.229,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $0.18 to $0.46 (drawn at the geometric middle): a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); #1380 (list $0.0030/item), range from the conversion's low and high, x2.54 for the rate #1397 measured for Haiku",
+        "source": "scripts/eval/capacity-1380/results/capacity.json"
+       },
+       "route": "subscription",
+       "on_frontier": true
+      },
+      {
+       "engine": "gemini-3.8-flash-low+antigravity-cli",
+       "label": "Gemini 3.8 Flash low (CLI)",
+       "production": false,
+       "usable": {
+        "k": 40,
+        "n": 57
+       },
+       "accuracy": 0.702,
+       "accuracy_ci95": [
+        0.573,
+        0.805
+       ],
+       "median_cer": 0.0986,
+       "failed": null,
+       "paired_vs_flash": null,
+       "usd_per_1k_range": {
+        "lo": 0.358,
+        "hi": 0.687
+       },
+       "cost": {
+        "usd_per_1k": 0.496,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $0.36 to $0.69 (drawn at the geometric middle): a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); #1380's stored flash-low run (the engine in use when #1380 was measured), priced with the meter's range per request",
+        "source": "scripts/eval/gemini4-1476/results/scores.json"
+       },
+       "route": "subscription",
+       "on_frontier": false
+      },
+      {
+       "engine": "gemini-4-carbon-low+antigravity-cli",
+       "label": "Gemini 4 Carbon low (CLI)",
+       "production": false,
+       "usable": {
+        "k": 40,
+        "n": 57
+       },
+       "accuracy": 0.702,
+       "accuracy_ci95": [
+        0.573,
+        0.805
+       ],
+       "median_cer": 0.0816,
+       "failed": 0,
+       "paired_vs_flash": {
+        "arm_only": 4,
+        "flash_only": 4,
+        "p": 1
+       },
+       "usd_per_1k_range": null,
+       "cost": {
+        "usd_per_1k": 1.587,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $1.59: a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); one pooled rate for this model, 0.233% of a week per 1M tokens over its 2 clean #1476 meter blocks, x this task's 10.3K tokens a call",
+        "source": "scripts/eval/gemini4-1476/results/scores.json"
+       },
+       "route": "subscription",
+       "on_frontier": false
+      },
+      {
+       "engine": "gemini-4-neon-medium+antigravity-cli",
+       "label": "Gemini 4 Neon medium (CLI)",
+       "production": false,
+       "usable": {
+        "k": 40,
+        "n": 57
+       },
+       "accuracy": 0.702,
+       "accuracy_ci95": [
+        0.573,
+        0.805
+       ],
+       "median_cer": 0.0816,
+       "failed": 0,
+       "paired_vs_flash": {
+        "arm_only": 4,
+        "flash_only": 4,
+        "p": 1
+       },
+       "usd_per_1k_range": null,
+       "cost": {
+        "usd_per_1k": 3.327,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $3.33: a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); one pooled rate for this model, 0.276% of a week per 1M tokens over its 2 clean #1476 meter blocks, x this task's 18.3K tokens a call",
+        "source": "scripts/eval/gemini4-1476/results/scores.json"
+       },
+       "route": "subscription",
+       "on_frontier": false
+      },
+      {
+       "engine": "claude-sonnet-5-5+claude-cli",
+       "label": "Claude Sonnet 5.5 (Claude CLI)",
+       "production": false,
+       "usable": {
+        "k": 38,
+        "n": 57
+       },
+       "accuracy": 0.667,
+       "accuracy_ci95": [
+        0.537,
+        0.775
+       ],
+       "median_cer": null,
+       "failed": null,
+       "paired_vs_flash": null,
+       "usd_per_1k_range": {
+        "lo": 0.81,
+        "hi": 2.19
+       },
+       "cost": {
+        "usd_per_1k": 1.14,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $0.81 to $2.19 (drawn at the geometric middle): a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); #1380 (list $0.0342/item), range from the conversion's low and high",
+        "source": "scripts/eval/capacity-1380/results/capacity.json"
+       },
+       "route": "subscription",
+       "on_frontier": false
+      },
+      {
+       "engine": "claude-opus-5-5+claude-cli",
+       "label": "Claude Opus 5.5 (Claude CLI)",
+       "production": false,
+       "usable": {
+        "k": 37,
+        "n": 57
+       },
+       "accuracy": 0.649,
+       "accuracy_ci95": [
+        0.519,
+        0.76
+       ],
+       "median_cer": null,
+       "failed": null,
+       "paired_vs_flash": null,
+       "usd_per_1k_range": {
+        "lo": 1.84,
+        "hi": 5.01
+       },
+       "cost": {
+        "usd_per_1k": 2.58,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $1.84 to $5.01 (drawn at the geometric middle): a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); #1380 (list $0.0756/item), range from the conversion's low and high",
+        "source": "scripts/eval/capacity-1380/results/capacity.json"
+       },
+       "route": "subscription",
+       "on_frontier": false
+      }
+     ],
+     "no_cost": []
+    }
+   ]
+  },
+  {
+   "id": "usable-translation",
+   "title": "Translation from stored text",
+   "production_engine": "gemini-4-hydrogen-low+antigravity-cli+production",
+   "production_label": "Gemini 4 Hydrogen low — production (#1514)",
+   "caption": "The Claude figures are #1380 rows. Haiku is priced at the rate #1397 measured on 2026-11-30 ($8.19 of list-price calls per weekly point, against $20.80 for Sonnet and Opus), 2.54 times #1380's assumed rate. Gemini 4 Hydrogen low is the production engine since 2026-12-01 (#1472). Gemini 3.8 Flash low is the engine #1380 measured; Google withdrew it on 2026-12-01 and it is drawn as the baseline the Gemini 4 arms replace. The bench Gemini 4 costs are provisional (#1476): one rate per model pooled over its clean meter blocks on one pool, times each task's tokens; the production point is priced from live lanes over 24 h (#1514).",
+   "stored_now": null,
+   "mentions": [],
+   "panels": [
+    {
+     "kind": "primary",
+     "role": "primary",
+     "heading": null,
+     "n_pages": 70,
+     "n_works": 70,
+     "sample": "70 pages · a blind Opus judge, with the page image and the source open, accepts the English; Opus judged every task except page reads and wrote one of the arms it judged (#1380), so read the Opus point with that in mind",
+     "reference": "a blind Opus judge, with the page image and the source open, accepts the English; Opus judged every task except page reads and wrote one of the arms it judged (#1380), so read the Opus point with that in mind",
+     "grade": {
+      "level": "directional",
+      "why": "one measure (the share of items that clear the bar) and every engine on the same 70 pages, but the 95% intervals are wide: about 9 points either side"
+     },
+     "to_decide": null,
+     "frontier": true,
+     "noise": null,
+     "date": "2026-12-01",
+     "verdict": "Translation from stored text: Gemini 4 Hydrogen low — production (#1514) at 84% usable and $0.28 per 1,000 usable and Gemini 4 Neon medium (CLI) at 86% usable and $2.01 per 1,000 usable sit on the price frontier (listed from cheapest). Cheapest: Gemini 4 Hydrogen low — production (#1514); dearest: Gemini 4 Neon medium (CLI). Usable share differs from Gemini 3.8 Flash low's (79%) for Claude Haiku 5.5 (Claude CLI) (paired sign test or non-overlapping 95% intervals).",
+     "notes": [
+      "Cost per 1,000 usable items is on one basis for every point: $46.15 a pool-week (one $200 plan) x share of a pool-week per item / usable share, from #1380's conversion (scripts/eval/capacity-1380/results/capacity.json). Nothing is billed.",
+      "Judge drift: the Claude points were judged on 2026-11-30 (#1380); Gemini 3.8 Flash low's stored outputs were re-judged blind on 2026-12-01 in the same batches as the Gemini 4 arms (55/70 usable against 49/70 on 11-30), so compare the Claude points with that drift in mind.",
+      "Gemini 4 bench costs: one rate per model, pooled over its clean #1476 meter blocks (each block alone is good only to a factor of two to four), times each task's tokens a call; measured on one pool (root). #1514 measures Hydrogen's production cost from live lanes."
+     ],
+     "placed": [
+      {
+       "engine": "gemini-4-neon-medium+antigravity-cli",
+       "label": "Gemini 4 Neon medium (CLI)",
+       "production": false,
+       "usable": {
+        "k": 60,
+        "n": 70
+       },
+       "accuracy": 0.857,
+       "accuracy_ci95": [
+        0.757,
+        0.921
+       ],
+       "median_cer": null,
+       "failed": null,
+       "paired_vs_flash": {
+        "arm_only": 7,
+        "flash_only": 2,
+        "p": 0.18
+       },
+       "usd_per_1k_range": null,
+       "cost": {
+        "usd_per_1k": 2.011,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $2.01: a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); one pooled rate for this model, 0.276% of a week per 1M tokens over its 2 clean #1476 meter blocks, x this task's 13.5K tokens a call",
+        "source": "scripts/eval/gemini4-1476/results/scores.json"
+       },
+       "route": "subscription",
+       "on_frontier": true
+      },
+      {
+       "engine": "gemini-4-hydrogen-low+antigravity-cli",
+       "label": "Gemini 4 Hydrogen low (CLI)",
+       "production": false,
+       "usable": {
+        "k": 59,
+        "n": 70
+       },
+       "accuracy": 0.843,
+       "accuracy_ci95": [
+        0.74,
+        0.91
+       ],
+       "median_cer": null,
+       "failed": null,
+       "paired_vs_flash": {
+        "arm_only": 6,
+        "flash_only": 2,
+        "p": 0.289
+       },
+       "usd_per_1k_range": null,
+       "cost": {
+        "usd_per_1k": 0.469,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $0.47: a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); one pooled rate for this model, 0.093% of a week per 1M tokens over its 2 clean #1476 meter blocks, x this task's 9.2K tokens a call",
+        "source": "scripts/eval/gemini4-1476/results/scores.json"
+       },
+       "route": "subscription",
+       "on_frontier": false
+      },
+      {
+       "engine": "gemini-4-hydrogen-low+antigravity-cli+production",
+       "label": "Gemini 4 Hydrogen low — production (#1514)",
+       "production": true,
+       "usable": {
+        "k": 59,
+        "n": 70
+       },
+       "accuracy": 0.843,
+       "accuracy_ci95": [
+        0.74,
+        0.91
+       ],
+       "median_cer": null,
+       "failed": null,
+       "paired_vs_flash": {
+        "arm_only": 6,
+        "flash_only": 2,
+        "p": 0.289
+       },
+       "usd_per_1k_range": {
+        "lo": 0.267,
+        "hi": 0.296
+       },
+       "cost": {
+        "usd_per_1k": 0.281,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $0.27 to $0.30 (drawn at the geometric middle): a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); priced from live lanes (2026-12-01T14:05Z to 2026-12-02T14:05Z, 4 boxes, 4 pools): 5.15e-4% of an account-week per page written, at one pooled rate (pool burn / tokens); quality from the #1476 bench arm (bench, not production pages)",
+        "source": "scripts/eval/hydrogen-pf-1514/results/scores.json"
+       },
+       "route": "subscription",
+       "on_frontier": true
+      },
+      {
+       "engine": "gemini-4-neon-low+antigravity-cli",
+       "label": "Gemini 4 Neon low (CLI)",
+       "production": false,
+       "usable": {
+        "k": 58,
+        "n": 70
+       },
+       "accuracy": 0.829,
+       "accuracy_ci95": [
+        0.724,
+        0.899
+       ],
+       "median_cer": null,
+       "failed": null,
+       "paired_vs_flash": {
+        "arm_only": 7,
+        "flash_only": 4,
+        "p": 0.549
+       },
+       "usd_per_1k_range": null,
+       "cost": {
+        "usd_per_1k": 1.388,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $1.39: a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); one pooled rate for this model, 0.246% of a week per 1M tokens over its 3 clean #1476 meter blocks, x this task's 10.1K tokens a call",
+        "source": "scripts/eval/gemini4-1476/results/scores.json"
+       },
+       "route": "subscription",
+       "on_frontier": false
+      },
+      {
+       "engine": "claude-opus-5-5+claude-cli",
+       "label": "Claude Opus 5.5 (Claude CLI)",
+       "production": false,
+       "usable": {
+        "k": 57,
+        "n": 70
+       },
+       "accuracy": 0.814,
+       "accuracy_ci95": [
+        0.708,
+        0.888
+       ],
+       "median_cer": null,
+       "failed": null,
+       "paired_vs_flash": null,
+       "usd_per_1k_range": {
+        "lo": 1.52,
+        "hi": 3.55
+       },
+       "cost": {
+        "usd_per_1k": 1.99,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $1.52 to $3.55 (drawn at the geometric middle): a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); #1380 (list $0.0730/item), range from the conversion's low and high",
+        "source": "scripts/eval/capacity-1380/results/capacity.json"
+       },
+       "route": "subscription",
+       "on_frontier": false
+      },
+      {
+       "engine": "gemini-3.8-flash-low+antigravity-cli",
+       "label": "Gemini 3.8 Flash low (CLI)",
+       "production": false,
+       "usable": {
+        "k": 55,
+        "n": 70
+       },
+       "accuracy": 0.786,
+       "accuracy_ci95": [
+        0.676,
+        0.866
+       ],
+       "median_cer": null,
+       "failed": null,
+       "paired_vs_flash": null,
+       "usd_per_1k_range": {
+        "lo": 0.294,
+        "hi": 0.564
+       },
+       "cost": {
+        "usd_per_1k": 0.407,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $0.29 to $0.56 (drawn at the geometric middle): a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); #1380's stored flash-low run (the engine in use when #1380 was measured), priced with the meter's range per request",
+        "source": "scripts/eval/gemini4-1476/results/scores.json"
+       },
+       "route": "subscription",
+       "on_frontier": false
+      },
+      {
+       "engine": "gemini-4-carbon-low+antigravity-cli",
+       "label": "Gemini 4 Carbon low (CLI)",
+       "production": false,
+       "usable": {
+        "k": 55,
+        "n": 70
+       },
+       "accuracy": 0.786,
+       "accuracy_ci95": [
+        0.676,
+        0.866
+       ],
+       "median_cer": null,
+       "failed": null,
+       "paired_vs_flash": {
+        "arm_only": 7,
+        "flash_only": 7,
+        "p": 1
+       },
+       "usd_per_1k_range": null,
+       "cost": {
+        "usd_per_1k": 0.947,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $0.95: a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); one pooled rate for this model, 0.233% of a week per 1M tokens over its 2 clean #1476 meter blocks, x this task's 6.9K tokens a call",
+        "source": "scripts/eval/gemini4-1476/results/scores.json"
+       },
+       "route": "subscription",
+       "on_frontier": false
+      },
+      {
+       "engine": "claude-sonnet-5-5+claude-cli",
+       "label": "Claude Sonnet 5.5 (Claude CLI)",
+       "production": false,
+       "usable": {
+        "k": 49,
+        "n": 70
+       },
+       "accuracy": 0.7,
+       "accuracy_ci95": [
+        0.585,
+        0.795
+       ],
+       "median_cer": null,
+       "failed": null,
+       "paired_vs_flash": null,
+       "usd_per_1k_range": {
+        "lo": 0.83,
+        "hi": 2.1
+       },
+       "cost": {
+        "usd_per_1k": 1.13,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $0.83 to $2.10 (drawn at the geometric middle): a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); #1380 (list $0.0357/item), range from the conversion's low and high",
+        "source": "scripts/eval/capacity-1380/results/capacity.json"
+       },
+       "route": "subscription",
+       "on_frontier": false
+      },
+      {
+       "engine": "claude-haiku-5-5+claude-cli",
+       "label": "Claude Haiku 5.5 (Claude CLI)",
+       "production": false,
+       "usable": {
+        "k": 28,
+        "n": 70
+       },
+       "accuracy": 0.4,
+       "accuracy_ci95": [
+        0.293,
+        0.517
+       ],
+       "median_cer": null,
+       "failed": null,
+       "paired_vs_flash": null,
+       "usd_per_1k_range": {
+        "lo": 0.254,
+        "hi": 0.838
+       },
+       "cost": {
+        "usd_per_1k": 0.381,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $0.25 to $0.84 (drawn at the geometric middle): a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); #1380 (list $0.0028/item), range from the conversion's low and high, x2.54 for the rate #1397 measured for Haiku",
+        "source": "scripts/eval/capacity-1380/results/capacity.json"
+       },
+       "route": "subscription",
+       "on_frontier": false
+      }
+     ],
+     "no_cost": []
+    }
+   ]
+  },
+  {
+   "id": "usable-picture",
+   "title": "Picture record",
+   "production_engine": "gemini-4-hydrogen-low+antigravity-cli+production",
+   "production_label": "Gemini 4 Hydrogen low — production (#1514)",
+   "caption": "The Claude figures are #1380 rows. Haiku is priced at the rate #1397 measured on 2026-11-30 ($8.19 of list-price calls per weekly point, against $20.80 for Sonnet and Opus), 2.54 times #1380's assumed rate. Gemini 4 Hydrogen low is the production engine since 2026-12-01 (#1472). Gemini 3.8 Flash low is the engine #1380 measured; Google withdrew it on 2026-12-01 and it is drawn as the baseline the Gemini 4 arms replace. The bench Gemini 4 costs are provisional (#1476): one rate per model pooled over its clean meter blocks on one pool, times each task's tokens; the production point is priced from live lanes over 24 h (#1514).",
+   "stored_now": null,
+   "mentions": [],
+   "panels": [
+    {
+     "kind": "primary",
+     "role": "primary",
+     "heading": null,
+     "n_pages": 80,
+     "n_works": 80,
+     "sample": "80 pictures · the #1353 record from the crop and its context passes the quote check and a blind Opus judge finds its meaning supported and about this picture, or a null meaning the judge calls right; Opus wrote one of the arms it judged (#1380)",
+     "reference": "the #1353 record from the crop and its context passes the quote check and a blind Opus judge finds its meaning supported and about this picture, or a null meaning the judge calls right; Opus wrote one of the arms it judged (#1380)",
+     "grade": {
+      "level": "directional",
+      "why": "one measure (the share of items that clear the bar) and every engine on the same 80 pictures, but the 95% intervals are wide: about 10 points either side"
+     },
+     "to_decide": null,
+     "frontier": true,
+     "noise": null,
+     "date": "2026-12-01",
+     "verdict": "Picture record: Claude Haiku 5.5 (Claude CLI) at 56% usable and $0.23 per 1,000 usable, Gemini 3.8 Flash low (CLI) at 66% usable and $0.48 per 1,000 usable, Gemini 4 Carbon low (CLI) at 74% usable and $1.55 per 1,000 usable, Gemini 4 Neon low (CLI) at 81% usable and $1.86 per 1,000 usable and Gemini 4 Neon medium (CLI) at 88% usable and $2.49 per 1,000 usable sit on the price frontier (listed from cheapest). Cheapest: Claude Haiku 5.5 (Claude CLI); dearest: Gemini 4 Neon medium (CLI). Usable share differs from Gemini 3.8 Flash low's (66%) for Gemini 4 Neon low (CLI) and Gemini 4 Neon medium (CLI) (paired sign test or non-overlapping 95% intervals).",
+     "notes": [
+      "Cost per 1,000 usable items is on one basis for every point: $46.15 a pool-week (one $200 plan) x share of a pool-week per item / usable share, from #1380's conversion (scripts/eval/capacity-1380/results/capacity.json). Nothing is billed.",
+      "Judge drift: the Claude points were judged on 2026-11-30 (#1380); Gemini 3.8 Flash low's stored outputs were re-judged blind on 2026-12-01 in the same batches as the Gemini 4 arms (53/80 usable against 50/80 on 11-30), so compare the Claude points with that drift in mind.",
+      "Gemini 4 bench costs: one rate per model, pooled over its clean #1476 meter blocks (each block alone is good only to a factor of two to four), times each task's tokens a call; measured on one pool (root). #1514 measures Hydrogen's production cost from live lanes."
+     ],
+     "placed": [
+      {
+       "engine": "gemini-4-neon-medium+antigravity-cli",
+       "label": "Gemini 4 Neon medium (CLI)",
+       "production": false,
+       "usable": {
+        "k": 70,
+        "n": 80
+       },
+       "accuracy": 0.875,
+       "accuracy_ci95": [
+        0.785,
+        0.931
+       ],
+       "median_cer": null,
+       "failed": null,
+       "paired_vs_flash": {
+        "arm_only": 22,
+        "flash_only": 5,
+        "p": 0.002
+       },
+       "usd_per_1k_range": null,
+       "cost": {
+        "usd_per_1k": 2.486,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $2.49: a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); one pooled rate for this model, 0.276% of a week per 1M tokens over its 2 clean #1476 meter blocks, x this task's 15.2K tokens a call",
+        "source": "scripts/eval/gemini4-1476/results/scores.json"
+       },
+       "route": "subscription",
+       "on_frontier": true
+      },
+      {
+       "engine": "gemini-4-neon-low+antigravity-cli",
+       "label": "Gemini 4 Neon low (CLI)",
+       "production": false,
+       "usable": {
+        "k": 65,
+        "n": 80
+       },
+       "accuracy": 0.813,
+       "accuracy_ci95": [
+        0.713,
+        0.883
+       ],
+       "median_cer": null,
+       "failed": null,
+       "paired_vs_flash": {
+        "arm_only": 20,
+        "flash_only": 8,
+        "p": 0.036
+       },
+       "usd_per_1k_range": null,
+       "cost": {
+        "usd_per_1k": 1.863,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $1.86: a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); one pooled rate for this model, 0.246% of a week per 1M tokens over its 3 clean #1476 meter blocks, x this task's 11.9K tokens a call",
+        "source": "scripts/eval/gemini4-1476/results/scores.json"
+       },
+       "route": "subscription",
+       "on_frontier": true
+      },
+      {
+       "engine": "gemini-4-carbon-low+antigravity-cli",
+       "label": "Gemini 4 Carbon low (CLI)",
+       "production": false,
+       "usable": {
+        "k": 59,
+        "n": 80
+       },
+       "accuracy": 0.738,
+       "accuracy_ci95": [
+        0.632,
+        0.821
+       ],
+       "median_cer": null,
+       "failed": null,
+       "paired_vs_flash": {
+        "arm_only": 15,
+        "flash_only": 9,
+        "p": 0.307
+       },
+       "usd_per_1k_range": null,
+       "cost": {
+        "usd_per_1k": 1.554,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $1.55: a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); one pooled rate for this model, 0.233% of a week per 1M tokens over its 2 clean #1476 meter blocks, x this task's 9.5K tokens a call",
+        "source": "scripts/eval/gemini4-1476/results/scores.json"
+       },
+       "route": "subscription",
+       "on_frontier": true
+      },
+      {
+       "engine": "claude-opus-5-5+claude-cli",
+       "label": "Claude Opus 5.5 (Claude CLI)",
+       "production": false,
+       "usable": {
+        "k": 53,
+        "n": 80
+       },
+       "accuracy": 0.663,
+       "accuracy_ci95": [
+        0.554,
+        0.757
+       ],
+       "median_cer": null,
+       "failed": null,
+       "paired_vs_flash": null,
+       "usd_per_1k_range": {
+        "lo": 1.72,
+        "hi": 4.39
+       },
+       "cost": {
+        "usd_per_1k": 2.36,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $1.72 to $4.39 (drawn at the geometric middle): a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); #1380 (list $0.0705/item), range from the conversion's low and high",
+        "source": "scripts/eval/capacity-1380/results/capacity.json"
+       },
+       "route": "subscription",
+       "on_frontier": false
+      },
+      {
+       "engine": "gemini-3.8-flash-low+antigravity-cli",
+       "label": "Gemini 3.8 Flash low (CLI)",
+       "production": false,
+       "usable": {
+        "k": 53,
+        "n": 80
+       },
+       "accuracy": 0.663,
+       "accuracy_ci95": [
+        0.554,
+        0.757
+       ],
+       "median_cer": null,
+       "failed": null,
+       "paired_vs_flash": null,
+       "usd_per_1k_range": {
+        "lo": 0.348,
+        "hi": 0.669
+       },
+       "cost": {
+        "usd_per_1k": 0.483,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $0.35 to $0.67 (drawn at the geometric middle): a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); #1380's stored flash-low run (the engine in use when #1380 was measured), priced with the meter's range per request",
+        "source": "scripts/eval/gemini4-1476/results/scores.json"
+       },
+       "route": "subscription",
+       "on_frontier": true
+      },
+      {
+       "engine": "claude-sonnet-5-5+claude-cli",
+       "label": "Claude Sonnet 5.5 (Claude CLI)",
+       "production": false,
+       "usable": {
+        "k": 50,
+        "n": 80
+       },
+       "accuracy": 0.625,
+       "accuracy_ci95": [
+        0.515,
+        0.723
+       ],
+       "median_cer": null,
+       "failed": null,
+       "paired_vs_flash": null,
+       "usd_per_1k_range": {
+        "lo": 0.86,
+        "hi": 2.24
+       },
+       "cost": {
+        "usd_per_1k": 1.19,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $0.86 to $2.24 (drawn at the geometric middle): a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); #1380 (list $0.0335/item), range from the conversion's low and high",
+        "source": "scripts/eval/capacity-1380/results/capacity.json"
+       },
+       "route": "subscription",
+       "on_frontier": false
+      },
+      {
+       "engine": "gemini-4-hydrogen-low+antigravity-cli",
+       "label": "Gemini 4 Hydrogen low (CLI)",
+       "production": false,
+       "usable": {
+        "k": 50,
+        "n": 80
+       },
+       "accuracy": 0.625,
+       "accuracy_ci95": [
+        0.515,
+        0.723
+       ],
+       "median_cer": null,
+       "failed": null,
+       "paired_vs_flash": {
+        "arm_only": 11,
+        "flash_only": 14,
+        "p": 0.69
+       },
+       "usd_per_1k_range": null,
+       "cost": {
+        "usd_per_1k": 0.911,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $0.91: a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); one pooled rate for this model, 0.093% of a week per 1M tokens over its 2 clean #1476 meter blocks, x this task's 11.7K tokens a call",
+        "source": "scripts/eval/gemini4-1476/results/scores.json"
+       },
+       "route": "subscription",
+       "on_frontier": false
+      },
+      {
+       "engine": "gemini-4-hydrogen-low+antigravity-cli+production",
+       "label": "Gemini 4 Hydrogen low — production (#1514)",
+       "production": true,
+       "usable": {
+        "k": 50,
+        "n": 80
+       },
+       "accuracy": 0.625,
+       "accuracy_ci95": [
+        0.515,
+        0.723
+       ],
+       "median_cer": null,
+       "failed": null,
+       "paired_vs_flash": {
+        "arm_only": 11,
+        "flash_only": 14,
+        "p": 0.69
+       },
+       "usd_per_1k_range": {
+        "lo": 1.454,
+        "hi": 1.609
+       },
+       "cost": {
+        "usd_per_1k": 1.53,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $1.45 to $1.61 (drawn at the geometric middle): a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); priced from live lanes (2026-12-01T14:05Z to 2026-12-02T14:05Z, 4 boxes, 4 pools): 2.08e-3% of an account-week per page written, at one pooled rate (pool burn / tokens); quality from the #1476 bench arm (bench, not production pages)",
+        "source": "scripts/eval/hydrogen-pf-1514/results/scores.json"
+       },
+       "route": "subscription",
+       "on_frontier": false
+      },
+      {
+       "engine": "claude-haiku-5-5+claude-cli",
+       "label": "Claude Haiku 5.5 (Claude CLI)",
+       "production": false,
+       "usable": {
+        "k": 45,
+        "n": 80
+       },
+       "accuracy": 0.563,
+       "accuracy_ci95": [
+        0.453,
+        0.666
+       ],
+       "median_cer": null,
+       "failed": null,
+       "paired_vs_flash": null,
+       "usd_per_1k_range": {
+        "lo": 0.152,
+        "hi": 0.432
+       },
+       "cost": {
+        "usd_per_1k": 0.229,
+        "basis": "quota",
+        "detail": "$ per 1,000 usable items, $0.15 to $0.43 (drawn at the geometric middle): a CLI on a subscription, $0 billed, placed at a dollar price by #1380's conversion ($46.15 a pool-week (one $200 plan) x the share of a pool-week one item uses / usable share); #1380 (list $0.0022/item), range from the conversion's low and high, x2.54 for the rate #1397 measured for Haiku",
+        "source": "scripts/eval/capacity-1380/results/capacity.json"
+       },
+       "route": "subscription",
+       "on_frontier": true
+      }
+     ],
+     "no_cost": []
     }
    ]
   }

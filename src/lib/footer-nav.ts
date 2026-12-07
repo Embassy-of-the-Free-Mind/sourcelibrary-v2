@@ -62,6 +62,7 @@ export const FOOTER_NAV_COLUMNS: ReadonlyArray<FooterNavColumn> = [
       { key: 'howItWorks', href: '/how-it-works' },
       { key: 'qualityCenter', href: '/quality' },
       { key: 'faq', href: '/about/faq' },
+      { key: 'whatsNew', href: '/updates' },
     ],
   },
   {
@@ -69,7 +70,6 @@ export const FOOTER_NAV_COLUMNS: ReadonlyArray<FooterNavColumn> = [
     links: [
       { key: 'licensing', href: '/licensing' },
       { key: 'privacy', href: '/privacy' },
-      { key: 'cookieSettings', href: '#cookie-settings' },
       { key: 'terms', href: '/terms' },
       { key: 'copyright', href: '/dmca' },
       { key: 'hiddenMarks', href: '/decode' },

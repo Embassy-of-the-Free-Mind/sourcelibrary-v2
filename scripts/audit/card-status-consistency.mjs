@@ -20,7 +20,7 @@
  *                 Most of those entries are unverified suggestions (gemini_verifier carries a measured
  *                 ~20% false-found rate, #4525), so each needs a reviewer, not a sweep. Listed, never
  *                 fails the run: a backlog that keeps an alarm red is a mute button
- *                 (measurement-instruments.md).
+ *                 (detectors-that-file-issues.md).
  *
  * Exit 0 = clean, 1 = EMPTY_PRIOR found, 2 = could not measure (UNKNOWN is not PASS).
  *

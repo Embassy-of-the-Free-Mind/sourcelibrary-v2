@@ -28,6 +28,10 @@ export const CSP_IMG_HOSTS = [
   'https://iiif.archive.org',
   'https://archive.org',
   'https://dl.ndl.go.jp',
+  'https://kokusho.nijl.ac.jp',          // NIJL Kokusho Database (pre-1868 Japanese books, #867)
+  'https://rmda.kulib.kyoto-u.ac.jp',    // Kyoto University Rare Materials Digital Archive (#867)
+  // kyudb.snu.ac.kr (Kyujanggak, #867) is deliberately NOT here: its ImageServlet sends no
+  // Content-Type with `nosniff`, so a browser may refuse it; it is served through /api/image.
   'https://gallica.bnf.fr',
   'https://api.digitale-sammlungen.de',
   'https://www.e-rara.ch',

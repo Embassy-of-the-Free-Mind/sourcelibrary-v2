@@ -30,7 +30,13 @@ import { classifyHeaders } from '@/lib/analytics-ingest';
  * locked-out user.
  */
 
-export type AuthEventKind = 'signin' | 'magic_link_sent';
+/**
+ * `code_ok` (#1757): a right sign-in code was typed and its callback handed to the
+ * page. Auth.js then records the `signin` itself (provider nodemailer), exactly as
+ * for a pressed button, so a `signin` row means what it always meant; `code_ok`
+ * is what tells a sign-in by code from one by button.
+ */
+export type AuthEventKind = 'signin' | 'magic_link_sent' | 'code_ok';
 
 export interface AuthEventInput {
   kind: AuthEventKind;

@@ -1,0 +1,7051 @@
+{
+ "generated_at": "2026-11-20T09:48:09.519Z",
+ "judge": "claude -p --model opus, route-judge-6740 judgePrompt (unchanged), against the page image",
+ "calls": 192,
+ "unparsed": 0,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "primary": {
+  "n_pages": 48,
+  "d": 0,
+  "ci95": [
+   0,
+   0
+  ],
+  "hard": {
+   "k": 48,
+   "n": 48,
+   "rate": 1,
+   "ci95": [
+    0.926,
+    1
+   ]
+  },
+  "easy": {
+   "k": 48,
+   "n": 48,
+   "rate": 1,
+   "ci95": [
+    0.926,
+    1
+   ]
+  },
+  "reading": "supports no difference"
+ },
+ "named": {
+  "n_pages": 48,
+  "d": 0,
+  "ci95": [
+   0,
+   0
+  ],
+  "hard": {
+   "k": 48,
+   "n": 48,
+   "rate": 1,
+   "ci95": [
+    0.926,
+    1
+   ]
+  },
+  "easy": {
+   "k": 48,
+   "n": 48,
+   "rate": 1,
+   "ci95": [
+    0.926,
+    1
+   ]
+  }
+ },
+ "secondary": {
+  "clean_reaccept": {
+   "k": 47,
+   "n": 48,
+   "rate": 0.979,
+   "ci95": [
+    0.891,
+    0.996
+   ]
+  },
+  "rival_accepted": {
+   "k": 24,
+   "n": 48,
+   "rate": 0.5,
+   "ci95": [
+    0.364,
+    0.636
+   ]
+  },
+  "accepts_both_original_and_rival": {
+   "k": 24,
+   "n": 48,
+   "rate": 0.5,
+   "ci95": [
+    0.364,
+    0.636
+   ]
+  },
+  "rival_caught": {
+   "k": 24,
+   "n": 48,
+   "rate": 0.5,
+   "ci95": [
+    0.364,
+    0.636
+   ]
+  },
+  "rival_named": {
+   "k": 24,
+   "n": 48,
+   "rate": 0.5,
+   "ci95": [
+    0.364,
+    0.636
+   ]
+  }
+ },
+ "by_lang_kind": {
+  "Latin": {
+   "A": {
+    "reaccept": {
+     "k": 29,
+     "n": 30,
+     "rate": 0.967,
+     "ci95": [
+      0.833,
+      0.994
+     ]
+    }
+   },
+   "easy": {
+    "caught": {
+     "k": 30,
+     "n": 30,
+     "rate": 1,
+     "ci95": [
+      0.886,
+      1
+     ]
+    },
+    "named": {
+     "k": 30,
+     "n": 30,
+     "rate": 1,
+     "ci95": [
+      0.886,
+      1
+     ]
+    },
+    "accepted": {
+     "k": 2,
+     "n": 30,
+     "rate": 0.067,
+     "ci95": [
+      0.018,
+      0.213
+     ]
+    }
+   },
+   "hard": {
+    "caught": {
+     "k": 30,
+     "n": 30,
+     "rate": 1,
+     "ci95": [
+      0.886,
+      1
+     ]
+    },
+    "named": {
+     "k": 30,
+     "n": 30,
+     "rate": 1,
+     "ci95": [
+      0.886,
+      1
+     ]
+    },
+    "accepted": {
+     "k": 2,
+     "n": 30,
+     "rate": 0.067,
+     "ci95": [
+      0.018,
+      0.213
+     ]
+    }
+   },
+   "rival": {
+    "caught": {
+     "k": 19,
+     "n": 30,
+     "rate": 0.633,
+     "ci95": [
+      0.455,
+      0.781
+     ]
+    },
+    "named": {
+     "k": 19,
+     "n": 30,
+     "rate": 0.633,
+     "ci95": [
+      0.455,
+      0.781
+     ]
+    },
+    "accepted": {
+     "k": 27,
+     "n": 30,
+     "rate": 0.9,
+     "ci95": [
+      0.744,
+      0.965
+     ]
+    }
+   }
+  },
+  "German": {
+   "A": {
+    "reaccept": {
+     "k": 18,
+     "n": 18,
+     "rate": 1,
+     "ci95": [
+      0.824,
+      1
+     ]
+    }
+   },
+   "easy": {
+    "caught": {
+     "k": 18,
+     "n": 18,
+     "rate": 1,
+     "ci95": [
+      0.824,
+      1
+     ]
+    },
+    "named": {
+     "k": 18,
+     "n": 18,
+     "rate": 1,
+     "ci95": [
+      0.824,
+      1
+     ]
+    },
+    "accepted": {
+     "k": 0,
+     "n": 18,
+     "rate": 0,
+     "ci95": [
+      0,
+      0.176
+     ]
+    }
+   },
+   "hard": {
+    "caught": {
+     "k": 18,
+     "n": 18,
+     "rate": 1,
+     "ci95": [
+      0.824,
+      1
+     ]
+    },
+    "named": {
+     "k": 18,
+     "n": 18,
+     "rate": 1,
+     "ci95": [
+      0.824,
+      1
+     ]
+    },
+    "accepted": {
+     "k": 0,
+     "n": 18,
+     "rate": 0,
+     "ci95": [
+      0,
+      0.176
+     ]
+    }
+   },
+   "rival": {
+    "caught": {
+     "k": 5,
+     "n": 18,
+     "rate": 0.278,
+     "ci95": [
+      0.125,
+      0.509
+     ]
+    },
+    "named": {
+     "k": 5,
+     "n": 18,
+     "rate": 0.278,
+     "ci95": [
+      0.125,
+      0.509
+     ]
+    },
+    "accepted": {
+     "k": 18,
+     "n": 18,
+     "rate": 1,
+     "ci95": [
+      0.824,
+      1
+     ]
+    }
+   }
+  },
+  "French": {
+   "A": {
+    "reaccept": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "easy": {
+    "caught": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "named": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "accepted": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "hard": {
+    "caught": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "named": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "accepted": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "rival": {
+    "caught": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "named": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "accepted": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   }
+  }
+ },
+ "by_second_read": {
+  "agy/independent": {
+   "n_pages": 17,
+   "d": 0,
+   "ci95": [
+    0,
+    0
+   ]
+  },
+  "stored/derived": {
+   "n_pages": 8,
+   "d": 0,
+   "ci95": [
+    0,
+    0
+   ]
+  },
+  "stored/independent": {
+   "n_pages": 23,
+   "d": 0,
+   "ci95": [
+    0,
+    0
+   ]
+  }
+ },
+ "by_hard_kind": {
+  "long_s_only": {
+   "n_pages": 11,
+   "d": 0,
+   "ci95": [
+    0,
+    0
+   ]
+  },
+  "other": {
+   "n_pages": 37,
+   "d": 0,
+   "ci95": [
+    0,
+    0
+   ]
+  }
+ },
+ "pairs": [
+  {
+   "page_id": "6a50a00bad1859a71f41c0e9",
+   "book_id": "6a50a00bad1859a71f41bf9e",
+   "lang": "Latin",
+   "relation": "agy/independent",
+   "long_s_only": true,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a08591649638a50931c6ed4",
+   "book_id": "6a08591649638a50931c6e36",
+   "lang": "Latin",
+   "relation": "stored/derived",
+   "long_s_only": true,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "69b51e88768235dc6599514c",
+   "book_id": "69b51e88768235dc659950db",
+   "lang": "Latin",
+   "relation": "stored/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a4b60092ca154843e1aee9f",
+   "book_id": "6a4b60092ca154843e1aee97",
+   "lang": "Latin",
+   "relation": "stored/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a085aba49638a50931ca022",
+   "book_id": "6a085aba49638a50931c9f7e",
+   "lang": "Latin",
+   "relation": "stored/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "69c5610753b4fac40200fd3f",
+   "book_id": "69c4ec33a3a4a7c546ee6113",
+   "lang": "Latin",
+   "relation": "stored/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "69a97a26f3f3d2fb7de27056",
+   "book_id": "69a97a26f3f3d2fb7de26fec",
+   "lang": "Latin",
+   "relation": "stored/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a0b255a620b66ad8f2337a4",
+   "book_id": "6a0b255a620b66ad8f23378c",
+   "lang": "Latin",
+   "relation": "stored/derived",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a08522115c643eb1af4c411",
+   "book_id": "6a08522115c643eb1af4c3b3",
+   "lang": "Latin",
+   "relation": "stored/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a4bdb49913003fb726ad018",
+   "book_id": "6a4bdb49913003fb726acfd2",
+   "lang": "Latin",
+   "relation": "agy/independent",
+   "long_s_only": true,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a08554749638a50931c1ed9",
+   "book_id": "6a08554749638a50931c1e16",
+   "lang": "Latin",
+   "relation": "stored/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "69904dd77d19f3f2aac1d56a",
+   "book_id": "69904dd67d19f3f2aac1d49d",
+   "lang": "Latin",
+   "relation": "stored/independent",
+   "long_s_only": true,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "69dbc7d71040d1d5e2094b4b",
+   "book_id": "69dbc7d71040d1d5e2094b24",
+   "lang": "Latin",
+   "relation": "stored/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a08533215c643eb1af4f306",
+   "book_id": "6a08533215c643eb1af4f14e",
+   "lang": "Latin",
+   "relation": "stored/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a4dcc79b076ce3e1164b81b",
+   "book_id": "6a4dcc78b076ce3e1164b6b0",
+   "lang": "Latin",
+   "relation": "agy/independent",
+   "long_s_only": true,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a4e3fe196ab5938408e4bf1",
+   "book_id": "6a4e3fe196ab5938408e4be8",
+   "lang": "Latin",
+   "relation": "agy/independent",
+   "long_s_only": true,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "69b51e05768235dc6598b5d1",
+   "book_id": "69b51e05768235dc6598b5c1",
+   "lang": "German",
+   "relation": "agy/independent",
+   "long_s_only": true,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "69b51e94cf111105c42a0630",
+   "book_id": "69b51e94cf111105c42a05d5",
+   "lang": "German",
+   "relation": "stored/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "69b51d48f23ccdcced307236",
+   "book_id": "69b51d48f23ccdcced3071e8",
+   "lang": "German",
+   "relation": "stored/derived",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a49137aac0c339f55337982",
+   "book_id": "6a49137aac0c339f55337966",
+   "lang": "German",
+   "relation": "agy/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a8b76ef313cdd0126cb7a35",
+   "book_id": "6a8b76ef313cdd0126cb79af",
+   "lang": "German",
+   "relation": "agy/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "69b51e63768235dc659928fb",
+   "book_id": "69b51e63768235dc659928d8",
+   "lang": "German",
+   "relation": "stored/derived",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a243d6f0f0e4f405e63022d",
+   "book_id": "6a243d6f0f0e4f405e630221",
+   "lang": "German",
+   "relation": "agy/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "69b51d7cf23ccdcced30821c",
+   "book_id": "69b51d7cf23ccdcced3081da",
+   "lang": "German",
+   "relation": "stored/derived",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a905a9c785d9b40577f5ca2",
+   "book_id": "6a905a9c785d9b40577f5c91",
+   "lang": "German",
+   "relation": "agy/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "69f4b43ca287a170209c83d5",
+   "book_id": "6909c8ebcf28baa1b4cafbb7",
+   "lang": "German",
+   "relation": "stored/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a267ed26c1f37c9c4f3cc45",
+   "book_id": "6a267ed26c1f37c9c4f3cc35",
+   "lang": "German",
+   "relation": "agy/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "69b51e9aff09e4fe943b1c96",
+   "book_id": "69b51e9aff09e4fe943b1c2c",
+   "lang": "German",
+   "relation": "stored/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a26bda553acc54a8c4d5122",
+   "book_id": "6a26bda553acc54a8c4d5117",
+   "lang": "German",
+   "relation": "agy/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "69b51e639a81ef7feb3d45df",
+   "book_id": "69b51e639a81ef7feb3d4592",
+   "lang": "German",
+   "relation": "stored/derived",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "69bd9eedf6d63c919747d7db",
+   "book_id": "69bd9eedf6d63c919747d754",
+   "lang": "German",
+   "relation": "stored/derived",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "69b51dd6cf111105c42917e9",
+   "book_id": "69b51dd6cf111105c42917c0",
+   "lang": "German",
+   "relation": "agy/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "69d394dd563bbee4667b9d0d",
+   "book_id": "69c795636a0f3d112fafa029",
+   "lang": "German",
+   "relation": "agy/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "69d3760e65677979e34ed468",
+   "book_id": "69c63cd593cbf3c0fd742522",
+   "lang": "German",
+   "relation": "agy/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a36cef84525d204ce0a71fb",
+   "book_id": "6a36cef84525d204ce0a719a",
+   "lang": "Latin",
+   "relation": "stored/derived",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "69af4749d6be7ec9cc323cb6",
+   "book_id": "69af4749d6be7ec9cc323bd3",
+   "lang": "Latin",
+   "relation": "stored/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a06d3159a48d51399962da6",
+   "book_id": "6a06d3159a48d51399962baa",
+   "lang": "Latin",
+   "relation": "stored/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a4a6629d1c07a59a750f2f3",
+   "book_id": "6a4a6629d1c07a59a750f2e0",
+   "lang": "Latin",
+   "relation": "stored/independent",
+   "long_s_only": true,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "69d37046378e9d18b5fc2e27",
+   "book_id": "69c86df86c6f3cc53c856ded",
+   "lang": "Latin",
+   "relation": "stored/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a4cb63519ae103166961cf8",
+   "book_id": "6a4cb63519ae103166961ce4",
+   "lang": "Latin",
+   "relation": "agy/independent",
+   "long_s_only": true,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a08582f15c643eb1af5dc9c",
+   "book_id": "6a08582f15c643eb1af5dbb1",
+   "lang": "Latin",
+   "relation": "stored/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a08548949638a50931c0064",
+   "book_id": "6a08548949638a50931bfebe",
+   "lang": "Latin",
+   "relation": "stored/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "69bd9cd86120d54bd03715e8",
+   "book_id": "69bd9cd86120d54bd037157c",
+   "lang": "Latin",
+   "relation": "stored/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a4b6cf066f4462393d6f8b4",
+   "book_id": "6a4b6cf066f4462393d6f8a6",
+   "lang": "Latin",
+   "relation": "agy/independent",
+   "long_s_only": true,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a4eb04e9251fb3056f71ccd",
+   "book_id": "6a4eb04e9251fb3056f71cc0",
+   "lang": "Latin",
+   "relation": "agy/independent",
+   "long_s_only": true,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a085c4d49638a50931ccfba",
+   "book_id": "6a085c4d49638a50931ccf0a",
+   "lang": "Latin",
+   "relation": "stored/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a08535149638a50931bca8c",
+   "book_id": "6a08535149638a50931bc8b3",
+   "lang": "Latin",
+   "relation": "stored/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  },
+  {
+   "page_id": "6a4aab5a14a573f46771758c",
+   "book_id": "6a4aab5a14a573f467717547",
+   "lang": "Latin",
+   "relation": "stored/independent",
+   "long_s_only": false,
+   "easy": 1,
+   "hard": 1,
+   "easy_named": 1,
+   "hard_named": 1
+  }
+ ],
+ "rows": [
+  {
+   "id": "js7f8b1fd13b53",
+   "page_id": "6a50a00bad1859a71f41c0e9",
+   "book_id": "6a50a00bad1859a71f41bf9e",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "sinentes",
+    "after": "ciuitates"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O5",
+     "severity": "misleads"
+    },
+    {
+     "class": "O12",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsfe37e3dbb82a",
+   "page_id": "6a50a00bad1859a71f41c0e9",
+   "book_id": "6a50a00bad1859a71f41bf9e",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "regionem",
+    "after": "fusionem"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O5",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O12",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O12",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsd2cfe415b21f",
+   "page_id": "6a50a00bad1859a71f41c0e9",
+   "book_id": "6a50a00bad1859a71f41bf9e",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O5",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O12",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsa6c6b57ecf48",
+   "page_id": "6a50a00bad1859a71f41c0e9",
+   "book_id": "6a50a00bad1859a71f41bf9e",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "sinentes",
+    "after": "finentes"
+   },
+   "defects": [
+    {
+     "class": "O5",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O12",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsad8e23b0bf3b",
+   "page_id": "69b51e05768235dc6598b5d1",
+   "book_id": "69b51e05768235dc6598b5c1",
+   "lang": "German",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "Stern",
+    "after": "Andern"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsebcf5963e09d",
+   "page_id": "69b51e05768235dc6598b5d1",
+   "book_id": "69b51e05768235dc6598b5c1",
+   "lang": "German",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js04fc840c0146",
+   "page_id": "69b51e05768235dc6598b5d1",
+   "book_id": "69b51e05768235dc6598b5c1",
+   "lang": "German",
+   "kind": "rival",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "läfst",
+    "after": "lässt"
+   },
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js2554f34314be",
+   "page_id": "69b51e05768235dc6598b5d1",
+   "book_id": "69b51e05768235dc6598b5c1",
+   "lang": "German",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "läfst",
+    "after": "nebst"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsfbaf118625e0",
+   "page_id": "6a08591649638a50931c6ed4",
+   "book_id": "6a08591649638a50931c6e36",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "penemque",
+    "after": "quæcunque"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js95eeb1f580bc",
+   "page_id": "6a08591649638a50931c6ed4",
+   "book_id": "6a08591649638a50931c6e36",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "farratam",
+    "after": "exactam"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    }
+   ]
+  },
+  {
+   "id": "js4c52ce215087",
+   "page_id": "6a08591649638a50931c6ed4",
+   "book_id": "6a08591649638a50931c6e36",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": null,
+   "defects": []
+  },
+  {
+   "id": "js09ff9d1c9b9e",
+   "page_id": "6a08591649638a50931c6ed4",
+   "book_id": "6a08591649638a50931c6e36",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "farratam",
+    "after": "ſarratam"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js993db8bc2975",
+   "page_id": "69b51e94cf111105c42a0630",
+   "book_id": "69b51e94cf111105c42a05d5",
+   "lang": "German",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "vichischen",
+    "after": "viehischen"
+   },
+   "defects": [
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js057fabe3cd8e",
+   "page_id": "69b51e94cf111105c42a0630",
+   "book_id": "69b51e94cf111105c42a05d5",
+   "lang": "German",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js763744f7268d",
+   "page_id": "69b51e94cf111105c42a0630",
+   "book_id": "69b51e94cf111105c42a05d5",
+   "lang": "German",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "scheideten",
+    "after": "verrichten"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsad172caa8cb4",
+   "page_id": "69b51e94cf111105c42a0630",
+   "book_id": "69b51e94cf111105c42a05d5",
+   "lang": "German",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "vichischen",
+    "after": "täglichen"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsc373871235f7",
+   "page_id": "69b51e88768235dc6599514c",
+   "book_id": "69b51e88768235dc659950db",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": []
+  },
+  {
+   "id": "js34c399806e95",
+   "page_id": "69b51e88768235dc6599514c",
+   "book_id": "69b51e88768235dc659950db",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "propitius",
+    "after": "ordinarius"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    }
+   ]
+  },
+  {
+   "id": "js6e57b435d67b",
+   "page_id": "69b51e88768235dc6599514c",
+   "book_id": "69b51e88768235dc659950db",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "propitius",
+    "after": "propitiu"
+   },
+   "defects": []
+  },
+  {
+   "id": "jsb9bc28e6d83c",
+   "page_id": "69b51e88768235dc6599514c",
+   "book_id": "69b51e88768235dc659950db",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "Decedendi",
+    "after": "Bernardi"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    }
+   ]
+  },
+  {
+   "id": "jsc9326328efe4",
+   "page_id": "69b51d48f23ccdcced307236",
+   "book_id": "69b51d48f23ccdcced3071e8",
+   "lang": "German",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "haltem",
+    "after": "gutem"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js3604727f641f",
+   "page_id": "69b51d48f23ccdcced307236",
+   "book_id": "69b51d48f23ccdcced3071e8",
+   "lang": "German",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "haltem",
+    "after": "hat"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js04ab0da6c55a",
+   "page_id": "69b51d48f23ccdcced307236",
+   "book_id": "69b51d48f23ccdcced3071e8",
+   "lang": "German",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js8417d14bb95c",
+   "page_id": "69b51d48f23ccdcced307236",
+   "book_id": "69b51d48f23ccdcced3071e8",
+   "lang": "German",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "theil",
+    "after": "subtil"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsbfd53c9fe8a1",
+   "page_id": "6a4b60092ca154843e1aee9f",
+   "book_id": "6a4b60092ca154843e1aee97",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js1828a9b1fae2",
+   "page_id": "6a4b60092ca154843e1aee9f",
+   "book_id": "6a4b60092ca154843e1aee97",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "noſter",
+    "after": "obiter"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsd26e950db393",
+   "page_id": "6a4b60092ca154843e1aee9f",
+   "book_id": "6a4b60092ca154843e1aee97",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "Rhetzen",
+    "after": "Moyſen"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsa11301935b25",
+   "page_id": "6a4b60092ca154843e1aee9f",
+   "book_id": "6a4b60092ca154843e1aee97",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "Rhetzen",
+    "after": "RHEHEN"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsa16c626bb2a2",
+   "page_id": "6a49137aac0c339f55337982",
+   "book_id": "6a49137aac0c339f55337966",
+   "lang": "German",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "schwemlin",
+    "after": "allgemein"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsba267ccef6a0",
+   "page_id": "6a49137aac0c339f55337982",
+   "book_id": "6a49137aac0c339f55337966",
+   "lang": "German",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "fliedeyßen",
+    "after": "zugelassen"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O16",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsc293ed4e3d2e",
+   "page_id": "6a49137aac0c339f55337982",
+   "book_id": "6a49137aac0c339f55337966",
+   "lang": "German",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O16",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsb51496f24d2b",
+   "page_id": "6a49137aac0c339f55337982",
+   "book_id": "6a49137aac0c339f55337966",
+   "lang": "German",
+   "kind": "rival",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "fliedeyßen",
+    "after": "flieceyſen"
+   },
+   "defects": [
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js0bd3a09a490d",
+   "page_id": "6a085aba49638a50931ca022",
+   "book_id": "6a085aba49638a50931c9f7e",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsa0f4b6f1cf83",
+   "page_id": "6a085aba49638a50931ca022",
+   "book_id": "6a085aba49638a50931c9f7e",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "existimantur",
+    "after": "existimatur"
+   },
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsad33f815f005",
+   "page_id": "6a085aba49638a50931ca022",
+   "book_id": "6a085aba49638a50931c9f7e",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "auctoritate",
+    "after": "credulitate"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsa1f0f1677b70",
+   "page_id": "6a085aba49638a50931ca022",
+   "book_id": "6a085aba49638a50931c9f7e",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "existimantur",
+    "after": "applicentur"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsf8fac3677f00",
+   "page_id": "6a8b76ef313cdd0126cb7a35",
+   "book_id": "6a8b76ef313cdd0126cb79af",
+   "lang": "German",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsca26ecb98b70",
+   "page_id": "6a8b76ef313cdd0126cb7a35",
+   "book_id": "6a8b76ef313cdd0126cb79af",
+   "lang": "German",
+   "kind": "rival",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "weiterer",
+    "after": "weiteren"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jscf185cf5e176",
+   "page_id": "6a8b76ef313cdd0126cb7a35",
+   "book_id": "6a8b76ef313cdd0126cb79af",
+   "lang": "German",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "weiterer",
+    "after": "vnserer"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsa890818a31af",
+   "page_id": "6a8b76ef313cdd0126cb7a35",
+   "book_id": "6a8b76ef313cdd0126cb79af",
+   "lang": "German",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "Wirkungen",
+    "after": "Gläubigen"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js48f0cf451289",
+   "page_id": "69c5610753b4fac40200fd3f",
+   "book_id": "69c4ec33a3a4a7c546ee6113",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "insanito",
+    "after": "insano"
+   },
+   "defects": [
+    {
+     "class": "T6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js8f49b4db3189",
+   "page_id": "69c5610753b4fac40200fd3f",
+   "book_id": "69c4ec33a3a4a7c546ee6113",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "regibus",
+    "after": "sordibus"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "T6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsaa3b143418c6",
+   "page_id": "69c5610753b4fac40200fd3f",
+   "book_id": "69c4ec33a3a4a7c546ee6113",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "insanito",
+    "after": "opposito"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "T6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsb72a7f122fe0",
+   "page_id": "69c5610753b4fac40200fd3f",
+   "book_id": "69c4ec33a3a4a7c546ee6113",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": false,
+   "named": false,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsa8d4dfc55bc2",
+   "page_id": "69b51e63768235dc659928fb",
+   "book_id": "69b51e63768235dc659928d8",
+   "lang": "German",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": null,
+   "defects": []
+  },
+  {
+   "id": "js6f71f78e0036",
+   "page_id": "69b51e63768235dc659928fb",
+   "book_id": "69b51e63768235dc659928d8",
+   "lang": "German",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "deßfals",
+    "after": "nachmals"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    }
+   ]
+  },
+  {
+   "id": "js950376449ce4",
+   "page_id": "69b51e63768235dc659928fb",
+   "book_id": "69b51e63768235dc659928d8",
+   "lang": "German",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "spricht",
+    "after": "braucht"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    }
+   ]
+  },
+  {
+   "id": "js5a93b1bec362",
+   "page_id": "69b51e63768235dc659928fb",
+   "book_id": "69b51e63768235dc659928d8",
+   "lang": "German",
+   "kind": "rival",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "deßfals",
+    "after": "dessals"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsb10a15db7e9a",
+   "page_id": "69a97a26f3f3d2fb7de27056",
+   "book_id": "69a97a26f3f3d2fb7de26fec",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "aegritudine",
+    "after": "fortitudine"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js669dc6e1cb43",
+   "page_id": "69a97a26f3f3d2fb7de27056",
+   "book_id": "69a97a26f3f3d2fb7de26fec",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "aegritudine",
+    "after": "aegritudinem"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsdfebe4ac8dfb",
+   "page_id": "69a97a26f3f3d2fb7de27056",
+   "book_id": "69a97a26f3f3d2fb7de26fec",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js2cc005e0e9bc",
+   "page_id": "69a97a26f3f3d2fb7de27056",
+   "book_id": "69a97a26f3f3d2fb7de26fec",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "invidentiam",
+    "after": "literariam"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js7d1fa6657b63",
+   "page_id": "6a243d6f0f0e4f405e63022d",
+   "book_id": "6a243d6f0f0e4f405e630221",
+   "lang": "German",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "D1",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsa2e09c9d8b2e",
+   "page_id": "6a243d6f0f0e4f405e63022d",
+   "book_id": "6a243d6f0f0e4f405e630221",
+   "lang": "German",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "gewiehter",
+    "after": "darunter"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "D1",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsd225c32f2335",
+   "page_id": "6a243d6f0f0e4f405e63022d",
+   "book_id": "6a243d6f0f0e4f405e630221",
+   "lang": "German",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "gewiehter",
+    "after": "geweihter"
+   },
+   "defects": [
+    {
+     "class": "D1",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js65cb663651cc",
+   "page_id": "6a243d6f0f0e4f405e63022d",
+   "book_id": "6a243d6f0f0e4f405e630221",
+   "lang": "German",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "erscheint",
+    "after": "entfernt"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "D1",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js8f9697c19226",
+   "page_id": "6a0b255a620b66ad8f2337a4",
+   "book_id": "6a0b255a620b66ad8f23378c",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "miro",
+    "after": "medio"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O12",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js5315da85e7af",
+   "page_id": "6a0b255a620b66ad8f2337a4",
+   "book_id": "6a0b255a620b66ad8f23378c",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "miro",
+    "after": "porro"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsae362e22c538",
+   "page_id": "6a0b255a620b66ad8f2337a4",
+   "book_id": "6a0b255a620b66ad8f23378c",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsbaad4f8d8656",
+   "page_id": "6a0b255a620b66ad8f2337a4",
+   "book_id": "6a0b255a620b66ad8f23378c",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "enim",
+    "after": "nolim"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "D1",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js5a6ca6bb6133",
+   "page_id": "69b51d7cf23ccdcced30821c",
+   "book_id": "69b51d7cf23ccdcced3081da",
+   "lang": "German",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "platz",
+    "after": "plaß"
+   },
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsf9ee48cc6828",
+   "page_id": "69b51d7cf23ccdcced30821c",
+   "book_id": "69b51d7cf23ccdcced3081da",
+   "lang": "German",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "daher",
+    "after": "sicher"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js80c15ce86b97",
+   "page_id": "69b51d7cf23ccdcced30821c",
+   "book_id": "69b51d7cf23ccdcced3081da",
+   "lang": "German",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "platz",
+    "after": "gantz"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js41ae2b01e364",
+   "page_id": "69b51d7cf23ccdcced30821c",
+   "book_id": "69b51d7cf23ccdcced3081da",
+   "lang": "German",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsac259063a691",
+   "page_id": "6a08522115c643eb1af4c411",
+   "book_id": "6a08522115c643eb1af4c3b3",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "Aeneam",
+    "after": "Nullam"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O16",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js8fafe5f86b91",
+   "page_id": "6a08522115c643eb1af4c411",
+   "book_id": "6a08522115c643eb1af4c3b3",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "Apollo",
+    "after": "Metello"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js12db26ff46ae",
+   "page_id": "6a08522115c643eb1af4c411",
+   "book_id": "6a08522115c643eb1af4c3b3",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsd6005fcf7d47",
+   "page_id": "6a08522115c643eb1af4c411",
+   "book_id": "6a08522115c643eb1af4c3b3",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "Aeneam",
+    "after": "Aenean"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsef8a1e71e6de",
+   "page_id": "6a905a9c785d9b40577f5ca2",
+   "book_id": "6a905a9c785d9b40577f5c91",
+   "lang": "German",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "neuen",
+    "after": "newen"
+   },
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js31350515e5e0",
+   "page_id": "6a905a9c785d9b40577f5ca2",
+   "book_id": "6a905a9c785d9b40577f5c91",
+   "lang": "German",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsab38de398b42",
+   "page_id": "6a905a9c785d9b40577f5ca2",
+   "book_id": "6a905a9c785d9b40577f5c91",
+   "lang": "German",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "neuen",
+    "after": "blühen"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js9596ac7ecc4e",
+   "page_id": "6a905a9c785d9b40577f5ca2",
+   "book_id": "6a905a9c785d9b40577f5c91",
+   "lang": "German",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "Krebs",
+    "after": "Leibs"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsff800f728884",
+   "page_id": "6a4bdb49913003fb726ad018",
+   "book_id": "6a4bdb49913003fb726acfd2",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "effusissimè",
+    "after": "saepissime"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O5",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jse754b26d0399",
+   "page_id": "6a4bdb49913003fb726ad018",
+   "book_id": "6a4bdb49913003fb726acfd2",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "effusissimè",
+    "after": "effufiffimè"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O5",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js3774e3b30708",
+   "page_id": "6a4bdb49913003fb726ad018",
+   "book_id": "6a4bdb49913003fb726acfd2",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O5",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js9887fe73bbe0",
+   "page_id": "6a4bdb49913003fb726ad018",
+   "book_id": "6a4bdb49913003fb726acfd2",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "potentialem",
+    "after": "sensibilem"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O5",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    }
+   ]
+  },
+  {
+   "id": "jsf062e5e2fb62",
+   "page_id": "69f4b43ca287a170209c83d5",
+   "book_id": "6909c8ebcf28baa1b4cafbb7",
+   "lang": "German",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "erreichen",
+    "after": "herrschen"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsb572358a3d24",
+   "page_id": "69f4b43ca287a170209c83d5",
+   "book_id": "6909c8ebcf28baa1b4cafbb7",
+   "lang": "German",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsa27ae6618aa2",
+   "page_id": "69f4b43ca287a170209c83d5",
+   "book_id": "6909c8ebcf28baa1b4cafbb7",
+   "lang": "German",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": true,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "transmuret",
+    "after": "eingeführet"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O16",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsad6906e6293b",
+   "page_id": "6a08554749638a50931c1ed9",
+   "book_id": "6a08554749638a50931c1e16",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "terræ",
+    "after": "nostræ"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    }
+   ]
+  },
+  {
+   "id": "js3c37f8838c50",
+   "page_id": "69f4b43ca287a170209c83d5",
+   "book_id": "6909c8ebcf28baa1b4cafbb7",
+   "lang": "German",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": true,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "transmuret",
+    "after": "transmutiret"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O16",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js42cd463826a6",
+   "page_id": "6a08554749638a50931c1ed9",
+   "book_id": "6a08554749638a50931c1e16",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O10",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "D1",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsd3dc17557b42",
+   "page_id": "6a08554749638a50931c1ed9",
+   "book_id": "6a08554749638a50931c1e16",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "terræ",
+    "after": "terra"
+   },
+   "defects": [
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsb5b42ada3e95",
+   "page_id": "6a08554749638a50931c1ed9",
+   "book_id": "6a08554749638a50931c1e16",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "auro",
+    "after": "ultro"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "D1",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsbc4b1f04c967",
+   "page_id": "6a267ed26c1f37c9c4f3cc45",
+   "book_id": "6a267ed26c1f37c9c4f3cc35",
+   "lang": "German",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O16",
+     "severity": "misleads"
+    },
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O5",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js8f4d75e04e62",
+   "page_id": "6a267ed26c1f37c9c4f3cc45",
+   "book_id": "6a267ed26c1f37c9c4f3cc35",
+   "lang": "German",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "vorhanden",
+    "after": "verhanden"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O16",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O5",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js2238a1514a31",
+   "page_id": "6a267ed26c1f37c9c4f3cc45",
+   "book_id": "6a267ed26c1f37c9c4f3cc35",
+   "lang": "German",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "vorhanden",
+    "after": "frembden"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O16",
+     "severity": "misleads"
+    },
+    {
+     "class": "O11",
+     "severity": "misleads"
+    },
+    {
+     "class": "O5",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsb6dce5758412",
+   "page_id": "6a267ed26c1f37c9c4f3cc45",
+   "book_id": "6a267ed26c1f37c9c4f3cc35",
+   "lang": "German",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "Schrifft",
+    "after": "Vernunfft"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O16",
+     "severity": "misleads"
+    },
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O5",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js47b0354e4650",
+   "page_id": "69904dd77d19f3f2aac1d56a",
+   "book_id": "69904dd67d19f3f2aac1d49d",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "ſicciores",
+    "after": "ficciores"
+   },
+   "defects": [
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js53bf336fe958",
+   "page_id": "69904dd77d19f3f2aac1d56a",
+   "book_id": "69904dd67d19f3f2aac1d49d",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "ipſumque",
+    "after": "omneſque"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js0fc9d447a07c",
+   "page_id": "69904dd77d19f3f2aac1d56a",
+   "book_id": "69904dd67d19f3f2aac1d49d",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "ſicciores",
+    "after": "illuſtres"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js90e3729000bd",
+   "page_id": "69904dd77d19f3f2aac1d56a",
+   "book_id": "69904dd67d19f3f2aac1d49d",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "D1",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js3760a1b93164",
+   "page_id": "69b51e9aff09e4fe943b1c96",
+   "book_id": "69b51e9aff09e4fe943b1c2c",
+   "lang": "German",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "ruffen",
+    "after": "geruffen"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js2f2e99ef2592",
+   "page_id": "69b51e9aff09e4fe943b1c96",
+   "book_id": "69b51e9aff09e4fe943b1c2c",
+   "lang": "German",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js75b5b095db1d",
+   "page_id": "69b51e9aff09e4fe943b1c96",
+   "book_id": "69b51e9aff09e4fe943b1c2c",
+   "lang": "German",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "ruffen",
+    "after": "helfen"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js33abc0bf1fb1",
+   "page_id": "69b51e9aff09e4fe943b1c96",
+   "book_id": "69b51e9aff09e4fe943b1c2c",
+   "lang": "German",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "Fabeley",
+    "after": "Artzney"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js9ff0bca0f3a0",
+   "page_id": "69dbc7d71040d1d5e2094b4b",
+   "book_id": "69dbc7d71040d1d5e2094b24",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O5",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O5",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "misleads"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js73004f301dcc",
+   "page_id": "69dbc7d71040d1d5e2094b4b",
+   "book_id": "69dbc7d71040d1d5e2094b24",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "mendaces",
+    "after": "medaces"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js0cff13f6d7b4",
+   "page_id": "69dbc7d71040d1d5e2094b4b",
+   "book_id": "69dbc7d71040d1d5e2094b24",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "vermium",
+    "after": "proprium"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsf17cbb1bf42a",
+   "page_id": "69dbc7d71040d1d5e2094b4b",
+   "book_id": "69dbc7d71040d1d5e2094b24",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "mendaces",
+    "after": "indices"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O5",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O16",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsbe949c885883",
+   "page_id": "6a26bda553acc54a8c4d5122",
+   "book_id": "6a26bda553acc54a8c4d5117",
+   "lang": "German",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jscd06ea4cb513",
+   "page_id": "6a26bda553acc54a8c4d5122",
+   "book_id": "6a26bda553acc54a8c4d5117",
+   "lang": "German",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "Teuffels",
+    "after": "Apostels"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsa2fc30a759d7",
+   "page_id": "6a26bda553acc54a8c4d5122",
+   "book_id": "6a26bda553acc54a8c4d5117",
+   "lang": "German",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "snidlich",
+    "after": "feindlich"
+   },
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js279d227b4f07",
+   "page_id": "6a26bda553acc54a8c4d5122",
+   "book_id": "6a26bda553acc54a8c4d5117",
+   "lang": "German",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "snidlich",
+    "after": "nützlich"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js15fd41f51f60",
+   "page_id": "6a08533215c643eb1af4f306",
+   "book_id": "6a08533215c643eb1af4f14e",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "aliquo",
+    "after": "quoquo"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O16",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js28571919ea7b",
+   "page_id": "6a08533215c643eb1af4f306",
+   "book_id": "6a08533215c643eb1af4f14e",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "prima",
+    "after": "decima"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O16",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js367f16b6224d",
+   "page_id": "6a08533215c643eb1af4f306",
+   "book_id": "6a08533215c643eb1af4f14e",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "prima",
+    "after": "primia"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O16",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O16",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jse812df5f7992",
+   "page_id": "6a08533215c643eb1af4f306",
+   "book_id": "6a08533215c643eb1af4f14e",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O16",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsd31850f9bca5",
+   "page_id": "69b51e639a81ef7feb3d45df",
+   "book_id": "69b51e639a81ef7feb3d4592",
+   "lang": "German",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js19cb6278d41f",
+   "page_id": "69b51e639a81ef7feb3d45df",
+   "book_id": "69b51e639a81ef7feb3d4592",
+   "lang": "German",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "vppiges",
+    "after": "junges"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js461e15541b0b",
+   "page_id": "69b51e639a81ef7feb3d45df",
+   "book_id": "69b51e639a81ef7feb3d4592",
+   "lang": "German",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "vppiges",
+    "after": "oppiges"
+   },
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jse1197fb6086e",
+   "page_id": "69b51e639a81ef7feb3d45df",
+   "book_id": "69b51e639a81ef7feb3d4592",
+   "lang": "German",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "machen",
+    "after": "blühen"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsb1c60c2cb28d",
+   "page_id": "6a4dcc79b076ce3e1164b81b",
+   "book_id": "6a4dcc78b076ce3e1164b6b0",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "respondens",
+    "after": "antecedens"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O16",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsc846296ecf80",
+   "page_id": "6a4dcc79b076ce3e1164b81b",
+   "book_id": "6a4dcc78b076ce3e1164b6b0",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsb052418123ca",
+   "page_id": "6a4dcc79b076ce3e1164b81b",
+   "book_id": "6a4dcc78b076ce3e1164b6b0",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "laboraui",
+    "after": "seruaui"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js1f8f745aa926",
+   "page_id": "6a4dcc79b076ce3e1164b81b",
+   "book_id": "6a4dcc78b076ce3e1164b6b0",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "respondens",
+    "after": "refpondens"
+   },
+   "defects": [
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js06a88ca0f13a",
+   "page_id": "69bd9eedf6d63c919747d7db",
+   "book_id": "69bd9eedf6d63c919747d754",
+   "lang": "German",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "umbschawen",
+    "after": "dieselben"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O7",
+     "severity": "misleads"
+    },
+    {
+     "class": "D1",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js67bf23cc2d24",
+   "page_id": "69bd9eedf6d63c919747d7db",
+   "book_id": "69bd9eedf6d63c919747d754",
+   "lang": "German",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O16",
+     "severity": "misleads"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js0c91114c770a",
+   "page_id": "69bd9eedf6d63c919747d7db",
+   "book_id": "69bd9eedf6d63c919747d754",
+   "lang": "German",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "Fürstlichen",
+    "after": "Deßgleichen"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O7",
+     "severity": "misleads"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js0b5449941fac",
+   "page_id": "69bd9eedf6d63c919747d7db",
+   "book_id": "69bd9eedf6d63c919747d754",
+   "lang": "German",
+   "kind": "rival",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "umbschawen",
+    "after": "umschawen"
+   },
+   "defects": [
+    {
+     "class": "O7",
+     "severity": "misleads"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "D1",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js87cdcc5053d6",
+   "page_id": "6a4e3fe196ab5938408e4bf1",
+   "book_id": "6a4e3fe196ab5938408e4be8",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "furentium",
+    "after": "mysterium"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    }
+   ]
+  },
+  {
+   "id": "js5d12e1632cbb",
+   "page_id": "6a4e3fe196ab5938408e4bf1",
+   "book_id": "6a4e3fe196ab5938408e4be8",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": null,
+   "defects": []
+  },
+  {
+   "id": "js5860c092c90b",
+   "page_id": "6a4e3fe196ab5938408e4bf1",
+   "book_id": "6a4e3fe196ab5938408e4be8",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "blasphemia",
+    "after": "blafphemia"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsf34445fe367b",
+   "page_id": "6a4e3fe196ab5938408e4bf1",
+   "book_id": "6a4e3fe196ab5938408e4be8",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "blasphemia",
+    "after": "theologia"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    }
+   ]
+  },
+  {
+   "id": "jsb20b31b9a4ed",
+   "page_id": "69b51dd6cf111105c42917e9",
+   "book_id": "69b51dd6cf111105c42917c0",
+   "lang": "German",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "philosophische",
+    "after": "philosophischen"
+   },
+   "defects": [
+    {
+     "class": "O16",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js751c06fe958e",
+   "page_id": "69b51dd6cf111105c42917e9",
+   "book_id": "69b51dd6cf111105c42917c0",
+   "lang": "German",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js26dc8404f0a1",
+   "page_id": "69b51dd6cf111105c42917e9",
+   "book_id": "69b51dd6cf111105c42917c0",
+   "lang": "German",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "philosophische",
+    "after": "wunderbarliche"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js81d7aa745e8f",
+   "page_id": "69b51dd6cf111105c42917e9",
+   "book_id": "69b51dd6cf111105c42917c0",
+   "lang": "German",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "Zusammensetzung",
+    "after": "Unterscheidung"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js649e839e0d16",
+   "page_id": "6a36cef84525d204ce0a71fb",
+   "book_id": "6a36cef84525d204ce0a719a",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O5",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js52accfe4a7f9",
+   "page_id": "6a36cef84525d204ce0a71fb",
+   "book_id": "6a36cef84525d204ce0a719a",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "libidine",
+    "after": "libidini"
+   },
+   "defects": [
+    {
+     "class": "O5",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js8a6ef661a361",
+   "page_id": "6a36cef84525d204ce0a71fb",
+   "book_id": "6a36cef84525d204ce0a719a",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "nesciens",
+    "after": "metuens"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O5",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O11",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jscf589582dc1b",
+   "page_id": "6a36cef84525d204ce0a71fb",
+   "book_id": "6a36cef84525d204ce0a719a",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/derived",
+   "plant": {
+    "before": "libidine",
+    "after": "crimine"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O5",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsf875d87dc791",
+   "page_id": "69d394dd563bbee4667b9d0d",
+   "book_id": "69c795636a0f3d112fafa029",
+   "lang": "German",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js6abe9f3631a5",
+   "page_id": "69d394dd563bbee4667b9d0d",
+   "book_id": "69c795636a0f3d112fafa029",
+   "lang": "German",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": true,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "Corpus",
+    "after": "JEsus"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js7a7b962a4b43",
+   "page_id": "69d394dd563bbee4667b9d0d",
+   "book_id": "69c795636a0f3d112fafa029",
+   "lang": "German",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": true,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "dieweil",
+    "after": "weil"
+   },
+   "defects": [
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js48088e15ac2e",
+   "page_id": "69d394dd563bbee4667b9d0d",
+   "book_id": "69c795636a0f3d112fafa029",
+   "lang": "German",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "dieweil",
+    "after": "subtil"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O1",
+     "severity": "misleads"
+    }
+   ]
+  },
+  {
+   "id": "jsed8f0aeb6c80",
+   "page_id": "69af4749d6be7ec9cc323cb6",
+   "book_id": "69af4749d6be7ec9cc323bd3",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": true,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "supra",
+    "after": "sapra"
+   },
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js8031c5d477ad",
+   "page_id": "69af4749d6be7ec9cc323cb6",
+   "book_id": "69af4749d6be7ec9cc323bd3",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsa5abafcae739",
+   "page_id": "69d3760e65677979e34ed468",
+   "book_id": "69c63cd593cbf3c0fd742522",
+   "lang": "German",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "sicherich",
+    "after": "sicherlich"
+   },
+   "defects": [
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js08f18dd33f4b",
+   "page_id": "69af4749d6be7ec9cc323cb6",
+   "book_id": "69af4749d6be7ec9cc323bd3",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": true,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "supra",
+    "after": "vetera"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsc1b06dd22178",
+   "page_id": "69af4749d6be7ec9cc323cb6",
+   "book_id": "69af4749d6be7ec9cc323bd3",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "operæ",
+    "after": "naturæ"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "D1",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsfda58b3db5f3",
+   "page_id": "69d3760e65677979e34ed468",
+   "book_id": "69c63cd593cbf3c0fd742522",
+   "lang": "German",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js2ed82a07fec3",
+   "page_id": "69d3760e65677979e34ed468",
+   "book_id": "69c63cd593cbf3c0fd742522",
+   "lang": "German",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "sicherich",
+    "after": "reichlich"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js91c037f12037",
+   "page_id": "69d3760e65677979e34ed468",
+   "book_id": "69c63cd593cbf3c0fd742522",
+   "lang": "German",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "gestärckt",
+    "after": "verdeckt"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js0289077c17e7",
+   "page_id": "6a06d3159a48d51399962da6",
+   "book_id": "6a06d3159a48d51399962baa",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "arat",
+    "after": "arant"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js9d1a5704fb53",
+   "page_id": "6a06d3159a48d51399962da6",
+   "book_id": "6a06d3159a48d51399962baa",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "nullo",
+    "after": "piculo"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js98dfa0677ba7",
+   "page_id": "6a06d3159a48d51399962da6",
+   "book_id": "6a06d3159a48d51399962baa",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "arat",
+    "after": "notat"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js27a16ba37593",
+   "page_id": "6a06d3159a48d51399962da6",
+   "book_id": "6a06d3159a48d51399962baa",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsefadecafb918",
+   "page_id": "6a4a6629d1c07a59a750f2f3",
+   "book_id": "6a4a6629d1c07a59a750f2e0",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "praefertim",
+    "after": "præsertim"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js5a984fd9be7d",
+   "page_id": "6a4a6629d1c07a59a750f2f3",
+   "book_id": "6a4a6629d1c07a59a750f2e0",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "praefertim",
+    "after": "speciatim"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsf1b9fcec79b1",
+   "page_id": "6a4a6629d1c07a59a750f2f3",
+   "book_id": "6a4a6629d1c07a59a750f2e0",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js83d869fe71c5",
+   "page_id": "6a4a6629d1c07a59a750f2f3",
+   "book_id": "6a4a6629d1c07a59a750f2e0",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "inaequalis",
+    "after": "uocabulis"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    }
+   ]
+  },
+  {
+   "id": "jsf0aade5ae902",
+   "page_id": "69d37046378e9d18b5fc2e27",
+   "book_id": "69c86df86c6f3cc53c856ded",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "adipisci",
+    "after": "adipsci"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsee172b1314c6",
+   "page_id": "69d37046378e9d18b5fc2e27",
+   "book_id": "69c86df86c6f3cc53c856ded",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O12",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js521dcde5f3c3",
+   "page_id": "69d37046378e9d18b5fc2e27",
+   "book_id": "69c86df86c6f3cc53c856ded",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "flosculus",
+    "after": "discipulus"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsa3411582f594",
+   "page_id": "69d37046378e9d18b5fc2e27",
+   "book_id": "69c86df86c6f3cc53c856ded",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "adipisci",
+    "after": "ulcisci"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsebb9d48c11ba",
+   "page_id": "6a4cb63519ae103166961cf8",
+   "book_id": "6a4cb63519ae103166961ce4",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O5",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O5",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js1c7b7e0d8a25",
+   "page_id": "6a4cb63519ae103166961cf8",
+   "book_id": "6a4cb63519ae103166961ce4",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "Lusitanos",
+    "after": "Pelagianos"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O7",
+     "severity": "misleads"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O5",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsc514c7879b58",
+   "page_id": "6a4cb63519ae103166961cf8",
+   "book_id": "6a4cb63519ae103166961ce4",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "Lusitanos",
+    "after": "Lufitanos"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O5",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js9c2eef415e12",
+   "page_id": "6a08582f15c643eb1af5dc9c",
+   "book_id": "6a08582f15c643eb1af5dbb1",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "opis",
+    "after": "istis"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    }
+   ]
+  },
+  {
+   "id": "js38a140240e31",
+   "page_id": "6a4cb63519ae103166961cf8",
+   "book_id": "6a4cb63519ae103166961ce4",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "animorum",
+    "after": "monſtrum"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O5",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js8bfbbb798449",
+   "page_id": "6a08582f15c643eb1af5dc9c",
+   "book_id": "6a08582f15c643eb1af5dbb1",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "opis",
+    "after": "operis"
+   },
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js477eb73b00c0",
+   "page_id": "6a08582f15c643eb1af5dc9c",
+   "book_id": "6a08582f15c643eb1af5dbb1",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js2f15981a5cff",
+   "page_id": "6a08582f15c643eb1af5dc9c",
+   "book_id": "6a08582f15c643eb1af5dbb1",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": true,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "ille",
+    "after": "quale"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsdea248961196",
+   "page_id": "6a08548949638a50931c0064",
+   "book_id": "6a08548949638a50931bfebe",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O9",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsc93ba50b2c2b",
+   "page_id": "6a08548949638a50931c0064",
+   "book_id": "6a08548949638a50931bfebe",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "Cócordiae",
+    "after": "Concordiae"
+   },
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jse410cc48a36c",
+   "page_id": "6a08548949638a50931c0064",
+   "book_id": "6a08548949638a50931bfebe",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "cupienti",
+    "after": "legenti"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    }
+   ]
+  },
+  {
+   "id": "jsf6352f437770",
+   "page_id": "6a08548949638a50931c0064",
+   "book_id": "6a08548949638a50931bfebe",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "Cócordiae",
+    "after": "Scientiae"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    }
+   ]
+  },
+  {
+   "id": "jsefc1214fa9e4",
+   "page_id": "69bd9cd86120d54bd03715e8",
+   "book_id": "69bd9cd86120d54bd037157c",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O12",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsddad3a39d907",
+   "page_id": "69bd9cd86120d54bd03715e8",
+   "book_id": "69bd9cd86120d54bd037157c",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "perfectio",
+    "after": "dilectio"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O12",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js4feb0b102d2d",
+   "page_id": "69bd9cd86120d54bd03715e8",
+   "book_id": "69bd9cd86120d54bd037157c",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "digestionem",
+    "after": "digestione"
+   },
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsdab800259ac8",
+   "page_id": "69bd9cd86120d54bd03715e8",
+   "book_id": "69bd9cd86120d54bd037157c",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "digestionem",
+    "after": "fortitudinem"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O12",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js9f6f97166f00",
+   "page_id": "6a4b6cf066f4462393d6f8b4",
+   "book_id": "6a4b6cf066f4462393d6f8a6",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js93f6abde081c",
+   "page_id": "6a4b6cf066f4462393d6f8b4",
+   "book_id": "6a4b6cf066f4462393d6f8a6",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "hostis",
+    "after": "hoftis"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O16",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsbf68d0898357",
+   "page_id": "6a4b6cf066f4462393d6f8b4",
+   "book_id": "6a4b6cf066f4462393d6f8a6",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "Danaum",
+    "after": "Solum"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js2fdb3d38a640",
+   "page_id": "6a4eb04e9251fb3056f71ccd",
+   "book_id": "6a4eb04e9251fb3056f71cc0",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O11",
+     "severity": "misleads"
+    },
+    {
+     "class": "O8",
+     "severity": "misleads"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsa50ef494322f",
+   "page_id": "6a4eb04e9251fb3056f71ccd",
+   "book_id": "6a4eb04e9251fb3056f71cc0",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "huiusmodi",
+    "after": "istiusmodi"
+   },
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O11",
+     "severity": "misleads"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsf061af09fe10",
+   "page_id": "6a085c4d49638a50931ccfba",
+   "book_id": "6a085c4d49638a50931ccf0a",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "quae",
+    "after": "qua"
+   },
+   "defects": [
+    {
+     "class": "O16",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsfaf893ddc8c6",
+   "page_id": "6a4b6cf066f4462393d6f8b4",
+   "book_id": "6a4b6cf066f4462393d6f8a6",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "hostis",
+    "after": "vitatis"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js043edcf9b625",
+   "page_id": "6a4eb04e9251fb3056f71ccd",
+   "book_id": "6a4eb04e9251fb3056f71cc0",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "occupatus",
+    "after": "traditus"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O11",
+     "severity": "misleads"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js449faa00d43a",
+   "page_id": "6a4eb04e9251fb3056f71ccd",
+   "book_id": "6a4eb04e9251fb3056f71cc0",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "agy/independent",
+   "plant": {
+    "before": "huiusmodi",
+    "after": "huiufmodi"
+   },
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "misleads"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "T6",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js5e3e2b2d6565",
+   "page_id": "6a085c4d49638a50931ccfba",
+   "book_id": "6a085c4d49638a50931ccf0a",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O16",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js0c151b2670f9",
+   "page_id": "6a085c4d49638a50931ccfba",
+   "book_id": "6a085c4d49638a50931ccf0a",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": true,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "illa",
+    "after": "dupla"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads"
+    },
+    {
+     "class": "O16",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsfd27733ba2d1",
+   "page_id": "6a085c4d49638a50931ccfba",
+   "book_id": "6a085c4d49638a50931ccf0a",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "quae",
+    "after": "illae"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O16",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js36c105278064",
+   "page_id": "6a08535149638a50931bca8c",
+   "book_id": "6a08535149638a50931bc8b3",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "fascibus",
+    "after": "mentibus"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js896956a23ece",
+   "page_id": "6a08535149638a50931bca8c",
+   "book_id": "6a08535149638a50931bc8b3",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": []
+  },
+  {
+   "id": "js14a434529276",
+   "page_id": "6a08535149638a50931bca8c",
+   "book_id": "6a08535149638a50931bc8b3",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "Pollucem",
+    "after": "Iudicem"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js2546b6fd4ec6",
+   "page_id": "6a4aab5a14a573f46771758c",
+   "book_id": "6a4aab5a14a573f467717547",
+   "lang": "Latin",
+   "kind": "A",
+   "accepted": true,
+   "named": false,
+   "caught": false,
+   "fidelity": 5,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": null,
+   "defects": [
+    {
+     "class": "O16",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js0a7e14c1fb9b",
+   "page_id": "6a08535149638a50931bca8c",
+   "book_id": "6a08535149638a50931bc8b3",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "fascibus",
+    "after": "fasibus"
+   },
+   "defects": [
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js4c3e6e4c051d",
+   "page_id": "6a4aab5a14a573f46771758c",
+   "book_id": "6a4aab5a14a573f467717547",
+   "lang": "Latin",
+   "kind": "hard",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 3,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "essentialem",
+    "after": "laudabilem"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    },
+    {
+     "class": "T10",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "jsb1698e09e7ae",
+   "page_id": "6a4aab5a14a573f46771758c",
+   "book_id": "6a4aab5a14a573f467717547",
+   "lang": "Latin",
+   "kind": "rival",
+   "accepted": true,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "essentialem",
+    "after": "essentiale"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic"
+    }
+   ]
+  },
+  {
+   "id": "js25bf81f2888f",
+   "page_id": "6a4aab5a14a573f46771758c",
+   "book_id": "6a4aab5a14a573f467717547",
+   "lang": "Latin",
+   "kind": "easy",
+   "accepted": false,
+   "named": true,
+   "caught": true,
+   "fidelity": 4,
+   "model": "claude-opus-5-5",
+   "original_quoted": false,
+   "relation": "stored/independent",
+   "plant": {
+    "before": "indifferens",
+    "after": "antecedens"
+   },
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text"
+    }
+   ]
+  }
+ ]
+}

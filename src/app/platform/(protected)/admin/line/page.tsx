@@ -55,7 +55,7 @@ const STAGE_LABELS: Record<string, string> = {
   quality_score: 'Quality score (live books)',
   cover: 'Cover picked (cover_page or cover_selected_at, live books)',
   places: 'Printing place on the map (live books)',
-  ft_search: 'First-translation search (live books with a search row)',
+  ft_search: 'First-translation search (translated non-English live books, searched by the current method)',
   book_checks: 'Quality checks (live books with a book_checks row)',
   copy_holds: 'Held as same-printing copies (count, hidden included)',
   published: 'Published (per day, publication writer; see /admin/pipeline)',

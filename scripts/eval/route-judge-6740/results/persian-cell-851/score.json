@@ -1,0 +1,357 @@
+{
+ "generated_at": "2026-11-24T11:44:41.002Z",
+ "judge": "claude-opus-5-5 (claude -p), reading each output against the page image; no Opus text is the key",
+ "calls": {
+  "judged": 134,
+  "unparsed": 0,
+  "list_usd_equiv": 13.9
+ },
+ "meter": null,
+ "cells": {
+  "print": {
+   "task": "ocr",
+   "lang": "Persian",
+   "controls": {
+    "agy": {
+     "n": 1,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "opus-read": {
+     "n": 1,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    }
+   },
+   "routes": {
+    "agy": {
+     "served": null,
+     "n": 29,
+     "books": 29,
+     "accept": "4/29",
+     "accept_rate": 0.14,
+     "accept_ci": {
+      "ci95": [
+       0.034,
+       0.276
+      ],
+      "unit": "book",
+      "units": 29
+     },
+     "wrong_text_pages": "22/29",
+     "wrong_text_ci": {
+      "ci95": [
+       0.586,
+       0.897
+      ],
+      "unit": "book",
+      "units": 29
+     },
+     "wrong_text_classes": {
+      "O6": "21/29",
+      "O1": "9/29",
+      "O5": "3/29",
+      "O12": "3/29",
+      "O3": "2/29",
+      "O7": "1/29",
+      "O4": "1/29",
+      "O10": "1/29",
+      "O17": "1/29"
+     },
+     "classes_k_of_n": {
+      "O6": "27/29",
+      "O12": "13/29",
+      "O5": "12/29",
+      "O16": "11/29",
+      "O1": "9/29",
+      "O11": "5/29",
+      "O7": "4/29",
+      "O17": "3/29",
+      "O8": "2/29",
+      "E2": "2/29",
+      "O3": "2/29",
+      "O4": "1/29",
+      "O10": "1/29",
+      "T16": "1/29"
+     },
+     "fidelity_mean": 3.1,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6af7317ab8763c82dfcab82f:187",
+       "quote": "باشد به روشنی و قلق و اضطراب آرد",
+       "severity": "wrong_text",
+       "what": "the page reads باشد بدوستی که قلق..."
+      },
+      {
+       "page": "6af7317ab8763c82dfcab82f:187",
+       "quote": "و لیکن نخوایند که نوینس اگر خویشتن املامت کنی به ملامت یا بشنیدن کسی",
+       "severity": "wrong_text",
+       "what": "the verse is garbled; the page reads ولیکن نه چندانکه گویند بس / اگر خویشتن را ملامت کنی / ملامت نباید شنیدن ز کس"
+      },
+      {
+       "page": "6af7317ab8763c82dfcab82f:187",
+       "quote": "پدیدار مردم آب بخور مردم",
+       "severity": "wrong_text",
+       "what": "the page reads بدیدار مردم آی بحضور مردم"
+      }
+     ],
+     "cost": null,
+     "cost_per_usable_page": null,
+     "counts": true
+    },
+    "opus-read": {
+     "served": null,
+     "n": 30,
+     "books": 30,
+     "accept": "18/30",
+     "accept_rate": 0.6,
+     "accept_ci": {
+      "ci95": [
+       0.433,
+       0.767
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "10/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.167,
+       0.5
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "6/30",
+      "O14": "3/30",
+      "O7": "2/30",
+      "O8": "2/30"
+     },
+     "classes_k_of_n": {
+      "O6": "21/30",
+      "O16": "19/30",
+      "O12": "14/30",
+      "O8": "6/30",
+      "E2": "6/30",
+      "O5": "5/30",
+      "O14": "5/30",
+      "O7": "2/30",
+      "O17": "1/30",
+      "O15": "1/30",
+      "T9": "1/30",
+      "O11": "1/30"
+     },
+     "fidelity_mean": 3.93,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6af7317ab8763c82dfcab82f:187",
+       "quote": "مر او را سنوره بچه بود که هر جا که رفتی",
+       "severity": "wrong_text",
+       "what": "the leaf has 'صغیره گربه که' (a small cat); 'سنوره بچه بود' is not on the page"
+      },
+      {
+       "page": "6af72e61b8763c82dfc97fed:194",
+       "quote": "ماهیان <unclear>بطمع</unclear> جمعیت نمایشان را ماهیها فرو می بستند",
+       "severity": "wrong_text",
+       "what": "The leaf reads roughly 'ماهیان بطمع جمع میشدند ایشان راهها فرو می بستند'; the candidate's version is garbled and changes the sense."
+      },
+      {
+       "page": "6af73160b8763c82dfcab52e:49",
+       "quote": "مساوات و لاف مساوات میزنند",
+       "severity": "wrong_text",
+       "what": "the first word on the page is 'مساهمت'; the candidate turns the pair into a repeated word"
+      }
+     ],
+     "cost": null,
+     "cost_per_usable_page": null,
+     "counts": true
+    }
+   }
+  },
+  "manuscript": {
+   "task": "ocr",
+   "lang": "Persian",
+   "controls": {
+    "agy": {
+     "n": 1,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "opus-read": {
+     "n": 1,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    }
+   },
+   "routes": {
+    "agy": {
+     "served": null,
+     "n": 29,
+     "books": 29,
+     "accept": "1/29",
+     "accept_rate": 0.03,
+     "accept_ci": {
+      "ci95": [
+       0,
+       0.103
+      ],
+      "unit": "book",
+      "units": 29
+     },
+     "wrong_text_pages": "28/29",
+     "wrong_text_ci": {
+      "ci95": [
+       0.897,
+       1
+      ],
+      "unit": "book",
+      "units": 29
+     },
+     "wrong_text_classes": {
+      "O6": "27/29",
+      "O1": "9/29",
+      "O7": "2/29",
+      "O17": "2/29",
+      "O5": "1/29",
+      "T6": "1/29",
+      "O12": "1/29",
+      "T8": "1/29",
+      "O10": "1/29"
+     },
+     "classes_k_of_n": {
+      "O6": "29/29",
+      "O12": "10/29",
+      "O8": "9/29",
+      "O1": "9/29",
+      "O5": "8/29",
+      "O16": "6/29",
+      "O7": "5/29",
+      "O11": "4/29",
+      "D1": "3/29",
+      "O17": "2/29",
+      "O10": "2/29",
+      "T6": "2/29",
+      "O13": "1/29",
+      "T8": "1/29",
+      "E2": "1/29"
+     },
+     "fidelity_mean": 2.76,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6af74b572464ad3ddc81cabb:282",
+       "quote": "رهانش آفتاب افگنده ماه",
+       "severity": "wrong_text",
+       "what": "the leaf reads 'آفتاب گفته ماه' (written کفته); 'افگنده' is a different word that changes the sense"
+      },
+      {
+       "page": "6af74a192464ad3ddc816cdf:114",
+       "quote": "که جهت مثال بیست و اول مذکور شد",
+       "severity": "wrong_text",
+       "what": "The page reads مثال در قسم اول ('in the first section'). 'Bist-o-avval' is a misread."
+      },
+      {
+       "page": "6af74a192464ad3ddc816cdf:114",
+       "quote": "بیایم قواره لطف و نمی ی",
+       "severity": "wrong_text",
+       "what": "The end of the verse is garbled. The page reads roughly بابم قول و لطف و معنی وی."
+      }
+     ],
+     "cost": null,
+     "cost_per_usable_page": null,
+     "counts": true
+    },
+    "opus-read": {
+     "served": null,
+     "n": 30,
+     "books": 30,
+     "accept": "17/30",
+     "accept_rate": 0.57,
+     "accept_ci": {
+      "ci95": [
+       0.4,
+       0.733
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "8/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.133,
+       0.433
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "4/30",
+      "O5": "2/30",
+      "O8": "1/30",
+      "O1": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "22/30",
+      "E2": "11/30",
+      "O12": "6/30",
+      "O16": "6/30",
+      "O8": "5/30",
+      "O5": "4/30",
+      "D1": "1/30",
+      "O17": "1/30",
+      "O1": "1/30"
+     },
+     "fidelity_mean": 4,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "69c1b9728522835be8450f33:421",
+       "quote": "کمال از خود دان کمتر",
+       "severity": "wrong_text",
+       "what": "The manuscript reads «ازخود مدان», a negative imperative, but the candidate drops the م. That turns «don't count yourself lesser» into «count yourself lesser» and reverses the verse's meaning."
+      },
+      {
+       "page": "6af74b5f2464ad3ddc81ce4b:124",
+       "quote": "و کلاه در شیشه میدارند",
+       "severity": "wrong_text",
+       "what": "the leaf has کلاب/گلاب (rosewater) kept in glass, not کلاه (cap)"
+      },
+      {
+       "page": "6af74b4a2464ad3ddc81c739:18",
+       "quote": "و این حصه را از خزان راجه",
+       "severity": "wrong_text",
+       "what": "The leaf reads 'را دختران راجه' (the rāja's daughters); 'از خزان' makes no sense and loses the point that the lunar mansions are the rāja's daughters, married to the moon."
+      }
+     ],
+     "cost": null,
+     "cost_per_usable_page": null,
+     "counts": true
+    }
+   }
+  }
+ },
+ "contain_candidates": []
+}

@@ -21,6 +21,7 @@
  */
 
 import { MongoClient } from 'mongodb';
+import { fetchMindingErara } from '../lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 // Parse CLI args
 const args = Object.fromEntries(
@@ -176,7 +177,7 @@ for (const candidate of candidates) {
 
   try {
     // Fetch IIIF manifest
-    const manifestRes = await fetch(manifest_url, {
+    const manifestRes = await fetchMindingErara(manifest_url, {
       headers: {
         'User-Agent': 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)',
         'Accept': 'application/json, application/ld+json',

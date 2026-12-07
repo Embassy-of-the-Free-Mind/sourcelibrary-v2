@@ -1,0 +1,11 @@
+[Unit]
+Description=Point-in-time restore drill on the restore box, quarterly (v3 #942)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/sl-mongo/backup/pitr-drill.sh
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+TimeoutStartSec=8h

@@ -43,7 +43,7 @@ export function thisBox(env = process.env, hostname = os.hostname()) {
 const NAME = /^[a-z0-9][a-z0-9-]*$/;
 const HOST = /^[a-z0-9.-]+\.[a-z]{2,}$/;
 const PROVIDER = /^[a-z0-9_-]+$/;
-const FLAGS = new Set(['--gallica-openapi', '--lazy-only', '--ia-zip']);
+const FLAGS = new Set(['--gallica-openapi', '--lazy-only', '--ia-zip', '--live-only']);
 
 /**
  * Every problem with the table, as strings (empty = valid). `domainLimitOf(host)` is the host's
@@ -111,20 +111,24 @@ export function laneSelectionTiers({ tierACampaign = 'acquisition-wave-2026-10b'
   ];
 }
 
-/** The archive-acquired.ts flags for one lane. */
-export function laneArgs(lane) {
+/**
+ * The archive-acquired.ts flags for one lane. A table with `live_only: true` (#58, Derek 2026-11-21:
+ * copy only books readers can see) adds `--live-only` to every lane.
+ */
+export function laneArgs(lane, table) {
   const rates = Object.entries(lane.rate ?? {}).map(([h, r]) => `${h}=${r}`).join(',');
   return [
     `--providers ${lane.providers.join(',')}`,
     `--hosts ${lane.hosts.join(',')}`,
     ...(rates ? [`--host-rate ${rates}`] : []),
     ...(lane.flags ?? []),
+    ...(table?.live_only === true && !(lane.flags ?? []).includes('--live-only') ? ['--live-only'] : []),
   ].join(' ');
 }
 
 /** `<name>|<page concurrency>|<args>` lines for every lane on `box`. */
 export function confLines(table, box) {
-  return table.lanes.filter(l => l.box === box).map(l => `${l.name}|${l.page_concurrency}|${laneArgs(l)}`);
+  return table.lanes.filter(l => l.box === box).map(l => `${l.name}|${l.page_concurrency}|${laneArgs(l, table)}`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
@@ -135,7 +139,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   if (argv.includes('--conf')) {
     for (const line of confLines(table, box)) console.log(line);
   } else if (argv.includes('--list')) {
-    for (const l of table.lanes) console.log(`${l.box.padEnd(6)} ${l.name.padEnd(12)} ${l.page_concurrency} ${laneArgs(l)}`);
+    for (const l of table.lanes) console.log(`${l.box.padEnd(6)} ${l.name.padEnd(12)} ${l.page_concurrency} ${laneArgs(l, table)}`);
   } else {
     console.error('usage: archive-lanes.mjs --conf [--box <box>] | --list');
     process.exit(2);

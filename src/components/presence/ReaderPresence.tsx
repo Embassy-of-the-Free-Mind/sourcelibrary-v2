@@ -24,10 +24,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useEmbedContext, isTenantSubdomain } from '@/hooks/useEmbedContext';
-import { HEARTBEAT_MS, VISITOR_ID_RE, type PresenceSnapshot } from '@/lib/presence';
+import { HEARTBEAT_MS, VISITOR_ID_RE, beatIsRecent, type PresenceSnapshot } from '@/lib/presence';
 
 const PRESENCE_ID_KEY = 'sl-presence-id';
-const COUNT_POLL_MS = 30_000;
+// When this browser last beat, and for which book (#1802); see beatIsRecent.
+const LAST_BEAT_KEY = 'sl-presence-last';
+// Was 30 s. The number moves slowly and the count route is cached 15 s anyway (#1095).
+const COUNT_POLL_MS = 120_000;
 // Don't show a lonely "1 reading" — that's just you (or nobody yet).
 const DISPLAY_FLOOR = 2;
 const MAX_TITLES_SHOWN = 4;
@@ -111,10 +114,19 @@ export default function ReaderPresence({ variant }: { variant: 'hero' | 'chip' }
       // gap before useEmbedContext settles (see isEmbeddedNow).
       if (isEmbeddedNow()) return;
       if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
-      const payload = JSON.stringify({ visitor_id: visitorId, book: bookKeyFromPath(pathRef.current) });
+      const book = bookKeyFromPath(pathRef.current);
+      const now = Date.now();
+      try {
+        if (beatIsRecent(window.localStorage.getItem(LAST_BEAT_KEY), book, now)) return;
+      } catch { /* blocked storage: beat as before */ }
+      const stamp = () => {
+        try { window.localStorage.setItem(LAST_BEAT_KEY, JSON.stringify({ t: now, book })); } catch { /* best-effort */ }
+      };
+      const payload = JSON.stringify({ visitor_id: visitorId, book });
       try {
         if (typeof navigator !== 'undefined' && navigator.sendBeacon) {
-          navigator.sendBeacon('/api/presence', new Blob([payload], { type: 'application/json' }));
+          // Stamp only a beat the browser accepted, so a dropped one is not skipped over.
+          if (navigator.sendBeacon('/api/presence', new Blob([payload], { type: 'application/json' }))) stamp();
         } else {
           fetch('/api/presence', { method: 'POST', body: payload, keepalive: true, headers: { 'Content-Type': 'application/json' } }).catch(() => {});
         }

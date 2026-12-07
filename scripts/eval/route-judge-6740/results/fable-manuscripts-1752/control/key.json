@@ -1,0 +1,1082 @@
+[
+ {
+  "id": "c8f66e15a8c",
+  "judged_as": "c8f66e15a8c",
+  "cell": "setA-medieval-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|WettF0015/e-codices_kba-WettF0015_108v_max",
+  "book_id": "cremma-medii-aevi/WettF0015",
+  "cer": 0.1472
+ },
+ {
+  "id": "caeb5f05c85",
+  "judged_as": "caeb5f05c85",
+  "cell": "setA-medieval-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|WettF0015/e-codices_kba-WettF0015_108v_max",
+  "book_id": "cremma-medii-aevi/WettF0015",
+  "cer": 0.1126
+ },
+ {
+  "id": "c334e1c4f1d",
+  "judged_as": "c334e1c4f1d",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|WettF0015/e-codices_kba-WettF0015_108v_max",
+  "book_id": "cremma-medii-aevi/WettF0015",
+  "cer": 0.1746
+ },
+ {
+  "id": "cb0cb051e99",
+  "judged_as": "cb0cb051e99",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|WettF0015/e-codices_kba-WettF0015_108v_max",
+  "book_id": "cremma-medii-aevi/WettF0015",
+  "cer": 0.1344
+ },
+ {
+  "id": "c923465f9a0",
+  "judged_as": "c923465f9a0",
+  "cell": "setA-medieval-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|PalLat373/Biblioteca Apostolica Vaticana, ms. Cod. pal. lat. 373 - 4r",
+  "book_id": "cremma-medii-aevi/PalLat373",
+  "cer": 0.1689
+ },
+ {
+  "id": "ccb72c72bfd",
+  "judged_as": "ccb72c72bfd",
+  "cell": "setA-medieval-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|PalLat373/Biblioteca Apostolica Vaticana, ms. Cod. pal. lat. 373 - 4r",
+  "book_id": "cremma-medii-aevi/PalLat373",
+  "cer": 0.3473
+ },
+ {
+  "id": "cfd1c3e6592",
+  "judged_as": "cfd1c3e6592",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|PalLat373/Biblioteca Apostolica Vaticana, ms. Cod. pal. lat. 373 - 4r",
+  "book_id": "cremma-medii-aevi/PalLat373",
+  "cer": 0.2679
+ },
+ {
+  "id": "c834c4b9d9a",
+  "judged_as": "c834c4b9d9a",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|PalLat373/Biblioteca Apostolica Vaticana, ms. Cod. pal. lat. 373 - 4r",
+  "book_id": "cremma-medii-aevi/PalLat373",
+  "cer": 0.3301
+ },
+ {
+  "id": "c3b68f1ff00",
+  "judged_as": "c3b68f1ff00",
+  "cell": "setA-medieval-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|WettF0015/e-codices_kba-WettF0015_109r_max",
+  "book_id": "cremma-medii-aevi/WettF0015",
+  "cer": 0.1386
+ },
+ {
+  "id": "c9a2a05d79d",
+  "judged_as": "c9a2a05d79d",
+  "cell": "setA-medieval-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|WettF0015/e-codices_kba-WettF0015_109r_max",
+  "book_id": "cremma-medii-aevi/WettF0015",
+  "cer": 0.1266
+ },
+ {
+  "id": "cc013de19c8",
+  "judged_as": "cc013de19c8",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|WettF0015/e-codices_kba-WettF0015_109r_max",
+  "book_id": "cremma-medii-aevi/WettF0015",
+  "cer": 0.1765
+ },
+ {
+  "id": "c26029039ad",
+  "judged_as": "c26029039ad",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|WettF0015/e-codices_kba-WettF0015_109r_max",
+  "book_id": "cremma-medii-aevi/WettF0015",
+  "cer": 0.1286
+ },
+ {
+  "id": "c75fe2225b0",
+  "judged_as": "c75fe2225b0",
+  "cell": "setA-medieval-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|CLM13027/38r",
+  "book_id": "cremma-medii-aevi/CLM13027",
+  "cer": 0.1134
+ },
+ {
+  "id": "c7116aade32",
+  "judged_as": "c7116aade32",
+  "cell": "setA-medieval-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|CLM13027/38r",
+  "book_id": "cremma-medii-aevi/CLM13027",
+  "cer": 0.1006
+ },
+ {
+  "id": "cacba7ec7f7",
+  "judged_as": "cacba7ec7f7",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|CLM13027/38r",
+  "book_id": "cremma-medii-aevi/CLM13027",
+  "cer": 0.1589
+ },
+ {
+  "id": "ce031ec721f",
+  "judged_as": "ce031ec721f",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|CLM13027/38r",
+  "book_id": "cremma-medii-aevi/CLM13027",
+  "cer": 0.1174
+ },
+ {
+  "id": "c374bd5d37d",
+  "judged_as": "c374bd5d37d",
+  "cell": "setA-medieval-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|CCCC-MSS-165/29",
+  "book_id": "cremma-medii-aevi/CCCC-MSS-165",
+  "cer": 0.0376
+ },
+ {
+  "id": "cd0c21bc15b",
+  "judged_as": "cd0c21bc15b",
+  "cell": "setA-medieval-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|CCCC-MSS-165/29",
+  "book_id": "cremma-medii-aevi/CCCC-MSS-165",
+  "cer": 0.0449
+ },
+ {
+  "id": "c4449d34a11",
+  "judged_as": "c4449d34a11",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|CCCC-MSS-165/29",
+  "book_id": "cremma-medii-aevi/CCCC-MSS-165",
+  "cer": 0.0582
+ },
+ {
+  "id": "ccca3cb94fb",
+  "judged_as": "ccca3cb94fb",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|CCCC-MSS-165/29",
+  "book_id": "cremma-medii-aevi/CCCC-MSS-165",
+  "cer": 0.0685
+ },
+ {
+  "id": "cd99b3498d9",
+  "judged_as": "cd99b3498d9",
+  "cell": "setA-medieval-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|BIS-193/BIS_00_00615_0448",
+  "book_id": "cremma-medii-aevi/BIS-193",
+  "cer": 0.2912
+ },
+ {
+  "id": "cf49686c592",
+  "judged_as": "cf49686c592",
+  "cell": "setA-medieval-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|BIS-193/BIS_00_00615_0448",
+  "book_id": "cremma-medii-aevi/BIS-193",
+  "cer": 0.2741
+ },
+ {
+  "id": "cf7f61e9d09",
+  "judged_as": "cf7f61e9d09",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|BIS-193/BIS_00_00615_0448",
+  "book_id": "cremma-medii-aevi/BIS-193",
+  "cer": 0.516
+ },
+ {
+  "id": "c42f7412111",
+  "judged_as": "c42f7412111",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|BIS-193/BIS_00_00615_0448",
+  "book_id": "cremma-medii-aevi/BIS-193",
+  "cer": 0.7037
+ },
+ {
+  "id": "cd65cb7ba40",
+  "judged_as": "cd65cb7ba40",
+  "cell": "setA-medieval-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|CCCC-MSS-165/30",
+  "book_id": "cremma-medii-aevi/CCCC-MSS-165",
+  "cer": 0.0624
+ },
+ {
+  "id": "caa8df4de1c",
+  "judged_as": "caa8df4de1c",
+  "cell": "setA-medieval-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|CCCC-MSS-165/30",
+  "book_id": "cremma-medii-aevi/CCCC-MSS-165",
+  "cer": 0.0699
+ },
+ {
+  "id": "c78234982dc",
+  "judged_as": "c78234982dc",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|CCCC-MSS-165/30",
+  "book_id": "cremma-medii-aevi/CCCC-MSS-165",
+  "cer": 0.0691
+ },
+ {
+  "id": "ccae5ce5b6a",
+  "judged_as": "ccae5ce5b6a",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|CCCC-MSS-165/30",
+  "book_id": "cremma-medii-aevi/CCCC-MSS-165",
+  "cer": 0.1191
+ },
+ {
+  "id": "c069bc9d9df",
+  "judged_as": "c069bc9d9df",
+  "cell": "setA-medieval-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|UBL758/UBL_Ms758_222r",
+  "book_id": "cremma-medii-aevi/UBL758",
+  "cer": 0.0553
+ },
+ {
+  "id": "ca62a2fd225",
+  "judged_as": "ca62a2fd225",
+  "cell": "setA-medieval-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|UBL758/UBL_Ms758_222r",
+  "book_id": "cremma-medii-aevi/UBL758",
+  "cer": 0.0531
+ },
+ {
+  "id": "cb59ec4b448",
+  "judged_as": "cb59ec4b448",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|UBL758/UBL_Ms758_222r",
+  "book_id": "cremma-medii-aevi/UBL758",
+  "cer": 0.0567
+ },
+ {
+  "id": "cb0a6f42430",
+  "judged_as": "cb0a6f42430",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|UBL758/UBL_Ms758_222r",
+  "book_id": "cremma-medii-aevi/UBL758",
+  "cer": 0.0467
+ },
+ {
+  "id": "c7a12ef8f14",
+  "judged_as": "c7a12ef8f14",
+  "cell": "setA-medieval-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|PalLat373/Biblioteca Apostolica Vaticana, ms. Cod. pal. lat. 373 - 3r",
+  "book_id": "cremma-medii-aevi/PalLat373",
+  "cer": 0.2025
+ },
+ {
+  "id": "cbea97f6943",
+  "judged_as": "cbea97f6943",
+  "cell": "setA-medieval-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|PalLat373/Biblioteca Apostolica Vaticana, ms. Cod. pal. lat. 373 - 3r",
+  "book_id": "cremma-medii-aevi/PalLat373",
+  "cer": 0.3523
+ },
+ {
+  "id": "ceb989c6872",
+  "judged_as": "ceb989c6872",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|PalLat373/Biblioteca Apostolica Vaticana, ms. Cod. pal. lat. 373 - 3r",
+  "book_id": "cremma-medii-aevi/PalLat373",
+  "cer": 0.2578
+ },
+ {
+  "id": "c5bb8ed673b",
+  "judged_as": "c5bb8ed673b",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|PalLat373/Biblioteca Apostolica Vaticana, ms. Cod. pal. lat. 373 - 3r",
+  "book_id": "cremma-medii-aevi/PalLat373",
+  "cer": 0.3598
+ },
+ {
+  "id": "ce379ecf885",
+  "judged_as": "ce379ecf885",
+  "cell": "setA-medieval-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|CLM13027/38v",
+  "book_id": "cremma-medii-aevi/CLM13027",
+  "cer": 0.0972
+ },
+ {
+  "id": "c39ca38a302",
+  "judged_as": "c39ca38a302",
+  "cell": "setA-medieval-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|CLM13027/38v",
+  "book_id": "cremma-medii-aevi/CLM13027",
+  "cer": 0.0765
+ },
+ {
+  "id": "c1c86eb5065",
+  "judged_as": "c1c86eb5065",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|CLM13027/38v",
+  "book_id": "cremma-medii-aevi/CLM13027",
+  "cer": 0.1385
+ },
+ {
+  "id": "c59d1a81127",
+  "judged_as": "c59d1a81127",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|CLM13027/38v",
+  "book_id": "cremma-medii-aevi/CLM13027",
+  "cer": 0.1274
+ },
+ {
+  "id": "c27c081fb47",
+  "judged_as": "c27c081fb47",
+  "cell": "setA-medieval-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|Egerton821/55r",
+  "book_id": "cremma-medii-aevi/Egerton821",
+  "cer": 0.0609
+ },
+ {
+  "id": "c2079fe0693",
+  "judged_as": "c2079fe0693",
+  "cell": "setA-medieval-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|Egerton821/55r",
+  "book_id": "cremma-medii-aevi/Egerton821",
+  "cer": 0.0592
+ },
+ {
+  "id": "c7aa1f4fb17",
+  "judged_as": "c7aa1f4fb17",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|Egerton821/55r",
+  "book_id": "cremma-medii-aevi/Egerton821",
+  "cer": 0.0876
+ },
+ {
+  "id": "c2dc1190f3b",
+  "judged_as": "c2dc1190f3b",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|Egerton821/55r",
+  "book_id": "cremma-medii-aevi/Egerton821",
+  "cer": 0.0678
+ },
+ {
+  "id": "c914806866a",
+  "judged_as": "c914806866a",
+  "cell": "setA-medieval-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|LaurentianusPluteus53.08/Plut._53.08_102v",
+  "book_id": "cremma-medii-aevi/LaurentianusPluteus53.08",
+  "cer": 0.1225
+ },
+ {
+  "id": "c89d8084f45",
+  "judged_as": "c89d8084f45",
+  "cell": "setA-medieval-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|LaurentianusPluteus53.08/Plut._53.08_102v",
+  "book_id": "cremma-medii-aevi/LaurentianusPluteus53.08",
+  "cer": 0.068
+ },
+ {
+  "id": "c724036b464",
+  "judged_as": "c724036b464",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|LaurentianusPluteus53.08/Plut._53.08_102v",
+  "book_id": "cremma-medii-aevi/LaurentianusPluteus53.08",
+  "cer": 0.1317
+ },
+ {
+  "id": "c532de09524",
+  "judged_as": "c532de09524",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|LaurentianusPluteus53.08/Plut._53.08_102v",
+  "book_id": "cremma-medii-aevi/LaurentianusPluteus53.08",
+  "cer": 0.1111
+ },
+ {
+  "id": "c8f1d5150bf",
+  "judged_as": "c8f1d5150bf",
+  "cell": "setA-medieval-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|UBL758/UBL_Ms758_228r",
+  "book_id": "cremma-medii-aevi/UBL758",
+  "cer": 0.0169
+ },
+ {
+  "id": "cc864013334",
+  "judged_as": "cc864013334",
+  "cell": "setA-medieval-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|UBL758/UBL_Ms758_228r",
+  "book_id": "cremma-medii-aevi/UBL758",
+  "cer": 0.0287
+ },
+ {
+  "id": "cf7fd358b41",
+  "judged_as": "cf7fd358b41",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|UBL758/UBL_Ms758_228r",
+  "book_id": "cremma-medii-aevi/UBL758",
+  "cer": 0.0194
+ },
+ {
+  "id": "cde11b16d46",
+  "judged_as": "cde11b16d46",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|UBL758/UBL_Ms758_228r",
+  "book_id": "cremma-medii-aevi/UBL758",
+  "cer": 0.032
+ },
+ {
+  "id": "caf69e22ca1",
+  "judged_as": "caf69e22ca1",
+  "cell": "setA-medieval-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|LaurentianusPluteus53.08/Plut._53.08_103r",
+  "book_id": "cremma-medii-aevi/LaurentianusPluteus53.08",
+  "cer": 0.1504
+ },
+ {
+  "id": "c1823c4e2b2",
+  "judged_as": "c1823c4e2b2",
+  "cell": "setA-medieval-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|LaurentianusPluteus53.08/Plut._53.08_103r",
+  "book_id": "cremma-medii-aevi/LaurentianusPluteus53.08",
+  "cer": 0.0751
+ },
+ {
+  "id": "c700db3839c",
+  "judged_as": "c700db3839c",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|LaurentianusPluteus53.08/Plut._53.08_103r",
+  "book_id": "cremma-medii-aevi/LaurentianusPluteus53.08",
+  "cer": 0.157
+ },
+ {
+  "id": "cc6ba0ab812",
+  "judged_as": "cc6ba0ab812",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|LaurentianusPluteus53.08/Plut._53.08_103r",
+  "book_id": "cremma-medii-aevi/LaurentianusPluteus53.08",
+  "cer": 0.0934
+ },
+ {
+  "id": "cdb046983b4",
+  "judged_as": "cdb046983b4",
+  "cell": "setA-medieval-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|Egerton821/55v",
+  "book_id": "cremma-medii-aevi/Egerton821",
+  "cer": 0.0954
+ },
+ {
+  "id": "cd017112cc8",
+  "judged_as": "cd017112cc8",
+  "cell": "setA-medieval-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|Egerton821/55v",
+  "book_id": "cremma-medii-aevi/Egerton821",
+  "cer": 0.0604
+ },
+ {
+  "id": "c882eb36cd2",
+  "judged_as": "c882eb36cd2",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|Egerton821/55v",
+  "book_id": "cremma-medii-aevi/Egerton821",
+  "cer": 0.0915
+ },
+ {
+  "id": "c84c8a84982",
+  "judged_as": "c84c8a84982",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|Egerton821/55v",
+  "book_id": "cremma-medii-aevi/Egerton821",
+  "cer": 0.0691
+ },
+ {
+  "id": "cd8d0ac5f4a",
+  "judged_as": "cd8d0ac5f4a",
+  "cell": "setA-medieval-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|Phi_10a135/6025_0009-0",
+  "book_id": "cremma-medii-aevi/Phi_10a135",
+  "cer": 0.126
+ },
+ {
+  "id": "cae45e29133",
+  "judged_as": "cae45e29133",
+  "cell": "setA-medieval-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|Phi_10a135/6025_0009-0",
+  "book_id": "cremma-medii-aevi/Phi_10a135",
+  "cer": 0.1134
+ },
+ {
+  "id": "cfe14e6c34b",
+  "judged_as": "cfe14e6c34b",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|Phi_10a135/6025_0009-0",
+  "book_id": "cremma-medii-aevi/Phi_10a135",
+  "cer": 0.1617
+ },
+ {
+  "id": "cb39323d05c",
+  "judged_as": "cb39323d05c",
+  "cell": "setA-medieval-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "cremma-medii-aevi|Phi_10a135/6025_0009-0",
+  "book_id": "cremma-medii-aevi/Phi_10a135",
+  "cer": 0.1672
+ },
+ {
+  "id": "c3f427a28c6",
+  "judged_as": "c3f427a28c6",
+  "cell": "setA-non-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1977_0075",
+  "book_id": "rasam/MS.ARA.1977",
+  "cer": 0.0734
+ },
+ {
+  "id": "c040d1cb46d",
+  "judged_as": "c040d1cb46d",
+  "cell": "setA-non-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1977_0075",
+  "book_id": "rasam/MS.ARA.1977",
+  "cer": 0.0687
+ },
+ {
+  "id": "c8e87731c53",
+  "judged_as": "c8e87731c53",
+  "cell": "setA-non-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1977_0075",
+  "book_id": "rasam/MS.ARA.1977",
+  "cer": 0.1266
+ },
+ {
+  "id": "c6723dffd20",
+  "judged_as": "c6723dffd20",
+  "cell": "setA-non-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1977_0075",
+  "book_id": "rasam/MS.ARA.1977",
+  "cer": 0.1197
+ },
+ {
+  "id": "c0c1cb93259",
+  "judged_as": "c0c1cb93259",
+  "cell": "setA-non-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_417_0040",
+  "book_id": "rasam/MS.ARA.417",
+  "cer": 0.0236
+ },
+ {
+  "id": "cce3d02fbca",
+  "judged_as": "cce3d02fbca",
+  "cell": "setA-non-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_417_0040",
+  "book_id": "rasam/MS.ARA.417",
+  "cer": 0.0202
+ },
+ {
+  "id": "cbbb4adb16d",
+  "judged_as": "cbbb4adb16d",
+  "cell": "setA-non-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_417_0040",
+  "book_id": "rasam/MS.ARA.417",
+  "cer": 0.0673
+ },
+ {
+  "id": "cdb7b038691",
+  "judged_as": "cdb7b038691",
+  "cell": "setA-non-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_417_0040",
+  "book_id": "rasam/MS.ARA.417",
+  "cer": 0.064
+ },
+ {
+  "id": "c4028d7c10b",
+  "judged_as": "c4028d7c10b",
+  "cell": "setA-non-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1977_0062",
+  "book_id": "rasam/MS.ARA.1977",
+  "cer": 0.091
+ },
+ {
+  "id": "cdc3abbdb42",
+  "judged_as": "cdc3abbdb42",
+  "cell": "setA-non-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1977_0062",
+  "book_id": "rasam/MS.ARA.1977",
+  "cer": 0.0918
+ },
+ {
+  "id": "cdc73efc811",
+  "judged_as": "cdc73efc811",
+  "cell": "setA-non-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1977_0062",
+  "book_id": "rasam/MS.ARA.1977",
+  "cer": 0.1181
+ },
+ {
+  "id": "c4e8b958a20",
+  "judged_as": "c4e8b958a20",
+  "cell": "setA-non-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1977_0062",
+  "book_id": "rasam/MS.ARA.1977",
+  "cer": 0.2437
+ },
+ {
+  "id": "c541be1fe68",
+  "judged_as": "c541be1fe68",
+  "cell": "setA-non-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1944_0005",
+  "book_id": "rasam/MS.ARA.1944",
+  "cer": 0.1575
+ },
+ {
+  "id": "c31e49b687d",
+  "judged_as": "c31e49b687d",
+  "cell": "setA-non-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1944_0005",
+  "book_id": "rasam/MS.ARA.1944",
+  "cer": 0.167
+ },
+ {
+  "id": "c712380d47d",
+  "judged_as": "c712380d47d",
+  "cell": "setA-non-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1944_0005",
+  "book_id": "rasam/MS.ARA.1944",
+  "cer": 0.2125
+ },
+ {
+  "id": "c2a9d7d6502",
+  "judged_as": "c2a9d7d6502",
+  "cell": "setA-non-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1944_0005",
+  "book_id": "rasam/MS.ARA.1944",
+  "cer": 0.2389
+ },
+ {
+  "id": "c57ceef0322",
+  "judged_as": "c57ceef0322",
+  "cell": "setA-non-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1944_0013",
+  "book_id": "rasam/MS.ARA.1944",
+  "cer": 0.0764
+ },
+ {
+  "id": "cb75208cc0d",
+  "judged_as": "cb75208cc0d",
+  "cell": "setA-non-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1944_0013",
+  "book_id": "rasam/MS.ARA.1944",
+  "cer": 0.0625
+ },
+ {
+  "id": "c3db89ef082",
+  "judged_as": "c3db89ef082",
+  "cell": "setA-non-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1944_0013",
+  "book_id": "rasam/MS.ARA.1944",
+  "cer": 0.0961
+ },
+ {
+  "id": "c61bb75fa25",
+  "judged_as": "c61bb75fa25",
+  "cell": "setA-non-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1944_0013",
+  "book_id": "rasam/MS.ARA.1944",
+  "cer": 0.0822
+ },
+ {
+  "id": "c7c33163557",
+  "judged_as": "c7c33163557",
+  "cell": "setA-non-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1946_0077",
+  "book_id": "rasam/MS.ARA.1946",
+  "cer": 0.1402
+ },
+ {
+  "id": "c9b825183b7",
+  "judged_as": "c9b825183b7",
+  "cell": "setA-non-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1946_0077",
+  "book_id": "rasam/MS.ARA.1946",
+  "cer": 0.079
+ },
+ {
+  "id": "c2eeb10f9db",
+  "judged_as": "c2eeb10f9db",
+  "cell": "setA-non-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1946_0077",
+  "book_id": "rasam/MS.ARA.1946",
+  "cer": 0.1468
+ },
+ {
+  "id": "ce9382ef274",
+  "judged_as": "ce9382ef274",
+  "cell": "setA-non-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1946_0077",
+  "book_id": "rasam/MS.ARA.1946",
+  "cer": 0.0667
+ },
+ {
+  "id": "c1dcb65dd86",
+  "judged_as": "c1dcb65dd86",
+  "cell": "setA-non-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_24_41491",
+  "book_id": "rasam/MS.ARA.24",
+  "cer": 0.03
+ },
+ {
+  "id": "cf24fe1a6eb",
+  "judged_as": "cf24fe1a6eb",
+  "cell": "setA-non-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_24_41491",
+  "book_id": "rasam/MS.ARA.24",
+  "cer": 0.0339
+ },
+ {
+  "id": "c73705627b4",
+  "judged_as": "c73705627b4",
+  "cell": "setA-non-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_24_41491",
+  "book_id": "rasam/MS.ARA.24",
+  "cer": 0.0627
+ },
+ {
+  "id": "cba8db4584c",
+  "judged_as": "cba8db4584c",
+  "cell": "setA-non-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_24_41491",
+  "book_id": "rasam/MS.ARA.24",
+  "cer": 0.1005
+ },
+ {
+  "id": "c0ff26a0dc2",
+  "judged_as": "c0ff26a0dc2",
+  "cell": "setA-non-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1946_0059",
+  "book_id": "rasam/MS.ARA.1946",
+  "cer": 0.0381
+ },
+ {
+  "id": "cad6bd31e78",
+  "judged_as": "cad6bd31e78",
+  "cell": "setA-non-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1946_0059",
+  "book_id": "rasam/MS.ARA.1946",
+  "cer": 0.0505
+ },
+ {
+  "id": "cb0eecc3c73",
+  "judged_as": "cb0eecc3c73",
+  "cell": "setA-non-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1946_0059",
+  "book_id": "rasam/MS.ARA.1946",
+  "cer": 0.0458
+ },
+ {
+  "id": "c7f188f6991",
+  "judged_as": "c7f188f6991",
+  "cell": "setA-non-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_1946_0059",
+  "book_id": "rasam/MS.ARA.1946",
+  "cer": 0.0667
+ },
+ {
+  "id": "cc683c5cb83",
+  "judged_as": "cc683c5cb83",
+  "cell": "setA-non-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_24_41322",
+  "book_id": "rasam/MS.ARA.24",
+  "cer": 0.0749
+ },
+ {
+  "id": "cfddfdddf99",
+  "judged_as": "cfddfdddf99",
+  "cell": "setA-non-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_24_41322",
+  "book_id": "rasam/MS.ARA.24",
+  "cer": 0.0613
+ },
+ {
+  "id": "c917b119384",
+  "judged_as": "c917b119384",
+  "cell": "setA-non-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_24_41322",
+  "book_id": "rasam/MS.ARA.24",
+  "cer": 0.0999
+ },
+ {
+  "id": "c925eeb5b86",
+  "judged_as": "c925eeb5b86",
+  "cell": "setA-non-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_24_41322",
+  "book_id": "rasam/MS.ARA.24",
+  "cer": 0.1351
+ },
+ {
+  "id": "c98b5d50f0d",
+  "judged_as": "c98b5d50f0d",
+  "cell": "setA-non-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_23_42113",
+  "book_id": "rasam/MS.ARA.23",
+  "cer": 0.021
+ },
+ {
+  "id": "c6ddfc7cf7a",
+  "judged_as": "c6ddfc7cf7a",
+  "cell": "setA-non-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_23_42113",
+  "book_id": "rasam/MS.ARA.23",
+  "cer": 0.0161
+ },
+ {
+  "id": "c2a09b08c6e",
+  "judged_as": "c2a09b08c6e",
+  "cell": "setA-non-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_23_42113",
+  "book_id": "rasam/MS.ARA.23",
+  "cer": 0.021
+ },
+ {
+  "id": "c3d4401f596",
+  "judged_as": "c3d4401f596",
+  "cell": "setA-non-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_23_42113",
+  "book_id": "rasam/MS.ARA.23",
+  "cer": 0.0173
+ },
+ {
+  "id": "ca18f79bb4d",
+  "judged_as": "ca18f79bb4d",
+  "cell": "setA-non-latin",
+  "route": "FABLECORR-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_23_42191",
+  "book_id": "rasam/MS.ARA.23",
+  "cer": 0.023
+ },
+ {
+  "id": "c6c1e42deda",
+  "judged_as": "c6c1e42deda",
+  "cell": "setA-non-latin",
+  "route": "FABLEREAD-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_23_42191",
+  "book_id": "rasam/MS.ARA.23",
+  "cer": 0.0219
+ },
+ {
+  "id": "cfad11eeaf2",
+  "judged_as": "cfad11eeaf2",
+  "cell": "setA-non-latin",
+  "route": "OPUSCORR-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_23_42191",
+  "book_id": "rasam/MS.ARA.23",
+  "cer": 0.0263
+ },
+ {
+  "id": "cc9927d0d42",
+  "judged_as": "cc9927d0d42",
+  "cell": "setA-non-latin",
+  "route": "OPUSREAD-d1",
+  "kind": "item",
+  "page_id": "rasam|BULAC_MS_ARA_23_42191",
+  "book_id": "rasam/MS.ARA.23",
+  "cer": 0.0219
+ }
+]

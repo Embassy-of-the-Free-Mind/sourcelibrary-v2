@@ -3,9 +3,14 @@ import { CONTENT_LICENSE } from '@/lib/license-info';
 import { BASE_URL, getLicenseUrl, imageRightsFields } from './schema-utils';
 import { formatAuthor } from '@/lib/utils';
 import { jsonLdHtml } from '@/lib/json-ld';
+import { bookNodeId, bookTranslationNodeId, personNodeId, workNodeId } from '@/lib/jsonld';
+import { canonWorkForWorkId } from '@/lib/canon-works';
 import { institutionalByline, bylineClaimsAuthorship } from '@/lib/corporate-bylines';
 import { resolveImprintPlace } from '@/lib/imprint';
 import { toLanguageCodes, toBcp47 } from '@/lib/language-normalize';
+import type { BookPassage } from '@/lib/book-opening-passage';
+import { isUnreviewedMachineTranslation, textProducedAt, translationCorpus } from '@/lib/text-provenance';
+import { citableUstcId } from '@/lib/ustc-citation';
 
 /**
  * `inLanguage` as schema.org asks for it: IETF BCP 47 tags ("la", "grc"), not our display label
@@ -20,6 +25,24 @@ export function schemaInLanguage(label: string | null | undefined): string | str
   return tags.length === 1 ? (tags[0] as string) : (tags as string[]);
 }
 
+/**
+ * `sameAs` URIs for the edition: its USTC record and its Wikidata EDITION item (#1653).
+ * The Wikidata id is emitted only for a book with pages: artwork records carry `wikidata_id` too,
+ * from importers that were never checked against the item (#1344), and a wrong `sameAs` tells a
+ * search engine two different things are the same.
+ */
+export function editionSameAs(book: Pick<Book, 'ustc_id' | 'edition_external_ids' | 'wikidata_id' | 'pages_count'>): string[] {
+  const out: string[] = [];
+  // USTC only when verified as this edition (#1685): an unverified number is
+  // another printing or another work about a third of the time.
+  const ustcId = citableUstcId(book);
+  if (ustcId) out.push(`https://www.ustc.ac.uk/editions/${ustcId}`);
+  if (book.wikidata_id && /^Q\d+$/.test(book.wikidata_id) && (book.pages_count ?? 0) > 0) {
+    out.push(`https://www.wikidata.org/wiki/${book.wikidata_id}`);
+  }
+  return out;
+}
+
 interface SchemaOrgMetadataProps {
   book: Book;
   pageCount: number;
@@ -28,6 +51,80 @@ interface SchemaOrgMetadataProps {
   baseUrl?: string;
   /** Current page number if viewing a specific page */
   currentPage?: number;
+  /** The book's summary as the front page shows it (#1329): emitted as the Book's `abstract`. */
+  abstract?: string | null;
+  /** The book's contents as the front page lists them (#1329): emitted as the Book's `hasPart`. */
+  contents?: SchemaChapter[];
+  /** The passages the front page quotes (#1329): emitted as `Quotation`s of the translation. */
+  quotations?: SchemaQuotation[];
+}
+
+/** One row of the Contents list, with the address the front page links it to. */
+export interface SchemaChapter {
+  name: string;
+  /** The title as printed, when the shown name is an English gloss of it. */
+  originalName?: string;
+  pageNumber?: number;
+  /** Absolute URL (chapter page or reader page), as the front page links it. */
+  url?: string;
+}
+
+/** A passage the front page quotes, with the page it stands on and who translated it. */
+export interface SchemaQuotation {
+  /** The English, verbatim as shown on the front page. */
+  text: string;
+  /** The original-language paragraphs it translates, when the picker paired them. */
+  original: string | null;
+  pageNumber: number;
+  /** Absolute URL of the page the passage links to: the citation address. */
+  url: string;
+  /** Who made the English: a published corpus (people), or our machine translation. */
+  translation:
+    | { kind: 'corpus'; name: string }
+    | { kind: 'machine'; reviewed: boolean; producedAt: string | null }
+    | { kind: 'unknown' };
+}
+
+/** Contents rows past this many are left out of the JSON-LD (the page still lists them all). */
+const MAX_SCHEMA_CHAPTERS = 200;
+
+/**
+ * The front page's passages as the JSON-LD carries them (#1329): the same English the reader sees
+ * (book-opening-passage.ts already chose and cleaned it), the page it links to, and the same
+ * provenance the passage's own line states (text-provenance.ts), so no surface says more than
+ * another.
+ */
+export function schemaQuotationsFromPassages(
+  passages: BookPassage[],
+  hrefFor: (p: BookPassage) => string,
+  baseUrl: string = BASE_URL,
+): SchemaQuotation[] {
+  return passages
+    .map((p): SchemaQuotation | null => {
+      const text = p.paragraphs.map((x) => x.en).filter(Boolean).join('\n\n').trim();
+      if (!text) return null;
+      const originals = p.paragraphs.map((x) => x.original);
+      const original = originals.every((o): o is string => !!o) ? originals.join('\n\n').trim() || null : null;
+      const corpus = translationCorpus(p.page);
+      const href = hrefFor(p);
+      const produced = textProducedAt(p.page, 'translation');
+      return {
+        text,
+        original,
+        pageNumber: p.pageNumber,
+        url: href.startsWith('http') ? href : `${baseUrl}${href}`,
+        translation: corpus
+          ? { kind: 'corpus', name: corpus.name }
+          : p.page.translation?.model
+            ? {
+                kind: 'machine',
+                reviewed: !isUnreviewedMachineTranslation(p.page),
+                producedAt: produced ? produced.toISOString().slice(0, 10) : null,
+              }
+            : { kind: 'unknown' },
+      };
+    })
+    .filter((q): q is SchemaQuotation => q !== null);
 }
 
 /**
@@ -41,6 +138,9 @@ export default function SchemaOrgMetadata({
   currentEdition,
   baseUrl = BASE_URL,
   currentPage,
+  abstract,
+  contents,
+  quotations,
 }: SchemaOrgMetadataProps) {
   // Canonical book path segment (slug preferred for SEO)
   const bookPath = book.slug || book.id;
@@ -48,11 +148,13 @@ export default function SchemaOrgMetadata({
   // Composition date from source work timeline (if available)
   const compositionLayer = book.source_work_dates?.find(l => l.type === 'composition');
 
-  // Link author to their encyclopedia page if they have one
   const cleanAuthor = formatAuthor(book.author).name || book.author;
-  const authorEncyclopediaUrl = cleanAuthor
-    ? `${baseUrl}/encyclopedia/${encodeURIComponent(cleanAuthor)}`
-    : undefined;
+  // The author's node is the SAME URI their author page declares (personNodeId),
+  // so the graph joins this book to that person, their VIAF/Wikidata/GND links
+  // and their other books. Only `author_id` — the thesaurus link — earns an @id:
+  // a slug made from the byline can name the wrong person ("Thomas", #4318), and
+  // an encyclopedia URL built from the name (the old @id) broke on any rename.
+  const authorPageUrl = book.author_id ? `${baseUrl}/author/${book.author_id}` : undefined;
 
   /**
    * `author` USED TO BE EMITTED AS `Person` UNCONDITIONALLY, which told search
@@ -75,9 +177,9 @@ export default function SchemaOrgMetadata({
     ? {
         '@type': institutional ? 'Organization' : 'Person',
         name: cleanAuthor,
-        ...(authorEncyclopediaUrl && !institutional && {
-          '@id': `${authorEncyclopediaUrl}#entity`,
-          url: authorEncyclopediaUrl,
+        ...(authorPageUrl && book.author_id && {
+          '@id': personNodeId(book.author_id),
+          url: authorPageUrl,
         }),
       }
     : undefined;
@@ -89,14 +191,23 @@ export default function SchemaOrgMetadata({
   // Original work metadata
   const originalWork = {
     '@type': 'Book',
-    '@id': `${baseUrl}/book/${bookPath}#original`,
+    '@id': bookNodeId(book.id),
+    url: `${baseUrl}/book/${bookPath}`,
     name: book.title,
+    // The work this edition is an example of — the same node /work/<key> declares,
+    // so every edition and translation of the Corpus Hermeticum joins up.
+    ...(book.work_id && {
+      exampleOfWork: {
+        '@id': workNodeId(canonWorkForWorkId(book.work_id)?.slug ?? book.work_id),
+        url: `${baseUrl}/work/${encodeURIComponent(canonWorkForWorkId(book.work_id)?.slug ?? book.work_id)}`,
+      },
+    }),
     ...(authorNode && { author: authorNode }),
     ...(provenanceNode && institutional?.role === 'holder' && { provider: provenanceNode }),
     ...(provenanceNode && institutional?.role !== 'holder' && { publisher: provenanceNode }),
     ...(schemaInLanguage(book.language) !== undefined && { inLanguage: schemaInLanguage(book.language) }),
     // The English translation we serve of this edition, when any page of it is translated (#103).
-    ...(translatedCount > 0 && { workTranslation: { '@id': `${baseUrl}/book/${bookPath}#translation` } }),
+    ...(translatedCount > 0 && { workTranslation: { '@id': bookTranslationNodeId(book.id) } }),
     ...(book.published && { datePublished: book.published }),
     ...(compositionLayer && { dateCreated: compositionLayer.date_display }),
     ...(book.publisher && {
@@ -112,13 +223,17 @@ export default function SchemaOrgMetadata({
         name: resolveImprintPlace(book)!.display,
       },
     }),
-    ...(book.ustc_id && {
+    ...(citableUstcId(book) && {
       identifier: {
         '@type': 'PropertyValue',
         propertyID: 'USTC',
-        value: book.ustc_id,
+        value: citableUstcId(book),
       },
     }),
+    // The same edition elsewhere, as URIs a knowledge graph can join on: the
+    // Universal Short Title Catalogue, and the Wikidata EDITION item that
+    // shares this scan or USTC record (books.wikidata_id, #1653).
+    ...(editionSameAs(book).length > 0 && { sameAs: editionSameAs(book) }),
     ...(pageCount > 0 && { numberOfPages: pageCount }),
     ...((book.thumbnail_blob || book.thumbnail) && {
       image: book.thumbnail_blob || book.thumbnail,
@@ -127,6 +242,19 @@ export default function SchemaOrgMetadata({
     ...(book.categories && book.categories.length > 0 && {
       genre: book.categories,
       about: book.categories.map(c => ({ '@type': 'Thing', name: c })),
+    }),
+    // What the book is about and what is in it, as the front page says (#1329): an answer engine
+    // reads these without having to find them in the page's prose.
+    ...(abstract?.trim() && { abstract: abstract.trim() }),
+    ...(contents?.length && {
+      hasPart: contents.slice(0, MAX_SCHEMA_CHAPTERS).map((c, i) => ({
+        '@type': 'Chapter',
+        name: c.name,
+        ...(c.originalName && c.originalName !== c.name && { alternateName: c.originalName }),
+        position: i + 1,
+        ...(typeof c.pageNumber === 'number' && { pageStart: c.pageNumber }),
+        ...(c.url && { url: c.url }),
+      })),
     }),
     usageInfo: `${baseUrl}/licensing`,
     ...imageRightsFields(book.image_source, {
@@ -147,9 +275,10 @@ export default function SchemaOrgMetadata({
   // Translation metadata (if we have translations)
   const translationWork = translatedCount > 0 ? {
     '@type': 'CreativeWork',
-    '@id': `${baseUrl}/book/${bookPath}#translation`,
+    '@id': bookTranslationNodeId(book.id),
     name: `English Translation of ${book.display_title || book.title}`,
-    translationOfWork: { '@id': `${baseUrl}/book/${bookPath}#original` },
+    url: `${baseUrl}/book/${bookPath}`,
+    translationOfWork: { '@id': bookNodeId(book.id) },
     inLanguage: 'en',
     isAccessibleForFree: true,
     ...(translators?.length
@@ -192,6 +321,11 @@ export default function SchemaOrgMetadata({
       name: 'Source Library',
       url: baseUrl,
     },
+    // The passages the front page quotes, each with the page to cite and who made its English
+    // (#1329). The original it translates rides along as `isBasedOn`.
+    ...(quotations?.length && {
+      hasPart: quotations.map((q) => schemaQuotation(q, book.language)),
+    }),
   } : null;
 
   // Main page metadata
@@ -207,7 +341,7 @@ export default function SchemaOrgMetadata({
       : book.display_title || book.title,
     description: getDescription(book, translatedCount, pageCount),
     url: pageUrl,
-    mainEntity: translationWork ? { '@id': `${baseUrl}/book/${bookPath}#translation` } : { '@id': `${baseUrl}/book/${bookPath}#original` },
+    mainEntity: translationWork ? { '@id': bookTranslationNodeId(book.id) } : { '@id': bookNodeId(book.id) },
     ...((book.thumbnail_blob || book.thumbnail) && { thumbnailUrl: book.thumbnail_blob || book.thumbnail }),
   };
 
@@ -278,6 +412,34 @@ export default function SchemaOrgMetadata({
       dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }}
     />
   );
+}
+
+function schemaQuotation(q: SchemaQuotation, bookLanguage: string | null | undefined) {
+  const tr = q.translation;
+  const lang = schemaInLanguage(bookLanguage);
+  return {
+    '@type': 'Quotation',
+    text: q.text,
+    inLanguage: 'en',
+    name: `Page ${q.pageNumber}`,
+    url: q.url,
+    ...(tr.kind === 'corpus' && { translator: { '@type': 'Organization', name: tr.name } }),
+    ...(tr.kind === 'machine' && {
+      translator: { '@type': 'SoftwareApplication', name: 'Source Library AI' },
+      creativeWorkStatus: tr.reviewed
+        ? 'Machine translation, edited by a person'
+        : 'Machine translation, not reviewed by a person',
+      ...(tr.producedAt && { dateCreated: tr.producedAt }),
+    }),
+    ...(q.original && {
+      isBasedOn: {
+        '@type': 'Quotation',
+        text: q.original,
+        ...(lang !== undefined && { inLanguage: lang }),
+        url: q.url,
+      },
+    }),
+  };
 }
 
 function getDescription(book: Book, translatedCount: number, pageCount: number): string {

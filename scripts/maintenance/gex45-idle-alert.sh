@@ -31,7 +31,8 @@ HOST=${GEX45_HOST:-root@203.0.113.5}
 OUTPUT_DIRS=${OUTPUT_DIRS:-/root/pz/out /root/jobs}
 IDLE_HOURS=${IDLE_HOURS:-6}
 NAG_HOURS=${NAG_HOURS:-24}
-NTFY_TOPIC=${NTFY_TOPIC:-https://ntfy.sh/sourcelibrary-uptime}
+NTFY_TOPIC=${NTFY_TOPIC:-}  # "" = the alarm topic, from scripts/lib/ntfy.sh (#444)
+for NTFY_LIB in "$(cd "$(dirname "$0")" 2>/dev/null && pwd)/../lib/ntfy.sh" /root/sourcelibrary/scripts/lib/ntfy.sh /data/scratch/sl/sourcelibrary/scripts/lib/ntfy.sh; do [ -f "$NTFY_LIB" ] && break; done  # alarm topic + token (#444)
 ISSUE=${ISSUE:-5660}
 REPO=${REPO:-Embassy-of-the-Free-Mind/sourcelibrary-v2}
 STATE=${STATE_FILE:-/root/.gex45-idle-alert.json}
@@ -123,8 +124,8 @@ if [ "$STEWARD" = 1 ] && [ "${qp:-NA}" = 0 ] && [ "${qr:-1}" = 0 ] && [ $((now -
     log "steward: start $name on $box rc=$rc ${out//$'\n'/ }"
     # a refused start (name taken, mesh cap) still counts: retrying every 30 min is how a cap becomes a storm
     steward_at=$now
-    [ $rc -eq 0 ] || curl -fsS --max-time 20 -H "Title: GEX45 steward did not start" -H "Tags: warning" \
-      -d "GPU queue empty; starting $name on $box failed (rc=$rc): ${out:0:300}" "$NTFY_TOPIC" >/dev/null || true
+    [ $rc -eq 0 ] || bash "$NTFY_LIB" ${NTFY_TOPIC:+"--url=$NTFY_TOPIC"} -fsS --max-time 20 -H "Title: GEX45 steward did not start" -H "Tags: warning" \
+      -d "GPU queue empty; starting $name on $box failed (rc=$rc): ${out:0:300}" >/dev/null || true
   fi
 fi
 

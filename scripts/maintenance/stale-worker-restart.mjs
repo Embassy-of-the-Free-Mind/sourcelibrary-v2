@@ -24,13 +24,19 @@
  *      created in the last 14 days. Mongo unreadable → hold (could not check is not clear).
  *   4. NOT MID-REQUEST: no established inbound TCP connection on a port it listens on. A busy
  *      server is retried on the next run and paged only once it has been stale for 24 h.
- *   5. not restarted by this script in the last 6 h (a flapping restart is paged, not repeated).
+ *   5. not restarted by this script in the last 6 h. Inside that window a worker that did NOT load the
+ *      code it was restarted for is held and paged (a flapping restart is not repeated); one that did
+ *      load it and is stale only because main moved on since waits, unpaged, for the 6 h to pass.
  * After a restart: the unit is active with a NEW MainPID, /health on its *_PORT says ok (when it has
- * a port), the drift audit sees the new pid and, judged with NO grace period, does not call it
- * stale, and the checkout is not behind main. Anything else pages, high.
+ * a port), the drift audit sees the new pid, the checkout is not behind main, and the new pid
+ * loaded at least the checkout HEAD read just before the restart (judged with NO grace period).
+ * Anything else pages, high. Why the HEAD before the restart and not main at check time: other
+ * pullers move the main checkout too, so main can gain a commit in the 20 s between restart and
+ * check. On 2026-12-03 that paged "restart FAILED: new process is still older than main" for an
+ * embedding server that was up on the code it was restarted for (v3 #1794).
  *
  * Every decision (restart, verified, held + why) is one JSON line in --log. Pages go to ntfy
- * sourcelibrary-uptime, each worker pid at most once a day (a failed restart at most every 6 h):
+ * the ntfy alarm topic, each worker pid at most once a day (a failed restart at most every 6 h):
  * priority high only when a restart left a worker down or unverified (work at risk); default for
  * "held, needs you". The dedup is per pid, not per set: keyed on the whole set, a third worker
  * coming and going re-paged the same two held pids four times in six hours (2026-10-11).
@@ -48,10 +54,11 @@ import { appendFileSync, readFileSync, readdirSync, readlinkSync, statSync, writ
 import { relative, resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { checkWorkerDrift, fmtAge } from '../audit/worker-code-drift.mjs';
+import { ntfyFetch, ntfyUrl } from '../lib/ntfy-send.mjs';
 
 const execFileAsync = promisify(execFile);
 
-const NTFY_TOPIC = 'https://ntfy.sh/sourcelibrary-uptime';
+const NTFY_TOPIC = ntfyUrl();
 const ALERT_STATE = '/tmp/sl-stale-worker-restart.alert.json';
 const RESTART_STATE = '/tmp/sl-stale-worker-restart.restarts.json';
 const DEFAULT_LOG = '/var/log/sourcelibrary/stale-worker-restart.jsonl';
@@ -69,7 +76,7 @@ export const OPEN_BATCH_STATUSES = ['pending', 'processing', 'JOB_STATE_PENDING'
  *   restart = every precondition holds · hold = needs a person (paged) ·
  *   defer = busy right now, retry next run (paged only once stale past BUSY_PAGE_AFTER_MS)
  */
-export function judgeRestart({ pid, worker, unit, repo, locks = [], openBatches = null, connections = 0, lastRestartAt = null, staleForMs = 0, now = new Date() }) {
+export function judgeRestart({ pid, worker, unit, repo, locks = [], openBatches = null, connections = 0, lastRestartAt = null, reachedLastRestart = false, staleForMs = 0, now = new Date() }) {
   const reasons = [];
   if (!unit) reasons.push('no systemd unit: started by hand (nohup/tmux/session), so how to restart it is not on record');
   else if (unit.transient) reasons.push(`unit ${unit.name} is transient: a restart would drop its definition`);
@@ -79,10 +86,17 @@ export function judgeRestart({ pid, worker, unit, repo, locks = [], openBatches 
   if (locks.length) reasons.push(`holds ${locks.length} lock(s): ${locks.join(', ')}`);
   if (openBatches == null) reasons.push('could not read batch_jobs: open batch runs unknown');
   else if (openBatches.length) reasons.push(`${openBatches.length} open batch run(s): ${openBatches.slice(0, 3).join(', ')}${openBatches.length > 3 ? ' …' : ''}`);
-  if (lastRestartAt && now.getTime() - new Date(lastRestartAt).getTime() < MIN_RESTART_INTERVAL_MS) {
-    reasons.push(`already restarted by this script ${fmtAge(now.getTime() - new Date(lastRestartAt).getTime())} ago and still stale`);
+  const sinceRestart = lastRestartAt ? now.getTime() - new Date(lastRestartAt).getTime() : Infinity;
+  if (sinceRestart < MIN_RESTART_INTERVAL_MS && !reachedLastRestart) {
+    reasons.push(`already restarted by this script ${fmtAge(sinceRestart)} ago and still stale`);
   }
   if (reasons.length) return { action: 'hold', reasons, page: true };
+  // reachedLastRestart: this pid loaded at least the HEAD this script restarted it for, so it is stale only on
+  // commits that reached the checkout afterwards. Not a failed restart, so no page; but it still waits out the
+  // 6 h interval, so a busy main cannot restart a server every hour (v3 #1794).
+  if (sinceRestart < MIN_RESTART_INTERVAL_MS) {
+    return { action: 'defer', reasons: [`restarted ${fmtAge(sinceRestart)} ago onto the code it was restarted for; main moved since; next restart after 6 h`], page: false };
+  }
   if (connections > 0) {
     return { action: 'defer', reasons: [`serving ${connections} open connection(s); retry next run`], page: staleForMs > BUSY_PAGE_AFTER_MS };
   }
@@ -180,8 +194,21 @@ async function health(port) {
   } catch { return false; }
 }
 
+const short = (s) => (s || '?').slice(0, 9);
+
+/** True when commit `loaded` contains `target` (the same commit or a later one); null when git cannot say. */
+export async function reachedCommit(repo, loaded, target) {
+  if (!loaded || !target) return null;
+  try {
+    await execFileAsync('git', ['-C', repo, 'merge-base', '--is-ancestor', target, loaded]);
+    return true;
+  } catch (e) {
+    return e.code === 1 ? false : null;
+  }
+}
+
 /** Restart the unit and verify it came back on the new code. Returns { ok, newPid, why }. */
-async function restartAndVerify(db, repo, w, unit) {
+async function restartAndVerify(db, repo, w, unit, restartedFor) {
   await execFileAsync('systemctl', ['restart', unit.name]);
   const deadline = Date.now() + 180_000;
   let u = unit;
@@ -200,7 +227,15 @@ async function restartAndVerify(db, repo, w, unit) {
   const drift = await checkWorkerDrift(db, { repo, graceMs: 0 });
   if (!drift.workers.some((x) => x.pid === u.mainPid)) return { ok: false, newPid: u.mainPid, why: `the drift audit does not see new pid ${u.mainPid}, so its code version is unverified` };
   if (drift.checkoutBehind) return { ok: false, newPid: u.mainPid, why: 'the checkout is behind main, so the restart loaded old code (auto-pull failing?)' };
-  if (drift.stale.some((s) => s.pid === u.mainPid)) return { ok: false, newPid: u.mainPid, why: 'new process is still older than main' };
+  if (drift.stale.some((s) => s.pid === u.mainPid)) {
+    // Stale against main as it is NOW. Main can have moved since the restart (another puller), so
+    // the question is whether the new pid loaded the HEAD it was restarted for (v3 #1794).
+    const loaded = drift.workers.find((x) => x.pid === u.mainPid)?.code_version;
+    if (await reachedCommit(repo, loaded, restartedFor) !== true) {
+      return { ok: false, newPid: u.mainPid, why: `new process is still older than main (loaded ${short(loaded)}, restarted for ${short(restartedFor)})` };
+    }
+    return { ok: true, newPid: u.mainPid, why: `active, loaded ${short(loaded)} (what it was restarted for); main moved to ${short(drift.main)} since` };
+  }
   return { ok: true, newPid: u.mainPid, why: unit.port ? `active, /health ok on :${unit.port}, not stale` : 'active, steady 15 s, not stale' };
 }
 
@@ -235,7 +270,7 @@ async function page(lines, high) {
   if (!fresh.length) { console.log(`[stale-worker-restart] page suppressed (all ${quiet} already paged today)`); return; }
   const isHigh = high && fresh.some((l) => / — restart FAILED/.test(l));
   try {
-    await fetch(NTFY_TOPIC, {
+    await ntfyFetch(NTFY_TOPIC, {
       method: 'POST',
       headers: { Title: isHigh ? `Worker restart FAILED (${fresh.length})` : `Stale worker needs you (${fresh.length})`, Priority: isHigh ? 'high' : 'default', Tags: isHigh ? 'warning' : 'hourglass' },
       body: `${fresh.join('\n')}${quiet ? `\n(+${quiet} still held, paged earlier today)` : ''}\n\nThe safe ones were restarted automatically. Owner: #6360 · scripts/maintenance/stale-worker-restart.mjs`,
@@ -276,9 +311,12 @@ async function cli() {
     for (const w of stale) {
       const unit = await unitOf(w.pid).catch(() => null);
       const staleForMs = Date.now() - Math.min(...w.behind.map((c) => new Date(c.at).getTime()));
+      const lastRestartAt = unit ? restarts[unit.name] : null;
+      const lastHead = unit ? restarts.heads?.[unit.name] : null;
       const verdict = judgeRestart({
         pid: w.pid, worker: w.worker, unit, repo, locks: heldLocks(w.pid), openBatches: await openBatchesFor(db, repo, w),
-        connections: await inboundConnections(w.pid), lastRestartAt: unit ? restarts[unit.name] : null, staleForMs,
+        connections: await inboundConnections(w.pid), lastRestartAt,
+        reachedLastRestart: !!lastRestartAt && await reachedCommit(repo, w.code_version, lastHead) === true, staleForMs,
       });
       const base = { worker: w.worker, pid: w.pid, unit: unit?.name || null, loaded: w.code_version?.slice(0, 9), main: drift.main.slice(0, 9), behind: w.behind.length };
       if (verdict.action !== 'restart') {
@@ -288,9 +326,12 @@ async function cli() {
       }
       if (!apply) { log({ ...base, event: 'would_restart', how: `systemctl restart ${unit.name}` }); continue; }
       log({ ...base, event: 'restarting', how: `systemctl restart ${unit.name}` });
+      // The HEAD this restart is meant to load: judged against later, not main at check time (v3 #1794).
+      const restartedFor = await execFileAsync('git', ['-C', repo, 'rev-parse', 'HEAD']).then((o) => o.stdout.trim()).catch(() => null);
       restarts[unit.name] = new Date().toISOString();
+      restarts.heads = { ...(restarts.heads || {}), [unit.name]: restartedFor };
       writeFileSync(RESTART_STATE, JSON.stringify(restarts));
-      const r = await restartAndVerify(db, repo, w, unit).catch((e) => ({ ok: false, newPid: null, why: e.message.split('\n')[0] }));
+      const r = await restartAndVerify(db, repo, w, unit, restartedFor).catch((e) => ({ ok: false, newPid: null, why: e.message.split('\n')[0] }));
       log({ ...base, event: r.ok ? 'restarted' : 'restart_failed', new_pid: r.newPid, verified: r.why });
       if (!r.ok) { high = true; pageLines.push(`${w.worker} (${unit.name}) — restart FAILED: ${r.why}. Look: journalctl -u ${unit.name} -n 50`); }
     }

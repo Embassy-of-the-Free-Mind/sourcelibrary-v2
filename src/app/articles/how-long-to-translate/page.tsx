@@ -3,15 +3,20 @@ import Link from 'next/link';
 import ContentPageLayout, { ContentHeader } from '@/components/layout/ContentPageLayout';
 import { withArticleMeta } from '@/lib/article-metadata';
 
+// Every figure on this page is from the translation-gap census paper
+// (docs/translation-gap-census-paper/paper-draft.md, v1.1, 2026-11-25); its ledger.json
+// pairs each number with the file it comes from. Revised 25 November 2026 (#974).
+const TITLE = 'How Long Would It Take to Translate the Renaissance?';
+const DESCRIPTION =
+  'We measured how many Renaissance Latin works are published in English for the first time each year: about 15. At that pace the rest would take about 7,500 years.';
+
 export const metadata: Metadata = withArticleMeta('how-long-to-translate', {
-  title: 'How Long Would It Take to Translate the Renaissance? - Articles - Source Library',
-  description:
-    'We measured the rate of new Latin translations and counted what is left. At the current pace, finishing the Latin Renaissance alone would take roughly ten thousand years.',
+  title: `${TITLE} - Articles - Source Library`,
+  description: DESCRIPTION,
   openGraph: {
     images: [{ url: 'https://sourcelibrary.org/og-image.jpg', alt: 'Source Library: Digitizing and translating ancient texts' }],
-    title: 'How Long Would It Take to Translate the Renaissance?',
-    description:
-      'We did the division. At the current rate of scholarly translation, the Latin Renaissance alone would take about ten thousand years to finish.',
+    title: TITLE,
+    description: DESCRIPTION,
   },
   twitter: {
     card: 'summary_large_image',
@@ -22,12 +27,15 @@ export const metadata: Metadata = withArticleMeta('how-long-to-translate', {
   },
 });
 
-const SCENARIOS = [
-  { rate: '4 / year', who: 'I Tatti Renaissance Library, the flagship dedicated series (~100 volumes in 25 years)', years: '~89,000 years' },
-  { rate: '20 / year', who: 'low end of our estimate for Renaissance-specific first translations', years: '~18,000 years' },
-  { rate: '30 / year', who: 'mid-range', years: '~12,000 years', highlight: true },
-  { rate: '40 / year', who: 'high end of our peak-era estimate', years: '~9,000 years' },
-  { rate: '72 / year', who: 'every first translation of any pre-modern Latin or Greek work (overcounts heavily)', years: '~5,000 years' },
+const P = 'text-secondary leading-relaxed mb-6 font-body';
+const H2 = 'font-serif text-2xl md:text-3xl text-primary mt-12 mb-6';
+
+// Paper §5: first English translations a year, 1980-2025, and years to translate the
+// rest at that rate (stock in the rate's own unit), 95% intervals.
+const PACE = [
+  { what: 'Renaissance Latin', note: 'works composed in Latin by 15th–17th-century authors, first printed 1480–1620', rate: '14.9 (7.4 to 24.2)', years: '7,506 (4,637 to 15,080)', highlight: true },
+  { what: 'Five vernaculars', note: 'German, French, Italian, Spanish and Dutch, works first printed 1400–1700', rate: '31.9 (16.7 to 49.8)', years: '13,534 (8,684 to 25,922)' },
+  { what: 'Chinese', note: 'the whole 1782 imperial catalogue; its recent translations are almost all of pre-Ming classics', rate: '3.8 (2.3 to 5.6)', years: '2,592 (1,768 to 4,377)' },
 ];
 
 export default function HowLongToTranslatePage() {
@@ -35,115 +43,186 @@ export default function HowLongToTranslatePage() {
     <ContentPageLayout
       header={
         <ContentHeader feature image="https://images.sourcelibrary.org/artwork/art-usa-national-gallery-of-art0.jpg" imageAlt={"Detail of El Greco’s Saint Jerome, translator of the Vulgate: his hand on an open book beside an inkwell."} headerVariant="dark"
-          title="How Long Would It Take to Translate the Renaissance?"
-          subtitle="We did the division. At the current rate, the Latin Renaissance alone would take about ten thousand years."
+          title={TITLE}
+          subtitle="We measured how many Renaissance Latin works reach English for the first time each year. At that pace the rest would take about 7,500 years."
         >
-          <p className="text-stone-400 text-sm mt-4">31 May 2026 &middot; 8 min read</p>
+          <p className="text-stone-400 text-sm mt-4">31 May 2026, revised 25 November 2026 &middot; 7 min read</p>
         </ContentHeader>
       }
       bg="bg-cream"
     >
 
       <article className="prose-content max-w-none">
-        <p className="text-secondary leading-relaxed mb-6 font-body">
-          This is the third time we have tried to put a number on the same problem. First we{' '}
-          <Link href="/articles/untranslated-renaissance" className="text-accent-rust hover:underline">counted how much of the Renaissance has been translated into English</Link>{' '}
-          (almost none of it). Then we measured{' '}
-          <Link href="/articles/translation-rate" className="text-accent-rust hover:underline">how many new translations appear each year</Link>{' '}
-          (fewer than anyone guesses). That second post ended on a question we did not answer: at the current rate, how long would it take to finish? This is the division.
+        <p className={P}>
+          We first{' '}
+          <Link href="/articles/untranslated-renaissance" className="text-accent-rust hover:underline">counted how much of the Renaissance has been translated into English</Link>,
+          then{' '}
+          <Link href="/articles/translation-rate" className="text-accent-rust hover:underline">how many new translations appear each year</Link>.
+          This article does the division: at the current rate, how long would the rest take?
         </p>
 
-        <p className="text-secondary leading-relaxed mb-6 font-body">
-          The short answer, for Latin alone, is about ten thousand years.
+        <p className={P}>
+          For Renaissance Latin the answer is about 7,500 years. The 95% interval runs from 4,637
+          to 15,080 years.
         </p>
 
-        <h2 className="font-serif text-2xl md:text-3xl text-primary mt-12 mb-6">The rate</h2>
-
-        <p className="text-secondary leading-relaxed mb-6 font-body">
-          To know how long the work would take, you first need to know how fast it goes. We have a unified catalogue of 13,862 English translations of pre-modern works, drawn from the UNESCO Index Translationum, the Library of Congress, the Loeb and I Tatti series, and about forty other sources. At its best-documented stretch, 2000 to 2008, roughly 145 unique translations appeared each year across every source we track. Of those, about 72 were first translations of a work that had never been in English before; the rest were new versions of things already available, the forty-first <em>Aeneid</em>.
+        <p className={P}>
+          <strong>Revised 25 November 2026.</strong> The first version of this article, published
+          on 31 May, put the rate at 20 to 40 new translations a year, from catalogue tallies and
+          the output of one translation series, and the remainder at about 355,000 works, for
+          about ten thousand years. This version uses the measured figures of our{' '}
+          <Link href="/articles/how-many-translated-into-english" className="text-accent-rust hover:underline">census of translations into English</Link>:
+          a rate of about 15 works a year, found by searching random samples of works and checking
+          every translation found at its source, over a remainder of 112,077 works. The table of
+          rate scenarios has been replaced, and figures the census does not support have been
+          removed.
         </p>
 
-        <p className="text-secondary leading-relaxed mb-6 font-body">
-          But those 72 are first translations of <em>all</em> pre-modern Latin and Greek, most of it classical and medieval. The number that appear from the Renaissance window specifically, 1450 to 1700, is smaller: our best estimate is 20 to 40 a year at peak, and fewer now that UNESCO stopped collecting in 2009. For a hard external anchor, Harvard&rsquo;s I Tatti Renaissance Library, the single most ambitious effort ever mounted to translate Renaissance Latin, has produced about 100 volumes since 2001, or roughly four a year.
+        <h2 className={H2}>The rate</h2>
+
+        <p className={P}>
+          A first translation is the first English version, complete or of a substantial part, of
+          a work that had none. Retranslations do not count. To count first translations we did
+          two things. Search agents read the lists of the publishers and series that bring out
+          translations (I Tatti, Dumbarton Oaks, Loeb, the Other Voice, the Collected Works of
+          Erasmus and others) without seeing our samples, giving 903 candidate titles in the seven
+          literatures we studied. Then the random samples of the census supplied the recent first
+          translations those lists do not hold, each weighted by how many works it stands for.
         </p>
 
-        <p className="text-secondary leading-relaxed mb-6 font-body">
-          So the rate is somewhere between four a year, for the organised, funded, flagship effort, and forty a year, for everyone on earth combined at the most productive moment we can document. Call it a few dozen. It is not rising.
+        <p className={P}>
+          From 1980 to 2025, about <strong className="text-stone-800">15 Renaissance Latin works a year</strong>{' '}
+          (7.4 to 24.2) were published in English for the first time. Here a Renaissance Latin work
+          is one written in Latin by an author of the fifteenth to seventeenth centuries, in a
+          book first printed between 1480 and 1620.
         </p>
 
-        <h2 className="font-serif text-2xl md:text-3xl text-primary mt-12 mb-6">What is left</h2>
-
-        <p className="text-secondary leading-relaxed mb-6 font-body">
-          The Universal Short Title Catalogue records <strong className="text-stone-800">499,607 Latin editions</strong> printed in Europe between 1450 and 1700, which cluster into roughly <strong className="text-stone-800">362,000 distinct works</strong>. How many have an English translation?
+        <p className={P}>
+          Most of them do not come from the series. With the samples&apos; recent translations
+          added, the series lists held 13.2% of the recent Latin first translations. The rest appear in monographs, journals and
+          appendices: a one-sheet riddle in a 2015 book, Thomas More&apos;s letter to Brixius in
+          the Yale edition of his works. These meet the rule, but a reader may not count them.
+          Leaving out those two and one case whose date is uncertain lowers the rate to 10.5 a
+          year, because each sampled work stands for 82 clusters in the window. That is also why a count of the
+          series alone makes the pace look slower than it is.
         </p>
 
-        <p className="text-secondary leading-relaxed mb-6 font-body">
-          This is where you have to be careful, and we have learned to be. If you flag every Latin edition written by an author who has <em>any</em> translation to his name, about 13 per cent of editions light up. But a{' '}
-          <Link href="/articles/untranslated-renaissance" className="text-accent-rust hover:underline">hand-audit</Link>{' '}
-          shows that flag is only about 70 per cent precise at the level of the individual work, and badly unit-sensitive: a translated author drags along his untranslated minor works (Grotius&rsquo;s wedding poems, Erasmus&rsquo;s school grammar), and prolific famous authors have far more editions than obscure ones, so counting by edition over-represents the translated. Count by <em>work</em> instead, and the figure collapses to <strong className="text-stone-800">one to two per cent</strong>. About 98 per cent of the Latin works of the early modern period (on the order of <strong className="text-stone-800">355,000 of them</strong>) have never been translated into English at all.
+        <h2 className={H2}>What is left</h2>
+
+        <p className={P}>
+          The Universal Short Title Catalogue lists the Latin editions printed in Europe from 1400
+          to 1700. Grouped by author and title they form 366,205 clusters, and once the clusters
+          that are really one work are merged, about 266,593 works. In a random sample of 2,000
+          clusters from the books first printed 1480 to 1620, 1.7% (1.1% to 2.4%) of the works
+          written in the Renaissance have been published in English. Counted in the same unit as
+          the rate, the untranslated Renaissance works in that window number 112,077.
         </p>
 
-        <p className="text-secondary leading-relaxed mb-6 font-body">
-          Much of that is exactly what you would expect to find at the bottom of a print archive: almanacs, funeral orations, dissertations, papal bulls, occasional poems for weddings and coronations. But the same audit keeps turning up real books too, by real authors, that simply no one has ever carried into English. The bulk is genuinely dark.
+        <h2 className={H2}>The division</h2>
+
+        <p className={P}>
+          112,077 works, at about 15 a year. The same division for the other literatures in the
+          census:
         </p>
 
-        <h2 className="font-serif text-2xl md:text-3xl text-primary mt-12 mb-6">The division</h2>
-
-        <p className="text-secondary leading-relaxed mb-6 font-body">
-          355,000 untranslated works, divided by a few dozen new translations a year. The arithmetic is brutal and not very sensitive to the assumptions you choose.
-        </p>
-
-        <div className="bg-warm rounded-lg border border-border-light p-6 md:p-8 my-8">
+        <div className="bg-warm rounded-lg border border-border-light p-6 md:p-8 my-8 overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-border-medium">
-                <th className="text-left py-2 text-secondary font-medium">Rate</th>
-                <th className="text-left py-2 text-secondary font-medium hidden md:table-cell px-4">Whose pace this is</th>
-                <th className="text-right py-2 text-secondary font-medium">Time to finish Latin alone</th>
+                <th className="text-left py-2 text-secondary font-medium">Literature</th>
+                <th className="text-right py-2 text-secondary font-medium px-4">First translations a year, 1980–2025</th>
+                <th className="text-right py-2 text-secondary font-medium">Years to translate the rest</th>
               </tr>
             </thead>
             <tbody>
-              {SCENARIOS.map((s) => (
-                <tr key={s.rate} className={`border-b border-border-light ${s.highlight ? 'bg-accent-rust/5' : ''}`}>
-                  <td className={`py-2.5 font-medium tabular-nums ${s.highlight ? 'text-accent-rust' : 'text-secondary'}`}>{s.rate}</td>
-                  <td className="py-2.5 text-muted text-xs hidden md:table-cell px-4">{s.who}</td>
-                  <td className={`py-2.5 text-right tabular-nums ${s.highlight ? 'text-accent-rust font-medium' : 'text-muted'}`}>{s.years}</td>
+              {PACE.map((s) => (
+                <tr key={s.what} className={`border-b border-border-light ${s.highlight ? 'bg-accent-rust/5' : ''}`}>
+                  <td className="py-2.5 align-top">
+                    <span className={`font-medium ${s.highlight ? 'text-accent-rust' : 'text-secondary'}`}>{s.what}</span>
+                    <span className="block text-muted text-xs mt-0.5">{s.note}</span>
+                  </td>
+                  <td className="py-2.5 px-4 text-right tabular-nums align-top text-muted">{s.rate}</td>
+                  <td className={`py-2.5 text-right tabular-nums align-top ${s.highlight ? 'text-accent-rust font-medium' : 'text-muted'}`}>{s.years}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+          <p className="text-xs text-muted mt-4 font-body">
+            95% intervals in brackets. The vernacular rate is counted in catalogue records rather
+            than works, which overstates both the rate and the remainder, the rate more.
+          </p>
         </div>
 
-        <p className="text-secondary leading-relaxed mb-6 font-body">
-          The central estimate is about <strong className="text-stone-800">ten thousand years</strong>. Push every assumption in the optimistic direction at once, and assume our catalogue undercounts the real translation rate by a factor of three, and that half of the untranslated works are trivial ephemera you would never bother with, and the answer is still over <strong className="text-stone-800">two thousand years</strong>. There is no honest set of numbers that brings it under a millennium.
+        <p className={P}>
+          <strong className="text-stone-800">The vernaculars</strong> are faster, about 30 works a
+          year, but the remainder is larger. The interval stays wide because only 4 new recent
+          first translations turned up across the 993 vernacular works sampled in November. Removing one of them, a libretto
+          translated in a CD booklet by an unnamed translator, lowers the rate from 31.9 to 30.6.
         </p>
 
-        <h2 className="font-serif text-2xl md:text-3xl text-primary mt-12 mb-6">Ten thousand years</h2>
-
-        <p className="text-secondary leading-relaxed mb-6 font-body">
-          It helps to hold that figure against some others. Writing itself is about five thousand years old. The printing press is not yet six hundred. The Loeb Classical Library, the longest continuously running translation series in existence, has produced about 540 volumes in its 115 years. At the Loeb&rsquo;s lifetime pace, the Latin Renaissance would outlast the species that started it. We are not behind on this work. We were never going to finish it. The gap was not a backlog; it was a permanent condition.
+        <p className={P}>
+          <strong className="text-stone-800">Chinese</strong> has no measurable pace for the same
+          period. The 3.8 a year is for the whole catalogue of the imperial library compiled in
+          1782, the <em>Siku Quanshu Zongmu</em>, and its translations are of the old classics.
+          Neither the series lists nor the sample held a single work written from 1368 to 1700.
         </p>
 
-        <p className="text-secondary leading-relaxed mb-6 font-body">
-          And this is Latin only. It leaves out Greek, and the larger manuscript tradition before print, and the eighteenth century, which probably produced more books than the previous 250 years combined. It leaves out the entire written inheritance of China, India, the Islamic world, and everywhere else, all of it translated at similar rates or worse. The ten thousand years is a floor on a corner of the problem.
+        <h2 className={H2}>Has it always been this slow?</h2>
+
+        <p className={P}>
+          For the vernaculars we could date every English translation the samples found, and the
+          pace has not been steady. Weighted to the size of each language, about 16.6 works a year
+          (11.9 to 21.9) first reached English before 1700, 5.0 a year from 1700 to 1899, 8.6 from
+          1900 to 1979, and 31.8 (14.5 to 52.4) since 1980. The figure since 1980 is the highest, but it rests on 13 translations since 2000 and its interval
+          overlaps the one before 1700, so we do not claim that translators are working faster
+          now.
         </p>
 
-        <h2 className="font-serif text-2xl md:text-3xl text-primary mt-12 mb-6">What changed</h2>
-
-        <p className="text-secondary leading-relaxed mb-6 font-body">
-          We ran these numbers because we are watching the constant in them break. The reason the gap never closed is that the cost of a translation was fixed at a human scale: months of a skilled person&rsquo;s life per book, and only so many such people. That is the budget that produced ten thousand years. Machine translation has not improved that budget. It has removed it. A current model reads a page of seventeenth-century Latin and returns a serviceable English draft in seconds, for a fraction of a cent.
+        <p className={P}>
+          These are measurements, not forecasts. If the Latin rate grew by 3% every year without
+          stopping, the rest would be done in about 183 years; at 5%, in about 122.
         </p>
 
-        <p className="text-secondary leading-relaxed mb-6 font-body">
-          We have spent the past few years building a library on that fact. It now holds more than 15,000 historical books translated into English, thousands of them Latin, each shown beside the original page. What the table above frames as a hundred centuries of work is, at machine speed, a matter of years. That is the whole of the claim, and it is enough.
+        <h2 className={H2}>What the number leaves out</h2>
+
+        <p className={P}>
+          It is an estimate for printed books only. Manuscripts are outside it, and so is
+          everything printed after 1700. A translation that no online index lists, in a thesis or
+          a small-press book, is invisible to every method we used, so the true number of
+          translations may be higher than we count. And every verdict was made by an AI model;
+          they have not yet been checked against a panel of human readers. The method, the
+          samples and the limits are in the{' '}
+          <Link href="/articles/how-many-translated-into-english" className="text-accent-rust hover:underline">companion article</Link>{' '}
+          and the paper linked below.
         </p>
 
-        <p className="text-secondary leading-relaxed mb-6 font-body">
-          It is not a claim that the machine replaces the scholar. A fast translation is not a true one, and a model that has learned the music of a language can perform it over an emptiness; the original has to stay beside the translation, and the reading and the checking and the judgment are still entirely human, and there is now an almost unimaginable amount of them to be done. But the bottleneck that fixed the budget for five hundred years is gone. The question was never whether the Renaissance was worth translating. It was whether anyone could afford the time. For five centuries the answer was no. It has just become yes, and a harder question takes its place: not whether we can translate it, but whether we can read it.
+        <h2 className={H2}>What changed</h2>
+
+        <p className={P}>
+          The gap never closed because the cost of a translation was fixed at a human scale:
+          months of a skilled person&rsquo;s life per book, and only so many such people. That is
+          the budget behind the figures above. Machine translation has removed it. A current model
+          reads a page of seventeenth-century Latin and returns a serviceable English draft in
+          seconds.
+        </p>
+
+        <p className={P}>
+          That does not make the machine a scholar. A fast translation is not a true one, and a
+          model that has learned the music of a language can perform it over an emptiness. So the
+          original has to stay beside the translation, and the reading, checking and judgment are
+          still human work, of which there is now far more to do. Source Library is built on that
+          arrangement: every translation shown beside the page it was made from. The question used
+          to be whether anyone could afford the time to translate these books. Now it is whether we
+          can read them well.
         </p>
 
         <p className="text-sm text-muted leading-relaxed mt-10 font-body">
-          Sources: Universal Short Title Catalogue (Latin editions 1450&ndash;1700, queried 31 May 2026); Source Library translation catalogue and rate analysis; manual QC audit of the Latin author-match flag, 31 May 2026. The work-level translation rate is an estimate with real error bars; the order of magnitude is robust, the precise figure is not.
+          Sources: Universal Short Title Catalogue (St Andrews), grouped into works by Source
+          Library (2026); publisher and series lists read in November 2026; <em>Siku Quanshu
+          Zongmu</em> (1782), from Chinese Wikisource. Samples, verdicts, arithmetic and a ledger
+          pairing every figure with its source:{' '}
+          <a href="https://github.com/Embassy-of-the-Free-Mind/sourcelibrary-v2/blob/main/docs/translation-gap-census-paper/paper-draft.md" className="text-accent-rust hover:underline">the census paper</a>{' '}
+          (draft, November 2026).
         </p>
       </article>
 

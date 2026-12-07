@@ -33,6 +33,11 @@ const SOURCES = {
   // Search crawlers get no larger allowance from this: the page wall uses the list
   // to stop believing the name alone (bot-gate.ts isTrustedBot, #4357).
   'openai-search': { url: 'https://openai.com/searchbot.json', extra: [], min: 5 },
+  // PerplexityBot, Perplexity's search crawler (2026-11-22). Cloudflare does not count it
+  // as a verified bot, so skip rule 8b83150b names these same addresses instead of
+  // cf.client.bot. When this list changes, the edge rule has to change with it, or the
+  // crawler is refused again: .claude/docs/invariants/crawler-access-gate.md.
+  'perplexity-search': { url: 'https://www.perplexity.com/perplexitybot.json', extra: [], min: 5 },
 };
 
 const SHORTEST_PREFIX = 16;

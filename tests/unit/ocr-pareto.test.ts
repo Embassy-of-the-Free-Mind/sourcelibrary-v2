@@ -145,3 +145,30 @@ describe('the summary table agrees with each verdict sentence (#6524)', async ()
     }
   });
 });
+
+// #1476: the usable-share charts (scripts/eval/lib/usable-panels.mjs), a measure of their own beside the accuracy panels.
+describe('usable_charts (#1476)', () => {
+  type UP = { engine: string; accuracy: number; usable: { k: number; n: number }; accuracy_ci95: number[]; on_frontier: boolean; production: boolean;
+    cost: { usd_per_1k: number; basis: string; source: string } };
+  const usable = (pareto as unknown as { usable_charts: { id: string; panels: { n_pages: number; frontier: boolean; placed: UP[] }[] }[] }).usable_charts;
+  it('has a page-read chart with flash-low, the Gemini 4 arms and the #1380 Claude arms', () => {
+    const c = usable.find(x => x.id === 'usable-ocr')!;
+    const engines = c.panels[0].placed.map(x => x.engine);
+    for (const e of ['gemini-3.8-flash-low+antigravity-cli', 'gemini-4-neon-low+antigravity-cli', 'gemini-4-hydrogen-low+antigravity-cli', 'claude-haiku-5-5+claude-cli', 'claude-opus-5-5+claude-cli']) expect(engines).toContain(e);
+  });
+  it('shares are k/n inside their interval, priced on the quota basis from an existing file, frontier non-dominated, one engine in use', () => {
+    for (const c of usable) for (const p of c.panels) {
+      expect(p.placed.filter(x => x.production), c.id).toHaveLength(1);
+      for (const a of p.placed) {
+        expect(a.accuracy, a.engine).toBeCloseTo(a.usable.k / a.usable.n, 2);
+        expect(a.usable.n, a.engine).toBe(p.n_pages);
+        expect(a.accuracy_ci95[0]).toBeLessThanOrEqual(a.accuracy);
+        expect(a.accuracy_ci95[1]).toBeGreaterThanOrEqual(a.accuracy);
+        expect(a.cost.basis).toBe('quota');
+        expect(fs.existsSync(path.join(process.cwd(), a.cost.source)), a.cost.source).toBe(true);
+        const dominated = p.placed.some(b => b !== a && b.cost.usd_per_1k <= a.cost.usd_per_1k && b.accuracy >= a.accuracy && (b.cost.usd_per_1k < a.cost.usd_per_1k || b.accuracy > a.accuracy));
+        expect(!!a.on_frontier, `${c.id}/${a.engine}`).toBe(p.frontier && !dominated);
+      }
+    }
+  });
+});

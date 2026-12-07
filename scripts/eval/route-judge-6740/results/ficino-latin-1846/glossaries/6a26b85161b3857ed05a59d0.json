@@ -1,0 +1,179 @@
+{
+ "book_id": "6a26b85161b3857ed05a59d0",
+ "page_id": "6a26b85161b3857ed05a5a90",
+ "title": "Ioannis Francisci Pici Mirandvlae Domini Et Concordiae Comitis, De Rervm Praenotione Libri Novem. Pro Veritate Religionis, Contra Superstitiosas Vanitates Editi : De fide theoremata. De morte Christi, &amp; propria cogitanda: Libri tres. De studio diuinae, &amp; humanae philosophiae: Duo. De diuini amoris imaginatione: Vnus. Vita patrui, &amp; defensio de uno &amp; ente, &amp; alia quæpi[n]a. Expositio tex. Decreti de con. dis. ij. Hilarij. Epistolarum libri Quattuor. Iustini tralatio. Staurostichon, de mysterijs Germaniæ Heroico carmine",
+ "author": "Pico della Mirandola, Giovanni",
+ "year": 1507,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 8,
+  "chars": 40719,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "memoriam",
+   "concept": "memory"
+  },
+  {
+   "la": "imaginatione",
+   "concept": "imagination"
+  },
+  {
+   "la": "diuinatio",
+   "concept": "divination"
+  },
+  {
+   "la": "mentem",
+   "concept": "mind"
+  },
+  {
+   "la": "sapientia",
+   "concept": "wisdom"
+  },
+  {
+   "la": "somnia",
+   "concept": "dream"
+  },
+  {
+   "la": "daemones",
+   "concept": "daimōn"
+  },
+  {
+   "la": "sympathia",
+   "concept": "sympathy"
+  },
+  {
+   "la": "magia",
+   "concept": "magic"
+  },
+  {
+   "la": "magie",
+   "concept": "magic"
+  }
+ ],
+ "terms": [
+  {
+   "la": "praenotio",
+   "en": "foreknowledge"
+  },
+  {
+   "la": "magia",
+   "en": "magic"
+  },
+  {
+   "la": "superstitio",
+   "en": "superstition"
+  },
+  {
+   "la": "divinatio",
+   "en": "divination"
+  },
+  {
+   "la": "astrologia",
+   "en": "astrology"
+  },
+  {
+   "la": "daemon",
+   "en": "demon"
+  },
+  {
+   "la": "prophetia",
+   "en": "prophecy"
+  },
+  {
+   "la": "revelatio",
+   "en": "revelation"
+  },
+  {
+   "la": "religio",
+   "en": "religion"
+  },
+  {
+   "la": "idololatria",
+   "en": "idolatry"
+  },
+  {
+   "la": "essentia",
+   "en": "essence"
+  },
+  {
+   "la": "sympathia",
+   "en": "sympathy"
+  },
+  {
+   "la": "sapientia",
+   "en": "wisdom"
+  },
+  {
+   "la": "scientia",
+   "en": "knowledge"
+  },
+  {
+   "la": "philosophia",
+   "en": "philosophy"
+  },
+  {
+   "la": "theologus",
+   "en": "theologian"
+  },
+  {
+   "la": "mens",
+   "en": "mind"
+  },
+  {
+   "la": "animus",
+   "en": "soul"
+  },
+  {
+   "la": "spiritus",
+   "en": "spirit"
+  },
+  {
+   "la": "angelus",
+   "en": "angel"
+  },
+  {
+   "la": "fides",
+   "en": "faith"
+  },
+  {
+   "la": "imaginatio",
+   "en": "imagination"
+  },
+  {
+   "la": "somnium",
+   "en": "dream"
+  },
+  {
+   "la": "visio",
+   "en": "vision"
+  },
+  {
+   "la": "oraculum",
+   "en": "oracle"
+  },
+  {
+   "la": "augurium",
+   "en": "augury"
+  },
+  {
+   "la": "auspicium",
+   "en": "auspice"
+  },
+  {
+   "la": "necromantia",
+   "en": "necromancy"
+  },
+  {
+   "la": "incantatio",
+   "en": "incantation"
+  },
+  {
+   "la": "veneficium",
+   "en": "sorcery"
+  }
+ ],
+ "at": "2026-12-04T02:04:09.586Z"
+}

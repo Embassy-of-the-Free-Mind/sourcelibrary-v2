@@ -29,7 +29,8 @@ main() {
   local cmd=${1:?run|status}
   DIR=${2:?state dir}
   ENVF=${ENVF:-/root/sourcelibrary/.env.production.local}
-  NTFY=${NTFY:-https://ntfy.sh/sourcelibrary-uptime}
+  NTFY=${NTFY:-}
+  for NTFY_LIB in "$(cd "$(dirname "$0")" 2>/dev/null && pwd)/../lib/ntfy.sh" /root/sourcelibrary/scripts/lib/ntfy.sh /data/scratch/sl/sourcelibrary/scripts/lib/ntfy.sh; do [ -f "$NTFY_LIB" ] && break; done  # alarm topic + token (#444)
   WAVE=${WAVE:-40}
   CAP_KB=${CAP_KB:-806}
   TOOL_ARGS=${TOOL_ARGS:---max-held-width 800 --page-guard --concurrency 2 --page-concurrency 4}
@@ -45,7 +46,7 @@ log() { echo "$(date -u +%FT%TZ) $1" | tee -a "$DIR/waves.log"; }
 quit() { trap - EXIT; exit "$1"; }  # an exit we chose: no "died" page on top of the one already sent
 say() {
   log "$1"
-  curl -s -m 20 -H "Title: siku full-res re-fetch (#3186)" -H "Priority: high" -d "$1 — $(hostname):$DIR" "$NTFY" >/dev/null || true
+  bash "$NTFY_LIB" ${NTFY:+"--url=$NTFY"} -s -m 20 -H "Title: siku full-res re-fetch (#3186)" -H "Priority: high" -d "$1 — $(hostname):$DIR" >/dev/null || true
 }
 
 # progress.json from books.jsonl + done.jsonl (+ done-gap.jsonl). Prints one summary line.

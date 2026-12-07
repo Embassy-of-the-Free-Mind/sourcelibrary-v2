@@ -17,7 +17,7 @@
  *        { annotation_id, viewer_url, gcps, modified, target, checked_at }
  *      `$unset` it when a stored annotation is gone.
  *
- * Failure looks different from zero (measurement-instruments.md): Allmaps answers 404 for a
+ * Failure looks different from zero (absence-of-a-marker.md): Allmaps answers 404 for a
  * resource nobody has georeferenced — that is `zero`. 5xx/network/timeouts are `error`, and a
  * row whose lookups errored is left untouched (never unset on a failed read). Both are counted
  * separately in the `allmaps_sync_snapshot` document and printed at the end. Per-book changes

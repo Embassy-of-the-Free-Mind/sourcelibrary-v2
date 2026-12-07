@@ -1,9 +1,11 @@
 import { Metadata } from 'next';
 import { headers } from 'next/headers';
+import { clientCountry } from '@/lib/client-ip';
 import Link from 'next/link';
 import SiteHeader from '@/components/layout/SiteHeader';
 import GiveForm from '@/components/donate/GiveForm';
 import { defaultRouteForCountry } from '@/lib/give-routes';
+import { GIVE_CORPUS_STATS } from '@/lib/public-stats';
 
 /**
  * The short path to giving: the ask and the case for it on one page, no database.
@@ -18,10 +20,12 @@ import { defaultRouteForCountry } from '@/lib/give-routes';
  *
  * The case is the vision letter's (src/app/articles/vision/content.ts) in short:
  * the Renaissance began with a translation, most of it is still untranslated, and
- * a gift joins the project of reading all of it. The corpus figures (STATS, the
- * metadata, storage, words) are measured 2026-10-29 and match /ai-partners: books
- * held with page scans, excluding duplicates, takedowns and the catalogue-only
- * records of the October import wave (#7343). The vision letter's budget still
+ * a gift joins the project of reading all of it. The three book counts (STATS, the
+ * metadata, BUILDS) are GIVE_CORPUS_STATS in src/lib/public-stats.ts, shared with
+ * /pledge and the year-end banner and re-measured 2026-11-20: books held with page
+ * scans, excluding duplicates, takedowns and the catalogue-only records of the
+ * October import wave (#7343). Storage and words are still the 2026-10-29
+ * measurement, as on /ai-partners. The vision letter's budget still
  * rests on its 6 October counts (93,000 / 73,000); re-cost it before changing
  * the letter.
  * The per-book figure is the BUDGET rate, $5 a book (the vision letter's `ways`
@@ -43,7 +47,7 @@ import { defaultRouteForCountry } from '@/lib/give-routes';
 export const metadata: Metadata = {
   title: 'Donate | Source Library',
   description:
-    'Join the largest historical translation project in history: 110,000 scanned books waiting to be read, free for everyone. Give in two taps, US tax-deductible or international.',
+    `Join the largest historical translation project in history: ${GIVE_CORPUS_STATS.waiting} scanned books waiting to be read, free for everyone. Give in two taps, US tax-deductible or international.`,
   alternates: { canonical: '/give' },
 };
 
@@ -54,15 +58,15 @@ const FEATURE_IMAGE =
 const FEATURE_BOOK = '/book/6990688d249ce014347d6e76';
 
 const STATS = [
-  { value: '131,000', label: 'books in over fifty languages' },
-  { value: '20,000', label: 'already readable in translation' },
-  { value: '110,000', label: 'scanned and waiting to be read' },
+  { value: GIVE_CORPUS_STATS.held, label: 'books in over fifty languages' },
+  { value: GIVE_CORPUS_STATS.readable, label: 'already readable in translation' },
+  { value: GIVE_CORPUS_STATS.waiting, label: 'scanned and waiting to be read' },
 ];
 
 const BUILDS = [
   {
     title: 'Every book we hold, readable',
-    text: 'Latin, Greek, Arabic, Hebrew, Chinese, Sanskrit, Tibetan: 110,000 books are scanned and catalogued, and no one can read them yet. Your gift moves them into English.',
+    text: `Latin, Greek, Arabic, Hebrew, Chinese, Sanskrit, Tibetan: ${GIVE_CORPUS_STATS.waiting} books are scanned and catalogued, and no one can read them yet. Your gift moves them into English.`,
   },
   {
     title: 'A living archive',
@@ -105,10 +109,20 @@ const SCHOLAR_FIELDS = [
 
 const link = 'text-accent-rust hover:text-accent-gold-dark underline underline-offset-2';
 
-export default async function GivePage() {
-  // Vercel resolves the visitor's country at the edge. Absent locally and on any
-  // non-Vercel host, which the default handles.
-  const country = (await headers()).get('x-vercel-ip-country');
+export default async function GivePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ frequency?: string | string[] }>;
+}) {
+  // The reader's country picks the default tax route. clientCountry() reads it on
+  // Vercel (x-vercel-ip-country, or cf-ipcountry behind the CDN) and on a web box
+  // (cf-ipcountry only, #1445). Null locally, which the default handles.
+  const country = clientCountry(await headers());
+  // `?frequency=monthly` opens the form on the monthly tab, for a link or a letter
+  // that asks for a monthly gift (nothing on the site links to it yet: the
+  // year-end banner's monthly link went when its button moved to /pledge).
+  // Anything else is the one-time default.
+  const defaultFrequency = (await searchParams).frequency === 'monthly' ? 'monthly' : 'once';
 
   return (
     <div className="min-h-screen bg-[#f6f3ee] flex flex-col">
@@ -124,12 +138,13 @@ export default async function GivePage() {
             </h1>
             <p className="text-lg text-stone-700 leading-relaxed mb-4">
               When Marsilio Ficino put ancient wisdom texts into Latin, the ideas
-              lit up Europe. Yet most of the Renaissance itself has never been
-              translated. Of a random sample of 1,000 Latin works printed between
-              1480 and 1620, searched with AI help, 93 percent have no English
-              translation, and the share is higher still in Arabic, Chinese, Sanskrit
-              and Tibetan. At the pace
-              of human translation, it would take ten thousand years.
+              lit up Europe. Yet most of the Renaissance itself has never been{' '}
+              {/* corpus-number-ok: the census sample size behind the 1.7 percent (Nov 2026), not a count of our books */}
+              translated. In a random sample of 2,000 Latin works printed between
+              1480 and 1620, searched with AI help and checked at the source, only
+              1.7 percent of those written in the Renaissance have ever been published
+              in English. At the pace of human translation, the rest would take about
+              7,500 years.
             </p>
             <p className="text-lg text-stone-700 leading-relaxed">
               Source Library is doing it now, in the open, free for everyone. Your
@@ -139,7 +154,11 @@ export default async function GivePage() {
 
           {/* The form: second on a phone, a sticky right column on a wide screen */}
           <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-6">
-            <GiveForm defaultRoute={defaultRouteForCountry(country)} surface="give" />
+            <GiveForm
+              defaultRoute={defaultRouteForCountry(country)}
+              defaultFrequency={defaultFrequency}
+              surface="give"
+            />
             <p className="mt-4 text-xs text-stone-500 leading-relaxed">
               Source Library is a project of the{' '}
               <a href="https://embassyofthefreemind.com" target="_blank" rel="noopener noreferrer" className={link}>

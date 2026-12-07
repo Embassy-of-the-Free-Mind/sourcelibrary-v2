@@ -1,0 +1,26 @@
+[
+ {
+  "commit": "c6b9d6599",
+  "variant": "all2",
+  "cell": "spanish-lite/manuscript",
+  "pages_waiting": 451,
+  "base": {
+   "decision": "switch",
+   "route": "agy-flash-low-read",
+   "bound": "agy-flash-low-read",
+   "hold": "served-sample"
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low-read",
+   "bound": "agy-flash-low-read",
+   "hold": null
+  },
+  "changed": [
+   "hold"
+  ],
+  "flags": [
+   "lite: served 1/2 (P 0.98)"
+  ]
+ }
+]

@@ -78,6 +78,27 @@ for (const ed of LOCUS_EDITIONS) {
     continue;
   }
 
+  // A leaf-list edition (the Talmud, #745) was read off the IMAGES, so a re-OCR
+  // does not move it; a renumbered book does. Check that every anchored page is
+  // still the page that was read.
+  if (ed.source?.kind === 'leaf-list') {
+    const rows = await db.collection('locus_anchors')
+      .find({ book_id: ed.book_id }, { projection: { _id: 0, page_number: 1, page_id: 1 } }).toArray();
+    const ids = new Map((await db.collection('pages')
+      .find({ book_id: ed.book_id, page_number: { $in: rows.map((r) => r.page_number) } }, { projection: { _id: 0, id: 1, page_number: 1 } })
+      .toArray()).map((p) => [p.page_number, p.id]));
+    const moved = rows.filter((r) => !r.page_id || ids.get(r.page_number) !== r.page_id);
+    const thinL = ed.expect?.min_anchors && anchors < ed.expect.min_anchors;
+    // A locus into a hidden book is a dead link for a reader.
+    const hidden = (await db.collection('books').findOne({ id: ed.book_id }, { projection: { _id: 0, visible: 1 } }))?.visible !== true;
+    if (moved.length || thinL || hidden) problems++;
+    console.log(`${moved.length || thinL || hidden ? '✗' : '✓'} ${String(anchors).padStart(5)} anchors  daf ${state.ref_min}–${state.ref_max}  ${ed.label}`);
+    if (moved.length) console.log(`    MOVED: ${moved.length} anchored page(s) no longer hold the page that was read (first: p${moved[0].page_number}). Re-extract.`);
+    if (thinL) console.log(`    THIN: below the reviewed floor of ${ed.expect.min_anchors}`);
+    if (hidden) console.log(`    HIDDEN: the book is not visible; its loci lead nowhere. Unregister it or show the book.`);
+    continue;
+  }
+
   // The newest OCR timestamp on the book NOW, against the one seen at extraction.
   const newest = await db.collection('pages')
     .find({ book_id: ed.book_id, 'ocr.updated_at': { $exists: true } }, { projection: { 'ocr.updated_at': 1 } })

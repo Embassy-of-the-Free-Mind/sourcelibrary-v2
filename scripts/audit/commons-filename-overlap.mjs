@@ -17,7 +17,7 @@
  * mismatch verdict. Measured on #4405's fifteen pairings, true witnesses are often named by
  * shelfmark ("Papyrus Sallier II" for the Hymn to the Nile, "Papyrus Berlin 3022" for Sinuhe)
  * and get flagged too; and a keyword-matched WRONG file can share a word ("By Nile and Tigris")
- * and pass. Findings go to a human queue, never to a write (measurement-instruments.md).
+ * and pass. Findings go to a human queue, never to a write (model-as-judge.md).
  *
  * SCOPE
  *   - text-bearing books only (pages_ocr > 0 or pages_translated > 0). Commons-native artwork

@@ -1,0 +1,50 @@
+[
+ {
+  "cell": "greek-flash3-ms-1752",
+  "route": "3flash>opus-correct",
+  "page_id": "6993895174305116d72d12c5",
+  "book_id": "6993895174305116d72d12bb",
+  "why": "CONTAIN: The draft is mostly made up and does not match this leaf. Its opening (\"ὁ δὲ ἐπινοίας μὲν ἀγαθὰς … ὁ ἐπίκουρος καὶ σωτήρ\") and most later lines do not follow the page, which begins \"ὅτι ἐποίησεν …\" and appears to be a heavily abbreviated Byzantine minuscule commentary on the creation account (water, air, darkness, the spirit borne over the waters). Only scattered words echo the page, and its margin notes and interlinear glosses are invented, not on the leaf; the page needs a fresh transcription by a specialist in abbreviated Greek minuscule.",
+  "contain": true
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "route": "3flash>opus-correct",
+  "page_id": "69942f6fb2f6748db4ac0dde",
+  "book_id": "69942f6fb2f6748db4ac0db5",
+  "why": "CONTAIN: Much of the draft is invented. Its top lines, its long right-margin gloss (which repeats the same phrases over and over) and the six lines of small cursive at the foot don't match the ink on this leaf. Only parts of the main block roughly follow the page. The heavily abbreviated Greek cursive of the main text and its marginal scholia can't be read reliably enough at this resolution to produce a faithful replacement.",
+  "contain": true
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "route": "3flash>fable-correct",
+  "page_id": "6993895174305116d72d12c5",
+  "book_id": "6993895174305116d72d12bb",
+  "why": "CONTAIN: The draft is largely an invention — it follows the page's line count but fills the lines with fabricated filler (repeated \"πᾶν τὸ πᾶν\", non-words like \"δοιπὸν\") and with gloss and margin tags the leaf does not support, and the densely abbreviated Byzantine scholia hand cannot be read reliably enough from this image to replace it with a faithful transcription.",
+  "contain": true
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "route": "3flash>fable-correct",
+  "page_id": "69b52c713dd6d942302805a7",
+  "book_id": "69b52c713dd6d94230280568",
+  "why": "CONTAIN: The draft is largely an invention — the leaf is a heavily abbreviated Byzantine Greek lexicon page (entries from ἀλθ-/ἀλκ- to ἀμυδρ-), and beyond a few lemmata the draft's running text and its word-by-word \"gloss\" tagging are not what the page reads, while the tachygraphic hand cannot be read reliably enough to supply a faithful replacement.",
+  "contain": true
+ },
+ {
+  "cell": "hebrew-flash3-ms-1752",
+  "route": "3flash>opus-correct",
+  "page_id": "6a7de037fd8615d37af98e48",
+  "book_id": "6a7de037fd8615d37af98df8",
+  "why": "CONTAIN: The draft does not match this leaf. Its line count differs from the page's roughly 42 lines, and where it can be checked (the heading, the opening lines, the angel names, the catchword) it gives plausible reconstructed Sword of Moses content rather than what is written, while the faint, low-contrast red reproduction of semi-cursive Hebrew cannot be read reliably enough line by line to produce a trustworthy correction.",
+  "contain": true
+ },
+ {
+  "cell": "hebrew-flash3-ms-1752",
+  "route": "3flash>fable-correct",
+  "page_id": "6a7de037fd8615d37af98e48",
+  "book_id": "6a7de037fd8615d37af98df8",
+  "why": "CONTAIN: The draft's Hebrew body is an invention — the leaf is a printed plate (red halftone facsimile of a handwritten Hebrew manuscript page, captioned \"Sword of Moses\") whose text opens \"בשמיה דאלהא רבא וקדישא\" and goes on to the four angels appointed over the sword, with none of the draft's generic Merkabah phrasing (Uriel, Raphael, Gabriel, Michael, \"קדוש קדוש קדוש\") appearing on the page; only the caption matches.",
+  "contain": true
+ }
+]

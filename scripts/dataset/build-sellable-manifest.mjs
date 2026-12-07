@@ -18,13 +18,15 @@
  * one is minted and written to <out>/R2_PREFIX.txt; pass the old one to overwrite a release in place.
  *
  * Eligibility (#7823):
- *   book: visible: true && pages_count > 0; not held (pipeline_auto.hold); not named by an open `contained`
+ *   book: visible: true && pages_count > 0; not held (pipeline_auto.hold), except a hold on the routing
+ *         allow-list SELLABLE_HOLD_REASONS (sellable-rules.mjs; Derek 2026-11-21); not named by an open `contained`
  *         issue; not a known in-copyright edition; stored year < 1930 (or, with no year, no 1930+ year in
  *         `published`); has transcribed text. Tier from what the HOLDING LIBRARY stated about its images
  *         (image_source.rights_normalized, #7771): A = no restriction stated, B = NC / ND / terms / in
  *         copyright (text only, images excluded, needs a legal read), U = the library has not stated.
  *   page: visible (page_number > 0, not a repeat capture); not withheld (translation_withheld); no Claude
- *         output in ocr or translation (Anthropic terms; listed in claude-pages.jsonl); not ETCSL text.
+ *         output in ocr or translation (Anthropic terms; listed in claude-pages.jsonl); not ETCSL text;
+ *         no Surya OCR (v3 #95: Derek said no to publishing Surya text).
  * The text counted is the text the site SERVES: stripEditorialWrappers() of ocr.data / translation.data,
  * and on an English edition's English leaf the transcription, never the stored rewording (#7100).
  */
@@ -36,6 +38,7 @@ import { execFileSync } from 'node:child_process';
 import { withMongo } from '../lib/mongo.mjs';
 import { stripEditorialWrappers } from '../lib/strip-editorial-wrappers.mjs';
 import { isEnglishOriginalBook, servesTranscriptionInsteadOfTranslation } from '../lib/english-original-text.mjs';
+import { holdExclusion, isSuryaOcr, SELLABLE_HOLD_REASONS } from './sellable-rules.mjs';
 
 const arg = (k, d) => { const a = process.argv.find((x) => x.startsWith(`--${k}=`)); return a ? a.split('=').slice(1).join('=') : (process.argv.includes(`--${k}`) ? true : d); };
 const OUT = path.resolve(arg('out', path.join(process.env.JOB_SCRATCH || '.', 'sellable-v0')));
@@ -94,7 +97,8 @@ const yearFrom = (s) => { const m = String(s ?? '').match(/\b(1[0-9]{3}|20[0-9]{
 
 function bookExclusion(book, contained) {
   const id = book.id;
-  if (book.pipeline_auto?.hold) return `held:${book.pipeline_auto.hold.reason || 'unnamed'}`;
+  const held = holdExclusion(book);
+  if (held) return held;
   if (contained.has(id) || contained.has(String(book._id))) return 'contained-issue';
   if (IN_COPYRIGHT_BOOKS.has(id)) return 'in-copyright-edition-known';
   if (book.image_source?.provider === 'etcsl') return 'third-party-text-etcsl';
@@ -171,7 +175,7 @@ const sampleDropped = { duplicate_page_number: 0, no_image_url: 0 };
 
 const PAGE_PROJ = {
   id: 1, book_id: 1, page_number: 1, repeat_of: 1, page_type: 1,
-  'ocr.data': 1, 'ocr.model': 1, 'ocr.source': 1, 'ocr.unreadable': 1,
+  'ocr.data': 1, 'ocr.model': 1, 'ocr.source': 1, 'ocr.pipeline': 1, 'ocr.unreadable': 1,
   'translation.data': 1, 'translation.model': 1, 'translation.source': 1, translation_withheld: 1,
 };
 
@@ -199,6 +203,7 @@ async function scanBooks(P, books) {
       line(outClaude, row); line(outExcluded, { kind: 'page', ...pageRef, reason: 'claude-output', field });
       continue;
     }
+    if (isSuryaOcr(p.ocr) && ocrRaw.trim()) { r.pages_excluded++; inc(agg.exclPages, 'surya-ocr'); line(outExcluded, { kind: 'page', ...pageRef, reason: 'surya-ocr' }); continue; }
     const ocrEngine = engineOf(p.ocr);
     if (THIRD_PARTY_EXCLUDED.test(ocrEngine)) { r.pages_excluded++; inc(agg.exclPages, 'third-party-text-etcsl'); line(outExcluded, { kind: 'page', ...pageRef, reason: 'third-party-text-etcsl' }); continue; }
     if (!ocrRaw.trim() || p.ocr?.unreadable) continue; // image only
@@ -246,6 +251,8 @@ function newRow(b) {
     translation_rung: b.translation_state?.rung ?? null,
     quality_score: typeof b.quality_score === 'number' ? b.quality_score : null,
     unsplit_spread: b.needs_splitting === true && b.split_completed !== true,
+    // A routing hold the allow-list admits (sellable-rules.mjs): the text is in, the lane has not finished.
+    routing_hold: b.pipeline_auto?.hold ? (b.pipeline_auto.hold.reason || 'unnamed') : null,
     pages_total: 0, pages_text: 0, pages_english: 0, pages_english_original: 0, pages_blank: 0, pages_excluded: 0, claude_pages: 0, imported_text_pages: 0,
     words_original: 0, words_english: 0, chars_original: 0, chars_english: 0,
     ocr_engines: {}, translation_engines: {},

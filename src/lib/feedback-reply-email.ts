@@ -38,14 +38,38 @@ interface FeedbackReplyParams {
 /** Where a reader's answer to any of these emails goes. Same address the donation and adoption emails use. */
 export const READER_REPLY_TO = 'derek@sourcelibrary.org';
 
-function wording(kind: FeedbackReplyParams['kind']) {
+/**
+ * The name to greet a reader by: the first word of their account name, with any
+ * "(Studio Name)" removed. "Julika Lomas (Pixel Story Studio)" becomes "Julika";
+ * a full name with an organisation in brackets read as a form letter.
+ */
+export function greetingName(name: string | null | undefined): string {
+  const cleaned = (name || '').replace(/\([^)]*\)/g, ' ').trim();
+  return cleaned.split(/\s+/)[0] || '';
+}
+
+const FOOTER_READABLE = 'Thank you for helping make these texts more readable.';
+const FOOTER_MEMBER = 'Thank you for being part of Source Library.';
+
+function wording(kind: FeedbackReplyParams['kind'], hasQuote = true) {
   if (kind === 'introduction') {
-    return {
-      title: 'Thank you for introducing yourself',
-      intro: 'When you joined Source Library you told us a little about yourself. Here is our reply.',
-      linkLabel: 'Open the link',
-      subject: 'A reply from Source Library',
-    };
+    // A reader who skipped the /welcome fields has nothing to quote, and
+    // "you told us about yourself" over an empty box would be false.
+    return hasQuote
+      ? {
+          title: 'Thank you for introducing yourself',
+          intro: 'When you joined Source Library you told us a little about yourself. Here is our reply.',
+          linkLabel: 'Open the link',
+          subject: 'A reply from Source Library',
+          footer: FOOTER_MEMBER,
+        }
+      : {
+          title: 'A note from Source Library',
+          intro: '',
+          linkLabel: 'Open the link',
+          subject: 'A note from Source Library',
+          footer: FOOTER_MEMBER,
+        };
   }
   return kind === 'reply'
     ? {
@@ -53,18 +77,22 @@ function wording(kind: FeedbackReplyParams['kind']) {
         intro: 'Thank you for writing to Source Library. Here is our reply.',
         linkLabel: 'Open the link',
         subject: 'A reply to your note on Source Library',
-        }
+        footer: FOOTER_READABLE,
+      }
     : {
         title: 'Thanks for your feedback',
         intro: 'A little while ago you sent us a note about Source Library. We wanted to let you know we read it and acted on it.',
         linkLabel: 'See the change',
         subject: 'We read your feedback on Source Library',
-        };
+        footer: FOOTER_READABLE,
+      };
 }
 
 function buildHtml({ name, originalMessage, replyBody, link, kind }: FeedbackReplyParams): string {
-  const w = wording(kind);
-  const greeting = name && name.trim() ? `Hi ${escapeHtml(name.trim())},` : 'Hi,';
+  const quoted = originalMessage.trim();
+  const w = wording(kind, !!quoted);
+  const first = greetingName(name);
+  const greeting = first ? `Hi ${escapeHtml(first)},` : 'Hi,';
   const body = (replyBody && replyBody.trim())
     ? escapeHtml(replyBody.trim())
     : 'We&rsquo;ve looked into this and made a change based on what you sent.';
@@ -81,16 +109,16 @@ function buildHtml({ name, originalMessage, replyBody, link, kind }: FeedbackRep
     <h1 style="font-size: 23px; font-weight: 500; margin: 0; letter-spacing: -0.01em;">${w.title}</h1>
   </div>
   <p style="font-size: 15px; line-height: 1.7; margin: 0 0 16px;">${greeting}</p>
-  <p style="font-size: 15px; line-height: 1.7; margin: 0 0 16px;">${w.intro}</p>
-  <div style="background: #f5f0e8; border-left: 3px solid #d8cfc0; border-radius: 6px; padding: 14px 18px; margin: 0 0 20px;">
+  ${w.intro ? `<p style="font-size: 15px; line-height: 1.7; margin: 0 0 16px;">${w.intro}</p>` : ''}
+  ${quoted ? `<div style="background: #f5f0e8; border-left: 3px solid #d8cfc0; border-radius: 6px; padding: 14px 18px; margin: 0 0 20px;">
     <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #8a8480; margin-bottom: 6px;">You wrote</div>
-    <p style="font-size: 14px; line-height: 1.6; margin: 0; color: #4a443c; white-space: pre-wrap;">${escapeHtml(originalMessage.trim())}</p>
-  </div>
+    <p style="font-size: 14px; line-height: 1.6; margin: 0; color: #4a443c; white-space: pre-wrap;">${escapeHtml(quoted)}</p>
+  </div>` : ''}
   <p style="font-size: 15px; line-height: 1.7; margin: 0 0 8px; white-space: pre-wrap;">${body}</p>
   ${linkBlock}
   <div style="border-top: 1px solid #e8e4dc; padding-top: 22px; margin-top: 28px; text-align: center;">
     <p style="color: #8a8480; font-size: 12px; line-height: 1.6; margin: 0;">
-      Thank you for helping make these texts more readable.
+      ${w.footer}
       <br />
       <a href="https://sourcelibrary.org" style="color: #8a8480;">sourcelibrary.org</a>
     </p>
@@ -100,25 +128,21 @@ function buildHtml({ name, originalMessage, replyBody, link, kind }: FeedbackRep
 }
 
 function buildText({ name, originalMessage, replyBody, link, kind }: FeedbackReplyParams): string {
-  const w = wording(kind);
-  const greeting = name && name.trim() ? `Hi ${name.trim()},` : 'Hi,';
+  const quoted = originalMessage.trim();
+  const w = wording(kind, !!quoted);
+  const first = greetingName(name);
+  const greeting = first ? `Hi ${first},` : 'Hi,';
   const body = (replyBody && replyBody.trim())
     ? replyBody.trim()
     : 'We’ve looked into this and made a change based on what you sent.';
-  const lines = [
-    greeting,
-    '',
-    w.intro,
-    '',
-    'You wrote:',
-    `  "${originalMessage.trim()}"`,
-    '',
-    body,
-  ];
+  const lines = [greeting, ''];
+  if (w.intro) lines.push(w.intro, '');
+  if (quoted) lines.push('You wrote:', `  "${quoted}"`, '');
+  lines.push(body);
   if (link && isPublicUrl(link)) {
     lines.push('', `${w.linkLabel}: ${link.trim()}`);
   }
-  lines.push('', 'Thank you for helping make these texts more readable.', 'sourcelibrary.org');
+  lines.push('', w.footer, 'sourcelibrary.org');
   return lines.join('\n');
 }
 
@@ -140,7 +164,7 @@ export async function sendFeedbackReplyEmail(params: FeedbackReplyParams): Promi
       from: process.env.EMAIL_FROM || 'Source Library <noreply@sourcelibrary.org>',
       to: params.to,
       replyTo: READER_REPLY_TO,
-      subject: wording(params.kind).subject,
+      subject: wording(params.kind, !!params.originalMessage.trim()).subject,
       html: buildHtml(params),
       text: buildText(params),
     });

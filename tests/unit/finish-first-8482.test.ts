@@ -11,9 +11,9 @@ import path from 'node:path';
 import { weeklyReserve, LANE_RESERVES, FINISH_RESERVE, writeFinishQueue, finishQueueOpen, FINISH_QUEUE_MAX_AGE_H } from '../../scripts/lib/agy-pools.mjs';
 import {
   quotaFloor, latinFirstSteps, isFinishBook, finishFirstBook, byFinishFirst, translatedShare, finishedTally, correctablePageMatch,
-  finishReadSkip, FINISH_READ_BOOKS, FINISH_MIN_SHARE,
+  finishReadSkip, finishReadHoldReason, firstReadClaimsDir, FINISH_READ_BOOKS, FINISH_MIN_SHARE, FIRST_READ_HOLDS,
 } from '../../scripts/batch/cli-ocr-lane.mjs';
-import { gateSplit, gateReleaseNote, finishPages, FINISH_BOOKS, GATE_RELEASE_HOURS } from '../../scripts/batch/cli-translate-lane.mjs';
+import { gateSplit, gateReleaseNote, finishPages, FINISH_BOOKS, GATE_RELEASE_HOURS, withheldTranslatable, HEALED_BY_REREAD } from '../../scripts/batch/cli-translate-lane.mjs';
 
 const H = 3600e3;
 const reset = '2026-11-15T22:00:00Z';
@@ -107,9 +107,11 @@ describe('cli-translate-lane finish', () => {
     expect(FINISH_BOOKS['pipeline_auto.hold']).toEqual({ $exists: false });
     expect(FINISH_BOOKS['translation_state.english_original']).toEqual({ $ne: true });
   });
-  it('translates a withheld page only when its English was withheld because its OCR was replaced', () => {
+  it('translates a withheld page only when its English was withheld because its OCR was replaced, or a re-read healed it (#378)', () => {
     const q = finishPages('b');
-    expect(q.$and[0].$or).toEqual([{ translation_withheld: { $exists: false } }, { 'translation_withheld.reason': 'stale_after_reocr' }]);
+    expect(q.$and[0].$or.slice(0, 2)).toEqual([{ translation_withheld: { $exists: false } }, { 'translation_withheld.reason': 'stale_after_reocr' }]);
+    expect(q.$and[0].$or[2]).toEqual({ 'translation_withheld.reason': { $in: ['source_loop', 'ocr_unreadable'] }, 'ocr.unreadable': { $ne: true },
+      $expr: { $gt: ['$ocr.updated_at', '$translation_withheld.withheld_at'] } });
     expect(q.$or).toBeDefined();   // UNTRANSLATED's own clause is kept
   });
   it('the gate per page: other pages go now, Flash-Lite pages wait, and are released after GATE_RELEASE_HOURS', () => {
@@ -121,5 +123,57 @@ describe('cli-translate-lane finish', () => {
     expect(gateSplit(take, new Set(), null, { now })).toEqual({ now: ['p1', 'p2', 'p3'], wait: [], released: [] });
     // the release names itself, long enough for the readers' --ocr-checked (10 characters)
     expect(gateReleaseNote(now, 2).length).toBeGreaterThan(10);
+  });
+});
+
+describe('tier 1 pages no lane took (#378, 2026-12-02)', () => {
+  const day = (d: string) => new Date(`2026-${d}T00:00:00Z`);
+  const page = (reason: string, withheldAt: string, ocrAt: string | null, extra = {}) => ({
+    translation_withheld: { reason, withheld_at: day(withheldAt) }, ocr: { data: 'text', ...(ocrAt && { updated_at: day(ocrAt) }), ...extra },
+  });
+  it('a page withheld for a looped or unreadable transcription is translated again once a new read replaced it', () => {
+    expect(HEALED_BY_REREAD).toEqual(['source_loop', 'ocr_unreadable']);
+    // Kabbala denudata p834: withheld source_loop, re-read 2026-11-04 by the Latin re-read lane
+    expect(withheldTranslatable(page('source_loop', '10-01', '11-04'))).toBe(true);
+    expect(withheldTranslatable(page('ocr_unreadable', '10-01', '11-04'))).toBe(true);
+  });
+  it('not while the read that caused the withhold is still the stored one', () => {
+    expect(withheldTranslatable(page('source_loop', '11-04', '10-01'))).toBe(false);
+    expect(withheldTranslatable(page('source_loop', '11-04', null))).toBe(false);          // no OCR date: unknown, wait
+    expect(withheldTranslatable(page('ocr_unreadable', '10-01', '11-04', { unreadable: true }))).toBe(false);
+  });
+  it('never for a withhold that judged the English or the leaf: those are repaired in a held book', () => {
+    for (const r of ['invented_by_eye', 'wrong_leaf_by_check', 'leaked-reasoning-6117', 'unverified_script_ocr', 'illegible_source']) {
+      expect(withheldTranslatable(page(r, '10-01', '11-04'))).toBe(false);
+    }
+  });
+  it('unchanged for the rest: no withhold, or stale after a re-OCR', () => {
+    expect(withheldTranslatable({ ocr: { data: 'x' } })).toBe(true);
+    expect(withheldTranslatable(page('stale_after_reocr', '11-04', '10-01'))).toBe(true);
+  });
+
+  it('the finish read cohort reads finish books held "published as scans"; the hold stays', () => {
+    const ok = { id: 'x', visible: true, pages_count: 10, language: 'German', ...ts(9, 10) };
+    for (const reason of FIRST_READ_HOLDS) {
+      const b = { ...ok, pipeline_auto: { status: 'held', hold: { reason } } };
+      expect(finishReadHoldReason(b)).toBeNull();
+      expect(finishReadSkip(b)).toBeNull();
+    }
+    expect(finishReadHoldReason({ pipeline_auto: { status: 'held', hold: { reason: 'translate-cli-7075' } } })).toBeNull();
+    expect(finishReadHoldReason({ pipeline_auto: { status: 'complete' } })).toBeNull();
+    // other holds and working statuses stay out, as the selector keeps them out
+    expect(finishReadSkip({ ...ok, pipeline_auto: { status: 'held', hold: { reason: 'wrong-leaf-auto' } } })).toBe('other hold (wrong-leaf-auto)');
+    expect(finishReadHoldReason({ pipeline_auto: { status: 'archiving' } })).toBe('pipeline status archiving');
+    expect(finishReadHoldReason({ pipeline_auto: { status: 'complete', hold: { reason: 'x' } } })).toMatch(/hold marker/);
+    // the Mongo selector says the same
+    const held = FINISH_READ_BOOKS.$or[1]['pipeline_auto.hold.reason'].$in;
+    expect(held).toEqual(expect.arrayContaining(['translate-cli-7075', ...FIRST_READ_HOLDS]));
+    expect(FINISH_READ_BOOKS.$or[1]['pipeline_auto.status']).toBe('held');
+  });
+  it('both first-read cohorts on a box claim books in one folder, so they never read one book at once', () => {
+    const a = firstReadClaimsDir('/root/jobs/cli-ocr-first/first-read-ledger.jsonl');
+    const b = firstReadClaimsDir('/root/jobs/cli-ocr-finish/first-read-ledger.jsonl');
+    expect(a).toBe(b);
+    expect(a).toBe(path.join('/root/jobs', 'cli-ocr-first-read-claims'));
   });
 });

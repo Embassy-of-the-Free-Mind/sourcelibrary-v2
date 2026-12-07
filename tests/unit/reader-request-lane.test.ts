@@ -4,13 +4,19 @@
 import { describe, it, expect } from 'vitest';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — plain-JS module, no declarations
-import { parseRequestUrl, requestTitle, replyText, judgeRequest, requestedFirst, LANE_HOLDS, BOOK_CEILING, rereadSkip, rereadArgs, rereadRows, rereadTake, REREAD_CHUNK, stalled, blockers, STALL_DAYS, cannotServe, readerHold, scopeIds, waitingLines, WAIT_HOURS, underway, feedbackNote } from '../../scripts/batch/reader-request-lane.mjs';
+import { parseRequestUrl, requestTitle, replyText, judgeRequest, requestedFirst, LANE_HOLDS, BOOK_CEILING, rereadSkip, rereadArgs, refusedRoute, pageCell, RUNNABLE_ROUTES, rereadRows, rereadTake, REREAD_CHUNK, stalled, blockers, STALL_DAYS, cannotServe, readerHold, scopeIds, waitingLines, waitingDue, WAIT_HOURS, handwritten, ledgerSkip, RETRY_ASKED_HOURS, underway, feedbackNote, RETRY_HEALTH, untranslatedMatch, askedWhy, silentOutcome } from '../../scripts/batch/reader-request-lane.mjs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — plain-JS module, no declarations
-import { latinFirstSteps, firstPagesFirst } from '../../scripts/batch/cli-ocr-lane.mjs';
+import { latinFirstSteps, firstPagesFirst, inCorrectFrame, isInterior } from '../../scripts/batch/cli-ocr-lane.mjs';
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore — plain-JS module, no declarations
+import { readerArgs } from '../../scripts/batch/cli-translate-lane.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore — plain-JS module
+import { AGY_ROUTE } from '../../scripts/lib/agy-bulk-model.mjs';
 
 describe('the OCR-first gate sends the book to the re-read (#8395)', () => {
   it('serves Latin, German and French, and says why not for anything else', () => {
@@ -70,10 +76,17 @@ describe('a request the lane can never serve is a refusal with its reason, not w
   const book = (o = {}) => ({ id: 'b1', title: 'T', language: 'Sanskrit', visible: true, pages_count: 51, pipeline_auto: { status: 'held', hold: { reason: 'scans-only-publish-7270' } }, ...o });
   const judge = (o: Record<string, unknown>) => judgeRequest({ book: book(), page: lite(), tail: 48, ceiling: BOOK_CEILING, ...o });
 
-  it('refuses a Flash-Lite page in a language the re-read does not serve, naming why', () => {
-    const v = judge({});
-    expect(v.verdict).toBe('refuse');
-    expect(v.reason).toMatch(/^lane cannot serve: .*not Sanskrit/);
+  it('works a HANDWRITTEN Flash-Lite page in a language the re-read does not serve: its cell\'s route, checked (#1346)', () => {
+    const v = judge({ page: lite({ ocr: { model: 'gemini-3.1-flash-lite', data: `<script>handwritten</script>\n${text}` } }) });
+    expect(v.verdict).toBe('auto');
+  });
+  it('works a PRINT Flash-Lite page in a language the re-read does not serve: a fresh read of the asked page (#406)', () => {
+    expect(judge({}).verdict).toBe('auto');
+    expect(judge({ page: lite({ ocr: { model: 'gemini-3.1-flash-lite', data: `<script>print</script>\n${text}` } }) }).verdict).toBe('auto');
+    expect(handwritten({ ocr: { data: '<script>mixed</script> x' } })).toBe(true);
+    expect(handwritten({ ocr: { data: '<script>print</script> x' } })).toBe(false);
+    // Not visible and outside the re-read's languages: the fresh read does not need the re-read's frame.
+    expect(cannotServe({ book: book({ visible: false }), page: lite(), lane: null })).toBeNull();
   });
   it('works the same page in a language the re-read serves, and a Sanskrit page that is not Flash-Lite or was checked by a person', () => {
     expect(judge({ book: book({ language: 'German' }) }).verdict).toBe('auto');
@@ -122,16 +135,28 @@ describe('a request open over a day with no English is named with its blocker (#
   it('names each request over the wait with its verdict reason or what the run said about its book', () => {
     const summary = { books: [{ book: 'b-a', note: 'OCR waits for a person: spread' }] };
     const lines = waitingLines({ now, summary, reqs: [req('a', 30), req('b', 50, { verdict: { verdict: 'refuse', reason: 'book is on pipeline hold' } }), req('c', 26)] });
-    expect(lines.map((l: { id: string }) => l.id)).toEqual(['a', 'b', 'c']);
-    expect(lines[0].line).toMatch(/^a Book a p7 \(30 h\) — OCR waits for a person: spread$/);
-    expect(lines[1].line).toMatch(/refuse: book is on pipeline hold$/);
+    expect(lines.map((l: { id: string }) => l.id)).toEqual(['b', 'a', 'c']);
+    expect(lines[1].line).toMatch(/^a Book a p7 \(30 h\) — OCR waits for a person: spread$/);
+    expect(lines[0].line).toMatch(/refuse: book is on pipeline hold$/);
     expect(lines[2].line).toMatch(/not reached this run$/);
   });
   it('stays quiet under the wait, once the page has English, and within a day of naming it', () => {
     expect(waitingLines({ now, summary: { books: [] }, reqs: [req('a', WAIT_HOURS - 1), req('b', 40, { translated: true }), req('c', 40, { verdict: { verdict: 'done' } })] })).toEqual([]);
-    expect(waitingLines({ now, summary: { books: [] }, paged: { a: new Date(now - 3_600_000).toISOString() }, reqs: [req('a', 40)] })).toEqual([]);
-    expect(waitingLines({ now, summary: { books: [] }, reqs: [req('a', 40, { row: { _id: 'a', reply_draft: 'Not yet.' } })] })).toEqual([]);
-    expect(waitingLines({ now, summary: { books: [] }, paged: { a: new Date(now - 25 * 3_600_000).toISOString() }, reqs: [req('a', 40)] })).toHaveLength(1);
+  });
+  it('lists EVERY waiting request each time, oldest first, marking a "not yet" reply instead of hiding it (#406: 1 named of 9)', () => {
+    const reqs = [req('a', 30), req('b', 346, { row: { _id: 'b', reply_sent_at: '2026-11-19T10:00:00Z' } }), req('c', 62, { row: { _id: 'c', reply_draft: 'Not yet.' } })];
+    const lines = waitingLines({ now, summary: { books: [] }, reqs });
+    expect(lines.map((l: { id: string }) => l.id)).toEqual(['b', 'c', 'a']);
+    expect(lines[0].line).toMatch(/\[reader told "not yet" 2026-11-19\]$/);
+    expect(lines[1].line).toMatch(/\[reply drafted\]$/);
+  });
+  it('sends the line at most once a day, whatever request came due, reading the old per-request state too', () => {
+    const waiting = [{ id: 'a', hours: 30, line: 'a' }];
+    expect(waitingDue({ now, waiting: [] })).toBe(false);
+    expect(waitingDue({ now, waiting })).toBe(true);
+    expect(waitingDue({ now, waiting, paged: { at: new Date(now - 3_600_000).toISOString() } })).toBe(false);
+    expect(waitingDue({ now, waiting, paged: { at: new Date(now - 25 * 3_600_000).toISOString() } })).toBe(true);
+    expect(waitingDue({ now, waiting, paged: { x: new Date(now - 25 * 3_600_000).toISOString(), y: new Date(now - 3_600_000).toISOString() } })).toBe(false);
   });
 });
 
@@ -188,9 +213,14 @@ describe('reader-request-lane', () => {
         expect(judge({ book: held(r) }).verdict).toBe('siku');
       }
     });
-    it('says when the Siku lane is paused, so a waiting line does not read as moving (#406)', () => {
-      expect(judge({ book: held('gpu-backlog-5660'), sikuPaused: 'STOP: spot check' }).reason).toMatch(/paused \(STOP: spot check\)$/);
-      expect(judge({ book: held('gpu-backlog-5660') }).reason).not.toMatch(/paused/);
+    it('is served HERE on the asked pages while the Siku lane is paused: a request does not wait on a stopped lane (#406)', () => {
+      const v = judge({ book: held('paddle-zh-5600-ocr-only'), sikuPaused: 'STOP: spot check' });
+      expect(v.verdict).toBe('auto');
+      // The held book is scoped to the asked pages (READER OVERRIDE): the hold stays and the rest of the book waits.
+      expect(readerHold(held('paddle-zh-5600-ocr-only'))).toBe('paddle-zh-5600-ocr-only');
+      expect(judge({ book: held('gpu-backlog-5660') }).verdict).toBe('siku');
+      // Paused, a page with no OCR is OCRed here first, like any other held book's.
+      expect(judge({ book: held('paddle-zh-5600-ocr-only'), page: { ...page, ocr: {} }, sikuPaused: 'STOP: x' }).verdict).toBe('auto');
     });
     it('still refuses a hold that is not a lane\'s, and a dark Siku book', () => {
       expect(judge({ book: held('jabir-ocr-gate-7341') })).toMatchObject({ verdict: 'refuse', reason: 'book is on pipeline hold' });
@@ -210,6 +240,10 @@ describe('reader-request-lane', () => {
   it('allows only waiting-for-a-lane holds, never a containment', () => {
     expect(LANE_HOLDS).toContain('ocr-flash-cli-7075');
     expect(LANE_HOLDS).toContain('translate-cli-7075');
+    // #406: holds that wait for a decision on a lane are overridden for the asked pages; a containment never is.
+    expect(LANE_HOLDS).toContain('paddle-print-6101');
+    expect(LANE_HOLDS).toContain('scans-only-publish-7270');
+    expect(LANE_HOLDS).not.toContain('wrong-leaf-contain-627');
     for (const r of LANE_HOLDS) expect(r).not.toMatch(/contain|invent|wrong-leaf|awaits|fabricat|poison/);
   });
 
@@ -231,5 +265,138 @@ describe('reader-request-lane', () => {
     expect(replyText({ ...base, bookDone: false, underway: false })).toBe('The page you asked about in "T" (page 9) now has an English translation.');
     expect(replyText({ ...base, bookDone: false, underway: true, alsoPages: [19] })).toMatch(/Page 19, which you also asked about, is translated too\. We are transcribing and translating the rest/);
     expect(replyText({ ...base, bookDone: false, editions: [{ year: 1584, url: 'a' }, { year: 1637, url: 'b' }] })).toMatch(/Other editions of the same work are already readable in English: 1584 \(a\) and 1637 \(b\)\./);
+  });
+});
+
+describe('the re-read takes a reader\'s asked page outside the interior (#406: p9 of a 557-page book, "queue empty")', () => {
+  it('keeps the 15%-95% rule for a sweep, and lifts it for pages named in --first only', () => {
+    expect(isInterior(9, 557)).toBe(false);
+    expect(inCorrectFrame({ id: 'p9', page_number: 9 }, 557)).toBe(false);
+    expect(inCorrectFrame({ id: 'p9', page_number: 9 }, 557, new Set(['p9']))).toBe(true);
+    expect(inCorrectFrame({ id: 'p10', page_number: 10 }, 557, new Set(['p9']))).toBe(false);
+    expect(inCorrectFrame({ id: 'p200', page_number: 200 }, 557, new Set(['p9']))).toBe(true);
+  });
+});
+
+describe('a requested page whose earlier English was refused is retried (#406: the Dutch p593, health_blocked collapsed)', () => {
+  it('relaxes the health stamp for the requested ids and output-side reasons only', () => {
+    const m = untranslatedMatch('b1', new Set(['p593']));
+    expect(m.book_id).toBe('b1');
+    expect(m['translation.health_blocked']).toBeUndefined();
+    expect(m.$and[0].$or).toEqual([{ 'translation.health_blocked': { $exists: false } }, { id: { $in: ['p593'] }, 'translation.health_blocked': { $in: RETRY_HEALTH } }]);
+    expect(m.$or).toBeDefined();   // still only pages with no English
+    expect(RETRY_HEALTH).toContain('collapsed');
+    for (const src of ['illegible_source', 'translate_gate', 'truncated']) expect(RETRY_HEALTH).not.toContain(src);
+  });
+  it('keeps every stamped page out when nothing was requested', () => {
+    expect(untranslatedMatch('b1').$and[0].$or).toEqual([{ 'translation.health_blocked': { $exists: false } }]);
+  });
+});
+
+describe('a work verdict that ends with no command says why (#406: no command was ever logged for the Dutch book)', () => {
+  const ocr = { data: Array.from({ length: 60 }, (_, i) => `woord${i} schip${i}`).join(' ') };
+  it('names each asked page\'s reason', () => {
+    const why = askedWhy([
+      { id: 'a', page_number: 593, translation: { health_blocked: 'collapsed' }, ocr },
+      { id: 'b', page_number: 678 },
+      { id: 'c', page_number: 12, translation: { health_blocked: 'illegible_source' }, ocr },
+      { id: 'd', page_number: 13, translation: { data: 'An English page, long enough to count.' }, ocr },
+      { id: 'e', page_number: 14 },
+    ], { ledger: new Set(['b']), inScope: (p: { id: string }) => p.id !== 'e' });
+    expect(why).toMatch(/p593: its earlier English was refused \(collapsed\)/);
+    expect(why).toMatch(/p678: tried by this lane in the last 24 h and not written/);
+    expect(why).toMatch(/p12: .*health_blocked: illegible_source/);
+    expect(why).not.toMatch(/p13/);
+    expect(why).toMatch(/p14: outside the pages/);
+  });
+  it('the backstop: a worked book with nothing written and no note gets one, so WAITING and STALL can name it', () => {
+    expect(silentOutcome({ ocr: 0, translated: 0, note: null, stopped: null, ran: 0 })).toMatch(/no command ran/);
+    expect(silentOutcome({ ocr: 0, translated: 0, note: null, stopped: null, ran: 2 })).toMatch(/ran 2 command/);
+    expect(silentOutcome({ ocr: 0, translated: 3, ran: 2 })).toBeNull();
+    expect(silentOutcome({ note: 'OCR waits for a person', ran: 0 })).toBeNull();
+    expect(silentOutcome({ done_already: true, ran: 0 })).toBeNull();
+    const reqs = [{ row: { _id: 'f1' }, at: '2026-11-17T22:10:00Z', book: { id: 'b1', title: 'Historie' }, page: { page_number: 593 }, verdict: { verdict: 'auto' } }];
+    const lines = waitingLines({ reqs, summary: { books: [{ book: 'b1', note: silentOutcome({ ran: 0 }) }] }, now: Date.parse('2026-11-20T11:05:00Z') });
+    expect(lines[0].line).toMatch(/p593 .* — worked, but no command ran/);
+  });
+});
+
+describe('a requested page tried and not written is retried once a day, afresh (#406: Ambones p16 waited 118 h)', () => {
+  const now = Date.parse('2026-11-26T12:00:00Z');
+  const row = (page_id: string, hoursAgo: number) => ({ page_id, at: new Date(now - hoursAgo * 3_600_000).toISOString() });
+  it('lets an asked page through after RETRY_ASKED_HOURS, keeps it out before, and keeps unasked pages out for good', () => {
+    expect(RETRY_ASKED_HOURS).toBe(24);
+    const { skip, retry } = ledgerSkip([row('asked-old', 118), row('asked-new', 3), row('other', 500)], { asked: new Set(['asked-old', 'asked-new']), now });
+    expect([...retry]).toEqual(['asked-old']);
+    expect([...skip].sort()).toEqual(['asked-new', 'other']);
+  });
+  it('judges a page by its LAST try', () => {
+    const { skip, retry } = ledgerSkip([row('p', 118), row('p', 2)], { asked: new Set(['p']), now });
+    expect(retry.size).toBe(0);
+    expect(skip.has('p')).toBe(true);
+  });
+  it('the retry reads afresh: the kept read is the one that was refused', () => {
+    const lane = { engine: 'gemini-3.8-flash+agy-cli', reader: 'scripts/batch/cli-translate.mjs', model: 'gemini-3.8-flash', row: { per_call: 4 } };
+    expect(readerArgs(lane, { ids: 'i', dir: 'd', job: 'j', fresh: true })).toContain('--fresh');
+    expect(readerArgs(lane, { ids: 'i', dir: 'd', job: 'j' })).not.toContain('--fresh');
+    expect(readerArgs({ ...lane, row: null }, { ids: 'i', dir: 'd', job: 'j', fresh: true })).toContain('--fresh');
+  });
+  it('retries the neighbour door\'s output-side refusals (#406: Krug p87, absorbs-neighbour)', () => {
+    expect(RETRY_HEALTH).toEqual(expect.arrayContaining(['absorbs-neighbour', 'neighbour-leak']));
+  });
+});
+
+describe('alreadyTold (#406)', () => {
+  it('a "not yet" sent before the English landed does not stop the mail', async () => {
+    const { alreadyTold } = await import('../../scripts/batch/reader-request-lane.mjs');
+    expect(alreadyTold({ reply_sent_at: new Date('2026-11-19T12:12:21Z') }, { translation: { updated_at: new Date('2026-11-26T11:27:05Z') } })).toBe(false);
+  });
+  it('a reply after the English, or with the English undated, does', async () => {
+    const { alreadyTold } = await import('../../scripts/batch/reader-request-lane.mjs');
+    expect(alreadyTold({ reply_sent_at: '2026-11-27T00:00:00Z' }, { translation: { updated_at: '2026-11-26T11:27:05Z' } })).toBe(true);
+    expect(alreadyTold({ reply_sent_at: '2026-11-19T00:00:00Z' }, { translation: {} })).toBe(true);
+  });
+  it('no reply yet: not told', async () => {
+    const { alreadyTold } = await import('../../scripts/batch/reader-request-lane.mjs');
+    expect(alreadyTold({}, { translation: { updated_at: '2026-11-26T11:27:05Z' } })).toBe(false);
+  });
+});
+
+describe('a refused page gets its router cell\'s route (#1346)', () => {
+  const page = (script: string) => ({ id: 'p7', page_number: 7, ocr: { model: 'gemini-3.1-flash-lite', data: `<script>${script}</script>\nशिव` } });
+  const sanskrit = { id: 'b1', language: 'Sanskrit' };
+  const table = (rows: Array<Record<string, unknown>>) => ({ name: 't', rows: new Map(rows.map((r) => [r.id as string, r])) });
+  const live = table([
+    { id: 'sanskrit-lite/manuscript', decision: 'UNTESTED (manuscript)', bound_route: null },
+    { id: 'sanskrit-lite/print', decision: 'keep (k/n)', bound_route: 'lite' },
+    { id: 'arabic-lite/print', decision: 'switch', bound_route: 'opus' },
+    { id: 'persian-lite/print', decision: 'switch', bound_route: 'agy-flash-low' },
+  ]);
+
+  it('names the cell from the language and the stored read\'s script tag', () => {
+    expect(pageCell(sanskrit, page('handwritten'))).toBe('sanskrit-lite/manuscript');
+    expect(pageCell(sanskrit, page('mixed'))).toBe('sanskrit-lite/manuscript');
+    expect(pageCell(sanskrit, page('printed'))).toBe('sanskrit-lite/print');
+    expect(pageCell({ language: 'Arabic; Persian' }, { ocr: { data: 'x' } })).toBe('arabic-lite/unknown');
+  });
+  it('an UNTESTED cell (sanskrit-lite/manuscript) gets agy, then an Opus read where agy fails the check', () => {
+    expect(refusedRoute({ book: sanskrit, page: page('handwritten'), table: live })).toMatchObject({ cell: 'sanskrit-lite/manuscript', readers: ['agy', 'opus'], route: `${AGY_ROUTE}>opus-check>opus>opus-check`, bound: null });
+  });
+  it('a cell bound to the draft the gate refuses (lite) gets the untested route, and says why', () => {
+    const r = refusedRoute({ book: sanskrit, page: page('print'), table: live });
+    expect(r).toMatchObject({ readers: ['agy', 'opus'], bound: 'lite' });
+    expect(r.why).toMatch(/binds lite, which this lane does not run/);
+  });
+  it('a cell bound to a route this lane runs gets that route alone, checked', () => {
+    expect(refusedRoute({ book: { language: 'Arabic' }, page: page('print'), table: live })).toMatchObject({ readers: ['opus'], route: 'opus>opus-check', bound: 'opus' });
+    expect(refusedRoute({ book: { language: 'Persian' }, page: page('print'), table: live })).toMatchObject({ readers: ['agy'], route: `${AGY_ROUTE}>opus-check` });   // bound to flash-low, read by the model that runs (v3 #1472)
+    expect(Object.keys(RUNNABLE_ROUTES)).toEqual(expect.arrayContaining(['agy-flash-low', AGY_ROUTE, 'opus']));
+  });
+  it('a page with no cell in the table gets the untested route', () => {
+    expect(refusedRoute({ book: { language: 'Geez' }, page: page('handwritten'), table: live })).toMatchObject({ readers: ['agy', 'opus'], why: expect.stringMatching(/^no cell geez-lite\/manuscript/) });
+  });
+  it('the live table still has sanskrit-lite/manuscript unbound (a router change would change this route: re-read #1346)', async () => {
+    const { loadCurrentTable } = await import('../../scripts/lib/router-binding.mjs');
+    expect(refusedRoute({ book: sanskrit, page: page('handwritten'), table: loadCurrentTable() }).readers).toEqual(['agy', 'opus']);
   });
 });

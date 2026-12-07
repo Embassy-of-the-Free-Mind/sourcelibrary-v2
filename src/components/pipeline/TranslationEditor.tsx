@@ -64,6 +64,7 @@ import { useIsEmbedded } from '@/hooks/useEmbedContext';
 import { shouldShowTranslationRequestCta } from '@/lib/translation-request-cta';
 import type { StoredTranslationState } from '@/lib/translation-completeness';
 import { hasNonLatinScript } from '@/lib/non-latin-scripts';
+import { citableUstcId } from '@/lib/ustc-citation';
 
 
 /** Set when the anon-gate walls a signed-out reader; null otherwise. */
@@ -124,7 +125,8 @@ function BookSearchBar({ bookId, tenantPrefix }: { bookId: string; tenantPrefix?
         const res = await fetch(`/api/books/${bookId}/search?q=${encodeURIComponent(query.trim())}&lang=${locale}`);
         if (res.ok) {
           const data = await res.json();
-          setResults(data.results || []);
+          // `absent`: only drift pages by meaning, none printing the words. Not results (#1034).
+          setResults(data.absent ? [] : data.results || []);
         }
       } catch { /* ignore */ }
       finally { setIsSearching(false); }
@@ -1791,7 +1793,7 @@ export default function TranslationEditor({
                   publisher={book.publisher}
                   placePublished={resolveImprintPlace(book)?.display}
                   format={book.format}
-                  ustcId={book.ustc_id}
+                  ustcId={citableUstcId(book) ?? undefined}
                   language={book.language}
                   doi={book.doi}
                   pageNumber={page.page_number}

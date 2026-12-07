@@ -1,0 +1,148 @@
+{
+ "ocr": {
+  "agy~haiku": {
+   "n": 54,
+   "differ_share": 1,
+   "word_diff_share": 0.387
+  },
+  "agy~sonnet": {
+   "n": 48,
+   "differ_share": 1,
+   "word_diff_share": 0.272
+  },
+  "agy~opus": {
+   "n": 54,
+   "differ_share": 1,
+   "word_diff_share": 0.274
+  },
+  "haiku~sonnet": {
+   "n": 52,
+   "differ_share": 1,
+   "word_diff_share": 0.321
+  },
+  "haiku~opus": {
+   "n": 58,
+   "differ_share": 1,
+   "word_diff_share": 0.321
+  },
+  "sonnet~opus": {
+   "n": 52,
+   "differ_share": 1,
+   "word_diff_share": 0.212
+  }
+ },
+ "translation": {
+  "agy~haiku": {
+   "n": 69,
+   "differ_share": 1,
+   "word_diff_share": 0.57
+  },
+  "agy~sonnet": {
+   "n": 69,
+   "differ_share": 1,
+   "word_diff_share": 0.503
+  },
+  "agy~opus": {
+   "n": 70,
+   "differ_share": 1,
+   "word_diff_share": 0.508
+  },
+  "haiku~sonnet": {
+   "n": 69,
+   "differ_share": 1,
+   "word_diff_share": 0.549
+  },
+  "haiku~opus": {
+   "n": 69,
+   "differ_share": 1,
+   "word_diff_share": 0.576
+  },
+  "sonnet~opus": {
+   "n": 69,
+   "differ_share": 1,
+   "word_diff_share": 0.487
+  }
+ },
+ "picture": {
+  "agy~haiku": {
+   "n": 80,
+   "differ_share": 0.762,
+   "word_diff_share": 0.725
+  },
+  "agy~sonnet": {
+   "n": 80,
+   "differ_share": 0.787,
+   "word_diff_share": 0.703
+  },
+  "agy~opus": {
+   "n": 80,
+   "differ_share": 0.838,
+   "word_diff_share": 0.69
+  },
+  "haiku~sonnet": {
+   "n": 80,
+   "differ_share": 0.762,
+   "word_diff_share": 0.684
+  },
+  "haiku~opus": {
+   "n": 80,
+   "differ_share": 0.825,
+   "word_diff_share": 0.752
+  },
+  "sonnet~opus": {
+   "n": 80,
+   "differ_share": 0.813,
+   "word_diff_share": 0.668
+  }
+ },
+ "categorize": {
+  "agy~haiku": {
+   "n": 60,
+   "differ_share": 0.817,
+   "word_diff_share": 0.254
+  },
+  "agy~sonnet": {
+   "n": 60,
+   "differ_share": 0.85,
+   "word_diff_share": 0.254
+  },
+  "agy~opus": {
+   "n": 60,
+   "differ_share": 0.9,
+   "word_diff_share": 0.285
+  },
+  "haiku~sonnet": {
+   "n": 60,
+   "differ_share": 0.85,
+   "word_diff_share": 0.269
+  },
+  "haiku~opus": {
+   "n": 60,
+   "differ_share": 0.9,
+   "word_diff_share": 0.354
+  },
+  "sonnet~opus": {
+   "n": 60,
+   "differ_share": 0.85,
+   "word_diff_share": 0.264
+  }
+ },
+ "summary": {
+  "agy~haiku": {
+   "n": 15,
+   "differ_share": 1,
+   "word_diff_share": 0.854
+  },
+  "agy~sonnet": {
+   "n": 14,
+   "differ_share": 1,
+   "word_diff_share": 0.853
+  },
+  "haiku~sonnet": {
+   "n": 14,
+   "differ_share": 1,
+   "word_diff_share": 0.813
+  }
+ },
+ "note": "Word-level edit distance over the first 2500 tokens of each output; picture records over all their string fields; categorize over the sorted labels. Repeated runs of the same engine were not made, so the within-engine floor is not in this table."
+}

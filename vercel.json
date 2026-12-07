@@ -3,39 +3,5 @@
   "ignoreCommand": "node scripts/vercel-ignore-build.mjs",
   "git": {
     "deploymentEnabled": { "**": false, "release": true, "preview/**": true }
-  },
-  "crons": [
-    {
-      "path": "/api/cron/warm",
-      "schedule": "0 4 * * *"
-    },
-    {
-      "path": "/api/cron/collection-health",
-      "schedule": "0 3 * * *"
-    },
-    {
-      "path": "/api/cron/sync-bph-sl-book-ids",
-      "schedule": "0 */6 * * *"
-    },
-    {
-      "path": "/api/cron/sync-catalog-sl-book-ids",
-      "schedule": "30 */6 * * *"
-    },
-    {
-      "path": "/api/cron/enrich-entities",
-      "schedule": "15 2 * * *"
-    },
-    {
-      "path": "/api/cron/storage-stats",
-      "schedule": "45 3 * * *"
-    },
-    {
-      "path": "/api/cron/dashboard-snapshot",
-      "schedule": "20 * * * *"
-    },
-    {
-      "path": "/api/cron/scheduler-liveness",
-      "schedule": "25 * * * *"
-    }
-  ]
+  }
 }

@@ -1,0 +1,19 @@
+<scan-quality>good</scan-quality>
+<language>Literary Chinese (hanmun)</language>
+<script>printed</script>
+<page-type>text</page-type>
+<meta>Fold strip (版心) at the left edge is only partly visible; it seems to show 卷三 and a leaf number, possibly 十六, which cannot be read with confidence. A few small ink spots in columns 8–9.</meta>
+<warning>The fold strip at the left edge is cut off, so the chapter and leaf number are not recorded. In column 8 the character after 殿 is printed in a form like 工, and it is transcribed as printed.</warning>
+
+金州韋指揮宅畫鷹鳥走筆
+坐客咨嗟看畫鷹風霜滿壁欲揚翎君王羽獵
+鍾山下賤介何時獻海青
+聞角
+畫角吹殘入渺茫高空過鴈亦回翔一聲半夜
+梅花弄斷盡遼東壯士腸
+安市城懷古
+黃金殿工坐垂衣百戰雄心不自持想見太宗
+親駕日宛如馮婦下車時
+楊子江
+
+<vocab>韋指揮, 畫鷹, 海青, 鍾山, 羽獵, 畫角, 梅花弄, 遼東, 安市城, 懷古, 太宗, 馮婦, 楊子江</vocab>

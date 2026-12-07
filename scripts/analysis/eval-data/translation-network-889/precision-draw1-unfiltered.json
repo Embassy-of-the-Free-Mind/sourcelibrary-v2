@@ -1,0 +1,271 @@
+{
+ "generated": "2026-11-24T19:00:12.871Z",
+ "drawn": 200,
+ "read": 200,
+ "match": {
+  "all": {
+   "k": 145,
+   "n": 189,
+   "p": 0.7671957671957672,
+   "lo": 0.701986788643697,
+   "hi": 0.8217591251010552
+  },
+  "matched": {
+   "k": 110,
+   "n": 146,
+   "p": 0.7534246575342466,
+   "lo": 0.6776086697612577,
+   "hi": 0.8162461742873911
+  },
+  "statement_only": {
+   "k": 35,
+   "n": 43,
+   "p": 0.813953488372093,
+   "lo": 0.6738270676469403,
+   "hi": 0.9025836441989402
+  },
+  "rule:earliest": {
+   "k": 42,
+   "n": 68,
+   "p": 0.6176470588235294,
+   "lo": 0.49880494200915176,
+   "hi": 0.7239072470289543
+  },
+  "rule:agy": {
+   "k": 39,
+   "n": 46,
+   "p": 0.8478260869565217,
+   "lo": 0.7177558259368491,
+   "hi": 0.9242781376598252
+  },
+  "rule:composition": {
+   "k": 7,
+   "n": 9,
+   "p": 0.7777777777777778,
+   "lo": 0.4525833436728054,
+   "hi": 0.9367762376877727
+  },
+  "rule:statement": {
+   "k": 57,
+   "n": 66,
+   "p": 0.8636363636363636,
+   "lo": 0.7607018517959349,
+   "hi": 0.9265676265665311
+  }
+ },
+ "direction_given_match": {
+  "all": {
+   "k": 128,
+   "n": 145,
+   "p": 0.8827586206896552,
+   "lo": 0.8202600378070131,
+   "hi": 0.9254992122951089
+  },
+  "matched": {
+   "k": 101,
+   "n": 110,
+   "p": 0.9181818181818182,
+   "lo": 0.8517805850797745,
+   "hi": 0.9563598486456827
+  },
+  "statement_only": {
+   "k": 27,
+   "n": 35,
+   "p": 0.7714285714285715,
+   "lo": 0.6098236221989801,
+   "hi": 0.879342632538209
+  },
+  "rule:earliest": {
+   "k": 39,
+   "n": 42,
+   "p": 0.9285714285714286,
+   "lo": 0.8099028671147483,
+   "hi": 0.9754100364488272
+  },
+  "rule:agy": {
+   "k": 38,
+   "n": 39,
+   "p": 0.9743589743589743,
+   "lo": 0.8681871352137286,
+   "hi": 0.9954594139347627
+  },
+  "rule:composition": {
+   "k": 6,
+   "n": 7,
+   "p": 0.8571428571428571,
+   "lo": 0.48686549668097007,
+   "hi": 0.9743210440510253
+  },
+  "rule:statement": {
+   "k": 45,
+   "n": 57,
+   "p": 0.7894736842105263,
+   "lo": 0.6671363132153347,
+   "hi": 0.875255734331081
+  }
+ },
+ "both": {
+  "all": {
+   "k": 128,
+   "n": 189,
+   "p": 0.6772486772486772,
+   "lo": 0.607635477492768,
+   "hi": 0.7397999306349389
+  },
+  "matched": {
+   "k": 101,
+   "n": 146,
+   "p": 0.6917808219178082,
+   "lo": 0.612765026646813,
+   "hi": 0.7609629634440562
+  },
+  "statement_only": {
+   "k": 27,
+   "n": 43,
+   "p": 0.627906976744186,
+   "lo": 0.47859538265273166,
+   "hi": 0.7562386110622568
+  },
+  "rule:earliest": {
+   "k": 39,
+   "n": 68,
+   "p": 0.5735294117647058,
+   "lo": 0.455165693769645,
+   "hi": 0.6840294243791712
+  },
+  "rule:agy": {
+   "k": 38,
+   "n": 46,
+   "p": 0.8260869565217391,
+   "lo": 0.6927636765607748,
+   "hi": 0.9091431643111074
+  },
+  "rule:composition": {
+   "k": 6,
+   "n": 9,
+   "p": 0.6666666666666666,
+   "lo": 0.35419734749908977,
+   "hi": 0.879418401317257
+  },
+  "rule:statement": {
+   "k": 45,
+   "n": 66,
+   "p": 0.6818181818181818,
+   "lo": 0.5621232331830929,
+   "hi": 0.78151150599814
+  }
+ },
+ "unsure": {
+  "all": 11,
+  "matched": 9,
+  "statement_only": 2,
+  "rule:earliest": 3,
+  "rule:agy": 6,
+  "rule:composition": 0,
+  "rule:statement": 2
+ },
+ "direction_errors": [
+  {
+   "id": "P013",
+   "claimed": "Latin",
+   "true_source": "German",
+   "rule": "earliest"
+  },
+  {
+   "id": "P017",
+   "claimed": "German",
+   "true_source": "French",
+   "rule": "statement"
+  },
+  {
+   "id": "P027",
+   "claimed": "Spanish",
+   "true_source": "Portuguese",
+   "rule": "statement"
+  },
+  {
+   "id": "P040",
+   "claimed": "Hebrew",
+   "true_source": "French",
+   "rule": "statement"
+  },
+  {
+   "id": "P084",
+   "claimed": "Arabic",
+   "true_source": "French",
+   "rule": "statement"
+  },
+  {
+   "id": "P087",
+   "claimed": "Spanish",
+   "true_source": "Italian",
+   "rule": "statement"
+  },
+  {
+   "id": "P100",
+   "claimed": "Latin",
+   "true_source": "Greek",
+   "rule": "statement"
+  },
+  {
+   "id": "P105",
+   "claimed": "French",
+   "true_source": null,
+   "rule": "earliest"
+  },
+  {
+   "id": "P110",
+   "claimed": "German",
+   "true_source": "Latin",
+   "rule": "statement"
+  },
+  {
+   "id": "P124",
+   "claimed": "Greek",
+   "true_source": "Latin",
+   "rule": "statement"
+  },
+  {
+   "id": "P132",
+   "claimed": "French",
+   "true_source": "Spanish",
+   "rule": "statement"
+  },
+  {
+   "id": "P138",
+   "claimed": "Dutch",
+   "true_source": null,
+   "rule": "earliest"
+  },
+  {
+   "id": "P164",
+   "claimed": "French",
+   "true_source": "Latin",
+   "rule": "statement"
+  },
+  {
+   "id": "P165",
+   "claimed": "Latin",
+   "true_source": "French",
+   "rule": "agy"
+  },
+  {
+   "id": "P166",
+   "claimed": "Greek",
+   "true_source": "French",
+   "rule": "statement"
+  },
+  {
+   "id": "P170",
+   "claimed": "Spanish",
+   "true_source": "Italian",
+   "rule": "statement"
+  },
+  {
+   "id": "P196",
+   "claimed": "Greek",
+   "true_source": "Latin",
+   "rule": "composition"
+  }
+ ]
+}

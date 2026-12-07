@@ -1,0 +1,20 @@
+<warning>Small ink reading marks (dots) are printed or written beside the characters along the column rules; per the rules they are not transcribed. A stray handwritten ink stroke crosses 長 in the first column, and there is another near the bottom of the last column. The fold strip at the right edge is cut off and only partly legible.</warning>
+<scan-quality>good</scan-quality>
+<language>Literary Chinese (hanmun)</language>
+<script>printed</script>
+<page-type>text</page-type>
+<header>陶詩中</header>
+<page-num><unclear>十</unclear></page-num>
+
+疇昔苦長飢投耒去學仕將養不得節凍
+餒固纏己是時向立年志意多所恥遂盡
+介然分終死歸田里冉冉星氣流亭亭復
+一紀世路廓悠悠楊朱所以止雖無揮金
+事濁酒聊可恃
+其二十
+羲農去我久舉世少復真汲汲魯中叟弥
+縫使其淳鳳鳥雖不至禮樂暫得新洙泗
+輟微響漂流逮狂秦詩書復何罪一朝成
+灰塵區區諸老翁為事誠殷勤如何絕世
+
+<vocab>陶淵明, 飲酒, 楊朱, 羲農, 魯中叟, 鳳鳥, 禮樂, 洙泗, 狂秦, 詩書, 濁酒, 歸田里</vocab>

@@ -45,7 +45,9 @@ hdr() {  # $1 header name, $2 brief: its value from the first 15 lines
 record() {
   local event=$1 name=$2 brief=$3 ts via from_ip from_box session disp why title acct
   ts=$(date -u +%FT%TZ)
-  from_ip=${SSH_CLIENT%% *}
+  # `:-` matters: this file runs under `set -u`, and a job runner on main lives in a tmux server with no SSH
+  # variables, so a bare $SSH_CLIENT killed every done/stopped/moved record there (#1863).
+  from_ip=${SSH_CLIENT:-}; from_ip=${from_ip%% *}
   if [ -n "${SSH_ORIGINAL_COMMAND:-}" ]; then via=box-rpc; elif [ -n "$from_ip" ]; then via=ssh; else via=local; fi
   from_box=""; [ -n "$from_ip" ] && from_box=$(box_of_ip "$from_ip")
   disp=$(grep -m1 -iE '^Dispatched-by:' "$brief" 2>/dev/null | sed -E 's/^[^:]*:[[:space:]]*//')
@@ -56,18 +58,36 @@ record() {
   why=$(printf '%s' "$why" | cut -c1-400)
   title=$(grep -m1 -E '^# ' "$brief" 2>/dev/null | sed 's/^# //' | cut -c1-160)
   acct=$(python3 -c 'import json,os,sys; d=os.environ.get("CLAUDE_CONFIG_DIR"); p=os.path.join(d,".claude.json") if d else os.path.expanduser("~/.claude.json"); print(((json.load(open(p)).get("oauthAccount") or {}).get("emailAddress") or ""))' 2>/dev/null)
+  # The login's weekly % at this moment (climits meter on the box), so a job's done minus its start says how much of
+  # the week it shared in (#1863). Empty when the meter is missing or older than 30 min.
+  local wk=""
+  wk=$(python3 -c '
+import json, os, sys, time
+f = os.environ.get("JOB_LEDGER_LIMITS", "/root/.claude-limits/latest.json")
+if time.time() - os.path.getmtime(f) > 1800: sys.exit()
+d = json.load(open(f))
+for a in d.get("accounts", []):
+    if a.get("email") == sys.argv[1] and a.get("ok"):
+        for l in a.get("limits", []):
+            if l.get("key") == "weekly_all:all": print(int(l.get("percent") or 0))
+' "$acct" 2>/dev/null | head -1)
   local json
-  json=$(EV="$event" NM="$name" TS="$ts" BX="$(box_name)" VIA="$via" FIP="$from_ip" FBX="$from_box" \
+  json=$(WK="$wk" EV="$event" NM="$name" TS="$ts" BX="$(box_name)" VIA="$via" FIP="$from_ip" FBX="$from_box" \
     SES="$session" DISP="$disp" WHY="$why" TTL="$title" ACCT="$acct" USR="${SUDO_USER:-${USER:-}}" \
     LANDS="$(hdr Lands "$brief")" ROUTE="$(hdr Route "$brief")" \
-    SHA="$(sha256sum "$brief" 2>/dev/null | cut -c1-12)" BRIEF="$brief" python3 -c '
+    TOK="${JOB_LEDGER_TOKENS:-}" SHA="$(sha256sum "$brief" 2>/dev/null | cut -c1-12)" BRIEF="$brief" python3 -c '
 import json, os
 e = os.environ
 r = {"ts": e["TS"], "event": e["EV"], "job": e["NM"], "box": e["BX"], "title": e["TTL"], "lands": e["LANDS"],
      "route": e["ROUTE"], "why": e["WHY"], "account": e["ACCT"],
+     "week_pct": int(e["WK"]) if e["WK"].isdigit() else None,
      "launcher": {"via": e["VIA"], "from_box": e["FBX"], "from_ip": e["FIP"], "user": e["USR"],
                   "session": e["SES"], "dispatched_by": e["DISP"]},
      "brief": {"path": e["BRIEF"], "sha256_12": e["SHA"]}}
+# An end record carries the token total of the job (#1879, job-tokens.mjs): subscription work bills nothing, tokens are its cost.
+try: tok = json.loads(e.get("TOK") or "null")
+except ValueError: tok = None
+if tok is not None: r["tokens"] = tok
 print(json.dumps(r, ensure_ascii=False))') || return 0
   mkdir -p "$SPOOL" 2>/dev/null || return 0
   echo "$json" >> "$JD/ledger.jsonl"
@@ -124,7 +144,9 @@ for l in sys.stdin:
     src = L.get("via", "?") + (" from " + L["from_box"] if L.get("from_box") else "")
     if who:
         src += "; " + who
-    print("%s  %-7s %s on %s (%s) -> %s" % (r["ts"], r["event"], r["job"], r["box"], src, r.get("lands") or "-"))
+    wk = r.get("week_pct")
+    acct = (" [%s %s%%]" % (r.get("account") or "?", wk)) if wk is not None else ""
+    print("%s  %-7s %s on %s (%s) -> %s%s" % (r["ts"], r["event"], r["job"], r["box"], src, r.get("lands") or "-", acct))
     if r["event"] == "start":
         if r.get("route"):
             print("      route: " + r["route"])

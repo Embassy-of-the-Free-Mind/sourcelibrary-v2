@@ -25,18 +25,69 @@
  *   - Single sample per book is noisy but cheap; default of 3 gives a
  *     decent estimate and is what the page-side variant probe also uses.
  *
+ * Incremental probing (v3#1041, same pattern as r2-coverage-snapshot.mjs).
+ * Each book's last result lives in `gallery_coverage_probes` (one doc per
+ * book). A run probes only books never probed, books whose gallery_images
+ * count changed since their last probe, and a rotating slice of the rest
+ * sized so every book is re-checked about every ROTATION_DAYS (the slice is
+ * 1/(ROTATION_DAYS × RUNS_PER_DAY) of the books; the cron runs twice a day).
+ * The library figures are over every book's latest result. `--full-probe`
+ * probes every book (the old behaviour).
+ *
+ * Alarm: when the library ok_pct falls more than ALARM_DROP_OK_PCT points
+ * against the previous snapshot, it pages ntfy.
+ *
  * Usage
  *   set -a; source .env.production.local; set +a; \
  *     node scripts/workers/gallery-coverage-snapshot.mjs
  *   node scripts/workers/gallery-coverage-snapshot.mjs --samples=5 --concurrency=15
+ *   node scripts/workers/gallery-coverage-snapshot.mjs --full-probe     # probe every book
+ *   node scripts/workers/gallery-coverage-snapshot.mjs --rotation-days=30 --runs-per-day=2
+ *   node scripts/workers/gallery-coverage-snapshot.mjs --no-alarm       # never page (manual runs)
  *
- * Cron suggestion
- *   Every 12h alongside the r2-coverage snapshot.
+ * Cron: 45 3,15 * * * on main.
  */
 import { MongoClient } from 'mongodb';
+import { ntfyPost } from '../lib/ntfy-send.mjs';
 
 const MONGODB_URI = process.env.MONGODB_URI;
-if (!MONGODB_URI) { console.error('MONGODB_URI not set'); process.exit(1); }
+const FULL_PROBE = process.argv.includes('--full-probe');
+const ROTATION_DAYS = Math.max(1, parseInt(process.argv.find(a => a.startsWith('--rotation-days='))?.split('=')[1] || '30', 10));
+const RUNS_PER_DAY = Math.max(1, parseInt(process.argv.find(a => a.startsWith('--runs-per-day='))?.split('=')[1] || '2', 10));
+const ALARM = !process.argv.includes('--no-alarm');
+const PROBES_COLLECTION = 'gallery_coverage_probes';
+// The library figure is a mean of ~3 samples per book over thousands of books;
+// a fall of more than a point is a real loss, not sampling noise.
+const ALARM_DROP_OK_PCT = 1.0;
+
+/**
+ * Which books to probe this run. `candidates` are { _id: bookId, n: galleryRows };
+ * `ledger` maps book id → its last probe doc ({ probed_at, n }). Pure, for tests.
+ */
+export function selectGalleryBooks(candidates, ledger, { full = false, rotationDays = 30, runsPerDay = 2 } = {}) {
+  if (full) return { selected: candidates, reasons: { full: candidates.length, new: 0, changed: 0, rotation: 0 } };
+  const reasons = { full: 0, new: 0, changed: 0, rotation: 0 };
+  const selected = [];
+  const unchanged = [];
+  for (const c of candidates) {
+    const prev = ledger.get(c._id);
+    if (!prev) { selected.push(c); reasons.new += 1; continue; }
+    if (prev.n !== c.n) { selected.push(c); reasons.changed += 1; continue; }
+    unchanged.push(c);
+  }
+  unchanged.sort((a, b) => new Date(ledger.get(a._id).probed_at) - new Date(ledger.get(b._id).probed_at));
+  const quota = Math.ceil(candidates.length / (rotationDays * runsPerDay));
+  for (const c of unchanged.slice(0, quota)) { selected.push(c); reasons.rotation += 1; }
+  return { selected, reasons };
+}
+
+/** Alarm line when the library ok share fell past the threshold; null otherwise. Pure. */
+export function galleryCoverageDrop(prev, next) {
+  const a = prev?.library?.ok_pct;
+  const b = next?.library?.ok_pct;
+  if (typeof a !== 'number' || typeof b !== 'number') return null;
+  return a - b > ALARM_DROP_OK_PCT ? `sampled gallery images present: ${a}% → ${b}%` : null;
+}
 
 const SAMPLES = parseInt(process.argv.find(a => a.startsWith('--samples='))?.split('=')[1] || '3', 10);
 // undici default agent has ~10 connections per origin. Each book probes
@@ -44,12 +95,14 @@ const SAMPLES = parseInt(process.argv.find(a => a.startsWith('--samples='))?.spl
 // the pool budget — 20 × 3 = 60 concurrent requests is comfortable.
 const CONCURRENCY = parseInt(process.argv.find(a => a.startsWith('--concurrency='))?.split('=')[1] || '20', 10);
 const HEAD_TIMEOUT_MS = 12_000;
+// Named so the edge log counts these probes as our own, not as `node` (v3#1041).
+const USER_AGENT = 'SourceLibrary-gallery-coverage-snapshot/1.0 (+https://sourcelibrary.org)';
 
 async function headOnce(url) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), HEAD_TIMEOUT_MS);
   try {
-    const r = await fetch(url, { method: 'HEAD', signal: ctl.signal });
+    const r = await fetch(url, { method: 'HEAD', signal: ctl.signal, headers: { 'User-Agent': USER_AGENT } });
     return r.ok ? 'ok' : (r.status === 404 ? 'missing' : 'error');
   } catch {
     return 'error';
@@ -77,6 +130,7 @@ async function probeBook(db, bookId, samples) {
 }
 
 async function run() {
+  if (!MONGODB_URI) { console.error('MONGODB_URI not set'); process.exit(1); }
   const client = new MongoClient(MONGODB_URI, { socketTimeoutMS: 1800000 });
   await client.connect();
   const db = client.db('bookstore');
@@ -109,14 +163,43 @@ async function run() {
   const partialBooks = [];
   const noCoverageBooks = [];
 
-  // Process books in batches of CONCURRENCY
-  for (let i = 0; i < candidates.length; i += CONCURRENCY) {
-    const batch = candidates.slice(i, i + CONCURRENCY);
-    const results = await Promise.all(batch.map(c => probeBook(db, c._id, SAMPLES)));
+  // Probe only the books that need it; each result replaces that book's ledger
+  // doc. A book whose every sample errored keeps its old doc (and probed_at),
+  // so it is tried again next run.
+  const probesCol = db.collection(PROBES_COLLECTION);
+  const ledger = new Map();
+  for await (const d of probesCol.find({}).batchSize(5000)) ledger.set(d._id, d);
+  const { selected, reasons } = selectGalleryBooks(candidates.filter(c => c._id), ledger, { full: FULL_PROBE, rotationDays: ROTATION_DAYS, runsPerDay: RUNS_PER_DAY });
+  console.log(`  probing ${selected.length} of ${candidates.length} books (new ${reasons.new}, changed ${reasons.changed}, rotation ${reasons.rotation}${FULL_PROBE ? ', --full-probe' : ''})`);
 
+  let probeRequests = 0;
+  for (let i = 0; i < selected.length; i += CONCURRENCY) {
+    const batch = selected.slice(i, i + CONCURRENCY);
+    const results = await Promise.all(batch.map(c => probeBook(db, c._id, SAMPLES)));
+    const ops = [];
     for (let j = 0; j < batch.length; j++) {
-      const c = batch[j];
       const r = results[j];
+      probeRequests += r.sampled;
+      if (r.sampled > 0 && r.error === r.sampled) continue;
+      const doc = { probed_at: new Date(), n: batch[j].n, ...r };
+      ledger.set(batch[j]._id, { _id: batch[j]._id, ...doc });
+      ops.push({ replaceOne: { filter: { _id: batch[j]._id }, replacement: doc, upsert: true } });
+    }
+    if (ops.length) await probesCol.bulkWrite(ops, { ordered: false });
+    const done = Math.min(i + CONCURRENCY, selected.length);
+    process.stderr.write(`\r  probed ${done}/${selected.length} books`);
+  }
+  process.stderr.write('\n');
+
+  // Library figures over every book's latest result.
+  let oldestProbe = null;
+  let booksCounted = 0;
+  {
+    for (const c of candidates) {
+      const r = ledger.get(c._id);
+      if (!r) continue;
+      booksCounted += 1;
+      if (!oldestProbe || new Date(r.probed_at) < oldestProbe) oldestProbe = new Date(r.probed_at);
       const meta = bookMeta.get(c._id);
       const provider = meta?.image_source?.provider || 'unknown';
 
@@ -152,11 +235,7 @@ async function run() {
       else if (okRatio === 0) noCoverageBooks.push(bookRecord);
       else partialBooks.push(bookRecord);
     }
-
-    const done = Math.min(i + CONCURRENCY, candidates.length);
-    process.stderr.write(`\r  probed ${done}/${candidates.length} books (${totalOk}/${totalSampled} samples ok)`);
   }
-  process.stderr.write('\n');
 
   // Rank lists by impact (most gallery_rows on the broken side first)
   noCoverageBooks.sort((a, b) => b.gallery_rows - a.gallery_rows);
@@ -166,9 +245,12 @@ async function run() {
     _id: 'gallery_coverage_snapshot',
     computed_at: new Date(),
     computation_ms: Date.now() - start,
-    settings: { samples_per_book: SAMPLES, concurrency: CONCURRENCY },
+    settings: { samples_per_book: SAMPLES, concurrency: CONCURRENCY, rotation_days: ROTATION_DAYS, runs_per_day: RUNS_PER_DAY },
+    // books_probed = books the figures cover (latest result per book);
+    // probed_this_run = books actually probed this run.
+    probe_run: { probed_this_run: selected.length, selection: reasons, head_requests: probeRequests, oldest_probe_at: oldestProbe },
     library: {
-      books_probed: candidates.length,
+      books_probed: booksCounted,
       total_gallery_rows: candidates.reduce((s, c) => s + c.n, 0),
       samples_total: totalSampled,
       samples_ok: totalOk,
@@ -188,11 +270,29 @@ async function run() {
     partial_books_count: partialBooks.length,
   };
 
+  const previous = await db.collection('system_config').findOne({ _id: 'gallery_coverage_snapshot' });
+
   await db.collection('system_config').replaceOne(
     { _id: 'gallery_coverage_snapshot' },
     snapshot,
     { upsert: true }
   );
+
+  // Compared with the run before, so a drop pages once, on the run it appears.
+  const drop = galleryCoverageDrop(previous, snapshot);
+  if (drop) {
+    console.log(`  COVERAGE FELL: ${drop}`);
+    if (ALARM) {
+      try {
+        await ntfyPost(null, {
+          headers: { Title: 'Gallery image coverage fell', Priority: '4', Tags: 'warning' },
+          body: `${drop}\nSince ${previous.computed_at?.toISOString?.() ?? 'the previous snapshot'}. https://sourcelibrary.org/admin/r2-coverage`,
+        });
+      } catch (err) {
+        console.error(`  ntfy failed: ${err.message}`);
+      }
+    }
+  }
 
   const elapsed = ((Date.now() - start) / 1000).toFixed(1);
   console.log(`[gallery-coverage-snapshot] Done in ${elapsed}s`);
@@ -207,4 +307,6 @@ async function run() {
   await client.close();
 }
 
-run().catch(err => { console.error(err); process.exit(1); });
+if (import.meta.url === `file://${process.argv[1]}`) {
+  run().catch(err => { console.error(err); process.exit(1); });
+}

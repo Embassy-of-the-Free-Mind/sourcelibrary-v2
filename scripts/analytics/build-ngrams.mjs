@@ -41,6 +41,7 @@ import zlib from 'node:zlib';
 import readline from 'node:readline';
 import { once } from 'node:events';
 import { getScriptClient } from '../lib/mongo.mjs';
+import { newPgClient } from '../lib/pg-client.mjs';
 import { stripEditorialWrappers } from '../lib/strip-editorial-wrappers.mjs';
 import {
   tokenize, stripApparatusTags, ORIGINAL_LANGUAGE_CORPUS, MAX_NGRAM_N,
@@ -279,8 +280,7 @@ END $pol$;
 `;
 
 async function load() {
-  const { default: pg } = await import('pg');
-  const pgc = new pg.Client({ connectionString: process.env.SUPABASE_DB_URL });
+  const pgc = newPgClient();
   await pgc.connect();
   await pgc.query('SET statement_timeout = 0'); // PgBouncer: SET after connect
 

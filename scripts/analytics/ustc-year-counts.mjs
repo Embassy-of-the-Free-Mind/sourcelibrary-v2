@@ -22,6 +22,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { newPgClient } from '../lib/pg-client.mjs';
 
 const OUT = path.join(
   path.dirname(fileURLToPath(import.meta.url)), '..', '..',
@@ -38,8 +39,7 @@ if (!process.env.SUPABASE_DB_URL) {
   process.exit(1);
 }
 
-const { default: pg } = await import('pg');
-const pgc = new pg.Client({ connectionString: process.env.SUPABASE_DB_URL });
+const pgc = newPgClient();
 await pgc.connect();
 await pgc.query('SET statement_timeout = 0'); // PgBouncer: SET after connect
 

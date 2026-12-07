@@ -14,7 +14,7 @@ import path from 'path';
 const state = vi.hoisted(() => ({ db: null as any }));
 vi.mock('@/lib/mongodb', () => ({ getDb: vi.fn(async () => state.db) }));
 
-import { neighbourVerdict, checkNeighbours, sharedRun, LEAK_MIN_CHARS, openingEcho, ECHO_MIN_SHARE } from '../../scripts/lib/neighbour-guard.mjs';
+import { neighbourVerdict, checkNeighbours, bookLengthRatioK, sharedRun, LEAK_MIN_CHARS, openingEcho, ECHO_MIN_SHARE } from '../../scripts/lib/neighbour-guard.mjs';
 import { sharedRun as auditSharedRun, LEAK_MIN_CHARS as AUDIT_MIN } from '../../scripts/audit/translation-page-boundaries.mjs';
 import { writePageTranslation, neighbourGate } from '../../scripts/lib/translate-core.mjs';
 import { writePageTranslation as writeTs } from '@/lib/translate-write';
@@ -205,6 +205,29 @@ describe('checkNeighbours', () => {
   it('returns no verdict for a page with no page_number', async () => {
     const { db } = makeDb([]);
     expect(await checkNeighbours(db, { page: { id: 'x', book_id: 'b' }, text: 'x', ocr: 'y' })).toEqual({ refuse: false });
+  });
+});
+
+describe('bookLengthRatioK — only English made from the OCR the page holds', () => {
+  // Ein Yaakov after its zoned re-read (2026-11-26): 89 of 113 translated pages kept English made from the old,
+  // shorter OCR; with them K read -0.15, without them 0.61, and complete new pages were refused as absorbs-neighbour.
+  const stubDb = (rows: object[]) => ({ collection: () => ({ aggregate: () => ({ toArray: async () => rows }) }) });
+  const OLD = new Date('2026-04-01'), NEW = new Date('2026-11-23');
+  const fresh = (i: number) => ({ type: 'text', src: 10000, en: 18000 + i, ocrAt: NEW, trAt: new Date(NEW.getTime() + 3600e3) });
+  const stale = (i: number) => ({ type: 'text', src: 10000, en: 8000 + i, ocrAt: NEW, trAt: OLD });
+  it('leaves stale pairs out of the median', async () => {
+    const rows = [...Array.from({ length: 5 }, (_, i) => fresh(i)), ...Array.from({ length: 20 }, (_, i) => stale(i))];
+    const k = await bookLengthRatioK(stubDb(rows), 'k-stale-test-1');
+    expect(k).toBeCloseTo(Math.log(1.8), 2);
+  });
+  it('a page whose OCR has no date is not stale (nothing newer exists), and an undated translation over a dated OCR is', async () => {
+    const rows = [{ type: 'text', src: 10000, en: 20000, ocrAt: null, trAt: null }, { type: 'text', src: 10000, en: 20000, ocrAt: null, trAt: OLD },
+      { type: 'text', src: 10000, en: 20000, ocrAt: NEW, trAt: NEW }, { type: 'text', src: 10000, en: 5000, ocrAt: NEW, trAt: null }];
+    expect(await bookLengthRatioK(stubDb(rows), 'k-stale-test-2')).toBeCloseTo(Math.log(2), 2);
+  });
+  it('returns null when fewer than 3 current pairs remain, so the length check is skipped rather than guessed', async () => {
+    const rows = [fresh(0), fresh(1), ...Array.from({ length: 10 }, (_, i) => stale(i))];
+    expect(await bookLengthRatioK(stubDb(rows), 'k-stale-test-3')).toBeNull();
   });
 });
 

@@ -1,0 +1,255 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "prompt",
+  "issue": 1032,
+  "stage": "ocr",
+  "languages": [
+   "la"
+  ],
+  "baseline": "B",
+  "arms": [
+   "B",
+   "F",
+   "F2",
+   "G",
+   "C"
+  ],
+  "arm_notes": {
+   "B": "agy gemini-3.8-flash-low, live OCR prompt 19.3 (#1004's kept read)",
+   "F": "agy, live prompt + the whole checked transcription of p.5 appended as a worked example",
+   "F2": "agy, live prompt + ~460-word excerpt of p.5 placed before the rules, END OF EXAMPLE line, x/r numeral rule",
+   "G": "agy, as F + the p.5 scan as a second image (eval-only cli-ocr --example-image)",
+   "C": "Opus 5.5, live prompt (#1004's kept read)"
+  },
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null,
+   "judge_arms_per_call": 5
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": "#1004 step 2 judge (3-arm call) on the same B and C reads: 24 repeat rows"
+  },
+  "feeds": "route",
+  "router_evidence": "none — no glossed sub-cell exists in rules.json (#1005); this is a within-book prompt test, not a cell draw",
+  "accept_rule": "main text and commentary present, no loop, invented + wrong numbers <= 9 (1.5 x Opus's #1004 rate)",
+  "waive": {
+   "R1": "the question is within one book (the Speculum, the only book with a checked example page and an answer key); 12 pages of one book, by design of #1032",
+   "R3": "the brief reuses #1004's judge unchanged (all arms in one call); its flags were checked against the scan by eye on p.52 in #1004 and again here (3 per arm, 15/15 printed as the judge says)"
+  }
+ },
+ "judges": {
+  "opus": {
+   "cells": {
+    "latin-glossed-print": {
+     "routes": {
+      "B": {
+       "n": 12,
+       "books": 1,
+       "unjudged": 0,
+       "accept": "2/12",
+       "accept_wilson": [
+        0.047,
+        0.448
+       ],
+       "accept_by_book": [
+        0,
+        0.417
+       ],
+       "wrong_text_pages": "2/12",
+       "wrong_text_wilson": [
+        0.047,
+        0.448
+       ],
+       "fidelity_mean": -16,
+       "counts": false
+      },
+      "F": {
+       "n": 12,
+       "books": 1,
+       "unjudged": 0,
+       "accept": "1/12",
+       "accept_wilson": [
+        0.015,
+        0.354
+       ],
+       "accept_by_book": [
+        0,
+        0.25
+       ],
+       "wrong_text_pages": "2/12",
+       "wrong_text_wilson": [
+        0.047,
+        0.448
+       ],
+       "fidelity_mean": -22.25,
+       "counts": false
+      },
+      "G": {
+       "n": 12,
+       "books": 1,
+       "unjudged": 0,
+       "accept": "3/12",
+       "accept_wilson": [
+        0.089,
+        0.532
+       ],
+       "accept_by_book": [
+        0,
+        0.5
+       ],
+       "wrong_text_pages": "1/12",
+       "wrong_text_wilson": [
+        0.015,
+        0.354
+       ],
+       "fidelity_mean": -16.67,
+       "counts": false
+      },
+      "C": {
+       "n": 12,
+       "books": 1,
+       "unjudged": 0,
+       "accept": "10/12",
+       "accept_wilson": [
+        0.552,
+        0.953
+       ],
+       "accept_by_book": [
+        0.583,
+        1
+       ],
+       "wrong_text_pages": "0/12",
+       "wrong_text_wilson": [
+        0,
+        0.242
+       ],
+       "fidelity_mean": -5.17,
+       "counts": false
+      },
+      "F2": {
+       "n": 12,
+       "books": 1,
+       "unjudged": 0,
+       "accept": "3/12",
+       "accept_wilson": [
+        0.089,
+        0.532
+       ],
+       "accept_by_book": [
+        0,
+        0.5
+       ],
+       "wrong_text_pages": "1/12",
+       "wrong_text_wilson": [
+        0.015,
+        0.354
+       ],
+       "fidelity_mean": -14.42,
+       "counts": false
+      }
+     },
+     "controls": {
+      "B": {
+       "n": 0,
+       "passed": false
+      },
+      "F": {
+       "n": 0,
+       "passed": false
+      },
+      "G": {
+       "n": 0,
+       "passed": false
+      },
+      "C": {
+       "n": 0,
+       "passed": false
+      },
+      "F2": {
+       "n": 0,
+       "passed": false
+      }
+     },
+     "noise_floor": {
+      "pairs": 24,
+      "accept_flips": "5/24",
+      "flip_rate": 0.21,
+      "fidelity_abs_diff": 4
+     },
+     "against_baseline": {
+      "B -> F": {
+       "shared_pages": 12,
+       "better": "4/12",
+       "worse": "8/12",
+       "accept_gained": 0,
+       "accept_lost": 1,
+       "accept_sign_test_p": 1,
+       "fidelity_diff": -6.25
+      },
+      "B -> G": {
+       "shared_pages": 12,
+       "better": "4/12",
+       "worse": "7/12",
+       "accept_gained": 2,
+       "accept_lost": 1,
+       "accept_sign_test_p": 1,
+       "fidelity_diff": -0.67
+      },
+      "B -> C": {
+       "shared_pages": 12,
+       "better": "9/12",
+       "worse": "2/12",
+       "accept_gained": 8,
+       "accept_lost": 0,
+       "accept_sign_test_p": 0.01,
+       "fidelity_diff": 10.83
+      },
+      "B -> F2": {
+       "shared_pages": 12,
+       "better": "6/12",
+       "worse": "5/12",
+       "accept_gained": 2,
+       "accept_lost": 1,
+       "accept_sign_test_p": 1,
+       "fidelity_diff": 1.58
+      }
+     }
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "WAIVED: the question is within one book (the Speculum, the only book with a checked example page and an answer key); 12 pages of one book, by design of #1032 (latin-glossed-print/B: 1 book(s) with more than one page (69dbc9ca1040d1d5e20a6c60×12); latin-glossed-print/F: 1 book(s) with more than one page (69dbc9ca1040d1d5e20a6c60×12); latin-glossed-print/G: 1 book(s) with more than one page (69dbc9ca1040d1d5e20a6c60×12); latin-glossed-print/C: 1 book(s) with more than one page (69dbc9ca1040d1d5e20a6c60×12); latin-glossed-print/F2: 1 book(s) with more than one page (69dbc9ca1040d1d5e20a6c60×12))",
+   "waived": true
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque (no packet.json kept; ids only)",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "WAIVED: the brief reuses #1004's judge unchanged (all arms in one call); its flags were checked against the scan by eye on p.52 in #1004 and again here (3 per arm, 15/15 printed as the judge says) (no wrong_page control for latin-glossed-print/B, latin-glossed-print/F, latin-glossed-print/G, latin-glossed-print/C, latin-glossed-print/F2)",
+   "waived": true
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "24 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

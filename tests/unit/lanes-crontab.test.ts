@@ -9,7 +9,7 @@ import path from 'node:path';
 // @ts-expect-error — scripts-side module, no types
 import {
   planCrontab, parseTable, guardOutside, outsideLines, runApply, describePlan, exitCode, boxOfHostname,
-  BOXES, HOSTNAME_BOX, BEGIN, END, TABLE_HEADER, TABLE_PATH,
+  BOXES, HOSTNAME_BOX, BEGIN, END, TABLE_HEADER, TABLE_PATH, OFF,
 } from '../../scripts/workers/lanes-crontab.mjs';
 
 const ROOT = path.resolve(__dirname, '../..');
@@ -263,11 +263,12 @@ describe('lanes-crontab: --apply', () => {
 describe('lanes-crontab: the command and its wiring', () => {
   const run = (args: string[], input: Buffer | string = '') => spawnSync('node', [TOOL, ...args], { input, encoding: 'latin1' });
 
-  it('check mode: exit 0 and the same bytes for the committed table; exit 1 when the block would change; exit 2 on a bad table', () => {
+  it('check mode: exit 0 and the same bytes for a table with no rows; exit 1 when the block would change; exit 2 on a bad table', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lanes-cli-'));
     const cron = path.join(dir, 'crontab'); const out = path.join(dir, 'out'); const t = path.join(dir, 'lanes.tsv');
     fs.writeFileSync(cron, Buffer.concat([Buffer.from(HAND, 'utf8'), Buffer.from([0x23, 0x20, 0xff, 0xfe, 0x0a])]));  // ends in a line that is not UTF-8
-    const same = run(['--box=gex45', `--crontab=${cron}`, `--out=${out}`]);
+    fs.writeFileSync(t, 'lane\tbox\tschedule\tcommand\n');
+    const same = run(['--box=gex45', `--crontab=${cron}`, `--table=${t}`, `--out=${out}`]);
     expect(same.status, same.stdout).toBe(0);
     expect(same.stdout).toMatch(/check box=gex45: in sync, nothing to write/);
     expect(fs.readFileSync(out).equals(fs.readFileSync(cron))).toBe(true);
@@ -284,6 +285,34 @@ describe('lanes-crontab: the command and its wiring', () => {
 
   it('the committed table parses', () => {
     expect(parseTable(fs.readFileSync(path.join(ROOT, TABLE_PATH), 'utf8')).errors).toEqual([]);
+  });
+
+  it('a first-read cohort the table runs on more than one box is split by --shard, each shard on one box only (#70)', () => {
+    // Claims and ledgers are one box's files, so two boxes reading the same books would each read them (cli-ocr-lane.mjs).
+    const rows = (parseTable(fs.readFileSync(path.join(ROOT, TABLE_PATH), 'utf8')).rows as { lane: string; box: string; command: string }[])
+      .filter((r) => r.box !== OFF && r.command.includes('cli-ocr-lane.mjs') && / run --cohort=/.test(r.command));
+    const flag = (c: string, name: string) => new RegExp(` --${name}=(\\S+)`).exec(c)?.[1] ?? null;
+    const groups = new Map<string, typeof rows>();
+    for (const r of rows) {
+      const k = `${flag(r.command, 'cohort')} ${flag(r.command, 'languages') ?? '*'}`;
+      groups.set(k, [...(groups.get(k) ?? []), r]);
+    }
+    for (const [k, g] of groups) {
+      if (new Set(g.map((r) => r.box)).size < 2) continue;
+      const shards = g.map((r) => ({ box: r.box, s: flag(r.command, 'shard') }));
+      expect(shards.filter((x) => !x.s), `${k}: a row with no --shard`).toEqual([]);
+      const n = new Set(shards.map((x) => x.s!.split('/')[1]));
+      expect(n.size, `${k}: one N for every row`).toBe(1);
+      const owner = new Map<string, string>();
+      for (const x of shards) {
+        const kk = x.s!.split('/')[0];
+        expect(owner.get(kk) ?? x.box, `${k}: shard ${x.s} on two boxes`).toBe(x.box);
+        owner.set(kk, x.box);
+      }
+      expect(owner.size, `${k}: every shard 0..N-1 read somewhere`).toBe(Number([...n][0]));
+    }
+    expect(groups.get('visible-unread deu,fra')?.map((r) => r.box).sort()).toEqual(['gex45', 'gex45', 'l7a', 'main']);
+    expect(groups.get('visible-unread eng,spa,ita,rus,grc')?.map((r) => r.box)).toEqual(['l7a']);
   });
 
   it('the installer that runs after every pull only checks: it never applies', () => {

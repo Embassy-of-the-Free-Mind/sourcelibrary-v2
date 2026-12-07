@@ -51,7 +51,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import pg from 'pg';
+import { newPgClient } from '../lib/pg-client.mjs';
 import { MongoClient } from 'mongodb';
 import { embedTexts, EMBED_MODEL } from '../lib/page-embedding-text.mjs';
 import { assertStoreVector } from '../lib/vector-truth.mjs';
@@ -423,7 +423,7 @@ async function main() {
   if (skipped.length) console.log(`skipped ${skipped.length}:\n  ${skipped.join('\n  ')}`);
   if (args.includes('--list')) console.log(pages.filter((p) => !p.noEmbedding).map((p) => `  ${p.page_type.padEnd(10)} ${p.url}  |  ${distinctNames(p.names).join(' · ')}`).join('\n'));
 
-  const client = new pg.Client({ connectionString: SUPABASE_DB_URL });
+  const client = newPgClient({ connectionString: SUPABASE_DB_URL });
   await client.connect();
   try {
     // --only=page also owns the feature rows: a feature shares its URL's row with the crawled page.

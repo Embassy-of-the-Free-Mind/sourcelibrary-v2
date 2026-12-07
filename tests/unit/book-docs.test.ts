@@ -17,6 +17,37 @@ import {
   RETIRED_FIELDS,
 } from '../../scripts/lib/book-docs.mjs';
 
+/** What artworkBirth() (scripts/lib/artwork-import.mjs) stamps on an artwork row (#1362). */
+const STAMP = { source: 'met', method: 'artwork-derive', record_id: 'met:336228', rule_version: 'artwork-derive-v1', source_field: 'title', previous_value: null };
+const ARTWORK_BIRTH = {
+  source_ids: { met: '336228' },
+  field_provenance: { title: STAMP },
+  field_provenance_history: { title: [STAMP] },
+};
+
+describe('makeBookDoc artwork guard (#1362)', () => {
+  it('refuses an artwork row with no provider record link', () => {
+    expect(() => makeBookDoc({ title: 'Melencolia I', resource_type: 'print' })).toThrow(/artwork row refused: no source_ids/);
+    expect(() => makeBookDoc({ title: 'X', content_type: 'artwork' })).toThrow(/artworkBirth/);
+  });
+
+  it('refuses a title stamp that names a different record, or none', () => {
+    expect(() => makeBookDoc({ title: 'X', resource_type: 'print', source_ids: { met: '1' }, field_provenance: { title: STAMP }, field_provenance_history: { title: [STAMP] } }))
+      .toThrow(/field_provenance.title stamp naming its source record/);
+    expect(() => makeBookDoc({ title: 'X', resource_type: 'print', source_ids: { met: '336228' } })).toThrow(/field_provenance.title/);
+  });
+
+  it('refuses an unstamped author or date', () => {
+    expect(() => makeBookDoc({ title: 'X', resource_type: 'print', author: 'Dürer', ...ARTWORK_BIRTH })).toThrow(/author has a value but no field_provenance/);
+    expect(() => makeBookDoc({ title: 'X', resource_type: 'print', published: '1514', ...ARTWORK_BIRTH })).toThrow(/published has a value/);
+  });
+
+  it('leaves texts alone, including a text that carries a resource_type', () => {
+    expect(makeBookDoc({ title: 'Babad', content_type: 'text', resource_type: 'text' }).title).toBe('Babad');
+    expect(makeBookDoc({ title: 'X' }).content_type).toBe('book');
+  });
+});
+
 describe('makeBookDoc', () => {
   it('passes through a valid import-shaped doc and fills timestamps', () => {
     const doc = makeBookDoc({
@@ -73,9 +104,9 @@ describe('makeBookDoc', () => {
   });
 
   it('leaves content_type alone for artwork records and explicit caller values', () => {
-    const art = makeBookDoc({ title: 'Melencolia I', resource_type: 'print' });
+    const art = makeBookDoc({ title: 'Melencolia I', resource_type: 'print', ...ARTWORK_BIRTH });
     expect('content_type' in art).toBe(false);
-    expect(makeBookDoc({ title: 'X', resource_type: 'print', content_type: 'artwork' }).content_type).toBe('artwork');
+    expect(makeBookDoc({ title: 'X', resource_type: 'print', content_type: 'artwork', ...ARTWORK_BIRTH }).content_type).toBe('artwork');
     expect(makeBookDoc({ title: 'X', content_type: 'text' }).content_type).toBe('text');
   });
 

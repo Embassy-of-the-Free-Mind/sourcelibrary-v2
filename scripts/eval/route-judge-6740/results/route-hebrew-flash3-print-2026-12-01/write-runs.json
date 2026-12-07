@@ -1,0 +1,5 @@
+[
+ {"run": "spare-route-20261201-l7a-ocr", "field": "ocr", "written": 17, "skipped": {}, "by": "scripts/batch/cli-ocr.mjs apply --only --by-eye (Opus correction reads, correct.mjs; by-eye rows = the blind Opus judge's acceptance, byeye-written.jsonl)", "mark_stale": "spare-route-1409", "undo": "scripts/maintenance/revert-run.mjs --run-id spare-route-20261201-l7a-ocr"},
+ {"run": "spare-route-20261201-l7a", "field": "translation", "written": 17, "skipped": {}, "by": "scripts/batch/cli-translate.mjs read+apply, gemini-4-hydrogen-low through agy, the live rows bph-cli-agy (6 pages) and flash-measured-cli-agy (11 pages)", "undo": "scripts/maintenance/revert-run.mjs --run-id spare-route-20261201-l7a"},
+ {"run": "contain", "field": "translation (withheld)", "written": 5, "by": "hold-pipeline-books.mjs --reason hebrew-flash3-invented-1409 (5 books: 2 newly held, 3 already held for another reason) + withhold-stale-translations.mjs --by-eye-pages (5 pages, contained.tsv)", "undo": "restore-withheld-translation.mjs --book=<id> (each book in contained.tsv); hold-pipeline-books.mjs --release-held --reason hebrew-flash3-invented-1409 --apply"}
+]

@@ -1,0 +1,569 @@
+{
+ "built_at": "2026-11-24T11:10:31.682Z",
+ "run": "/mnt/HC_Volume_105839809/jobs/persian-851/cell",
+ "rule": "frame order sha256(seed:book id); page = first of the middle-40% leaves in sha256(seed:page id) order; by eye: excluded word tables (print 5, 8), an illegible leaf (print 12), Vatican microfilm two-leaf spreads (ms 6,7,8,10,16,32,33,36,38,39,40,47), a Latin-Persian glossary (ms 9, 46), a ruled table (ms 15)",
+ "cells": {
+  "print": {
+   "task": "ocr",
+   "lang": "Persian",
+   "paired": true,
+   "routes": [
+    "agy",
+    "opus-read"
+   ],
+   "pages": [
+    {
+     "book_id": "6af72ca2b8763c82dfc88eab",
+     "page_id": "6af72ca2b8763c82dfc88f32",
+     "page_number": 133,
+     "title": "Imtehanul Alba",
+     "year": 1900,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.484917/page/n132/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af72da9b8763c82dfc91ce9",
+     "page_id": "6af72da9b8763c82dfc91e86",
+     "page_number": 411,
+     "title": "The Muntakhab-Al-Lubab, Part I. (Bibliotheca Indica: A Collection of Oriental Works)",
+     "year": 1869,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/india.history.resource.107665/page/n410/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af73068b8763c82dfca5370",
+     "page_id": "6af73068b8763c82dfca54a6",
+     "page_number": 308,
+     "title": "Persian Text",
+     "year": 1925,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.484864/page/n307/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af7317ab8763c82dfcab82f",
+     "page_id": "6af7317ab8763c82dfcab8ec",
+     "page_number": 187,
+     "title": "Sharh-i-guhstam",
+     "year": 1889,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.484816/page/n186/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af72f94b8763c82dfc9fc5d",
+     "page_id": "6af72f95b8763c82dfc9fcb3",
+     "page_number": 84,
+     "title": "Kanz-i-farsi",
+     "year": 1865,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.351966/page/n83/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af73071b8763c82dfca5ad4",
+     "page_id": "6af73071b8763c82dfca5c2f",
+     "page_number": 345,
+     "title": "Mathir-i-alamgiri",
+     "year": 1871,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.484870/page/n344/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af730a0b8763c82dfca71ac",
+     "page_id": "6af730a1b8763c82dfca71c8",
+     "page_number": 26,
+     "title": "Nadir-ul-tartib Ma Farhang",
+     "year": 1882,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.484971/page/n25/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af72d12b8763c82dfc8c959",
+     "page_id": "6af72d12b8763c82dfc8ca14",
+     "page_number": 185,
+     "title": "Masnawi-i-zulali Vol. 1",
+     "year": 1874,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.484956/page/n184/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af72ea3b8763c82dfc9982e",
+     "page_id": "6af72ea3b8763c82dfc99882",
+     "page_number": 82,
+     "title": "Diwan-i-bedil Ma-nakat",
+     "year": 1886,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.351949/page/n81/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af72e54b8763c82dfc97b28",
+     "page_id": "6af72e54b8763c82dfc97b70",
+     "page_number": 70,
+     "title": "Sharhu-l-aqaidu-n-nasafiyya",
+     "year": 1924,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.484820/page/n69/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af73029b8763c82dfca4581",
+     "page_id": "6af73029b8763c82dfca45c6",
+     "page_number": 67,
+     "title": "Miyar-ul-ashar-o-mizam",
+     "year": 1847,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.344107/page/n66/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af72e61b8763c82dfc97fed",
+     "page_id": "6af72e61b8763c82dfc980b1",
+     "page_number": 194,
+     "title": "Sharh-qasaid-i-urfi",
+     "year": 1881,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.344132/page/n193/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af72d37b8763c82dfc8dff8",
+     "page_id": "6af72d38b8763c82dfc8e05f",
+     "page_number": 101,
+     "title": "Magamat-i-hamidi",
+     "year": 1849,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.484942/page/n100/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af72e39b8763c82dfc96cc1",
+     "page_id": "6af72e39b8763c82dfc96d54",
+     "page_number": 145,
+     "title": "Al-mughnam-ul-barid Lil Sadir Walwarid",
+     "year": 1881,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.484933/page/n144/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af73160b8763c82dfcab52e",
+     "page_id": "6af73160b8763c82dfcab561",
+     "page_number": 49,
+     "title": "Insha-i-tahir-wahid",
+     "year": 1861,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.344090/page/n48/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af73422b8763c82dfcb92aa",
+     "page_id": "6af73423b8763c82dfcb9395",
+     "page_number": 233,
+     "title": "Muntakhabu Al-Tawarikh, Vol. III (Bibliotheca Indica: A Collection of Oriental Works)",
+     "year": 1869,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/india.history.resource.107670/page/n232/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af72df9b8763c82dfc94cdb",
+     "page_id": "6af72df9b8763c82dfc94ef8",
+     "page_number": 539,
+     "title": "Maasiru-l-umara Vol. 2",
+     "year": 1890,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.484866/page/n538/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af72f4bb8763c82dfc9e177",
+     "page_id": "6af72f4bb8763c82dfc9e27c",
+     "page_number": 259,
+     "title": "Anwar-i-suhaili",
+     "year": 1870,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.344050/page/n258/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af72e6fb8763c82dfc98668",
+     "page_id": "6af72e6fb8763c82dfc987f1",
+     "page_number": 391,
+     "title": "Muntahab-ul-lubab",
+     "year": 1890,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.484967/page/n390/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af72e8ab8763c82dfc9930b",
+     "page_id": "6af72e8ab8763c82dfc993aa",
+     "page_number": 157,
+     "title": "Tulfatul Iraqain",
+     "year": 1855,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.344066/page/n156/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af72e27b8763c82dfc960b9",
+     "page_id": "6af72e27b8763c82dfc960fa",
+     "page_number": 63,
+     "title": "Khayaban Sharh-i-gulistan",
+     "year": 1867,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.351967/page/n62/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af72dd6b8763c82dfc93a98",
+     "page_id": "6af72dd6b8763c82dfc93ac9",
+     "page_number": 47,
+     "title": "Maktub-i-awwal-o-duw",
+     "year": 1875,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.484947/page/n46/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af72d72b8763c82dfc8fbfd",
+     "page_id": "6af72d72b8763c82dfc8fc88",
+     "page_number": 137,
+     "title": "A History Of India From The Early Musalman Invasions To The Thirty-sixth Year Of The Reign",
+     "year": 1927,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.484882/page/n136/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af731b2b8763c82dfcacde6",
+     "page_id": "6af731b2b8763c82dfcace7b",
+     "page_number": 147,
+     "title": "Sharh-i-sikandur Nama",
+     "year": 1884,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.484818/page/n146/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af72fd9b8763c82dfca1b7b",
+     "page_id": "6af72fd9b8763c82dfca1d13",
+     "page_number": 406,
+     "title": "Ghunyat-ul-talebin",
+     "year": 1807,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.344088/page/n405/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af764182464ad3ddc89980e",
+     "page_id": "6af764182464ad3ddc89984e",
+     "page_number": 62,
+     "title": "Shah Alam Nama 1912 Persian Royal Asiatic Society The Late Harinath SKM Book No 2526",
+     "year": 1912,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/shahalamnama1912persianroyalasiaticsocietythelateharinathskmbookno2526/page/n61/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af72d55b8763c82dfc8f1b5",
+     "page_id": "6af72d55b8763c82dfc8f1d2",
+     "page_number": 27,
+     "title": "Khulasa-i-tawarikh",
+     "year": 1882,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.484932/page/n26/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "69b925033ef5a8d26942c3e2",
+     "page_id": "69b925033ef5a8d26942c4b3",
+     "page_number": 209,
+     "title": "Masnavi",
+     "year": 1851,
+     "provider": "internet_archive",
+     "image_url": "https://images.sourcelibrary.org/archived/69b925033ef5a8d26942c3e2/209.jpg"
+    },
+    {
+     "book_id": "6af72efab8763c82dfc9c83d",
+     "page_id": "6af72efbb8763c82dfc9c8b7",
+     "page_number": 120,
+     "title": "Takshifi-i-hikmat",
+     "year": 1873,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/in.ernet.dli.2015.484827/page/n119/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af75cb52464ad3ddc86eb20",
+     "page_id": "6af75cb52464ad3ddc86ebbd",
+     "page_number": 155,
+     "title": "Sikandar Nama By Nizami Ganjavi Persian Mathnavi 1848 Matba Mohammadi",
+     "year": 1848,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/fgme_sikandar-nama-by-nizami-ganjavi-persian-mathnavi-1848-matba-mohammadi/page/n154/full/full/0/default.jpg"
+    }
+   ]
+  },
+  "manuscript": {
+   "task": "ocr",
+   "lang": "Persian",
+   "paired": true,
+   "routes": [
+    "agy",
+    "opus-read"
+   ],
+   "pages": [
+    {
+     "book_id": "6af74b572464ad3ddc81cabb",
+     "page_id": "6af74b572464ad3ddc81cbd7",
+     "page_number": 282,
+     "title": "Mss No 625 Persian Panjab Uni",
+     "year": null,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/MssNo625PersianAlm4Shelf1PanjabUni.pdf/page/n281/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af74a192464ad3ddc816cdf",
+     "page_id": "6af74a192464ad3ddc816d53",
+     "page_number": 114,
+     "title": "Majma Alzamah Mss No 579 Persian Panjab Uni",
+     "year": null,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/MajmaAlzamahMssNo579PersianAlm4Shelf1PanjabUni.pdf/page/n113/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af74b332464ad3ddc81c0a8",
+     "page_id": "6af74b332464ad3ddc81c0e9",
+     "page_number": 63,
+     "title": "Mss No 572 Persian Panjab Uni",
+     "year": null,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/MssNo572PersianAlm4Shelf1PanjabUni.pdf/page/n62/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6ac509456d65b81ede1d1aa0",
+     "page_id": "6ac509466d65b81ede1d1ad8",
+     "page_number": 54,
+     "title": "Vat.pers.121",
+     "year": null,
+     "provider": "vatican",
+     "image_url": "https://images.sourcelibrary.org/pages/6ac509456d65b81ede1d1aa0/0054.jpg"
+    },
+    {
+     "book_id": "6ac5091f6d65b81ede1cfe42",
+     "page_id": "6ac509206d65b81ede1cfed6",
+     "page_number": 146,
+     "title": "Vat.pers.41",
+     "year": null,
+     "provider": "vatican",
+     "image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.pers.41/Vat.pers.41_0146_fa_0066v.jp2/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "69c1b9728522835be8450f33",
+     "page_id": "69c1b9728522835be84510d8",
+     "page_number": 421,
+     "title": "Taz̲kirat al-shuʻarāʼ (Persian MS 309)",
+     "year": 1790,
+     "provider": "manchester",
+     "image_url": "https://images.sourcelibrary.org/archived/69c1b9728522835be8450f33/421.jpg"
+    },
+    {
+     "book_id": "6af74b522464ad3ddc81ca29",
+     "page_id": "6af74b522464ad3ddc81ca45",
+     "page_number": 26,
+     "title": "Mss No 624 Persian Panjab Uni",
+     "year": null,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/MssNo624PersianAlm4Shelf2PanjabUni.pdf/page/n25/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "69c1b9f98522835be84555ff",
+     "page_id": "69c1b9f98522835be8455615",
+     "page_number": 22,
+     "title": "Jung-i Rubāʿīyāt (Persian MS 645)",
+     "year": 1743,
+     "provider": "manchester",
+     "image_url": "https://images.sourcelibrary.org/archived/69c1b9f98522835be84555ff/22.jpg"
+    },
+    {
+     "book_id": "6abe3efadbb76766e36be18c",
+     "page_id": "6abe3efcdbb76766e36be251",
+     "page_number": 195,
+     "title": "Borg.pers.12",
+     "year": null,
+     "provider": "vatican",
+     "image_url": "https://digi.vatlib.it/iiifimage/MSS_Borg.pers.12/Borg.pers.12_0195_fa_0096r.jp2/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "69c1b95b8522835be8450425",
+     "page_id": "69c1b95b8522835be8450495",
+     "page_number": 112,
+     "title": "Laylā va Majnūn (Persian MS 266)",
+     "year": 1788,
+     "provider": "manchester",
+     "image_url": "https://images.sourcelibrary.org/archived/69c1b95b8522835be8450425/112.jpg"
+    },
+    {
+     "book_id": "6af74b092464ad3ddc81b64f",
+     "page_id": "6af74b0a2464ad3ddc81b6d2",
+     "page_number": 129,
+     "title": "Mss No 543 Persian Panjab Uni",
+     "year": null,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/MssNo543PersianAlm3Shelf5PanjabUni.pdf/page/n128/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "69c1b94b8522835be8450347",
+     "page_id": "69c1b94b8522835be84503c0",
+     "page_number": 121,
+     "title": "Dīvān-i Amīr Shāhī (Persian MS 249)",
+     "year": null,
+     "provider": "manchester",
+     "image_url": "https://images.sourcelibrary.org/archived/69c1b94b8522835be8450347/121.jpg"
+    },
+    {
+     "book_id": "69c1b8e28522835be844c517",
+     "page_id": "69c1b8e28522835be844c56a",
+     "page_number": 83,
+     "title": "Bahāristān-i Jāmī (Persian MS 27)",
+     "year": null,
+     "provider": "manchester",
+     "image_url": "https://images.sourcelibrary.org/archived/69c1b8e28522835be844c517/83.jpg"
+    },
+    {
+     "book_id": "69c1b9388522835be844f2e9",
+     "page_id": "69c1b9388522835be844f31d",
+     "page_number": 52,
+     "title": "Tales of the Genii (Persian MS 203)",
+     "year": null,
+     "provider": "manchester",
+     "image_url": "https://images.sourcelibrary.org/archived/69c1b9388522835be844f2e9/52.jpg"
+    },
+    {
+     "book_id": "6af754af2464ad3ddc846f20",
+     "page_id": "6af754af2464ad3ddc846f4a",
+     "page_number": 40,
+     "title": "Ti Alaqleen Mss No 553 Persian Panjab Uni",
+     "year": null,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/TiAlaqleenMssNo553PersianAlm3Shelf4PanjabUni/page/n39/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af74ad82464ad3ddc81a71a",
+     "page_id": "6af74ad82464ad3ddc81a759",
+     "page_number": 61,
+     "title": "Mss No 476 Persian Panjab Uni",
+     "year": null,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/MssNo476PersianAlm3Shelf2PanjabUni/page/n60/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af74b252464ad3ddc81bc8e",
+     "page_id": "6af74b252464ad3ddc81bcb7",
+     "page_number": 39,
+     "title": "Mss No 559 Persian Panjab Uni",
+     "year": null,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/MssNo559PersianAlm3Shelf5PanjabUni/page/n38/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af74af72464ad3ddc81b2f5",
+     "page_id": "6af74af72464ad3ddc81b351",
+     "page_number": 90,
+     "title": "Mss No 533 Persian Panjab Uni",
+     "year": null,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/MssNo533PersianAlm3Shelf1PanjabUni/page/n89/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6abe3ef9dbb76766e36be122",
+     "page_id": "6abe3efadbb76766e36be15a",
+     "page_number": 54,
+     "title": "Borg.pers.9",
+     "year": null,
+     "provider": "vatican",
+     "image_url": "https://digi.vatlib.it/iiifimage/MSS_Borg.pers.9/Borg.pers.9_0054_fa_0026v.jp2/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6ac509576d65b81ede1d20d3",
+     "page_id": "6ac509596d65b81ede1d2160",
+     "page_number": 139,
+     "title": "Vat.pers.155",
+     "year": null,
+     "provider": "vatican",
+     "image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.pers.155/Vat.pers.155_0139_fa_0060r.jp2/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af74b132464ad3ddc81b96b",
+     "page_id": "6af74b142464ad3ddc81b999",
+     "page_number": 44,
+     "title": "Mss No 547 Persian Panjab Uni",
+     "year": null,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/MssNo547PersianAlm3Shelf5PanjabUni.pdf/page/n43/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af74b3f2464ad3ddc81c3dc",
+     "page_id": "6af74b3f2464ad3ddc81c406",
+     "page_number": 40,
+     "title": "Mss No 595 Persian Panjab Uni",
+     "year": null,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/MssNo595PersianAlm4Shelf1PanjabUni.pdf/page/n39/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af74b5f2464ad3ddc81ce4b",
+     "page_id": "6af74b5f2464ad3ddc81cec9",
+     "page_number": 124,
+     "title": "Mss No 634 Persian Panjab Uni",
+     "year": null,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/MssNo634PersianAlm4Shelf2PanjabUni.pdf/page/n123/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af74b622464ad3ddc81cfb4",
+     "page_id": "6af74b622464ad3ddc81cfda",
+     "page_number": 36,
+     "title": "Mss No 637 Persian Panjab Uni",
+     "year": null,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/MssNo637PersianAlm4Shelf2PanjabUni.pdf/page/n35/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af754d42464ad3ddc84773f",
+     "page_id": "6af754d42464ad3ddc847804",
+     "page_number": 195,
+     "title": "Tutinameh Mss No 449 Persian Panjab Uni",
+     "year": null,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/TutinamehMssNo449PersianAlm3Shelf1PanjabUni/page/n194/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af74b4a2464ad3ddc81c739",
+     "page_id": "6af74b4b2464ad3ddc81c74d",
+     "page_number": 18,
+     "title": "Mss No 621 Persian Panjab Uni",
+     "year": null,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/MssNo621PersianAlm4Shelf2PanjabUni.pdf/page/n17/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af74aeb2464ad3ddc81af03",
+     "page_id": "6af74aeb2464ad3ddc81af66",
+     "page_number": 97,
+     "title": "Mss No 525 Persian Panjab Uni",
+     "year": null,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/MssNo525PersianAlm3Shelf5PanjabUni/page/n96/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "6af74b6d2464ad3ddc81d19d",
+     "page_id": "6af74b6d2464ad3ddc81d1c1",
+     "page_number": 34,
+     "title": "Mss No 652 Persian Panjab Uni",
+     "year": null,
+     "provider": "internet_archive",
+     "image_url": "https://archive.org/download/MssNo652PersianAlm4Shelf2PanjabUni.pdf/page/n33/full/full/0/default.jpg"
+    },
+    {
+     "book_id": "69c1b99e8522835be8452f5f",
+     "page_id": "69c1b99e8522835be8452fa3",
+     "page_number": 68,
+     "title": "Two Persian texts on musicology, the second illustrated. (Persian MS 346)",
+     "year": null,
+     "provider": "manchester",
+     "image_url": "https://images.sourcelibrary.org/archived/69c1b99e8522835be8452f5f/68.jpg"
+    },
+    {
+     "book_id": "6ac509196d65b81ede1cfb6d",
+     "page_id": "6ac5091b6d65b81ede1cfb90",
+     "page_number": 33,
+     "title": "Vat.pers.32",
+     "year": null,
+     "provider": "vatican",
+     "image_url": "https://images.sourcelibrary.org/pages/6ac509196d65b81ede1cfb6d/0033.jpg"
+    }
+   ]
+  }
+ }
+}

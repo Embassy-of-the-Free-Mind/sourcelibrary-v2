@@ -1,0 +1,9 @@
+[Unit]
+Description=Every 5 minutes: end leftover CI job processes in idle GitHub runner units (v3#952)
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=5min
+
+[Install]
+WantedBy=timers.target

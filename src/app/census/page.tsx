@@ -5,60 +5,47 @@ import { supabase } from '@/lib/supabase';
 import { getReadDb } from '@/lib/mongodb';
 import ContentPageLayout, { ContentHeader } from '@/components/layout/ContentPageLayout';
 import CensusSearch from './CensusSearch';
+import { WORK_LEVEL, WL_WORKS, WL_EDITIONS, WL_READABLE, WL_CATALOGUED } from '@/lib/work-level-census';
 
 export const metadata: Metadata = {
   title: 'Translation Census | Source Library',
+  // corpus-number-ok: USTC works printed 1400-1700 in six languages (census paper, Nov 2026), not a library count
   description:
-    'A living record of which pre-modern European texts have been translated into English. Validated estimate: ~85% of all early-modern print, and ~93% of Renaissance-composed Latin, has never been Englished.',
+    'A living record of which pre-modern European texts have been translated into English. Measured estimate: of about 678,000 works printed 1400–1700 in six European languages, about 1.3% have been published in English.',
   alternates: { canonical: '/census' },
 };
 
 export const revalidate = 3600; // 1 hour — census data changes slowly
 
-// ── Validated gap estimates ──────────────────────────────────────────
-// From the n=1000 dual-model validation (Gemini grounded-search adjudicator
-// over all 1000 + independent Claude cross-check, blind, stratified,
-// era post-stratified; 2026-06-22). These are study results, not live counts —
-// they change only when the study is re-run. Source of truth:
-// .claude/docs/translation-gap-methodology.md + translation-gap-paper.md;
-// artifacts in scripts/analysis/eval-data/gap-validation-*.json (#2684).
+// ── Measured shares in English ──────────────────────────────────────
+// From the translation-gap census paper (docs/translation-gap-census-paper/paper-draft.md
+// v1.1, 2026-11-25); its ledger.json pairs each figure with its source file. Revised
+// 2026-11-25 (#974): the June 2026 n=1000 figures this block used to hold (84.9% / 93.3%
+// untranslated) are retired by the paper (§4.2.1). Study results, not live counts.
 // Doctrine: quote these with method + CI + denominator; the raw catalog join
 // rate appears only as a labeled methodological footnote, never as a headline.
 const VALIDATED = {
-  allPrintGapPct: 84.9,
-  allPrintCI: '82.3–87.3',
-  renaissanceGapPct: 93.3,
-  renaissanceCI: '91.3–95.2',
-  matcherPrecisionPct: 78.7,
-  sampleSize: 1000,
+  // Six European languages, works printed 1400-1700, origin N, newspaper issues out (§4.4).
+  sixWorks: 677570,
+  sixInEnglish: 8932,
+  sixCI: '7,011–11,351',
+  sixPct: 1.32,
+  // Latin, any origin (classics included), June sample with unconfirmed positives removed (§4.2.2).
+  allOriginsPct: 13.75,
+  allOriginsCI: '11.45–16.13',
+  // Latin works composed in the Renaissance, window 1480-1620, November sample of 2,000 (§4.2.2).
+  renaissancePct: 1.7,
+  renaissanceCI: '1.1–2.4',
+  sampleSize: 2000,
   // Shown beside every VALIDATED figure on the page so a reader can see its age (#5501).
-  evalDate: 'June 2026',
-  crossModelKappa: 0.82,
+  evalDate: 'November 2026',
+  // Catalog-matcher precision is from the June 2026 validation, not the paper.
+  matcherPrecisionPct: 78.7,
+  matcherDate: 'June 2026',
 };
 
-// Work-level census (#7751, October 2026): USTC editions printed 1400-1700 in each
-// language, grouped into WORKS by scripts/translation-layer/11-work-graph.mjs
-// (leader clustering within an author). Replaces the get_translation_census
-// per-language counts, which used ustc_editions.work_cluster_id, a surname +
-// first-six-title-words key that split much-printed works (Imitatio Christi:
-// 252 editions in 69 "works"). Study results, not live counts: re-run phase 11
-// to refresh. catalogued = works with a catalogued external English
-// translation (a floor; outside Latin the catalogues are too thin to read as
-// a rate, #7769). readable = works readable in English on Source Library.
-const WORK_LEVEL = {
-  date: 'October 2026',
-  languages: [
-    { language: 'Latin', editions: 499604, works: 306352, catalogued: 4249, held: 49458, readable: 5243 },
-    { language: 'German', editions: 340205, works: 221931, catalogued: 34, held: 22745, readable: 651 },
-    { language: 'French', editions: 233563, works: 124168, catalogued: 155, held: 1521, readable: 202 },
-    { language: 'Dutch', editions: 113839, works: 74378, catalogued: 8, held: 339, readable: 223 },
-    { language: 'Italian', editions: 110331, works: 68819, catalogued: 108, held: 861, readable: 193 },
-    { language: 'Spanish', editions: 83510, works: 59582, catalogued: 75, held: 176, readable: 28 },
-  ],
-};
-const WL_WORKS = WORK_LEVEL.languages.reduce((s, l) => s + l.works, 0);
-const WL_EDITIONS = WORK_LEVEL.languages.reduce((s, l) => s + l.editions, 0);
-const WL_READABLE = WORK_LEVEL.languages.reduce((s, l) => s + l.readable, 0);
+// Work-level census (#7751, phase 11): one table, shared with
+// /research/translation-gap (#1872) so the two pages cannot disagree.
 
 // ── Data ─────────────────────────────────────────────────────────────
 
@@ -176,18 +163,18 @@ export default async function CensusPage() {
         {/* stat band */}
         <div className="grid grid-cols-2 md:grid-cols-4 border border-stone-200 rounded-sm bg-stone-50 my-8">
           <Stat
-            n={`${Math.round(WL_WORKS / 1000)}K`}
-            label={`distinct works printed 1400 to 1700 in Latin and five vernaculars (${WORK_LEVEL.date})`}
+            n={`${Math.round(VALIDATED.sixWorks / 1000)}K`}
+            label={`distinct works printed 1400 to 1700 in Latin and five vernaculars, newspaper issues out (${VALIDATED.evalDate})`}
           />
           <Stat
-            n={`~${Math.round(100 - VALIDATED.allPrintGapPct)}`}
+            n={`${VALIDATED.sixPct}`}
             unit="%"
-            label={`of all early-modern Latin print translated (validated estimate, ${VALIDATED.evalDate})`}
+            label={`of them written in their language and published in English (measured, ${VALIDATED.evalDate})`}
           />
           <Stat
-            n={`~${Math.round(100 - VALIDATED.renaissanceGapPct)}`}
+            n={`${VALIDATED.renaissancePct}`}
             unit="%"
-            label={`of Renaissance-composed Latin works translated (validated ${VALIDATED.evalDate})`}
+            label={`of Latin works written in the Renaissance published in English (measured, ${VALIDATED.evalDate})`}
           />
           <Stat
             n={fmt(data.catalog_records)}
@@ -200,25 +187,32 @@ export default async function CensusPage() {
           <p className="mb-4">
             Between the invention of the printing press and 1700, European presses produced{' '}
             {fmt(data.total_editions)} recorded editions in Latin, German, French, Italian, Dutch,
-            Spanish, and other languages. In Latin and the five largest vernaculars alone, the{' '}
-            {fmt(WL_EDITIONS)} editions hold about {fmt(WL_WORKS)} distinct works. The
+            Spanish, and other languages. In Latin and the five largest vernaculars alone, once
+            newspaper issues are left out and works split across several records are merged, they
+            hold about {fmt(VALIDATED.sixWorks)} distinct works: the
             intellectual output of the Renaissance, the Reformation, and the Scientific Revolution.
           </p>
           <p className="mb-4">
-            How much of it can an English reader actually read? Our validated estimate ({VALIDATED.evalDate}): across{' '}
-            <strong>all</strong> early-modern Latin print, <strong>{VALIDATED.allPrintGapPct}%</strong>{' '}
-            <span className="text-stone-500">[{VALIDATED.allPrintCI}]</span> has no known English
-            translation. Restricted to works actually <em>composed</em> in the Renaissance, not
-            reprints of ancient classics, the Latin gap rises to{' '}
-            <strong>{VALIDATED.renaissanceGapPct}%</strong>{' '}
-            <span className="text-stone-500">[{VALIDATED.renaissanceCI}]</span>: essentially the
-            whole of Renaissance Latin thought.
+            How much of it can an English reader actually read? Our measured estimate ({VALIDATED.evalDate}):
+            about <strong>{fmt(VALIDATED.sixInEnglish)}</strong>{' '}
+            <span className="text-stone-500">[{VALIDATED.sixCI}]</span> of those works were written in
+            their language and have been published in English, whole or in a substantial part:{' '}
+            <strong>{VALIDATED.sixPct}%</strong>. Counting every Latin work printed 1480 to 1620,
+            ancient classics included, <strong>{VALIDATED.allOriginsPct}%</strong>{' '}
+            <span className="text-stone-500">[{VALIDATED.allOriginsCI}]</span> are in English.
+            Restricted to works actually <em>composed</em> in the Renaissance, the share falls to{' '}
+            <strong>{VALIDATED.renaissancePct}%</strong>{' '}
+            <span className="text-stone-500">[{VALIDATED.renaissanceCI}]</span>.
           </p>
           <p>
-            These figures come from a blind, stratified validation of n={fmt(VALIDATED.sampleSize)}{' '}
-            works ({VALIDATED.evalDate}): a grounded-search adjudicator over the full sample,
-            an independent second model cross-checking an overlap set (agreement κ=
-            {VALIDATED.crossModelKappa}), post-stratified by composition era. Denominator: the{' '}
+            These figures come from random samples of works (1,000 in each vernacular,{' '}
+            {fmt(VALIDATED.sampleSize)} in Latin), each searched by AI search agents for a published
+            English translation, with every translation found checked again at its source by a
+            third model. Method, verdicts and limits:{' '}
+            <Link href="/articles/how-many-translated-into-english" className="text-amber-800 underline hover:text-amber-900">
+              How Many Old Books Have Been Translated into English?
+            </Link>{' '}
+            Denominator: the{' '}
             <a
               href="https://www.ustc.ac.uk"
               className="text-amber-800 underline hover:text-amber-900"
@@ -236,10 +230,9 @@ export default async function CensusPage() {
             Latin works. That raw figure{' '}
             <strong>overstates the gap</strong>: translated ancient and medieval classics hide in
             it under divergent titles, and author-level matches inflate the translated side where
-            it matters least. The validation run measured both errors and corrected for them,
-            which is why we headline the debiased estimates above, with their confidence
-            intervals, and treat the raw join only as a lower-bound floor. Full method, data, and
-            robustness checks:{' '}
+            it matters least. The sampled search measures what the catalogs miss, which is why we
+            headline the estimates above, with their confidence intervals, and treat the raw join
+            only as a lower-bound floor. The catalogue floor by language, and how it was built:{' '}
             <Link href="/research/translation-gap" className="text-amber-800 underline hover:text-amber-900">
               The Translation Gap
             </Link>
@@ -262,9 +255,9 @@ export default async function CensusPage() {
             Editions are printings; works are the texts, however often they were printed.
             Translation happens to works, so every share on this page is a share of works.
             &ldquo;Catalogued&rdquo; counts works with an English translation we could find and
-            match in the federated catalogs: a floor. For Latin the validated sample above shows the
-            catalogs see well under half of real translations; for the vernaculars the catalogs are
-            still too thin to read as a rate, and we are building that side now. Figures as of{' '}
+            match in the federated catalogs: a floor. The measured shares are above. These counts
+            keep newspaper issues and do not merge works split across several records, so their
+            totals are larger than the census figures above. Figures as of{' '}
             {WORK_LEVEL.date}.
           </p>
           <div className="overflow-x-auto">
@@ -297,7 +290,7 @@ export default async function CensusPage() {
                   <td className="py-2 pr-4">Six languages</td>
                   <td className="py-2 pr-4 text-right">{fmt(WL_EDITIONS)}</td>
                   <td className="py-2 pr-4 text-right">{fmt(WL_WORKS)}</td>
-                  <td className="py-2 pr-4 text-right">{fmt(WORK_LEVEL.languages.reduce((t, l) => t + l.catalogued, 0))}</td>
+                  <td className="py-2 pr-4 text-right">{fmt(WL_CATALOGUED)}</td>
                   <td className="py-2 pr-4 text-right">{fmt(WORK_LEVEL.languages.reduce((t, l) => t + l.held, 0))}</td>
                   <td className="py-2 pr-4 text-right">{fmt(WL_READABLE)} <span className="text-stone-400 font-normal">({(100 * WL_READABLE / WL_WORKS).toFixed(2)}%)</span></td>
                 </tr>
@@ -369,10 +362,10 @@ export default async function CensusPage() {
         <Section kicker="How to read the numbers" title="Methodology &amp; caveats">
           <ul className="list-disc pl-5 space-y-2.5 text-base">
             <li>
-              <strong>Two kinds of figures.</strong> The headline gap estimates (
-              {VALIDATED.allPrintGapPct}% all-print, {VALIDATED.renaissanceGapPct}%
-              Renaissance-composed Latin) are debiased measurements with confidence intervals,
-              validated in {VALIDATED.evalDate} and unchanged until the study is re-run. The per-language catalogued counts and the raw Latin join rate
+              <strong>Two kinds of figures.</strong> The headline shares (
+              {VALIDATED.sixPct}% of six languages, {VALIDATED.renaissancePct}%
+              Renaissance-composed Latin) are sampled measurements with confidence intervals,
+              made in {VALIDATED.evalDate} and unchanged until the study is re-run. The per-language catalogued counts and the raw Latin join rate
               are catalog floors: lower bounds from record matching, useful for shape, not for
               headlines.
             </li>
@@ -396,13 +389,14 @@ export default async function CensusPage() {
             <li>
               <strong>Match precision is era-dependent.</strong> Of pipeline-matched
               &ldquo;translated&rdquo; works, {VALIDATED.matcherPrecisionPct}% had a confirmed
-              real translation in the {VALIDATED.evalDate} validation, higher for classics, lower for Renaissance titles, which is one
+              real translation in the {VALIDATED.matcherDate} validation, higher for classics, lower for Renaissance titles, which is one
               of the biases the debiased estimates correct.
             </li>
             <li>
-              <strong>A human gold standard is pending.</strong> The current estimates rest on two
-              independent AI adjudicators in high agreement; a human-scored gold subset is the
-              next binding step and may shift the figures within their stated intervals.
+              <strong>A human gold standard is pending.</strong> Every verdict was made by an AI
+              model; a blind human reading of a stratified subset is the next step. Translations
+              that no online index lists are outside every search, so the true shares may be higher
+              than the intervals allow.
             </li>
           </ul>
         </Section>
@@ -418,8 +412,8 @@ export default async function CensusPage() {
             Open Library / Internet Archive, HathiTrust, the Loeb Classical Library, I Tatti and
             Dumbarton Oaks, Brill, Oxford, Cambridge, Yale, Chicago, Penguin Classics, and other
             catalogs and publisher series, {fmt(data.catalog_records)} records at last count.
-            Author reconciliation via VIAF, Wikidata, GND, and CERL. Gap estimates validated
-            against an n={fmt(VALIDATED.sampleSize)} blind sample, {VALIDATED.evalDate}.{' '}
+            Author reconciliation via VIAF, Wikidata, GND, and CERL. Shares in English measured
+            on random samples ({fmt(VALIDATED.sampleSize)} Latin works, 1,000 per vernacular), {VALIDATED.evalDate}.{' '}
             Know of a translation we missed?{' '}
             <Link href="/contribute" className="text-amber-800 underline hover:text-amber-900">
               Let us know

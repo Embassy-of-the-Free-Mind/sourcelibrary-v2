@@ -28,12 +28,14 @@
 // Options:        --repo <owner/name>  (default: both sourcelibrary-v3 and -v2)
 //                 --state closed|all   (default: closed — only resolved issues mark feedback done)
 //
+// Scheduled: daily by .github/workflows/feedback-triage-watch.yml (--apply), since #1286.
+//
 // Requires: `gh` authenticated. Safe to run repeatedly (idempotent — skips rows
 // already addressed).
 
 import { withMongo } from '../lib/mongo.mjs';
 import { ObjectId } from 'mongodb';
-import { execSync } from 'child_process';
+import { DEFAULT_REPOS, listFeedbackIssues, extractFeedbackIds } from '../lib/feedback-issue-links.mjs';
 
 const arg = (k) => { const i = process.argv.indexOf(k); return i > -1 ? process.argv[i + 1] : null; };
 const has = (k) => process.argv.includes(k);
@@ -41,50 +43,16 @@ const APPLY = has('--apply');
 const STATE = arg('--state') || 'closed';
 const REPO = arg('--repo');
 
-// Pull the feedback ids out of an issue body. Accepts:
-//   Feedback-ID: <id>[, <id> ...]
-//   <!-- feedback-id: <id> -->
-const ID_LINE_RE = /(?:feedback[-\s]?id)\s*[:=]\s*([0-9a-f, \n]+?)(?:-->|$)/gim;
-function extractFeedbackIds(body) {
-  const ids = new Set();
-  let m;
-  while ((m = ID_LINE_RE.exec(body || '')) !== null) {
-    for (const tok of m[1].split(/[,\s]+/)) {
-      const t = tok.trim();
-      if (ObjectId.isValid(t)) ids.add(t);
-    }
-  }
-  return [...ids];
-}
-
-// Work moved from sourcelibrary-v2 to the private v3 on 2026-11-12, and the
-// issues opened before then (most Feedback-ID links) stayed on v2. With only
-// the current repo scanned, the reconciler read v3 alone and reported "0 closed
-// issues" while v2 held dozens. So by default it scans both.
-const DEFAULT_REPOS = ['Embassy-of-the-Free-Mind/sourcelibrary-v3', 'Embassy-of-the-Free-Mind/sourcelibrary-v2'];
-
-function ghIssues() {
-  const issues = [];
-  for (const repo of REPO ? [REPO] : DEFAULT_REPOS) {
-    // gh caps --limit; 1000 is plenty for a feedback-linked issue set.
-    const raw = execSync(
-      `gh issue list --repo ${repo} --label user-feedback --state ${STATE} --limit 1000 --json number,title,body,state,url,closedAt`,
-      { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }
-    );
-    // ref: "v2#3895" for the old repo, "#406" for v3 (the bare-#N convention in CLAUDE.md).
-    for (const i of JSON.parse(raw)) issues.push({ ...i, ref: `${repo.endsWith('-v2') ? 'v2' : ''}#${i.number}` });
-  }
-  return issues;
-}
-
 await withMongo(async (db) => {
   const fb = db.collection('feedback');
 
-  let issues;
-  try {
-    issues = ghIssues();
-  } catch (e) {
-    console.error('Failed to list issues via gh — is gh authenticated?\n', e.message);
+  // Issue links live in lib/feedback-issue-links.mjs, shared with the untriaged check (#1286).
+  // A repo the token cannot read is reported and skipped; only "none readable" is a failure.
+  const repos = REPO ? [REPO] : DEFAULT_REPOS;
+  const { issues, errors } = listFeedbackIssues({ repos, state: STATE });
+  for (const e of errors) console.error(`⚠ could not read issues on ${e.repo}: ${e.error}`);
+  if (errors.length === repos.length) {
+    console.error('Failed to list issues via gh on every repo — is gh authenticated?');
     process.exitCode = 1;
     return;
   }
@@ -97,7 +65,7 @@ await withMongo(async (db) => {
   }
 
   console.log('# Feedback ↔ issue reconciler');
-  console.log(`Scanned ${issues.length} ${STATE} user-feedback issue(s); found ${linked.length} feedback link(s).\n`);
+  console.log(`Scanned ${issues.length} ${STATE} feedback-linked issue(s) on ${repos.length - errors.length}/${repos.length} repo(s); found ${linked.length} feedback link(s).\n`);
   if (!linked.length) {
     console.log('No linked feedback ids found. Tag issues with a "Feedback-ID: <id>" line to enable auto-resolution.');
     return;

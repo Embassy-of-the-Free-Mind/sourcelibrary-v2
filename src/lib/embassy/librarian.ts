@@ -19,6 +19,7 @@ import {
   type GroundingReport,
 } from '@/lib/embassy/grounding';
 import { mergeNotebookClaimEdits, notebookClaimEdits } from '@/lib/embassy/notebook-claims';
+import { harvestToolUrls, isAllowedImageSrc } from '@/lib/embassy/allowed-urls';
 import { checkCitationPages, type CitationPassReport, type RoutedClaims } from '@/lib/embassy/citation-pages';
 import { flashLiteCitationRouter } from '@/lib/embassy/citation-router';
 import { CitationRoutingStream } from '@/lib/embassy/citation-routing';
@@ -26,6 +27,7 @@ import { CiteIds, CiteIdStream, type CiteIdStats } from '@/lib/embassy/cite-ids'
 import { PREFIXED_LOCALES, localePath, type Locale } from '@/lib/locale-path';
 import { semanticSiteSearch } from '@/lib/semantic-search';
 import { esCollectionSlugs } from '@/lib/es-collections';
+import { toolErrorRow } from '@/lib/embassy/tool-health';
 import {
   localizedTitle,
   localizedEditionFilter,
@@ -37,14 +39,14 @@ import { logAiUsage } from '@/lib/log-ai-usage';
 // Atlas keyword + Supabase semantic are now combined in @/lib/search/librarian-search.
 // Atlas-search builders no longer imported here directly.
 import { supabase } from '@/lib/supabase';
-import { GLOBAL_SCOPE, matchClip } from '@/lib/tenant-search-scope';
-import { ObjectId, type Document, type WithId } from 'mongodb';
-import { stripAnnotations } from '@/lib/semantic-alignment';
+import { GLOBAL_SCOPE } from '@/lib/tenant-search-scope';
+import { ObjectId, type Document } from 'mongodb';
+import { stripAnnotationsForSnippet } from '@/lib/semantic-alignment';
 import { authorPageExists } from '@/lib/author-thesaurus';
 import authorCanonicalRedirects from '@/lib/author-canonical-redirects.json';
 import { authorSlug } from '@/lib/slugify';
-import { getBookThumbnailUrl, toGalleryCardUrl } from '@/lib/utils';
-import { CLIP_URL, clipHeaders } from '@/lib/clip';
+import { getBookThumbnailUrl } from '@/lib/utils';
+import { executeSearchImages } from '@/lib/embassy/image-search';
 import { BOOK_SEARCH_INDEX } from '@/lib/atlas-search';
 import collectionRedirects from '@/lib/collection-redirects.json';
 import { quotedFindings } from '@/lib/embassy/notebook-autosave';
@@ -212,8 +214,12 @@ export interface ResearchNotebook {
 }
 
 export interface LibrarianStep {
-  type: 'thinking' | 'tool_call' | 'tool_result' | 'tool_log' | 'choices' | 'text' | 'sources' | 'notebook_update' | 'usage' | 'citation_fixes' | 'image_removals' | 'link_removals' | 'grounding_edits';
+  type: 'thinking' | 'tool_call' | 'tool_result' | 'tool_log' | 'choices' | 'text' | 'sources' | 'notebook_update' | 'usage' | 'citation_fixes' | 'image_removals' | 'link_removals' | 'grounding_edits' | 'allowed_urls';
   text?: string;
+  // Addresses this turn's tools returned (v3#636): the only off-site images and
+  // links the clients render. Sent before the first text, then again with each
+  // round's additions (`urls` holds only the new ones).
+  urls?: string[];
   // Link repairs computed after citation verification — the route and the
   // streaming clients apply these to the already-emitted text (see
   // src/lib/embassy/citation-fixes.ts).
@@ -297,6 +303,14 @@ export function toolCallRecord(
   };
 }
 
+/** Best effort: the reason a tool threw, where it can be read after the function log is gone (v3#1089). */
+async function recordToolError(name: string, args: Record<string, unknown>, err: unknown, threadId?: string): Promise<void> {
+  try {
+    const db = await getDb();
+    await db.collection('embassy_errors').insertOne(toolErrorRow(name, args, err, threadId));
+  } catch { /* best effort */ }
+}
+
 export interface TurnUsage {
   model: string;
   rounds: number;
@@ -311,7 +325,7 @@ export interface TurnUsage {
    * row only when an edit was made, so it has no denominator; this is the
    * per-turn removal rate: blockquotesRemoved / quotesChecked over turns.
    */
-  grounding?: Pick<GroundingReport, 'checkable' | 'quotesChecked' | 'quotesUnquoted' | 'blockquotesRemoved' | 'sentencesDropped'>;
+  grounding?: Pick<GroundingReport, 'checkable' | 'quotesChecked' | 'quotesUnquoted' | 'blockquotesRemoved' | 'blockquotesTranslated' | 'sentencesDropped'>;
 }
 
 interface ConversationMessage {
@@ -840,166 +854,6 @@ async function loadWholePages(
   return out;
 }
 
-// Terms that appear in virtually every gallery row (every entry IS an
-// illustration). In a $text query their posting lists cover the whole
-// collection, exploding the scoring set without adding signal.
-const IMAGE_QUERY_NOISE = new Set([
-  'illustration', 'illustrations', 'image', 'images', 'picture', 'pictures',
-  'depiction', 'depictions', 'drawing', 'drawings', 'print', 'prints',
-  'plate', 'plates', 'figure', 'figures', 'engraving', 'engravings',
-  'woodcut', 'woodcuts', 'diagram', 'diagrams', 'historical', 'antique',
-  'showing', 'depicting', 'of', 'the', 'a', 'an', 'and', 'with', 'in',
-]);
-
-async function executeSearchImages(query: string, bookId?: string): Promise<{
-  images: Array<{ id: string; imageUrl: string; description: string; bookId?: string; bookTitle: string; bookAuthor: string; bookSlug?: string; pageNumber: number; type?: string }>;
-  clipUnavailable: boolean;
-}> {
-  // Use CLIP visual search via the gallery API for text-to-image matching
-  const db = await getDb();
-
-  // Try CLIP text-to-image search first. Distinguish "CLIP searched and found
-  // nothing" (reachable, fall back to keyword search) from "CLIP is down"
-  // (unreachable — we must NOT let the model imply no illustrations exist).
-  let clipIds = new Map<string, number>();
-  let clipUnavailable = false;
-  try {
-    const resp = await fetch(`${CLIP_URL}/embed-text`, {
-      method: 'POST',
-      headers: clipHeaders(),
-      body: JSON.stringify({ text: query }),
-      signal: AbortSignal.timeout(5000),
-    });
-    if (resp.ok) {
-      const { embedding } = await resp.json();
-      if (embedding) {
-        // GLOBAL_SCOPE: the Librarian is main-site only (tenantVisibilityFilter
-        // above); a per-tenant Librarian would pass that tenant's scope here.
-        const { rows: data } = await matchClip(embedding, { scope: GLOBAL_SCOPE, threshold: 0.20, count: 8 });
-        if (data.length > 0) {
-          for (const match of data) {
-            if (match.source_type === 'gallery_image' && match.id) {
-              clipIds.set(match.id, match.similarity);
-            }
-          }
-        }
-      } else {
-        clipUnavailable = true; // responded without an embedding
-      }
-    } else {
-      clipUnavailable = true; // non-2xx from the CLIP service
-    }
-  } catch {
-    clipUnavailable = true; // network error / timeout — CLIP is down
-  }
-  if (clipUnavailable) {
-    console.warn(`[Librarian] CLIP visual search unavailable (${CLIP_URL}); falling back to keyword image search`);
-  }
-
-  // Hybrid retrieval: run the keyword search ALONGSIDE CLIP and merge.
-  // CLIP used to be winner-takes-all — a single plant-shaped folio scraping
-  // past the 0.20 threshold suppressed gallery plates whose curated
-  // descriptions literally name the subject (asking for cannabis surfaced
-  // Voynich look-alikes while the Fuchs "Cannabis sativa" woodcut sat unshown
-  // in the gallery). An exact keyword hit on the curated description is
-  // stronger evidence than borderline visual similarity, so the merged order
-  // is: corroborated by both → keyword-only → CLIP-only.
-  const projection = { id: 1, page_id: 1, detection_index: 1, image_url: 1, thumbnail_url: 1, description: 1, museum_description: 1, book_id: 1, book_title: 1, book_author: 1, book_slug: 1, page_number: 1, type: 1 };
-
-  // The keyword arm uses the weighted $text index (gallery_images_text_idx:
-  // description ×5, museum_description ×3, subjects/figures/symbols ×2), NOT a
-  // regex. The previous multi-token lookahead regex was an unindexed full scan
-  // over 200K docs that ran 30s+ — as the old CLIP-empty fallback it was a
-  // latent landmine (the June "timeout_warning" pattern on image-heavy
-  // queries), and running it on every call froze the whole agent turn.
-  //
-  // Two guards keep $text fast: strip gallery-noise terms whose posting lists
-  // span nearly every row (every doc IS an illustration/woodcut/print, so
-  // those words only inflate the scoring set — "…botanical illustration"
-  // pushed the query past 8s), and cap at 4 terms. maxTimeMS degrades the arm
-  // to CLIP-only instead of hanging the turn.
-  const textFilter: Record<string, unknown> = { gallery_quality: { $gte: 0.7 } };
-  if (bookId) textFilter.book_id = bookId;
-  const searchTerms = query.split(/\s+/)
-    .filter(w => !IMAGE_QUERY_NOISE.has(w.toLowerCase()))
-    .slice(0, 4)
-    .join(' ');
-  const textPromise = searchTerms
-    ? db.collection('gallery_images')
-        .find(
-          { ...textFilter, $text: { $search: searchTerms } },
-          { projection: { ...projection, score: { $meta: 'textScore' } } },
-        )
-        .sort({ score: { $meta: 'textScore' } })
-        .limit(6)
-        .maxTimeMS(8000)
-        .toArray()
-        .catch((err: unknown) => {
-          console.warn('[Librarian] gallery text search failed:', err instanceof Error ? err.message : err);
-          return [] as WithId<Document>[];
-        })
-    : Promise.resolve([] as WithId<Document>[]);
-
-  // CLIP IDs may be ObjectId hex strings or other formats — filter to valid
-  // ones. Book-scoped searches constrain the CLIP hits too (the old code let
-  // CLIP return images from any book even when the model asked about one).
-  const validClipIds = [...clipIds.keys()].filter(id => /^[a-f0-9]{24}$/.test(id));
-  const clipPromise = validClipIds.length > 0
-    ? db.collection('gallery_images')
-        .find({ _id: { $in: validClipIds.map(id => new ObjectId(id)) }, ...(bookId ? { book_id: bookId } : {}) })
-        .project(projection)
-        .toArray()
-    : Promise.resolve([] as Awaited<typeof textPromise>);
-
-  const [textMatches, clipMatches] = await Promise.all([textPromise, clipPromise]);
-  const clipHitIds = new Set(clipMatches.map(m => m._id.toString()));
-  const seen = new Set<string>();
-  const images: Document[] = [];
-  for (const list of [textMatches.filter(m => clipHitIds.has(m._id.toString())), textMatches, clipMatches]) {
-    for (const img of list) {
-      const key = img._id.toString();
-      if (seen.has(key)) continue;
-      seen.add(key);
-      images.push(img);
-    }
-  }
-
-  // The gallery row's book_slug is often empty or stale; the caption needs the
-  // book's live slug so the model can link the picture to its OWN book (#5904:
-  // handed only a title, it linked another edition in 21 of 33 captions).
-  const shown = images.slice(0, 6);
-  const liveSlugs = new Map<string, string>();
-  const ids = [...new Set(shown.map(img => img.book_id).filter((x): x is string => typeof x === 'string'))];
-  if (ids.length > 0) {
-    const rows = await db.collection('books').find({ id: { $in: ids } }).project({ id: 1, slug: 1 }).maxTimeMS(3000).toArray().catch(() => [] as Document[]);
-    for (const r of rows) if (r.slug) liveSlugs.set(r.id, r.slug);
-  }
-
-  return {
-    images: shown.map(img => ({
-      // Viewer id is the compound `<pageId>-<detectionIndex>` (gallery_images.id),
-      // NOT the Mongo ObjectId — /gallery/image/<objectIdHex> can't be parsed
-      // by the viewer route and soft-404s.
-      id: img.id || `${img.page_id}-${img.detection_index}`,
-      // The figure's own gallery crop, not the page master: `image_url` is the
-      // ~2000 px archived scan (850 KB), shown in an answer at 400 px (v3#250).
-      // The 300 px `-thumb.jpg` exists for every crop; the answer renderer
-      // upgrades it to the 600 px `-card.jpg` where that exists
-      // (MarkdownImage in librarian/_components/MessageBody.tsx). Rows with no gallery crop
-      // keep the page image.
-      imageUrl: toGalleryCardUrl(img.thumbnail_url) ? img.thumbnail_url : img.image_url,
-      description: (img.museum_description || img.description || '').slice(0, 300),
-      bookId: img.book_id,
-      bookTitle: img.book_title || 'Unknown',
-      bookAuthor: img.book_author || 'Unknown',
-      bookSlug: liveSlugs.get(img.book_id) || img.book_slug || undefined,
-      pageNumber: img.page_number,
-      type: img.type,
-    })),
-    clipUnavailable,
-  };
-}
-
 // ── Catalogue Browse ──────────────────────────────────────────────────
 
 /**
@@ -1104,6 +958,21 @@ const BROWSE_SORTS: Record<string, Record<string, 1 | -1>> = {
   title: { title: 1 },
   most_translated: { pages_translated: -1, title: 1 },
 };
+
+/**
+ * Case-insensitive order, asked for only by the sort that is an alphabet.
+ *
+ * A collation on the query stops every text filter from using its index (the
+ * indexes are in the simple collation), so the planner fell back to reading
+ * every live book: 67,571 documents for a collection of 63, measured
+ * 2026-11-26. On the old database that read ran past the 20 s limit and the
+ * tool threw on 116 of 193 calls, 8 to 24 Nov 2026 (v3#1089). Without the
+ * collation a collection filter reads 98 documents. In the other sorts the
+ * title only breaks ties between books of the same year.
+ */
+export function browseCollation(sortKey: string): { collation?: { locale: string; strength: number } } {
+  return sortKey === 'title' ? { collation: { locale: 'en', strength: 1 } } : {};
+}
 
 async function executeBrowseCatalog(args: BrowseArgs, lang: Locale): Promise<{
   total: number;
@@ -1210,7 +1079,7 @@ async function executeBrowseCatalog(args: BrowseArgs, lang: Locale): Promise<{
       sort: BROWSE_SORTS[sortKey],
       limit,
       maxTimeMS: 20000,
-      collation: { locale: 'en', strength: 1 },
+      ...browseCollation(sortKey),
     }).toArray() as unknown as Promise<BrowseRow[]>,
   ]);
 
@@ -1382,7 +1251,7 @@ async function executeTool(
 
       const sources: SourceCard[] = data.passages.map(p => ({
         book_id: p.book_id, bookTitle: p.bookTitle, bookAuthor: p.bookAuthor, bookSlug: p.bookSlug,
-        pageNumber: p.page_number, snippet: stripAnnotations(p.text).slice(0, 200), inCollection: true,
+        pageNumber: p.page_number, snippet: stripAnnotationsForSnippet(p.text).slice(0, 200), inCollection: true,
       }));
 
       const { collectionNameForSlug } = await import('@/lib/embassy/collection-catalog');
@@ -1445,7 +1314,7 @@ async function executeTool(
       }
       const sources: SourceCard[] = all.map(p => ({
         book_id: p.book_id, bookTitle: p.bookTitle, bookAuthor: p.bookAuthor, bookSlug: p.bookSlug,
-        pageNumber: p.page_number, snippet: stripAnnotations(p.text).slice(0, 200), inCollection: true,
+        pageNumber: p.page_number, snippet: stripAnnotationsForSnippet(p.text).slice(0, 200), inCollection: true,
       }));
       return {
         result: { found: all.length, context },
@@ -1838,6 +1707,8 @@ Every mention of a book should link to it. Every mention of an author should lin
 
 When quoting a key passage, include the original language text (Latin, German, Hebrew, etc.) alongside the English if it is notable or if the user appears to be working in that language. Use a blockquote with both versions.
 
+**A blockquote holds the page's own words, in the language the tool returned them — whatever language the reader writes in.** If the reader writes in Portuguese, Turkish, German or any other language, answer in that language, but do NOT translate a passage into it and put your translation inside the blockquote: every blockquote is checked against the pages you read, and a translation matches no page, so it is removed and the reader loses the quote. Quote the English (or the original) exactly as the tool gave it, then give your rendering in the reader's language under the blockquote as ordinary text, saying it is your translation.
+
 **Ad fontes — cite the source, not the compendium.** Each passage header carries the edition's year, language, and whether it is the original text. When the same idea is available both in an original (or a period edition) and in a later compendium or history that quotes it — Waite's *Hermetic Museum*, Hall's *Secret Teachings*, Mead, Thorndike, the *Kybalion* — quote and link the original and, if the modern book adds something, cite it second as commentary. Never present a nineteenth- or twentieth-century paraphrase as the words of a Renaissance author. If only a modern edition turned up, say so in a clause ("in Waite's 1893 translation") and consider one search in the original language before answering. The reader came for the primary source; a page in a 1928 handbook is a detour, not an arrival.
 
 **Step 6: Show images and suggest next steps.**
@@ -2101,6 +1972,10 @@ export async function* streamAgenticResponse(
   // an earlier answer in this thread (see priorTurnImageUrls). The model may
   // embed these and nothing else; anything else in an `![](...)` is fabricated.
   const toolImageUrls = new Set<string>(priorTurnImageUrls(history));
+  // The stricter list the renderer applies while the answer streams (v3#636):
+  // only addresses a tool returned AS an address (allowed-urls.ts), never one
+  // quoted inside page text or a summary. Own-host addresses need no entry.
+  const allowedUrls = new Set<string>();
   // Text the model produced THIS turn. `contents` is seeded with the thread
   // history, so scanning it for citations re-flags every earlier answer's
   // broken links — which crowds real, new breakage out of the repair budget.
@@ -2161,6 +2036,10 @@ export async function* streamAgenticResponse(
       if (s.pageNumber) retrievedPageKeys.add(`${s.book_id}:${s.pageNumber}`);
     }
   }
+
+  // The list goes out before any text, so a client never renders an image
+  // before it knows which ones it may request.
+  yield { type: 'allowed_urls', urls: [] };
 
   for (let round = 0; round < MAX_ROUNDS; round++) {
     const stream = streamWithRetry({
@@ -2243,6 +2122,8 @@ export async function* streamAgenticResponse(
           return await executeTool(fc.name, fc.args || {}, threadId, collectionContext, lang, cite);
         } catch (err) {
           console.error(`[Librarian] Tool ${fc.name} failed:`, err instanceof Error ? err.message : err);
+          // Awaited: a write left running can be dropped when the function ends.
+          await recordToolError(fc.name, fc.args || {}, err, threadId);
           return {
             result: { error: `Tool ${fc.name} encountered an error` },
             step: { type: 'tool_result' as const, name: fc.name, query: (fc.args?.query as string) || '', found: 0, summary: 'Error, skipped' },
@@ -2252,6 +2133,15 @@ export async function* streamAgenticResponse(
     );
 
     const responseParts: Array<Record<string, unknown>> = [];
+
+    // This round's addresses reach the client before the text that may use them.
+    const newUrls: string[] = [];
+    for (const { result, images } of toolResults) {
+      for (const u of harvestToolUrls(result, images)) {
+        if (!allowedUrls.has(u)) { allowedUrls.add(u); newUrls.push(u); }
+      }
+    }
+    if (newUrls.length > 0) yield { type: 'allowed_urls', urls: newUrls };
 
     for (let i = 0; i < functionCalls.length; i++) {
       const fc = (functionCalls[i] as { functionCall: { name: string; args: Record<string, unknown> } }).functionCall;
@@ -2419,8 +2309,10 @@ export async function* streamAgenticResponse(
 
   // Fabricated image embeds: the model was told to use only tool-returned URLs.
   // Anything else renders as a broken thumbnail, so drop the embed.
+  // Also dropped: an image the renderer refuses (not returned by a tool as an
+  // address, v3#636), so the saved answer matches what the reader was shown.
   const fabricatedImages = [...new Set(
-    findEmbeddedImageUrls(fullText).filter(u => !toolImageUrls.has(u)),
+    findEmbeddedImageUrls(fullText).filter(u => !toolImageUrls.has(u) || !isAllowedImageSrc(u, allowedUrls)),
   )];
   if (fabricatedImages.length > 0) {
     yield { type: 'image_removals', removeUrls: fabricatedImages };
@@ -2547,8 +2439,8 @@ export async function* streamAgenticResponse(
   });
 
   if (cite && citeStream) usage.citeIds = { pages: cite.size, ...citeStream.stats };
-  const { checkable, quotesChecked, quotesUnquoted, blockquotesRemoved, sentencesDropped } = grounding.report;
-  usage.grounding = { checkable, quotesChecked, quotesUnquoted, blockquotesRemoved, sentencesDropped };
+  const { checkable, quotesChecked, quotesUnquoted, blockquotesRemoved, blockquotesTranslated, sentencesDropped } = grounding.report;
+  usage.grounding = { checkable, quotesChecked, quotesUnquoted, blockquotesRemoved, ...(blockquotesTranslated ? { blockquotesTranslated } : {}), sentencesDropped };
   yield { type: 'usage', usage };
 }
 

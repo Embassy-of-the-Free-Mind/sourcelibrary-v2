@@ -47,4 +47,28 @@ describe('job-ledger.sh', () => {
     expect(r.stdout).toMatch(/rc=0/);
     expect(fs.readdirSync(path.join(dir, 'jd', 'ledger-spool'))).toHaveLength(1);
   });
+  it('records a done from a runner with no SSH variables (main, tmux), stamped with the login week % (#1863)', () => {
+    const { dir, brief, env } = setup();
+    fs.mkdirSync(path.join(dir, 'home'));
+    fs.writeFileSync(path.join(dir, 'home', '.claude.json'), JSON.stringify({ oauthAccount: { emailAddress: 'a@x' } }));
+    fs.writeFileSync(path.join(dir, 'latest.json'), JSON.stringify({ accounts: [
+      { email: 'b@x', ok: true, limits: [{ key: 'weekly_all:all', percent: 12 }] },
+      { email: 'a@x', ok: true, limits: [{ key: 'weekly_all:all', percent: 63.4 }] }] }));
+    const noSsh = { ...env, CLAUDE_CONFIG_DIR: path.join(dir, 'home'), JOB_LEDGER_LIMITS: path.join(dir, 'latest.json') };
+    const r = sh(`unset SSH_CLIENT SSH_CONNECTION; bash ${SCRIPT} record done kf-3 ${brief}; echo rc=$?`, noSsh);
+    expect(r.stdout).toMatch(/rc=0/);
+    expect(r.stderr).not.toMatch(/unbound/);
+    const rec = JSON.parse(fs.readFileSync(path.join(dir, 'jd', 'ledger.jsonl'), 'utf8').trim());
+    expect(rec).toMatchObject({ event: 'done', job: 'kf-3', account: 'a@x', week_pct: 63, launcher: { via: 'local' } });
+  });
+  it('an end record carries the job token total; a missing or broken total leaves the field out (#1879)', () => {
+    const { dir, brief, env } = setup();
+    const tok = JSON.stringify({ session: { 'claude-opus-5-5': { requests: 3, input: 10, output: 20 } }, calls: {}, agy: {}, total_tokens: 30 });
+    sh(`bash ${SCRIPT} record done kf-4 ${brief}`, { ...env, JOB_LEDGER_TOKENS: tok });
+    sh(`bash ${SCRIPT} record gave_up kf-5 ${brief}`, { ...env, JOB_LEDGER_TOKENS: 'not json' });
+    const [a, b] = fs.readFileSync(path.join(dir, 'jd', 'ledger.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+    expect(a).toMatchObject({ event: 'done', job: 'kf-4', tokens: { total_tokens: 30 } });
+    expect(b.event).toBe('gave_up');
+    expect(b).not.toHaveProperty('tokens');
+  });
 });

@@ -56,8 +56,10 @@ describe('lane-stop: dry run on a fake lane', () => {
 
     expect(r.row).toMatchObject({ id: `${BOX}:${stop}`, lane: 'fake-lane (#1)', kind: 'containment', stop_path: stop, lane_issue: 1, pages_waiting: 1350000, released_at: null, last_paged_at: null });
 
+    process.env.NTFY_URL = 'http://127.0.0.1:9/fake-topic'; // the alarm topic comes from scripts/lib/ntfy-send.mjs (#444)
     const p = pagePayload({ ...r.row, stopped_at: '2026-10-30T14:06:00Z' }, NOW);
-    expect(p.url).toBe('https://ntfy.sh/sourcelibrary-uptime');
+    delete process.env.NTFY_URL;
+    expect(p.url).toBe('http://127.0.0.1:9/fake-topic');
     expect(p.headers.Title).toBe('Lane STOP standing 2 d: fake-lane (#1)');
     expect(p.body).toContain('Pages waiting: 1,350,000');
     expect(p.body).toContain(`Release: rm ${stop}`);

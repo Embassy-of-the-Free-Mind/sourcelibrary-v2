@@ -32,15 +32,15 @@ log "Starting BPH catalogue backup"
 
 LATEST_DIR="$BACKUP_DIR/bph-catalog-latest"
 STAGING_DIR="$BACKUP_DIR/.bph-catalog-staging"
-NTFY="https://ntfy.sh/sourcelibrary-uptime"
+for NTFY_LIB in "$(cd "$(dirname "$0")" 2>/dev/null && pwd)/../lib/ntfy.sh" /root/sourcelibrary/scripts/lib/ntfy.sh /data/scratch/sl/sourcelibrary/scripts/lib/ntfy.sh; do [ -f "$NTFY_LIB" ] && break; done  # alarm topic + token (#444)
 
 # Alert loudly. A backup that fails silently is worse than no backup: it reads
 # as protection right up until the moment it is needed. The log alone was never
 # read by anyone (nothing monitored it — confirmed 2026-08-01).
 alert() {
   log "ALERT: $1"
-  curl -s -m 10 -H "Title: BPH catalogue backup FAILED" -H "Priority: high" \
-       -d "$1" "$NTFY" > /dev/null 2>&1 || log "  (ntfy push failed too)"
+  bash "$NTFY_LIB" -s -m 10 -H "Title: BPH catalogue backup FAILED" -H "Priority: high" \
+       -d "$1" > /dev/null 2>&1 || log "  (ntfy push failed too)"
 }
 
 # Build into staging and only swap on success. The previous version deleted

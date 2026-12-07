@@ -1,0 +1,145 @@
+{
+ "generated": "2026-11-25",
+ "issue": 954,
+ "langs": {
+  "german": {
+   "N_adjusted": 2115,
+   "split_factor": 0.46,
+   "split_factor_ci": [
+    0.225,
+    0.722
+   ],
+   "N_works": 973,
+   "N_works_interval": [
+    258,
+    2360
+   ],
+   "frame_works": 144823,
+   "share": 0.0067,
+   "N_works_interval_point_factor": [
+    307,
+    2048
+   ],
+   "display": "973 [258–2,360] of 144,823 = 0.67%"
+  },
+  "french": {
+   "N_adjusted": 3548,
+   "split_factor": 0.617,
+   "split_factor_ci": [
+    0.477,
+    0.748
+   ],
+   "N_works": 2189,
+   "N_works_interval": [
+    1324,
+    3181
+   ],
+   "frame_works": 95806,
+   "share": 0.0228,
+   "N_works_interval_point_factor": [
+    1407,
+    2971
+   ],
+   "display": "2,189 [1,324–3,181] of 95,806 = 2.28%"
+  },
+  "italian": {
+   "N_adjusted": 1195,
+   "split_factor": 0.503,
+   "split_factor_ci": [
+    0.317,
+    0.674
+   ],
+   "N_works": 601,
+   "N_works_interval": [
+    272,
+    989
+   ],
+   "frame_works": 64620,
+   "share": 0.0093,
+   "N_works_interval_point_factor": [
+    318,
+    884
+   ],
+   "display": "601 [272–989] of 64,620 = 0.93%"
+  },
+  "spanish": {
+   "N_adjusted": 929,
+   "split_factor": 0.353,
+   "split_factor_ci": [
+    0.22,
+    0.504
+   ],
+   "N_works": 328,
+   "N_works_interval": [
+    146,
+    579
+   ],
+   "frame_works": 58505,
+   "share": 0.0056,
+   "N_works_interval_point_factor": [
+    169,
+    510
+   ],
+   "display": "328 [146–579] of 58,505 = 0.56%"
+  },
+  "dutch": {
+   "N_adjusted": 820,
+   "split_factor": 0.723,
+   "split_factor_ci": [
+    0.492,
+    0.938
+   ],
+   "N_works": 593,
+   "N_works_interval": [
+    250,
+    1135
+   ],
+   "frame_works": 47223,
+   "share": 0.0126,
+   "N_works_interval_point_factor": [
+    270,
+    1054
+   ],
+   "display": "593 [250–1,135] of 47,223 = 1.26%"
+  }
+ },
+ "five_vernaculars": {
+  "N_works": 4684,
+  "interval": [
+   3394,
+   6498
+  ],
+  "frame_works": 410977,
+  "share": 0.0114,
+  "interval_point_factor": [
+   3560,
+   6131
+  ],
+  "display": "4,684 [3,394–6,498] of 410,977 = 1.14%"
+ },
+ "latin": {
+  "N_works": 4248,
+  "interval": [
+   2802,
+   5821
+  ],
+  "frame_works": 266593,
+  "share": 0.0159,
+  "display": "4,248 [2,802–5,821] of 266,593 = 1.59%"
+ },
+ "six_languages": {
+  "N_works": 8932,
+  "interval": [
+   7011,
+   11351
+  ],
+  "frame_works": 677570,
+  "share": 0.0132,
+  "interval_point_factor": [
+   7100,
+   11069
+  ],
+  "display": "8,932 [7,011–11,351] of 677,570 = 1.32%"
+ },
+ "interval_method": "Monte Carlo 20,000: split-normal count x bootstrap factor (vernaculars) + bootstrap draw (Latin); seed 954"
+}

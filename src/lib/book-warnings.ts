@@ -7,13 +7,14 @@
  * Three levels, all derived from book_checks rows and nothing else:
  *   page, review    the newest reviewer check that read this page has a serious finding on it
  *   page, detector  only an automated detector flagged the page; no reviewer has read its current text
- *   book            the newest check with serious findings: N of the M pages it read
+ *   book            the newest check with serious findings: N of the M pages it read, and that check's verdict.
+ *                   Only a `fix` verdict is shown as a warning on the book's front page (#1259).
  * A finding describes the text the check read. Once a page's text has been rewritten it is dropped from every count
  * and no warning is shown for it (stalePages), so a warning never outlives the error it describes. A row written with
  * reader_warning: false (#8069) is kept and listed on the checks page, and derives nothing here.
  */
 import type { Db } from 'mongodb';
-import { stalePages, type BookCheck, type PageFinding, type PageTextStamp } from './book-checks';
+import { stalePages, TEXT_CHECK_FILTER, type BookCheck, type CheckVerdict, type PageFinding, type PageTextStamp } from './book-checks';
 import { CHECK_METHODS } from './check-methods';
 
 /** What is wrong, in the order a reader should hear it (most consequential first). */
@@ -84,6 +85,13 @@ export interface PageWarning extends WarningSource {
 }
 
 export interface BookWarning extends WarningSource {
+  /**
+   * The check's own verdict. The front page warns in amber only on `fix`. A `caveat` check with findings is
+   * reported there as a review that was done, with the link to its record, and without a page share: a page
+   * counts as serious on one `misleads` defect, and the 2026-11-20 re-grade found 3 of 51 of those change what
+   * the page says (#656, #1259).
+   */
+  verdict: CheckVerdict;
   /** Pages the check read whose text is still the text it read. */
   pagesRead: number;
   /** Of those, pages with a serious finding. Null when the check kept no per-page record. */
@@ -191,11 +199,11 @@ export function deriveWarnings(rows: BookCheck[], stamps: Map<number, PageTextSt
     if (r.page_findings) {
       const seriousPages = pages.filter((n) => r.page_findings!.some((f) => f.page_number === n) && decided.get(n));
       if (seriousPages.length > 0) {
-        book = { ...sourceOf(r), pagesRead: pages.length, pagesSerious: seriousPages.length, commonKinds: commonKinds(seriousPages.map((n) => decided.get(n)!.kinds)) };
+        book = { ...sourceOf(r), verdict: r.verdict, pagesRead: pages.length, pagesSerious: seriousPages.length, commonKinds: commonKinds(seriousPages.map((n) => decided.get(n)!.kinds)) };
         break;
       }
     } else if (r.verdict === 'fix') {
-      book = { ...sourceOf(r), pagesRead: pages.length, pagesSerious: null, commonKinds: [] };
+      book = { ...sourceOf(r), verdict: r.verdict, pagesRead: pages.length, pagesSerious: null, commonKinds: [] };
       break;
     }
   }
@@ -231,7 +239,7 @@ const CHECK_LIMIT = 200;
  */
 export async function loadBookChecks(db: Db, bookIds: string[]): Promise<{ rows: BookCheck[]; stamps: Map<number, PageTextStamp> }> {
   const rows = (await db.collection('book_checks')
-    .find({ book_id: { $in: bookIds } }, { projection: { _id: 0, recorded_at: 0, recorded_by: 0 } })
+    .find({ book_id: { $in: bookIds }, ...TEXT_CHECK_FILTER }, { projection: { _id: 0, recorded_at: 0, recorded_by: 0 } })
     .sort({ checked_at: -1 })
     .limit(CHECK_LIMIT)
     .maxTimeMS(5000)

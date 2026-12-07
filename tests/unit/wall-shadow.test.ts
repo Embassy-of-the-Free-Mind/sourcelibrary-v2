@@ -59,7 +59,7 @@ describe('shadow wall: observe only', () => {
     expect(out[0].ocr).toEqual({ data: 'text' });
     await settle();
     expect(inserted).toHaveLength(1);
-    expect(inserted[0]).toMatchObject({ kind: 'anon_browser', action: 'would_strip', pages_past_sample: 1, free_max_page: 20, book_id: 'b1' });
+    expect(inserted[0]).toMatchObject({ kind: 'anon_browser', action: 'would_strip', pages_past_sample: 1, free_max_page: 10, book_id: 'b1' });
   });
 
   it('writes nothing for a page inside the free sample', async () => {

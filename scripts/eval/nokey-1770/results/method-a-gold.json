@@ -1,0 +1,738 @@
+{
+ "n_items": 210,
+ "n_reads": 140,
+ "judge1": "opus (claude-opus-5-5)",
+ "judge2": "gemini-3.8-flash-medium",
+ "truth": "order-free CER <= 1% against CHURRO-DS gold (#7263/#642)",
+ "fits": {
+  "P1:opus": {
+   "tables": {
+    "print": {
+     "11": 28,
+     "10": 12
+    },
+    "handwriting": {
+     "10": 18,
+     "11": 5,
+     "00": 7
+    }
+   },
+   "est": {
+    "se1": 1.0,
+    "sp1": 0.3062,
+    "se2": 0.7,
+    "sp2": 1.0,
+    "ll": -52.7753,
+    "pi": {
+     "print": 1.0,
+     "handwriting": 0.2381
+    },
+    "g2": 0.0001,
+    "df": 0,
+    "cov_pos": 0.0,
+    "cov_neg": -0.0
+   },
+   "ci": {
+    "se1": [
+     1.0,
+     1.0
+    ],
+    "sp1": [
+     0.1127,
+     0.535
+    ],
+    "se2": [
+     0.5435,
+     0.8372
+    ],
+    "sp2": [
+     1.0,
+     1.0
+    ],
+    "pi": {
+     "handwriting": [
+      0.0532,
+      0.455
+     ],
+     "print": [
+      1.0,
+      1.0
+     ]
+    },
+    "B_ok": 1999,
+    "B": 2000
+   },
+   "gold": {
+    "se1": 1.0,
+    "sp1": 0.20588235294117652,
+    "se2": 0.7222222222222222,
+    "sp2": 0.7941176470588236,
+    "pi": {
+     "print": 0.9,
+     "handwriting": 0.0
+    },
+    "n": 70,
+    "n_acc": 36,
+    "n_bad": 34
+   },
+   "bar": {
+    "pass": false,
+    "err": {
+     "se1": -0.0,
+     "sp1": 0.1004,
+     "se2": -0.0222,
+     "sp2": 0.2059
+    },
+    "pi_err": {
+     "print": 0.1,
+     "handwriting": 0.2381
+    },
+    "order_est_vs_gold": {
+     "se1-se2": [
+      1,
+      1
+     ],
+     "sp2-sp1": [
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "P1:agy-flash-low": {
+   "tables": {
+    "print": {
+     "10": 12,
+     "11": 21,
+     "00": 7
+    },
+    "handwriting": {
+     "10": 8,
+     "00": 17,
+     "11": 5
+    }
+   },
+   "est": {
+    "se1": 1.0,
+    "sp1": 0.7488,
+    "se2": 0.6851,
+    "sp2": 1.0,
+    "ll": -69.3686,
+    "pi": {
+     "print": 0.7663,
+     "handwriting": 0.2433
+    },
+    "g2": 0.0001,
+    "df": 0,
+    "cov_pos": 0.0,
+    "cov_neg": -0.0
+   },
+   "ci": {
+    "se1": [
+     1.0,
+     1.0
+    ],
+    "sp1": [
+     0.5115,
+     1.0
+    ],
+    "se2": [
+     0.4884,
+     0.9816
+    ],
+    "sp2": [
+     1.0,
+     1.0
+    ],
+    "pi": {
+     "handwriting": [
+      0.0593,
+      0.4839
+     ],
+     "print": [
+      0.5412,
+      0.9234
+     ]
+    },
+    "B_ok": 2000,
+    "B": 2000
+   },
+   "gold": {
+    "se1": 0.967741935483871,
+    "sp1": 0.5897435897435898,
+    "se2": 0.6451612903225806,
+    "sp2": 0.8461538461538461,
+    "pi": {
+     "print": 0.7,
+     "handwriting": 0.1
+    },
+    "n": 70,
+    "n_acc": 31,
+    "n_bad": 39
+   },
+   "bar": {
+    "pass": false,
+    "err": {
+     "se1": 0.0323,
+     "sp1": 0.1591,
+     "se2": 0.0399,
+     "sp2": 0.1538
+    },
+    "pi_err": {
+     "print": 0.0663,
+     "handwriting": 0.1433
+    },
+    "order_est_vs_gold": {
+     "se1-se2": [
+      1,
+      1
+     ],
+     "sp2-sp1": [
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "P2": {
+   "est": {
+    "se1": 1.0,
+    "sp1": 0.5453,
+    "se2": 0.7096,
+    "sp2": 1.0,
+    "ll": -126.2586,
+    "pi": {
+     "agy-flash-low|print": 0.7069,
+     "opus|print": 1.0,
+     "agy-flash-low|handwriting": 0.2042,
+     "opus|handwriting": 0.2916
+    },
+    "g2": 8.2296,
+    "df": 4,
+    "cov_pos": 0.0,
+    "cov_neg": -0.0
+   },
+   "ci": {
+    "se1": [
+     1.0,
+     1.0
+    ],
+    "sp1": [
+     0.3914,
+     0.9973
+    ],
+    "se2": [
+     0.5053,
+     0.8339
+    ],
+    "sp2": [
+     1.0,
+     1.0
+    ],
+    "pi": {
+     "agy-flash-low|handwriting": [
+      0.0567,
+      0.4
+     ],
+     "agy-flash-low|print": [
+      0.5124,
+      0.8989
+     ],
+     "opus|handwriting": [
+      0.0665,
+      0.8628
+     ],
+     "opus|print": [
+      1.0,
+      1.0
+     ]
+    },
+    "B_ok": 2000,
+    "B": 2000
+   },
+   "gold": {
+    "se1": 0.9850746268656716,
+    "sp1": 0.410958904109589,
+    "se2": 0.6865671641791045,
+    "sp2": 0.821917808219178,
+    "pi": {
+     "agy-flash-low|print": 0.7,
+     "opus|print": 0.9,
+     "agy-flash-low|handwriting": 0.1,
+     "opus|handwriting": 0.0
+    },
+    "n": 140,
+    "n_acc": 67,
+    "n_bad": 73
+   },
+   "bar": {
+    "pass": false,
+    "err": {
+     "se1": 0.0149,
+     "sp1": 0.1343,
+     "se2": 0.023,
+     "sp2": 0.1781
+    },
+    "pi_err": {
+     "agy-flash-low|print": 0.0069,
+     "opus|print": 0.1,
+     "agy-flash-low|handwriting": 0.1042,
+     "opus|handwriting": 0.2916
+    },
+    "order_est_vs_gold": {
+     "se1-se2": [
+      1,
+      1
+     ],
+     "sp2-sp1": [
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "S1": {
+   "est": {
+    "se1": 1.0,
+    "sp1": 0.4899,
+    "se2": 0.6989,
+    "sp2": 1.0,
+    "ll": -196.7344,
+    "pi": {
+     "agy-flash-low|print": 0.6982,
+     "human|print": 0.7127,
+     "opus|print": 1.0,
+     "agy-flash-low|handwriting": 0.2012,
+     "human|handwriting": 0.3131,
+     "opus|handwriting": 0.2776
+    },
+    "g2": 10.2001,
+    "df": 8,
+    "cov_pos": 0.0,
+    "cov_neg": -0.0
+   },
+   "gold": {
+    "se1": 0.8978102189781022,
+    "sp1": 0.410958904109589,
+    "se2": 0.5182481751824818,
+    "sp2": 0.821917808219178,
+    "pi": {
+     "agy-flash-low|print": 0.7,
+     "human|print": 1.0,
+     "opus|print": 0.9,
+     "agy-flash-low|handwriting": 0.1,
+     "human|handwriting": 1.0,
+     "opus|handwriting": 0.0
+    },
+    "n": 210,
+    "n_acc": 137,
+    "n_bad": 73
+   },
+   "bar": {
+    "pass": false,
+    "err": {
+     "se1": 0.1022,
+     "sp1": 0.079,
+     "se2": 0.1806,
+     "sp2": 0.1781
+    },
+    "pi_err": {
+     "agy-flash-low|print": -0.0018,
+     "human|print": -0.2873,
+     "opus|print": 0.1,
+     "agy-flash-low|handwriting": 0.1012,
+     "human|handwriting": -0.6869,
+     "opus|handwriting": 0.2776
+    },
+    "order_est_vs_gold": {
+     "se1-se2": [
+      1,
+      1
+     ],
+     "sp2-sp1": [
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "S2:free-dependence": {
+   "est": {
+    "se1": 1.0,
+    "sp1": 0.4352,
+    "se2": 0.7096,
+    "sp2": 0.8568,
+    "ll": -126.2585,
+    "pi": {
+     "agy-flash-low|print": 0.6328,
+     "opus|print": 1.0,
+     "agy-flash-low|handwriting": 0.003,
+     "opus|handwriting": 0.1124
+    },
+    "g2": 8.2294,
+    "df": 2,
+    "cov_pos": 0.0,
+    "cov_neg": 0.0623
+   },
+   "ci": {
+    "se1": [
+     1.0,
+     1.0
+    ],
+    "sp1": [
+     0.322,
+     0.7259
+    ],
+    "se2": [
+     0.4998,
+     0.834
+    ],
+    "sp2": [
+     0.7658,
+     0.9662
+    ],
+    "pi": {
+     "agy-flash-low|handwriting": [
+      0.0001,
+      0.2255
+     ],
+     "agy-flash-low|print": [
+      0.3937,
+      0.8729
+     ],
+     "opus|handwriting": [
+      0.0001,
+      0.8074
+     ],
+     "opus|print": [
+      1.0,
+      1.0
+     ]
+    },
+    "B_ok": 2000,
+    "B": 2000
+   },
+   "gold": {
+    "se1": 0.9850746268656716,
+    "sp1": 0.410958904109589,
+    "se2": 0.6865671641791045,
+    "sp2": 0.821917808219178,
+    "pi": {
+     "agy-flash-low|print": 0.7,
+     "opus|print": 0.9,
+     "agy-flash-low|handwriting": 0.1,
+     "opus|handwriting": 0.0
+    },
+    "n": 140,
+    "n_acc": 67,
+    "n_bad": 73
+   },
+   "bar": {
+    "pass": false,
+    "err": {
+     "se1": 0.0149,
+     "sp1": 0.0243,
+     "se2": 0.023,
+     "sp2": 0.0349
+    },
+    "pi_err": {
+     "agy-flash-low|print": -0.0672,
+     "opus|print": 0.1,
+     "agy-flash-low|handwriting": -0.097,
+     "opus|handwriting": 0.1124
+    },
+    "order_est_vs_gold": {
+     "se1-se2": [
+      1,
+      1
+     ],
+     "sp2-sp1": [
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "S2:grid": {
+   "0.0": {
+    "est": {
+     "se1": 0.999,
+     "sp1": 0.5448,
+     "se2": 0.7095,
+     "sp2": 0.999,
+     "ll": -126.3598,
+     "pi": {
+      "agy-flash-low|print": 0.707,
+      "opus|print": 1.0,
+      "agy-flash-low|handwriting": 0.2038,
+      "opus|handwriting": 0.291
+     },
+     "frac": 0.0
+    },
+    "bar": {
+     "pass": false,
+     "err": {
+      "se1": 0.0139,
+      "sp1": 0.1338,
+      "se2": 0.0229,
+      "sp2": 0.1771
+     },
+     "pi_err": {
+      "agy-flash-low|print": 0.007,
+      "opus|print": 0.1,
+      "agy-flash-low|handwriting": 0.1038,
+      "opus|handwriting": 0.291
+     },
+     "order_est_vs_gold": {
+      "se1-se2": [
+       1,
+       1
+      ],
+      "sp2-sp1": [
+       1,
+       1
+      ]
+     }
+    }
+   },
+   "0.25": {
+    "est": {
+     "se1": 0.999,
+     "sp1": 0.5446,
+     "se2": 0.7093,
+     "sp2": 0.999,
+     "ll": -126.3442,
+     "pi": {
+      "agy-flash-low|print": 0.7071,
+      "opus|print": 1.0,
+      "agy-flash-low|handwriting": 0.2037,
+      "opus|handwriting": 0.2909
+     },
+     "frac": 0.25
+    },
+    "bar": {
+     "pass": false,
+     "err": {
+      "se1": 0.0139,
+      "sp1": 0.1336,
+      "se2": 0.0227,
+      "sp2": 0.1771
+     },
+     "pi_err": {
+      "agy-flash-low|print": 0.0071,
+      "opus|print": 0.1,
+      "agy-flash-low|handwriting": 0.1037,
+      "opus|handwriting": 0.2909
+     },
+     "order_est_vs_gold": {
+      "se1-se2": [
+       1,
+       1
+      ],
+      "sp2-sp1": [
+       1,
+       1
+      ]
+     }
+    }
+   },
+   "0.5": {
+    "est": {
+     "se1": 0.999,
+     "sp1": 0.5445,
+     "se2": 0.7092,
+     "sp2": 0.999,
+     "ll": -126.3286,
+     "pi": {
+      "agy-flash-low|print": 0.7072,
+      "opus|print": 1.0,
+      "agy-flash-low|handwriting": 0.2036,
+      "opus|handwriting": 0.2908
+     },
+     "frac": 0.5
+    },
+    "bar": {
+     "pass": false,
+     "err": {
+      "se1": 0.0139,
+      "sp1": 0.1335,
+      "se2": 0.0226,
+      "sp2": 0.1771
+     },
+     "pi_err": {
+      "agy-flash-low|print": 0.0072,
+      "opus|print": 0.1,
+      "agy-flash-low|handwriting": 0.1036,
+      "opus|handwriting": 0.2908
+     },
+     "order_est_vs_gold": {
+      "se1-se2": [
+       1,
+       1
+      ],
+      "sp2-sp1": [
+       1,
+       1
+      ]
+     }
+    }
+   },
+   "0.75": {
+    "est": {
+     "se1": 0.999,
+     "sp1": 0.5444,
+     "se2": 0.7089,
+     "sp2": 0.999,
+     "ll": -126.313,
+     "pi": {
+      "agy-flash-low|print": 0.7074,
+      "opus|print": 1.0,
+      "agy-flash-low|handwriting": 0.2035,
+      "opus|handwriting": 0.2907
+     },
+     "frac": 0.75
+    },
+    "bar": {
+     "pass": false,
+     "err": {
+      "se1": 0.0139,
+      "sp1": 0.1334,
+      "se2": 0.0223,
+      "sp2": 0.1771
+     },
+     "pi_err": {
+      "agy-flash-low|print": 0.0074,
+      "opus|print": 0.1,
+      "agy-flash-low|handwriting": 0.1035,
+      "opus|handwriting": 0.2907
+     },
+     "order_est_vs_gold": {
+      "se1-se2": [
+       1,
+       1
+      ],
+      "sp2-sp1": [
+       1,
+       1
+      ]
+     }
+    }
+   }
+  }
+ },
+ "verdict": "FAIL",
+ "gold_cov": {
+  "acceptable": 0.0102,
+  "not_acceptable": 0.0732
+ },
+ "clean623": {
+  "opus": {
+   "relabelled": 7,
+   "est": {
+    "se1": 1.0,
+    "sp1": 0.3062,
+    "se2": 0.7,
+    "sp2": 1.0,
+    "ll": -52.7753,
+    "pi": {
+     "print": 1.0,
+     "handwriting": 0.2381
+    },
+    "g2": 0.0001,
+    "df": 0,
+    "cov_pos": 0.0,
+    "cov_neg": -0.0
+   },
+   "gold": {
+    "se1": 1.0,
+    "sp1": 0.2592592592592593,
+    "se2": 0.6744186046511628,
+    "sp2": 0.8518518518518519,
+    "pi": {
+     "print": 0.95,
+     "handwriting": 0.16666666666666666
+    },
+    "n": 70,
+    "n_acc": 43,
+    "n_bad": 27
+   },
+   "bar": {
+    "pass": false,
+    "err": {
+     "se1": -0.0,
+     "sp1": 0.047,
+     "se2": 0.0256,
+     "sp2": 0.1481
+    },
+    "pi_err": {
+     "print": 0.05,
+     "handwriting": 0.0714
+    },
+    "order_est_vs_gold": {
+     "se1-se2": [
+      1,
+      1
+     ],
+     "sp2-sp1": [
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "agy-flash-low": {
+   "relabelled": 15,
+   "est": {
+    "se1": 1.0,
+    "sp1": 0.7488,
+    "se2": 0.6851,
+    "sp2": 1.0,
+    "ll": -69.3686,
+    "pi": {
+     "print": 0.7663,
+     "handwriting": 0.2433
+    },
+    "g2": 0.0001,
+    "df": 0,
+    "cov_pos": 0.0,
+    "cov_neg": -0.0
+   },
+   "gold": {
+    "se1": 0.9130434782608695,
+    "sp1": 0.8333333333333334,
+    "se2": 0.5434782608695652,
+    "sp2": 0.9583333333333334,
+    "pi": {
+     "print": 0.85,
+     "handwriting": 0.4
+    },
+    "n": 70,
+    "n_acc": 46,
+    "n_bad": 24
+   },
+   "bar": {
+    "pass": false,
+    "err": {
+     "se1": 0.087,
+     "sp1": -0.0845,
+     "se2": 0.1416,
+     "sp2": 0.0417
+    },
+    "pi_err": {
+     "print": -0.0837,
+     "handwriting": -0.1567
+    },
+    "order_est_vs_gold": {
+     "se1-se2": [
+      1,
+      1
+     ],
+     "sp2-sp1": [
+      1,
+      1
+     ]
+    }
+   }
+  }
+ }
+}

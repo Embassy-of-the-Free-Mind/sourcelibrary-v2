@@ -1,0 +1,37 @@
+{
+ "@id": "https://www.e-rara.ch/i3f/v21/12028276/manifest",
+ "metadata": [
+  {
+   "value": "[Lettre d'indulgences pour les bienfaiteurs de l'hôpital du Saint-Esprit de Rome, de 1507] Summarium plenarie remissionis et indulgentie omnium peccatorum",
+   "label": "Titel"
+  },
+  {
+   "value": "Jules II, pape",
+   "label": "Autor, Beteiligte"
+  },
+  {
+   "value": "[Genève] : [Louis Cruse], 1507",
+   "label": "Impressum"
+  },
+  {
+   "value": "Placard 282 x 205 mm ; In-1°",
+   "label": "Umfang"
+  },
+  {
+   "value": "GLN-5706 ; Besson, Lausanne et Genève, n° 69 ; USTC, n° 451887",
+   "label": "Bibliografische Referenz"
+  },
+  {
+   "value": "Bibliothèque de Genève, AEG P.H. Suppl. 48 bis",
+   "label": "Besitzende Institution"
+  },
+  {
+   "value": "14.3.2016",
+   "label": "Online seit"
+  },
+  {
+   "value": "https://doi.org/10.3931/e-rara-41179",
+   "label": "DOI"
+  }
+ ]
+}

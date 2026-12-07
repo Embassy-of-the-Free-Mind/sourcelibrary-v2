@@ -44,11 +44,11 @@ import { gallery, views } from '@/lib/api-client';
 import { getBookThumbnailUrl } from '@/lib/utils';
 import type { GalleryImageDetail, GalleryItem, ImageMetadata } from '@/lib/api-client';
 import SimilarImages from '@/components/gallery/SimilarImages';
+import ImageCutout from '@/components/gallery/ImageCutout';
 // Deep zoom pulls in OpenSeadragon — lazy so its weight only lands when a
 // reader actually opens the tiled viewer (#2714).
 const DeepZoomOverlay = lazy(() => import('@/components/artwork/DeepZoomOverlay'));
 import { useSession } from 'next-auth/react';
-import { sendGAEvent } from '@/lib/ga';
 import { trackEvent } from '@/lib/track-event';
 import { toast } from 'sonner';
 
@@ -175,7 +175,6 @@ export default function ImageDetailPage({
         preload.onload = () => requestAnimationFrame(() => setImageOpacity(1));
         preload.onerror = () => requestAnimationFrame(() => setImageOpacity(1));
         preload.src = json.imageUrl;
-        sendGAEvent({ action: 'view_item', category: 'gallery', label: imageId!, content_type: 'image' });
         views.record('image', imageId!);
       } catch (e) {
         setError(e instanceof Error ? e.message : 'Failed to load');
@@ -385,7 +384,6 @@ export default function ImageDetailPage({
       isNavigatingRef.current = true;
       setImageId(imgId);
       setData(json);
-      sendGAEvent({ action: 'view_item', category: 'gallery', label: imgId, content_type: 'image' });
       views.record('image', imgId);
       requestAnimationFrame(() => setImageOpacity(1));
     } catch {
@@ -665,12 +663,12 @@ export default function ImageDetailPage({
    * tick: a detached anchor plus an immediate revoke is a race the browser
    * sometimes loses, and losing it looks exactly like a dead button.
    */
-  const saveBlob = (blob: Blob, suffix?: string) => {
+  const saveBlob = (blob: Blob, suffix?: string, ext = 'jpg') => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     const bookSlug = data!.book.title.replace(/[^a-z0-9]+/gi, '-').toLowerCase().slice(0, 40);
-    a.download = `source-library-${bookSlug}-p${data!.pageNumber}${suffix || ''}.jpg`;
+    a.download = `source-library-${bookSlug}-p${data!.pageNumber}${suffix || ''}.${ext}`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -723,6 +721,9 @@ export default function ImageDetailPage({
     return proxied.blob();
   };
 
+  // Stable identity, so the cutout does not refetch on every render.
+  const fetchCutoutSource = useCallback((url: string) => fetchImageBlob(url, 2400), []);
+
   const downloadImage = async () => {
     if (!data || !imageId) return;
     if (!canDownloadImage) { purchaseImage(); return; }
@@ -732,7 +733,6 @@ export default function ImageDetailPage({
 
     try {
       saveBlob(await fetchImageBlob(sourceUrl, 2000));
-      sendGAEvent({ action: 'gallery_download', label: imageId || undefined });
     } catch {
       toast.error('Download failed. Please try again.');
     }
@@ -748,7 +748,6 @@ export default function ImageDetailPage({
       if (!hiresRes.ok) throw new Error('High-res generation failed');
       const { url } = await hiresRes.json();
       saveBlob(await fetchImageBlob(url, 4000), '-hires');
-      sendGAEvent({ action: 'gallery_download_hires', label: imageId || undefined });
     } catch {
       // Fall back to standard download, which reports its own failure.
       await downloadImage();
@@ -993,7 +992,6 @@ export default function ImageDetailPage({
                 href={data.allmaps.viewerUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => sendGAEvent({ action: 'gallery_allmaps_view', label: imageId || undefined })}
                 className="flex items-center gap-1.5 px-2.5 py-1.5 bg-black/70 rounded-lg text-xs text-stone-300 hover:text-white transition-colors"
                 title={`See this map warped onto a modern map in the Allmaps Viewer (${data.allmaps.gcps} control points)`}
               >
@@ -1006,7 +1004,6 @@ export default function ImageDetailPage({
                 href={data.allmapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => sendGAEvent({ action: 'gallery_allmaps_open', label: imageId || undefined })}
                 className="flex items-center gap-1.5 px-2.5 py-1.5 bg-black/70 rounded-lg text-xs text-stone-300 hover:text-white transition-colors"
                 title={data.allmaps?.viewerUrl
                   ? 'Improve the georeferencing of this map in the Allmaps Editor'
@@ -1281,6 +1278,13 @@ export default function ImageDetailPage({
                     }
                     {downloading ? 'Generating...' : 'Download High-Res'}
                   </button>
+                  <ImageCutout
+                    imageUrl={data.extractedUrl || data.highResUrl || data.imageUrl}
+                    fetchBlob={fetchCutoutSource}
+                    saveBlob={(blob) => { saveBlob(blob, '-cutout', 'png'); trackEvent('download', { format: 'cutout-png', imageId: imageId ?? undefined }); }}
+                    allowed={canDownloadImage}
+                    onBlocked={purchaseImage}
+                  />
                 </div>
               </div>
 

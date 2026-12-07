@@ -9,7 +9,7 @@
  * deliberate (they are the free front door, indexed via /gallery and /artwork).
  *
  * The free set for a book is:
- *   - the first FREE_PAGE_PERCENT% of pages (same rule bots have always had —
+ *   - the first FREE_PAGE_PERCENT% of pages, capped at FREE_PAGE_MAX_PAGES (same rule bots have —
  *     bot-gate.ts delegates its math here so the two can never drift), PLUS
  *   - every seo_indexable page. Reader pages are noindex by default (#2688);
  *     only seo_indexable pages are in Google, and keeping exactly those free
@@ -33,15 +33,41 @@
 
 export const FREE_PAGE_PERCENT = 20;
 
+/**
+ * Ceiling on the numbered free run, whatever the book's length (Derek,
+ * 2026-11-30, v3 #916). A residential-proxy pool of real headless browsers
+ * solves the managed challenge and reads every free page; at 20% of a
+ * 400-page book that was 80 pages of text per book. Ten pages is still a
+ * real taste of the opening, and seo_indexable pages (the "selected pages"
+ * Google shows) stay free on top of it, so indexed pages never hit the wall.
+ * Books under 50 pages keep their 20%.
+ */
+export const FREE_PAGE_MAX_PAGES = 10;
+
 export function meteredReaderEnabled(): boolean {
   return process.env.METERED_READER === '1';
 }
 
 /**
- * Highest page_number in a book's free sample. 0 when pages_count is unknown
- * (deny by default — same contract botMaxPage always had).
+ * Highest page_number in a book's free sample: 20% of the book, at least 1
+ * and at most FREE_PAGE_MAX_PAGES. 0 when pages_count is unknown (deny by
+ * default — same contract botMaxPage always had).
  */
 export function freeMaxPage(pagesCount: number): number {
+  if (!pagesCount || pagesCount <= 0) return 0;
+  return Math.max(1, Math.min(FREE_PAGE_MAX_PAGES, openingRangeMaxPage(pagesCount)));
+}
+
+/**
+ * Highest page_number the book's front-page passages are picked from: the
+ * first FREE_PAGE_PERCENT% of the book, uncapped. This was the free sample
+ * until 2026-11-30; it stays the passage range because a front-page passage
+ * is a short excerpt, not the bulk text the proxy pools harvest, and 704
+ * books had evidenced or model-picked passages on pages 11 to 20%. A passage
+ * past freeMaxPage shows on the front page and its "read on" link asks for a
+ * sign-in. 0 when pages_count is unknown.
+ */
+export function openingRangeMaxPage(pagesCount: number): number {
   if (!pagesCount || pagesCount <= 0) return 0;
   return Math.max(1, Math.floor(pagesCount * FREE_PAGE_PERCENT / 100));
 }
@@ -61,6 +87,18 @@ export function isPageFree(
   const n = page.page_number;
   if (n == null || n < 0) return true;
   return n <= freeMaxPage(pagesCount || 0);
+}
+
+/** Length of the excerpt an anonymous caller gets of a page past the free sample (quote API). */
+export const QUOTE_EXCERPT_CHARS = 300;
+
+/** First `max` characters of `text`, cut back to a word boundary, with an ellipsis when cut. */
+export function excerptAtWord(text: string, max: number = QUOTE_EXCERPT_CHARS): string {
+  const t = text.trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const space = cut.search(/\s\S*$/);
+  return `${(space > 0 ? cut.slice(0, space) : cut).trimEnd()}…`;
 }
 
 /** Fields that carry the metered asset: page text and everything derived from it. */
@@ -95,6 +133,28 @@ export function stripGatedPage<T extends Record<string, unknown>>(
       sign_in_url: '/auth/signin',
     },
   };
+}
+
+/**
+ * Reduce a quote-API response to a capped excerpt for a caller past the free
+ * sample: translation (or the transcription where it IS the quotable text)
+ * cut to ~300 characters; every other text-bearing field (original,
+ * romanization, marks, editorial notes, embedded extract, neighbour context)
+ * removed. The citation and shortlinks stay, so the page remains citable.
+ * Mutates and returns `response`.
+ */
+export function capQuoteForMeter<T extends { quote: Record<string, unknown> } & Record<string, unknown>>(
+  response: T,
+  gate: GateInfo,
+): T & { truncated: true; gate: GateInfo } {
+  const q = response.quote;
+  if (typeof q.translation === 'string') q.translation = excerptAtWord(q.translation);
+  if (typeof q.original === 'string' && q.text_source === 'ocr_original') q.original = excerptAtWord(q.original);
+  else delete q.original;
+  for (const k of ['romanized', 'page_marks', 'page_marks_note', 'editorial_notes', 'editorial_notes_note',
+    'embedded_extract', 'embedded_extract_note']) delete q[k];
+  delete response.context;
+  return Object.assign(response, { truncated: true as const, gate });
 }
 
 /**

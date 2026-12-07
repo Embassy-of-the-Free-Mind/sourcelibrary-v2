@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import type { ReactNode } from 'react';
 import { getQualityReport, type QualityData, type Rate, type Interval, type TrendChart } from '@/lib/quality-report';
 import { TranslationTrend, TrendLines } from './QualityCharts';
 import QualityLoopLinks from '../QualityLoopLinks';
+import { THEME, Section, Table, NoMeasurement } from './QualityUi';
 
 /**
  * /admin/quality — is the text we serve good, and is it getting better? (#5474)
@@ -25,49 +25,6 @@ const pct = (v: number | null | undefined) => (v == null ? '–' : `${v.toFixed(
 const ci = (c: Interval) => (c ? `${c[0].toFixed(1)}–${c[1].toFixed(1)}` : 'no interval');
 const day = (iso: string | null | undefined) =>
   iso ? new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '–';
-
-/** Palette: dataviz reference slots 1–3 (blue, orange, aqua) and neutrals, stepped separately for dark. */
-const THEME = `
-.q-root{color-scheme:light;--q-bg:#f7f6f3;--q-surface:#fcfcfb;--q-text:#1c1b19;--q-muted:#6b6a65;--q-border:#e4e2dc;--q-grid:#ecebe6;--q-link:#a4472a;--q-s1:#2a78d6;--q-s2:#eb6834;--q-s3:#1baf7a;--q-warn:#9a6700;--q-bad:#b42318;--q-good:#1a7f37}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .q-root{color-scheme:dark;--q-bg:#141413;--q-surface:#1a1a19;--q-text:#f2f1ec;--q-muted:#a9a89f;--q-border:#34332f;--q-grid:#2a2926;--q-link:#f0a07f;--q-s1:#3987e5;--q-s2:#d95926;--q-s3:#199e70;--q-warn:#e3b341;--q-bad:#f47067;--q-good:#57ab5a}}
-:root[data-theme="dark"] .q-root{color-scheme:dark;--q-bg:#141413;--q-surface:#1a1a19;--q-text:#f2f1ec;--q-muted:#a9a89f;--q-border:#34332f;--q-grid:#2a2926;--q-link:#f0a07f;--q-s1:#3987e5;--q-s2:#d95926;--q-s3:#199e70;--q-warn:#e3b341;--q-bad:#f47067;--q-good:#57ab5a}
-.q-root a{color:var(--q-link)} .q-root a:hover{text-decoration:underline}
-.q-card{background:var(--q-surface);border:1px solid var(--q-border);border-radius:6px}
-.q-muted{color:var(--q-muted)}
-.q-table{font-size:13px;min-width:100%} .q-table th{font-weight:500;text-align:left;padding:4px 8px;color:var(--q-muted);font-size:12px;border-bottom:1px solid var(--q-border);white-space:nowrap}
-.q-table td{padding:4px 8px;border-bottom:1px solid var(--q-grid);font-variant-numeric:tabular-nums;vertical-align:top}
-`;
-
-function Section({ n, title, sub, children }: { n: number; title: string; sub?: ReactNode; children: ReactNode }) {
-  return (
-    <section className="grid gap-3 content-start min-w-0">
-      <div className="grid gap-0.5">
-        <h2 className="text-base font-semibold">{n}. {title}</h2>
-        {sub && <p className="text-xs q-muted max-w-3xl leading-snug">{sub}</p>}
-      </div>
-      {children}
-    </section>
-  );
-}
-
-function Table({ head, children }: { head: string[]; children: ReactNode }) {
-  return (
-    <div className="overflow-x-auto q-card">
-      <table className="q-table">
-        <thead><tr>{head.map(h => <th key={h}>{h}</th>)}</tr></thead>
-        <tbody>{children}</tbody>
-      </table>
-    </div>
-  );
-}
-
-function NoMeasurement({ what, last }: { what: string; last?: ReactNode }) {
-  return (
-    <div className="q-card px-4 py-3 text-sm">
-      <b>No measurement:</b> <span className="q-muted">{what}{last ? <> · {last}</> : null}</span>
-    </div>
-  );
-}
 
 /** One headline figure: value, interval, n, instrument, date, source — and the run before it. */
 function Headline({ label, rate, prev, n, instrument, date, href, prevLabel, lowerIsBetter }: {
@@ -199,7 +156,7 @@ export default async function QualityPage() {
               </Table>
               <div className="text-xs q-muted">
                 {D.ocr.n_files} benchmark files, newest {day(D.ocr.latest_file_date)} · grade: directional from {D.ocr.thresholds.directional_n} referenced books,
-                decision-grade from {D.ocr.thresholds.decision_n} · <a href={D.ocr.page}>OCR evidence page</a> · <a href={D.ocr.source}>source</a>
+                decision-grade from {D.ocr.thresholds.decision_n} · <a href={D.ocr.page}>router</a> · <a href={D.ocr.source}>source</a>
               </div>
             </div>
           ) : <NoMeasurement what="OCR evidence file not found" />}

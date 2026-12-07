@@ -9,6 +9,10 @@ paired measurement instead of a one-sided rate.
 
 **Status: a plan. Nothing here has run. No repairs are started by this document.**
 
+**Adopted for the wrong-leaf repair lane (v3#627, 2026-11-20):** `scripts/audit/repair-recheck.mjs` runs this design as a
+standing sample of that lane (20 pages a route cell, then 5 a week; Opus, before and after in separate blind calls; a
+page scored worse is put back). Lane B itself is still not measured this way.
+
 ## What the question is
 
 Lane B (`scripts/batch/cli-ocr.mjs`: Gemini Flash CLI second read of the stored OCR, Opus adjudication on

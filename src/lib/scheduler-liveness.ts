@@ -4,8 +4,9 @@
 //
 // Off-box liveness for the main box's cron.service (v2#4528). On 2026-08-31 cron.service was
 // OOM-killed and every scheduled job stopped for 25 hours; nothing alarmed because every check was
-// itself a cron on that box. This judge runs from a VERCEL cron (a different failure domain) and
-// asserts that cron-driven writers on the box have written a `cron_runs` row recently.
+// itself a cron on that box. This judge runs from another machine (a different failure domain: a
+// Vercel cron until 2026-12-01, a crontab line on gex45 since #1447) and asserts that cron-driven
+// writers on the box have written a `cron_runs` row recently.
 //
 // It is a LIVENESS assertion ("someone reported within N minutes"), not an error assertion: a dead
 // reporter cannot log errors. It does not depend on processing_control.paused — scheduler.mjs writes

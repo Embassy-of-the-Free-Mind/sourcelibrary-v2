@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { getReadDb } from '@/lib/mongodb';
 import ContentPageLayout from '@/components/layout/ContentPageLayout';
 import { Bars, HBars, Legend, Panel } from '@/app/admin/DashboardCharts';
-import { Grid2, Section } from '@/app/admin/dashboard-layout';
-import { SERIES, fmtFull } from '@/app/admin/dashboard-format';
+import { Grid2, Section, Tiles } from '@/app/admin/dashboard-layout';
+import { SERIES, dayLabel, fmtFull } from '@/app/admin/dashboard-format';
 import { ReadersMap } from '@/app/admin/ReadersMap';
 import { readMetricsSnapshot } from '@/lib/library-dashboard';
 import { countryName, regionOf } from '@/lib/world-regions';
@@ -18,10 +18,17 @@ import extract from './monthly-countries.json';
  *    scripts/analytics/snapshot-metrics.mjs; and PORTRAITS below, paraphrased by
  *    hand with names, places, ages and institutions removed. Never quote an
  *    introduction here: readers wrote them to us, not for publication;
- *  - where they are: metrics_snapshot.geoReaders and .readersMonthly, from
- *    PostHog (browser-side geolocation; our own `country` was the Cloudflare
- *    edge's until #8532). ./monthly-countries.json is the 2026-11-11 extract,
- *    used only until the snapshot carries readersMonthly.
+ *  - where they are: metrics_snapshot.geoReaders and .readersMonthly. Since
+ *    #804 both come from our own `analytics_pageviews.country` (the reader's own
+ *    country since #8532). June to 23 November 2026 in the monthly series come
+ *    from the archive of the tracker we used then
+ *    (scripts/analytics/posthog-archive/country-month.json), so the series does
+ *    not break. ./monthly-countries.json is the 2026-11-11 extract of the same
+ *    history, used only if the snapshot carries no readersMonthly;
+ *  - how many: metrics_snapshot.standard (#820), the standard web terms
+ *    (visitors, visits, pageviews) and book use counted following COUNTER 5.1
+ *    definitions, all after the likely-human filter. Never write "COUNTER
+ *    compliant" here: that needs an audit we have not had.
  *
  * No try/catch around the snapshot read: a failed read must throw so ISR keeps
  * the last good page (rendering-and-seo.md, "a frozen page").
@@ -129,6 +136,8 @@ export default async function ReadersPage() {
     : [];
   const geo = snap?.geoReaders;
   const currentMonth = new Date().toISOString().slice(0, 7);
+  const std = snap?.standard ?? null, S = std?.tiers.likely ?? null;
+  const span = std ? `${dayLabel(std.from.slice(0, 10))} to ${dayLabel(new Date(+new Date(std.to) - 864e5).toISOString().slice(0, 10))} ${std.to.slice(0, 4)}` : '';
   const m = monthlyShares(snap?.readersMonthly?.months ?? extract.months, currentMonth);
 
   return (
@@ -137,6 +146,22 @@ export default async function ReadersPage() {
         <h1 className="text-3xl font-semibold text-stone-900">About our readers</h1>
         <p className="text-sm text-stone-600 max-w-3xl">What kind of people read Source Library, in their own words, and where in the world they are. Updated daily.</p>
       </header>
+
+      {std && S ? (
+        <Section
+          id="how-many"
+          title="How many"
+          intro={<>Counted over {std.days} days, {span}, from our own page logs, with no cookies. Only browsers that behave like a person are counted: they came from a link on another site, read three or more pages, or were on a phone. A person who reads on two devices counts as two visitors.</>}
+        >
+          <Tiles tiles={[
+            { l: 'Visitors a day', v: fmtFull(S.visitorsPerDayMedianLast14), n: 'typical day, median of the last 14' },
+            { l: 'Visits', v: fmtFull(S.visits), n: `${S.viewsPerVisit} pages per visit` },
+            { l: 'Pages viewed', v: fmtFull(S.pageviews) },
+            { l: 'Books opened for reading', v: fmtFull(S.counter.uniqueTitleRequests), n: `${fmtFull(std.booksRequested)} different books` },
+          ]} />
+          <p className="text-sm text-stone-600 max-w-3xl">Visitors, visits and pageviews mean what they mean in common web analytics: a visitor is one browser on one day, and a visit ends after 30 minutes with nothing read. Books opened for reading are Unique Title Requests, counted following the COUNTER 5.1 definitions that libraries use: each book counts once per visitor per hour, whenever its pages, its full text, one of its editions or a download is opened.</p>
+        </Section>
+      ) : null}
 
       <Section
         id="who"
@@ -173,7 +198,7 @@ export default async function ReadersPage() {
               audience="public"
               title="Where readers are, last 30 days"
               unit="pages read"
-              note={<>Pages read on a phone or reached from a link on another site, which are almost all people; automated traffic arrives directly on a desktop. The location comes from each reader&apos;s own browser. Shading is logarithmic.</>}
+              note={<>Pages read on a phone or reached from a link on another site, which are almost all people; automated traffic arrives directly on a desktop. The country comes from each reader&apos;s network address. Shading is logarithmic.</>}
             />
           </Grid2>
         ) : (
@@ -189,7 +214,7 @@ export default async function ReadersPage() {
         intro={<>In June 2026 a video about the library spread on Instagram, and for several weeks most readers were in Latin America and Spain, led by Mexico: Latin America alone was {m.first}% of readers that month. The share has fallen since, to {m.latest}% in {monthName(m.latestMonth, 'long')}, while the shares from the United States and Europe grew.</>}
       >
         <Grid2>
-          <Panel title="Share of readers by region" note="Pages read on a phone or reached from another site, by the reader's own location. Source: PostHog.">
+          <Panel title="Share of readers by region" note="Pages read on a phone or reached from another site, by the reader's country. Source: our own page counts from December 2026; before that, the analytics service we used until 23 November 2026, so November stops on that day.">
             <Legend names={m.series.map((s) => s.name)} colors={m.series.map((s) => s.color)} />
             <Bars labels={m.labels} series={m.series} unit="pct" ariaLabel="Share of readers by region, per month since June 2026" />
           </Panel>
@@ -207,7 +232,7 @@ export default async function ReadersPage() {
       </Section>
 
       <Section id="method" title="How we count">
-        <p className="text-sm text-stone-600 max-w-3xl">Most traffic to a public library site is automated. Some of it runs a full browser and is hard to tell from a person, but it behaves differently: it arrives directly, on a desktop. So the maps and charts count pages read on a phone or reached from a link on another site. This leaves out desktop readers who type the address in. The introductions are a different group: people who made an account and chose to write a line about themselves. Everything on this page is a count; no single reader can be picked out of it.</p>
+        <p className="text-sm text-stone-600 max-w-3xl">Most traffic to a public library site is automated. Some of it runs a full browser and is hard to tell from a person, but it behaves differently: it arrives directly, on a desktop. So the maps and charts count pages read on a phone or reached from a link on another site. This leaves out desktop readers who type the address in. It also leaves out desktop computers running Linux, because one automated fleet uses them and claims to arrive from Google search. The introductions are a different group: people who made an account and chose to write a line about themselves. Everything on this page is a count; no single reader can be picked out of it.</p>
       </Section>
     </ContentPageLayout>
   );

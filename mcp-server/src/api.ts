@@ -569,8 +569,8 @@ export async function getQuote(args: {
   // tip makes sure it is read rather than passed over.
   if (quote?.contains_marginalia === true) {
     tips.push(
-      "This page carries MARGINAL text (<margin>…</margin>). A marginal note exists only in this " +
-        "physical copy — when quoting from one, say 'marginal annotation' and follow quote.marginalia_note.",
+      'This page carries MARGINAL text: kind "margin" in quote.page_marks, or <margin>…</margin> where the text is served with its mark-up. ' +
+        "A printed side note belongs to the edition; only a handwritten one is specific to this copy (a 'marginal annotation'). Follow quote.marginalia_note before quoting one.",
     );
   }
 

@@ -28,12 +28,19 @@
  *   engines    = the same row for each search engine's crawler (role 'engine'), or
  *                engines_error. A separate key, so `assistants` still means
  *                assistants and one query failing does not lose the other. Each
- *                row adds own_network: { asns, requests, turned_away, at_edge,
- *                by_status }, counted only over the operator's own network, or
- *                null when that network is not confirmed (counted, not alarmed).
+ *                row adds own_network: { asns, requests, logged, turned_away,
+ *                at_edge, by_status }, counted only over the operator's own
+ *                network, or null when that network is not confirmed (counted,
+ *                not alarmed).
  *   fetched_at.
  * Counts are Cloudflare's sample-adjusted estimates. "Challenged" counts
  * issues of a challenge, so a client challenged twice counts twice.
+ * `logged` (on each agent row and on own_network, since 2026-11-20, v3 #576) is
+ * how many requests Cloudflare actually logged behind `requests`: each logged
+ * row stands for `sampleInterval` requests, so logged = count / interval. On
+ * 2026-11-19 Applebot's `requests` came back as 5,000 from 4 logged requests
+ * while its own-network rows summed to 2,500, so read `requests` as an estimate
+ * and `logged` as the evidence behind it.
  *
  * Reading `assistants`: a user agent can be forged, and by_network is there so a
  * reader can tell. `Claude-User` includes connector calls, so `by_path.mcp` is not
@@ -44,8 +51,8 @@
  * rule written for scrapers has turned away a crawler the policy welcomes
  * (.claude/docs/invariants/crawler-access-gate.md), the last unnoticed until
  * 2026-11-12 because this table held assistants only. For a crawler with at
- * least 50 requests in the day from its own network, the job pushes ntfy when
- * more than a fifth of them ended in 403, 429 or an edge challenge. The share is
+ * least 50 LOGGED requests in the day from its own network, the job pushes ntfy
+ * when more than a fifth of them ended in 403, 429 or an edge challenge. The share is
  * over the operator's own network because the names are forged every day from
  * consumer networks and those requests are rightly blocked (161 forged Googlebot
  * requests on 2026-11-11). It can be wrong in three ways, and each is reported
@@ -63,11 +70,11 @@
  */
 import { MongoClient } from 'mongodb';
 import { BOOK_PATH_LIKES, STOPPED } from './edge-crawl-alert.mjs';
-import { ntfyPost } from '../lib/ntfy-send.mjs';
+import { ntfyPost, ntfyUrl } from '../lib/ntfy-send.mjs';
 
-const ZONE = process.env.CF_ZONE_ID || process.env.CLOUDFLARE_ZONE_ID || '2a9b9c5c8eaf11ed3f9279ad50a0d06c';
+export const ZONE = process.env.CF_ZONE_ID || process.env.CLOUDFLARE_ZONE_ID || '2a9b9c5c8eaf11ed3f9279ad50a0d06c';
 const TOKEN = process.env.CLOUDFLARE_API_TOKEN_READ;
-const NTFY_TOPIC = 'https://ntfy.sh/sourcelibrary-uptime';
+const NTFY_TOPIC = ntfyUrl();
 const STATE_ID = 'edge_engines_state';
 
 const args = process.argv.slice(2);
@@ -115,7 +122,7 @@ function summarise(by) {
 }
 
 // `user` fetches a page because a person asked; `search` crawls to fill an assistant's search index.
-const ASSISTANT_AGENTS = [
+export const ASSISTANT_AGENTS = [
   { agent: 'Claude-User', role: 'user' },
   { agent: 'ChatGPT-User', role: 'user' },
   { agent: 'Perplexity-User', role: 'user' },
@@ -141,8 +148,18 @@ export const SEARCH_ENGINES = [
   { agent: 'SeznamBot', asns: [43037] }, // RIPE: Seznam.cz, a.s. Edge log: every request that day.
   { agent: 'ExaSearchBot', asns: null }, // publishes no addresses (it signs requests instead) and arrives from rented hosting: Leaseweb, Ace Data Centers, AWS
   { agent: 'Baiduspider', asns: null }, // no published addresses found; arrives from carrier networks (China Unicom, Chinanet), not a network Baidu holds
+  // Link checkers (2026-11-24, #794): Wikidata P953 links point at /book/*, and the skip rule passes
+  // these by network AND name. Same alarm, though a checker's volume is low: the 50-logged-request floor
+  // means it fires only on a burst, so a quiet day of refusals stays silent. Networks are the ones the
+  // skip rule names: Wikimedia 14907, Internet Archive 7941 and 399784 (IABot runs from Wikimedia's cloud).
+  { agent: 'IABot', asns: [14907, 7941, 399784] },
+  { agent: 'InternetArchiveBot', asns: [14907, 7941, 399784] }, // IABot's UA also names this, so its requests show under both rows
+  { agent: 'archive.org_bot', asns: [7941, 399784] },
+  { agent: 'Wikidata', asns: [14907] },
 ].map((engine) => ({ ...engine, role: 'engine' }));
 
+// Counted in LOGGED requests, not Cloudflare's estimate: one logged request at a sample interval of
+// 100 is an estimate of 100, and a share computed from it is one request's status (v3 #576).
 export const ENGINE_MIN_REQUESTS = 50;
 export const ENGINE_MAX_TURNED_AWAY = 0.2;
 const REFUSED_STATUS = new Set([403, 429]);
@@ -150,21 +167,31 @@ const ZERO_ENGINES = 'every search crawler read zero requests, Googlebot and bin
 const fmt = (n) => n.toLocaleString('en-US');
 
 /**
+ * Requests Cloudflare actually logged behind a group's `count`: count / avg.sampleInterval. The same
+ * rule as findCrawlers in edge-crawl-alert.mjs (v3 #567), including that a group with no `avg` is
+ * taken as unsampled, one logged request per request.
+ */
+export const loggedRequests = (group) => group.count / Math.max(1, group.avg?.sampleInterval || 1);
+
+/**
  * What the operator's own network asked for and how much of it was turned away. `groups` are
  * Cloudflare's rows by network, status and edge action. The query already asks for these networks
  * only; filtering again here means a filter Cloudflare ignored cannot let forged requests in.
  */
 export function ownNetworkCounts(groups, asns) {
-  const own = { requests: 0, turned_away: 0, at_edge: 0, by_status: {} };
-  for (const { count, dimensions: d } of groups) {
+  const own = { requests: 0, logged: 0, turned_away: 0, at_edge: 0, by_status: {} };
+  for (const g of groups) {
+    const { count, dimensions: d } = g;
     if (!asns.includes(Number(d.clientAsn))) continue;
     own.requests += count;
+    own.logged += loggedRequests(g);
     own.by_status[d.edgeResponseStatus] = (own.by_status[d.edgeResponseStatus] || 0) + count;
     // A challenge is a 403 from the edge; a 403 or 429 the edge let through came from the site.
     const atEdge = STOPPED.has(d.securityAction);
     if (atEdge) own.at_edge += count;
     if (atEdge || REFUSED_STATUS.has(Number(d.edgeResponseStatus))) own.turned_away += count;
   }
+  own.logged = Math.round(own.logged);
   return own;
 }
 
@@ -177,15 +204,17 @@ export function checkEngines(day, rows, error) {
   // Googlebot and bingbot crawl every day, so all zeros is the instrument failing, not a quiet day.
   if (!rows?.some((row) => row.requests > 0)) return [{ key: 'instrument', line: `The search-crawler check could not run for ${day}: ${ZERO_ENGINES}` }];
   const firing = [];
+  // A row stored before `logged` existed is read as unsampled, so its estimate is its evidence.
+  const evidence = (counts) => counts.logged ?? counts.requests;
   for (const row of rows) {
     const own = row.own_network;
     if (!own) continue;
-    if (own.requests === 0 && row.requests >= ENGINE_MIN_REQUESTS) {
+    if (own.requests === 0 && evidence(row) >= ENGINE_MIN_REQUESTS) {
       firing.push({ key: `network:${row.agent}`, line: `${row.agent}: ${fmt(row.requests)} requests carried the name on ${day} and none came from ${own.asns.map((n) => `AS${n}`).join(' or ')}. Either the network listed for it is out of date or every request was forged: read by_network.` });
       continue;
     }
     const share = own.requests ? own.turned_away / own.requests : 0;
-    if (own.requests < ENGINE_MIN_REQUESTS || share <= ENGINE_MAX_TURNED_AWAY) continue;
+    if (evidence(own) < ENGINE_MIN_REQUESTS || share <= ENGINE_MAX_TURNED_AWAY) continue;
     const bySite = own.turned_away - own.at_edge;
     const where = !bySite ? 'all at the Cloudflare edge'
       : !own.at_edge ? 'all by the site (proxy or app), not the edge'
@@ -230,7 +259,7 @@ export function alarmMessage({ fresh, standing, cleared }) {
   }
   return null;
 }
-const PATH_CLASSES = {
+export const PATH_CLASSES = {
   book: BOOK_PATH_LIKES,
   short_link: ['/q/%'],
   search: ['/search%', '/api/search%'],
@@ -241,7 +270,7 @@ const PATH_CLASSES = {
   robots: ['/robots.txt'],
 };
 
-const cfQuery = async (query) => {
+export const cfQuery = async (query) => {
   const res = await fetch('https://api.cloudflare.com/client/v4/graphql', {
     method: 'POST',
     headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' },
@@ -262,15 +291,15 @@ async function fetchAgents(day, agents) {
     const ua = `userAgent_like:"%${agent}%"`;
     // `total` has no dimensions, so it is one group and cannot be cut off by the limit on `all`.
     const parts = [
-      `total: httpRequestsAdaptiveGroups(limit:1, filter:{${window}, ${ua}}) { count }`,
+      `total: httpRequestsAdaptiveGroups(limit:1, filter:{${window}, ${ua}}) { count avg { sampleInterval } }`,
       `all: httpRequestsAdaptiveGroups(limit:100, filter:{${window}, ${ua}}, orderBy:[count_DESC]) {
-      count dimensions { clientAsn clientASNDescription edgeResponseStatus } }`,
+      count avg { sampleInterval } dimensions { clientAsn clientASNDescription edgeResponseStatus } }`,
     ];
     // Asked for separately, so that forged requests from a hundred other networks cannot push the
     // operator's own rows past the limit on `all`.
     if (asns) {
       parts.push(`own: httpRequestsAdaptiveGroups(limit:100, filter:{${window}, ${ua}, clientAsn_in:[${asns.map((n) => `"${n}"`).join(', ')}]}, orderBy:[count_DESC]) {
-      count dimensions { clientAsn edgeResponseStatus securityAction } }`);
+      count avg { sampleInterval } dimensions { clientAsn edgeResponseStatus securityAction } }`);
     }
     for (const [name, likes] of Object.entries(PATH_CLASSES)) {
       const paths = `OR:[${likes.map((p) => `{clientRequestPath_like:"${p}"}`).join(', ')}]`;
@@ -280,6 +309,7 @@ async function fetchAgents(day, agents) {
     const by_status = {};
     const networks = {};
     const requests = zone.total[0]?.count ?? 0;
+    const logged = zone.total[0] ? Math.round(loggedRequests(zone.total[0])) : 0;
     for (const { count, dimensions: d } of zone.all) {
       by_status[d.edgeResponseStatus] = (by_status[d.edgeResponseStatus] || 0) + count;
       const network = `AS${d.clientAsn} ${d.clientASNDescription}`;
@@ -289,7 +319,7 @@ async function fetchAgents(day, agents) {
     for (const name of Object.keys(PATH_CLASSES)) by_path[name] = zone[name][0]?.count ?? 0;
     by_path.other = Math.max(0, requests - Object.values(by_path).reduce((n, c) => n + c, 0));
     const by_network = Object.entries(networks).sort((x, y) => y[1] - x[1]).slice(0, 8).map(([network, count]) => ({ network, count }));
-    const row = { agent, role, requests, by_status, by_network, by_path };
+    const row = { agent, role, requests, logged, by_status, by_network, by_path };
     if (role === 'engine') row.own_network = asns ? { asns, ...ownNetworkCounts(zone.own, asns) } : null;
     rows.push(row);
   }
@@ -340,7 +370,7 @@ async function run() {
     }
     for (const row of d.engines || []) {
       const own = row.own_network;
-      console.log(`  ${row.agent.padEnd(17)} ${String(row.requests).padStart(7)}  ${own ? `own network ${own.requests}, turned away ${own.turned_away} (${own.at_edge} at the edge)` : 'counted, not alarmed: network not confirmed'}`);
+      console.log(`  ${row.agent.padEnd(17)} ${String(row.requests).padStart(7)} (${row.logged} logged)  ${own ? `own network ${own.requests} (${own.logged} logged), turned away ${own.turned_away} (${own.at_edge} at the edge)` : 'counted, not alarmed: network not confirmed'}`);
     }
     findings.set(d._id, checkEngines(d._id, d.engines, d.engines_error));
     for (const f of findings.get(d._id)) console.error(`  CHECK ${f.line}`);

@@ -59,7 +59,7 @@
  * MEASURED 2026-11-10 (#8464), scripts/eval/experiments/2026-11-10-leaf-shift-ocr-gaps-8464.md: neighbours are the
  *              nearest pages with text, not page_number ±1 — Cicero 1546's English slipped one slot over leaves with
  *              no OCR (p.56 = p.59's leaf). On 600 seeded live books: number runs unchanged (17/17), one name run added.
- * A flag is a work list; open the scan before acting on it (measurement-instruments.md).
+ * A flag is a work list; open the scan before acting on it (model-as-judge.md).
  *
  * Usage (node --env-file=.env.production.local):
  *   --book <id> [--as-of <ISO>] [--list]   one book; --as-of rebuilds the English as it stood

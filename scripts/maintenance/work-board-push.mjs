@@ -37,6 +37,8 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { readRegistry, standing } from '../lib/lane-stop.mjs';
 import { untriagedRows } from './ntfy-morning-digest.mjs';
+import { ntfyFetch, ntfyUrl } from '../lib/ntfy-send.mjs';
+import { pushSelfHeartbeat } from './machines-heartbeat.mjs';
 
 export const REPO = 'Embassy-of-the-Free-Mind/sourcelibrary-v2';
 export const COLLECTION = 'ops_reports';
@@ -47,7 +49,7 @@ export const RECENT_DECISION_HOURS = 48;
 const TRANSCRIPT_CAP_BYTES = 40 * 1024 * 1024;
 /** ntfy.sh keeps a topic about 12 h; main's board keeps this much so `situation` can tell a STANDING alarm (#368). */
 export const ALARM_LOG_HOURS = 48;
-const NTFY_TOPIC = 'https://ntfy.sh/sourcelibrary-uptime';
+const NTFY_TOPIC = ntfyUrl();
 
 // ───────────────────────────────────────────── pure helpers (unit-tested)
 
@@ -218,6 +220,21 @@ export function summarizeDecisions(text) {
     jobs: [...new Set(rows.map(r => r.job))].slice(0, 12).map(j => redact(j, 60)),
     oldest_rows: rows.slice(0, 3).map(r => ({ day: r.day, job: redact(r.job, 60), text: redact(r.text, 200) })),
   };
+}
+
+/**
+ * This box's taken.txt → the `TAKEN after review:` rows of the last two UTC days (v3#1718): changes a job made after
+ * an independent read, which the morning brief shows as "DECIDED FOR YOU". taken.txt keeps a day, not a time, so a
+ * row can appear in two briefs; each carries its day. Plain `TAKEN:` rows (a job's own small choices) are not these.
+ */
+export function summarizeTaken(text, now = new Date()) {
+  const floor = new Date(now.getTime() - 24 * 3600e3).toISOString().slice(0, 10);
+  const rows = [];
+  for (const line of String(text || '').split('\n')) {
+    const m = line.match(/^(\d{4}-\d{2}-\d{2}) \| ([^|]+?) \| TAKEN after review: (.+)$/);
+    if (m && m[1] >= floor) rows.push({ day: m[1], job: redact(m[2], 60), text: redact(m[3], 300) });
+  }
+  return { reviewed: rows.length, rows: rows.slice(-12) };
 }
 
 /**
@@ -392,6 +409,7 @@ export function collectBox({ box, jobScript = '/root/bin/claude-job.sh', now = n
     chains: collectChains(JD),
     stops: collectStops(),
     decisions: collectDecisions(JD),
+    taken: collectTaken(JD),
   };
 }
 
@@ -400,6 +418,13 @@ function collectDecisions(JD) {
   const f = path.join(JD, 'decisions.txt');
   if (!fs.existsSync(f)) return { unmarked: 0, oldest: null, jobs: [], oldest_rows: [] };
   try { return summarizeDecisions(fs.readFileSync(f, 'utf8')); } catch (e) { return { error: redact(String(e.message), 120) }; }
+}
+
+/** `TAKEN after review` rows in this box's taken.txt; an unreadable file says so rather than reading as none. */
+function collectTaken(JD) {
+  const f = path.join(JD, 'taken.txt');
+  if (!fs.existsSync(f)) return { reviewed: 0, rows: [] };
+  try { return summarizeTaken(fs.readFileSync(f, 'utf8')); } catch (e) { return { error: redact(String(e.message), 120) }; }
 }
 
 /** Standing lane STOPs from this box's registry (scripts/lib/lane-stop.mjs, #7912). Strings redacted, no evidence. */
@@ -564,7 +589,7 @@ async function main() {
       const prev = db ? (await db.collection(COLLECTION).findOne({ _id: doc._id }, { projection: { alarm_log: 1 } }).catch(() => null))?.alarm_log : null;
       let jsonl = '';
       try {
-        const res = await fetch(`${NTFY_TOPIC}/json?poll=1&since=${ALARM_LOG_HOURS}h`, { signal: AbortSignal.timeout(15_000) });
+        const res = await ntfyFetch(`${NTFY_TOPIC}/json?poll=1&since=${ALARM_LOG_HOURS}h`, { signal: AbortSignal.timeout(15_000) });
         if (res.ok) jsonl = await res.text(); else doc.alarm_log_error = `ntfy ${res.status}`;
       } catch (e) { doc.alarm_log_error = redact(`ntfy unreachable: ${e.message}`, 120); }
       doc.alarm_log = mergeAlarmLog(prev, jsonl, doc.generated_at);
@@ -576,6 +601,9 @@ async function main() {
       ? `${Object.keys(doc.issues).length} issues, ${Object.keys(doc.prs).length} prs, ${doc.errors.length} errors`
       : `${doc.jobs.length} jobs (${['running', 'blocked', 'dead', 'gave-up', 'done'].map(s => `${doc.jobs.filter(j => j.state === s).length} ${s}`).join(', ')}), ${doc.chains.length} chains`;
     console.log(`[work-board] ${new Date().toISOString()} ${_id}: ${summary}`);
+    // The machine heartbeat rides this 10-min push on every job box (v3 #630): load, memory, disk, and on gex45 the
+    // GPU summary. It never throws, so a failed heartbeat cannot stop the board.
+    if (!github) await pushSelfHeartbeat(db, box);
   } finally {
     await client?.close();
   }

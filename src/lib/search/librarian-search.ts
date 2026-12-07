@@ -25,7 +25,7 @@ import { conceptPageSearch } from '@/lib/search/concept-search';
 import { diversify, type DiversityMode } from '@/lib/search/diversity';
 import { buildBookSearchStage, buildPageSearchStage, PAGE_SEARCH_INDEX } from '@/lib/atlas-search';
 import { expandNameQuery, expandPersonNames } from '@/lib/search/name-variants';
-import { stripEditorialWrappers } from '@/lib/strip-editorial-wrappers';
+import { pageWordsForSnippet } from '@/lib/strip-editorial-wrappers';
 import { authorSlug as toAuthorSlug } from '@/lib/slugify';
 import { editionYear } from '@/lib/dedup';
 import { resolveQuoteText } from '@/lib/quote-text';
@@ -664,8 +664,9 @@ function stripAnnotations(text: string): string {
   // the inline 4-tag copy this replaces missed <image-desc>/<warning>/… and
   // let AI plate descriptions into result snippets (#3820; same class as the
   // "mercury on page 89" misquote, Nirmal 2026-05-30). Remaining annotation
-  // tags (note/term/margin/…) are unwrapped so no raw markup reaches the UI.
-  return stripEditorialWrappers(
+  // tags are handled by the reader's notes-off rule (#594): the model's <note>
+  // and <image-desc> go content-and-all, page marks and <term> words stay.
+  return pageWordsForSnippet(
     text
       .replace(/\[\[[^\]]+\]\]/g, '')
       .replace(/^```(?:markdown)?\s*\n?/i, '')

@@ -5,7 +5,7 @@ import {
 } from '../../scripts/maintenance/ntfy-morning-digest.mjs';
 
 /**
- * The morning digest (#6181) is the one default-priority ntfy message of the day. These pin the two
+ * The morning digest (#6181; silent at min since #1431, the brief is the message with sound). These pin the two
  * promises that make it trustworthy: an unreadable source is SAID ("unreadable"), never silently
  * left out (an absent line reads as "all clear"), and the body never exceeds 15 lines.
  */
@@ -18,14 +18,15 @@ describe('classifyNtfy', () => {
       msg('Job done + landed: a (hetzner)', 500),
       msg('Job finished but did NOT land: b (cloudlayer)'),
       msg('Job GAVE UP: c (hetzner)'),
+      msg('Job done, report not found: d (gex45)'),
       msg('Job a: 2 decision(s) for Derek'),
       msg('Source Library DOWN'),
       'not json',
     ].join('\n'));
     expect(out.landed).toEqual(['a (hetzner)']);
-    expect(out.notLanded).toEqual(['b (cloudlayer)', 'c (hetzner)']);
+    expect(out.notLanded).toEqual(['b (cloudlayer)', 'c (hetzner)', 'd (gex45)']);
     expect(out.decisions).toEqual([{ name: 'a', n: 2 }]);
-    expect(out.total).toBe(5);
+    expect(out.total).toBe(6);
     expect(out.since).toBe(500);
   });
 });
@@ -61,9 +62,18 @@ describe('helpers', () => {
     expect(out.gex45).toContain('DECISION: x');
     expect(out.l7a.trim()).toBe('');
   });
-  it('issueUrl turns #N into a tappable URL', () => {
-    expect(issueUrl('default: yes (#5729)')).toBe('https://github.com/Embassy-of-the-Free-Mind/sourcelibrary-v2/issues/5729');
-    expect(issueUrl('no ref')).toBeNull();
+  it('issueUrl links a bare #N to v3 from 2026-11-12, says v2/v3 when the row does, and leaves an older bare #N unlinked (#1431)', () => {
+    const v2 = 'https://github.com/Embassy-of-the-Free-Mind/sourcelibrary-v2/issues/';
+    const v3 = 'https://github.com/Embassy-of-the-Free-Mind/sourcelibrary-v3/issues/';
+    // The three rows of 2026-12-03, which all opened the wrong (v2) issue.
+    expect(issueUrl('Buy a second 20 TiB Hetzner Storage Box? — default: not yet (#1613)', '2026-12-02')).toBe(`${v3}1613`);
+    // The trailing ref is the row's own, not an issue it mentions on the way.
+    expect(issueUrl('Plan lite>opus, as #380 did for arabic-lite? — default: yes (#1409)', '2026-12-02')).toBe(`${v3}1409`);
+    expect(issueUrl('default: yes (#5729)', '2026-10-06')).toBeNull();
+    expect(issueUrl('default: yes (#5729)')).toBeNull();
+    expect(issueUrl('default: yes (v2#5729)', '2026-12-02')).toBe(`${v2}5729`);
+    expect(issueUrl('default: yes (v3 #90)', '2026-10-06')).toBe(`${v3}90`);
+    expect(issueUrl('no ref', '2026-12-02')).toBeNull();
   });
 });
 
@@ -80,11 +90,24 @@ describe('formatDigest', () => {
     const body = formatDigest({
       yesterday: '2026-10-06', ntfyFrom: '18:00Z',
       ntfy: { landed: ['a'], notLanded: ['b'], decisions: [{ name: 'a', n: 1 }], since: 1, total: 3 },
-      spend: { usd: 12, dial: 5 }, spendDaily: { day: '2026-10-05', line: 'spend check: PASS', nearCap: ['x 95%'] },
+      spend: { usd: 12, dial: 'dial $5/day outside envelopes' }, spendDaily: { day: '2026-10-05', line: 'spend check: PASS', nearCap: ['x 95%'] },
       decisions: { sinceDay: '2026-10-06', rows: many },
       untriaged: { boxes: { main: { total: 3, old: 1 }, l7a: { error: 'unreachable' } } }, stuck: { items: ['s'] }, waiters: ['w.sh'], holds: [{ number: 1 }],
     });
     expect(body.split('\n').length).toBeLessThanOrEqual(MAX_BODY_LINES);
     expect(body).toContain('Untriaged decisions: 3 (1 over 7 days) · main 3, l7a ?');
+  });
+  it('prints the edge-cache line when given, and says unreadable when its read failed (#1051)', () => {
+    const base = { yesterday: '2026-11-25', ntfy: { error: 'x' }, spend: { error: 'x' }, spendDaily: { error: 'x' }, decisions: { error: 'x' }, untriaged: { error: 'x' }, stuck: { error: 'x' }, waiters: [], holds: { error: 'x' } };
+    expect(formatDigest({ ...base, edgeCache: { line: 'Edge cache 2026-11-25: book pages 14.8% from cache' } })).toContain('Edge cache 2026-11-25: book pages 14.8%');
+    expect(formatDigest({ ...base, edgeCache: { error: 'no db' } })).toContain('Edge cache: unreadable (no db)');
+    expect(formatDigest(base)).not.toContain('Edge cache');
+  });
+  it('prints the feedback line when given, and says unreadable when its read failed (#1286)', () => {
+    const base = { yesterday: '2026-11-28', ntfy: { error: 'x' }, spend: { error: 'x' }, spendDaily: { error: 'x' }, decisions: { error: 'x' }, untriaged: { error: 'x' }, stuck: { error: 'x' }, waiters: [], holds: { error: 'x' } };
+    const line = 'feedback: 36 untriaged >48h · 2 replies waiting for you → https://sourcelibrary.org/admin/feedback';
+    expect(formatDigest({ ...base, feedback: { line } })).toContain(line);
+    expect(formatDigest({ ...base, feedback: { error: 'no db' } })).toContain('Feedback: unreadable (no db)');
+    expect(formatDigest(base)).not.toContain('feedback:');
   });
 });

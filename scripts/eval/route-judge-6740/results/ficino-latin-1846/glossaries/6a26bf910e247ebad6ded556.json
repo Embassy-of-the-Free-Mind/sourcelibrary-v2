@@ -1,0 +1,163 @@
+{
+ "book_id": "6a26bf910e247ebad6ded556",
+ "page_id": "6a26bf910e247ebad6ded67a",
+ "title": "Magiae omnifariae theatrum",
+ "author": "Cicogna, Strozzi",
+ "year": 1607,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 8,
+  "chars": 16064,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "intellectus",
+   "concept": "intellect"
+  },
+  {
+   "la": "virtute",
+   "concept": "virtue"
+  },
+  {
+   "la": "theurgiam",
+   "concept": "theurgy"
+  },
+  {
+   "la": "daemones",
+   "concept": "daimōn"
+  },
+  {
+   "la": "concordia",
+   "concept": "concord"
+  },
+  {
+   "la": "sympathia",
+   "concept": "sympathy"
+  },
+  {
+   "la": "magia",
+   "concept": "magic"
+  }
+ ],
+ "terms": [
+  {
+   "la": "magia",
+   "en": "magic"
+  },
+  {
+   "la": "spiritus",
+   "en": "spirit"
+  },
+  {
+   "la": "daemon",
+   "en": "daimōn"
+  },
+  {
+   "la": "cacodaemon",
+   "en": "evil demon"
+  },
+  {
+   "la": "angelus",
+   "en": "angel"
+  },
+  {
+   "la": "diabolus",
+   "en": "devil"
+  },
+  {
+   "la": "intellectus",
+   "en": "intellect"
+  },
+  {
+   "la": "intelligentia",
+   "en": "intelligence"
+  },
+  {
+   "la": "species",
+   "en": "species"
+  },
+  {
+   "la": "virtus",
+   "en": "power"
+  },
+  {
+   "la": "sympathia",
+   "en": "sympathy"
+  },
+  {
+   "la": "concordia",
+   "en": "concord"
+  },
+  {
+   "la": "discordia",
+   "en": "discord"
+  },
+  {
+   "la": "theurgia",
+   "en": "theurgy"
+  },
+  {
+   "la": "necromantia",
+   "en": "necromancy"
+  },
+  {
+   "la": "goetia",
+   "en": "goety"
+  },
+  {
+   "la": "incantatio",
+   "en": "incantation"
+  },
+  {
+   "la": "pactum",
+   "en": "pact"
+  },
+  {
+   "la": "magus",
+   "en": "magus"
+  },
+  {
+   "la": "saga",
+   "en": "witch"
+  },
+  {
+   "la": "veneficus",
+   "en": "sorcerer"
+  },
+  {
+   "la": "substantia",
+   "en": "substance"
+  },
+  {
+   "la": "qualitas",
+   "en": "quality"
+  },
+  {
+   "la": "hierarchia",
+   "en": "hierarchy"
+  },
+  {
+   "la": "praestigium",
+   "en": "illusion"
+  },
+  {
+   "la": "spectrum",
+   "en": "apparition"
+  },
+  {
+   "la": "character",
+   "en": "magical character"
+  },
+  {
+   "la": "incubus",
+   "en": "incubus"
+  },
+  {
+   "la": "succubus",
+   "en": "succubus"
+  }
+ ],
+ "at": "2026-12-04T02:06:21.878Z"
+}

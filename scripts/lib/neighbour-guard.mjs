@@ -24,6 +24,7 @@
  * Pure functions here; the doors (translate-core.mjs writePageTranslation and its TS twin) read the neighbours.
  */
 import { lengthRatioK } from './block-page-guard.mjs';
+import { staleByClocks } from './stale-translation.mjs';
 import { stripMarkupTags } from './strip-markup-tags.mjs';
 import { ABSORB_OWN_MIN, ABSORB_TWO_MAX, ABSORB_SRC_MIN, ABSORB_SKIP_TYPES, windowLang } from './leaf-shift.mjs';
 
@@ -124,9 +125,11 @@ export async function bookLengthRatioK(db, bookId, { now = Date.now() } = {}) {
   if (hit && now - hit.at < K_TTL_MS) return hit.k;
   const rows = await db.collection('pages').aggregate([
     { $match: { book_id: bookId, 'translation.data': { $type: 'string' }, 'ocr.data': { $type: 'string' } } },
-    { $project: { _id: 0, type: '$page_type', src: { $strLenCP: '$ocr.data' }, en: { $strLenCP: '$translation.data' } } },
+    { $project: { _id: 0, type: '$page_type', src: { $strLenCP: '$ocr.data' }, en: { $strLenCP: '$translation.data' },
+      ocrAt: '$ocr.updated_at', trAt: { $ifNull: ['$translation.updated_at', '$translation.edited_at'] } } },
   ]).toArray();
-  const k = lengthRatioK(rows);
+  // Only English made from the OCR the page holds now: stale pairs measure an old transcription against a new one.
+  const k = lengthRatioK(rows.filter((r) => !staleByClocks(r.ocrAt, r.trAt)));
   kCache.set(bookId, { k, at: now });
   if (kCache.size > 500) kCache.delete(kCache.keys().next().value);
   return k;

@@ -1,0 +1,18 @@
+<scan-quality>fair</scan-quality>
+<language>Literary Chinese (hanmun)</language>
+<script>printed</script>
+<page-type>text</page-type>
+<page-num>二</page-num>
+<meta>The leaf number is read from the partly visible fold strip at the right edge, so it is uncertain. Fish-tail ornament (魚尾) in the fold strip.</meta>
+<warning>The paper is stained and some characters are faded, especially in column 6. Some characters carry small reading marks beside them; these are not transcribed.</warning>
+長幼朋友遠而卽於天地萬物莫不各有其道
+焉人在天地之間不能一日離物而獨立是以
+凡吾所以處事接物者亦當各盡其道而不可
+或有所差謬也此吾儒之學所以自心而身而
+人而物各盡其性而無不通也盖道雖不雜於
+器亦不離於器者也彼佛氏於道雖無所得以
+其用心積力之久髣髴若有見處然如管窺天
+一向直上去不能四通八達其所見必陷於一
+偏見其道不雜於器者則以道與器歧而二之
+乃曰凡所有相皆是虛妄若見諸相非相卽見
+<vocab>道, 器, 吾儒之學, 佛氏, 盡其性, 管窺天, 四通八達, 偏見, 凡所有相皆是虛妄, 若見諸相非相, 道器之辨</vocab>

@@ -20,7 +20,7 @@
 import RANGES from '@/lib/assistant-fetcher-ranges.json';
 
 export type AssistantOperator = 'anthropic' | 'openai' | 'perplexity';
-/** Every published list we hold: the three fetchers' operators plus OpenAI's search crawler. */
+/** Every published list we hold: the three fetchers' operators plus OpenAI's and Perplexity's search crawlers. */
 type PublishedList = keyof typeof RANGES;
 
 const NAMES: ReadonlyArray<readonly [string, AssistantOperator]> = [
@@ -79,13 +79,15 @@ export function verifiedAssistantFetcher(
 
 /**
  * Names the page wall trusts only from their operator's published addresses
- * (#4357): the three fetchers above plus the two AI search crawlers.
- * Claude-SearchBot uses Anthropic's list; OAI-SearchBot has its own.
+ * (#4357): the three fetchers above plus the three AI search crawlers.
+ * Claude-SearchBot uses Anthropic's list; OAI-SearchBot and PerplexityBot each
+ * have their own.
  */
 const LISTED_NAMES: ReadonlyArray<readonly [string, PublishedList]> = [
   ...NAMES,
   ['claude-searchbot', 'anthropic'],
   ['oai-searchbot', 'openai-search'],
+  ['perplexitybot', 'perplexity-search'],
 ];
 
 /** Does the User-Agent name a client this module can prove by address? */

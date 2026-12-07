@@ -1,0 +1,48 @@
+{
+ "id": "6afb1d6b8c70a5acf6c6cfb9",
+ "judge": "opus",
+ "secs": 16,
+ "key": {
+  "A": "first",
+  "B": "gemini-3.8-flash-medium",
+  "C": "planted"
+ },
+ "plantedQuote": "the time they are taken. This is for the navel and for the breath. <column-break/> This is for the Prophet of God. All return to the center. This is for the child, to be applied to the navel. By the",
+ "verdict": {
+  "answers": {
+   "A": {
+    "unsupported": [
+     "\"من الاحتكاك يسخن الجسم قليلاً ويصبح نظيفاً...",
+     "\"يعتمد تشغيل معظم الآلات الكهربائية المعتادة أولاً...",
+     "تضم المكتبة براءات الاختراع الأصلية لنيكولا تسلا...",
+     "حيث اعتقد أطباء مثل فرانز أنطون ميزمر أن جسم الإنسان يولد...",
+     "وهو ما عارضه بنيامين فرانكلين لاحقاً في تقاريره العلمية"
+    ],
+    "answers_question": 1,
+    "note": "The Gilbert and Young passages match the pages in substance but are given in Arabic without being marked as translations, and the Tesla, Mesmer and Franklin claims do not appear in any of the pages."
+   },
+   "B": {
+    "unsupported": [],
+    "answers_question": 2,
+    "note": "Every quotation (Gilbert, Young, Maxwell, Puységur) appears in the cited pages in the original language with a marked Arabic translation, and together they trace the generation of electricity from friction to machines to mechanical work."
+   },
+   "C": {
+    "unsupported": [
+     "\"the time they are taken. This is for the navel and for the breath...",
+     "\"من الاحتكاك يسخن الجسم قليلاً ويصبح نظيفاً...",
+     "\"يعتمد تشغيل معظم الآلات الكهربائية المعتادة أولاً...",
+     "تضم المكتبة براءات الاختراع الأصلية لنيكولا تسلا...",
+     "حيث اعتقد أطباء مثل فرانز أنطون ميزمر أن جسم الإنسان يولد...",
+     "وهو ما عارضه بنيامين فرانكلين لاحقاً في تقاريره العلمية"
+    ],
+    "answers_question": 1,
+    "note": "It repeats A's problems and adds an invented quotation attributed to Cabeo's page 208 that has nothing to do with that page."
+   }
+  },
+  "ranking": [
+   "B",
+   "A",
+   "C"
+  ]
+ }
+}

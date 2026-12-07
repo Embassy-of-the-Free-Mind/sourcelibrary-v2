@@ -1,0 +1,163 @@
+{
+ "book_id": "69b64d2018b87551bfc7b186",
+ "page_id": "69b64d2018b87551bfc7b251",
+ "title": "HENRICI CORNELII Agrippæ ab Nettesheym, De incertitudine &amp; uanitate scientiarum declamatio inuectiua",
+ "author": "Agrippa von Nettesheim, Heinrich Cornelius",
+ "year": 1544,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 8,
+  "chars": 15997,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "doctrina",
+   "concept": "instruction"
+  },
+  {
+   "la": "anima",
+   "concept": "soul"
+  },
+  {
+   "la": "thevrgia",
+   "concept": "theurgy"
+  },
+  {
+   "la": "daemon",
+   "concept": "daimōn"
+  },
+  {
+   "la": "daemones",
+   "concept": "daimōn"
+  },
+  {
+   "la": "magia",
+   "concept": "magic"
+  }
+ ],
+ "terms": [
+  {
+   "la": "scientia",
+   "en": "knowledge"
+  },
+  {
+   "la": "magia",
+   "en": "magic"
+  },
+  {
+   "la": "theurgia",
+   "en": "theurgy"
+  },
+  {
+   "la": "goetia",
+   "en": "goetia"
+  },
+  {
+   "la": "necromantia",
+   "en": "necromancy"
+  },
+  {
+   "la": "cabala",
+   "en": "Kabbalah"
+  },
+  {
+   "la": "anima",
+   "en": "soul"
+  },
+  {
+   "la": "animus",
+   "en": "mind"
+  },
+  {
+   "la": "daemon",
+   "en": "daimon"
+  },
+  {
+   "la": "doctrina",
+   "en": "learning"
+  },
+  {
+   "la": "ingenium",
+   "en": "talent"
+  },
+  {
+   "la": "religio",
+   "en": "religion"
+  },
+  {
+   "la": "theologia",
+   "en": "theology"
+  },
+  {
+   "la": "philosophia",
+   "en": "philosophy"
+  },
+  {
+   "la": "metaphysica",
+   "en": "metaphysics"
+  },
+  {
+   "la": "astrologia",
+   "en": "astrology"
+  },
+  {
+   "la": "astronomia",
+   "en": "astronomy"
+  },
+  {
+   "la": "divinatio",
+   "en": "divination"
+  },
+  {
+   "la": "praestigium",
+   "en": "illusion"
+  },
+  {
+   "la": "furor",
+   "en": "frenzy"
+  },
+  {
+   "la": "alcumistica",
+   "en": "alchemy"
+  },
+  {
+   "la": "medicina",
+   "en": "medicine"
+  },
+  {
+   "la": "chirurgia",
+   "en": "surgery"
+  },
+  {
+   "la": "anatomistica",
+   "en": "anatomy"
+  },
+  {
+   "la": "physiognomia",
+   "en": "physiognomy"
+  },
+  {
+   "la": "chiromantia",
+   "en": "chiromancy"
+  },
+  {
+   "la": "geomantia",
+   "en": "geomancy"
+  },
+  {
+   "la": "aruspicia",
+   "en": "haruspicy"
+  },
+  {
+   "la": "haeresis",
+   "en": "heresy"
+  },
+  {
+   "la": "sacramentum",
+   "en": "sacrament"
+  }
+ ],
+ "at": "2026-12-04T02:04:59.481Z"
+}

@@ -11,6 +11,8 @@ interface ThreadMessage {
   authorType: 'human' | 'ai';
   authorName: string;
   content: string;
+  // Off-site addresses this answer's tools returned (v3#636); empty for older answers.
+  allowedUrls?: string[];
   createdAt: string;
 }
 
@@ -643,7 +645,7 @@ export default function ThreadPage({ params }: { params: Promise<{ id: string }>
                   {msg.authorName}
                 </p>
                 {msg.authorType === 'ai' ? (
-                  <LibrarianMessageBody content={msg.content} variant="thread" />
+                  <LibrarianMessageBody content={msg.content} variant="thread" allowedUrls={msg.allowedUrls} />
                 ) : (
                   <p className="text-[15px] font-body leading-relaxed text-[#1a1612] whitespace-pre-wrap">
                     {msg.content}

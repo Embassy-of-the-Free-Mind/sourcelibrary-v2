@@ -16,7 +16,7 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <div className="prose-content space-y-6 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-          <p><strong>Effective date:</strong> September 1, 2026 (replaces the March 15, 2026 version)</p>
+          <p><strong>Effective date:</strong> November 24, 2026 (replaces the September 1, 2026 version)</p>
 
           <p>
             Source Library is operated by the Embassy of the Free Mind, Amsterdam.
@@ -24,27 +24,41 @@ export default function PrivacyPage() {
             actually do. This page is checked against our codebase, not aspirations.
           </p>
 
-          <h2 className="text-lg font-medium mt-8 mb-3" style={{ color: 'var(--text-primary)' }}>Cookies and consent</h2>
+          <h2 className="text-lg font-medium mt-8 mb-3" style={{ color: 'var(--text-primary)' }}>Cookies and tracking</h2>
           <p>
-            Our analytics tools load for every visitor, but run in a <strong>cookieless
-            mode</strong> until you accept: no identifier is stored in your browser, no
-            analytics cookies are set, and no session recording takes place. If you
-            click &ldquo;Accept,&rdquo; analytics cookies are enabled and a sample of visits may be
-            session-recorded to help us improve the reading experience. If you decline,
-            everything stays cookieless and recording stays off.
+            Source Library uses <strong>no third-party trackers</strong>. No page loads
+            an analytics or advertising script from another company, we set no analytics
+            or advertising cookies, and we do not record sessions. That is why the site
+            does not show a cookie question.
           </p>
           <p>
-            Your choice is stored in your browser&rsquo;s local storage (not a cookie) and
-            can be changed at any time via the &ldquo;Cookie Settings&rdquo; link in the footer.
+            One exception is worth naming. Our podcast read-along article embeds a
+            YouTube player, so opening that page connects your browser to YouTube,
+            which is run by Google and may set its own cookies.
+          </p>
+          <p>
+            We count visits ourselves, on our own servers. The count uses no cookie and
+            nothing stored in your browser. What we record is listed under &ldquo;What we
+            collect&rdquo; below.
+          </p>
+          <p>
+            The cookies and browser storage we do use are for features of the site:
+            they keep you signed in and remember choices you make, such as your language,
+            your reading settings, your likes and favorites, and a notice you have closed.
+            One more item is a random ID behind the line that says how many people are
+            reading right now. It is not linked to your account or to the visit counts,
+            and our servers drop it a few minutes after you leave.
           </p>
 
           <h2 className="text-lg font-medium mt-8 mb-3" style={{ color: 'var(--text-primary)' }}>What we collect</h2>
           <ul className="list-disc pl-5 space-y-2">
             <li><strong>Account information:</strong> Email address (required for registration). Name and profile image if you sign in with Google.</li>
-            <li><strong>First-party analytics</strong> (always active): Pages visited, country (from IP), referrer domain, user agent. IP addresses are anonymized (last octet removed) before storage.</li>
+            <li><strong>First-party analytics</strong> (always active, on our own servers): Pages visited, country (from IP), referrer domain, user agent, the first language your browser asks for, and whether the window is phone, tablet or desktop width. We use your IP address to count visits and to filter out automated traffic; it is anonymized (last octet removed) before storage. To follow one visit without a cookie we also store a visit code for the day. It is made from your IP address and browser with a random key that we delete at the end of each day, so it cannot be turned back into an address and it cannot link one day&rsquo;s visit to another.</li>
+            <li><strong>Page measurements:</strong> How fast a page loaded, how much it shifted while loading, how far down it was scrolled, and clicks on a few buttons such as &ldquo;Read this book.&rdquo; The loading and scrolling measurements are stored with the kind of page, the kind of device (phone, tablet or desktop) and the country, and with no IP address and no user agent. We also record how long a page was open on screen, stored with the page, the kind of device and the day&rsquo;s visit code, again with no IP address and no user agent.</li>
             <li><strong>Reading activity:</strong> Which books and pages you view. Used to personalize your experience; you can clear your reading history from your account.</li>
             <li><strong>Search queries:</strong> What you search for, with a truncated one-way hash of your IP and, if you are signed in, your account ID. Used to improve search.</li>
             <li><strong>Feedback and volunteering:</strong> If you use the feedback form, we store your message, the page it was sent from, your user agent, a truncated hash of your IP, and (only if you provide them) your name and email.</li>
+            <li><strong>Pledges:</strong> If you make a pledge, we store the amount, your name, your email, your note if you leave one, your country and a truncated hash of your IP. We use them only to write to you about the pledge, and we publish your name only if you tick the box that allows it.</li>
             <li><strong>AI chat and &ldquo;ask&rdquo; features:</strong> The messages you type are processed to generate a response (see AI processing below); conversation threads in the Embassy chat are stored.</li>
             <li><strong>Anonymous visitor ID:</strong> A random ID stored in your browser identifies your likes and favorites while you are not signed in. It is sent with those actions, and if you later sign in it is used once to attach your existing favorites to your account.</li>
             <li><strong>Developer / dataset API:</strong> Requests made with an API key are logged (key, endpoint, records returned, anonymized IP) for rate limiting and EU AI Act compliance.</li>
@@ -54,6 +68,7 @@ export default function PrivacyPage() {
           <ul className="list-disc pl-5 space-y-2">
             <li>We do not sell your data to third parties.</li>
             <li>We do not use your data for advertising.</li>
+            <li>We do not send data about your visit to Google Analytics or any other analytics company.</li>
             <li>We do not store full IP addresses. Analytics store an anonymized form (last octet removed); feedback and usage logs store a truncated one-way hash.</li>
             <li>We do not send your identity (name, email, account) to AI model providers.</li>
           </ul>
@@ -77,13 +92,7 @@ export default function PrivacyPage() {
           </ul>
 
           <h2 className="text-lg font-medium mt-8 mb-3" style={{ color: 'var(--text-primary)' }}>Third-party services</h2>
-          <p>Enabled only if you accept analytics cookies:</p>
-          <ul className="list-disc pl-5 space-y-2">
-            <li><strong>Google Analytics:</strong> Loads for all visitors in Google&rsquo;s Consent Mode with all storage denied; sets cookies only after you accept. IP anonymization is enabled. <a href="https://policies.google.com/privacy" className="underline" target="_blank" rel="noopener noreferrer">Google&rsquo;s privacy policy</a>.</li>
-            <li><strong>PostHog</strong> (EU cloud, Frankfurt): Product analytics and session replay. Runs cookieless with recording off until you accept; after acceptance, a sample of visits may be recorded. <a href="https://posthog.com/privacy" className="underline" target="_blank" rel="noopener noreferrer">PostHog&rsquo;s privacy policy</a>.</li>
-            <li><strong>Ahrefs Analytics:</strong> Aggregate traffic statistics; loads only after you accept. <a href="https://ahrefs.com/privacy" className="underline" target="_blank" rel="noopener noreferrer">Ahrefs&rsquo; privacy policy</a>.</li>
-          </ul>
-          <p className="mt-3">Always active (part of serving the site):</p>
+          <p>These are part of serving the site. None of them is an analytics or advertising service.</p>
           <ul className="list-disc pl-5 space-y-2">
             <li><strong>Cloudflare:</strong> Content delivery and security in front of the whole site. Cloudflare processes your IP address to serve requests and block abuse; we do not store it. <a href="https://www.cloudflare.com/privacypolicy/" className="underline" target="_blank" rel="noopener noreferrer">Cloudflare&rsquo;s privacy policy</a>.</li>
             <li><strong>Vercel:</strong> Hosting provider. <a href="https://vercel.com/legal/privacy-policy" className="underline" target="_blank" rel="noopener noreferrer">Vercel&rsquo;s privacy policy</a>.</li>
@@ -96,9 +105,10 @@ export default function PrivacyPage() {
 
           <h2 className="text-lg font-medium mt-8 mb-3" style={{ color: 'var(--text-primary)' }}>Data retention</h2>
           <ul className="list-disc pl-5 space-y-2">
-            <li>Analytics and usage logs (already anonymized or hashed as described above): retained until periodically reviewed and pruned by a person. We deliberately do not run automated deletion jobs against our archives.</li>
+            <li>Analytics, page measurements and usage logs (already anonymized or hashed as described above): retained until periodically reviewed and pruned by a person. We deliberately do not run automated deletion jobs against our archives.</li>
             <li>Performance metrics: automatically deleted after 30 days.</li>
             <li>Feedback: retained until addressed, then periodically pruned.</li>
+            <li>Pledges: retained while we are in touch with you about the pledge; write to us and we will delete yours.</li>
             <li>Account data: retained as long as your account is active.</li>
           </ul>
           <p>

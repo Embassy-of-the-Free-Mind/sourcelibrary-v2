@@ -37,13 +37,15 @@ import { keepRead, findRead, reuseHash } from '../lib/candidate-reads.mjs';
 import { unwrapSentinels } from '../lib/cli-chatter.mjs';
 import { makeLegacyLcg } from '../eval/lib/paired-stats.mjs';
 import { recordUrlFor, parseBsbManifest, parseSbbManifest, parseMetsMods, authorOf } from '../lib/catalogue-authority.mjs';
+import { fetchMindingErara } from '../lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
+import { AGY_BULK_MODEL } from '../lib/agy-bulk-model.mjs';
 
 const val = (k, d = null) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || '').split('=').slice(1).join('=') || d;
 const N = Number(val('n', 200));
 const OUT = val('out');
 const IMAGES = val('images');
 const SEED = Number(val('seed', 7660));
-const MODEL = 'gemini-3.8-flash-low';
+const MODEL = AGY_BULK_MODEL;
 const PROMPT_VERSION = 'titlepage-vision-v2';
 const LEAVES = 4;
 if (!OUT) { console.error('--out=<reads.jsonl>'); process.exit(2); }
@@ -91,8 +93,8 @@ console.log(`author-less books with a manifest ${pool.length}; record names nobo
 console.log(Object.fromEntries(alloc));
 
 // ── per book ─────────────────────────────────────────────────────────────────
-async function getJson(url) { const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(45_000) }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }
-async function getBuf(url) { const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(90_000), redirect: 'follow' }); if (!r.ok) throw new Error(`HTTP ${r.status} ${url}`); return Buffer.from(await r.arrayBuffer()); }
+async function getJson(url) { const r = await fetchMindingErara(url, { headers: UA, signal: AbortSignal.timeout(45_000) }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }
+async function getBuf(url) { const r = await fetchMindingErara(url, { headers: UA, signal: AbortSignal.timeout(90_000), redirect: 'follow' }); if (!r.ok) throw new Error(`HTTP ${r.status} ${url}`); return Buffer.from(await r.arrayBuffer()); }
 const TITLE_RANGE = /^\s*(?:titel(?:blatt|seite)?|title[\s-]?page|titre|frontespizio|portada|titelbl)/i;
 /** n canvases around the manifest's own title-page pointer, as ~1000px image URLs (Presentation v2 or v3). */
 function leafUrls(m, n) {

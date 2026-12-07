@@ -2,6 +2,13 @@
 
 import { useState, useRef, useEffect, type ReactNode } from 'react';
 import HeroScrim from '@/components/HeroScrim';
+import { setHeroAside } from './hero-aside-slot';
+
+// The aside's width, and the least clear space kept between it and the title block (px).
+const ASIDE_WIDTH = 304;
+const ASIDE_GAP = 48;
+// How long the title block's edge must hold still before the aside is shown.
+const ASIDE_SETTLE_MS = 600;
 
 /**
  * Book-page hero.
@@ -21,11 +28,15 @@ export default function HeroVariants({
   cover,
   meta,
   actions,
+  aside,
   pageThumbs = [],
   mosaicUrl,
 }: {
   cover: ReactNode;
   meta: ReactNode;
+  /** Something for the empty right of the desktop panel, shown only while the title block
+   *  leaves it room (see the measuring effect). Nothing on a phone. */
+  aside?: ReactNode;
   /** Read / cite / download / like — pinned to the foot of the section on
    *  mobile (on desktop these live inline in `meta`). */
   actions?: ReactNode;
@@ -70,6 +81,54 @@ export default function HeroVariants({
   }, []);
 
   const drift = { transform: `translateY(${parallax}px)` } as const;
+
+  // The aside is offered the space to the right of the title block, and only while that
+  // space is really there: a long title, a wide cover or a narrow window closes it. It is
+  // measured, not assumed, because titles run from two words to four lines.
+  //
+  // Two things move the title block's right edge after the first paint: the cover image
+  // loading (it widens its column and pushes the block across without resizing it, so the
+  // cover is observed too) and the action bar's counts arriving. So "no room" is said at
+  // once, and "room" only after the cover has loaded and the edge has held still for
+  // ASIDE_SETTLE_MS. Measured before that, the aside opened over the title at 1280px.
+  const contentRef = useRef<HTMLDivElement>(null);
+  const coverRef = useRef<HTMLDivElement>(null);
+  const metaRef = useRef<HTMLDivElement>(null);
+  const hasAside = !!aside;
+  useEffect(() => {
+    const content = contentRef.current;
+    const cover = coverRef.current;
+    const meta = metaRef.current;
+    if (!hasAside || !content || !cover || !meta) return;
+    let settle: ReturnType<typeof setTimeout> | undefined;
+    const fits = () => {
+      if (!window.matchMedia('(min-width: 1024px)').matches) return false;
+      const padRight = parseFloat(getComputedStyle(content).paddingRight) || 0;
+      const free = content.getBoundingClientRect().right - padRight - meta.getBoundingClientRect().right;
+      return free >= ASIDE_WIDTH + ASIDE_GAP;
+    };
+    const coverLoaded = () => [...cover.querySelectorAll('img')].every((img) => img.complete);
+    const measure = () => {
+      clearTimeout(settle);
+      if (!fits()) { setHeroAside('closed'); return; }
+      settle = setTimeout(() => {
+        if (!coverLoaded()) return; // its load event measures again
+        setHeroAside(fits() ? 'open' : 'closed');
+      }, ASIDE_SETTLE_MS);
+    };
+    const observer = new ResizeObserver(measure);
+    for (const el of [content, cover, meta]) observer.observe(el);
+    // Capture: load and error do not bubble.
+    cover.addEventListener('load', measure, true);
+    cover.addEventListener('error', measure, true);
+    return () => {
+      observer.disconnect();
+      cover.removeEventListener('load', measure, true);
+      cover.removeEventListener('error', measure, true);
+      clearTimeout(settle);
+      setHeroAside('unknown');
+    };
+  }, [hasAside]);
 
   const Bg = () =>
     bgSrc ? (
@@ -117,6 +176,7 @@ export default function HeroVariants({
           centred 2-col grid (the inner row is `md:contents` so cover + meta
           become grid items), and the actions live inline in `meta` instead. */}
       <div
+        ref={contentRef}
         className="relative max-w-[var(--container-wide)] mx-auto px-5 md:px-12
           pt-[calc(29*var(--hero-vh))] md:pt-16 pb-9 md:pb-16 min-h-[calc(60*var(--hero-vh))] md:min-h-[calc(75*var(--hero-vh))]
           flex flex-col gap-6
@@ -126,17 +186,28 @@ export default function HeroVariants({
         <div className="flex flex-row-reverse items-start gap-4 md:contents">
           {/* Cover: 1/3 of the container on mobile (auto height); the large
               left-hand cover on desktop. */}
-          <div className="hero-cover-in w-1/3 md:w-auto flex-shrink-0
+          <div ref={coverRef} className="hero-cover-in w-1/3 md:w-auto flex-shrink-0
             [&_img]:!w-full [&_img]:!h-auto [&_img]:!max-w-none [&_img]:!max-h-none
             md:[&_img]:!w-auto md:[&_img]:!h-[420px] md:[&_img]:!max-h-none md:[&_img]:!max-w-[min(44vw,520px)]">
             {cover}
           </div>
-          <div className="min-w-0 flex-1 md:flex-none" style={{ textShadow: '0 1px 16px rgba(0,0,0,0.72)' }}>
+          {/* `md:justify-self-start`: the block is as wide as its widest line and no wider,
+              so its right edge is where the title block really ends (the aside measures
+              from it). The lines wrap where they did when it filled the column. */}
+          <div ref={metaRef} className="min-w-0 flex-1 md:flex-none md:justify-self-start" style={{ textShadow: '0 1px 16px rgba(0,0,0,0.72)' }}>
             {meta}
           </div>
         </div>
         {/* Actions: mobile only, pinned to the foot of the section. */}
         {actions && <div className="md:hidden">{actions}</div>}
+        {/* Aside: desktop only, laid over the right of the panel and out of the grid, so
+            its arriving after the page loads cannot move the cover or the title. What is
+            in it decides whether to show (useHeroAside). */}
+        {aside && (
+          <div className="hidden lg:block absolute right-12 top-1/2 -translate-y-1/2" style={{ width: ASIDE_WIDTH }}>
+            {aside}
+          </div>
+        )}
       </div>
     </section>
   );

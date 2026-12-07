@@ -27,6 +27,10 @@ describe('candidate-reads reuse', () => {
   it('reuses a read with the same reuse key and model', () => {
     expect(matchesRead(body(), ask)).toBe(true);
   });
+  it('never reuses a production pair\'s challenger read; the live arm\'s stamped read is still reusable (v3 #1792)', () => {
+    expect(matchesRead(body({ experiment: { id: 'pp-1381-v1', arm: 'challenger', page_id: PAGE } }), ask)).toBe(false);
+    expect(matchesRead(body({ experiment: { id: 'pp-1381-v1', arm: 'live', page_id: PAGE } }), ask)).toBe(true);
+  });
   it('does not reuse across a different prompt, input, variant or model', () => {
     expect(matchesRead(body(), { ...ask, prompt_hash: reuseHash({ field: 'ocr', prompt: 'p2', input: 'img1', variant: 'v' }) })).toBe(false);
     expect(matchesRead(body(), { ...ask, prompt_hash: reuseHash({ field: 'ocr', prompt: 'p1', input: 'img2', variant: 'v' }) })).toBe(false);

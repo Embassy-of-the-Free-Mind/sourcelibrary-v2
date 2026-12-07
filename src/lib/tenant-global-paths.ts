@@ -45,6 +45,11 @@ export const GLOBAL_ONLY_TENANT_PAGE_PATHS = [
   // reached from a book page and already tenant-gated via embedPolicy
   // .showRelatedEditions, the same gate as the RelatedEditions rail.
   '/works',
+  // Printer pages (#1870): every live book with a verified USTC edition, grouped
+  // by the press that printed it, built over the whole corpus (`printers`).
+  // On a partner host that is a list of other libraries' holdings. Same
+  // reasoning as /works. The book page's printer link is hidden on tenant hosts.
+  '/printer',
   // Source Library's own institutional pages (#3370). A partner reading room is
   // not the place to tell Source Library's story, and these pages carry
   // hardcoded links into the wider corpus: /about alone embeds a figure linking
@@ -71,6 +76,8 @@ export const GLOBAL_ONLY_TENANT_PAGE_PATHS = [
   // would reasonably think they were giving to BPH. The header filters on this
   // list, so listing it here also removes the button on tenant hosts.
   '/give',
+  // The pledge page (#658) asks for Source Library the same way /give does.
+  '/pledge',
   '/sponsors',
   // How to connect Claude/ChatGPT to Source Library (#5265). It is about the
   // whole library's MCP endpoint and links a non-BPH book (Chrysopoea of
@@ -93,6 +100,9 @@ export const GLOBAL_ONLY_TENANT_PAGE_PATHS = [
   // The public Quality Center (#5918): the whole library's quality figures, experiments and
   // feedback themes, with doors into /review. Corpus-wide by construction, like /research.
   '/quality',
+  // The update log (#568): changes to sourcelibrary.org itself, most of them on global-only pages.
+  // A partner reading room should not announce them.
+  '/updates',
   // Private spend & unit-cost report (#5225): Source Library's own vendor
   // bills, backlog projections and people. Nothing about it belongs on a
   // partner's domain, and the admin layout's role gate is not the right tool
@@ -180,6 +190,9 @@ export const GLOBAL_ONLY_TENANT_API_PATHS = [
   '/api/review',
   // The answer endpoint behind /check (#7573).
   '/api/check',
+  // Behind /pledge (#658): it stores a pledger's name and email for Source
+  // Library's director, and its list must not answer to a partner's admin.
+  '/api/pledge',
   // /identify posts the photo from the client, so blocking only the page would
   // leave corpus-wide visual search callable from a tenant host.
   '/api/identify',

@@ -1,0 +1,695 @@
+{
+ "about": "Form of each control's known English translation (S own publication, C inside another work, U no citation), labeler a = the session (Opus; saw WorldCat's verdicts), b = a Sonnet agent labelling blind from the panels' citations; final = a where they agree, adjudicated (reason given) where not. finds = form of each origin-N find, from finds-origin.json's evidence.",
+ "issue": [
+  954,
+  1217
+ ],
+ "controls": {
+  "DU293": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "DU399": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "DU523": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "DU622": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "DU633": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "English column of a six-language polyglot"
+  },
+  "DU701": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "one of two tracts in Murphy's volume"
+  },
+  "DU737": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "DU888": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "DU895": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "in Witnesses to a Revolution: Siam 1688"
+  },
+  "DU920": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR010": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR044": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR065": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR083": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR126": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR254": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "letter inside A Collection of all the Acts... Nimeguen"
+  },
+  "FR352": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR380": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "discourse printed in Monsieur Pascall's thoughts"
+  },
+  "FR404": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR484": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR493": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR496": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "edict printed in The kings declarations vpon his edicts"
+  },
+  "FR548": {
+   "a": "U",
+   "b": "U",
+   "final": "U",
+   "note": "no citation recorded"
+  },
+  "FR549": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR551": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR621": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR623": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR628": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR647": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "comparisons inside The whole critical works of Rapin"
+  },
+  "FR666": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "printed with the Memoirs of Comines"
+  },
+  "FR675": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR683": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR718": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR724": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR807": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR823": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR874": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR877": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "FR924": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "G118": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "translation inside a dissertation on Hegius's life and pedagogy"
+  },
+  "G195": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "inside Sleidan's Commentaries"
+  },
+  "G2": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "Collected Works of Erasmus vol. 71"
+  },
+  "G234": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "Kala's Complaint among Drummond's poems"
+  },
+  "G249": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "G256": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "in The anatomie of the Romane clergie"
+  },
+  "G26": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "G281": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "G338": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "G362": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "G368": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "office inside The Primer"
+  },
+  "G369": {
+   "a": "C",
+   "b": "S",
+   "final": "C",
+   "note": "epitome inside Stapleton's Apologie of Staphylus",
+   "adjudicated": "Stapleton's 1565 book translates Staphylus's Apologia; the panel calls this epitome a part of it, so its English is inside a book with another title"
+  },
+  "G370": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "G384": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "decree translated inside a commentary on it"
+  },
+  "G385": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "Transylvanus letter inside the Hakluyt Society Magellan volume"
+  },
+  "G396": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "Ferraria translated inside Wealden Iron"
+  },
+  "G435": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "G477": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "Index rules inside Canons and Decrees of Trent"
+  },
+  "G488": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "Enchiridion included in Read's method of curing wounds"
+  },
+  "G501": {
+   "a": "S",
+   "b": "U",
+   "final": "S",
+   "note": "",
+   "adjudicated": "B: the citation is for the Erotemata dialectices, not this title; the panel's two verdicts call it the same work, so kept as S; B's labels are run as a sensitivity"
+  },
+  "G522": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "G562": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "G564": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "G614": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "G637": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "inside a German monograph on Kerle"
+  },
+  "G640": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "G643": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "G683": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "Luther's Works vol. 31"
+  },
+  "G692": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "GE193": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "GE502": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "GE506": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "GE540": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "GE591": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "Larger Catechism inside the Book of Concord"
+  },
+  "GE697": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "Luther's Works vol. 32"
+  },
+  "GE736": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "inside The Eucharistic Pamphlets of Karlstadt"
+  },
+  "GE983": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "IT016": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "IT024": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "IT043": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "IT080": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "IT110": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "IT161": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "IT202": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "IT231": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "IT284": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "IT427": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "IT430": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "IT594": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "IT595": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "IT602": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "IT625": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "madrigal texts in a CD booklet"
+  },
+  "IT767": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "IT921": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "IT957": {
+   "a": "U",
+   "b": "U",
+   "final": "U",
+   "note": "no citation recorded"
+  },
+  "SP038": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "SP072": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "in Hackett, Historical Documents relating to New Mexico"
+  },
+  "SP241": {
+   "a": "C",
+   "b": "S",
+   "final": "C",
+   "note": "seventh Partida inside the whole Siete Partidas",
+   "adjudicated": "the Setena partida is one part of the whole Siete Partidas that Scott translated"
+  },
+  "SP273": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "SP284": {
+   "a": "C",
+   "b": "S",
+   "final": "C",
+   "note": "inside the Memoriall of a Christian Life",
+   "adjudicated": "the citation is Hopkins's Memoriall of a Christian Life; this Doctrina's English is inside a book with another title"
+  },
+  "SP384": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "SP494": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "SP630": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "in the Bulletin of the New York Public Library"
+  },
+  "SP640": {
+   "a": "C",
+   "b": "C",
+   "final": "C",
+   "note": "in Blair & Robertson, The Philippine Islands vol. XXX"
+  },
+  "SP642": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "SP778": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "SP806": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "SP810": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "SP820": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "SP926": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  },
+  "SP935": {
+   "a": "S",
+   "b": "S",
+   "final": "S",
+   "note": ""
+  }
+ },
+ "finds": {
+  "DU712": {
+   "form": "S",
+   "note": "The Ten Pleasures of Marriage (London, 1682), a book of its own under its English title"
+  },
+  "FR060": {
+   "form": "C",
+   "note": "the 1695 Tarif, complete inside The French King's Declaration for settling the general poll-tax"
+  },
+  "SP019": {
+   "form": "C",
+   "note": "the Munebrega relation, printed inside The Theater of Iaponia's Constancy (1624)"
+  },
+  "IT533": {
+   "form": "C",
+   "note": "one sermon inside Selected Writings of Girolamo Savonarola (Yale, 2006)"
+  },
+  "FR096": {
+   "form": "C",
+   "note": "some poems inside French Women Poets of Nine Centuries (2008)"
+  }
+ }
+}

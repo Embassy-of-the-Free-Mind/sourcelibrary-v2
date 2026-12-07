@@ -15,6 +15,8 @@
 
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import { validateR2Key } from './r2-key';
+// Side effect: R2 writes to a master key keep the old bytes in frozen/ first, or are refused (v2#4406).
+import '../../scripts/lib/master-freeze.mjs';
 
 // --- R2 client (lazy singleton) ---
 

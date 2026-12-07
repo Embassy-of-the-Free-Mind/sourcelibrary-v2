@@ -1,0 +1,14 @@
+{
+  "question": "route",
+  "issue": 1409,
+  "stage": "ocr",
+  "languages": ["Latin"],
+  "about": "v3#1409 spare-route test of router cell latin-lite/manuscript (job spare-route-20261202-main). Pages: the Monday repair queue's no-route pages of the cell (flagged by the QA streams; queue built 2026-11-30, 226 no-route pages), one a book, most-read books first, 30 books; none human-edited or rewritten since the queue, one book held and dropped. Replicates the 2026-12-01 latin-flash3/manuscript test (same queue frame, fc template, correct.mjs, one output a judge call) on the cell's earlier router-test arms (router-tests-2026-10-26 / #5924: lite, lite>opus-correct, lite>agy-flash-low, agy-flash-low fresh read). The agy model is gemini-4-hydrogen-low, not 3.8 Flash low: flash-low was withdrawn from the agy lanes (#1472), so lite>hydrogen-low stands for lite>agy-flash-low and hydrogen-low (fresh read, one page a call) for agy-flash-low-read. Not run: lite>agy-flash-low+diffqa (its span judge is 3.8 Flash high, withdrawn, and its read-off prompt is for printed pages) and gpu>agy-flash-low (a GLM-OCR draft on gex45; stock GLM on medieval hands was not in scope of a one-box spare test). Judge: Opus through claude -p, blind, one output a call, the image open. Repeats: 2 items per arm judged twice (seeded pick).",
+  "baseline": "lite",
+  "arms": ["lite", "lite>opus-correct", "lite>hydrogen-low", "hydrogen-low"],
+  "batch": { "pages_per_call": 1, "tested": null },
+  "noise_floor": { "repeat_kind": "repeat", "from": null },
+  "feeds": "route",
+  "router_evidence": ["latin-lite"],
+  "waive": {}
+}

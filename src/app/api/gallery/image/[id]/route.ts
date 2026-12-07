@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
 import { resolveHoldingCopy } from '@/lib/holding-library';
 import { generateGalleryImages } from '@/lib/gallery-image-gen';
-import { getSession } from '@/lib/auth-helpers';
+import { withAuth } from '@/lib/auth-helpers';
 import { getTenantContextFromRequest, resolveTenantId } from '@/lib/tenant-context';
 import { getPageImageUrl } from '@/lib/utils';
 import { remapBboxToMaster } from '@/lib/gallery-deepzoom-bbox';
@@ -431,15 +431,12 @@ export async function GET(
 /**
  * PATCH /api/gallery/image/[id]
  *
- * Update gallery curation fields for an image.
+ * Update gallery curation fields for an image. Needs an editor; GET stays public.
  * Body: { galleryQuality?, featured?, museumDescription?, metadata?, description? }
  */
-export async function PATCH(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
+export const PATCH = withAuth(async (request: NextRequest, _session, context) => {
   try {
-    const { id } = await params;
+    const { id } = await context.params;
     const body = await request.json();
     const tenantCtx = getTenantContextFromRequest(request);
     const tenantSlug = tenantCtx.slug;
@@ -449,12 +446,6 @@ export async function PATCH(
     }
     const tenantPageFilter = tenantId ? { tenantId } : {};
     const tenantGalleryFilter = tenantId ? { tenantId } : {};
-
-    // All writes require authentication
-    const session = await getSession();
-    if (!session?.user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
 
     // Parse compound ID: pageId:index or pageId-index
     const match = id.match(/^(.+)[:\-](\d+)$/);
@@ -686,7 +677,7 @@ export async function PATCH(
       { status: 500 }
     );
   }
-}
+}, { minRole: 'editor' });
 
 /**
  * Build a scholarly citation for this image.

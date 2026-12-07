@@ -1,0 +1,3 @@
+The file ./tile.jpg is an enlarged part of one page of an early printed Latin book (abbreviated legal text: main text, and commentary in smaller type around it). Open it with read_file (or view_file): that is the only tool available here, and running commands, cropping or any other tool is disabled.
+
+Transcribe every fully visible word on this part, line by line as printed, top to bottom. Leave out a word or line cut by the edge of the image. Where the part shows two blocks of text side by side (two columns, or main text beside commentary), write the left block first, then a line `---`, then the right block. Keep names and numbers (roman and arabic) exactly as printed; write a printed ¶ as ¶. Do not add, explain or translate anything.

@@ -23,7 +23,7 @@ import { writeCronRun } from '../lib/cron-run.mjs';
 import { recountBook } from '../lib/page-counts.mjs';
 import { PAGES_MATERIALIZED_FILTER } from '../lib/pages-state.mjs';
 import { ARCHIVE_NOT_BLOCKED } from '../lib/pipeline-hold.mjs';
-import { THROTTLE_STATUSES, throttledError, isQuotaPlaceholderSize } from '../lib/archive-failure-class.mjs';
+import { THROTTLE_STATUSES, throttledError, isQuotaPlaceholderSize, transientRetryClause } from '../lib/archive-failure-class.mjs';
 
 const MAX_PAGES = 10_000;
 // MAX_PAGES_PER_DOMAIN caps how many pages from a single source make it into one
@@ -359,9 +359,12 @@ async function main() {
   // #1504). Those books can't be archived by bulk; route them here so their
   // per-page photo URLs get fetched directly. archive.org rate limit (15 req/s)
   // is in the per-domain table.
+  // A random 500, not the first 500 (#1061): 2,175 books qualified on 2026-11-25 and the find() had no
+  // sort, so the same head was drawn every run. A head whose remaining pages are all capped yields
+  // nothing, and the books behind it (the 125 Patrologia Graeca volumes) were never reached.
   const bulkUnsuitableIa = await db.collection('books')
-    .find(
-      {
+    .aggregate([
+      { $match: {
         pages_count: { $gt: 0 },
         // Not blocked, or blocked only because the book is held: archiving ignores the hold (#5448).
         ...ARCHIVE_NOT_BLOCKED,
@@ -369,11 +372,10 @@ async function main() {
         'image_source.provider': 'internet_archive',
         ...NEEDS_ARCHIVE_EXPR,
         ...SCOPE_FILTER,
-      },
-      { projection: { id: 1, title: 1, 'image_source.provider': 1 } }
-    )
-    .limit(500)
-    .maxTimeMS(30_000)
+      } },
+      { $sample: { size: 500 } },
+      { $project: { id: 1, title: 1, 'image_source.provider': 1 } },
+    ], { maxTimeMS: 30_000 })
     .toArray()
     .catch(() => []);
 
@@ -390,6 +392,7 @@ async function main() {
   // Fetch unarchived pages per book (uses pages_book_pagenum_idx)
   const pages = [];
   const pagesPerBook = Math.ceil(MAX_PAGES / books.length);
+  const retryClause = transientRetryClause(new Date());
   for (const book of books) {
     if (pages.length >= MAX_PAGES) break;
     const bookPages = await db.collection('pages')
@@ -407,14 +410,19 @@ async function main() {
           // source URLs (e.g. malformed IIIF templates from old imports). They
           // poison every run by tripping the per-domain circuit breaker (5 fails
           // with 0 oks). Re-archiving these requires fixing the photo URL first.
+          // EXCEPT a page capped by transient failures (stall, timeout, 5xx): it is
+          // asked for again once a week (#1061). Without this, an outage's timeouts
+          // capped 10,256 pages for good and left their books at `archiving` with no
+          // alarm, the 125 Patrologia Graeca volumes among them.
           $and: [{
             $or: [
               { 'archive_metadata.failure_count': { $exists: false } },
               { 'archive_metadata.failure_count': { $lt: 3 } },
+              retryClause,
             ],
           }],
         },
-        { projection: { _id: 1, book_id: 1, page_number: 1, photo: 1 } }
+        { projection: { _id: 1, book_id: 1, page_number: 1, photo: 1, 'archive_metadata.failure_count': 1 } }
       )
       .limit(pagesPerBook)
       .maxTimeMS(10_000)
@@ -448,6 +456,15 @@ async function main() {
       byDomain[domain].push(page);
     }
   }
+
+  // Weekly retries of transient-capped pages (#1061) go to the back of their domain, so a source that
+  // is still failing them cannot trip the domain's circuit breaker before its fresh pages are tried.
+  let retryPages = 0;
+  for (const list of Object.values(byDomain)) {
+    retryPages += list.filter(p => (p.archive_metadata?.failure_count ?? 0) >= 3).length;
+    list.sort((a, b) => Number((a.archive_metadata?.failure_count ?? 0) >= 3) - Number((b.archive_metadata?.failure_count ?? 0) >= 3));
+  }
+  if (retryPages) console.log(`[archive-ocr] ${retryPages} page(s) are weekly retries of transient failures (#1061), queued last in their domain`);
 
   console.log(`[archive-ocr] Domain breakdown: ${Object.entries(byDomain).map(([d, p]) => `${d}:${p.length}`).join(', ')}`);
 

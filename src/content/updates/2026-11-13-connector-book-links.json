@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-13",
+  "kind": "fixed",
+  "topic": "assistants",
+  "highlight": false,
+  "title": "Assistants can open a book by its link",
+  "text": "An assistant such as Claude or ChatGPT holding a link to one of our books can now ask for that book's text by the name in the link. Before, some tools accepted only the book's internal id and the request failed.",
+  "pr": 129
+}

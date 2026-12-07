@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import HighlightedText from './HighlightedText';
 import { useEmbedHref } from '@/lib/EmbedContext';
+import BookSearchEmptyNote from './BookSearchEmptyNote';
+import type { BookTextState } from '@/lib/book-search-empty';
 
 interface SearchMatch {
   field: 'ocr' | 'translation';
@@ -25,6 +27,10 @@ interface SearchResponse {
   ocrPages: number;
   translationPages: number;
   results: SearchResult[];
+  /** No page prints the words; any `results` are drift by meaning and are not shown (#1034). */
+  absent?: boolean;
+  /** Sent only when absent: how much of the book has text (#990). */
+  text_state?: BookTextState;
 }
 
 interface SearchPanelProps {
@@ -49,6 +55,10 @@ export default function SearchPanel({ bookId, className = '', inline = false, th
   const [totalResults, setTotalResults] = useState(0);
   const [ocrPages, setOcrPages] = useState(0);
   const [translationPages, setTranslationPages] = useState(0);
+  // What the last answer was for. The empty-result note quotes these words, not the input, which
+  // may already hold the next search.
+  const [answered, setAnswered] = useState<{ query: string; textState: BookTextState | null } | null>(null);
+  const [failed, setFailed] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -74,13 +84,23 @@ export default function SearchPanel({ bookId, className = '', inline = false, th
         );
         if (response.ok) {
           const data: SearchResponse = await response.json();
-          setResults(data.results);
-          setTotalResults(data.total);
+          // `absent`: no page prints the words and the pages sent are only the nearest by
+          // meaning, under the drift line. To a reader that is an empty result (#1034).
+          setResults(data.absent ? [] : data.results);
+          setTotalResults(data.absent ? 0 : data.total);
           setOcrPages(data.ocrPages);
           setTranslationPages(data.translationPages);
+          setAnswered({ query: data.query, textState: data.text_state ?? null });
+          setFailed(false);
+        } else {
+          // Rate limited or down. Leaving the old list up, or an empty one, read as "no results".
+          setResults([]);
+          setFailed(true);
         }
       } catch (error) {
         console.error('Search error:', error);
+        setResults([]);
+        setFailed(true);
       } finally {
         setIsSearching(false);
       }
@@ -200,10 +220,16 @@ export default function SearchPanel({ bookId, className = '', inline = false, th
               <Loader2 className="w-5 h-5 animate-spin mx-auto mb-2" />
               Searching...
             </div>
-          ) : results.length === 0 ? (
-            <div className="p-4 text-center text-stone-500">
-              No results for &quot;{query}&quot;
+          ) : failed ? (
+            <div className="p-4 text-center text-stone-500" role="status">
+              The search did not finish. Please try again in a moment.
             </div>
+          ) : results.length === 0 ? (
+            // Only once the answer for THESE words is in: while the reader is still typing, an
+            // empty list is not a result.
+            answered && answered.query === query.trim() ? (
+              <BookSearchEmptyNote bookId={bookId} query={answered.query} textState={answered.textState} className="p-4" />
+            ) : null
           ) : (
             <>
               <div className="px-3 py-2 text-xs text-stone-500 border-b border-stone-100 flex items-center gap-3">

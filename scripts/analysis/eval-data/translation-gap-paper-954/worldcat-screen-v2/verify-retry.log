@@ -1,0 +1,5 @@
+verify-v2: 4 works with a newly screened record
+verify-v2 FR037: not_translated   20s
+verify-v2 GE065: not_translated   25s
+verify-v2 FR788: not_translated   157s
+verify-v2 IT486: not_translated   181s

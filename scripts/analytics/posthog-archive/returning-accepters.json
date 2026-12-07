@@ -1,0 +1,401 @@
+{
+ "source": "PostHog EU project 148667 (second round, #822)",
+ "exported": "2026-11-24",
+ "range": {
+  "from": "2026-06-01",
+  "to": "2026-11-23"
+ },
+ "note": "Visitors who pressed Accept on the cookie bar between 2026-06-01 and 2026-11-22 kept one PostHog id, so their later visits can be joined. A visit ends after 6 hours with no event. Counts are people-like (one id per browser), not loads. Computed from the private event download by returning-readers.mjs; no ids are kept here. Biased sample: these visitors chose to be counted, Safari drops script-set storage after 7 days without a visit, and a second device is a second id.",
+ "method": "scripts/analytics/posthog-archive/returning-readers.mjs",
+ "result": {
+  "accepters": 15605,
+  "by_month": {
+   "2026-06": {
+    "accepters": 3487,
+    "returned": 829,
+    "return_days": 2681
+   },
+   "2026-07": {
+    "accepters": 2198,
+    "returned": 613,
+    "return_days": 1869
+   },
+   "2026-08": {
+    "accepters": 2277,
+    "returned": 578,
+    "return_days": 1692
+   },
+   "2026-09": {
+    "accepters": 1155,
+    "returned": 295,
+    "return_days": 1232
+   },
+   "2026-10": {
+    "accepters": 2005,
+    "returned": 416,
+    "return_days": 1076
+   },
+   "2026-11": {
+    "accepters": 4483,
+    "returned": 772,
+    "return_days": 1478
+   }
+  },
+  "by_device": {
+   "phone": {
+    "accepters": 12392,
+    "returned": 2391,
+    "return_days": 5983
+   },
+   "desktop or tablet": {
+    "accepters": 3213,
+    "returned": 1112,
+    "return_days": 4045
+   }
+  },
+  "by_first_source": {
+   "social": {
+    "accepters": 2210,
+    "returned": 143,
+    "return_days": 363
+   },
+   "no referrer": {
+    "accepters": 5856,
+    "returned": 1670,
+    "return_days": 5195
+   },
+   "search engine": {
+    "accepters": 3192,
+    "returned": 1037,
+    "return_days": 2730
+   },
+   "ChatGPT": {
+    "accepters": 1438,
+    "returned": 205,
+    "return_days": 470
+   },
+   "another site": {
+    "accepters": 937,
+    "returned": 217,
+    "return_days": 592
+   },
+   "campaign link (utm)": {
+    "accepters": 1970,
+    "returned": 231,
+    "return_days": 678
+   },
+   "mail or sign-in": {
+    "accepters": 2,
+    "returned": 0,
+    "return_days": 0
+   }
+  },
+  "gap": {
+   "under 1 day": 1463,
+   "1-3 days": 931,
+   "30-60 days": 99,
+   "14-30 days": 213,
+   "3-7 days": 437,
+   "60+ days": 70,
+   "7-14 days": 290
+  },
+  "return_days_hist": {
+   "1": 1880,
+   "20+": 46,
+   "2-4": 1136,
+   "5-9": 328,
+   "10-19": 113
+  },
+  "return_first_page": {
+   "reader page": 2689,
+   "gallery or image": 483,
+   "homepage": 3394,
+   "other": 702,
+   "book front page": 961,
+   "collection": 1146,
+   "search": 255,
+   "sign-in pages": 278,
+   "account pages": 120
+  },
+  "return_source": {
+   "no referrer": 7143,
+   "social": 245,
+   "ChatGPT": 256,
+   "search engine": 1928,
+   "another site": 302,
+   "campaign link (utm)": 153,
+   "mail or sign-in": 1
+  },
+  "return_book": {
+   "a book opened before and a new one": 570,
+   "only a book opened before": 2473,
+   "no book page that day": 4952,
+   "only a new book": 2033
+  },
+  "signed_in": {
+   "accepters": 3726,
+   "returned": 1512
+  },
+  "follow30": {
+   "n": 10565,
+   "ret30": 2457,
+   "phone_n": 8348,
+   "phone_ret30": 1702,
+   "other_n": 2217,
+   "other_ret30": 755
+  },
+  "follow7": {
+   "n": 14561,
+   "ret7": 2642
+  },
+  "lang": {
+   "en": {
+    "accepters": 5628,
+    "returned": 1306,
+    "return_days": 3927
+   },
+   "zh": {
+    "accepters": 284,
+    "returned": 67,
+    "return_days": 286
+   },
+   "nl": {
+    "accepters": 531,
+    "returned": 163,
+    "return_days": 604
+   },
+   "es": {
+    "accepters": 5465,
+    "returned": 1279,
+    "return_days": 3604
+   },
+   "pt": {
+    "accepters": 300,
+    "returned": 77,
+    "return_days": 195
+   },
+   "de": {
+    "accepters": 230,
+    "returned": 50,
+    "return_days": 115
+   },
+   "other": {
+    "accepters": 594,
+    "returned": 108,
+    "return_days": 250
+   },
+   "it": {
+    "accepters": 171,
+    "returned": 37,
+    "return_days": 74
+   },
+   "fr": {
+    "accepters": 249,
+    "returned": 56,
+    "return_days": 190
+   },
+   "ru": {
+    "accepters": 1833,
+    "returned": 301,
+    "return_days": 668
+   },
+   "uk": {
+    "accepters": 216,
+    "returned": 37,
+    "return_days": 68
+   },
+   "ar": {
+    "accepters": 104,
+    "returned": 22,
+    "return_days": 47
+   }
+  },
+  "heavy": 1,
+  "top_return_books": [
+   {
+    "book": "history-of-both-worlds-macrocosm-fludd",
+    "returning_readers": 77
+   },
+   {
+    "book": "alchemica-german-ms-1-anonymous",
+    "returning_readers": 45
+   },
+   {
+    "book": "picatrix-ghayat-al-hakim-attrib",
+    "returning_readers": 45
+   },
+   {
+    "book": "book-of-wonders-al-isfahani",
+    "returning_readers": 35
+   },
+   {
+    "book": "the-key-of-solomon-pseudo-solomon",
+    "returning_readers": 28
+   },
+   {
+    "book": "bodleian-library-ms-ashmole-399",
+    "returning_readers": 23
+   },
+   {
+    "book": "atalanta-fleeing-new-chemical-emblems-of-the-secrets-of-maier",
+    "returning_readers": 23
+   },
+   {
+    "book": "ghayat-al-hakim-arabic-ms-al-majriti",
+    "returning_readers": 22
+   },
+   {
+    "book": "course-on-the-book-of-thoth-alliette",
+    "returning_readers": 21
+   },
+   {
+    "book": "sepher-maphteah-shelomo-book-of-the-key-of-solomon-anonymous",
+    "returning_readers": 21
+   },
+   {
+    "book": "secrets-of-secrets-egyptian-greek-hieroglyphics-maier",
+    "returning_readers": 21
+   },
+   {
+    "book": "the-book-of-the-angel-raziel",
+    "returning_readers": 21
+   },
+   {
+    "book": "flagellum-haereticorum-fascinariorum-jacquier",
+    "returning_readers": 20
+   },
+   {
+    "book": "corpus-hermeticum-pimander-1481-venice-edition-hermes-trismegistus",
+    "returning_readers": 18
+   },
+   {
+    "book": "6952dac677f38f6761bc683a",
+    "returning_readers": 17
+   },
+   {
+    "book": "utriusque-cosmi-historia-1617-fludd",
+    "returning_readers": 16
+   },
+   {
+    "book": "three-books-of-occult-philosophy-nettesheim",
+    "returning_readers": 16
+   },
+   {
+    "book": "kabbalah-unveiled-kabbala-denudata",
+    "returning_readers": 16
+   },
+   {
+    "book": "the-zohar-sefer-ha-zohar-attributed-2",
+    "returning_readers": 15
+   },
+   {
+    "book": "rosarium-philosophorum-secunda-pars-alchimiae-de-lapide-s-n-3",
+    "returning_readers": 15
+   },
+   {
+    "book": "an-encyclopedic-outline-of-masonic-hermetic-cabbalistic-and-hall",
+    "returning_readers": 15
+   },
+   {
+    "book": "the-key-of-solomon-and-pneumatic-theosophy-anonymous",
+    "returning_readers": 15
+   },
+   {
+    "book": "the-grand-grimoire-with-the-great-key-of-solomon-anonymous",
+    "returning_readers": 14
+   },
+   {
+    "book": "three-books-of-occult-philosophy-nettesheim-2",
+    "returning_readers": 14
+   },
+   {
+    "book": "corpus-hermeticum-with-pneumatica-and-ocellus-lucanus-alexandria",
+    "returning_readers": 14
+   },
+   {
+    "book": "magnes-sive-de-arte-magnetica-kircher",
+    "returning_readers": 14
+   },
+   {
+    "book": "synesius-on-dreams-iamblichus-proclus-porphyry-ficino-translator",
+    "returning_readers": 14
+   },
+   {
+    "book": "three-books-on-life-1489-first-edition-ficino",
+    "returning_readers": 14
+   },
+   {
+    "book": "iamblichus-de-mysteriis-1497-aldine-ficino",
+    "returning_readers": 13
+   },
+   {
+    "book": "bodleian-library-ms-bodl-rolls-1-attributed",
+    "returning_readers": 13
+   },
+   {
+    "book": "recueil-sur-les-sciences-occultes-occult-sciences-manuscript-anonymous",
+    "returning_readers": 13
+   },
+   {
+    "book": "magical-incantations-medial-prescriptions-and-amulets-anonymous",
+    "returning_readers": 13
+   },
+   {
+    "book": "three-books-of-occult-philosophy-1533-latin-agrippa",
+    "returning_readers": 13
+   },
+   {
+    "book": "utriusque-cosmi-historia-tomus-primus-de-macrocosmi-fludd",
+    "returning_readers": 13
+   },
+   {
+    "book": "texts-on-magic-and-fortune-telling",
+    "returning_readers": 13
+   },
+   {
+    "book": "greek-astrological-and-divinatory-texts-cambridge-trinity-nicholas-of-otranto",
+    "returning_readers": 12
+   },
+   {
+    "book": "clavicula-salomonis-regis-key-of-solomon-anonymous",
+    "returning_readers": 12
+   },
+   {
+    "book": "the-most-secret-mysteries-of-the-high-degrees-of-koppen",
+    "returning_readers": 12
+   },
+   {
+    "book": "introduction-to-primitive-cabalistic-science-anonymous",
+    "returning_readers": 12
+   },
+   {
+    "book": "histoire-de-la-magie-avec-une-exposition-claire-et-precise-constant",
+    "returning_readers": 12
+   }
+  ],
+  "returned_utc_day": 3291,
+  "gap_days": {
+   "median": 1.26,
+   "p25": 0.64,
+   "p75": 4.7,
+   "p90": 15.08,
+   "n": 3503
+  },
+  "return_days_per_active_month": {
+   "mean": 2.2,
+   "median": 1,
+   "p90": 4,
+   "reader_months": 4565,
+   "share_one_day": 0.585
+  },
+  "returned": 3503
+ },
+ "mongo_cross_check": {
+  "source": "analytics_pageviews",
+  "rule": "phone user agent; fingerprint = stored /24 IP block + full user agent; first seen 2026-10-01..24 (not seen 09-24..09-30); returned = seen on a later UTC day within 30 days",
+  "fingerprints": 7442,
+  "returned_30d": 768,
+  "returned_7d": 632,
+  "share_30d": 0.103
+ }
+}

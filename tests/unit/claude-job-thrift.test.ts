@@ -100,6 +100,22 @@ describe('claude-job.sh subagent model', () => {
     fs.writeFileSync(b, 'Lands: #1\n' + '\n'.repeat(20) + 'Subagents: opus\n');
     expect(lib(root, `subagent_model ${b}`)).toBe('sonnet');
   });
+  // v3#628: an Agent call that passes `model: "opus"` overrides the default; the job's end says so.
+  it('reports the subagents that ran on Opus or Fable, and says nothing when none did', () => {
+    const root = setup();
+    const sub = (id: string, model: string, out: number) => JSON.stringify({ type: 'assistant', isSidechain: true, message: { id, model, usage: { input_tokens: 0, output_tokens: out } } });
+    const file = (name: string, lines: string[]) => {
+      const d = path.join(root, 'cfg', 'projects', path.join(root, 'wt', 'job-j1').replace(/[^A-Za-z0-9]/g, '-'), 's1', 'subagents');
+      fs.mkdirSync(d, { recursive: true });
+      fs.writeFileSync(path.join(d, name), lines.join('\n') + '\n');
+    };
+    file('agent-a.jsonl', [sub('a1', 'claude-sonnet-5-5', 1_000_000)]);
+    expect(lib(root, 'opus_subagent_note j1')).toBe('');
+    // 2M Opus output tokens at $25 a million = $50; the same message id twice is counted once.
+    file('agent-b.jsonl', [sub('b1', 'claude-opus-5-5', 2_000_000), sub('b1', 'claude-opus-5-5', 2_000_000)]);
+    file('agent-c.jsonl', [sub('c1', 'claude-fable-5-2', 400_000)]);
+    expect(lib(root, 'opus_subagent_note j1')).toBe('2 of 3 subagents on Opus or Fable, $60-eq (the others $15-eq)');
+  });
 });
 
 // #6553: a job uses a skill only when its brief names it; `Skill:` puts the instruction into the prompt.

@@ -1,6 +1,6 @@
 /**
  * Refresh Tweet Metrics
- * POST /api/social/posts/refresh-metrics - Fetch and update metrics for posted tweets
+ * POST /api/social/posts/refresh-metrics - Fetch and update metrics for posted tweets (admin)
  */
 
 import { NextRequest, NextResponse } from 'next/server';
@@ -8,7 +8,7 @@ import { getDb } from '@/lib/mongodb';
 import { isTwitterConfigured, getTweetMetricsBatch } from '@/lib/twitter';
 import { withAuth } from '@/lib/auth-helpers';
 
-export async function POST(request: NextRequest) {
+export const POST = withAuth(async (request: NextRequest) => {
   try {
     if (!isTwitterConfigured()) {
       return NextResponse.json(
@@ -81,4 +81,4 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     );
   }
-}
+}, { minRole: 'admin' });

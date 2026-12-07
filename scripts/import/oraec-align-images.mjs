@@ -17,6 +17,7 @@
  *   --all           Process all ORAEC books
  *   --dry-run       Preview without writing
  */
+import '../lib/master-freeze.mjs'; // R2 writes to a page master keep the old bytes in frozen/ first, or are refused (v2#4406)
 import { MongoClient, ObjectId } from 'mongodb';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import { readFileSync, existsSync } from 'fs';

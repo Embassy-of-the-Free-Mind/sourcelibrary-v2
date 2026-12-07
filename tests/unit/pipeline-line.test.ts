@@ -64,7 +64,14 @@ function inputs(over: Partial<LineInputs> = {}): LineInputs {
       snap('2026-11-10T04:20:00Z', [ok('ocr', 440, 1000), ok('images', 99, 100), ok('embeddings', 80, 100)]),
       snap('2026-11-08T04:20:00Z', [broken('ocr'), ok('images', 99, 100), ok('embeddings', 70, 100)]),
     ],
-    next: NEXT, now, fine: { day: '2026-11-15', qa_books: 0, done_delta: 3 }, runs: [], ...over,
+    next: NEXT, now, fine: { day: '2026-11-15', qa_books: 0, done_delta: 99 }, runs: [],
+    readerStates: {
+      day: '2026-11-16', generated_at: '2026-11-16T07:00:00Z', total: 100,
+      states: { no_pages: { books: 1, held: 0, free: 1 }, scans: { books: 30, held: 29, free: 1 }, original: { books: 40, held: 20, free: 20 },
+        readable: { books: 24, held: 5, free: 19 }, complete: { books: 5, held: 1, free: 4 } },
+      change: { from_day: '2026-11-15', entered: 4, left: 1, net: 3 },
+    },
+    ...over,
   };
 }
 const row = (l: ReturnType<typeof buildLine>, key: string) => l.rows.find(r => r.key === key)!;
@@ -134,13 +141,14 @@ describe('buildLine', () => {
     const at = (key: string) => LINE_STAGES.find(s => s.key === key)!;
     expect(at('archive').runNames).toEqual(['archive-bulk', 'archive-ocr']);
     expect(at('display').runNames).toEqual(['display-backfill']);
-    expect(at('pictures').runNames).toEqual(['image-extract-worker']);
+    expect(at('pictures').runNames).toEqual(['image-extract-worker', 'images-agy-queue']);
     expect(at('score').runNames).toEqual(['hetzner-enrich-scoring', 'hetzner-enrich-collections']);
     // Each name a row reads is one a script writes: a renamed run log would leave the row silently empty.
     const src = (f: string) => fs.readFileSync(path.join(__dirname, '../..', f), 'utf8');
     for (const [file, name] of [
       ['scripts/workers/archive-bulk.mjs', "cron: 'archive-bulk'"], ['scripts/workers/archive-ocr.mjs', "cron: 'archive-ocr'"],
       ['scripts/migration/backfill-display-images.mjs', "cron: 'display-backfill'"], ['scripts/workers/image-extract-worker.mjs', "cron: 'image-extract-worker'"],
+      ['scripts/workers/images-agy-queue.mjs', "CRON = 'images-agy-queue'"],
       ['scripts/workers/enrich-worker.mjs', "'7.5': 'hetzner-enrich-scoring'"], ['scripts/workers/enrich-worker.mjs', "'7.6': 'hetzner-enrich-collections'"],
     ]) expect(src(file), `${file} ${name}`).toContain(name);
     // An archive worker's own crontab line (stage other: no stage rule names it) goes to the archive row.
@@ -204,12 +212,17 @@ describe('buildLine', () => {
     expect(row(l, 'ocr').runners).toHaveLength(2);
   });
 
-  it('carries the stall verdict, the held books and the finished count', () => {
+  it('carries the stall verdict, the held books and the complete count (v3#461)', () => {
     const l = buildLine(inputs());
     expect(flagsOf(l, 'embed')).toContain('STALLED');
     expect(l.held).toEqual({ books: 60, of: 100, allBooks: 800 });
-    expect(row(l, 'done').done).toMatchObject({ covered: 5, total: 100, unit: 'books' });
-    expect(row(l, 'done').yesterday?.n).toBe(3);
+    // Complete comes from the daily reader-state count, not pipeline_next "done" (6 here) nor the brief's done_delta (99).
+    expect(row(l, 'complete').label).toBe('Complete');
+    expect(row(l, 'complete').done).toMatchObject({ covered: 5, total: 100, unit: 'books' });
+    expect(row(l, 'complete').done!.also.map(a => a.n)).toEqual([24, 40, 30]);
+    expect(row(l, 'complete').yesterday).toEqual({ n: 3, unit: 'books, net', when: '2026-11-15',
+      parts: [{ label: 'entered Complete', n: 4 }, { label: 'left it', n: 1 }] });
+    expect(row(l, 'complete').flags).toEqual([]);
     expect(flagsOf(l, 'split')).toEqual(['NOT MEASURED']);
   });
 });
@@ -219,7 +232,8 @@ describe('the steps no report names', () => {
   it('puts each one where a book meets it', () => {
     expect(LINE_STAGES.map(s => s.key)).toEqual([
       'import', 'archive', 'display', 'marks', 'dupes', 'split', 'catalogue', 'ocr', 'ft', 'translate', 'seams',
-      'enrich', 'score', 'pictures', 'cover', 'embed', 'identity', 'metadata', 'qa', 'search', 'publish', 'done',
+      'enrich', 'chapters', 'index', 'score', 'pictures', 'cover', 'embed', 'taxonomy', 'related', 'identity', 'metadata',
+      'qa', 'search', 'publish', 'complete',
       // made on request (v3#446): no place in the order, listed apart
       'translit', 'guide', 'doi', 'deepzoom',
     ]);
@@ -281,7 +295,7 @@ describe('the steps no report names', () => {
       expect(r.waiting, r.key).toBeNull();
     }
     // Every on-request step comes after the last every-book step.
-    expect(l.rows.findIndex(r => r.onRequest)).toBe(l.rows.findIndex(r => r.key === 'done') + 1);
+    expect(l.rows.findIndex(r => r.onRequest)).toBe(l.rows.findIndex(r => r.key === 'complete') + 1);
   });
 });
 
@@ -366,13 +380,14 @@ describe('book-level rows (#428)', () => {
 describe('buildHeadline', () => {
   const h = (l: ReturnType<typeof buildLine>, key: string) => buildHeadline(l).find(x => x.key === key);
 
-  it('leads with the hold, then the finished books and their pace', () => {
+  it('leads with the hold, then the complete books and their pace', () => {
     const items = buildHeadline(buildLine(inputs()));
-    expect(items.map(i => i.key)).toEqual(['held', 'finished', 'stopped', 'pace', 'unmeasured']);
+    expect(items.map(i => i.key)).toEqual(['held', 'complete', 'stopped', 'pace', 'unmeasured']);
     expect(items[0].text).toMatch(/^60 of 100 visible books \(60%\)/);
     expect(items[0].tone).toBe('bad');
     // 5 of 100 done, 3 on the day: the other 95 take about 32 days.
-    expect(items[1].text).toContain('5 of 100 visible books (5.0%)');
+    expect(items[1].text).toContain('5 of 100 visible books (5.0%) are complete');
+    expect(items[1].text).toContain('24 readable in English, short of complete, 40 original text only, 30 scans only');
     expect(items[1].text).toContain('about 32 days');
   });
 
@@ -392,7 +407,11 @@ describe('buildHeadline', () => {
   it('drops a sentence whose figure is missing rather than saying zero', () => {
     const items = buildHeadline(buildLine({ coverage: [], next: null, now: null, fine: null, runs: [] }));
     expect(items.map(i => i.key)).not.toContain('held');
-    expect(items.map(i => i.key)).not.toContain('finished');
+    expect(items.map(i => i.key)).not.toContain('complete');
+    // No reader-state count yet: the Complete row says so instead of a zero.
+    const bare = buildLine({ coverage: [], next: null, now: null, fine: null, runs: [] });
+    expect(row(bare, 'complete').done).toBeNull();
+    expect(row(bare, 'complete').flags.map(f => f.flag)).toEqual(['NOT MEASURED']);
     expect(items.map(i => i.key)).not.toContain('pace');
     // With no box read, "nothing stopped" would be a guess.
     expect(items.find(i => i.key === 'stopped')!.text).toMatch(/^Not known/);

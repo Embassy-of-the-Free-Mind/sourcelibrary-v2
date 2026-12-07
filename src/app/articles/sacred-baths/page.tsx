@@ -4,21 +4,25 @@ import ContentPageLayout, { ContentHeader } from '@/components/layout/ContentPag
 import { withArticleMeta } from '@/lib/article-metadata';
 import PageFigure from '@/components/articles/PageFigure';
 import SourceQuote from '@/components/articles/SourceQuote';
-import ContextNote from '@/components/articles/ContextNote';
 import PageEditMode from '@/components/PageEditMode';
+import { posts } from '../posts';
+
+// "Sacred Baths": how the sacred baths of the past were laid out and used, read for
+// whoever builds the next one. Every quotation is from a page in Source Library and was
+// checked against that page; the practices behind it are in the bath sourcebook.
 
 const LEAD_IMAGE = '/articles/sacred-baths/tudela-temazcal.jpg';
 const LEAD_ALT =
-  'Painting from the Codex Tudela (Mexico, about 1553): a temazcal, a domed sweat house with a face above its door and flames at the stoke-hole, a man feeding the fire, and three seated figures below';
+  'Painting from the Codex Tudela (Mexico, mid-sixteenth century): a temazcal, a domed sweat house with a face above its door and flames at the stoke-hole, a man feeding the fire, and three seated figures below';
 
 export const metadata: Metadata = withArticleMeta('sacred-baths', {
   title: 'Sacred Baths - Articles - Source Library',
   description:
-    'What people sought in the bath, from the Nahua sweat house and the Scythian tent to Rome, the Jordan, the hammam, the Ganges, Mount Li, Izumo and Baden, in their own books.',
+    'How the sacred baths of the past were built and used, from the door to the rest afterwards, and the strangest things people did in them: a sourcebook for whoever builds the next one.',
   openGraph: {
     title: 'Sacred Baths',
     description:
-      'The sweat house, the hot spring and the bathhouse in Nahua, Greek, Roman, Hebrew, Arabic, Sanskrit, Chinese, Japanese and European books in Source Library.',
+      'Sweat houses, hammams, holy pools, waterfall baths and the white terraces of Rotomahana, in the words of the people who built and used them: what they did at each step, and what it meant.',
     images: [{ url: LEAD_IMAGE, alt: LEAD_ALT }],
   },
   twitter: {
@@ -38,107 +42,163 @@ function P({ children }: { children: React.ReactNode }) {
   return <p className="text-secondary leading-relaxed mb-6">{children}</p>;
 }
 
+/** What one part of the essay suggests to someone building a bath now. Ours, and marked as ours. */
+function ForTheNextBath({ children }: { children: React.ReactNode }) {
+  return (
+    <aside className="my-10 border-l-4 border-stone-400 bg-stone-100 px-5 py-4">
+      <p className="text-xs uppercase tracking-wide text-stone-500 mb-2">For the next bath</p>
+      <div className="text-secondary leading-relaxed">{children}</div>
+    </aside>
+  );
+}
+
+/** One entry in the cabinet of stranger uses. */
+function Oddity({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="border border-stone-300 rounded p-5 bg-white/60">
+      <h3 className="text-lg text-primary mb-2">{title}</h3>
+      <div className="text-secondary leading-relaxed text-[0.95rem] space-y-3">{children}</div>
+    </div>
+  );
+}
+
+/** The e-book and the related reading, at the top of the article. Web only: the EPUB build drops it. */
+function TopLinks() {
+  const epub = posts.find((p) => p.slug === 'sacred-baths')?.epub;
+  return (
+    <aside data-epub-skip="" className="not-prose mb-10 rounded border border-stone-300 bg-white/60 px-5 py-4 text-sm text-secondary leading-relaxed">
+      {epub && (
+        <p className="mb-2">
+          <strong className="text-primary">Read it offline, with every page it quotes:</strong>{' '}
+          <a href={epub.colour.href} className="underline underline-offset-2">EPUB ({epub.colour.mb} MB)</a>
+          {epub.eink && (
+            <>
+              {' · '}
+              <a href={epub.eink.href} className="underline underline-offset-2">for Kindle and e-ink ({epub.eink.mb} MB)</a>
+            </>
+          )}
+          {' · '}
+          <a href="https://images.sourcelibrary.org/article-epubs/share/sacred-baths.html" className="underline underline-offset-2">the book&rsquo;s page</a>
+        </p>
+      )}
+      <p className="mb-1">
+        <strong className="text-primary">Read with it:</strong>{' '}
+        <Link href="/articles/what-the-bath-does" className="underline underline-offset-2">What the Bath Does</Link>, the
+        same sources in five parts by theme ·{' '}
+        <Link href="/explore/histories/bath" className="underline underline-offset-2">The bath: a conceptual history</Link>,
+        the claims behind this essay on a map and a timeline ·{' '}
+        <Link href="/collection/bathing" className="underline underline-offset-2">Baths and Healing Waters</Link>, the
+        collection of 131 books
+      </p>
+      <p>
+        <strong className="text-primary">Related articles:</strong>{' '}
+        <Link href="/articles/maya-ritual-in-the-colonial-dictionaries" className="underline underline-offset-2">Maya Religion in the Colonial Sources</Link>{' '}
+        (the sweat bath after childbirth) ·{' '}
+        <Link href="/articles/techniques-of-the-body" className="underline underline-offset-2">Techniques of the Body</Link>{' '}
+        (postures, breathing and exercise from the books that prescribe them)
+      </p>
+    </aside>
+  );
+}
+
 const IMG = (id: string, page: number) =>
   `https://images.sourcelibrary.org/pages/${id}/${String(page).padStart(4, '0')}.jpg`;
 
-// The Americas
+// Opening
+const VITR_ARCH = 'vitruvius-on-architecture-third-copy-vitruvius';
+const VITR_ARCH_ID = '69b52c9f3dd6d94230281710';
+const CESARIANO = 'di-lucio-vitruvio-pollione-de-architectura-libri-dece-1521-cesariano';
+const VITRUVIUS = 'm-vitruvii-pollionis-de-architectura-libri-decem-vitruvius';
+const VITRUVIUS_ID = '69af45f461b03be5fb7af39e';
+const ANTHOLOGY = 'anthologia-diaphoron-epigrammaton-archaiois-suntetheimenon-s';
+const ANTHOLOGY_ID = '6a0859db49638a50931c872c';
+// The door
+const LEIHAN = 'vol-412-2';
+const ABOAB = 'seder-berakot-orden-de-bendiciones-y-las-ocaziones-en-que-aboab';
+const ABOAB_ID = '69b525ac29577f283b57a775';
+const LANE = 'an-account-of-the-manners-and-customs-of-the-modern-lane';
+const LANE_ID = '69907936b621b177c1af59d3';
+const RGYUD = 'rtsa-rgyud-gsang-ba-snying-po-zhes-bya-ba-ma-la-ya-i-dka-collection';
+const RGYUD_61 = 'https://images.sourcelibrary.org/pages/69e78a5b4a6785cfd60d3304/lf6af9036ca8876d52a9c092fc.jpg';
+const CHARAKA = 'caraka-samhita-charaka';
+const CHARAKA_ID = '69e80670fdad300064d9ef9d';
+const NIGHT_CHANT = 'the-night-chant-a-navaho-ceremony-matthews';
+// Someone in the water
+const ATAMI = 'atami-onsen-zuko';
+const ATAMI_ID = '6a1ed94509c2a0509ef9ebb6';
+const ARIMA = 'arimayama-onsen-shokan-1685';
+const DE_CER = 'de-cerimoniis-aulae-byzantinae-libri-duo-porphyrogenitus';
+const DE_CER_ID = '69aebfe651d30e6c1f6c8eaf';
+const JASTROW = 'the-religion-of-babylonia-and-assyria';
+// The made heat
 const FC1 = 'florentine-codex-vol-1-books-1-5';
 const FC2 = 'florentine-codex-vol-2-books-6-9';
 const FC2_ID = '69dfebaa090ad7d5c33b1211';
-const FC3 = 'florentine-codex-vol-3-books-10-12';
-const FC3_ID = '69dfebab090ad7d5c33b1512';
 const TUDELA = 'tudela-codex-anonymous-nahua-tlacuilo';
-const TUDELA_ID = '6acc3bbcc1411f8cc6290a86';
-const DURAN = 'historia-de-las-indias-de-nueva-espana-e-islas-de-tierra-duran-2';
-const XEREZ = 'verdadera-relacion-de-la-conquista-del-peru-francisco-de-xerez';
-const XEREZ_ID = '6a9f3f6083c3b522416e15a7';
-const GUAMAN = 'nueva-coronica-y-buen-gobierno-ayala';
-const ACOSTA = 'historia-natural-y-moral-de-las-indias-acosta';
-const CIEZA = 'la-cronica-del-peru-pedro-de-cieza-de-leon';
-const PICART = 'ceremonies-et-coutumes-religieuses-des-peuples-idolatres-s-n';
-// The north
-const HERODOTUS = 'erodotou-logoi-ennea-oiper-epikalountai-mousai-herodoti-libr';
-const HERODOTUS_ID = '6a08527915c643eb1af4d06d';
+const VINAYA = 'the-vinaya-pitaka-vol-iii-suttavibhanga-oldenberg';
+const SAGARD = 'le-grand-voyage-du-pays-des-hurons';
+const SAGARD_ID = '6adf00f6bf12d2ef205600f9';
+const OLEARIUS = 'vermehrte-newe-beschreibung-der-muscowitischen-und-persischen-reyse-ad';
 const OLAUS = 'historia-de-gentibus-septentrionalibus-magnus';
-const OLAUS_ID = '699065763dc2ed39a49f155d';
-const KARAMZIN = 'history-of-the-russian-state-vol-1';
-const EINHORN = 'einhorn-historia-lettica-1649';
-// Greece and Rome
-const PLINY = 'c-plinii-secundi-naturalis-historiae-vol-3-1535-aldine-elder';
-const PAUSANIAS = 'accurata-graeciae-descriptio-greek-latin-pausanias';
-const ARISTOPHANES = 'aristophanis-comoediae-dindorf-greek-latin-aristophanes';
-const SOLINUS = 'collectaneorum-liber-de-mirabilibus-mundi-manuscript-1455-solinus';
-const SOLINUS_ID = '69f3356c876dd827cbc4e6ff';
-const AUDOLLENT = 'defixionum-tabellae-quotquot-innotuerunt-tam-in-graecis-audollent';
-const HIPPOCRATES = 'hippocrates-vol-i-loeb-classical-library-hippocrates';
-const VITRUVIUS = 'm-vitruvii-pollionis-de-architectura-libri-decem-vitruvius';
-const SENECA = 'l-annaei-senecae-opera-philosophica-vol-3-ed';
-const SENECA_ID = '69b00eb1312120db3b489437';
-const MARTIAL = 'martialis-manuzio-aldo-1449-or-50-1515-torresanus-andreas-de-2';
-const TACITUS = 'opera-lipsius-edition-tacitus';
-const ANTHOLOGY = 'greek-anthology-florilegium-epigrammatum-aldine-press-2nd-ed-poets';
-// Jordan, mikveh, hammam
-const HAFTAROT = 'haftarot-in-hebrew-aramaic-and-judeo-persian-anonymous';
-const HAFTAROT_ID = '69c1bc728522835be8463572';
-const HAFTAROT_YEMEN = 'yemenite-haftarot-with-aramaic-targum-anonymous';
-const VILNA = 'rabbinic-bible-vilna-1899-various-romm-press';
-const ABOAB = 'seder-berakot-orden-de-bendiciones-y-las-ocaziones-en-que-aboab';
-const ABOAB_ID = '69b525ac29577f283b57a775';
-const DURA = 'the-gates-of-exile-by-isaac-ben-joseph-of-corbeil-and-the-anonymous';
-const YIRAH = 'sefer-ha-yir-ah-we-sod-ha-tesuvah-we-igeret-ha-tesuvah-leha-gerondi';
-const SHELAH = 'hebrew-sefer-shnei-luchot-ha-brit-horowitz';
-const MUQADDASI = 'ahsan-al-taqasim-bga-iii-goeje';
-const YAQUBI = 'kitab-al-alaq-al-nafisa-kitab-al-buldan-bga-vii-goeje';
-const GHAZALI = 'ihya-ulum-al-din-vol-1-revival-of-the-religious-sciences-al-ghazali';
-const GHAZALI_ID = '69c1b7bf8522835be84491a8';
-const BATTUTA = 'rihlat-ibn-battuta-battuta';
-const QANUN = 'canon-of-medicine-first-arabic-printing-1593-avicenna';
-const QAZWINI = 'athar-al-bilad-cosmography-and-wonders-of-creation-al-qazvini';
-const RAUWOLF = 'seer-aanmerkel-ke-reysen-na-en-door-syrien-t-joodsche-land-rauwolf';
-// India, China, Japan
-const PADMA = 'padma-purana-thakura';
-const PADMA_ID = '6992d67146b85e738a0c4e59';
-const GARUDA = 'garuda-purana-pandey';
-const SKANDA = 'skanda-purana-bhattacharya';
-const CHARAKA = 'caraka-samhita-charaka';
-const TENGYUR = 'derge-tengyur-vol-98';
-const HITOPADESHA = 'hitopadesha-a-collection-of-fables-and-tales-in-sanskrit-vishnusarma';
-const HITOPADESHA_ID = '69e7267ca409200ea79ef51d';
-const FITCH = 'aanmerklyke-reys-van-ralph-fitch-koopman-te-londen-gedaan-hakluyt';
-const CHUXUE = 'vol-4-1782364356955';
-const LEIHAN = 'vol-412-2';
-const LEIHAN_ID = '6a3cef764701a906f10efbe4';
-const GEZHI = 'gezhi-jingyuan-mirror-of-scientific-origins-100-volumes-yuanlong';
-const YANGSHENG = 'classified-compendium-on-nurturing-life-shouzhong';
-const YANGSHENG_ID = '6a1d612bd274b9630ccf9870';
-const YUNJI = 'yunji-qiqian-complete-122-juan';
-const SISHU = 'vol-1-1782344266035';
-const KOJIKI = 'kojiki-vol-1';
-const KOJIKI_ID = '69dfebad090ad7d5c33b1903';
-const IZUMO = 'izumo-no-kuni-fudoki-1728-edition-anonymous';
-const CHOGONKA = 'chogonka-kogi-bai';
-// Europe and the alchemists
+const KALEVALA = 'kalewala-taikka-wanhoja-karjalan-runoja-part-2-lonnrot';
+const KALEVALA_ID = '69e748ff85f786e884a4d031';
+// Room after room
+const LEO = 'de-totius-africae-descriptione-africanus';
+const LEO_ID = '69b30404983e01f74b987740';
+const PALLADIO = 'palladio-quattro-libri-1616-venice-palladio';
+const NANAYU = 'nanayu-no-shiori-1811-part-1';
+const TAYLOR = 'te-ika-a-maui-or-new-zealand-and-its-inhabitants-2nd-ed-richard-taylor';
+const TAYLOR_ID = '6ad16e91bb536f40f3636ed0';
+// Silence and company
+const BAIZHANG = 'harvard-26035123';
+const BAIZHANG_91 = 'https://images.sourcelibrary.org/pages/6a3c6befc4e8626320db3909/0091-marked.jpg';
+const ZHIXU = 'essential-record-of-the-ten-precepts-and-decorum-for';
 const POGGIO = 'poggii-florentini-opera-bracciolini';
 const POGGIO_ID = '69aeade197d553c75e9d9421';
-const MUNSTER = 'cosmographey-das-ist-beschreibung-aller-laender-munster';
-const PANTALEON = 'warhafftige-und-fleissige-beschreibung-der-uralten-statt-pantaleon';
-const MERCURIALE = 'de-arte-gymnastica-libri-sex-mercuriale';
-const VITRUVIUS_DE = 'vitruvius-teutsch-vitruvius-pollio';
-const KOLWECK = 'tractat-von-de-uberau-heylsamen-weitberuhmten-selbst-warmen-kolweck';
-const PARACELSUS = 'erster-zehender-theil-der-bucher-und-schrifften-des-edlen-s-n-2';
 const MONTAIGNE = 'les-essais-de-michel-seigneur-de-montaigne-montaigne';
-const FAUTSCH = 'schediasma-quo-duo-famosissimi-fontes-in-inferiori-fautsch';
-const SCHROETER = 'tabulae-ex-quibus-quisque-facile-discet-qua-via-schroeter';
-const BRUNSCHWIG = 'das-buch-zu-distillieren-brunschwig';
-const AURIFERAE = 'auriferae-artis-turba-philosophorum-alchemical-compilation-grataroli';
-const AURIFERAE_ID = '69b4cc34d2bf9b45ea478d30';
-const OPUSCULA = 'several-small-works-on-alchemy-anonymous';
-const SPLENDOR = 'aureum-vellus-splendor-solis-golden-fleece-trismosin';
-const TOYSON = 'trismosin-la-toyson-d-or-golden-fleece-1612-trismosin';
-const TOYSON_ID = '695593107bd6d2cd1d61bb03';
-const MAIER = 'atalanta-fleeing-maier';
-const MARTYR = 'de-orbe-novo-decades-octo-d-anghiera';
-const COMMUNICATION = 'communication-einer-vortrefflichen-chymischen-medicin';
+const HUJWIRI = 'kashf-al-mahjub-persian-critical-edition-zhukovsky';
+const HUJWIRI_ID = '69935b208e28d8f4c5d3c445';
+// Going down, coming up
+const NPNF = 'nicene-and-post-nicene-fathers-series-1-vol-7-augustine-ed';
+const NPNF_ID = '69ad70abb543a6cdd23d0d0d';
+const GOSPELS = 'bodleian-library-ms-auct-t-inf-1-10-anonymous';
+const MANDA = 'mandaische-liturgien-ed';
+const MANDA_ID = '69b6335f77eb44185357387b';
+const OERTEL = 'theologia-aethiopum-ex-liturgiis-fidei-confessionibus-oertel';
+const HALLENBERG = 'the-secret-doctrine-of-the-ancient-orientals-and-jews-hallenberg';
+const SKEAT = 'malay-magic-being-an-introduction-to-the-folklore-and-skeat';
+const SKEAT_ID = '6990799fdb8b55d19ec668cf';
+const PAUSANIAS = 'accurata-graeciae-descriptio-greek-latin-pausanias';
+const KOJIKI = 'kojiki-vol-1';
+const KOJIKI_ID = '69dfebad090ad7d5c33b1903';
+// Where visions come
+const KANJUR = 'neyphug-kanjur-mdo-sde-kha-monastery';
+const KANJUR_ID = '69e7ab9a5f1a22ab19a9ab63';
+const DORE = 'recherches-sur-les-superstitions-en-chine-vol-15-dore';
+const BAROCCI = 'bodleian-library-ms-barocci-74-magister';
+const BAROCCI_ID = '69938a93e07f979c72ac681b';
+const EUNAPIUS = 'lives-of-the-sophists-philostratus-and-eunapius-eunapius';
+const MOUNTAIN_CHANT = 'the-mountain-chant-a-navajo-ceremony-matthews';
+const MOUNTAIN_CHANT_ID = '699249a2a2d53df4853bdc70';
+const MOONEY = 'the-ghost-dance-religion-and-the-sioux-outbreak-of-1890-mooney';
+const SMITH = 'ancient-tales-and-folklore-of-japan-smith';
+const HEIKE = 'heike-monogatari-vol-2';
+const SCHEUNEMANN = 'hydromantia-paracelsica-hoc-est-discursus-philosophicus-de-scheunemann';
+const DESCARTES = 'discourse-on-the-method-and-metaphysical-meditations-descartes';
+// Stranger uses
+const ROGERS = 'cuneiform-parallels-to-the-old-testament';
+const THUREAU = 'rituels-accadiens-thureau-dangin';
+const LANGDON = 'babylonian-liturgies-sumerian-texts-from-the-early-period-langdon';
+const SHISHI = 'shishi-yuanliu-illustrated-life-of-the-buddha';
+const SHISHI_ID = '6992f3d4dc69844b023ff228';
+const WENSHI = 'sixi-canon-1608-wenshi-xiyu-zhongseng-jing';
+const AUGUSTINE = 'confessions-hippo';
+const TACITUS = 'opera-lipsius-edition-tacitus';
+const CHOYA = 'choya-chibyo-29-kwon';
+const PLUTARCH = 'plutarchi-vitae-parallelae-plutarch';
+const RUMI = 'the-mathnawi-of-rumi-vol-3-4-nicholson-nicholson';
+const RAINSFORD = 'a-mytho-hermetic-dictionary-1798-rainsford';
+const MAIER_CABINET = 'chemical-cabinet-maier';
 
 export default function SacredBathsPage() {
   return (
@@ -146,68 +206,310 @@ export default function SacredBathsPage() {
       header={
         <ContentHeader feature headerVariant="dark"
           title="Sacred Baths"
-          subtitle="A goddess who spat on an emperor, a grandmother who lives in the sweat house, a philosopher lodging over a bathhouse, a dinner table afloat at Baden: what people sought in hot water, in their own words"
+          subtitle="How the sacred baths of the past were built and used, from the door to the long rest afterwards, and the strangest things people did in them: a sourcebook for whoever builds the next one"
           image={LEAD_IMAGE}
           imageAlt={LEAD_ALT}
         >
-          <p className="text-stone-400 text-sm mt-4">12 November 2026 &middot; 24 min read</p>
+          <p className="text-stone-400 text-sm mt-4">12 November 2026, rewritten 17 November &middot; 22 min read</p>
         </ContentHeader>
       }
       bg="bg-cream"
     >
       <PageEditMode />
       <article className="prose-content max-w-none">
+        <TopLinks />
+
         <p className="text-xl text-secondary leading-relaxed mb-8">
-          An old Chinese book, the <em>Record of the Three Qin</em>, says that the First Emperor once kept company
-          with a divine woman at the foot of Mount Li, and offended her.
+          The most famous idea ever to arrive in a bath arrived in a tub that overflowed. King Hiero of Syracuse
+          suspected his goldsmith of keeping back some of the gold for a crown, and asked Archimedes to find out
+          without damaging it. Archimedes was turning the problem over when, in the words of the oldest account:
         </p>
 
         <SourceQuote
-          book={LEIHAN}
-          page={103}
-          src={IMG(LEIHAN_ID, 103)}
-          source={<><em>Record of the Three Qin</em>, as quoted in the Qing encyclopedia <em>Yuanjian leihan</em>, ch. 30, &ldquo;Hot springs&rdquo;; English by this article</>}
-          original="秦始皇與神女遊而忤其㫖神女唾之則生瘡始皇怖謝神女為出溫泉而洗除"
-          pageAlt="A page of the Yuanjian leihan in Chinese, from the section on hot springs"
+          book={VITR_ARCH}
+          page={282}
+          src={IMG(VITR_ARCH_ID, 282)}
+          source={<>Vitruvius, <em>De architectura</em> IX, preface, in a fifteenth-century manuscript; English translation by Source Library</>}
+          original="casu uenit in balneum ibiqz cum in solium descenderet animaduertit quantu corporis sui in eo insideret tantum aquę extra solium effluere."
+          pageAlt="A page of a fifteenth-century manuscript of Vitruvius in a humanist hand"
         >
-          She spat on him and sores broke out. The emperor in terror begged her pardon, and the divine woman
-          brought forth the hot spring for him to wash them away.
+          he happened to go to a bath, and there, as he was descending into the tub, he observed that just as much
+          of his body sat in it, so much water flowed out of the tub.
         </SourceQuote>
 
         <P>
-          Mount Li is about twenty miles east of the old capital at Chang&rsquo;an. The book itself is lost and
-          survives in quotations in later encyclopedias. The same passage says what it cost to get in:{' '}
+          He{' '}
+          <Link href={`/book/${VITR_ARCH}?page=282`}>
+            &ldquo;leaped from the tub and, going home naked, signified with a loud voice that he had found what he
+            was seeking.&rdquo;
+          </Link>{' '}
+          Vitruvius adds that he shouted it in Greek: <em>heureka</em>.
+        </P>
+
+        <div className="max-w-md mx-auto">
+          <PageFigure
+            src="/articles/what-the-bath-does-where-insight-comes/archimedes-tub.jpg"
+            alt="Woodcut of a man sitting in a large wooden tub in a vaulted room, with vessels and balls on the floor labelled with letters, under a heading about Archimedes' discovery."
+            href={`/book/${CESARIANO}?page=310`}
+            source={<><em>Di Lucio Vitruvio Pollione De architectura</em> (Como, 1521)</>}
+          >
+            Archimedes in his tub, with the vessels of his test, in the first Italian Vitruvius.
+          </PageFigure>
+        </div>
+
+        <P>
+          The man who tells the story was an architect, and the same ten books are the oldest surviving manual for
+          building a bath. In the fifth book Vitruvius puts the men&rsquo;s and women&rsquo;s hot rooms side by
+          side so that{' '}
+          <Link href={`/book/${VITRUVIUS}?page=206`}>
+            &ldquo;the use of the water vessels and furnaces is common for both&rdquo;
+          </Link>
+          , and he gives the round sweating room a device for its heat:
+        </P>
+
+        <SourceQuote
+          book={VITRUVIUS}
+          page={208}
+          src={IMG(VITRUVIUS_ID, 208)}
+          source={<>Vitruvius, <em>De architectura</em> V.10; English translation by Source Library</>}
+          original="mediumque lumen in hemisphaerio relinquatur, ex eoque clypeum aeneum catenis pendeat, per cuius reductiones & demissiones perficietur sudationis temperatura"
+          pageAlt="A printed page of Vitruvius in Latin, from the chapter on baths"
+        >
+          A central opening should be left in the hemisphere, from which a bronze shield hangs by chains; by
+          raising or lowering this, the temperature of the sweating chamber can be adjusted.
+        </SourceQuote>
+
+        <P>
+          Someone had to raise and lower that disc, so even the oldest plan has a keeper of the heat. Greek poets
+          went further. A set of epigrams on a bath, in an Aldine
+          anthology of 1550, says that Homer called it{' '}
+          <Link href={`/book/${ANTHOLOGY}?page=425`}>
+            &ldquo;griefless, free from bile, and a forgetter of all evils&rdquo;
+          </Link>
+          , and gives the order of admission:
+        </P>
+
+        <SourceQuote
+          book={ANTHOLOGY}
+          page={425}
+          src={IMG(ANTHOLOGY_ID, 425)}
+          source={<>Epigram on a bath, in the <em>Anthology of Various Epigrams</em> (Venice, Aldus, 1550); English translation by Source Library</>}
+          original="Ἀθάνατοι λούονται, ἀνοιγομένου βαλανείου· πέμπτῃ δ᾽, ἡμίθεοι· μετέπειτα δὲ, ἤματα πάντα."
+          romanized="Athanatoi louontai, anoigomenou balaneiou; pemptēi d’, hēmitheoi; metepeita de, ēmata panta."
+          pageAlt="A page of Greek epigrams in the Aldine anthology of 1550"
+        >
+          The immortals bathe when the bathhouse is opening; on the fifth day, the demigods; and after that, every
+          day.
+        </SourceQuote>
+
+        <P>
+          This essay walks through a sacred bath in the order a bather meets it: the door, the presence in the
+          water, the heat, the sequence of rooms, the choice between silence and company, the going under and
+          coming up, and the visions that came afterwards. Then it opens a cabinet of stranger uses. Every voice
+          is from a book in Source Library, quoted from its page, and the practices behind it are drawn from more
+          than two hundred rites gathered in the library&rsquo;s bath sourcebook. At the end of each part is a
+          short note, ours and marked as ours, on what it suggests to someone building a bath now. The five-part
+          companion piece, <Link href="/articles/what-the-bath-does">What the Bath Does</Link>, follows the same
+          sources by theme.
+        </P>
+
+        {/* ───────────────────────── 1. The door ───────────────────────── */}
+
+        <Section>The door</Section>
+
+        <P>
+          Almost no one in these books simply walks into hot water. The Chinese <em>Record of the Three Qin</em>{' '}
+          says that the hot spring at Mount Li was brought forth by a goddess the First Emperor had offended, and
+          that afterwards{' '}
           <Link href={`/book/${LEIHAN}?page=103`}>
             <span lang="zh">以三牲祭乃得入</span>
+          </Link>{' '}
+          (<em>yǐ sān shēng jì nǎi dé rù</em>): only after sacrificing the three victims, an ox, a sheep and a pig, could one enter. Two thousand years
+          later and nearly five thousand miles west, a Jewish prayer book printed in Amsterdam in 1687 gives the words a
+          bather says before undressing in the bathhouse:
+        </P>
+
+        <SourceQuote
+          book={ABOAB}
+          page={509}
+          src={IMG(ABOAB_ID, 509)}
+          source={<>Isaac Aboab, <em>Seder berakhot</em> (Amsterdam, 1687), the prayer on entering the bathhouse; English translation by Source Library</>}
+          original="הנכנס לבית המרחץ אומר קודם שיפשיט את בגדיו :"
+          romanized="ha-nikhnas le-veit ha-merḥaṣ omer qodem she-yafshiṭ et begadav"
+          pageAlt="A page of the 1687 Amsterdam prayer book in Hebrew square type"
+        >
+          And save me from the burning of fire, from the sinking of waters, and from falling stones.
+        </SourceQuote>
+
+        <P>
+          On the way out there is a second blessing:{' '}
+          <Link href={`/book/${ABOAB}?page=509`}>
+            &ldquo;I give thanks before You, O Lord my God, that You have saved me from the fire&rdquo;
           </Link>
-          , only after sacrificing the three victims could one enter. The three victims are an ox, a sheep and a
-          pig.
-        </P>
-
-        <P>
-          A thousand years later the spring was a palace called Huaqing, and the emperor Xuanzong was being sent
-          presents for it. One came from his general An Lushan: fish, dragons, ducks and geese carved in white
-          jade, to stand in a new pool. The emperor undressed and went to get in. A Tang book of palace stories
-          says the creatures all seemed to lift their scales and wings and be about to move, and that{' '}
-          <Link href={`/book/${LEIHAN}?page=104`}>
-            <span lang="zh">上甚恐</span>
+          . The heated bath was a real danger, a building with a furnace under its floor, and the prayer treats it
+          as one. In Cairo the danger was spirits. Edward Lane, who lived there in the 1830s, says the bath{' '}
+          <Link href={`/book/${LANE}?page=376`}>
+            &ldquo;is believed to be a favourite resort of ginn (or genii), and therefore when a person is about to
+            enter it, he should offer up an ejaculatory prayer for protection against evil spirits, and should put
+            his left foot first over the threshold.&rdquo;
           </Link>
-          , His Majesty was badly frightened, and had them taken out. A few years on, An Lushan&rsquo;s rebellion
-          drove him from the capital.
         </P>
 
+        <div className="max-w-md mx-auto">
+          <PageFigure
+            src="https://images.sourcelibrary.org/artwork/6af785944074f9777b9e8133.jpg"
+            alt="Lithograph of the tall carved and arched doorway of a bath-house in Cairo, with figures and a donkey in the street in front"
+            href="/artwork/the-doorway-to-the-turkish-bath-el-telet-cairo-lithograph-by-la-asseli"
+            source={<>Émile Prisse d&rsquo;Avennes, lithograph by Léon Asselineau</>}
+            credit={<>Wellcome Collection · Public Domain Mark</>}
+          >
+            The doorway of a bath in Cairo. The threshold the bather crosses left foot first.
+          </PageFigure>
+        </div>
+
         <P>
-          People built houses over hot springs, and small rooms heated with fire or hot stones, in most parts of
-          the world. This article goes through the books that describe them, from Mexico to Japan, and lets the
-          people who wrote them say what the bath was for, in their own words where the books allow.
+          A Tibetan commentary on the medical tantras, which tells the healer how to choose a hot spring for a
+          patient, makes the threshold an offering:
         </P>
 
-        <Section>Our mother, the oven</Section>
+        <SourceQuote
+          book={RGYUD}
+          page={61}
+          src={RGYUD_61}
+          source={<>A commentary on the <em>rGyud bzhi</em>, the Tibetan medical tantras, chapter on hot springs; English translation by Source Library</>}
+          original="འཇུག་དུས་ཆུ་བདག་མེ་ལྷ་དང་། །སྙུག་ མར་གནས་པའི་གཞི་བདག་ལ། །རང་རང་ལུགས་ལྟར་གཏོར་མ་འབུལ།"
+          romanized="’jug dus chu bdag me lha dang / snyug mar gnas pa’i gzhi bdag la / rang rang lugs ltar gtor ma ’bul (Wylie)"
+          pageAlt="A long Tibetan manuscript leaf in black ink"
+        >
+          at the time of entry, offer torma to the Water-Lord, the Fire-God, and the local spirits of the place
+          according to their respective traditions. Furthermore, give appropriate offerings to the spirits behind
+          the disease. Perform the declaration of truth.
+        </SourceQuote>
 
         <P>
-          In a house in the Valley of Mexico a girl is seven or eight months gone with her first child. Both
-          families have crowded in to hear what the midwife will say. She makes a long, courteous speech,
-          apologises for giving everyone a headache, and comes to the point.
+          The classical Indian physician Charaka, describing the sweat house, has the physician send the patient in with a greeting:{' '}
+          <Link href={`/book/${CHARAKA}?page=169`}>&ldquo;Enter with peace for your health.&rdquo;</Link> In the
+          Navajo Night Chant the threshold is a whole procession:{' '}
+          <Link href={`/book/${NIGHT_CHANT}?page=96`}>
+            &ldquo;The shaman sprinkles pollen on the ground in the direction they are to take. The patient leads,
+            the chanter immediately follows him, and the assistant singers and relatives of the patient come
+            after.&rdquo;
+          </Link>{' '}
+          Inside, the patient{' '}
+          <Link href={`/book/${NIGHT_CHANT}?page=97`}>
+            &ldquo;sits on spruce twigs which have been spread on the ground before he enters.&rdquo;
+          </Link>{' '}
+          In the Nahua sweat house the door itself is the rite: it is so low that the bather goes in on hands and
+          knees.
+        </P>
+
+        <ForTheNextBath>
+          Nearly every bath here asks the bather to do something before going in: a sacrifice at Mount Li, a
+          prayer before undressing in Amsterdam, cakes for the water spirits in Tibet, pollen on the path to the
+          Navajo sweat house. Some ask for something on the way out as well, like Aboab&rsquo;s thanks for being
+          kept from the fire. A bath built now could leave room at the entrance for a pause before undressing,
+          and again on leaving.
+        </ForTheNextBath>
+
+        {/* ───────────────────────── 2. Someone in the water ───────────────────────── */}
+
+        <Section>Someone in the water</Section>
+
+        <P>
+          In Japan a hot spring had a god. An illustrated guide to Atami, painted in the last decades of the Edo
+          period, closes its rules on diet during the cure with an instruction about attitude:
+        </P>
+
+        <SourceQuote
+          book={ATAMI}
+          page={13}
+          src={IMG(ATAMI_ID, 13)}
+          source={<>Shirai Tsūki, <em>Atami onsen zukō</em> (Edo period, manuscript), rules for the cure; English by this article</>}
+          original="温泉を神のことく君のごとく心得養生怠る 事なくして浴する時は甚効験甚た篤し"
+          romanized="onsen o kami no gotoku kimi no gotoku kokoroe, yōjō okotaru koto naku shite yokusuru toki wa hanahada kōken hanahada atsushi"
+          pageAlt="A handwritten page of the Atami hot spring guide in Japanese"
+        >
+          If you regard the hot spring as a god and as a lord, and bathe without neglecting your regimen, its
+          effect is very great.
+        </SourceQuote>
+
+        <div className="grid md:grid-cols-2 gap-6 my-8">
+          <PageFigure
+            src="https://images.sourcelibrary.org/archived/6a1ed94509c2a0509ef9ebb6/17.jpg"
+            alt="Painting of a small Shinto shrine and a Benzaiten shrine among pine trees, with a torii gate, in the Atami guide"
+            href={`/book/${ATAMI}?page=17`}
+            source={<><em>Atami onsen zukō</em></>}
+          >
+            The shrine before the hot water, Yuzen jinja, with a shrine of Benzaiten among the pines. The spring
+            has its own god, and the guide paints the god&rsquo;s house.
+          </PageFigure>
+          <PageFigure
+            src="/articles/what-the-bath-does-water-is-someone/clitumnus-piranesi.jpg"
+            alt="Etching of a small classical temple with a columned front, overgrown with plants, standing on arched substructures among ruins."
+            credit={<>The Metropolitan Museum of Art · CC0 · via <a href="https://commons.wikimedia.org/wiki/File:Plate_26-_Temple_of_Clitumnus_between_Foligno_and_Spoleto_._._._(Tempio_di_Clitumno_tra_Fuligno_e_Spoletti_._._.)_MET_DP827958.jpg">Wikimedia Commons</a></>}
+          >
+            Piranesi&rsquo;s temple of Clitumnus, about 1748. Pliny says a bridge across the stream marked where
+            the god&rsquo;s water ended and bathing began.
+          </PageFigure>
+        </div>
+
+        <P>
+          The guide printed at Arima in 1685 calls its water{' '}
+          <Link href={`/book/${ARIMA}?page=28`}>
+            &ldquo;a sacred miraculous spring, an altered spring blessed by the Buddhas and gods&rdquo;
+          </Link>
+          , and the town told its founding under Yakushi, the Medicine Buddha. At Clitumnus in Umbria, as Pliny
+          describes it in a letter (<Link href="/articles/what-the-bath-does">What the Bath Does</Link> tells the
+          whole visit), the spring rises clear under a temple and a bridge divides the sacred water from the
+          water anyone may swim in. Byzantine emperors made the presence visible. At the holy pool of
+          Blachernai in Constantinople, the <em>Book of Ceremonies</em> has them undress, put on cloths of gold
+          linen, and enter the water, where:
+        </P>
+
+        <SourceQuote
+          book={DE_CER}
+          page={674}
+          src={IMG(DE_CER_ID, 674)}
+          source={<>Constantine VII Porphyrogennetos, <em>De cerimoniis</em> (tenth century), the emperors at the holy bath of Blachernai; English translation by Source Library</>}
+          original="ἥτις ἐκ τῶν τῆς αὐτῆς ἁγίων χειρῶν προχεῖ τὸ ἁγίασμα."
+          romanized="hētis ek tōn tēs autēs hagiōn cheirōn prochei to hagiasma."
+          pageAlt="A page of the Bonn edition of the Book of Ceremonies, Greek with Latin facing"
+        >
+          they light candles before the marble image of the Theotokos, which pours out holy water from its own holy
+          hands. After lighting the candles, the praipositos takes the holy stakten from the balniarites and gives
+          it to the lords. The lords sign themselves with their own hands and then bathe.
+        </SourceQuote>
+
+        <P>
+          The temples of Babylon kept the presence in a basin. The historian Morris Jastrow describes a great stone
+          tank called <em>apsu</em>, after the god Ea&rsquo;s freshwater deep:{' '}
+          <Link href={`/book/${JASTROW}?page=673`}>
+            &ldquo;The shape of the &lsquo;sea&rsquo; was oblong or round. It was cut of large blocks of stone and
+            was elaborately decorated.&rdquo;
+          </Link>{' '}
+          One of them{' '}
+          <Link href={`/book/${JASTROW}?page=673`}>
+            &ldquo;has a frieze of female figures on it, holding in their outstretched hands flagons from which they
+            pour water.&rdquo;
+          </Link>
+        </P>
+
+        <ForTheNextBath>
+          In these sources the spring usually has an owner, and the owner has a house near the water: the shrine
+          above the spring at Atami, the temple at Clitumnus, the image of the Mother of God in the pool at
+          Blachernai. At Clitumnus people bathed below the bridge, not at the source. A modern bath could keep its
+          source visible and untouched, and feed the pools from it.
+        </ForTheNextBath>
+
+        {/* ───────────────────────── 3. The made heat ───────────────────────── */}
+
+        <Section>The made heat</Section>
+
+        <P>
+          Where there was no hot spring, people built a small hot dark room, and often it was round.
+          In Mexico it was the <em>temazcalli</em>, a low dome of brick or stone with a firebox against its wall,
+          and it was a person. In the Spanish column of the Florentine Codex, which the friar Bernardino de
+          Sahagún compiled with Nahua scholars in the 1570s, the midwife says:
         </P>
 
         <SourceQuote
@@ -224,786 +526,376 @@ export default function SacredBathsPage() {
         </SourceQuote>
 
         <P>
-          The bath is the <em>temazcalli</em>, a low domed sweat house with a firebox built against its wall. The
-          speech was written down in the 1570s in two columns, Nahuatl on the right and the Franciscan Bernardino
-          de Sahagún&rsquo;s Spanish on the left, and the Nahuatl is plainer about who is inside. The kinswomen
-          answer the midwife that the girl should go to{' '}
-          <Link href={`/book/${FC2}?page=282`}>
-            &ldquo;the grandmother of the sweat bath, Yoalticitl&rdquo;, who &ldquo;lies spread out&rdquo; there
-            and &ldquo;keeps watch&rdquo;
+          The heat had a keeper (the midwife decided how hot it was, and for a pregnant woman it was never very
+          hot) and a guardian goddess, and the newborn met it too. Guests greeting a new mother tell her to go
+          gently{' '}
+          <Link href={`/book/${FC1}?page=628`}>
+            &ldquo;when they place you in the <em>temazcaltzinco</em>&rdquo;
           </Link>
-          . An elder of the family, a chapter earlier, says she must{' '}
-          <Link href={`/book/${FC2}?page=272`}>&ldquo;enter into our mother, the oven of the bath&rdquo;</Link>.
+          , the little sweat house.
         </P>
 
-        <P>
-          Then the midwife lights the fire herself.{' '}
-          <Link href={`/book/${FC2}?page=282`}>
-            &ldquo;Then she would put the pregnant young woman into the bath and feel her belly with her
-            hands.&rdquo;
-          </Link>{' '}
-          Other bathers were{' '}
-          <Link href={`/book/${FC2}?page=283`}>
-            &ldquo;struck on the back with maize leaves cooked in the very water of the bath&rdquo;
-          </Link>
-          . For this one she forbade the blows and had the heat kept down, so that the child would not be
-          endangered. The Nahua physicians whose account of the bath is in Book 11 were just as particular about the
-          heat:
-        </P>
-
-        <div className="max-w-md mx-auto">
+        <div className="grid md:grid-cols-2 gap-6 my-8">
           <PageFigure
-            src={IMG(FC3_ID, 676)}
-            alt="Folio 180 of the Florentine Codex, Book 11: Spanish and Nahuatl columns, with a small coloured painting of a domed sweat house, its firebox alight, and two figures in front of it"
-            href={`/book/${FC3}?page=676`}
-            source={<>Sahagún, <em>Florentine Codex</em>, Book 11 (1577)</>}
+            src="https://images.sourcelibrary.org/gallery/69dfeba8090ad7d5c33b0f36/69dfeba8090ad7d5c33b11aa-0.jpg"
+            alt="Two painted panels from the Florentine Codex: above, two kneeling women stand a newborn child in a basin of water; below, an old man speaks to a seated woman holding the child"
+            href={`/book/${FC1}?page=628`}
+            source={<>Sahagún, <em>Florentine Codex</em>, Book 4 (1577)</>}
           >
-            &ldquo;And when it is not very hot, it does not help the sick much; it only gives the sick a
-            headache.&rdquo; The physicians&rsquo; paragraph on the temazcalli, with the sweat house painted
-            beside it.
+            Two women stand a newborn in a basin of water, and an elder speaks over the child.
+          </PageFigure>
+          <PageFigure
+            src="https://images.sourcelibrary.org/gallery/6acc3bbcc1411f8cc6290a86/6acc3bbdc1411f8cc6290af5-0.jpg"
+            alt="Leaf of the Codex Tudela: a painted temazcal with a face over the door, a man stoking the fire, and seated figures"
+            href={`/book/${TUDELA}?page=111`}
+            source={<>Codex Tudela (Mexico, mid-sixteenth century)</>}
+          >
+            A Nahua painter&rsquo;s temazcal, with a face painted above the door.
           </PageFigure>
         </div>
 
         <P>
-          Householders who owned a temazcalli{' '}
-          <Link href={`/book/${FC1}?page=43`}>
-            &ldquo;placed the image of this goddess upon the bathhouses, and they called her Temazcalteci, which
-            means the grandmother of the baths&rdquo;
-          </Link>
-          . The Dominican friar Diego Durán heard something more: that when a bath was built, a small stone idol
-          was buried under it. He went to see.{' '}
-          <Link href={`/book/${DURAN}?page=222`}>He had several old baths pulled down</Link>, he writes, partly to
-          frighten people and chiefly to look for the idol. He dug, and found it: a monster&rsquo;s face in stone.
-        </P>
-
-        <PageFigure
-          src={IMG(TUDELA_ID, 111)}
-          alt="Leaf 62 of the Codex Tudela: a painted temazcal with a face over the door, a man stoking the fire with a long pole, three seated figures, and a Spanish note in a rapid hand above and below"
-          href={`/book/${TUDELA}?page=111`}
-          source={<>Codex Tudela (Mexico, about 1553)</>}
-        >
-          A Nahua painter&rsquo;s temazcal: the face above the door, a man feeding the fire, and a seated figure
-          holding out a small vessel to two others, with speech scrolls rising from all of them. The Spanish note
-          squeezed round the picture is by another hand.
-        </PageFigure>
-
-        <P>
-          What the Spanish hand wrote round that painting is a complaint. It grants that the sick came to the oven
-          to bathe, and goes on:{' '}
-          <Link href={`/book/${TUDELA}?page=111`}>
-            &ldquo;many men and women would go into this bath together, and there inside, in the heat, men with
-            women, and women with men, and men with men&rdquo;
-          </Link>
-          . Durán gives the reason:{' '}
-          <Link href={`/book/${DURAN}?page=301`}>men never bathed without women, nor women without men</Link>,
-          because to bathe with only your own sex was held to bring bad luck.
-        </P>
-
-        <ContextNote title="Who wrote the American sources down">
-          <p>
-            Almost everything in this section passed through a friar. Sahagún (about 1499 to 1590) spent forty years
-            questioning Nahua elders and had their answers written in Nahuatl by Nahua students he had trained; the
-            Spanish column is his own free version, made later. Where the columns differ, as with
-            &ldquo;grandmother&rdquo; in the Nahuatl and &ldquo;goddess&rdquo; in the Spanish, the Nahuatl is the
-            older voice. Durán (about 1537 to 1588) grew up in Texcoco and wrote to help priests recognise the old
-            religion in order to end it. The Codex Tudela is a book of paintings by a Nahua artist with notes added
-            by a Spaniard. The bathers themselves are heard directly only in the speeches of Book 6.
-          </p>
-        </ContextNote>
-
-        <Section>Too hot for the hand</Section>
-
-        <P>
-          On 15 November 1532 Francisco Pizarro and a hundred and sixty-eight men came down into the valley of
-          Cajamarca in the northern Andes. The Inca Atahualpa, with an army of tens of thousands, was not in the
-          town. He was a league away, at the hot springs. Pizarro&rsquo;s secretary describes the lodging: four
-          rooms round a courtyard, and in the courtyard
+          Charaka gives the plan of the Indian sweat house, the <em>jentāka</em>, as exactly as an architect:
         </P>
 
         <SourceQuote
-          book={XEREZ}
-          page={105}
-          printedPage={101}
-          src={IMG(XEREZ_ID, 105)}
-          source={<>Francisco de Xerez, <em>Verdadera relación de la conquista del Perú</em> (Seville, 1534; this edition Madrid, 1891); English by this article</>}
-          original="un estanque, al cual viene agua por un caño, tan caliente, que no se puede sofrir la mano en ella. Esta agua nasce hirviendo en una sierra que está cerca de allí. Otra tanta agua fria viene por otro caño, y en el camino se juntan"
-          pageAlt="Page 101 of the 1891 Madrid edition of Xerez, describing Atahualpa’s lodging near Cajamarca"
+          book={CHARAKA}
+          page={169}
+          src={IMG(CHARAKA_ID, 169)}
+          source={<>Charaka, <em>Charaka Saṃhitā</em>, Sūtrasthāna 14, on sweating; English translation by Source Library</>}
+          original="उत्सेधविस्तारतः परमरत्नीः षोडश समन्तात् सुवृत्तं मृत्कर्मसम्पन्नमनेकवातायनम्"
+          romanized="utsedhavistārataḥ paramaratnīḥ ṣoḍaśa samantāt suvṛttaṃ mṛtkarmasampannam anekavātāyanam"
+          pageAlt="A page of the Charaka Saṃhitā printed in Devanagari"
         >
-          a pool, to which water comes by a pipe, so hot that one cannot bear to keep a hand in it. This water
-          rises boiling in a mountain range near there. As much cold water comes by another pipe, and on the way
-          they join
+          It should face east or north, be sixteen cubits in dimension, circular, well-plastered, and with many
+          windows.
         </SourceQuote>
 
         <P>
-          The next day Atahualpa was a prisoner, and within a year he was dead. A Jesuit who wrote about the place
-          half a century on still knew whose pool it had been:{' '}
-          <Link href={`/book/${ACOSTA}?page=175`}>
-            &ldquo;In the baths they call the baths of the Inga, there is a canal of water that comes out boiling,
-            and next to it another of water as cold as snow. The Inga used to temper one with the other as he
-            wanted.&rdquo;
+          It is built by water, and{' '}
+          <Link href={`/book/${CHARAKA}?page=169`}>
+            &ldquo;In the center of this house, a clay furnace, shaped like a bell with many small holes, should be
+            built to hold charcoal.&rdquo;
           </Link>{' '}
-          The Andean chronicler Guaman Poma says the Inca and his people were{' '}
-          <Link href={`/book/${GUAMAN}?page=180`}>&ldquo;in the said baths of Cajamarca&rdquo;</Link> when the
-          horses first frightened them, and Pedro de Cieza de León, walking the country in the 1540s, saw hot
-          springs all over Peru{' '}
-          <Link href={`/book/${CIEZA}?page=383`}>where the people &ldquo;bathed and bathe&rdquo;</Link>.
+          A bench runs round the wall, and Charaka tells the patient not to leave it while he sweats, even if he
+          feels faint, because{' '}
+          <Link href={`/book/${CHARAKA}?page=169`}>
+            &ldquo;If one attempts to leave and falls from the bench, not finding the door, one might lose their
+            life.&rdquo;
+          </Link>
+          {' '}The Buddhist monks&rsquo; rule, the Pali <em>Vinaya</em>, builds the same room one complaint at a time.{' '}
+          <Link href={`/book/${VINAYA}?page=111`}>
+            &ldquo;I allow you, O Bhikkhus, to make the fire-place at one side of a small bath-room, and in the
+            middle of a large one.&rdquo;
+          </Link>{' '}
+          The fire scorched their faces, so they were allowed clay to spread over them. A thatched roof would not
+          make them sweat, so it was plastered. Then come stools, a drain,{' '}
+          <Link href={`/book/${VINAYA}?page=113`}>
+            &ldquo;an antechamber&rdquo;
+          </Link>
+          , and a cell for cooling down after the steam.
         </P>
 
-        <Section>Washing, not torment</Section>
-
         <P>
-          A man has been buried on the steppe north of the Black Sea, and the mourners have to get the death off
-          them. Herodotus, in the fifth century BC, says how the Scythians did it. They lean three poles together,
-          stretch woollen felt over them until no gap is left, and drop stones red from the fire into a dish
-          inside. Then they crawl under the felt with a handful of hemp seed.
+          In the Great Lakes, the Récollet friar Gabriel Sagard watched the Wendat build a sweat lodge inside a
+          cabin in 1623. A man who wants to sweat calls his friends,{' '}
+          <Link href={`/book/${SAGARD}?page=295`}>
+            &ldquo;for he could not easily do it alone&rdquo;
+          </Link>
+          ; they heap red-hot stones, set{' '}
+          <Link href={`/book/${SAGARD}?page=296`}>
+            &ldquo;stakes driven into the ground to the height of the waist or more, bent over at the top in the
+            manner of a round table&rdquo;
+          </Link>
+          , cover it all with bark and skins, and get in:
         </P>
 
         <SourceQuote
-          book={HERODOTUS}
-          page={161}
-          src={IMG(HERODOTUS_ID, 161)}
-          source={<>Herodotus, <em>Histories</em> 4.75 (Venice: Aldus, 1502), English translation by Source Library</>}
-          original="οἱ δὲ σκύθαι ἀγάμενοι τῇ πυρίῃ, ὠρύονται. τοῦτο σφι ἀντὶ λουτροῦ ἐστί. οὐ γὰρ δὴ λούονται ὕδατι τὸ παράπαν τὸ σῶμα."
-          pageAlt="A page of Greek from the 1502 Aldine edition of Herodotus, Book 4"
+          book={SAGARD}
+          page={296}
+          src={IMG(SAGARD_ID, 296)}
+          source={<>Gabriel Sagard, <em>Le grand voyage du pays des Hurons</em> (Paris, 1632); English translation by Source Library</>}
+          original="l'vn d'eux chante, & les autres diſent & repetent continuellement auec force & vehemence (comme en leurs dances,) Het, het, het"
+          pageAlt="A page of Sagard's Grand voyage in French"
         >
-          It smokes when thrown on and provides such a vapor that no Greek steam bath could surpass it. The
-          Scythians, delighted by the steam bath, howl. This is their substitute for a bath. For they do not wash
-          the body with water at all.
+          To warm themselves even more and induce themselves to sweat, one of them sings, and the others
+          continually utter and repeat with force and vehemence, as in their dances, &ldquo;Het, het, het!&rdquo;
         </SourceQuote>
 
         <P>
-          The Russian chronicle has a scene like it, written down some fifteen centuries later. As the historian
-          Karamzin quotes it, it sends the Apostle Andrew up the Dnieper to where Novgorod would stand and has him report in Rome what he
-          saw:{' '}
-          <Link href={`/book/${KARAMZIN}?page=319`}>
-            &ldquo;wooden baths, and they heat the stones red-hot, and they undress and pour themselves with an
-            herbal kvass (lye), and they take young twigs, they beat themselves&rdquo;
+          Sometimes{' '}
+          <Link href={`/book/${SAGARD}?page=297`}>
+            &ldquo;they burn tobacco there as a sacrifice and offering&rdquo;
           </Link>
-          .{' '}
-          <Link href={`/book/${KARAMZIN}?page=319`}>
-            &ldquo;And this they do for washing, not for torture.&rdquo;
+          ; afterwards{' '}
+          <Link href={`/book/${SAGARD}?page=296`}>
+            &ldquo;they go out and throw themselves into the water if they are near some river&rdquo;
+          </Link>
+          , and then they feast. In Livonia, the German traveller Adam Olearius found the bath-room of a house
+          made fragrant for guests:{' '}
+          <Link href={`/book/${OLEARIUS}?page=283`}>
+            &ldquo;Upon the floor lie finely chopped and bruised fir branches, which produce a very pleasant scent
+            and delight.&rdquo;
           </Link>{' '}
-          In the original it is a pun, <em>movenie</em> against <em>muchenie</em>.
+          The benches were set{' '}
+          <Link href={`/book/${OLEARIUS}?page=283`}>
+            &ldquo;one always higher than the other&rdquo;
+          </Link>
+          , strewn with flowers and herbs, and the windows dressed with green sprigs.
         </P>
 
-        <P>
-          Olaus Magnus, the last Catholic archbishop of Uppsala, wrote his history of the northern peoples in exile
-          in Rome, and he begins his chapter on baths with Italy.{' '}
-          <Link href={`/book/${OLAUS}?page=616`}>
-            &ldquo;Although the use of baths has been discovered in most regions of the world for the sake of
-            pleasure, especially in Italy,&rdquo;
-          </Link>{' '}
-          he begins, &ldquo;nevertheless nowhere on earth is their use so necessary as in the Northern
-          kingdoms.&rdquo; He had read an Italian&rsquo;s letter about men and women bathing together beyond the
-          Alps, and he names its author in his margin. In the north, he says, a board wall divides the sexes, and
-          anyone who behaved as that Italian describes would be{' '}
-          <Link href={`/book/${OLAUS}?page=616`}>
-            &ldquo;dragged out in wintertime and cast into deep snows&rdquo;
-          </Link>
-          . The letter is further on in this article.
-        </P>
-
-        <div className="max-w-lg mx-auto">
+        <div className="grid md:grid-cols-2 gap-6 my-8">
           <PageFigure
-            src={IMG(OLAUS_ID, 616)}
-            alt="Page 527 of Olaus Magnus’s Historia (Rome, 1555): a woodcut of a northern bathhouse with bathers, a stove and tubs, above the chapter heading De balneis, et ventosis, ac phlebotomia"
+            src="https://images.sourcelibrary.org/gallery/699065763dc2ed39a49f155d/699065763dc2ed39a49f17c5-0.jpg"
+            alt="Woodcut of a northern steam bath-room: men on tiered benches, one stoking a stove and another splashing water on it"
             href={`/book/${OLAUS}?page=616`}
             source={<>Olaus Magnus, <em>Historia de gentibus septentrionalibus</em> (Rome, 1555)</>}
           >
-            Olaus Magnus&rsquo;s northern bathhouse. The printed note in the margin halfway down the page reads
-            &ldquo;Poggius&rdquo;. Overleaf he describes the bridal bath, from which the women come out wearing{' '}
-            &ldquo;garlands or crowns made of rue&rdquo;.
+            The northern bath-room: the stove, the tiered benches, the bucket.
+          </PageFigure>
+          <PageFigure
+            src="https://images.sourcelibrary.org/artwork/6af78c204074f9777b9e8301.jpg"
+            alt="Photograph of a low smoke sauna built of rough-hewn logs, its small door open"
+            href="/artwork/savusauna-tanhuankylassa-matala-sauna-on-rakennettu-karkeasti-veistety"
+            source={<>Kullervo Kuusela, 1953</>}
+            credit={<>Lusto, the Finnish Forest Museum · CC BY 4.0</>}
+          >
+            A Finnish smoke sauna of rough logs, with a door a person must stoop through.
           </PageFigure>
         </div>
 
         <P>
-          Among the Latvians, a Lutheran pastor wrote in 1649, there had been no physicians. When people fell
-          ill,{' '}
-          <Link href={`/book/${EINHORN}?page=55`}>
-            &ldquo;they had special women who brought them into the bath and cured them in the bathhouses&rdquo;
-          </Link>
-          , where, he adds, a good deal of sorcery no doubt went on. A bride there had to throw a coin into every
-          room of her new home, and{' '}
-          <Link href={`/book/${EINHORN}?page=60`}>the bathhouse is on his list</Link>, with the well and the
-          hearth.
+          In the Finnish <em>Kalevala</em>, as Elias Lönnrot printed it in 1835, the sauna is where children are
+          born, and it is heated in secret:
         </P>
 
-        <ContextNote title="How a sweat house is built">
-          <p>
-            The designs in these books are close cousins: a small closed chamber, a fire or heated stones, a place
-            to sit above the floor, and cold water or snow outside. The compiler of Bernard Picart&rsquo;s book on
-            the world&rsquo;s religions, citing the Baron de La Hontan, says the peoples of Canada sweated in{' '}
-            <Link href={`/book/${PICART}?page=128`}>
-              &ldquo;a kind of oven covered with mats and skins&rdquo;
-            </Link>{' '}
-            and threw themselves afterwards into water or snow. The Sanskrit physician Charaka describes a{' '}
-            <em>jentaka</em>, a round domed house by a pond,{' '}
-            <Link href={`/book/${CHARAKA}?page=169`}>
-              &ldquo;sixteen cubits in dimension, circular, well-plastered, and with many windows&rdquo;
-            </Link>
-            , with a clay oven of charcoal in the middle and a bench round the wall. His physician sends the oiled
-            patient in with a blessing and a warning to stay on the bench even if he feels faint, because a man who
-            gets down and cannot find the door may die there. The Roman architect Vitruvius hangs a bronze disc on
-            chains under the hole in the dome of the sweating room, to be raised and lowered until the heat is
-            right.
-          </p>
-        </ContextNote>
+        <SourceQuote
+          book={KALEVALA}
+          page={135}
+          src={IMG(KALEVALA_ID, 135)}
+          source={<>Elias Lönnrot, <em>Kalevala</em> (1835); English translation by Source Library</>}
+          original="Lämmitä wälehen sauna, Pian pirtti riuwuttele, Kyläkunnan kuulematta,"
+          pageAlt="A page of the 1835 Kalevala in Finnish, in Gothic type"
+        >
+          Heat the sauna quickly, Soon rattle the bathhouse, Without the village folk hearing,
+        </SourceQuote>
+
+        <P>
+          The outcast Marjatta, about to give birth, sends her maid to ask for a sauna{' '}
+          <Link href={`/book/${KALEVALA}?page=230`}>
+            &ldquo;Where the wretched might find care&rdquo;
+          </Link>
+          .
+        </P>
+
+        <ForTheNextBath>
+          The sweat houses described here are small and mostly round, with a single low door and a bench along the
+          wall, and someone was in charge of the heat: the midwife decided how hot the temazcal was, and
+          Vitruvius&rsquo;s bronze disc needed a person to raise and lower it. Charaka tells the patient to stay on
+          the bench until the sweating is done. The lesson we would draw from his warning is that the door should
+          be easy to find.
+        </ForTheNextBath>
+
+        {/* ───────────────────────── 4. Room after room ───────────────────────── */}
+
+        <Section>Room after room</Section>
+
+        <P>
+          The great city baths turned the heat into a path. In Fez in the early sixteenth century, Leo Africanus counted{' '}
+          <Link href={`/book/${LEO}?page=291`}>
+            &ldquo;more than one hundred baths, of much artifice and very elegant structure; and although they are
+            of unequal size, they are all built in the same manner.&rdquo;
+          </Link>{' '}
+          The manner is a sequence:
+        </P>
+
+        <SourceQuote
+          book={LEO}
+          page={292}
+          src={IMG(LEO_ID, 292)}
+          source={<>Leo Africanus, <em>De totius Africae descriptione</em> (Leiden, 1632), on the baths of Fez; English translation by Source Library</>}
+          original="Primò igitur balneum intrare volentes, aulam quandam transeunt frigidam, in qua frigida servatur aqua"
+          pageAlt="A page of Leo Africanus's Description of Africa in Latin"
+        >
+          those wishing to enter the bath first pass through a cold hall, in which cold water is kept, with which
+          they are accustomed to mix the hot; then they go to another place somewhat warmer, where they are cleaned
+          and washed by servants; afterwards, they proceed to the third steam room, where they may sweat as much as
+          they please.
+        </SourceQuote>
+
+        <P>
+          Afterwards,{' '}
+          <Link href={`/book/${LEO}?page=293`}>
+            &ldquo;Both men and women are accustomed to indulge their spirits here after washing and to show the
+            joy of their hearts with very vocal singing.&rdquo;
+          </Link>{' '}
+          Men and women shared the building by hours, and while the women bathed{' '}
+          <Link href={`/book/${LEO}?page=293`}>
+            &ldquo;they stretch a rope across the first entrance&rdquo;
+          </Link>
+          . The Venetian architect Andrea Palladio, describing the baths of the ancient Greek palaestra after
+          Vitruvius, gives the same order and says it imitated nature: the ancients wanted{' '}
+          <Link href={`/book/${PALLADIO}?page=196`}>
+            &ldquo;that one should not immediately enter from the cold room into the hot, but by means of the tepid
+            one.&rdquo;
+          </Link>
+        </P>
+
+        <div className="grid md:grid-cols-2 gap-6 my-8">
+          <PageFigure
+            src="https://images.sourcelibrary.org/artwork/6af7946f399c238c0fde9053.jpg"
+            alt="Woodcut section of an ancient Roman bath house, with its hot and cold steam rooms labelled in Latin"
+            href="/artwork/balneology-roman-bath-house-hot-and-cold-steam-baths"
+            source={<>Roman bath house, hot and cold steam baths</>}
+            credit={<>Wellcome Collection · CC BY 4.0</>}
+          >
+            A section through a Roman bath house, its hot and cold steam rooms labelled.
+          </PageFigure>
+          <PageFigure
+            src="https://images.sourcelibrary.org/artwork/6af785984074f9777b9e8134.jpg"
+            alt="Engraving of the domed interior of an Egyptian bath-house, a seated man being washed by kneeling attendants"
+            href="/artwork/the-interior-of-an-egyptian-bath-house-a-seated-man-is-being-washed-an"
+            source={<>Vivant Denon, engraved by G. B. Cecchi, 1808</>}
+            credit={<>Wellcome Collection · Public Domain Mark</>}
+          >
+            Inside an Egyptian bath-house: the hot room under its dome, the bather in the attendants&rsquo; hands.
+          </PageFigure>
+        </div>
+
+        <P>
+          Lane walks the same route in Cairo: the <em>meslakh</em>, a hall with raised platforms and a fountain,
+          where{' '}
+          <Link href={`/book/${LANE}?page=376`}>
+            &ldquo;In warm weather, the bathers mostly prefer to undress&rdquo;
+          </Link>
+          ; then the closed and warmer <em>beyt-owwal</em>; then the hot <em>harārah</em>. There the attendant{' '}
+          <Link href={`/book/${LANE}?page=378`}>
+            &ldquo;cracks almost every joint of his frame&rdquo;
+          </Link>
+          , kneads the flesh, rasps the soles with baked clay, scrubs with a woollen bag and lathers with palm
+          fibre. Then the bather goes back to the warm room and{' '}
+          <Link href={`/book/${LANE}?page=379`}>
+            &ldquo;generally remains half-an-hour, or an hour, smoking his shibuk or sheesheh; then dresses, and goes
+            out.&rdquo;
+          </Link>
+        </P>
+
+        <P>
+          Japan&rsquo;s spa guides add the first minute. The Atami guide tells the bather to sit on the warmed edge
+          of the tub with the feet in, scoop water over the face, enter quietly, keep the breath even and the mind
+          level, and get out when the heat has gone right through. At Hakone the waters arrive in more than one
+          way:
+        </P>
+
+        <div className="grid md:grid-cols-2 gap-6 my-8">
+          <PageFigure
+            src="https://images.sourcelibrary.org/archived/6a1ed94509c2a0509ef9ebb6/7.jpg"
+            alt="Painted interior of an Atami bathroom: a bather in a sunken plank tub fed by a spout, a wooden barrel with a tap hung above for pouring water on the head and shoulders"
+            href={`/book/${ATAMI}?page=7`}
+            source={<><em>Atami onsen zukō</em></>}
+          >
+            The bath-room at Atami: the tub, the spout, and a barrel hung overhead as a small waterfall for the
+            head and shoulders.
+          </PageFigure>
+          <PageFigure
+            src="https://images.sourcelibrary.org/pages/6af779049e1555f108519463/sp6k8r-0221.jpg"
+            alt="Hand-coloured drawing of the waterfall bath at Miyanoshita: hot water falling from a pipe through a board wall into a tub"
+            href={`/book/${NANAYU}?page=221`}
+            source={<><em>Nanayu no shiori</em> (Hakone, 1811)</>}
+          >
+            The waterfall bath at Miyanoshita, Hakone: the bather lies on a board and lets the hot water strike
+            the hips.
+          </PageFigure>
+        </div>
+
+        <P>
+          The most beautiful sequence in these books was not built at all. In New Zealand, the missionary Richard
+          Taylor climbed the silica terraces at Rotomahana, which were destroyed by the eruption of Mount Tarawera
+          in 1886:
+        </P>
+
+        <SourceQuote
+          book={TAYLOR}
+          page={482}
+          src={IMG(TAYLOR_ID, 482)}
+          source={<>Richard Taylor, <em>Te Ika a Maui, or New Zealand and its Inhabitants</em> (2nd ed., London, 1870)</>}
+          pageAlt="A printed page of Taylor's Te Ika a Maui in English"
+        >
+          it had the appearance of an immense flight of white marble stairs, each step being from one to three feet
+          in height, formed by a silicious deposit of the waters
+        </SourceQuote>
+
+        <P>
+          Each step held its own pools,{' '}
+          <Link href={`/book/${TAYLOR}?page=485`}>
+            &ldquo;some of cold water, others of warm, and some even of both in the same basin&rdquo;
+          </Link>
+          . His companion and two or three of the Māori with them got into one of the largest, which{' '}
+          <Link href={`/book/${TAYLOR}?page=485`}>&ldquo;was nearly fifty feet in length&rdquo;</Link>.
+        </P>
 
         <div className="max-w-md mx-auto">
           <PageFigure
-            src="https://images.sourcelibrary.org/gallery/69c809d46c6f3cc53c84629a/69f713011c3f6a72f42ea77f-0.jpg"
-            alt="Woodcut cross-section of a vaulted bath building: a furnace at floor level, tall vessels stacked above it under an opening in the vault, a large tub to the left, and two naked men attending"
-            href={`/book/${VITRUVIUS_DE}?page=416`}
-            source={<><em>Vitruvius Teutsch</em> (Nuremberg, 1548)</>}
+            src="https://images.sourcelibrary.org/artwork/6af785354074f9777b9e8108.jpg"
+            alt="Albumen photograph of about fifteen Māori children standing and crouching in a timber-walled thermal bath at Rotorua"
+            href="/artwork/rotorua-new-zealand-maori-children-in-a-thermal-bath-albumen-print"
+            source={<>Rotorua, New Zealand, albumen print, 19th century</>}
+            credit={<>Wellcome Collection · Public Domain Mark</>}
           >
-            The heating of a Roman bath as the first German Vitruvius pictured it: the fire below, the water
-            vessels above it, and the vault overhead.
+            Children in a timber-walled thermal bath at Rotorua, near the lost terraces.
           </PageFigure>
         </div>
 
-        <Section>Springs that make gods</Section>
+        <ForTheNextBath>
+          Fez, Cairo and the ancient baths Palladio describes all take the bather from a cool room through a warm
+          one to the hot room. In Cairo the bather then went back to the warm room to rest, with coffee and a
+          pipe; in Fez they sang. The Japanese guides add a step at the tub itself: sit on the edge with your feet
+          in and pour water over your face before getting in. On the Rotomahana terraces the pools on each step
+          held cold water, warm water or both.
+        </ForTheNextBath>
+
+        {/* ───────────────────────── 5. Silence and company ───────────────────────── */}
+
+        <Section>Silence and company</Section>
 
         <P>
-          Somebody at Bath, in Roman Britain, had a cloth stolen while he was in the water, and scratched the
-          matter on a small sheet of lead, which he gave to the hot spring. It came out again on 31
-          March 1880,{' '}
-          <Link href={`/book/${AUDOLLENT}?page=309`}>
-            with coins struck from Vespasian&rsquo;s reign to Constantine&rsquo;s
-          </Link>
-          . As the French scholar Auguste Audollent read
-          the tablet, it asks that those named on it, one of whom took the cloth,{' '}
-          <Link href={`/book/${AUDOLLENT}?page=311`}>
-            &ldquo;may they melt just as that silent water melts&rdquo;
-          </Link>
-          . The reading is disputed and the tablet names no god. A Roman compiler supplies one:
+          The most exacting bath rule in these books is Chinese. The Chan monastic code of Baizhang, in its Yuan
+          revision of the 1330s (printed in 1442), gives the bath master a calendar (every five days in the cold months, a daily rinse in summer), and
+          an order of entry. First a little hot water is poured into tubs set out for the holy ones, incense is
+          burnt, and they are invited to bathe. Then the drum sounds four times: at the first the monks go in, at
+          the second the office heads, at the third the novices, and only then the abbot, behind a screen; at the
+          fourth, the workmen. Inside, nobody calls out:
         </P>
 
         <SourceQuote
-          book={SOLINUS}
-          page={187}
-          src={IMG(SOLINUS_ID, 187)}
-          source={<>Solinus, <em>Collectanea rerum memorabilium</em>, on Britain, in a manuscript of 1455; English translation by Source Library</>}
-          original="fontes calidi. opiparo exsculpti apparatu ad usus mortalium. quibus fontibus praesul est minervae numen. In cuius ede perpetui ignes nunquam canescunt in favillas."
-          pageAlt="A page of a fifteenth-century Italian manuscript of Solinus in a humanist hand, with a marginal note on the temple of Minerva"
-        >
-          hot springs, sculpted with sumptuous apparatus for the use of mortals. Over these springs presides the
-          spirit of Minerva. In her temple, the fires never turn to white ash.
-        </SourceQuote>
-
-        <P>
-          Pliny the Elder says that healing springs{' '}
-          <Link href={`/book/${PLINY}?page=280`}>
-            &ldquo;increase the number of the gods with various names, and cities are founded&rdquo;
-          </Link>
-          . His examples include Aix-en-Provence and Acqui Terme, which are spa towns still. At Oropos in Greece there was a spring beside the temple of the healing hero Amphiaraus that
-          nobody washed in; when a sick man had been cured,{' '}
-          <Link href={`/book/${PAUSANIAS}?page=49`}>
-            &ldquo;it is the custom to drop silver and coined gold into the spring.&rdquo;
-          </Link>{' '}
-          A Greek epigram lets a spring say how the water is shared:{' '}
-          <Link href={`/book/${ANTHOLOGY}?page=435`}>
-            &ldquo;I pour out a bath for the nymphs, and health for mortals.&rdquo;
-          </Link>
-        </P>
-
-        <P>
-          The seriously ill went further and slept in the god&rsquo;s precinct, hoping he would come in a dream.
-          Aristophanes put such a night on the stage in 388 BC. A slave tells how they took the blind god Wealth to
-          Asclepius:{' '}
-          <Link href={`/book/${ARISTOPHANES}?page=521`}>&ldquo;we first led him to the sea and washed him&rdquo;</Link>
-          , then laid him down among the patients, and the attendant put out the lamps and told everyone to sleep.
-          The slave stayed awake. In the dark he{' '}
-          <Link href={`/book/${ARISTOPHANES}?page=521`}>
-            &ldquo;saw the priest snatching the cakes and dried figs from the sacred table&rdquo;
-          </Link>
-          .
-        </P>
-
-        <P>
-          Doctors disagreed about whether such water was good for you. The Hippocratic book on airs,
-          waters and places says of ground with hot springs or ores in it that{' '}
-          <Link href={`/book/${HIPPOCRATES}?page=162`}>
-            &ldquo;it is impossible for good water to come from such earth&rdquo;
-          </Link>
-          . Four centuries later Vitruvius said the opposite:{' '}
-          <Link href={`/book/${VITRUVIUS}?page=287`}>
-            &ldquo;All hot water is medicinal for the reason that, having been cooked in the substances it passed
-            through, it receives a different virtue for use.&rdquo;
-          </Link>
-        </P>
-
-        <ContextNote title="Hot, cold, wet and dry">
-          <p>
-            Greek, Roman, Arabic and Renaissance physicians explained the bath with one scheme. The body is a
-            mixture of four qualities, hot, cold, wet and dry, and illness is a mixture gone wrong. A bath adds or
-            removes a quality. Ibn Sina (Avicenna) puts it in a sentence in his <em>Canon</em>:{' '}
-            <Link href={`/book/${QANUN}?page=57`}>
-              &ldquo;the natural action of the bath is to heat by means of its air, or to moisturize by means of its
-              water. The first is cooling and moisturizing, the second is heating and moisturizing, and the third is
-              heating and drying.&rdquo;
-            </Link>{' '}
-            First, second and third are the three rooms of the bathhouse. Mineral springs fitted the scheme because
-            sulphur was hot and dry, alum binding, and so on. Indian medicine reasoned with three humours and
-            Chinese medicine with <em>qi</em>, and both likewise treated a bath as something to prescribe, with a
-            dose and a season.
-          </p>
-        </ContextNote>
-
-        <Section>Above the bathhouse</Section>
-
-        <P>
-          About AD 63 the philosopher Seneca took rooms over a public bath, and wrote to his friend Lucilius about
-          what came up through the floor.{' '}
-          <Link href={`/book/${SENECA}?page=351`}>
-            &ldquo;Behold, a varied clamor resounds around me from all sides; I live above the bath itself.&rdquo;
-          </Link>{' '}
-          Men grunting over lead weights. A ball player counting his catches aloud. A pickpocket being arrested.
-          The man who likes the sound of his own voice in the bath. And the masseur:
-        </P>
-
-        <SourceQuote
-          book={SENECA}
-          page={352}
-          printedPage={342}
-          src={IMG(SENECA_ID, 352)}
-          source={<>Seneca, <em>Epistulae morales</em> 56 (ed. Bouillet, Paris, 1827), English translation by Source Library</>}
-          original="audio crepitum illisæ manus humeris; quæ, prout plana pervenit, aut concava, ita sonum mutat."
-          pageAlt="Page 342 of Bouillet’s 1827 edition of Seneca’s letters, with Latin text and numbered notes below"
-        >
-          I hear the slap of a hand struck against shoulders; it changes its sound depending on whether it lands
-          with a flat palm or a cupped one.
-        </SourceQuote>
-
-        <div className="max-w-lg mx-auto">
-          <PageFigure
-            src="https://images.sourcelibrary.org/gallery/6a09dd1624d4d312f5c30b35/6a09dd1624d4d312f5c30b7d-0.jpg"
-            alt="Woodcut of a Roman bath: men crowded in a raised stone basin labelled LAVACRUM OCEANUM VEL LABRUM, one pouring water over another, strigils hanging on the wall, and swimmers in a pool below"
-            href={`/book/${MERCURIALE}?page=72`}
-            source={<>Girolamo Mercuriale, <em>De arte gymnastica</em> (Venice, 1573)</>}
-          >
-            A Roman public bath as a Renaissance physician rebuilt it from the ruins and the poets, with the
-            strigils for scraping the skin hanging on the wall and the great basin, the <em>labrum</em>, full of
-            men.
-          </PageFigure>
-        </div>
-
-        <P>
-          There is no god in Seneca&rsquo;s letter and no cure; this is where the city spent its afternoons. The
-          poet Martial, a generation later, asked:{' '}
-          <Link href={`/book/${MARTIAL}?page=184`}>
-            &ldquo;What is worse than Nero? What is better than the Neronian baths?&rdquo;
-          </Link>
-        </P>
-
-        <P>
-          Then Seneca went to see the villa of Scipio Africanus, the man who beat Hannibal, and found the great
-          man&rsquo;s bath: a narrow, dark room with slits in the wall for windows. He wrote to Lucilius again.{' '}
-          <Link href={`/book/${SENECA}?page=612`}>
-            &ldquo;But formerly there were few baths, and they were not adorned with any refinement: for why should
-            a thing that costs a farthing be adorned, a thing found for use and not for pleasure?&rdquo;
-          </Link>{' '}
-          Scipio washed in cloudy water and did not mind. He came{' '}
-          <Link href={`/book/${SENECA}?page=613`}>
-            <em>ut sudorem illic ablueret, non ut unguentum</em>
-          </Link>
-          , to wash off sweat and not perfume. The historian Tacitus turned the same thought on the provinces. The
-          conquered Britons, he wrote, were led by degrees to{' '}
-          <Link href={`/book/${TACITUS}?page=737`}>
-            &ldquo;porticoes, baths, and the elegance of banquets. Among the inexperienced, this was called
-            humanitas, when it was a part of their enslavement.&rdquo;
-          </Link>
-        </P>
-
-        <Section>Seven times in the Jordan</Section>
-
-        <P>
-          Naaman commanded the army of Damascus, and he had a disease of the skin. A captive Israelite girl in his
-          house said the prophet in Samaria could cure it. He came to Elisha&rsquo;s door with horses, a chariot,
-          silver, gold and ten changes of clothes. The prophet did not come out. He sent a servant with a message.
-        </P>
-
-        <SourceQuote
-          book={HAFTAROT}
-          page={237}
-          src={IMG(HAFTAROT_ID, 237)}
-          source={<>2 Kings 5:10, in a manuscript of the prophetic readings in Hebrew, Aramaic and Judeo-Persian (15th or 16th century); English translation by Source Library</>}
-          original="הָלוֹךְ וְרָחַצְתָּ שֶׁבַע פְּעָמִים בַּיַּרְדֵּן וְיָשֹׁב בְּשָׂרְךָ לְךָ וּטְהָר"
-          pageAlt="A page of a Hebrew manuscript of the haftarot, the readings from the Prophets, in square script"
-        >
-          Go and wash in the Jordan seven times, and your flesh shall come again to you, and you shall be clean
-        </SourceQuote>
-
-        <P>
-          Naaman had expected the holy man to come out, call on his god and wave a hand over the place. He was
-          being sent to a muddy foreign river by a servant.{' '}
-          <Link href={`/book/${HAFTAROT_YEMEN}?page=121`}>
-            &ldquo;Are not Amanah and Pharpar, the rivers of Damascus, better than all the waters of Israel? May I
-            not wash in them, and be clean?&rdquo; So he turned and went away in a rage.
-          </Link>{' '}
-          His own servants talked him round: if the prophet had asked something hard, he would have done it. He
-          went down, dipped seven times, and his flesh came back like a small boy&rsquo;s. He comes back near the
-          end of this article.
-        </P>
-
-        <P>
-          The Hebrew uses one word, <em>tahor</em>, for cured and for ritually clean, and the second sense became a
-          body of law. Leviticus sends a man recovered from a discharge to bathe{' '}
-          <Link href={`/book/${VILNA}?page=1694`}>in <em>mayim hayyim</em></Link>, living water, water that flows.
-          From this the rabbis built the <em>mikveh</em> and ruled on what makes one valid. A legal manuscript
-          finished in January 1346:{' '}
-          <Link href={`/book/${DURA}?page=215`}>
-            &ldquo;if the entire volume consists of drawn water, it is disqualified by Torah law. If it consists of
-            rainwater, it is valid&rdquo;
-          </Link>
-          . No bucket may have carried it. It must touch all of the body at once, so a sermon for women printed in
-          1627 tells the bather to take off{' '}
-          <Link href={`/book/${YIRAH}?page=114`}>
-            &ldquo;all jewelry on her body so that they do not interpose between her flesh and the water&rdquo;
-          </Link>
-          , and not to screw her eyes shut. And there must be forty <em>seah</em> of it, a measure the rabbis
-          reckoned in eggs. In Amsterdam in 1687 somebody went to find out what that came to.
-        </P>
-
-        <SourceQuote
-          book={ABOAB}
-          page={679}
-          printedPage={42}
-          src={IMG(ABOAB_ID, 679)}
-          source={<>Isaac Aboab, <em>Seder berakhot / Orden de bendiciones</em> (Amsterdam, 1687), appendix on the quantity of water for the bath; English translation by Source Library</>}
-          original="E feita a efperiencia em medida de Amfterdam (marcada com amarca da cidade) com que fe mede a Bira nas tendas, fae a 30. ovos por cada mingela"
-          pageAlt="A page in Portuguese from the appendix of the 1687 Amsterdam prayer book, headed Cantidade de agua para o Banho"
-        >
-          And the experiment having been performed in an Amsterdam measure (marked with the city&rsquo;s mark) with
-          which beer is measured in the shops, it comes to 30 eggs for each mingela. Thus, the said 5,760 eggs of
-          the bath come to 192 mingelas of water of the said measure
-        </SourceQuote>
-
-        <P>
-          The kabbalists gave the measured water an inward use:
-          immersion, wrote Isaiah Horowitz,{' '}
-          <Link href={`/book/${SHELAH}?page=240`}>returns the soul to its place</Link>, and everyone should go
-          down each Friday{' '}
-          <Link href={`/book/${SHELAH}?page=240`}>
-            &ldquo;to strip off the &lsquo;weekday spirit&rsquo; and clothe oneself in the &lsquo;spirit of Sabbath
-            holiness&rsquo;&rdquo;
-          </Link>
-          . Jeremiah had said long before that washing would not do it:{' '}
-          <Link href={`/book/${HAFTAROT}?page=349`}>
-            wash with natron and heap up the soap, &ldquo;your iniquity is stained before Me&rdquo;
-          </Link>
-          .
-        </P>
-
-        <P>
-          The country had hot springs too. At Tiberias on the Sea of Galilee the tenth-century geographer
-          al-Muqaddasi found a boiling spring that{' '}
-          <Link href={`/book/${MUQADDASI}?page=202`}>
-            &ldquo;feeds most of the city&rsquo;s baths. A stream was split to each bath, so its steam heats the
-            houses, and there is no need for fuel&rdquo;
-          </Link>
-          . The townspeople told him how it used to be. Rooms once stood round the spring, one for each disease,
-          and whoever had that disease bathed in its room and was cured. Then the king of the time had the rooms
-          pulled down,{' '}
-          <Link href={`/book/${MUQADDASI}?page=202`}>
-            <span dir="rtl" lang="ar">لئلا يستغنوا عن الاطباء</span>
-          </Link>
-          , so that people should not manage without physicians.
-        </P>
-
-        <ContextNote title="Clean is one thing, pure another">
-          <p>
-            Several traditions in this article distinguish washing off dirt from removing a state. Hebrew{' '}
-            <em>tum&rsquo;ah</em>, Arabic <em>hadath</em> and <em>janaba</em>, and Japanese <em>kegare</em> are
-            conditions a person enters through ordinary events, contact with the dead, sex, childbirth, illness,
-            and leaves through a prescribed act with water: <em>tevilah</em> (immersion), <em>ghusl</em> (the full
-            washing) and <em>wudu</em> (the lesser one before prayer), <em>misogi</em>. The act has conditions
-            that make no sense as hygiene and perfect sense as law: the right kind of water, enough of it, the
-            right intention, the right order. A person can be spotless and impure, or muddy and pure. English
-            &ldquo;purification&rdquo; and &ldquo;ritual bath&rdquo; blur this, and so do some of the translations
-            quoted here.
-          </p>
-        </ContextNote>
-
-        <Section>A good house, an evil house</Section>
-
-        <P>
-          The jurist al-Ghazali, writing in the 1090s, collected what the Prophet&rsquo;s companions had said
-          about the bathhouse. Some said:{' '}
-          <Link href={`/book/${GHAZALI}?page=326`}>
-            &ldquo;What an excellent house the bathhouse is; it purifies the body and reminds one of the Fire.&rdquo;
-          </Link>{' '}
-          Others said it was an evil house:{' '}
-          <Link href={`/book/${GHAZALI}?page=326`}>
-            &ldquo;it exposes the &lsquo;awrah and strips away modesty&rdquo;
-          </Link>
-          . The <em>&lsquo;awra</em> is the part of the body, for a man from navel to knee, that nobody else may
-          see. Al-Ghazali rules that both parties were right and that the <em>hammam</em> is permitted to anyone
-          who goes in properly. Keep your own body covered and your eyes off other people&rsquo;s. Go in for the
-          cleanliness that adorns prayer.{' '}
-          <Link href={`/book/${GHAZALI}?page=327`}>
-            &ldquo;Then, one pays the bath attendant his fee before entering.&rdquo;
-          </Link>{' '}
-          Step in with the left foot, asking God&rsquo;s protection from Satan. Do not go at sunset, when the
-          devils are abroad. And in the innermost room, use the heat:
-        </P>
-
-        <SourceQuote
-          book={GHAZALI}
-          page={328}
-          src={IMG(GHAZALI_ID, 328)}
-          source={<>al-Ghazali, <em>Ihya&rsquo; &lsquo;ulum al-din</em>, Book of the Mysteries of Purity, in an Arabic manuscript; English translation by Source Library</>}
-          original={<span dir="rtl" lang="ar">ويقدر نفسه محبوسا في البيت الحار ساعة ويقيسه الى جهنم</span>}
-          pageAlt="A page of an Arabic manuscript of al-Ghazali’s Ihya, written in naskh script"
-        >
-          one imagines oneself confined in the hot chamber for an hour and compares it to Jahannam. Indeed, it
-          resembles the description of Hell: fire from below and darkness from above
-        </SourceQuote>
-
-        <P>
-          He adds, at the opening of the same book, that all this outward washing is only{' '}
-          <Link href={`/book/${GHAZALI}?page=300`}>&ldquo;the outermost husk&rdquo;</Link> of purity. The kernel is
-          a clean heart.
-        </P>
-
-        <P>
-          Ibn Battuta of Tangier, who travelled from 1325 to 1354, went into a bathhouse in a town on the Nile and
-          found the men wearing nothing. He went straight to the
-          governor, who sent for the men who leased the baths and had{' '}
-          <Link href={`/book/${BATTUTA}?page=37`}>contracts drawn up against them</Link>: they would answer for any
-          bather without a waist-wrapper. Baghdad pleased him better.{' '}
-          <Link href={`/book/${BATTUTA}?page=170`}>
-            &ldquo;The bathhouses of Baghdad are many, and they are among the most marvelous. They are paved and
-            coated with bitumen, so that to the observer it appears as black marble.&rdquo;
-          </Link>{' '}
-          Each bather had a cubicle to himself, with hot and cold water, and was handed{' '}
-          <Link href={`/book/${BATTUTA}?page=171`}>
-            &ldquo;three towels: one to wrap around his waist when he enters, another to wrap around his waist when
-            he leaves, and a third to dry the water from his body&rdquo;
-          </Link>
-          . At Bursa he found a river of very hot water running into a great pool with two buildings over it,{' '}
-          <Link href={`/book/${BATTUTA}?page=236`}>
-            &ldquo;one for men and one for women, and the sick seek healing in this hot spring. They come to it
-            from the furthest lands.&rdquo;
-          </Link>{' '}
-          Four and a half centuries earlier a geographer had counted{' '}
-          <Link href={`/book/${YAQUBI}?page=287`}>five thousand bathhouses</Link> on one bank of Baghdad, and the
-          cosmographer al-Qazwini knew of one in Khorasan, kept up by pious endowments, where{' '}
-          <Link href={`/book/${QAZWINI}?page=297`}>
-            &ldquo;no bath fee is collected from those who enter&rdquo;
-          </Link>
-          .
-        </P>
-
-        <PageFigure
-          src="https://images.sourcelibrary.org/archived/69b525c12f891867c1ae48ac/46.jpg"
-          alt="Engraving of the inside of a large bathhouse with a central pool, columns and hangings; bathers in the water, and men being rubbed and stretched by attendants in the foreground"
-          href={`/book/${RAUWOLF}?page=46`}
-          source={<>Leonhard Rauwolf, <em>Reysen na en door Syrien</em> (Leiden, 1707)</>}
-        >
-          A hammam as a Dutch engraver imagined it in 1707, for an edition of the travels of the German physician
-          Leonhard Rauwolf, who was in Syria in the 1570s. The massage in the foreground comes from the text; the
-          architecture is the engraver&rsquo;s own.
-        </PageFigure>
-
-        <Section>Forgive my feet</Section>
-
-        <P>
-          A pilgrim has walked for weeks to reach the Ganges. He is on the bank. The <em>Padma Purana</em> tells
-          him what to say before he steps in:
-        </P>
-
-        <SourceQuote
-          book={PADMA}
-          page={467}
-          src={IMG(PADMA_ID, 467)}
-          source={<><em>Padma Purana</em>, Kriyayogasara, ch. 4 (Sanskrit, printed in Bengali script, 1901), English translation by Source Library</>}
-          original="দেবি জগদ্ধাত্রি পাদাজ্যং সলিলং তব। স্পৃশামীত্যপরাধং মে প্রসন্না ক্ষন্তুমর্হসি"
-          pageAlt="A page of the Padma Purana in Sanskrit, printed in Bengali script"
-        >
-          O Goddess Ganga, Mother of the World, I touch your water with my feet; please forgive my offense, O
-          Gracious One.
-        </SourceQuote>
-
-        <P>
-          The <em>Garuda Purana</em> ranks the waters of the world and puts one above them all:{' '}
-          <Link href={`/book/${GARUDA}?page=329`}>
-            &ldquo;The water of the Ganga quickly purifies the sin [incurred] until the end of one&rsquo;s life.&rdquo;
-          </Link>{' '}
-          The <em>Skanda Purana</em> does sums. A month of daily baths at one ford is worth{' '}
-          <Link href={`/book/${SKANDA}?page=1009`}>
-            &ldquo;three months at Gangadwara, seven months of Magha at Prayaga, eight months of Kartika at
-            Naimisha&rdquo;
-          </Link>
-          . The physician Charaka, writing about the ordinary daily bath, begins his list of what it does with the
-          pilgrim&rsquo;s word, <em>pavitra</em>, cleansing, before he gets to{' '}
-          <Link href={`/book/${CHARAKA}?page=114`}>
-            &ldquo;removes fatigue, sweat, and impurities; it binds the strength of the body&rdquo;
-          </Link>
-          .
-        </P>
-
-        <PageFigure
-          src="https://images.sourcelibrary.org/archived/69b525c62f891867c1ae4e36/23.jpg"
-          alt="Engraving of a wide river with a temple and palms on the far bank; in the foreground men and women bathe, pour water over each other and raise their hands"
-          href={`/book/${FITCH}?page=23`}
-          source={<>Ralph Fitch, <em>Aanmerklyke reys</em> (Leiden, 1706)</>}
-        >
-          Bathing in an Indian river, engraved in Leiden in 1706 for a Dutch edition of the travels of the London
-          merchant Ralph Fitch, who went down the Ganges in the 1580s. The artist had never seen it.
-        </PageFigure>
-
-        <P>
-          A Buddhist treatise, preserved in Tibetan, puts the case against the bath:{' '}
-          <Link href={`/book/${TENGYUR}?page=610`}>
-            &ldquo;If actions of a non-meritorious nature / Were exhausted by entering the water and such, / Those
-            who bathed at the fords and the like / Would never suffer, because the cause would be gone.&rdquo;
-          </Link>{' '}
-          The blind, the deaf and the lame, it goes on, go down to the fords and come up as they were. Then it
-          quotes the brahmins&rsquo; own sage, Vyasa. The verse survives in Sanskrit too, in a book of animal
-          fables for the education of princes.
-        </P>
-
-        <SourceQuote
-          book={HITOPADESHA}
-          page={497}
-          src={IMG(HITOPADESHA_ID, 497)}
-          source={<><em>Hitopadesha</em>, Book 4 (Sanskrit edition of 1830), English translation by Source Library</>}
-          original="आत्मा नदी संयमपुण्यतीर्थाः सत्योदका … तत्राभिषेकं कुरु पाण्डुपुत्र न वारिणा शु द्ध्यति चान्तरात्मा"
-          pageAlt="A page of the 1830 Sanskrit edition of the Hitopadesha in Devanagari type"
-        >
-          The soul is a river, whose holy bathing place is self-restraint, whose water is truth, and whose banks
-          are moral character and waves are virtues. Perform your ritual bathing in that, O son of Pandu, for the
-          inner self is not purified by water.
-        </SourceQuote>
-
-        <Section>The lucky day for a bath</Section>
-
-        <P>
-          Back at Mount Li, three centuries after the First Emperor and six before Xuanzong, the astronomer Zhang
-          Heng came to see the spring. He bathed in what he calls the divine well and wrote a poem about it. There
-          is no goddess in the poem. People come hurrying from far regions,{' '}
-          <Link href={`/book/${CHUXUE}?page=21`}>men and women crowding like the scales of a fish</Link>, and
-          the reason he gives is a medical one: when the six <em>qi</em> of the world fall out of order and there
-          is pestilence,{' '}
-          <Link href={`/book/${CHUXUE}?page=21`}>
-            <span lang="zh">溫泉汨焉以流穢兮</span>
-          </Link>
-          , the hot spring comes welling up to carry the foulness away. A Ming traveller, Du Mu, found the place
-          still sorted by rank. One pool was called the official pool,{' '}
-          <Link href={`/book/${GEZHI}?page=166`}>
-            <span lang="zh">蓋非貴人不得浴</span>
-          </Link>
-          , because none but persons of rank might bathe in it. To its left was a spring for everybody else.
-        </P>
-
-        <P>
-          At home, a bath was a matter of ritual and long life. The <em>Record of Rites</em> rules that men and
-          women <Link href={`/book/vol-655?page=61`}>do not share the bath-room</Link>, and that a son heats water
-          for his parents every fifth day. A Daoist scripture quoted in the great
-          anthology <em>Yunji qiqian</em> prescribes five fragrant plants for the water:
-        </P>
-
-        <SourceQuote
-          book={YANGSHENG}
+          book={BAIZHANG}
           page={91}
-          src={IMG(YANGSHENG_ID, 91)}
-          source={<><em>Scripture on Bathing Body and Mind</em>, quoted in Zhou Shouzhong, <em>Yangsheng leizuan</em> (edition of 1474), English translation by Source Library</>}
-          pageAlt="A page of the Yangsheng leizuan, a Chinese handbook on nourishing life, from the section on bathing"
+          src={BAIZHANG_91}
+          source={<><em>Chixiu Baizhang qinggui</em>, the Chan monastic code (Yuan revision, print of 1442), the bath master; English by this article</>}
+          original="室内掛小板旁釘小牌書云 鳴板一聲添湯二聲 添水三聲則止"
+          romanized="shì nèi guà xiǎo bǎn, páng dìng xiǎo pái shū yún: míng bǎn yī shēng tiān tāng, èr shēng tiān shuǐ, sān shēng zé zhǐ"
+          pageAlt="A page of the 1442 print of the Baizhang monastic code in Chinese"
         >
-          First is baizhi, which can expel the Three Corpses. Second is peach bark, which can ward off evil
-          influences. Third is cypress leaves, which can bring down true immortals.
+          Inside the room hang a small board, and beside it nail a small tablet that says: strike the board once
+          for more hot water, twice for more cold, three times to stop.
         </SourceQuote>
 
         <P>
-          The Three Corpses are parasites that live in the body and report its sins to heaven. The anthology also
-          lists one lucky day and hour for a bath in each month. On{' '}
-          <Link href={`/book/${YUNJI}?page=896`}>the tenth of the first month, at the hour when people settle</Link>
-          , a bath makes the teeth firm. On the eighteenth of the tenth month, at first cockcrow, it gives long
-          life. It prints two immortal ladies{' '}
-          <Link href={`/book/${YUNJI}?page=897`}>disagreeing about how often one should bathe</Link>, and does not
-          say who is right. And it has this line:{' '}
-          <Link href={`/book/${YUNJI}?page=895`}>
-            <span lang="zh">内淨者虛心無垢外淨者身垢盡除</span>
-          </Link>
-          , clean within is an empty heart without stain, clean without is the body&rsquo;s dirt all gone. King
-          Tang, founder of the Shang dynasty, was said to have had a motto cut into his basin: &ldquo;if one day
-          new, daily new, again daily new&rdquo;. The philosopher Zhu Xi explained that it was his bathtub, and
-          that{' '}
-          <Link href={`/book/${SISHU}?page=109`}>
-            a man washes his heart to be rid of evil as he bathes his body to be rid of dirt
-          </Link>
-          .
-        </P>
-
-        <Section>The sun from a washed eye</Section>
-
-        <P>
-          The god Izanagi has been down to the land of the dead to fetch his wife, has seen her rotting body, and
-          has run. Back in the light he says he has been in a foul, defiled land and must wash. So the oldest book
-          in Japanese, the <em>Kojiki</em> of AD 712, brings him to a river mouth, where he looks at the water:{' '}
-          <Link href={`/book/${KOJIKI}?page=19`}>
-            &ldquo;The upper current is too swift, the lower current is too sluggish.&rdquo;
+          A Ming code for novices tells the same rule with a warning:{' '}
+          <Link href={`/book/${ZHIXU}?page=40`}>
+            &ldquo;a Shramana once entered the bath and laughed, and as a result, he experienced the retribution of
+            the boiling-water hell.&rdquo;
           </Link>{' '}
-          He wades into the middle. The filth of the underworld comes off him and turns into two gods of
-          misfortune. He washes his face.
-        </P>
-
-        <SourceQuote
-          book={KOJIKI}
-          page={20}
-          src={IMG(KOJIKI_ID, 20)}
-          source={<><em>Kojiki</em>, first book (compiled 712), English translation by Source Library</>}
-          original="於是洗左御目時所成神名天照大御神。次洗右御目時所成神名月讀命。次洗御鼻時所成神名建速須佐之男命。"
-          pageAlt="A page of the Kojiki printed in Chinese characters with small reading marks"
-        >
-          Then, when he washed his left eye, the deity born was Amaterasu-oo-mi-kami. Next, when he washed his
-          right eye, the deity born was Tsukuyomi-no-mikoto. Next, when he washed his nose, the deity born was
-          Takehaya-susanoo-no-mikoto.
-        </SourceQuote>
-
-        <P>
-          Amaterasu is the sun, and the ancestress of the emperors. Tsukuyomi is the moon, Susanoo the storm. The
-          washing is called <em>misogi</em>, and it is still done, in rivers, in the sea and under waterfalls.
-        </P>
-
-        <P>
-          Twenty-one years after the <em>Kojiki</em>, the officials of Izumo province sent the court a description
-          of their country, and in it is the first report of a Japanese hot spring. By a river, hot water comes
-          out of the ground. Men and women, old and young, gather there every day,{' '}
-          <Link href={`/book/${IZUMO}?page=13`}>
-            <span lang="ja">日集成市繽紛燕樂</span>
-          </Link>
-          , thick as a market, and feast. Wash once and your looks improve. Wash again and every illness goes. It
-          has never been known to fail, the officials write,{' '}
-          <Link href={`/book/${IZUMO}?page=13`}>
-            <span lang="ja">故俗人曰神湯也</span>
-          </Link>
-          , and so the common people call it the gods&rsquo; hot water.
-        </P>
-
-        <P>
-          A Chinese poem about Mount Li, the <em>Song of Everlasting Sorrow</em>, in which Xuanzong grants his
-          consort Yang Guifei a bath in the Huaqing pool, was much read in Japan. A Japanese lecturer explaining
-          the poem in 1734 came
-          to the line about the water washing her skin and turned it round:{' '}
-          <Link href={`/book/${CHOGONKA}?page=10`}>
-            &ldquo;While ordinary people wash with water to remove dirt, the Consort&rsquo;s skin was so beautiful
-            that the water itself seemed to become soft and lovely upon touching her.&rdquo;
+          So:{' '}
+          <Link href={`/book/${ZHIXU}?page=40`}>
+            &ldquo;If the water is too cold or too hot, strike the clapper according to the rules; do not shout
+            loudly.&rdquo;
           </Link>
         </P>
 
-        <Section>A table floating on the water</Section>
-
         <P>
-          This is the letter Olaus Magnus had read. In the spring of 1416 Poggio Bracciolini, a papal
-          secretary with no pope to work for while the Council of Constance argued, rode to the baths at Baden near
-          Zurich to treat the joints of his hand, and wrote home to Florence about what he found. In the public
-          pools, men and women, old and young, walked naked into the water with only a fence between them, and
-          nobody stared. In the better houses the sexes shared a bath divided by a board partition{' '}
-          <Link href={`/book/${POGGIO}?page=313`}>
-            with &ldquo;many small windows, through which they are able to drink together, and to converse&rdquo;
-          </Link>
-          , and a gallery ran above where people stood to watch.
+          At the other pole is Baden in Switzerland, where the Florentine humanist Poggio Bracciolini spent part of
+          1416 and wrote home in wonder:
         </P>
 
         <SourceQuote
@@ -1012,211 +904,577 @@ export default function SacredBathsPage() {
           printedPage={299}
           src={IMG(POGGIO_ID, 314)}
           source={<>Poggio Bracciolini, letter to Niccolò Niccoli from Baden, 1416, in his <em>Opera</em> (Basel, 1538); English translation by Source Library</>}
-          original="In ipſis aquis ſæpe de ſymbolis edūt, cōpoſita meſa deſuper aqua natante … Ego uero ſymbolū cōtuli, intereſſe nolui licet etiā atq; etiā rogatus"
+          original="In ipſis aquis ſæpe de ſymbolis edūt, cōpoſita meſa deſuper aqua natante"
           pageAlt="Page 299 of the 1538 Basel edition of Poggio’s works, in roman type with many abbreviations"
         >
           In the waters themselves, they often dine from shared contributions, with a table arranged floating on
-          top of the water, at which they are accustomed to have men sit with them. We, in that house where we
-          were bathing, were once invited to that custom. I, for my part, contributed my share, but I did not wish
-          to attend, although I was asked again and again
+          top of the water, at which they are accustomed to have men sit with them.
         </SourceQuote>
 
         <P>
-          It was not shame that kept him out, he explains. He had no German, and an Italian sitting dumb in the
-          water among women would look a fool. What astonished him was the husbands, who watched strangers touch
-          their wives and thought nothing of it.{' '}
-          <Link href={`/book/${POGGIO}?page=314`}>
-            &ldquo;They would clearly have fit into Plato&rsquo;s Republic&rdquo;
+          Montaigne, in the <em>Essays</em> of 1580, thought the company was part of the cure. Whoever does not bring
+          enough cheer to enjoy{' '}
+          <Link href={`/book/${MONTAIGNE}?page=817`}>
+            &ldquo;the pleasure of the companies who are found there, and of the walks and exercises to which we are
+            invited by the beauty of the places where these waters are commonly situated, loses without doubt the
+            best and most assured part of their effect.&rdquo;
           </Link>
-          , he wrote. He thought no baths in the world better for women who wanted children, and saw that most of
-          the crowd had come{' '}
-          <Link href={`/book/${POGGIO}?page=315`}>
-            &ldquo;not so much for the sake of health as for pleasure&rdquo;
+        </P>
+
+        <div className="grid md:grid-cols-2 gap-6 my-8">
+          <PageFigure
+            src="/articles/what-the-bath-does-held-by-others/public-bath-japan.jpg"
+            alt="A Japanese woodblock triptych of a busy public bath: bathers wash with wooden buckets on a wooden floor, others soak beyond, and women in kimono sit at the attendant's raised desk on the right."
+            credit={<>The Metropolitan Museum of Art · CC0 · <a href="https://www.metmuseum.org/art/collection/search/73578">museum record</a></>}
+          >
+            An Edo public bath, the town&rsquo;s meeting place. Japanese triptych print, 19th century.
+          </PageFigure>
+          <PageFigure
+            src="https://images.sourcelibrary.org/artwork/6af817fe40288bc78d6b3aa2.jpg"
+            alt="Print of the interior of a sixteenth-century European bath-house: men and women sitting in tubs, attendants bringing food and water"
+            href="/artwork/interior-of-a-16th-century-bath-house"
+            credit={<>Wellcome Collection · CC BY 4.0</>}
+          >
+            A sixteenth-century bath-house in Europe: the tub as a dining room.
+          </PageFigure>
+        </div>
+
+        <P>
+          Between them is hospitality. The Persian Sufi Hujwiri, in the eleventh century, tells a dervish what to
+          do when a traveller arrives:{' '}
+          <Link href={`/book/${HUJWIRI}?page=455`}>
+            &ldquo;The next day, he should offer him a bath, take him to the cleanest bathhouse, guard his clothes
+            from the grime of the bathhouse&rdquo;
           </Link>
-          . He ends envying them, people who lived for the day while his own countrymen{' '}
-          <Link href={`/book/${POGGIO}?page=316`}>
-            &ldquo;turn heaven and earth and sea upside down to extract money&rdquo;
+          , and then someone of the guest&rsquo;s own kind should look after him:
+        </P>
+
+        <SourceQuote
+          book={HUJWIRI}
+          page={456}
+          src={IMG(HUJWIRI_ID, 456)}
+          source={<>ʿAlī al-Hujwīrī, <em>Kashf al-maḥjūb</em> (ed. Zhukovsky, 1926); English translation by Source Library</>}
+          original="وی بخارد و زانوها و کف پای و دستش بمالد و بیشتر ازین شرط نیست"
+          romanized="vay bikhārad va zānū-hā va kaf-i pāy va dastash bimālad va bīshtar az īn sharṭ nīst"
+          pageAlt="A page of the Kashf al-mahjub in Persian"
+        >
+          It is necessary that he scrubs his back and rubs his knees, the soles of his feet, and his hands. There
+          is no condition beyond this.
+        </SourceQuote>
+
+        <P>
+          The guest&rsquo;s robe is washed in the meantime{' '}
+          <Link href={`/book/${HUJWIRI}?page=456`}>
+            &ldquo;so he can wear it when coming out of the bathhouse.&rdquo;
+          </Link>{' '}
+          In Livonia, Olearius says,{' '}
+          <Link href={`/book/${OLEARIUS}?page=283`}>
+            &ldquo;When a foreign, known, and agreeable guest bathes with them, he is well tended, waited upon, and
+            cared for.&rdquo;
+          </Link>
+        </P>
+
+        <ForTheNextBath>
+          The Chan monasteries wanted silence in the bath, and gave the bathers a board to strike so they did not
+          have to call out to the stokers. Baden and Montaigne describe the opposite, meals and talk in the water.
+          Fez and Cairo had both, at different hours of the day. Hujwiri adds hospitality: take the guest to the
+          cleanest bath, have one of his own kind scrub his back, and have his robe clean for him when he comes
+          out.
+        </ForTheNextBath>
+
+        {/* ───────────────────────── 6. Going down, coming up ───────────────────────── */}
+
+        <Section>Going down, coming up</Section>
+
+        <P>
+          In the fourth century, in the week after Easter, Cyril of Jerusalem explained to the newly baptized what
+          they had done at their baptism in the baptistery beside the Holy Sepulchre. There were three spaces: an
+          outer room where they renounced Satan, an inner room, and the pool. In the inner room{' '}
+          <Link href={`/book/${NPNF}?page=223`}>
+            &ldquo;ye put off your tunic; and this was an image of putting off the old man with his deeds&rdquo;
+          </Link>
+          ; they stood{' '}
+          <Link href={`/book/${NPNF}?page=223`}>&ldquo;naked in the sight of all, and were not ashamed&rdquo;</Link>
+          ;{' '}
+          <Link href={`/book/${NPNF}?page=223`}>&ldquo;ye were anointed with exorcised oil&rdquo;</Link>; and were
+          led to the water and{' '}
+          <Link href={`/book/${NPNF}?page=224`}>
+            &ldquo;descended three times into the water, and ascended again&rdquo;
+          </Link>
+          . Then he tells them what it meant:
+        </P>
+
+        <SourceQuote
+          book={NPNF}
+          page={224}
+          src={IMG(NPNF_ID, 224)}
+          source={<>Cyril of Jerusalem, <em>Mystagogical Lecture</em> II, in the <em>Nicene and Post-Nicene Fathers</em> (1894)</>}
+          pageAlt="A printed page of Cyril's lectures in English, in two columns"
+        >
+          And at the self-same moment ye were both dying and being born; and that Water of salvation was at once
+          your grave and your mother.
+        </SourceQuote>
+
+        <div className="max-w-md mx-auto">
+          <PageFigure
+            src="https://images.sourcelibrary.org/gallery/69bfcc958ab50eb88e8c5566/69bfcc958ab50eb88e8c5576-0.jpg"
+            alt="Byzantine gospel painting of Christ standing in the river Jordan, John the Baptist on the bank laying a hand on him, angels holding cloths on the other bank"
+            href={`/book/${GOSPELS}?page=16`}
+            source={<>Gospel book, Byzantine, about 1100 (Bodleian Library, MS. Auct. T. inf. 1. 10)</>}
+          >
+            The baptism in the Jordan, the model for every Christian descent into water.
+          </PageFigure>
+        </div>
+
+        <P>
+          The Mandaeans of southern Iraq, who baptize in running rivers and call every such river the Jordan, open
+          the rite with an invitation:
+        </P>
+
+        <SourceQuote
+          book={MANDA}
+          page={51}
+          src={IMG(MANDA_ID, 51)}
+          source={<><em>Qolastā</em>, the Mandaean baptismal liturgy, in Mark Lidzbarski&rsquo;s German (<em>Mandäische Liturgien</em>, 1920); English translation by Source Library</>}
+          original="Ein jeder, der die Kraft dazu hat und dessen Seele es liebt, komme, steige zum Jordan hinab, werde getauft, empfange das reine Zeichen"
+          pageAlt="A page of Lidzbarski's Mandaean Liturgies in German"
+        >
+          Everyone who has the strength for it and whose soul loves it, come, descend to the Jordan, be baptized,
+          receive the pure sign
+        </SourceQuote>
+
+        <P>
+          They{' '}
+          <Link href={`/book/${MANDA}?page=52`}>
+            &ldquo;shall descend behind you and immerse themselves three times, while your olive staff is at your
+            left.&rdquo;
+          </Link>{' '}
+          Then the priest is to{' '}
+          <Link href={`/book/${MANDA}?page=52`}>
+            &ldquo;Give them three handfuls of water to drink and speak to them: &lsquo;Drink, find healing and
+            subsistence&rsquo;&rdquo;
+          </Link>
+          , and set a wreath of myrtle on each head. In Ethiopia at Epiphany, the German theologian J. G. Oertel
+          reports after Ludolf,{' '}
+          <Link href={`/book/${OERTEL}?page=149`}>
+            &ldquo;the King with the leaders of his court, the Metropolitan with the Clergy, nobles with commoners,
+            old and young, descend naked (with very few exceptions among the most prominent) into rivers or ponds
+            before sunrise. There, by immersing themselves, they spend a joyful day&rdquo;
+          </Link>
+          . A convert to Judaism, a Swedish scholar wrote in 1805, was immersed in cold water and{' '}
+          <Link href={`/book/${HALLENBERG}?page=24`}>
+            &ldquo;thereafter regarded as a newborn person&rdquo;
           </Link>
           .
         </P>
 
-        <PageFigure
-          src="https://images.sourcelibrary.org/gallery/6a42585e860bea81c9456111/6a42585e860bea81c945611f-0.jpg"
-          alt="Woodcut bird’s-eye view of a walled town on a river among wooded hills, labelled Ober Baden, with two angels holding a shield in the sky"
-          href={`/book/${PANTALEON}?page=14`}
-          source={<>Heinrich Pantaleon, <em>Beschreibung der uralten Statt und Graveschafft Baden</em> (Basel, 1578)</>}
-        >
-          Baden on the Limmat, a hundred and sixty years after Poggio&rsquo;s visit.
-        </PageFigure>
-
-        <div className="max-w-lg mx-auto">
-          <PageFigure
-            src="https://images.sourcelibrary.org/cropped/69c8716b6c6f3cc53c857589/69f771796028036f8e23930d.jpg"
-            alt="A page of Sebastian Münster’s Cosmographey in German blackletter with a large woodcut of men and women bathing together in a pool under a fountain"
-            href={`/book/${MUNSTER}?page=145`}
-            source={<>Sebastian Münster, <em>Cosmographey</em> (Basel, 1598)</>}
-          >
-            Men and women in one pool, from the chapter &ldquo;On the hot baths that spring from the earth&rdquo;
-            in the most widely read German book of its century.
-          </PageFigure>
-        </div>
-
         <P>
-          Higher in the Alps the water had to be earned. The hot spring of Pfäfers rises at the bottom of a gorge,
-          and before a bridge was built, a local writer recalled in 1631, there was no way down{' '}
-          <Link href={`/book/${KOLWECK}?page=71`}>except by a very long rope or a hanging ladder</Link>. Many who
-          had travelled for the cure looked over the edge and went home. Others{' '}
-          <Link href={`/book/${KOLWECK}?page=72`}>
-            had themselves tied into chairs, with their eyes covered, and lowered by their servants
-          </Link>
-          . Paracelsus, who was there in 1535, said the water behaved like a living thing:{' '}
-          <Link href={`/book/${PARACELSUS}?page=351`}>
-            &ldquo;its rejuvenation begins in the spring and terminates in the winter, growing with the herbs and
-            dying with them.&rdquo;
-          </Link>
-        </P>
-
-        <P>
-          Montaigne had kidney stones and tried nearly every famous bath in Europe. He saw no miracles and
-          believed none of the stories. He had also seen almost nobody made worse, and he wrote:{' '}
-          <Link href={`/book/${MONTAIGNE}?page=817`}>
-            &ldquo;He who does not bring enough cheer there to be able to enjoy the pleasure of the companies who
-            are found there, and of the walks and exercises to which we are invited by the beauty of the places
-            where these waters are commonly situated, loses without doubt the best and most assured part of their
-            effect.&rdquo;
-          </Link>{' '}
-          A Latin poem printed in 1618 warns the visitor who comes to a German
-          spring only to drink and chase women that{' '}
-          <Link href={`/book/${FAUTSCH}?page=7`}>the Genius of the spring is against him</Link>.
-        </P>
-
-        <Section>The bath in the flask</Section>
-
-        <P>
-          The alchemists took the bath indoors. Their commonest piece of equipment was a bath.
-          Hieronymus Brunschwig, a Strasbourg surgeon, shows how to build one in 1512: take a wooden bathing tub,
-          run a copper pipe up through its floor for the charcoal, fill the tub with water, and stand your flasks
-          in it. He calls it by its usual name,{' '}
-          <Link href={`/book/${BRUNSCHWIG}?page=117`}>
-            <em>balneum Mariae</em>
-          </Link>
-          , Mary&rsquo;s bath. Cooks still use the word.
-        </P>
-
-        <ContextNote title="Mary’s bath">
-          <p>
-            A water bath heats gently and evenly, because water cannot get hotter than its boiling point. That made
-            it the tool for the slow processes alchemists called digestion and putrefaction, in which a sealed
-            flask was kept warm for weeks. It was named after the legendary alchemist Maria the Jewess; their
-            dictionaries define it as <em>Balneum Mariae, or maris as many would have it called</em>, the bath of
-            Mary or of the sea. Because what went on in the flask was described as a death and a new birth, the
-            comparison with a body in a bath, or a child in the womb, was made early and often. Not everyone
-            approved. The <em>Rosarium philosophorum</em> itself says that rotting dung does the work better than{' '}
-            <Link href={`/book/${AURIFERAE}?page=984`}>the fire of Mary&rsquo;s bath</Link>.
-          </p>
-        </ContextNote>
-
-        <P>
-          What they put in the bath, on paper, was a king and a queen. The <em>Rosarium philosophorum</em>, the
-          Rose Garden of the Philosophers, printed at Frankfurt in 1550, tells the making of the
-          philosophers&rsquo; stone in woodcuts as the story of a royal couple. They meet clothed. They undress.
-          Then this:
-        </P>
-
-        <div className="max-w-md mx-auto">
-          <PageFigure
-            src="https://images.sourcelibrary.org/cropped/6970e3619b09d309d780a26a/69745e66e5dbf61639314406.jpg"
-            alt="Woodcut from the 1550 Rosarium philosophorum: a crowned king and queen sit naked in a hexagonal stone bath, holding crossed flowering branches, with a dove descending between them"
-            href={`/book/${OPUSCULA}?page=386`}
-            source={<><em>Rosarium philosophorum</em>, in <em>De alchimia opuscula</em> (Frankfurt, 1550)</>}
-          >
-            The king and queen in the bath. The text beside them is about metals: what is perfect cannot be
-            changed, only destroyed, and what is imperfect can be changed.
-          </PageFigure>
-        </div>
-
-        <P>
-          Later in the series they lie dead in a tomb, and the caption, in German verse, is a washing:{' '}
-          <Link href={`/book/${AURIFERAE}?page=1035`}>
-            &ldquo;Here the dew falls down from heaven, and washes the black body in the grave.&rdquo;
-          </Link>{' '}
-          One treatise in the same collection names the bather it has in mind.
+          Sometimes the descent was upward. A raja of Selangor described to the colonial ethnographer Walter Skeat
+          the bath for a royal wedding:
         </P>
 
         <SourceQuote
-          book={AURIFERAE}
-          page={559}
-          printedPage={537}
-          src={IMG(AURIFERAE_ID, 559)}
-          source={<><em>Clangor buccinae</em>, in <em>Auriferae artis</em> (Basel, 1572), English translation by Source Library</>}
-          original="Æs nostrum corpus habet hydropicum, vt Naaman Syrus leprosum, propter quod quærit lauacrum regenerationis septies in Iordane, vt ab innatis passionibus & corruptionib. emundetur."
-          pageAlt="Page 537 of the 1572 Basel collection Auriferae artis, in italic type"
+          book={SKEAT}
+          page={443}
+          src={IMG(SKEAT_ID, 443)}
+          source={<>W. W. Skeat, <em>Malay Magic</em> (London, 1900)</>}
+          original="Mandi ayer yang kaluar di mulut Naga"
+          pageAlt="A printed page of Skeat's Malay Magic in English"
         >
-          Our copper has a dropsical body, as Naaman the Syrian had a leprous one, on account of which it seeks the
-          bath of regeneration seven times in the Jordan, so that it may be cleansed from inborn passions and
-          corruptions.
+          A small bath-house was built at the top of a flight of seven steps, and water was pumped up to it through
+          a pipe, whose upper end was made fast under the roof of the shed, and terminated in the head of a dragon
+          (naga), from whose jaws the water spouted.
         </SourceQuote>
 
         <P>
-          The illustrated treatise <em>Splendor solis</em> goes
-          further, citing Ovid for an old man who wanted his youth back and was told to have himself{' '}
-          <Link href={`/book/${SPLENDOR}?page=263`}>
-            &ldquo;divided and cooked until his perfect cooking, and no further&rdquo;
-          </Link>
-          , after which his limbs would join again and be young.
+          The steps were lined with women, and the same royal bath-house served at coronations. The gods renewed
+          themselves the same way. At the spring Kanathos near Nauplia, Pausanias says,{' '}
+          <Link href={`/book/${PAUSANIAS}?page=96`}>
+            &ldquo;the Argives say that Hera, bathing every year, becomes a virgin. This is one of the secret
+            traditions regarding the mystery they celebrate for Hera.&rdquo;
+          </Link>{' '}
+          And in the Japanese <em>Kojiki</em>, the sun herself is born from a washing. Izanagi, back from the land
+          of the dead, goes down into a river to purify himself:
         </P>
 
-        <div className="max-w-md mx-auto">
+        <SourceQuote
+          book={KOJIKI}
+          page={20}
+          src={IMG(KOJIKI_ID, 20)}
+          source={<><em>Kojiki</em>, first book (compiled 712); English translation by Source Library</>}
+          original="於是洗左御目時所成神名天照大御神。"
+          romanized="koko ni hidari no mime o araitamau toki ni nareru kami no na wa Amaterasu-ōmikami"
+          pageAlt="A page of the Kojiki printed in Chinese characters with small reading marks"
+        >
+          Then, when he washed his left eye, the deity born was Amaterasu-oo-mi-kami. Next, when he washed his
+          right eye, the deity born was Tsukuyomi-no-mikoto. Next, when he washed his nose, the deity born was
+          Takehaya-susanoo-no-mikoto.
+        </SourceQuote>
+
+        <div className="grid md:grid-cols-2 gap-6 my-8">
           <PageFigure
-            src={IMG(TOYSON_ID, 102)}
-            alt="Hand-coloured woodcut from La Toyson d’or (1612): a bearded old man sits in a round tub with a bird on his head, a fire burning under the tub, and a man in red working a bellows"
-            href={`/book/${TOYSON}?page=102`}
-            source={<>Salomon Trismosin, <em>La Toyson d&rsquo;or</em> (Paris, 1612)</>}
+            src="https://images.sourcelibrary.org/artwork/6af782a34074f9777b9e8093.jpg"
+            alt="Japanese painting of courtiers performing a purification rite at a riverbank, with offerings set out by the water"
+            href="/artwork/ablution-scene-misogi"
+            source={<>Tawaraya Sōri, late 18th century</>}
+            credit={<>Cleveland Museum of Art · CC0</>}
           >
-            The old man in the bath, from the French edition of <em>Splendor solis</em>, coloured by hand. He looks
-            comfortable. The text below begins: first, such a heat must be applied as can soften and melt.
+            <em>Misogi</em>, purification at the river, the rite that repeats Izanagi&rsquo;s washing.
+          </PageFigure>
+          <PageFigure
+            src="https://images.sourcelibrary.org/artwork/6af783244074f9777b9e80b3.jpg"
+            alt="Photograph of crowds bathing at the stepped ghats on the Ganga at Varanasi"
+            href="/artwork/bathing-people-by-the-ganga-river-at-varanasi-uttar-pradesh-india"
+            source={<>Varanasi, photograph, about 1895</>}
+            credit={<>Rijksmuseum, Amsterdam · CC0</>}
+          >
+            Bathers on the ghats at Varanasi: steps down into the river, used by everyone at once.
+          </PageFigure>
+        </div>
+
+        <ForTheNextBath>
+          The immersion rites here follow the same steps: undress, go down into water deep enough to go under (three
+          times for Cyril and for the Mandaeans), and receive something on coming up, such as the Mandaean
+          priest&rsquo;s three handfuls of water and myrtle wreath. Cyril&rsquo;s baptistery gives the plan in three
+          spaces: an outer room, an inner room for undressing and anointing, and the pool.
+        </ForTheNextBath>
+
+        {/* ───────────────────────── 7. Where visions come ───────────────────────── */}
+
+        <Section>Where visions come</Section>
+
+        <P>
+          Archimedes was not the first person to stand up out of the water knowing something new. In the Tibetan
+          canon&rsquo;s life of the Buddha, the bath comes on the last morning before the awakening:
+        </P>
+
+        <SourceQuote
+          book={KANJUR}
+          page={212}
+          src={IMG(KANJUR_ID, 212)}
+          source={<><em>Lalitavistara</em>, ch. 18&ndash;19, in the Neyphug Kanjur; English translation by Source Library</>}
+          original="དགེ་སློང་དག་དེ་ལྟར་བྱང་ཆུབ་སེམས་དཔའ་ཀླུང་ནཻ་རཉྫ་ནར་ཁྲུས་བྱས་ཏེ་ཟས་ཟོས་ནས།"
+          romanized="dge slong dag de ltar byang chub sems dpa’ klung nai rany+dza nar khrus byas te zas zos nas (Wylie)"
+          pageAlt="A leaf of the Neyphug Kanjur in Tibetan script"
+        >
+          O Monks, thus the Bodhisattva, having bathed in the river Nairanjana and eaten the food, increased his
+          physical strength.
+        </SourceQuote>
+
+        <P>
+          He went on from the river to the Bodhi tree. In a Chinese life retold by the Jesuit Henri Doré, the gods{' '}
+          <Link href={`/book/${DORE}?page=148`}>
+            &ldquo;drew some of the water that had served for Shakyamuni&rsquo;s bath, and carried it into the
+            divine courts to venerate it&rdquo;
+          </Link>
+          . At Delphi the women who served the temple, a Byzantine commentator on Euripides says,{' '}
+          <Link href={`/book/${BAROCCI}?page=304`}>
+            &ldquo;were called messengers of the gods, who sang prophetic songs after taking water from the
+            Castalian spring&rdquo;
+          </Link>
+          . At the hot baths of Gadara in Syria, the philosopher Iamblichus, in a story Eunapius gives as hearsay,
+          had his pupils ask the local people the names of two small springs, and they were told{' '}
+          <Link href={`/book/${EUNAPIUS}?page=419`}>
+            &ldquo;There is no pretence about it, this spring is called Eros, and the name of the one next to it is
+            Anteros.&rdquo;
+          </Link>{' '}
+          Sitting on the ledge, he touched the water and{' '}
+          <Link href={`/book/${EUNAPIUS}?page=421`}>&ldquo;called forth a boy from the depth of the spring.&rdquo;</Link>
+        </P>
+
+        <P>
+          The Navajo Mountain Chant, recorded by Washington Matthews, tells how an old man had his sons build a
+          sweat-house before a hunt:
+        </P>
+
+        <SourceQuote
+          book={MOUNTAIN_CHANT}
+          page={18}
+          src={IMG(MOUNTAIN_CHANT_ID, 18)}
+          source={<>Washington Matthews, <em>The Mountain Chant: A Navajo Ceremony</em> (Washington, 1887)</>}
+          pageAlt="A printed page of Matthews's Mountain Chant in English"
+        >
+          In this way they sweated themselves four times, keeping all the time a perfect silence
+        </SourceQuote>
+
+        <P>
+          They washed, slept with their heads to the east, and in the morning one said to the other:{' '}
+          <Link href={`/book/${MOUNTAIN_CHANT}?page=18`}>
+            &ldquo;Younger brother, I had a dream in the night; I dreamt I killed a buck deer.&rdquo;
+          </Link>{' '}
+          The hunt fulfilled it.
+        </P>
+
+        <div className="grid md:grid-cols-2 gap-6 my-8">
+          <PageFigure
+            src="/articles/what-the-bath-does-where-insight-comes/sweat-lodge.jpg"
+            alt="Drawing of a dome-shaped sweat lodge covered with hides on open ground, the bare willow frame of another lodge beside it, tipis and a standing figure behind."
+            href={`/book/${MOONEY}?page=428`}
+            source={<>James Mooney, <em>The Ghost-Dance Religion</em> (1896)</>}
+          >
+            A Kiowa sweat lodge on the Washita, and the bare frame of another beside it.
+          </PageFigure>
+          <PageFigure
+            src="/articles/what-the-bath-does-water-is-someone/roben-waterfall.jpg"
+            alt="Woodblock print of a tall waterfall falling into a rocky pool, with nearly naked pilgrims standing in the water beneath it and inns along the bank."
+            credit={<>Rijksmuseum, Amsterdam · CC0 · <a href="https://www.rijksmuseum.nl/en/collection/RP-P-1963-24">museum record</a></>}
+          >
+            Pilgrims purifying themselves under the Rōben waterfall at Ōyama. Hokusai, about 1830.
           </PageFigure>
         </div>
 
         <P>
-          Michael Maier&rsquo;s emblem book of 1618 puts a king in the Roman sweating room that Vitruvius had
-          described,{' '}
-          <Link href={`/book/${MAIER}?page=141`}>
-            <em>Rex balneatur in Laconico sedens</em>
+          In Japan the cold bath was the prayer. A folk tale retold in 1908 has the girl O Ai stand naked under a
+          waterfall in midwinter,{' '}
+          <Link href={`/book/${SMITH}?page=295`}>
+            &ldquo;as was the custom of all who wished to impress upon the Déity the earnestness and sincerity of
+            their prayers&rdquo;
           </Link>
-          , the king is bathed sitting in the laconicum, and is freed of his black bile. And the hope behind all
-          these pictures had by then been given a place on the map. In 1516 the Italian humanist Peter Martyr,
-          writing up the Spanish voyages for the pope, reported an island north of Hispaniola{' '}
-          <Link href={`/book/${MARTYR}?page=113`}>
-            &ldquo;so noble for its perennial fountain that the water of that spring, when drunk, makes the elderly
-            grow young again&rdquo;
+          . The <em>Tale of the Heike</em> tells how the monk Mongaku went to the falls of Nachi in winter, when{' '}
+          <Link href={`/book/${HEIKE}?page=18`}>
+            &ldquo;snow was falling and accumulating, icicles had formed, and even the valley streams made no
+            sound&rdquo;
           </Link>
-          . The whole court believed it, he says. Asked what he thought himself, Peter Martyr said he did not grant nature
-          so much power, and that God had kept that one for himself. Two centuries later a German alchemical
-          pamphlet cited him as its authority that the fountain was real:{' '}
-          <Link href={`/book/${COMMUNICATION}?page=47`}>
-            &ldquo;Petrus Martyr Augerius, a Milanese, assures in his Decadibus&rdquo;
-          </Link>{' '}
-          that the old who drink there grow young and strong, though their hair, it adds, stays grey.
+          , and vowed to stand under them for three times seven days. In Saxony in 1615, a widow who had been ill
+          for fourteen years{' '}
+          <Link href={`/book/${SCHEUNEMANN}?page=19`}>
+            &ldquo;was taught in a dream by what remedy that foul ulcer on her foot could be healed&rdquo;
+          </Link>
+          , found the ruined spring of St Anne, and washed her feet in it; crowds followed. The author adds, to his
+          credit, that{' '}
+          <Link href={`/book/${SCHEUNEMANN}?page=21`}>
+            &ldquo;the widow herself denies that she had seen anything in a dream&rdquo;
+          </Link>
+          . And Descartes, in the winter of 1619, worked out the first principles of his method{' '}
+          <Link href={`/book/${DESCARTES}?page=17`}>
+            &ldquo;shut up alone in a stove-heated room where I had full leisure to converse with my own
+            thoughts&rdquo;
+          </Link>
+          .
         </P>
 
+        <ForTheNextBath>
+          Most of the insights and dreams in these books came after the bath rather than in it. The Navajo brothers
+          dreamt in the night after four silent sweats, Augustine felt better only after he had slept, and
+          Descartes thought for a whole day alone in his heated room. The cold-water practices, Mongaku at Nachi
+          and O Ai under the waterfall, are a different thing: they went with a vow or a prayer.
+        </ForTheNextBath>
+
+        {/* ───────────────────────── 8. Stranger uses ───────────────────────── */}
+
+        <Section>A cabinet of stranger uses</Section>
+
         <P>
-          There was a right time for all of it. A book of astrological tables printed in 1551 has one headed{' '}
-          <Link href={`/book/${SCHROETER}?page=15`}>
-            <em>Quo tempore conveniens balneum eligi debeat</em>
-          </Link>
-          , at what time a fitting bath should be chosen: the Moon well placed with Jupiter or Venus, and clear of
-          Saturn and Mars.
+          Some of what people did with baths fits no plan. These are the rites and uses in the library&rsquo;s
+          books that surprised us most.
         </P>
 
-        <Section>The spring in Izumo</Section>
+        <div className="grid md:grid-cols-2 gap-5 my-8">
+          <Oddity title="The river decides">
+            <p>
+              Hammurabi&rsquo;s laws, about 1750 BCE, settle a charge of sorcery in water. The accused{' '}
+              <Link href={`/book/${ROGERS}?page=434`}>
+                &ldquo;shall plunge into the river-god, and if the river-god overcome him, he who accused
+                him&rdquo;
+              </Link>{' '}
+              <Link href={`/book/${ROGERS}?page=434`}>&ldquo;shall take to himself his house.&rdquo;</Link>{' '}
+              If the river clears him, the accuser dies.
+            </p>
+          </Oddity>
+
+          <Oddity title="Washing a statue’s mouth">
+            <p>
+              Babylonian priests brought statues of the gods to life with <em>mīs pî</em>,{' '}
+              <Link href={`/book/${LANGDON}?page=24`}>&ldquo;&lsquo;washing of the mouth&rsquo;&rdquo;</Link>. In
+              a temple ritual for a sacred bull,{' '}
+              <Link href={`/book/${THUREAU}?page=31`}>
+                &ldquo;you shall sprinkle it with water from the holy water vessel, and you shall wash its
+                mouth.&rdquo;
+              </Link>{' '}
+              The priests, Langdon says, appear to have carried reed screens{' '}
+              <Link href={`/book/${LANGDON}?page=24`}>
+                &ldquo;so as to designate the ritual spot as holy&rdquo;
+              </Link>
+              .
+            </p>
+          </Oddity>
+
+          <Oddity title="Bathing the Buddha">
+            <p>
+              On the eighth day of the fourth month, Chinese monasteries bathed an image of the newborn Buddha in
+              fragrant water, poured with small ladles in a pavilion of flowers. An illustrated life of the Buddha
+              printed in the Ming dynasty gives the reason:{' '}
+              <Link href={`/book/${SHISHI}?page=172`}>
+                <span lang="zh">浴佛形像。如佛在時。得福無量</span>
+              </Link>{' '}
+              (<em>yù fó xíngxiàng, rú fó zài shí, dé fú wúliàng</em>), to bathe the image as if the Buddha were present brings boundless blessing.
+            </p>
+            <PageFigure
+              src={IMG(SHISHI_ID, 172)}
+              alt="Coloured woodcut from a Ming life of the Buddha: bearers carrying lacquered chests on poles over a green hillside"
+              href={`/book/${SHISHI}?page=172`}
+              source={<><em>Shishi yuanliu</em> (Ming print)</>}
+            >
+              The page on bathing the Buddha&rsquo;s image.
+            </PageFigure>
+          </Oddity>
+
+          <Oddity title="A bath as a gift">
+            <p>
+              The <em>Bathhouse Sutra</em> makes giving monks a bath a great act of merit, and lists the seven things
+              a bath needs: fire, pure water, cleansing powder, scented ointment, pure ash, willow twigs for the
+              teeth and an undergarment. The donor is promised beauty, fragrance and rebirth as a king, because the
+              community of monks{' '}
+              <Link href={`/book/${WENSHI}?page=22`}>
+                &ldquo;is an infinite field of merit, immune to damage from drought or flood.&rdquo;
+              </Link>
+            </p>
+          </Oddity>
+
+          <Oddity title="Against grief">
+            <p>
+              After burying his mother at Ostia, Augustine went to the baths, because he had heard that{' '}
+              <Link href={`/book/${AUGUSTINE}?page=211`}>
+                &ldquo;the bath [balneum] took its name from the Greek βαλανεῖον, because it drives trouble
+                from the mind.&rdquo;
+              </Link>{' '}
+              The Greek word is <em>balaneion</em>. It did not help:{' '}
+              <Link href={`/book/${AUGUSTINE}?page=211`}>
+                &ldquo;I bathed, and felt the same as before I had done so.&rdquo;
+              </Link>{' '}
+              Sleep afterwards helped.
+            </p>
+          </Oddity>
+
+          <Oddity title="A death in the warm pool">
+            <p>
+              Ordered by Nero to die, Seneca opened his veins, but the blood ran slowly. Tacitus:{' '}
+              <Link href={`/book/${TACITUS}?page=422`}>
+                &ldquo;Finally, he entered a pool of warm water, splashing the nearest slaves, adding the remark
+                that he was offering that libation to Jupiter the Liberator. Then he was carried into a bath and
+                killed by its steam&rdquo;
+              </Link>
+              .
+            </p>
+          </Oddity>
+
+          <Oddity title="A cure as a royal progress">
+            <p>
+              A king of Joseon Korea went to the Onyang hot springs for an eye disease, and turned the cure into
+              government:{' '}
+              <Link href={`/book/${CHOYA}?page=2272`}>
+                &ldquo;He then ordered that within the province, the elderly be honored, the filial and brotherly
+                be recognized, and the loyal and virtuous be sacrificed to. He also reduced the land taxes.&rdquo;
+              </Link>
+            </p>
+          </Oddity>
+
+          <Oddity title="A bath walled up">
+            <p>
+              At Chaeronea a man was murdered in the town bath. Plutarch says that{' '}
+              <Link href={`/book/${PLUTARCH}?page=591`}>
+                &ldquo;because ghosts were seen in that place for a long time and groaning was heard, as we have
+                received from our ancestors, the doors of the bath were blocked up.&rdquo;
+              </Link>{' '}
+
+            </p>
+          </Oddity>
+
+          <Oddity title="An onion at the steam-room door">
+            <p>
+              Once a year the bath servants of Fez marched out of the city with trumpets and pipes, found a wild
+              onion, and{' '}
+              <Link href={`/book/${LEO}?page=294`}>
+                &ldquo;bring the onion up to the entrance of the steam room, where they hang the onion, enclosed in
+                a small basket, saying that this will be a most happy omen for the steam room.&rdquo;
+              </Link>{' '}
+              Leo thought it a survival of the old sacrifices.
+            </p>
+          </Oddity>
+
+          <Oddity title="The stokers">
+            <p>
+              Rumi, in the <em>Masnavi</em>, makes the men who feed the bath-stove with dung an image of worldly
+              people, and of the stove itself a world:{' '}
+              <Link href={`/book/${RUMI}?page=210`}>
+                &ldquo;He that was born in the stove and never saw purity, the smell of musk produces a painful
+                effect upon him.&rdquo;
+              </Link>{' '}
+              Leo noted the same fuel in Fez: the water was heated with{' '}
+              <Link href={`/book/${LEO}?page=292`}>
+                &ldquo;nothing but the dried dung of certain animals&rdquo;
+              </Link>
+              .
+            </p>
+          </Oddity>
+        </div>
 
         <P>
-          The spring in Izumo is called Tamatsukuri now, and people still go. The officials who described it in
-          733 were not priests or doctors. They were filling in a report for the capital, district by district,
-          listing rivers and products. When they came to the hot water by the river they wrote down what happened
-          there each day, the crowd and the feasting, and what the people who used it had told them: one wash for
-          your looks, a second for everything that ails you, and it has never been known to fail.
+          And the alchemists, who read every bath in this essay as a figure of their work, put a king in a sweat
+          box over a fire. A dictionary of their language printed in 1798 says{' '}
+          <Link href={`/book/${RAINSFORD}?page=200`}>
+            &ldquo;Observe that Calcining, Tinging, Washing, Whitening &amp; bathing are One &amp; the same Thing,
+            &amp; mean only Digesting the Matter to Perfection.&rdquo;
+          </Link>
+        </P>
+
+        <div className="max-w-sm mx-auto">
+          <PageFigure
+            src="https://images.sourcelibrary.org/gallery/6978f4c9eb0dcfd39912341c/6978fd090ff5a51d64316cef-0.jpg"
+            alt="Engraving of a crowned king reclining in a wicker sweat-box over a fire, steam rising round him, in a town setting"
+            href={`/book/${MAIER_CABINET}?page=38`}
+            source={<>Michael Maier, <em>Chymisches Cabinet</em> (1708)</>}
+          >
+            The king in his sweat bath: an alchemical emblem of the matter cooked to perfection.
+          </PageFigure>
+        </div>
+
+        {/* ───────────────────────── Close ───────────────────────── */}
+
+        <Section>What the old baths knew</Section>
+
+        <P>
+          These books come from very different places and centuries, but some things recur in most of them. This
+          is our summary of those, for anyone designing a bath:
+        </P>
+
+        <ol className="list-decimal pl-6 space-y-3 text-secondary leading-relaxed mb-8">
+          <li>
+            <strong>Something happens at the door.</strong> A prayer, an offering or a set way of stepping in, and
+            often a second one on the way out.
+          </li>
+          <li>
+            <strong>The water belongs to someone.</strong> There is usually a shrine or an image near the source,
+            and the source itself is often left alone.
+          </li>
+          <li>
+            <strong>Someone is in charge of the heat.</strong> The sweat houses are small, mostly round and low,
+            with a bench and one door.
+          </li>
+          <li>
+            <strong>The heat comes in stages.</strong> Cool, warm, hot, then a return to the warm room to rest.
+          </li>
+          <li>
+            <strong>Quiet and company both have a place.</strong> Some baths kept silence, some served dinner, and
+            some did both at different hours.
+          </li>
+          <li>
+            <strong>Immersion has a way down and a way up.</strong> Steps into deep water, going under, and
+            something given to the bather on coming out.
+          </li>
+          <li>
+            <strong>The rest afterwards matters.</strong> The dreams, cures and relief in these books mostly came
+            later, lying down.
+          </li>
+        </ol>
+
+        <P>
+          The five-part <Link href="/articles/what-the-bath-does">What the Bath Does</Link> reads the same books by
+          theme: the water as someone, the spring that heals, baths held by others, the doctors of water, and
+          where insight comes. The books themselves are gathered in the collection{' '}
+          <Link href="/collection/bathing">Baths and Healing Waters</Link>, and the claims behind this essay, each
+          tied to its page, with more pictures from the books, are in{' '}
+          <Link href="/explore/histories/bath">a conceptual history of the bath</Link>.
         </P>
 
         <Section>A note on the sources</Section>
@@ -1224,21 +1482,14 @@ export default function SacredBathsPage() {
         <P>
           Every book quoted is in Source Library in the language it was written in, and each link opens the page
           beside its scan. The English is Source Library&rsquo;s own translation of that page, made with AI and
-          quoted as it stands, except where the source line says &ldquo;English by this article&rdquo; or the
-          original is given without quotation marks: those pages (Xerez, Durán, Kolweck, Brunschwig, and several
-          of the Chinese and Japanese compilations) have no published translation in the library yet, and the
-          paraphrases are ours. Three editions are themselves translations or reports and are named as such: the
-          Spanish column of the Florentine Codex beside its Nahuatl, the Russian chronicle as Karamzin quotes it,
-          and the Chinese works that survive as quotations in later encyclopedias. The Buddhist treatise is read
-          in the Derge edition of the Tibetan Tengyur, whose pages do not name the work. Dates and identifications
-          the pages do not give (the day the Spaniards reached Cajamarca, Bath for Solinus&rsquo;s springs,
-          Tamatsukuri for the Izumo spring, the lives of the authors) are the standard ones. The pictures by Dutch
-          and German engravers of places they never saw are captioned as such.
-        </P>
-
-        <P>
-          The claims this essay draws on, each tied to the page it quotes, are gathered with more pictures from
-          the books in <Link href="/explore/histories/bath">a conceptual history of the bath</Link>.
+          quoted as it stands, except where the source line says &ldquo;English by this article&rdquo; (the Atami
+          guide and the Baizhang code, whose pages have no published translation yet) or the original is given
+          without quotation marks. Descriptions of the Atami and Chinese rules that are not in quotation
+          marks paraphrase the pages linked. Several sources are reports by outsiders and are named as such: the
+          Spanish column of the Florentine Codex beside its Nahuatl, Sagard among the Wendat, Lane in Cairo, Skeat
+          in Selangor, Oertel after Ludolf on Ethiopia. Dates the pages do not give, such as Descartes&rsquo;s winter of
+          1619 or the eruption that destroyed the Rotomahana terraces in 1886, are the standard ones. Pictures from museums carry the museum&rsquo;s credit and
+          licence.
         </P>
       </article>
     </ContentPageLayout>

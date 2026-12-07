@@ -45,6 +45,13 @@ export default async function OriginalEditionNotice({
   const langStr = originalLanguage || 'another language';
   // "a historical Latin translation"; the English wording stays when the edition is English or unlabelled.
   const editionLang = language && !/^english\b/i.test(language.trim()) ? language.trim() : 'English';
+  // A facing-page edition (Loeb, Sacred Books of the East: the only books text-role.ts marks
+  // original_in_scan) is bilingual, so `language` may name either side: "Greek" on a Loeb catalogued
+  // by its original. Its translation is always the English one; the original is original_language,
+  // else a non-English `language`, else unnamed. The old wording read "the original another language
+  // text alongside the Greek translation" on such a book (#1216).
+  const facingOriginalLang = originalLanguage?.trim()
+    || (language && !/^english\b/i.test(language.trim()) ? language.trim() : null);
 
   interface OriginalEdition { slug?: string; id?: string; title?: string; language?: string; year?: number; pages_translated?: number }
   let original: OriginalEdition | null = null;
@@ -75,7 +82,8 @@ export default async function OriginalEditionNotice({
           </>
         ) : originalInScan ? (
           <>
-            This edition includes the original {langStr} text alongside the {editionLang} translation.
+            This edition prints the original{facingOriginalLang ? ` ${facingOriginalLang}` : ''} text
+            alongside an English translation{yearStr}.
           </>
         ) : (
           <>

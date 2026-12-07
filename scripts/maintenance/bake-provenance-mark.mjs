@@ -66,6 +66,7 @@ import {
 import { NodeHttpHandler } from '@smithy/node-http-handler';
 import { Agent as HttpsAgent } from 'https';
 import { markImage } from '../lib/provenance-mark.mjs';
+import { readMaster } from '../lib/master-read.mjs';
 sharp.concurrency(1);
 
 if (!process.argv.includes('--legacy')) {
@@ -146,8 +147,14 @@ function anyR2Key(url) {
 async function fetchSource(url) {
   const key = anyR2Key(url);
   if (key && r2) {
-    const o = await r2.send(new GetObjectCommand({ Bucket: R2_BUCKET, Key: key }));
-    return streamToBuffer(o.Body);
+    try {
+      const o = await r2.send(new GetObjectCommand({ Bucket: R2_BUCKET, Key: key }));
+      return streamToBuffer(o.Body);
+    } catch (e) {
+      if (e?.$metadata?.httpStatusCode !== 404 && e?.name !== 'NoSuchKey') throw e;
+      // Not in R2: the clean original may have left R2 for the Storage Box / e2 (#1637). A miss everywhere throws.
+      return (await readMaster(key, { skipR2: 'absent (404)' })).bytes;
+    }
   }
   // External source (e.g. IIIF default.jpg) — fetch over HTTP.
   const resp = await fetch(url, { signal: AbortSignal.timeout(45000) });

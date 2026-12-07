@@ -1,11 +1,9 @@
 
-0 0 * * * cd /root/sourcelibrary && bash -c "set -a; source .env.production.local; set +a; node scripts/workers/cron-caller.mjs social-reset" >> /var/log/sourcelibrary/cron-caller.log 2>&1
 0 14 * * * /root/moltbook-poster.sh
 0 20 * * * /root/moltbook-poster.sh
 0 */2 * * * cd /root/sourcelibrary && flock -n /tmp/sl-sync.lock bash -c 'set -a; source .env.production.local; set +a; timeout --kill-after=60s 3h node scripts/workers/sync-worker.mjs' >> /var/log/sourcelibrary/sync.log 2>&1
 0 3 * * 0 cd /root/sourcelibrary && flock -n /tmp/sl-books-catalog-full.lock bash -c "set -a; source .env.production.local; set +a; node scripts/workers/sync-books-catalog.mjs --full" >> /var/log/sourcelibrary/books-catalog-sync.log 2>&1
 0 3 * * * cd /root/sourcelibrary && flock -n /tmp/sl-hires-gallery.lock bash -c "set -a; source .env.production.local; set +a; node --import tsx scripts/workers/backfill-hires-gallery.mjs --batch=2000 --concurrency=3" >> /var/log/sourcelibrary/hires-gallery.log 2>&1
-0 */3 * * * cd /root/sourcelibrary && flock -n /tmp/sl-social-post.lock bash -c "set -a; source .env.production.local; set +a; node scripts/workers/cron-caller.mjs social-post" >> /var/log/sourcelibrary/cron-caller.log 2>&1
 0 4 * * * cd /root/sourcelibrary && flock -n /tmp/sl-thumb-regen.lock bash -c "set -a; source .env.production.local; set +a; node scripts/tmp-regen-page-thumbs.mjs --limit=200" >> /var/log/sourcelibrary/thumb-regen.log 2>&1
 0 */4 * * * /root/moltbook-heartbeat.sh
 0 4 * * * /root/sourcelibrary/scripts/workers/backup-books.sh >> /var/log/sourcelibrary/backup-books.log 2>&1
@@ -20,7 +18,7 @@
 15 5 * * * cd /root/sourcelibrary && flock -n /tmp/sl-prewarm.lock bash -c "set -a; source .env.production.local; set +a; node scripts/maintenance/prewarm-browse.mjs" >> /var/log/sourcelibrary/prewarm-browse.log 2>&1
 */2 * * * * cd /root/sourcelibrary && flock -n /tmp/sl-scheduler.lock bash -c "set -a; source .env.production.local; set +a; node scripts/workers/scheduler.mjs" >> /var/log/sourcelibrary/scheduler.log 2>&1
 30 3 * * * cd /root/sourcelibrary && flock -n /tmp/sl-entity-sync.lock bash -c "set -a; source .env.production.local; set +a; node scripts/workers/sync-entities.mjs" >> /var/log/sourcelibrary/entity-sync.log 2>&1
-30 */4 * * * cd /root/sourcelibrary && flock -n /tmp/sl-embed-gemini.lock bash -c "set -a; source .env.production.local; set +a; export GEMINI_API_KEY=\$GEMINI_API_KEY_TIER3 && node scripts/workers/embed-gemini.mjs --incremental" >> /var/log/sourcelibrary/embed-gemini.log 2>&1
+30 */4 * * * cd /root/sourcelibrary && flock -n /tmp/sl-embed-gemini.lock timeout -k 60 8h bash -c "set -a; source .env.production.local; set +a; export GEMINI_API_KEY=\$GEMINI_API_KEY_TIER3 && node scripts/workers/embed-gemini.mjs --collect; node scripts/workers/embed-gemini.mjs --incremental --batch --max-running 3" >> /var/log/sourcelibrary/embed-gemini.log 2>&1
 30 4 * * * cd /root/sourcelibrary && flock -n /tmp/sl-snapshot.lock bash -c "set -a; source .env.production.local; set +a; node scripts/catalog-coverage/snapshot-stats.mjs" >> /var/log/sourcelibrary/snapshot.log 2>&1
 30 5 * * * cd /root/sourcelibrary && bash -c 'set -a; source .env.production.local; set +a; curl -s -X POST https://sourcelibrary.org/api/admin/cache-probe -H "Authorization: Bearer $CRON_SECRET"' >> /var/log/sourcelibrary/cache-probe.log 2>&1
 45 1,3,5,7,9,11,13,15,17,19,21,23 * * * cd /root/sourcelibrary && flock -n /tmp/sl-books-catalog-sync.lock bash -c "set -a; source .env.production.local; set +a; node scripts/workers/sync-books-catalog.mjs" >> /var/log/sourcelibrary/books-catalog-sync.log 2>&1
@@ -115,6 +113,8 @@
 30 5 * * * cd /root/sourcelibrary && [ -f scripts/enrichment/backfill-thesaurus-author-locations.mjs ] && flock -n /tmp/sl-thesaurus-loc.lock bash -c "set -a; source .env.production.local; set +a; node scripts/enrichment/backfill-thesaurus-author-locations.mjs --write-books" >> /var/log/sourcelibrary/geocode-locations.log 2>&1
 0 9 * * * cd /root/sourcelibrary && flock -n /tmp/sl-newsletter-refresh.lock bash -c "set -a; source .env.production.local; set +a; node scripts/workers/refresh-newsletter-audience.mjs" >> /var/log/sourcelibrary/newsletter-refresh.log 2>&1
 45 5 * * * cd /root/sourcelibrary && flock -n /tmp/sl-metrics-snapshot.lock bash -c "set -a; source .env.production.local; set +a; node scripts/analytics/snapshot-metrics.mjs" >> /var/log/sourcelibrary/metrics-snapshot.log 2>&1
+# Per-book monthly book use, counted following COUNTER 5.1 definitions (#820): stores the previous month in counter_book_monthly. ~15 s, read-only on the logs.
+30 6 2 * * cd /root/sourcelibrary && flock -n /tmp/sl-counter-monthly.lock bash -c "set -a; source .env.production.local; set +a; node scripts/analytics/counter-book-monthly.mjs" >> /var/log/sourcelibrary/counter-book-monthly.log 2>&1
 # Library dashboard breakdowns for /admin (#3943): languages, ladder, next step, pipeline series. ~55 s, read-only.
 55 5 * * * cd /root/sourcelibrary && flock -n /tmp/sl-library-dashboard.lock bash -c "set -a; source .env.production.local; set +a; node scripts/analytics/snapshot-library-dashboard.mjs" >> /var/log/sourcelibrary/library-dashboard.log 2>&1
 # On-mission acquisition: daily bounded batch (USTC gap -> IA/e-rara -> verify -> import hidden)
@@ -178,7 +178,17 @@
 # Own lock and state file (hetzner-state.json), so it never clobbers the Scaleway pass. Guarded on the
 # rule module so the line is inert until #5736 is on main.
 25 * * * * cd /root/sourcelibrary && [ -f scripts/lib/infra-lease.mjs ] && flock -w 600 /tmp/sl-hetzner-lease.lock bash -c "set -a; source .env.production.local; [ -f /root/.hcloud.env ] && source /root/.hcloud.env; set +a; node scripts/maintenance/gpu-lease-watchdog.mjs --hetzner --apply" >> /var/log/sourcelibrary/hetzner-lease-watchdog.log 2>&1
-*/30 * * * * bash /root/sourcelibrary/scripts/workers/syriac-kraken-relaunch.sh >> /root/syriac-kraken/relaunch.log 2>&1 # syriac-kraken-4883 (remove when the lane is done)
+# Machines (v3 #630): every machine in infrastructure/machines.json, checked against Hetzner Cloud, Scaleway and RunPod
+# once a day (one ntfy alarm when a machine nobody registered exists or a registered one is gone; nothing is stopped),
+# and the database and web boxes' heartbeat over ssh every 5 min (ops_reports machine:<name>; the job boxes push theirs
+# from work-board-push.mjs). Read by situation and /admin/work.
+5 6 * * * cd /root/sourcelibrary && [ -f scripts/maintenance/machines-check.mjs ] && flock -n /tmp/sl-machines-check.lock bash -c "set -a; source .env.production.local; [ -f /root/.hcloud.env ] && source /root/.hcloud.env; [ -f /root/.scaleway.env ] && source /root/.scaleway.env; set +a; node scripts/maintenance/machines-check.mjs" >> /var/log/sourcelibrary/machines-check.log 2>&1
+# Data registry (v3 #716): every MongoDB bookstore collection and Supabase public table against
+# infrastructure/data-registry.json, once a day from metadata reads only (the hidden member over ssh, else a
+# secondary). One ntfy alarm when a collection nobody registered exists or a registered one is gone; nothing is
+# changed. Writes ops_reports data-registry:truth (sizes snapshot + scorecard), read by /admin/system-map.
+35 6 * * * cd /root/sourcelibrary && [ -f scripts/maintenance/data-registry-check.mjs ] && flock -n /tmp/sl-data-registry-check.lock bash -c "set -a; source .env.production.local; [ -f /root/.hcloud.env ] && source /root/.hcloud.env; set +a; timeout 10m node scripts/maintenance/data-registry-check.mjs" >> /var/log/sourcelibrary/data-registry-check.log 2>&1
+*/5 * * * * cd /root/sourcelibrary && [ -f scripts/maintenance/machines-heartbeat.mjs ] && flock -n /tmp/sl-machines-heartbeat.lock bash -c "set -a; source .env.production.local; [ -f /root/.hcloud.env ] && source /root/.hcloud.env; set +a; timeout 4m node scripts/maintenance/machines-heartbeat.mjs --ssh" >> /var/log/sourcelibrary/machines-heartbeat.log 2>&1
 30 5 * * * cd /root/sourcelibrary && flock -n /tmp/sl-subject-index.lock bash -c "set -a; source .env.production.local; set +a; node scripts/maintenance/build-gallery-subject-index.mjs" >> /var/log/sourcelibrary/subject-index.log 2>&1
 # provenance coverage audit (#4613): every page written in the window carries its engine block + content_hash
 40 7 * * * cd /root/sourcelibrary && flock -n /tmp/sl-provenance.lock bash -c "set -a; source .env.production.local; set +a; node scripts/audit/provenance-coverage.mjs --days=2" >> /var/log/sourcelibrary/provenance-coverage.log 2>&1
@@ -186,6 +196,8 @@
 10 2 * * 0 cd /root/sourcelibrary && [ -f scripts/audit/provenance-grade-summary.mjs ] && flock -n /tmp/sl-provenance-summary.lock bash -c "set -a; source .env.production.local; set +a; node scripts/audit/provenance-grade-summary.mjs --apply" >> /var/log/sourcelibrary/provenance-grade-summary.log 2>&1
 # pipeline-hold drift audit (committed in crontab.production since #4919 but never installed; installed 2026-09-28)
 55 7 * * * cd /root/sourcelibrary && [ -f scripts/audit/pipeline-hold-drift.mjs ] && flock -n /tmp/sl-hold-drift.lock bash -c "set -a; source .env.production.local; set +a; node scripts/audit/pipeline-hold-drift.mjs --alert" >> /var/log/sourcelibrary/pipeline-hold.log 2>&1
+# preview-stub census (#1054): live books at complete/archive_complete with under 50% of pages read; should fall as the first-read lanes read the held stubs; exits 1 when it rises (state file beside the log)
+5 8 * * * cd /root/sourcelibrary && [ -f scripts/audit/preview-stub-census.mjs ] && flock -n /tmp/sl-preview-stub-census.lock bash -c "set -a; source .env.production.local; set +a; node scripts/audit/preview-stub-census.mjs" >> /var/log/sourcelibrary/preview-stub-census.log 2>&1
 # mark-stale-translations.mjs --apply (#4927): installed 2026-09-30 (was absent 2026-09-19..30 despite the template)
 45 4 * * 0 cd /root/sourcelibrary && flock -n /tmp/sl-clip-index.lock bash -c "set -a; source .env.production.local; set +a; node scripts/audit/clip-index-integrity.mjs" >> /var/log/sourcelibrary/clip-index-integrity.log 2>&1
 # Translation Card status vs its own entries (#4575): EMPTY_PRIOR must be 0 (exit 1 otherwise); NPK_COMPLETE listed. Read-only. NOT YET INSTALLED.
@@ -230,16 +242,21 @@
 # spend-daily.mjs --week and posts ONE comment on #5743, at most 5 numbered cuts with recommended defaults, which
 # /admin/work lists under WAITING ON YOU. It never stops, deletes or changes anything. Brief: scripts/audit/spend-weekly-brief.md
 30 6 * * 1 [ -f /root/sourcelibrary/scripts/audit/spend-weekly-brief.md ] && /root/bin/claude-job.sh start waste-review-weekly-$(date -u +\%Y\%m\%d) /root/sourcelibrary/scripts/audit/spend-weekly-brief.md >> /var/log/sourcelibrary/spend-weekly.log 2>&1
+# Weekly efficiency review (v3#628), Mondays 12:00, after the cut list above and the laptop's subscription report: a
+# headless claude job (subscription; no API spend) reads both, digs into ONE area no recent review looked at, and posts
+# ONE comment on v3#633 plus a file in the ops repo. Open-ended on purpose. It never stops, deletes or changes anything.
+# Brief: scripts/audit/efficiency-review-brief.md
+0 12 * * 1 [ -f /root/sourcelibrary/scripts/audit/efficiency-review-brief.md ] && /root/bin/claude-job.sh start efficiency-review-$(date -u +\%Y\%m\%d) /root/sourcelibrary/scripts/audit/efficiency-review-brief.md >> /var/log/sourcelibrary/efficiency-review.log 2>&1
 # pipeline_next daily audit + flow snapshot (#5478); read-only + one ops_reports row
 45 6 * * * cd /root/sourcelibrary && [ -f scripts/audit/pipeline-next-step-audit.mjs ] && flock -n /tmp/sl-pipeline-next-audit.lock bash -c "set -a; source .env.production.local; set +a; node scripts/audit/pipeline-next-step-audit.mjs --apply" >> /var/log/sourcelibrary/pipeline-next-audit.log 2>&1
 # RETIRED 2026-11-08 (#8283): #4523 driver finished (/root/leaf-break/DONE-4523 exists). Was: */10 * * * * /root/leaf-break/fullrun-4523-watchdog.sh  # #4523 driver watchdog, remove when DONE-4523 exists
-# #5600 RunPod watchdog: terminates sl-5600-* pods past the deadline in their name or with no new output for 30 min (job paddle-zh-5600c, remove when the lane is done)
-*/10 * * * * flock -n /tmp/sl-runpod-watchdog.lock node --env-file=/root/sourcelibrary/.env.production.local /root/paddle-zh-5600/code/scripts/maintenance/runpod-pod-watchdog.mjs --apply >> /var/log/sourcelibrary/runpod-pod-watchdog.log 2>&1
-# #5600 Paddle fleet cycle (job paddle-zh-5600d; exits by itself when fleet-state status is done/stopped; stop: touch /root/paddle-zh-5600/STOP; remove when the lane is done)
-*/10 * * * * /root/paddle-zh-5600/fleet-cron.sh >> /var/log/sourcelibrary/paddle-zh-fleet.log 2>&1
+# RETIRED 2026-11-26 (v3#1131): #5600 RunPod watchdog and Paddle fleet cycle. /root/paddle-zh-5600 is gone: the watchdog failed MODULE_NOT_FOUND every 10 min since 2026-11-12 with 0 pods, and the fleet line (status done since 2026-10-05) was commented out on live 2026-11-11. Was: */10 runpod-pod-watchdog.mjs --apply; */10 /root/paddle-zh-5600/fleet-cron.sh
 # #5705 work board (/admin/work): push this box's claude-job state + the GitHub side to ops_reports every 10 min. Script lands on main with the #5705 PR; until then this logs 'Cannot find module'.
 */10 * * * * flock -n /tmp/sl-work-board.lock bash -c 'cd /root/sourcelibrary && node --env-file=.env.production.local scripts/maintenance/work-board-push.mjs --box hetzner; node --env-file=.env.production.local scripts/maintenance/work-board-push.mjs --github' >> /var/log/sourcelibrary/work-board.log 2>&1
 7,22,37,52 * * * * cd /root/sourcelibrary && [ -f scripts/audit/vercel-prod-watch.mjs ] && flock -n /tmp/sl-vercel-prod-watch.lock bash -c "set -a; source .env.production.local; set +a; VERCEL_TOKEN=\$VERCEL_API_TOKEN node scripts/audit/vercel-prod-watch.mjs" >> /var/log/sourcelibrary/vercel-prod-watch.log 2>&1  # #5708
+# ntfy topic lock check (#444): an anonymous post and read of the alarm topic must both be refused. NOT LOCKED until
+# Derek reserves the topic (no page); after that, an accepted anonymous request pages HIGH once a day.
+41 6 * * * cd /root/sourcelibrary && [ -f scripts/audit/ntfy-topic-locked.mjs ] && flock -n /tmp/sl-ntfy-topic-locked.lock timeout 5m node --env-file=/root/sourcelibrary/.env.production.local scripts/audit/ntfy-topic-locked.mjs >> /var/log/sourcelibrary/ntfy-topic-locked.log 2>&1
 50 4 * * * cd /root/sourcelibrary && flock -n /tmp/sl-printed-page.lock bash -c "set -a; source .env.production.local; set +a; node scripts/maintenance/backfill-printed-page-4291.mjs --apply --ocr-since=26h" >> /var/log/sourcelibrary/printed-page.log 2>&1
 # RETIRED 2026-10-24 (dead: chained lane gated NO-GO since 10-10, drivers logged false enrols; #5469) */10 * * * * cd /root/sourcelibrary && flock -n /tmp/translate300.lock timeout 900 node --env-file=/root/sourcelibrary/.env.production.local /root/translate300/driver.mjs >> /root/translate300/cron.log 2>&1  # translate-300 (#5467 follow-on, Derek 2026-10-04)
 # RETIRED 2026-10-24 (dead: chained lane gated NO-GO since 10-10, drivers logged false enrols; #5469) */15 * * * * /root/claude-jobs/chain-translate-next.sh >> /root/claude-jobs/chain-translate-next.log 2>&1  # starts translate-next-5467 when translate-300 finishes (#5467)
@@ -249,15 +266,18 @@
 */15 * * * * cd /root/sourcelibrary && [ -f scripts/workers/lib/enrich-batch-lane.mjs ] && flock -n /tmp/sl-enrich-batch.lock bash -c "set -a; source .env.production.local; set +a; node scripts/workers/enrich-worker.mjs --batch --limit=0" >> /var/log/sourcelibrary/enrich-batch.log 2>&1
 40 * * * * cd /root/sourcelibrary && [ -f scripts/workers/lib/enrich-batch-lane.mjs ] && flock -w 600 /tmp/sl-enrich-batch.lock bash -c "set -a; source .env.production.local; set +a; node scripts/workers/enrich-worker.mjs --batch --limit=200 --max-usd=10" >> /var/log/sourcelibrary/enrich-batch.log 2>&1
 
-# Morning ntfy digest (#6181): the ONE default-priority message of the day — jobs landed / not landed on both boxes,
+# Morning ntfy digest (#6181), SILENT (priority min) since #1431: the 07:23 brief is the one morning message with sound. Jobs landed / not landed on both boxes,
 # yesterday's spend vs the dial + envelopes near cap, decisions waiting, stuck jobs, tier:hold count. Read-only.
 # 06:00 UTC = 08:00 Europe/Amsterdam in summer (CEST). After the clocks go back (last Sunday of October) it arrives
 # at 07:00 CET — move it to 07:00 UTC for winter if Derek wants 08:00 local year-round. Crontab here is UTC.
 0 6 * * * cd /root/sourcelibrary && [ -f scripts/maintenance/ntfy-morning-digest.mjs ] && flock -n /tmp/sl-morning-digest.lock node --env-file=/root/sourcelibrary/.env.production.local scripts/maintenance/ntfy-morning-digest.mjs >> /var/log/sourcelibrary/morning-digest.log 2>&1
 # Morning brief (v3#379): five lines for Derek's phone, 07:23 Europe/Amsterdam, to the same ntfy topic as the digest
-# above (sourcelibrary-uptime: the one topic his phone and every agent already read). Cron here is UTC with no
+# above (the ntfy alarm topic: the one his phone and every agent already read). Cron here is UTC with no
 # CRON_TZ, so it fires at 05:23Z and 06:23Z and only the run that is 07h in Amsterdam sends (summer 05:23Z, winter 06:23Z).
 23 5,6 * * * cd /root/sourcelibrary && [ -f scripts/maintenance/situation.mjs ] && flock -n /tmp/sl-morning-brief.lock node --env-file=/root/sourcelibrary/.env.production.local scripts/maintenance/situation.mjs --brief --send --at-local=7 --tz=Europe/Amsterdam >> /var/log/sourcelibrary/morning-brief.log 2>&1
+# The same brief, hourly, to ops_reports `brief:latest` for the block on top of /admin/work (v3#404). --push only:
+# it never sends to ntfy. Read-only apart from that one document; $0.
+17 * * * * cd /root/sourcelibrary && [ -f scripts/maintenance/situation.mjs ] && flock -n /tmp/sl-brief-push.lock node --env-file=/root/sourcelibrary/.env.production.local scripts/maintenance/situation.mjs --brief --push >> /var/log/sourcelibrary/brief-push.log 2>&1
 #REPLACED-7683 40 4 * * * f=/root/sourcelibrary/scripts/workers/disk-steward.sh; [ -x $f ] && $f --apply >> /var/log/sourcelibrary/disk-steward.log 2>&1 # move idle /root folders to the volume + reap merged worktrees (#6223)
 
 # Decision queue drainer (#6258): acts on PR answers from /platform/admin/decisions
@@ -266,7 +286,7 @@
 */5 * * * * cd /root/sourcelibrary && flock -n /tmp/sl-decisions.lock bash -c "set -a; source .env.production.local; set +a; node scripts/maintenance/decision-answers-drain.mjs" >> /var/log/sourcelibrary/decisions-drain.log 2>&1
 # Paid-vs-got HOURLY batch collection check (#6276, installed 2026-10-08): Gemini-side ledger, read-only, no model call
 25 * * * * cd /root/sourcelibrary && [ -f scripts/audit/paid-vs-got.mjs ] && flock -n /tmp/sl-paid-vs-got-hourly.lock bash -c "set -a; source .env.production.local; set +a; node scripts/audit/paid-vs-got.mjs --collection-only --apply" >> /var/log/sourcelibrary/paid-vs-got-hourly.log 2>&1
-*/20 * * * * /root/tengyur-cli-6361/watchdog.sh  # #6361 driver watchdog + stage-2 chain + daily comment; removes itself at DONE-STAGE2
+# RETIRED 2026-11-26 (v3#1131): #6361 Tengyur CLI watchdog. Both stages were applied 2026-10-10/11 (23,627 of 23,629 pages); the line exited at its STOP every 20 min since. Was: */20 * * * * /root/tengyur-cli-6361/watchdog.sh
 # climits: poll all four Claude accounts every 5 min; history + latest.json in /root/.claude-limits (sourcelibrary #6360)
 */5 * * * * /usr/local/bin/climits check --quiet >> /var/log/climits.log 2>&1
 */15 * * * * python3 -W ignore /root/agy-quota/meter.py >> /root/agy-quota/meter.log 2>&1  # agy quota meter, #6331/#6375, passive, 0 calls
@@ -280,6 +300,21 @@
 */30 * * * * f=/root/sourcelibrary/scripts/workers/spare-lane.py; [ -f $f ] && /usr/bin/python3 $f >> /var/log/sourcelibrary/spare-lane.log 2>&1  # #6395
 # Box mesh (#6360): copy the climits meter to cloudlayer and l7a a minute after it runs, so each box can refuse a start on an account at >= 90% weekly. Pages once if a box is unreachable for 30 min. scripts/workers/box.sh
 1-59/5 * * * * [ -x /root/bin/box.sh ] && /root/bin/box.sh push-limits >> /var/log/box-mesh.log 2>&1
+# Subscription waste (v3 #1488): append every meter read to /root/subscription-meters/history.jsonl (Claude: climits'
+# latest.json, with reset and ok|blind; agy: each login home through agy-guard, every 10 min and every run in the 30 min
+# before a stated reset). 0 tokens. 3 min after climits. The report: end-of-window records + the weekly line ->
+# ops_reports subscription-waste:latest (and subscription-waste:week:<date> on Sundays, read by the 06:47 weekly email).
+3-59/5 * * * * export PATH=/usr/local/bin:/usr/bin:/bin; f=/root/sourcelibrary/scripts/maintenance/subscription-meter-log.mjs; [ -f $f ] && cd /root && flock -n /tmp/sl-subscription-meters.lock timeout 4m node --no-warnings $f >> /var/log/sourcelibrary/subscription-meters.log 2>&1
+20 6 * * * export PATH=/usr/local/bin:/usr/bin:/bin; f=/root/sourcelibrary/scripts/maintenance/subscription-waste-report.mjs; [ -f $f ] && cd /root/sourcelibrary && timeout 10m node --no-warnings --env-file=.env.production.local $f --push >> /var/log/sourcelibrary/subscription-waste.log 2>&1
+# Pipeline cost per book and runway (v3 #1577): this box's agy/Claude tokens per stage for the last 8 days -> ops_reports
+# spend-vs-output:<box>:<day>, read by main's Monday pipeline-runway line. Reads local logs, calls no model.
+15 2 * * 1 flock -n /tmp/sl-spend-vs-output.lock nice -n 19 bash -c 'cd /root/sourcelibrary && timeout 30m node --env-file=.env.production.local scripts/analytics/spend-vs-output.mjs --box=main --days=8 --apply' >> /var/log/sourcelibrary/spend-vs-output.log 2>&1
+# v3 #1585: the same rows daily (yesterday and today), with the calls each lane log ties to a book, for the
+# per-book cost ledger (book-cost-ledger.mjs on l7a, 06:10). Reads local logs, calls no model.
+#STAGED(#1585) 5 5 * * * flock -n /tmp/sl-spend-vs-output.lock nice -n 19 bash -c 'cd /root/sourcelibrary && timeout 20m node --env-file=.env.production.local scripts/analytics/spend-vs-output.mjs --box=main --days=2 --apply' >> /var/log/sourcelibrary/spend-vs-output.log 2>&1
+# ...and the weekly row itself: prices every box's rows, divides by pages written, and prices the backlog from the
+# 06:45 pipeline_next_daily row -> ops_reports pipeline-runway:<day>, read by /admin/spend. Calls no model.
+20 7 * * 1 flock -n /tmp/sl-pipeline-runway.lock nice -n 19 bash -c 'cd /root/sourcelibrary && timeout 30m node --env-file=.env.production.local scripts/maintenance/pipeline-runway.mjs --apply' >> /var/log/sourcelibrary/pipeline-runway.log 2>&1
 # Weekly cover-frame backfill (#6010, Derek 2026-10-10): writes only books.thumbnail_frame diffs, sweep_log per write; undo: --rollback --apply
 30 1 * * 0 cd /root/sourcelibrary && flock -n /tmp/sl-cover-frame-backfill.lock bash -c "set -a; source .env.production.local; set +a; node scripts/maintenance/cover-frame-backfill.mjs --apply" >> /var/log/sourcelibrary/cover-frame-backfill.log 2>&1
 # #6420 lane D: weekly convergent audit (Opus + Gemini 3.7 CLI, 60 random non-English books + 20 lane-B pages), posts on #6420. Added 2026-10-10 by job convergent-ocr-6420; runs once the PR lands on main.
@@ -303,6 +338,9 @@
 */30 * * * * cd /root/sourcelibrary && [ -f scripts/maintenance/gex45-idle-alert.sh ] && flock -n /tmp/sl-gex45-idle.lock bash scripts/maintenance/gex45-idle-alert.sh >> /var/log/sourcelibrary/gex45-idle-alert.log 2>&1
 # Synthetic search probe (#2049 check 6); source: infrastructure/hetzner-crontab
 4,19,34,49 * * * * cd /root/sourcelibrary && P=scripts/audit/search-probe.mjs && { [ -f "$P" ] || P=/mnt/HC_Volume_105839809/jobs/search-evals/probe/search-probe.mjs; } && flock -n /tmp/sl-search-probe.lock timeout 600 node "$P" >> /var/log/sourcelibrary/search-probe.log 2>&1
+# Fixed speed probe (#896, part of #834): the same four requests (a book page, a reader page, a search, an MCP call), cached and origin, every 15 min;
+# JSONL /var/log/sourcelibrary/speed-probe.jsonl; read: node scripts/audit/speed-probe.mjs report. No ntfy, no model call, ~400 Vercel invocations/day.
+9,24,39,54 * * * * cd /root/sourcelibrary && [ -f scripts/audit/speed-probe.mjs ] && flock -n /tmp/sl-speed-probe.lock timeout 300 node scripts/audit/speed-probe.mjs >> /var/log/sourcelibrary/speed-probe.log 2>&1
 # english-served-divergence weekly (#7100, PR 7103), approved 2026-10-21; inert until the script is on main
 35 5 * * 0 cd /root/sourcelibrary && [ -f scripts/audit/english-served-divergence.mjs ] && flock -n /tmp/sl-english-served.lock bash -c "set -a; source .env.production.local; set +a; node scripts/audit/english-served-divergence.mjs --seed \$(date +\%G\%V) --max-probes 200 --file-issue --json /var/log/sourcelibrary/english-served-divergence-last.json" >> /var/log/sourcelibrary/english-served-divergence.log 2>&1
 # Attack canary (weekly, Mon 06:43, #4476): plays each blocked scraper trick and each visitor that must pass, on every host; ntfy only on change. 30 min after the crawl canary. scripts/workers/attack-canary.mjs
@@ -341,23 +379,28 @@
 */15 * * * * export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin; f=/root/sourcelibrary/scripts/batch/siku-translate-lane.mjs; [ -f $f ] && cd /root/sourcelibrary && flock -n /tmp/siku-lane.lock timeout 4h node --no-warnings --env-file=.env.production.local $f run --apply --max-minutes=180 --max-pages=100000 --parallel=6 >> /var/log/sourcelibrary/siku-lane.log 2>&1  # #5600  (2026-10-29 PR #7745: waves read 180 min then drain; every 15 min under flock. Was hourly, 4000/wave)
 # Edge stops, daily (05:41): what Cloudflare stopped yesterday and the day before, one doc per UTC day in analytics_edge_daily (#7585). No alerts.
 41 5 * * * cd /root/sourcelibrary && flock -n /tmp/sl-edge-stops.lock bash -c "set -a; source .env.production.local; set +a; node scripts/workers/edge-stops-daily.mjs" >> /var/log/sourcelibrary/edge-stops.log 2>&1
+# Edge traffic log, daily (05:53, v3 #763): every request Cloudflare saw yesterday and the day before, per host, by client class, outcome and path, one doc per UTC day in analytics_edge_log. Cloudflare keeps 31 days, so this is the only older record. A day that reads zero for sourcelibrary.org is not written: exit 2 and ntfy. Separate from edge-stops so a failure here cannot cost the stops total. Needs CLOUDFLARE_API_TOKEN_READ.
+53 5 * * * cd /root/sourcelibrary && flock -n /tmp/sl-edge-traffic-log.lock bash -c "set -a; source .env.production.local; set +a; node scripts/workers/edge-traffic-log.mjs" >> /var/log/sourcelibrary/edge-traffic-log.log 2>&1
+# Edge cache share, daily (05:35, v3 #1051): how much HTML on sourcelibrary.org Cloudflare's cache answered yesterday and the day before (book pages apart, box pages from the Worker's counters, upper tier, miss time to first byte, 5xx to visitors), one ops_reports row per UTC day (edge-cache-<day>), read by the 06:00 morning digest. One high ntfy page a day at most when a full day's book-page share falls under 0.4 x its 14-day median; a day Cloudflare did not answer is "no reading", exit 2. Reads only. Needs CLOUDFLARE_API_TOKEN_READ, CF_ANALYTICS_TOKEN.
+35 5 * * * cd /root/sourcelibrary && [ -f scripts/workers/edge-cache-daily.mjs ] && flock -n /tmp/sl-edge-cache-daily.lock bash -c "set -a; source .env.production.local; set +a; node scripts/workers/edge-cache-daily.mjs" >> /var/log/sourcelibrary/edge-cache-daily.log 2>&1
 # Reader-request lane (#7599): see scripts/workers/crontab.production for the full comment
 5 1-23/2 * * * export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin AGY_HOME=/root/.agy-james; f=/root/sourcelibrary/scripts/batch/reader-request-lane.mjs; [ -f $f ] && cd /root/sourcelibrary && flock -n /tmp/reader-request-lane.lock timeout 110m node --no-warnings --env-file=.env.production.local $f run --out=/data/scratch/sl/reader-request-lane/$(date +\%F-\%H) --max-pages=200 --apply >> /var/log/sourcelibrary/reader-request-lane.log 2>&1  # #7599
 # agy CLI enrichment (#7628): the same summary + index + chapters on Gemini 3.8 Flash through the subscription, one
 # conversation per book, $0 API. Each book is claimed in enrich_batch_books before its call, so the batch lane above
-# skips it; a book that fails here is handed back to the batch lane (the fallback). Stops at 4,000 model requests a day
-# (job ledger AGY_JOB=enrich-agy; a request is one message of up to 150K characters; raised from 600 on 2026-11-10 at
-# Derek's ask, when 600 a day finished ~40 books and the pools stood at 13-35% of their week), when the chosen pool's
+# skips it; a book that fails here is handed back to the batch lane (the fallback). Stops at 600 model requests a day
+# (job ledger AGY_JOB=enrich-agy; a request is one message of up to 150K characters; raised from 600 to 4,000 on
+# 2026-11-10 at Derek's ask, when 600 a day finished ~40 books; back to 600 on 2026-11-29 at Derek's ask, after
+# enrichment took ~87% of main's measured agy tokens and the pools emptied in ~40 hours, v3#1320), when the chosen pool's
 # weekly bucket is under the other lanes' reserve (agy-pools.mjs LANE_RESERVES, #7911) or its 5-hour bucket under 25%,
 # and at the first quota reply. The pool floors, not the request cap, are what protect the other lanes. Guarded on the lane module so the line is inert until it is on main.
-35 */2 * * * export PATH=/usr/local/bin:/usr/bin:/bin; cd /root/sourcelibrary && [ -f scripts/workers/lib/enrich-agy-lane.mjs ] && flock -n /tmp/sl-enrich-agy.lock timeout 2h bash -c "set -a; source .env.production.local; set +a; node scripts/workers/enrich-worker.mjs --agy --limit=300 --max-calls-day=4000 --deadline-min=110 --concurrency=3" >> /var/log/sourcelibrary/enrich-agy.log 2>&1
+35 */2 * * * export PATH=/usr/local/bin:/usr/bin:/bin; cd /root/sourcelibrary && [ -f scripts/workers/lib/enrich-agy-lane.mjs ] && flock -n /tmp/sl-enrich-agy.lock timeout 2h bash -c "set -a; source .env.production.local; set +a; node scripts/workers/enrich-worker.mjs --agy --limit=300 --max-calls-day=600 --deadline-min=110 --concurrency=3" >> /var/log/sourcelibrary/enrich-agy.log 2>&1
 # Claude transcripts -> restic (Hetzner Object Storage), never pruned; sourcelibrary #7673 (2026-10-29)
-30 3 * * * /root/restic-transcripts.sh
+30 3 * * * f=/root/sourcelibrary/scripts/workers/restic-transcripts.sh; [ -x $f ] || f=/root/restic-transcripts.sh; $f  # v3#367: the repo copy once on main, else the hand copy
 # ft-search nightly (#7598): one batch per account per day; applies itself, pages ntfy. Wrapped (v3#376, Derek yes
 # 2026-11-15): a failure BEFORE nightly.sh (cd, fetch, reset) used to go to cron mail only; now the whole chain
 # writes to nightly.log and a non-zero exit logs one FAILED line and pages ntfy high.
-30 1 * * * export PATH=/usr/local/bin:/usr/bin:/bin; { cd /root/ft-code && git fetch -q origin main && git reset -q --hard origin/main && ENV_FILE=/root/sourcelibrary/.env.production.local FT_CAPW=70 FT_PARALLEL=6 sh scripts/ft-search/nightly.sh /root/.claude-team team@sourcelibrary.org 1500; } >> /root/ft-batches/nightly.log 2>&1 || { rc=$?; echo "$(date -u +\%FT\%TZ) ft nightly 01:30Z team@ FAILED, exit $rc (before or inside nightly.sh; v3 376)" >> /root/ft-batches/nightly.log; curl -s -m 20 -H "Priority: high" -H "Title: FT nightly failed: 01:30Z team@" -d "ft-search nightly (01:30Z team@) exited $rc on main before or inside nightly.sh. Read /root/ft-batches/nightly.log (v3#376, #7598)" https://ntfy.sh/sourcelibrary-uptime >/dev/null; }
-30 13 * * * export PATH=/usr/local/bin:/usr/bin:/bin; { cd /root/ft-code && git fetch -q origin main && git reset -q --hard origin/main && ENV_FILE=/root/sourcelibrary/.env.production.local FT_CAPW=70 FT_PARALLEL=6 sh scripts/ft-search/nightly.sh /root/.claude-derek derek@sourcelibrary.org 1500; } >> /root/ft-batches/nightly.log 2>&1 || { rc=$?; echo "$(date -u +\%FT\%TZ) ft nightly 13:30Z derek@ FAILED, exit $rc (before or inside nightly.sh; v3 376)" >> /root/ft-batches/nightly.log; curl -s -m 20 -H "Priority: high" -H "Title: FT nightly failed: 13:30Z derek@" -d "ft-search nightly (13:30Z derek@) exited $rc on main before or inside nightly.sh. Read /root/ft-batches/nightly.log (v3#376, #7598)" https://ntfy.sh/sourcelibrary-uptime >/dev/null; }
+30 1 * * * export PATH=/usr/local/bin:/usr/bin:/bin; { cd /root/ft-code && git fetch -q origin main && git reset -q --hard origin/main && ENV_FILE=/root/sourcelibrary/.env.production.local FT_CAPW=70 FT_PARALLEL=6 sh scripts/ft-search/nightly.sh /root/.claude-team team@sourcelibrary.org 1500; } >> /root/ft-batches/nightly.log 2>&1 || { rc=$?; echo "$(date -u +\%FT\%TZ) ft nightly 01:30Z team@ FAILED, exit $rc (before or inside nightly.sh; v3 376)" >> /root/ft-batches/nightly.log; bash /root/sourcelibrary/scripts/lib/ntfy.sh -s -m 20 -H "Priority: high" -H "Title: FT nightly failed: 01:30Z team@" -d "ft-search nightly (01:30Z team@) exited $rc on main before or inside nightly.sh. Read /root/ft-batches/nightly.log (v3#376, #7598)" >/dev/null; }
+30 13 * * * export PATH=/usr/local/bin:/usr/bin:/bin; { cd /root/ft-code && git fetch -q origin main && git reset -q --hard origin/main && ENV_FILE=/root/sourcelibrary/.env.production.local FT_CAPW=70 FT_PARALLEL=6 sh scripts/ft-search/nightly.sh /root/.claude-derek derek@sourcelibrary.org 1500; } >> /root/ft-batches/nightly.log 2>&1 || { rc=$?; echo "$(date -u +\%FT\%TZ) ft nightly 13:30Z derek@ FAILED, exit $rc (before or inside nightly.sh; v3 376)" >> /root/ft-batches/nightly.log; bash /root/sourcelibrary/scripts/lib/ntfy.sh -s -m 20 -H "Priority: high" -H "Title: FT nightly failed: 13:30Z derek@" -d "ft-search nightly (13:30Z derek@) exited $rc on main before or inside nightly.sh. Read /root/ft-batches/nightly.log (v3#376, #7598)" >/dev/null; }
 
 # Pipeline now (#7759): this box's cron lanes, agy pools and lane switches -> ops_reports, rendered at /admin/pipeline/now.
 7 * * * * export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin; f=/root/sourcelibrary/scripts/maintenance/pipeline-now-push.mjs; [ -f $f ] && cd /root/sourcelibrary && flock -n /tmp/sl-pipeline-now.lock timeout 10m node --no-warnings --env-file=.env.production.local $f --box hetzner >> /var/log/sourcelibrary/pipeline-now.log 2>&1  # /admin/pipeline/now (#7759)
@@ -405,3 +448,65 @@
 30 5 * * * cd /root/sourcelibrary && [ -f scripts/audit/page-count-audit.mjs ] && flock -n /tmp/sl-page-count-audit.lock bash -c 'set -a; source .env.production.local; set +a; node scripts/audit/page-count-audit.mjs --file-issue --history /var/log/sourcelibrary/page-count-audit-history.jsonl --json /var/log/sourcelibrary/page-count-audit-last.json' >> /var/log/sourcelibrary/page-count-audit.log 2>&1
 # translation-state audit weekly (v2#5290): rung recount + every public headline vs readable_in_english; ONE issue "Translation state audit: …" on v3, closed by the next PASS. Reads only, no model call. Inert until #117 (count-up 0 on /about) is on main. Installed 2026-11-12 by job dec-boxes-90 (#90).
 35 5 * * 1 cd /root/sourcelibrary && grep -q 'count-up counter' scripts/lib/translation-state-audit.mjs && flock -n /tmp/sl-translation-state-audit.lock bash -c "set -a; source .env.production.local; set +a; node scripts/audit/translation-state-audit.mjs --seed \$(date +\%G\%V) --file-issue --json /var/log/sourcelibrary/translation-state-audit-last.json" >> /var/log/sourcelibrary/translation-state-audit.log 2>&1
+# #557 public-domain-day: every 1 January 07:00, publish rights-withheld books whose public-domain date (US and EU) has arrived.
+# List: scripts/maintenance/public-domain-day.json. Idempotent, never the Kloss Collection, $0, no model calls.
+0 7 1 1 * cd /root/sourcelibrary && flock -n /tmp/sl-pd-day.lock bash -c "set -a; source .env.production.local; set +a; node scripts/maintenance/public-domain-day.mjs --apply" >> /var/log/sourcelibrary/public-domain-day.log 2>&1
+
+# Self-hosted MongoDB (v3 #346, #833), both from main over ssh to the three members; SL_DB_SERVERS is the
+# `<member> <address>` file kept outside the repo. Neither writes to a member.
+# Hourly: is each member's own 5-minute alarm check still running? Pages "database alarms: not running" (#824).
+7 * * * * cd /root/sourcelibrary && [ -f infrastructure/mongo-selfhost/alarms/watch-members.sh ] && SL_DB_SERVERS=/mnt/HC_Volume_105839809/jobs/sl-db-capacity/servers.txt flock -n /tmp/sl-db-alarm-watch.lock bash infrastructure/mongo-selfhost/alarms/watch-members.sh >> /var/log/sourcelibrary/db-alarm-watch.log 2>&1
+# Every 5 min: one row of each member's readings into db_metrics (kept 90 days) and a daily file; pages nobody (#838).
+2-59/5 * * * * cd /root/sourcelibrary && [ -f infrastructure/mongo-selfhost/ops/collect.mjs ] && SL_DB_SERVERS=/mnt/HC_Volume_105839809/jobs/sl-db-capacity/servers.txt flock -n /tmp/sl-db-metrics.lock timeout 150 node --env-file=.env.production.local infrastructure/mongo-selfhost/ops/collect.mjs >> /var/log/sourcelibrary/db-metrics.log 2>&1
+# Daily 00:40 UTC, after the members' logs turn over at 00:00: yesterday's slow operations as query shapes (no values
+# leave a member) into db_slow_queries (kept 90 days) for the database page; one GitHub issue for a NEW recurring or
+# reader-facing shape over the threshold, closed by the next clean day; pages nobody (#833 item 2). About 15 s.
+40 0 * * * cd /root/sourcelibrary && [ -f infrastructure/mongo-selfhost/ops/slow-digest.mjs ] && SL_DB_SERVERS=/mnt/HC_Volume_105839809/jobs/sl-db-capacity/servers.txt flock -n /tmp/sl-db-slow-digest.lock timeout 1200 node --env-file=.env.production.local infrastructure/mongo-selfhost/ops/slow-digest.mjs --alert >> /var/log/sourcelibrary/db-slow-queries.log 2>&1
+# Hourly at :12: the hour before's slow operations as single dots (each hour's 200 slowest and a random 100, shapes only,
+# no values leave a member) into db_slow_ops (kept 14 days) for the scatter on the database page; pages nobody (#1469). About 5 s.
+12 * * * * cd /root/sourcelibrary && [ -f infrastructure/mongo-selfhost/ops/slow-points.mjs ] && SL_DB_SERVERS=/mnt/HC_Volume_105839809/jobs/sl-db-capacity/servers.txt flock -n /tmp/sl-db-slow-points.lock timeout 1500 node --env-file=.env.production.local infrastructure/mongo-selfhost/ops/slow-points.mjs >> /var/log/sourcelibrary/db-slow-points.log 2>&1
+# Logging heartbeat (#850 item 6), hourly at :23: did each core kind of analytics row (pageviews, page_read, book_read, searches,
+# shortlink visits, page measures, errors) arrive in the last 6 h, against the same hours of the prior 14 days; and do new rows
+# still carry the visit key. Reads only (about 150 index counts); writes one state doc (system_config logging_heartbeat). Pages the
+# ntfy alarm topic ONCE per outage, a low-priority note when rows return. Exit 0 clean, 1 low, 2 could not run. No model call.
+23 * * * * cd /root/sourcelibrary && [ -f scripts/workers/logging-heartbeat-alert.mjs ] && flock -n /tmp/sl-logging-heartbeat.lock bash -c "set -a; source .env.production.local; set +a; timeout 900 node scripts/workers/logging-heartbeat-alert.mjs" >> /var/log/sourcelibrary/logging-heartbeat.log 2>&1
+
+# The stop for the web-origin Worker (v3 #834, #884, #933): every 5 min, judges the Worker's own counts and sends one staff canary through it; pages on a change of level. It does not change PERCENT. workers/web-origin/README.md "The automatic stop".
+2-59/5 * * * * cd /root/sourcelibrary && flock -n /tmp/sl-web-origin-fallbacks.lock bash -c "set -a; source .env.production.local; set +a; WEB_ORIGIN_PERCENT=100 node scripts/audit/web-origin-fallbacks.mjs" >> /var/log/sourcelibrary/web-origin-fallbacks.log 2>&1
+# The web boxes' own logs (v3 #1000). Every 5 min: 5xx answers and error lines per box over 15 min, read over ssh; pages once on and once off, and when a box's nightly log copy is over 50 h old. infrastructure/web-box/README.md "Logs".
+3-59/5 * * * * cd /root/sourcelibrary && [ -f scripts/audit/web-box-errors.mjs ] && flock -n /tmp/sl-web-box-errors.lock bash -c "set -a; source .env.production.local; source /root/.hcloud.env; set +a; timeout 3m node scripts/audit/web-box-errors.mjs" >> /var/log/sourcelibrary/web-box-errors.log 2>&1
+# Is each web box on `release`, and can it follow the next one (v3 #903 item d). Every 5 min: live release per box against `git ls-remote origin release`; pages when a box is 20 min behind, held, or its deploy timer cannot run. Read-only ssh. infrastructure/web-box/README.md "A box behind release".
+4-59/5 * * * * cd /root/sourcelibrary && [ -f scripts/audit/web-box-release.mjs ] && flock -n /tmp/sl-web-box-release.lock bash -c "set -a; source .env.production.local; source /root/.hcloud.env; set +a; timeout 3m node scripts/audit/web-box-release.mjs" >> /var/log/sourcelibrary/web-box-release.log 2>&1
+# Sign-in outcomes (v3 #1736). Every 15 min: are readers getting in? Reads auth_events sign-ins and email links sent, and /auth/error landings in application_errors; pages once when a rule starts and once when it clears. About 45 KB of Mongo reads a run (about 130 MB a month). Off switch: touch /var/lib/sourcelibrary/signin-outcome-alarm.off. .claude/docs/invariants/alarms-and-probes.md "Sign-in outcomes".
+7-59/15 * * * * cd /root/sourcelibrary && [ -f scripts/audit/signin-outcome-alarm.mjs ] && flock -n /tmp/sl-signin-outcome-alarm.lock bash -c "set -a; source .env.production.local; set +a; timeout 5m node scripts/audit/signin-outcome-alarm.mjs" >> /var/log/sourcelibrary/signin-outcome-alarm.log 2>&1
+# Nightly 01:20 UTC: each web box's access, site-process, deploy and journal logs to the private bucket, carried by main from the box to sl-web-4 (which holds the key); no key on a reader box.
+20 1 * * * cd /root/sourcelibrary && [ -f infrastructure/web-box/ship-logs-from-main.sh ] && flock -n /tmp/sl-web-box-logs.lock timeout 50m bash infrastructure/web-box/ship-logs-from-main.sh sl-web-2 sl-web-3 >> /var/log/sourcelibrary/web-box-logs.log 2>&1
+# Both database boxes silent (v3 #1186): every 5 min, read sl-pg-1's and sl-pg-2's heartbeats from the control topic; page the database page channel when both are over 15 min old (each box already pages for the other). infrastructure/postgres-selfhost/README.md "Alarms".
+3-58/5 * * * * f=/root/sourcelibrary/infrastructure/postgres-selfhost/alarms/pair-watch.sh; [ -x $f ] && flock -n /tmp/sl-pg-pair-watch.lock $f >> /var/log/sourcelibrary/pg-pair-watch.log 2>&1
+# Weekly progress email to Derek (Sundays, after the 05:55 dashboard snapshot): ops repo reports/progress-view/weekly-email.mjs,
+# read-only, one Resend email. Feedback: ops#19. Installed 2026-11-29 at Derek's word.
+47 6 * * 0 cd /root/work/sourcelibrary-ops && git pull -q; cd /root/sourcelibrary && timeout 20m node /root/work/sourcelibrary-ops/reports/progress-view/weekly-email.mjs >> /var/log/sourcelibrary/progress-email.log 2>&1  # weekly progress email (Derek 2026-11-29)
+
+# BEGIN vercel-crons (#1447): the crons that were in vercel.json, run in-process on main by scripts/workers/run-cron-route.mjs
+# (the route's own handler, no web server: the web boxes cannot write). Live since 2026-12-01 22:06Z; vercel.json has no
+# crons any more. /api/cron/warm got no line: it warmed Vercel's own functions and ISR and wrote nothing (#1447).
+# scheduler-liveness is NOT here: it watches main's cron, so it runs off main (infrastructure/gex45-crontab).
+# Collection health scores for the editor's collection list (health_score on collections). Reads/writes Mongo only.
+0 3 * * * cd /root/sourcelibrary && flock -n /tmp/sl-cron-collection-health.lock bash -c "set -a; source .env.production.local; set +a; timeout 10m node --import tsx scripts/workers/run-cron-route.mjs collection-health" >> /var/log/sourcelibrary/cron-collection-health.log 2>&1
+# bph_works.sl_book_id/sl_book_slug from Mongo, for the BPH catalogue's digitised filter. Automation-owned columns
+# (bph-catalogue-disaster-recovery.md: the 04:30 integrity check files them as expected churn). Supabase PATCHes, no spend.
+0 */6 * * * cd /root/sourcelibrary && flock -n /tmp/sl-cron-sync-bph-sl-book-ids.lock bash -c "set -a; source .env.production.local; set +a; timeout 10m node --import tsx scripts/workers/run-cron-route.mjs sync-bph-sl-book-ids" >> /var/log/sourcelibrary/cron-sync-bph-sl-book-ids.log 2>&1
+# library_catalog_records.sl_book_id for every partner with a unified catalogue (Kloss etc.). Supabase PATCHes, no spend.
+30 */6 * * * cd /root/sourcelibrary && flock -n /tmp/sl-cron-sync-catalog-sl-book-ids.lock bash -c "set -a; source .env.production.local; set +a; timeout 10m node --import tsx scripts/workers/run-cron-route.mjs sync-catalog-sl-book-ids" >> /var/log/sourcelibrary/cron-sync-catalog-sl-book-ids.log 2>&1
+# Wikidata portraits and dates on person entities, 150 a run (free public API, 150 ms apart). Before the 03:30 entity sync.
+15 2 * * * cd /root/sourcelibrary && flock -n /tmp/sl-cron-enrich-entities.lock bash -c "set -a; source .env.production.local; set +a; timeout 20m node --import tsx scripts/workers/run-cron-route.mjs enrich-entities" >> /var/log/sourcelibrary/cron-enrich-entities.log 2>&1
+# system_config.storage_stats + metrics_history (R2 bytes from Cloudflare analytics, R2 writes per key family). Read by
+# /api/admin/storage-stats, spend-daily.mjs and the R2 storage ceiling check. No spend.
+45 3 * * * cd /root/sourcelibrary && flock -n /tmp/sl-cron-storage-stats.lock bash -c "set -a; source .env.production.local; set +a; timeout 10m node --import tsx scripts/workers/run-cron-route.mjs storage-stats" >> /var/log/sourcelibrary/cron-storage-stats.log 2>&1
+# system_config.dashboard_snapshot, hourly; read by /admin, /contribute, /data, the usage APIs, /api/admin/canon. No spend.
+20 * * * * cd /root/sourcelibrary && flock -n /tmp/sl-cron-dashboard-snapshot.lock bash -c "set -a; source .env.production.local; set +a; timeout 10m node --import tsx scripts/workers/run-cron-route.mjs dashboard-snapshot" >> /var/log/sourcelibrary/cron-dashboard-snapshot.log 2>&1
+# END vercel-crons (#1447)
+# Printer pages (#1870): rebuild the `printers` collection weekly from verified USTC edition links (Sun 05:37,
+# off :00). Reads ~8K books (5 projected fields, ~2 MB a run, ~9 MB a month) + ~8K ustc_editions rows; replaces
+# `printers` (~3K docs, build beside then rename; refuses, exit 2, if the build is <80% of live). ~1 min. Undo: delete the line.
+37 5 * * 0 cd /root/sourcelibrary && flock -n /tmp/sl-printers.lock bash -c "set -a; source .env.production.local; set +a; timeout 10m node scripts/maintenance/build-printers-collection.mjs --apply" >> /var/log/sourcelibrary/printers.log 2>&1

@@ -1,0 +1,23 @@
+[Unit]
+Description=Source Library reverse follower: our set's change stream -> journal (#346, after cutover)
+After=network-online.target
+Wants=network-online.target
+# Never beside the forward follower: the two directions applying at once loop writes (README, "Reverse follower")
+Conflicts=sl-follower-record.service sl-follower-apply.service
+
+[Service]
+User=slfollow
+Group=slfollow
+WorkingDirectory=/opt/sl-follower
+# START_AT = T_switch from CUTOVER.md window step 1, set with `systemctl edit` before the first start; ignored once a token is saved
+Environment=SOURCE_URI_FILE=/etc/sl-mongo/self.uri WATCH_DB=bookstore JOURNAL_DIR=/var/lib/sl-reverse/journal APP_NAME=sl-reverse-record
+ExecStart=/usr/bin/node --max-old-space-size=512 /opt/sl-follower/record.mjs
+Restart=always
+RestartSec=10
+# 3 = history lost (gap) or no START_AT: stay down and let the alarm page
+RestartPreventExitStatus=3
+StandardOutput=append:/var/log/sl-follower/reverse-record.log
+StandardError=append:/var/log/sl-follower/reverse-record.log
+
+[Install]
+WantedBy=multi-user.target

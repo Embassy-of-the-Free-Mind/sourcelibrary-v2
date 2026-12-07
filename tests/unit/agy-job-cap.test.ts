@@ -9,6 +9,7 @@ import path from 'path';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — plain-JS module
 import { ledgerGate, jobCallsToday, HEAVY_MODEL } from '../../scripts/lib/agy-cli.mjs';
+import { AGY_BULK_HISTORY } from '../../scripts/lib/agy-bulk-model.mjs';
 
 describe('agy per-job ledger and heavy-model cap', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'agy-cap-'));
@@ -19,9 +20,11 @@ describe('agy per-job ledger and heavy-model cap', () => {
     expect(HEAVY_MODEL.test('gemini-4-argon-high')).toBe(true);
     expect(HEAVY_MODEL.test('gemini-4-argon-low')).toBe(true);
     // allowlist (v3 #47): models agy adds later are heavy from their first call
-    for (const m of ['gemini-4-hydrogen-low', 'gemini-4-hydrogen-xhigh', 'gemini-4-carbon-low', 'gemini-3.8-flash-high', 'gemini-pro-orchestrator', 'gemini-5-anything']) expect(HEAVY_MODEL.test(m)).toBe(true);
+    for (const m of ['gemini-4-hydrogen-medium', 'gemini-4-hydrogen-xhigh', 'gemini-4-neon-low', 'gemini-4-carbon-low', 'gemini-3.8-flash-high', 'gemini-pro-orchestrator', 'gemini-5-anything'].filter((x) => !AGY_BULK_HISTORY.includes(x))) expect(HEAVY_MODEL.test(m)).toBe(true);
     expect(HEAVY_MODEL.test('gemini-3.8-flash-medium')).toBe(false);
     expect(HEAVY_MODEL.test('gemini-3.8-flash-low')).toBe(false);
+    // v3 #1472: the bulk model since 2026-12-01 (Hydrogen low); v3 #1599: every model that has been the bulk model
+    for (const m of AGY_BULK_HISTORY) expect(HEAVY_MODEL.test(m)).toBe(false);
   });
 
   it('records every call and refuses a heavy job past its cap, per job', () => {

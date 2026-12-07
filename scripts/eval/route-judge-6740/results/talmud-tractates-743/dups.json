@@ -1,0 +1,808 @@
+[
+ {
+  "book_id": "6adf66debf12d2ef2059a61f",
+  "pages": [
+   122,
+   124
+  ],
+  "page_ids": [
+   "1562795a40f66ee4ca69db0d",
+   "4a8ffaf364a482c09b9d4dfe"
+  ],
+  "printed_folio": "לה",
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf66debf12d2ef2059a61f",
+  "pages": [
+   123,
+   125
+  ],
+  "page_ids": [
+   "a7a4c4ebf0191fb47a079492",
+   "913547b3a5bef2e750f94479"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   12,
+   28
+  ],
+  "page_ids": [
+   "213a27c1f8fa3fcb423c6339",
+   "50e1a871b6cd5f7334f1af46"
+  ],
+  "printed_folio": "פט",
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   13,
+   29
+  ],
+  "page_ids": [
+   "9249da37a71e1bb13f0428dd",
+   "eb6b841d41bc8d779926237f"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   14,
+   30
+  ],
+  "page_ids": [
+   "be4bb29d44b21ac7ad756033",
+   "1690de89a1ea219b74e5bc47"
+  ],
+  "printed_folio": "פח",
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   15,
+   31
+  ],
+  "page_ids": [
+   "4dded5e790fab782e23c6ddb",
+   "72e3200a41c0e9ba7859627b"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   16,
+   32
+  ],
+  "page_ids": [
+   "f50713a6c61995ec24b0bc43",
+   "356874e1e836d29fcd3c49b8"
+  ],
+  "printed_folio": "פז",
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   17,
+   33
+  ],
+  "page_ids": [
+   "6820450512f1b1ca62249d30",
+   "cbba4c2f6fefb5d61657b386"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   18,
+   34
+  ],
+  "page_ids": [
+   "88a220ed7792d2c5d8eae29b",
+   "0afab02fa4ed4f904e600603"
+  ],
+  "printed_folio": "פו",
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   19,
+   35
+  ],
+  "page_ids": [
+   "a071e8780ea9985abf6fb0af",
+   "0428697c710d61588d04a0a7"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   20,
+   36
+  ],
+  "page_ids": [
+   "77bc4c8a182bd909e7accbc3",
+   "551695ed752c4cc306e915ea"
+  ],
+  "printed_folio": "פה",
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   21,
+   37
+  ],
+  "page_ids": [
+   "2a29cbcc9a285d2c05c59ce3",
+   "cbdb65f5f3adc492e145bd59"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   22,
+   38
+  ],
+  "page_ids": [
+   "3578c8288a639594477ff805",
+   "cd31b59e76e3c67fd0e2ae92"
+  ],
+  "printed_folio": "פד",
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   23,
+   39
+  ],
+  "page_ids": [
+   "c8056475cf13b1dce352ef30",
+   "8e436e3db3c493ad0153322d"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   24,
+   40
+  ],
+  "page_ids": [
+   "920fafd059f0097720a42f19",
+   "f91d60c518e23dc25e434bc5"
+  ],
+  "printed_folio": "פג",
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   25,
+   41
+  ],
+  "page_ids": [
+   "ca8010b2d125bb6a4dbae3e0",
+   "fd4227f8edb9702c5e746c1a"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   26,
+   42
+  ],
+  "page_ids": [
+   "c3488cef4b699d3931cec8a0",
+   "34eeb52de10c35e032f85c15"
+  ],
+  "printed_folio": "פב",
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   27,
+   43
+  ],
+  "page_ids": [
+   "afe1d784e67e9e82dbed66ff",
+   "d732faacad20fa686300de61"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   27,
+   53
+  ],
+  "page_ids": [
+   "afe1d784e67e9e82dbed66ff",
+   "d657c6dd274b40886ad238ae"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   44,
+   54
+  ],
+  "page_ids": [
+   "205695e8b79e6692da5959c5",
+   "41da8321cd6887038fa6f4ed"
+  ],
+  "printed_folio": "פא",
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   45,
+   55
+  ],
+  "page_ids": [
+   "458bd931e93fe6000f15dc99",
+   "7c3aae968f0a4706b086e6e0"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   46,
+   56
+  ],
+  "page_ids": [
+   "2ad22210caf5bdf05db8e251",
+   "fb45109f5c6641dea41dd6de"
+  ],
+  "printed_folio": "פ",
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   47,
+   57
+  ],
+  "page_ids": [
+   "da763530ffe3ae051c797279",
+   "07d61e0ce7276c38b84b5524"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   48,
+   58
+  ],
+  "page_ids": [
+   "a67455230433a5c04be8de94",
+   "16a67ee57284a7e5fefe2f27"
+  ],
+  "printed_folio": "עט",
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   49,
+   59
+  ],
+  "page_ids": [
+   "89248ebdb9718c15ec1d6c60",
+   "da39558d844d8b1a2ff71d72"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   50,
+   60
+  ],
+  "page_ids": [
+   "ea899d8b6e0538973140a84c",
+   "a05264618ee2dba8452f346a"
+  ],
+  "printed_folio": "עח",
+  "seen": "by eye: same leaf (same type, same stains)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   51,
+   61
+  ],
+  "page_ids": [
+   "bad8d0c39ef0555239afbb30",
+   "10203630e052016809bc86c2"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   72,
+   88
+  ],
+  "page_ids": [
+   "02e67d231a6a8f1c1f3f563e",
+   "4676643f240469443f903ee5"
+  ],
+  "printed_folio": "עב",
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   73,
+   89
+  ],
+  "page_ids": [
+   "428e8e0f5c50cc6c70b1868a",
+   "7440105c5c3288954a3544d8"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   74,
+   90
+  ],
+  "page_ids": [
+   "511f2263279600853dcc8a7a",
+   "cea3fbf1e771bc9dc367e454"
+  ],
+  "printed_folio": "עא",
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   75,
+   91
+  ],
+  "page_ids": [
+   "99cc23ae9213b243b42c5f8b",
+   "8c7bdf8f15834f9eedff1fe4"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   76,
+   92
+  ],
+  "page_ids": [
+   "578a8ea9c807f0cd53966e02",
+   "f780949825cb5ba0c2681afc"
+  ],
+  "printed_folio": "ע",
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   77,
+   93
+  ],
+  "page_ids": [
+   "6d2237573595cf8477d5bd28",
+   "d1e3319d23a142923666ec73"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   78,
+   94
+  ],
+  "page_ids": [
+   "deeffe4c4cf06d27e20b6315",
+   "3ffb57b08263bbc4481b638f"
+  ],
+  "printed_folio": "סט",
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   79,
+   95
+  ],
+  "page_ids": [
+   "9c1a25b5018a4f5399435f23",
+   "bc6697e1e101bcd97a499f77"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   80,
+   82
+  ],
+  "page_ids": [
+   "5682889e9558f4250046af77",
+   "59590d28fba9de20fb876d52"
+  ],
+  "printed_folio": "סח",
+  "seen": "by eye: same leaf (same type, same stains)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   80,
+   84
+  ],
+  "page_ids": [
+   "5682889e9558f4250046af77",
+   "fd9ff1bd60bb689c148f41fa"
+  ],
+  "printed_folio": "סח",
+  "seen": "by eye: same leaf (same type, same stains)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   80,
+   86
+  ],
+  "page_ids": [
+   "5682889e9558f4250046af77",
+   "e3d6e324b203f272f794d13b"
+  ],
+  "printed_folio": "סח",
+  "seen": "by eye: same leaf (same type, same stains)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   80,
+   96
+  ],
+  "page_ids": [
+   "5682889e9558f4250046af77",
+   "48922317f955340c73d66c06"
+  ],
+  "printed_folio": "סח",
+  "seen": "by eye: same leaf (same type, same stains)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   81,
+   83
+  ],
+  "page_ids": [
+   "b772a4c720341715196abc26",
+   "4700ef658ef696a97195be2e"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   81,
+   97
+  ],
+  "page_ids": [
+   "b772a4c720341715196abc26",
+   "5a0b02542f5ccafed5e25ec4"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   85,
+   87
+  ],
+  "page_ids": [
+   "9b0ec1835be02199f69381a2",
+   "226de2102ad6e77830323adc"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   98,
+   108
+  ],
+  "page_ids": [
+   "8a610dedec55d8607f6d64db",
+   "3f4c149cb1e9cb4e5b0872a7"
+  ],
+  "printed_folio": "סז",
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   99,
+   109
+  ],
+  "page_ids": [
+   "13801affebb67b5957336080",
+   "10ebc0825fb2e2da41a4eaf9"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   100,
+   110
+  ],
+  "page_ids": [
+   "4f07982fc3606d74a22b990c",
+   "eb47dc888e10e71ee0170ed9"
+  ],
+  "printed_folio": "סו",
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   101,
+   111
+  ],
+  "page_ids": [
+   "28d7bbd2d6bf6663dded5cc0",
+   "ad8e5bac3ab05ec1c306e897"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   102,
+   112
+  ],
+  "page_ids": [
+   "3c1155372829ad8e80ff5158",
+   "b022be26456229f44003e6d5"
+  ],
+  "printed_folio": "סה",
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   103,
+   113
+  ],
+  "page_ids": [
+   "c3a6b6a5e9ae052a2cdde3c6",
+   "54b09a68f5afecc57e577e0d"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   104,
+   114
+  ],
+  "page_ids": [
+   "9e9f1c28c5e9fb861c9a2fa4",
+   "9711825c9f3c22715bc8b577"
+  ],
+  "printed_folio": "סד",
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   105,
+   115
+  ],
+  "page_ids": [
+   "ce066175e394abb8cc6e97ff",
+   "ec74325da4715204166771d4"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   106,
+   116
+  ],
+  "page_ids": [
+   "bd80502a3455dfb7b056e0d0",
+   "ebc8cd50938c21b293404916"
+  ],
+  "printed_folio": "סג",
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   107,
+   117
+  ],
+  "page_ids": [
+   "520d41aed84b2ea9b8c0b554",
+   "67f493ea5b070f2394c2cd7a"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   130,
+   136
+  ],
+  "page_ids": [
+   "ab842ba7b8d821b850a12f4c",
+   "5ef32b8b9b4a03b50dbfc48c"
+  ],
+  "printed_folio": "נו",
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   131,
+   137
+  ],
+  "page_ids": [
+   "aaf82d0f11a50b849e2234f7",
+   "abcbf1e97f0e017005db6a39"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   132,
+   134
+  ],
+  "page_ids": [
+   "9a4e2a82f10ac46ebd4bef9c",
+   "bc89b367f23a19aa1277ba35"
+  ],
+  "printed_folio": "נה",
+  "seen": "by eye: same leaf (same type, same stains)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   132,
+   138
+  ],
+  "page_ids": [
+   "9a4e2a82f10ac46ebd4bef9c",
+   "f17f72af400d280af037e352"
+  ],
+  "printed_folio": "נה",
+  "seen": "by eye: same leaf (same type, same stains)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   132,
+   140
+  ],
+  "page_ids": [
+   "9a4e2a82f10ac46ebd4bef9c",
+   "ecbd52d49af35f54794b1c77"
+  ],
+  "printed_folio": "נה",
+  "seen": "by eye: same leaf (same type, same stains)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   132,
+   142
+  ],
+  "page_ids": [
+   "9a4e2a82f10ac46ebd4bef9c",
+   "00f65fc742b7ff7eec2e6921"
+  ],
+  "printed_folio": "נה",
+  "seen": "by eye: same leaf (same type, same stains)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   133,
+   135
+  ],
+  "page_ids": [
+   "84d1db74f601dbc2840366aa",
+   "e35b4d61876231daf0a2a828"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   133,
+   139
+  ],
+  "page_ids": [
+   "84d1db74f601dbc2840366aa",
+   "fe03f0f9bb8a1aebff32b60a"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   133,
+   141
+  ],
+  "page_ids": [
+   "84d1db74f601dbc2840366aa",
+   "384374325cbf44a07009241d"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "pages": [
+   133,
+   143
+  ],
+  "page_ids": [
+   "84d1db74f601dbc2840366aa",
+   "6293781e4597f21cfc91579d"
+  ],
+  "printed_folio": null,
+  "seen": "text: main-zone 5-gram Jaccard 0.58-1.0 between the two stored reads (no pair of different leaves scores above 0.3)"
+ }
+]

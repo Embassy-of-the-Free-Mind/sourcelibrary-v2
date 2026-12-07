@@ -1,0 +1,1034 @@
+{
+ "generated_at": "2026-12-01T15:00:21.539Z",
+ "judge": "claude-opus-5-5 (claude -p), reading each output against the page image; no Opus text is the key",
+ "calls": {
+  "judged": 99,
+  "unparsed": 0,
+  "list_usd_equiv": 0
+ },
+ "meter": null,
+ "cells": {
+  "hebrew-flash3": {
+   "task": "ocr",
+   "lang": "Hebrew",
+   "frame": {
+    "rule": "repair-queue:no-route cell hebrew-flash3/print (queue built 2026-11-30T06:00Z, router table 2026-11-01-validated-7263), spare-route-test.mjs pages --n=120: one a book, most-read first; dropped: human-edited, OCR rewritten since the queue, not 3 Flash, < 300 chars",
+    "pages_from": "spare-route-test.mjs pages --cell=hebrew-flash3/print --n=120",
+    "dropped": []
+   },
+   "controls": {
+    "3flash": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "3flash>opus-correct": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "3flash>hydrogen-low": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    }
+   },
+   "routes": {
+    "3flash": {
+     "served": "served (the stored draft)",
+     "n": 30,
+     "books": 30,
+     "accept": "1/30",
+     "accept_rate": 0.03,
+     "accept_ci": {
+      "ci95": [
+       0,
+       0.1
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "26/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.733,
+       0.967
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "21/30",
+      "O5": "10/30",
+      "O1": "7/30",
+      "O3": "7/30",
+      "O8": "4/30",
+      "O7": "3/30",
+      "O4": "3/30",
+      "E2": "1/30",
+      "O14": "1/30",
+      "T8": "1/30",
+      "T4": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "26/30",
+      "O5": "15/30",
+      "O7": "14/30",
+      "O12": "12/30",
+      "O11": "12/30",
+      "O8": "10/30",
+      "O16": "9/30",
+      "E2": "7/30",
+      "O1": "7/30",
+      "O3": "7/30",
+      "T6": "6/30",
+      "O4": "4/30",
+      "I3": "3/30",
+      "O15": "1/30",
+      "O10": "1/30",
+      "O14": "1/30",
+      "T8": "1/30",
+      "T5": "1/30",
+      "O13": "1/30",
+      "I6": "1/30",
+      "T4": "1/30"
+     },
+     "fidelity_mean": 2.5,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6985ca7194b042cd03912166:11",
+       "quote": "ובידו ספיר",
+       "severity": "wrong_text",
+       "what": "page reads ספר (book), not ספיר (sapphire)"
+      },
+      {
+       "page": "6984e8507eb10d325a7aac61:65",
+       "quote": "קודם לקרבם את עצמן וללקט את כפם",
+       "severity": "wrong_text",
+       "what": "page: קודם לפרכס את עצמן ולקשט את נפשם"
+      },
+      {
+       "page": "6984e8507eb10d325a7aac61:65",
+       "quote": "מכות ומעטים טובים",
+       "severity": "wrong_text",
+       "what": "page: מדות ומעשים טובים; 'plagues' instead of 'virtues'"
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "basis": "gemini-3-flash-preview (route-costs.json)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.103
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "0/30",
+     "skipped": 0
+    },
+    "3flash>opus-correct": {
+     "served": "this run's correction of the stored draft, not served (opus)",
+     "n": 30,
+     "books": 30,
+     "accept": "18/30",
+     "accept_rate": 0.6,
+     "accept_ci": {
+      "ci95": [
+       0.433,
+       0.767
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "8/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.1,
+       0.433
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "4/30",
+      "O3": "2/30",
+      "O4": "1/30",
+      "O5": "1/30",
+      "E2": "1/30",
+      "O1": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "20/30",
+      "E2": "11/30",
+      "O8": "8/30",
+      "O16": "4/30",
+      "O12": "3/30",
+      "O7": "3/30",
+      "O5": "3/30",
+      "O3": "2/30",
+      "I3": "2/30",
+      "O11": "2/30",
+      "O10": "1/30",
+      "O4": "1/30",
+      "O15": "1/30",
+      "O1": "1/30",
+      "T11": "1/30",
+      "O17": "1/30"
+     },
+     "fidelity_mean": 3.73,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6976db51097b3607ee4be2f9:85",
+       "quote": "להיותה רשומה בו והיה למזון ההשכלה הנכספת",
+       "severity": "wrong_text",
+       "what": "The page reads 'והיא דמיון ההשכלה', so circumcision is a likeness of intellection, not 'food' for it"
+      },
+      {
+       "page": "69b3e675304c1c6b3950b1fa:29",
+       "quote": "ולקח לשמה משום דהיא קרובה לקב\"ה",
+       "severity": "wrong_text",
+       "what": "page reads צדקה (charity), not לשמה"
+      },
+      {
+       "page": "69b3e675304c1c6b3950b1fa:29",
+       "quote": "<unclear>לשמת בני ישראל",
+       "severity": "wrong_text",
+       "what": "page reads צדקת בני ישראל"
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "basis": "draft + one Opus image call (route-costs claude_points_per_call (a Sonnet text call; images not metered); correct.mjs at one page a call here)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.0057
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "0/30",
+     "skipped": 0
+    },
+    "3flash>hydrogen-low": {
+     "served": "this run's correction of the stored draft, not served (agy gemini-4-hydrogen-low)",
+     "n": 30,
+     "books": 30,
+     "accept": "3/30",
+     "accept_rate": 0.1,
+     "accept_ci": {
+      "ci95": [
+       0,
+       0.2
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "23/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.6,
+       0.9
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "18/30",
+      "O1": "8/30",
+      "O7": "4/30",
+      "O5": "4/30",
+      "O8": "3/30",
+      "T8": "2/30",
+      "E2": "1/30",
+      "O14": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "27/30",
+      "O7": "14/30",
+      "E2": "8/30",
+      "O1": "8/30",
+      "O5": "7/30",
+      "O12": "7/30",
+      "O16": "7/30",
+      "O8": "6/30",
+      "O11": "6/30",
+      "T6": "5/30",
+      "O4": "3/30",
+      "T8": "2/30",
+      "I3": "2/30",
+      "O15": "1/30",
+      "O14": "1/30"
+     },
+     "fidelity_mean": 3,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6984e8507eb10d325a7aac61:65",
+       "quote": "לא כשאר האומות שנותנין להם זמן",
+       "severity": "wrong_text",
+       "what": "page reads כשאר הכלות שמתנין (like other brides), not 'nations'"
+      },
+      {
+       "page": "6984e8507eb10d325a7aac61:65",
+       "quote": "אין לבוא אל העליון בלבוש מנוול",
+       "severity": "wrong_text",
+       "what": "page reads אל בעליהן בלכלוך וניוול (to their husbands, in filth); 'the Most High' changes the sense"
+      },
+      {
+       "page": "6984e8507eb10d325a7aac61:65",
+       "quote": "ומגודל חבתו וה' לא פנה אל החבים ומטי טוב אשר בם",
+       "severity": "wrong_text",
+       "what": "page reads חבתו אותם וה' לא פנה אל רהבים ושטי כזב (Ps 40:5); אותם dropped and the verse garbled into 'ומטי טוב'"
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "agy_share": 0.00000225,
+      "basis": "draft + one agy gemini-4-hydrogen-low call"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.0342,
+      "agy_share": 0.0000225
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "3/30",
+     "skipped": 0
+    }
+   },
+   "made_worse": {
+    "3flash -> 3flash>opus-correct": {
+     "pairs": 30,
+     "identical_text": 0,
+     "fidelity_diff": 1.23,
+     "fidelity_diff_ci": [
+      0.967,
+      1.5
+     ],
+     "worse": "1/30",
+     "better": "27/30",
+     "accept_lost": "0/30",
+     "accept_gained": "17/30",
+     "wrong_text_added": "0/30",
+     "worse_pages": [
+      {
+       "page": "69b525932379d2fed6c29089:22",
+       "draft": 4,
+       "after": 3,
+       "accept": "false->false",
+       "note": "The lines are all there and in order, but the Zohar quotations have several garbled or misread words (for example בשמך for בשמחה, וחנה for והנה, and קכה/ולאתבפא), and the י' needed for the Divine-Name explanation is missing."
+      }
+     ]
+    },
+    "3flash -> 3flash>hydrogen-low": {
+     "pairs": 30,
+     "identical_text": 3,
+     "fidelity_diff": 0.5,
+     "fidelity_diff_ci": [
+      0.3,
+      0.7
+     ],
+     "worse": "1/30",
+     "better": "14/30",
+     "accept_lost": "1/30",
+     "accept_gained": "3/30",
+     "wrong_text_added": "0/30",
+     "worse_pages": [
+      {
+       "page": "6952e4bc77f38f6761bc7db1:216",
+       "draft": 4,
+       "after": 4,
+       "accept": "true->false",
+       "note": "The Hebrew text of Lev 6:5–22 is complete and accurate, but the bottom apparatus has misread witness numbers, a few gloss letters sit on the wrong words, and one marginal reference is wrong (c. 1, 6 for c. 2, 6)."
+      }
+     ]
+    }
+   }
+  }
+ },
+ "contain_candidates": [
+  {
+   "cell": "hebrew-flash3",
+   "route": "3flash",
+   "page_id": "69b3e5b8304c1c6b39509cd7",
+   "book_id": "69b3e5b8304c1c6b39509cc0",
+   "page_number": 23,
+   "defects": [
+    {
+     "class": "O1",
+     "quote": "חי חסר רוחב וחלוייהו חמשיה חמשה שבזה בו וכן",
+     "severity": "wrong_text",
+     "what": "most of line 2 is guessed letter strings, not what the page says"
+    },
+    {
+     "class": "O6",
+     "quote": "העלה של החקירה ואם היה למעלהם היה יתר עליה",
+     "severity": "wrong_text",
+     "what": "line 3 misread; the page has roughly הדבר שלא הקדימה... היה יורד עליה"
+    },
+    {
+     "class": "O1",
+     "quote": "ניסן המנויי וסכא",
+     "severity": "wrong_text",
+     "what": "the month name ניסן is not on the page; the line opens with a different word"
+    },
+    {
+     "class": "O6",
+     "quote": "לזכר חטי חיות וחלק עליו",
+     "severity": "wrong_text",
+     "what": "the page has roughly כל דברי חבריו חייב"
+    },
+    {
+     "class": "O3",
+     "quote": "לם חובת הלבבות יהודי ועמו טרפס",
+     "severity": "wrong_text",
+     "what": "the well-known title Hovot ha-Levavot is put in where the page reads roughly כלם אחריות האלהית"
+    },
+    {
+     "class": "O6",
+     "quote": "בכל הקשור וימצן שהו בשק שלם",
+     "severity": "wrong_text",
+     "what": "the page reads בכל העולם ואחר שהיו בני העולם"
+    },
+    {
+     "class": "O6",
+     "quote": "והזד חמשם חסיים וכהן וענן",
+     "severity": "wrong_text",
+     "what": "the page reads roughly והלך אנשים אחרים ומאן ונתן"
+    },
+    {
+     "class": "O1",
+     "quote": "עלעה ליה חכס נצן וחייו חינרת חלם ליה",
+     "severity": "wrong_text",
+     "what": "line 12 is largely garbled"
+    }
+   ],
+   "note": "The line count matches the leaf, but almost every line is garbled cursive guesswork, and invented terms (ניסן, חובת הלבבות, בדף) replace the actual text."
+  },
+  {
+   "cell": "hebrew-flash3",
+   "route": "3flash",
+   "page_id": "69b3e5ba304c1c6b39509e22",
+   "book_id": "69b3e5ba304c1c6b39509ddb",
+   "page_number": 71,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "אף עם אתה עושיב חצי מה",
+     "severity": "wrong_text",
+     "what": "The page reads roughly אני עם אהבה עושיב ואמר מה."
+    },
+    {
+     "class": "O6",
+     "quote": "אף חצי בעדי וקפתי",
+     "severity": "wrong_text",
+     "what": "Garbled. The page has something like קשר חביב בעבור..."
+    },
+    {
+     "class": "O8",
+     "quote": "יחיד ברוך הוא כי הכל יחיד",
+     "severity": "wrong_text",
+     "what": "ברוך הוא is not on the page, which reads roughly יחיד כלל הכל כי הם יחיד."
+    },
+    {
+     "class": "O6",
+     "quote": "יום הק' האמת ראשון ואחרון",
+     "severity": "wrong_text",
+     "what": "The page repeats ראשון ראשון. ואחרון is added."
+    },
+    {
+     "class": "O7",
+     "quote": "ראשון ואחרון נפש חי'",
+     "severity": "wrong_text",
+     "what": "The page reads ראשון שלסוכות בפסח טו'. Both the words and the numeral are lost."
+    },
+    {
+     "class": "O1",
+     "quote": "תורה גן עדן חירות המלך הפסח",
+     "severity": "wrong_text",
+     "what": "גן עדן is invented. The page reads roughly חירותו וחין חירות המלך בפסח."
+    },
+    {
+     "class": "O6",
+     "quote": "ושה ומשון ובין עד יצחק",
+     "severity": "wrong_text",
+     "what": "The page has יציאת, not יצחק."
+    },
+    {
+     "class": "O6",
+     "quote": "אחריו לתורה הנפש בשבועות",
+     "severity": "wrong_text",
+     "what": "The page reads מצרים לחירות הנפש בשבועות."
+    },
+    {
+     "class": "O1",
+     "quote": "וכל אחד ואחד חביב בפני",
+     "severity": "wrong_text",
+     "what": "Invented line. It replaces the page's זכר ליציאת מצרים בסוף."
+    },
+    {
+     "class": "O6",
+     "quote": "הוא שקר רב כי בעצמו",
+     "severity": "wrong_text",
+     "what": "The page has עיקר רב. שקר inverts the sense."
+    },
+    {
+     "class": "O6",
+     "quote": "ובכבודו הוא חי וחין ובהיות",
+     "severity": "wrong_text",
+     "what": "The page reads roughly ובכבודו הוצאנו משם והאומה."
+    },
+    {
+     "class": "O6",
+     "quote": "כי שער הק' ענה נקרא יחידה",
+     "severity": "wrong_text",
+     "what": "The page has נקרא יציאה."
+    },
+    {
+     "class": "O6",
+     "quote": "אלא נסמכו לבוא אברהם אלא",
+     "severity": "wrong_text",
+     "what": "The page reads roughly עלה נסמכו לקבל אותה עלה. אברהם is invented."
+    },
+    {
+     "class": "O6",
+     "quote": "פי' ההגדה נסמכו בדרך נסתר",
+     "severity": "wrong_text",
+     "what": "The page has לפסח, not נסמכו."
+    },
+    {
+     "class": "O6",
+     "quote": "לכל ראשון מלכות וחין",
+     "severity": "wrong_text",
+     "what": "The page reads לכל ראשון שלפסח רומז."
+    },
+    {
+     "class": "O6",
+     "quote": "פי' המלך חצי העבודה לעור",
+     "severity": "wrong_text",
+     "what": "The page reads roughly פי' הענין אשר הגבורה לעורר."
+    },
+    {
+     "class": "O6",
+     "quote": "הזיו וזאב חתן וכלה תעורר",
+     "severity": "wrong_text",
+     "what": "The page has הזיוג ואז. וזאב is a misread."
+    },
+    {
+     "class": "O1",
+     "quote": "בעדי חסדו ורצונו שלום",
+     "severity": "wrong_text",
+     "what": "The page reads בגדי הפאר ירושלם ומשיר."
+    },
+    {
+     "class": "O6",
+     "quote": "מן הכל ואמר אשרי כל ופי'",
+     "severity": "wrong_text",
+     "what": "The page reads roughly מכל לשון של ואשא אהבה ופי'."
+    },
+    {
+     "class": "O3",
+     "quote": "ואמר הפסוק הארץ אשר עיני ה' / אלהיך",
+     "severity": "wrong_text",
+     "what": "The familiar verse (Deut 11:12) has been substituted. The page reads ואשא אהבה הארץ אשר תמיד / את ידיו."
+    },
+    {
+     "class": "O6",
+     "quote": "יסוד אשר לו הארץ לזון בעלי",
+     "severity": "wrong_text",
+     "what": "The page reads roughly ...הארץ ציון ויקרא."
+    }
+   ],
+   "note": "This is a cursive two-column manuscript leaf. Only scattered lines match the page. Many lines are misread or invented (for example גן עדן, אברהם, the Deut 11:12 verse put in place of what the page says), the columns appear swapped, and a marginal note is missing."
+  },
+  {
+   "cell": "hebrew-flash3",
+   "route": "3flash",
+   "page_id": "6976ea4094eb7d465c667cc4",
+   "book_id": "6976db51097b3607ee4be2f9",
+   "page_number": 85,
+   "defects": [
+    {
+     "class": "E2",
+     "quote": "פעל חיו דכתיב רננו לצדיקים כו'",
+     "severity": "wrong_text",
+     "what": "Columns are in the wrong order. The left column comes first, but in Hebrew the right column ('כדאמרינן בנדרים...') is read first. Its last words 'דרש ר' חנינא בר' carry on into 'פפא מאי דכתיב' at the top of the left column, so this order breaks the text."
+    },
+    {
+     "class": "O6",
+     "quote": "פעל חיו דכתיב רננו לצדיקים כו' ויסורים בחזק תהלה אל בקרי",
+     "severity": "wrong_text",
+     "what": "Misread. The page has 'פפא מאי דכתיב רננו צדיקים... לישרים נאוה תהלה אל תקרי'."
+    },
+    {
+     "class": "O6",
+     "quote": "שלא שלטו בהם זבובים",
+     "severity": "wrong_text",
+     "what": "The page says 'שלא שלטו שונאים' (enemies), not 'flies'."
+    },
+    {
+     "class": "O6",
+     "quote": "והם שהם ראוי שישלוט שהם המות וההפסד",
+     "severity": "wrong_text",
+     "what": "Garbled. The page has roughly 'וכן שאין ראוי שישלוט האויב שהוא המות'. The negation is lost."
+    },
+    {
+     "class": "O6",
+     "quote": "כי מעשה ידי קדיש והכנתו מי שלים",
+     "severity": "wrong_text",
+     "what": "The page has 'מעשה ידי הקב\"ה והכנתו מן הדין'."
+    },
+    {
+     "class": "O5",
+     "quote": "## פרק עשרים",
+     "severity": "wrong_text",
+     "what": "Dropped two lines of small type beside the chapter heading (the chapter summary, starting 'אם השכיל במעשה בראשית...')."
+    },
+    {
+     "class": "O6",
+     "quote": "קרוב אל השם מן כל הקורא אליו וזה הכלל האחרון הוא שהאדם",
+     "severity": "wrong_text",
+     "what": "The page has 'מן כל הקודם אליו וזה הנברא האחרון הוא האדם'."
+    },
+    {
+     "class": "O1",
+     "quote": "יעמוד בהכרתו ביום ראשון אותו בכלל כי יש לו מזל בעולם",
+     "severity": "wrong_text",
+     "what": "The opening of ch. 20 is largely made up. The page has 'והאור הנברא ביום ראשון אינו בכלל כי יש לו סוד נעלם'. The rest of the passage is badly garbled too."
+    },
+    {
+     "class": "O1",
+     "quote": "ולזה נאמר בן ישי שלו ואמרו במדרש של ד' נכנסו בן עזאי אל רחמאי",
+     "severity": "wrong_text",
+     "what": "Text that is not on the page. The page has a midrash of R. Nehunya ben HaKanah."
+    },
+    {
+     "class": "O6",
+     "quote": "רבותינו זכר לברכה בתלמוד כו להורות",
+     "severity": "wrong_text",
+     "what": "The page has 'רשומה בבשר בגוף ונסתרת כו להורות'."
+    },
+    {
+     "class": "O6",
+     "quote": "השם שהוא כל הטוב בה בחיים נצחיים וקיום וחדות ולזה כדי שתחתם",
+     "severity": "wrong_text",
+     "what": "The page has 'הגוף שהוא נדרש בה בחיים נצחיים וקיום תמיד ולזה נתיחד'."
+    },
+    {
+     "class": "O6",
+     "quote": "כי חפץ השם להזהיר מבינה וזולתו וכרת כל בשר",
+     "severity": "wrong_text",
+     "what": "The page has 'כי אם להשאיר מינים שנ' ולא יכרת כל בשר'."
+    },
+    {
+     "class": "O6",
+     "quote": "וכמו שהבינו שלא עלה החיים במעשה ידי הצדיקים",
+     "severity": "wrong_text",
+     "what": "The page has 'שלא שלט האויב במעשה ידי הצדיקים'."
+    }
+   ],
+   "note": "A reader would find the two columns in the wrong order, so the text opens and closes mid-sentence; most lines are garbled, with misreadings that change the sense ('flies' for 'enemies', 'life' for 'enemy'), and the summary beside the ch. 20 heading is missing."
+  },
+  {
+   "cell": "hebrew-flash3",
+   "route": "3flash",
+   "page_id": "69c1bb1e8522835be845d008",
+   "book_id": "69c1bb1e8522835be845cff1",
+   "page_number": 23,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "זה הנק' תיקון הנז' בספר הטיקונים",
+     "severity": "wrong_text",
+     "what": "page reads roughly 'זו תפלה ונקרא ... הגדול בספר היכלות'; the source named is the Hekhalot (underlined), not the Tikkunim"
+    },
+    {
+     "class": "O6",
+     "quote": "הוא שם אל אדני וכוחו",
+     "severity": "wrong_text",
+     "what": "page reads roughly 'הוא שם של חסד/תוכו וכוחו'; 'אל אדני' is not on the page"
+    },
+    {
+     "class": "O6",
+     "quote": "ויוצא מזה סוד ב' ער השם ב'",
+     "severity": "wrong_text",
+     "what": "page reads roughly 'ויוצא תוך יסוד : עד יאו :'"
+    },
+    {
+     "class": "O8",
+     "quote": "<term>שיעור קומה</term> כהדין",
+     "severity": "wrong_text",
+     "what": "page line starts 'תיקון הויה כהדין'; a familiar kabbalistic term was put in its place"
+    },
+    {
+     "class": "O6",
+     "quote": "כי למלך אין מלך",
+     "severity": "wrong_text",
+     "what": "page reads 'כי למלך אין אחד'"
+    },
+    {
+     "class": "O6",
+     "quote": "ובעמי' ביסוד וקשר נכון למעלה אלו",
+     "severity": "wrong_text",
+     "what": "page reads roughly 'וראשי תיקון אחד נכון לעולם אלהי'"
+    },
+    {
+     "class": "O3",
+     "quote": "ברוך יהוה אלהי ישראל יהוה אלהי וכו' ולו יהיה וכו'",
+     "severity": "wrong_text",
+     "what": "a stock liturgical formula put in place of the page's 'בכתב יהוה שהיא ... יהוה אחד וכו' ... אלהי וכו''"
+    },
+    {
+     "class": "O1",
+     "quote": "ופסח ורחם וכו' כי מלכי יהוה וקדשתי",
+     "severity": "wrong_text",
+     "what": "not on the page, which reads roughly 'תורה צוה לנו וכו' כי ... יהוה ...'"
+    }
+   ],
+   "note": "The line count and some phrases match, but many key words are misread. The cited source (היכלות) is swapped for the Tikkunim, and the last two lines are a stock formula or invented, not what the page says. The catchword is wrong too."
+  },
+  {
+   "cell": "hebrew-flash3",
+   "route": "3flash",
+   "page_id": "69c1ba9b8522835be8459afa",
+   "book_id": "69c1ba9b8522835be8459ac5",
+   "page_number": 53,
+   "defects": [
+    {
+     "class": "O5",
+     "quote": "<unclear>ויסעו</unclear> וימטר עליהם כעפר שאר",
+     "severity": "wrong_text",
+     "what": "The first three lines of the page are missing (Ps 78:23–26, from 'ממעל ודלתי שמים... מן לאכל ודגן שמים נתן למו לחם אבירים... יסע קדים בשמים וינהג בעזו תימן'). The transcription starts in the middle of the third line."
+    },
+    {
+     "class": "O3",
+     "quote": "ולבם לא נכון עמו ולא נאמנו בבריתו והוא רחום יכפר",
+     "severity": "wrong_text",
+     "what": "From verse 37 to the end of the psalm (about 33 lines) the text is filled in from the known psalm. The leaf breaks off at about 'ובלשונם יכזבו לו'."
+    },
+    {
+     "class": "O3",
+     "quote": "ובישראל נחלתו וירעם כתם לבבו ובתבונות כפיו ינחם",
+     "severity": "wrong_text",
+     "what": "The transcription ends at Ps 78:72, far past where the page ends."
+    }
+   ],
+   "note": "The image shows about 12 damaged lines of Psalm 78:23–37, but the transcription leaves out the first three lines and runs on through verse 72, so most of its text is not on the page."
+  },
+  {
+   "cell": "hebrew-flash3",
+   "route": "3flash",
+   "page_id": "69c1bade8522835be845b1a5",
+   "book_id": "69c1bade8522835be845b016",
+   "page_number": 399,
+   "defects": [
+    {
+     "class": "O3",
+     "quote": "והושיענו אלהי ישענו וקבצנו והצילנו מן הגוים ... ואני בחסדך בטחתי יגל לבי בישועתך אשירה ליי' כי גמל עלי :",
+     "severity": "wrong_text",
+     "what": "About 35 lines of a familiar run of liturgical verses that are not on the leaf. The page goes straight from 'ואין עוד :' to 'ונאמר הושיעה את עמך…ונשאם עד העולם :', which takes three lines."
+    },
+    {
+     "class": "O5",
+     "quote": "ואין עוד : והושיענו אלהי",
+     "severity": "wrong_text",
+     "what": "Drops the page's 'ונאמר' introducing the verse 'הושיעה את עמך וברך את נחלתך ורעם ונשאם עד העולם'"
+    },
+    {
+     "class": "O5",
+     "quote": "עלי :\n\n## מזמור לדוד",
+     "severity": "wrong_text",
+     "what": "Leaves out the rubric line 'ומחזירין ס\"ת למקומו ואו׳', the instruction to return the Torah scroll"
+    }
+   ],
+   "note": "Only the first line and the Psalm 29 section match the page. In between, the candidate swaps the page's three-line 'ונאמר הושיעה את עמך…' passage and its Torah-return rubric for a long block of verses that are not on this leaf."
+  },
+  {
+   "cell": "hebrew-flash3",
+   "route": "3flash",
+   "page_id": "69c1ba908522835be845946d",
+   "book_id": "69c1ba908522835be845944d",
+   "page_number": 32,
+   "defects": [
+    {
+     "class": "O5",
+     "quote": "בעמידה והתוקעין בישיבה\nכדי לערבב השטן ובאות",
+     "severity": "wrong_text",
+     "what": "Column 1 skips the line between these two, roughly 'פי' שהקהל והחזן מתפללין'."
+    },
+    {
+     "class": "O5",
+     "quote": "פעם אחת קש\"ק אעפ שאם",
+     "severity": "wrong_text",
+     "what": "Two lines are merged into one, dropping 'ובשופרות / פעם אחת קר\"ק'. The page reads 'פעם אחת קשק ובשופרות' then 'פעם אחת קרק אעפ שאם'."
+    },
+    {
+     "class": "O3",
+     "quote": "ולא יחרוק בשיניו...",
+     "severity": "wrong_text",
+     "what": "The page reads 'ולא יחרוק בארמיה' (or similar). 'בשיניו' is an expected phrase that is not on the leaf."
+    },
+    {
+     "class": "O6",
+     "quote": "ג' שברים או ג' יבבות ג' יבב'",
+     "severity": "wrong_text",
+     "what": "The page has 'גנוחי גנח' here. The candidate repeats יבבות from the next line instead."
+    }
+   ],
+   "note": "Most lines are there in order, but two lines are missing (one in column 1, one in column 2), one ending is invented ('בשיניו'), the numeral 'כ' became 'מ\"ב', several words are misread, and the marginal section numbers צב/צג are left out."
+  },
+  {
+   "cell": "hebrew-flash3",
+   "route": "3flash",
+   "page_id": "69c1ba808522835be845912a",
+   "book_id": "69c1ba808522835be8459109",
+   "page_number": 33,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "נראה כי נראה אליו עוד",
+     "severity": "wrong_text",
+     "what": "the page says 'כי לא נראה אליו עוד'; dropping לא reverses the meaning"
+    },
+    {
+     "class": "O6",
+     "quote": "נראה כי ונקלה ועתה נסוגו",
+     "severity": "wrong_text",
+     "what": "page reads 'נראה רע ונקלה ועתה כמהו'"
+    },
+    {
+     "class": "O6",
+     "quote": "כי מצאתי לך לך היה בחלום ועתה",
+     "severity": "wrong_text",
+     "what": "page reads 'כי מאמר לך לך היה בחלום ויעתק'"
+    },
+    {
+     "class": "O6",
+     "quote": "ועתה מהלך ויעתק משם בית אל ממיס וסדום",
+     "severity": "wrong_text",
+     "what": "garbled; page has roughly 'ועתה אהלו ממערב בית אל כמו ים ודרום'"
+    },
+    {
+     "class": "O6",
+     "quote": "ונקרא השם לעבד",
+     "severity": "wrong_text",
+     "what": "page reads 'לרעב' (the famine), not 'לעבד'"
+    },
+    {
+     "class": "O6",
+     "quote": "מלאו את כספם ולפי דעתי",
+     "severity": "wrong_text",
+     "what": "garbled start of line; not what the page says"
+    },
+    {
+     "class": "O6",
+     "quote": "להתקיים ולו יהיה יפת מראה",
+     "severity": "wrong_text",
+     "what": "page reads roughly 'אותה יחיו ולי יהרגו · יפת מראה'"
+    },
+    {
+     "class": "O6",
+     "quote": "לאחר בקשתה חפץ לדעת. כמו אך הראינו",
+     "severity": "wrong_text",
+     "what": "page has a grammatical note, roughly 'את בקמוצת השין לנקבה'"
+    },
+    {
+     "class": "O6",
+     "quote": "אחי הפסוק כי אחיכם לומר",
+     "severity": "wrong_text",
+     "what": "page reads 'אחי הסמוך כי לא יתכן לומר'"
+    },
+    {
+     "class": "O6",
+     "quote": "פלחי כחם חרשתי",
+     "severity": "wrong_text",
+     "what": "page reads roughly 'שלחו באש מקדשך'"
+    },
+    {
+     "class": "O6",
+     "quote": "ולאברהם היטיב שזה לקח אשתו",
+     "severity": "wrong_text",
+     "what": "page reads 'שלא לקח'; the meaning is reversed"
+    },
+    {
+     "class": "O6",
+     "quote": "למה הגדת לי שהיא אשתך",
+     "severity": "wrong_text",
+     "what": "page reads 'שלא הגדת'; the negation is lost"
+    },
+    {
+     "class": "O6",
+     "quote": "וזה כוונה למקחיה",
+     "severity": "wrong_text",
+     "what": "page reads 'ולא כוונה לקחתה'; the meaning is reversed"
+    },
+    {
+     "class": "O1",
+     "quote": "ואת האתון וכן ועתה מה אעשה לעם הזה עוד מעט וסקלוני וזהו ועוד",
+     "severity": "wrong_text",
+     "what": "invented verse quote; the page has a note on stress (מלעיל / סוף פסוק)"
+    },
+    {
+     "class": "O6",
+     "quote": "ויצו עליו וכן ובסוף ואת אשתו את שם המלה חוזרת",
+     "severity": "wrong_text",
+     "what": "page reads roughly 'כמו חלב ודבש זהב וכסף ונחשת אבל אם המלה מלרע'"
+    },
+    {
+     "class": "O6",
+     "quote": "וידעו על ובטחו. וכן ויזבח עליהם פרסים. וילכו וחזון.",
+     "severity": "wrong_text",
+     "what": "page reads roughly 'ויצו עליו בעבורו ... וישלחו אותו'"
+    },
+    {
+     "class": "O6",
+     "quote": "חפץ חכמתו וכספו",
+     "severity": "wrong_text",
+     "what": "page reads roughly 'מפני רוב חילו ובכספו'"
+    },
+    {
+     "class": "O6",
+     "quote": "לקרא בשם אל שאלת נס נסיו",
+     "severity": "wrong_text",
+     "what": "garbled; page reads roughly 'לקרוא בשם י״י לפי שהוא שם...'"
+    },
+    {
+     "class": "O6",
+     "quote": "ואת שאלת אותם הדרך להפריד",
+     "severity": "wrong_text",
+     "what": "page reads roughly 'ולא נשא אותם הארץ'"
+    },
+    {
+     "class": "O5",
+     "quote": "ואלו אמר הימין והשמאל.",
+     "severity": "wrong_text",
+     "what": "the end of the last line ('...ואם תשמאלה מקום זו ויורד') is dropped"
+    }
+   ],
+   "note": "All 38 lines are there and in order, but almost every line is misread. Several readings reverse the sense (לא dropped, שלא→שזה/למה, ולא→וזה), one verse quotation is invented, the last line is cut short, and the page number and catchword in the meta don't match the leaf."
+  },
+  {
+   "cell": "hebrew-flash3",
+   "route": "3flash",
+   "page_id": "69c1bb978522835be8460563",
+   "book_id": "69c1bb978522835be846051e",
+   "page_number": 69,
+   "defects": [
+    {
+     "class": "O3",
+     "quote": "טוב להודות לה' ולזמר לשמך עליון בשמחה",
+     "severity": "wrong_text",
+     "what": "The body is Psalm 92 (with liturgical praise lines), not the 13 cursive lines actually written on the leaf."
+    },
+    {
+     "class": "O1",
+     "quote": "->הללו פיהו יגיד תהלתך וזמרתך<-",
+     "severity": "wrong_text",
+     "what": "The opening lines are invented. None of them match the page's cursive lines (e.g. line 4 begins יחי…, not יש וישתבח)."
+    },
+    {
+     "class": "O5",
+     "quote": "->עדי עד ואתה מרום לעולם ה' כי הנה אויביך<-",
+     "severity": "wrong_text",
+     "what": "The candidate gives 11 lines, but the page has 13 written lines."
+    }
+   ],
+   "note": "Only the heading זרובבל is right. The rest is Psalm 92 put in place of the leaf's 13 cursive lines, and the page number (נד) and the margin line letters are wrong."
+  },
+  {
+   "cell": "hebrew-flash3",
+   "route": "3flash",
+   "page_id": "69c1bafc8522835be845c0df",
+   "book_id": "69c1bafc8522835be845bffa",
+   "page_number": 229,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "->ספר מראות<-",
+     "severity": "wrong_text",
+     "what": "The running header looks like 'שאלת חלום' (a dream question), not 'ספר מראות'."
+    },
+    {
+     "class": "O6",
+     "quote": "שמר עממה ונוקף על חנות. אלו ה' המ' <gloss>אלהים</gloss> שתו",
+     "severity": "wrong_text",
+     "what": "The page appears to read 'על במותי ארץ ה' אלהי צבאות שמו'. The candidate garbles the verse and supplies its own gloss."
+    },
+    {
+     "class": "O1",
+     "quote": "ע\"כ לבוקר תקום ב' פעמים בשנה פתים שבו תיקון הנס לבוקר כסא",
+     "severity": "wrong_text",
+     "what": "Invented wording. The hand seems to read 'ברוקה תקום ... פתח פתחים ... שמש'."
+    },
+    {
+     "class": "O1",
+     "quote": "ונחש וחשבון שמו של אדום כי יאמר ס' בתמוז ש' על חני",
+     "severity": "wrong_text",
+     "what": "Confabulated line: אדום, תמוז and the numerals are not visible on the leaf."
+    },
+    {
+     "class": "O1",
+     "quote": "ותפוש ושל בתחילה בתמוז ט' שעה בתמוז ששם יוד",
+     "severity": "wrong_text",
+     "what": "Invented 'תמוז' and 'ט' שעה'. Only the line ending 'ששם יוד' matches the page."
+    },
+    {
+     "class": "O1",
+     "quote": "ואח\"כ פרעה שקם עמו חטא צדק חטא בתמוז אדום נחש",
+     "severity": "wrong_text",
+     "what": "Fabricated line. The page line seems to start 'ובאמת הרגע'."
+    },
+    {
+     "class": "O1",
+     "quote": "ואלו נחש המאיר לך ש' שמו אלו ש' שמות שמו ענשך",
+     "severity": "wrong_text",
+     "what": "Mostly invented. The page line ends with 'באמת'."
+    },
+    {
+     "class": "O1",
+     "quote": "ע\"כ פנוק חנוך ויחזור שיתנו נס יצרי אש יהיה בנפש המזבח",
+     "severity": "wrong_text",
+     "what": "The final paragraph is largely invented: no חנוך or מזבח is visible."
+    },
+    {
+     "class": "O6",
+     "quote": "בצד המזבח נחלת :",
+     "severity": "wrong_text",
+     "what": "The last line appears to read 'בדבר הבורא ונצלח :'."
+    }
+   ],
+   "note": "Line count and paragraph layout match the manuscript, and a few phrases are right (the בראשית verse, חפניאל, ארוקסייה ... גפר סיסי), but the header and much of the wording are invented or misread, including תמוז, פרעה, אדום, חנוך and מזבח."
+  }
+ ]
+}

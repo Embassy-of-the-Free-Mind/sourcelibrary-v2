@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-18",
+  "kind": "improved",
+  "topic": "reading",
+  "highlight": false,
+  "title": "A shorter label on translations",
+  "text": "The line above a translation now reads \"Translated October 2026 by Source Library\", with the month the translation was made.",
+  "pr": 493
+}

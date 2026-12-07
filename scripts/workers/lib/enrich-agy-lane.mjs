@@ -23,7 +23,16 @@
  * WHICH BOOKS. The batch lane's gap (gapFilter: live, translated, not held, not in a realtime-lane status, missing a
  * summary, an index or chapters), minus books with a withheld translation, minus books that lane has in flight.
  * Books with an open reader request ("Request a reading guide", a feedback row) go first; the write closes the
- * request (requestedGuideBookIds / answerGuideRequests, #408).
+ * request (requestedGuideBookIds / answerGuideRequests, #408). A book with pages still waiting on re-translation
+ * (`translation_stale`) waits until its English settles, counted as `retranslation-pending` in the run's skip line
+ * (enrichmentSkip, #1374); a book a reader asked a guide for is not made to wait.
+ * OUT OF DATE (on unless --no-stale, v3#600): after the gap, the books whose summary, index or chapter list was written before a
+ * material change to their English (scripts/lib/enrichment-staleness.mjs; the report is refreshed at the start of the
+ * run). A book with no summary yet always comes first: it is what makes a book complete (v3#461). A redo is quality
+ * work, so it also yields to the finishing lanes: taken only while the chosen pool is above the finish reserve
+ * (quotaFloor yieldToFinish, agy-pools.mjs FINISH FIRST). Only machine output
+ * is written again: a summary a person wrote or approved (staleNeeds, MACHINE_SUMMARY_SOURCES), or chapters taken from a catalogue (field_provenance.chapters
+ * with no model), are left alone. The writers keep the old output in book_revisions (createBookRevisions).
  * CLAIM BEFORE THE CALL: a row in the batch lane's own state collection (enrich_batch_books, stage `agy_claimed`) is
  * what its admission skips, so the API lane never pays for a book this lane is reading. Done → stage `done`, lane
  * `agy`. A failed book → stage `failed`: the batch lane may then admit it, which is the fallback. A quota stop releases
@@ -44,7 +53,9 @@
  * Flags (after --agy): --limit=N books (20), --max-calls-day=N (600), --pace-off-until=ISO, --deadline-min=N (100), --concurrency=N (2),
  * --max-chars=N (text per conversation, see MAX_CHARS), --max-turns=N (messages per conversation, MAX_TURNS), --agy-home=auto|default|<path> (auto), --model=<gemini> (3.8 Flash
  * low), --floor-5h=F (0.25), --ignore-floor (a hand-run pilot only), --run-tag=TAG, --book=ID / --book-ids-file=PATH,
- * --retry-empty-chapters (named books whose stored chapter list is empty: chapters only, see retryEmptyFilter).
+ * --retry-empty-chapters (named books whose stored chapter list is empty: chapters only, see retryEmptyFilter),
+ * --no-stale (leave out the books enrichment-staleness calls materially out of date, taken after the gap by default;
+ * see OUT OF DATE).
  *
  * --compare-out=DIR (the pilot): read the listed books (--book-ids-file, any book, enriched or not) and write each
  * reply, parsed, beside the stored API-lane output to DIR/<book>.json. Nothing is claimed and nothing is written to
@@ -54,17 +65,19 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { gatedTextCall, agyUsage, jobCallsToday, STDIN_MESSAGE_MAX } from '../../lib/agy-cli.mjs';
-import { readPools, choosePool, poolName } from '../../lib/agy-pools.mjs';
+import { readPools, choosePool, poolName, pullFinishQueue } from '../../lib/agy-pools.mjs';
 import { quotaFloor } from '../../batch/cli-ocr-lane.mjs';
 import { geminiEngine, notRecorded, codeVersion, host, contentHash } from '../../lib/write-provenance.mjs';
 import { provenanceUpdate } from '../../lib/field-provenance.mjs';
 import { buildPageIndex, groundQuotes } from './quote-grounding.mjs';
-import { gapFilter, enrichmentSkip, admissionClause, stillEligible, enrichPauseMode, BOOKS_COLL, MIN_CHAPTER_PAGES } from './enrich-batch-lane.mjs';
+import { refreshStalenessReport } from '../../lib/enrichment-staleness.mjs';
+import { gapFilter, enrichmentSkip, admissionClause, stillEligible, enrichPauseMode, countSkip, formatSkips, BOOKS_COLL, MIN_CHAPTER_PAGES } from './enrich-batch-lane.mjs';
+import { AGY_BULK_MODEL } from '../../lib/agy-bulk-model.mjs';
 
 export const JOB = 'enrich-agy';
 export const CALL_SITE = 'scripts/workers/lib/enrich-agy-lane.mjs';
 export const ISSUE = '#7628';
-export const DEFAULT_MODEL = 'gemini-3.8-flash-low';
+export const DEFAULT_MODEL = AGY_BULK_MODEL;
 /**
  * Text characters per conversation; a book over it is read in parts (see the header). Set from the pilot (#7628,
  * 2026-10-28; the measured times are on the issue): a call past --print-timeout returns a cut reply, a failure.
@@ -136,9 +149,15 @@ export const retryableClause = () => ({ $or: [{ lane: { $ne: 'agy' } }, { lane: 
 export const isRetryable = (r) => r.stage === 'failed' && (r.lane !== 'agy' || (r.attempts || 0) < AGY_ATTEMPTS);
 
 /** Claim a book in the batch lane's state collection. Returns 'new' | 'from_failed' | null (someone has it). */
-export async function claimBook(states, bookId, me) {
+export async function claimBook(states, bookId, me, { redo = false } = {}) {
   const set = { book_id: bookId, stage: 'agy_claimed', lane: 'agy', run_tag: me.runTag, agy_run: me.run, claimed_at: new Date(), updated_at: new Date() };
   try { await states.insertOne({ _id: bookId, ...set, attempts: 0 }); return 'new'; } catch (e) { if (e.code !== 11000) throw e; }
+  // An out-of-date book (v3#600) was enriched before: its row says `done`. Reopened with attempts reset; the lane's
+  // own failures then count again from zero.
+  if (redo) {
+    const d = await states.updateOne({ _id: bookId, stage: 'done' }, { $set: { ...set, redo: true, attempts: 0 }, $unset: { error: '' } });
+    if (d.modifiedCount === 1) return 'from_done';
+  }
   // A book the batch lane failed (any attempts) may be tried here; one this lane failed may be tried once more
   // (attempts < AGY_ATTEMPTS: the API fallback was closed from 2026-10-25, which stranded every agy failure), and
   // after that it is left to the API lane.
@@ -162,6 +181,31 @@ export function retryEmptyFilter(gap) {
 export function needsChapters(b, { retryEmpty = false } = {}) {
   if ((b.pages_count || 0) < MIN_CHAPTER_PAGES || b.chapters) return false;
   return retryEmpty || !b.chapters_extracted_at;
+}
+
+/**
+ * Out of date (v3#600): which outputs of an out-of-date book are written again. `row` is the book's enrichment-staleness
+ * row; `b` the candidate as projected below. A summary is rewritten only when it is the model's (`source: 'ai'`), and
+ * chapters only when a model made them (catalogue outlines carry field_provenance.chapters with no model).
+ */
+export const MACHINE_SUMMARY_SOURCES = Object.freeze(['ai', 'ai-resynth-promoted']);
+export function staleNeeds(row, b) {
+  if (!row) return { index: false, chapters: false };
+  // Machine summaries: 'ai', 'ai-resynth-promoted' (promote-summaries.mjs, no human look) and no source at all (older
+  // writers, every one with a model; 2,546 on 2026-11-20). Anything else a person wrote or approved: 'manual',
+  // 'manual-correction', 'ai-resynth-approved' (summary-review), 'hand-identified-*', 'job:*'.
+  const machineSummary = !b.summary || b.summary_source == null || MACHINE_SUMMARY_SOURCES.includes(b.summary_source);
+  const machineChapters = !b.chapters_prov || b.chapters_prov.model != null;
+  return {
+    index: machineSummary && !!(row.summary?.material || row.index?.material),
+    chapters: machineChapters && !!row.chapters?.material && (b.pages_count || 0) >= MIN_CHAPTER_PAGES,
+  };
+}
+
+/** The gap filter without its "missing an output" clause: the books an out-of-date redo may take. */
+export function staleFilter(gap, ids) {
+  const { $or: _missing, ...rest } = gap;
+  return { ...rest, id: { $in: ids } };
 }
 
 /**
@@ -222,6 +266,7 @@ export function chainCursors(sources) {
 
 async function releaseClaim(states, bookId, me, how) {
   if (how === 'new') await states.deleteOne({ _id: bookId, stage: 'agy_claimed', agy_run: me.run });
+  else if (how === 'from_done') await states.updateOne({ _id: bookId, stage: 'agy_claimed', agy_run: me.run }, { $set: { stage: 'done', updated_at: new Date() }, $unset: { agy_run: '' } });
   else await states.updateOne({ _id: bookId, stage: 'agy_claimed', agy_run: me.run }, { $set: { stage: 'failed', updated_at: new Date() }, $unset: { lane: '', agy_run: '' } });
 }
 
@@ -263,6 +308,9 @@ export async function runEnrichAgyLane(o) {
   // Which pool. Children inherit process.env, so AGY_HOME set here is the pool every call of this run spends.
   const want = argOf(args, 'agy-home', 'auto');
   let home = null;
+  // Out of date is quality work, behind the finish tier (v3#461): taken only while the chosen pool is above the finish
+  // reserve too (quotaFloor yieldToFinish, agy-pools.mjs FINISH FIRST). A hand-named pool is not judged.
+  let staleFloor = { ok: true, why: null };
   if (want === 'auto') {
     const pools = readPools();
     const toBuckets = (r) => [{ id: 'gemini-weekly', remaining_fraction: r.weekly, reset_time: r.weeklyReset }, { id: 'gemini-5h', remaining_fraction: r.fiveHour }];
@@ -270,6 +318,10 @@ export async function runEnrichAgyLane(o) {
     const pick = choosePool(pools, (r) => { const q = quotaFloor(toBuckets(r), { floor5h, paceOffUntil, lane: 'enrich' }); return { open: q.ok || args.includes('--ignore-floor'), why: q.why }; });
     if (!pick) { report.stop = 'no pool above its quota floor'; console.log(`[ENRICH-AGY] ${report.stop}: nothing called`); return report; }
     home = pick.home;
+    const reading = pools.find((p) => p.home === pick.home)?.reading ?? pick.reading ?? null;
+    await pullFinishQueue(db).catch(() => null);
+    staleFloor = reading ? quotaFloor(toBuckets(reading), { floor5h, paceOffUntil, lane: 'enrich', yieldToFinish: true }) : { ok: false, why: 'no reading of the chosen pool' };
+    if (args.includes('--ignore-floor')) staleFloor = { ok: true, why: null };
   } else if (want !== 'default') home = path.resolve(want);
   if (home) process.env.AGY_HOME = home; else delete process.env.AGY_HOME;
   process.env.AGY_POOL_SHARED = '1';
@@ -286,8 +338,19 @@ export async function runEnrichAgyLane(o) {
   if (retryEmpty && !o.bookIds?.length) { report.stop = '--retry-empty-chapters needs --book or --book-ids-file'; console.log(`[ENRICH-AGY] ${report.stop}`); return report; }
   const filter = compareDir ? { id: { $in: o.bookIds } } : retryEmpty ? retryEmptyFilter(gapFilter(o.scopeFilter)) : gapFilter(o.scopeFilter, { allowHeld: true });
   if (o.bookIds?.length) filter.id = { $in: o.bookIds };
+  // Out of date (unless --no-stale): refresh the report (incremental), then the material books, after the gap.
+  const staleRows = new Map();
+  if (!args.includes('--no-stale') && !compareDir && !retryEmpty && !o.bookIds?.length && !staleFloor.ok) {
+    console.log(`[ENRICH-AGY] out of date: not taken this run, the finishing lanes come first (${staleFloor.why})`);
+  } else if (!args.includes('--no-stale') && !compareDir && !retryEmpty && !o.bookIds?.length) {
+    try {
+      const doc = await refreshStalenessReport(db, { write: !dryRun, log: (m) => console.log(`[ENRICH-AGY] ${m}`) });
+      for (const r of doc.books) if (r.summary?.material || r.index?.material || r.chapters?.material) staleRows.set(r.id, r);
+      console.log(`[ENRICH-AGY] out of date: ${staleRows.size} book(s) out of date (summary ${doc.counts.summary.material}, index ${doc.counts.index.material}, chapters ${doc.counts.chapters.material}), taken after the gap`);
+    } catch (e) { console.log(`[ENRICH-AGY] out of date: staleness report not refreshed (${e.message}); out-of-date books not taken this run`); }
+  }
   const known = new Map((await states.find({}, { projection: { stage: 1, lane: 1, attempts: 1 } }).toArray()).map(r => [r._id, r]));
-  const projection = { id: 1, 'pipeline_auto.hold': 1, pages_translatable: 1, 'translation_state.english_original': 1, summary: { $cond: [{ $ifNull: ['$summary', false] }, 1, 0] }, chapters: { $size: { $ifNull: ['$chapters', []] } }, chapters_extracted_at: 1, pages_count: 1 };
+  const projection = { id: 1, 'pipeline_auto.hold': 1, pages_translatable: 1, 'translation_state.english_original': 1, summary: { $cond: [{ $ifNull: ['$summary', false] }, 1, 0] }, summary_source: '$summary.source', chapters_prov: '$field_provenance.chapters', chapters: { $size: { $ifNull: ['$chapters', []] } }, chapters_extracted_at: 1, pages_count: 1 };
   // Books a reader asked a guide for go first (#408), then the rest by read_count. Only a book already in the gap is
   // read either way: a request reorders the queue, it never admits a book the filter would not.
   const requested = (compareDir || retryEmpty || o.bookIds?.length) ? [] : await requestedGuideBookIds(db);
@@ -296,6 +359,14 @@ export async function runEnrichAgyLane(o) {
   const cursor = chainCursors([
     ...(requested.length ? [db.collection('books').find({ $and: [filter, { id: { $in: requested } }] }).project(projection)] : []),
     db.collection('books').find(filter).batchSize(1000).sort({ read_count: -1, pages_translated: -1 }).project(projection),
+    // Out of date, after the gap: complete and readable books first (their readers see the guide), then by reads.
+    ...(staleRows.size ? [db.collection('books').aggregate([
+      { $match: staleFilter(filter, [...staleRows.keys()]) },
+      { $addFields: { _rank: { $indexOfArray: [['complete', 'readable'], '$translation_state.rung'] } } },
+      { $addFields: { _rank: { $cond: [{ $lt: ['$_rank', 0] }, 9, '$_rank'] } } },
+      { $sort: { _rank: 1, read_count: -1, pages_translated: -1 } },
+      { $project: projection },
+    ], { allowDiskUse: true })] : []),
   ]);
 
   let stop = null, claimed = 0;
@@ -311,21 +382,24 @@ export async function runEnrichAgyLane(o) {
       report.considered++;
       if (compareDir) { claimed++; return { id: b.id, needIndex: true, needChapters: (b.pages_count || 0) >= MIN_CHAPTER_PAGES, compareDir }; }
       const prior = known.get(b.id);
-      if (prior && !isRetryable(prior)) continue;
+      const stale = staleNeeds(staleRows.get(b.id), b);
+      const redo = stale.index || stale.chapters;
+      if (prior && !isRetryable(prior) && !(redo && prior.stage === 'done')) continue;
       let withheldIds = [];
       if (!retryEmpty) {
-        const sk = await enrichmentSkip(db, b, { allowHeld: true, tolerateWithheld: true });
-        if (sk.skip) { report.skipped[sk.skip] = (report.skipped[sk.skip] || 0) + 1; continue; }
+        const sk = await enrichmentSkip(db, b, { allowHeld: true, tolerateWithheld: true, guideRequested: requestedSet.has(b.id) });
+        if (sk.skip) { countSkip(report.skipped, sk.skip); continue; }
         withheldIds = sk.withheldIds;
         if (withheldIds.length) report.admittedWithWithheld++;
         if (b.pipeline_auto?.hold) report.admittedHeld++;
       }
       const hasIndexRow = retryEmpty || !!(await db.collection('book_indexes').findOne({ book_id: b.id }, { projection: { _id: 1 } }));
-      const needIndex = !retryEmpty && (!b.summary || !hasIndexRow);
-      const needChapters = needsChapters(b, { retryEmpty });
+      const needIndex = !retryEmpty && (!b.summary || !hasIndexRow || stale.index);
+      const needChapters = needsChapters(b, { retryEmpty }) || stale.chapters;
       if (!needIndex && !needChapters) continue;
-      if (dryRun) { claimed++; console.log(`  would read ${b.id}: index=${needIndex} chapters=${needChapters}`); continue; }
-      const how = await claimBook(states, b.id, me);
+      if (redo) report.staleTaken = (report.staleTaken || 0) + 1;
+      if (dryRun) { claimed++; console.log(`  would read ${b.id}: index=${needIndex} chapters=${needChapters}${redo ? ' (out of date)' : ''}`); continue; }
+      const how = await claimBook(states, b.id, me, { redo: redo && prior?.stage === 'done' });
       if (!how) continue;
       claimed++;
       return { id: b.id, needIndex, needChapters, how, chaptersOnly: retryEmpty, withheldIds };
@@ -369,9 +443,9 @@ export async function runEnrichAgyLane(o) {
   report.stop = stop || (Date.now() >= deadline ? 'deadline' : claimed >= limit ? 'limit' : 'queue empty');
   for (const e of report.errors.slice(0, 20)) console.log(`    ${e}`);
   // One line that says why a run is small: how many candidates were considered and why each skipped one was (#8482 B).
-  const skips = Object.entries(report.skipped).sort((x, y) => y[1] - x[1]).map(([k, n]) => `${k} ${n}`).join(', ') || 'none';
+  const skips = formatSkips(report.skipped);
   console.log(`[ENRICH-AGY] run ${run} skips: considered ${report.considered}; skipped ${skips}; admitted ${report.admittedWithWithheld} with withheld pages left out, ${report.admittedHeld} held; failed ${report.failed}`);
-  console.log(`[ENRICH-AGY] run ${run} ended (${report.stop}): ${report.written} written, ${report.chaptersWritten} chapters, ${report.calls} calls, ${report.failed} failed, ${report.released} released, ${report.dropped} dropped, ${report.requestsAnswered} guide request(s) answered`);
+  console.log(`[ENRICH-AGY] run ${run} ended (${report.stop}): ${report.written} written, ${report.chaptersWritten} chapters, ${report.calls} calls, ${report.failed} failed, ${report.released} released, ${report.dropped} dropped, ${report.requestsAnswered} guide request(s) answered, ${report.staleTaken || 0} out-of-date book(s) taken`);
   return report;
 }
 

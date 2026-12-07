@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { supabase } from './supabase';
 
 /**
@@ -79,4 +80,20 @@ interface Row {
   scope: string | null;
   condemnation_year: number | null;
   sl_book_id: string | null;
+}
+
+/**
+ * getIndexCatalogStatus, asked once per request per book and author (React cache; outside a
+ * server render it simply asks). The book page starts it as soon as it has the book and the
+ * chip, rendered later, gets the same answer (#929).
+ */
+const statusOnce = cache((idsKey: string, authorEntityId: string | null) =>
+  getIndexCatalogStatus(JSON.parse(idsKey) as string[], authorEntityId));
+
+export function getIndexCatalogStatusOnce(
+  bookIds: (string | { toString(): string } | null | undefined)[],
+  authorEntityId: string | null | undefined,
+): Promise<IndexCatalogStatus | null> {
+  const ids = [...new Set(bookIds.filter((x) => !!x).map((x) => String(x)))];
+  return statusOnce(JSON.stringify(ids), authorEntityId ?? null);
 }

@@ -7,7 +7,8 @@
  *     host (tenant subdomains stay on-host) and refuses any other.
  *  2. botid is gone from the build config and the client.
  *  3. An empty journey search drops the panel during a build, and still throws
- *     at request time.
+ *     at request time. With no embedding key (a reader box, #1603) the search
+ *     is not run and the panel is left out at request time too.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { existsSync, readFileSync } from 'fs';
@@ -22,8 +23,8 @@ vi.mock('@/lib/book-lookup', () => ({
   findBookByIdOrSlug: async (_db: unknown, idOrSlug: string) =>
     idOrSlug === BOOK_ID ? { book: { id: BOOK_ID, slug: SLUG }, matchedBySlug: false } : null,
 }));
-const search = vi.hoisted(() => ({ rows: [] as unknown[] }));
-vi.mock('@/lib/semantic-search', () => ({ semanticPageSearchGlobal: async () => search.rows }));
+const search = vi.hoisted(() => ({ rows: [] as unknown[], calls: 0 }));
+vi.mock('@/lib/semantic-search', () => ({ semanticPageSearchGlobal: async () => { search.calls++; return search.rows; } }));
 vi.mock('@/lib/book-access', () => ({ isHiddenBook: () => false }));
 
 import { publicUrl } from '@/lib/public-origin';
@@ -110,6 +111,7 @@ describe('journey search with no results', () => {
 
   it('drops the panel during a build', async () => {
     search.rows = [];
+    vi.stubEnv('GEMINI_API_KEY', 'test-key');
     vi.stubEnv('NEXT_PHASE', 'phase-production-build');
     vi.spyOn(console, 'warn').mockImplementation(() => {});
     await expect(loadSearch(db, 'philosophers stone', here)).resolves.toBeUndefined();
@@ -117,7 +119,17 @@ describe('journey search with no results', () => {
 
   it('still throws at request time, so the last good render keeps serving', async () => {
     search.rows = [];
+    vi.stubEnv('GEMINI_API_KEY', 'test-key');
     vi.stubEnv('NEXT_PHASE', '');
     await expect(loadSearch(db, 'philosophers stone', here)).rejects.toThrow(/returned nothing/);
+  });
+
+  it('leaves the panel out at request time on a server with no embedding key (a reader box)', async () => {
+    search.rows = [];
+    search.calls = 0;
+    vi.stubEnv('GEMINI_API_KEY', '');
+    vi.stubEnv('NEXT_PHASE', '');
+    await expect(loadSearch(db, 'philosophers stone', here)).resolves.toBeUndefined();
+    expect(search.calls).toBe(0);
   });
 });

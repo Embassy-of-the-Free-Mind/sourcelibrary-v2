@@ -79,6 +79,62 @@ describe('rollupRawGroups', () => {
   });
 });
 
+describe('routes, releases and in-app browsers (#850)', () => {
+  const raw = (m: string, n: number, id: { r?: string | null; a?: boolean; h?: boolean }, over: Partial<{ url: string; first: string; rel: string | null; rels: Array<string | null> }> = {}) => ({
+    ...row(m, n, { url: over.url, first: over.first }),
+    _id: { m, s: 'window.onerror', ...id },
+    rel: over.rel ?? null,
+    rels: over.rels ?? [],
+  });
+
+  it('keeps one group per pattern and lists the kinds of page under it', () => {
+    const out = rollupRawGroups([
+      raw('boom', 30, { r: '/book/:id/page/:n' }),
+      raw('boom', 12, { r: '/search' }),
+      // A row from before the field: the route is made from its address.
+      raw('boom', 5, { r: null }, { url: 'https://sourcelibrary.org/book/agrippa-1533?x=1' }),
+    ], opts);
+    expect(out.groups).toHaveLength(1);
+    expect(out.groups[0].count).toBe(47);
+    expect(out.groups[0].routes).toEqual([
+      { route: '/book/:id/page/:n', count: 30 },
+      { route: '/search', count: 12 },
+      { route: '/book/:id', count: 5 },
+    ]);
+  });
+
+  it('names the release of the earliest row and every release seen', () => {
+    const out = rollupRawGroups([
+      raw('boom', 20, { r: '/' }, { first: '2026-11-25T00:00:00Z', rel: 'bbbbbbbb', rels: ['bbbbbbbb', 'cccccccc'] }),
+      raw('boom', 20, { r: '/search' }, { first: '2026-11-24T12:00:00Z', rel: 'aaaaaaaa', rels: ['aaaaaaaa', null] }),
+    ], opts);
+    expect(out.groups[0].first_release).toBe('aaaaaaaa');
+    expect(out.groups[0].releases).toEqual(['aaaaaaaa', 'bbbbbbbb', 'cccccccc']);
+  });
+
+  it('lists a pattern seen almost only in in-app browsers apart, and keeps a mixed one with ours', () => {
+    const out = rollupRawGroups([
+      raw('host app script failed', 95, { a: true }),
+      raw('host app script failed', 5, { a: false }),
+      raw('our bug', 40, { a: true }),
+      raw('our bug', 60, { a: false }),
+    ], opts);
+    expect(out.in_app_groups.map(g => [g.pattern, g.in_app_count])).toEqual([['host app script failed', 95]]);
+    expect(out.groups.map(g => [g.pattern, g.in_app_count])).toEqual([['our bug', 40]]);
+    expect(out.below_threshold_rows).toBe(0);
+  });
+
+  it('counts rows whose write-time class is not human as automated, apart from extension noise', () => {
+    const out = rollupRawGroups([
+      raw('boom', 50, { h: false }),
+      raw('boom', 15, { h: true }),
+      raw("Cannot read properties of undefined (reading 'M_ID')", 30, {}),
+    ], opts);
+    expect(out.groups.map(g => [g.pattern, g.count])).toEqual([['boom', 15]]);
+    expect(out.suppressed).toEqual([{ class: 'automated', count: 50 }, { class: 'extension-translate', count: 30 }]);
+  });
+});
+
 describe('noiseClass', () => {
   it('leaves our own errors alone', () => {
     expect(noiseClass('e.normalize is not a function')).toBeNull();

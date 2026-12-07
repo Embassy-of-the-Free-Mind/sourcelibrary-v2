@@ -1,0 +1,911 @@
+{
+ "n_pages": 175,
+ "pending_items": 0,
+ "arms": {
+  "3flash": {
+   "accept": "144/175",
+   "k": 144,
+   "n": 175,
+   "accept_wilson": [
+    0.76,
+    0.872
+   ],
+   "wrong_text_pages": "20/175",
+   "wrong": 20,
+   "invented_or_wrong_leaf": "1/175",
+   "inv": 1,
+   "p_inv_over_2pct": 0.07,
+   "hard_floor_blocked": false,
+   "no_output": 0,
+   "fidelity_mean": 4.13
+  },
+  "3flash>opus": {
+   "accept": "174/175",
+   "k": 174,
+   "n": 175,
+   "accept_wilson": [
+    0.968,
+    0.999
+   ],
+   "wrong_text_pages": "0/175",
+   "wrong": 0,
+   "invented_or_wrong_leaf": "0/175",
+   "inv": 0,
+   "p_inv_over_2pct": 0.008,
+   "hard_floor_blocked": false,
+   "no_output": 1,
+   "fidelity_mean": 4.69
+  },
+  "agy-h4-low@4-read": {
+   "accept": "165/175",
+   "k": 165,
+   "n": 175,
+   "accept_wilson": [
+    0.898,
+    0.969
+   ],
+   "wrong_text_pages": "6/175",
+   "wrong": 6,
+   "invented_or_wrong_leaf": "0/175",
+   "inv": 0,
+   "p_inv_over_2pct": 0.008,
+   "hard_floor_blocked": false,
+   "no_output": 0,
+   "fidelity_mean": 4.57
+  },
+  "3flash>agy-h4-low": {
+   "accept": "159/175",
+   "k": 159,
+   "n": 175,
+   "accept_wilson": [
+    0.857,
+    0.943
+   ],
+   "wrong_text_pages": "9/175",
+   "wrong": 9,
+   "invented_or_wrong_leaf": "0/175",
+   "inv": 0,
+   "p_inv_over_2pct": 0.008,
+   "hard_floor_blocked": false,
+   "no_output": 1,
+   "fidelity_mean": 4.34
+  }
+ },
+ "Q1_vs_stored": {
+  "agy-h4-low@4-read": {
+   "cand_only": 26,
+   "ref_only": 5,
+   "n": 175,
+   "d_mean": 0.117,
+   "d_ci95": [
+    0.057,
+    0.18
+   ],
+   "p_better": 0.9999,
+   "p_worse": 0.0001,
+   "call": "BETTER",
+   "wrong_text_pages": [
+    6,
+    20
+   ]
+  },
+  "3flash>agy-h4-low": {
+   "cand_only": 15,
+   "ref_only": 0,
+   "n": 175,
+   "d_mean": 0.084,
+   "d_ci95": [
+    0.045,
+    0.131
+   ],
+   "p_better": 1.0,
+   "p_worse": 0.0,
+   "call": "BETTER",
+   "wrong_text_pages": [
+    9,
+    20
+   ]
+  }
+ },
+ "Q3_vs_opus": {
+  "agy-h4-low@4-read": {
+   "cand_only": 1,
+   "ref_only": 10,
+   "n": 175,
+   "d_mean": -0.05,
+   "d_ci95": [
+    -0.092,
+    -0.015
+   ],
+   "p_within_0.08": 0.9274,
+   "p_worse_than_margin": 0.0726,
+   "wrong_text_ok": true,
+   "hard_floor_blocked": false,
+   "call": "neither",
+   "router_nightly_p0.9": true,
+   "books_to_decide_at_observed_rates": {
+    "books": 440,
+    "call_then": "WITHIN"
+   }
+  },
+  "3flash>agy-h4-low": {
+   "cand_only": 0,
+   "ref_only": 15,
+   "n": 175,
+   "d_mean": -0.084,
+   "d_ci95": [
+    -0.131,
+    -0.045
+   ],
+   "p_within_0.08": 0.4544,
+   "p_worse_than_margin": 0.5456,
+   "wrong_text_ok": false,
+   "hard_floor_blocked": false,
+   "call": "neither",
+   "router_nightly_p0.9": false,
+   "books_to_decide_at_observed_rates": null
+  }
+ },
+ "Q2_opus_adds": {
+  "best_hydrogen_arm": "agy-h4-low@4-read",
+  "opus_only": 10,
+  "hydrogen_only": 1,
+  "per_100_mean": 5.0,
+  "per_100_ci95": [
+   1.4,
+   9.3
+  ],
+  "wrong_text_pages_opus_vs_h": [
+   0,
+   6
+  ]
+ },
+ "controls": {
+  "3flash": {
+   "wrong_page_rejected": "4/4",
+   "planted_caught": "4/4",
+   "repeat_accept_agree": "4/6",
+   "control_failed": false
+  },
+  "3flash>opus": {
+   "wrong_page_rejected": "4/4",
+   "planted_caught": "4/4",
+   "repeat_accept_agree": "5/6",
+   "control_failed": false
+  },
+  "agy-h4-low@4-read": {
+   "wrong_page_rejected": "4/4",
+   "planted_caught": "3/3",
+   "repeat_accept_agree": "6/6",
+   "control_failed": false
+  },
+  "3flash>agy-h4-low": {
+   "wrong_page_rejected": "4/4",
+   "planted_caught": "3/3",
+   "repeat_accept_agree": "6/6",
+   "control_failed": false
+  }
+ },
+ "harmless_differences": {
+  "agy-h4-low@4-read": {
+   "pages_compared": 174,
+   "texts_differ": 174,
+   "differ_both_accepted_hydrogen_no_misleading_defect": 143,
+   "differ_accept_disagrees": 10,
+   "char_diff_vs_opus_median": 0.1097,
+   "char_diff_vs_opus_p90": 0.7741
+  },
+  "3flash>agy-h4-low": {
+   "pages_compared": 174,
+   "texts_differ": 141,
+   "differ_both_accepted_hydrogen_no_misleading_defect": 82,
+   "differ_accept_disagrees": 15,
+   "char_diff_vs_opus_median": 0.0376,
+   "char_diff_vs_opus_p90": 0.1751
+  }
+ },
+ "reread_1548": {
+  "pages": 28,
+  "accept_then": 26,
+  "accept_now": 27,
+  "agree": 25
+ },
+ "cost": {
+  "opus_correction": {
+   "calls": 192,
+   "pages": 192,
+   "list_usd": 17.39,
+   "points": 0.836
+  },
+  "h4_read": {
+   "calls": 206,
+   "calls_with_tokens": 192,
+   "pages_in_calls": 764,
+   "tokens": 3292749,
+   "account_weeks": 0.00245
+  },
+  "h4_correct": {
+   "calls": 190,
+   "calls_with_tokens": 190,
+   "pages_in_calls": 190,
+   "tokens": 2544952,
+   "account_weeks": 0.00189
+  },
+  "judge": {
+   "verdicts": 614,
+   "list_usd": 46.95,
+   "points": 2.26
+  },
+  "per_arm": {
+   "3flash>opus": {
+    "points_per_page_test": 0.00435,
+    "points_per_page_table_10_a_call": 0.004,
+    "points_per_accepted_page_test": 0.004375,
+    "points_per_accepted_page_table_10_a_call": 0.004023,
+    "account_weeks_for_692k": 27.7,
+    "calendar_weeks_table_basis": 13.8
+   },
+   "agy-h4-low@4-read": {
+    "points_per_page_test": 0.000321,
+    "points_per_accepted_page_test": 0.00034,
+    "account_weeks_for_692k": 2.2,
+    "calendar_weeks_table_basis": 4.8
+   },
+   "3flash>agy-h4-low": {
+    "points_per_page_test": 0.000995,
+    "points_per_accepted_page_test": 0.001095,
+    "account_weeks_for_692k": 6.9,
+    "calendar_weeks_table_basis": 17.7
+   }
+  }
+ },
+ "cer": {
+  "pages": 52,
+  "by_arm": {
+   "3flash": {
+    "n": 52,
+    "mean": 7.0,
+    "median": 5.69
+   },
+   "3flash>opus": {
+    "n": 52,
+    "mean": 6.91,
+    "median": 5.83
+   },
+   "agy-h4-low@4-read": {
+    "n": 52,
+    "mean": 6.4,
+    "median": 5.24
+   },
+   "3flash>agy-h4-low": {
+    "n": 52,
+    "mean": 6.95,
+    "median": 5.69
+   }
+  },
+  "paired_vs_opus": {
+   "3flash": {
+    "n": 52,
+    "mean_diff_pts": 0.09,
+    "ci95": [
+     -0.05,
+     0.23
+    ],
+    "contradicts_a_pass": false
+   },
+   "agy-h4-low@4-read": {
+    "n": 52,
+    "mean_diff_pts": -0.51,
+    "ci95": [
+     -1.22,
+     0.08
+    ],
+    "contradicts_a_pass": false
+   },
+   "3flash>agy-h4-low": {
+    "n": 52,
+    "mean_diff_pts": 0.03,
+    "ci95": [
+     -0.09,
+     0.17
+    ],
+    "contradicts_a_pass": false
+   }
+  },
+  "paired_vs_stored": {
+   "agy-h4-low@4-read": {
+    "n": 52,
+    "mean_diff_pts": -0.6,
+    "ci95": [
+     -1.31,
+     -0.01
+    ]
+   },
+   "3flash>agy-h4-low": {
+    "n": 52,
+    "mean_diff_pts": -0.06,
+    "ci95": [
+     -0.12,
+     -0.01
+    ]
+   }
+  },
+  "per_page": [
+   {
+    "page_id": "6a4270ed62d175ca9e4e1aad",
+    "book_id": "6a4270ed62d175ca9e4e1aa5",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.04730983302411874,
+     "3flash>opus": 0.04730983302411874,
+     "agy-h4-low@4-read": 0.05009276437847866,
+     "3flash>agy-h4-low": 0.04823747680890538
+    }
+   },
+   {
+    "page_id": "6a42eb2806e6ead3ac541e45",
+    "book_id": "6a42eb2806e6ead3ac541e30",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.11281729865246004,
+     "3flash>opus": 0.1109370103415857,
+     "agy-h4-low@4-read": 0.012535255405828893,
+     "3flash>agy-h4-low": 0.11281729865246004
+    }
+   },
+   {
+    "page_id": "6a434784201f98f53c3eff3a",
+    "book_id": "6a434784201f98f53c3eff29",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.03869047619047619,
+     "3flash>opus": 0.03670634920634921,
+     "agy-h4-low@4-read": 0.044642857142857144,
+     "3flash>agy-h4-low": 0.03670634920634921
+    }
+   },
+   {
+    "page_id": "6a4253fe343d756d34e37978",
+    "book_id": "6a4253fe343d756d34e37966",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.032225579053373615,
+     "3flash>opus": 0.032225579053373615,
+     "agy-h4-low@4-read": 0.03323262839879154,
+     "3flash>agy-h4-low": 0.032225579053373615
+    }
+   },
+   {
+    "page_id": "6a48d783df05f7ea342b7320",
+    "book_id": "6a48d782df05f7ea342b7309",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.09,
+     "3flash>opus": 0.06875,
+     "agy-h4-low@4-read": 0.06875,
+     "3flash>agy-h4-low": 0.09
+    }
+   },
+   {
+    "page_id": "6a4fa9cdb5772a3dacaac6be",
+    "book_id": "6a4fa9cdb5772a3dacaac6a6",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.06433408577878104,
+     "3flash>opus": 0.06433408577878104,
+     "agy-h4-low@4-read": 0.06433408577878104,
+     "3flash>agy-h4-low": 0.06433408577878104
+    }
+   },
+   {
+    "page_id": "6a509b82ad1859a71f41b8e8",
+    "book_id": "6a509b82ad1859a71f41b8d6",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.014612214312476583,
+     "3flash>opus": 0.014612214312476583,
+     "agy-h4-low@4-read": 0.013862869988759834,
+     "3flash>agy-h4-low": 0.014612214312476583
+    }
+   },
+   {
+    "page_id": "6a429c378e351c27eb85cd6c",
+    "book_id": "6a429c378e351c27eb85cd66",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.050058207217694994,
+     "3flash>opus": 0.050058207217694994,
+     "agy-h4-low@4-read": 0.050058207217694994,
+     "3flash>agy-h4-low": 0.050058207217694994
+    }
+   },
+   {
+    "page_id": "6a48e2591e36bf8015227d18",
+    "book_id": "6a48e2591e36bf8015227d14",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.04662379421221865,
+     "3flash>opus": 0.05787781350482315,
+     "agy-h4-low@4-read": 0.05627009646302251,
+     "3flash>agy-h4-low": 0.04662379421221865
+    }
+   },
+   {
+    "page_id": "6a4f22748afd506469a564e7",
+    "book_id": "6a4f22748afd506469a564d5",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.02499375156210947,
+     "3flash>opus": 0.02499375156210947,
+     "agy-h4-low@4-read": 0.048237940514871284,
+     "3flash>agy-h4-low": 0.02474381404648838
+    }
+   },
+   {
+    "page_id": "6a9066caeb8fb726ee3b6d70",
+    "book_id": "6a9066caeb8fb726ee3b6d69",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.06551724137931035,
+     "3flash>opus": 0.06551724137931035,
+     "agy-h4-low@4-read": 0.06551724137931035,
+     "3flash>agy-h4-low": 0.06551724137931035
+    }
+   },
+   {
+    "page_id": "6a26c136aad44c98627bfb5c",
+    "book_id": "6a26c136aad44c98627bfb47",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.03639846743295019,
+     "3flash>opus": 0.03218390804597701,
+     "agy-h4-low@4-read": 0.03065134099616858,
+     "3flash>agy-h4-low": 0.032567049808429116
+    }
+   },
+   {
+    "page_id": "6a4f71ca1cba01ec54e763d2",
+    "book_id": "6a4f71ca1cba01ec54e763c3",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.09363957597173145,
+     "3flash>opus": 0.09363957597173145,
+     "agy-h4-low@4-read": 0.09363957597173145,
+     "3flash>agy-h4-low": 0.09363957597173145
+    }
+   },
+   {
+    "page_id": "6a42ec4006e6ead3ac544b9d",
+    "book_id": "6a42ec4006e6ead3ac544b8f",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.037070524412296565,
+     "3flash>opus": 0.037070524412296565,
+     "agy-h4-low@4-read": 0.0379746835443038,
+     "3flash>agy-h4-low": 0.037070524412296565
+    }
+   },
+   {
+    "page_id": "6a906153ce57ddf536207e4b",
+    "book_id": "6a906153ce57ddf536207e42",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.07228915662650602,
+     "3flash>opus": 0.07228915662650602,
+     "agy-h4-low@4-read": 0.07228915662650602,
+     "3flash>agy-h4-low": 0.07228915662650602
+    }
+   },
+   {
+    "page_id": "6a9057a0ab26ecd307a0cd86",
+    "book_id": "6a9057a0ab26ecd307a0cd7c",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.06783369803063458,
+     "3flash>opus": 0.06783369803063458,
+     "agy-h4-low@4-read": 0.06783369803063458,
+     "3flash>agy-h4-low": 0.06783369803063458
+    }
+   },
+   {
+    "page_id": "6a4252e5343d756d34e33e40",
+    "book_id": "6a4252e5343d756d34e33e36",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.03428571428571429,
+     "3flash>opus": 0.03428571428571429,
+     "agy-h4-low@4-read": 0.03428571428571429,
+     "3flash>agy-h4-low": 0.03428571428571429
+    }
+   },
+   {
+    "page_id": "6a43001a4e06bc233ecf5f06",
+    "book_id": "6a43001a4e06bc233ecf5ef6",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.09817351598173515,
+     "3flash>opus": 0.09817351598173515,
+     "agy-h4-low@4-read": 0.09360730593607305,
+     "3flash>agy-h4-low": 0.09817351598173515
+    }
+   },
+   {
+    "page_id": "6a90ce08354ec8f981e30280",
+    "book_id": "6a90ce08354ec8f981e30277",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.05983889528193326,
+     "3flash>opus": 0.05868814729574223,
+     "agy-h4-low@4-read": 0.05868814729574223,
+     "3flash>agy-h4-low": 0.05983889528193326
+    }
+   },
+   {
+    "page_id": "6a9099bbb7feee6e9c4292d1",
+    "book_id": "6a9099bbb7feee6e9c42915e",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.03679476696647588,
+     "3flash>opus": 0.03679476696647588,
+     "agy-h4-low@4-read": 0.03679476696647588,
+     "3flash>agy-h4-low": 0.03679476696647588
+    }
+   },
+   {
+    "page_id": "6a432b2ae797132cc665b270",
+    "book_id": "6a432b29e797132cc665b266",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.08005082592121983,
+     "3flash>opus": 0.08005082592121983,
+     "agy-h4-low@4-read": 0.08513341804320203,
+     "3flash>agy-h4-low": 0.08005082592121983
+    }
+   },
+   {
+    "page_id": "6a42aecb5207af7c42f53408",
+    "book_id": "6a42aecb5207af7c42f5333c",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.05832147937411095,
+     "3flash>opus": 0.05547652916073969,
+     "agy-h4-low@4-read": 0.06258890469416785,
+     "3flash>agy-h4-low": 0.05832147937411095
+    }
+   },
+   {
+    "page_id": "6a42ce3be76baa13aa851aff",
+    "book_id": "6a42ce3be76baa13aa851af5",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.08664772727272728,
+     "3flash>opus": 0.08664772727272728,
+     "agy-h4-low@4-read": 0.08806818181818182,
+     "3flash>agy-h4-low": 0.08664772727272728
+    }
+   },
+   {
+    "page_id": "6a9078467f9d520dd42e41f4",
+    "book_id": "6a9078467f9d520dd42e41e2",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.054502369668246446,
+     "3flash>opus": 0.06279620853080568,
+     "agy-h4-low@4-read": 0.06279620853080568,
+     "3flash>agy-h4-low": 0.054502369668246446
+    }
+   },
+   {
+    "page_id": "6a4710ef9e05dee59fe3cbed",
+    "book_id": "6a4710ef9e05dee59fe3cae8",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.031044214487300093,
+     "3flash>opus": 0.031044214487300093,
+     "agy-h4-low@4-read": 0.028222013170272814,
+     "3flash>agy-h4-low": 0.030103480714957668
+    }
+   },
+   {
+    "page_id": "6a90e7e5544007b776b38090",
+    "book_id": "6a90e7e5544007b776b3806a",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.07157464212678936,
+     "3flash>opus": 0.05828220858895705,
+     "agy-h4-low@4-read": 0.05725971370143149,
+     "3flash>agy-h4-low": 0.07157464212678936
+    }
+   },
+   {
+    "page_id": "6a26bc6cd6b178e5aad8301d",
+    "book_id": "6a26bc6cd6b178e5aad8300b",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.03017241379310345,
+     "3flash>opus": 0.03017241379310345,
+     "agy-h4-low@4-read": 0.03017241379310345,
+     "3flash>agy-h4-low": 0.03017241379310345
+    }
+   },
+   {
+    "page_id": "6a42b1d25207af7c42f57ab5",
+    "book_id": "6a42b1d25207af7c42f57a9c",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.19776536312849163,
+     "3flash>opus": 0.19776536312849163,
+     "agy-h4-low@4-read": 0.19776536312849163,
+     "3flash>agy-h4-low": 0.19776536312849163
+    }
+   },
+   {
+    "page_id": "6a42f62b3ad4d80da1237afc",
+    "book_id": "6a42f62b3ad4d80da1237aed",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.04400749063670412,
+     "3flash>opus": 0.03323970037453183,
+     "agy-h4-low@4-read": 0.033707865168539325,
+     "3flash>agy-h4-low": 0.04400749063670412
+    }
+   },
+   {
+    "page_id": "6a42acc65207af7c42f4db3b",
+    "book_id": "6a42acc65207af7c42f4db34",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.024104683195592287,
+     "3flash>opus": 0.02134986225895317,
+     "agy-h4-low@4-read": 0.01997245179063361,
+     "3flash>agy-h4-low": 0.02066115702479339
+    }
+   },
+   {
+    "page_id": "6a9437f77e41ac276318826e",
+    "book_id": "6a9437f67e41ac276318823e",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.04726027397260274,
+     "3flash>opus": 0.04178082191780822,
+     "agy-h4-low@4-read": 0.0410958904109589,
+     "3flash>agy-h4-low": 0.04452054794520548
+    }
+   },
+   {
+    "page_id": "6a4f7c25a13ff00e22df18fb",
+    "book_id": "6a4f7c25a13ff00e22df18f1",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.048868778280542986,
+     "3flash>opus": 0.048868778280542986,
+     "agy-h4-low@4-read": 0.048868778280542986,
+     "3flash>agy-h4-low": 0.048868778280542986
+    }
+   },
+   {
+    "page_id": "6a4e46a4dc886f1f5abb5e05",
+    "book_id": "6a4e46a4dc886f1f5abb5d80",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.08771929824561403,
+     "3flash>opus": 0.08991228070175439,
+     "agy-h4-low@4-read": 0.049342105263157895,
+     "3flash>agy-h4-low": 0.08771929824561403
+    }
+   },
+   {
+    "page_id": "6a426869aedf4c943f91ead2",
+    "book_id": "6a426869aedf4c943f91eac4",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.05237154150197629,
+     "3flash>opus": 0.05237154150197629,
+     "agy-h4-low@4-read": 0.05237154150197629,
+     "3flash>agy-h4-low": 0.05237154150197629
+    }
+   },
+   {
+    "page_id": "6a437b6257a09c2c0fcb48e1",
+    "book_id": "6a437b6257a09c2c0fcb48d7",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.19745222929936307,
+     "3flash>opus": 0.19745222929936307,
+     "agy-h4-low@4-read": 0.20382165605095542,
+     "3flash>agy-h4-low": 0.19745222929936307
+    }
+   },
+   {
+    "page_id": "6a434778201f98f53c3efeae",
+    "book_id": "6a434778201f98f53c3efe9d",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.04096385542168675,
+     "3flash>opus": 0.04096385542168675,
+     "agy-h4-low@4-read": 0.04096385542168675,
+     "3flash>agy-h4-low": 0.04096385542168675
+    }
+   },
+   {
+    "page_id": "6a46062f896a4826cccdf87a",
+    "book_id": "6a46062f896a4826cccdf873",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.048599670510708404,
+     "3flash>opus": 0.045304777594728174,
+     "agy-h4-low@4-read": 0.044481054365733116,
+     "3flash>agy-h4-low": 0.04695222405271829
+    }
+   },
+   {
+    "page_id": "6a4388a857a09c2c0fcc46c3",
+    "book_id": "6a4388a857a09c2c0fcc46bb",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.1355263157894737,
+     "3flash>opus": 0.13596491228070176,
+     "agy-h4-low@4-read": 0.04473684210526316,
+     "3flash>agy-h4-low": 0.1368421052631579
+    }
+   },
+   {
+    "page_id": "6a42d8f7e76baa13aa85e9c2",
+    "book_id": "6a42d8f7e76baa13aa85e9b9",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.23148936170212767,
+     "3flash>opus": 0.2297872340425532,
+     "agy-h4-low@4-read": 0.24085106382978724,
+     "3flash>agy-h4-low": 0.23148936170212767
+    }
+   },
+   {
+    "page_id": "6a90a3c03a69baad5d30d363",
+    "book_id": "6a90a3c03a69baad5d30d34e",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.13247049866768176,
+     "3flash>opus": 0.13056718690521507,
+     "agy-h4-low@4-read": 0.029311001141987057,
+     "3flash>agy-h4-low": 0.13094784925770842
+    }
+   },
+   {
+    "page_id": "6a4263b1744db9e3105b112f",
+    "book_id": "6a4263b1744db9e3105b1125",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.1,
+     "3flash>opus": 0.1,
+     "agy-h4-low@4-read": 0.1,
+     "3flash>agy-h4-low": 0.1
+    }
+   },
+   {
+    "page_id": "6a42c73497284560a2b10fef",
+    "book_id": "6a42c73497284560a2b10fee",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.05454545454545454,
+     "3flash>opus": 0.06818181818181818,
+     "agy-h4-low@4-read": 0.06363636363636363,
+     "3flash>agy-h4-low": 0.05454545454545454
+    }
+   },
+   {
+    "page_id": "6a51d78d612243b274118e92",
+    "book_id": "6a51d78d612243b274118e89",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.0325,
+     "3flash>opus": 0.030833333333333334,
+     "agy-h4-low@4-read": 0.03166666666666667,
+     "3flash>agy-h4-low": 0.0325
+    }
+   },
+   {
+    "page_id": "6a42d91f1894955eb7262a08",
+    "book_id": "6a42d91f1894955eb72629fe",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.05693430656934306,
+     "3flash>opus": 0.05693430656934306,
+     "agy-h4-low@4-read": 0.061313868613138686,
+     "3flash>agy-h4-low": 0.05693430656934306
+    }
+   },
+   {
+    "page_id": "6a42a33fdec0f9e2ecca5a43",
+    "book_id": "6a42a33fdec0f9e2ecca5a38",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.039603960396039604,
+     "3flash>opus": 0.027227722772277228,
+     "agy-h4-low@4-read": 0.028052805280528052,
+     "3flash>agy-h4-low": 0.026402640264026403
+    }
+   },
+   {
+    "page_id": "6a90e2d81a02a5cb2d732607",
+    "book_id": "6a90e2d81a02a5cb2d7325f2",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.07761194029850746,
+     "3flash>opus": 0.07761194029850746,
+     "agy-h4-low@4-read": 0.07860696517412935,
+     "3flash>agy-h4-low": 0.07761194029850746
+    }
+   },
+   {
+    "page_id": "6a94390b45a4780cb83dba48",
+    "book_id": "6a94390b45a4780cb83dba46",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.059490084985835696,
+     "3flash>opus": 0.05854579792256846,
+     "agy-h4-low@4-read": 0.05854579792256846,
+     "3flash>agy-h4-low": 0.05854579792256846
+    }
+   },
+   {
+    "page_id": "6a94341a7680120fac24d818",
+    "book_id": "6a94341a7680120fac24d808",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.06818181818181818,
+     "3flash>opus": 0.06666666666666667,
+     "agy-h4-low@4-read": 0.06666666666666667,
+     "3flash>agy-h4-low": 0.06666666666666667
+    }
+   },
+   {
+    "page_id": "6a429a398e351c27eb859994",
+    "book_id": "6a429a398e351c27eb859980",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.06704486848891181,
+     "3flash>opus": 0.06962351727694688,
+     "agy-h4-low@4-read": 0.08612686952037132,
+     "3flash>agy-h4-low": 0.06910778751933987
+    }
+   },
+   {
+    "page_id": "6a42abe85207af7c42f4b6e1",
+    "book_id": "6a42abe85207af7c42f4b6d7",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.032590051457975985,
+     "3flash>opus": 0.032590051457975985,
+     "agy-h4-low@4-read": 0.032590051457975985,
+     "3flash>agy-h4-low": 0.032590051457975985
+    }
+   },
+   {
+    "page_id": "6a42bbf75207af7c42f6f60d",
+    "book_id": "6a42bbf75207af7c42f6f607",
+    "kind": "same-edition-transcription",
+    "cer": {
+     "3flash": 0.032317636195752536,
+     "3flash>opus": 0.032317636195752536,
+     "agy-h4-low@4-read": 0.03508771929824561,
+     "3flash>agy-h4-low": 0.032317636195752536
+    }
+   },
+   {
+    "page_id": "6a503c772f6539fb38937da1",
+    "book_id": "6a503c772f6539fb38937d92",
+    "kind": "ocr-same-text",
+    "cer": {
+     "3flash": 0.19716494845360824,
+     "3flash>opus": 0.20103092783505155,
+     "agy-h4-low@4-read": 0.19329896907216496,
+     "3flash>agy-h4-low": 0.19458762886597938
+    }
+   }
+  ]
+ },
+ "stored_flagged_invented_or_wrong_leaf": [
+  "6a357eda2aadc65cf0908139"
+ ]
+}

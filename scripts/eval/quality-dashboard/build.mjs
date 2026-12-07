@@ -182,7 +182,7 @@ export function buildOcr(root) {
     n_files: (d.generated_from || []).length,
     thresholds: { directional_n: d.thresholds?.directional_n, decision_n: d.thresholds?.decision_n },
     rows,
-    page: 'https://sourcelibrary.org/platform/admin/ocr-evidence?by=script',
+    page: 'https://sourcelibrary.org/admin/router', // the ocr-evidence grid was retired for the router's (v3#1354)
     source: blob(OCR_EVIDENCE),
   };
 }

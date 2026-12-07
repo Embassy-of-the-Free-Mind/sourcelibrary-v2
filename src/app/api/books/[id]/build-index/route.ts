@@ -1,12 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
 import { buildBookIndex } from '@/lib/build-book-index';
+import { withAuth } from '@/lib/auth-helpers';
 
-export async function POST(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const { id } = await params;
+/** POST /api/books/[id]/build-index — rebuild the book's index from page tags. Needs an editor. */
+export const POST = withAuth(async (_request: NextRequest, _session, context) => {
+  const { id } = await context.params;
   const db = await getDb();
 
   const book = await db.collection('books').findOne(
@@ -49,4 +48,4 @@ export async function POST(
     entriesCount: allEntries.length,
     entries: allEntries.slice(0, 20), // preview
   });
-}
+}, { minRole: 'editor' });

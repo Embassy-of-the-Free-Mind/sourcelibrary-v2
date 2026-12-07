@@ -77,6 +77,12 @@ export interface ApiKeyDoc {
   permissions: {
     languages: string[] | '*';
     clusters: string[] | '*';
+    /**
+     * Collection slugs this key's page allowance covers (#828). Absent = every
+     * live book. Present = only books tagged with one of these; an empty list
+     * covers nothing. Checked wherever text pages are charged, see keyScopeRefusal.
+     */
+    collections?: string[];
     /** Serve images without VISIBLE provenance marks (?clean=1 on the image
      *  proxy). Implied by full-scope tiers WITH a Stripe subscription;
      *  admin-grantable on any key (offline-paid contracts only).
@@ -89,6 +95,10 @@ export interface ApiKeyDoc {
     pages_per_day: number;
   };
   status: 'active' | 'revoked' | 'expired';
+  /** What the key was granted for, in a sentence (hand-made keys, #828). */
+  purpose?: string;
+  /** Who to write to about this key: an address or a name. Never served to the holder's callers. */
+  contact?: string;
   stripe_subscription_id?: string;
   /** The terms version the holder agreed to (src/lib/partner-terms-version.ts). Absent on keys issued before 2026-11-04 and on admin-issued keys. */
   terms_version?: string;

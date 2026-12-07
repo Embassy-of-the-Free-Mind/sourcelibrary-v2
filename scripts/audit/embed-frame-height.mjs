@@ -18,11 +18,25 @@
 //
 // Browser: CHROME_PATH, else Playwright's own, else a puppeteer chrome-headless-shell.
 // Exit: 0 ran clean. 1 ran, found a page that fails. 2 could not run, which is not a pass.
-import { existsSync, mkdirSync, readdirSync } from 'node:fs';
+//
+// Our own direct loads (the listing, and each book in a plain window) carry the operator pass
+// when SL_EDGE_OPERATOR_PASS is set, as scripts/qa/by-eye.mjs sends it, and only to our host.
+// The framed load never carries it: that is the visitor's path. Why: since 2026-11-26 an edge
+// rule challenges a direct visit to a partner page and lets a frame through (#1215). On
+// 2026-11-27 the plain window was Cloudflare's challenge screen, exactly one window tall, so
+// the book read as "too tall" and paged high while the framed page was its usual height. A
+// direct load that is not the book page (a challenge, a 4xx, a 5xx) is now a SKIP with its
+// reason, never a measurement.
+//
+// Where the pass comes from: the environment, else the one line SL_EDGE_OPERATOR_PASS= of
+// .env.production.local in the working directory (as infrastructure/web-box/edge-hostname.sh
+// reads it). The daily cron line does not source that file, and no other key is read from it.
+import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright-core';
-import { ntfyPost } from '../lib/ntfy-send.mjs';
+import { ntfyPost, ntfyUrl } from '../lib/ntfy-send.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name) => args.flatMap((a, i) => (a === name ? [args[i + 1]] : []));
@@ -35,13 +49,67 @@ const givenPaths = opt('--path');
 const isLocal = base.startsWith('http://');
 const useHarness = has('--harness') || isLocal;
 const EFM_PAGE = 'https://www.embassyofthefreemind.com/digital-collection-search';
-const NTFY_TOPIC = process.env.NTFY_TOPIC || 'https://ntfy.sh/sourcelibrary-uptime';
+const NTFY_TOPIC = process.env.NTFY_TOPIC || ntfyUrl();
 const FIXED_BOOK = '/embed/bph/book/the-book-of-the-angel-raziel';
 const WINDOWS = [[1440, 1000], [390, 844]];
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36';
 const MAX_GROWTH = 1.5; // framed height against windowed height
 const MAX_HERO_PX = 1100;
 const SETTLE_MS = isLocal ? 20000 : 10000;
+/** The operator pass goes only to these hosts, over https (as scripts/qa/by-eye.mjs). */
+const OUR_HOSTS = /(^|\.)sourcelibrary\.org$/;
+const PASS_SHAPE = /^[0-9a-f]{64}$/;
+
+/** The operator pass to send with a request for `url`, or '' (not set, malformed, or not our host). */
+export function passFor(url, env = process.env) {
+  const pass = env.SL_EDGE_OPERATOR_PASS || '';
+  if (!PASS_SHAPE.test(pass)) return '';
+  let u;
+  try { u = new URL(url); } catch { return ''; }
+  return u.protocol === 'https:' && OUR_HOSTS.test(u.hostname) ? pass : '';
+}
+
+/**
+ * Why a direct load's answer is not the page we asked for, or null when it is. `passSent` only
+ * words the reason, so the log says what to give the cron.
+ */
+export function notThePage(status, headers, passSent) {
+  const sent = passSent ? 'operator pass sent' : 'operator pass not sent: SL_EDGE_OPERATOR_PASS is not set and not in .env.production.local';
+  if (String(headers?.['cf-mitigated'] ?? '').toLowerCase() === 'challenge') {
+    return `Cloudflare answered with a challenge, not the page (HTTP ${status}; ${sent}; #1215)`;
+  }
+  if (status >= 400) return `HTTP ${status}, not the page (${sent})`;
+  return null;
+}
+
+/** The operator pass from an env file's own line, or '' (no file, no line, malformed). Reads no other key. */
+export function passFromEnvFile(file = '.env.production.local') {
+  try {
+    const m = readFileSync(file, 'utf8').match(/^SL_EDGE_OPERATOR_PASS=["']?([0-9a-f]{64})["']?[ \t]*$/m);
+    return m ? m[1] : '';
+  } catch {
+    return '';
+  }
+}
+
+/** One of our own pages in a plain window. Throws when the answer is not that page. */
+async function openDirect(ctx, url) {
+  const page = await ctx.newPage();
+  const pass = passFor(url);
+  if (pass) {
+    await page.route('**/*', (route) => {
+      const p = passFor(route.request().url());
+      return p ? route.continue({ headers: { ...route.request().headers(), 'x-sl-operator-pass': p } }) : route.continue();
+    });
+  }
+  const res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+  const why = res ? notThePage(res.status(), res.headers(), Boolean(pass)) : 'no response';
+  if (why) {
+    await page.close();
+    throw new Error(`${new URL(url).pathname}: ${why}`);
+  }
+  return page;
+}
 
 function chromePath() {
   if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
@@ -69,8 +137,13 @@ async function alert(title, priority, body) {
 async function sampleBooks(ctx) {
   if (sampleSize <= 0) return [];
   // The listing renders client-side, so read its links from a loaded page, not the HTML.
-  const page = await ctx.newPage();
-  await page.goto(`${base}/embed/bph`, { waitUntil: 'domcontentloaded', timeout: 45000 });
+  let page;
+  try {
+    page = await openDirect(ctx, `${base}/embed/bph`);
+  } catch (e) {
+    console.log(`note: the listing could not be read (${e.message.slice(0, 160)}); fixed book only`);
+    return [];
+  }
   await page.waitForTimeout(SETTLE_MS);
   const hrefs = await page.evaluate(() => [...document.querySelectorAll('a[href*="/book/"]')].map((a) => new URL(a.href).pathname));
   await page.close();
@@ -106,8 +179,7 @@ async function openFramed(page, path, height) {
 async function measure(browser, path, width, height) {
   const ctx = await browser.newContext({ viewport: { width, height }, userAgent: UA });
   try {
-    const plain = await ctx.newPage();
-    await plain.goto(base + path, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    const plain = await openDirect(ctx, base + path);
     await plain.waitForTimeout(5000);
     const windowed = await plain.evaluate(
       () => document.getElementById('main-content')?.scrollHeight ?? document.documentElement.scrollHeight,
@@ -136,6 +208,7 @@ async function main() {
   const browser = await chromium.launch({ executablePath: chromePath() });
   const fails = [];
   const skips = [];
+  let firstSkipWhy;
   let measured = 0;
   try {
     const ctx = await browser.newContext({ userAgent: UA });
@@ -149,6 +222,7 @@ async function main() {
           if (bad) fails.push(line);
         } catch (e) {
           skips.push(`${width}x${height} ${path}`);
+          firstSkipWhy ??= e.message;
           console.log(`SKIP ${width}x${height} ${path}: ${e.message.slice(0, 160)}`);
         }
       }
@@ -163,14 +237,22 @@ async function main() {
       `${fails.length} of ${measured} frame checks failed. A partner book page is not fitting its frame, so visitors may see a blown-up crop (#8054).\n${fails.slice(0, 4).join('\n')}\nCheck: node scripts/audit/embed-frame-height.mjs`);
     return 1;
   }
-  if (!measured) throw new Error(`nothing measured (${skips.length} skipped)`);
+  // The first reason goes into the page, so the morning line says what to fix.
+  if (!measured) throw new Error(`nothing measured (${skips.length} skipped). First: ${firstSkipWhy ?? 'no reason'}`);
   return 0;
 }
 
-main().then((code) => process.exit(code)).catch(async (e) => {
-  // A crash is the instrument failing, never a finding.
-  console.log(`NOT RUN: ${e.message.slice(0, 300)}`);
-  await alert('Partner frame check could not run', 'default',
-    `embed-frame-height could not measure anything, so a broken partner page would go unseen: ${e.message.slice(0, 200)}`);
-  process.exit(2);
-});
+// Run only as a script: the unit test imports passFor() and notThePage().
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  if (!process.env.SL_EDGE_OPERATOR_PASS) {
+    const fromFile = passFromEnvFile();
+    if (fromFile) process.env.SL_EDGE_OPERATOR_PASS = fromFile;
+  }
+  main().then((code) => process.exit(code)).catch(async (e) => {
+    // A crash is the instrument failing, never a finding.
+    console.log(`NOT RUN: ${e.message.slice(0, 300)}`);
+    await alert('Partner frame check could not run', 'default',
+      `embed-frame-height could not measure anything, so a broken partner page would go unseen: ${e.message.slice(0, 200)}`);
+    process.exit(2);
+  });
+}

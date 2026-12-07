@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-16",
+  "kind": "fixed",
+  "topic": "reading",
+  "highlight": false,
+  "title": "Reading guides that were hidden now show",
+  "text": "Some books had a reading guide that the reader's guide panel did not show, offering a request button in its place. Those guides now appear, and guides that readers ask for are written first.",
+  "pr": 423
+}

@@ -4,7 +4,7 @@ import { generateCitations, type Citation } from '@/lib/citation';
 import { Book, Page, TranslationEdition } from '@/lib/types';
 import { getRequestBaseUrl } from '@/lib/shortlinks';
 import { stripEditorialWrappers } from '@/lib/strip-editorial-wrappers';
-import { resolveQuoteText, containsMarginalia, MARGINALIA_NOTE, EDITORIAL_NOTES_NOTE, type EditorialAnnotation, OCR_ORIGINAL_NOTE, SOURCE_COLUMN_NOTE, type QuoteTextSource } from '@/lib/quote-text';
+import { resolveQuoteText, containsMarginalia, MARGINALIA_NOTE, EDITORIAL_NOTES_NOTE, type EditorialAnnotation, PAGE_MARKS_NOTE, type PageMark, OCR_ORIGINAL_NOTE, SOURCE_COLUMN_NOTE, type QuoteTextSource } from '@/lib/quote-text';
 import { romanizedForQuote } from '@/lib/romanization';
 import { CONTENT_LICENSE, type ContentLicense } from '@/lib/license-info';
 import { isBot, isTrustedBot, botMaxPage } from '@/lib/bot-gate';
@@ -42,6 +42,9 @@ interface QuoteResponse {
     /** The translator model's own commentary, taken out of the quotable text (#8567). */
     editorial_notes?: EditorialAnnotation[];
     editorial_notes_note?: string;
+    /** What stands on the leaf beside the running text, taken out of the quotable text (v3#594). */
+    page_marks?: PageMark[];
+    page_marks_note?: string;
     /**
      * Romanization of the original for non-Latin scripts (#3828) — AI-derived
      * apparatus, never a transcription, hence `romanized` and not
@@ -104,7 +107,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
       return NextResponse.json({ error: 'Book not found' }, { status: 404 });
     }
 
-    // Bot page gating: only allow quotes from the first 20% of pages
+    // Bot page gating: only allow quotes from the free sample (freeMaxPage: 20%, at most 10 pages)
     const resolvedBookId = book.id;
     if (isBot(request)) {
       const trusted = await isTrustedBot(request);
@@ -184,12 +187,16 @@ export async function GET(request: NextRequest, context: RouteContext) {
         ...(quotable.source === 'source_column' ? { transcription_note: SOURCE_COLUMN_NOTE } : {}),
         // Served text AND the OCR original — the transcription is the
         // authority on whether the leaf carries a marginal note (#4362).
-        ...(containsMarginalia(quotable.text) || containsMarginalia(page.ocr?.data || '')
+        ...(quotable.pageMarks?.some((m) => m.kind === 'margin') || containsMarginalia(quotable.text) || containsMarginalia(page.ocr?.data || '')
           ? { contains_marginalia: true, marginalia_note: MARGINALIA_NOTE }
           : {}),
         // The translator model's commentary, moved out of the quotable text (#8567).
         ...(quotable.editorial?.length
           ? { editorial_notes: quotable.editorial, editorial_notes_note: EDITORIAL_NOTES_NOTE }
+          : {}),
+        // Marginal notes, running heads, page numbers and the like, listed beside the text (v3#594).
+        ...(quotable.pageMarks?.length
+          ? { page_marks: quotable.pageMarks, page_marks_note: PAGE_MARKS_NOTE }
           : {}),
         page: pageNumber,
         book_id: book.id,
@@ -205,7 +212,11 @@ export async function GET(request: NextRequest, context: RouteContext) {
 
     // Include original text if requested
     if (includeOriginal && page.ocr?.data) {
-      response.quote.original = stripEditorialWrappers(page.ocr.data).trim();
+      // Where the transcription IS the quotable text it is served as running words, like a
+      // translation, with its marks in page_marks. Beside a translation it keeps its mark-up.
+      response.quote.original = quotable.source === 'ocr_original'
+        ? quotable.text
+        : stripEditorialWrappers(page.ocr.data).trim();
       // …and, for non-Latin scripts, its romanization — the third layer of the
       // citation (#3828). Rides the same flag as `original`: it is a reading of
       // the original, so a caller that asked for translation only should not

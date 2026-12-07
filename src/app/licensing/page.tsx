@@ -51,7 +51,11 @@ export default function LicensingPage() {
             <li>
               <strong>Search indexing.</strong> Search engines and AI search crawlers
               (Googlebot, Bingbot, Claude-SearchBot, OAI-SearchBot, …) are welcome to
-              index our pages so readers can discover and cite them.
+              index our pages so readers can discover and cite them. A crawler indexes a
+              book at its front page, which gives the book&rsquo;s record and, where we
+              have them, its summary and contents. The book&rsquo;s single pages are
+              open to Googlebot and Bingbot; other crawlers asking for one are sent to
+              the front page.
             </li>
             <li>
               <strong>AI assistants reading on a user&rsquo;s behalf.</strong> When a

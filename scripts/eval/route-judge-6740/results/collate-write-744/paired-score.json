@@ -1,0 +1,105 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "route",
+  "issue": 744,
+  "stage": "ocr",
+  "languages": [
+   "he",
+   "arc"
+  ],
+  "baseline": null,
+  "arms": [
+   "hebrew-ms/collate"
+  ],
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": null
+  },
+  "feeds": "none",
+  "router_evidence": "none — no Hebrew OCR cell in the router table; collation is a reading method for manuscripts of known texts",
+  "waive": {
+   "R1": "whole-book write: the gate samples every 10th placed page of each of 4 books, so pages per book > 1; accept is reported with by-book intervals as well as Wilson"
+  }
+ },
+ "judges": {
+  "opus": {
+   "cells": {
+    "hebrew-ms": {
+     "routes": {
+      "collate": {
+       "n": 52,
+       "books": 4,
+       "unjudged": 0,
+       "accept": "39/52",
+       "accept_wilson": [
+        0.618,
+        0.848
+       ],
+       "accept_by_book": [
+        0.491,
+        0.96
+       ],
+       "wrong_text_pages": "13/52",
+       "wrong_text_wilson": [
+        0.152,
+        0.382
+       ],
+       "fidelity_mean": 3.88,
+       "counts": true
+      }
+     },
+     "controls": {
+      "collate": {
+       "n": 4,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 6,
+      "accept_flips": "1/6",
+      "flip_rate": 0.17,
+      "fidelity_abs_diff": 0.17
+     },
+     "against_baseline": {}
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "WAIVED: whole-book write: the gate samples every 10th placed page of each of 4 books, so pages per book > 1; accept is reported with by-book intervals as well as Wilson (hebrew-ms/collate: 4 book(s) with more than one page (6ac4e660a52c37382789a0a9×5, 69c1bb158522835be845cbfe×20, 6abe46ae932f450af8d09094×13))",
+   "waived": true
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque, packet fields carry no arm name",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "controls for all 1 arm(s)",
+   "waived": false
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "6 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

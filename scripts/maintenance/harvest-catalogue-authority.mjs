@@ -30,6 +30,7 @@
  */
 import { MongoClient } from 'mongodb';
 import { parseBsbManifest, parseSbbManifest, parseMetsMods, authorOf, recordUrlFor, rawRecord } from '../lib/catalogue-authority.mjs';
+import { fetchMindingErara, isEraraUrl, isEraraStopped } from '../lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 const args = process.argv.slice(2);
 const flag = (f) => args.includes(f);
@@ -103,10 +104,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function fetchText(url) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const r = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(45_000) });
-      if (r.status === 429 || r.status >= 500) { await sleep(5000 * (attempt + 1)); if (attempt < 2) continue; }
+      const r = await fetchMindingErara(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(45_000) });
+      if ((r.status === 429 && !isEraraUrl(url)) || r.status >= 500) { await sleep(5000 * (attempt + 1)); if (attempt < 2) continue; }
       return { status: r.status, text: r.ok ? await r.text() : null };
-    } catch (e) { if (attempt === 2) return { status: 0, text: null, error: e.name === 'TimeoutError' ? 'timeout' : e.message }; await sleep(3000); }
+    } catch (e) { if (isEraraStopped(e)) return { status: 0, text: null, error: 'e-rara stop latched' }; if (attempt === 2) return { status: 0, text: null, error: e.name === 'TimeoutError' ? 'timeout' : e.message }; await sleep(3000); }
   }
   return { status: 0, text: null, error: 'retries exhausted' };
 }

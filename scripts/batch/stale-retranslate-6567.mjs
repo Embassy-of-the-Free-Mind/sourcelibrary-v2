@@ -62,12 +62,13 @@ import { PAGE_BREAK_SCOPED, pageBreakVariant, buildTranslationPrompt, loadTransl
 import { cliChatterReason } from '../lib/cli-chatter.mjs';
 import { geminiEngine, translationInput, notRecorded, codeVersion, host } from '../lib/write-provenance.mjs';
 import { recordSweepActions } from '../lib/sweep-log.mjs';
+import { AGY_BULK_MODEL } from '../lib/agy-bulk-model.mjs';
 
 const CALL_SITE = 'scripts/batch/stale-retranslate-6567.mjs';
 const SWEEP = 'stale-retranslate-6567';
 const ISSUE = 6567;
 const CLI = 'agy';
-const MODEL = 'gemini-3.8-flash-low';
+const MODEL = AGY_BULK_MODEL;
 const JOB = process.env.CLI_JOB_NAME || (process.argv.includes('--withheld') ? 'retranslate-withheld-tables-6561' : 'stale-retranslate-6567');
 const CALL_LOG = '/var/log/sourcelibrary/agy-calls.jsonl';
 const GATE = path.join(path.dirname(new URL(import.meta.url).pathname), '../eval/stale-gate-6567/agy-tool-gate.py');

@@ -17,6 +17,7 @@ import { geminiEngine, imageInput, translationInput, ocrProvenance, translationP
 import type { AICallRecord } from '@/lib/ai';
 import sharp from 'sharp';
 import { storagePut } from '@/lib/storage';
+import { withMasterFence } from '@/lib/master-fence';
 
 // Increase timeout for AI processing (max 60s for Pro, 10s for Hobby)
 export const maxDuration = 60;
@@ -179,7 +180,7 @@ export const POST = withAuth(async (request: NextRequest) => {
           console.log(`[process] Page ${pageId}: Split page without cropped_photo - cropping inline`);
           const originalUrl = currentPage.photo_original || currentPage.photo;
 
-          const imageResponse = await fetch(originalUrl);
+          const imageResponse = await fetch(originalUrl, withMasterFence(originalUrl)); // photo_original is often a master (#1664)
           if (!imageResponse.ok) {
             return NextResponse.json({ error: 'Failed to fetch image for cropping' }, { status: 500 });
           }

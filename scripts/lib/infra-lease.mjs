@@ -16,9 +16,16 @@
  *   owner=<issue>               who to ask; shown on the flag
  * No lease and not permanent → flagged. Leased, running, up ≥ 24 h, CPU < 5 % over 24 h → idle.
  * Hetzner labels cannot hold ':' — `lease-until=2026-10-10` or `2026-10-10T18-00-00Z` are accepted.
+ *
+ * A STANDBY (v3#1161) is a server whose row in infrastructure/machines.json has a lease date and an owner issue: a
+ * spare web box, a database not serving yet. Low CPU is what a standby is for, so it is never judged on CPU; it is
+ * flagged once its lease is within LEASE_WARN_DAYS, naming the date and the owner issue, so the line is a decision
+ * (renew or delete). A server with no owner issue keeps the CPU rule. The registry, not a provider label, says which
+ * servers are standbys: the provider's `owner=` label is a bare number with no repo, and is not set on every box.
  */
 
 export const IDLE_CPU_PCT = 5;
+export const LEASE_WARN_DAYS = 14;
 export const IDLE_WINDOW_H = 24;
 const HOURS_PER_MONTH = 730;
 
@@ -51,20 +58,34 @@ export function parseLeaseUntil(v) {
  * @param {Date}   p.now
  * @param {number|null} [p.cpuPct] mean CPU over the last IDLE_WINDOW_H, % of the whole server; null = unknown
  * @param {boolean} [p.checkCpu]   false for providers we do not read metrics from
- * @returns {{ action: 'skip'|'ok'|'flag', kind?: 'no-lease'|'bad-lease'|'expired'|'idle', reason: string }}
+ * @param {string|null} [p.standbyFor] the owner issue when the server is a standby (standbyOwner()); null = not one
+ * @returns {{ action: 'skip'|'ok'|'flag', kind?: 'no-lease'|'bad-lease'|'expired'|'idle'|'lease-ending', reason: string }}
  */
-export function leaseVerdict({ labels, running, since, now, cpuPct = null, checkCpu = true }) {
+export function leaseVerdict({ labels, running, since, now, cpuPct = null, checkCpu = true, standbyFor = null }) {
   if (labels.role === 'permanent') return { action: 'skip', reason: 'role=permanent' };
   if (!labels['lease-until']) return { action: 'flag', kind: 'no-lease', reason: 'no lease-until and not role=permanent' };
   const until = parseLeaseUntil(labels['lease-until']);
   if (!until) return { action: 'flag', kind: 'bad-lease', reason: `unreadable lease-until "${labels['lease-until']}"` };
   if (until <= now) return { action: 'flag', kind: 'expired', reason: `lease ended ${fmtAge(now - until)} ago (${until.toISOString().slice(0, 16)}Z)` };
   const left = `lease ${fmtAge(until - now)} left`;
+  if (standbyFor) {
+    if (until - now <= LEASE_WARN_DAYS * 864e5) return { action: 'flag', kind: 'lease-ending', reason: `lease ends ${until.toISOString().slice(0, 10)} (${fmtAge(until - now)} left), owner ${standbyFor}: renew or delete` };
+    return { action: 'ok', reason: `${left}, standby for ${standbyFor} (judged on its lease, not CPU)` };
+  }
   if (!running || !checkCpu) return { action: 'ok', reason: left };
   if (now - since < IDLE_WINDOW_H * 3.6e6) return { action: 'ok', reason: `${left}, up < ${IDLE_WINDOW_H} h` };
   if (cpuPct == null) return { action: 'ok', reason: `${left}, CPU unknown` };
   if (cpuPct < IDLE_CPU_PCT) return { action: 'flag', kind: 'idle', reason: `${left} but CPU ${cpuPct.toFixed(1)} % over ${IDLE_WINDOW_H} h (< ${IDLE_CPU_PCT} %)` };
   return { action: 'ok', reason: `${left}, CPU ${cpuPct.toFixed(1)} %` };
+}
+
+/**
+ * The owner issue that makes a registry row a standby, or null: the row has a lease DATE (not `permanent`) and an
+ * owner_issue that names an issue (`v3#346`, `earthlove#355`), not just a project (`earthlove`).
+ */
+export function standbyOwner(row) {
+  if (!row || !/^\d{4}-\d{2}-\d{2}/.test(String(row.lease || ''))) return null;
+  return /#\d+/.test(String(row.owner_issue || '')) ? String(row.owner_issue) : null;
 }
 
 /** "5.2 h", "3 d". */

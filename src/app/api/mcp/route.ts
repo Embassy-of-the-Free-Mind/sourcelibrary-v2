@@ -1,5 +1,6 @@
 import type { NextRequest } from 'next/server';
 import { pageEnvelope, parseOffset } from '@/lib/mcp-pagination';
+import { wordsAbsent } from '@/lib/book-search-empty';
 import { withApiAuth, type ApiIdentity } from '@/lib/api-auth';
 import { countToolResults, logMcpToolCall, logMcpInitialize, mintMcpSessionId, readMcpSessionId } from '@/lib/mcp-usage';
 import { getClientIp, peekRateLimit } from '@/lib/rate-limit';
@@ -7,6 +8,7 @@ import { editionsForBook } from '@/lib/page-translations';
 import { getShortUrl } from '@/lib/shortlinks';
 import { BOOK_CORPUS_STATS, IMAGE_CORPUS_STATS } from '@/lib/public-stats';
 import { pickLimit } from '@/lib/api-budget';
+import { PAGE_BUDGET_TOOLS, pagesServedByTool } from '@/lib/mcp-page-budget';
 import { getPagesServedLast24h, logApiUsage } from '@/lib/api-usage';
 import { pageContinuity, continuityHint } from '@/lib/page-continuity';
 import { EMBEDDED_EXTRACT_TIP, EXTRACT_SPAN_WARNING } from '@/lib/announced-extract';
@@ -22,6 +24,7 @@ import { authorSlug } from '@/lib/slugify';
 import { conceptsInQuery } from '@/lib/concept-aliases';
 import { applyAuthorConstraints, hasAuthorConstraints, parseAuthorConstraints } from '@/lib/search/author-constraints';
 import { loadBookFacets } from '@/lib/search/diversity-facets';
+import { loadHitLocators, locatorKey } from '@/lib/search/page-locators';
 import { checkChapters, CHECKS_RUN } from '@/lib/chapter-checks';
 import type { Chapter } from '@/lib/types';
 import { getReadDb } from '@/lib/mongodb';
@@ -29,6 +32,8 @@ import { findBookByIdOrSlug, isBookIdShaped, resolveBookRef } from '@/lib/book-l
 import { publicFirstTranslationStatus, PUBLIC_FT_PROJECTION } from '@/lib/first-translation/public-status';
 import { GALLERY_VIEWER_HTML, GALLERY_VIEWER_RESOURCE_URI, MCP_APP_MIME_TYPE } from '@/lib/mcp-gallery-app';
 import { MCP_HEADERS, mcpApiGet, mcpApiGetText, type McpCaller } from '@/lib/mcp-inprocess';
+import { mcpAccountSigninEnabled } from '@/lib/oauth/mcp-account-token';
+import { SAMPLE_TOOL_NOTE, applySampleToJson, applySampleToPlain } from '@/lib/mcp-book-sample';
 // The v2 SDK (#8443): it serves protocol 2026-07-28 (server/discover, the
 // per-request envelope) next to the 2025-era initialize handshake.
 import {
@@ -57,7 +62,7 @@ import {
  * TypeScript, so it stays a literal. That is now the ONLY other copy, and the
  * audit's job is exactly to hold it against this one. Bump both together.
  */
-const SERVER_VERSION = '4.13.0';
+const SERVER_VERSION = '4.15.0';
 
 // ── API helpers (same as mcp-server/src/api.ts, self-calling) ──────
 //
@@ -225,7 +230,9 @@ async function searchPassages(args: Record<string, unknown>, caller?: McpCaller)
       short_url: r.book_id && r.page_number ? getShortUrl(String(r.book_id), Number(r.page_number)) : undefined,
     };
   }).filter(p => !!(p.snippet as string | undefined)?.trim()) || []);
-  const { passages, constraintBlock } = await constrainPassages(allPassages, constraints, constrained, userLimit, fetchLimit);
+  const constrainedPassages = await constrainPassages(allPassages, constraints, constrained, userLimit, fetchLimit);
+  const { constraintBlock } = constrainedPassages;
+  const { rows: passages, locatorBlock } = await withLocators(constrainedPassages.passages);
   return {
     query: result.query,
     total_matches: result.total,
@@ -241,8 +248,9 @@ async function searchPassages(args: Record<string, unknown>, caller?: McpCaller)
     // may be incomplete when a search lane degraded. Only present when true.
     ...(result.partial ? { partial: true } : {}),
     ...conceptVocabularyBlock(args.query),
+    ...locatorBlock,
     passages,
-    tip: 'language is the language of THIS EDITION\'s pages — which may itself be a translation, so it is NOT evidence of the work\'s original language; call get_book for work_language and text_role before citing a passage as an author\'s own wording (an absent work_language there means not recorded, and text_role "unclassified" means nobody has checked; neither says the edition is in the work\'s own language). snippet_language is the language of the snippet text (English for translations/summaries, the edition language for ocr). Only quote snippets where snippet_type is "translation" or "ocr". phrase_match is how much of your query the page prints in order at one place (1 = all of it, 0 = only scattered words); a snippet is a window, so call get_quote before quoting. Always cite using short_url when presenting passages to users.',
+    tip: LOCATOR_TIP + 'language is the language of THIS EDITION\'s pages — which may itself be a translation, so it is NOT evidence of the work\'s original language; call get_book for work_language and text_role before citing a passage as an author\'s own wording (an absent work_language there means not recorded, and text_role "unclassified" means nobody has checked; neither says the edition is in the work\'s own language). snippet_language is the language of the snippet text (English for translations/summaries, the edition language for ocr). Only quote snippets where snippet_type is "translation" or "ocr". phrase_match is how much of your query the page prints in order at one place (1 = all of it, 0 = only scattered words); a snippet is a window, so call get_quote before quoting. Always cite using short_url when presenting passages to users.',
   };
 }
 
@@ -298,7 +306,9 @@ async function searchConcept(args: Record<string, unknown>, caller?: McpCaller) 
     url: `https://sourcelibrary.org/book/${r.slug || r.book_id}?page=${r.page_number || 1}`,
     short_url: r.book_id && r.page_number ? getShortUrl(String(r.book_id), Number(r.page_number)) : undefined,
   })).filter(p => !!(p.snippet as string | undefined)?.trim()) || []);
-  const { passages, constraintBlock } = await constrainPassages(allPassages, constraints, constrained, userLimit, fetchLimit);
+  const constrainedPassages = await constrainPassages(allPassages, constraints, constrained, userLimit, fetchLimit);
+  const { constraintBlock } = constrainedPassages;
+  const { rows: passages, locatorBlock } = await withLocators(constrainedPassages.passages);
   return {
     query: result.query,
     ...constraintBlock,
@@ -314,12 +324,15 @@ async function searchConcept(args: Record<string, unknown>, caller?: McpCaller) 
     // passages per tradition family and per work, `author` to one per author.
     ...(result.diversity ? { diversity: result.diversity } : {}),
     ...(result.diversity && result.diversity !== 'off' ? {
-      diversity_note: 'Passages are re-ordered for spread, not dropped: pass diversity "off" for the plain nearest-first order. This is a ranked sample, not a census of what the library holds on the topic.',
+      diversity_note: result.diversity === 'author'
+        ? 'Each ten holds one passage per author and per work for as long as the 40 nearest passages hold another author; after that the places go to the nearest passages left, so an author can repeat lower down. Passages are re-ordered, not dropped: pass diversity "off" for the plain nearest-first order, or max_per_author: 1 to drop the repeats. This is a ranked sample, not a census of what the library holds on the topic.'
+        : 'Passages are re-ordered for spread, not dropped: pass diversity "off" for the plain nearest-first order. This is a ranked sample, not a census of what the library holds on the topic.',
     } : {}),
     ...(conceptLane ? { lane: 'concept', lane_note: 'Experimental concept lane (#6173): ranked by an abstract of each page\'s ideas, 1,216 books only. Snippets are the page text.' } : {}),
     ...conceptVocabularyBlock(args.query),
+    ...locatorBlock,
     passages,
-    tip: 'language is the language of THIS EDITION\'s pages, which may itself be a translation — call get_book for work_language and text_role before citing a passage as an author\'s own wording (an absent work_language there means not recorded, and text_role "unclassified" means nobody has checked; neither says the edition is in the work\'s own language). Each passage states its snippet_language: English translation text, except passages with snippet_type:"ocr", which are pages with no translation yet and carry their own original-language text (quote those in the original only; an English rendering would be yours, not the library\'s). Similarity measures topic, not stance: 0.70+ means the passage is about your query, not that it agrees with it (a claim and its contradiction score within about 0.03), so read it before quoting it as support; 0.55–0.70 is weak (off-topic queries reach 0.65); below 0.55 is mostly conceptual drift. Snippets tagged snippet_type:"summary" are AI continuity notes — paraphrase only, never quote. Always cite using short_url when presenting passages to users.',
+    tip: LOCATOR_TIP + 'language is the language of THIS EDITION\'s pages, which may itself be a translation — call get_book for work_language and text_role before citing a passage as an author\'s own wording (an absent work_language there means not recorded, and text_role "unclassified" means nobody has checked; neither says the edition is in the work\'s own language). Each passage states its snippet_language: English translation text, except passages with snippet_type:"ocr", which are pages with no translation yet and carry their own original-language text (quote those in the original only; an English rendering would be yours, not the library\'s). Similarity measures topic, not stance: 0.70+ means the passage is about your query, not that it agrees with it (a claim and its contradiction score within about 0.03), so read it before quoting it as support; 0.55–0.70 is weak (off-topic queries reach 0.65); below 0.55 is mostly conceptual drift. Snippets tagged snippet_type:"summary" are AI continuity notes — paraphrase only, never quote. Always cite using short_url when presenting passages to users.',
   };
 }
 
@@ -368,6 +381,52 @@ async function constrainPassages<P extends { book_id: unknown; author: unknown }
   };
 }
 
+/**
+ * Tells a caller which of a hit's two page numbers to cite (#569). Both agents in
+ * the 2026-11-20 runs cited scan numbers as page numbers, or spent one get_quote
+ * per hit to learn the printed one.
+ */
+const LOCATOR_TIP =
+  'PAGE NUMBERS: `page` is the SCAN index (the number get_quote takes). `locator`, when present, is the page reference to cite ' +
+  '(a hit without one could not be matched to its page record: get_quote has its reference), ' +
+  'and is the same string get_quote returns: the number printed on the leaf with the scan in brackets where that number is recorded ' +
+  '(e.g. "p. 203 [scan 330]"; the hit then also carries `printed_page`), else the scan alone ("p. 330"). ' +
+  'Never write "p. <scan>" for a hit that has a printed_page: a reader holding the book would turn to the wrong page. ';
+
+/**
+ * Put `locator` (and `printed_page` where one is recorded) on each hit, right
+ * after `page`. One bounded Mongo read for the whole answer (page-locators.ts).
+ * When it fails the hits go out without a locator and the answer says so:
+ * an absent field the caller was told to expect is an invitation to cite the scan.
+ */
+async function withLocators<P extends { page: unknown }>(
+  rows: P[],
+  bookIdOf: (row: P) => string = (row) => String((row as { book_id?: unknown }).book_id ?? ''),
+): Promise<{ rows: P[]; locatorBlock: Record<string, unknown> }> {
+  if (rows.length === 0) return { rows, locatorBlock: {} };
+  const lookup = await loadHitLocators(rows.map((r) => ({ bookId: bookIdOf(r), page: Number(r.page) })));
+  if (!lookup.ok) {
+    return {
+      rows,
+      locatorBlock: {
+        locators_unavailable: true,
+        locators_note: 'Printed page numbers could not be read for this answer, so the hits carry no `locator`. `page` is the scan index, not a page to cite: call get_quote for the page reference.',
+      },
+    };
+  }
+  const out = rows.map((r) => {
+    const found = lookup.locators.get(locatorKey(bookIdOf(r), Number(r.page)));
+    if (!found) return r;
+    const next: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(r as Record<string, unknown>)) {
+      next[k] = v;
+      if (k === 'page') Object.assign(next, found);
+    }
+    return next as P;
+  });
+  return { rows: out, locatorBlock: {} };
+}
+
 /** The `diversity` argument: one of the three modes, or undefined to take the endpoint's default. */
 function diversityArg(args: Record<string, unknown>): 'tradition' | 'author' | 'off' | undefined {
   const raw = String(args.diversity || '').trim().toLowerCase();
@@ -386,10 +445,14 @@ async function searchWithinBook(args: Record<string, unknown>, caller?: McpCalle
   if (lang !== 'en') params.set('lang', lang);
   if (offset) params.set('offset', String(offset));
   const result = await mcpApiGet(`/books/${args.book_id}/search`, params, caller) as Record<string, unknown>;
-  const results = (result.results as Array<Record<string, unknown>>)?.map((r) => {
+  // The route resolves a slug to the book's id (`filters.book_id`). Page rows are
+  // keyed by the id, and only an id makes a /q/ shortlink: with the caller's slug
+  // every short_url here fell back to a long /book/<slug>#page-N link.
+  const resolvedBookId = String((result.filters as { book_id?: unknown } | undefined)?.book_id ?? args.book_id);
+  const mapped = (result.results as Array<Record<string, unknown>>)?.map((r) => {
     const matches = r.matches as Array<Record<string, unknown>>;
     const best = matches?.find((m) => m.field === 'translation') || matches?.[0];
-    const bookId = String(args.book_id);
+    const bookId = resolvedBookId;
     const pageNum = Number(r.pageNumber);
     return {
       page: pageNum, snippet: stripProvenanceMarks(best?.snippet as string), source: best?.field, match_count: matches?.length || 0,
@@ -409,6 +472,8 @@ async function searchWithinBook(args: Record<string, unknown>, caller?: McpCalle
       short_url: bookId && pageNum ? getShortUrl(bookId, pageNum) : undefined,
     };
   });
+  const located = mapped ? await withLocators(mapped, () => resolvedBookId) : null;
+  const results = located?.rows;
   const frontCount = Number(result.front_matter_results) || 0;
   // Present only when the semantic leg could not see this book. Passed straight
   // through so the caveat reaches the agent that has to decide whether a blank
@@ -418,8 +483,9 @@ async function searchWithinBook(args: Record<string, unknown>, caller?: McpCalle
   // within-book normalised score could never give (#3699). Say it outright when
   // no page prints the words and nothing is near in meaning either.
   const topScore = Math.max(0, ...(results ?? []).map((r) => Number(r.score) || 0));
-  const lexicalHit = (results ?? []).some((r) => r.found_by !== 'semantic');
-  const absent = !lexicalHit && topScore < 0.55;
+  // The same rule the site's three search screens now follow (#1034): wordsAbsent() in
+  // src/lib/book-search-empty.ts, so the tool and the site cannot disagree about "not here".
+  const absent = wordsAbsent(results ?? []);
   return {
     book_id: args.book_id, query: result.query,
     // The book search route returns 50 ranked pages a call (#7624).
@@ -429,8 +495,9 @@ async function searchWithinBook(args: Record<string, unknown>, caller?: McpCalle
     lang: result.lang ?? 'en',
     ...(frontCount ? { front_matter_results: frontCount } : {}),
     ...(coverage ? { semantic_coverage: coverage } : {}),
+    ...(located?.locatorBlock ?? {}),
     results,
-    tip: `${absent ? `No page of this book prints these exact words, and the nearest by meaning scores ${topScore.toFixed(2)} (below 0.55 is drift). Matching here is by spelling, so this does not show the book lacks a name or term: it may be printed in another spelling or Latin case (Zalmoxis, Zamolxis, Zalmoxen). Try those forms before saying the book does not contain it. ` : ''}score is absolute, not relative to the other results: similarity 0.70+ means on topic (not that the page agrees: a passage denying your query scores the same), 0.55–0.70 weak, below 0.55 mostly drift; phrase_match 1 means the page prints your whole query in order, under about 0.2 only scattered words. Use get_book_text with from/to page numbers to read the full text around these matches. Always cite using short_url when presenting passages to users.${frontCount ? ` ${frontCount} of these are front matter (introduction, preface, contents) and are ordered last — they are the translator's or publisher's words, not the author's.` : ''}${coverage?.caveat ? ` SEMANTIC COVERAGE: ${coverage.caveat}` : ''}`,
+    tip: `${LOCATOR_TIP}${absent ? `No page of this book prints these exact words, and the nearest by meaning scores ${topScore.toFixed(2)} (below 0.55 is drift). Matching here is by spelling, so this does not show the book lacks a name or term: it may be printed in another spelling or Latin case (Zalmoxis, Zamolxis, Zalmoxen). Try those forms before saying the book does not contain it. ` : ''}score is absolute, not relative to the other results: similarity 0.70+ means on topic (not that the page agrees: a passage denying your query scores the same), 0.55–0.70 weak, below 0.55 mostly drift; phrase_match 1 means the page prints your whole query in order, under about 0.2 only scattered words. Use get_book_text with from/to page numbers to read the full text around these matches. Always cite using short_url when presenting passages to users.${frontCount ? ` ${frontCount} of these are front matter (introduction, preface, contents) and are ordered last — they are the translator's or publisher's words, not the author's.` : ''}${coverage?.caveat ? ` SEMANTIC COVERAGE: ${coverage.caveat}` : ''}`,
   };
 }
 
@@ -666,8 +733,15 @@ async function getBookText(args: Record<string, unknown>, caller?: McpCaller) {
   if (textLang !== 'en') params.set('lang', textLang);
   const format = String(args.format || 'json');
   params.set('format', format);
+  // #1699 (dark unless MCP_ACCOUNT_SIGNIN=1): a caller with no account reads the
+  // book's free sample, as on the site; a signed-in connector reads it all.
+  const sampleOnly = mcpAccountSigninEnabled() && caller?.identity.kind === 'anon';
+  if (sampleOnly) params.set('sample', '1');
 
-  if (format === 'plain') return mcpApiGetText(`/books/${args.book_id}/text`, params, caller);
+  if (format === 'plain') {
+    const text = await mcpApiGetText(`/books/${args.book_id}/text`, params, caller);
+    return sampleOnly ? applySampleToPlain(text) : text;
+  }
 
   const result = await mcpApiGet(`/books/${args.book_id}/text`, params, caller) as Record<string, unknown>;
   const book = result.book as Record<string, unknown> | undefined;
@@ -703,7 +777,7 @@ async function getBookText(args: Record<string, unknown>, caller?: McpCaller) {
   result.tip = result.english_edition_note
     ? 'English edition: when quoting an English leaf, copy text verbatim from the ocr field (the author\'s own words, period spelling kept); use the translation field only on leaves that carry one.'
     : 'When quoting from these pages, copy text verbatim from the translation field.';
-  return result;
+  return sampleOnly ? applySampleToJson(result) : result;
 }
 
 // The shareable shortlink lives at result.citation.short_url. Lift it to a
@@ -780,6 +854,16 @@ const PRINTED_PAGE_TIP =
   'PAGE NUMBER — quote.page is the SCAN index; quote.printed_page is the number printed on the leaf. ' +
   'Cite the printed number with the scan in brackets, exactly as citation.locator gives it ' +
   '(e.g. "p. 217 [scan 219]"), never "p. <scan>": a reader holding the book would turn to the wrong page.';
+
+// The neighbour pages of a `context: true` call are citable as they stand (#569).
+// Before this they came as bare text, so the half of a sentence that ran onto the
+// next leaf had no link and no page number until a second get_quote call.
+const CONTEXT_CITATION_TIP =
+  'CONTEXT PAGES: context.previous_page and context.next_page are the full text of the neighbouring leaves, and ' +
+  'context.previous_page_citation / context.next_page_citation say how to cite each (locator, short_url, and text_source: ' +
+  'whose words that text is). No second get_quote call is needed to quote from them. A sentence that runs over the break ' +
+  'is cited to BOTH leaves: give both locators and both short_urls. ' +
+  'The editorial_notes on this response cover the cited page only: a context page can still hold a translator\'s gloss inline.';
 
 function translationNote(result: Record<string, unknown>): string | null {
   const quote = result.quote as Record<string, unknown> | undefined;
@@ -911,7 +995,14 @@ async function getQuote(args: Record<string, unknown>, caller?: McpCaller) {
   // passage — which, across an announced extract, assembles a quotation that
   // straddles two authors under one citation (#3689). Say so on the hint itself.
   const inExtract = !!(quote as Record<string, unknown> | undefined)?.embedded_extract;
-  const baseHint = continuityHint(continuity, Number(args.page));
+  // With the context in hand the hint names the leaves it holds, which are the
+  // reader's neighbours and not always scans N-1 and N+1 (v3#594).
+  const leafOf = (k: string): number | null => {
+    const n = (ctx?.[k] as { page?: unknown } | undefined)?.page;
+    return typeof n === 'number' ? n : null;
+  };
+  const baseHint = continuityHint(continuity, Number(args.page),
+    ctx ? { previous: leafOf('previous_page_citation'), next: leafOf('next_page_citation') } : {});
   const hint = baseHint && inExtract ? baseHint + EXTRACT_SPAN_WARNING : baseHint;
 
   // `facing.role` is what the OTHER leaf is: 'original' means this one is the printed English.
@@ -925,6 +1016,7 @@ async function getQuote(args: Record<string, unknown>, caller?: McpCaller) {
   if (translationNote(result)) tips.push(TRANSLATED_ORIGINAL_TIP);
   if (langFallback(result, quoteLang)) tips.push(LANG_FALLBACK_TIP(quoteLang));
   if (printedPage(result)) tips.push(PRINTED_PAGE_TIP);
+  if (ctx && (ctx.previous_page_citation || ctx.next_page_citation)) tips.push(CONTEXT_CITATION_TIP);
   if (inExtract) tips.push(EMBEDDED_EXTRACT_TIP);
 
   // Copy clause (#4360) — same logic in mcp-server/src/api.ts; the two servers
@@ -943,8 +1035,8 @@ async function getQuote(args: Record<string, unknown>, caller?: McpCaller) {
   // propagate between the two servers).
   if ((quote as Record<string, unknown> | undefined)?.contains_marginalia === true) {
     tips.push(
-      'This page carries MARGINAL text (<margin>…</margin>). A marginal note exists only in this ' +
-        "physical copy — when quoting from one, say 'marginal annotation' and follow quote.marginalia_note.",
+      'This page carries MARGINAL text: kind "margin" in quote.page_marks, or <margin>…</margin> where the text is served with its mark-up. ' +
+        "A printed side note belongs to the edition; only a handwritten one is specific to this copy (a 'marginal annotation'). Follow quote.marginalia_note before quoting one.",
     );
   }
 
@@ -1481,7 +1573,7 @@ async function proposeCorrection(args: Record<string, unknown>) {
 }
 
 /**
- * Resolve a canonical locus — a Bekker or Stephanus reference — to the leaves
+ * Resolve a canonical locus — a Bekker, Stephanus or Talmud reference — to the leaves
  * that carry it (#3661).
  *
  * This exists because a reader fact-checking attributed Aristotle quotes had to
@@ -1491,7 +1583,7 @@ async function proposeCorrection(args: Record<string, unknown>) {
  */
 async function getLocus(args: Record<string, unknown>) {
   const ref = String(args.reference ?? args.ref ?? '').trim();
-  if (!ref) return { error: 'Provide reference, e.g. "1094a8" (Bekker) or "328b" with work: "Republic" (Stephanus).' };
+  if (!ref) return { error: 'Provide reference, e.g. "1094a8" (Bekker), "328b" with work: "Republic" (Stephanus), or "Gittin 68a" (Talmud).' };
   const params = new URLSearchParams({ ref });
   if (args.work) params.set('work', String(args.work));
   if (args.system) params.set('system', String(args.system));
@@ -1528,7 +1620,7 @@ const TOOLS: Tool[] = [
   {
     name: 'search_translations',
     title: 'Search Translations',
-    description: 'RETURNS QUOTABLE PASSAGES (page-level snippets + citation URLs), matched by KEYWORD/term. PICK THIS to find a quote or textual evidence on a topic across the whole library. → If the modern word won\'t literally appear in historical texts, use search_concept (matches by meaning); to list which BOOKS cover a topic use search_library; to dig inside one known book use search_within_book; if the user named an author/work, get_book first (its AI summary is usually the right first read). Query tips: a distinctive term ("wax tablet") or the sentence you are looking for both work; matching is by word, and a page that prints your words together and in order ranks above one that scatters them. Each passage carries phrase_match (0-1, absolute, not relative to the other results): 1 means the page prints your whole query in order at one place, 0 means your words occur only apart; when every passage is under about 0.2 the library probably does not print that sentence, so try search_concept. It is absent for a one-word query and for a passage found by meaning alone. found_by says which lane found the page: "keyword", "semantic", or "both" (the strongest signal). Each snippet has a snippet_type — "translation"/"ocr" means it is a verbatim extract from the source text; "summary" means it is AI-generated description (do not quote those as the author\'s words). Response includes total_matches, returned, and offset for pagination. Cross-cultural tip: for pre-modern or non-Western topics, search source-tradition vocabulary rather than modern English terms — e.g. for seminal economy search "jing" or "bindu" or "istimnāʾ", not "semen retention"; for female homoeroticism search "tribade" or "sahq", not "lesbian". The corpus is indexed via period translations that use tradition-internal terminology.',
+    description: 'RETURNS QUOTABLE PASSAGES (page-level snippets + citation URLs), matched by KEYWORD/term. PICK THIS to find a quote or textual evidence on a topic across the whole library. → If the modern word won\'t literally appear in historical texts, use search_concept (matches by meaning); to list which BOOKS cover a topic use search_library; to dig inside one known book use search_within_book; if the user named an author/work, get_book first (its AI summary is usually the right first read). Query tips: a distinctive term ("wax tablet") or the sentence you are looking for both work; matching is by word, and a page that prints your words together and in order ranks above one that scatters them. PAGE NUMBERS: each passage carries `page` (the SCAN index, which is what get_quote takes) and `locator` (the page reference to cite: the number printed on the leaf where it is recorded, e.g. "p. 203 [scan 330]", else the scan). Cite the locator, never "p. <scan>". Each passage carries phrase_match (0-1, absolute, not relative to the other results): 1 means the page prints your whole query in order at one place, 0 means your words occur only apart; when every passage is under about 0.2 the library probably does not print that sentence, so try search_concept. It is absent for a one-word query and for a passage found by meaning alone. found_by says which lane found the page: "keyword", "semantic", or "both" (the strongest signal). Each snippet has a snippet_type — "translation"/"ocr" means it is a verbatim extract from the source text; "summary" means it is AI-generated description (do not quote those as the author\'s words). Response includes total_matches, returned, and offset for pagination. Cross-cultural tip: for pre-modern or non-Western topics, search source-tradition vocabulary rather than modern English terms — e.g. for seminal economy search "jing" or "bindu" or "istimnāʾ", not "semen retention"; for female homoeroticism search "tribade" or "sahq", not "lesbian". The corpus is indexed via period translations that use tradition-internal terminology.',
     annotations: { title: 'Search Translations', ...READ_ONLY },
     inputSchema: {
       type: 'object' as const,
@@ -1554,7 +1646,7 @@ const TOOLS: Tool[] = [
   {
     name: 'search_concept',
     title: 'Search by Concept',
-    description: 'RETURNS QUOTABLE PASSAGES matched by MEANING (cosine similarity on Gemini embeddings, 768d) — paraphrases and adjacent phrasings match even with zero keyword overlap. PICK THIS when the modern term won\'t literally appear in historical texts — e.g. "distributed cognition" maps to passages about active intellect, art of memory, wax tablet metaphors; "social contract" maps to pre-Hobbesian discussions of consent and authority. → For exact words/distinctive terms use search_translations (cheaper, more precise); to list which BOOKS cover a topic use search_library; if the user named an author/work, get_book first (semantic search is expensive — reserve it for cross-corpus discovery). Similarity measures TOPIC, not stance: a passage that argues the opposite of your query scores about the same (measured 2026-11-11 on 7 claim/contradiction pairs: top scores within 0.03 on average, and passages denying the claim ranked among the top hits at 0.74+), so read a passage before citing it as support for a claim. Calibration: 0.70+ is on topic, 0.55–0.70 is weak (unrelated queries such as a cake recipe still score 0.55–0.65 here), below 0.55 is mostly conceptual drift. Set max_per_book to diversify results across many books rather than cluster on one source. Each passage carries a snippet_type — quote only "translation" snippets, never "summary". Cross-cultural tip: for pre-modern or non-Western topics, also try source-tradition vocabulary — e.g. for seminal economy try "jing preservation" or "bindu yoga" or "istimnāʾ"; for masturbation try "mollities" (Latin) or "hastamaithuna" (Sanskrit) or "shouyin" (Chinese). The corpus is indexed via period translations that use tradition-internal terminology, so adjacent/euphemistic terms often surface material that modern English keywords miss.',
+    description: 'RETURNS QUOTABLE PASSAGES matched by MEANING (cosine similarity on Gemini embeddings, 768d) — paraphrases and adjacent phrasings match even with zero keyword overlap. PICK THIS when the modern term won\'t literally appear in historical texts — e.g. "distributed cognition" maps to passages about active intellect, art of memory, wax tablet metaphors; "social contract" maps to pre-Hobbesian discussions of consent and authority. → For exact words/distinctive terms use search_translations (cheaper, more precise); to list which BOOKS cover a topic use search_library; if the user named an author/work, get_book first (semantic search is expensive — reserve it for cross-corpus discovery). Similarity measures TOPIC, not stance: a passage that argues the opposite of your query scores about the same (measured 2026-11-11 on 7 claim/contradiction pairs: top scores within 0.03 on average, and passages denying the claim ranked among the top hits at 0.74+), so read a passage before citing it as support for a claim. Calibration: 0.70+ is on topic, 0.55–0.70 is weak (unrelated queries such as a cake recipe still score 0.55–0.65 here), below 0.55 is mostly conceptual drift. Set max_per_book to diversify results across many books rather than cluster on one source. PAGE NUMBERS: each passage carries `page` (the SCAN index, which is what get_quote takes) and `locator` (the page reference to cite: the number printed on the leaf where it is recorded, e.g. "p. 203 [scan 330]", else the scan). Cite the locator, never "p. <scan>". Each passage carries a snippet_type — quote only "translation" snippets, never "summary". Cross-cultural tip: for pre-modern or non-Western topics, also try source-tradition vocabulary — e.g. for seminal economy try "jing preservation" or "bindu yoga" or "istimnāʾ"; for masturbation try "mollities" (Latin) or "hastamaithuna" (Sanskrit) or "shouyin" (Chinese). The corpus is indexed via period translations that use tradition-internal terminology, so adjacent/euphemistic terms often surface material that modern English keywords miss.',
     annotations: { title: 'Search by Concept', ...READ_ONLY },
     inputSchema: {
       type: 'object' as const,
@@ -1570,7 +1662,7 @@ const TOOLS: Tool[] = [
         exclude_authors: { type: 'array', items: { type: 'string' }, description: 'Drop passages by these authors, e.g. ["Agrippa"]. Use it to iterate a survey: run, see who dominates, exclude, run again.' },
         max_per_author: { type: 'number', description: 'Hard cap on passages from one author; the rest are DROPPED (unlike diversity, which only re-orders). Set 1 for "N quotes from N different authors".' },
         max_per_work: { type: 'number', description: 'Hard cap on passages from one WORK (all printings and editions of it count together, via work_id), so seven printings of De occulta philosophia are one witness, not seven.' },
-        diversity: { type: 'string', enum: ['tradition', 'author', 'off'], description: 'How the passages are spread. Default "tradition": each ten holds at most 2 passages per tradition family and per work, so a concept query returns several traditions and not one tradition\'s nearest pages (a clearly closer match is never passed over). "author": at most one per author and per work, for a cross-author survey. "off": plain nearest-first; use it when looking for one known passage. A quoted query or one naming a year defaults to "off". Each passage carries its book\'s `tradition` when it has one.' },
+        diversity: { type: 'string', enum: ['tradition', 'author', 'off'], description: 'How the passages are spread. Default "tradition": each ten holds at most 2 passages per tradition family and per work, so a concept query returns several traditions and not one tradition\'s nearest pages (a clearly closer match is never passed over). "author": one passage per author and per work in each ten, for a cross-author survey; it holds for as long as the 40 nearest passages contain another author, and after that the nearest passages left fill the places (to DROP repeats, add max_per_author: 1). "off": plain nearest-first; use it when looking for one known passage. A quoted query or one naming a year defaults to "off". Each passage carries its book\'s `tradition` when it has one.' },
         lang: { type: 'string', description: 'ISO code of the EDITION to read, e.g. "es". Default "en". Most books have only English — call get_book and read `editions`, or list_books with has_edition, to find the ones that do not. The response always states which edition it served.' },
         limit: { type: 'number', description: 'Max passages (default 15, max 50)' },
       },
@@ -1580,7 +1672,7 @@ const TOOLS: Tool[] = [
   {
     name: 'search_within_book',
     title: 'Search Within Book',
-    description: 'SEARCHES INSIDE ONE BOOK (requires book_id). PRIMARILY KEYWORD: it runs a lexical search over the book\'s pages plus a narrow scoped-semantic pass (top ~10), interleaved by relevance. PICK THIS when you know the wording you are looking for, or want every page of one book mentioning a term. → IF YOU ARE SEARCHING FROM A PARAPHRASE, a half-remembered line, or a modern restatement, USE search_concept INSTEAD — it is the meaning-matching tool and it searches the whole corpus, including translations whose vocabulary differs completely from yours (Thomas Taylor writes "energies" for energeia and "felicity" for eudaimonia, so a sensible modern paraphrase can miss his pages entirely while matching semantically). → To find the book first, use search_library or search_concept, then pass its book_id here. Results are ordered by relevance within this book. Each carries score (0-1, ABSOLUTE, not relative to the other results, so a query the book cannot answer scores low everywhere): the higher of similarity (raw cosine from the meaning pass, calibrated like search_concept: 0.70+ on topic though not necessarily agreeing, 0.55–0.70 weak, below 0.55 drift) and phrase_match (how much of a multi-word query the page prints in order at one place; 1 is all of it; a one-word query the page prints scores 1). Each also carries found_by ("keyword", "semantic", or "both" — both is the strongest signal). Results flagged is_front_matter are the translator\'s or publisher\'s words rather than the author\'s, and are ordered last. Returns OCR and translation snippets with page numbers, ready to cite.',
+    description: 'SEARCHES INSIDE ONE BOOK (requires book_id). PRIMARILY KEYWORD: it runs a lexical search over the book\'s pages plus a narrow scoped-semantic pass (top ~10), interleaved by relevance. PICK THIS when you know the wording you are looking for, or want every page of one book mentioning a term. → IF YOU ARE SEARCHING FROM A PARAPHRASE, a half-remembered line, or a modern restatement, USE search_concept INSTEAD — it is the meaning-matching tool and it searches the whole corpus, including translations whose vocabulary differs completely from yours (Thomas Taylor writes "energies" for energeia and "felicity" for eudaimonia, so a sensible modern paraphrase can miss his pages entirely while matching semantically). → To find the book first, use search_library or search_concept, then pass its book_id here. Results are ordered by relevance within this book. Each carries score (0-1, ABSOLUTE, not relative to the other results, so a query the book cannot answer scores low everywhere): the higher of similarity (raw cosine from the meaning pass, calibrated like search_concept: 0.70+ on topic though not necessarily agreeing, 0.55–0.70 weak, below 0.55 drift) and phrase_match (how much of a multi-word query the page prints in order at one place; 1 is all of it; a one-word query the page prints scores 1). Each also carries found_by ("keyword", "semantic", or "both" — both is the strongest signal). Results flagged is_front_matter are the translator\'s or publisher\'s words rather than the author\'s, and are ordered last. Returns OCR and translation snippets. Each result carries `page` (the SCAN index, which get_quote and get_book_text take) and `locator` (the page reference to cite: the printed page number where it is recorded, e.g. "p. 203 [scan 330]", else the scan).',
     annotations: { title: 'Search Within Book', ...READ_ONLY },
     inputSchema: {
       type: 'object' as const,
@@ -1650,14 +1742,14 @@ const TOOLS: Tool[] = [
   {
     name: 'get_quote',
     title: 'Get Quote',
-    description: 'READ PIPELINE step 3 — CITE. Get the exact verbatim text of a single page plus its citation apparatus. ALWAYS use before putting text in quotation marks. The response headline is citation_link (the stable sourcelibrary.org/q/… shortlink) — present it to the user alongside the quote. Render as:\n> [exact translation text, verbatim]\n> — [Author], [citation.locator]. [citation_link]\nPAGE BREAKS: this corpus is paginated from physical leaves, and nearly one prose page-boundary in five has a sentence running across it — sometimes a word split by a hyphen ("…our move-" / "movements…"). A page that opens or breaks off mid-sentence still reads as complete prose and still carries a perfectly valid citation, so check the continuity field on every response BEFORE quoting: if continues_on_next or continues_from_previous is true, call again with context: true and quote the whole sentence. Quoting a fragment as though it were the author\'s complete thought is a misattribution even when the page number is right.\nNON-LATIN SCRIPTS: where the page is Greek, Hebrew, Arabic, Sanskrit, Cyrillic and so on, the response also carries romanized — the romanization of the original — so the citation can be shown in three layers: original → romanized → translation → citation_link. It is AI-generated reading apparatus, not a transcription; quote the source from original or translation, never from romanized. Absent on Latin-script pages and on non-Latin pages not yet romanized.\nENGLISH ORIGINALS: where the leaf is already English there is no translation and none is needed — the response omits `translation`, sets `text_source: "ocr_original"`, and the verbatim text is `original` (with a `transcription_note`). Quote it as the source\'s own words, never as a translation, and expect period spelling and long-s (ſ) — it is an uncorrected transcription of the scan. `text_source` is on every response (`translation` otherwise), so branch on it rather than guessing from pages_translated, which is 0 for an English-original book by construction.\nTRANSLATED EDITIONS: `original` means the text printed on this leaf, which on a translated edition is the TRANSLATOR\'s language, not the author\'s. When the response carries `translation_note`, the chain is stated there — attribute the wording to the translator and do not offer the passage as evidence of what the author wrote in their own tongue. Call list_editions to find an original-language witness of the same work.\nCOMMENTARY: the translator model\'s own notes, definitions of terms and image descriptions are not part of the quotable text. When a page has them they come back separately in `editorial_notes` (each with its type and the phrase it is attached to). Never put them inside quotation marks or attribute them to the author.\nFor several pages of one book at once, use get_quotes.',
+    description: 'READ PIPELINE step 3 — CITE. Get the exact verbatim text of a single page plus its citation apparatus. ALWAYS use before putting text in quotation marks. The response headline is citation_link (the stable sourcelibrary.org/q/… shortlink) — present it to the user alongside the quote. Render as:\n> [exact translation text, verbatim]\n> — [Author], [citation.locator]. [citation_link]\nPAGE BREAKS: this corpus is paginated from physical leaves, and nearly one prose page-boundary in five has a sentence running across it — sometimes a word split by a hyphen ("…our move-" / "movements…"). A page that opens or breaks off mid-sentence still reads as complete prose and still carries a perfectly valid citation, so check the continuity field on every response BEFORE quoting: if continues_on_next or continues_from_previous is true, call again with context: true and quote the whole sentence. Quoting a fragment as though it were the author\'s complete thought is a misattribution even when the page number is right.\nNON-LATIN SCRIPTS: where the page is Greek, Hebrew, Arabic, Sanskrit, Cyrillic and so on, the response also carries romanized — the romanization of the original — so the citation can be shown in three layers: original → romanized → translation → citation_link. It is AI-generated reading apparatus, not a transcription; quote the source from original or translation, never from romanized. Absent on Latin-script pages and on non-Latin pages not yet romanized.\nENGLISH ORIGINALS: where the leaf is already English there is no translation and none is needed — the response omits `translation`, sets `text_source: "ocr_original"`, and the verbatim text is `original` (with a `transcription_note`). Quote it as the source\'s own words, never as a translation, and expect period spelling and long-s (ſ) — it is an uncorrected transcription of the scan. `text_source` is on every response (`translation` otherwise), so branch on it rather than guessing from pages_translated, which is 0 for an English-original book by construction.\nTRANSLATED EDITIONS: `original` means the text printed on this leaf, which on a translated edition is the TRANSLATOR\'s language, not the author\'s. When the response carries `translation_note`, the chain is stated there — attribute the wording to the translator and do not offer the passage as evidence of what the author wrote in their own tongue. Call list_editions to find an original-language witness of the same work.\nCOMMENTARY: the translator model\'s own notes, definitions of terms and image descriptions are not part of the quotable text. When a page has them they come back separately in `editorial_notes` (each with its type and the phrase it is attached to). Never put them inside quotation marks or attribute them to the author.\nPAGE MARKS: marginal notes, running heads, page numbers, signature marks, catchwords and footnotes are on the page but are not part of its running text, so they come back beside it in `page_marks`, each with its kind and the words it stood after. Quote one only as what it is (a marginal note, a footnote); never join it into a sentence of the body.\nFor several pages of one book at once, use get_quotes.',
     annotations: { title: 'Get Quote', ...READ_ONLY },
     inputSchema: {
       type: 'object' as const,
       properties: {
         book_id: { type: 'string', description: 'The book: its id, or the slug from a book URL (the part after /book/). Both work.' },
         page: { type: 'number', description: 'Page number' },
-        context: { type: 'boolean', description: 'Also return the full text of the previous and next pages, so a sentence spanning the page break can be read whole. Set this when continuity.continues_from_previous or continues_on_next came back true on an earlier call, or whenever you are about to quote near a page edge.' },
+        context: { type: 'boolean', description: 'Also return the full text of the previous and next pages, so a sentence spanning the page break can be read whole. Each comes with its own citation (context.previous_page_citation / next_page_citation: locator, printed_page when recorded, short_url), so you can quote from a neighbour page without calling get_quote on it. Set this when continuity.continues_from_previous or continues_on_next came back true on an earlier call, or whenever you are about to quote near a page edge.' },
         include_image: { type: 'boolean', description: 'Also return the scan of the cited leaf as an inline image (display size, ≤1200px). Set this when the user would benefit from SEEING the page — an illustrated leaf, a title page, a diagram, disputed OCR — or asks to see it. The image arrives as an MCP image block you can view and the user sees rendered.' },
         lang: { type: 'string', description: 'ISO code of the EDITION to quote, e.g. "es". Default "en". `quote.lang` on every response says which edition was actually served — where no such edition exists the English translation comes back with lang: "en" and a lang_note, and it must not be presented as the requested edition. The citation link follows the edition served. A page with no translation can be quoted in its OWN language: pass that code (e.g. "de" on a German page; a no_translation answer names it as original_lang) and the transcription comes back as `original` with text_source: "ocr_original" and lang set to that code: the source\'s own words, never ours (#7458).' },
       },
@@ -1940,20 +2032,29 @@ const TOOLS: Tool[] = [
   },
   {
     name: 'get_locus',
-    title: 'Find a Canonical Reference (Bekker / Stephanus)',
-    description: 'Turn a CANONICAL CITATION into the actual leaves that carry it. Aristotle is cited by Bekker number (1094a8, 1447a) and Plato by Stephanus number (Rep. 328b) — the references scholarship has used for centuries, which survive re-typesetting and are shareable in a way a scan page never is. USE THIS FIRST whenever a passage arrives as a canonical reference rather than a page: do not try to derive the page yourself from a book\'s pagination, which is what produced a wrong guess before this tool existed. Bekker numbers are unique across the whole Aristotelian corpus, so the number alone is enough and it also tells you WHICH WORK you are citing. Stephanus numbers restart in each of the three 1578 volumes, so pass work ("Republic", "Timaeus") — without it the response lists the candidate dialogues instead of choosing one. Returns every witness the library holds: the Greek reference edition and, where we have one, an English translation of the same lines, each with its scan page, a reader URL and a quote_api link — so you can compare the original against a translation at one reference. Then call get_quote with the returned book_id + page for the verbatim text and a citable shortlink. LIMITS, stated plainly: a witness is only returned where the reference is PRINTED on that leaf (or, in the two root editions, where a verified constant offset brackets it) — nothing is interpolated, so an empty result means this library holds no anchored leaf there, NOT that the citation is wrong; editions_searched shows what was consulted and the range each covers. Line numbers (the "8" of 1094a8) are not resolved — you get the right leaf and read the line off it. Two works can share a page where one ends and the next begins (Bekker 184 and 1447 are both such joins), and each leaf is filed by the running head printed on it, so a reference at the very start of a work may come back under its predecessor — always read other_works_at_this_reference before concluding a passage is absent. A bare number that exists in both systems returns Aristotle and Plato leaves together; check the system field on each.',
+    title: 'Find a Canonical Reference (Bekker / Stephanus / Talmud)',
+    description: 'Turn a CANONICAL CITATION into the actual leaves that carry it. Aristotle is cited by Bekker number (1094a8, 1447a), Plato by Stephanus number (Rep. 328b) and the Babylonian Talmud by tractate, folio and side (Gittin 68a, Bava Metzia 59b; Sefaria\'s tractate names) — the references scholarship has used for centuries, which survive re-typesetting and are shareable in a way a scan page never is. USE THIS FIRST whenever a passage arrives as a canonical reference rather than a page: do not try to derive the page yourself from a book\'s pagination, which is what produced a wrong guess before this tool existed. Bekker numbers are unique across the whole Aristotelian corpus, so the number alone is enough and it also tells you WHICH WORK you are citing. Stephanus numbers restart in each of the three 1578 volumes, so pass work ("Republic", "Timaeus") — without it the response lists the candidate dialogues instead of choosing one. Returns every witness the library holds: the Greek reference edition and, where we have one, an English translation of the same lines, each with its scan page, a reader URL and a quote_api link — so you can compare the original against a translation at one reference. Then call get_quote with the returned book_id + page for the verbatim text and a citable shortlink. LIMITS, stated plainly: a witness is only returned where the reference is PRINTED on that leaf (or, in the two root editions, where a verified constant offset brackets it) — nothing is interpolated, so an empty result means this library holds no anchored leaf there, NOT that the citation is wrong; editions_searched shows what was consulted and the range each covers. Line numbers (the "8" of 1094a8) are not resolved — you get the right leaf and read the line off it. Two works can share a page where one ends and the next begins (Bekker 184 and 1447 are both such joins), and each leaf is filed by the running head printed on it, so a reference at the very start of a work may come back under its predecessor — always read other_works_at_this_reference before concluding a passage is absent. A bare number that exists in both systems returns Aristotle and Plato leaves together; check the system field on each. TALMUD: always give the tractate; a bare number never searches the Talmud. An amud is one side of a leaf, so only that side\'s leaf is returned; basis "verso-of-printed-recto" marks the unnumbered back of a leaf whose folio is printed on its front. Talmud coverage is small and grows leaf by leaf (a reviewed list, read off the images); an empty answer means not yet held.',
     annotations: { title: 'Find a Canonical Reference', ...READ_ONLY },
     inputSchema: {
       type: 'object' as const,
       properties: {
         reference: { type: 'string', description: 'The canonical reference: "1094a8", "1094a", "1447", "328b". A leading system name is accepted ("Bekker 1094a"), as is a work name ("Rep. 328b").' },
-        work: { type: 'string', description: 'The work or dialogue, when the reference needs it (Plato always does): "Republic", "Timaeus", "Laws", "Nicomachean Ethics", "Poetics". Greek or Latin titles as printed in the editions also resolve.' },
-        system: { type: 'string', description: 'Optional: "bekker" or "stephanus". Inferred from the work when omitted; do not guess it from the number, since the two ranges overlap.' },
+        work: { type: 'string', description: 'The work, dialogue or tractate, when the reference needs it (Plato and the Talmud always do): "Republic", "Timaeus", "Laws", "Nicomachean Ethics", "Poetics", "Gittin", "Bava Metzia". Greek or Latin titles as printed in the editions also resolve.' },
+        system: { type: 'string', description: 'Optional: "bekker", "stephanus" or "talmud". Inferred from the work when omitted; do not guess it from the number, since the ranges overlap.' },
       },
       required: ['reference'],
     },
   },
 ];
+
+/**
+ * The tool list as served. With MCP_ACCOUNT_SIGNIN=1 (#1699) get_book_text's
+ * description says what a caller without an account gets; otherwise TOOLS as is.
+ */
+function listedTools(): Tool[] {
+  if (!mcpAccountSigninEnabled()) return TOOLS;
+  return TOOLS.map((t) => (t.name === 'get_book_text' ? { ...t, description: `${t.description}${SAMPLE_TOOL_NOTE}` } : t));
+}
 
 // ── Tool dispatch ──────────────────────────────────────────────────
 
@@ -1963,10 +2064,10 @@ type ToolArgs = Record<string, unknown>;
 // The text tools run /quote and /text in-process with the caller's identity
 // (#4307), but through the route body without its logging gate, so the
 // budget is checked here and the pages are logged here, once, as the caller.
-// Enforced on the three tools that return page text at volume; searches and
-// snippets stay ungated. See #4288-adjacent harvesting notes and the ops
-// strategy memo 2026-08-27.
-const PAGE_BUDGET_TOOLS = new Set(['get_book_text', 'get_quote', 'get_quotes']);
+// Enforced on the tools that return page text at volume (PAGE_BUDGET_TOOLS,
+// src/lib/mcp-page-budget.ts, which includes the review shifts since #1470);
+// searches and snippets stay ungated. See #4288-adjacent harvesting notes and
+// the ops strategy memo 2026-08-27.
 // Below this many quote-lane pages in 24h, get_quotes serves provenance-
 // stripped text (citation work). Above it, the zero-width marks stay in —
 // "one page is a citation, hundreds is a corpus pull" — text is still
@@ -1978,29 +2079,13 @@ function pageBudgetExceededResult(used: number, limit: number, identity: ApiIden
     ? 'Sign in free at https://sourcelibrary.org/auth/signin for a higher limit, or get an API key at https://sourcelibrary.org/developers.'
     : 'Get or upgrade an API key at https://sourcelibrary.org/developers — bulk export belongs on https://sourcelibrary.org/dataset.';
   return {
-    error: `Daily page budget reached (${used}/${limit} pages of text in the last 24h across get_book_text/get_quote/get_quotes). ${next}`,
+    error: `Daily page budget reached (${used}/${limit} pages of text in the last 24h across ${[...PAGE_BUDGET_TOOLS].join('/')}). ${next}`,
     budget: { used, limit },
     licensing_url: 'https://sourcelibrary.org/licensing',
     note: 'Search and single-snippet tools remain available. Corpus-scale text access is a licensed product — see /licensing.',
   };
 }
 
-function pagesServedByTool(name: string, result: unknown): number {
-  const r = result as Record<string, unknown> | null;
-  if (!r || typeof r !== 'object' || r.error) return 0;
-  if (name === 'get_quote') return r.quote ? 1 : 0;
-  if (name === 'get_quotes') {
-    const quotes = r.quotes as Array<Record<string, unknown>> | undefined;
-    return Array.isArray(quotes) ? quotes.filter((q) => q && q.quote).length : 0;
-  }
-  if (name === 'get_book_text') {
-    const n = Number(r.pages_returned);
-    if (Number.isFinite(n) && n > 0) return n;
-    const pages = r.pages as unknown[] | undefined;
-    return Array.isArray(pages) ? pages.length : 0;
-  }
-  return 0;
-}
 
 /**
  * Read tools whose `book_id` reaches a route that filters `pages.book_id` (or
@@ -2365,7 +2450,7 @@ function createServer(reqContext: { ip: string; userAgent: string | null; identi
   });
 
   server.setRequestHandler('tools/list', async () => ({
-    tools: TOOLS,
+    tools: listedTools(),
     _meta: {
       about: `Source Library — ${BOOK_CORPUS_STATS.readableInEnglish} rare pre-modern texts readable in English, from originals in Latin, German, Tibetan, Greek, Sanskrit, Arabic, Sumerian, Chinese, Hebrew, and more. The full breadth of pre-modern intellectual history: theology, philosophy, history, literature, natural philosophy, mysticism, alchemy, Hermetica, medicine, mathematics, astronomy, law. Not only esoteric — also the canon. 4M+ searchable page embeddings. https://sourcelibrary.org`,
       read_first: 'https://sourcelibrary.org/llms.txt — a guide to this corpus and its search tools, also exposed as an MCP resource. Worth reading once before a long research session; it costs one call and documents the failure modes that otherwise cost many.',
@@ -2666,7 +2751,7 @@ export const POST = withApiAuth(async (req: NextRequest, _ctx, identity) => {
       headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
     });
   }
-}, { route: 'mcp', errorFormat: 'jsonrpc' });
+}, { route: 'mcp', errorFormat: 'jsonrpc', mcpAccountToken: true });
 
 export async function DELETE() {
   // Stateless — no sessions to delete

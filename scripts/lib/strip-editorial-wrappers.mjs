@@ -12,6 +12,9 @@
 // incident history (PR #2232, #3108, issue #2764).
 
 import { repairLeakedMarkup } from './leaked-markup.mjs';
+import { applyNotesOff } from './notes-off.mjs';
+import { normalizeAnnotationSpans } from './normalize-annotation-spans.mjs';
+import { stripMarkupTags } from './strip-markup-tags.mjs';
 
 const EDITORIAL_WRAPPERS =
   // `lang` is the OCR-prompt alias of `language` (src/lib/types/prompt.ts emits
@@ -156,3 +159,23 @@ export function stripEditorialWrappers(text, opts) {
     ),
   );
 }
+
+/**
+ * The page's own WORDS as plain text, for a search snippet (#594): wrapper blocks
+ * out, annotation spans normalised, the model's commentary (<note>, <image-desc>,
+ * a definition inside a <term>) out content-and-all by the reader's notes-off
+ * rule, page marks and <term> words kept, remaining tags to a space. Parity with
+ * the TS twin's pageWordsForSnippet — see it for the Kepler case and the order.
+ */
+export function pageWordsForSnippet(text) {
+  if (!text) return '';
+  return stripMarkupTags(applyNotesOff(normalizeAnnotationSpans(stripEditorialWrappers(text)).replace(BLOCK_MARK_EDGE, (m) => ` ${m} `)));
+}
+
+/**
+ * A marginal note or footnote is never part of the next word, but `applyNotesOff` unwraps it
+ * with no space, so `<margin>31</margin>->Do that` read "31Do that" in a snippet (#594 backfill
+ * dry run, 2026-11-20). `pageWordsForSnippet` pads their edges before the unwrap. Inline marks
+ * (`<gloss>`, `<insert>`, `<unclear>`) can sit inside a word and are left alone. Parity with the twin.
+ */
+const BLOCK_MARK_EDGE = /<\/?(?:margin|footnote)(?:\s[^>]*)?>/gi;

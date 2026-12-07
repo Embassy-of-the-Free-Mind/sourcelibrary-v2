@@ -58,8 +58,11 @@ if [ -n "${CLAUDE_PACE_AGENT:-}" ]; then unset CLAUDE_PACE_AGENT; pool=main; age
 { [ "$print" = 1 ] && [ "$agent" = 0 ] && [ -z "${CLAUDE_PACE_OFF:-}" ] && command -v flock >/dev/null; } || exec "$REAL" "$@"
 
 # Decide the slot count for this account (cached a minute; one python start per call is cheap next to a model call).
+# The page below goes through scripts/lib/ntfy.sh (alarm topic + token, #444). This file runs from a copy on PATH.
+for NTFY_LIB in "$(dirname "$(readlink -f "$0")")/../lib/ntfy.sh" /root/sourcelibrary/scripts/lib/ntfy.sh /data/scratch/sl/sourcelibrary/scripts/lib/ntfy.sh; do [ -f "$NTFY_LIB" ] && break; done
+export NTFY_LIB
 decide() { python3 - "$METER" "$DIR" "${CLAUDE_CONFIG_DIR:-$HOME}" <<'PY'
-import json, os, socket, sys, time, urllib.request, datetime as dt
+import json, os, socket, subprocess, sys, time, urllib.request, datetime as dt
 meter, d, cfg = sys.argv[1:4]
 MAX, MIN = int(os.environ.get("PACE_MAX_SLOTS", 12)), int(os.environ.get("PACE_MIN_SLOTS", 2))
 try:
@@ -178,9 +181,11 @@ write(cache, f"{out[0]} {out[1]}\n")
 # it: a gap of an hour between decisions is a quiet account, which is spending nothing, so the clock starts again.
 def page(title, prio, body):
     try:
-        urllib.request.urlopen(urllib.request.Request(os.environ.get("CLAUDE_PACE_NTFY", "https://ntfy.sh/sourcelibrary-uptime"),
-                               data=body.encode(), headers={"Title": title, "Priority": prio}), timeout=5)
-        return True
+        url = os.environ.get("CLAUDE_PACE_NTFY")
+        args = ["bash", os.environ["NTFY_LIB"]] + ([f"--url={url}"] if url else []) + [
+            "-fsS", "-m", "5", "-o", "/dev/null", "-H", f"Title: {title}", "-H", f"Priority: {prio}", "--data-binary", "@-"]
+        return subprocess.run(args, input=body.encode(), timeout=10,
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
     except Exception:
         return False
 state, tnow = os.path.join(d, email + ".failopen"), time.time()

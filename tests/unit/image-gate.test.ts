@@ -33,6 +33,10 @@ import {
   isSocialCardScraper,
   imageBudgetExceededBody,
   keyAllowsCleanImages,
+  maxImageWidth,
+  isChallengedNavigation,
+  READING_MAX_PX,
+  HIRES_MAX_PX,
 } from '@/lib/image-gate';
 import { signImageProxyUrl, verifyImageProxyToken } from '@/lib/image-proxy-auth';
 
@@ -240,5 +244,93 @@ describe('anonymous non-browser traffic — the mass-download budget', () => {
     expect(decision.allowed).toBe(true);
     expect(decision.reason).toBe('image_budget_anon');
     expect(decision.shouldLog).toBe(true);
+  });
+});
+
+// #1464: page images at reading size for everyone; high-res (marked) for a
+// signed-in reader and a challenged BPH navigation; uncapped only for clean
+// keys and our own signed callers. The w=99999 probe returned the master.
+describe('maxImageWidth (resolution policy, #1464)', () => {
+  const anon = { allowed: true, status: 200, identity: { kind: 'anon' as const }, shouldLog: false };
+  const BPH_NAV = { host: 'bph.sourcelibrary.org', 'sec-fetch-mode': 'navigate' };
+
+  it('caps an anonymous caller at reading size, whatever it asks for', async () => {
+    expect(await maxImageWidth(req({}), anon, 99999)).toBe(READING_MAX_PX);
+    expect(await maxImageWidth(req({ headers: { 'sec-fetch-dest': 'image' } }), anon, 4000)).toBe(READING_MAX_PX);
+  });
+
+  it('gives a signed-in reader high-res, never more', async () => {
+    vi.mocked(auth).mockResolvedValue({ user: { id: 'u1' } } as never);
+    expect(await maxImageWidth(req({}), anon, 99999)).toBe(HIRES_MAX_PX);
+  });
+
+  it('does not look up the session for a reading-size request', async () => {
+    vi.mocked(auth).mockClear();
+    await maxImageWidth(req({}), anon, 1200);
+    expect(vi.mocked(auth)).not.toHaveBeenCalled();
+  });
+
+  it('gives high-res to a navigation on the challenged BPH host only', async () => {
+    expect(isChallengedNavigation(req({ headers: BPH_NAV }))).toBe(true);
+    expect(await maxImageWidth(req({ headers: BPH_NAV }), anon, 4000)).toBe(HIRES_MAX_PX);
+    // The challenge exempts same-origin non-navigations, so those prove nothing.
+    expect(isChallengedNavigation(req({ headers: { host: 'bph.sourcelibrary.org', 'sec-fetch-mode': 'cors', 'sec-fetch-site': 'same-origin' } }))).toBe(false);
+    // Another partner host has no challenge clause; the main host has none for this path.
+    expect(isChallengedNavigation(req({ headers: { host: 'kloss.sourcelibrary.org', 'sec-fetch-mode': 'navigate' } }))).toBe(false);
+    expect(isChallengedNavigation(req({ headers: { host: 'sourcelibrary.org', 'sec-fetch-mode': 'navigate' } }))).toBe(false);
+  });
+
+  it('keeps any API key at high-res and leaves clean keys and our own signed callers uncapped', async () => {
+    expect(await maxImageWidth(req({}), { ...anon, identity: { kind: 'apikey' } as never }, 99999)).toBe(HIRES_MAX_PX);
+    expect(await maxImageWidth(req({}), { ...anon, clean: true }, 99999)).toBe(Infinity);
+    expect(await maxImageWidth(req({}), { ...anon, identity: { kind: 'internal' } }, 99999)).toBe(Infinity);
+  });
+});
+
+// Red team round 1 (v3 #1470): browser headers are forgeable, so a signed-in
+// high-res request must be metered and logged whatever headers it carries.
+// Reading-size browser loads stay on the hot path; anonymous high-res asks
+// stay untouched (maxImageWidth clamps them to reading size).
+describe('signed-in high-res is metered even when browser-shaped (#1470)', () => {
+  const FORGED = { 'sec-fetch-dest': 'image', referer: 'https://sourcelibrary.org/' };
+
+  it('a forged-browser signed-in high-res request is a logged session, under its budget', async () => {
+    vi.mocked(auth).mockResolvedValue({ user: { id: 'u1' } } as never);
+    const d = await checkImageAccess(req({ headers: FORGED }), { requestedWidth: 4000 });
+    expect(d.identity).toMatchObject({ kind: 'session', userId: 'u1' });
+    expect(d.shouldLog).toBe(true);
+    expect(d.allowed).toBe(true);
+    expect(await maxImageWidth(req({ headers: FORGED }), d, 4000)).toBe(HIRES_MAX_PX);
+  });
+
+  it('429s a signed-in browser once the session image budget is spent', async () => {
+    vi.mocked(auth).mockResolvedValue({ user: { id: 'u1' } } as never);
+    vi.mocked(getPagesServedLast24h).mockResolvedValue(1_000_000);
+    const d = await checkImageAccess(req({ headers: FORGED }), { requestedWidth: 4000 });
+    expect(d.allowed).toBe(false);
+    expect(d.status).toBe(429);
+    expect(d.reason).toBe('image_budget_session');
+  });
+
+  it('a reading-size browser load stays on the hot path: no session lookup, no log', async () => {
+    vi.mocked(auth).mockResolvedValue({ user: { id: 'u1' } } as never);
+    vi.mocked(auth).mockClear();
+    const d = await checkImageAccess(req({ headers: FORGED }), { requestedWidth: READING_MAX_PX });
+    expect(d).toMatchObject({ allowed: true, shouldLog: false, identity: { kind: 'anon' } });
+    expect(vi.mocked(auth)).not.toHaveBeenCalled();
+  });
+
+  it('an anonymous browser high-res ask passes unlogged and is clamped to reading size', async () => {
+    const d = await checkImageAccess(req({ headers: FORGED }), { requestedWidth: 4000 });
+    expect(d).toMatchObject({ allowed: true, shouldLog: false, identity: { kind: 'anon' } });
+    expect(await maxImageWidth(req({ headers: FORGED }), d, 4000)).toBe(READING_MAX_PX);
+  });
+
+  it('without a requested width (crop-image) the browser path is unchanged', async () => {
+    vi.mocked(auth).mockResolvedValue({ user: { id: 'u1' } } as never);
+    vi.mocked(auth).mockClear();
+    const d = await checkImageAccess(req({ headers: FORGED }));
+    expect(d.shouldLog).toBe(false);
+    expect(vi.mocked(auth)).not.toHaveBeenCalled();
   });
 });

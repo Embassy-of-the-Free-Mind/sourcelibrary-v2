@@ -1,0 +1,44 @@
+{
+ "free-read/all": {
+  "n": 30,
+  "inv": 7,
+  "acc": 23,
+  "med": 0.96,
+  "invWords": 27
+ },
+ "free-read/semi": {
+  "n": 23,
+  "inv": 7,
+  "acc": 16,
+  "med": 0.95,
+  "invWords": 27
+ },
+ "free-read/square": {
+  "n": 7,
+  "inv": 0,
+  "acc": 7,
+  "med": 0.97,
+  "invWords": 0
+ },
+ "collate/all": {
+  "n": 30,
+  "inv": 3,
+  "acc": 27,
+  "med": 0.97,
+  "invWords": 21
+ },
+ "collate/semi": {
+  "n": 23,
+  "inv": 3,
+  "acc": 20,
+  "med": 0.97,
+  "invWords": 21
+ },
+ "collate/square": {
+  "n": 7,
+  "inv": 0,
+  "acc": 7,
+  "med": 0.97,
+  "invWords": 0
+ }
+}

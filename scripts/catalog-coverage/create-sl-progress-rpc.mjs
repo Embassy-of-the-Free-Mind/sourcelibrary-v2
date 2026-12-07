@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-import pg from 'pg';
+import { newPgClient } from '../lib/pg-client.mjs';
 
 const pgUrl = process.env.SUPABASE_DB_URL;
 if (!pgUrl) { console.error('SUPABASE_DB_URL required'); process.exit(1); }
 
-const client = new pg.Client(pgUrl);
+const client = newPgClient({ connectionString: pgUrl });
 await client.connect();
 
 await client.query(`

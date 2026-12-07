@@ -1,18 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { NOT_REPEAT_CAPTURE } from '@/lib/page-counts';
 import { serveEnglishOriginalPage, servesTranscriptionInsteadOfTranslation, ENGLISH_ORIGINAL_BOOK_PROJECTION } from '@/lib/english-original-text';
 import { getDb } from '@/lib/mongodb';
 import { buildPageSearchStage, NON_CONTENT_PAGE_TYPES } from '@/lib/atlas-search';
 import { expandPersonNames } from '@/lib/search/name-variants';
 import { semanticPageSearchScoped, lexicalPageSearchLang } from '@/lib/semantic-search';
 import { getTenantContextFromRequest } from '@/lib/tenant-context';
-import { stripEditorialWrappers } from '@/lib/strip-editorial-wrappers';
+import { pageWordsForSnippet } from '@/lib/strip-editorial-wrappers';
 import { isBookReadable } from '@/lib/book-access';
 import { logSearchEvent } from '@/lib/search-event-log';
+import { bookTextState, wordsAbsent, BOOK_TEXT_STATE_PROJECTION } from '@/lib/book-search-empty';
 import { frontMatterVerdict } from '@/lib/front-matter';
 import { scorePages, phraseMatch, tokenize } from '@/lib/passage-score';
 import { semanticCoverage, type SemanticCoverage } from '@/lib/semantic-coverage';
 import { keywordSearchMode, serveKeywordPages } from '@/lib/keyword-search';
+import { loadRepeatKeepers, foldRepeatHits, mongoFindPagesByIds, REPEAT_HIT_FIELDS, type KeeperPage } from '@/lib/search/repeat-capture-hits';
 
 /**
  * How many pages to pull before scoring. The cap must be applied AFTER ranking,
@@ -56,11 +57,13 @@ function escapeRegex(str: string): string {
 
 /** Strip XML/HTML tags and clean up formatting artifacts */
 function cleanText(text: string): string {
-  return stripEditorialWrappers(text)           // drop <meta>/<summary>/<keywords>/<vocab> prose first
-    .replace(/<[^>]+>/g, '')                    // strip remaining tags, keep inner body text
+  // Wrapper blocks AND the model's own <note>/<image-desc> commentary out, page
+  // marks and <term> words kept, remaining tags gone (#594). This also retires the
+  // old `original:\s*[^;]+;?` regex, which tried to catch one note shape after its
+  // tag was already gone (and could eat page text up to the next semicolon).
+  return pageWordsForSnippet(text)
     .replace(/\*\*([^*]+)\*\*/g, '$1')          // strip markdown bold
     .replace(/\*([^*]+)\*/g, '$1')              // strip markdown italic
-    .replace(/original:\s*[^;]+;?\s*/gi, '')    // strip "original: Latin;" annotations
     .replace(/\s+/g, ' ')                       // collapse whitespace
     .trim();
 }
@@ -99,6 +102,33 @@ function generateSnippet(text: string, query: string, contextChars: number = 80)
   }
 
   return matches;
+}
+
+/**
+ * A hit that only a hidden repeat capture of this leaf matched (#594): the
+ * reader's leaf is served, cut from its OWN text, so the snippet is always
+ * on the page the hit names. Where the words are not in the kept leaf's
+ * wording, its opening stands in, as a meaning-lane snippet does.
+ */
+function keeperMatches(keeper: { translation?: string; ocr?: string }, query: string, lead: number): SearchMatch[] {
+  for (const field of ['translation', 'ocr'] as const) {
+    const text = keeper[field];
+    if (!text) continue;
+    const hits = generateSnippet(text, query).map((m) => ({ ...m, field }));
+    if (hits.length) return hits;
+  }
+  const field = keeper.translation ? 'translation' as const : 'ocr' as const;
+  const snippet = cleanText(keeper[field] || '').slice(0, lead);
+  return snippet ? [{ field, snippet, position: 0 }] : [];
+}
+
+/** A keyword lane's page document, re-pointed at the leaf the reader keeps. */
+function keeperDoc(p: Record<string, unknown>, k: KeeperPage): Record<string, unknown> {
+  return {
+    id: k.id, book_id: k.book_id, page_number: k.page_number,
+    translation: { data: k.translation }, ocr: { data: k.ocr },
+    searchScore: p.searchScore, highlights: p.highlights, viaRepeat: true,
+  };
 }
 
 export async function GET(
@@ -140,7 +170,7 @@ export async function GET(
     // doc is found we preserve prior behavior (just search pages) rather than 404.
     const gateBook = await db.collection('books').findOne(
       { $or: [{ id: bookRef }, { slug: bookRef }] },
-      { projection: { id: 1, visible: 1, hidden: 1, pages_count: 1, pages_translated: 1, ...ENGLISH_ORIGINAL_BOOK_PROJECTION } }
+      { projection: { id: 1, visible: 1, hidden: 1, pages_translated: 1, ...BOOK_TEXT_STATE_PROJECTION, ...ENGLISH_ORIGINAL_BOOK_PROJECTION } }
     );
     if (gateBook && !(await isBookReadable(gateBook, request))) {
       return NextResponse.json({ error: 'Book not found' }, { status: 404 });
@@ -180,20 +210,31 @@ export async function GET(
             const hits = await lexicalPageSearchLang(matchQuery, textLang, CANDIDATE_POOL, { bookIds: [bookId] });
             if (hits.length === 0) return [];
             const meta = await db.collection('pages')
-              .find({ id: { $in: hits.map(h => h.page_id) } }, { projection: { id: 1, page_type: 1, 'ocr.data': 1 } })
+              .find({ id: { $in: hits.map(h => h.page_id) } }, { projection: { ...REPEAT_HIT_FIELDS, page_type: 1, 'ocr.data': 1 } })
               .toArray();
             const ocrById = new Map(meta.map(d => [d.id as string, (d.ocr as { data?: string } | undefined)?.data]));
+            // A hidden repeat capture answers as the leaf the reader keeps, in this edition's text (#594).
+            const editionField = `translations.${textLang}.data`;
+            const keepers = await loadRepeatKeepers(mongoFindPagesByIds(db, { [editionField]: 1 }), meta);
+            const editionText = (k: KeeperPage) => {
+              const t = (k.raw.translations as Record<string, { data?: unknown }> | undefined)?.[textLang]?.data;
+              return typeof t === 'string' ? t : '';
+            };
             const badIds = new Set(
               meta.filter(d => (NON_CONTENT_PAGE_TYPES as readonly string[]).includes(d.page_type as string))
                 .map(d => d.id as string),
             );
             const out: SearchResult[] = [];
-            for (const h of hits) {
-              if (badIds.has(h.page_id)) continue;
+            const folded = foldRepeatHits(hits.filter(h => !badIds.has(h.page_id)), keepers, h => h.page_id, h => String(h.page_number),
+              (h, k) => ({ ...h, page_id: k.id, page_number: k.page_number, full_text: editionText(k), snippet: '', viaRepeat: k }));
+            for (const h of folded) {
+              const keeper = (h as { viaRepeat?: KeeperPage }).viaRepeat;
               const text = h.full_text || h.snippet;
-              const matches = generateSnippet(text, matchQuery).map(m => ({ ...m, field: 'translation' as const }));
+              const matches = keeper
+                ? keeperMatches({ translation: text }, matchQuery, 300)
+                : generateSnippet(text, matchQuery).map(m => ({ ...m, field: 'translation' as const }));
               if (matches.length === 0) continue;
-              out.push({ pageId: h.page_id, pageNumber: h.page_number, matches, ...frontMatterVerdict(ocrById.get(h.page_id)) });
+              out.push({ pageId: h.page_id, pageNumber: h.page_number, matches, ...frontMatterVerdict(keeper ? keeper.ocr : ocrById.get(h.page_id)) });
               // ts_rank_cd, normalised against this leg's own best hit below —
               // the same treatment Atlas's BM25 gets, for the same reason: the
               // two scales have no common unit.
@@ -238,7 +279,7 @@ export async function GET(
                 variants: nameVariants,
                 variantK: CANDIDATE_POOL,
                 rollup: null,
-              }, { query: matchQuery, variants: nameVariants });
+              }, { query: matchQuery, variants: nameVariants }, undefined, { keepRepeats: true });
               const seen = new Set(r.main.map((x) => x.page_id));
               const order = new Map([...r.main, ...r.variants.filter((x) => !seen.has(x.page_id))].map((x, i) => [x.page_id, i]));
               pages = docs
@@ -254,8 +295,9 @@ export async function GET(
           }
           if (!usedAtlas) pages = await db.collection('pages').aggregate([
             buildPageSearchStage(trimmedQuery, bookId, { nameVariants }),
-            // Not a repeat capture (#5056): its leaf is already a hit.
-            { $match: { page_type: { $nin: NON_CONTENT_PAGE_TYPES }, ...NOT_REPEAT_CAPTURE } },
+            // Repeat captures (#5056) stay in: below, each answers as the leaf
+            // the reader keeps, which may not print the words itself (#594).
+            { $match: { page_type: { $nin: NON_CONTENT_PAGE_TYPES } } },
             // NO { $sort: { page_number: 1 } }, { $limit: 50 }. Atlas returns in
             // score order; re-sorting by page number threw that away and then
             // cut at 50, so on a long book the cap was spent inside the front
@@ -272,6 +314,7 @@ export async function GET(
                 id: 1,
                 page_number: 1,
                 book_id: 1,
+                repeat_of: 1,
                 'ocr.data': 1,
                 'translation.data': 1,
                 highlights: { $meta: 'searchHighlights' },
@@ -285,7 +328,6 @@ export async function GET(
           const regexFilter: Record<string, unknown> = {
             book_id: bookId,
             page_type: { $nin: NON_CONTENT_PAGE_TYPES },
-            ...NOT_REPEAT_CAPTURE,
             $or: [
               { 'ocr.data': { $regex: regex } },
               { 'translation.data': { $regex: regex } }
@@ -308,10 +350,22 @@ export async function GET(
           // and searchConcept already use for their own filters.
           pages = await db.collection('pages')
             .find(regexFilter, {
-              projection: { id: 1, page_number: 1, 'ocr.data': 1, 'translation.data': 1 }
+              projection: { id: 1, book_id: 1, page_number: 1, repeat_of: 1, 'ocr.data': 1, 'translation.data': 1 }
             })
             .limit(CANDIDATE_POOL)
             .toArray();
+        }
+
+        // A hidden repeat capture is never a hit of its own: it answers as the
+        // leaf the reader keeps, once, at the better of the two ranks (#594).
+        // Nothing is read unless one of the pages carries `repeat_of`.
+        try {
+          const keepers = await loadRepeatKeepers(mongoFindPagesByIds(db), pages);
+          pages = foldRepeatHits(pages, keepers, (p) => p.id as string, (p) => String(p.page_number), keeperDoc);
+        } catch (err) {
+          // The keeper could not be read: drop the repeats rather than serve them.
+          console.warn('[book-search] repeat-capture keeper lookup failed:', err instanceof Error ? err.message : String(err));
+          pages = pages.filter((p) => typeof p.repeat_of !== 'string');
         }
 
         const results: SearchResult[] = [];
@@ -322,7 +376,27 @@ export async function GET(
           const page = serveEnglishOriginalPage(rawPage, gateBook, { modernized: false });
           const matches: SearchMatch[] = [];
 
-          if (usedAtlas && Array.isArray(page.highlights) && page.highlights.length > 0) {
+          // A highlight was computed before the line above and can name the stored
+          // English that line withholds. The keyword service's pages carry ONE
+          // highlight each, the translation's whenever the word is there
+          // (synthesizeHighlights), so in an English book every hit named withheld
+          // text, no snippet could be cut, and the page was dropped: "atlantis" in
+          // New Atlantis listed nothing while 111 pages print it (#1117). Such a
+          // highlight is set aside, as /api/search does, and the page is cut from
+          // the text it serves. A hit only in the rewording still finds nothing.
+          const withheld = page !== rawPage;
+          const allHighlights = usedAtlas && Array.isArray(page.highlights)
+            ? (page.highlights as Array<{ path: string; texts: Array<{ value: string; type: string }> }>)
+            : [];
+          const highlights = allHighlights.filter((hl) => !(withheld && hl.path === 'translation.data'));
+          // The word a set-aside highlight found. It differs from the query when
+          // the page was found by another spelling of a name (Drebbel, Drebelius),
+          // and the transcription may print that spelling too.
+          const setAsideWord = allHighlights.length > highlights.length
+            ? allHighlights.find((hl) => hl.path === 'translation.data')?.texts.find((t) => t.type === 'hit')?.value
+            : undefined;
+
+          if (highlights.length > 0) {
             // Generate the snippet from the FULL field text, not from the Atlas
             // highlight fragments. The fragments are a window around the hit, so
             // when the hit lands inside a <meta>/<summary>/<keywords>/<vocab>
@@ -336,7 +410,7 @@ export async function GET(
             // nothing, and the page correctly drops out of results.
             const ocr = page.ocr as { data?: string } | undefined;
             const translation = page.translation as { data?: string } | undefined;
-            for (const hl of page.highlights as Array<{ path: string; texts: Array<{ value: string; type: string }> }>) {
+            for (const hl of highlights) {
               const field: 'ocr' | 'translation' = hl.path === 'translation.data' ? 'translation' : 'ocr';
               const fullData = (field === 'translation' ? translation?.data : ocr?.data) || '';
               if (!fullData) continue;
@@ -348,13 +422,20 @@ export async function GET(
             const ocr = page.ocr as { data?: string } | undefined;
             const translation = page.translation as { data?: string } | undefined;
             if (ocr?.data) {
-              const ocrMatches = generateSnippet(ocr.data, matchQuery);
+              let ocrMatches = generateSnippet(ocr.data, matchQuery);
+              if (ocrMatches.length === 0 && setAsideWord) ocrMatches = generateSnippet(ocr.data, setAsideWord);
               matches.push(...ocrMatches.map(m => ({ ...m, field: 'ocr' as const })));
             }
             if (translation?.data) {
               const translationMatches = generateSnippet(translation.data, matchQuery);
               matches.push(...translationMatches.map(m => ({ ...m, field: 'translation' as const })));
             }
+          }
+
+          if (matches.length === 0 && page.viaRepeat) {
+            const ocr = page.ocr as { data?: string } | undefined;
+            const translation = page.translation as { data?: string } | undefined;
+            matches.push(...keeperMatches({ translation: translation?.data, ocr: ocr?.data }, matchQuery, 300));
           }
 
           if (matches.length > 0) {
@@ -404,7 +485,7 @@ export async function GET(
           // matter" — so flagging only the keyword path would fix the quieter
           // half of the complaint.
           const pageTypeDocs = await db.collection('pages')
-            .find({ id: { $in: pageIds } }, { projection: { id: 1, page_type: 1, 'ocr.data': 1 } })
+            .find({ id: { $in: pageIds } }, { projection: { ...REPEAT_HIT_FIELDS, page_type: 1, 'ocr.data': 1 } })
             .toArray();
           const ocrById = new Map(pageTypeDocs.map((d) => [d.id as string, (d.ocr as { data?: string } | undefined)?.data]));
           const badIds = new Set(
@@ -412,7 +493,34 @@ export async function GET(
               .filter(d => (NON_CONTENT_PAGE_TYPES as readonly string[]).includes(d.page_type as string))
               .map(d => d.id as string),
           );
-          const kept = filtered.filter(p => !badIds.has(p.page_id));
+          // The vector rows are keyed by page id and know nothing of repeat
+          // captures: Kepler's scan 332, a second capture of scan 330 that the
+          // reader hides, was served as a hit of its own (#594). Each answers
+          // as the leaf the reader keeps, with that leaf's own text; a repeat
+          // whose keeper cannot be read is dropped, never served.
+          let keepers = new Map<string, KeeperPage>();
+          let keeperLookupFailed = false;
+          try {
+            keepers = await loadRepeatKeepers(mongoFindPagesByIds(db), pageTypeDocs);
+          } catch (err) {
+            keeperLookupFailed = true;
+            console.warn('[book-search] repeat-capture keeper lookup failed:', err instanceof Error ? err.message : String(err));
+          }
+          /** Kept leaves with no translation: their snippet is the transcription. */
+          const ocrKeeperIds = new Set<string>();
+          const isRepeat = new Set(pageTypeDocs.filter((d) => typeof d.repeat_of === 'string').map((d) => d.id as string));
+          const kept = foldRepeatHits(
+            filtered.filter(p => !badIds.has(p.page_id) && !(keeperLookupFailed && isRepeat.has(p.page_id))),
+            keepers, (p) => p.page_id, (p) => String(p.page_number),
+            (p, k) => {
+              // The vector lane's snippet length, cut from the kept leaf's own words.
+              const field = k.translation ? 'translation' : 'ocr';
+              const text = cleanText(k[field] || '');
+              ocrById.set(k.id, k.ocr);
+              if (field === 'ocr') ocrKeeperIds.add(k.id);
+              return { ...p, page_id: k.id, page_number: k.page_number, snippet: text.slice(0, p.snippet.length) };
+            },
+          ).filter((p) => p.snippet);
           for (const p of kept) {
             scoreText.set(p.page_id, cleanText(ocrById.get(p.page_id) || p.snippet));
             rawSemanticScore.set(p.page_id, p.score ?? 0);
@@ -422,7 +530,7 @@ export async function GET(
             // English edition's English leaf that is the stored rewording, so
             // the snippet comes from the transcription instead (#7100).
             const ocr = ocrById.get(p.page_id);
-            const fromOcr = servesTranscriptionInsteadOfTranslation({ ocr: { data: ocr }, translation: { data: p.snippet } }, gateBook);
+            const fromOcr = ocrKeeperIds.has(p.page_id) || servesTranscriptionInsteadOfTranslation({ ocr: { data: ocr }, translation: { data: p.snippet } }, gateBook);
             const match: SearchMatch = fromOcr
               ? { field: 'ocr', snippet: cleanText(ocr || '').slice(0, p.snippet.length), position: 0 }
               : { field: 'translation', snippet: p.snippet, position: 0 };
@@ -548,6 +656,11 @@ export async function GET(
       if (coverage.status === 'full' || coverage.status === 'unknown') coverage = undefined;
     }
 
+    // No page prints the words and nothing is near in meaning (#1034): judged over everything that
+    // matched, not the page of results being returned. True for an empty result too.
+    const absent = wordsAbsent(ranked);
+    const textState = absent ? bookTextState(gateBook) : null;
+
     let ocrPages = 0;
     let translationPages = 0;
     for (const result of results) {
@@ -559,7 +672,9 @@ export async function GET(
     logSearchEvent({
       request, db, query: trimmedQuery, resultsCount: results.length, source: 'book_search',
       tenantId: tenantContext.id || null,
-      filters: { book_id: bookId, lang: textLang, ...(keywordLane ? { keyword_lane: keywordLane } : {}) },
+      // `absent` is logged so the share of searches answered "not in this book" can be counted:
+      // results_count alone cannot tell seven matches from seven drift pages (#1034).
+      filters: { book_id: bookId, lang: textLang, ...(keywordLane ? { keyword_lane: keywordLane } : {}), ...(absent ? { absent: true } : {}) },
     });
 
     return NextResponse.json({
@@ -576,6 +691,14 @@ export async function GET(
       translationPages,
       front_matter_results: results.filter((r) => r.is_front_matter).length,
       ...(coverage ? { semantic_coverage: coverage } : {}),
+      // No page prints the words, and the pages below (if any) are only the nearest by meaning,
+      // under the drift line (#1034). The site shows this as an empty result; the pages stay in
+      // the response for callers that read their scores (the assistant tool).
+      ...(absent ? { absent: true } : {}),
+      // Only when absent (#990): how much of the book has text at all, from the stored
+      // `translation_state`, so the caller can say "34 of 400 pages are transcribed" instead of a
+      // bare "no results". Costs nothing: the book document is already read above.
+      ...(textState ? { text_state: textState } : {}),
       results
     });
   } catch (error) {

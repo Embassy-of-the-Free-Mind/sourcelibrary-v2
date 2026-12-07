@@ -39,6 +39,7 @@ import sharp from 'sharp';
 import { detectPageFrame, toPageFrame, PAGE_FRAME_VERSION } from '../../src/lib/page-frame.ts';
 import { r2PageIdentity } from '../../src/lib/r2-page-identity.ts';
 import { recordSweepAction } from '../lib/sweep-log.mjs';
+import { fetchMindingErara } from '../lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 const SWEEP = `cover-frame-v${PAGE_FRAME_VERSION}`;
 // Same list as page-frame-sweep.mjs ALLOWED_PROVIDERS (checked by eye, #5876):
@@ -90,7 +91,7 @@ async function measure(url) {
   let last;
   for (const u of fetchCandidates(url)) {
     try {
-      const res = await fetch(u, { signal: AbortSignal.timeout(30000) });
+      const res = await fetchMindingErara(u, { signal: AbortSignal.timeout(30000) });
       if (!res.ok) throw new Error(`http ${res.status}`);
       const { data, info } = await sharp(Buffer.from(await res.arrayBuffer())).greyscale()
         .resize(256, 256, { fit: 'inside' }).raw().toBuffer({ resolveWithObject: true });

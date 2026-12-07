@@ -1,0 +1,143 @@
+{
+ "book_id": "6a425fe6dfbbb4d07aa649fb",
+ "page_id": "6a425fe6dfbbb4d07aa64a44",
+ "title": "Campus Elysius Galliae amoenitate refertus: in quo sunt medicinae compositae, herbae et plantae viventes; in quo quidquid apud Indos, Arabes et Poenos reperitur, apud Gallos reperiri posse demonstratur",
+ "author": "Champier, Symphorien",
+ "year": 1533,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 8,
+  "chars": 15736,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "anima",
+   "concept": "soul"
+  },
+  {
+   "la": "uirtus",
+   "concept": "virtue"
+  }
+ ],
+ "terms": [
+  {
+   "la": "uirtus",
+   "en": "virtue"
+  },
+  {
+   "la": "anima",
+   "en": "soul"
+  },
+  {
+   "la": "humor",
+   "en": "humor"
+  },
+  {
+   "la": "febris arsiua",
+   "en": "ardent fever"
+  },
+  {
+   "la": "causon",
+   "en": "causon"
+  },
+  {
+   "la": "phrenesis",
+   "en": "phrenitis"
+  },
+  {
+   "la": "flaua bilis",
+   "en": "yellow bile"
+  },
+  {
+   "la": "atra bilis",
+   "en": "black bile"
+  },
+  {
+   "la": "cholera rubea",
+   "en": "red bile"
+  },
+  {
+   "la": "pituita",
+   "en": "phlegm"
+  },
+  {
+   "la": "catharticum",
+   "en": "cathartic"
+  },
+  {
+   "la": "purgatio",
+   "en": "purgation"
+  },
+  {
+   "la": "euacuatio",
+   "en": "evacuation"
+  },
+  {
+   "la": "sanguinis missio",
+   "en": "bloodletting"
+  },
+  {
+   "la": "phlebotomia",
+   "en": "phlebotomy"
+  },
+  {
+   "la": "sectio uenae",
+   "en": "venesection"
+  },
+  {
+   "la": "symptoma",
+   "en": "symptom"
+  },
+  {
+   "la": "distentio neruorum",
+   "en": "convulsion"
+  },
+  {
+   "la": "profluuium uentris",
+   "en": "diarrhea"
+  },
+  {
+   "la": "uigiliae",
+   "en": "insomnia"
+  },
+  {
+   "la": "digestio",
+   "en": "digestion"
+  },
+  {
+   "la": "electuarium",
+   "en": "electuary"
+  },
+  {
+   "la": "clystere",
+   "en": "clyster"
+  },
+  {
+   "la": "syrupus",
+   "en": "syrup"
+  },
+  {
+   "la": "antidotarium",
+   "en": "antidotary"
+  },
+  {
+   "la": "alterantia",
+   "en": "alteratives"
+  },
+  {
+   "la": "dies caniculares",
+   "en": "dog days"
+  },
+  {
+   "la": "aër",
+   "en": "air"
+  },
+  {
+   "la": "elementum",
+   "en": "element"
+  }
+ ],
+ "at": "2026-12-04T02:03:59.419Z"
+}

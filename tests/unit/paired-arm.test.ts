@@ -6,7 +6,7 @@
  * pinned against hand-counted k/n.
  */
 import { describe, it, expect } from 'vitest';
-import { checkRun, scoreRun, compareScores, skeleton, RECIPE_TEMPLATE } from '../../scripts/eval/route-judge-6740/paired-arm.mjs';
+import { checkRun, scoreRun, compareScores, skeleton, withinMargin, RECIPE_TEMPLATE } from '../../scripts/eval/route-judge-6740/paired-arm.mjs';
 import { readExperiment } from '../../scripts/eval/lib/experiment-header.mjs';
 
 type Row = { id: string; judged_as: string; cell: string; route: string; kind: string; page_id: string; book_id: string; neighbours?: string[] };
@@ -103,6 +103,21 @@ describe('paired-arm score', () => {
 
   it('compares each arm with the baseline on shared pages', () => {
     expect(C.against_baseline['live -> new']).toMatchObject({ shared_pages: 6, accept_gained: 2, accept_lost: 0, better: '5/6', worse: '0/6' });
+  });
+
+  it('prints the stop line against the baseline (#1557)', () => {
+    expect(C.against_baseline['live -> new'].within_margin).toMatchObject({ diff_points: 33.33, verdict: 'stop-pass' });
+  });
+
+  it('withinMargin follows the #1557 staged-sample rule (60 -> 120 -> 240, stop at 0.80 / 0.20)', () => {
+    // the plan's table: 15% discordant pages at 60 gives a 5.0-point standard error
+    const even = withinMargin({ gained: 5, lost: 4, n: 60 });
+    expect(even.ci95_points[1] - even.diff_points).toBeCloseTo(9.8, 0);
+    expect(even.verdict).toBe('stop-pass');
+    expect(withinMargin({ gained: 4, lost: 5, n: 60 })).toMatchObject({ p_within: 0.75, verdict: 'extend to 120' });
+    expect(withinMargin({ gained: 2, lost: 11, n: 60 }).verdict).toBe('stop-fail');
+    expect(withinMargin({ gained: 18, lost: 26, n: 240 })).toMatchObject({ p_within: 0.73, verdict: 'undecided at 240: within about 5 points, the price decides' });
+    expect(withinMargin({ gained: 0, lost: 0, n: 6 }).p_within).toBeLessThan(1);
   });
 
   it('compareScores flags a published k/n that does not re-derive', () => {

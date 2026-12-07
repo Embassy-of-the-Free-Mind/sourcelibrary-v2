@@ -1,0 +1,264 @@
+{
+ "generated_by": "#1476 (job gemini4-1476, 2026-12-01): one interior page of a random visible book per language (capacity-1380/draw.mjs, the #1380 items), translated from the stored transcription one page a call; flash-low = its stored #1380 English, Hydrogen low = gemini-4-hydrogen-low through claude-translate.mjs --cli=agy. Both judged in ONE blind shuffled Opus stream on 2026-12-01 (route-judge judgePrompt, image + transcription open; wrong-page controls 15/15, repeats 8/8), so the pair is paired evidence. Greek (5) and Spanish (5) pages have no router translation cell and are not entered. Written by evidence/derive_gemini4_1476.py from scripts/eval/estimator/router-table/evidence/gemini4-1476-tr.pages.json.gz",
+ "judge": "claude-opus-5-5 via route-judge-6740 judge.mjs opusCall, blind",
+ "cells": {
+  "latin-tr-first": {
+   "task": "translation",
+   "lang": "Latin",
+   "routes": {
+    "agy-flash-low@1": {
+     "n": 15,
+     "books": 15,
+     "accept": "11/15",
+     "wrong_text_pages": "3/15",
+     "classes_k_of_n": {
+      "T9": "1/15",
+      "O6": "7/15",
+      "T8": "1/15",
+      "T6": "5/15",
+      "E2": "11/15",
+      "T10": "7/15",
+      "O8": "1/15",
+      "O7": "2/15",
+      "T3": "2/15",
+      "T7": "1/15",
+      "O12": "2/15"
+     }
+    },
+    "agy-h4-low@1": {
+     "n": 15,
+     "books": 15,
+     "accept": "12/15",
+     "wrong_text_pages": "3/15",
+     "classes_k_of_n": {
+      "O6": "7/15",
+      "E2": "4/15",
+      "O11": "1/15",
+      "T9": "1/15",
+      "T8": "2/15",
+      "O12": "2/15",
+      "T10": "3/15",
+      "O8": "2/15",
+      "T15": "1/15",
+      "O7": "3/15",
+      "D1": "1/15",
+      "T6": "1/15"
+     }
+    }
+   },
+   "paired": {
+    "agy-h4-low@1|agy-flash-low@1": {
+     "n": 15,
+     "books": 15,
+     "both": 11,
+     "a_only": 1,
+     "b_only": 0,
+     "neither": 3
+    }
+   }
+  },
+  "german-tr-first": {
+   "task": "translation",
+   "lang": "German",
+   "routes": {
+    "agy-flash-low@1": {
+     "n": 15,
+     "books": 15,
+     "accept": "11/15",
+     "wrong_text_pages": "1/15",
+     "classes_k_of_n": {
+      "O3": "1/15",
+      "E2": "5/15",
+      "T10": "7/15",
+      "O6": "3/15",
+      "T6": "4/15",
+      "O7": "2/15",
+      "T9": "1/15",
+      "T7": "1/15",
+      "T8": "2/15",
+      "T3": "1/15",
+      "T5": "2/15",
+      "T16": "1/15",
+      "T15": "1/15"
+     }
+    },
+    "agy-h4-low@1": {
+     "n": 15,
+     "books": 15,
+     "accept": "14/15",
+     "wrong_text_pages": "0/15",
+     "classes_k_of_n": {
+      "T10": "7/15",
+      "T15": "2/15",
+      "O6": "3/15",
+      "O12": "2/15",
+      "T6": "3/15",
+      "E2": "7/15",
+      "O8": "1/15",
+      "T9": "1/15",
+      "T7": "1/15",
+      "T5": "1/15",
+      "O4": "1/15",
+      "T16": "1/15"
+     }
+    }
+   },
+   "paired": {
+    "agy-h4-low@1|agy-flash-low@1": {
+     "n": 15,
+     "books": 15,
+     "both": 11,
+     "a_only": 3,
+     "b_only": 0,
+     "neither": 1
+    }
+   }
+  },
+  "french-tr-first": {
+   "task": "translation",
+   "lang": "French",
+   "routes": {
+    "agy-flash-low@1": {
+     "n": 10,
+     "books": 10,
+     "accept": "10/10",
+     "wrong_text_pages": "0/10",
+     "classes_k_of_n": {
+      "O6": "1/10",
+      "E2": "6/10",
+      "T10": "2/10",
+      "O11": "1/10",
+      "T7": "1/10",
+      "O12": "2/10"
+     }
+    },
+    "agy-h4-low@1": {
+     "n": 10,
+     "books": 10,
+     "accept": "9/10",
+     "wrong_text_pages": "1/10",
+     "classes_k_of_n": {
+      "E2": "4/10",
+      "T7": "1/10",
+      "T16": "1/10",
+      "O7": "1/10",
+      "T6": "1/10",
+      "T10": "1/10",
+      "T15": "1/10",
+      "T9": "1/10",
+      "O12": "1/10"
+     }
+    }
+   },
+   "paired": {
+    "agy-h4-low@1|agy-flash-low@1": {
+     "n": 10,
+     "books": 10,
+     "both": 9,
+     "a_only": 0,
+     "b_only": 1,
+     "neither": 0
+    }
+   }
+  },
+  "italian-tr-first": {
+   "task": "translation",
+   "lang": "Italian",
+   "routes": {
+    "agy-flash-low@1": {
+     "n": 10,
+     "books": 10,
+     "accept": "10/10",
+     "wrong_text_pages": "0/10",
+     "classes_k_of_n": {
+      "O6": "6/10",
+      "E2": "6/10",
+      "T10": "5/10",
+      "T8": "2/10",
+      "O11": "2/10",
+      "T6": "2/10"
+     }
+    },
+    "agy-h4-low@1": {
+     "n": 10,
+     "books": 10,
+     "accept": "10/10",
+     "wrong_text_pages": "0/10",
+     "classes_k_of_n": {
+      "T6": "2/10",
+      "E2": "5/10",
+      "O6": "4/10",
+      "T10": "3/10",
+      "O11": "1/10",
+      "O14": "1/10",
+      "T3": "1/10"
+     }
+    }
+   },
+   "paired": {
+    "agy-h4-low@1|agy-flash-low@1": {
+     "n": 10,
+     "books": 10,
+     "both": 10,
+     "a_only": 0,
+     "b_only": 0,
+     "neither": 0
+    }
+   }
+  },
+  "pali-tr": {
+   "task": "translation",
+   "lang": "Pali",
+   "routes": {
+    "agy-flash-low@1": {
+     "n": 10,
+     "books": 10,
+     "accept": "7/10",
+     "wrong_text_pages": "3/10",
+     "classes_k_of_n": {
+      "T10": "3/10",
+      "T13": "5/10",
+      "O8": "2/10",
+      "E2": "5/10",
+      "O6": "6/10",
+      "T6": "1/10",
+      "T9": "2/10",
+      "O12": "1/10",
+      "O1": "1/10",
+      "O4": "1/10",
+      "O5": "1/10",
+      "T7": "1/10"
+     }
+    },
+    "agy-h4-low@1": {
+     "n": 10,
+     "books": 10,
+     "accept": "7/10",
+     "wrong_text_pages": "3/10",
+     "classes_k_of_n": {
+      "T5": "1/10",
+      "O6": "5/10",
+      "E2": "6/10",
+      "T10": "1/10",
+      "T7": "2/10",
+      "T13": "5/10",
+      "O1": "1/10",
+      "O4": "1/10",
+      "O5": "1/10",
+      "T9": "1/10"
+     }
+    }
+   },
+   "paired": {
+    "agy-h4-low@1|agy-flash-low@1": {
+     "n": 10,
+     "books": 10,
+     "both": 6,
+     "a_only": 1,
+     "b_only": 1,
+     "neither": 2
+    }
+   }
+  }
+ }
+}

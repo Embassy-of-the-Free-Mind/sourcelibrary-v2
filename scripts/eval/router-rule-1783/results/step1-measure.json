@@ -1,0 +1,679 @@
+{
+ "base": {
+  "file": "c6b9d6599 base.json",
+  "totals": {
+   "pages_waiting": 7365436,
+   "pages_with_rate": 5001613,
+   "flagged_pages_expected": 174743,
+   "flagged_per_1k": 34.94
+  }
+ },
+ "variants": {
+  "binom": {
+   "totals": {
+    "pages_waiting": 7365436,
+    "pages_with_rate": 5001613,
+    "flagged_pages_expected": 176488,
+    "flagged_per_1k": 35.29
+   },
+   "cells_changed": 7,
+   "pages_in_changed_cells": 445127,
+   "routes_blocked": [
+    68,
+    47
+   ],
+   "served_holds": [
+    11,
+    9
+   ],
+   "cells": [
+    {
+     "cell": "latin-flash3/manuscript",
+     "pages_waiting": 76402,
+     "base": {
+      "decision": "HOLD",
+      "route": "3flash",
+      "bound": null,
+      "hold": null
+     },
+     "variant": {
+      "decision": "HOLD",
+      "route": "3flash>opus",
+      "bound": "3flash>opus",
+      "hold": null
+     },
+     "served": [
+      "3flash>opus",
+      "3flash>opus"
+     ],
+     "price_per_accepted_page": [
+      "0.0068 pts + API $0.1402",
+      "0.0068 pts + API $0.1402"
+     ],
+     "flagged_rate": [
+      0.0806,
+      0.0806
+     ],
+     "flagged_pages_expected": [
+      6161,
+      6161
+     ],
+     "blocked_routes": [
+      [
+       "3flash",
+       "5/30",
+       1.0
+      ],
+      [
+       "3flash>opus",
+       "2/30",
+       0.945
+      ],
+      [
+       "3flash>agy-h4-low",
+       "3/30",
+       0.99
+      ]
+     ],
+     "unblocked_in_variant": [
+      "3flash>opus"
+     ]
+    },
+    {
+     "cell": "german-tr-flash3/print",
+     "pages_waiting": 201915,
+     "base": {
+      "decision": "HOLD",
+      "route": "opus-cli",
+      "bound": "agy-flash-low@4",
+      "hold": null
+     },
+     "variant": {
+      "decision": "switch",
+      "route": "agy-flash-low@4",
+      "bound": "agy-flash-low@4",
+      "hold": null
+     },
+     "served": [
+      "agy-flash-low@4",
+      "agy-flash-low@4"
+     ],
+     "price_per_accepted_page": [
+      "0.534 agy calls",
+      "0.534 agy calls"
+     ],
+     "flagged_rate": [
+      null,
+      null
+     ],
+     "flagged_pages_expected": [
+      null,
+      null
+     ],
+     "blocked_routes": [
+      [
+       "flash3",
+       "2/39",
+       0.915
+      ]
+     ],
+     "unblocked_in_variant": [
+      "flash3"
+     ]
+    },
+    {
+     "cell": "german-tr-lite/print",
+     "pages_waiting": 137171,
+     "base": {
+      "decision": "switch",
+      "route": "opus-cli",
+      "bound": "opus-cli",
+      "hold": null
+     },
+     "variant": {
+      "decision": "HOLD",
+      "route": "agy-flash-low@4",
+      "bound": "flash-lite",
+      "hold": null
+     },
+     "served": [
+      "opus-cli",
+      "flash-lite"
+     ],
+     "price_per_accepted_page": [
+      "0.00113 pts + API $0.0737",
+      null
+     ],
+     "flagged_rate": [
+      0.0319,
+      0.0446
+     ],
+     "flagged_pages_expected": [
+      4378,
+      6124
+     ],
+     "blocked_routes": [
+      [
+       "agy-flash-low@1",
+       "4/99",
+       0.907
+      ],
+      [
+       "agy-flash-low@4",
+       "4/100",
+       0.915
+      ]
+     ],
+     "unblocked_in_variant": [
+      "agy-flash-low@1",
+      "agy-flash-low@4"
+     ]
+    },
+    {
+     "cell": "hebrew-flash3/manuscript",
+     "pages_waiting": 14620,
+     "base": {
+      "decision": "HOLD",
+      "route": "opus-read",
+      "bound": null,
+      "hold": null
+     },
+     "variant": {
+      "decision": "HOLD",
+      "route": "3flash>opus",
+      "bound": "3flash>opus",
+      "hold": null
+     },
+     "served": [
+      "3flash>opus",
+      "3flash>opus"
+     ],
+     "price_per_accepted_page": [
+      "0.00794 pts + API $0.1633",
+      "0.00794 pts + API $0.1633"
+     ],
+     "flagged_rate": [
+      0.0833,
+      0.0833
+     ],
+     "flagged_pages_expected": [
+      1218,
+      1218
+     ],
+     "blocked_routes": [
+      [
+       "3flash",
+       "41/48",
+       1.0
+      ],
+      [
+       "3flash>opus",
+       "2/29",
+       0.952
+      ],
+      [
+       "3flash>agy-flash-low",
+       "36/44",
+       1.0
+      ]
+     ],
+     "unblocked_in_variant": [
+      "3flash>opus"
+     ]
+    },
+    {
+     "cell": "arabic-flash3/manuscript",
+     "pages_waiting": 14395,
+     "base": {
+      "decision": "HOLD",
+      "route": "3flash",
+      "bound": null,
+      "hold": null
+     },
+     "variant": {
+      "decision": "HOLD",
+      "route": "3flash>opus",
+      "bound": "3flash>opus",
+      "hold": null
+     },
+     "served": [
+      "3flash>opus",
+      "3flash>opus"
+     ],
+     "price_per_accepted_page": [
+      "0.00522 pts + API $0.1080",
+      "0.00522 pts + API $0.1080"
+     ],
+     "flagged_rate": [
+      0.0806,
+      0.0806
+     ],
+     "flagged_pages_expected": [
+      1161,
+      1161
+     ],
+     "blocked_routes": [
+      [
+       "3flash",
+       "4/32",
+       0.999
+      ],
+      [
+       "3flash>opus",
+       "2/30",
+       0.948
+      ],
+      [
+       "3flash>agy-h4-low",
+       "4/30",
+       0.999
+      ]
+     ],
+     "unblocked_in_variant": [
+      "3flash>opus"
+     ]
+    },
+    {
+     "cell": "zh-lite/manuscript",
+     "pages_waiting": 173,
+     "base": {
+      "decision": "switch",
+      "route": "agy-flash-low-read",
+      "bound": "agy-flash-low-read",
+      "hold": "served-sample"
+     },
+     "variant": {
+      "decision": "switch",
+      "route": "agy-flash-low-read",
+      "bound": "agy-flash-low-read",
+      "hold": null
+     },
+     "served": [
+      "agy-flash-low-read",
+      "agy-flash-low-read"
+     ],
+     "price_per_accepted_page": [
+      "2.59 agy calls",
+      "2.59 agy calls"
+     ],
+     "flagged_rate": [
+      0.25,
+      0.25
+     ],
+     "flagged_pages_expected": [
+      43,
+      43
+     ],
+     "blocked_routes": [
+      [
+       "lite",
+       "2/4",
+       0.983
+      ]
+     ],
+     "unblocked_in_variant": [
+      "lite"
+     ]
+    },
+    {
+     "cell": "spanish-lite/manuscript",
+     "pages_waiting": 451,
+     "base": {
+      "decision": "switch",
+      "route": "agy-flash-low-read",
+      "bound": "agy-flash-low-read",
+      "hold": "served-sample"
+     },
+     "variant": {
+      "decision": "switch",
+      "route": "agy-flash-low-read",
+      "bound": "agy-flash-low-read",
+      "hold": null
+     },
+     "served": [
+      "agy-flash-low-read",
+      "agy-flash-low-read"
+     ],
+     "price_per_accepted_page": [
+      "2.15 agy calls",
+      "2.15 agy calls"
+     ],
+     "flagged_rate": [
+      null,
+      null
+     ],
+     "flagged_pages_expected": [
+      null,
+      null
+     ],
+     "blocked_routes": [],
+     "unblocked_in_variant": []
+    }
+   ]
+  },
+  "eb": {
+   "totals": {
+    "pages_waiting": 7365436,
+    "pages_with_rate": 5001613,
+    "flagged_pages_expected": 176488,
+    "flagged_per_1k": 35.29
+   },
+   "cells_changed": 7,
+   "pages_in_changed_cells": 431250,
+   "routes_blocked": [
+    68,
+    51
+   ],
+   "served_holds": [
+    11,
+    8
+   ],
+   "cells": [
+    {
+     "cell": "latin-flash3/manuscript",
+     "pages_waiting": 76402,
+     "base": {
+      "decision": "HOLD",
+      "route": "3flash",
+      "bound": null,
+      "hold": null
+     },
+     "variant": {
+      "decision": "HOLD",
+      "route": "3flash>opus",
+      "bound": "3flash>opus",
+      "hold": null
+     },
+     "served": [
+      "3flash>opus",
+      "3flash>opus"
+     ],
+     "price_per_accepted_page": [
+      "0.0068 pts + API $0.1402",
+      "0.0068 pts + API $0.1402"
+     ],
+     "flagged_rate": [
+      0.0806,
+      0.0806
+     ],
+     "flagged_pages_expected": [
+      6161,
+      6161
+     ],
+     "blocked_routes": [
+      [
+       "3flash",
+       "5/30",
+       1.0
+      ],
+      [
+       "3flash>opus",
+       "2/30",
+       0.945
+      ],
+      [
+       "3flash>agy-h4-low",
+       "3/30",
+       0.99
+      ]
+     ],
+     "unblocked_in_variant": [
+      "3flash>opus"
+     ]
+    },
+    {
+     "cell": "german-tr-flash3/print",
+     "pages_waiting": 201915,
+     "base": {
+      "decision": "HOLD",
+      "route": "opus-cli",
+      "bound": "agy-flash-low@4",
+      "hold": null
+     },
+     "variant": {
+      "decision": "switch",
+      "route": "agy-flash-low@4",
+      "bound": "agy-flash-low@4",
+      "hold": null
+     },
+     "served": [
+      "agy-flash-low@4",
+      "agy-flash-low@4"
+     ],
+     "price_per_accepted_page": [
+      "0.534 agy calls",
+      "0.534 agy calls"
+     ],
+     "flagged_rate": [
+      null,
+      null
+     ],
+     "flagged_pages_expected": [
+      null,
+      null
+     ],
+     "blocked_routes": [
+      [
+       "flash3",
+       "2/39",
+       0.915
+      ]
+     ],
+     "unblocked_in_variant": [
+      "flash3"
+     ]
+    },
+    {
+     "cell": "german-tr-lite/print",
+     "pages_waiting": 137171,
+     "base": {
+      "decision": "switch",
+      "route": "opus-cli",
+      "bound": "opus-cli",
+      "hold": null
+     },
+     "variant": {
+      "decision": "HOLD",
+      "route": "agy-flash-low@4",
+      "bound": "flash-lite",
+      "hold": null
+     },
+     "served": [
+      "opus-cli",
+      "flash-lite"
+     ],
+     "price_per_accepted_page": [
+      "0.00113 pts + API $0.0737",
+      null
+     ],
+     "flagged_rate": [
+      0.0319,
+      0.0446
+     ],
+     "flagged_pages_expected": [
+      4378,
+      6124
+     ],
+     "blocked_routes": [
+      [
+       "agy-flash-low@1",
+       "4/99",
+       0.907
+      ],
+      [
+       "agy-flash-low@4",
+       "4/100",
+       0.915
+      ]
+     ],
+     "unblocked_in_variant": [
+      "agy-flash-low@1",
+      "agy-flash-low@4"
+     ]
+    },
+    {
+     "cell": "arabic-flash3/manuscript",
+     "pages_waiting": 14395,
+     "base": {
+      "decision": "HOLD",
+      "route": "3flash",
+      "bound": null,
+      "hold": null
+     },
+     "variant": {
+      "decision": "HOLD",
+      "route": "3flash>opus",
+      "bound": "3flash>opus",
+      "hold": null
+     },
+     "served": [
+      "3flash>opus",
+      "3flash>opus"
+     ],
+     "price_per_accepted_page": [
+      "0.00522 pts + API $0.1080",
+      "0.00522 pts + API $0.1080"
+     ],
+     "flagged_rate": [
+      0.0806,
+      0.0806
+     ],
+     "flagged_pages_expected": [
+      1161,
+      1161
+     ],
+     "blocked_routes": [
+      [
+       "3flash",
+       "4/32",
+       0.999
+      ],
+      [
+       "3flash>opus",
+       "2/30",
+       0.948
+      ],
+      [
+       "3flash>agy-h4-low",
+       "4/30",
+       0.999
+      ]
+     ],
+     "unblocked_in_variant": [
+      "3flash>opus"
+     ]
+    },
+    {
+     "cell": "zh-lite/manuscript",
+     "pages_waiting": 173,
+     "base": {
+      "decision": "switch",
+      "route": "agy-flash-low-read",
+      "bound": "agy-flash-low-read",
+      "hold": "served-sample"
+     },
+     "variant": {
+      "decision": "switch",
+      "route": "agy-flash-low-read",
+      "bound": "agy-flash-low-read",
+      "hold": null
+     },
+     "served": [
+      "agy-flash-low-read",
+      "agy-flash-low-read"
+     ],
+     "price_per_accepted_page": [
+      "2.59 agy calls",
+      "2.59 agy calls"
+     ],
+     "flagged_rate": [
+      0.25,
+      0.25
+     ],
+     "flagged_pages_expected": [
+      43,
+      43
+     ],
+     "blocked_routes": [
+      [
+       "lite",
+       "2/4",
+       0.983
+      ]
+     ],
+     "unblocked_in_variant": [
+      "lite"
+     ]
+    },
+    {
+     "cell": "spanish-lite/manuscript",
+     "pages_waiting": 451,
+     "base": {
+      "decision": "switch",
+      "route": "agy-flash-low-read",
+      "bound": "agy-flash-low-read",
+      "hold": "served-sample"
+     },
+     "variant": {
+      "decision": "switch",
+      "route": "agy-flash-low-read",
+      "bound": "agy-flash-low-read",
+      "hold": null
+     },
+     "served": [
+      "agy-flash-low-read",
+      "agy-flash-low-read"
+     ],
+     "price_per_accepted_page": [
+      "2.15 agy calls",
+      "2.15 agy calls"
+     ],
+     "flagged_rate": [
+      null,
+      null
+     ],
+     "flagged_pages_expected": [
+      null,
+      null
+     ],
+     "blocked_routes": [],
+     "unblocked_in_variant": []
+    },
+    {
+     "cell": "mhg-lite/manuscript",
+     "pages_waiting": 743,
+     "base": {
+      "decision": "switch",
+      "route": "agy-flash-low-read",
+      "bound": "agy-flash-low-read",
+      "hold": "served-sample"
+     },
+     "variant": {
+      "decision": "switch",
+      "route": "agy-flash-low-read",
+      "bound": "agy-flash-low-read",
+      "hold": null
+     },
+     "served": [
+      "agy-flash-low-read",
+      "agy-flash-low-read"
+     ],
+     "price_per_accepted_page": [
+      "2.13 agy calls",
+      "2.13 agy calls"
+     ],
+     "flagged_rate": [
+      null,
+      null
+     ],
+     "flagged_pages_expected": [
+      null,
+      null
+     ],
+     "blocked_routes": [],
+     "unblocked_in_variant": []
+    }
+   ]
+  }
+ }
+}

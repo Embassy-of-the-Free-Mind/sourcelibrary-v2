@@ -1,0 +1,31 @@
+{
+ "about": "Defect rates per 1,000 words by route, Opus judge (agy-opus), from paired-score.json (v3#1409 spare-route test of hebrew-flash3/print). The pages are the cell's QA-flagged no-route pages, not a random draw: rates are of flagged pages.",
+ "cells": {
+  "hebrew-flash3": {
+   "3flash": {
+    "n": 30,
+    "words": 15229,
+    "misleads_per_1k": 10.05,
+    "wrong_text_per_1k": 13.92,
+    "fidelity_mean": 2.5,
+    "accept": "1/30"
+   },
+   "3flash>opus-correct": {
+    "n": 30,
+    "words": 15411,
+    "misleads_per_1k": 3.37,
+    "wrong_text_per_1k": 0.91,
+    "fidelity_mean": 3.73,
+    "accept": "18/30"
+   },
+   "3flash>hydrogen-low": {
+    "n": 30,
+    "words": 14877,
+    "misleads_per_1k": 10.82,
+    "wrong_text_per_1k": 9.48,
+    "fidelity_mean": 3,
+    "accept": "3/30"
+   }
+  }
+ }
+}

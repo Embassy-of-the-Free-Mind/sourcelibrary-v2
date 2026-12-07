@@ -31,6 +31,17 @@ export function topicLabel(topicId: string): string | null {
   return null;
 }
 
+/**
+ * The term ids a topic covers: a category's terms, or the term itself. An unknown id returns [] (a filter on it
+ * matches nothing). The derived layer (#1358) stores term ids in `gallery_images.derived.topics`, so this is the
+ * derived half of a topic filter, beside the raw-string half in image-subject-map.ts.
+ */
+export function termIdsForTopic(topicId: string): string[] {
+  const cat = SUBJECT_CATEGORIES.find((c) => c.id === topicId);
+  if (cat) return cat.terms.map((t) => t.id);
+  return SUBJECT_CATEGORIES.some((c) => c.terms.some((t) => t.id === topicId)) ? [topicId] : [];
+}
+
 export function topicHref(topicId: string): string {
   return `/gallery?topic=${encodeURIComponent(topicId)}`;
 }

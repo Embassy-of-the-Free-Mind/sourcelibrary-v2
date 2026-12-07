@@ -1,0 +1,24 @@
+# Our Postgres API's front: the Cloudflare Tunnel that carries the public name to Caddy on loopback (v3 #976).
+# PRIOR ART: infrastructure/web-box/cloudflared-sl-web.service — the same unit, another token file.
+# cloudflared dials OUT to Cloudflare and opens no port. The tunnel's ingress (set at Cloudflare by front/tunnel.sh)
+# points at http://127.0.0.1:<FRONT_PORT>, Caddy, which checks for a key before anything reaches PostgREST.
+# The token is the only secret: /etc/cloudflared/sl-pg.token (root, 0600), never in this repository; it reaches the
+# process as a systemd credential so cloudflared runs as a throwaway unprivileged user.
+[Unit]
+Description=Source Library Postgres API: Cloudflare Tunnel (dials out, opens no port)
+After=network-online.target caddy.service
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+LoadCredential=token:/etc/cloudflared/sl-pg.token
+ExecStart=/usr/bin/cloudflared tunnel --no-autoupdate run --token-file %d/token
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

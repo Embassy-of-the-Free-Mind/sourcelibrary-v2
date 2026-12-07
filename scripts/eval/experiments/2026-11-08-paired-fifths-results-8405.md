@@ -7,8 +7,9 @@ canons: []
 n_books: 159
 n_pages: 1539
 verdict: "Paired-fifths turns 24 of 159 books (15.1%) from good to bad; 18 of them on a failed join alone. Controls 10/10 and 10/10."
-status: undecided
-decision: "The preregistered rule is met: the standing Opus QA should move to paired-fifths. The switch itself is a follow-up PR (not made here)."
+status: adopted
+decision: "The preregistered rule is met: the standing Opus QA moved to paired-fifths. Adopted on v2#8518 (2026-11-10) as scripts/eval/paired-fifths-check.mjs."
+landed: scripts/eval/paired-fifths-check.mjs
 feeds: judge
 superseded_by: null
 issue: [8405, 7866, 8399]

@@ -15,13 +15,14 @@ set -u
 export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin
 cd "$(dirname "$0")/../.." || exit 1
 STATE=${DUP_DETECTOR_STATE:-/var/lib/sourcelibrary/duplicate-detector.count}
-TOPIC=${DUP_DETECTOR_TOPIC:-https://ntfy.sh/sourcelibrary-uptime}
+TOPIC=${DUP_DETECTOR_TOPIC:-}
+for NTFY_LIB in "$(cd "$(dirname "$0")" 2>/dev/null && pwd)/../lib/ntfy.sh" /root/sourcelibrary/scripts/lib/ntfy.sh /data/scratch/sl/sourcelibrary/scripts/lib/ntfy.sh; do [ -f "$NTFY_LIB" ] && break; done  # alarm topic + token (#444)
 mkdir -p "$(dirname "$STATE")"
 
 page() {
   echo "$(date -u +%FT%TZ) PAGED: $1"
-  curl -s -m 20 -H "Title: duplicate scans" -H "Priority: high" \
-    -d "$1. Log: /var/log/sourcelibrary/duplicate-detector.log (#4285)" "$TOPIC" > /dev/null
+  bash "$NTFY_LIB" ${TOPIC:+"--url=$TOPIC"} -s -m 20 -H "Title: duplicate scans" -H "Priority: high" \
+    -d "$1. Log: /var/log/sourcelibrary/duplicate-detector.log (#4285)" > /dev/null
 }
 
 out=$(node --import tsx --env-file=.env.production.local scripts/audit/duplicate-fingerprint-groups.mjs --detect 2>&1)

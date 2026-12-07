@@ -126,7 +126,7 @@ describe('pageGateForRequest — the one-page wrapper over gatePagesForRequest',
   it('gates a deep page for an anonymous caller, not a free, seo_indexable, or signed-in one', async () => {
     const { pageGateForRequest } = await import('@/lib/metered-gate');
     const p = (id: string) => store.pages.find((x) => x.id === id)!;
-    expect(await pageGateForRequest(fakeDb as never, req('/x'), p(DEEP))).toMatchObject({ free_pages: 20, pages_count: 100 });
+    expect(await pageGateForRequest(fakeDb as never, req('/x'), p(DEEP))).toMatchObject({ free_pages: 10, pages_count: 100 });
     expect(await pageGateForRequest(fakeDb as never, req('/x'), p(FREE))).toBeNull();
     expect(await pageGateForRequest(fakeDb as never, req('/x'), p('p60'))).toBeNull();
     // Our MCP server's NAME alone is walled (anyone can write it, #4357); its proof header is not.
@@ -146,15 +146,15 @@ describe('pageGateForRequest — the one-page wrapper over gatePagesForRequest',
 });
 
 describe('gateLeafText — each leaf on its own page number', () => {
-  it('page 20 of 100 keeps its text, its facing page 21 loses it', async () => {
+  it('page 10 of 100 keeps its text, its facing page 11 loses it', async () => {
     const { gateLeafText } = await import('@/lib/free-preview');
-    const p20 = gateLeafText(page(20), 100, true) as Doc;
-    const p21 = gateLeafText(page(21), 100, true) as Doc;
-    expect(p20.translation).toBeTruthy();
-    expect(p21.translation).toBeUndefined();
-    expect(p21.ocr).toBeUndefined();
-    expect(p21.gated).toBe(true);
-    expect((gateLeafText(page(21), 100, false) as Doc).translation).toBeTruthy();
+    const p10 = gateLeafText(page(10), 100, true) as Doc;
+    const p11 = gateLeafText(page(11), 100, true) as Doc;
+    expect(p10.translation).toBeTruthy();
+    expect(p11.translation).toBeUndefined();
+    expect(p11.ocr).toBeUndefined();
+    expect(p11.gated).toBe(true);
+    expect((gateLeafText(page(11), 100, false) as Doc).translation).toBeTruthy();
   });
 });
 

@@ -6,10 +6,12 @@ import { useSearchParams } from 'next/navigation';
 import { bookCoverResponsiveLoader } from '@/lib/book-cover-loader';
 import { useDebouncedCallback } from 'use-debounce';
 import { bphSeeAlsoQueries } from '@/lib/bph-catalog-see-also';
+import type { BphWiderSearch } from '@/lib/bph-catalog-suggest';
 import { authorSearchTerms } from '@/lib/bph-catalog-author-headings';
 import { Search, X, ChevronLeft, ChevronRight, BookMarked, SlidersHorizontal, Download } from 'lucide-react';
 import { useEmbed } from '@/lib/EmbedContext';
 import PlaceholderCover from '@/components/book/PlaceholderCover';
+import { displayYear } from '@/lib/bph-year';
 // Book URL helper moved inline to use basePath
 
 interface BphWork {
@@ -33,6 +35,8 @@ interface BphWork {
   variant_printer: string | null;
   variant_publisher: string | null;
   year: number | null;
+  /** The date as catalogued ([1737], 1903-1912); shown in place of `year` when set. */
+  year_raw?: string | null;
   shelf_mark: string | null;
   state_shelf_mark: string | null;
   present_location: string | null;
@@ -70,10 +74,10 @@ interface BphWork {
 /** Library-card-style impressum: "Place: Printer, Year". Picks publisher if no
     printer; collapses gracefully when fields are null. Matches the order Paul
     asked for in issue #1921 (author, title, impressum on the short card). */
-function formatImpressum(w: { place?: string | null; printer?: string | null; publisher?: string | null; year?: number | null }): string {
+function formatImpressum(w: { place?: string | null; printer?: string | null; publisher?: string | null; year?: number | null; year_raw?: string | null }): string {
   const place = w.place?.trim();
   const agent = w.printer?.trim() || w.publisher?.trim();
-  const year = w.year ? String(w.year) : '';
+  const year = displayYear(w) ?? '';
   const placeAgent = [place, agent].filter(Boolean).join(': ');
   return [placeAgent, year].filter(Boolean).join(', ');
 }
@@ -197,6 +201,10 @@ interface Props {
   tenantSlug?: string;
   /** When true, defaults to advanced search expanded */
   defaultAdvanced?: boolean;
+  /** Leave the digitised-only view for the full catalogue, keeping the search in
+      the address bar. Called after this component has written that search to the
+      URL. Without it, a locked view cannot offer works outside itself. */
+  onShowFullCatalogue?: () => void;
   /** Fires whenever the filtered result count updates so a parent shell
       (the unified catalogue header) can show "X of 27,706 works".
       `isFiltered` is true when the user has typed a search or applied an
@@ -314,6 +322,7 @@ export default function BphCatalogBrowser({
   catalogTotal,
   lockDigitized = false,
   display = 'list',
+  onShowFullCatalogue,
 }: Props) {
   // Build book URLs using basePath to preserve embed namespace
   const bookUrl = (book: { id: string; slug?: string }) =>
@@ -361,7 +370,12 @@ export default function BphCatalogBrowser({
   const [works, setWorks] = useState<BphWork[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
-  const [didYouMean, setDidYouMean] = useState<string | null>(null);
+  // The last search failed (server error, rate limit, network). Shown as a
+  // failure with a retry, never as "0 works": José Bouman read a failed
+  // "Dante" search as "0 results" and reported it as a bug (2026-11-18).
+  const [searchFailed, setSearchFailed] = useState(false);
+  // What a wider search would find, asked for only after an empty result (#984).
+  const [wider, setWider] = useState<BphWiderSearch | null>(null);
   const [seeAlso, setSeeAlso] = useState<Array<{ query: string; total: number }>>([]);
   const [authorHeadings, setAuthorHeadings] = useState<Array<{ author: string; total: number }>>([]);
   const [searchQuery, setSearchQuery] = useState(initialQ);
@@ -454,7 +468,8 @@ export default function BphCatalogBrowser({
     );
 
     setLoading(true);
-    setDidYouMean(null);
+    setSearchFailed(false);
+    setWider(null);
     // Paging through one search keeps its see-also line.
     if (off === 0) {
       setSeeAlso([]);
@@ -463,6 +478,7 @@ export default function BphCatalogBrowser({
     try {
       const params = buildParams(q, s, kw, off, a);
       const res = await fetch(`/api/catalog/bph?${params}`, { signal: controller.signal });
+      if (!res.ok) throw new Error(`catalogue search failed: HTTP ${res.status}`);
       const data = await res.json();
       // Drop the result if a newer fetch superseded us. `AbortController.abort()`
       // only rejects the fetch promise itself; if our `await fetch()` already
@@ -475,13 +491,20 @@ export default function BphCatalogBrowser({
       setWorks(data.works || []);
       setTotal(data.total || 0);
       onTotalChange?.(data.total || 0, isFiltered);
-      // Nothing found: ask for a correction, without holding up the empty state.
-      // A failure here only costs the hint, so it stays silent.
+      // Nothing found: ask what a wider search would find, without holding up the
+      // empty state. A failure here only costs the hint, so it stays silent.
       if (!data.total && q.trim().length >= 3) {
         fetch(`/api/catalog/bph/suggest?${params}`, { signal: controller.signal })
           .then((r) => r.json())
-          .then((s: { suggestion?: string | null }) => {
-            if (abortRef.current === controller) setDidYouMean(s.suggestion ?? null);
+          .then((w: Partial<BphWiderSearch>) => {
+            if (abortRef.current !== controller) return;
+            setWider({
+              unfilteredTotal: w.unfilteredTotal ?? null,
+              suggestion: w.suggestion ?? null,
+              suggestionOutsideFilters: !!w.suggestionOutsideFilters,
+              total: w.total ?? 0,
+              fewerWords: w.fewerWords ?? [],
+            });
           })
           .catch(() => {});
       }
@@ -507,6 +530,7 @@ export default function BphCatalogBrowser({
       if (abortRef.current !== controller) return;
       setWorks([]);
       setTotal(0);
+      setSearchFailed(true);
       onTotalChange?.(0, isFiltered);
     } finally {
       if (abortRef.current === controller && !controller.signal.aborted) {
@@ -594,21 +618,89 @@ export default function BphCatalogBrowser({
     updateUrl('', sort, keyword, 0, next);
   };
 
-  const noWorksFound = (
+  // Run `value` with every filter off. In the digitised-only view that means
+  // leaving it: the search is written to the URL and the parent switches view.
+  const searchOutsideFilters = (value: string) => {
+    debouncedSearch.cancel();
+    const s = sortFor(value);
+    updateUrl(value, s, '', 0, EMPTY_ADV);
+    if (lockDigitized) {
+      onShowFullCatalogue?.();
+      return;
+    }
+    setSort(s);
+    setSearchQuery(value);
+    setKeyword('');
+    setAdv(EMPTY_ADV);
+    setOffset(0);
+    fetchWorks(value, s, '', 0, EMPTY_ADV);
+  };
+
+  // An offer outside the reader's filters needs a way out of them.
+  const canLeaveFilters = !lockDigitized || !!onShowFullCatalogue;
+  const hasOwnFilters = !!keyword || Object.entries(adv).some(
+    ([k, v]) => isAdvFilterApplied(k, v as string | boolean, lockDigitized)
+  );
+  const outsideNote = lockDigitized && !hasOwnFilters ? ' in the full catalogue' : ' without your filters';
+  const worksCount = (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? 'work' : 'works'}`;
+  const offerClass = 'font-semibold text-accent-rust hover:text-accent-rust/80 underline underline-offset-2';
+
+  const noWorksFound = searchFailed ? (
+    <p role="alert">
+      The search did not go through. This is a fault on our side, not an empty result.{' '}
+      <button
+        type="button"
+        onClick={() => fetchWorks(searchQuery, sort, keyword, offset, adv)}
+        className={offerClass}
+      >
+        Try again
+      </button>
+    </p>
+  ) : (
     <>
       <p>No works found matching your search.</p>
-      {didYouMean && (
+      {wider?.unfilteredTotal && canLeaveFilters ? (
+        <p className="mt-2 text-secondary">
+          {!lockDigitized
+            ? `Without your filters, this search finds ${worksCount(wider.unfilteredTotal)}.`
+            : hasOwnFilters
+              ? `Without your filters, the full catalogue has ${worksCount(wider.unfilteredTotal)} for this search.`
+              : `The full catalogue has ${worksCount(wider.unfilteredTotal)} for this search. None is digitised yet.`}{' '}
+          <button type="button" onClick={() => searchOutsideFilters(searchQuery)} className={offerClass}>
+            {lockDigitized ? 'Show the full catalogue' : 'Remove the filters'}
+          </button>
+        </p>
+      ) : null}
+      {wider?.suggestion && (canLeaveFilters || !wider.suggestionOutsideFilters) && (
         <p className="mt-2 text-secondary">
           Did you mean{' '}
           <button
             type="button"
-            onClick={() => searchFor(didYouMean)}
-            className="font-semibold text-accent-rust hover:text-accent-rust/80 underline underline-offset-2"
+            onClick={() => (wider.suggestionOutsideFilters ? searchOutsideFilters(wider.suggestion!) : searchFor(wider.suggestion!))}
+            className={offerClass}
           >
-            {didYouMean}
+            {wider.suggestion}
           </button>
-          ?
+          ?{wider.suggestionOutsideFilters ? ` (${worksCount(wider.total)}${outsideNote})` : ''}
         </p>
+      )}
+      {wider && wider.fewerWords.length > 0 && (canLeaveFilters || !wider.fewerWords[0].outsideFilters) && (
+        <div className="mt-2 text-secondary">
+          <p>No record holds all of these words together.</p>
+          {wider.fewerWords.map((offer) => (
+            <p key={offer.query} className="mt-1">
+              Without &ldquo;{offer.without}&rdquo;:{' '}
+              <button
+                type="button"
+                onClick={() => (offer.outsideFilters ? searchOutsideFilters(offer.query) : searchFor(offer.query))}
+                className={offerClass}
+              >
+                {offer.query}
+              </button>
+              {' '}({worksCount(offer.total)}{offer.outsideFilters ? outsideNote : ''})
+            </p>
+          ))}
+        </div>
       )}
     </>
   );
@@ -802,7 +894,7 @@ export default function BphCatalogBrowser({
 
         {!hideInlineCount && !hasHeaderSlot && (
           <span className="text-sm text-muted ml-auto">
-            {total.toLocaleString('en-US')} works
+            {searchFailed ? 'Search failed' : `${total.toLocaleString('en-US')} works`}
           </span>
         )}
       </div>
@@ -815,8 +907,14 @@ export default function BphCatalogBrowser({
       {hasHeaderSlot && (
         <div className="flex flex-wrap items-center gap-3 mb-4">
           <span className="text-sm text-muted">
-            <span className="font-medium text-primary">{total.toLocaleString('en-US')}</span>
-            {catalogTotal && catalogTotal > 0 ? ` of ${catalogTotal.toLocaleString('en-US')} works` : ' works'}
+            {searchFailed ? (
+              'Search failed'
+            ) : (
+              <>
+                <span className="font-medium text-primary">{total.toLocaleString('en-US')}</span>
+                {catalogTotal && catalogTotal > 0 ? ` of ${catalogTotal.toLocaleString('en-US')} works` : ' works'}
+              </>
+            )}
           </span>
           {total > 0 && (
             <a
@@ -1172,7 +1270,7 @@ export default function BphCatalogBrowser({
                         {w.place ? hl(w.place) : <span className="text-muted">–</span>}
                       </td>
                       <td className="px-3 py-2 align-top text-secondary tabular-nums">
-                        {w.year ? hl(w.year) : <span className="text-muted">–</span>}
+                        {displayYear(w) ? hl(displayYear(w)) : <span className="text-muted">–</span>}
                       </td>
                       <td className="px-3 py-2 align-top text-secondary font-mono text-xs hidden md:table-cell">
                         {w.shelf_mark ? hl(w.shelf_mark) : <span className="text-muted">–</span>}
@@ -1280,7 +1378,7 @@ export default function BphCatalogBrowser({
                     {displayAuthor && (
                       <div className="text-xs text-muted mt-0.5 line-clamp-1">
                         {hl(displayAuthor)}
-                        {w.year ? ` · ${w.year}` : ''}
+                        {displayYear(w) ? ` · ${displayYear(w)}` : ''}
                       </div>
                     )}
                   </Wrapper>

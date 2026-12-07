@@ -22,6 +22,7 @@
 import { withMongo } from '../../lib/mongo.mjs';
 import { ensureIndexes, insertCandidates, getLastDiscoveredId } from '../lib/candidate-store.mjs';
 import { parseDateRange, normalizeLanguage } from '../lib/iiif-metadata.mjs';
+import { fetchMindingErara, isEraraStopped } from '../../lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 const SOURCE = 'erara';
 const OAI_BASE = 'https://www.e-rara.ch/oai';
@@ -170,13 +171,17 @@ await withMongo(async (db) => {
     batchNum++;
 
     try {
-      const res = await fetch(url, {
+      const res = await fetchMindingErara(url, {
         headers: {
           'User-Agent': 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org) oai-pmh-harvest',
         },
         signal: AbortSignal.timeout(60000),
       });
 
+      if (res.status === 403 || res.status === 429) {   // never asked again (v3#466)
+        console.error(`OAI-PMH request answered ${res.status}: stopping the harvest`);
+        break;
+      }
       if (!res.ok) {
         console.error(`OAI-PMH request failed: ${res.status}`);
         // Retry after delay
@@ -224,6 +229,7 @@ await withMongo(async (db) => {
 
     } catch (err) {
       console.error(`Batch ${batchNum} failed: ${err.message}`);
+      if (isEraraStopped(err)) break;
       // Back off and retry
       await sleep(15000);
     }

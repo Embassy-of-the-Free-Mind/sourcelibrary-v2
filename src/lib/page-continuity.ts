@@ -460,10 +460,28 @@ export function pageContinuity(
 }
 
 /**
+ * The leaves the reader turns to before and after this one, when the caller
+ * asked for them (`get_quote` with `context: true` returns each with its own
+ * citation). A number is that leaf's page; null means the context was asked
+ * for and holds no text for that side; undefined means it was not asked for.
+ */
+export interface NeighbourLeaves {
+  previous?: number | null;
+  next?: number | null;
+}
+
+/**
  * One line a model can act on, or null when the page stands on its own. Kept
  * next to the predicate so the wording cannot drift away from the logic.
+ *
+ * The neighbour is named by number only when the caller knows it (v3#594). The
+ * hint used to say "continues on p.N+1", and scan N+1 is not always the next
+ * leaf: on Kepler's Harmonices mundi scan 331 is a second capture of scan 329,
+ * which the reader skips. An agent that followed the hint cited a page no
+ * reader sees. Without the context the hint says "the next leaf" and how to
+ * get it; with it, the hint names the leaf the context holds.
  */
-export function continuityHint(c: PageContinuity, page: number): string | null {
+export function continuityHint(c: PageContinuity, page: number, leaves: NeighbourLeaves = {}): string | null {
   const from = c.continues_from_previous;
   const onto = c.continues_on_next;
   if (!from && !onto) return null;
@@ -471,12 +489,21 @@ export function continuityHint(c: PageContinuity, page: number): string | null {
   const where = c.hyphen_split_at_end
     ? `A word is split across the break at the foot of p.${page}.`
     : '';
+  const asked = leaves.previous !== undefined || leaves.next !== undefined;
+  const name = (leaf: number | null | undefined, field: string, plain: string) =>
+    typeof leaf === 'number' ? `p.${leaf} (${field})` : asked ? `${plain}, for which the context holds no text` : plain;
+  const before = name(leaves.previous, 'context.previous_page', 'the leaf before');
+  const after = name(leaves.next, 'context.next_page', 'the next leaf');
+  // The context is asked for only when it is not already in hand.
+  const next = asked
+    ? 'Quote the sentence whole, citing each leaf by its own citation in the context.'
+    : 'Call get_quote again with context: true before quoting: it returns the neighbouring leaves the reader turns to, each with its own citation. They are not always the scans numbered one below and one above.';
 
   if (from && onto) {
-    return `${where} This page opens mid-sentence and breaks off mid-sentence: the passage runs from p.${page - 1} through p.${page + 1}. Call get_quote again with context: true (or get_quotes for the range) before quoting, so you are not citing a fragment as if it were the whole sentence.`.trim();
+    return `${where} This page opens mid-sentence and breaks off mid-sentence: the passage runs from ${before} through ${after}. ${next} Do not cite a fragment as if it were the whole sentence.`.trim();
   }
   if (onto) {
-    return `${where} This page breaks off mid-sentence — the passage continues on p.${page + 1}. Call get_quote again with context: true before quoting, so you are not citing half a sentence.`.trim();
+    return `${where} This page breaks off mid-sentence: the passage continues on ${after}. ${next} Do not cite half a sentence.`.trim();
   }
-  return `This page opens mid-sentence — it began on p.${page - 1}. Call get_quote again with context: true before quoting, so the thought is whole.`;
+  return `This page opens mid-sentence: it began on ${before}. ${next}`;
 }

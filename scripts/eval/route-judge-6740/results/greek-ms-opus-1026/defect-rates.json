@@ -1,0 +1,22 @@
+{
+ "generated_by": "greek-ms-opus-test-1026: route totals copied from paired-score.json (paired-arm.mjs score), page distribution from verdicts-opus.jsonl",
+ "judge": "opus (claude-opus-5-5, judge.mjs judge, image attached, blind, 1 page a call)",
+ "router_cells": {
+  "greek-ms-held/opus-img@1": {
+   "n_pages": 30, "n_books": 30, "words": 11087,
+   "fidelity_mean": 3.17,
+   "misleads_per_1k": 6.67,
+   "wrong_text_per_1k": 2.8,
+   "accept": "11/30",
+   "wrong_text_pages": "18/30",
+   "defects": {"wrong_text": 31, "misleads": 74, "cosmetic": 47},
+   "worst_defect_per_page": {"none": 0, "cosmetic": 7, "misleads": 5, "wrong_text": 18},
+   "fidelity_histogram": {"1": 0, "2": 8, "3": 9, "4": 13, "5": 0},
+   "by_date_stratum": {
+    "<=1150":    {"n": 10, "accept": 4, "worst": {"cosmetic": 4, "misleads": 0, "wrong_text": 6}, "fidelity_mean": 3.2},
+    "1150-1399": {"n": 8,  "accept": 1, "worst": {"cosmetic": 1, "misleads": 1, "wrong_text": 6}, "fidelity_mean": 2.75},
+    ">=1400":    {"n": 12, "accept": 6, "worst": {"cosmetic": 2, "misleads": 4, "wrong_text": 6}, "fidelity_mean": 3.42}
+   }
+  }
+ }
+}

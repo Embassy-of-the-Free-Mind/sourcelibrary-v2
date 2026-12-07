@@ -21,7 +21,7 @@
 # long (it is broken, which is worth a page by itself). `critical` (95%) still pages at once: jobs die there.
 # Mounts the steward does not manage page as before.
 #
-# Channel: ntfy topic sourcelibrary-uptime, the same one scripts/uptime-monitor.mjs pages on.
+# Channel: the ntfy alarm topic, the same one scripts/uptime-monitor.mjs pages on.
 # Install (Hetzner crontab, beside the uptime monitor):
 #   */15 * * * * /root/sourcelibrary/scripts/workers/disk-alarm.sh >> /var/log/sourcelibrary/disk-alarm.log 2>&1
 # Test that it fires: DISK_ALARM_PCT=1 DISK_ALARM_STATE=/tmp/disk-alarm-test scripts/workers/disk-alarm.sh
@@ -32,7 +32,7 @@ REPEAT_SEC=${DISK_ALARM_REPEAT_SEC:-7200}
 STATE=${DISK_ALARM_STATE:-/var/lib/sourcelibrary/disk-alarm.state}
 STEWARD_STATE=${DISK_STEWARD_STATE:-/var/lib/sourcelibrary/disk-steward.state}
 STEWARD_FRESH_MIN=${STEWARD_FRESH_MIN:-180}
-TOPIC=${DISK_ALARM_TOPIC:-https://ntfy.sh/sourcelibrary-uptime}
+TOPIC=${DISK_ALARM_TOPIC:-}  # "" = the alarm topic, from scripts/lib/ntfy.sh (#444)
 MOUNTS=${DISK_ALARM_MOUNT:-$(df -P -x tmpfs -x devtmpfs -x overlay -x squashfs -x efivarfs 2>/dev/null | awk 'NR>1 && $6 !~ "^/(boot|sys|run|snap)" {print $6}')}
 mkdir -p "$(dirname "$STATE")"
 now=$(date -u +%FT%TZ); epoch=$(date +%s)

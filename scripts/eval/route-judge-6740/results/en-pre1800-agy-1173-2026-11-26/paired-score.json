@@ -1,0 +1,108 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "route",
+  "issue": 1173,
+  "stage": "ocr",
+  "languages": [
+   "en"
+  ],
+  "baseline": null,
+  "_baseline": "no stored text: the cell's current route is scans-only (nothing served), so there is no arm to pair with; the route is judged against the image and the rule's absolute bars (RULE.md)",
+  "arms": [
+   "agy-flash-low"
+  ],
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": null
+  },
+  "feeds": "route",
+  "router_evidence": [
+   "english-blank-pre1800"
+  ],
+  "waive": {}
+ },
+ "judges": {
+  "opus": {
+   "cells": {
+    "english-blank-pre1800": {
+     "routes": {
+      "agy-flash-low": {
+       "n": 25,
+       "books": 25,
+       "unjudged": 0,
+       "accept": "21/25",
+       "accept_wilson": [
+        0.653,
+        0.936
+       ],
+       "accept_by_book": [
+        0.68,
+        0.96
+       ],
+       "wrong_text_pages": "3/25",
+       "wrong_text_wilson": [
+        0.042,
+        0.3
+       ],
+       "fidelity_mean": 4.24,
+       "counts": true,
+       "words": 6956,
+       "misleads_per_1k": 1.58,
+       "wrong_text_per_1k": 1.01
+      }
+     },
+     "controls": {
+      "agy-flash-low": {
+       "n": 2,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 5,
+      "accept_flips": "0/5",
+      "flip_rate": 0,
+      "fidelity_abs_diff": 0
+     },
+     "against_baseline": {}
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "1 arm(s), one page per book each",
+   "waived": false
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque, packet fields carry no arm name",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "controls for all 1 arm(s)",
+   "waived": false
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "5 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

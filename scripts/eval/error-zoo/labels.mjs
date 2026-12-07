@@ -65,7 +65,8 @@ const iso = (d) => (d instanceof Date ? d.toISOString() : d ? String(d) : null);
     for (const pn of c.pages_read || []) {
       const t = prov.get(pn) || {};
       const f = pf.get(pn);
-      const errors = (f?.errors || []).map((e) => ({ stage: e.stage ?? null, class: e.class ?? null, kind: kindOfFinding(e), severity: 'serious', problem: e.problem ?? null, bad: e.quote ?? null, good: null }));
+      // raw_kind: the kind the check itself recorded (a break or a leaf finding), before kindOfFinding's class default.
+      const errors = (f?.errors || []).map((e) => ({ stage: e.stage ?? null, class: e.class ?? null, kind: kindOfFinding(e), raw_kind: e.kind ?? null, severity: 'serious', problem: e.problem ?? null, bad: e.quote ?? null, good: null }));
       if (f?.wrong_page && !errors.some((e) => e.kind === 'wrong_leaf')) errors.push({ stage: 'other', class: 'I1', kind: 'wrong_leaf', severity: 'serious', problem: 'wrong page (page_findings.wrong_page)', bad: null, good: null });
       const row = {
         source: 'book_checks', method: c.method_id, run_id: c.run_id, reader: `${c.reader?.kind}:${c.reader?.model ?? c.reader?.role ?? '?'}`,
@@ -78,7 +79,10 @@ const iso = (d) => (d instanceof Date ? d.toISOString() : d ? String(d) : null);
         reader_warning: c.reader_warning ?? null, stale: null,
         // Every defect the reader recorded, at its own severity (cosmetic | misleads | wrong_text), minor ones included;
         // null when the method writes no page_notes. page_findings above keeps only what the method counted serious.
-        notes: noteOf.has(pn) ? (noteOf.get(pn).defects || []).map((d) => ({ severity: d.severity ?? null, class: d.class ?? null, what: d.what ?? null })) : null,
+        // #656: with the pane, the quote and the rubric grade (severity_v2, back-scored or graded at check time), so the
+        // repair queue can select on critical (severity-rubric.mjs ocrCriticalErrors).
+        notes: noteOf.has(pn) ? (noteOf.get(pn).defects || []).map((d) => ({ severity: d.severity ?? null, class: d.class ?? null, what: d.what ?? null, layer: d.layer ?? null, quote: d.quote ?? null,
+          ...(d.severity_v2 ? { severity_v2: d.severity_v2, severity_v2_sure: d.severity_v2_sure ?? null, severity_v2_by: d.severity_v2_by?.method ?? 'check' } : {}) })) : null,
         ocr_source_at_check: t.ocr_source ?? null, ocr_prompt_at_check: t.ocr_prompt_version ?? null,
       };
       rows.push(row);

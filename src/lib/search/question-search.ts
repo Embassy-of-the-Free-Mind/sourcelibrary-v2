@@ -15,7 +15,8 @@
  * top-10 slots, against 54% for search_translations and 70% for
  * search_concept, at about $0.011 and 2 s a question.
  *
- * Failure is visible: with no token, an auth error, the daily cap reached, or
+ * Failure is visible: with no token, an auth error, the daily or monthly cap
+ * reached, an unreadable spending meter, or
  * too many Jev calls failing, the caller gets the un-reranked candidates and a
  * note saying so. Never an empty list when the lanes found pages.
  *
@@ -69,6 +70,59 @@ const KEYWORD_TIMEOUT_MS = 8000;
  * list and says so.
  */
 const DAILY_CAP = Number(process.env.LIBRARIAN_QUESTION_SEARCH_DAILY_CAP) || 300;
+/**
+ * Dollars of Jev per UTC calendar month, all callers together (Derek,
+ * 2026-11-21, #77: "Librarian only, capped at $20 a month"). The meter is the
+ * `ai_usage` rows this file writes (model `typesafe-ai/jev`, the gateway's own
+ * marketCost per call). It fails closed: a meter that cannot be read, or reads
+ * as anything but a number, means no re-rank, never an unmetered one
+ * (spend-controls.md, failure mode 1). November 2026 ran $6.24 for 1,195
+ * searches in 21 days.
+ */
+export const MONTHLY_CAP_USD = (() => {
+  const v = Number(process.env.LIBRARIAN_QUESTION_SEARCH_MONTHLY_CAP_USD);
+  return process.env.LIBRARIAN_QUESTION_SEARCH_MONTHLY_CAP_USD && Number.isFinite(v) && v >= 0 ? v : 20;
+})();
+/**
+ * One search's worst measured cost is ~$0.0104 (#6875); the meter is written
+ * after the call and without awaiting it, so a search starts only while this
+ * much is left under the cap.
+ */
+export const SEARCH_HEADROOM_USD = 0.02;
+const JEV_MODEL = 'typesafe-ai/jev';
+const METER_TIMEOUT_MS = 3000;
+
+/** First instant of the UTC month containing `now`. */
+export function monthStartUtc(now: Date = new Date()): Date {
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+}
+
+/**
+ * Jev dollars spent this UTC month, or null when the meter cannot be read.
+ * Null is a refusal, not a zero.
+ */
+export async function jevMonthSpendUsd(now: Date = new Date()): Promise<number | null> {
+  try {
+    const db = await getDb();
+    const rows = await db.collection('ai_usage').aggregate(
+      [
+        { $match: { model: JEV_MODEL, timestamp: { $gte: monthStartUtc(now) } } },
+        { $group: { _id: null, usd: { $sum: '$costUsd' } } },
+      ],
+      { maxTimeMS: METER_TIMEOUT_MS },
+    ).toArray();
+    if (rows.length === 0) return 0;
+    const usd = rows[0]?.usd;
+    return typeof usd === 'number' && Number.isFinite(usd) && usd >= 0 ? usd : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Whether one more re-ranked search fits under the month's cap. */
+export function monthAllowsRerank(spentUsd: number | null, capUsd: number = MONTHLY_CAP_USD): boolean {
+  return spentUsd !== null && spentUsd + SEARCH_HEADROOM_USD <= capUsd;
+}
 const JEV_URL = 'https://ai-gateway.vercel.sh/typesafe/v1/systemone';
 
 export interface QuestionPassage {
@@ -148,7 +202,18 @@ export function vercelOidcToken(): string | undefined {
   const ctx = (globalThis as Record<symbol, { get?: () => { headers?: Record<string, string> } } | undefined>)[
     Symbol.for('@vercel/request-context')
   ];
-  return ctx?.get?.()?.headers?.['x-vercel-oidc-token'] ?? routeOidcToken ?? process.env.VERCEL_OIDC_TOKEN ?? undefined;
+  return ctx?.get?.()?.headers?.['x-vercel-oidc-token'] || routeOidcToken || process.env.VERCEL_OIDC_TOKEN || undefined;
+}
+
+/**
+ * The credential for the AI Gateway: the OIDC token wherever Vercel gives one,
+ * else a gateway API key from `AI_GATEWAY_API_KEY` (the AI SDK's own name for
+ * it). The web boxes have no OIDC token, so they authenticate with the key
+ * (#1446). On Vercel the token always wins, so nothing changes there. Same
+ * gateway, same model, same caps either way.
+ */
+export function gatewayToken(): string | undefined {
+  return vercelOidcToken() || process.env.AI_GATEWAY_API_KEY || undefined;
 }
 
 export const jevWordings = (q: string) => ({
@@ -301,16 +366,27 @@ export async function questionSearch(question: string, opts: { feature?: string 
   let reranked = false;
   let scored = 0;
   let costUsd = 0;
-  const token = vercelOidcToken();
+  const token = gatewayToken();
   let capped = false;
+  let monthSpent: number | null = null;
+  let monthOk = false;
   if (english.length > 0 && token) {
-    const rl = await checkRateLimitShared({ name: 'librarian-question-search', limit: DAILY_CAP, windowSeconds: 86400 }, 'all');
-    capped = !rl.allowed;
+    // The month first: once it is spent, a search must not take a daily slot.
+    monthSpent = await jevMonthSpendUsd();
+    monthOk = monthAllowsRerank(monthSpent);
+    if (monthOk) {
+      const rl = await checkRateLimitShared({ name: 'librarian-question-search', limit: DAILY_CAP, windowSeconds: 86400 }, 'all');
+      capped = !rl.allowed;
+    }
   }
   if (english.length === 0) {
     // Nothing to rank.
   } else if (!token) {
-    notes.push('the re-ranker is not configured here (no Vercel OIDC token), so these are in search order, not ranked against the question');
+    notes.push('the re-ranker is not configured here (no AI Gateway credential), so these are in search order, not ranked against the question');
+  } else if (monthSpent === null) {
+    notes.push('the re-ranker\'s spending meter could not be read, so these are in search order, not ranked against the question');
+  } else if (!monthOk) {
+    notes.push(`this month's re-rank budget ($${MONTHLY_CAP_USD}) is used up, so these are in search order, not ranked against the question`);
   } else if (capped) {
     notes.push(`today's re-rank allowance (${DAILY_CAP} searches) is used up, so these are in search order, not ranked against the question`);
   } else {
@@ -381,7 +457,7 @@ export async function questionSearch(question: string, opts: { feature?: string 
   const total = Date.now() - t0;
   if (scored > 0 || notes.length > 0) {
     logAiUsage({
-      feature: opts.feature || 'librarian_question_search', model: 'typesafe-ai/jev', costUsd, ms: total, ok: reranked,
+      feature: opts.feature || 'librarian_question_search', model: JEV_MODEL, costUsd, ms: total, ok: reranked,
       // Where the time went: one production turn took 20.5 s against a usual 3–5 s, and the row could not say which stage.
       detail: { lanesMs: tLanes - t0, jevMs: tJev - tLanes, candidates: english.length, scored, ...(notes.length ? { note: notes.join('; ') } : {}) },
     });

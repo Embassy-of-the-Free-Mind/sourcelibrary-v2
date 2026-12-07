@@ -29,6 +29,10 @@
  * bug shipped twice (archive-bulk.mjs, then archive-ia-bulk.mjs two days later).
  */
 
+// Every bulk page-image writer imports this file for its key guard, so it also carries the second
+// write-boundary guard: a master is never overwritten unless its old bytes are kept in frozen/ (v2#4406).
+import './master-freeze.mjs';
+
 /** Segments that mean "an interpolation went wrong", not a real path component. */
 const BAD_SEGMENT = /(?:^|\/)(undefined|null|NaN|)(?=\/|$)/;
 

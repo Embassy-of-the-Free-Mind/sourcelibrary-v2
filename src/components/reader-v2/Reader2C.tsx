@@ -8,6 +8,8 @@ import { LOCALE_NATIVE_NAME, ORIGINAL_TEXT_LOCALE_LIST, readsOriginal } from '@/
 import { displayPublished } from '@/lib/publication-date';
 import { isNativeEdition, localizedTitle } from '@/lib/localized';
 import { getReaderStrings, type ReaderStrings } from '@/lib/reader-strings';
+import type { NoTextReason } from '@/lib/reader-panes';
+import { emptySearchNotes, type EmptySearchNote } from '@/lib/book-search-empty';
 import { transcriptionReliability } from '@/lib/transcription-reliability';
 import { useSession, signOut } from 'next-auth/react';
 import Logo from '@/components/layout/Logo';
@@ -36,7 +38,7 @@ import type { ReaderSettings } from './useReaderV2';
 import {
   ChevronLeft, ChevronRight, ChevronRight as ChevronRightSmall,
   List, Search, Quote, Pencil, Check, X, Loader2, GalleryHorizontal,
-  ZoomIn, ZoomOut, ScanSearch, Heart, Share2, BookOpen, MessageCircle,
+  ZoomIn, ZoomOut, ScanSearch, Mouse, Heart, Share2, BookOpen, MessageCircle,
   Info, Bell, MoreHorizontal, Link as LinkIcon, Columns3, Copy, Maximize2, Download, Menu, LogOut, LifeBuoy, MessageSquare, User,
   History, Settings2,
 } from 'lucide-react';
@@ -48,9 +50,10 @@ import { useSearchHighlight } from '@/hooks/useSearchHighlight';
 import { useReaderV2 } from './useReaderV2';
 import ReaderSettingsControls, { SettingsSwitch } from './ReaderSettingsControls';
 import RevisionHistoryPanel from './RevisionHistoryPanel';
-import SavePanel from './SavePanel';
+import { usePageLike } from './usePageLike';
 import PinnedVersionBanner from './PinnedVersion';
 import { spanishEligible, editionLangsFor, editionName, SpanishProse, TranslationLanguageHeader, CopySpanishButton, type EditionLang } from './ReaderSpanishToggle';
+import { useBlockPairing } from './useBlockPairing';
 import { usePairedEdition, PairedBadgeRow, PairedTranscriptionProse, PairedTranslationProse } from './PairedEdition';
 import {
   CapsLabel, AiChip, CorpusChip, WitnessCaption, ReaderProse, ScanViewer, SCAN_ZOOM_STEPS, SCAN_ZOOM_MAX,
@@ -67,6 +70,7 @@ import { translationVerdict, type TranslationStateSource } from '@/lib/translati
 import { displayTranscription } from '@/lib/esukhia-apparatus';
 import { useFacingPartner } from './useFacingPartner';
 import { FacingPaneHeader, FacingEnglishLeafNote, SourceLibraryTranslationNote, withFacingEnglish, withOwnEnglish, FacingScanTabs, openingOf, openingPagesLabel } from './FacingTranslation';
+import { citableUstcId } from '@/lib/ustc-citation';
 
 // ─── Variant 2c: "Study Desk" ────────────────────────────────────────────────
 // The scholarly reader: scan, OCR and translation side by side, a left tool
@@ -122,6 +126,9 @@ const WIDE_LEAF_MAX_H = '50dvh';
  *  vertical padding, and its horizontal padding. */
 const SCAN_PANE_CHROME_Y = 38 + 2 * 22;
 const SCAN_PANE_CHROME_X = 2 * 24;
+/** The bed around a fitted scan on the desktop, per side: the padding
+ *  SCAN_PANE_CHROME_X/Y count, now kept inside the scan's scroller. */
+const SCAN_FIT_INSET = { x: 24, y: 22 } as const;
 /** Bounds on the desktop scan column once it is sized to the page's shape:
  *  never so narrow the controls crowd, never more than this share of the
  *  panes, so the text beside it keeps a readable measure. */
@@ -144,7 +151,7 @@ const PANEL_HEADER_BG = 'color-mix(in srgb, var(--bg-warm) 92%, var(--bg-dark) 5
 /** Mobile sheets that always take the full height — lists and conversations. */
 const SHEET_FILLS = new Set<Exclude<LeftPanel, null>>(['contents', 'search', 'guide', 'librarian']);
 
-type LeftPanel = 'contents' | 'search' | 'guide' | 'librarian' | 'info' | 'cite' | 'share' | 'settings' | 'views' | 'downloads' | 'history' | 'save' | 'feedback' | 'more' | null;
+type LeftPanel = 'contents' | 'search' | 'guide' | 'librarian' | 'info' | 'cite' | 'share' | 'settings' | 'views' | 'downloads' | 'history' | 'feedback' | 'more' | null;
 
 /**
  * Drawer titles and the one line under each — saying what the tool actually
@@ -205,12 +212,14 @@ interface Reader2CProps {
 
 /** Desktop tool rail button (the rail is the desktop navigation). */
 function RailButton({
-  label, icon, onClick, active = false,
+  label, icon, onClick, active = false, pressed,
 }: {
   label: string;
   icon: React.ReactNode;
   onClick?: () => void;
   active?: boolean;
+  /** For a toggle that is not a panel (the heart): its on/off state. Defaults to `active`. */
+  pressed?: boolean;
 }) {
   return (
     <button
@@ -222,7 +231,7 @@ function RailButton({
       }}
       title={label}
       onClick={onClick}
-      aria-pressed={active}
+      aria-pressed={pressed ?? active}
     >
       {icon}
       <span className="font-sans text-[8.5px] tracking-[0.06em]">{label}</span>
@@ -232,12 +241,14 @@ function RailButton({
 
 /** Mobile toolbar button: icon over label, sharing the row at a 52px target. */
 function ToolButton({
-  label, icon, onClick, active = false,
+  label, icon, onClick, active = false, pressed,
 }: {
   label: string;
   icon: React.ReactNode;
   onClick?: () => void;
   active?: boolean;
+  /** For a toggle that is not a panel (the heart): its on/off state. Defaults to `active`. */
+  pressed?: boolean;
 }) {
   return (
     <button
@@ -249,11 +260,22 @@ function ToolButton({
       }}
       title={label}
       onClick={onClick}
-      aria-pressed={active}
+      aria-pressed={pressed ?? active}
     >
       {icon}
       <span className="font-sans text-[9px] tracking-[0.04em] truncate max-w-full px-0.5">{label}</span>
     </button>
+  );
+}
+
+/** The reader's like heart: outline until liked, then filled red. */
+function LikeHeart({ liked, size }: { liked: boolean; size: number }) {
+  return (
+    <Heart
+      size={size}
+      fill={liked ? 'var(--status-error)' : 'none'}
+      style={liked ? { color: 'var(--status-error)' } : undefined}
+    />
   );
 }
 
@@ -266,12 +288,14 @@ const AaGlyph = <span className="font-body leading-none"><span className="text-[
  * reachable on a phone without stealing reading width.
  */
 function MobileToolbar({
-  panel, onTogglePanel, stripVisible, onToggleStrip,
+  panel, onTogglePanel, stripVisible, onToggleStrip, liked, onToggleLike,
 }: {
   panel: LeftPanel;
   onTogglePanel: (p: Exclude<LeftPanel, null>) => void;
   stripVisible: boolean;
   onToggleStrip: () => void;
+  liked: boolean;
+  onToggleLike: () => void;
 }) {
   const t = getReaderStrings(useLocale()).toolbar;
   // Four slots. Pages, Share and Save are what a reader reaches for
@@ -280,7 +304,6 @@ function MobileToolbar({
   // competes for the thumb. Which pane shows is the bar's own second row.
   const tools: Array<[Exclude<LeftPanel, null>, string, React.ReactNode]> = [
     ['share', t.share, <Share2 key="i" size={19} />],
-    ['save', t.save, <Heart key="i" size={19} />],
   ];
   return (
     <div
@@ -294,6 +317,14 @@ function MobileToolbar({
         icon={<GalleryHorizontal size={19} />}
         active={stripVisible}
         onClick={onToggleStrip}
+      />
+      {/* The heart is the like itself, not a drawer (usePageLike). */}
+      <ToolButton
+        label={t.save}
+        icon={<LikeHeart liked={liked} size={19} />}
+        active={false}
+        pressed={liked}
+        onClick={onToggleLike}
       />
       {tools.map(([key, label, icon]) => (
         <ToolButton
@@ -1615,7 +1646,7 @@ function InfoPanel({ page, book }: { page: Page; book: Book }) {
     { label: t.fieldFormat, value: (fullBook?.format as string) || undefined },
     { label: t.fieldPages, value: fullBook?.pages_count ? String(fullBook.pages_count) : undefined },
     // A catalogue identifier, not a word — the same in every language.
-    { label: 'USTC', value: (fullBook?.ustc_id as string) || undefined },
+    { label: 'USTC', value: citableUstcId(fullBook) || undefined }, // edition-verified only (#1685)
   ];
 
   return (
@@ -1869,8 +1900,12 @@ function LibrarianPanel({ page, book, messages, onMessages }: {
  */
 function ScanControls({
   zoom, onZoomStep, onZoomReset, lensOn, onToggleLens, onExpand, compact = false, maxZoom = SCAN_ZOOM_MAX,
+  wheelMode, onToggleWheelMode,
 }: {
   zoom: number;
+  /** What the wheel does over the scan, and its switch (#1336). Desktop only. */
+  wheelMode?: 'zoom' | 'scroll';
+  onToggleWheelMode?: () => void;
   /** Where this page's zoom stops (ScanViewer's onMaxZoom). */
   maxZoom?: number;
   onZoomStep: (dir: 1 | -1) => void;
@@ -1937,6 +1972,23 @@ function ScanControls({
         onClick={() => onZoomStep(1)} className={btn} style={btnStyle}>
         <ZoomIn size={14} />
       </button>
+      {wheelMode && onToggleWheelMode && (
+        // Names what the wheel does now; a click swaps it. One gesture, one
+        // job: Zoom (the default) zooms at any level, Scroll pans like any
+        // other pane. Pinch zooms and drag pans in both (#1336).
+        <button
+          type="button"
+          onClick={onToggleWheelMode}
+          aria-label={wheelMode === 'zoom' ? t.wheelZoomHint : t.wheelScrollHint}
+          title={wheelMode === 'zoom' ? t.wheelZoomHint : t.wheelScrollHint}
+          data-scan-wheel-mode={wheelMode}
+          className="ml-1 inline-flex items-center gap-1 px-1.5 h-[26px] font-sans text-[11px] transition-colors hover:bg-black/[0.06]"
+          style={{ color: 'var(--text-muted)' }}
+        >
+          <Mouse size={13} aria-hidden="true" />
+          {wheelMode === 'zoom' ? t.wheelZoom : t.wheelScroll}
+        </button>
+      )}
       <span className="w-px h-4 mx-1" style={{ background: 'var(--border-medium)' }} />
       <button
         type="button"
@@ -2078,6 +2130,23 @@ function ScanLightbox({ page, book, onClose, onPrev, onNext, hasPrev, hasNext, s
   );
 }
 
+/**
+ * The image-only view says why there is no text (#1056). A page with a scan
+ * and nothing transcribed opens on the scan alone, and without this line
+ * readers took the bare image for a broken page. Same quiet strip as the
+ * phone's "No facsimile" line.
+ */
+function NoTextLine({ reason }: { reason: NoTextReason }) {
+  const t = getReaderStrings(useLocale()).paneEmpty;
+  return (
+    <div className="shrink-0 min-h-[34px] flex items-center px-4 py-1.5 border-b" style={{ borderColor: 'var(--border-medium)' }} data-no-text-reason={reason}>
+      <span className="font-sans text-[12px]" style={{ color: 'var(--text-faint)' }}>
+        {reason === 'blank' ? t.blankPage : t.scanOnlyNotTranscribed}
+      </span>
+    </div>
+  );
+}
+
 function PaneHeader({ children, right }: { children: React.ReactNode; right?: React.ReactNode }) {
   return (
     <div
@@ -2113,14 +2182,19 @@ function HighlightedSnippet({ snippet, query }: { snippet: string; query: string
 // In-book full-text search, backed by the same endpoint the current reader
 // uses (/api/books/[id]/search). Result click jumps the reader to that page.
 function BookSearchPanel({
-  bookId, onGoTo,
+  bookId, onGoTo, pageIdForNumber,
 }: {
   bookId: string;
   onGoTo: (pageId: string, query?: string) => void;
+  /** The page with this number, for "Go to page 17" when a number was typed into the search. */
+  pageIdForNumber: (n: number) => string | undefined;
 }) {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<Array<{ pageId: string; pageNumber: number; matches: Array<{ field: string; snippet: string }> }>>([]);
   const [total, setTotal] = useState<number | null>(null);
+  // With an empty result the API says how much of the book has text (#990),
+  // so "no matches" can be followed by what the search could actually read.
+  const [emptyNotes, setEmptyNotes] = useState<EmptySearchNote[]>([]);
   const [searching, setSearching] = useState(false);
   const [failed, setFailed] = useState(false);
   const t = getReaderStrings(useLocale()).search;
@@ -2131,7 +2205,7 @@ function BookSearchPanel({
 
   useEffect(() => {
     if (debounceRef.current) clearTimeout(debounceRef.current);
-    if (!query.trim()) { setResults([]); setTotal(null); return; }
+    if (!query.trim()) { setResults([]); setTotal(null); setEmptyNotes([]); return; }
     // The timer was cancelled on every keystroke but the request it had
     // already fired was not, so two queries could be in flight and the slower
     // one won. The list then showed results for a prefix while the field said
@@ -2147,15 +2221,19 @@ function BookSearchPanel({
         );
         if (res.ok) {
           const data = await res.json();
-          setResults(data.results || []);
-          setTotal(typeof data.total === 'number' ? data.total : (data.results || []).length);
+          // `absent`: no page prints the words and the pages sent are only the nearest
+          // by meaning, under the drift line. To a reader that is no match (#1034).
+          const found = data.absent ? [] : (data.results || []);
+          setResults(found);
+          setTotal(data.absent ? 0 : (typeof data.total === 'number' ? data.total : found.length));
+          setEmptyNotes(emptySearchNotes(query.trim(), data.text_state));
         } else {
           // Rate limited or down. Saying nothing left stale results on screen
           // and no count, which reads as the panel ignoring you.
-          setResults([]); setTotal(null); setFailed(true);
+          setResults([]); setTotal(null); setEmptyNotes([]); setFailed(true);
         }
       } catch (e) {
-        if ((e as Error)?.name !== 'AbortError') { setResults([]); setTotal(null); setFailed(true); }
+        if ((e as Error)?.name !== 'AbortError') { setResults([]); setTotal(null); setEmptyNotes([]); setFailed(true); }
       }
       finally { if (!ac.signal.aborted) setSearching(false); }
     }, 350);
@@ -2200,6 +2278,29 @@ function BookSearchPanel({
         >
           {failed ? t.failed : (total !== null && !searching ? (total === 0 ? t.noMatches : t.pagesMatch(total)) : '')}
         </p>
+        {total === 0 && !searching && !failed && emptyNotes.map((note) => {
+          if (note.kind === 'page_number') {
+            const pageId = pageIdForNumber(note.page);
+            return pageId ? (
+              <button
+                key={note.kind}
+                type="button"
+                onClick={() => onGoTo(pageId)}
+                className="block font-sans text-[12.5px] mt-2 underline underline-offset-2"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                {t.goToPage(note.page)}
+              </button>
+            ) : null;
+          }
+          return (
+            <p key={note.kind} className="font-sans text-[12.5px] leading-snug mt-2" style={{ color: 'var(--text-secondary)' }}>
+              {note.kind === 'no_text' ? t.notTranscribed
+                : note.kind === 'transcribing' ? t.partlyTranscribed(note.ocr, note.whole)
+                  : note.translated === 0 ? t.notTranslated : t.partlyTranslated(note.translated, note.translatable)}
+            </p>
+          );
+        })}
       </div>
       <div className="flex-1 min-h-0 overflow-y-auto" style={{ overscrollBehavior: 'contain' }}>
         {results.map(r => (
@@ -2548,9 +2649,6 @@ function PanelContent({
       </div>
     );
   }
-  if (panel === 'save') {
-    return <SavePanel page={r.currentPage} book={r.book} url={shareUrl} />;
-  }
   if (panel === 'history') {
     return <RevisionHistoryPanel page={r.currentPage} book={r.book} />;
   }
@@ -2565,6 +2663,7 @@ function PanelContent({
       <BookSearchPanel
         bookId={r.book.id}
         onGoTo={(pid, q) => { onClose(); r.goToPage(pid, q ? { highlight: q } : undefined); }}
+        pageIdForNumber={(n) => r.pageList.find((p) => p.page_number === n)?.id}
       />
     );
   }
@@ -2670,9 +2769,16 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
   const headerTitle = localizedTitle(r.book, siteLocale);
 
   const [leftPanel, setLeftPanel] = useState<LeftPanel>(null);
+  const pageLike = usePageLike(r.currentPageId);
   const togglePanel = useCallback((p: Exclude<LeftPanel, null>) => {
     setLeftPanel(prev => (prev === p ? null : p));
   }, []);
+  // Count each opening of Contents and of Search this book, from the rail or the
+  // phone dock alike (#804 item 5).
+  useEffect(() => {
+    if (leftPanel === 'contents') trackEvent('contents_open', { bookId: r.book.id });
+    else if (leftPanel === 'search') trackEvent('book_search_open', { bookId: r.book.id });
+  }, [leftPanel, r.book.id]);
 
   // The site menu is not a reader panel. The panels answer questions about
   // this book; this one is how you leave it, so it takes the whole screen
@@ -2911,7 +3017,12 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
   // leader's position (this is what dragged the zoom anchor around).
   const syncLock = useRef<{ from: string; at: number } | null>(null);
   const zoomingUntil = useRef(0);
+  // Read through a ref so syncFrom keeps one identity for the panes' onScroll.
+  const linkScrollRef = useRef(r.settings.linkScroll);
+  linkScrollRef.current = r.settings.linkScroll;
   const syncFrom = useCallback((from: 'scan' | 'ocr' | 'en' | 'translit') => {
+    // The reader turned linked scrolling off in Settings: each pane is its own (#1282).
+    if (!linkScrollRef.current) return;
     const panes: Record<string, HTMLDivElement | null> = {
       scan: scanScrollRef.current, ocr: ocrRef.current,
       translit: translitRef.current, en: enRef.current,
@@ -3142,17 +3253,10 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
    * in the column until revealView has put it there.
    */
   const pickPane = (key: PhonePane) => {
+    trackEvent('pane_switch', { pane: key, bookId: r.book.id });
     pendingJump.current = key;
     r.revealView(key, !!(scan.display || witness));
   };
-  // The cookie banner is fixed to the bottom of the screen and sat on top of
-  // the phone dock on a first visit — a new reader could not tap a single
-  // tool until they had answered it (#5062). Tell it how far to stand off.
-  useEffect(() => {
-    const root = document.documentElement;
-    root.style.setProperty('--sl-bottom-dock', isDesktop ? '0px' : `${MOBILE_TOOLBAR_H}px`);
-    return () => { root.style.removeProperty('--sl-bottom-dock'); };
-  }, [isDesktop]);
   const sheetOpen = !!leftPanel && !isDesktop;
   /**
    * Whether the sheet's list runs on past its bottom edge. On a 568px phone
@@ -3612,6 +3716,13 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
   const traceActive = traceOn && traceEligible;
   const traceDisabledReason = traceShown && showingSpanish ? t.panes.traceEnglishOnly : undefined;
 
+  // Pair the transcription's blocks with the translation's (#1283): hover one
+  // and its partner lights. Off while Trace is on (it owns clicks in the text),
+  // while editing, and on a paired critical edition.
+  const holdSyncForPairJump = useCallback(() => { zoomingUntil.current = Date.now() + 300; }, []);
+  useBlockPairing(ocrRef, enRef, r.views.ocr && r.views.en && !editing && !paired && !traceActive && isDesktop,
+    r.currentPageId, holdSyncForPairJump);
+
   const translitEligible = hasNonLatinScript(r.book.language) && !!r.currentPage.ocr?.data && facing?.role !== 'translation';
   const deepzoomManifest = (r.currentPage as unknown as { deepzoom?: DeepZoomManifest }).deepzoom;
   const [deepzoomInline, setDeepzoomInline] = useState(false);
@@ -3661,7 +3772,12 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
     ro.observe(el);
     panesObserver.current = ro;
   }, []);
-  const scanPaneWidth = scanPaneShown && textPaneCount > 0 && !stackWideLeaf && panesBox
+  // Scan and ONE text pane split the width evenly: a map or a plate beside
+  // its text wants room to zoom into, not a column cut to the page's shape
+  // (Derek, 2026-11-29, #1336). Three or more panes keep the shaped column.
+  const scanPaneWidth = scanPaneShown && textPaneCount === 1 && !stackWideLeaf && panesBox
+    ? Math.round(panesBox.w / 2)
+    : scanPaneShown && textPaneCount > 0 && !stackWideLeaf && panesBox
     ? Math.round(Math.min(
         panesBox.w * SCAN_PANE_MAX_SHARE,
         Math.max(SCAN_PANE_MIN_W, (panesBox.h - SCAN_PANE_CHROME_Y) * layoutRatio + SCAN_PANE_CHROME_X),
@@ -3963,7 +4079,7 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
               nearest the top of the rail. Then the ways through the book,
               which you use to arrive rather than to work. Settings is last
               because you set it once. */}
-          <RailButton label={t.toolbar.save} active={leftPanel === 'save'} onClick={() => togglePanel('save')} icon={<Heart size={17} />} />
+          <RailButton label={t.toolbar.save} pressed={pageLike.liked} onClick={pageLike.toggle} icon={<LikeHeart liked={pageLike.liked} size={17} />} />
           <RailButton label={t.toolbar.share} active={leftPanel === 'share'} onClick={() => togglePanel('share')} icon={<Share2 size={17} />} />
           <RailButton label={t.toolbar.cite} active={leftPanel === 'cite'} onClick={() => togglePanel('cite')} icon={<Quote size={17} />} />
           <RailButton label={t.toolbar.download} active={leftPanel === 'downloads'} onClick={() => togglePanel('downloads')} icon={<Download size={17} />} />
@@ -4047,6 +4163,8 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
                       lensOn={lensOn}
                       onToggleLens={() => setLensOn(v => !v)}
                       onExpand={scan.native || witness ? () => setLightbox(true) : undefined}
+                      wheelMode={r.settings.scanWheel}
+                      onToggleWheelMode={() => r.updateSettings({ scanWheel: r.settings.scanWheel === 'zoom' ? 'scroll' : 'zoom' })}
                     />
                   )
                 }
@@ -4054,12 +4172,13 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
                 <CapsLabel as="h2" style={{ color: 'var(--text-muted)', letterSpacing: '0.16em' }}>{witness ? t.panes.tabletWitness : t.panes.originalScan}</CapsLabel>
                 {scanTabs}
               </PaneHeader>
+              {r.noTextReason && !witness && <NoTextLine reason={r.noTextReason} />}
               {/* `relative` because PageDeepZoomButton positions its control
                   and its inline viewer against the nearest positioned parent:
                   the tiled canvas fills this box, over the scan, while the
                   translation stays readable beside it. */}
               <div
-                className={`relative flex-1 min-h-0 overflow-hidden ${scanZoom > 1 ? '' : 'px-6 py-[22px]'}`}
+                className="relative flex-1 min-h-0 overflow-hidden"
                 data-no-page-swipe={scanZoom > 1 || lensOn ? '' : undefined}
               >
                 <ScanViewer
@@ -4067,6 +4186,11 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
                   book={r.book}
                   zoom={scanZoom}
                   onZoomChange={changeZoom}
+                  // The fitted page's margin is kept INSIDE the scroller, so the
+                  // pane does not grow (and re-fit the page) on the first zoom
+                  // step, which shifted the point under the pointer (#1336).
+                  fitInset={SCAN_FIT_INSET}
+                  wheelZooms={r.settings.scanWheel !== 'scroll'}
                   onMaxZoom={setScanZoomMax}
                   lensOn={lensOn}
                   scrollRef={scanScrollRef}
@@ -4503,6 +4627,7 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
                   onExpand={scan.native || witness ? () => setLightbox(true) : undefined}
                 />
               </div>
+              {r.noTextReason && !witness && <NoTextLine reason={r.noTextReason} />}
               {/* Zoom/pan and the lens need the touch stream, so keep those
                   gestures from also turning the page. Full-bleed: the pane is
                   as wide as the phone and as tall as the page's own shape —
@@ -4882,6 +5007,8 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
             onTogglePanel={togglePanel}
             stripVisible={stripVisible}
             onToggleStrip={toggleStrip}
+            liked={pageLike.liked}
+            onToggleLike={pageLike.toggle}
           />
         </div>
       </div>

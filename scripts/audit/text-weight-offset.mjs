@@ -24,6 +24,7 @@
  */
 import fs from 'node:fs';
 import { MongoClient } from 'mongodb';
+import { fetchMindingErara } from '../lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 const args = process.argv.slice(2);
 const flag = (n, d) => { const i = args.indexOf(`--${n}`); return i === -1 ? d : args[i + 1]; };
@@ -42,7 +43,7 @@ function pearson(x, y) {
 }
 async function headSize(url) {
   for (let a = 0; a < 3; a++) {
-    try { const r = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(20000) }); const n = Number(r.headers.get('content-length')); if (r.ok && n) return n; } catch { /* retry */ }
+    try { const r = await fetchMindingErara(url, { method: 'HEAD', signal: AbortSignal.timeout(20000) }); const n = Number(r.headers.get('content-length')); if (r.ok && n) return n; } catch { /* retry */ }
   }
   return null;
 }

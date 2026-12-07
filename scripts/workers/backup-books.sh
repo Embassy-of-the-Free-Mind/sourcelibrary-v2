@@ -62,7 +62,8 @@ for spec in books:400000000 deleted_books:10000000; do
 done
 if [ -n "$SHORT" ]; then
   log "ERROR: dump below size floor: $SHORT"
-  curl -s -m 15 -H "Priority: high" -H "Title: books mongodump below size floor" -d "backup-books.sh on main: $SHORT(#8225)" https://ntfy.sh/sourcelibrary-uptime >/dev/null || true
+  for NTFY_LIB in "$(cd "$(dirname "$0")" 2>/dev/null && pwd)/../lib/ntfy.sh" /root/sourcelibrary/scripts/lib/ntfy.sh /data/scratch/sl/sourcelibrary/scripts/lib/ntfy.sh; do [ -f "$NTFY_LIB" ] && break; done  # alarm topic + token (#444)
+  bash "$NTFY_LIB" -s -m 15 -H "Priority: high" -H "Title: books mongodump below size floor" -d "backup-books.sh on main: $SHORT(#8225)" >/dev/null || true
   exit 1
 fi
 

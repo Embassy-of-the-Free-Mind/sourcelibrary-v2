@@ -1,0 +1,2698 @@
+{
+ "source": "PostHog EU project 148667 (second round, #822)",
+ "exported": "2026-11-24",
+ "range": {
+  "from": "2026-06-01",
+  "to": "2026-11-24"
+ },
+ "note": "Browser language and country of loads, main site. by_language and by_country: 2026-09-01 to 2026-11-23. by_language_month: reader-like loads with a click, June to November, cells of 15 or more. next_page_label: presses of the next-page arrow on the scan, June to November, by the label the browser showed; a label in a language the site has no interface for (the site has en, es, la, nl, zh) means the reader was using the browser's own translator. reader-like = a phone, or a referrer from another site, or a utm_source in the address (the rule in the first learnings doc). \"clicked\" = the load had at least one autocapture click. A load is one full page load (one PostHog session) until the visitor pressed Accept.",
+ "by_language": {
+  "query": "select lang, count() loads, countIf((dev='Mobile' or ref not in ('$direct','sourcelibrary.org','www.sourcelibrary.org') or utm!='')) reader_like, countIf((dev='Mobile' or ref not in ('$direct','sourcelibrary.org','www.sourcelibrary.org') or utm!='') and clicks>0) clicked, countIf((dev='Mobile' or ref not in ('$direct','sourcelibrary.org','www.sourcelibrary.org') or utm!='') and secs>=30) s30, round(sumIf(secs,(dev='Mobile' or ref not in ('$direct','sourcelibrary.org','www.sourcelibrary.org') or utm!='') and clicks>0)/3600,1) engaged_hours, countIf(not (dev='Mobile' or ref not in ('$direct','sourcelibrary.org','www.sourcelibrary.org') or utm!='') and clicks>0) desktop_direct_clicked from (select properties.$session_id sid, argMinIf(lower(substring(coalesce(properties.$browser_language,''),1,2)), timestamp, event='$pageview') lang, argMinIf(properties.$device_type, timestamp, event='$pageview') dev, argMinIf(coalesce(properties.$geoip_country_code,''), timestamp, event='$pageview') cc, argMinIf(properties.$referring_domain, timestamp, event='$pageview') ref, argMinIf(extract(properties.$current_url, '[?&]utm_source=([A-Za-z0-9_.-]+)'), timestamp, event='$pageview') utm, argMinIf(properties.$pathname, timestamp, event='$pageview') path, countIf(event='$pageview') pv, countIf(event='$autocapture') clicks, least(dateDiff('second', min(timestamp), max(timestamp)), 1800) secs from events where properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp >= '2026-09-01' and timestamp < '2026-11-24' and event in ('$pageview','$autocapture','$pageleave','$rageclick') and properties.$session_id is not null group by sid having pv>0) group by lang order by clicked desc limit 40",
+  "rows": [
+   {
+    "lang": "en",
+    "loads": 311869,
+    "reader_like": 27889,
+    "clicked": 12253,
+    "s30": 9372,
+    "engaged_hours": 941,
+    "desktop_direct_clicked": 9824
+   },
+   {
+    "lang": "ru",
+    "loads": 10841,
+    "reader_like": 7673,
+    "clicked": 3676,
+    "s30": 2783,
+    "engaged_hours": 281.4,
+    "desktop_direct_clicked": 1851
+   },
+   {
+    "lang": "es",
+    "loads": 10930,
+    "reader_like": 7167,
+    "clicked": 3553,
+    "s30": 2925,
+    "engaged_hours": 369.8,
+    "desktop_direct_clicked": 1648
+   },
+   {
+    "lang": "zh",
+    "loads": 21555,
+    "reader_like": 2020,
+    "clicked": 1070,
+    "s30": 833,
+    "engaged_hours": 101.2,
+    "desktop_direct_clicked": 1096
+   },
+   {
+    "lang": "fr",
+    "loads": 2003,
+    "reader_like": 1275,
+    "clicked": 748,
+    "s30": 552,
+    "engaged_hours": 59.5,
+    "desktop_direct_clicked": 362
+   },
+   {
+    "lang": "ar",
+    "loads": 1302,
+    "reader_like": 1088,
+    "clicked": 706,
+    "s30": 491,
+    "engaged_hours": 67.7,
+    "desktop_direct_clicked": 131
+   },
+   {
+    "lang": "pt",
+    "loads": 1725,
+    "reader_like": 1103,
+    "clicked": 645,
+    "s30": 489,
+    "engaged_hours": 60.9,
+    "desktop_direct_clicked": 312
+   },
+   {
+    "lang": "de",
+    "loads": 1757,
+    "reader_like": 1128,
+    "clicked": 618,
+    "s30": 439,
+    "engaged_hours": 39.4,
+    "desktop_direct_clicked": 366
+   },
+   {
+    "lang": "nl",
+    "loads": 1988,
+    "reader_like": 1093,
+    "clicked": 615,
+    "s30": 502,
+    "engaged_hours": 79.1,
+    "desktop_direct_clicked": 525
+   },
+   {
+    "lang": "it",
+    "loads": 1340,
+    "reader_like": 909,
+    "clicked": 511,
+    "s30": 420,
+    "engaged_hours": 40.8,
+    "desktop_direct_clicked": 223
+   },
+   {
+    "lang": "uk",
+    "loads": 1529,
+    "reader_like": 1283,
+    "clicked": 499,
+    "s30": 368,
+    "engaged_hours": 31.3,
+    "desktop_direct_clicked": 133
+   },
+   {
+    "lang": "tr",
+    "loads": 1092,
+    "reader_like": 551,
+    "clicked": 316,
+    "s30": 229,
+    "engaged_hours": 23.6,
+    "desktop_direct_clicked": 259
+   },
+   {
+    "lang": "fa",
+    "loads": 487,
+    "reader_like": 467,
+    "clicked": 307,
+    "s30": 200,
+    "engaged_hours": 21.4,
+    "desktop_direct_clicked": 17
+   },
+   {
+    "lang": "pl",
+    "loads": 501,
+    "reader_like": 330,
+    "clicked": 187,
+    "s30": 146,
+    "engaged_hours": 17.6,
+    "desktop_direct_clicked": 79
+   },
+   {
+    "lang": "sv",
+    "loads": 434,
+    "reader_like": 176,
+    "clicked": 121,
+    "s30": 96,
+    "engaged_hours": 18,
+    "desktop_direct_clicked": 155
+   },
+   {
+    "lang": "ja",
+    "loads": 374,
+    "reader_like": 259,
+    "clicked": 120,
+    "s30": 80,
+    "engaged_hours": 5.9,
+    "desktop_direct_clicked": 44
+   },
+   {
+    "lang": "ro",
+    "loads": 178,
+    "reader_like": 166,
+    "clicked": 118,
+    "s30": 95,
+    "engaged_hours": 20.1,
+    "desktop_direct_clicked": 8
+   },
+   {
+    "lang": "ko",
+    "loads": 468,
+    "reader_like": 215,
+    "clicked": 118,
+    "s30": 86,
+    "engaged_hours": 5.9,
+    "desktop_direct_clicked": 122
+   },
+   {
+    "lang": "id",
+    "loads": 190,
+    "reader_like": 165,
+    "clicked": 91,
+    "s30": 67,
+    "engaged_hours": 3.3,
+    "desktop_direct_clicked": 15
+   },
+   {
+    "lang": "vi",
+    "loads": 122,
+    "reader_like": 92,
+    "clicked": 52,
+    "s30": 35,
+    "engaged_hours": 1.7,
+    "desktop_direct_clicked": 9
+   },
+   {
+    "lang": "cs",
+    "loads": 116,
+    "reader_like": 84,
+    "clicked": 49,
+    "s30": 37,
+    "engaged_hours": 3.1,
+    "desktop_direct_clicked": 13
+   },
+   {
+    "lang": "bg",
+    "loads": 129,
+    "reader_like": 81,
+    "clicked": 42,
+    "s30": 36,
+    "engaged_hours": 4.2,
+    "desktop_direct_clicked": 15
+   },
+   {
+    "lang": "nb",
+    "loads": 251,
+    "reader_like": 65,
+    "clicked": 41,
+    "s30": 23,
+    "engaged_hours": 3,
+    "desktop_direct_clicked": 50
+   },
+   {
+    "lang": "hu",
+    "loads": 84,
+    "reader_like": 63,
+    "clicked": 41,
+    "s30": 28,
+    "engaged_hours": 2.3,
+    "desktop_direct_clicked": 12
+   },
+   {
+    "lang": "el",
+    "loads": 120,
+    "reader_like": 71,
+    "clicked": 40,
+    "s30": 35,
+    "engaged_hours": 3.2,
+    "desktop_direct_clicked": 25
+   },
+   {
+    "lang": "he",
+    "loads": 89,
+    "reader_like": 73,
+    "clicked": 35,
+    "s30": 24,
+    "engaged_hours": 2.1,
+    "desktop_direct_clicked": 8
+   },
+   {
+    "lang": "ca",
+    "loads": 92,
+    "reader_like": 51,
+    "clicked": 31,
+    "s30": 17,
+    "engaged_hours": 1.7,
+    "desktop_direct_clicked": 9
+   },
+   {
+    "lang": "da",
+    "loads": 105,
+    "reader_like": 57,
+    "clicked": 30,
+    "s30": 22,
+    "engaged_hours": 3,
+    "desktop_direct_clicked": 26
+   },
+   {
+    "lang": "fi",
+    "loads": 65,
+    "reader_like": 43,
+    "clicked": 23,
+    "s30": 17,
+    "engaged_hours": 2.5,
+    "desktop_direct_clicked": 12
+   },
+   {
+    "lang": "hr",
+    "loads": 48,
+    "reader_like": 40,
+    "clicked": 21,
+    "s30": 19,
+    "engaged_hours": 1.6,
+    "desktop_direct_clicked": 5
+   },
+   {
+    "lang": "sr",
+    "loads": 48,
+    "reader_like": 45,
+    "clicked": 21,
+    "s30": 16,
+    "engaged_hours": 1.8,
+    "desktop_direct_clicked": 3
+   },
+   {
+    "lang": "sk",
+    "loads": 66,
+    "reader_like": 42,
+    "clicked": 19,
+    "s30": 13,
+    "engaged_hours": 1.5,
+    "desktop_direct_clicked": 13
+   },
+   {
+    "lang": "sl",
+    "loads": 35,
+    "reader_like": 21,
+    "clicked": 17,
+    "s30": 17,
+    "engaged_hours": 2.7,
+    "desktop_direct_clicked": 13
+   },
+   {
+    "lang": "uz",
+    "loads": 35,
+    "reader_like": 34,
+    "clicked": 17,
+    "s30": 13,
+    "engaged_hours": 1.4,
+    "desktop_direct_clicked": 0
+   },
+   {
+    "lang": "th",
+    "loads": 31,
+    "reader_like": 29,
+    "clicked": 17,
+    "s30": 7,
+    "engaged_hours": 1,
+    "desktop_direct_clicked": 1
+   },
+   {
+    "lang": "lt",
+    "loads": 27,
+    "reader_like": 27,
+    "clicked": 16,
+    "s30": 11,
+    "engaged_hours": 1.7,
+    "desktop_direct_clicked": 0
+   },
+   {
+    "lang": "lv",
+    "loads": 20,
+    "reader_like": 17,
+    "clicked": 12,
+    "s30": 8,
+    "engaged_hours": 1.7,
+    "desktop_direct_clicked": 1
+   },
+   {
+    "lang": "et",
+    "loads": 23,
+    "reader_like": 16,
+    "clicked": 11,
+    "s30": 4,
+    "engaged_hours": 0.6,
+    "desktop_direct_clicked": 0
+   },
+   {
+    "lang": "sq",
+    "loads": 15,
+    "reader_like": 15,
+    "clicked": 9,
+    "s30": 7,
+    "engaged_hours": 0.1,
+    "desktop_direct_clicked": 0
+   },
+   {
+    "lang": "si",
+    "loads": 12,
+    "reader_like": 9,
+    "clicked": 7,
+    "s30": 6,
+    "engaged_hours": 0.8,
+    "desktop_direct_clicked": 3
+   }
+  ]
+ },
+ "by_country": {
+  "query": "select cc, count() loads, countIf((dev='Mobile' or ref not in ('$direct','sourcelibrary.org','www.sourcelibrary.org') or utm!='')) reader_like, countIf((dev='Mobile' or ref not in ('$direct','sourcelibrary.org','www.sourcelibrary.org') or utm!='') and clicks>0) clicked, round(sumIf(secs,(dev='Mobile' or ref not in ('$direct','sourcelibrary.org','www.sourcelibrary.org') or utm!='') and clicks>0)/3600,1) engaged_hours from (select properties.$session_id sid, argMinIf(lower(substring(coalesce(properties.$browser_language,''),1,2)), timestamp, event='$pageview') lang, argMinIf(properties.$device_type, timestamp, event='$pageview') dev, argMinIf(coalesce(properties.$geoip_country_code,''), timestamp, event='$pageview') cc, argMinIf(properties.$referring_domain, timestamp, event='$pageview') ref, argMinIf(extract(properties.$current_url, '[?&]utm_source=([A-Za-z0-9_.-]+)'), timestamp, event='$pageview') utm, argMinIf(properties.$pathname, timestamp, event='$pageview') path, countIf(event='$pageview') pv, countIf(event='$autocapture') clicks, least(dateDiff('second', min(timestamp), max(timestamp)), 1800) secs from events where properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp >= '2026-09-01' and timestamp < '2026-11-24' and event in ('$pageview','$autocapture','$pageleave','$rageclick') and properties.$session_id is not null group by sid having pv>0) group by cc order by clicked desc limit 60",
+  "rows": [
+   {
+    "cc": "US",
+    "loads": 140385,
+    "reader_like": 14401,
+    "clicked": 5134,
+    "engaged_hours": 434.3
+   },
+   {
+    "cc": "NL",
+    "loads": 5304,
+    "reader_like": 2692,
+    "clicked": 1429,
+    "engaged_hours": 138.8
+   },
+   {
+    "cc": "MX",
+    "loads": 8822,
+    "reader_like": 2905,
+    "clicked": 1309,
+    "engaged_hours": 151.9
+   },
+   {
+    "cc": "DE",
+    "loads": 7660,
+    "reader_like": 2351,
+    "clicked": 1260,
+    "engaged_hours": 82.5
+   },
+   {
+    "cc": "IN",
+    "loads": 4594,
+    "reader_like": 1825,
+    "clicked": 1083,
+    "engaged_hours": 60.6
+   },
+   {
+    "cc": "GB",
+    "loads": 8986,
+    "reader_like": 1858,
+    "clicked": 990,
+    "engaged_hours": 77.4
+   },
+   {
+    "cc": "ES",
+    "loads": 6173,
+    "reader_like": 1824,
+    "clicked": 889,
+    "engaged_hours": 86.8
+   },
+   {
+    "cc": "UA",
+    "loads": 3320,
+    "reader_like": 1812,
+    "clicked": 711,
+    "engaged_hours": 45.1
+   },
+   {
+    "cc": "CN",
+    "loads": 23795,
+    "reader_like": 1417,
+    "clicked": 665,
+    "engaged_hours": 45
+   },
+   {
+    "cc": "CA",
+    "loads": 3961,
+    "reader_like": 1229,
+    "clicked": 617,
+    "engaged_hours": 49
+   },
+   {
+    "cc": "IT",
+    "loads": 3305,
+    "reader_like": 1123,
+    "clicked": 608,
+    "engaged_hours": 48.4
+   },
+   {
+    "cc": "BR",
+    "loads": 26884,
+    "reader_like": 1020,
+    "clicked": 562,
+    "engaged_hours": 53.4
+   },
+   {
+    "cc": "FR",
+    "loads": 4693,
+    "reader_like": 980,
+    "clicked": 527,
+    "engaged_hours": 41.9
+   },
+   {
+    "cc": "PL",
+    "loads": 1602,
+    "reader_like": 895,
+    "clicked": 465,
+    "engaged_hours": 29.1
+   },
+   {
+    "cc": "RU",
+    "loads": 2255,
+    "reader_like": 787,
+    "clicked": 430,
+    "engaged_hours": 48.9
+   },
+   {
+    "cc": "TR",
+    "loads": 3715,
+    "reader_like": 739,
+    "clicked": 417,
+    "engaged_hours": 30.9
+   },
+   {
+    "cc": "AR",
+    "loads": 6702,
+    "reader_like": 708,
+    "clicked": 373,
+    "engaged_hours": 32.6
+   },
+   {
+    "cc": "CO",
+    "loads": 16410,
+    "reader_like": 675,
+    "clicked": 326,
+    "engaged_hours": 32.7
+   },
+   {
+    "cc": "AU",
+    "loads": 6374,
+    "reader_like": 546,
+    "clicked": 308,
+    "engaged_hours": 21.2
+   },
+   {
+    "cc": "CL",
+    "loads": 1929,
+    "reader_like": 676,
+    "clicked": 306,
+    "engaged_hours": 29
+   },
+   {
+    "cc": "ID",
+    "loads": 4785,
+    "reader_like": 468,
+    "clicked": 286,
+    "engaged_hours": 18.4
+   },
+   {
+    "cc": "SE",
+    "loads": 1103,
+    "reader_like": 466,
+    "clicked": 278,
+    "engaged_hours": 29.1
+   },
+   {
+    "cc": "KZ",
+    "loads": 1123,
+    "reader_like": 652,
+    "clicked": 278,
+    "engaged_hours": 14.7
+   },
+   {
+    "cc": "JP",
+    "loads": 987,
+    "reader_like": 475,
+    "clicked": 255,
+    "engaged_hours": 25.8
+   },
+   {
+    "cc": "EG",
+    "loads": 618,
+    "reader_like": 383,
+    "clicked": 217,
+    "engaged_hours": 14.1
+   },
+   {
+    "cc": "PT",
+    "loads": 954,
+    "reader_like": 378,
+    "clicked": 209,
+    "engaged_hours": 18.3
+   },
+   {
+    "cc": "SA",
+    "loads": 1599,
+    "reader_like": 326,
+    "clicked": 196,
+    "engaged_hours": 11.4
+   },
+   {
+    "cc": "IR",
+    "loads": 389,
+    "reader_like": 315,
+    "clicked": 194,
+    "engaged_hours": 15.1
+   },
+   {
+    "cc": "BY",
+    "loads": 719,
+    "reader_like": 446,
+    "clicked": 192,
+    "engaged_hours": 13.2
+   },
+   {
+    "cc": "PK",
+    "loads": 1984,
+    "reader_like": 287,
+    "clicked": 179,
+    "engaged_hours": 12.4
+   },
+   {
+    "cc": "CH",
+    "loads": 639,
+    "reader_like": 361,
+    "clicked": 179,
+    "engaged_hours": 16.7
+   },
+   {
+    "cc": "IL",
+    "loads": 967,
+    "reader_like": 334,
+    "clicked": 178,
+    "engaged_hours": 14.1
+   },
+   {
+    "cc": "DZ",
+    "loads": 675,
+    "reader_like": 271,
+    "clicked": 170,
+    "engaged_hours": 22.3
+   },
+   {
+    "cc": "IQ",
+    "loads": 392,
+    "reader_like": 277,
+    "clicked": 170,
+    "engaged_hours": 16.8
+   },
+   {
+    "cc": "RO",
+    "loads": 530,
+    "reader_like": 308,
+    "clicked": 168,
+    "engaged_hours": 13.5
+   },
+   {
+    "cc": "BE",
+    "loads": 895,
+    "reader_like": 308,
+    "clicked": 167,
+    "engaged_hours": 20.7
+   },
+   {
+    "cc": "FI",
+    "loads": 430,
+    "reader_like": 294,
+    "clicked": 166,
+    "engaged_hours": 17.4
+   },
+   {
+    "cc": "EC",
+    "loads": 10636,
+    "reader_like": 240,
+    "clicked": 159,
+    "engaged_hours": 18.2
+   },
+   {
+    "cc": "NG",
+    "loads": 447,
+    "reader_like": 207,
+    "clicked": 154,
+    "engaged_hours": 13.1
+   },
+   {
+    "cc": "PE",
+    "loads": 756,
+    "reader_like": 258,
+    "clicked": 154,
+    "engaged_hours": 13.9
+   },
+   {
+    "cc": "MA",
+    "loads": 551,
+    "reader_like": 238,
+    "clicked": 154,
+    "engaged_hours": 9
+   },
+   {
+    "cc": "KR",
+    "loads": 583,
+    "reader_like": 264,
+    "clicked": 143,
+    "engaged_hours": 8
+   },
+   {
+    "cc": "AE",
+    "loads": 769,
+    "reader_like": 267,
+    "clicked": 130,
+    "engaged_hours": 7.6
+   },
+   {
+    "cc": "BD",
+    "loads": 3696,
+    "reader_like": 166,
+    "clicked": 123,
+    "engaged_hours": 6.6
+   },
+   {
+    "cc": "ZA",
+    "loads": 1604,
+    "reader_like": 219,
+    "clicked": 122,
+    "engaged_hours": 9.4
+   },
+   {
+    "cc": "CZ",
+    "loads": 386,
+    "reader_like": 239,
+    "clicked": 121,
+    "engaged_hours": 6.3
+   },
+   {
+    "cc": "CY",
+    "loads": 286,
+    "reader_like": 194,
+    "clicked": 119,
+    "engaged_hours": 19.8
+   },
+   {
+    "cc": "RS",
+    "loads": 645,
+    "reader_like": 222,
+    "clicked": 119,
+    "engaged_hours": 9.1
+   },
+   {
+    "cc": "LV",
+    "loads": 367,
+    "reader_like": 218,
+    "clicked": 114,
+    "engaged_hours": 13.1
+   },
+   {
+    "cc": "IE",
+    "loads": 719,
+    "reader_like": 205,
+    "clicked": 109,
+    "engaged_hours": 7
+   },
+   {
+    "cc": "AT",
+    "loads": 507,
+    "reader_like": 218,
+    "clicked": 109,
+    "engaged_hours": 9.1
+   },
+   {
+    "cc": "SG",
+    "loads": 3264,
+    "reader_like": 187,
+    "clicked": 105,
+    "engaged_hours": 7.3
+   },
+   {
+    "cc": "GR",
+    "loads": 329,
+    "reader_like": 180,
+    "clicked": 101,
+    "engaged_hours": 7.9
+   },
+   {
+    "cc": "VN",
+    "loads": 3441,
+    "reader_like": 200,
+    "clicked": 100,
+    "engaged_hours": 4.1
+   },
+   {
+    "cc": "UZ",
+    "loads": 308,
+    "reader_like": 197,
+    "clicked": 99,
+    "engaged_hours": 7.3
+   },
+   {
+    "cc": "BG",
+    "loads": 554,
+    "reader_like": 190,
+    "clicked": 97,
+    "engaged_hours": 7.3
+   },
+   {
+    "cc": "LT",
+    "loads": 414,
+    "reader_like": 206,
+    "clicked": 88,
+    "engaged_hours": 8.9
+   },
+   {
+    "cc": "NO",
+    "loads": 441,
+    "reader_like": 156,
+    "clicked": 86,
+    "engaged_hours": 8.9
+   },
+   {
+    "cc": "GE",
+    "loads": 364,
+    "reader_like": 189,
+    "clicked": 78,
+    "engaged_hours": 3.5
+   },
+   {
+    "cc": "TH",
+    "loads": 1580,
+    "reader_like": 171,
+    "clicked": 75,
+    "engaged_hours": 4.5
+   }
+  ]
+ },
+ "by_language_month": {
+  "query": "select formatDateTime(toStartOfMonth(t),'%Y-%m') ym, lang, countIf(clicks>0) clicked from (select sid, lang, clicks, dev, ref, utm, t from (select properties.$session_id sid, min(timestamp) t, argMinIf(lower(substring(coalesce(properties.$browser_language,''),1,2)), timestamp, event='$pageview') lang, argMinIf(properties.$device_type, timestamp, event='$pageview') dev, argMinIf(properties.$referring_domain, timestamp, event='$pageview') ref, argMinIf(extract(properties.$current_url, '[?&]utm_source=([A-Za-z0-9_.-]+)'), timestamp, event='$pageview') utm, countIf(event='$pageview') pv, countIf(event='$autocapture') clicks from events where properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp>='2026-06-01' and timestamp<'2026-11-24' and event in ('$pageview','$autocapture') and properties.$session_id is not null group by sid having pv>0) where (dev='Mobile' or ref not in ('$direct','sourcelibrary.org','www.sourcelibrary.org') or utm!='')) group by ym, lang having clicked>=15 order by ym, clicked desc limit 500",
+  "rows": [
+   {
+    "ym": "2026-06",
+    "lang": "es",
+    "clicked": 6162
+   },
+   {
+    "ym": "2026-06",
+    "lang": "en",
+    "clicked": 2079
+   },
+   {
+    "ym": "2026-06",
+    "lang": "pt",
+    "clicked": 210
+   },
+   {
+    "ym": "2026-06",
+    "lang": "nl",
+    "clicked": 91
+   },
+   {
+    "ym": "2026-06",
+    "lang": "fr",
+    "clicked": 76
+   },
+   {
+    "ym": "2026-06",
+    "lang": "it",
+    "clicked": 46
+   },
+   {
+    "ym": "2026-06",
+    "lang": "de",
+    "clicked": 40
+   },
+   {
+    "ym": "2026-06",
+    "lang": "ca",
+    "clicked": 30
+   },
+   {
+    "ym": "2026-06",
+    "lang": "ru",
+    "clicked": 22
+   },
+   {
+    "ym": "2026-06",
+    "lang": "zh",
+    "clicked": 21
+   },
+   {
+    "ym": "2026-07",
+    "lang": "es",
+    "clicked": 3359
+   },
+   {
+    "ym": "2026-07",
+    "lang": "en",
+    "clicked": 2759
+   },
+   {
+    "ym": "2026-07",
+    "lang": "nl",
+    "clicked": 119
+   },
+   {
+    "ym": "2026-07",
+    "lang": "de",
+    "clicked": 94
+   },
+   {
+    "ym": "2026-07",
+    "lang": "pt",
+    "clicked": 82
+   },
+   {
+    "ym": "2026-07",
+    "lang": "it",
+    "clicked": 72
+   },
+   {
+    "ym": "2026-07",
+    "lang": "fr",
+    "clicked": 70
+   },
+   {
+    "ym": "2026-07",
+    "lang": "tr",
+    "clicked": 63
+   },
+   {
+    "ym": "2026-07",
+    "lang": "zh",
+    "clicked": 45
+   },
+   {
+    "ym": "2026-07",
+    "lang": "ru",
+    "clicked": 44
+   },
+   {
+    "ym": "2026-07",
+    "lang": "sv",
+    "clicked": 26
+   },
+   {
+    "ym": "2026-07",
+    "lang": "ca",
+    "clicked": 23
+   },
+   {
+    "ym": "2026-07",
+    "lang": "pl",
+    "clicked": 17
+   },
+   {
+    "ym": "2026-07",
+    "lang": "he",
+    "clicked": 15
+   },
+   {
+    "ym": "2026-08",
+    "lang": "es",
+    "clicked": 2267
+   },
+   {
+    "ym": "2026-08",
+    "lang": "en",
+    "clicked": 1920
+   },
+   {
+    "ym": "2026-08",
+    "lang": "nl",
+    "clicked": 799
+   },
+   {
+    "ym": "2026-08",
+    "lang": "ru",
+    "clicked": 656
+   },
+   {
+    "ym": "2026-08",
+    "lang": "fr",
+    "clicked": 106
+   },
+   {
+    "ym": "2026-08",
+    "lang": "tr",
+    "clicked": 95
+   },
+   {
+    "ym": "2026-08",
+    "lang": "it",
+    "clicked": 88
+   },
+   {
+    "ym": "2026-08",
+    "lang": "zh",
+    "clicked": 81
+   },
+   {
+    "ym": "2026-08",
+    "lang": "pt",
+    "clicked": 72
+   },
+   {
+    "ym": "2026-08",
+    "lang": "de",
+    "clicked": 54
+   },
+   {
+    "ym": "2026-08",
+    "lang": "ca",
+    "clicked": 19
+   },
+   {
+    "ym": "2026-08",
+    "lang": "ar",
+    "clicked": 18
+   },
+   {
+    "ym": "2026-08",
+    "lang": "pl",
+    "clicked": 16
+   },
+   {
+    "ym": "2026-08",
+    "lang": "uk",
+    "clicked": 15
+   },
+   {
+    "ym": "2026-09",
+    "lang": "en",
+    "clicked": 1943
+   },
+   {
+    "ym": "2026-09",
+    "lang": "es",
+    "clicked": 1426
+   },
+   {
+    "ym": "2026-09",
+    "lang": "zh",
+    "clicked": 235
+   },
+   {
+    "ym": "2026-09",
+    "lang": "nl",
+    "clicked": 190
+   },
+   {
+    "ym": "2026-09",
+    "lang": "pt",
+    "clicked": 106
+   },
+   {
+    "ym": "2026-09",
+    "lang": "fr",
+    "clicked": 102
+   },
+   {
+    "ym": "2026-09",
+    "lang": "ru",
+    "clicked": 100
+   },
+   {
+    "ym": "2026-09",
+    "lang": "tr",
+    "clicked": 79
+   },
+   {
+    "ym": "2026-09",
+    "lang": "it",
+    "clicked": 50
+   },
+   {
+    "ym": "2026-09",
+    "lang": "de",
+    "clicked": 49
+   },
+   {
+    "ym": "2026-09",
+    "lang": "ar",
+    "clicked": 46
+   },
+   {
+    "ym": "2026-09",
+    "lang": "ja",
+    "clicked": 25
+   },
+   {
+    "ym": "2026-09",
+    "lang": "pl",
+    "clicked": 23
+   },
+   {
+    "ym": "2026-09",
+    "lang": "fa",
+    "clicked": 15
+   },
+   {
+    "ym": "2026-10",
+    "lang": "en",
+    "clicked": 3516
+   },
+   {
+    "ym": "2026-10",
+    "lang": "es",
+    "clicked": 1125
+   },
+   {
+    "ym": "2026-10",
+    "lang": "ru",
+    "clicked": 693
+   },
+   {
+    "ym": "2026-10",
+    "lang": "zh",
+    "clicked": 412
+   },
+   {
+    "ym": "2026-10",
+    "lang": "ar",
+    "clicked": 327
+   },
+   {
+    "ym": "2026-10",
+    "lang": "fr",
+    "clicked": 284
+   },
+   {
+    "ym": "2026-10",
+    "lang": "pt",
+    "clicked": 177
+   },
+   {
+    "ym": "2026-10",
+    "lang": "nl",
+    "clicked": 173
+   },
+   {
+    "ym": "2026-10",
+    "lang": "de",
+    "clicked": 165
+   },
+   {
+    "ym": "2026-10",
+    "lang": "it",
+    "clicked": 137
+   },
+   {
+    "ym": "2026-10",
+    "lang": "fa",
+    "clicked": 125
+   },
+   {
+    "ym": "2026-10",
+    "lang": "tr",
+    "clicked": 108
+   },
+   {
+    "ym": "2026-10",
+    "lang": "uk",
+    "clicked": 68
+   },
+   {
+    "ym": "2026-10",
+    "lang": "pl",
+    "clicked": 60
+   },
+   {
+    "ym": "2026-10",
+    "lang": "ja",
+    "clicked": 47
+   },
+   {
+    "ym": "2026-10",
+    "lang": "ko",
+    "clicked": 43
+   },
+   {
+    "ym": "2026-10",
+    "lang": "id",
+    "clicked": 35
+   },
+   {
+    "ym": "2026-10",
+    "lang": "ro",
+    "clicked": 26
+   },
+   {
+    "ym": "2026-10",
+    "lang": "vi",
+    "clicked": 24
+   },
+   {
+    "ym": "2026-10",
+    "lang": "hu",
+    "clicked": 21
+   },
+   {
+    "ym": "2026-10",
+    "lang": "sv",
+    "clicked": 16
+   },
+   {
+    "ym": "2026-11",
+    "lang": "en",
+    "clicked": 6794
+   },
+   {
+    "ym": "2026-11",
+    "lang": "ru",
+    "clicked": 2883
+   },
+   {
+    "ym": "2026-11",
+    "lang": "es",
+    "clicked": 1002
+   },
+   {
+    "ym": "2026-11",
+    "lang": "uk",
+    "clicked": 428
+   },
+   {
+    "ym": "2026-11",
+    "lang": "zh",
+    "clicked": 423
+   },
+   {
+    "ym": "2026-11",
+    "lang": "de",
+    "clicked": 404
+   },
+   {
+    "ym": "2026-11",
+    "lang": "pt",
+    "clicked": 362
+   },
+   {
+    "ym": "2026-11",
+    "lang": "fr",
+    "clicked": 362
+   },
+   {
+    "ym": "2026-11",
+    "lang": "ar",
+    "clicked": 333
+   },
+   {
+    "ym": "2026-11",
+    "lang": "it",
+    "clicked": 324
+   },
+   {
+    "ym": "2026-11",
+    "lang": "nl",
+    "clicked": 252
+   },
+   {
+    "ym": "2026-11",
+    "lang": "fa",
+    "clicked": 167
+   },
+   {
+    "ym": "2026-11",
+    "lang": "tr",
+    "clicked": 129
+   },
+   {
+    "ym": "2026-11",
+    "lang": "pl",
+    "clicked": 104
+   },
+   {
+    "ym": "2026-11",
+    "lang": "sv",
+    "clicked": 91
+   },
+   {
+    "ym": "2026-11",
+    "lang": "ro",
+    "clicked": 89
+   },
+   {
+    "ym": "2026-11",
+    "lang": "ko",
+    "clicked": 67
+   },
+   {
+    "ym": "2026-11",
+    "lang": "id",
+    "clicked": 51
+   },
+   {
+    "ym": "2026-11",
+    "lang": "ja",
+    "clicked": 48
+   },
+   {
+    "ym": "2026-11",
+    "lang": "bg",
+    "clicked": 40
+   },
+   {
+    "ym": "2026-11",
+    "lang": "cs",
+    "clicked": 32
+   },
+   {
+    "ym": "2026-11",
+    "lang": "nb",
+    "clicked": 27
+   },
+   {
+    "ym": "2026-11",
+    "lang": "vi",
+    "clicked": 25
+   },
+   {
+    "ym": "2026-11",
+    "lang": "el",
+    "clicked": 23
+   },
+   {
+    "ym": "2026-11",
+    "lang": "he",
+    "clicked": 22
+   },
+   {
+    "ym": "2026-11",
+    "lang": "da",
+    "clicked": 17
+   },
+   {
+    "ym": "2026-11",
+    "lang": "sr",
+    "clicked": 16
+   },
+   {
+    "ym": "2026-11",
+    "lang": "sl",
+    "clicked": 15
+   },
+   {
+    "ym": "2026-11",
+    "lang": "hu",
+    "clicked": 15
+   }
+  ]
+ },
+ "language_country": {
+  "query": "select lower(substring(coalesce(properties.$browser_language,''),1,2)) lang, coalesce(properties.$geoip_country_code,'') cc, countIf((properties.$device_type = 'Mobile' or properties.$referring_domain not in ('$direct','sourcelibrary.org','www.sourcelibrary.org') or extract(properties.$current_url, '[?&]utm_source=([A-Za-z0-9_.-]+)') != '')) reader_like from events where event='$pageview' and properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp >= '2026-09-01' and timestamp < '2026-11-24' group by lang, cc having reader_like>=30 order by reader_like desc limit 150",
+  "rows": [
+   {
+    "lang": "en",
+    "cc": "US",
+    "reader_like": 14790
+   },
+   {
+    "lang": "es",
+    "cc": "MX",
+    "reader_like": 3537
+   },
+   {
+    "lang": "en",
+    "cc": "IN",
+    "reader_like": 2132
+   },
+   {
+    "lang": "en",
+    "cc": "GB",
+    "reader_like": 1890
+   },
+   {
+    "lang": "es",
+    "cc": "ES",
+    "reader_like": 1771
+   },
+   {
+    "lang": "zh",
+    "cc": "CN",
+    "reader_like": 1658
+   },
+   {
+    "lang": "en",
+    "cc": "NL",
+    "reader_like": 1403
+   },
+   {
+    "lang": "en",
+    "cc": "CA",
+    "reader_like": 1401
+   },
+   {
+    "lang": "nl",
+    "cc": "NL",
+    "reader_like": 1378
+   },
+   {
+    "lang": "pt",
+    "cc": "BR",
+    "reader_like": 1204
+   },
+   {
+    "lang": "ru",
+    "cc": "RU",
+    "reader_like": 1110
+   },
+   {
+    "lang": "uk",
+    "cc": "UA",
+    "reader_like": 1105
+   },
+   {
+    "lang": "it",
+    "cc": "IT",
+    "reader_like": 1084
+   },
+   {
+    "lang": "ru",
+    "cc": "DE",
+    "reader_like": 1003
+   },
+   {
+    "lang": "de",
+    "cc": "DE",
+    "reader_like": 942
+   },
+   {
+    "lang": "es",
+    "cc": "AR",
+    "reader_like": 928
+   },
+   {
+    "lang": "ru",
+    "cc": "UA",
+    "reader_like": 883
+   },
+   {
+    "lang": "es",
+    "cc": "CL",
+    "reader_like": 826
+   },
+   {
+    "lang": "ru",
+    "cc": "NL",
+    "reader_like": 770
+   },
+   {
+    "lang": "zh",
+    "cc": "US",
+    "reader_like": 742
+   },
+   {
+    "lang": "es",
+    "cc": "CO",
+    "reader_like": 719
+   },
+   {
+    "lang": "ru",
+    "cc": "KZ",
+    "reader_like": 667
+   },
+   {
+    "lang": "tr",
+    "cc": "TR",
+    "reader_like": 645
+   },
+   {
+    "lang": "en",
+    "cc": "AU",
+    "reader_like": 637
+   },
+   {
+    "lang": "fr",
+    "cc": "FR",
+    "reader_like": 634
+   },
+   {
+    "lang": "ru",
+    "cc": "US",
+    "reader_like": 602
+   },
+   {
+    "lang": "en",
+    "cc": "DE",
+    "reader_like": 575
+   },
+   {
+    "lang": "en",
+    "cc": "MX",
+    "reader_like": 525
+   },
+   {
+    "lang": "ru",
+    "cc": "BY",
+    "reader_like": 499
+   },
+   {
+    "lang": "ro",
+    "cc": "CY",
+    "reader_like": 429
+   },
+   {
+    "lang": "en",
+    "cc": "NG",
+    "reader_like": 414
+   },
+   {
+    "lang": "zh",
+    "cc": "JP",
+    "reader_like": 408
+   },
+   {
+    "lang": "pl",
+    "cc": "PL",
+    "reader_like": 402
+   },
+   {
+    "lang": "en",
+    "cc": "PK",
+    "reader_like": 391
+   },
+   {
+    "lang": "ar",
+    "cc": "IQ",
+    "reader_like": 369
+   },
+   {
+    "lang": "es",
+    "cc": "US",
+    "reader_like": 351
+   },
+   {
+    "lang": "ru",
+    "cc": "PL",
+    "reader_like": 349
+   },
+   {
+    "lang": "en",
+    "cc": "ID",
+    "reader_like": 329
+   },
+   {
+    "lang": "es",
+    "cc": "EC",
+    "reader_like": 325
+   },
+   {
+    "lang": "en",
+    "cc": "ES",
+    "reader_like": 311
+   },
+   {
+    "lang": "en",
+    "cc": "FR",
+    "reader_like": 308
+   },
+   {
+    "lang": "fa",
+    "cc": "IR",
+    "reader_like": 308
+   },
+   {
+    "lang": "en",
+    "cc": "IR",
+    "reader_like": 288
+   },
+   {
+    "lang": "en",
+    "cc": "ZA",
+    "reader_like": 284
+   },
+   {
+    "lang": "ru",
+    "cc": "GB",
+    "reader_like": 280
+   },
+   {
+    "lang": "sv",
+    "cc": "SE",
+    "reader_like": 274
+   },
+   {
+    "lang": "en",
+    "cc": "IT",
+    "reader_like": 263
+   },
+   {
+    "lang": "ar",
+    "cc": "DZ",
+    "reader_like": 263
+   },
+   {
+    "lang": "en",
+    "cc": "PL",
+    "reader_like": 259
+   },
+   {
+    "lang": "ja",
+    "cc": "JP",
+    "reader_like": 252
+   },
+   {
+    "lang": "ru",
+    "cc": "FI",
+    "reader_like": 251
+   },
+   {
+    "lang": "es",
+    "cc": "PE",
+    "reader_like": 249
+   },
+   {
+    "lang": "ru",
+    "cc": "FR",
+    "reader_like": 247
+   },
+   {
+    "lang": "en",
+    "cc": "EG",
+    "reader_like": 241
+   },
+   {
+    "lang": "ar",
+    "cc": "SA",
+    "reader_like": 232
+   },
+   {
+    "lang": "ko",
+    "cc": "KR",
+    "reader_like": 221
+   },
+   {
+    "lang": "ru",
+    "cc": "LV",
+    "reader_like": 211
+   },
+   {
+    "lang": "ru",
+    "cc": "ES",
+    "reader_like": 211
+   },
+   {
+    "lang": "en",
+    "cc": "BD",
+    "reader_like": 205
+   },
+   {
+    "lang": "en",
+    "cc": "RO",
+    "reader_like": 205
+   },
+   {
+    "lang": "en",
+    "cc": "AE",
+    "reader_like": 201
+   },
+   {
+    "lang": "en",
+    "cc": "UA",
+    "reader_like": 200
+   },
+   {
+    "lang": "es",
+    "cc": "UY",
+    "reader_like": 200
+   },
+   {
+    "lang": "pt",
+    "cc": "PT",
+    "reader_like": 198
+   },
+   {
+    "lang": "ru",
+    "cc": "SE",
+    "reader_like": 194
+   },
+   {
+    "lang": "en",
+    "cc": "IE",
+    "reader_like": 186
+   },
+   {
+    "lang": "en",
+    "cc": "MY",
+    "reader_like": 186
+   },
+   {
+    "lang": "en",
+    "cc": "SE",
+    "reader_like": 174
+   },
+   {
+    "lang": "ru",
+    "cc": "IL",
+    "reader_like": 174
+   },
+   {
+    "lang": "ru",
+    "cc": "UZ",
+    "reader_like": 172
+   },
+   {
+    "lang": "id",
+    "cc": "ID",
+    "reader_like": 171
+   },
+   {
+    "lang": "en",
+    "cc": "SA",
+    "reader_like": 170
+   },
+   {
+    "lang": "en",
+    "cc": "SG",
+    "reader_like": 169
+   },
+   {
+    "lang": "fr",
+    "cc": "TN",
+    "reader_like": 163
+   },
+   {
+    "lang": "en",
+    "cc": "IL",
+    "reader_like": 162
+   },
+   {
+    "lang": "de",
+    "cc": "CH",
+    "reader_like": 161
+   },
+   {
+    "lang": "en",
+    "cc": "CO",
+    "reader_like": 159
+   },
+   {
+    "lang": "es",
+    "cc": "VE",
+    "reader_like": 158
+   },
+   {
+    "lang": "ar",
+    "cc": "EG",
+    "reader_like": 154
+   },
+   {
+    "lang": "en",
+    "cc": "TR",
+    "reader_like": 148
+   },
+   {
+    "lang": "en",
+    "cc": "ET",
+    "reader_like": 142
+   },
+   {
+    "lang": "nl",
+    "cc": "BE",
+    "reader_like": 141
+   },
+   {
+    "lang": "en",
+    "cc": "RS",
+    "reader_like": 140
+   },
+   {
+    "lang": "ru",
+    "cc": "GE",
+    "reader_like": 135
+   },
+   {
+    "lang": "en",
+    "cc": "JO",
+    "reader_like": 134
+   },
+   {
+    "lang": "en",
+    "cc": "BE",
+    "reader_like": 133
+   },
+   {
+    "lang": "en",
+    "cc": "PH",
+    "reader_like": 129
+   },
+   {
+    "lang": "en",
+    "cc": "CH",
+    "reader_like": 126
+   },
+   {
+    "lang": "en",
+    "cc": "PT",
+    "reader_like": 126
+   },
+   {
+    "lang": "de",
+    "cc": "AT",
+    "reader_like": 126
+   },
+   {
+    "lang": "fa",
+    "cc": "DE",
+    "reader_like": 125
+   },
+   {
+    "lang": "en",
+    "cc": "IQ",
+    "reader_like": 125
+   },
+   {
+    "lang": "en",
+    "cc": "CN",
+    "reader_like": 124
+   },
+   {
+    "lang": "ru",
+    "cc": "AM",
+    "reader_like": 123
+   },
+   {
+    "lang": "es",
+    "cc": "BO",
+    "reader_like": 121
+   },
+   {
+    "lang": "fr",
+    "cc": "MA",
+    "reader_like": 119
+   },
+   {
+    "lang": "en",
+    "cc": "GR",
+    "reader_like": 119
+   },
+   {
+    "lang": "ar",
+    "cc": "US",
+    "reader_like": 118
+   },
+   {
+    "lang": "es",
+    "cc": "CR",
+    "reader_like": 117
+   },
+   {
+    "lang": "ru",
+    "cc": "EE",
+    "reader_like": 115
+   },
+   {
+    "lang": "en",
+    "cc": "KE",
+    "reader_like": 112
+   },
+   {
+    "lang": "en",
+    "cc": "CR",
+    "reader_like": 111
+   },
+   {
+    "lang": "en",
+    "cc": "NZ",
+    "reader_like": 109
+   },
+   {
+    "lang": "fr",
+    "cc": "DZ",
+    "reader_like": 108
+   },
+   {
+    "lang": "en",
+    "cc": "LT",
+    "reader_like": 107
+   },
+   {
+    "lang": "fr",
+    "cc": "CA",
+    "reader_like": 105
+   },
+   {
+    "lang": "en",
+    "cc": "MK",
+    "reader_like": 102
+   },
+   {
+    "lang": "uk",
+    "cc": "DE",
+    "reader_like": 101
+   },
+   {
+    "lang": "en",
+    "cc": "MA",
+    "reader_like": 100
+   },
+   {
+    "lang": "ru",
+    "cc": "CZ",
+    "reader_like": 98
+   },
+   {
+    "lang": "bg",
+    "cc": "BG",
+    "reader_like": 98
+   },
+   {
+    "lang": "ar",
+    "cc": "YE",
+    "reader_like": 97
+   },
+   {
+    "lang": "cs",
+    "cc": "CZ",
+    "reader_like": 96
+   },
+   {
+    "lang": "ru",
+    "cc": "LT",
+    "reader_like": 96
+   },
+   {
+    "lang": "en",
+    "cc": "BR",
+    "reader_like": 93
+   },
+   {
+    "lang": "en",
+    "cc": "FI",
+    "reader_like": 93
+   },
+   {
+    "lang": "ru",
+    "cc": "TR",
+    "reader_like": 92
+   },
+   {
+    "lang": "en",
+    "cc": "TH",
+    "reader_like": 91
+   },
+   {
+    "lang": "vi",
+    "cc": "VN",
+    "reader_like": 91
+   },
+   {
+    "lang": "fr",
+    "cc": "BE",
+    "reader_like": 90
+   },
+   {
+    "lang": "en",
+    "cc": "JP",
+    "reader_like": 87
+   },
+   {
+    "lang": "en",
+    "cc": "TZ",
+    "reader_like": 84
+   },
+   {
+    "lang": "fr",
+    "cc": "CM",
+    "reader_like": 84
+   },
+   {
+    "lang": "en",
+    "cc": "PR",
+    "reader_like": 80
+   },
+   {
+    "lang": "ro",
+    "cc": "RO",
+    "reader_like": 80
+   },
+   {
+    "lang": "ru",
+    "cc": "CH",
+    "reader_like": 79
+   },
+   {
+    "lang": "ru",
+    "cc": "RS",
+    "reader_like": 79
+   },
+   {
+    "lang": "ar",
+    "cc": "DE",
+    "reader_like": 79
+   },
+   {
+    "lang": "ru",
+    "cc": "IT",
+    "reader_like": 77
+   },
+   {
+    "lang": "fr",
+    "cc": "GN",
+    "reader_like": 76
+   },
+   {
+    "lang": "en",
+    "cc": "NO",
+    "reader_like": 75
+   },
+   {
+    "lang": "fa",
+    "cc": "AF",
+    "reader_like": 75
+   },
+   {
+    "lang": "el",
+    "cc": "GR",
+    "reader_like": 74
+   },
+   {
+    "lang": "es",
+    "cc": "PA",
+    "reader_like": 73
+   },
+   {
+    "lang": "ru",
+    "cc": "KG",
+    "reader_like": 73
+   },
+   {
+    "lang": "en",
+    "cc": "KZ",
+    "reader_like": 72
+   },
+   {
+    "lang": "he",
+    "cc": "IL",
+    "reader_like": 72
+   },
+   {
+    "lang": "ru",
+    "cc": "RO",
+    "reader_like": 72
+   },
+   {
+    "lang": "zh",
+    "cc": "TW",
+    "reader_like": 71
+   },
+   {
+    "lang": "ru",
+    "cc": "AE",
+    "reader_like": 70
+   },
+   {
+    "lang": "en",
+    "cc": "AL",
+    "reader_like": 68
+   },
+   {
+    "lang": "nb",
+    "cc": "NO",
+    "reader_like": 68
+   },
+   {
+    "lang": "en",
+    "cc": "AT",
+    "reader_like": 67
+   },
+   {
+    "lang": "ru",
+    "cc": "ID",
+    "reader_like": 67
+   },
+   {
+    "lang": "ru",
+    "cc": "AT",
+    "reader_like": 66
+   },
+   {
+    "lang": "en",
+    "cc": "MM",
+    "reader_like": 66
+   },
+   {
+    "lang": "en",
+    "cc": "AF",
+    "reader_like": 66
+   },
+   {
+    "lang": "ru",
+    "cc": "TH",
+    "reader_like": 66
+   },
+   {
+    "lang": "en",
+    "cc": "DZ",
+    "reader_like": 66
+   },
+   {
+    "lang": "en",
+    "cc": "CL",
+    "reader_like": 64
+   }
+  ]
+ },
+ "site_locale_use": {
+  "query": "select extract(properties.$pathname,'^/(es|la|nl|zh)(?:/|$)') prefix, extract(properties.$current_url,'[?&]lang=([a-z]{2})') langparam, count() loads, countIf((properties.$device_type = 'Mobile' or properties.$referring_domain not in ('$direct','sourcelibrary.org','www.sourcelibrary.org') or extract(properties.$current_url, '[?&]utm_source=([A-Za-z0-9_.-]+)') != '')) reader_like from events where event='$pageview' and properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp >= '2026-09-01' and timestamp < '2026-11-24' group by prefix, langparam order by reader_like desc limit 40",
+  "rows": [
+   {
+    "prefix": "",
+    "langparam": "",
+    "loads": 372460,
+    "reader_like": 67590
+   },
+   {
+    "prefix": "es",
+    "langparam": "",
+    "loads": 13030,
+    "reader_like": 2630
+   },
+   {
+    "prefix": "la",
+    "langparam": "",
+    "loads": 790,
+    "reader_like": 537
+   },
+   {
+    "prefix": "",
+    "langparam": "la",
+    "loads": 3102,
+    "reader_like": 343
+   },
+   {
+    "prefix": "zh",
+    "langparam": "",
+    "loads": 415,
+    "reader_like": 266
+   },
+   {
+    "prefix": "",
+    "langparam": "es",
+    "loads": 3090,
+    "reader_like": 191
+   },
+   {
+    "prefix": "",
+    "langparam": "nl",
+    "loads": 2835,
+    "reader_like": 125
+   },
+   {
+    "prefix": "",
+    "langparam": "en",
+    "loads": 20,
+    "reader_like": 15
+   },
+   {
+    "prefix": "nl",
+    "langparam": "",
+    "loads": 42,
+    "reader_like": 15
+   },
+   {
+    "prefix": "",
+    "langparam": "zh",
+    "loads": 2661,
+    "reader_like": 13
+   },
+   {
+    "prefix": "",
+    "langparam": "ar",
+    "loads": 1,
+    "reader_like": 1
+   },
+   {
+    "prefix": "",
+    "langparam": "fr",
+    "loads": 1,
+    "reader_like": 0
+   }
+  ]
+ },
+ "next_page_label": {
+  "query": "select extract(elements_chain, 'attr__aria-label=\"([^\"]+)\"') aria, count() presses, uniq(properties.$session_id) loads, uniq(extract(properties.$pathname, '^(?:/[a-z]{2})?/book/([^/?#]+)')) books, countIf(match(properties.$pathname,'^/(es|la|nl|zh)/') or match(properties.$current_url,'[?&]lang=')) with_site_locale, topK(2)(lower(substring(coalesce(properties.$browser_language,''),1,2))) blang from events where event='$autocapture' and properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp>='2026-06-01' and timestamp<'2026-11-24' and match(properties.$pathname,'^(/[a-z]{2})?/book/[^/]+/(page|read)') and match(substring(elements_chain,1,position(elements_chain,':attr__')),'^button\\\\.-translate-y-.*\\\\.right-[0-9]') group by aria order by presses desc limit 70",
+  "rows": [
+   {
+    "aria": "Next page",
+    "presses": 102746,
+    "loads": 8486,
+    "books": 4435,
+    "with_site_locale": 3858,
+    "blang": [
+     "en",
+     "es"
+    ]
+   },
+   {
+    "aria": "Página siguiente",
+    "presses": 4782,
+    "loads": 857,
+    "books": 692,
+    "with_site_locale": 1997,
+    "blang": [
+     "es",
+     "en"
+    ]
+   },
+   {
+    "aria": "Следующая страница",
+    "presses": 4301,
+    "loads": 461,
+    "books": 353,
+    "with_site_locale": 18,
+    "blang": [
+     "ru",
+     "uk"
+    ]
+   },
+   {
+    "aria": "下一页",
+    "presses": 1808,
+    "loads": 129,
+    "books": 126,
+    "with_site_locale": 713,
+    "blang": [
+     "zh",
+     "ko"
+    ]
+   },
+   {
+    "aria": "Pagina sequens",
+    "presses": 1768,
+    "loads": 99,
+    "books": 87,
+    "with_site_locale": 1768,
+    "blang": [
+     "en",
+     "es"
+    ]
+   },
+   {
+    "aria": "Наступна сторінка",
+    "presses": 1152,
+    "loads": 57,
+    "books": 70,
+    "with_site_locale": 4,
+    "blang": [
+     "uk",
+     "ru"
+    ]
+   },
+   {
+    "aria": "Page suivante",
+    "presses": 1108,
+    "loads": 56,
+    "books": 48,
+    "with_site_locale": 7,
+    "blang": [
+     "fr",
+     "de"
+    ]
+   },
+   {
+    "aria": "الصفحة التالية",
+    "presses": 937,
+    "loads": 63,
+    "books": 36,
+    "with_site_locale": 51,
+    "blang": [
+     "ar",
+     "fr"
+    ]
+   },
+   {
+    "aria": "Próxima página",
+    "presses": 745,
+    "loads": 77,
+    "books": 72,
+    "with_site_locale": 3,
+    "blang": [
+     "pt",
+     "en"
+    ]
+   },
+   {
+    "aria": "Nächste Seite",
+    "presses": 632,
+    "loads": 17,
+    "books": 26,
+    "with_site_locale": 0,
+    "blang": [
+     "de",
+     "en"
+    ]
+   },
+   {
+    "aria": "Sonraki sayfa",
+    "presses": 537,
+    "loads": 35,
+    "books": 43,
+    "with_site_locale": 27,
+    "blang": [
+     "tr"
+    ]
+   },
+   {
+    "aria": "Pagina successiva",
+    "presses": 481,
+    "loads": 37,
+    "books": 27,
+    "with_site_locale": 2,
+    "blang": [
+     "it"
+    ]
+   },
+   {
+    "aria": "صفحه بعد",
+    "presses": 185,
+    "loads": 26,
+    "books": 20,
+    "with_site_locale": 18,
+    "blang": [
+     "de",
+     "fa"
+    ]
+   },
+   {
+    "aria": "Następna strona",
+    "presses": 150,
+    "loads": 4,
+    "books": 4,
+    "with_site_locale": 0,
+    "blang": [
+     "pl"
+    ]
+   },
+   {
+    "aria": "次のページ",
+    "presses": 127,
+    "loads": 8,
+    "books": 9,
+    "with_site_locale": 0,
+    "blang": [
+     "ja"
+    ]
+   },
+   {
+    "aria": "Volgende pagina",
+    "presses": 120,
+    "loads": 10,
+    "books": 13,
+    "with_site_locale": 16,
+    "blang": [
+     "nl",
+     "en"
+    ]
+   },
+   {
+    "aria": "Halaman berikutnya",
+    "presses": 95,
+    "loads": 10,
+    "books": 7,
+    "with_site_locale": 38,
+    "blang": [
+     "en",
+     "id"
+    ]
+   },
+   {
+    "aria": "다음 페이지",
+    "presses": 69,
+    "loads": 7,
+    "books": 8,
+    "with_site_locale": 0,
+    "blang": [
+     "ko"
+    ]
+   },
+   {
+    "aria": "下一頁",
+    "presses": 57,
+    "loads": 5,
+    "books": 3,
+    "with_site_locale": 0,
+    "blang": [
+     "zh",
+     "en"
+    ]
+   },
+   {
+    "aria": "Следующая ссылка",
+    "presses": 43,
+    "loads": 1,
+    "books": 1,
+    "with_site_locale": 43,
+    "blang": [
+     "ru"
+    ]
+   },
+   {
+    "aria": "Keyingi sahifa",
+    "presses": 33,
+    "loads": 2,
+    "books": 3,
+    "with_site_locale": 12,
+    "blang": [
+     "ru"
+    ]
+   },
+   {
+    "aria": "Další stránka",
+    "presses": 25,
+    "loads": 2,
+    "books": 2,
+    "with_site_locale": 0,
+    "blang": [
+     "cs"
+    ]
+   },
+   {
+    "aria": "Nästa sida",
+    "presses": 18,
+    "loads": 2,
+    "books": 1,
+    "with_site_locale": 0,
+    "blang": [
+     "sv"
+    ]
+   },
+   {
+    "aria": "Halaman seterusnya",
+    "presses": 12,
+    "loads": 1,
+    "books": 1,
+    "with_site_locale": 0,
+    "blang": [
+     "ms"
+    ]
+   },
+   {
+    "aria": "Следваща страница",
+    "presses": 10,
+    "loads": 5,
+    "books": 5,
+    "with_site_locale": 0,
+    "blang": [
+     "bg",
+     "en"
+    ]
+   },
+   {
+    "aria": "หน้าถัดไป",
+    "presses": 10,
+    "loads": 1,
+    "books": 1,
+    "with_site_locale": 0,
+    "blang": [
+     "en"
+    ]
+   },
+   {
+    "aria": "Järgmine leht",
+    "presses": 9,
+    "loads": 1,
+    "books": 1,
+    "with_site_locale": 0,
+    "blang": [
+     "et"
+    ]
+   },
+   {
+    "aria": "Pagina următoare",
+    "presses": 7,
+    "loads": 1,
+    "books": 1,
+    "with_site_locale": 0,
+    "blang": [
+     "ro"
+    ]
+   },
+   {
+    "aria": "अगला पृष्ठ",
+    "presses": 7,
+    "loads": 3,
+    "books": 3,
+    "with_site_locale": 0,
+    "blang": [
+     "en"
+    ]
+   },
+   {
+    "aria": "Trang tiếp theo",
+    "presses": 6,
+    "loads": 1,
+    "books": 2,
+    "with_site_locale": 0,
+    "blang": [
+     "vi"
+    ]
+   },
+   {
+    "aria": "עמוד הבא",
+    "presses": 5,
+    "loads": 1,
+    "books": 1,
+    "with_site_locale": 0,
+    "blang": [
+     "he"
+    ]
+   },
+   {
+    "aria": "ඊළඟ පිටුව",
+    "presses": 4,
+    "loads": 2,
+    "books": 3,
+    "with_site_locale": 0,
+    "blang": [
+     "si"
+    ]
+   },
+   {
+    "aria": "Последовательности страниц",
+    "presses": 3,
+    "loads": 1,
+    "books": 2,
+    "with_site_locale": 3,
+    "blang": [
+     "ru"
+    ]
+   },
+   {
+    "aria": "Sequências de página",
+    "presses": 3,
+    "loads": 2,
+    "books": 2,
+    "with_site_locale": 3,
+    "blang": [
+     "pt"
+    ]
+   },
+   {
+    "aria": "Seitensequenzen",
+    "presses": 3,
+    "loads": 1,
+    "books": 1,
+    "with_site_locale": 3,
+    "blang": [
+     "de"
+    ]
+   },
+   {
+    "aria": "Seuraava sivu",
+    "presses": 2,
+    "loads": 1,
+    "books": 1,
+    "with_site_locale": 0,
+    "blang": [
+     "fi"
+    ]
+   },
+   {
+    "aria": "Pàgina següent",
+    "presses": 1,
+    "loads": 1,
+    "books": 1,
+    "with_site_locale": 0,
+    "blang": [
+     "es"
+    ]
+   },
+   {
+    "aria": "Clear search",
+    "presses": 1,
+    "loads": 1,
+    "books": 1,
+    "with_site_locale": 0,
+    "blang": [
+     "pt"
+    ]
+   },
+   {
+    "aria": "Paj kap vini an",
+    "presses": 1,
+    "loads": 1,
+    "books": 1,
+    "with_site_locale": 0,
+    "blang": [
+     "fr"
+    ]
+   }
+  ]
+ },
+ "translation_languages_served": {
+  "checked": "2026-11-24",
+  "source": "Mongo books, visible and pages_count > 0",
+  "live_books": 71375,
+  "english_books": 33938,
+  "english_pages": 5924919,
+  "spanish_books": 102,
+  "spanish_pages": 37613,
+  "chinese_books": 1,
+  "chinese_pages": 71,
+  "interface_languages": [
+   "en",
+   "es",
+   "la",
+   "nl",
+   "zh"
+  ]
+ },
+ "member_stated_languages": {
+  "source": "Mongo users.profile.preferredLanguageKey: the free-text \"preferred language\" answer on the welcome form, matched by language name (in English and in the language itself). Only counts are kept.",
+  "checked": "2026-11-24",
+  "members": 8808,
+  "answered": 2737,
+  "answers_naming_no_listed_language": 74,
+  "rows": [
+   {
+    "language": "English",
+    "members_naming_it": 1839,
+    "naming_only_it": 1090
+   },
+   {
+    "language": "Spanish",
+    "members_naming_it": 757,
+    "naming_only_it": 424
+   },
+   {
+    "language": "Russian",
+    "members_naming_it": 255,
+    "naming_only_it": 129
+   },
+   {
+    "language": "Dutch",
+    "members_naming_it": 165,
+    "naming_only_it": 53
+   },
+   {
+    "language": "French",
+    "members_naming_it": 142,
+    "naming_only_it": 30
+   },
+   {
+    "language": "German",
+    "members_naming_it": 110,
+    "naming_only_it": 15
+   },
+   {
+    "language": "Italian",
+    "members_naming_it": 99,
+    "naming_only_it": 22
+   },
+   {
+    "language": "Portuguese",
+    "members_naming_it": 87,
+    "naming_only_it": 35
+   },
+   {
+    "language": "Latin",
+    "members_naming_it": 50,
+    "naming_only_it": 4
+   },
+   {
+    "language": "Arabic",
+    "members_naming_it": 45,
+    "naming_only_it": 15
+   },
+   {
+    "language": "Chinese",
+    "members_naming_it": 34,
+    "naming_only_it": 12
+   },
+   {
+    "language": "Ukrainian",
+    "members_naming_it": 29,
+    "naming_only_it": 12
+   },
+   {
+    "language": "Greek",
+    "members_naming_it": 26,
+    "naming_only_it": 6
+   },
+   {
+    "language": "Turkish",
+    "members_naming_it": 24,
+    "naming_only_it": 11
+   },
+   {
+    "language": "Persian",
+    "members_naming_it": 19,
+    "naming_only_it": 9
+   },
+   {
+    "language": "Polish",
+    "members_naming_it": 14,
+    "naming_only_it": 6
+   },
+   {
+    "language": "Hindi",
+    "members_naming_it": 12,
+    "naming_only_it": 3
+   },
+   {
+    "language": "Indonesian",
+    "members_naming_it": 9,
+    "naming_only_it": 5
+   },
+   {
+    "language": "Hebrew",
+    "members_naming_it": 8,
+    "naming_only_it": 1
+   },
+   {
+    "language": "Romanian",
+    "members_naming_it": 8,
+    "naming_only_it": 0
+   },
+   {
+    "language": "Japanese",
+    "members_naming_it": 7,
+    "naming_only_it": 1
+   },
+   {
+    "language": "Catalan",
+    "members_naming_it": 5,
+    "naming_only_it": 1
+   },
+   {
+    "language": "Swedish",
+    "members_naming_it": 5,
+    "naming_only_it": 1
+   }
+  ]
+ }
+}

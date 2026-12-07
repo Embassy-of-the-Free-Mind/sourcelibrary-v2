@@ -29,7 +29,8 @@ export async function GET(
     }
 
     // If not found, try by URL-encoded name (for friendly URLs)
-    // Exact match first (indexed, 2ms) then case-insensitive fallback (625K scan, 20s)
+    // Exact match first (indexed, 2ms) then case-insensitive fallback (full scan,
+    // up to 29 s measured on Atlas in #704; capped at 8 s, a time-out answers 500)
     if (!entity) {
       const decodedName = decodeURIComponent(id);
       entity = await db.collection('entities').findOne(
@@ -37,7 +38,7 @@ export async function GET(
         { sort: { book_count: -1 } }
       ) ?? await db.collection('entities').findOne(
         { name: { $regex: `^${escapeRegex(decodedName)}$`, $options: 'i' } },
-        { sort: { book_count: -1 } }
+        { sort: { book_count: -1 }, maxTimeMS: 8000 }
       );
     }
 

@@ -13,8 +13,10 @@ import { workAliasTarget } from '@/lib/work-alias';
 import { authorUrl, bookUrl } from '@/lib/slugify';
 import { locusEdition } from '@/lib/locus-editions';
 import { jsonLdHtml } from '@/lib/json-ld';
+import { bookNodeId, personNodeId, workNodeId } from '@/lib/jsonld';
 import LocusJumpBox from '@/components/work/LocusJumpBox';
 import { isPublishedFirstTranslation } from '@/lib/book';
+import { workWikidataId, wikidataItemUrl } from '@/lib/work-wikidata';
 
 // Must be a finite number — `false` would cache a bad-render fallback forever
 // (e.g. the noindex metadata below) until the next deploy.
@@ -40,7 +42,7 @@ const EDITION_PROJECTION = {
   id: 1, slug: 1, title: 1, display_title: 1, author: 1, published: 1, year: 1,
   language: 1, original_language: 1, 'image_source.provider_name': 1,
   thumbnail_blob: 1, thumbnail: 1, image_display: 1, image_thumb: 1, pages_count: 1, pages_ocr: 1,
-  pages_translated: 1, resource_type: 1, work_title: 1, work_slug: 1,
+  pages_translated: 1, resource_type: 1, work_title: 1, work_slug: 1, work_id: 1,
   is_first_translation: 1,
 };
 
@@ -325,6 +327,17 @@ export default async function WorkPage({ params }: PageProps) {
   const title = canon ? canon.title : workTitleFromEditions(editions as TitledEdition[], id);
   const author = canon ? canon.author : workAuthorFromEditions(editions);
   const workSlug = canon ? canon.slug : (editions.find(e => e.work_slug)?.work_slug || id);
+  // The linked-data key differs from the display slug on purpose: the book page
+  // only knows an edition's work_id, so the node is keyed on what both sides
+  // hold — the canon slug, or else the editions' shared work_id (workNodeId).
+  const workKey = canon ? canon.slug : (mostCommon(editions.map(e => e.work_id)) || id);
+  // The Wikidata WORK item, when the work has exactly one checked id (#1689). The
+  // book pages point here with exampleOfWork, so this one link joins every edition
+  // to Wikidata as "an edition of that work".
+  const wikidataId = workWikidataId({
+    canonWorkIds: canon?.workIds,
+    editionWorkIds: editions.map(e => e.work_id),
+  });
   const libraries = [...new Set(
     [...editions, ...collected].map(e => e.image_source?.provider_name).filter(Boolean)
   )] as string[];
@@ -363,12 +376,15 @@ export default async function WorkPage({ params }: PageProps) {
           __html: jsonLdHtml({
             '@context': 'https://schema.org',
             '@type': 'CreativeWork',
+            '@id': workNodeId(workKey),
             name: title,
             url: `https://sourcelibrary.org/work/${workSlug}`,
+            ...(wikidataId ? { sameAs: wikidataItemUrl(wikidataId) } : {}),
             ...(canon ? { alternateName: canon.originalTitle, inLanguage: canon.originalLanguage } : {}),
-            ...(author ? { author: { '@type': 'Person', name: author } } : {}),
+            ...(author ? { author: { '@type': 'Person', name: author, ...(canon?.authorId ? { '@id': personNodeId(canon.authorId) } : {}) } } : {}),
             workExample: editions.slice(0, 10).map(b => ({
               '@type': 'Book',
+              '@id': bookNodeId(b.id),
               name: b.display_title || b.title,
               datePublished: b.published !== 'Unknown' ? b.published : undefined,
               url: `https://sourcelibrary.org${bookUrl(b)}`,
@@ -387,6 +403,16 @@ export default async function WorkPage({ params }: PageProps) {
             <Link href={canonAuthorUrl} className="text-stone-600 hover:text-stone-800 underline underline-offset-2">
               More by {canon!.author}
             </Link>
+          )}
+          {wikidataId && (
+            <a
+              href={wikidataItemUrl(wikidataId)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-stone-600 hover:text-stone-800 underline underline-offset-2"
+            >
+              Wikidata {wikidataId}
+            </a>
           )}
           {editions.filter(e => (e.pages_translated || 0) > 0).length >= 2 && (
             <Link

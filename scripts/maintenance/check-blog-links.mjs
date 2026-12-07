@@ -25,10 +25,23 @@
  *   --all                 Check every src/app/articles/⋆⋆/page.tsx, plus the
  *                         shortlinks in every source file under src/
  *   --base-url <url>      Target site (default https://sourcelibrary.org)
- *   --concurrency <n>     Parallel fetches (default 8)
+ *   --concurrency <n>     Requests in flight at once (default 4)
+ *   --per-minute <n>      Links started per minute (default 20, see below)
+ *   --retry-wait <sec>    Pause after the edge refuses a request (default 70)
  *
- * Exit codes: 0 = all links resolve (network warnings don't fail),
- *             1 = at least one broken link, 2 = usage error.
+ * Pacing (#1128). The edge's crawl brake answers with a challenge page (403)
+ * once one address asks for more than 60 book pages a minute, and one link can
+ * cost two or three loads (id to slug redirect, shortlink to page). At eight
+ * unpaced fetches this script tripped the brake every day: about 80% of its
+ * requests got the challenge page, which has no not-found title, so each of
+ * those links was counted as fine and the run passed without checking them.
+ * So: a link is fine only when the final answer is a 200 page without a
+ * not-found title; any other answer is "could not be checked"; and a run that
+ * could not check more than 5% of its links fails with its own exit code.
+ *
+ * Exit codes: 0 = all links resolve (up to 5% unchecked is a warning),
+ *             1 = at least one broken link, 2 = usage error,
+ *             3 = too many links could not be checked: the check did not run.
  *
  * No dependencies — safe to run in CI on fork PRs (no secrets needed).
  */
@@ -45,7 +58,10 @@ const getOpt = (name, dflt) => {
   return v;
 };
 const BASE_URL = (getOpt('--base-url', 'https://sourcelibrary.org')).replace(/\/$/, '');
-const CONCURRENCY = parseInt(getOpt('--concurrency', '8'), 10);
+const CONCURRENCY = parseInt(getOpt('--concurrency', '4'), 10);
+const GAP_MS = 60000 / Math.max(1, parseInt(getOpt('--per-minute', '20'), 10));
+const RETRY_WAIT_MS = 1000 * parseFloat(getOpt('--retry-wait', '70'));
+const UNCHECKED_SHARE_LIMIT = 0.05;
 const ALL = args.includes('--all');
 if (ALL) args.splice(args.indexOf('--all'), 1);
 
@@ -120,7 +136,24 @@ const NOT_FOUND = /<title>[^<]*(Book Not Found|Page Not Found|Image Not Found|Co
 const NOT_FOUND_BODY = '<title>Page Not Found</title>';
 const NEXT_REDIRECT = /NEXT_REDIRECT;replace;([^;]+);30[78]/;
 
+// One request starts every GAP_MS, whichever worker sends it. pauseAll() pushes
+// the next start back for every worker at once.
+let nextStart = 0;
+async function turn() {
+  const now = Date.now();
+  const at = Math.max(now, nextStart);
+  nextStart = at + GAP_MS;
+  if (at > now) await new Promise(r => setTimeout(r, at - now));
+}
+function pauseAll(ms) {
+  nextStart = Math.max(nextStart, Date.now() + ms);
+}
+
+/** The site did not answer with the page (a challenge, a refusal, a server error). */
+class Refused extends Error {}
+
 async function fetchBody(url, redirectsLeft = 3) {
+  await turn();
   const res = await fetch(url, {
     redirect: 'follow',
     signal: AbortSignal.timeout(25000),
@@ -129,6 +162,12 @@ async function fetchBody(url, redirectsLeft = 3) {
   // A hidden or missing book answers a real 404 (the shortlink's 302 lands on
   // it); the soft-404 title check below covers the routes that answer 200.
   if (res.status === 404) return NOT_FOUND_BODY;
+  // Anything else that is not the page says nothing about the link. A challenge
+  // page is a 403 with no not-found title, and it must never read as "ok".
+  if (!res.ok) {
+    const edge = res.headers.get('cf-mitigated');
+    throw new Refused(`answered ${res.status}${edge ? ` (edge ${edge})` : ''}, not the page`);
+  }
   const body = await res.text();
   const streamed = body.match(NEXT_REDIRECT);
   if (streamed && redirectsLeft > 0) {
@@ -146,10 +185,20 @@ async function checkLink(path) {
       return NOT_FOUND.test(body) ? 'broken' : 'ok';
     } catch (err) {
       if (attempt === 1) return `error: ${err.message || err}`;
-      await new Promise(r => setTimeout(r, 1500));
+      // A refusal means the edge is turning this address away: hold every
+      // worker back before the retry. Only a few times, so a run that is being
+      // refused throughout ends in minutes with exit 3, not hours later.
+      if (err instanceof Refused && longPausesLeft > 0) {
+        longPausesLeft--;
+        console.log(`  ${path}: ${err.message}; pausing ${Math.round(RETRY_WAIT_MS / 1000)} s`);
+        pauseAll(RETRY_WAIT_MS);
+      } else if (!(err instanceof Refused)) {
+        await new Promise(r => setTimeout(r, 1500));
+      }
     }
   }
 }
+let longPausesLeft = 3;
 
 const paths = [...links.keys()];
 const broken = [];
@@ -170,9 +219,10 @@ await Promise.all(
 );
 
 if (warnings.length > 0) {
-  console.log(`\n⚠ ${warnings.length} link(s) could not be checked (network):`);
+  console.log(`\n⚠ ${warnings.length} of ${links.size} link(s) could not be checked:`);
   for (const w of warnings) console.log(`  ${w}`);
 }
+const tooManyUnchecked = warnings.length / links.size > UNCHECKED_SHARE_LIMIT;
 
 if (broken.length > 0) {
   console.log(`\n✗ ${broken.length} BROKEN link(s):\n`);
@@ -187,4 +237,14 @@ if (broken.length > 0) {
   process.exit(1);
 }
 
-console.log(`\n✓ All ${links.size} links resolve.`);
+if (tooManyUnchecked) {
+  console.log(`\n✗ NOT CHECKED: ${warnings.length} of ${links.size} links got no page to judge (limit ${UNCHECKED_SHARE_LIMIT * 100}%).`);
+  console.log('This run says nothing about those links. If the answers were 403 or 429, the edge is');
+  console.log('refusing this address: lower --per-minute, or look for another job loading book pages');
+  console.log('from the same address at the same time.');
+  process.exit(3);
+}
+
+console.log(warnings.length > 0
+  ? `\n✓ ${links.size - warnings.length} of ${links.size} links resolve; ${warnings.length} could not be checked.`
+  : `\n✓ All ${links.size} links resolve.`);

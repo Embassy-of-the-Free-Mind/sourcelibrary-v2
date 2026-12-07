@@ -1,0 +1,147 @@
+{
+ "book_id": "6a26bbded6b178e5aad7f3c4",
+ "page_id": "6a26bbded6b178e5aad7f47b",
+ "title": "Compendium alchimiae",
+ "author": "Johannes",
+ "year": 1560,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 8,
+  "chars": 8481,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "initia",
+   "concept": "initiation"
+  },
+  {
+   "la": "anima",
+   "concept": "soul"
+  },
+  {
+   "la": "contemplatione",
+   "concept": "contemplatio"
+  },
+  {
+   "la": "magia",
+   "concept": "magic"
+  }
+ ],
+ "terms": [
+  {
+   "la": "alchimia",
+   "en": "alchemy"
+  },
+  {
+   "la": "sal armoniacus",
+   "en": "sal ammoniac"
+  },
+  {
+   "la": "argentum vivum",
+   "en": "quicksilver"
+  },
+  {
+   "la": "spiritus",
+   "en": "spirit"
+  },
+  {
+   "la": "corpus",
+   "en": "body"
+  },
+  {
+   "la": "anima",
+   "en": "soul"
+  },
+  {
+   "la": "animus",
+   "en": "mind"
+  },
+  {
+   "la": "exaltatio",
+   "en": "exaltation"
+  },
+  {
+   "la": "solvo",
+   "en": "dissolve"
+  },
+  {
+   "la": "resolvo",
+   "en": "resolve"
+  },
+  {
+   "la": "coagulo",
+   "en": "coagulate"
+  },
+  {
+   "la": "lapis",
+   "en": "stone"
+  },
+  {
+   "la": "medicina",
+   "en": "medicine"
+  },
+  {
+   "la": "alutel",
+   "en": "aludel"
+  },
+  {
+   "la": "balneum",
+   "en": "bath"
+  },
+  {
+   "la": "caldaria",
+   "en": "cauldron"
+  },
+  {
+   "la": "natura",
+   "en": "nature"
+  },
+  {
+   "la": "elementum",
+   "en": "element"
+  },
+  {
+   "la": "initium",
+   "en": "first principle"
+  },
+  {
+   "la": "ars",
+   "en": "art"
+  },
+  {
+   "la": "scientia",
+   "en": "knowledge"
+  },
+  {
+   "la": "ratio",
+   "en": "reason"
+  },
+  {
+   "la": "intelligentia",
+   "en": "understanding"
+  },
+  {
+   "la": "contemplatio",
+   "en": "contemplation"
+  },
+  {
+   "la": "conscientia",
+   "en": "conscience"
+  },
+  {
+   "la": "magia",
+   "en": "magic"
+  },
+  {
+   "la": "cabala",
+   "en": "cabala"
+  },
+  {
+   "la": "hieroglyphica",
+   "en": "hieroglyphics"
+  }
+ ],
+ "at": "2026-12-04T02:04:49.208Z"
+}

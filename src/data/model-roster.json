@@ -17,7 +17,18 @@
    "claude-sonnet-5-5-low",
    "claude-sonnet-5-5-medium",
    "claude-sonnet-5-5-high",
-   "gpt-oss-120b-medium"
+   "gpt-oss-120b-medium",
+   "gemini-4-neon-high",
+   "gemini-4-neon-xhigh",
+   "gemini-4-neon-medium",
+   "gemini-4-neon-low",
+   "gemini-4-carbon-medium",
+   "gemini-4-carbon-high",
+   "gemini-4-carbon-low",
+   "gemini-4-hydrogen-high",
+   "gemini-4-hydrogen-xhigh",
+   "gemini-4-hydrogen-medium",
+   "gemini-4-hydrogen-low"
   ]
  },
  "route_labels": {
@@ -128,6 +139,21 @@
    "checked": "2026-10-16"
   },
   {
+   "engine": "claude-haiku-5-5+claude-cli",
+   "label": "Claude Haiku 5.5 (Claude CLI)",
+   "stages": [
+    "ocr"
+   ],
+   "group": "claude-cli",
+   "route": "subscription",
+   "how": "claude -p on the Claude subscription, $0 billed",
+   "available": true,
+   "why_not": null,
+   "source": "scripts/lib/agy-cli.mjs",
+   "rule": "Claude runs through the Claude subscription (`claude -p`, subagents), and through agy only on an account whose Gemini weekly pool reads 0",
+   "checked": "2026-10-16"
+  },
+  {
    "engine": "claude-opus",
    "label": "Claude Opus",
    "stages": [
@@ -190,6 +216,21 @@
    "rule": "Claude runs through the Claude subscription (`claude -p`, subagents), and through agy only on an account whose Gemini weekly pool reads 0",
    "measured_via": "api",
    "note": "measured via API; we run it on the subscription, $0 billed",
+   "checked": "2026-10-16"
+  },
+  {
+   "engine": "claude-sonnet-5-5+claude-cli",
+   "label": "Claude Sonnet 5.5 (Claude CLI)",
+   "stages": [
+    "ocr"
+   ],
+   "group": "claude-cli",
+   "route": "subscription",
+   "how": "claude -p on the Claude subscription, $0 billed",
+   "available": true,
+   "why_not": null,
+   "source": "scripts/lib/agy-cli.mjs",
+   "rule": "Claude runs through the Claude subscription (`claude -p`, subagents), and through agy only on an account whose Gemini weekly pool reads 0",
    "checked": "2026-10-16"
   },
   {
@@ -444,6 +485,7 @@
    "engine": "gemini-3.8-flash-low+antigravity-cli",
    "label": "Gemini 3.8 Flash low (CLI)",
    "stages": [
+    "ocr",
     "translation"
    ],
    "group": "gemini-cli",
@@ -479,6 +521,78 @@
    "group": "gemini-cli",
    "route": "subscription",
    "how": "agy -p --model gemini-4-argon-low on the Google subscription, $0 billed",
+   "available": true,
+   "why_not": null,
+   "source": "scripts/eval/results/model-roster/agy-models-2026-10-16.txt",
+   "checked": "2026-10-16"
+  },
+  {
+   "engine": "gemini-4-carbon-low+antigravity-cli",
+   "label": "Gemini 4 Carbon low (CLI)",
+   "stages": [
+    "ocr"
+   ],
+   "group": "gemini-cli",
+   "route": "subscription",
+   "how": "agy -p --model gemini-4-carbon-low on the Google subscription, $0 billed",
+   "available": true,
+   "why_not": null,
+   "source": "scripts/eval/results/model-roster/agy-models-2026-10-16.txt",
+   "checked": "2026-10-16"
+  },
+  {
+   "engine": "gemini-4-hydrogen-low+antigravity-cli",
+   "label": "Gemini 4 Hydrogen low (CLI)",
+   "stages": [
+    "ocr"
+   ],
+   "group": "gemini-cli",
+   "route": "subscription",
+   "how": "agy -p --model gemini-4-hydrogen-low on the Google subscription, $0 billed",
+   "available": true,
+   "why_not": null,
+   "source": "scripts/eval/results/model-roster/agy-models-2026-10-16.txt",
+   "checked": "2026-10-16"
+  },
+  {
+   "engine": "gemini-4-hydrogen-low+antigravity-cli+production",
+   "label": "Gemini 4 Hydrogen low — production (#1514)",
+   "stages": [
+    "ocr"
+   ],
+   "group": "gemini-cli",
+   "route": "subscription",
+   "how": "agy -p --model gemini-4-hydrogen-low on the Google subscription, $0 billed",
+   "available": true,
+   "why_not": null,
+   "source": "scripts/eval/results/model-roster/agy-models-2026-10-16.txt",
+   "measured_via": "api",
+   "note": "measured via the paid API; we run it on the Antigravity CLI, $0 billed",
+   "checked": "2026-10-16"
+  },
+  {
+   "engine": "gemini-4-neon-low+antigravity-cli",
+   "label": "Gemini 4 Neon low (CLI)",
+   "stages": [
+    "ocr"
+   ],
+   "group": "gemini-cli",
+   "route": "subscription",
+   "how": "agy -p --model gemini-4-neon-low on the Google subscription, $0 billed",
+   "available": true,
+   "why_not": null,
+   "source": "scripts/eval/results/model-roster/agy-models-2026-10-16.txt",
+   "checked": "2026-10-16"
+  },
+  {
+   "engine": "gemini-4-neon-medium+antigravity-cli",
+   "label": "Gemini 4 Neon medium (CLI)",
+   "stages": [
+    "ocr"
+   ],
+   "group": "gemini-cli",
+   "route": "subscription",
+   "how": "agy -p --model gemini-4-neon-medium on the Google subscription, $0 billed",
    "available": true,
    "why_not": null,
    "source": "scripts/eval/results/model-roster/agy-models-2026-10-16.txt",

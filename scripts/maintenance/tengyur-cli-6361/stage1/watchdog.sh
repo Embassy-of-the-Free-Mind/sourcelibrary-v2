@@ -1,9 +1,10 @@
 #!/bin/bash
 # #6361 Tengyur CLI re-translation: keeps the stage-1 driver alive, starts stage 2 once, posts one progress
 # comment a day, pages only on done or an 8 h stall. Cron every 20 min. Removes its own cron line at DONE-STAGE2.
-D=/root/tengyur-cli-6361; R=Embassy-of-the-Free-Mind/sourcelibrary-v2; N=${NTFY_TOPIC:-https://ntfy.sh/sourcelibrary-uptime}
+D=/root/tengyur-cli-6361; R=Embassy-of-the-Free-Mind/sourcelibrary-v2; N=${NTFY_TOPIC:-}
+for NTFY_LIB in "$(cd "$(dirname "$0")" 2>/dev/null && pwd)/../../../lib/ntfy.sh" /root/sourcelibrary/scripts/lib/ntfy.sh /data/scratch/sl/sourcelibrary/scripts/lib/ntfy.sh; do [ -f "$NTFY_LIB" ] && break; done  # alarm topic + token (#444)
 log() { echo "$(date -u +%FT%TZ) $*" >> $D/watchdog.log; }
-page() { curl -s -m 10 -H "Title: $1" -H "Priority: $2" -d "$3" "$N" >/dev/null 2>&1; }
+page() { bash "$NTFY_LIB" ${N:+"--url=$N"} -s -m 10 -H "Title: $1" -H "Priority: $2" -d "$3" >/dev/null 2>&1; }
 [ -d $D ] || exit 0
 if [ -e $D/DONE-STAGE2 ]; then
   [ -e $D/.paged-done2 ] || { page "Tengyur CLI re-translation finished (#6361)" default "Stage 2 done. Closing comment is on the issue."; touch $D/.paged-done2; }

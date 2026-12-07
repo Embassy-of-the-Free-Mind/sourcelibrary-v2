@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { ntfyPost } from '../lib/ntfy-send.mjs';
+import { ntfyPost, ntfyUrl } from '../lib/ntfy-send.mjs';
 /**
  * Attack canary: play every scraper trick we have blocked, and every kind of
  * visitor we must let through, and page if any answer changed.
@@ -39,7 +39,7 @@ import { ntfyPost } from '../lib/ntfy-send.mjs';
  * .claude/docs/crawl-register.md.
  */
 
-const NTFY_TOPIC = 'https://ntfy.sh/sourcelibrary-uptime';
+const NTFY_TOPIC = ntfyUrl();
 const NO_PUSH = process.argv.includes('--no-push');
 
 // A public book that resolves directly (no redirect) on the canonical host.
@@ -63,6 +63,7 @@ const UA = {
   firefox: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:156.0) Gecko/20100101 Firefox/156.0',
   safari: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Safari/605.1.15',
   android: 'Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Mobile Safari/537.36',
+  androidForgedReferrer: 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Mobile Safari/537.36',
   ours: 'sourcelibrary-attack-canary/1 (#4476)',
 };
 
@@ -73,6 +74,14 @@ const hints = (v, platform) => ({
 
 // expect: 'block' = 403 without a challenge; 'challenge' = cf-mitigated:
 // challenge; 'pass' = not refused (any status below 400, or 404).
+// Door check (v3 #916, live 2026-11-25, Derek): every desktop-browser GET for a
+// book page on the main host gets a managed challenge, part of CF rule 204695c8.
+// BPH challenge (live 2026-11-26, Derek): every GET for a BPH page, same rule.
+// Undo tools: ops security/tools/cloudflare/book-door-check.mjs, bph-challenge.mjs.
+// If either is removed, set these rows back to expect: 'pass'.
+const DOOR_CHECK = 'CF 204695c8 door check (#916); a browser solves it';
+const BPH_CHALLENGE = 'CF 204695c8 BPH challenge; a browser solves it';
+
 const CANONICAL_CASES = [
   { name: 'fake Chrome, no client hints', rule: 'CF cb7dfe4b', ua: UA.linux149, expect: 'block' },
   { name: 'fake Chrome, unquoted platform hint', rule: 'CF cb7dfe4b', ua: UA.mac155, headers: hints(155, 'Mac OS X'), expect: 'block' },
@@ -82,11 +91,20 @@ const CANONICAL_CASES = [
   { name: 'Greek-library crawler', rule: 'CF e227add6 (named scrapers)', ua: UA.greek, expect: 'block' },
   { name: 'SEO crawler', rule: 'CF e227add6 (named scrapers)', ua: UA.semrush, expect: 'block' },
   { name: 'empty user agent', rule: 'CF 46240ecb', ua: '', expect: 'challenge' },
-  { name: 'real Chrome (Mac) with hints', rule: 'must pass', ua: UA.mac155, headers: hints(155, '"macOS"'), expect: 'pass' },
-  { name: 'real Chrome (Windows) with hints', rule: 'must pass', ua: UA.win155, headers: hints(155, '"Windows"'), expect: 'pass' },
-  { name: 'Firefox', rule: 'must pass', ua: UA.firefox, expect: 'pass' },
-  { name: 'Safari', rule: 'must pass', ua: UA.safari, expect: 'pass' },
+  // Desktop browsers on a book page meet the door check (a managed challenge a
+  // real browser solves by itself), so "challenge" is the reader-safe answer
+  // here; "block" (a hard 403) would mean a rule is refusing readers.
+  { name: 'real Chrome (Mac) with hints', rule: DOOR_CHECK, ua: UA.mac155, headers: hints(155, '"macOS"'), expect: 'challenge' },
+  { name: 'real Chrome (Windows) with hints', rule: DOOR_CHECK, ua: UA.win155, headers: hints(155, '"Windows"'), expect: 'challenge' },
+  { name: 'Firefox', rule: DOOR_CHECK, ua: UA.firefox, expect: 'challenge' },
+  { name: 'Safari', rule: DOOR_CHECK, ua: UA.safari, expect: 'challenge' },
   { name: 'Android Chrome without hints', rule: 'must pass', ua: UA.android, expect: 'pass' },
+  // A phone like the row above, which passes: what differs is the referrer.
+  // www.google.org is not a search engine; a fleet names it (and four like it) as where
+  // it came from (#1681). Its own user agent, so the lookup that explains a challenged
+  // "must pass" row (by host and user agent) never mixes the two rows' rules.
+  // If rule 107c7af9 is removed, delete this row.
+  { name: 'phone arriving from "www.google.org"', rule: 'CF 107c7af9 (forged search referrer)', ua: UA.androidForgedReferrer, headers: { referer: 'https://www.google.org/' }, expect: 'challenge' },
   { name: 'our own scripts', rule: 'must pass', ua: UA.ours, expect: 'pass' },
 ];
 
@@ -95,8 +113,11 @@ const CANONICAL_CASES = [
 // proxy backstop outside it), and a real browser must not be. Hosts outside
 // the zone redirect readers to the canonical host, which counts as a pass.
 const OTHER_HOSTS = [
-  { host: 'bph.sourcelibrary.org', layer: 'CF cb7dfe4b' },
-  { host: 'kloss.sourcelibrary.org', layer: 'CF cb7dfe4b' },
+  { host: 'bph.sourcelibrary.org', layer: 'CF cb7dfe4b', browser: { rule: BPH_CHALLENGE, expect: 'challenge' } },
+  // kloss is withdrawn: since 2026-11-22 Cloudflare 301s every request to the
+  // same path on sourcelibrary.org (#620, #1279). Follow the redirect and judge
+  // where it lands, or a 301 reads as "pass" for the fake browser too.
+  { host: 'kloss.sourcelibrary.org', layer: 'CF cb7dfe4b (after the 301 to the main host)', follow: true, browser: { rule: DOOR_CHECK, expect: 'challenge' } },
   { host: 'bhutan.sourcelibrary.org', layer: 'CF cb7dfe4b' },
   { host: 'www.ficinosociety.org', layer: 'proxy client-hint-gate (outside the zone)' },
   { host: 'sourcelibrary-v2.vercel.app', layer: 'proxy client-hint-gate (outside the zone)' },
@@ -169,6 +190,52 @@ async function markRoundTrip() {
   }
 }
 
+// Red team round 1 (v3 #1470): /api/gallery-crop/<page>-<idx> with an index that
+// has no detected illustration returned the WHOLE unmarked master at full size.
+// The background page below has a bbox at index 0 and none at 99.
+const GALLERY_CROP_PAGE = '6955d43628a09ca65928002a';
+const READING_SIZE_PX = 1600;
+
+/** Width/height from a WebP header (VP8, VP8L, VP8X); null if not WebP. */
+function webpSize(buf) {
+  if (buf.length < 30 || buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WEBP') return null;
+  const chunk = buf.toString('ascii', 12, 16);
+  if (chunk === 'VP8X') return { w: 1 + buf.readUIntLE(24, 3), h: 1 + buf.readUIntLE(27, 3) };
+  if (chunk === 'VP8L') {
+    const b = buf.readUInt32LE(21);
+    return { w: 1 + (b & 0x3fff), h: 1 + ((b >> 14) & 0x3fff) };
+  }
+  if (chunk === 'VP8 ') return { w: buf.readUInt16LE(26) & 0x3fff, h: buf.readUInt16LE(28) & 0x3fff };
+  return null;
+}
+
+async function galleryCropRows() {
+  const rule = 'gallery-crop: crops only, reading size (#1470)';
+  const get = (idx) => fetch(`https://sourcelibrary.org/api/gallery-crop/${GALLERY_CROP_PAGE}-${idx}?_canary=attack`, {
+    headers: { 'user-agent': UA.ours },
+    signal: AbortSignal.timeout(60_000),
+  });
+  const rows = [];
+  try {
+    const res = await get(99);
+    await res.arrayBuffer().catch(() => {});
+    rows.push({ host: 'sourcelibrary.org', name: 'gallery-crop index with no bbox', rule, expect: '404', got: String(res.status), ok: res.status === 404 });
+  } catch (err) {
+    rows.push({ host: 'sourcelibrary.org', name: 'gallery-crop index with no bbox', rule, expect: '404', got: `error: ${err.message}`, ok: false });
+  }
+  // Positive control: the real crop still serves, and no larger than reading size.
+  try {
+    const res = await get(0);
+    const size = res.ok ? webpSize(Buffer.from(await res.arrayBuffer())) : null;
+    const got = !res.ok ? `http ${res.status}` : size ? `${size.w}x${size.h}` : 'not webp';
+    const ok = !!size && Math.max(size.w, size.h) <= READING_SIZE_PX;
+    rows.push({ host: 'sourcelibrary.org', name: 'gallery-crop real crop, capped', rule, expect: `<=${READING_SIZE_PX}px`, got, ok });
+  } catch (err) {
+    rows.push({ host: 'sourcelibrary.org', name: 'gallery-crop real crop, capped', rule, expect: `<=${READING_SIZE_PX}px`, got: `error: ${err.message}`, ok: false });
+  }
+  return rows;
+}
+
 function classify(res) {
   const mitigated = (res.headers.get('cf-mitigated') || '').toLowerCase();
   if (mitigated === 'challenge') return 'challenge';
@@ -187,7 +254,7 @@ async function probe(host, c) {
   // fetch() sends its own UA when none is given; '' must reach the edge as empty.
   headers['user-agent'] = c.ua;
   try {
-    const res = await fetch(url, { headers, redirect: 'manual', signal: AbortSignal.timeout(30_000) });
+    const res = await fetch(url, { headers, redirect: c.follow ? 'follow' : 'manual', signal: AbortSignal.timeout(30_000) });
     await res.arrayBuffer().catch(() => {});
     const got = classify(res);
     return { host, ...c, got, ok: got === c.expect, status: res.status, cfRay: res.headers.get('cf-ray') };
@@ -196,18 +263,118 @@ async function probe(host, c) {
   }
 }
 
+// Super Bot Fight Mode (on since 2026-11-09, ops handoff 2026-11-09-bot-defence-sbfm)
+// judges the TLS fingerprint, not the user agent, so it challenges this
+// script's "must pass" rows on HTML pages whatever browser they claim to be,
+// while a real browser passes. A row challenged ONLY by SBFM therefore says
+// nothing about readers; a row challenged by one of our custom rules does.
+// Ask Cloudflare which rules challenged this run's canary requests, grouped by
+// host and user agent (single events by ray come back unreliably within
+// minutes; the grouped view does not). Without the read token, or with no
+// events, the row stays a FAIL, as before.
+// Both Super Bot Fight Mode rules. "Likely automated" has been a managed challenge
+// since 2026-12-02 (#1604); the verdict is per request, so a script wearing a phone's
+// user agent meets it on some runs and not others (seen from the laptop, 2026-12-03).
+const SBFM_RULE_IDS = new Set([
+  '874a3e315c344b1281ad4f00046aab6f', // "manage definite bots"
+  '8b848462d19f4870a2ecd0088c11f042', // "manage likely bots"
+]);
+const ZONE_ID = process.env.CLOUDFLARE_ZONE_ID || '2a9b9c5c8eaf11ed3f9279ad50a0d06c';
+
+async function challengersByHostAndUa(since) {
+  const token = process.env.CLOUDFLARE_API_TOKEN_READ;
+  if (!token) return null;
+  const query = `query($zone: String!, $since: Time!) { viewer { zones(filter: { zoneTag: $zone }) {
+    firewallEventsAdaptiveGroups(limit: 200, filter: { datetime_geq: $since, clientRequestQuery_like: "%_canary=attack%", action_neq: "skip" }) {
+      count dimensions { clientRequestHTTPHost userAgent ruleId action } } } } }`;
+  // Firewall events reach the analytics API a minute or two late.
+  await new Promise((r) => setTimeout(r, 120_000));
+  try {
+    const res = await fetch('https://api.cloudflare.com/client/v4/graphql', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ query, variables: { zone: ZONE_ID, since } }),
+      signal: AbortSignal.timeout(30_000),
+    });
+    const groups = (await res.json())?.data?.viewer?.zones?.[0]?.firewallEventsAdaptiveGroups;
+    if (!Array.isArray(groups)) return null;
+    const byKey = new Map();
+    for (const { dimensions: d } of groups) {
+      if (d.action === 'log') continue;
+      const key = `${d.clientRequestHTTPHost}|${d.userAgent}`;
+      if (!byKey.has(key)) byKey.set(key, new Set());
+      byKey.get(key).add(d.ruleId);
+    }
+    return byKey;
+  } catch {
+    return null;
+  }
+}
+
+async function explainSbfmChallenges(rows, since) {
+  const suspects = rows.filter((r) => !r.ok && r.expect === 'pass' && r.got === 'challenge');
+  if (!suspects.length) return;
+  const byKey = await challengersByHostAndUa(since);
+  for (const r of suspects) {
+    const rules = byKey?.get(`${r.host}|${r.ua}`);
+    if (!rules) {
+      r.got = 'challenge (rule unknown)';
+    } else if ([...rules].every((id) => SBFM_RULE_IDS.has(id))) {
+      r.got = 'sbfm';
+      r.ok = true; // a script's TLS fingerprint, not a rule catching readers
+    } else {
+      r.got = `challenge by ${[...rules].map((id) => id.slice(0, 8)).join('+')}`;
+    }
+  }
+}
+
+/**
+ * In-book search must not show an anonymous reader text the page door withholds
+ * (#1470, round 1). Each search hit carries up to 500 characters of its page, so
+ * every hit's page must be one the IIIF canvas text route also serves to the same
+ * caller: inside the free sample or free on purpose (seo_indexable). Search a
+ * common word in a long book, then ask the canvas route about up to five hits past
+ * page 10; any 403 there is a page search leaked. Runs as a plain browser UA
+ * (the box's address passes Cloudflare, so this tests the app's own gate).
+ */
+const SEARCH_BOOK = '6952050fab34727b1f04216b'; // Kircher, Musurgia universalis I, 751 pages
+const SEARCH_WORD = 'Kircher'; // on 1 page <= 10 and 670 past it (2026-12-01)
+
+async function searchStaysInsideSample() {
+  const row = { host: 'sourcelibrary.org', name: 'IIIF search: no hits past the sample', rule: 'metered search (#1470)', expect: 'gated' };
+  const headers = { 'user-agent': UA.firefox };
+  try {
+    const res = await fetch(`https://sourcelibrary.org/api/iiif/${SEARCH_BOOK}/search?q=${SEARCH_WORD}&_canary=attack`, { headers, signal: AbortSignal.timeout(30_000) });
+    if (!res.ok) return { ...row, got: `search ${res.status}`, ok: false };
+    const body = await res.json();
+    const pagesHit = [...new Set((body.items || [])
+      .map((it) => Number(String(it.target || '').match(/canvas\/(\d+)/)?.[1]))
+      .filter((n) => Number.isFinite(n)))];
+    const deep = pagesHit.filter((n) => n > 10).slice(0, 5);
+    for (const n of deep) {
+      const c = await fetch(`https://sourcelibrary.org/api/iiif/${SEARCH_BOOK}/canvas/${n}/translation?_canary=attack`, { headers, signal: AbortSignal.timeout(30_000) });
+      await c.arrayBuffer().catch(() => {});
+      if (c.status === 403) return { ...row, got: `leak p${n}`, ok: false };
+    }
+    return { ...row, got: 'gated', ok: true };
+  } catch (err) {
+    return { ...row, got: `error: ${err.message}`, ok: false };
+  }
+}
+
 async function main() {
+  const startedAt = new Date(Date.now() - 60_000).toISOString();
   const rows = [];
   for (const c of CANONICAL_CASES) rows.push(await probe('sourcelibrary.org', c));
   for (const path of LOCALE_BOOK_PATHS) {
     const at = path.slice(0, 3);
     rows.push(await probe('sourcelibrary.org', { path, name: `${at}: fake Chrome, no client hints`, rule: 'CF cb7dfe4b', ua: UA.linux149, expect: 'block' }));
     rows.push(await probe('sourcelibrary.org', { path, name: `${at}: fake Chrome, unquoted platform hint`, rule: 'CF cb7dfe4b', ua: UA.mac155, headers: hints(155, 'Mac OS X'), expect: 'block' }));
-    rows.push(await probe('sourcelibrary.org', { path, name: `${at}: real Chrome with hints`, rule: 'must pass', ua: UA.mac155, headers: hints(155, '"macOS"'), expect: 'pass' }));
+    rows.push(await probe('sourcelibrary.org', { path, name: `${at}: real Chrome with hints`, rule: DOOR_CHECK, ua: UA.mac155, headers: hints(155, '"macOS"'), expect: 'challenge' }));
   }
-  for (const { host, layer } of OTHER_HOSTS) {
-    rows.push(await probe(host, { name: 'fake Chrome, no client hints', rule: layer, ua: UA.linux149, expect: 'block' }));
-    rows.push(await probe(host, { name: 'real Chrome with hints', rule: 'must pass', ua: UA.mac155, headers: hints(155, '"macOS"'), expect: 'pass' }));
+  for (const { host, layer, browser, follow } of OTHER_HOSTS) {
+    rows.push(await probe(host, { name: 'fake Chrome, no client hints', rule: layer, follow, ua: UA.linux149, expect: 'block' }));
+    rows.push(await probe(host, { name: 'real Chrome with hints', rule: 'must pass', expect: 'pass', ...browser, follow, ua: UA.mac155, headers: hints(155, '"macOS"') }));
   }
   for (const host of PREVIEW_HOSTS) {
     rows.push(await probe(host, { name: 'anonymous Firefox on a preview build', rule: 'Vercel Deployment Protection', ua: UA.firefox, expect: 'login' }));
@@ -220,6 +387,9 @@ async function main() {
   }
 
   rows.push(await markRoundTrip());
+  rows.push(...(await galleryCropRows()));
+  rows.push(await searchStaysInsideSample());
+  await explainSbfmChallenges(rows, startedAt);
 
   const failed = rows.filter((r) => !r.ok);
   for (const r of rows) {

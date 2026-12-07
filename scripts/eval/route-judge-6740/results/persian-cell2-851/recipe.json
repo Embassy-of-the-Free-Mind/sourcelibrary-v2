@@ -1,0 +1,29 @@
+{
+ "question": "route",
+ "issue": 851,
+ "stage": "ocr",
+ "languages": [
+  "fa"
+ ],
+ "baseline": "opus-read",
+ "arms": [
+  "opus-read",
+  "strips",
+  "two-read"
+ ],
+ "batch": {
+  "pages_per_call": 1,
+  "tested": null
+ },
+ "noise_floor": {
+  "repeat_kind": "repeat",
+  "from": null
+ },
+ "feeds": "route",
+ "router_evidence": [
+  "persian-print",
+  "persian-manuscript"
+ ],
+ "waive": {},
+ "design": "Second #851 cell test on the SAME draw as the first (persian-cell-851: print 23 lithograph + 7 typeset, manuscript 17 Panjab IA, 6 Vatican, 7 Manchester; one page per book; the same image bytes). Baseline opus-read = the first test's Opus read (claude-ocr.mjs, live OCR prompt, one page a call); its verdicts carry over (same item ids). strips = one Opus read (claude -p, sealed) of the whole page + 4 overlapping full-resolution strips, live OCR prompt with a Persian slot (right column first, dots letter by letter, scribe's text kept, numerals as written). two-read = two such reads, a Perso-Arabic folded token diff and an Opus adjudication of the disputed spans with 2x zoom crops (claude-ocr-two-read.mjs method, #6780). Judges as before: Opus via claude -p, blind, one output a call, image attached; Gemini 3.8 Flash-low via agy on every item."
+}

@@ -1,0 +1,69 @@
+# gitleaks config for .github/workflows/security-scan.yml.
+#
+# Default rules, plus an allowlist for values that are public by design (they
+# ship to every browser). Add a value here only if it is meant to be public;
+# a real secret that leaked gets rotated, not allowlisted.
+#
+# PR scans read this file from the BASE branch, so a PR cannot allowlist its
+# own finding.
+
+title = "sourcelibrary gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public-by-design client keys"
+regexes = [
+  # PostHog project key, shipped in the page until the tracker was removed on 2026-11-24 (#800).
+  # It is still in git history, which the weekly `history` job scans, so the allowance stays.
+  '''phc_b6JJdGHB6YKKhjfPEKn3YLbsYmwAcWliAR3F8jbFch8''',
+]
+
+# Each entry below names the rule it silences, so any OTHER rule still fires on
+# the same file. Added 2026-11-18 from a full-history run (3,006 findings, none
+# a credential), so the weekly `history` job opens on real findings, not noise.
+
+[[allowlists]]
+description = "Ahrefs analytics site key: public, shipped in the page until 2026-11-24 (#800); still in git history"
+targetRules = ["generic-api-key"]
+regexes = ['''^rzuKlnvyAKd8TdooDnPSYg$''']
+
+[[allowlists]]
+description = "Supabase anon-role JWT once hard-coded in ~18 scripts and routes (now read from SUPABASE_ANON_KEY). Matched on header.payload, which names role=anon; a service-role token has a different payload and still fires."
+targetRules = ["jwt"]
+regexes = ['''^eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlraHhhZWNiYnhhYXFsdWp1emRlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjUwNjExMDEsImV4cCI6MjA4MDYzNzEwMX0\.''']
+
+[[allowlists]]
+description = "Evaluation data: page/book/edition ids that look like keys to generic-api-key. Data folders only; the scripts directly under scripts/eval/ are still scanned."
+targetRules = ["generic-api-key"]
+paths = ['''^scripts/eval/[^/]+/''']
+
+[[allowlists]]
+description = "Identifiers that look like keys to generic-api-key (record keys, book ids, a localStorage key name, test fixtures)"
+targetRules = ["generic-api-key"]
+paths = [
+  '''^scripts/eval/build-ocr-pareto\.mjs$''',
+  '''^scripts/eval/ft-quality-harness\.ts$''',
+  '''^scripts/import/maya-mss-6559\.mjs$''',
+  '''^scripts/import/princeton-maya-books-6559\.mjs$''',
+  '''^scripts/maintenance/repair-xiuruji-identity-5620\.mjs$''',
+  '''^scripts/fix-imported-languages\.ts$''',
+  '''^src/components/ui/ImageWithMagnifier\.tsx$''',
+  '''^tests/unit/fixtures/paddle-table-detect-6388\.json$''',
+  '''^tests/unit/decision-queue\.test\.ts$''',
+  '''^tests/unit/pipeline-now\.test\.ts$''',
+  '''^tests/unit/trace-ref\.test\.ts$''',
+]
+
+[[allowlists]]
+description = "Documentation example: the placeholder token in the curl sample on /dataset"
+targetRules = ["curl-auth-header"]
+paths = ['''^src/app/dataset/page\.tsx$''']
+
+[[allowlists]]
+description = "Example env files and lockfiles"
+paths = [
+  '''(^|/)\.env\.example$''',
+  '''(^|/)package-lock\.json$''',
+]

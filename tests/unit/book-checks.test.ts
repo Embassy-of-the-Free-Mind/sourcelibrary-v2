@@ -84,6 +84,10 @@ describe('buildBookCheck', () => {
 
   it("allows image_opened 'unrecorded' — explicit, never a silent default", () => {
     expect(buildBookCheck({ ...good(), reader: { kind: 'model', role: 'earlier session', image_opened: 'unrecorded' } }).reader.image_opened).toBe('unrecorded');
+    // v3#604: the judge calls a row cost, when the writer counted them.
+    expect(buildBookCheck({ ...good(), reader: { kind: 'model', model: 'opus', image_opened: true, calls: 5 } }).reader.calls).toBe(5);
+    expect(buildBookCheck(good()).reader).not.toHaveProperty('calls');
+    for (const calls of [0, -1, 2.5, '5']) expect(() => buildBookCheck({ ...good(), reader: { kind: 'model', model: 'opus', image_opened: true, calls } })).toThrow(/reader\.calls/);
   });
 });
 

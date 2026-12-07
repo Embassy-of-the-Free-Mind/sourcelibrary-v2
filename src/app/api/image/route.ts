@@ -4,8 +4,9 @@ import fs from 'fs';
 import path from 'path';
 import axios from 'axios';
 import { refuseImageUrl } from '@/lib/image-proxy-hosts';
+import { masterFenceHeaders } from '@/lib/master-fence';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
-import { checkImageAccess, imageBudgetExceededBody } from '@/lib/image-gate';
+import { checkImageAccess, imageBudgetExceededBody, maxImageWidth, READING_MAX_PX } from '@/lib/image-gate';
 import { finalizeMarkedJpeg } from '@/lib/image-marks';
 import { logApiUsage } from '@/lib/api-usage';
 import type { ApiIdentity } from '@/lib/api-auth';
@@ -52,6 +53,8 @@ async function fetchAllowlistedImage(startUrl: string, maxHops = 5) {
 
   for (let hop = 0; hop <= maxHops; hop++) {
     const response = await axios.get(current, {
+      // Per hop, so the key goes to our image host and never follows a redirect off it (#1637).
+      headers: masterFenceHeaders(current),
       responseType: 'arraybuffer',
       timeout: FETCH_TIMEOUT_IN_MS,
       // Axios timeout includes both connection and response timeouts.
@@ -109,7 +112,10 @@ export async function GET(request: NextRequest) {
     // trusted bots pass untouched; keyed callers are tier-budgeted and logged;
     // anonymous non-browser bulk pulls are budgeted per IP. Blocked responses
     // are no-store — a CDN-cached 429 would outlive the budget window.
-    const access = await checkImageAccess(request);
+    const { searchParams } = new URL(request.url);
+    const parsedWidth = parseInt(searchParams.get('w') || '400', 10);
+    const requestedWidth = Number.isFinite(parsedWidth) && parsedWidth > 0 ? parsedWidth : 400;
+    const access = await checkImageAccess(request, { requestedWidth });
     if (access.shouldLog) {
       logApiUsage({
         request,
@@ -132,9 +138,13 @@ export async function GET(request: NextRequest) {
       });
     }
 
-    const { searchParams } = new URL(request.url);
     const url = searchParams.get('url');
-    const width = parseInt(searchParams.get('w') || '400', 10);
+    // Clamp to what this caller may have (#1464). Never refuse: a reader's
+    // zoom still works, at reading size. A request above reading size is
+    // answered privately whatever the caller gets, because the same URL
+    // serves different widths to different people and the CDN cannot see who.
+    const width = Math.min(requestedWidth, await maxImageWidth(request, access, requestedWidth));
+    const privateResponse = access.clean === true || requestedWidth > READING_MAX_PX;
     const quality = parseInt(searchParams.get('q') || '75', 10);
     const brightness = searchParams.get('brightness') ? parseFloat(searchParams.get('brightness')!) : null;
 
@@ -305,7 +315,7 @@ export async function GET(request: NextRequest) {
     // Clean responses must NEVER enter the shared CDN cache: the entitlement
     // lives in the Authorization header, which is not part of the cache key,
     // so a cached clean body would be served to unentitled callers.
-    const cacheHeaders: Record<string, string> = access.clean
+    const cacheHeaders: Record<string, string> = privateResponse
       ? { 'Cache-Control': 'private, no-store' }
       : {
           'Cache-Control': `public, max-age=${CACHE_DURATION}, immutable`,

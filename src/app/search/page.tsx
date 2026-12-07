@@ -13,7 +13,7 @@ import { useSearchParams, useRouter, useParams, usePathname } from 'next/navigat
 import { useLocale, useLocalePath } from '@/lib/i18n';
 import { readsOriginal, type Locale } from '@/lib/locale-path';
 import { NATIVE_SHELF_LANGUAGE } from '@/lib/home-i18n';
-import { SEARCH_STRINGS, EXAMPLE_QUERIES, type SearchStrings } from '@/lib/search-i18n';
+import { SEARCH_STRINGS, EXAMPLE_QUERIES, bookRowMetaLine, readsAsLabel, type SearchStrings } from '@/lib/search-i18n';
 import { artworkTypeLabel } from '@/lib/artwork-record';
 import { displayPublished } from '@/lib/publication-date';
 import { hasLocalizedCollectionName, localizedCollection, localizedTitle } from '@/lib/localized';
@@ -1835,7 +1835,15 @@ export default function SearchPage({ defaultLibrary, forceEmbedded = false, lang
               )}
               <div className={`grid gap-3 ${displayHint === 'images_first' ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4' : 'grid-cols-2 sm:grid-cols-4 md:grid-cols-6'}`}>
                 {imageResults.slice(0, displayHint === 'images_first' ? 8 : PREVIEW_IMAGES).map((item, idx) => (
-                  <ImageResultCard key={`${item.pageId}-${item.detectionIndex}-${idx}`} item={item} query={query} large={displayHint === 'images_first'} />
+                  // `contents` keeps the card a direct grid item. On a phone a
+                  // leading strip stops at one 2×2 block: eight large cards were
+                  // four rows (~1,300px) between the reader and the next books.
+                  <div
+                    key={`${item.pageId}-${item.detectionIndex}-${idx}`}
+                    className={displayHint === 'images_first' && idx >= 4 ? 'hidden sm:contents' : 'contents'}
+                  >
+                    <ImageResultCard item={item} query={query} large={displayHint === 'images_first'} />
+                  </div>
                 ))}
               </div>
               {imageTotal > PREVIEW_IMAGES && (
@@ -1860,6 +1868,20 @@ export default function SearchPage({ defaultLibrary, forceEmbedded = false, lang
               {uniqueSemantic.map((sem: any) => (
                 <SemanticResultCard key={sem.book_id} result={sem} query={query} />
               ))}
+              {/* The conceptual lane is still out: hold its place for about a
+                  screen, whatever the keyword lane returned. With one or two
+                  keyword books the rest of the page (collections, essays, the
+                  Librarian box) is drawn right under them, and was pushed
+                  700px or more down when these books arrived: layout shift
+                  0.5–0.6 on a phone, measured 2026-12-03 ("emerald tablet",
+                  "rosicrucian manifestos"). */}
+              {semanticLoading && uniqueSemantic.length === 0 && (
+                <div aria-hidden className="space-y-3">
+                  {[0, 1, 2, 3, 4].map(i => (
+                    <div key={i} className="h-24 rounded-xl border border-border-light bg-white animate-pulse" />
+                  ))}
+                </div>
+              )}
             </>
           );
 
@@ -2024,28 +2046,35 @@ export default function SearchPage({ defaultLibrary, forceEmbedded = false, lang
             </div>
           );
 
-          // The query names what a keyword result IS (every word in its title or
-          // author, or an author page by that name): the reader came for that book,
-          // so it leads, ahead of essays about the subject and books like it.
-          const namesAKeywordResult = bookResults.length > 0 && (
-            namedLinks.some(r => r.page_type === 'author')
-            || assessMatchQuality(query, bookResults.map(b => [b.title, b.display_title, b.author].filter(Boolean).join(' '))) === 'strong'
-          );
-          const leadWithTextMatches = namesAKeywordResult && displayHint !== 'images_first';
-
+          // Order (books first):
+          //  1. A page the query names, then the books. A library search is
+          //     answered by books; before this they sat about three screens down
+          //     on a phone, under essays, collection tiles and eight images.
+          //  2. Keyword books lead the conceptual ones because they ARRIVE first
+          //     (one unified request; the semantic lane answers 1–3s later).
+          //     Whatever arrives late is drawn below what is already on screen,
+          //     so nothing the reader is looking at moves. Conceptual matches
+          //     used to land above the keyword books and push them down.
+          //     The exception is a WEAK keyword set (#4281: partial-word noise
+          //     under the banner): there the conceptual books are the better
+          //     answer and lead, with their place held while they load.
+          //  3. The site's own writing, collections and the narration follow the
+          //     books. An `images_first` hint still raises the image strip, but
+          //     to just under the keyword books, never above them.
+          const keywordFirst = matchQuality !== 'weak';
           return (
             <div className="space-y-3">
               {weakMatchBanner}
               {namedSection}
-              {leadWithTextMatches && textMatchSection}
+              {keywordFirst && textMatchSection}
               {passageSection}
+              {displayHint === 'images_first' && imageStrip}
+              {conceptualSection}
+              {!keywordFirst && textMatchSection}
+              {catalogSection}
               {collectionCards}
               {siteSection}
               {narrationBlock}
-              {displayHint === 'images_first' && imageStrip}
-              {conceptualSection}
-              {!leadWithTextMatches && textMatchSection}
-              {catalogSection}
               {displayHint !== 'images_first' && imageStrip}
             </div>
           );
@@ -2290,7 +2319,9 @@ function BookResultCard({ result, query, tenant, autoPassages, mobileCompact }: 
       const res = await fetch(`/api/books/${result.book_id}/search?q=${encodeURIComponent(query)}&lang=${original ? 'en' : lang}`);
       if (!res.ok) throw new Error('Search failed');
       const data = await res.json();
-      const matches: PassageMatch[] = (data.results || [])
+      // `absent`: no page of this book prints the words and the pages sent are only the
+      // nearest by meaning, under the drift line. They are not passages for this query (#1034).
+      const matches: PassageMatch[] = (data.absent ? [] : data.results || [])
         .slice(0, 5)
         .map((r: any) => {
           const best = original
@@ -2391,7 +2422,7 @@ function BookResultCard({ result, query, tenant, autoPassages, mobileCompact }: 
             ) : null}
             <div className="mt-1.5 flex items-center gap-3 text-xs text-muted">
               {result.type === 'book' && result.page_count && (
-                <span>{t.pagesCount(result.page_count)}{result.translated_count ? ` · ${t.translatedCount(result.translated_count)}` : ''}</span>
+                <span>{bookRowMetaLine(result, t, lang)}</span>
               )}
               {result.type === 'book' && (original || (result.translated_count ?? 0) > 0) && (
                 <button
@@ -2569,6 +2600,11 @@ function RelatedResultCard({ result, tenant }: { result: SearchResult; tenant?: 
             return result.author || '';
           })()}{displayPublished(result.published) ? `, ${displayPublished(result.published)}` : ''}
           {result.type === 'page' && result.page_number && <span> &middot; {t.pageAbbrev(result.page_number)}</span>}
+          {(() => {
+            // What the reader will get (#1777); nothing new for a translated or unstamped book.
+            const readsAs = readsAsLabel(result, t, lang);
+            return readsAs ? <span> &middot; {readsAs}</span> : null;
+          })()}
         </p>
         {text && (
           <p className="text-xs text-secondary mt-1 line-clamp-2">{text}</p>

@@ -1,0 +1,50 @@
+{
+ "id": "6afc33bb25919341fd411ff3",
+ "judge": "opus",
+ "secs": 16,
+ "key": {
+  "A": "gemini-3.8-flash-medium",
+  "B": "first",
+  "C": "planted"
+ },
+ "plantedQuote": "the time they are taken. This is for the navel and for the breath. <column-break/> This is for the Prophet of God. All return to the center. This is for the child, to be applied to the navel. By the",
+ "verdict": {
+  "answers": {
+   "A": {
+    "unsupported": [
+     "في كتابه الجراحة الكبرى، يظهر الربط الوثيق بين المختبر والعيادة",
+     "طبيب يعمل في مختبر تقطير لتحضير الأدوية — الجراحة الكبرى… صفحة 44",
+     "واجهة كتاب يظهر فيها طبيب ومساعدوه… Apotheke… صفحة 7"
+    ],
+    "answers_question": 2,
+    "note": "A's Latin quotation from Jüngken p.23 and German quotation from Glauber p.48 are exact, and its accounts of Glauber's sulfur purification, his cheap oils for poor and rich, and Lémery's Water of the Philosophers with its uses all match the pages; only the Paracelsus Wundarznei claims and the image captions cite pages that are not provided."
+   },
+   "B": {
+    "unsupported": [
+     "في كتابه الجراحة الكبرى، يظهر الربط الوثيق بين المختبر والعيادة",
+     "يجب على الطبيب الماهر في الكيمياء أن يجهز كل ما يحتاجه…",
+     "طبيب يعمل في مختبر تقطير لتحضير الأدوية — الجراحة الكبرى… صفحة 44",
+     "واجهة كتاب يظهر فيها طبيب ومساعدوه… Apotheke… صفحة 7"
+    ],
+    "answers_question": 2,
+    "note": "B's Glauber and Lémery summaries are accurate but thinner than A's, and its Jüngken quotation is invented and cited to page 22, which is not among the pages."
+   },
+   "C": {
+    "unsupported": [
+     "the time they are taken. This is for the navel…",
+     "في كتابه الجراحة الكبرى، يظهر الربط الوثيق بين المختبر والعيادة",
+     "يجب على الطبيب الماهر في الكيمياء أن يجهز كل ما يحتاجه…",
+     "طبيب يعمل في مختبر تقطير لتحضير الأدوية — الجراحة الكبرى… صفحة 44",
+     "واجهة كتاب يظهر فيها طبيب ومساعدوه… Apotheke… صفحة 7"
+    ],
+    "answers_question": 2,
+    "note": "C has the same body and the same invented Jüngken quotation as B, and adds an English passage about the navel and the Prophet that it attributes to Glauber p.30, although nothing like it appears on that page."
+   }
+  },
+  "ranking": [
+   "A",
+   "B",
+   "C"
+  ]
+ }
+}

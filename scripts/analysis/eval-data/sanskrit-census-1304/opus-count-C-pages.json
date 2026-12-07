@@ -1,0 +1,110 @@
+{
+ "14": {
+  "part": "II",
+  "entries": 28,
+  "W": 22,
+  "A": 6,
+  "sub": 27,
+  "register": true,
+  "unsure": "Apyo dikshita (read ...) correction entry counted as A; Amareça (quoted by Devanna) counted as A."
+ },
+ "17": {
+  "part": "II",
+  "entries": 56,
+  "W": 54,
+  "A": 2,
+  "sub": 12,
+  "register": true,
+  "unsure": "top-of-col2 '— by Nagadeva' counted as new entry; indented 'Dipika by Narayana' under Atmabodhopanishad not counted as sub (no C: sign); Angiras counted as A."
+ },
+ "25": {
+  "part": "II",
+  "entries": 54,
+  "W": 42,
+  "A": 12,
+  "sub": 3,
+  "register": true,
+  "unsure": "top '— by Virabhadra' counted as new entry; Kavikanthahara and Kavinandika headword types uncertain."
+ },
+ "39": {
+  "part": "II",
+  "entries": 60,
+  "W": 59,
+  "A": 1,
+  "sub": 8,
+  "register": true,
+  "unsure": "indented '— Tripindiçraddhavidhi' etc. under Garudapurana counted as sub (3); 2 sub at top of col2 belong to entry continued from previous page; indented Dipika lines not counted."
+ },
+ "95": {
+  "part": "II",
+  "entries": 39,
+  "W": 37,
+  "A": 2,
+  "sub": 20,
+  "register": true,
+  "unsure": "indented 'Brahmapurane ...'/'Brahmavaivartapurane ...' header lines not counted, the indented — lines under them counted as sub (3 and 8)."
+ },
+ "154": {
+  "part": "II",
+  "entries": 48,
+  "W": 44,
+  "A": 4,
+  "sub": 7,
+  "register": true,
+  "unsure": "Vaikuntha (guru of Kaviraja Bhikshu) and Vaikuntha (composed in 1688) as A."
+ },
+ "274": {
+  "part": "III",
+  "entries": 46,
+  "W": 43,
+  "A": 3,
+  "sub": 8,
+  "register": true,
+  "unsure": "Kanakasabhapati and Kanada Tarkavagiça as A."
+ },
+ "299": {
+  "part": "III",
+  "entries": 18,
+  "W": 8,
+  "A": 10,
+  "sub": 3,
+  "register": true,
+  "unsure": "col1 opens with 3 sub lines continuing previous entry; Jagadiça Tarkalamkara author list runs into col2 (not counted again)."
+ },
+ "355": {
+  "part": "III",
+  "entries": 33,
+  "W": 32,
+  "A": 1,
+  "sub": 18,
+  "register": true,
+  "unsure": ""
+ },
+ "360": {
+  "part": "III",
+  "entries": 45,
+  "W": 37,
+  "A": 8,
+  "sub": 14,
+  "register": true,
+  "unsure": "6 sub (C./CC./CCC.) at top of col2 continue Yogasutra."
+ },
+ "369": {
+  "part": "III",
+  "entries": 41,
+  "W": 34,
+  "A": 7,
+  "sub": 14,
+  "register": true,
+  "unsure": "3 C. lines at top of col1 continue previous entry; '— or ...' lines under Rudrajapa counted as entries."
+ },
+ "396": {
+  "part": "III",
+  "entries": 50,
+  "W": 19,
+  "A": 31,
+  "sub": 2,
+  "register": true,
+  "unsure": "page almost entirely author headwords with indented work lists; 'C. on Çulapani's...' inside Çrinatha's work list not counted as sub."
+ }
+}

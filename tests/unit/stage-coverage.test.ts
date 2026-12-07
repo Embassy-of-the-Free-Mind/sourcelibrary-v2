@@ -396,8 +396,8 @@ describe('book-level steps (#428)', () => {
   });
 
   const rows = [
-    { _id: 'o1', id: 'a', catalogue: true, quality_score: true, collections: true, cover_page: true, cover_selected: true, place: true, author_place: false, split: true, pictures_count: true, pictures_stamp: true },
-    { _id: 'o2', id: 'b', catalogue: false, quality_score: true, collections: false, cover_page: false, cover_selected: true, place: false, author_place: true, pictures_count: true },
+    { _id: 'o1', id: 'a', catalogue: true, quality_score: true, collections: true, cover_page: true, cover_selected: true, place: true, author_place: false, split: true, pictures_count: true, pictures_stamp: true, has_ocr: true, translated: true, ft_needed: true },
+    { _id: 'o2', id: 'b', catalogue: false, quality_score: true, collections: false, cover_page: false, cover_selected: true, place: false, author_place: true, pictures_count: true, has_ocr: true, translated: true, ft_needed: true },
     { _id: 'o3', id: 'c', catalogue: false, quality_score: false, collections: false, cover_page: false, cover_selected: false, place: false, author_place: false },
     { _id: 'o4', id: 'd', catalogue: false, quality_score: false, collections: false, cover_page: false, cover_selected: false, place: false, author_place: false },
   ];
@@ -413,11 +413,25 @@ describe('book-level steps (#428)', () => {
     expect(m.cover).toMatchObject({ covered: 2, queue_depth: 1, detail: { with_cover_page: 1 } });
     expect(m.places).toMatchObject({ covered: 1, also: [{ label: 'with an author birth or death place', n: 1 }, { label: 'with printed page numbers fitted', n: 2 }] });
     // ids from other collections match a book by `id` or by `_id` (16K books carry a re-minted _id)
-    expect(m.ft_search).toMatchObject({ status: 'ok', covered: 1 });
-    expect(m.book_checks).toMatchObject({ status: 'ok', covered: 1 });
+    expect(m.ft_search).toMatchObject({ status: 'ok', covered: 1, total: 2 });
+    expect(m.book_checks).toMatchObject({ status: 'ok', covered: 1, total: 2 });
     // a picture count from an older run counts as searched; the stamp the waiting count reads rides beside it (#425)
     expect(m.image_books).toMatchObject({ status: 'ok', covered: 2, total: 4, also: [{ label: 'with the done or skip stamp the waiting count reads', n: 1 }] });
     expect(findStalled(computeStageDeltas(Object.values(m), Object.values(m)))).toEqual([]);
+  });
+
+  it('ft_search counts the current method over books that need a search; book_checks over books with OCR text', () => {
+    // b is searched only by an older method: not done, and reported beside the row
+    const m = byStage(bs.bookStepStages(rows, { ...sets, ftBooks: new Set(['a', 'b']), ftCurrentBooks: new Set(['a']), checkedBooks: new Set(['a', 'c']) }, allOk));
+    expect(m.ft_search).toMatchObject({ covered: 1, total: 2, also: [{ label: 'searched only by an older method, so drawn again', n: 1 }, { label: 'live books with any search row', n: 2 }] });
+    // c is checked but has no OCR text, so it is outside the denominator
+    expect(m.book_checks).toMatchObject({ covered: 1, total: 2, also: [{ label: 'translated books checked', n: 1 }, { label: 'translated live books', n: 2 }] });
+  });
+
+  it('pins the search method and the English languages to select-batch.mjs', () => {
+    const sel = fs.readFileSync('scripts/ft-search/select-batch.mjs', 'utf8');
+    expect(sel).toContain(`export const METHOD = '${bs.FT_METHOD}'`);
+    expect(sel).toContain(`language: { $nin: ${JSON.stringify(bs.FT_ENGLISH_LANGUAGES).replace(/"/g, "'").replace(/,/g, ', ')} }`);
   });
 
   it('an empty id set, or one that names no live book, is a broken probe, never 0 coverage', () => {
@@ -437,7 +451,7 @@ describe('book-level steps (#428)', () => {
   it('the live-book pass starts at the live filter and projects booleans only', () => {
     const [match, project] = bs.buildBookStepPipeline();
     expect(match).toEqual({ $match: { visible: true, pages_count: { $gt: 0 } } });
-    expect(Object.keys(project.$project)).toEqual(['_id', 'id', 'catalogue', 'quality_score', 'collections', 'cover_page', 'cover_selected', 'place', 'split', 'author_place', 'pictures_stamp', 'pictures_count']);
+    expect(Object.keys(project.$project)).toEqual(['_id', 'id', 'catalogue', 'quality_score', 'collections', 'cover_page', 'cover_selected', 'place', 'split', 'author_place', 'pictures_stamp', 'pictures_count', 'has_ocr', 'translated', 'ft_needed']);
   });
 
   it('pins the hold reason and the fitter log to the scripts that write them', () => {
@@ -446,6 +460,16 @@ describe('book-level steps (#428)', () => {
     expect(fitter).toContain(`export const SWEEP = '${bs.PRINTED_PAGE_SWEEP.sweep}'`);
     expect(fitter).toContain(`action: '${bs.PRINTED_PAGE_SWEEP.action}'`);
     expect(fs.readFileSync('scripts/workers/pipeline-orchestrator.mjs', 'utf8')).toContain("'ai_metadata.enriched_at': { $exists: false }");
+    const scanner = fs.readFileSync('scripts/lib/scanner-notice.mjs', 'utf8');
+    expect(scanner).toContain(`export const SCANNER_SWEEP = '${bs.SCANNER_CHECK_SWEEP.sweep}'`);
+    expect(scanner).toContain(`action: '${bs.SCANNER_CHECK_SWEEP.action}'`);
+  });
+
+  it('the cover row carries the scanner notice check, and a broken check log drops the figure, not the row', () => {
+    const m = byStage(bs.bookStepStages(rows, { ...sets, scannerBooks: new Set(['a', 'b']) }, { ...allOk, scannerPagesHidden: 7 }));
+    expect(m.cover).toMatchObject({ status: 'ok', also: [{ label: 'books checked for scanner notice pages', n: 2 }, { label: 'scanner notice pages hidden, hidden books included', n: 7 }] });
+    expect(byStage(bs.bookStepStages(rows, sets, { ...allOk, scannerPagesHidden: null })).cover).toMatchObject({ status: 'ok', covered: 2, also: [] });
+    expect(byStage(bs.bookStepStages(rows, sets, { ...allOk, scannerCovers: 3 })).cover.also).toEqual([{ label: 'covers on a scanner page', n: 3 }]);
   });
 
   /** A db whose collections answer findOne with `control` and aggregate with `groups`, recording the pipeline. */

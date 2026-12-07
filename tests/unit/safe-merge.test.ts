@@ -3,7 +3,9 @@
  * interlock (#5711). Why: `--delete-branch` on a PR another PR is stacked on
  * closed the stacked PR twice (#5589, #5434), and a piped interlock read
  * tail's exit code and merged into an active sweep twice. These pin the
- * retarget-before-merge order and every refuse path.
+ * retarget-before-merge order and every refuse path. Since #837 the
+ * interlock runs only with --interlock (a merge builds nothing; release.yml
+ * runs it before the build), so the interlock tests pass the flag.
  *
  * The `gh` stub is a node script whose state (PR views per poll, stacked
  * lists, calls made) lives in a JSON file. The `node` stub answers only the
@@ -109,10 +111,18 @@ describe('safe-merge.sh', () => {
     expect(r.out).toContain('npx vercel ls sourcelibrary-v2 --meta githubCommitSha=mergesha10');
   });
 
-  it('runs the interlock bare, with the production env file', () => {
-    const r = run(['10'], { views: { 10: [clean(10)] } });
+  it('does not run the interlock by default, and still merges (#837)', () => {
+    const r = run(['10'], { views: { 10: [clean(10)] } }, 1);
     expect(r.code).toBe(0);
-    expect(r.interlock.trim()).toBe('interlock --env-file=.env.production.local scripts/audit/entities-sweep-active.mjs');
+    expect(r.interlock).toBe('');
+    expect(r.merged).toEqual(['10']);
+  });
+
+  it('with --interlock, runs the interlock bare, with the production env file', () => {
+    const r = run(['--interlock', '10'], { views: { 10: [clean(10)] } });
+    expect(r.code).toBe(0);
+    // In a worktree the script falls back to the main checkout's env file, so the path may be absolute.
+    expect(r.interlock.trim()).toMatch(/^interlock --env-file=(\S*\/)?\.env\.production\.local scripts\/audit\/entities-sweep-active\.mjs$/);
   });
 
   it('refuses when a retarget does not take', () => {
@@ -128,8 +138,8 @@ describe('safe-merge.sh', () => {
     expect(r.calls.some((c) => c.startsWith('api -X PATCH') || c.startsWith('pr list'))).toBe(false);
   });
 
-  it.each([1, 2])('refuses when the interlock exits %i, before touching the PR', (rc) => {
-    const r = run(['10'], { views: { 10: [clean(10)] }, stacked: { 'feat/pr-10': [11] } }, rc);
+  it.each([1, 2])('with --interlock, refuses when the interlock exits %i, before touching the PR', (rc) => {
+    const r = run(['--interlock', '10'], { views: { 10: [clean(10)] }, stacked: { 'feat/pr-10': [11] } }, rc);
     expect(r.code).toBe(1);
     expect(r.out).toContain(`entities interlock exited ${rc}`);
     expect(r.calls).toEqual([]);
@@ -179,6 +189,21 @@ describe('safe-merge.sh', () => {
   it('merges a fresh green, and an old one only with --allow-stale', () => {
     expect(merges(run(['11'], { views: { 11: [greenAt(2)] } }).calls)).toHaveLength(1);
     expect(merges(run(['--allow-stale', '11'], { views: { 11: [greenAt(72)] } }).calls)).toHaveLength(1);
+  });
+
+  it('reads a queued test run as still running, not as ancient (GitHub gives it the zero date)', () => {
+    const view = clean(11, {
+      mergeStateStatus: 'UNSTABLE',
+      statusCheckRollup: [
+        { __typename: 'CheckRun', name: 'test shard 1/3', status: 'COMPLETED', conclusion: 'SUCCESS', completedAt: hoursAgo(0) },
+        { __typename: 'CheckRun', name: 'test', status: 'QUEUED', conclusion: '', completedAt: '0001-01-01T00:00:00Z' },
+      ],
+    });
+    const r = run(['11'], { views: { 11: [view] } });
+    expect(r.code).toBe(1);
+    expect(r.out).not.toMatch(/test last ran/);
+    expect(r.out).toMatch(/checks still running: test/);
+    expect(merges(r.calls)).toEqual([]);
   });
 
   it('merges when the only failures are named with --allow-check', () => {
@@ -246,8 +271,8 @@ describe('safe-merge.sh', () => {
     expect(merges(r.calls)).toEqual([]);
   });
 
-  it('merges several PRs in order, re-running the interlock for each, and stops at the first refusal', () => {
-    const r = run(['10', '11', '12'], {
+  it('merges several PRs in order, re-running the interlock for each (--interlock), and stops at the first refusal', () => {
+    const r = run(['--interlock', '10', '11', '12'], {
       views: {
         10: [clean(10)],
         11: [clean(11, { mergeable: 'UNKNOWN' }), clean(11, { mergeable: 'CONFLICTING', mergeStateStatus: 'DIRTY' })],

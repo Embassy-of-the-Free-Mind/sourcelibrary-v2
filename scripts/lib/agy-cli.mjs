@@ -17,6 +17,8 @@ import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { unwrapSentinels, TRANSLATION_SENTINEL_INSTRUCTION } from './cli-chatter.mjs';
 import { agyBlocked, agyLimitLane, agyResetFromText, noteLimitHit } from './model-limits.mjs';
+import { AGY_BULK_MODEL, AGY_BULK_HISTORY } from './agy-bulk-model.mjs';
+export { AGY_BULK_MODEL, AGY_FLASH_LOW, AGY_ROUTE, agyRouteStage, routeForModel } from './agy-bulk-model.mjs';
 
 export const CLI = 'agy';
 export const QUOTA = /RESOURCE_EXHAUSTED|quota reached|quota exceeded|exhausted your|\b429\b/i;
@@ -302,6 +304,20 @@ export function refusedBlockPlan(n, kept, { cut = false } = {}) {
  */
 export const AGY_QUOTA_CACHE = process.env.AGY_QUOTA_CACHE || '/root/agy-quota/quota';
 export const AGY_QUOTA_TTL_MS = 10 * 60_000;
+/**
+ * Is this account suspended by Google for 'violation of Terms of Service' (v3 #182)? agy-guard.sh keeps the flag in
+ * $AGY_TOS_DIR (default: beside the quota cache)/<account>.suspended, where <account> is 'main' for the default login,
+ * and removes it once a probe comes back clean. A /quota read answers normally on a suspended account, so a gate that
+ * reads only the quota opens an account whose every model call is refused (v3 #1409, 2026-12-06: the spare lane
+ * started an agy-opus route test on .agy-james, flagged since 12-04). Returns the flag's timestamp, or null.
+ */
+export const AGY_TOS_DIR = () => process.env.AGY_TOS_DIR || path.join(path.dirname(AGY_QUOTA_CACHE), 'tos');
+export function agyTosSuspended(agyHome = process.env.AGY_HOME || '', dir = AGY_TOS_DIR()) {
+  const acct = agyHome ? path.basename(agyHome) : 'main';
+  try { return fs.readFileSync(path.join(dir, `${acct}.suspended`), 'utf8').trim() || 'yes'; } catch { return null; }
+}
+// The model named on a /quota read (no model turn runs, but agy refuses a name it no longer knows: v3 #1472).
+export const AGY_QUOTA_MODEL = process.env.AGY_QUOTA_MODEL || AGY_BULK_MODEL;
 export function parseAgyQuota(raw) {
   let j;
   try { j = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch { return null; }
@@ -310,7 +326,9 @@ export function parseAgyQuota(raw) {
   const pick = (re) => {
     const g = groups.find((x) => re.test(x?.name || ''));
     const b = (w) => { const f = g?.buckets?.find((x) => x.window === w)?.remaining_fraction; return typeof f === 'number' && f >= 0 && f <= 1 ? f : null; };
-    return { weekly: b('weekly'), h5: b('5h') };
+    // weeklyReset: when the weekly window ends (ISO), or null. A group nobody has used this week reports the epoch:
+    // its window starts at its first call.
+    return { weekly: b('weekly'), h5: b('5h'), weeklyReset: g?.buckets?.find((x) => x.window === 'weekly')?.reset_time ?? null };
   };
   const q = { gemini: pick(/^gemini/i), claude: pick(/claude/i) };
   return q.gemini.weekly == null ? null : q;
@@ -330,7 +348,7 @@ export function agyQuota(agyHome = process.env.AGY_HOME || '', { now = Date.now(
     if (q) { quotaMem.set(acct, { at: st.mtimeMs, q }); return q; }
   } catch { /* no cache yet */ }
   // Through agy-guard, on the same account (AGY_HOME), with a model so the guard adds none. /quota spends nothing.
-  const r = spawnSync(CLI, ['-p', '/quota', '--output-format', 'json', '--model', 'gemini-3.8-flash-low'], { encoding: 'utf8', timeout: 90_000, env: { ...process.env, ...(agyHome ? { AGY_HOME: agyHome } : {}) } });
+  const r = spawnSync(CLI, ['-p', '/quota', '--output-format', 'json', '--model', AGY_QUOTA_MODEL], { encoding: 'utf8', timeout: 90_000, env: { ...process.env, ...(agyHome ? { AGY_HOME: agyHome } : {}) } });
   const q = r.status === 0 ? parseAgyQuota(r.stdout) : null;
   if (!q) return null; // unreadable: not cached, so the next call asks again
   quotaMem.set(acct, { at: now, q });
@@ -362,14 +380,38 @@ export function agyClaudeGate(agyHome = process.env.AGY_HOME || '', { quota, hel
 }
 export const agyGeminiExhausted = (agyHome = process.env.AGY_HOME || '', opts = {}) => agyClaudeGate(agyHome, opts).ok;
 
+/**
+ * Quality JUDGING may run Claude Opus through agy at any time (Derek, 2026-11-19, v3 #553): the "Claude and GPT" pool sat
+ * 100% unused on all three Ultra accounts. The exception covers book and page checks only, never OCR, translation or
+ * any text write, so it is open only to a call tagged `purpose: 'judge'` (the check runners pass it) and only to an Opus
+ * model. It skips the Gemini-empty rule and an account's allowed-model hold (both protect the GEMINI pool, which a
+ * Claude call does not touch) and keeps the Claude floor: both Claude buckets at AGY_CLAUDE_FLOOR or more. Fails closed.
+ */
+export const AGY_JUDGE_MODEL = /^claude-opus-/;
+export function agyClaudeJudgeGate(agyHome = process.env.AGY_HOME || '', { quota } = {}) {
+  const acct = agyHome ? path.basename(agyHome) : 'main';
+  if (quota === undefined) quota = agyQuota(agyHome);
+  if (!quota) return { ok: false, reason: `quota for ${acct} unreadable`, quota };
+  const low = ['weekly', 'h5'].find((k) => !(quota.claude[k] >= AGY_CLAUDE_FLOOR));
+  if (low) return { ok: false, reason: `${acct} Claude ${low} ${quota.claude[low] == null ? 'unreadable' : `${(quota.claude[low] * 100).toFixed(1)}% left`} (< ${AGY_CLAUDE_FLOOR * 100}%)`, quota };
+  return { ok: true, reason: `${acct} judging; Claude weekly ${(quota.claude.weekly * 100).toFixed(0)}%, 5h ${(quota.claude.h5 * 100).toFixed(0)}%`, quota };
+}
+
 // Gemini, and Claude only once the account's Gemini pool is empty. agy can also reach Claude models. Claude runs
 // through the Claude subscription (`claude -p`, subagents), and through agy only on an account whose Gemini weekly
 // pool reads 0 (Derek, 2026-10-14 after #6721 dated 6,452 books with claude-sonnet via agy; amended 2026-10-27, #7545).
 // agyClaudeGate is re-read every cache period, so a reset switches the account back to Gemini.
-export function assertGeminiModel(args, { agyHome = process.env.AGY_HOME || '', gate = agyClaudeGate } = {}) {
+// purpose 'judge' (v3 #553): an Opus model may run on the Claude floor alone (agyClaudeJudgeGate); any other model, or
+// Claude without the tag, is held to the rule above.
+export function assertGeminiModel(args, { agyHome = process.env.AGY_HOME || '', gate = agyClaudeGate, purpose = null, judgeGate = agyClaudeJudgeGate } = {}) {
   const i = args.indexOf('--model');
   const model = i >= 0 ? String(args[i + 1] || '') : '';
   if (/^gemini-/.test(model)) return;
+  if (purpose === 'judge' && AGY_JUDGE_MODEL.test(model)) {
+    const g = judgeGate(agyHome);
+    if (g.ok) return;
+    throw new Error(`agy-cli: refusing judge call on "${model}": ${g.reason} (v3 #553)`);
+  }
   if (/^claude-/.test(model)) {
     const g = gate(agyHome);
     if (g.ok) return;
@@ -387,9 +429,12 @@ export function assertGeminiModel(args, { agyHome = process.env.AGY_HOME || '', 
  * the script's file name. No ledger dir (a laptop): no ledger, no cap.
  */
 export const JOB_LEDGER = process.env.AGY_JOB_LEDGER || '/root/agy-quota/jobs';
-// An allowlist since 2026-11-13 (v3 #47): every Gemini model except 3.8 Flash low/medium is heavy, so a model agy adds
-// (Gemini 4 Carbon, Hydrogen) is capped from its first call. Keep in step with agy-guard.sh FREE_GEMINI.
-export const HEAVY_MODEL = /^gemini(?!-3\.8-flash-(low|medium)$)/i;
+// An allowlist since 2026-11-13 (v3 #47): every Gemini model except the bulk model (Gemini 4 Hydrogen low since v3 #1472,
+// 2026-12-01) and the withdrawn 3.8 Flash low/medium is heavy, so a model agy adds is capped from its first call.
+// Keep in step with agy-guard.sh FREE_GEMINI. Built from AGY_BULK_HISTORY, so the automatic swap (v3 #1599) frees the
+// model it moves the lanes to without an edit here.
+const FREE_GEMINI = ['gemini-3.8-flash-medium', ...AGY_BULK_HISTORY];
+export const HEAVY_MODEL = new RegExp(`^gemini(?!${FREE_GEMINI.map((m) => `${m.slice('gemini'.length).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`).join('|')})`, 'i');
 export const HEAVY_DAILY_CAP = Number(process.env.AGY_HEAVY_DAILY_CAP || 300);
 export const agyJob = () => (process.env.AGY_JOB || path.basename(process.argv[1] || 'unknown').replace(/\.[cm]?js$/, '')).replace(/[^\w.-]/g, '_');
 export function jobCallsToday(job, { heavyOnly = true, dir = JOB_LEDGER, now = new Date() } = {}) {
@@ -406,10 +451,34 @@ export function ledgerGate(model, { dir = JOB_LEDGER, cap = HEAVY_DAILY_CAP, job
   return null;
 }
 
+/**
+ * The per-call usage log (v3 #1330): one JSON line per agy call, `{at, job, model, turns, secs, cls, usage}`, to
+ * USAGE_LOG/<UTC date>.jsonl beside the job ledger. The ledger counts calls BEFORE they go (and a call a locked model
+ * refuses is still a ledger row); this records what each call carried, after it returns, with agy's own token counts.
+ * A call that never started (`not_called`) is a row too, so the two can be reconciled. Before this, OCR, the seam
+ * pass and split detection logged no tokens anywhere a meter could read. Read by scripts/analytics/spend-vs-output.mjs.
+ * `job` is the script (caps read it); `claude_job` is the claude-job it ran inside, for the job's token total (#1879).
+ * Advisory: a write that fails never fails the call. No ledger dir (a laptop): no log.
+ */
+export const USAGE_LOG = process.env.AGY_USAGE_LOG || path.join(path.dirname(JOB_LEDGER), 'usage');
+// `account` (v3 #1514): the agy login the call ran on, as agyQuota names it (AGY_HOME basename, or `main` for the
+// default login), so each pool's /quota drop can be set against its own tokens. Rows before 2026-12-01 have none.
+export const agyAccount = (agyHome = process.env.AGY_HOME || '') => (agyHome ? path.basename(agyHome) : 'main');
+export function logCallUsage(row, { dir = USAGE_LOG, now = new Date(), job = agyJob(), account = agyAccount() } = {}) {
+  try {
+    if (!fs.existsSync(path.dirname(dir))) return false;
+    fs.mkdirSync(dir, { recursive: true });
+    fs.appendFileSync(path.join(dir, `${now.toISOString().slice(0, 10)}.jsonl`), JSON.stringify({ at: now.toISOString(), job, claude_job: process.env.JOB_NAME || null, account, ...row }) + '\n');
+    return true;
+  } catch { return false; }
+}
+
 const EXIT_GRACE_MS = 10_000;
 /** One `agy -p` call, async so several pages can be in flight. Resolves {text, conversation, denied, code, cls, err, secs}. */
-export function agyCall(args, cwd, { killAfterMs = 360_000, exitGraceMs = EXIT_GRACE_MS, input = null, turns = 1 } = {}) {
-  assertGeminiModel(args);
+// `purpose: 'judge'` and `agyHome` (v3 #553): a judging call on an Opus model, on the named account. The tag reaches
+// agy-guard.sh as AGY_PURPOSE=judge in the CLI's environment only, so the guard holds the same exception.
+export function agyCall(args, cwd, { killAfterMs = 360_000, exitGraceMs = EXIT_GRACE_MS, input = null, turns = 1, purpose = null, agyHome } = {}) {
+  assertGeminiModel(args, { ...(agyHome !== undefined && { agyHome }), purpose });
   const model = String(args[args.indexOf('--model') + 1] || '');
   // `turns`: messages on stdin, one model request each; every turn is a row of the job ledger.
   let capped = null;
@@ -418,10 +487,16 @@ export function agyCall(args, cwd, { killAfterMs = 360_000, exitGraceMs = EXIT_G
   // A locked model is never called, not even to see whether it has reset (model-limits.mjs): the reply is a quota
   // result made here, with `locked_until`, and agy is not started.
   const blocked = agyBlocked(model);
-  if (blocked) return Promise.resolve({ text: '', conversation: null, denied: [], code: null, cls: 'quota', err: blocked.reason, secs: 0, usage: null, locked_until: blocked.until || null, not_called: true });
-  return new Promise((resolve) => {
+  if (blocked) {
+    logCallUsage({ model, turns, secs: 0, cls: 'quota', not_called: true, usage: null }, { account: agyAccount(agyHome ?? process.env.AGY_HOME) });
+    return Promise.resolve({ text: '', conversation: null, denied: [], code: null, cls: 'quota', err: blocked.reason, secs: 0, usage: null, locked_until: blocked.until || null, not_called: true });
+  }
+  return new Promise((done) => {
+    // Every result is logged once with what it carried (logCallUsage), then returned.
+    const resolve = (r) => { logCallUsage({ model, turns, secs: Math.round(r.secs * 10) / 10, cls: r.cls, ...(purpose && { purpose }), usage: r.usage }, { account: agyAccount(agyHome ?? process.env.AGY_HOME) }); done(r); };
     const t0 = Date.now();
-    const child = spawn(CLI, args, { cwd, stdio: [input == null ? 'ignore' : 'pipe', 'pipe', 'pipe'] });
+    const env = purpose || agyHome !== undefined ? { ...process.env, ...(agyHome !== undefined && { AGY_HOME: agyHome }), ...(purpose && { AGY_PURPOSE: purpose }) } : undefined;
+    const child = spawn(CLI, args, { cwd, stdio: [input == null ? 'ignore' : 'pipe', 'pipe', 'pipe'], ...(env && { env }) });
     if (input != null) { child.stdin.on('error', () => { /* the CLI exited first: its own error says why */ }); child.stdin.end(input); }
     let out = '', err = '', printed = false, grace = null;
     child.stdout.on('data', (d) => {
@@ -435,6 +510,9 @@ export function agyCall(args, cwd, { killAfterMs = 360_000, exitGraceMs = EXIT_G
       }
     });
     child.stderr.on('data', (d) => { err += d; });
+    // No agy on PATH (ENOENT) or not executable: a result, not an unhandled 'error' event that kills the caller (#1078:
+    // the pipeline orchestrator's main loop now asks agy, and cron's PATH may not hold it).
+    child.on('error', (e) => { clearTimeout(timer); resolve({ text: '', conversation: null, denied: [], code: null, cls: 'spawn_error', err: String(e.message).slice(-300), secs: (Date.now() - t0) / 1000, usage: null }); });
     const timer = setTimeout(() => child.kill('SIGKILL'), killAfterMs); // past --print-timeout: a caller raising it raises this too
     child.on('close', (code) => {
       clearTimeout(timer); clearTimeout(grace);
@@ -507,7 +585,7 @@ export async function gatedTextCall(sent, { model, task = 'translate', attempts 
  * Measured for splitting 2026-10-28 (#5771): 3.8 Flash low got 80/80 pecha leaf counts and 33/33 spreads, cuts a
  * median 3/1000 from the reviewed ones, ~16 s a call.
  */
-export async function gatedImageCall(promptFor, jpegBuf, { model = 'gemini-3.8-flash-low', attempts = 2, tmp = os.tmpdir(), onCall } = {}) {
+export async function gatedImageCall(promptFor, jpegBuf, { model = AGY_BULK_MODEL, attempts = 2, tmp = os.tmpdir(), onCall } = {}) {
   let r, calls = 0;
   while (calls < attempts) {
     const ws = fs.mkdtempSync(path.join(tmp, 'agy-image-'));

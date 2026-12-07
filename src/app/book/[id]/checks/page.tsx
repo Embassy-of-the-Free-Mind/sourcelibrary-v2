@@ -207,7 +207,7 @@ export default async function BookChecksPage({ params }: PageProps) {
                   <dd className="inline">
                     {row.reader.kind === 'detector' ? 'Flagged. Not yet read by a person.' : RESULT[row.verdict]}
                     {current && warnings.book?.pagesSerious != null && (
-                      <> Serious errors on {warnings.book.pagesSerious} of the {warnings.book.pagesRead} pages whose text is unchanged.</>
+                      <> {row.verdict === 'fix' ? 'Serious errors' : 'Findings'} on {warnings.book.pagesSerious} of the {warnings.book.pagesRead} pages whose text is unchanged.</>
                     )}
                   </dd>
                 </div>

@@ -170,12 +170,16 @@ describe('buildEditionKey', () => {
 });
 
 describe('ustcEditionLink', () => {
-  it('promotes to edition authority only when the years agree', () => {
+  it('promotes to edition authority only when the year AND the printer on our page agree', () => {
+    const lobel = { title: 'Plantarum seu Stirpium Icones', author: 'Lobel', year: 1581, ustc_id: 401886 };
     const r = ustcEditionLink({
-      title: 'Plantarum seu Stirpium Icones', author: 'Lobel', year: 1581,
-      ustc_id: 401886, ustc_match: { ustc_year: 1581, confidence: 'high' },
+      ...lobel, ustc_match: { ustc_year: 1581, confidence: 'high', imprint_check: { place: 'agrees', printer: 'agrees' } },
     });
     expect(r).toMatchObject({ ustc: '401886', scope: 'edition' });
+    // The year alone passed three other printings in the 60-book check (#1685): it no longer promotes.
+    const yearOnly = ustcEditionLink({ ...lobel, ustc_match: { ustc_year: 1581, confidence: 'high' } });
+    expect(yearOnly?.scope).toBe('unverified');
+    expect(yearOnly?.reason).toMatch(/not checked against the page/);
   });
 
   it('refuses a work-level match across a year gap', () => {

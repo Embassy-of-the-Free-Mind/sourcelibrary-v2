@@ -1,0 +1,9 @@
+[Unit]
+Description=pgBackRest verify of the whole repository (restore drill, v3 #632)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/sl-postgres/src/postgres-selfhost/backup/restore-drill.sh verify
+Nice=10
+TimeoutStartSec=6h

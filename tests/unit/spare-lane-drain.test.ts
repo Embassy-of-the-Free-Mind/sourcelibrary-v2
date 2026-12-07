@@ -21,7 +21,7 @@ print(m.decide({"weekly_all": {"percent": ${percent}, "resets_at": reset}, "sess
 }
 
 /** Runs the real main() with the box stubbed out, and reports which kind of work it chose. */
-function chooses(percent: number, hoursLeft: number, digest: string | null = null): string {
+function chooses(percent: number, hoursLeft: number, digest: string | null = null, pool = 'None', qaPaused = false): string {
   const code = `
 import importlib.util, datetime as dt
 spec = importlib.util.spec_from_file_location("spare_lane", "scripts/workers/spare-lane.py")
@@ -30,6 +30,8 @@ spec.loader.exec_module(m)
 reset = (m.NOW + dt.timedelta(hours=${hoursLeft})).isoformat()
 limits = {"weekly_all": {"percent": ${percent}, "resets_at": reset}, "session": {"percent": 0}}
 m.STATE = "/nonexistent/state.json"
+m.PF_STOP = ${qaPaused ? '__import__("tempfile").NamedTemporaryFile(delete=False).name' : '"/nonexistent/STOP"'}  # the boxes hold a real spare-pf/STOP pause (#1274)
+m.route_test_pick = lambda: {"cell": None, "why": "test: no testable cell"}  # else node and Mongo (v3#1409)
 m.DRY = True
 m.this_box_account = lambda: "a@x"
 m.account_limits = lambda: ("a@x", limits)
@@ -38,7 +40,10 @@ m.box_ready = lambda: "yes"  # the lane asks claude-job.sh where, which a CI run
 m.pick_from_needs = lambda tried, area: ({"number": 1, "title": "an issue"}, "needs")
 m.pick_issue = lambda tried: {"number": 1, "title": "an issue"}
 m.pending_digest = lambda state: ${digest ? JSON.stringify(digest) : 'None'}
-m.log = lambda s: print(s.split(" ")[0] + " " + s.split(" ")[1])
+m.fix_pending = lambda: ${pool}  # the v3#930 flag pool; None = unreadable
+m.repair_pending = lambda state: None  # else it runs node in the box's checkout; only gex45/cloudlayer skip it by host (#1121)
+m.census_pending = lambda state: None  # same: the v2#5055 census asks node in /root/sourcelibrary, with the production env
+m.log = lambda s: s.startswith("start ") and print(s.split(" ")[0] + " " + s.split(" ")[1])
 m.main()
 `;
   const r = spawnSync('python3', ['-c', code], { encoding: 'utf8' });
@@ -47,8 +52,11 @@ m.main()
 }
 
 describe('what the drain runs', () => {
-  it('is an Opus QA round in the last 6 hours, though an issue is eligible', () => {
+  it('is the account-week\'s paired-fifths round first, though an issue is eligible (v3#1409)', () => {
     expect(chooses(91, 5)).toContain('spare-pf-');
+  });
+  it('is a repair wave when flagged pages wait and QA is paused or done (v3#930, v3#1409)', () => {
+    expect(chooses(91, 5, null, '{"pages": 5000, "books": 900, "stopped": None}', true)).toContain('spare-fix-');
   });
   it('is still an issue before then', () => {
     expect(chooses(85, 7)).toBe('start spare-1');
@@ -138,6 +146,7 @@ d = tempfile.mkdtemp()
 m.STATE = os.path.join(d, "state.json")
 m.AUDIT_BASE = os.path.join(d, "audit")
 m.PF_BASE = os.path.join(d, "pf")
+m.PF_STOP = os.path.join(d, "pf", "STOP")
 m.DRY = False
 os.environ.pop("JOB_IGNORE_LIMIT", None)
 m.this_box_account = lambda: "a@x"
@@ -152,6 +161,11 @@ def sh(*cmd, timeout=60):
         return ${JSON.stringify(where)}
     return ""
 m.sh = sh
+m.fix_pending = lambda: None  # the v3#930 flag pool, unreadable here
+m.route_test_pick = lambda: None  # else node and Mongo (v3#1409); the week's pf round goes first anyway
+m.ROOM["r"] = {"open": False, "judge": "claude-p", "accounts": []}  # the agy judge room (#1490), else node and /quota
+m.repair_pending = lambda state: None  # else it runs node in the box's checkout (#1121)
+m.census_pending = lambda state: None  # same, for the v2#5055 census
 logs = []
 m.log = logs.append
 m.main()

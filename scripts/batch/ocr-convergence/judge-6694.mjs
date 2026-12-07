@@ -26,6 +26,7 @@ import { createHash } from 'node:crypto';
 import { MongoClient } from 'mongodb';
 import { translationLaneReason, normaliseForCer } from './lib.mjs';
 import { clusterCI } from '../../eval/lib/pareto-stats.mjs';
+import { claudeEnv } from '../../lib/claude-cli-env.mjs';  // allowlist, not a strip (#636)
 
 const STEP = process.argv[2];
 const arg = (n, d) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3) ?? d;
@@ -128,7 +129,6 @@ function packets() {
 
 // Sealed like driver.mjs runSealed: a folder holding only the brief, the items and their images; Read/Write only;
 // the subscription login, never an API key (#6589).
-function claudeEnv() { const e = { ...process.env }; for (const k of Object.keys(e)) if (/^ANTHROPIC_|^CLAUDE_CODE_USE_|^OPENROUTER/.test(k)) delete e[k]; return e; }
 function runSealed(chunkFile, outFile, metaDir) {
   const name = path.basename(chunkFile, '.json');
   const sealed = path.join(process.env.TMPDIR || '/tmp', 'judge-6694-sealed', name);

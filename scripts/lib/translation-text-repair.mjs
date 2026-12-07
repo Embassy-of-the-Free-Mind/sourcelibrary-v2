@@ -26,6 +26,7 @@ import { execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { contentHash } from './write-provenance.mjs';
 import { pageEmbeddingInput } from './page-embedding-text.mjs';
+import { newPgClient } from './pg-client.mjs';
 
 export function isHumanEditedTranslation(t) {
   return !!(t && (t.source === 'manual' || t.edited_by || t.edited_at));
@@ -91,8 +92,7 @@ export async function resyncMirrors(db, pageIds, { log = console.log } = {}) {
     } catch (e) { out.books_failed++; log(`${bookId}: Supabase pages mirror sync FAILED — ${String(e.message).slice(0, 160)}`); }
   }
   if (!process.env.SUPABASE_DB_URL) { log('SUPABASE_DB_URL unset — page_translations NOT re-synced'); return out; }
-  const { default: pg } = await import('pg');
-  const client = new pg.Client({ connectionString: process.env.SUPABASE_DB_URL, ssl: { rejectUnauthorized: false } });
+  const client = newPgClient();
   await client.connect();
   try {
     for (const p of pages) {

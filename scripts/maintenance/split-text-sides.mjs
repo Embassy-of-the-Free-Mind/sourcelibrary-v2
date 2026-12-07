@@ -20,12 +20,20 @@
  * on that evidence (logged as `sampled`); any rl or unsure answer and every frame is asked. In a left-to-right book the
  * prompt's order and the reading order agree. In a right-to-left book they pull apart (the gate book's frame 7), so
  * those are always asked frame by frame.
+ *
+ * --column-break (#1256, the Loeb cut; split-book.mjs --cut-at-column-break): the frames are those cutAtColumnBreak
+ * cuts, and each is decided FRAME BY FRAME from its own text: a frame whose text before the break reads as the
+ * original and after it as English, with page-num n, n+1, is 'lr' (a Loeb prints the original on the left page, and a
+ * reader of two columns reads the left one first); cutAtColumnBreak cuts no other order, so no frame is asked by
+ * default. --check=N asks the sealed reader on N evenly spaced frames (text-sides-check.jsonl); on any answer other
+ * than lr the book's text-sides.json is not written (exit 4): the text rule does not hold for that book and it is
+ * looked at by eye. Left-to-right books only.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { MongoClient } from 'mongodb';
 import sharp from 'sharp';
-import { cutSpreadText } from '../lib/split-stage.mjs';
+import { cutFrameText } from '../lib/split-stage.mjs';
 import { claudeCall } from '../batch/claude-ocr.mjs';
 import { leafBoxes } from './split-spreads-agy.mjs';
 
@@ -61,7 +69,7 @@ async function main() {
   const OUT = path.resolve(arg('out'));
   const id = arg('book');
   const conc = Math.max(1, Math.min(4, Number(arg('concurrency') || 3)));
-  if (!arg('out') || !id) { console.error('usage: split-text-sides.mjs --out=DIR --book=ID [--concurrency=3]'); process.exit(2); }
+  if (!arg('out') || !id) { console.error('usage: split-text-sides.mjs --out=DIR --book=ID [--concurrency=3] [--sample=N | --column-break [--check=N]]'); process.exit(2); }
   const dir = path.join(OUT, id);
   const proposal = JSON.parse(fs.readFileSync(path.join(dir, 'proposal.json'), 'utf8'));
   const logFile = path.join(dir, 'text-sides.jsonl');
@@ -71,22 +79,36 @@ async function main() {
   const db = client.db('bookstore');
   const pages = new Map((await db.collection('pages').find({ id: { $in: proposal.frames.map((f) => f.page_id) } }, { projection: { id: 1, 'ocr.data': 1 } }).toArray()).map((p) => [p.id, p]));
   await client.close();
-  const cuttable = proposal.frames.filter((f) => typeof f.fold === 'number' && cutSpreadText(pages.get(f.page_id)?.ocr?.data).kind === 'cut');
+  const CUT_AT = process.argv.includes('--column-break') ? 'column-break' : 'page-break';
+  if (CUT_AT === 'column-break' && (proposal.page_order !== 'ltr' || arg('sample'))) { console.error('--column-break: left-to-right books only, and no --sample'); process.exit(2); }
+  const cutOf = (f) => cutFrameText(pages.get(f.page_id)?.ocr?.data, CUT_AT);
+  const cuttable = proposal.frames.filter((f) => typeof f.fold === 'number' && cutOf(f).kind === 'cut');
+  // The Loeb cut: original-then-English frames are decided by their text; the rest (and --check=N of these) are asked.
+  let byText = [];
+  if (CUT_AT === 'column-break') {
+    byText = cuttable.filter((f) => cutOf(f).roles[0] === 'original');
+    for (const f of byText) if (!done.has(f.page_number)) done.set(f.page_number, { page_number: f.page_number, sides: 'lr', why: 'text: original before the column-break, English after, page-num n, n+1' });
+  }
+  const CHECK = Number(arg('check') || 0);
+  const checks = CHECK && byText.length ? Array.from({ length: Math.min(CHECK, byText.length) }, (_, i) => byText[Math.floor(((i + 0.5) / Math.min(CHECK, byText.length)) * byText.length)]) : [];
+  const checkFile = path.join(dir, 'text-sides-check.jsonl');
+  const checked = new Map((fs.existsSync(checkFile) ? fs.readFileSync(checkFile, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []).map((r) => [r.page_number, r]));
   const SAMPLE = Number(arg('sample') || 0);
   if (SAMPLE && proposal.page_order !== 'ltr') console.log(`--sample ignored: page order ${proposal.page_order}, every frame is asked`);
   const sampled = SAMPLE && proposal.page_order === 'ltr' && cuttable.length > SAMPLE
     ? Array.from({ length: SAMPLE }, (_, i) => cuttable[Math.floor(((i + 0.5) / SAMPLE) * cuttable.length)])
     : null;
-  let ask = sampled || cuttable;
+  let ask = sampled || (CUT_AT === 'column-break' ? [...cuttable.filter((f) => !byText.includes(f)), ...checks] : cuttable);
   const wsRoot = path.join(dir, '.sides');
   fs.mkdirSync(wsRoot, { recursive: true });
   let k = 0, stop = false;
   const runAsk = () => Promise.all(Array.from({ length: conc }, async () => {
     while (k < ask.length && !stop) {
       const f = ask[k++];
-      if (done.has(f.page_number)) continue;
-      const t = cutSpreadText(pages.get(f.page_id).ocr.data);
-      if (!t.left || !t.right) { done.set(f.page_number, { page_number: f.page_number, sides: null, why: 'one side of the break is empty' }); continue; }
+      const isCheck = checks.includes(f);
+      if (isCheck ? checked.has(f.page_number) : done.has(f.page_number)) continue;
+      const t = cutOf(f);
+      if (!t.left || !t.right) { if (!isCheck) done.set(f.page_number, { page_number: f.page_number, sides: null, why: 'one side of the break is empty' }); continue; }
       const ws = fs.mkdtempSync(path.join(wsRoot, `p${f.page_number}-`));
       const buf = Buffer.from(await (await fetch(f.url, { signal: AbortSignal.timeout(60_000) })).arrayBuffer());
       const meta = await sharp(buf).metadata();
@@ -97,6 +119,7 @@ async function main() {
       fs.rmSync(ws, { recursive: true, force: true });
       if (r.cls === 'usage_limit') { stop = true; console.log(`USAGE LIMIT at p.${f.page_number}: stopping; re-run resumes`); break; }
       const row = { page_number: f.page_number, page_id: f.page_id, sides: r.cls ? null : sidesFrom(r.text), answer: r.text?.slice(0, 400), cls: r.cls, model: r.model, secs: Math.round(r.secs), at: new Date().toISOString() };
+      if (isCheck) { checked.set(f.page_number, row); fs.appendFileSync(checkFile, JSON.stringify(row) + '\n'); console.log(`  check p.${f.page_number}: ${row.sides ?? 'UNSURE'} (text rule: lr)`); continue; }
       done.set(f.page_number, row);
       fs.appendFileSync(logFile, JSON.stringify(row) + '\n');
       console.log(`  p.${f.page_number}: ${row.sides ?? 'UNSURE'} ${row.answer?.replace(/\s+/g, ' ').slice(0, 140) ?? row.cls}`);
@@ -115,11 +138,16 @@ async function main() {
   }
   ask = cuttable;
   fs.rmSync(wsRoot, { recursive: true, force: true });
+  if (checks.length && !stop) {
+    const off = checks.filter((f) => checked.get(f.page_number)?.sides !== 'lr');
+    console.log(`  check: ${checks.length - off.length}/${checks.length} text-rule frames confirmed lr${off.length ? `; NOT lr: ${off.map((f) => `p.${f.page_number}=${checked.get(f.page_number)?.sides ?? 'unsure'}`).join(', ')}` : ''}`);
+    if (off.length) { console.log('text rule not confirmed for this book: text-sides.json not written; look at those frames by eye'); process.exit(4); }
+  }
   const sides = Object.fromEntries(ask.map((f) => [String(f.page_number), done.get(f.page_number)?.sides ?? null]));
   if (stop || ask.some((f) => !done.has(f.page_number))) { console.log('incomplete: text-sides.json not written'); process.exit(3); }
   fs.writeFileSync(path.join(dir, 'text-sides.json'), JSON.stringify(sides));
   const t = {}; for (const v of Object.values(sides)) t[v ?? 'unsure'] = (t[v ?? 'unsure'] || 0) + 1;
-  console.log(`${id}: ${ask.length} cut frames with one break asked: ${JSON.stringify(t)} → ${path.join(dir, 'text-sides.json')}`);
+  console.log(`${id}: ${ask.length} cut frames${CUT_AT === 'column-break' ? ' (decided by their text; --check asked)' : ' with one break asked'}: ${JSON.stringify(t)} → ${path.join(dir, 'text-sides.json')}`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) await main();

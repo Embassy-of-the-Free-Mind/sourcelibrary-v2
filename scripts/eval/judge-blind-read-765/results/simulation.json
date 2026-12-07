@@ -1,0 +1,201 @@
+{
+ "n": 79,
+ "pages": 41,
+ "a_caught": 39,
+ "by_stratum": {
+  "churro-print": "6/9",
+  "typed-print": "10/12",
+  "churro-ms": "19/42",
+  "typed-ms": "4/16"
+ },
+ "independent": [
+  {
+   "pB": 0.3,
+   "mode": "independent",
+   "diff": -0.194,
+   "catches more": 0,
+   "no gain": 0,
+   "catches fewer": 0.755,
+   "undecided": 0.245
+  },
+  {
+   "pB": 0.4,
+   "mode": "independent",
+   "diff": -0.094,
+   "catches more": 0,
+   "no gain": 0.01,
+   "catches fewer": 0.1,
+   "undecided": 0.89
+  },
+  {
+   "pB": 0.45,
+   "mode": "independent",
+   "diff": -0.044,
+   "catches more": 0,
+   "no gain": 0.025,
+   "catches fewer": 0.015,
+   "undecided": 0.96
+  },
+  {
+   "pB": 0.5,
+   "mode": "independent",
+   "diff": 0.006,
+   "catches more": 0.003,
+   "no gain": 0.025,
+   "catches fewer": 0.003,
+   "undecided": 0.97
+  },
+  {
+   "pB": 0.55,
+   "mode": "independent",
+   "diff": 0.056,
+   "catches more": 0.03,
+   "no gain": 0.022,
+   "catches fewer": 0,
+   "undecided": 0.948
+  },
+  {
+   "pB": 0.6,
+   "mode": "independent",
+   "diff": 0.106,
+   "catches more": 0.155,
+   "no gain": 0.013,
+   "catches fewer": 0,
+   "undecided": 0.833
+  },
+  {
+   "pB": 0.65,
+   "mode": "independent",
+   "diff": 0.156,
+   "catches more": 0.465,
+   "no gain": 0.003,
+   "catches fewer": 0,
+   "undecided": 0.532
+  },
+  {
+   "pB": 0.7,
+   "mode": "independent",
+   "diff": 0.206,
+   "catches more": 0.83,
+   "no gain": 0,
+   "catches fewer": 0,
+   "undecided": 0.17
+  },
+  {
+   "pB": 0.75,
+   "mode": "independent",
+   "diff": 0.256,
+   "catches more": 0.963,
+   "no gain": 0,
+   "catches fewer": 0,
+   "undecided": 0.037
+  },
+  {
+   "pB": 0.8,
+   "mode": "independent",
+   "diff": 0.306,
+   "catches more": 1,
+   "no gain": 0,
+   "catches fewer": 0,
+   "undecided": 0
+  },
+  {
+   "pB": 0.9,
+   "mode": "independent",
+   "diff": 0.406,
+   "catches more": 1,
+   "no gain": 0,
+   "catches fewer": 0,
+   "undecided": 0
+  }
+ ],
+ "nested": [
+  {
+   "pB": 0.3,
+   "mode": "nested",
+   "possible": false
+  },
+  {
+   "pB": 0.4,
+   "mode": "nested",
+   "possible": false
+  },
+  {
+   "pB": 0.45,
+   "mode": "nested",
+   "possible": false
+  },
+  {
+   "pB": 0.5,
+   "mode": "nested",
+   "diff": 0.006,
+   "catches more": 0,
+   "no gain": 1,
+   "catches fewer": 0,
+   "undecided": 0
+  },
+  {
+   "pB": 0.55,
+   "mode": "nested",
+   "diff": 0.056,
+   "catches more": 0,
+   "no gain": 0.873,
+   "catches fewer": 0,
+   "undecided": 0.128
+  },
+  {
+   "pB": 0.6,
+   "mode": "nested",
+   "diff": 0.106,
+   "catches more": 0.107,
+   "no gain": 0.273,
+   "catches fewer": 0,
+   "undecided": 0.62
+  },
+  {
+   "pB": 0.65,
+   "mode": "nested",
+   "diff": 0.156,
+   "catches more": 0.632,
+   "no gain": 0.022,
+   "catches fewer": 0,
+   "undecided": 0.345
+  },
+  {
+   "pB": 0.7,
+   "mode": "nested",
+   "diff": 0.206,
+   "catches more": 0.955,
+   "no gain": 0.003,
+   "catches fewer": 0,
+   "undecided": 0.043
+  },
+  {
+   "pB": 0.75,
+   "mode": "nested",
+   "diff": 0.256,
+   "catches more": 0.998,
+   "no gain": 0,
+   "catches fewer": 0,
+   "undecided": 0.003
+  },
+  {
+   "pB": 0.8,
+   "mode": "nested",
+   "diff": 0.306,
+   "catches more": 1,
+   "no gain": 0,
+   "catches fewer": 0,
+   "undecided": 0
+  },
+  {
+   "pB": 0.9,
+   "mode": "nested",
+   "diff": 0.406,
+   "catches more": 1,
+   "no gain": 0,
+   "catches fewer": 0,
+   "undecided": 0
+  }
+ ]
+}

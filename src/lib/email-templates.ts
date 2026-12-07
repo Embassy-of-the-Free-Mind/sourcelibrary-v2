@@ -163,3 +163,122 @@ export function wrapInEmailShell(subject: string, bodyHtml: string): string {
 </body>
 </html>`;
 }
+
+// ── "Pick up where you left off" (#77 item 2) ──────────────────────────────
+// One letter to one reader, sent by scripts/maintenance/pick-up-where-you-left-off.ts.
+// It is not a broadcast: no Resend audience, so no {{{RESEND_UNSUBSCRIBE_URL}}}
+// merge tag. The unsubscribe link is ours (src/lib/email-prefs.ts) and the
+// caller must pass it; the renderer throws without one.
+//
+// Authored copy. Derek reads it before anything is sent; do not reword it
+// without his say-so.
+
+export interface PickUpBook {
+  title: string;
+  author?: string | null;
+  year?: number | null;
+  /** Absolute URL on sourcelibrary.org. */
+  url: string;
+}
+
+export interface PickUpEmailInput {
+  /** First name, or empty. */
+  firstName?: string | null;
+  /** The book they stopped in, with `url` pointing at the PAGE they stopped at. */
+  book: PickUpBook;
+  page: number;
+  /** When they first opened it. Printed as a date ("3 November"), never as "N days ago". */
+  firstReadAt: Date;
+  /** Exactly two related books, front-page URLs. */
+  related: PickUpBook[];
+  /** The reader's own unsubscribe page (unsubscribeUrl()). Required. */
+  unsubscribeUrl: string;
+}
+
+export interface RenderedEmail {
+  subject: string;
+  text: string;
+  html: string;
+}
+
+const esc = (s: string) =>
+  String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] as string));
+
+/**
+ * Early printed titles run to several hundred characters. Cut at a word
+ * boundary and mark the cut, so the subject line and the sentence stay readable.
+ */
+export function shortBookTitle(title: string, max = 80): string {
+  const t = String(title || '').replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const at = cut.lastIndexOf(' ');
+  return `${(at > max * 0.5 ? cut.slice(0, at) : cut).replace(/[\s,;:.\-–—]+$/, '')}…`;
+}
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const dayMonth = (d: Date) => `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
+
+function byline(b: PickUpBook): string {
+  const author = (b.author || '').trim();
+  const known = author && !/^(unknown|anonymous|anon\.?|various|n\/a)$/i.test(author);
+  const year = typeof b.year === 'number' && b.year > 0 ? String(b.year) : '';
+  if (known && year) return `${author}, ${year}`;
+  return known ? author : year;
+}
+
+export function renderPickUpEmail(input: PickUpEmailInput): RenderedEmail {
+  if (!input.unsubscribeUrl) throw new Error('renderPickUpEmail: unsubscribeUrl is required');
+  if (input.related.length !== 2) throw new Error('renderPickUpEmail: exactly two related books');
+  if (!Number.isInteger(input.page) || input.page < 1) throw new Error('renderPickUpEmail: page must be a positive integer');
+
+  const title = shortBookTitle(input.book.title);
+  const by = byline(input.book);
+  const first = (input.firstName || '').trim();
+  const greeting = first ? `Hello ${first},` : 'Hello,';
+  const when = dayMonth(input.firstReadAt);
+
+  const subject = `Page ${input.page} of ${shortBookTitle(input.book.title, 60)}`;
+
+  const opened = `On ${when} you opened ${title}${by ? ` (${by})` : ''} on Source Library and stopped at page ${input.page}.`;
+  const openedHtml = `On ${esc(when)} you opened <em>${esc(title)}</em>${by ? ` (${esc(by)})` : ''} on Source Library and stopped at page ${input.page}.`;
+  const resume = `It opens at the same page:`;
+  const others = 'Two other books in the library that sit close to it:';
+  const once = 'We send this note once. There will not be another.';
+  const unsub = 'If you would rather not get mail like this, you can turn it off here:';
+
+  const relLine = (b: PickUpBook) => {
+    const rb = byline(b);
+    return `${shortBookTitle(b.title)}${rb ? ` (${rb})` : ''}`;
+  };
+
+  const text = [
+    greeting,
+    opened,
+    `${resume}\n${input.book.url}`,
+    `${others}\n\n${input.related.map((b) => `${relLine(b)}\n${b.url}`).join('\n\n')}`,
+    once,
+    'Derek\nSource Library',
+    `${unsub}\n${input.unsubscribeUrl}`,
+  ].join('\n\n') + '\n';
+
+  const p = (s: string) => `<p style="margin:0 0 16px">${s}</p>`;
+  const link = (href: string, label: string) => `<a href="${esc(href)}" style="color:#9a3412">${label}</a>`;
+  const html = `<div style="font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.6;color:#1c1917;max-width:34em">
+${p(esc(greeting))}
+${p(openedHtml)}
+${p(`${resume} ${link(input.book.url, `page ${input.page} of ${esc(shortBookTitle(input.book.title, 60))}`)}.`)}
+${p(others)}
+<ul style="margin:0 0 16px;padding-left:20px">
+${input.related.map((b) => {
+    const rb = byline(b);
+    return `<li style="margin:0 0 8px">${link(b.url, esc(shortBookTitle(b.title)))}${rb ? ` <span style="color:#78716c">(${esc(rb)})</span>` : ''}</li>`;
+  }).join('\n')}
+</ul>
+${p(once)}
+${p(`Derek<br><span style="color:#78716c">Source Library</span>`)}
+<p style="margin:24px 0 0;font-size:13px;color:#78716c">${unsub} ${link(input.unsubscribeUrl, 'unsubscribe')}.</p>
+</div>`;
+
+  return { subject, text, html };
+}

@@ -1,0 +1,27 @@
+Part I entries (Opus): n_pages_read=20 mean/page=46.0 sd=13.9 -> total 35,374 (95% CI 30,675-40,073) over 769 pages
+Part I works W: n_pages_read=20 mean/page=34.8 sd=15.8 -> total 26,761 (95% CI 21,424-32,099) over 769 pages
+Part I authors A: n_pages_read=20 mean/page=11.2 sd=11.1 -> total 8,613 (95% CI 4,856-12,370) over 769 pages
+Part II entries: n_pages_read=6 mean/page=47.5 sd=12.0 -> total 11,210 (95% CI 8,938-13,482) over 236 pages
+Part II W: n_pages_read=6 mean/page=43.0 sd=13.1 -> total 10,148 (95% CI 7,677-12,619) over 236 pages
+Part II A: n_pages_read=6 mean/page=4.5 sd=4.1 -> total 1,062 (95% CI 290-1,834) over 236 pages
+Part II sub-items: n_pages_read=6 mean/page=12.8 sd=9.0 -> total 3,029 (95% CI 1,325-4,732) over 236 pages
+Part III entries: n_pages_read=6 mean/page=38.8 sd=11.7 -> total 6,174 (95% CI 4,683-7,666) over 159 pages
+Part III W: n_pages_read=6 mean/page=28.8 sd=12.9 -> total 4,584 (95% CI 2,941-6,228) over 159 pages
+Part III A: n_pages_read=6 mean/page=10.0 sd=10.8 -> total 1,590 (95% CI 215-2,965) over 159 pages
+Part III sub-items: n_pages_read=6 mean/page=9.8 sd=6.5 -> total 1,564 (95% CI 733-2,394) over 159 pages
+
+parser vs Opus, Part II/III pages (Wellcome copy):
+  14 II opus 28 parser 48 sub opus/parser 27 7
+  17 II opus 56 parser 81 sub opus/parser 12 3
+  25 II opus 54 parser 58 sub opus/parser 3 3
+  39 II opus 60 parser 62 sub opus/parser 8 8
+  95 II opus 39 parser 50 sub opus/parser 20 18
+  154 II opus 48 parser 54 sub opus/parser 7 7
+  274 III opus 46 parser 84 sub opus/parser 8 0
+  299 III opus 18 parser 32 sub opus/parser 3 0
+  355 III opus 33 parser 69 sub opus/parser 18 1
+  360 III opus 45 parser 67 sub opus/parser 14 0
+  369 III opus 41 parser 68 sub opus/parser 14 0
+  396 III opus 50 parser 63 sub opus/parser 2 0
+  totals opus 518 parser 736 ratio 1.42
+Part II/III W rows 431 author 39% dated 1% comm 4%

@@ -41,8 +41,20 @@ interface AuthorBook {
   place?: string;
 }
 
-export default function AuthorBibliography({ books }: { books: AuthorBook[] }) {
-  const [viewMode, setViewMode] = useState<ViewMode>('list');
+export default function AuthorBibliography({
+  books,
+  heading = 'Bibliography',
+  defaultView = 'list',
+  showAuthor = false,
+}: {
+  books: AuthorBook[];
+  heading?: string;
+  /** First paint before a stored preference is read; a stored choice wins. */
+  defaultView?: ViewMode;
+  /** List view: an Author column in place of Publisher (printer pages, #1870). */
+  showAuthor?: boolean;
+}) {
+  const [viewMode, setViewMode] = useState<ViewMode>(defaultView);
   const initialized = useRef(false);
 
   useEffect(() => {
@@ -62,7 +74,7 @@ export default function AuthorBibliography({ books }: { books: AuthorBook[] }) {
     <div>
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-xs uppercase tracking-wide font-medium" style={{ color: 'var(--text-muted)' }}>
-          Bibliography
+          {heading}
         </h2>
         <div className="flex items-center border rounded-lg overflow-hidden" style={{ borderColor: 'var(--border-light)' }}>
           <button
@@ -124,7 +136,7 @@ export default function AuthorBibliography({ books }: { books: AuthorBook[] }) {
                 <th className="pb-3 pr-4 font-medium">Title</th>
                 <th className="pb-3 pr-4 font-medium w-16">Year</th>
                 <th className="pb-3 pr-4 font-medium hidden md:table-cell w-24">Language</th>
-                <th className="pb-3 pr-4 font-medium hidden lg:table-cell">Publisher</th>
+                <th className="pb-3 pr-4 font-medium hidden lg:table-cell">{showAuthor ? 'Author' : 'Publisher'}</th>
                 <th className="pb-3 font-medium hidden sm:table-cell w-20 text-right">Pages</th>
               </tr>
             </thead>
@@ -171,8 +183,8 @@ export default function AuthorBibliography({ books }: { books: AuthorBook[] }) {
                     </td>
                     <td className="py-3 pr-4 hidden lg:table-cell">
                       <Link href={bookUrl(book)} className="block text-xs line-clamp-1" style={{ color: 'var(--text-faint)' }}>
-                        {publisher || '–'}
-                        {place && publisher && <span className="text-[10px]"> ({place})</span>}
+                        {showAuthor ? (book.author || '–') : (publisher || '–')}
+                        {!showAuthor && place && publisher && <span className="text-[10px]"> ({place})</span>}
                       </Link>
                     </td>
                     <td className="py-3 hidden sm:table-cell text-right">

@@ -1,4 +1,6 @@
 import { withEnglishFallback, type Locale } from '@/lib/locale-path';
+import { languageName } from '@/lib/book-i18n';
+import type { ReadsAs } from '@/lib/translation-completeness';
 
 /**
  * Strings for the search page (`src/app/search/page.tsx`), which renders under
@@ -165,6 +167,17 @@ export interface SearchStrings {
   pageAbbrev: (n: number) => string;
   pagesCount: (n: number) => string;
   translatedCount: (n: number) => string;
+  /**
+   * What a reader will get from a book (#1777), from `readsAs()`; see
+   * {@link readsAsLabel}. Words reused from the book page (`notTranscribed`)
+   * and `CollectionBookCard` (`inEnglish`) so a book carries one label.
+   * `language` is the edition's language name in this locale, or null.
+   */
+  readsInEnglish: string;
+  readsEnglishTranscribing: string;
+  readsOriginalNoEnglish: (language: string | null) => string;
+  readsOriginalSomeEnglish: (language: string | null, translated: string, pages: string) => string;
+  readsScansOnly: string;
   /**
    * Fan-out under a result that stands in for other editions/copies (#4300).
    * `n` is the count `/work/[id]` renders — the set this link reaches — so the
@@ -345,6 +358,11 @@ export const SEARCH_STRINGS: Record<Locale, SearchStrings> = withEnglishFallback
     pageAbbrev: (n) => `p. ${n}`,
     pagesCount: (n) => `${n} pages`,
     translatedCount: (n) => `${n} translated`,
+    readsInEnglish: 'In English',
+    readsEnglishTranscribing: 'In English · partly transcribed',
+    readsOriginalNoEnglish: (language) => `${language ? `${language} text` : 'Original text'} · no English yet`,
+    readsOriginalSomeEnglish: (language, translated, pages) => `${language ? `${language} text` : 'Original text'} · ${translated} of ${pages} pages in English`,
+    readsScansOnly: 'Scans only, not transcribed yet',
     workEditionsLink: (n) => `${n} volumes & editions of this work`,
     translatedEditionLink: (title, published) => `Translated edition: ${title}${published ? `, ${published}` : ''}`,
     findPassages: 'Find passages',
@@ -489,6 +507,11 @@ export const SEARCH_STRINGS: Record<Locale, SearchStrings> = withEnglishFallback
     pageAbbrev: (n) => `p. ${n}`,
     pagesCount: (n) => `${n} páginas`,
     translatedCount: (n) => `${n} traducidas al inglés`,
+    readsInEnglish: 'En inglés',
+    readsEnglishTranscribing: 'En inglés · transcripción en curso',
+    readsOriginalNoEnglish: (language) => `${language ? `Texto en ${language}` : 'Texto original'} · aún sin inglés`,
+    readsOriginalSomeEnglish: (language, translated, pages) => `${language ? `Texto en ${language}` : 'Texto original'} · ${translated} de ${pages} páginas en inglés`,
+    readsScansOnly: 'Solo escaneos, todavía sin transcribir',
     workEditionsLink: (n) => `${n} ediciones y ejemplares de esta obra`,
     translatedEditionLink: (title, published) => `Edición traducida: ${title}${published ? `, ${published}` : ''}`,
     findPassages: 'Buscar pasajes',
@@ -636,6 +659,11 @@ export const SEARCH_STRINGS: Record<Locale, SearchStrings> = withEnglishFallback
     pageAbbrev: (n) => `p. ${n}`,
     pagesCount: (n) => `${n} paginae`,
     translatedCount: (n) => `${n} Anglice conversae`,
+    readsInEnglish: 'Anglice',
+    readsEnglishTranscribing: 'Anglice · partim transcriptus',
+    readsOriginalNoEnglish: (language) => `${language ?? 'Textus primigenius'} · nondum Anglice`,
+    readsOriginalSomeEnglish: (language, translated, pages) => `${language ?? 'Textus primigenius'} · ${translated} ex ${pages} paginis Anglice`,
+    readsScansOnly: 'Imagines tantum: nondum transcriptus',
     workEditionsLink: (n) => `${n} editiones et exemplaria huius operis`,
     translatedEditionLink: (title, published) => `Editio conversa: ${title}${published ? `, ${published}` : ''}`,
     findPassages: 'Locos quaere',
@@ -782,6 +810,11 @@ export const SEARCH_STRINGS: Record<Locale, SearchStrings> = withEnglishFallback
     pageAbbrev: (n) => `第 ${n} 页`,
     pagesCount: (n) => `${n} 页`,
     translatedCount: (n) => `已英译 ${n} 页`,
+    readsInEnglish: '英文原著',
+    readsEnglishTranscribing: '英文原著 · 部分已转录',
+    readsOriginalNoEnglish: (language) => `${language ? `${language}原文` : '原文'} · 尚无英译`,
+    readsOriginalSomeEnglish: (language, translated, pages) => `${language ? `${language}原文` : '原文'} · ${pages} 页中 ${translated} 页已英译`,
+    readsScansOnly: '仅有扫描图，尚未转录',
     // 册, not 版本: most of these are the volumes of one set (御定佩文韻府, 728).
     workEditionsLink: (n) => `馆藏此作品共 ${n} 册`,
     translatedEditionLink: (title, published) => `译本：${title}${published ? `，${published}` : ''}`,
@@ -817,3 +850,58 @@ export const EXAMPLE_QUERIES: Record<Locale, string[]> = withEnglishFallback({
   la: ['alchemia', 'lapis philosophorum', 'anima mundi', 'Hermes', 'Paracelsus'],
   zh: ['陰陽', '五行', '本草', '周易', '丹'],
 });
+
+/**
+ * `books.language` values that name no language a reader would recognise (a
+ * placeholder, or a bare code such as `nds`); the line then says "Original text".
+ */
+const NO_LANGUAGE = /^\s*(unknown|und|undetermined|auto-detect|multiple|mul|n\/a|none|-|[a-z]{2,3})?\s*$/;
+const NO_LANGUAGE_CI = /^\s*(unknown|undetermined|auto-detect|multiple|none)\s*$/i;
+
+/**
+ * The plain line a search row adds after its page count, saying what the reader
+ * will get (#1777), or `null` when the row keeps today's wording: a translated or
+ * complete book ("N translated" already says it), an unstamped book, a picture
+ * record. Reads the stored verdict (`reads_as`, from `readsAs()`); never a counter.
+ */
+export function readsAsLabel(
+  row: { reads_as?: ReadsAs | null; language?: string | null; page_count?: number | null; translated_count?: number | null },
+  t: SearchStrings,
+  lang: Locale,
+): string | null {
+  switch (row.reads_as) {
+    case 'in_english': return t.readsInEnglish;
+    case 'english_transcribing': return t.readsEnglishTranscribing;
+    case 'scans': return t.readsScansOnly;
+    case 'original': {
+      const language = row.language && !NO_LANGUAGE.test(row.language) && !NO_LANGUAGE_CI.test(row.language)
+        ? languageName(row.language, lang)
+        : null;
+      const pages = row.page_count ?? 0;
+      const translated = Math.min(row.translated_count ?? 0, pages);
+      return translated > 0
+        ? t.readsOriginalSomeEnglish(language, translated.toLocaleString(t.numberLocale), pages.toLocaleString(t.numberLocale))
+        : t.readsOriginalNoEnglish(language);
+    }
+    default: return null;
+  }
+}
+
+/**
+ * The whole muted line under a book row's title on `/search` (#1777): the page
+ * count, then what the reader will get. With no label it is exactly the line
+ * rows showed before ("380 pages · 380 translated"). A label that already names
+ * the page count ("40 of 483 pages in English") stands alone, so the number is
+ * not said twice.
+ */
+export function bookRowMetaLine(
+  row: { reads_as?: ReadsAs | null; language?: string | null; page_count?: number | null; translated_count?: number | null },
+  t: SearchStrings,
+  lang: Locale,
+): string {
+  const pages = row.page_count ? t.pagesCount(row.page_count) : '';
+  const label = readsAsLabel(row, t, lang);
+  if (!label) return row.translated_count ? `${pages} · ${t.translatedCount(row.translated_count)}` : pages;
+  if (row.reads_as === 'original' && (row.translated_count ?? 0) > 0 && row.page_count) return label;
+  return pages ? `${pages} · ${label}` : label;
+}

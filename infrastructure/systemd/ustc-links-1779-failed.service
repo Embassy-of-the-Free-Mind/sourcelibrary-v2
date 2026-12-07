@@ -1,0 +1,15 @@
+# Pages once when ustc-links-1779 ends FAILED for good (#1779): its restarts ran out (StartLimitBurst).
+# Without this a long Mongo outage ends the harvest with no signal. systemd 255 starts OnFailure on EVERY
+# failed run, including those it is about to restart, so ExecCondition skips a run in auto-restart, and
+# exits 3 and 4 (the harvester pages and comments for those itself).
+# Install beside ustc-links-1779.service (see its header); no [Install] section: OnFailure starts it.
+[Unit]
+Description=USTC scan-link harvest failed: page (#1779)
+
+[Service]
+Type=oneshot
+Slice=sourcelibrary.slice
+WorkingDirectory=/root/sourcelibrary
+Environment=HOME=/root PATH=/usr/local/bin:/usr/bin:/bin
+ExecCondition=/bin/sh -c 's=$$(systemctl show -p SubState --value ustc-links-1779); c=$$(systemctl show -p ExecMainStatus --value ustc-links-1779); [ "$$s" != auto-restart ] && [ "$$c" != 3 ] && [ "$$c" != 4 ]'
+ExecStart=/bin/bash /root/sourcelibrary/scripts/lib/ntfy.sh -s -m 20 -H "Title: ustc-links-1779 failed (gex45)" -H "Tags: warning" -d "The USTC scan-link harvest unit is in a failed state. Last lines: tail -n 20 /root/ustc-links-1779/harvest.log. Do not restart after a refusal stop (exit 3) without deciding it was not a block. #1779"

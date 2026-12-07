@@ -1,0 +1,1419 @@
+{
+ "generated": "2026-11-24T23:32:50.251Z",
+ "vernacular_latin": {
+  "cases": 53,
+  "in_frame": 49,
+  "found": 36,
+  "same_work_any_direction": 39,
+  "controls": [
+   {
+    "id": "montaigne-essais",
+    "in_frame": true,
+    "false_positive": false
+   }
+  ],
+  "rows": [
+   {
+    "id": "drebbel-elementen",
+    "src_lang": "Dutch",
+    "src_editions": 3,
+    "latin_editions": 2,
+    "src_first": 1621,
+    "latin_first": 1621,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:German→Latin (agy, agy)"
+    ]
+   },
+   {
+    "id": "galileo-dialogo",
+    "src_lang": "Italian",
+    "src_editions": 1,
+    "latin_editions": 4,
+    "src_first": 1632,
+    "latin_first": 1635,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:Italian→Latin (statement)"
+    ]
+   },
+   {
+    "id": "bacon-essays",
+    "src_lang": "English",
+    "src_editions": 29,
+    "latin_editions": 7,
+    "src_first": 1597,
+    "latin_first": 1641,
+    "in_frame": true,
+    "found": false,
+    "same_multilingual_work": false,
+    "found_as": []
+   },
+   {
+    "id": "bacon-advancement",
+    "src_lang": "English",
+    "src_editions": 9,
+    "latin_editions": 11,
+    "src_first": 1605,
+    "latin_first": 1623,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:French→Latin (statement, agy)",
+     "matched:English→Latin (agy, agy)"
+    ]
+   },
+   {
+    "id": "bacon-henry7",
+    "src_lang": "English",
+    "src_editions": 8,
+    "latin_editions": 7,
+    "src_first": 1622,
+    "latin_first": 1642,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:French→Latin (statement, agy)",
+     "matched:English→Latin (earliest)"
+    ]
+   },
+   {
+    "id": "descartes-discours",
+    "src_lang": "French",
+    "src_editions": 5,
+    "latin_editions": 5,
+    "src_first": 1637,
+    "latin_first": 1644,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": false,
+    "found_as": [
+     "statement_only:French→Latin (statement)"
+    ]
+   },
+   {
+    "id": "descartes-passions",
+    "src_lang": "French",
+    "src_editions": 18,
+    "latin_editions": 2,
+    "src_first": 1649,
+    "latin_first": 1677,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:French→Latin (agy, agy)"
+    ]
+   },
+   {
+    "id": "paracelsus-wundarznei",
+    "src_lang": "German",
+    "src_editions": 5,
+    "latin_editions": 1,
+    "src_first": 1536,
+    "latin_first": 1573,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:German→Latin (agy, agy)"
+    ]
+   },
+   {
+    "id": "boehme-weg",
+    "src_lang": "German",
+    "src_editions": 8,
+    "latin_editions": 0,
+    "src_first": 1624,
+    "latin_first": null,
+    "in_frame": false,
+    "found": false,
+    "same_multilingual_work": false,
+    "found_as": []
+   },
+   {
+    "id": "boehme-aurora",
+    "src_lang": "German",
+    "src_editions": 2,
+    "latin_editions": 1,
+    "src_first": 1634,
+    "latin_first": 1634,
+    "in_frame": true,
+    "found": false,
+    "same_multilingual_work": false,
+    "found_as": []
+   },
+   {
+    "id": "guicciardini-storia",
+    "src_lang": "Italian",
+    "src_editions": 35,
+    "latin_editions": 8,
+    "src_first": 1561,
+    "latin_first": 1564,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": false,
+    "found_as": [
+     "matched:Italian→Latin (statement, agy)",
+     "statement_only:Italian→Latin (statement)",
+     "statement_only:Italian→Latin (statement)"
+    ]
+   },
+   {
+    "id": "lguicciardini-paesi-bassi",
+    "src_lang": "Italian",
+    "src_editions": 10,
+    "latin_editions": 14,
+    "src_first": 1565,
+    "latin_first": 1613,
+    "in_frame": true,
+    "found": false,
+    "same_multilingual_work": false,
+    "found_as": []
+   },
+   {
+    "id": "montaigne-essais",
+    "control": true,
+    "src_lang": "French",
+    "src_editions": 102,
+    "latin_editions": 4,
+    "src_first": 1580,
+    "latin_first": 1512,
+    "in_frame": true,
+    "found": false,
+    "same_multilingual_work": false,
+    "found_as": []
+   },
+   {
+    "id": "grotius-bewijs",
+    "src_lang": "Dutch",
+    "src_editions": 5,
+    "latin_editions": 33,
+    "src_first": 1622,
+    "latin_first": 1527,
+    "in_frame": true,
+    "found": false,
+    "same_multilingual_work": true,
+    "found_as": [],
+    "wrong_direction": [
+     "Latin→Dutch (statement)",
+     "Latin→German (statement)",
+     "Latin→English (statement)",
+     "Latin→French (statement)"
+    ]
+   },
+   {
+    "id": "machiavelli-principe",
+    "src_lang": "Italian",
+    "src_editions": 10,
+    "latin_editions": 11,
+    "src_first": 1532,
+    "latin_first": 1560,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": false,
+    "found_as": [
+     "statement_only:Italian→Latin (statement)"
+    ]
+   },
+   {
+    "id": "machiavelli-discorsi",
+    "src_lang": "Italian",
+    "src_editions": 25,
+    "latin_editions": 10,
+    "src_first": 1531,
+    "latin_first": 1588,
+    "in_frame": true,
+    "found": false,
+    "same_multilingual_work": false,
+    "found_as": []
+   },
+   {
+    "id": "castiglione-cortegiano",
+    "src_lang": "Italian",
+    "src_editions": 1,
+    "latin_editions": 8,
+    "src_first": 1587,
+    "latin_first": 1577,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": false,
+    "found_as": [
+     "statement_only:Italian→Latin (statement)"
+    ]
+   },
+   {
+    "id": "brant-narrenschiff",
+    "src_lang": "German",
+    "src_editions": 24,
+    "latin_editions": 13,
+    "src_first": 1494,
+    "latin_first": 1488,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": false,
+    "found_as": [
+     "matched:German→Latin (agy, agy)"
+    ]
+   },
+   {
+    "id": "bodin-republique",
+    "src_lang": "French",
+    "src_editions": 37,
+    "latin_editions": 13,
+    "src_first": 1576,
+    "latin_first": 1586,
+    "in_frame": true,
+    "found": false,
+    "same_multilingual_work": true,
+    "found_as": [],
+    "wrong_direction": [
+     "Latin→French (earliest)",
+     "Latin→Italian (earliest)",
+     "Latin→Spanish (earliest)",
+     "Latin→English (earliest)"
+    ]
+   },
+   {
+    "id": "commynes-memoires",
+    "src_lang": "French",
+    "src_editions": 120,
+    "latin_editions": 18,
+    "src_first": 1524,
+    "latin_first": 1545,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:French→Latin (agy, agy)",
+     "statement_only:French→Latin (statement)"
+    ]
+   },
+   {
+    "id": "froissart-chroniques",
+    "src_lang": "French",
+    "src_editions": 44,
+    "latin_editions": 13,
+    "src_first": 1495,
+    "latin_first": 1537,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:French→Latin (statement)",
+     "statement_only:French→Latin (statement)"
+    ]
+   },
+   {
+    "id": "granada-guia",
+    "src_lang": "Spanish",
+    "src_editions": 42,
+    "latin_editions": 1,
+    "src_first": 1556,
+    "latin_first": 1601,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": false,
+    "found_as": [
+     "matched:Italian→Latin (agy, agy)"
+    ]
+   },
+   {
+    "id": "granada-oracion",
+    "src_lang": "Spanish",
+    "src_editions": 63,
+    "latin_editions": 0,
+    "src_first": 1554,
+    "latin_first": null,
+    "in_frame": false,
+    "found": false,
+    "same_multilingual_work": false,
+    "found_as": []
+   },
+   {
+    "id": "guevara-relox",
+    "src_lang": "Spanish",
+    "src_editions": 20,
+    "latin_editions": 18,
+    "src_first": 1529,
+    "latin_first": 1539,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:French→Latin (statement, agy)"
+    ]
+   },
+   {
+    "id": "pare-oeuvres",
+    "src_lang": "French",
+    "src_editions": 20,
+    "latin_editions": 3,
+    "src_first": 1575,
+    "latin_first": 1582,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": false,
+    "found_as": [
+     "matched:French→Latin (agy, agy)"
+    ]
+   },
+   {
+    "id": "stevin-ghedachtenissen",
+    "src_lang": "Dutch",
+    "src_editions": 1,
+    "latin_editions": 1,
+    "src_first": 1608,
+    "latin_first": 1608,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": false,
+    "found_as": [
+     "matched:Dutch→Latin (agy, agy)"
+    ]
+   },
+   {
+    "id": "herp-spieghel",
+    "src_lang": "Dutch",
+    "src_editions": 8,
+    "latin_editions": 11,
+    "src_first": 1488,
+    "latin_first": 1499,
+    "in_frame": true,
+    "found": false,
+    "same_multilingual_work": false,
+    "found_as": []
+   },
+   {
+    "id": "arndt-christentum",
+    "src_lang": "German",
+    "src_editions": 147,
+    "latin_editions": 6,
+    "src_first": 1610,
+    "latin_first": 1625,
+    "in_frame": true,
+    "found": false,
+    "same_multilingual_work": false,
+    "found_as": []
+   },
+   {
+    "id": "durer-messung",
+    "src_lang": "German",
+    "src_editions": 6,
+    "latin_editions": 5,
+    "src_first": 1525,
+    "latin_first": 1532,
+    "in_frame": true,
+    "found": false,
+    "same_multilingual_work": false,
+    "found_as": []
+   },
+   {
+    "id": "durer-proportion",
+    "src_lang": "German",
+    "src_editions": 5,
+    "latin_editions": 4,
+    "src_first": 1528,
+    "latin_first": 1532,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": false,
+    "found_as": [
+     "matched:German→Latin (statement, agy)",
+     "statement_only:German→Latin (statement)"
+    ]
+   },
+   {
+    "id": "munster-cosmographia",
+    "src_lang": "German",
+    "src_editions": 23,
+    "latin_editions": 6,
+    "src_first": 1537,
+    "latin_first": 1550,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:German→Latin (earliest)"
+    ]
+   },
+   {
+    "id": "sarpi-concilio",
+    "src_lang": "Italian",
+    "src_editions": 6,
+    "latin_editions": 7,
+    "src_first": 1619,
+    "latin_first": 1620,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:Italian→Latin (statement)"
+    ]
+   },
+   {
+    "id": "scupoli-combattimento",
+    "src_lang": "Italian",
+    "src_editions": 54,
+    "latin_editions": 19,
+    "src_first": 1589,
+    "latin_first": 1604,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:Italian→Latin (statement, agy)"
+    ]
+   },
+   {
+    "id": "huarte-examen",
+    "src_lang": "Spanish",
+    "src_editions": 18,
+    "latin_editions": 4,
+    "src_first": 1575,
+    "latin_first": 1622,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:Spanish→Latin (statement)"
+    ]
+   },
+   {
+    "id": "charron-sagesse",
+    "src_lang": "French",
+    "src_editions": 73,
+    "latin_editions": 0,
+    "src_first": 1604,
+    "latin_first": null,
+    "in_frame": false,
+    "found": false,
+    "same_multilingual_work": false,
+    "found_as": []
+   },
+   {
+    "id": "mornay-verite",
+    "src_lang": "French",
+    "src_editions": 2,
+    "latin_editions": 17,
+    "src_first": 1651,
+    "latin_first": 1583,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:French→Latin (agy, agy)"
+    ]
+   },
+   {
+    "id": "browne-religio",
+    "src_lang": "English",
+    "src_editions": 12,
+    "latin_editions": 10,
+    "src_first": 1643,
+    "latin_first": 1644,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:English→Latin (statement)"
+    ]
+   },
+   {
+    "id": "hobbes-leviathan",
+    "src_lang": "English",
+    "src_editions": 4,
+    "latin_editions": 8,
+    "src_first": 1651,
+    "latin_first": 1670,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:English→Latin (earliest)"
+    ]
+   },
+   {
+    "id": "boyle-sceptical",
+    "src_lang": "English",
+    "src_editions": 3,
+    "latin_editions": 6,
+    "src_first": 1661,
+    "latin_first": 1662,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:English→Latin (statement)",
+     "statement_only:English→Latin (statement)"
+    ]
+   },
+   {
+    "id": "boyle-experiments",
+    "src_lang": "English",
+    "src_editions": 3,
+    "latin_editions": 6,
+    "src_first": 1660,
+    "latin_first": 1661,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:English→Latin (statement)",
+     "statement_only:English→Latin (statement)"
+    ]
+   },
+   {
+    "id": "james-basilikon",
+    "src_lang": "English",
+    "src_editions": 8,
+    "latin_editions": 1,
+    "src_first": 1603,
+    "latin_first": 1604,
+    "in_frame": true,
+    "found": false,
+    "same_multilingual_work": false,
+    "found_as": []
+   },
+   {
+    "id": "dellacasa-galateo",
+    "src_lang": "Italian",
+    "src_editions": 17,
+    "latin_editions": 14,
+    "src_first": 1560,
+    "latin_first": 1578,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:Italian→Latin (statement)"
+    ]
+   },
+   {
+    "id": "guazzo-conversatione",
+    "src_lang": "Italian",
+    "src_editions": 29,
+    "latin_editions": 8,
+    "src_first": 1574,
+    "latin_first": 1585,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:Italian→Latin (statement)"
+    ]
+   },
+   {
+    "id": "lascasas-brevisima",
+    "src_lang": "Spanish",
+    "src_editions": 3,
+    "latin_editions": 3,
+    "src_first": 1552,
+    "latin_first": 1598,
+    "in_frame": true,
+    "found": false,
+    "same_multilingual_work": false,
+    "found_as": []
+   },
+   {
+    "id": "mendoza-china",
+    "src_lang": "Spanish",
+    "src_editions": 14,
+    "latin_editions": 2,
+    "src_first": 1585,
+    "latin_first": 1585,
+    "in_frame": true,
+    "found": false,
+    "same_multilingual_work": true,
+    "found_as": [],
+    "wrong_direction": [
+     "French→Italian (statement)",
+     "Spanish→English (agy)",
+     "Spanish→Dutch (agy)",
+     "Spanish→German (agy)"
+    ]
+   },
+   {
+    "id": "herrera-descripcion",
+    "src_lang": "Spanish",
+    "src_editions": 1,
+    "latin_editions": 1,
+    "src_first": 1615,
+    "latin_first": 1622,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:Spanish→Latin (earliest)"
+    ]
+   },
+   {
+    "id": "linschoten-itinerario",
+    "src_lang": "Dutch",
+    "src_editions": 9,
+    "latin_editions": 4,
+    "src_first": 1594,
+    "latin_first": 1599,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:Dutch→Latin (agy, agy)"
+    ]
+   },
+   {
+    "id": "deveer-beschryvinghe",
+    "src_lang": "Dutch",
+    "src_editions": 1,
+    "latin_editions": 1,
+    "src_first": 1605,
+    "latin_first": 1598,
+    "in_frame": true,
+    "found": false,
+    "same_multilingual_work": false,
+    "found_as": []
+   },
+   {
+    "id": "serlio-architettura",
+    "src_lang": "Italian",
+    "src_editions": 21,
+    "latin_editions": 2,
+    "src_first": 1540,
+    "latin_first": 1569,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:Italian→Latin (agy, agy)",
+     "matched:Italian→Latin (statement, agy)"
+    ]
+   },
+   {
+    "id": "tauler-predigten",
+    "src_lang": "German",
+    "src_editions": 17,
+    "latin_editions": 15,
+    "src_first": 1498,
+    "latin_first": 1548,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": false,
+    "found_as": [
+     "matched:German→Latin (statement)",
+     "statement_only:German→Latin (statement)",
+     "statement_only:German→Latin (statement)"
+    ]
+   },
+   {
+    "id": "seuse-schriften",
+    "src_lang": "German",
+    "src_editions": 7,
+    "latin_editions": 22,
+    "src_first": 1482,
+    "latin_first": 1480,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": true,
+    "found_as": [
+     "matched:German→Latin (agy, agy)"
+    ]
+   },
+   {
+    "id": "ruusbroec-opera",
+    "src_lang": "Dutch",
+    "src_editions": 1,
+    "latin_editions": 5,
+    "src_first": 1624,
+    "latin_first": 1512,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": false,
+    "found_as": [
+     "statement_only:Dutch→Latin (statement)"
+    ]
+   },
+   {
+    "id": "theologia-deutsch",
+    "src_lang": "German",
+    "src_editions": 19,
+    "latin_editions": 3,
+    "src_first": 1518,
+    "latin_first": 1557,
+    "in_frame": true,
+    "found": true,
+    "same_multilingual_work": false,
+    "found_as": [
+     "statement_only:German→Latin (statement)"
+    ]
+   }
+  ]
+ },
+ "english": {
+  "by_language_origin": {
+   "latin:N": {
+    "n": 106,
+    "in_frame": 105,
+    "found": 59,
+    "found_source_is_work_language": 58,
+    "missing": [
+     {
+      "key": "G19",
+      "sn": 6801940,
+      "first_english_year": 1619
+     },
+     {
+      "key": "G75",
+      "sn": 617624,
+      "first_english_year": 1693
+     },
+     {
+      "key": "G143",
+      "sn": 3005589,
+      "first_english_year": 1609
+     },
+     {
+      "key": "G166",
+      "sn": 664143,
+      "first_english_year": 1491
+     },
+     {
+      "key": "G169",
+      "sn": 695764,
+      "first_english_year": 1600
+     },
+     {
+      "key": "G195",
+      "sn": 651587,
+      "first_english_year": 1560
+     },
+     {
+      "key": "G234",
+      "sn": 864126,
+      "first_english_year": 1616
+     },
+     {
+      "key": "G249",
+      "sn": 615102,
+      "first_english_year": 1567
+     },
+     {
+      "key": "G256",
+      "sn": 818519,
+      "first_english_year": 1623
+     },
+     {
+      "key": "G311",
+      "sn": 4039776,
+      "first_english_year": 1620
+     },
+     {
+      "key": "G435",
+      "sn": 146875,
+      "first_english_year": 1540
+     },
+     {
+      "key": "G522",
+      "sn": 666456,
+      "first_english_year": 1555
+     }
+    ]
+   },
+   "latin:V": {
+    "n": 17,
+    "in_frame": 17,
+    "found": 7,
+    "found_source_is_work_language": 0,
+    "missing": [
+     {
+      "key": "G68",
+      "sn": 158569,
+      "first_english_year": 1648
+     },
+     {
+      "key": "G79",
+      "sn": 185056,
+      "first_english_year": 1603
+     },
+     {
+      "key": "G94",
+      "sn": 1754247,
+      "first_english_year": 1568
+     },
+     {
+      "key": "G186",
+      "sn": 686374,
+      "first_english_year": 1579
+     },
+     {
+      "key": "G344",
+      "sn": 116439,
+      "first_english_year": 1652
+     },
+     {
+      "key": "G391",
+      "sn": 501246,
+      "first_english_year": 1530
+     },
+     {
+      "key": "G671",
+      "sn": 451850,
+      "first_english_year": 1562
+     },
+     {
+      "key": "T3",
+      "sn": 616612,
+      "first_english_year": 1535
+     },
+     {
+      "key": "T101",
+      "sn": 144689,
+      "first_english_year": 1526
+     },
+     {
+      "key": "T278",
+      "sn": 509163,
+      "first_english_year": 1592
+     }
+    ]
+   },
+   "dutch:V": {
+    "n": 31,
+    "in_frame": 31,
+    "found": 7,
+    "found_source_is_work_language": 2,
+    "missing": [
+     {
+      "key": "DU051",
+      "sn": 408078,
+      "first_english_year": 1689
+     },
+     {
+      "key": "DU124",
+      "sn": 1520107,
+      "first_english_year": 1679
+     },
+     {
+      "key": "DU127",
+      "sn": 1561083,
+      "first_english_year": 1570
+     },
+     {
+      "key": "DU133",
+      "sn": 1029613,
+      "first_english_year": 1602
+     },
+     {
+      "key": "DU171",
+      "sn": 1565772,
+      "first_english_year": 1679
+     },
+     {
+      "key": "DU188",
+      "sn": 1121975,
+      "first_english_year": 1535
+     },
+     {
+      "key": "DU213",
+      "sn": 1848285,
+      "first_english_year": 1526
+     },
+     {
+      "key": "DU226",
+      "sn": 1525289,
+      "first_english_year": 1679
+     },
+     {
+      "key": "DU300",
+      "sn": 1818188,
+      "first_english_year": 1674
+     },
+     {
+      "key": "DU329",
+      "sn": 424790,
+      "first_english_year": 1537
+     },
+     {
+      "key": "DU371",
+      "sn": 1814322,
+      "first_english_year": 1679
+     },
+     {
+      "key": "DU403",
+      "sn": 1840175,
+      "first_english_year": 1652
+     }
+    ]
+   },
+   "dutch:N": {
+    "n": 7,
+    "in_frame": 7,
+    "found": 1,
+    "found_source_is_work_language": 1,
+    "missing": [
+     {
+      "key": "DU293",
+      "sn": 1014749,
+      "first_english_year": 1618
+     },
+     {
+      "key": "DU523",
+      "sn": 1823243,
+      "first_english_year": 1690
+     },
+     {
+      "key": "DU622",
+      "sn": 423300,
+      "first_english_year": 1594
+     },
+     {
+      "key": "DU633",
+      "sn": 75735,
+      "first_english_year": 1576
+     },
+     {
+      "key": "DU737",
+      "sn": 421613,
+      "first_english_year": 1574
+     },
+     {
+      "key": "DU888",
+      "sn": 1029559,
+      "first_english_year": 1629
+     }
+    ]
+   },
+   "french:N": {
+    "n": 21,
+    "in_frame": 21,
+    "found": 6,
+    "found_source_is_work_language": 6,
+    "missing": [
+     {
+      "key": "FR010",
+      "sn": 443857,
+      "first_english_year": 1608
+     },
+     {
+      "key": "FR044",
+      "sn": 6002221,
+      "first_english_year": 1612
+     },
+     {
+      "key": "FR065",
+      "sn": 80557,
+      "first_english_year": 1590
+     },
+     {
+      "key": "FR083",
+      "sn": 6813768,
+      "first_english_year": 1638
+     },
+     {
+      "key": "FR126",
+      "sn": 1004829,
+      "first_english_year": 1632
+     },
+     {
+      "key": "FR254",
+      "sn": 6104143,
+      "first_english_year": 1679
+     },
+     {
+      "key": "FR352",
+      "sn": 34826,
+      "first_english_year": 1520
+     },
+     {
+      "key": "FR484",
+      "sn": 1813574,
+      "first_english_year": 1678
+     },
+     {
+      "key": "FR493",
+      "sn": 1806889,
+      "first_english_year": 1670
+     },
+     {
+      "key": "FR496",
+      "sn": 6001870,
+      "first_english_year": 1613
+     },
+     {
+      "key": "FR549",
+      "sn": 1533975,
+      "first_english_year": 1626
+     },
+     {
+      "key": "FR551",
+      "sn": 3114814,
+      "first_english_year": 1688
+     }
+    ]
+   },
+   "french:V": {
+    "n": 20,
+    "in_frame": 20,
+    "found": 4,
+    "found_source_is_work_language": 1,
+    "missing": [
+     {
+      "key": "FR045",
+      "sn": 39145,
+      "first_english_year": 1534
+     },
+     {
+      "key": "FR108",
+      "sn": 23208,
+      "first_english_year": 1591
+     },
+     {
+      "key": "FR215",
+      "sn": 6000534,
+      "first_english_year": 1665
+     },
+     {
+      "key": "FR264",
+      "sn": 1515671,
+      "first_english_year": 1526
+     },
+     {
+      "key": "FR288",
+      "sn": 88260,
+      "first_english_year": 1587
+     },
+     {
+      "key": "FR322",
+      "sn": 6002099,
+      "first_english_year": 1591
+     },
+     {
+      "key": "FR409",
+      "sn": 14202,
+      "first_english_year": 1583
+     },
+     {
+      "key": "FR459",
+      "sn": 1822711,
+      "first_english_year": 1682
+     },
+     {
+      "key": "FR586",
+      "sn": 38100,
+      "first_english_year": 1678
+     },
+     {
+      "key": "FR702",
+      "sn": 6126671,
+      "first_english_year": 1569
+     },
+     {
+      "key": "FR708",
+      "sn": 443682,
+      "first_english_year": 1542
+     },
+     {
+      "key": "FR714",
+      "sn": 6153328,
+      "first_english_year": 1685
+     }
+    ]
+   },
+   "german:V": {
+    "n": 13,
+    "in_frame": 13,
+    "found": 2,
+    "found_source_is_work_language": 0,
+    "missing": [
+     {
+      "key": "GE177",
+      "sn": 1012446,
+      "first_english_year": 1625
+     },
+     {
+      "key": "GE179",
+      "sn": 2581354,
+      "first_english_year": 1675
+     },
+     {
+      "key": "GE230",
+      "sn": 656924,
+      "first_english_year": 1578
+     },
+     {
+      "key": "GE370",
+      "sn": 2157189,
+      "first_english_year": 1625
+     },
+     {
+      "key": "GE509",
+      "sn": 642455,
+      "first_english_year": 1550
+     },
+     {
+      "key": "GE532",
+      "sn": 1788144,
+      "first_english_year": 1598
+     },
+     {
+      "key": "GE602",
+      "sn": 658144,
+      "first_english_year": 1579
+     },
+     {
+      "key": "GE770",
+      "sn": 689588,
+      "first_english_year": 1543
+     },
+     {
+      "key": "GE785",
+      "sn": 626205,
+      "first_english_year": 1577
+     },
+     {
+      "key": "GE814",
+      "sn": 2686975,
+      "first_english_year": 1691
+     },
+     {
+      "key": "GE826",
+      "sn": 707596,
+      "first_english_year": 1606
+     }
+    ]
+   },
+   "german:N": {
+    "n": 3,
+    "in_frame": 3,
+    "found": 1,
+    "found_source_is_work_language": 1,
+    "missing": [
+     {
+      "key": "GE193",
+      "sn": 620233,
+      "first_english_year": 1548
+     },
+     {
+      "key": "GE983",
+      "sn": 1788353,
+      "first_english_year": 1572
+     }
+    ]
+   },
+   "italian:N": {
+    "n": 8,
+    "in_frame": 8,
+    "found": 3,
+    "found_source_is_work_language": 3,
+    "missing": [
+     {
+      "key": "IT202",
+      "sn": 833238,
+      "first_english_year": 1585
+     },
+     {
+      "key": "IT231",
+      "sn": 996204,
+      "first_english_year": 1519
+     },
+     {
+      "key": "IT284",
+      "sn": 342881,
+      "first_english_year": 1562
+     },
+     {
+      "key": "IT602",
+      "sn": 1739602,
+      "first_english_year": 1636
+     },
+     {
+      "key": "IT921",
+      "sn": 837704,
+      "first_english_year": 1597
+     }
+    ]
+   },
+   "italian:V": {
+    "n": 18,
+    "in_frame": 18,
+    "found": 5,
+    "found_source_is_work_language": 1,
+    "missing": [
+     {
+      "key": "IT084",
+      "sn": 4001064,
+      "first_english_year": 1621
+     },
+     {
+      "key": "IT093",
+      "sn": 4026961,
+      "first_english_year": 1632
+     },
+     {
+      "key": "IT129",
+      "sn": 1741135,
+      "first_english_year": 1528
+     },
+     {
+      "key": "IT298",
+      "sn": 110221,
+      "first_english_year": 1636
+     },
+     {
+      "key": "IT447",
+      "sn": 828263,
+      "first_english_year": 1549
+     },
+     {
+      "key": "IT517",
+      "sn": 4025434,
+      "first_english_year": 1616
+     },
+     {
+      "key": "IT622",
+      "sn": 1720925,
+      "first_english_year": 1619
+     },
+     {
+      "key": "IT629",
+      "sn": 850230,
+      "first_english_year": 1579
+     },
+     {
+      "key": "IT727",
+      "sn": 4003669,
+      "first_english_year": 1596
+     },
+     {
+      "key": "IT873",
+      "sn": 820410,
+      "first_english_year": 1652
+     },
+     {
+      "key": "IT888",
+      "sn": 4019002,
+      "first_english_year": 1630
+     },
+     {
+      "key": "IT923",
+      "sn": 830670,
+      "first_english_year": 1567
+     }
+    ]
+   },
+   "spanish:V": {
+    "n": 14,
+    "in_frame": 14,
+    "found": 3,
+    "found_source_is_work_language": 0,
+    "missing": [
+     {
+      "key": "SP097",
+      "sn": 5067089,
+      "first_english_year": 1674
+     },
+     {
+      "key": "SP150",
+      "sn": 341066,
+      "first_english_year": 1632
+     },
+     {
+      "key": "SP166",
+      "sn": 1554173,
+      "first_english_year": 1667
+     },
+     {
+      "key": "SP248",
+      "sn": 1554914,
+      "first_english_year": 1698
+     },
+     {
+      "key": "SP251",
+      "sn": 5102993,
+      "first_english_year": 1654
+     },
+     {
+      "key": "SP258",
+      "sn": 5027244,
+      "first_english_year": 1563
+     },
+     {
+      "key": "SP323",
+      "sn": 349885,
+      "first_english_year": 1596
+     },
+     {
+      "key": "SP513",
+      "sn": 5011989,
+      "first_english_year": 1619
+     },
+     {
+      "key": "SP665",
+      "sn": 348707,
+      "first_english_year": 1618
+     },
+     {
+      "key": "SP714",
+      "sn": 1118532,
+      "first_english_year": 1591
+     },
+     {
+      "key": "SP976",
+      "sn": 5061893,
+      "first_english_year": 1631
+     }
+    ]
+   },
+   "spanish:N": {
+    "n": 10,
+    "in_frame": 10,
+    "found": 5,
+    "found_source_is_work_language": 4,
+    "missing": [
+     {
+      "key": "SP038",
+      "sn": 440163,
+      "first_english_year": 1578
+     },
+     {
+      "key": "SP384",
+      "sn": 5104328,
+      "first_english_year": 1687
+     },
+     {
+      "key": "SP642",
+      "sn": 1513862,
+      "first_english_year": 1669
+     },
+     {
+      "key": "SP778",
+      "sn": 340608,
+      "first_english_year": 1582
+     },
+     {
+      "key": "SP935",
+      "sn": 339566,
+      "first_english_year": 1598
+     }
+    ]
+   }
+  },
+  "total_N": {
+   "n": 155,
+   "in_frame": 154,
+   "found": 75,
+   "dir": 73
+  },
+  "total_V": {
+   "n": 113,
+   "in_frame": 113,
+   "found": 28,
+   "dir": 4
+  }
+ }
+}

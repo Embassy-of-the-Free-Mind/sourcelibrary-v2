@@ -141,6 +141,17 @@ export function readDailyBudgetUsd(control) {
 }
 
 /**
+ * The dial as one phrase, for every message that names it. On 2026-12-03 the morning digest said "dial UNSET" and the
+ * morning brief "dial $0/day" about the same processing_control row (#1431): both mean closed, so both now say it the
+ * same way, from readDailyBudgetUsd. `control` is the processing_control row, or anything with its daily_budget_usd.
+ */
+export function dialText(control) {
+  if (control == null) return 'dial unread';
+  const budget = readDailyBudgetUsd(control);
+  return budget == null ? 'dial closed ($0/day: paid calls only inside envelopes)' : `dial $${budget}/day outside envelopes`;
+}
+
+/**
  * The gate. Returns true iff paid dispatch may proceed right now, and logs
  * one line either way so the dial is always visible in the phase logs.
  *

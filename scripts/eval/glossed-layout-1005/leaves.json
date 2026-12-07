@@ -1,0 +1,347 @@
+[
+ {
+  "set": "test",
+  "book_id": "69b633b91c1c21a37381b6dd",
+  "page_number": 34,
+  "title": "Liber sextus Decretalium cum glossa, 1494",
+  "page_id": "69b633b91c1c21a37381b6ff",
+  "image": "https://images.sourcelibrary.org/archived/69b633b91c1c21a37381b6dd/34.jpg",
+  "ocr_model": "gemini-3.8-flash-low",
+  "ocr_chars": 8091,
+  "has_english": false,
+  "size": [
+   2438,
+   3638
+  ]
+ },
+ {
+  "set": "test",
+  "book_id": "69b634be1c1c21a37382357a",
+  "page_number": 34,
+  "title": "Liber sextus Decretalium cum glossa, 1500",
+  "page_id": "69b634be1c1c21a37382359c",
+  "image": "https://images.sourcelibrary.org/archived/69b634be1c1c21a37382357a/34.jpg",
+  "ocr_model": "gemini-3.8-flash-low",
+  "ocr_chars": 7980,
+  "has_english": false,
+  "size": [
+   2822,
+   3859
+  ]
+ },
+ {
+  "set": "test",
+  "book_id": "69b6346f1c1c21a37382058c",
+  "page_number": 34,
+  "title": "Guillermus, Postilla super epistolas et evangelia, 1497",
+  "page_id": "69b6346f1c1c21a3738205ae",
+  "image": "https://images.sourcelibrary.org/archived/69b6346f1c1c21a37382058c/34.jpg",
+  "ocr_model": "gemini-3.8-flash-low",
+  "ocr_chars": 3822,
+  "has_english": true,
+  "size": [
+   2502,
+   3584
+  ]
+ },
+ {
+  "set": "test",
+  "book_id": "69b6465d18b87551bfc439c9",
+  "page_number": 25,
+  "title": "Corpus iuris civilis: Digestum novum cum glossa, 1478",
+  "page_id": "69b6465d18b87551bfc439e2",
+  "image": "https://images.sourcelibrary.org/archived/69b6465d18b87551bfc439c9/25.jpg",
+  "ocr_model": "gemini-3.8-flash-low",
+  "ocr_chars": 7092,
+  "has_english": false,
+  "size": [
+   2203,
+   3000
+  ]
+ },
+ {
+  "set": "test",
+  "book_id": "69b633a11c1c21a37381acd5",
+  "page_number": 30,
+  "title": "Gratian, Decretum cum glossa, 1493",
+  "page_id": "69b633a11c1c21a37381acf3",
+  "image": "https://images.sourcelibrary.org/archived/69b633a11c1c21a37381acd5/30.jpg",
+  "ocr_model": "gemini-3.8-flash-low",
+  "ocr_chars": 6254,
+  "has_english": false,
+  "size": [
+   1379,
+   1902
+  ]
+ },
+ {
+  "set": "test",
+  "book_id": "69b6469b18b87551bfc45412",
+  "page_number": 34,
+  "title": "Gratian, Decretum cum glossa, 1481",
+  "page_id": "69b6469b18b87551bfc45434",
+  "image": "https://images.sourcelibrary.org/archived/69b6469b18b87551bfc45412/34.jpg",
+  "ocr_model": "gemini-3.8-flash-low",
+  "ocr_chars": 9117,
+  "has_english": false,
+  "size": [
+   2110,
+   3000
+  ]
+ },
+ {
+  "set": "test",
+  "book_id": "69b6325a1c1c21a37380ffcd",
+  "page_number": 40,
+  "title": "Institutiones cum glossa Accursii, 1486",
+  "page_id": "69b6325a1c1c21a37380fff5",
+  "image": "https://images.sourcelibrary.org/archived/69b6325a1c1c21a37380ffcd/40.jpg",
+  "ocr_model": "gemini-3.8-flash-low",
+  "ocr_chars": 6933,
+  "has_english": false,
+  "size": [
+   1972,
+   2871
+  ]
+ },
+ {
+  "set": "test",
+  "book_id": "69b634c11c1c21a3738237c0",
+  "page_number": 60,
+  "title": "Decretales Gregorii IX cum glossa, 1500",
+  "page_id": "69b634c11c1c21a3738237fc",
+  "image": "https://images.sourcelibrary.org/archived/69b634c11c1c21a3738237c0/60.jpg",
+  "ocr_model": "gemini-3.8-flash-low",
+  "ocr_chars": 7163,
+  "has_english": false,
+  "size": [
+   1330,
+   1784
+  ]
+ },
+ {
+  "set": "test",
+  "book_id": "69b648e218b87551bfc591dd",
+  "page_number": 24,
+  "title": "Decretalium compilatio cum glossa, 1499",
+  "page_id": "69b648e218b87551bfc591f5",
+  "image": "https://images.sourcelibrary.org/archived/69b648e218b87551bfc591dd/24.jpg",
+  "ocr_model": "gemini-3.8-flash-low",
+  "ocr_chars": 5997,
+  "has_english": false,
+  "size": [
+   2084,
+   3000
+  ]
+ },
+ {
+  "set": "test",
+  "book_id": "69b631d81c1c21a37380b2b9",
+  "page_number": 300,
+  "title": "Decretales cum glossa, 1482",
+  "page_id": "69b631d81c1c21a37380b3e5",
+  "image": "https://images.sourcelibrary.org/archived/69b631d81c1c21a37380b2b9/300.jpg",
+  "ocr_model": "gemini-3.1-flash-lite-preview",
+  "ocr_chars": 8015,
+  "has_english": true,
+  "size": [
+   3548,
+   5013
+  ]
+ },
+ {
+  "set": "test",
+  "book_id": "69de10025cedf736edb84cc3",
+  "page_number": 40,
+  "title": "Martial, Epigrammata cum commentariis Calderini, 1480",
+  "page_id": "69de10025cedf736edb84ceb",
+  "image": "https://images.sourcelibrary.org/archived/69de10025cedf736edb84cc3/40.jpg",
+  "ocr_model": "gemini-3.1-flash-lite-preview",
+  "ocr_chars": 3847,
+  "has_english": true,
+  "size": [
+   1956,
+   3000
+  ]
+ },
+ {
+  "set": "test",
+  "book_id": "69dbc97d1040d1d5e20a37db",
+  "page_number": 60,
+  "title": "Cicero, Tusculanae disputationes cum commento, 1491",
+  "page_id": "69dbc97d1040d1d5e20a3817",
+  "image": "https://images.sourcelibrary.org/archived/69dbc97d1040d1d5e20a37db/60.jpg",
+  "ocr_model": "gemini-3.1-flash-lite-preview",
+  "ocr_chars": 4265,
+  "has_english": true,
+  "size": [
+   3433,
+   5206
+  ]
+ },
+ {
+  "set": "test",
+  "book_id": "69b632671c1c21a373810760",
+  "page_number": 20,
+  "title": "Gratian, Decretum cum glossa, 1486",
+  "page_id": "69b632671c1c21a373810774",
+  "image": "https://images.sourcelibrary.org/archived/69b632671c1c21a373810760/20.jpg",
+  "ocr_model": "gemini-3.8-flash-low",
+  "ocr_chars": 8897,
+  "has_english": false,
+  "size": [
+   2160,
+   3000
+  ]
+ },
+ {
+  "set": "test",
+  "book_id": "69bf61c276287c6679d5f4d7",
+  "page_number": 291,
+  "title": "Terence, Comoediae cum commentariis, 1495",
+  "page_id": "69bf61c276287c6679d5f5fa",
+  "image": "https://images.sourcelibrary.org/archived/69bf61c276287c6679d5f4d7/291.jpg",
+  "ocr_model": "gemini-3.8-flash-low",
+  "ocr_chars": 3984,
+  "has_english": false,
+  "size": [
+   1176,
+   1604
+  ]
+ },
+ {
+  "set": "test",
+  "book_id": "69b631471c1c21a373806271",
+  "page_number": 115,
+  "title": "Liber sextus Decretalium cum glossa, 1476",
+  "page_id": "69b631471c1c21a3738062e4",
+  "image": "https://images.sourcelibrary.org/archived/69b631471c1c21a373806271/115.jpg",
+  "ocr_model": "gemini-3.1-flash-lite-preview",
+  "ocr_chars": 5771,
+  "has_english": true,
+  "size": [
+   3471,
+   4767
+  ]
+ },
+ {
+  "set": "test",
+  "book_id": "69b300cb5545150b61b4d64f",
+  "page_number": 357,
+  "title": "Decretalium libri cum glossa, 1494",
+  "page_id": "69b300cb5545150b61b4d7b4",
+  "image": "https://images.sourcelibrary.org/archived/69b300cb5545150b61b4d64f/357.jpg",
+  "ocr_model": "gemini-3-flash-preview",
+  "ocr_chars": 5735,
+  "has_english": true,
+  "size": [
+   2660,
+   4063
+  ]
+ },
+ {
+  "set": "test",
+  "book_id": "69b6316c1c1c21a373807498",
+  "page_number": 77,
+  "title": "Institutiones cum glossa Accursii, 1478",
+  "page_id": "69b6316c1c1c21a3738074e5",
+  "image": "https://images.sourcelibrary.org/archived/69b6316c1c1c21a373807498/77.jpg",
+  "ocr_model": "gemini-3.1-flash-lite-preview",
+  "ocr_chars": 4996,
+  "has_english": true,
+  "size": [
+   3444,
+   4879
+  ]
+ },
+ {
+  "set": "test",
+  "book_id": "69b631671c1c21a373807130",
+  "page_number": 70,
+  "title": "Novellae constitutiones cum glossa, 1478",
+  "page_id": "69b631681c1c21a373807176",
+  "image": "https://images.sourcelibrary.org/archived/69b631671c1c21a373807130/70.jpg",
+  "ocr_model": "gemini-3.1-flash-lite-preview",
+  "ocr_chars": 5219,
+  "has_english": true,
+  "size": [
+   3482,
+   4957
+  ]
+ },
+ {
+  "set": "test",
+  "book_id": "69b300e7e28f56bd74942c48",
+  "page_number": 30,
+  "title": "Biblia cum glossa ordinaria et Nicolao de Lyra, 1502",
+  "page_id": "69b300e7e28f56bd74942c66",
+  "image": "https://images.sourcelibrary.org/archived/69b300e7e28f56bd74942c48/30.jpg",
+  "ocr_model": "gemini-3.1-flash-lite-preview",
+  "ocr_chars": 5877,
+  "has_english": true,
+  "size": [
+   4959,
+   6601
+  ]
+ },
+ {
+  "set": "test",
+  "book_id": "69b631401c1c21a373805f27",
+  "page_number": 120,
+  "title": "Institutiones cum glossa Accursii, 1476",
+  "page_id": "69b631401c1c21a373805f9f",
+  "image": "https://images.sourcelibrary.org/archived/69b631401c1c21a373805f27/120.jpg",
+  "ocr_model": "gemini-3.1-flash-lite-preview",
+  "ocr_chars": 5100,
+  "has_english": true,
+  "size": [
+   3390,
+   4866
+  ]
+ },
+ {
+  "set": "dev",
+  "book_id": "69b634571c1c21a37381fac3",
+  "page_number": 30,
+  "title": "Guillermus, Postilla, 1497 (second edition)",
+  "page_id": "69b634581c1c21a37381fae1",
+  "image": "https://images.sourcelibrary.org/archived/69b634571c1c21a37381fac3/30.jpg",
+  "ocr_model": "gemini-3.8-flash-low",
+  "ocr_chars": 4577,
+  "has_english": false,
+  "size": [
+   2614,
+   3648
+  ]
+ },
+ {
+  "set": "dev",
+  "book_id": "69b646a518b87551bfc45b2c",
+  "page_number": 34,
+  "title": "Liber sextus Decretalium, 1481",
+  "page_id": "69b646a518b87551bfc45b4e",
+  "image": "https://images.sourcelibrary.org/archived/69b646a518b87551bfc45b2c/34.jpg",
+  "ocr_model": "gemini-3.8-flash-low",
+  "ocr_chars": 5323,
+  "has_english": false,
+  "size": [
+   3894,
+   5400
+  ]
+ },
+ {
+  "set": "dev",
+  "book_id": "69b634e71c1c21a3738245cb",
+  "page_number": 34,
+  "title": "Gratian, Decretum, 1500",
+  "page_id": "69b634e71c1c21a3738245ed",
+  "image": "https://images.sourcelibrary.org/archived/69b634e71c1c21a3738245cb/34.jpg",
+  "ocr_model": "gemini-3.8-flash-low",
+  "ocr_chars": 6974,
+  "has_english": false,
+  "size": [
+   1365,
+   1866
+  ]
+ }
+]

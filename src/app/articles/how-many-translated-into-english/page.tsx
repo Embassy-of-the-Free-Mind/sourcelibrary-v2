@@ -3,14 +3,14 @@ import Link from 'next/link';
 import ContentPageLayout, { ContentHeader } from '@/components/layout/ContentPageLayout';
 import PageFigure from '@/components/articles/PageFigure';
 import { withArticleMeta } from '@/lib/article-metadata';
-import { ByLanguageChart, InstrumentsChart } from './Charts';
+import { ByLanguageChart, LatinShareChart } from './Charts';
 
 const HERO = 'https://images.sourcelibrary.org/archived/6a19bfb49b13f9ea2b27283f/13.jpg';
 const HERO_ALT =
   'Title page of The Divine Pymander of Hermes Mercurius Trismegistus (London, 1650), in a printed border: translated formerly out of the Arabick into Greek, thence into Latine and Dutch, and now into English by Doctor Everard.';
 const TITLE = 'How Many Old Books Have Been Translated into English?';
 const DESCRIPTION =
-  'Of some 815,000 works printed in Europe before 1700, about 18,000 to 39,000 have ever been put into English. Three ways of counting, and why the catalogues see so little.';
+  'Of about 678,000 works printed in six European languages from 1400 to 1700, about 8,900 have been published in English: 1.3%. How we counted, and what it leaves out.';
 
 export const metadata: Metadata = withArticleMeta('how-many-translated-into-english', {
   title: `${TITLE} - Articles - Source Library`,
@@ -48,22 +48,22 @@ export default function HowManyTranslatedPage() {
       header={
         <ContentHeader feature headerVariant="dark"
           title={TITLE}
-          subtitle="An estimate for the books printed in Europe before 1700, made three ways"
+          subtitle="A count for the books printed in Europe from 1400 to 1700, and how fast the rest is being translated"
           image={HERO}
           imageAlt={HERO_ALT}
         >
-          <p className="text-stone-400 text-sm mt-4">2 November 2026 &middot; 9 min read</p>
+          <p className="text-stone-400 text-sm mt-4">2 November 2026, revised 25 November 2026 &middot; 8 min read</p>
         </ContentHeader>
       }
       bg="bg-cream"
     >
       <article className="prose-content max-w-none">
         <p className="text-xl text-secondary leading-relaxed mb-8 font-body">
-          Of the roughly 815,000 works printed in Latin, German, French, Italian, Spanish and Dutch
-          before 1700, somewhere around 18,000 to 39,000 have ever been published in English: two to
-          five in every hundred. The figure has never been counted directly, because there is no
-          list to count. This is how we estimated it, and why the obvious method gives an answer
-          about ten times too small.
+          Of about 678,000 works printed from 1400 to 1700 in Latin, German, French, Italian,
+          Spanish and Dutch, about 8,900 were written in that language and have ever been published
+          in English, whole or in a substantial part. That is 1.3%, about one work in 76. The range
+          is 7,000 to 11,400. Nobody had counted this before, because there is no list to count.
+          This is how we estimated it.
         </p>
         <p className={P}>
           In 1650 John Everard&apos;s{' '}
@@ -73,6 +73,12 @@ export default function HowManyTranslatedPage() {
           and now out of the Original into English&rdquo;. Most of what Europe printed in its first
           two centuries of printing never made that last step.
         </p>
+        <p className={P}>
+          An earlier version of this article, published on 2 November, gave 18,000 to 39,000 of
+          815,000. The new count is lower for three reasons, set out below: it counts works rather
+          than catalogue records, it leaves out newspaper issues, and every translation the searches
+          found was checked again at its source.
+        </p>
 
         <hr className="border-border-light my-12" />
 
@@ -80,19 +86,20 @@ export default function HowManyTranslatedPage() {
           <h2 className={H2}>Why nobody knows</h2>
           <p className={P}>
             There is a good census of what was printed. The Universal Short Title Catalogue at St
-            Andrews lists more than 1.65 million surviving editions printed in Europe before 1700.
-            Grouping the editions of the same text gives works: about 267,000 in Latin and 550,000 in
-            the five largest vernaculars. The method and its limits are in{' '}
+            Andrews aims to list every surviving edition printed in Europe before 1700. Grouping the
+            editions of the same text gives works: 266,593 in Latin and 410,977 in the five
+            vernaculars, once newspaper issues are left out. The method and its limits are in{' '}
             <Link href="/articles/how-much-in-english">How Much of the Written Past Can You Read in English?</Link>
           </p>
           <p className={P}>
             There is no census of translations. UNESCO&apos;s Index Translationum, the nearest thing,
-            covers books published from 1979 and stopped being updated about a decade ago. Library
-            catalogues record many translations, but they rarely say which work a translation is of,
-            in a form a computer can match to a sixteenth-century edition. A translation may also
-            survive only as a chapter in an anthology, an appendix to a thesis or a pamphlet no
-            catalogue lists. So the question &ldquo;has this ever been translated?&rdquo; cannot be
-            answered by looking it up. It has to be searched for, one work at a time.
+            covers only recent decades, and even there it holds only 53.8% of the Latin works with a
+            1979&ndash;2009 English edition listed in some other catalogue. Library catalogues record
+            many translations, but they rarely say which work a translation is of, in a form a
+            computer can match to a sixteenth-century edition. A translation may also survive only
+            as a chapter in an anthology or an appendix to a thesis. So the question &ldquo;has this
+            ever been translated?&rdquo; cannot be answered by looking it up. It has to be searched
+            for, one work at a time.
           </p>
         </section>
 
@@ -101,95 +108,86 @@ export default function HowManyTranslatedPage() {
           <p className={P}>
             Searching every work would take years. Searching a random sample takes days, and the
             share found in the sample, multiplied by the number of works, gives the total. We drew
-            1,000 Latin works at random in June 2026, about 300 works in each of four other
-            languages in October and 1,000 German works in November. An AI search agent looked for any published English translation of
-            each, and recorded the translator, the publisher, the year and a line of evidence. A
-            second model checked a share of them blind, and a third settled the disagreements by
-            opening the sources.
+            1,000 works at random in each of the five vernaculars and 3,000 in Latin, in two draws.
+            Two AI search agents, each blind to the other, looked for a published English
+            translation of each work and gave their source. (In the November Latin sample the second
+            agent read only the first one&apos;s finds and a tenth of the rest.) A third model then opened the source for
+            every work either agent called translated, and for every disagreement, and made the final
+            call: is this really an English translation of this work, and was the work first
+            written in this language?
           </p>
           <ByLanguageChart />
           <Table
-            head={['Language', 'Works printed 1400–1700', 'Ever in English']}
+            head={['Language', 'Works printed 1400–1700', 'Written in the language and in English', 'Share']}
             rows={[
-              ['Latin', '266,593', '15,600 to 25,400'],
-              ['French', '124,168', '650 to 4,200'],
-              ['Italian', '68,819', '500 to 2,700'],
-              ['Spanish', '59,582', '430 to 2,300'],
-              ['German', '221,931', '600 to 2,900'],
-              ['Dutch', '74,378', '140 to 1,800'],
-              ['All six', 'about 815,000', 'about 18,000 to 39,000'],
+              ['Latin', '266,593', '4,248 (2,802 to 5,821)', '1.59%'],
+              ['French', '95,806', '2,189 (1,324 to 3,181)', '2.28%'],
+              ['German', '144,823', '973 (258 to 2,360)', '0.67%'],
+              ['Italian', '64,620', '601 (272 to 989)', '0.93%'],
+              ['Dutch', '47,223', '593 (250 to 1,135)', '1.26%'],
+              ['Spanish', '58,505', '328 (146 to 579)', '0.56%'],
+              ['All six', '677,570', '8,932 (7,011 to 11,351)', '1.32%'],
             ]}
           />
           <p className={P}>
-            Latin carries most of the total. Part of the reason is that the presses also reprinted
-            ancient and medieval authors, and many of those have long been in English. Counting only
-            Latin works written in the Renaissance, the figure is 5,700 to 9,300, under one in
-            twenty-five. The Latin
-            counts are in works, not editions or title groups. A famous text was printed under many
-            title wordings, and counting each wording as a separate work would inflate the
-            translated side about two and a half times, because the famous texts are the translated
-            ones.
+            The ranges are 95% intervals. They cover the sampling, an estimate of what both search
+            agents missed, and the correction for catalogue records described below. They do not
+            cover translations that cannot be found online at all, which comes up at the end.
           </p>
           <p className={P}>
-            For the other languages two corrections matter. Many of the editions the searches found
-            in English were not translations into English at all: a French printing of the{' '}
-            <em>London Gazette</em>, a Dutch version of an English pamphlet, a Spanish rendering of
-            James II&apos;s reasons for leaving Rochester. Others were translations of a Latin or
-            Spanish book, whose English version is already counted under that language. Neither kind
-            is counted here; only works first written in the language are. That leaves few
-            confirmed cases, sixteen across the four smaller samples and six in the German one, so
-            each range is a 95% interval and most are wide. The search agent also misses about four translations in
-            ten, which pushes the true figures up within those ranges.
+            &ldquo;In English&rdquo; here includes translations of a substantial part, and
+            translations of any date. Two thirds of the vernacular works in English were translated
+            before 1800, often while the book was still current. Fewer have a complete English
+            translation made since 1900: measured in a slightly different count, 0.2% of works in
+            Dutch and between 0.71% and 0.82% in each of the other four vernaculars.
           </p>
         </section>
 
         <section className="mb-16">
-          <h2 className={H2}>Letting the catalogues count each other</h2>
+          <h2 className={H2}>Three corrections</h2>
           <p className={P}>
-            The second method needs no searching. Ecologists use it to count animals they cannot see
-            all of: catch and tag 100 fish, release them, later catch another 100, and if 10 of the
-            second catch carry tags, the lake holds about 1,000 fish. It is called capture and
-            recapture. Two incomplete lists of the same population work like the two catches. The
-            less they overlap, the more they are both missing.
+            <strong>Works, not records.</strong> A catalogue groups editions by their title wording,
+            so one famous book printed under several titles becomes several records. Famous books are
+            also the translated ones, so counting records inflates the translated side most. Checking
+            each translated record in the samples against the others, between about a quarter and two
+            thirds of them turned out to be another record&apos;s work. In the five vernaculars the
+            correction takes the count from 8,607 records to 4,684 works.
           </p>
           <p className={P}>
-            We have three lists of English translations whose catalogue records name the language
-            they were translated from: the Library of Congress, Open Library and Wikidata. Matched
-            against the Latin works, they find 498, 104 and 53 works, and 576 between them. They
-            overlap little: the Library of Congress and Open Library share about 45 works, the
-            Library of Congress and Wikidata about 33, Open Library and Wikidata about 2. Paired up,
-            the overlaps give a total of between about 800 and 1,900 Latin works in English.
-          </p>
-          <InstrumentsChart />
-          <p className={P}>
-            That is roughly a tenth of what the sample finds. The method assumes the lists are
-            independent catches, and these are not. All three are modern library records, and they
-            favour the same famous works in the same recent translations. Lists that share a blind
-            spot overlap more than independent ones would, and the estimate comes out too small. So
-            capture and recapture here measures something narrower: how much of the English record
-            these catalogues are able to see.
+            <strong>No newspaper issues.</strong> The catalogue counts each issue of a newspaper as a
+            separate item: 69,646 of the German items, 17,599 of the French and 20,958 of the Dutch.
+            Nobody translates a newspaper issue as a work, so they are left out of the totals.
           </p>
           <p className={P}>
-            The sample confirms it directly. Of the Latin works it found translated, the much larger
-            catalogue of translations we assembled earlier, from the Index Translationum, the Library
-            of Congress, Open Library, HathiTrust and the scholarly series, lists between one in four
-            and one in ten. In the October samples for the other languages, it listed none of the
-            translations the searches found. A statement that a book &ldquo;has never been
-            translated&rdquo; resting on catalogue searches alone is weak evidence, which is why each
-            Source Library book is searched individually before it is marked as a first translation.
+            <strong>Written in the language.</strong> Many editions the searches found in English
+            were not works first written in that language. A German version of a Spanish devotional
+            book belongs to Spanish, not German, and a French printing of the <em>London Gazette</em> was
+            a translation from English to begin with. Only works first written in the language
+            count for it.
           </p>
+          <p className={P}>
+            The Latin figure changed most. A sample of 1,000 Latin works searched in June put the
+            translated share of Latin works written in the Renaissance at 6.7%. When the third model
+            reopened the sources for that sample, it rejected seven of the translations in the
+            largest part of it; each had been found by one search agent alone. That brought the June
+            figure to 4.5%. A new sample of 2,000, searched in November and checked the same way,
+            gives 2.9%. Why the two samples still differ by 1.6 points we have not been able to
+            explain. This article uses the November sample, because it is larger and every
+            translation in it was checked at its source.
+          </p>
+          <LatinShareChart />
         </section>
 
         <section className="mb-16">
-          <h2 className={H2}>What one scholarly catalogue counted</h2>
+          <h2 className={H2}>Latin: the classics and the rest</h2>
           <p className={P}>
-            Scholars have counted one corner by hand. The Renaissance Cultural Crossroads catalogue,
-            built at the University of Warwick under Brenda Hosington, lists the translations printed
-            in England, Scotland and Ireland from 1473 to 1640, and English translations printed
-            abroad: &ldquo;over four thousand translations&rdquo;, in the project&apos;s words.
-            Philemon Holland&apos;s{' '}
+            The presses of the period printed ancient and medieval Latin as well as new books.
+            Counting every Latin work in the same sample, whoever wrote it, 13.75% are in English.
+            Counting only works written by authors of the fifteenth to seventeenth centuries, the
+            share is 4.03%. The classics are in English; the Renaissance mostly is not. Philemon
+            Holland&apos;s{' '}
             <Link href="/book/the-historie-of-the-world-commonly-called-the-naturall-trans?page=11">Pliny</Link>{' '}
-            of 1601 is the kind of book it lists.
+            of 1601 is the kind of translation that makes the first figure high.
           </p>
           <div className="max-w-md mx-auto">
             <PageFigure
@@ -201,75 +199,71 @@ export default function HowManyTranslatedPage() {
             />
           </div>
           <p className={P}>
-            The catalogue counts editions, not works, and it includes translations into Latin and
-            other languages printed in Britain. It covers only 168 years and only books printed then,
-            and it reaches beyond our six languages to Greek and the classics. Our estimate counts
-            translations made at any date up to today. So the catalogue should come out well below
-            our figure, and it does. It shows the estimate is not too low; it cannot check the upper
-            end.
+            The figure usually quoted for Renaissance Latin is Debora Shuger&apos;s &ldquo;roughly
+            90%&rdquo; untranslated. By our count it is nearer 98%: of the Latin works written in the
+            Renaissance, 1.7% (1.1% to 2.4%) have been published in English.
           </p>
         </section>
 
         <section className="mb-16">
-          <h2 className={H2}>Where Source Library stands</h2>
+          <h2 className={H2}>How fast the gap is closing</h2>
           <p className={P}>
-            Within the same six languages, Source Library has 6,533 works readable in English: 5,234
-            in Latin, 652 in German, 221 in Dutch, 204 in French, 193 in Italian and 29 in Spanish.
-            Set against an English record of about 18,000 to 39,000 works, that is a sixth to a
-            third as many as all earlier translators produced, though some of ours had been
-            translated before. Across the whole library, all periods and languages, 11,357 books are
-            marked as the first English translation of their work, each after its own search.
+            To measure the pace, we read the lists of the publishers and series that bring out
+            translations (I Tatti, Dumbarton Oaks, Loeb, the Collected Works of Erasmus, the Other
+            Voice and others) and added the recent first translations the samples found that those
+            lists do not hold. From 1980 to 2025, about 15 Renaissance Latin works a year (7.4 to
+            24.2) were published in English for the first time. At that rate the rest would take
+            about 7,500 years. If the rate grew by 3% every year, it would take about 183 years; at
+            5%, about 122.
           </p>
           <p className={P}>
-            German shows how much a small sample can miss. The first German sample, about 300
-            works, found one work first written in German with an English translation: Andreas
-            Osiander&apos;s catechism of 1533, which Thomas Cranmer published in English in 1548. One
-            case in 300 is consistent with anything from a hundred to four thousand works, so we
-            searched 1,000. That sample found six: Osiander&apos;s catechism again, the anonymous
-            assayers&apos; handbook <em>Probierbüchlein</em> of 1539, Lazarus Ercker&apos;s treatise
-            on ores and assaying of 1574, Andreas Karlstadt&apos;s tract against the Mass of 1524,
-            Johann Spangenberg&apos;s exposition of the Epistles and Gospels of 1553, and Luther&apos;s Large
-            Catechism. All six were first printed in the 1500s; none of the 841 works from the 1600s
-            in the sample was one. Six in 1,000 puts German at 600 to 2,900 works in English. Where a
-            second reader checked the searches, the agent had found fewer than half of the
-            translations, so the true figure more likely lies in the upper part of that range.
-          </p>
-          <p className={P}>
-            A check on a single author agrees. Luther alone has 1,507 works in the German count, and
-            of 25 drawn at random at least nine are in English, most of them in the American edition
-            of <em>Luther&apos;s Works</em>: among them <em>The Freedom of a Christian</em>, the
-            eight Wittenberg sermons of 1522 and the Large Catechism. That puts Luther alone at
-            roughly 300 to 900 works in English. The 1,000-work sample drew six works by Luther, and
-            five of them are in English, but four of those are German versions of books he wrote in
-            Latin, which count under Latin. That leaves one, consistent with the check but too few
-            to narrow it.
+            Most of these first translations do not come from the series. They appear in scholarly
+            monographs, journals and appendices: a one-sheet riddle in a 2015 book, Thomas More&apos;s
+            letter to Brixius in the Yale edition of his works. Leave out those two and one uncertain
+            case, and the rate falls to about 10 a year. For the five vernaculars together the rate
+            is about 30 works a year.
           </p>
         </section>
 
         <section className="mb-16">
-          <h2 className={H2}>What the estimate leaves out</h2>
+          <h2 className={H2}>The same count for Chinese</h2>
           <p className={P}>
-            It covers six European languages in print before 1700. It leaves out manuscripts,
-            everything printed after 1700, and the other written traditions. For most of those there
-            is no translated share at all, only the size of particular series: 42% of the pages of
-            the Tibetan Kangyur were in English by the end of 2024, and perhaps 1% to 2% of the works
-            in the Chinese imperial library, the Siku Quanshu. Those figures, tradition by tradition,
-            are in{' '}
-            <Link href="/articles/how-much-in-english">How Much of the Written Past Can You Read in English?</Link>
+            The method works for any literature with a catalogue of its works. We applied it to the
+            10,254 works in the catalogue of the Chinese imperial library compiled in 1782, the{' '}
+            <em>Siku Quanshu Zongmu</em>. About 2.8% of them are in English. But they are the old
+            canon: 19 of the 62 sampled works from before the Song dynasty are in English, and none
+            of the 564 sampled works written from 1368 to 1700, the period of the European count.
+          </p>
+        </section>
+
+        <section className="mb-16">
+          <h2 className={H2}>What the count leaves out</h2>
+          <p className={P}>
+            It covers printed books only, and only those the catalogue holds. Manuscripts and
+            everything printed after 1700 are outside it. The Latin samples were drawn from books
+            first printed 1480 to 1620, and the total for 1400 to 1700 assumes the same share.
+            Collected works and anthologies were left out of the samples, and they are among the most
+            translated books, so leaving them out probably lowers the share.
           </p>
           <p className={P}>
-            The searches were made by AI agents and have not yet been checked by a panel of human
-            readers. Errors run both ways. A search that misses a translation pushes the count down;
-            the Latin work counts are upper bounds, because some editions of the same text were not
-            recognised as the same work. The Latin sample was drawn from books printed 1480 to 1620
-            and extended to 1400 to 1700.
+            Every search depends on what can be found online. A translation in a thesis, a small
+            press or a journal that no online index lists is invisible to all of them. We searched
+            225 works that every method had called untranslated in two scholarly indexes and found
+            none, but the same check found only 13 of 45 translations we already knew about. So the
+            true count may be above the ranges given here, and we cannot yet say by how much.
+          </p>
+          <p className={P}>
+            Every verdict was made by an AI model, and the final model&apos;s calls have not yet been
+            checked against a panel of human readers. That check is the next step before these
+            figures are cited as final. The same verdicts are why Source Library searches each of its
+            own books individually before marking it as a first English translation.
           </p>
           <p className="font-body text-sm text-stone-500 leading-relaxed">
             Sources: Universal Short Title Catalogue (St Andrews), grouped into works by Source
-            Library (2026). Library of Congress MARC records (2016 snapshot), Open Library and
-            Wikidata, matched to those works. Renaissance Cultural Crossroads, University of Warwick.
-            Samples, searches and arithmetic:{' '}
-            <a href="https://github.com/Embassy-of-the-Free-Mind/sourcelibrary-v2/blob/main/scripts/eval/experiments/2026-11-02-english-translations-ever-estimate.md">the experiment note</a>.
+            Library (2026); <em>Siku Quanshu Zongmu</em> (1782), from Chinese Wikisource. Samples,
+            verdicts, arithmetic and a ledger pairing every figure with its source:{' '}
+            <a href="https://github.com/Embassy-of-the-Free-Mind/sourcelibrary-v2/blob/main/docs/translation-gap-census-paper/paper-draft.md">the census paper</a>{' '}
+            (draft, November 2026).
           </p>
         </section>
       </article>

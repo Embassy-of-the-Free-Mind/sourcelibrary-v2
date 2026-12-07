@@ -26,6 +26,7 @@ import { loopVerdict } from '../../lib/ocr-loop-guard.mjs';
 import { checkWrittenText, correctionHeaderProblem } from '../../lib/write-text-guard.mjs';
 import { alignSyllables } from '../../lib/tibetan-yatags-guard.mjs';
 import { foreignScriptReason } from '../../lib/reread-lane-gate.mjs';
+import { AGY_BULK_MODEL } from '../../lib/agy-bulk-model.mjs';
 
 export const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(HERE, '../../..');
@@ -202,12 +203,15 @@ export async function judgePair(lang, x, y, imageBuf) {
 
 /** The second judge: the same judgePrompt through agy's default model, one call, the JSON between markers. */
 export const AGY_JUDGE_SUFFIX = '\n\nWrite the JSON object between two marker lines, <<<BEGIN>>> and <<<END>>>. Output nothing outside the markers: no preamble, no plan, no summary.';
-export async function judgeAgy(item, imageBuf, { model = 'gemini-3.8-flash-low' } = {}) {
+// The default is the live agy bulk model: a literal here outlived Google's withdrawal of gemini-3.8-flash-low on
+// 2026-12-01, and every blind second read after it came back exit 1 with no verdict (v3 #1472, #930).
+export async function judgeAgy(item, imageBuf, { model = AGY_BULK_MODEL } = {}) {
   const ws = fs.mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'cp7818g-'));
   try {
     fs.writeFileSync(path.join(ws, 'page.jpg'), imageBuf);
     installToolGate(ws);
-    const prompt = judgePrompt({ task: 'ocr', lang: item.lang, text: item.text }, '@./page.jpg') + AGY_JUDGE_SUFFIX;
+    // item.task 'translation' (with item.source, the transcription) judges an English; the default is a transcription.
+    const prompt = judgePrompt({ task: item.task ?? 'ocr', lang: item.lang, text: item.text, ...(item.task === 'translation' && { source: item.source ?? '' }) }, '@./page.jpg') + AGY_JUDGE_SUFFIX;
     let r, v = null, calls = 0;
     for (let i = 0; i < 2 && !v; i++) {
       r = await agyCall(['-p', prompt, '--model', model, ...CLI_SAFE_ARGS], ws);

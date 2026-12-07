@@ -1,0 +1,47 @@
+2026-11-23T14:05Z idle (<email>): weekly 33% vs fair share 28%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-23T14:35Z idle (<email>): weekly 34% vs fair share 28%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-23T15:05Z idle (<email>): weekly 34% vs fair share 29%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-23T15:35Z idle (<email>): weekly 34% vs fair share 29%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-23T16:05Z idle (<email>): weekly 34% vs fair share 29%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-23T16:35Z idle (<email>): weekly 34% vs fair share 30%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-23T17:05Z idle (<email>): weekly 34% vs fair share 30%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-23T17:35Z idle (<email>): weekly 35% vs fair share 30%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-23T18:05Z idle (<email>): weekly 35% vs fair share 30%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-23T18:35Z idle (<email>): weekly 35% vs fair share 31%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-23T19:05Z idle (<email>): weekly 35% vs fair share 31%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-23T19:35Z idle (<email>): weekly 35% vs fair share 31%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-23T20:05Z idle (<email>): weekly 35% vs fair share 32%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-23T20:35Z idle (<email>): weekly 35% vs fair share 32%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-23T21:05Z idle (<email>): weekly 35% vs fair share 32%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-23T21:35Z idle (<email>): weekly 35% vs fair share 32%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-23T22:05Z idle (<email>): weekly 35% vs fair share 33%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-23T22:35Z idle (<email>): weekly 35% vs fair share 33%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-23T23:05Z idle (<email>): weekly 35% vs fair share 33%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-23T23:35Z idle (<email>): weekly 35% vs fair share 34%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-24T00:05Z idle (<email>): weekly 36% vs fair share 34%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-24T00:35Z idle (<email>): weekly 36% vs fair share 34%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-24T01:05Z idle (<email>): weekly 37% vs fair share 35%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-24T01:35Z idle (<email>): weekly 38% vs fair share 35%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-24T02:05Z idle (<email>): weekly 38% vs fair share 35%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-24T02:35Z idle (<email>): weekly 38% vs fair share 35%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-24T03:05Z idle (<email>): weekly 38% vs fair share 36%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-24T03:35Z idle (<email>): weekly 38% vs fair share 36%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-24T04:05Z idle (<email>): weekly 38% vs fair share 36%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-24T04:35Z idle (<email>): weekly 38% vs fair share 37%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-24T05:05Z idle (<email>): weekly 38% vs fair share 37%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-24T05:35Z warn: could not publish limits for the guest boxes: l/process/task_queues:89:21) {
+    code: 'ECONNRESET',
+    path: undefined,
+    host: '<host>',
+    port: 27017,
+    localAddress: undefined
+  }
+}
+
+Node.js v22.23.3
+2026-11-24T05:35Z idle (<email>): weekly 39% vs fair share 37%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-24T06:05Z idle (<email>): weekly 39% vs fair share 38%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-24T06:35Z idle (<email>): weekly 39% vs fair share 38%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-24T07:05Z idle (<email>): weekly 39% vs fair share 38%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-24T08:05Z idle (<email>): weekly 39% vs fair share 39%, session 0% — on pace, nothing spare; 0 lane job(s) running
+2026-11-24T08:35Z idle (<email>): weekly 39% vs fair share 39%, session 0% — on pace, nothing spare; 0 lane job(s) running

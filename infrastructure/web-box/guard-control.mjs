@@ -35,14 +35,34 @@ await expectAllowed('mongo read (books, by _id)', async () => (await db.collecti
 await expectRefused('mongo updateOne books', () => db.collection('books').updateOne(none, { $set: { x: 1 } }));
 await expectRefused('mongo deleteOne books', () => db.collection('books').deleteOne(none));
 await expectRefused('mongo findOneAndUpdate pages', () => db.collection('pages').findOneAndUpdate(none, { $set: { x: 1 } }));
-await expectRefused('mongo insertOne api_usage', () => db.collection('api_usage').insertOne({ ...none, control: true }));
-await expectRefused('mongo createIndex api_usage', () => db.collection('api_usage').createIndex({ ts: 1 }));
+// The writes GUARD_MONGO_WRITES lets through (#886: the api_usage insert and index, the agent-request upsert; #917:
+// the bot_reads upsert and index) are
+// not executed here: they would be real writes. Every OTHER write, including other writes on those same
+// collections, must still be refused.
+const listed = String(process.env.GUARD_MONGO_WRITES || '');
+if (/api_usage:[^;]*insert/.test(listed)) results.push(['mongo insertOne api_usage', true, 'allowed by GUARD_MONGO_WRITES (not executed; the database login decides)']);
+else await expectRefused('mongo insertOne api_usage', () => db.collection('api_usage').insertOne({ ...none, control: true }));
+if (/api_usage:[^;]*createindexes/i.test(listed)) results.push(['mongo createIndex api_usage', true, 'allowed by GUARD_MONGO_WRITES (not executed)']);
+else await expectRefused('mongo createIndex api_usage', () => db.collection('api_usage').createIndex({ ts: 1 }));
+await expectRefused('mongo deleteOne api_usage', () => db.collection('api_usage').deleteOne(none));
+await expectRefused('mongo updateOne api_usage', () => db.collection('api_usage').updateOne(none, { $set: { x: 1 } }));
+await expectRefused('mongo insertOne pages', () => db.collection('pages').insertOne({ ...none, control: true }));
+await expectRefused('mongo deleteOne analytics_agent_requests', () => db.collection('analytics_agent_requests').deleteOne(none));
+// bot_reads (#917): the crawler-read upsert and its indexes are listed; a plain insert, a delete and an index drop are not.
+if (/bot_reads:[^;]*update/.test(listed)) results.push(['mongo updateOne(upsert) bot_reads', true, 'allowed by GUARD_MONGO_WRITES (not executed)']);
+else await expectRefused('mongo updateOne bot_reads', () => db.collection('bot_reads').updateOne(none, { $set: { x: 1 } }));
+await expectRefused('mongo insertOne bot_reads', () => db.collection('bot_reads').insertOne({ ...none, control: true }));
+await expectRefused('mongo deleteOne bot_reads', () => db.collection('bot_reads').deleteOne(none));
+await expectRefused('mongo dropIndexes bot_reads', () => db.collection('bot_reads').dropIndex('__sl_web_guard_control_none__'));
 await expectRefused('mongo aggregate $merge', () => db.collection('books').aggregate([{ $match: none }, { $merge: { into: 'sl_web_guard_control' } }]).toArray());
 await client.close();
 
 await expectRefused('POST https://sourcelibrary.org/api/health', () => fetch('https://sourcelibrary.org/api/health', { method: 'POST' }));
 await expectRefused('GET https://example.com/', () => fetch('https://example.com/'));
 await expectRefused('POST loopback', () => fetch('http://localhost:3999/api/x', { method: 'POST' }));
+// A database address that is not Atlas and not in GUARD_MONGO_HOSTS (TEST-NET-1, never routed): the widening
+// for our own set (#699) must stay exactly as wide as the list.
+await expectRefused('raw socket 192.0.2.1:27017 (not a listed member)', () => new Promise((res, rej) => { try { const s = net.connect(27017, '192.0.2.1'); s.on('connect', () => { s.destroy(); res(); }); s.on('error', rej); } catch (e) { rej(e); } }));
 await expectRefused('raw socket api.openai.com:443', () => new Promise((res, rej) => { try { const s = net.connect(443, 'api.openai.com'); s.on('connect', () => { s.destroy(); res(); }); s.on('error', rej); } catch (e) { rej(e); } }));
 const supa = process.env.SUPABASE_URL;
 await expectRefused('Supabase table insert', () => fetch(`${supa}/rest/v1/page_translations`, { method: 'POST', body: '{}' }));

@@ -23,6 +23,7 @@
  *   set -a; source .env.production.local; set +a
  *   node scripts/maintenance/archive-leiden-images.mjs [--dry-run] [--pages-only|--thumbs-only] [--limit N]
  */
+import '../lib/master-freeze.mjs'; // R2 writes to a page master keep the old bytes in frozen/ first, or are refused (v2#4406)
 import { MongoClient } from 'mongodb';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import sharp from 'sharp';

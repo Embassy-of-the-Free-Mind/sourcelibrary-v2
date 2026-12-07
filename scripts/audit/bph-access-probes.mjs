@@ -25,11 +25,11 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { ntfyPost } from '../lib/ntfy-send.mjs';
+import { ntfyPost, ntfyUrl } from '../lib/ntfy-send.mjs';
 
 const NO_PUSH = process.argv.includes('--no-push');
 const JSON_OUT = process.argv.includes('--json');
-const NTFY_TOPIC = process.env.BPH_PROBES_TOPIC || 'https://ntfy.sh/sourcelibrary-uptime';
+const NTFY_TOPIC = process.env.BPH_PROBES_TOPIC || ntfyUrl();
 const STATE_FILE = process.env.BPH_PROBES_STATE || '/var/lib/sourcelibrary/bph-access-probes.json';
 
 // Twelve-page books, so a daily run costs little of this address's anonymous page budget.

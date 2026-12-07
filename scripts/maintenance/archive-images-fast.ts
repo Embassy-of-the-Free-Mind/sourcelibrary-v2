@@ -38,6 +38,7 @@ import { execSync } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
 import * as os from 'os';
+import { fetchMindingErara, isEraraUrl, isEraraStopped } from '../lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 // CLI args
 const CONCURRENCY = parseInt(process.argv.find(a => a.startsWith('--concurrency='))?.split('=')[1] || '15', 10);
@@ -240,7 +241,7 @@ async function bulkArchiveBook(
 
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 600000); // 10 min for large PDFs
-    const res = await fetch(pdfUrl, {
+    const res = await fetchMindingErara(pdfUrl, {
       signal: controller.signal,
       headers: { 'User-Agent': USER_AGENT },
     });
@@ -459,7 +460,7 @@ async function archivePage(page: any, db: any): Promise<boolean> {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), DOWNLOAD_TIMEOUT);
         try {
-          res = await fetch(fetchUrl, {
+          res = await fetchMindingErara(fetchUrl, {
             signal: controller.signal,
             headers: { 'User-Agent': USER_AGENT },
           });
@@ -468,7 +469,7 @@ async function archivePage(page: any, db: any): Promise<boolean> {
           if (res.ok) break;
 
           // Retry on 429 and 503 with exponential backoff
-          if ((res.status === 429 || res.status === 503) && attempt < MAX_RETRIES - 1) {
+          if (((res.status === 429 && !isEraraUrl(fetchUrl)) || res.status === 503) && attempt < MAX_RETRIES - 1) {
             const retryAfter = parseInt(res.headers.get('Retry-After') || '0') * 1000;
             const backoff = retryAfter || (attempt + 1) * 3000;
             await new Promise(r => setTimeout(r, backoff));
@@ -480,6 +481,8 @@ async function archivePage(page: any, db: any): Promise<boolean> {
         } catch (fetchErr: any) {
           clearTimeout(timeout);
           lastErr = new Error(fetchErr.name === 'AbortError' ? 'timeout' : fetchErr.message);
+          // e-rara: a 403/429 or a latched stop is not asked again (v3#466).
+          if (isEraraStopped(fetchErr) || (isEraraUrl(fetchUrl) && /HTTP (403|429)/.test(fetchErr.message ?? ''))) break;
           if (attempt < MAX_RETRIES - 1 && fetchErr.name !== 'AbortError') {
             await new Promise(r => setTimeout(r, (attempt + 1) * 2000));
             continue;

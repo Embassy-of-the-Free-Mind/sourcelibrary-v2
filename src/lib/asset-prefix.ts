@@ -17,6 +17,8 @@
  *
  * Unset (every Vercel deployment): no prefix and no CSP change.
  */
+import { execSync } from 'node:child_process';
+
 export interface AssetPrefix {
   /** The value for next.config `assetPrefix`, or undefined. */
   assetPrefix: string | undefined;
@@ -46,4 +48,30 @@ export function assetPrefixFromEnv(raw: string | undefined): AssetPrefix {
 export function withAssetOrigin(directive: string, cspOrigin: string | null): string {
   if (!cspOrigin) return directive;
   return /^(script-src|style-src|font-src|connect-src)\s/.test(directive) ? `${directive} ${cspOrigin}` : directive;
+}
+
+/**
+ * The box build's id (#904 item 6): the commit sha, so both web boxes building the same
+ * commit get the same id. Next's default is a random id per build, so a page rendered by
+ * one box and cached at the edge names `/_box/_next/static/<id>/…` files the other box
+ * does not have, and a client navigation that lands on the other box sees a different
+ * build and hard-reloads. Used only when SL_ASSET_PREFIX is set (next.config.ts), so a
+ * Vercel build never calls it. SL_BUILD_ID overrides; else `git rev-parse HEAD` in the
+ * build directory (deploy.sh builds a detached worktree at the release sha). null means
+ * Next's own default, with a warning, rather than a failed build.
+ */
+export function boxBuildId(
+  env: Record<string, string | undefined> = process.env,
+  gitHead: () => string = () => execSync('git rev-parse HEAD', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }),
+): string | null {
+  const given = (env.SL_BUILD_ID ?? '').trim();
+  if (given) return given;
+  try {
+    const sha = gitHead().trim();
+    if (/^[0-9a-f]{40}$/.test(sha)) return sha;
+  } catch {
+    // fall through
+  }
+  console.warn('[asset-prefix] no SL_BUILD_ID and no git HEAD: this box build gets a random build id (#904 item 6)');
+  return null;
 }

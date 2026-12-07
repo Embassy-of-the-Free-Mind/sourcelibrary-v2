@@ -487,7 +487,7 @@ export default function CanonGapPage() {
             typed text</A> is in the public domain, <A href={L.bdrcTengyur}>BDRC holds open scans</A> of the same
             woodblock edition, and less than 1% of it is published in English by <A href={L.k84000}>84000</A>. We
             started there. All 213 volumes are imported, each typed folio is paired with its page image, and every
-            page has a draft English translation, public and labelled as not yet reviewed by a scholar.{' '}
+            page has a draft English translation, public and not yet reviewed by a scholar.{' '}
             <A href={TENGYUR.url}>Work log #{TENGYUR.owner_issue}</A>
           </p>
           <TengyurProgress
@@ -502,8 +502,8 @@ export default function CanonGapPage() {
             <li>
               <strong>Pilot quality.</strong> Of 40 sampled pages across five sections, 33 scored 4 or 5 out of 5. The
               weakest section was pramāṇa (logic), 4 of 8, where compressed verse came out as a literal crib. Four pages
-              reversed a statement&rsquo;s meaning, three of them in Madhyamaka verse. Every Tengyur page is labelled
-              an AI translation not yet reviewed by a scholar.
+              reversed a statement&rsquo;s meaning, three of them in Madhyamaka verse. No Tengyur page has yet been
+              reviewed by a scholar.
             </li>
             <li>
               <strong>One page at a time.</strong> Against 84000&rsquo;s translations of the same passages (113

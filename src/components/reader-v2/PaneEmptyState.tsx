@@ -183,6 +183,18 @@ export function PaneEmptyState({ page, book, kind, unreadable, withheld }: { pag
     );
   }
 
+  // Blank pages: nothing to transcribe, nothing to translate, and nothing to
+  // request either. Before the no-transcription branch: a blank leaf with no
+  // OCR is not "not transcribed yet", which promises text that will never come
+  // (#1056).
+  if (page.page_type === 'blank') {
+    return (
+      <p className="font-sans text-[13px] italic" style={{ color: 'var(--text-faint)' }}>
+        {t.blankPage}
+      </p>
+    );
+  }
+
   // No transcription at all — public readers get plain, non-paywall-sounding
   // wording; editors (inner_circle+) get the operator wording, since they're
   // the ones who can act on it.
@@ -202,15 +214,6 @@ export function PaneEmptyState({ page, book, kind, unreadable, withheld }: { pag
           body="The original text needs to be transcribed before it can be translated."
         />
       </AuthCheck>
-    );
-  }
-
-  // Blank pages: nothing to translate, and nothing to request either.
-  if (page.page_type === 'blank') {
-    return (
-      <p className="font-sans text-[13px] italic" style={{ color: 'var(--text-faint)' }}>
-        {t.blankPage}
-      </p>
     );
   }
 

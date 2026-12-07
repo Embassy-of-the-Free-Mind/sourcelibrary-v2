@@ -1,0 +1,135 @@
+{
+ "book_id": "6a942890794a02fa75ce0f53",
+ "page_id": "6a942890794a02fa75ce0f84",
+ "title": "Epistolae et orationes. Olynthiaca prima",
+ "author": "Bessarion",
+ "year": 1471,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 0,
+  "chars": 5104,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "memoria",
+   "concept": "memory"
+  },
+  {
+   "la": "virtute",
+   "concept": "virtue"
+  },
+  {
+   "la": "sapientia",
+   "concept": "wisdom"
+  },
+  {
+   "la": "concordia",
+   "concept": "concord"
+  }
+ ],
+ "terms": [
+  {
+   "la": "concordia",
+   "en": "concord"
+  },
+  {
+   "la": "discordia",
+   "en": "discord"
+  },
+  {
+   "la": "sapientia",
+   "en": "wisdom"
+  },
+  {
+   "la": "prudentia",
+   "en": "prudence"
+  },
+  {
+   "la": "uirtus",
+   "en": "virtue"
+  },
+  {
+   "la": "animus",
+   "en": "mind"
+  },
+  {
+   "la": "memoria",
+   "en": "memory"
+  },
+  {
+   "la": "consilium",
+   "en": "counsel"
+  },
+  {
+   "la": "consensus",
+   "en": "consensus"
+  },
+  {
+   "la": "conspiratio",
+   "en": "unanimity"
+  },
+  {
+   "la": "seditio",
+   "en": "sedition"
+  },
+  {
+   "la": "imperium",
+   "en": "empire"
+  },
+  {
+   "la": "ciuitas",
+   "en": "commonwealth"
+  },
+  {
+   "la": "prouincia",
+   "en": "province"
+  },
+  {
+   "la": "ditio",
+   "en": "dominion"
+  },
+  {
+   "la": "princeps",
+   "en": "prince"
+  },
+  {
+   "la": "gratia",
+   "en": "grace"
+  },
+  {
+   "la": "salus",
+   "en": "welfare"
+  },
+  {
+   "la": "phthysis",
+   "en": "consumption"
+  },
+  {
+   "la": "morbus",
+   "en": "disease"
+  },
+  {
+   "la": "contagio",
+   "en": "contagion"
+  },
+  {
+   "la": "curatio",
+   "en": "cure"
+  },
+  {
+   "la": "medicamentum",
+   "en": "remedy"
+  },
+  {
+   "la": "aegritudo",
+   "en": "malady"
+  },
+  {
+   "la": "uenenum",
+   "en": "poison"
+  }
+ ],
+ "at": "2026-12-04T02:03:27.143Z"
+}

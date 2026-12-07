@@ -21,7 +21,7 @@ import { getDb } from '@/lib/mongodb';
 import { getClientIp } from '@/lib/rate-limit';
 import type { ApiIdentity } from '@/lib/api-auth';
 import { getTenantContextFromRequest } from '@/lib/tenant-context';
-import { resolveHostFromHeaders } from '@/lib/analytics-ingest';
+import { classifyHeaders, resolveHostFromHeaders, verdictFields } from '@/lib/analytics-ingest';
 import { deferDbWrite } from '@/lib/mcp-usage';
 import { inProcessCaller } from '@/lib/inprocess-caller';
 import type { VectorShadow } from '@/lib/vector-search';
@@ -128,6 +128,15 @@ async function writeEntry(input: LogSearchQueryInput) {
   const identity = input.identity ?? inProcessCaller(input.request);
   // Bounded too: the service call at 1.5 s, then one indexed books find for the live set.
   const keywordShadow = input.keyword_shadow ? await input.keyword_shadow.catch(() => null) : null;
+  // The same verdict the pageview and event writers store (#850, #804 item 6): a class, the
+  // signals behind it (our own search probe is `own_tool`), and the visit key, which is what
+  // lets a search be joined to a reader who also opened a page that day. Every row is still
+  // kept: a slow search by a bot is still a slow search. rateCapped: false because the
+  // search_query event for this same request already asked the cap.
+  const verdict = await verdictFields(
+    input.request.headers,
+    classifyHeaders(input.request.headers, { rateCapped: false }),
+  );
 
   await db.collection(COLLECTION).insertOne({
     ts: new Date(),
@@ -144,6 +153,7 @@ async function writeEntry(input: LogSearchQueryInput) {
     host: resolveHostFromHeaders(input.request.headers),
     ip_hash: hashIp(ip),
     user_agent: (input.request.headers.get('user-agent') || '').slice(0, 200),
+    ...verdict,
     filters,
     ...(input.stage_ms ? { stage_ms: input.stage_ms } : {}),
     ...(input.page_search_timed_out ? { page_search_timed_out: true } : {}),

@@ -1,0 +1,10 @@
+Transcribe the printed Chinese text on the attached page image.
+
+The page is from a printed Chinese book (woodblock or movable type): vertical columns, read top to bottom and right to left. The image may show one leaf or a two-leaf spread; on a spread, transcribe the right leaf first, then the left.
+
+Rules:
+- Write every character exactly as printed, in reading order, one column per line. Keep the printed character forms; do not modernise, simplify or correct.
+- Small double-column notes between the main columns are part of the text: transcribe them where they stand.
+- Leave out the fold-margin strip (book title, juan and leaf number), library labels, stamps, rulers and anything that is not printed text of the book.
+- Do not add punctuation, comments, translations or descriptions. If a character cannot be read, write 〓 for it.
+- If the page has no printed text, write nothing between the markers.

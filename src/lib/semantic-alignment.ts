@@ -14,6 +14,7 @@
  */
 
 import { Db } from 'mongodb';
+import { pageWordsForSnippet } from '@/lib/strip-editorial-wrappers';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { logGeminiCall, type GeminiTrigger } from './gemini-logger';
 import { getGeminiClient } from './gemini-client';
@@ -90,6 +91,25 @@ export function stripAnnotations(text: string): string {
     .replace(/<\/?[a-z-]+>/g, '')
     // Clean up whitespace
     .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+/**
+ * `stripAnnotations` for a snippet a READER sees (Embassy source cards, voice
+ * search), rather than for the alignment embedding (#594). The same structural
+ * apparatus drop, plus the model's own commentary out content-and-all by the
+ * reader's notes-off rule (`pageWordsForSnippet`): a `<note>` is the translator's
+ * gloss, and unwrapped into the card it reads as the author's sentence.
+ *
+ * Kept separate on purpose: `stripAnnotations` also feeds the OCR/translation
+ * alignment vectors, and changing that input would make new scores differ from
+ * old ones for no measured gain.
+ */
+export function stripAnnotationsForSnippet(text: string): string {
+  return stripAnnotations(pageWordsForSnippet(
+    (text || '').replace(/<(page-num|header|sig|folio)(?:\s[^>]*)?>[^]*?<\/\1>/g, ' '),
+  ))
+    .replace(/[ \t]{2,}/g, ' ')
     .trim();
 }
 

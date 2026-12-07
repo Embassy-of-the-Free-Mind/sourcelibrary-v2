@@ -174,3 +174,45 @@ export async function assertNotQuotaPlaceholder(buffer, readSize) {
  * a page whose LAST recorded failure matches; a page whose last failure is a 404 stays capped.
  */
 export const THROTTLED_FAILURE_REASON = /^(HTTP (429|503)\b|over-quota placeholder)/;
+
+/** Days a page capped by TRANSIENT failures waits before archive-ocr asks for it again (#1061). */
+export const TRANSIENT_RETRY_DAYS = 7;
+
+const reSource = (res) => res.map(re => `(?:${re.source})`).join('|');
+
+/**
+ * The archive-ocr page-selector clause for a page whose failure_count reached the cap on failures that
+ * say "not now" rather than "not there" (#1061).
+ *
+ * archive-ocr stops fetching a page at failure_count 3 and #7228 kept only 429/503 out of the count.
+ * A stall, a timeout or a 5xx still counted, and nothing ever lifted the cap. The page then stayed
+ * unarchived for good, and its book stayed at `archiving` with no alarm, because Phase 1 promotes a
+ * book only when no archivable page is left. In the August 2026 iiif.archive.org outage, 7,574 pages
+ * in 220 IA books were capped this way ("fetch aborted: stalled — no data for 60s"), the 125
+ * Patrologia Graeca volumes among them; corpus-wide it was 10,256 of 12,202 capped pages.
+ *
+ * This clause lets such a page be fetched again once `retryDays` have passed since its LAST failure.
+ * A retry that fails stamps a fresh last_failure_at, so a page that keeps failing is asked about once
+ * a week, not every run. It is eligible only when the reason is transient by the same lists
+ * classifyArchiveFailure() uses: permanent (404/410/401), a 403 (rights-sensitive, see above) and an
+ * unrecognised reason stay capped.
+ */
+export function transientRetryClause(now = new Date(), retryDays = TRANSIENT_RETRY_DAYS) {
+  return {
+    'archive_metadata.failure_count': { $gte: 3 },
+    'archive_metadata.last_failure_at': { $lt: new Date(now.getTime() - retryDays * 86400_000) },
+    $and: [
+      { 'archive_metadata.last_failure_reason': { $regex: new RegExp(reSource(TRANSIENT), 'i') } },
+      { 'archive_metadata.last_failure_reason': { $not: new RegExp(reSource([...PERMANENT, ...RIGHTS_SENSITIVE]), 'i') } },
+    ],
+  };
+}
+
+/** Pure mirror of transientRetryClause for one page (tests, reports). */
+export function isTransientRetryDue(page, now = new Date(), retryDays = TRANSIENT_RETRY_DAYS) {
+  const am = page?.archive_metadata ?? {};
+  if ((am.failure_count ?? 0) < 3) return false;
+  const at = am.last_failure_at ? new Date(am.last_failure_at).getTime() : NaN;
+  if (!(at < now.getTime() - retryDays * 86400_000)) return false;
+  return classifyArchiveFailure(`failed:${am.last_failure_reason ?? ''}`).class === FAILURE_CLASS.TRANSIENT;
+}

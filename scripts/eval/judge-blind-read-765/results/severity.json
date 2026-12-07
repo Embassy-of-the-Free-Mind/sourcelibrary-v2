@@ -1,0 +1,1068 @@
+{
+ "at": "2026-11-22T18:21:01.702Z",
+ "preregistered": false,
+ "note": "Added after arm B ran (inbox notes 2026-11-22 17:04Z, 17:21Z). Grader: claude-opus-5-5 through claude -p, the page image open, one call a page, the adopted #656 rubric and one class of the page-error taxonomy. Truth for \"bad\" and for the real differences: #623 (Opus classes).",
+ "grader": {
+  "model": "claude-opus-5-5",
+  "calls": 107,
+  "pages_graded": 107,
+  "pages": 107
+ },
+ "differences": {
+  "n": 599,
+  "graded": 599,
+  "severity": {
+   "critical": 315,
+   "major": 169,
+   "minor": 99,
+   "not_an_error": 16
+  },
+  "sure_critical": 254,
+  "unsure": 241,
+  "by_stratum": {
+   "churro-print": {
+    "critical": 37,
+    "major": 17,
+    "minor": 23,
+    "not_an_error": 4
+   },
+   "typed-print": {
+    "critical": 20,
+    "major": 16,
+    "minor": 17,
+    "not_an_error": 1
+   },
+   "churro-ms": {
+    "critical": 214,
+    "major": 111,
+    "minor": 56,
+    "not_an_error": 11
+   },
+   "typed-ms": {
+    "critical": 44,
+    "major": 25,
+    "minor": 3,
+    "not_an_error": 0
+   }
+  },
+  "class": {
+   "O6": 310,
+   "O8": 72,
+   "O5": 58,
+   "O1": 58,
+   "O7": 30,
+   "O4": 23,
+   "O11": 9,
+   "E2": 9,
+   "O12": 9,
+   "O3": 7,
+   "O15": 5,
+   "O18": 4,
+   "O17": 2,
+   "I4": 2,
+   "O13": 1
+  }
+ },
+ "still_bad": {
+  "all": {
+   "n": 78,
+   "A": {
+    "k": 46,
+    "n": 78,
+    "rate": 0.59,
+    "ci95": [
+     0.479,
+     0.692
+    ],
+    "cluster95": [
+     0.487,
+     0.692
+    ]
+   },
+   "B": {
+    "k": 60,
+    "n": 78,
+    "rate": 0.769,
+    "ci95": [
+     0.664,
+     0.849
+    ],
+    "cluster95": [
+     0.667,
+     0.859
+    ]
+   },
+   "both": 42,
+   "A_only": 4,
+   "B_only": 18,
+   "neither": 14
+  },
+  "by_band": {
+   "1-3%": {
+    "n": 26,
+    "A": {
+     "k": 8,
+     "n": 26,
+     "rate": 0.308,
+     "ci95": [
+      0.165,
+      0.5
+     ],
+     "cluster95": [
+      0.154,
+      0.5
+     ]
+    },
+    "B": {
+     "k": 16,
+     "n": 26,
+     "rate": 0.615,
+     "ci95": [
+      0.425,
+      0.776
+     ],
+     "cluster95": [
+      0.423,
+      0.808
+     ]
+    },
+    "both": 7,
+    "A_only": 1,
+    "B_only": 9,
+    "neither": 9
+   },
+   "3-10%": {
+    "n": 32,
+    "A": {
+     "k": 20,
+     "n": 32,
+     "rate": 0.625,
+     "ci95": [
+      0.453,
+      0.771
+     ],
+     "cluster95": [
+      0.469,
+      0.781
+     ]
+    },
+    "B": {
+     "k": 25,
+     "n": 32,
+     "rate": 0.781,
+     "ci95": [
+      0.612,
+      0.89
+     ],
+     "cluster95": [
+      0.625,
+      0.906
+     ]
+    },
+    "both": 18,
+    "A_only": 2,
+    "B_only": 7,
+    "neither": 5
+   },
+   "10%+": {
+    "n": 20,
+    "A": {
+     "k": 18,
+     "n": 20,
+     "rate": 0.9,
+     "ci95": [
+      0.699,
+      0.972
+     ],
+     "cluster95": [
+      0.75,
+      1
+     ]
+    },
+    "B": {
+     "k": 19,
+     "n": 20,
+     "rate": 0.95,
+     "ci95": [
+      0.764,
+      0.991
+     ],
+     "cluster95": [
+      0.85,
+      1
+     ]
+    },
+    "both": 17,
+    "A_only": 1,
+    "B_only": 2,
+    "neither": 0
+   }
+  },
+  "by_worst": {
+   "critical": {
+    "n": 65,
+    "A": {
+     "k": 40,
+     "n": 65,
+     "rate": 0.615,
+     "ci95": [
+      0.494,
+      0.724
+     ],
+     "cluster95": [
+      0.492,
+      0.738
+     ]
+    },
+    "B": {
+     "k": 52,
+     "n": 65,
+     "rate": 0.8,
+     "ci95": [
+      0.687,
+      0.879
+     ],
+     "cluster95": [
+      0.692,
+      0.892
+     ]
+    },
+    "both": 37,
+    "A_only": 3,
+    "B_only": 15,
+    "neither": 10
+   },
+   "major": {
+    "n": 13,
+    "A": {
+     "k": 6,
+     "n": 13,
+     "rate": 0.462,
+     "ci95": [
+      0.232,
+      0.709
+     ],
+     "cluster95": [
+      0.231,
+      0.692
+     ]
+    },
+    "B": {
+     "k": 8,
+     "n": 13,
+     "rate": 0.615,
+     "ci95": [
+      0.355,
+      0.823
+     ],
+     "cluster95": [
+      0.385,
+      0.846
+     ]
+    },
+    "both": 5,
+    "A_only": 1,
+    "B_only": 3,
+    "neither": 4
+   },
+   "minor": {
+    "n": 0,
+    "A": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null,
+     "cluster95": null
+    },
+    "B": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null,
+     "cluster95": null
+    },
+    "both": 0,
+    "A_only": 0,
+    "B_only": 0,
+    "neither": 0
+   },
+   "none": {
+    "n": 0,
+    "A": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null,
+     "cluster95": null
+    },
+    "B": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null,
+     "cluster95": null
+    },
+    "both": 0,
+    "A_only": 0,
+    "B_only": 0,
+    "neither": 0
+   }
+  },
+  "by_band_worst": {
+   "1-3%|critical": {
+    "n": 21,
+    "A": {
+     "k": 8,
+     "n": 21,
+     "rate": 0.381,
+     "ci95": [
+      0.208,
+      0.591
+     ],
+     "cluster95": [
+      0.19,
+      0.619
+     ]
+    },
+    "B": {
+     "k": 13,
+     "n": 21,
+     "rate": 0.619,
+     "ci95": [
+      0.409,
+      0.792
+     ],
+     "cluster95": [
+      0.381,
+      0.81
+     ]
+    },
+    "both": 7,
+    "A_only": 1,
+    "B_only": 6,
+    "neither": 7
+   },
+   "1-3%|major": {
+    "n": 5,
+    "A": {
+     "k": 0,
+     "n": 5,
+     "rate": 0,
+     "ci95": [
+      0,
+      0.434
+     ],
+     "cluster95": [
+      0,
+      0
+     ]
+    },
+    "B": {
+     "k": 3,
+     "n": 5,
+     "rate": 0.6,
+     "ci95": [
+      0.231,
+      0.882
+     ],
+     "cluster95": [
+      0.2,
+      1
+     ]
+    },
+    "both": 0,
+    "A_only": 0,
+    "B_only": 3,
+    "neither": 2
+   },
+   "3-10%|critical": {
+    "n": 24,
+    "A": {
+     "k": 14,
+     "n": 24,
+     "rate": 0.583,
+     "ci95": [
+      0.388,
+      0.755
+     ],
+     "cluster95": [
+      0.375,
+      0.792
+     ]
+    },
+    "B": {
+     "k": 20,
+     "n": 24,
+     "rate": 0.833,
+     "ci95": [
+      0.641,
+      0.933
+     ],
+     "cluster95": [
+      0.667,
+      0.958
+     ]
+    },
+    "both": 13,
+    "A_only": 1,
+    "B_only": 7,
+    "neither": 3
+   },
+   "3-10%|major": {
+    "n": 8,
+    "A": {
+     "k": 6,
+     "n": 8,
+     "rate": 0.75,
+     "ci95": [
+      0.409,
+      0.929
+     ],
+     "cluster95": [
+      0.375,
+      1
+     ]
+    },
+    "B": {
+     "k": 5,
+     "n": 8,
+     "rate": 0.625,
+     "ci95": [
+      0.306,
+      0.863
+     ],
+     "cluster95": [
+      0.25,
+      1
+     ]
+    },
+    "both": 5,
+    "A_only": 1,
+    "B_only": 0,
+    "neither": 2
+   },
+   "10%+|critical": {
+    "n": 20,
+    "A": {
+     "k": 18,
+     "n": 20,
+     "rate": 0.9,
+     "ci95": [
+      0.699,
+      0.972
+     ],
+     "cluster95": [
+      0.75,
+      1
+     ]
+    },
+    "B": {
+     "k": 19,
+     "n": 20,
+     "rate": 0.95,
+     "ci95": [
+      0.764,
+      0.991
+     ],
+     "cluster95": [
+      0.85,
+      1
+     ]
+    },
+    "both": 17,
+    "A_only": 1,
+    "B_only": 2,
+    "neither": 0
+   }
+  }
+ },
+ "all_pages": {
+  "all": {
+   "n": 123,
+   "A": {
+    "k": 52,
+    "n": 123,
+    "rate": 0.423,
+    "ci95": [
+     0.339,
+     0.511
+    ],
+    "cluster95": [
+     0.333,
+     0.504
+    ]
+   },
+   "B": {
+    "k": 68,
+    "n": 123,
+    "rate": 0.553,
+    "ci95": [
+     0.465,
+     0.638
+    ],
+    "cluster95": [
+     0.463,
+     0.634
+    ]
+   },
+   "both": 43,
+   "A_only": 9,
+   "B_only": 25,
+   "neither": 46
+  },
+  "by_worst": {
+   "critical": {
+    "n": 76,
+    "A": {
+     "k": 43,
+     "n": 76,
+     "rate": 0.566,
+     "ci95": [
+      0.454,
+      0.671
+     ],
+     "cluster95": [
+      0.447,
+      0.671
+     ]
+    },
+    "B": {
+     "k": 56,
+     "n": 76,
+     "rate": 0.737,
+     "ci95": [
+      0.628,
+      0.823
+     ],
+     "cluster95": [
+      0.632,
+      0.829
+     ]
+    },
+    "both": 37,
+    "A_only": 6,
+    "B_only": 19,
+    "neither": 14
+   },
+   "major": {
+    "n": 26,
+    "A": {
+     "k": 8,
+     "n": 26,
+     "rate": 0.308,
+     "ci95": [
+      0.165,
+      0.5
+     ],
+     "cluster95": [
+      0.154,
+      0.5
+     ]
+    },
+    "B": {
+     "k": 10,
+     "n": 26,
+     "rate": 0.385,
+     "ci95": [
+      0.224,
+      0.575
+     ],
+     "cluster95": [
+      0.192,
+      0.577
+     ]
+    },
+    "both": 5,
+    "A_only": 3,
+    "B_only": 5,
+    "neither": 13
+   },
+   "minor": {
+    "n": 4,
+    "A": {
+     "k": 1,
+     "n": 4,
+     "rate": 0.25,
+     "ci95": [
+      0.046,
+      0.699
+     ],
+     "cluster95": [
+      0,
+      0.75
+     ]
+    },
+    "B": {
+     "k": 2,
+     "n": 4,
+     "rate": 0.5,
+     "ci95": [
+      0.15,
+      0.85
+     ],
+     "cluster95": [
+      0,
+      1
+     ]
+    },
+    "both": 1,
+    "A_only": 0,
+    "B_only": 1,
+    "neither": 2
+   },
+   "none": {
+    "n": 17,
+    "A": {
+     "k": 0,
+     "n": 17,
+     "rate": 0,
+     "ci95": [
+      0,
+      0.184
+     ],
+     "cluster95": [
+      0,
+      0
+     ]
+    },
+    "B": {
+     "k": 0,
+     "n": 17,
+     "rate": 0,
+     "ci95": [
+      0,
+      0.184
+     ],
+     "cluster95": [
+      0,
+      0
+     ]
+    },
+    "both": 0,
+    "A_only": 0,
+    "B_only": 0,
+    "neither": 17
+   }
+  }
+ },
+ "criticals_missed": {
+  "unit": "per 1,000 words (Latin script: read tokens) or 1,000 characters (Chinese: reference characters); drawn differences weighted by #623 sample; a critical counts as missed when its page was accepted",
+  "latin_script": {
+   "all": {
+    "pages": 92,
+    "words": 24835,
+    "criticals_est": 687.9,
+    "per_1000": 27.7,
+    "missed_A_per_1000": 5.98,
+    "missed_B_per_1000": 2.98,
+    "missed_A_share": 0.216,
+    "missed_B_share": 0.107
+   },
+   "sure": {
+    "pages": 92,
+    "words": 24835,
+    "criticals_est": 572.9,
+    "per_1000": 23.07,
+    "missed_A_per_1000": 4.59,
+    "missed_B_per_1000": 1.7,
+    "missed_A_share": 0.199,
+    "missed_B_share": 0.073
+   }
+  },
+  "chinese": {
+   "all": {
+    "pages": 31,
+    "words": 4652,
+    "criticals_est": 58.7,
+    "per_1000": 12.61,
+    "missed_A_per_1000": 2.15,
+    "missed_B_per_1000": 1.07,
+    "missed_A_share": 0.17,
+    "missed_B_share": 0.085
+   },
+   "sure": {
+    "pages": 31,
+    "words": 4652,
+    "criticals_est": 38.6,
+    "per_1000": 8.29,
+    "missed_A_per_1000": 0,
+    "missed_B_per_1000": 0.21,
+    "missed_A_share": 0,
+    "missed_B_share": 0.026
+   }
+  }
+ },
+ "by_class": {
+  "O6": {
+   "n": 300,
+   "critical": 167,
+   "on_page_A_rejected": 221,
+   "on_page_B_rejected": 256,
+   "A_seen": 146
+  },
+  "O8": {
+   "n": 70,
+   "critical": 10,
+   "on_page_A_rejected": 23,
+   "on_page_B_rejected": 42,
+   "A_seen": 18
+  },
+  "O5": {
+   "n": 57,
+   "critical": 13,
+   "on_page_A_rejected": 24,
+   "on_page_B_rejected": 36,
+   "A_seen": 14
+  },
+  "O1": {
+   "n": 58,
+   "critical": 58,
+   "on_page_A_rejected": 46,
+   "on_page_B_rejected": 55,
+   "A_seen": 36
+  },
+  "O7": {
+   "n": 30,
+   "critical": 29,
+   "on_page_A_rejected": 24,
+   "on_page_B_rejected": 23,
+   "A_seen": 18
+  },
+  "O4": {
+   "n": 23,
+   "critical": 22,
+   "on_page_A_rejected": 20,
+   "on_page_B_rejected": 12,
+   "A_seen": 16
+  },
+  "O11": {
+   "n": 9,
+   "critical": 0,
+   "on_page_A_rejected": 7,
+   "on_page_B_rejected": 7,
+   "A_seen": 4
+  },
+  "E2": {
+   "n": 9,
+   "critical": 0,
+   "on_page_A_rejected": 0,
+   "on_page_B_rejected": 3,
+   "A_seen": 4
+  },
+  "O12": {
+   "n": 8,
+   "critical": 0,
+   "on_page_A_rejected": 7,
+   "on_page_B_rejected": 7,
+   "A_seen": 3
+  },
+  "O3": {
+   "n": 7,
+   "critical": 7,
+   "on_page_A_rejected": 6,
+   "on_page_B_rejected": 6,
+   "A_seen": 5
+  },
+  "O15": {
+   "n": 5,
+   "critical": 5,
+   "on_page_A_rejected": 4,
+   "on_page_B_rejected": 3,
+   "A_seen": 4
+  },
+  "O18": {
+   "n": 4,
+   "critical": 4,
+   "on_page_A_rejected": 4,
+   "on_page_B_rejected": 4,
+   "A_seen": 1
+  },
+  "O17": {
+   "n": 2,
+   "critical": 0,
+   "on_page_A_rejected": 0,
+   "on_page_B_rejected": 0,
+   "A_seen": 1
+  },
+  "I4": {
+   "n": 0,
+   "critical": 0,
+   "on_page_A_rejected": 0,
+   "on_page_B_rejected": 0,
+   "A_seen": 0
+  },
+  "O13": {
+   "n": 1,
+   "critical": 0,
+   "on_page_A_rejected": 0,
+   "on_page_B_rejected": 0,
+   "A_seen": 0
+  }
+ },
+ "by_severity_word": {
+  "critical": {
+   "n": 315,
+   "on_page_A_rejected": 239,
+   "on_page_B_rejected": 273,
+   "A_seen": 178
+  },
+  "major": {
+   "n": 169,
+   "on_page_A_rejected": 104,
+   "on_page_B_rejected": 129,
+   "A_seen": 67
+  },
+  "minor": {
+   "n": 99,
+   "on_page_A_rejected": 43,
+   "on_page_B_rejected": 52,
+   "A_seen": 25
+  }
+ },
+ "word_level_B_latin": {
+  "mapped_pages": 49,
+  "unmapped_pages": 43,
+  "outcome": {
+   "minor|blind read agrees with the candidate": 26,
+   "critical|blind read agrees with the candidate": 13,
+   "major|flagged": 29,
+   "minor|asked, not flagged": 13,
+   "major|asked, not flagged": 10,
+   "major|blind read agrees with the candidate": 14,
+   "minor|differs, not asked (sampled out)": 11,
+   "major|differs, not asked (sampled out)": 14,
+   "critical|differs, not asked (sampled out)": 55,
+   "critical|flagged": 68,
+   "minor|flagged": 10,
+   "critical|asked, not flagged": 38
+  }
+ },
+ "A_cites_when_rejecting": {
+  "pages": 52,
+  "pages_citing": {
+   "O6": 40,
+   "O8": 16,
+   "O5": 14,
+   "E2": 13,
+   "O12": 12,
+   "O7": 11,
+   "O11": 11,
+   "O1": 9,
+   "O16": 6,
+   "T6": 3,
+   "D1": 2,
+   "T8": 2,
+   "O4": 1,
+   "O15": 1,
+   "O14": 1,
+   "T10": 1,
+   "I4": 1,
+   "O13": 1,
+   "O3": 1,
+   "O18": 1
+  }
+ },
+ "stage1_by_severity": {
+  "primary": {
+   "critical": {
+    "n": 31,
+    "A": {
+     "k": 17,
+     "n": 31,
+     "rate": 0.548
+    },
+    "B": {
+     "k": 25,
+     "n": 31,
+     "rate": 0.806
+    }
+   },
+   "major": {
+    "n": 26,
+    "A": {
+     "k": 11,
+     "n": 26,
+     "rate": 0.423
+    },
+    "B": {
+     "k": 18,
+     "n": 26,
+     "rate": 0.692
+    }
+   },
+   "minor": {
+    "n": 20,
+    "A": {
+     "k": 9,
+     "n": 20,
+     "rate": 0.45
+    },
+    "B": {
+     "k": 12,
+     "n": 20,
+     "rate": 0.6
+    }
+   },
+   "not_an_error": {
+    "n": 2,
+    "A": {
+     "k": 2,
+     "n": 2,
+     "rate": 1
+    },
+    "B": {
+     "k": 2,
+     "n": 2,
+     "rate": 1
+    }
+   }
+  },
+  "all128": {
+   "critical": {
+    "n": 53,
+    "A": {
+     "k": 39,
+     "n": 53,
+     "rate": 0.736
+    },
+    "B": {
+     "k": 39,
+     "n": 53,
+     "rate": 0.736
+    }
+   },
+   "major": {
+    "n": 43,
+    "A": {
+     "k": 27,
+     "n": 43,
+     "rate": 0.628
+    },
+    "B": {
+     "k": 31,
+     "n": 43,
+     "rate": 0.721
+    }
+   },
+   "minor": {
+    "n": 28,
+    "A": {
+     "k": 16,
+     "n": 28,
+     "rate": 0.571
+    },
+    "B": {
+     "k": 15,
+     "n": 28,
+     "rate": 0.536
+    }
+   },
+   "not_an_error": {
+    "n": 4,
+    "A": {
+     "k": 4,
+     "n": 4,
+     "rate": 1
+    },
+    "B": {
+     "k": 2,
+     "n": 4,
+     "rate": 0.5
+    }
+   }
+  }
+ },
+ "stage1_by_class": {
+  "O3": {
+   "n": 4,
+   "A": {
+    "k": 4,
+    "n": 4,
+    "rate": 1
+   },
+   "B": {
+    "k": 3,
+    "n": 4,
+    "rate": 0.75
+   }
+  },
+  "O6": {
+   "n": 91,
+   "A": {
+    "k": 60,
+    "n": 91,
+    "rate": 0.659
+   },
+   "B": {
+    "k": 68,
+    "n": 91,
+    "rate": 0.747
+   }
+  },
+  "O8": {
+   "n": 25,
+   "A": {
+    "k": 16,
+    "n": 25,
+    "rate": 0.64
+   },
+   "B": {
+    "k": 11,
+    "n": 25,
+    "rate": 0.44
+   }
+  },
+  "O1": {
+   "n": 4,
+   "A": {
+    "k": 2,
+    "n": 4,
+    "rate": 0.5
+   },
+   "B": {
+    "k": 2,
+    "n": 4,
+    "rate": 0.5
+   }
+  },
+  "O5": {
+   "n": 2,
+   "A": {
+    "k": 2,
+    "n": 2,
+    "rate": 1
+   },
+   "B": {
+    "k": 1,
+    "n": 2,
+    "rate": 0.5
+   }
+  },
+  "E2": {
+   "n": 1,
+   "A": {
+    "k": 1,
+    "n": 1,
+    "rate": 1
+   },
+   "B": {
+    "k": 1,
+    "n": 1,
+    "rate": 1
+   }
+  },
+  "O7": {
+   "n": 1,
+   "A": {
+    "k": 1,
+    "n": 1,
+    "rate": 1
+   },
+   "B": {
+    "k": 1,
+    "n": 1,
+    "rate": 1
+   }
+  }
+ }
+}

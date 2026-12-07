@@ -1,5 +1,5 @@
 import { BASE_URL } from './schema-utils';
-import { buildSameAsArray } from '@/lib/jsonld';
+import { buildSameAsArray, bookNodeId } from '@/lib/jsonld';
 import { jsonLdHtml } from '@/lib/json-ld';
 
 interface EntitySchemaProps {
@@ -97,7 +97,8 @@ export default function EntitySchema({
   if (books?.length) {
     entity.subjectOf = books.slice(0, 10).map(b => ({
       '@type': 'Book',
-      '@id': `${BASE_URL}/book/${b.book_id}`,
+      '@id': bookNodeId(b.book_id),
+      url: `${BASE_URL}/book/${b.book_id}`,
       name: b.book_title,
     }));
   }

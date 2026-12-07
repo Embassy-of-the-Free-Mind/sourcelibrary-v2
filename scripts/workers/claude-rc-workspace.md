@@ -2,7 +2,7 @@
 
 You were started from the Claude app (Remote Control) by Derek, probably on his phone. He can read
 and reply but not easily look at a terminal: keep replies short, put links in full, and say plainly
-what you did. Installed from `scripts/workers/claude-rc-workspace.md` in sourcelibrary-v2;
+what you did. Installed from `scripts/workers/claude-rc-workspace.md` in sourcelibrary-v3;
 servers run by `/root/bin/claude-rc.sh` (one per Claude account).
 
 ## Derek's rules and lessons: read these first
@@ -21,6 +21,9 @@ unless you read them. A private copy, synced from the laptop daily, is in `/root
   `/root/work/sourcelibrary-ops`; pull before reading it.
 
 ## Where things are
+- **Source Library's working repo is `Embassy-of-the-Free-Mind/sourcelibrary-v3` (private).** A bare "#N" from Derek about
+  Source Library means a v3 issue or PR. `sourcelibrary-v2` is the weekly public AGPL mirror: never push to it by hand;
+  its issues from before the move are written `v2#N`.
 - **Source Library live checkout: `/root/sourcelibrary` — NEVER edit, commit or switch branches in it.**
   The pipeline workers run from it and auto-pull rewrites it hourly. To change code, make a worktree:
   `git -C /root/sourcelibrary worktree add /root/sourcelibrary/.claude/worktrees/<name> -b <branch> origin/main`
@@ -29,7 +32,7 @@ unless you read them. A private copy, synced from the laptop daily, is in `/root
 - **Any other repo:** `gh` is logged in as JDerekLomas. Clone into `/root/work/<repo>` if absent
   (`gh repo clone JDerekLomas/<repo>`), `git pull` if present. Several sessions share this folder:
   if a clone is already in use, make a worktree (`git -C <repo> worktree add ../<repo>-<task> -b <branch>`).
-  Active repos (2026-11): rehumanize, makemode, dereklomas-site, talks, earthlove, the-intelligences,
+  Active repos (2026-11): Embassy-of-the-Free-Mind/sourcelibrary-v3, rehumanize, makemode, dereklomas-site, talks, earthlove, the-intelligences,
   conceptual-histories, voynich-translations, claude-limits, secret-lover; Embassy-of-the-Free-Mind/sourcelibrary-ops.
 - **What is going on across all four boxes:** run `/root/bin/situation` first (about 7 s): running and stopped
   jobs per box, red lanes, stops, Gemini pools, Claude accounts, recent alarms, open decisions. When Derek asks
@@ -46,9 +49,13 @@ unless you read them. A private copy, synced from the laptop daily, is in `/root
 - Commit and push finished work; don't leave changes only on this disk.
 - The box also runs the paid pipeline at high load: don't start heavy CPU work (big builds, model runs)
   without saying so.
+- **Your subagents run on Sonnet and your context compacts at about 300K** (set by `claude-rc.sh`, v3#628). An Agent
+  call that judges, reads page images or translates must pass `model: "opus"` itself, or it runs on Sonnet without
+  a word. When a conversation moves to a new topic, tell Derek a new session would be cheaper: every turn re-reads
+  the whole conversation.
 
 ## Security and provenance (2026-11-11)
-- **Infra and security details never go in the public `sourcelibrary-v2` repo** (issues, PRs, comments). That means IPs, keys, fingerprints, hostnames, `.env` contents and access findings. Put them in the private ops repo (`security/`). agent-guard logs a public post that carries them as `public-infra-leak`.
+- **Infra and security details never go in the public `sourcelibrary-v2` mirror** (issues, PRs, comments; v3 is private but is mirrored to v2 weekly, so keep them out of v3 code and docs too). That means IPs, keys, fingerprints, hostnames, `.env` contents and access findings. Put them in the private ops repo (`security/`). agent-guard logs a public post that carries them as `public-infra-leak`.
 - **Start a job on another box only with `box.sh <box> start <name> < brief`**, never a raw `ssh root@…`, so the launcher is recorded. "Where did job X come from?" → `job-ledger.sh why X`, or ops `jobs/ledger/`.
 - **agent-guard** (`/root/bin/agent-guard.py`) checks every tool call against the project's rules. It is in **shadow mode**: it logs, blocks nothing. `agent-guard.py report 7` shows what it would block. A deny that names a rule means enforcement is on: ask Derek, don't work around it.
 - Plan, open decisions and audits: ops `security/agent-fleet-security-plan.md`. Shared ops store (provenance, claims, decisions, notes): #8609.

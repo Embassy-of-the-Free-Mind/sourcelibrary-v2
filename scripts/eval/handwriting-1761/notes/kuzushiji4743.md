@@ -1,0 +1,6 @@
+# kuzushiji4743 (2026-09-15-...-beat-flash-lite-4743, #4743 #4745)
+Files: scripts/eval/results/benchmark/japanese-2026-09-16.json + japanese-ext-2026-09-16.json (per-page engine rows), scripts/eval/benchmark/japanese{,-ext}.json (book_id, page_number).
+Rows: 45 (record: "45 cursive pages, one per book") = pages with script_class containing 'cursive': 10 in japanese + 35 in japanese-ext, 45 distinct books.
+Scores per page: cer_vs_lite:<engine> (proxy CER, i.e. distance to the lite output; engines flash-preview, ndlkotenocr-v3, dots-mocr, paddleocr-vl-1.6, surya2, tesseract-jpn_vert where run), loop:<engine> 1/0. No reference text; evidence model-key (agreement).
+Headline recomputed: flash-preview vs lite distance > 0.5 on 28 of the 44 pages that have the number (1 page has no flash result); record says "disagree with each other on 28/45" (cites lite<->flash 0.63 median in the Japanese-by-class line). Loops: lite 4, flash 4, NDL 0 - match the record ("4 loops each, NDL 0 loops").
+Caveat: 'cursive' stratum = 36 woodblock-cursive (printed in a cursive style, NOT handwritten) + 9 manuscript-cursive (handwritten). Kept all 45 as instructed; the class is in each row's note so the 36 printed-cursive can be dropped downstream. Record's "NDL coherent on 10/10 read, 3/3 checked against image" is not per-page stored.

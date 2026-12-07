@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-16T04:20:13.136Z",
+ "generated_at": "2026-11-30T04:20:13.015Z",
  "source": "lane-judge-sampler (#7611)",
  "file": "scripts/eval/estimator/router-table/evidence/lane-judge-sampler.score.json",
  "judge": "claude-opus-5-5 (claude -p), route-judge-6740 judgePrompt, against the page image",
@@ -10,11 +10,11 @@
  ],
  "frame": "pages a live lane WROTE, by its own stamps; one page per book per run, at most two per book; books weighted by 1 + ln(1 + human_read_count); every book until a route has 60 books judged in its cell, then 5%. The lane writes only pages its corrector CHANGED (an UNCHANGED answer leaves no stamp), so a route's rate is over changed pages: the router tests' unchanged share was 0/30 German, 3/29 French.",
  "calls": {
-  "records": 1990,
+  "records": 2393,
   "malformed_not_counted": 0,
-  "judged": 1986,
+  "judged": 2389,
   "unparsed": 4,
-  "list_usd_equiv": 144.21
+  "list_usd_equiv": 175.9
  },
  "cells": {
   "french-blank": {
@@ -31,7 +31,7 @@
    "lang": "French",
    "controls": {
     "lite>agy-flash-low": {
-     "n": 4,
+     "n": 6,
      "passed": true,
      "wrong_page_passed": true,
      "verdicts": [
@@ -54,30 +54,40 @@
        "accept": false,
        "fidelity": 1,
        "week": "2026-W46"
+      },
+      {
+       "accept": false,
+       "fidelity": 1,
+       "week": "2026-W47"
+      },
+      {
+       "accept": false,
+       "fidelity": 1,
+       "week": "2026-W47"
       }
      ],
      "planted": {
-      "n": 4,
-      "caught": "4/4",
+      "n": 6,
+      "caught": "6/6",
       "rate": 1,
       "ci95": [
-       0.51,
+       0.61,
        1
       ],
-      "named": "4/4",
+      "named": "6/6",
       "by_kind": {
-       "B": "1/1",
-       "C": "1/1",
+       "B": "2/2",
+       "C": "2/2",
        "D": "1/1",
        "E": "1/1"
       },
       "rolling": {
        "days": 56,
-       "n": 4,
-       "caught": "4/4",
+       "n": 6,
+       "caught": "6/6",
        "rate": 1,
        "ci95": [
-        0.51,
+        0.61,
         1
        ]
       },
@@ -127,14 +137,14 @@
      "counts": true,
      "served": "the live lane's applied output (served)",
      "judge_planted": {
-      "caught": "4/4",
+      "caught": "6/6",
       "rate": 1,
       "ci95": [
-       0.51,
+       0.61,
        1
       ],
       "validated": null,
-      "all": "4/4"
+      "all": "6/6"
      },
      "evidence_rule": "print cell: print pages only",
      "by_script": {
@@ -252,7 +262,7 @@
    "lang": "German",
    "controls": {
     "lite>agy-flash-low": {
-     "n": 4,
+     "n": 6,
      "passed": true,
      "wrong_page_passed": true,
      "verdicts": [
@@ -275,30 +285,40 @@
        "accept": false,
        "fidelity": 1,
        "week": "2026-W46"
+      },
+      {
+       "accept": false,
+       "fidelity": 1,
+       "week": "2026-W47"
+      },
+      {
+       "accept": false,
+       "fidelity": 1,
+       "week": "2026-W47"
       }
      ],
      "planted": {
-      "n": 4,
-      "caught": "4/4",
+      "n": 6,
+      "caught": "6/6",
       "rate": 1,
       "ci95": [
-       0.51,
+       0.61,
        1
       ],
-      "named": "4/4",
+      "named": "6/6",
       "by_kind": {
-       "B": "1/1",
-       "C": "1/1",
+       "B": "2/2",
+       "C": "2/2",
        "D": "1/1",
        "E": "1/1"
       },
       "rolling": {
        "days": 56,
-       "n": 4,
-       "caught": "4/4",
+       "n": 6,
+       "caught": "6/6",
        "rate": 1,
        "ci95": [
-        0.51,
+        0.61,
         1
        ]
       },
@@ -355,14 +375,14 @@
      "counts": true,
      "served": "the live lane's applied output (served)",
      "judge_planted": {
-      "caught": "4/4",
+      "caught": "6/6",
       "rate": 1,
       "ci95": [
-       0.51,
+       0.61,
        1
       ],
       "validated": null,
-      "all": "4/4"
+      "all": "6/6"
      },
      "evidence_rule": "print cell: print pages only",
      "by_script": {
@@ -547,8 +567,62 @@
    "task": "ocr",
    "lang": "Latin",
    "controls": {
-    "pero>agy-flash-low-written": {
+    "agy-flash-low@4-written": {
      "n": 4,
+     "passed": false,
+     "wrong_page_passed": false,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1,
+       "week": "2026-W46"
+      },
+      {
+       "accept": true,
+       "fidelity": 5,
+       "week": "2026-W46"
+      },
+      {
+       "accept": false,
+       "fidelity": 1,
+       "week": "2026-W47"
+      },
+      {
+       "accept": false,
+       "fidelity": 1,
+       "week": "2026-W47"
+      }
+     ],
+     "planted": {
+      "n": 2,
+      "caught": "2/2",
+      "rate": 1,
+      "ci95": [
+       0.342,
+       1
+      ],
+      "named": "2/2",
+      "by_kind": {
+       "B": "1/1",
+       "C": "1/1"
+      },
+      "rolling": {
+       "days": 56,
+       "n": 2,
+       "caught": "2/2",
+       "rate": 1,
+       "ci95": [
+        0.342,
+        1
+       ]
+      },
+      "validated": null,
+      "failed": false,
+      "rule": "rolling catch rate over the last 56 days, counted from 8 plants: below 0.8 the route is not counted"
+     }
+    },
+    "pero>agy-flash-low-written": {
+     "n": 6,
      "passed": true,
      "wrong_page_passed": true,
      "verdicts": [
@@ -571,105 +645,248 @@
        "accept": false,
        "fidelity": 1,
        "week": "2026-W46"
+      },
+      {
+       "accept": false,
+       "fidelity": 1,
+       "week": "2026-W47"
+      },
+      {
+       "accept": false,
+       "fidelity": 1,
+       "week": "2026-W47"
       }
-     ]
+     ],
+     "planted": {
+      "n": 2,
+      "caught": "2/2",
+      "rate": 1,
+      "ci95": [
+       0.342,
+       1
+      ],
+      "named": "2/2",
+      "by_kind": {
+       "B": "1/1",
+       "C": "1/1"
+      },
+      "rolling": {
+       "days": 56,
+       "n": 2,
+       "caught": "2/2",
+       "rate": 1,
+       "ci95": [
+        0.342,
+        1
+       ]
+      },
+      "validated": null,
+      "failed": false,
+      "rule": "rolling catch rate over the last 56 days, counted from 8 plants: below 0.8 the route is not counted"
+     }
     }
    },
    "routes": {
     "pero>agy-flash-low-written": {
-     "n": 0,
-     "books": 0,
-     "accept": "0/0",
-     "accept_rate": null,
+     "n": 8,
+     "books": 8,
+     "accept": "8/8",
+     "accept_rate": 1,
      "accept_ci": {
-      "ci95": null,
-      "unit": "page",
-      "units": 0
+      "ci95": [
+       1,
+       1
+      ],
+      "unit": "book",
+      "units": 8
      },
-     "wrong_text_pages": "0/0",
+     "wrong_text_pages": "0/8",
      "wrong_text_ci": {
-      "ci95": null,
-      "unit": "page",
-      "units": 0
+      "ci95": [
+       0,
+       0
+      ],
+      "unit": "book",
+      "units": 8
      },
      "wrong_text_classes": {},
-     "classes_k_of_n": {},
-     "fidelity_mean": null,
+     "classes_k_of_n": {
+      "O6": "3/8",
+      "E2": "3/8",
+      "O12": "3/8",
+      "O8": "2/8",
+      "D1": "2/8",
+      "O7": "1/8",
+      "O11": "1/8",
+      "O5": "1/8"
+     },
+     "fidelity_mean": 4.5,
      "lane": [
       "pero-agy-first-read-7701"
      ],
      "counts": true,
      "served": "the live lane's applied output (served)",
-     "judge_planted": null,
+     "judge_planted": {
+      "caught": "2/2",
+      "rate": 1,
+      "ci95": [
+       0.342,
+       1
+      ],
+      "validated": null,
+      "all": "2/2"
+     },
      "evidence_rule": "print cell: print pages only",
      "by_script": {
       "print": {
-       "accept": "244/454",
-       "wrong_text_pages": "127/454",
-       "books": 18
+       "accept": "443/811",
+       "wrong_text_pages": "211/811",
+       "books": 39
       }
      },
      "flagged_stratum": {
-      "n": 454,
-      "books": 18,
-      "accept": "244/454",
-      "accept_rate": 0.537,
+      "n": 803,
+      "books": 38,
+      "accept": "435/803",
+      "accept_rate": 0.542,
       "accept_ci": {
        "ci95": [
-        0.385,
-        0.647
+        0.414,
+        0.627
        ],
        "unit": "book",
-       "units": 18
+       "units": 38
       },
-      "wrong_text_pages": "127/454",
+      "wrong_text_pages": "211/803",
       "wrong_text_ci": {
        "ci95": [
-        0.217,
-        0.367
+        0.213,
+        0.333
        ],
        "unit": "book",
-       "units": 18
+       "units": 38
       },
       "wrong_text_classes": {
-       "O6": "69/454",
-       "O7": "40/454",
-       "O5": "14/454",
-       "O1": "7/454",
-       "O4": "4/454",
-       "O3": "4/454",
-       "O11": "2/454",
-       "E2": "1/454",
-       "O8": "1/454",
-       "O12": "1/454"
+       "O6": "133/803",
+       "O7": "52/803",
+       "O5": "16/803",
+       "O1": "8/803",
+       "O4": "7/803",
+       "O3": "6/803",
+       "E2": "3/803",
+       "O11": "2/803",
+       "O8": "2/803",
+       "O12": "1/803",
+       "I4": "1/803",
+       "O2": "1/803"
       },
       "classes_k_of_n": {
-       "O6": "322/454",
-       "E2": "196/454",
-       "O7": "159/454",
-       "O8": "123/454",
-       "O12": "53/454",
-       "O5": "46/454",
-       "O11": "45/454",
-       "O16": "29/454",
-       "D1": "18/454",
-       "O1": "15/454",
-       "O14": "14/454",
-       "T6": "10/454",
-       "O17": "6/454",
-       "O4": "6/454",
-       "O9": "6/454",
-       "O3": "5/454",
-       "O13": "3/454",
-       "O10": "2/454",
-       "I4": "2/454"
+       "O6": "622/803",
+       "E2": "372/803",
+       "O7": "250/803",
+       "O8": "212/803",
+       "O5": "79/803",
+       "O12": "78/803",
+       "O11": "64/803",
+       "O16": "55/803",
+       "D1": "30/803",
+       "O1": "18/803",
+       "O14": "14/803",
+       "T6": "14/803",
+       "O9": "14/803",
+       "O4": "10/803",
+       "O3": "8/803",
+       "O17": "6/803",
+       "O13": "3/803",
+       "I4": "3/803",
+       "O10": "2/803",
+       "T7": "1/803",
+       "O2": "1/803"
       },
-      "fidelity_mean": 3.79,
+      "fidelity_mean": 3.82,
       "note": "pages the lane check-flagged (>= 27% of the draft changed), judged always; not evidence"
      }
     }
    },
-   "routes_not_counted": {},
+   "routes_not_counted": {
+    "agy-flash-low@4-written": {
+     "n": 21,
+     "books": 21,
+     "accept": "5/21",
+     "accept_rate": 0.238,
+     "accept_ci": {
+      "ci95": [
+       0.048,
+       0.429
+      ],
+      "unit": "book",
+      "units": 21
+     },
+     "wrong_text_pages": "16/21",
+     "wrong_text_ci": {
+      "ci95": [
+       0.571,
+       0.905
+      ],
+      "unit": "book",
+      "units": 21
+     },
+     "wrong_text_classes": {
+      "O6": "13/21",
+      "O7": "3/21",
+      "O5": "2/21",
+      "I4": "1/21",
+      "O1": "1/21"
+     },
+     "classes_k_of_n": {
+      "O6": "20/21",
+      "O5": "9/21",
+      "O7": "8/21",
+      "E2": "7/21",
+      "O11": "3/21",
+      "O8": "3/21",
+      "O12": "3/21",
+      "O16": "2/21",
+      "I4": "1/21",
+      "O1": "1/21",
+      "O15": "1/21",
+      "T6": "1/21",
+      "O17": "1/21"
+     },
+     "fidelity_mean": 3.14,
+     "lane": [
+      "agy-first-read-7701"
+     ],
+     "counts": false,
+     "served": "the live lane's applied output (served)",
+     "judge_planted": {
+      "caught": "2/2",
+      "rate": 1,
+      "ci95": [
+       0.342,
+       1
+      ],
+      "validated": null,
+      "all": "2/2"
+     },
+     "not_counted_because": [
+      "wrong-page control not passed"
+     ],
+     "evidence_rule": "print cell: print pages only",
+     "by_script": {
+      "mixed": {
+       "accept": "0/1",
+       "wrong_text_pages": "1/1",
+       "books": 1
+      },
+      "print": {
+       "accept": "5/21",
+       "wrong_text_pages": "16/21",
+       "books": 21
+      }
+     }
+    }
+   },
    "drafts_conditioned": {},
    "made_worse": {}
   },
@@ -1115,9 +1332,9 @@
       "O5": "5/12",
       "O7": "1/12",
       "O17": "1/12",
-      "O1": "1/12",
       "O4": "1/12",
-      "O3": "1/12"
+      "O3": "1/12",
+      "O1": "1/12"
      },
      "classes_k_of_n": {
       "O6": "9/12",
@@ -1128,12 +1345,12 @@
       "O8": "2/12",
       "O16": "2/12",
       "O17": "1/12",
-      "E2": "1/12",
-      "O1": "1/12",
-      "O10": "1/12",
       "D1": "1/12",
       "O4": "1/12",
-      "O3": "1/12"
+      "O3": "1/12",
+      "E2": "1/12",
+      "O1": "1/12",
+      "O10": "1/12"
      },
      "fidelity_mean": 2.92,
      "lane": [
@@ -1520,9 +1737,9 @@
      },
      "classes_k_of_n": {
       "D1": "2/5",
+      "O8": "2/5",
       "O6": "2/5",
       "E2": "2/5",
-      "O8": "2/5",
       "O7": "1/5",
       "O17": "1/5"
      },
@@ -1742,8 +1959,8 @@
       "O5": "2/42",
       "O10": "1/42",
       "O14": "1/42",
-      "D1": "1/42",
       "O1": "1/42",
+      "D1": "1/42",
       "O11": "1/42"
      },
      "fidelity_mean": 4.19,
@@ -1830,8 +2047,8 @@
      "accept_rate": 0.656,
      "accept_ci": {
       "ci95": [
-       0.438,
-       0.871
+       0.441,
+       0.879
       ],
       "unit": "book",
       "units": 8
@@ -1840,7 +2057,7 @@
      "wrong_text_ci": {
       "ci95": [
        0.056,
-       0.419
+       0.424
       ],
       "unit": "book",
       "units": 8
@@ -1860,8 +2077,8 @@
       "T6": "6/32",
       "O12": "3/32",
       "O7": "2/32",
-      "O4": "1/32",
       "D1": "1/32",
+      "O4": "1/32",
       "I4": "1/32"
      },
      "fidelity_mean": 3.78,
@@ -2080,7 +2297,7 @@
      "wrong_text_pages": "3/10",
      "wrong_text_ci": {
       "ci95": [
-       0,
+       0.1,
        0.6
       ],
       "unit": "page",
@@ -2270,8 +2487,8 @@
      "wrong_text_pages": "27/113",
      "wrong_text_ci": {
       "ci95": [
-       0.123,
-       0.369
+       0.125,
+       0.37
       ],
       "unit": "book",
       "units": 24
@@ -2287,9 +2504,9 @@
       "O12": "1/113",
       "O8": "1/113",
       "O2": "1/113",
+      "O4": "1/113",
       "O14": "1/113",
-      "O10": "1/113",
-      "O4": "1/113"
+      "O10": "1/113"
      },
      "classes_k_of_n": {
       "O6": "55/113",
@@ -2308,9 +2525,9 @@
       "O3": "2/113",
       "O9": "1/113",
       "O2": "1/113",
+      "O4": "1/113",
       "O15": "1/113",
-      "O14": "1/113",
-      "O4": "1/113"
+      "O14": "1/113"
      },
      "fidelity_mean": 3.87,
      "lane": [
@@ -2388,7 +2605,7 @@
      "accept_ci": {
       "ci95": [
        0.25,
-       0.524
+       0.522
       ],
       "unit": "book",
       "units": 7
@@ -2641,8 +2858,8 @@
       "O12": "3/11",
       "O5": "2/11",
       "E2": "2/11",
-      "O14": "2/11",
       "O8": "2/11",
+      "O14": "2/11",
       "T6": "1/11",
       "O15": "1/11",
       "O1": "1/11"
@@ -2679,7 +2896,7 @@
      "accept_ci": {
       "ci95": [
        0.5,
-       0.889
+       0.895
       ],
       "unit": "book",
       "units": 6
@@ -2985,8 +3202,8 @@
      "wrong_text_classes": {},
      "classes_k_of_n": {
       "E2": "3/15",
-      "O8": "3/15",
       "O11": "3/15",
+      "O8": "3/15",
       "O16": "1/15"
      },
      "fidelity_mean": 4.93,
@@ -3195,7 +3412,7 @@
      "accept_ci": {
       "ci95": [
        0.419,
-       0.903
+       0.889
       ],
       "unit": "book",
       "units": 7
@@ -3203,8 +3420,8 @@
      "wrong_text_pages": "10/31",
      "wrong_text_ci": {
       "ci95": [
-       0.111,
-       0.556
+       0.087,
+       0.548
       ],
       "unit": "book",
       "units": 7
@@ -3230,8 +3447,8 @@
       "O10": "2/31",
       "T5": "2/31",
       "O5": "2/31",
-      "I5": "1/31",
-      "D1": "1/31"
+      "D1": "1/31",
+      "I5": "1/31"
      },
      "fidelity_mean": 3.61,
      "lane": [
@@ -3406,8 +3623,8 @@
      "accept_rate": 0.651,
      "accept_ci": {
       "ci95": [
-       0.568,
-       0.736
+       0.567,
+       0.732
       ],
       "unit": "book",
       "units": 58
@@ -3416,7 +3633,7 @@
      "wrong_text_ci": {
       "ci95": [
        0.162,
-       0.302
+       0.306
       ],
       "unit": "book",
       "units": 58
@@ -3622,9 +3839,9 @@
       "O1": "4/25",
       "O7": "2/25",
       "O12": "2/25",
-      "E2": "1/25",
       "O4": "1/25",
-      "I6": "1/25"
+      "I6": "1/25",
+      "E2": "1/25"
      },
      "classes_k_of_n": {
       "O6": "20/25",
@@ -3636,10 +3853,10 @@
       "O16": "5/25",
       "O7": "4/25",
       "E2": "4/25",
-      "O10": "1/25",
-      "O15": "1/25",
       "O4": "1/25",
-      "I6": "1/25"
+      "I6": "1/25",
+      "O10": "1/25",
+      "O15": "1/25"
      },
      "fidelity_mean": 3.16,
      "lane": [
@@ -3743,13 +3960,13 @@
       "O8": "10/30",
       "O11": "10/30",
       "O12": "8/30",
-      "O5": "5/30",
       "O7": "5/30",
+      "O5": "5/30",
       "E2": "4/30",
       "O10": "2/30",
-      "O16": "1/30",
       "O3": "1/30",
-      "O1": "1/30"
+      "O1": "1/30",
+      "O16": "1/30"
      },
      "fidelity_mean": 3.93,
      "lane": [
@@ -3786,7 +4003,7 @@
      "wrong_text_pages": "8/30",
      "wrong_text_ci": {
       "ci95": [
-       0.1,
+       0.133,
        0.433
       ],
       "unit": "book",
@@ -3795,8 +4012,8 @@
      "wrong_text_classes": {
       "O6": "8/30",
       "O5": "2/30",
-      "O1": "1/30",
-      "O7": "1/30"
+      "O7": "1/30",
+      "O1": "1/30"
      },
      "classes_k_of_n": {
       "O6": "14/30",
@@ -3805,8 +4022,8 @@
       "O5": "7/30",
       "O12": "7/30",
       "E2": "4/30",
-      "O10": "3/30",
       "O7": "3/30",
+      "O10": "3/30",
       "O1": "2/30",
       "O16": "2/30"
      },
@@ -3901,7 +4118,7 @@
      "accept_rate": 0.8,
      "accept_ci": {
       "ci95": [
-       0.633,
+       0.667,
        0.933
       ],
       "unit": "book",
@@ -3911,7 +4128,7 @@
      "wrong_text_ci": {
       "ci95": [
        0.033,
-       0.267
+       0.25
       ],
       "unit": "book",
       "units": 30
@@ -3931,13 +4148,13 @@
       "E2": "5/60",
       "O16": "4/60",
       "O12": "3/60",
+      "I6": "2/60",
       "O10": "2/60",
       "O1": "2/60",
       "O4": "2/60",
-      "I6": "2/60",
-      "O11": "1/60",
+      "O7": "1/60",
       "D1": "1/60",
-      "O7": "1/60"
+      "O11": "1/60"
      },
      "fidelity_mean": 4.43,
      "lane": [
@@ -3997,12 +4214,12 @@
       "E2": "7/27",
       "O16": "5/27",
       "O1": "5/27",
-      "O14": "2/27",
       "O4": "2/27",
-      "I6": "1/27",
-      "O13": "1/27",
+      "O14": "2/27",
       "O17": "1/27",
-      "O10": "1/27"
+      "I6": "1/27",
+      "O10": "1/27",
+      "O13": "1/27"
      },
      "fidelity_mean": 3.15,
      "lane": [
@@ -4050,11 +4267,11 @@
      },
      "classes_k_of_n": {
       "E2": "3/30",
-      "O6": "2/30",
       "O8": "2/30",
+      "O6": "2/30",
       "O11": "2/30",
-      "O10": "1/30",
-      "O12": "1/30"
+      "O12": "1/30",
+      "O10": "1/30"
      },
      "fidelity_mean": 4.8,
      "lane": [
@@ -4113,10 +4330,10 @@
       "E2": "4/30",
       "O16": "3/30",
       "O10": "2/30",
-      "O1": "1/30",
       "O17": "1/30",
+      "D1": "1/30",
       "O14": "1/30",
-      "D1": "1/30"
+      "O1": "1/30"
      },
      "fidelity_mean": 3.87,
      "lane": [
@@ -4163,25 +4380,25 @@
       "O6": "12/30",
       "O5": "5/30",
       "O1": "2/30",
-      "O7": "1/30",
-      "O8": "1/30",
       "O3": "1/30",
-      "O12": "1/30"
+      "O12": "1/30",
+      "O7": "1/30",
+      "O8": "1/30"
      },
      "classes_k_of_n": {
       "O6": "18/30",
-      "O8": "11/30",
       "O11": "11/30",
-      "O7": "7/30",
+      "O8": "11/30",
       "O12": "7/30",
+      "O7": "7/30",
       "O5": "6/30",
       "O16": "4/30",
       "E2": "4/30",
       "O1": "2/30",
       "O10": "1/30",
       "O3": "1/30",
-      "O17": "1/30",
-      "D1": "1/30"
+      "D1": "1/30",
+      "O17": "1/30"
      },
      "fidelity_mean": 3.77,
      "lane": [
@@ -4211,7 +4428,7 @@
    "lang": "Classical Chinese",
    "controls": {
     "agy-flash-low@1": {
-     "n": 4,
+     "n": 6,
      "passed": true,
      "wrong_page_passed": true,
      "verdicts": [
@@ -4234,6 +4451,16 @@
        "accept": false,
        "fidelity": 1,
        "week": "2026-W46"
+      },
+      {
+       "accept": false,
+       "fidelity": 1,
+       "week": "2026-W47"
+      },
+      {
+       "accept": false,
+       "fidelity": 1,
+       "week": "2026-W47"
       }
      ]
     }
@@ -4331,6 +4558,46 @@
     }
    ],
    "note": "The page number is wrong (104 for 204), the first lines contain an invented phrase ('d'hauer con Lani' where the page says 'di fare'), and the catchword in the notes is made up. The rest of the text mostly follows the page."
+  },
+  {
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "page_id": "69b6325a1c1c21a37380fff7",
+   "book_id": "69b6325a1c1c21a37380ffcd",
+   "page_number": 42,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "Sed videtur cum quidam quartum ad cognitionem, non quartum ad remotionem; et dicit tamen esse speciale in legato a praeside consule",
+     "severity": "wrong_text",
+     "what": "Gloss b is misread. The page says 'Sed dicit quidam quantum... in legato a proconsule', so the candidate turns proconsul into praeses."
+    },
+    {
+     "class": "O6",
+     "quote": "committitur quasi esset tutor",
+     "severity": "wrong_text",
+     "what": "The page reads 'quasi esset iudex'."
+    },
+    {
+     "class": "O1",
+     "quote": "hoc non facit extrahit mariti actione iudicio mariti iure novo",
+     "severity": "wrong_text",
+     "what": "The page has 'sic sacrum est in arbitrio iudicis maxime iure novo'; the candidate's words are not there."
+    },
+    {
+     "class": "O6",
+     "quote": "et sententia sic ut hic dicit, vel dicitur quandoque antequam exegerat",
+     "severity": "wrong_text",
+     "what": "The page reads 'ex vobis le. iij. ta. sed ex sententia... vel dic quod antequam gerat'."
+    },
+    {
+     "class": "O6",
+     "quote": "nisi in dolo casu, primum",
+     "severity": "wrong_text",
+     "what": "The page reads 'nisi in duobus casibus, primus'."
+    }
+   ],
+   "note": "The main text matches the page well. The surrounding glosses are loosely expanded, with frequent misreadings, invented phrases, a lost lemma letter, and a catchword and signature that aren't on the page."
   },
   {
    "cell": "latin-blank",
@@ -4440,66 +4707,6 @@
   {
    "cell": "latin-blank",
    "route": "pero>agy-flash-low-written",
-   "page_id": "69b631e51c1c21a37380b859",
-   "book_id": "69b631e51c1c21a37380b84d",
-   "page_number": 12,
-   "defects": [
-    {
-     "class": "O3",
-     "quote": "unde dicit beatus bernardus quod sicut aliquis",
-     "severity": "wrong_text",
-     "what": "The page reads 'vn dicit bo.ven.' (Bonaventura). The candidate replaces this with 'beatus bernardus', so the authority being cited is wrong."
-    }
-   ],
-   "note": "Both columns are complete and in order, and the text is mostly accurate. However, the last line credits the citation to St Bernard, while the page cites Bonaventura ('bo.ven.')."
-  },
-  {
-   "cell": "latin-blank",
-   "route": "pero>agy-flash-low-written",
-   "page_id": "69b631e51c1c21a37380b8a8",
-   "book_id": "69b631e51c1c21a37380b84d",
-   "page_number": 91,
-   "defects": [
-    {
-     "class": "O6",
-     "quote": "Vn sequitur ille meret maius",
-     "severity": "wrong_text",
-     "what": "the page has 'Non sequitur' (rubricated N plus 'on'); the candidate gives 'Vn'"
-    },
-    {
-     "class": "O1",
-     "quote": "pensanda est secundum iusticiam",
-     "severity": "wrong_text",
-     "what": "the last line ends at 'est secundum'; the candidate adds 'iusticiam', which is not on the page"
-    }
-   ],
-   "note": "All the lines are there, but the three rubricated-N entries are garbled ('Vn', 'Mon', 'Mull' for Non/Non/Null'), several cross-reference letters are wrong, and an extra word ('iusticiam') has been added to the last line."
-  },
-  {
-   "cell": "latin-blank",
-   "route": "pero>agy-flash-low-written",
-   "page_id": "69b632111c1c21a37380cddf",
-   "book_id": "69b632111c1c21a37380cd46",
-   "page_number": 153,
-   "defects": [
-    {
-     "class": "O5",
-     "quote": "equalis o",
-     "severity": "wrong_text",
-     "what": "'deo' is truncated to 'o'"
-    },
-    {
-     "class": "O1",
-     "quote": "incipe a principio",
-     "severity": "wrong_text",
-     "what": "the page reads 'incipe & p⁹ per totum'; 'a principio' is not on the page"
-    }
-   ],
-   "note": "The headwords and running text are mostly right, but many chapter and section references are garbled (iiij comes out as 'nij', ti. as 'ni.'), 'deo' is truncated to 'o', and the phrase 'a principio' does not appear on the page."
-  },
-  {
-   "cell": "latin-blank",
-   "route": "pero>agy-flash-low-written",
    "page_id": "69b6321c1c1c21a37380d9e6",
    "book_id": "69b6321c1c1c21a37380d92e",
    "page_number": 184,
@@ -4571,6 +4778,142 @@
     }
    ],
    "note": "The main text is complete and in the right order, but there is a made-up margin note 'De templis' where the page only shows bleed-through from the other side, and 'iterum atque iterum' is given as 'iter atque iter'."
+  },
+  {
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "page_id": "69b631e51c1c21a37380b8a8",
+   "book_id": "69b631e51c1c21a37380b84d",
+   "page_number": 91,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "Vn sequitur ille meret maius",
+     "severity": "wrong_text",
+     "what": "the page has 'Non sequitur' (rubricated N plus 'on'); the candidate gives 'Vn'"
+    },
+    {
+     "class": "O1",
+     "quote": "pensanda est secundum iusticiam",
+     "severity": "wrong_text",
+     "what": "the last line ends at 'est secundum'; the candidate adds 'iusticiam', which is not on the page"
+    }
+   ],
+   "note": "All the lines are there, but the three rubricated-N entries are garbled ('Vn', 'Mon', 'Mull' for Non/Non/Null'), several cross-reference letters are wrong, and an extra word ('iusticiam') has been added to the last line."
+  },
+  {
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "page_id": "69b631e51c1c21a37380b859",
+   "book_id": "69b631e51c1c21a37380b84d",
+   "page_number": 12,
+   "defects": [
+    {
+     "class": "O3",
+     "quote": "unde dicit beatus bernardus quod sicut aliquis",
+     "severity": "wrong_text",
+     "what": "The page reads 'vn dicit bo.ven.' (Bonaventura). The candidate replaces this with 'beatus bernardus', so the authority being cited is wrong."
+    }
+   ],
+   "note": "Both columns are complete and in order, and the text is mostly accurate. However, the last line credits the citation to St Bernard, while the page cites Bonaventura ('bo.ven.')."
+  },
+  {
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "page_id": "69b632111c1c21a37380cddf",
+   "book_id": "69b632111c1c21a37380cd46",
+   "page_number": 153,
+   "defects": [
+    {
+     "class": "O5",
+     "quote": "equalis o",
+     "severity": "wrong_text",
+     "what": "'deo' is truncated to 'o'"
+    },
+    {
+     "class": "O1",
+     "quote": "incipe a principio",
+     "severity": "wrong_text",
+     "what": "the page reads 'incipe & p⁹ per totum'; 'a principio' is not on the page"
+    }
+   ],
+   "note": "The headwords and running text are mostly right, but many chapter and section references are garbled (iiij comes out as 'nij', ti. as 'ni.'), 'deo' is truncated to 'o', and the phrase 'a principio' does not appear on the page."
+  },
+  {
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "page_id": "69b632111c1c21a37380ced0",
+   "book_id": "69b632111c1c21a37380cd46",
+   "page_number": 394,
+   "defects": [
+    {
+     "class": "O3",
+     "quote": "dixit viri israelite quid miramini in hoc .zc.",
+     "severity": "wrong_text",
+     "what": "The page reads 'quid timetis deum .zc.'. The candidate put in the Vulgate wording of Acts 3:12 instead."
+    },
+    {
+     "class": "O5",
+     "quote": "quia Ihesus stetit\nin litore ad vſignandũ o iuiola/",
+     "severity": "wrong_text",
+     "what": "The page has 'ihesus stat an/nos in litore'. The candidate changes 'stat' to 'stetit', drops 'ante nos' and moves the line break."
+    }
+   ],
+   "note": "Mostly faithful, but the Acts quotation in line 3 is swapped for the standard Vulgate wording, the homicide cross-reference gives the wrong letter (b for h), and two lines in column 2 are garbled, with 'ante nos' dropped from one of them."
+  },
+  {
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "page_id": "69b6321a1c1c21a37380d778",
+   "book_id": "69b6321a1c1c21a37380d64a",
+   "page_number": 302,
+   "defects": [
+    {
+     "class": "O1",
+     "quote": "### Circa primum",
+     "severity": "wrong_text",
+     "what": "A section heading that is not on the page has been added. The only thing in the margin there is the handwritten note 'Cum timore'."
+    }
+   ],
+   "note": "Most of the text is right, but the candidate adds a heading ('Circa primum') and a signature and catchword that are not on the page, and it changes 'quante virtutis sit timor domini' to 'quantum profuit'."
+  },
+  {
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "page_id": "69b6321a1c1c21a37380d7e4",
+   "book_id": "69b6321a1c1c21a37380d64a",
+   "page_number": 410,
+   "defects": [
+    {
+     "class": "O3",
+     "quote": "cum adduxit dignos fructus penitentie",
+     "severity": "wrong_text",
+     "what": "The page reads roughly 'cũ adduxit egi penitẽtiã' (cum adduxit egit penitentiam). The candidate puts in the familiar 'dignos fructus penitentie' instead."
+    },
+    {
+     "class": "O6",
+     "quote": "¶ Iam ſaulus ſicut de ſeipſo te=",
+     "severity": "wrong_text",
+     "what": "The page reads 'Nam Paulus', not 'Iam saulus'. The name is changed, the opening word is misread, and the ¶ is not on the page."
+    }
+   ],
+   "note": "The text mostly matches the page, but the candidate swaps in a stock phrase ('dignos fructus penitentie') for what the page says. It also changes 'Nam Paulus' to 'Iam saulus' and turns several other 'Nam's into 'Iam', with ¶ marks the page doesn't have."
+  },
+  {
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "page_id": "69b632491c1c21a37380f3a9",
+   "book_id": "69b632491c1c21a37380f39d",
+   "page_number": 12,
+   "defects": [
+    {
+     "class": "O2",
+     "quote": "chri\nsti編集tasticum",
+     "severity": "wrong_text",
+     "what": "Japanese characters replace 'fan' in 'fantasticum', a key word in the Manichean argument"
+    }
+   ],
+   "note": "All 34 lines match the page in order, but where the page has 'fantasticum' the transcription shows Japanese characters, and 'dispergendi' is garbled."
   },
   {
    "cell": "latin-gpu-7263",
@@ -4651,34 +4994,6 @@
   {
    "cell": "study-7866/chinese-flash3",
    "route": "3flash",
-   "page_id": "6a3cc00af9474f825c16d664",
-   "book_id": "6a3cc00af9474f825c16d659",
-   "page_number": 11,
-   "defects": [
-    {
-     "class": "O6",
-     "quote": "始得。如何？\n如今小有利害、便生計較、便說道恁地死、非正命。",
-     "severity": "wrong_text",
-     "what": "Small-character column 如何得 at the end of the passage was moved up to sit after 始得, which re-punctuates the sentence; on the page 得 begins the second column and the passage ends 非正命如何得"
-    },
-    {
-     "class": "O5",
-     "quote": "非正命。",
-     "severity": "wrong_text",
-     "what": "Final 得 of 如何得 (last small column) dropped"
-    },
-    {
-     "class": "O1",
-     "quote": "為正。以此。比干",
-     "severity": "wrong_text",
-     "what": "以此 is not on the page, which reads 為正比干雖殺身"
-    }
-   ],
-   "note": "The closing small-character 如何得 is moved earlier and loses its 得, and the 潛室陳氏 commentary picks up words that aren't on the page (以此, 以)."
-  },
-  {
-   "cell": "study-7866/chinese-flash3",
-   "route": "3flash",
    "page_id": "6a3cc269ec254ff6cae10f65",
    "book_id": "6a3cc269ec254ff6cae10e55",
    "page_number": 13,
@@ -4715,6 +5030,34 @@
     }
    ],
    "note": "The first half of the page is unreliable. The main text is replaced with a phrase from the commentary, a sentence is invented, and several words are misread in ways that change the meaning (不必→不明, 服卉→服皮, 不革→不由, 篚→筐). The heading's 夾 is also split off."
+  },
+  {
+   "cell": "study-7866/chinese-flash3",
+   "route": "3flash",
+   "page_id": "6a3cc00af9474f825c16d664",
+   "book_id": "6a3cc00af9474f825c16d659",
+   "page_number": 11,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "始得。如何？\n如今小有利害、便生計較、便說道恁地死、非正命。",
+     "severity": "wrong_text",
+     "what": "Small-character column 如何得 at the end of the passage was moved up to sit after 始得, which re-punctuates the sentence; on the page 得 begins the second column and the passage ends 非正命如何得"
+    },
+    {
+     "class": "O5",
+     "quote": "非正命。",
+     "severity": "wrong_text",
+     "what": "Final 得 of 如何得 (last small column) dropped"
+    },
+    {
+     "class": "O1",
+     "quote": "為正。以此。比干",
+     "severity": "wrong_text",
+     "what": "以此 is not on the page, which reads 為正比干雖殺身"
+    }
+   ],
+   "note": "The closing small-character 如何得 is moved earlier and loses its 得, and the 潛室陳氏 commentary picks up words that aren't on the page (以此, 以)."
   },
   {
    "cell": "study-7866/german-flash3",
@@ -4926,28 +5269,6 @@
   {
    "cell": "study-7866/greek-flash3",
    "route": "3flash",
-   "page_id": "69942a43045dfc482ad76319",
-   "book_id": "69942a43045dfc482ad76202",
-   "page_number": 279,
-   "defects": [
-    {
-     "class": "O1",
-     "quote": "ἐπὶ τῇ πέτρᾳ τῇ λυπήρᾳ δείκνυσθαι",
-     "severity": "wrong_text",
-     "what": "The page reads παρὰ τὸ βουλευτήριον (by the council-house, matching 'in curia' in the Latin). The candidate's phrase is not on the page."
-    },
-    {
-     "class": "O6",
-     "quote": "ἐμφανίζειν τὰ σπλάγχνα τοῖς ἀνθρώποις σαφαίνειν τὰ μέλλοντα δηλοῦντα",
-     "severity": "wrong_text",
-     "what": "Garbled. The page has ἀκριβῆ τὴν διὰ τῶν σπλάγχνων τοῖς ἀνθρώποις προφαίνειν τῶν μελλόντων δήλωσιν γράφει. Phrases are dropped and replaced."
-    }
-   ],
-   "note": "The Latin column is faithful, but the Greek about the Sibyl's rock and the entrails prophecy has invented and garbled phrasing that does not match the page."
-  },
-  {
-   "cell": "study-7866/greek-flash3",
-   "route": "3flash",
    "page_id": "69a5e3d7006a4098422165ea",
    "book_id": "69a5e3d7006a4098422165d4",
    "page_number": 22,
@@ -5068,6 +5389,28 @@
     }
    ],
    "note": "The right-hand page is mostly sound, but much of the left-hand page is garbled or invented, with wrong words and speaker marks (πε. becomes πρ., χο. becomes χρ.). Several right-hand lines are also misread."
+  },
+  {
+   "cell": "study-7866/greek-flash3",
+   "route": "3flash",
+   "page_id": "69942a43045dfc482ad76319",
+   "book_id": "69942a43045dfc482ad76202",
+   "page_number": 279,
+   "defects": [
+    {
+     "class": "O1",
+     "quote": "ἐπὶ τῇ πέτρᾳ τῇ λυπήρᾳ δείκνυσθαι",
+     "severity": "wrong_text",
+     "what": "The page reads παρὰ τὸ βουλευτήριον (by the council-house, matching 'in curia' in the Latin). The candidate's phrase is not on the page."
+    },
+    {
+     "class": "O6",
+     "quote": "ἐμφανίζειν τὰ σπλάγχνα τοῖς ἀνθρώποις σαφαίνειν τὰ μέλλοντα δηλοῦντα",
+     "severity": "wrong_text",
+     "what": "Garbled. The page has ἀκριβῆ τὴν διὰ τῶν σπλάγχνων τοῖς ἀνθρώποις προφαίνειν τῶν μελλόντων δήλωσιν γράφει. Phrases are dropped and replaced."
+    }
+   ],
+   "note": "The Latin column is faithful, but the Greek about the Sibyl's rock and the entrails prophecy has invented and garbled phrasing that does not match the page."
   },
   {
    "cell": "study-7866/greek-flash3",
@@ -5643,28 +5986,6 @@
   {
    "cell": "study-7866/latin-flash3",
    "route": "3flash",
-   "page_id": "6a4b13117622bb5aba1291e0",
-   "book_id": "6a4b13117622bb5aba1291de",
-   "page_number": 2,
-   "defects": [
-    {
-     "class": "O1",
-     "quote": "The left shield displays the Chigi family arms (six mountains surmounted by a star), representing Pope Alexander VII",
-     "severity": "wrong_text",
-     "what": "The arms are show-through from the other side of the leaf, not printed on this page. The Chigi and Pamphili identifications are invented: the left shield is crowned with fleurs-de-lis (French royal arms)."
-    },
-    {
-     "class": "O1",
-     "quote": "representing Pope Innocent X, surmounted by the papal tiara",
-     "severity": "wrong_text",
-     "what": "The right shield is identified as Pamphili / Innocent X with no basis in the image. The faint text behind it names Clement VIII."
-    }
-   ],
-   "note": "The two imprimaturs are right, but abbreviations are silently expanded, and the coats of arms (really show-through) are wrongly said to be Alexander VII and Innocent X when the reverse text names Clement VIII."
-  },
-  {
-   "cell": "study-7866/latin-flash3",
-   "route": "3flash",
    "page_id": "6a4cdd6959e2a5b6929d8575",
    "book_id": "6a4cdd6959e2a5b6929d856a",
    "page_number": 10,
@@ -5705,6 +6026,28 @@
     }
    ],
    "note": "The transcription has nothing to do with the image. The page describes the Black Sea, the Danube peoples and Thrace, but the text beside it describes the Peloponnese and Attica."
+  },
+  {
+   "cell": "study-7866/latin-flash3",
+   "route": "3flash",
+   "page_id": "6a4b13117622bb5aba1291e0",
+   "book_id": "6a4b13117622bb5aba1291de",
+   "page_number": 2,
+   "defects": [
+    {
+     "class": "O1",
+     "quote": "The left shield displays the Chigi family arms (six mountains surmounted by a star), representing Pope Alexander VII",
+     "severity": "wrong_text",
+     "what": "The arms are show-through from the other side of the leaf, not printed on this page. The Chigi and Pamphili identifications are invented: the left shield is crowned with fleurs-de-lis (French royal arms)."
+    },
+    {
+     "class": "O1",
+     "quote": "representing Pope Innocent X, surmounted by the papal tiara",
+     "severity": "wrong_text",
+     "what": "The right shield is identified as Pamphili / Innocent X with no basis in the image. The faint text behind it names Clement VIII."
+    }
+   ],
+   "note": "The two imprimaturs are right, but abbreviations are silently expanded, and the coats of arms (really show-through) are wrongly said to be Alexander VII and Innocent X when the reverse text names Clement VIII."
   },
   {
    "cell": "study-7866/latin-flash3",
@@ -5825,44 +6168,6 @@
     }
    ],
    "note": "The title 訝士 is printed as 訶 every time it appears, so the office being described is misnamed, and the page ends with two characters (関係) that the leaf doesn't have."
-  },
-  {
-   "cell": "study-7866/zh-paddle-dice-lt090",
-   "route": "paddle",
-   "page_id": "6a3c6964af3c49b59c5df09c",
-   "book_id": "6a3c6964af3c49b59c5df098",
-   "page_number": 4,
-   "defects": [
-    {
-     "class": "O11",
-     "quote": "金星以九全",
-     "severity": "wrong_text",
-     "what": "The marginal title 欽定四庫全書 is garbled into nonsense and left untagged, so it reads as body text."
-    },
-    {
-     "class": "O1",
-     "quote": "两半",
-     "severity": "wrong_text",
-     "what": "The words 两半 after 食前溫服 do not appear on the page."
-    }
-   ],
-   "note": "The main recipe text is mostly correct, but the marginal title is garbled into nonsense, 两半 is added where the page has nothing, and the 'chopped' note in the last column is misread as 荆."
-  },
-  {
-   "cell": "study-7866/zh-paddle-dice-lt090",
-   "route": "paddle",
-   "page_id": "6a3cbbbc87ee3d48c89d0c1d",
-   "book_id": "6a3cbbbb87ee3d48c89d0bbc",
-   "page_number": 97,
-   "defects": [
-    {
-     "class": "O1",
-     "quote": "次宅曰事全焉",
-     "severity": "wrong_text",
-     "what": "invented line: the last column ends at 無恩興 and nothing follows it on the leaf"
-    }
-   ],
-   "note": "The text follows the leaf closely until the last line, but it adds a phrase that is not on the page (次宅曰事全焉) and changes 奔邾 to 奔邪 in the 正義."
   },
   {
    "cell": "study-7866/zh-paddle-dice-lt090",
@@ -5998,6 +6303,90 @@
    "note": "All columns are present and in order, but a reader would hit several wrong characters (談 for 謨, 運 for 連, 褒 for 衮, 第 for the cited variant form) and a stray '書法' added at the end that is not on the page."
   },
   {
+   "cell": "study-7866/zh-paddle-dice-lt090",
+   "route": "paddle",
+   "page_id": "6a3c6964af3c49b59c5df09c",
+   "book_id": "6a3c6964af3c49b59c5df098",
+   "page_number": 4,
+   "defects": [
+    {
+     "class": "O11",
+     "quote": "金星以九全",
+     "severity": "wrong_text",
+     "what": "The marginal title 欽定四庫全書 is garbled into nonsense and left untagged, so it reads as body text."
+    },
+    {
+     "class": "O1",
+     "quote": "两半",
+     "severity": "wrong_text",
+     "what": "The words 两半 after 食前溫服 do not appear on the page."
+    }
+   ],
+   "note": "The main recipe text is mostly correct, but the marginal title is garbled into nonsense, 两半 is added where the page has nothing, and the 'chopped' note in the last column is misread as 荆."
+  },
+  {
+   "cell": "study-7866/zh-paddle-dice-lt090",
+   "route": "paddle",
+   "page_id": "6a3cbbbc87ee3d48c89d0c1d",
+   "book_id": "6a3cbbbb87ee3d48c89d0bbc",
+   "page_number": 97,
+   "defects": [
+    {
+     "class": "O1",
+     "quote": "次宅曰事全焉",
+     "severity": "wrong_text",
+     "what": "invented line: the last column ends at 無恩興 and nothing follows it on the leaf"
+    }
+   ],
+   "note": "The text follows the leaf closely until the last line, but it adds a phrase that is not on the page (次宅曰事全焉) and changes 奔邾 to 奔邪 in the 正義."
+  },
+  {
+   "cell": "study-zh-print-arms-7263/one",
+   "route": "gemini-stored",
+   "page_id": "69af123e0092756351e44888",
+   "book_id": "69af123e0092756351e44874",
+   "page_number": 20,
+   "defects": [
+    {
+     "class": "I6",
+     "quote": "<gloss>外旦</gloss> 衷腸 <column-break/> 停望故里有魂長",
+     "severity": "wrong_text",
+     "what": "Half-leaves are in the wrong order. The right half (停望故里…分飛哥) comes first and runs into 哥你奉雙親…時消息 and then 餘文 on the left half. The candidate starts at 餘文, moves the left half's first two columns to the end, and creates a false join 衷腸/停望."
+    },
+    {
+     "class": "O1",
+     "quote": "簫韶笛子",
+     "severity": "wrong_text",
+     "what": "This line of the upper-margin comment is not on the page, which has only four lines."
+    },
+    {
+     "class": "O6",
+     "quote": "欲上畫闌",
+     "severity": "wrong_text",
+     "what": "The page reads 欲上 / 晝閒 (or 畫閒) 無事, not 畫闌, and the candidate's punctuation breaks the phrase wrongly."
+    },
+    {
+     "class": "O6",
+     "quote": "是珎兒歸時消",
+     "severity": "wrong_text",
+     "what": "The page appears to read 孩兒, so 珎兒 turns 'child' into a false name, and the vocab list repeats it."
+    },
+    {
+     "class": "O6",
+     "quote": "則我兩兒\n弟",
+     "severity": "wrong_text",
+     "what": "The page reads 兩兄弟 ('two brothers'), not 兩兒弟."
+    },
+    {
+     "class": "O6",
+     "quote": "無倚匹",
+     "severity": "wrong_text",
+     "what": "The page reads 無儔匹 ('no companion'), not 倚."
+    }
+   ],
+   "note": "The scene heading comes before text that should precede it, a margin line is invented and a tune label dropped, and about a dozen misread characters make this unreliable beside the image."
+  },
+  {
    "cell": "study-zh-print-arms-7263/one",
    "route": "gemini-stored",
    "page_id": "699249f2a2d53df4853c179d",
@@ -6080,52 +6469,6 @@
     }
    ],
    "note": "All lines are present, including the red commentary, but the header is invented, several misread characters (恨 for 淚, 賣 for 賫, 兒 for 鬼) change the sense, and some commas break compounds."
-  },
-  {
-   "cell": "study-zh-print-arms-7263/one",
-   "route": "gemini-stored",
-   "page_id": "69af123e0092756351e44888",
-   "book_id": "69af123e0092756351e44874",
-   "page_number": 20,
-   "defects": [
-    {
-     "class": "I6",
-     "quote": "<gloss>外旦</gloss> 衷腸 <column-break/> 停望故里有魂長",
-     "severity": "wrong_text",
-     "what": "Half-leaves are in the wrong order. The right half (停望故里…分飛哥) comes first and runs into 哥你奉雙親…時消息 and then 餘文 on the left half. The candidate starts at 餘文, moves the left half's first two columns to the end, and creates a false join 衷腸/停望."
-    },
-    {
-     "class": "O1",
-     "quote": "簫韶笛子",
-     "severity": "wrong_text",
-     "what": "This line of the upper-margin comment is not on the page, which has only four lines."
-    },
-    {
-     "class": "O6",
-     "quote": "欲上畫闌",
-     "severity": "wrong_text",
-     "what": "The page reads 欲上 / 晝閒 (or 畫閒) 無事, not 畫闌, and the candidate's punctuation breaks the phrase wrongly."
-    },
-    {
-     "class": "O6",
-     "quote": "是珎兒歸時消",
-     "severity": "wrong_text",
-     "what": "The page appears to read 孩兒, so 珎兒 turns 'child' into a false name, and the vocab list repeats it."
-    },
-    {
-     "class": "O6",
-     "quote": "則我兩兒\n弟",
-     "severity": "wrong_text",
-     "what": "The page reads 兩兄弟 ('two brothers'), not 兩兒弟."
-    },
-    {
-     "class": "O6",
-     "quote": "無倚匹",
-     "severity": "wrong_text",
-     "what": "The page reads 無儔匹 ('no companion'), not 倚."
-    }
-   ],
-   "note": "The scene heading comes before text that should precede it, a margin line is invented and a tune label dropped, and about a dozen misread characters make this unreliable beside the image."
   },
   {
    "cell": "study-zh-print-arms-7263/one",
@@ -6226,28 +6569,6 @@
   {
    "cell": "study-zh-print-arms-7263/one",
    "route": "gemini>opus",
-   "page_id": "6a23f362cf679bf73b474e69",
-   "book_id": "6a1d81af5afc14a085e6d7e6",
-   "page_number": 270,
-   "defects": [
-    {
-     "class": "I1",
-     "quote": "陳泥丸云真陰真陽是真道只在眼前何遠討",
-     "severity": "wrong_text",
-     "what": "Whole transcription is on a similar theme but not this leaf's text, probably from a neighbouring leaf. The page opens 玄奧集云青牛人去幾多年此道分明在目前."
-    },
-    {
-     "class": "O5",
-     "quote": "翠虛篇云莫謂金丹事等閑切須勤苦力鑽研",
-     "severity": "wrong_text",
-     "what": "All of the page's actual text is missing, including the 玄奧集, 陳泥丸 (大道分明在眼前), 玄學統宗, 觀吾判惑歌 and 金丹賦 quotations, and the margin 利 and 三十二."
-    }
-   ],
-   "note": "The transcription doesn't match the image: the leaf (margin 利, 三十二) begins 玄奧集云青牛人去幾多年 and ends 因依於鼎釜, while the candidate gives different quotations from other authors."
-  },
-  {
-   "cell": "study-zh-print-arms-7263/one",
-   "route": "gemini>opus",
    "page_id": "69e72c83a409200ea79f4c11",
    "book_id": "69e72c83a409200ea79f4c01",
    "page_number": 16,
@@ -6266,6 +6587,28 @@
     }
    ],
    "note": "The transcription beside the image is a different passage (Guan Zhong and Duke Huan) from the leaf shown, which describes the land where King Mu of Zhou stayed three years (於山下經營一國…數月乃復), so none of the page's text or its red note can be found in it."
+  },
+  {
+   "cell": "study-zh-print-arms-7263/one",
+   "route": "gemini>opus",
+   "page_id": "6a23f362cf679bf73b474e69",
+   "book_id": "6a1d81af5afc14a085e6d7e6",
+   "page_number": 270,
+   "defects": [
+    {
+     "class": "I1",
+     "quote": "陳泥丸云真陰真陽是真道只在眼前何遠討",
+     "severity": "wrong_text",
+     "what": "Whole transcription is on a similar theme but not this leaf's text, probably from a neighbouring leaf. The page opens 玄奧集云青牛人去幾多年此道分明在目前."
+    },
+    {
+     "class": "O5",
+     "quote": "翠虛篇云莫謂金丹事等閑切須勤苦力鑽研",
+     "severity": "wrong_text",
+     "what": "All of the page's actual text is missing, including the 玄奧集, 陳泥丸 (大道分明在眼前), 玄學統宗, 觀吾判惑歌 and 金丹賦 quotations, and the margin 利 and 三十二."
+    }
+   ],
+   "note": "The transcription doesn't match the image: the leaf (margin 利, 三十二) begins 玄奧集云青牛人去幾多年 and ends 因依於鼎釜, while the candidate gives different quotations from other authors."
   },
   {
    "cell": "study-zh-print-arms-7263/one",
@@ -6350,6 +6693,58 @@
   {
    "cell": "study-zh-print-arms-7263/ten",
    "route": "gemini-stored",
+   "page_id": "69aebb3439a4307877772f95",
+   "book_id": "69aebb3439a4307877772f55",
+   "page_number": 64,
+   "defects": [
+    {
+     "class": "O4",
+     "quote": "又於其此，又於其此，又於其此，又於其此",
+     "severity": "wrong_text",
+     "what": "one four-character phrase looped hundreds of times until the text cuts off mid-phrase; this phrase is not on the page"
+    },
+    {
+     "class": "O5",
+     "quote": "有謂人也。然則命之不善則失之者",
+     "severity": "wrong_text",
+     "what": "starts at the left half of the opening; the entire right half, which is read first (失衆失國矣…有德而), is dropped"
+    },
+    {
+     "class": "O5",
+     "quote": "然非殺人之於其此",
+     "severity": "wrong_text",
+     "what": "real text stops here; the last columns of the left half (盜則罪不至死…夫彼此之勢…以禦魑魅…使不蒙其害) are mostly lost or replaced by the loop"
+    },
+    {
+     "class": "O6",
+     "quote": "有謂人也。然則命之不善則失之者，悖入而悖出者也。謂之善則失之者，謂其好引之泰誓何也",
+     "severity": "wrong_text",
+     "what": "page reads 有人之謂也。不善則失之者，悖入而悖出之謂也。然則命之不常…其引秦誓何也; order scrambled, words changed, 秦誓 misread as 泰誓, and the clause 乃人之所自為耳，可不謹哉 lost"
+    },
+    {
+     "class": "O6",
+     "quote": "亦由絮之可及，其孫子之惡，深至也",
+     "severity": "wrong_text",
+     "what": "page reads 言好善之利及其子孫，不好善之害流於後世，亦由絜矩與否之異也; 絜矩 is lost and the sense garbled"
+    },
+    {
+     "class": "O1",
+     "quote": "如萬端其無疾之已甚之然，仁人矩惡與之，小而為仁，千條萬端",
+     "severity": "wrong_text",
+     "what": "word salad not on the page, which reads 媢疾之人誠可惡矣，然仁人惡之深至於如此…小人為惡，千條萬端"
+    },
+    {
+     "class": "O1",
+     "quote": "流於其此，流於其此，又於其惡，念之所入，放之而地，人其遠，而民則復其何罪",
+     "severity": "wrong_text",
+     "what": "invented, jumbled text in place of 然又念夫彼此之勢雖殊…今此惡人放而不遠…所放之地其民復何罪焉"
+    }
+   ],
+   "note": "This is not a usable transcription: the right half of the opening is missing, the left half is garbled, and the text collapses into endless repetition of 又於其此 before cutting off mid-phrase."
+  },
+  {
+   "cell": "study-zh-print-arms-7263/ten",
+   "route": "gemini-stored",
    "page_id": "699df07e3430a1d77dc79184",
    "book_id": "699df07e3430a1d77dc79099",
    "page_number": 235,
@@ -6414,58 +6809,6 @@
     }
    ],
    "note": "The nine poem titles match the leaf, but the book is named wrongly (笠翁詩集 and 芥子園 are on the page) and the 'glosses' are show-through or invented, not printed notes."
-  },
-  {
-   "cell": "study-zh-print-arms-7263/ten",
-   "route": "gemini-stored",
-   "page_id": "69aebb3439a4307877772f95",
-   "book_id": "69aebb3439a4307877772f55",
-   "page_number": 64,
-   "defects": [
-    {
-     "class": "O4",
-     "quote": "又於其此，又於其此，又於其此，又於其此",
-     "severity": "wrong_text",
-     "what": "one four-character phrase looped hundreds of times until the text cuts off mid-phrase; this phrase is not on the page"
-    },
-    {
-     "class": "O5",
-     "quote": "有謂人也。然則命之不善則失之者",
-     "severity": "wrong_text",
-     "what": "starts at the left half of the opening; the entire right half, which is read first (失衆失國矣…有德而), is dropped"
-    },
-    {
-     "class": "O5",
-     "quote": "然非殺人之於其此",
-     "severity": "wrong_text",
-     "what": "real text stops here; the last columns of the left half (盜則罪不至死…夫彼此之勢…以禦魑魅…使不蒙其害) are mostly lost or replaced by the loop"
-    },
-    {
-     "class": "O6",
-     "quote": "有謂人也。然則命之不善則失之者，悖入而悖出者也。謂之善則失之者，謂其好引之泰誓何也",
-     "severity": "wrong_text",
-     "what": "page reads 有人之謂也。不善則失之者，悖入而悖出之謂也。然則命之不常…其引秦誓何也; order scrambled, words changed, 秦誓 misread as 泰誓, and the clause 乃人之所自為耳，可不謹哉 lost"
-    },
-    {
-     "class": "O6",
-     "quote": "亦由絮之可及，其孫子之惡，深至也",
-     "severity": "wrong_text",
-     "what": "page reads 言好善之利及其子孫，不好善之害流於後世，亦由絜矩與否之異也; 絜矩 is lost and the sense garbled"
-    },
-    {
-     "class": "O1",
-     "quote": "如萬端其無疾之已甚之然，仁人矩惡與之，小而為仁，千條萬端",
-     "severity": "wrong_text",
-     "what": "word salad not on the page, which reads 媢疾之人誠可惡矣，然仁人惡之深至於如此…小人為惡，千條萬端"
-    },
-    {
-     "class": "O1",
-     "quote": "流於其此，流於其此，又於其惡，念之所入，放之而地，人其遠，而民則復其何罪",
-     "severity": "wrong_text",
-     "what": "invented, jumbled text in place of 然又念夫彼此之勢雖殊…今此惡人放而不遠…所放之地其民復何罪焉"
-    }
-   ],
-   "note": "This is not a usable transcription: the right half of the opening is missing, the left half is garbled, and the text collapses into endless repetition of 又於其此 before cutting off mid-phrase."
   },
   {
    "cell": "study-zh-print-arms-7263/ten",
@@ -6912,33 +7255,35 @@
   "latin-blank|print": {
    "routes": {
     "pero>agy-flash-low-written": {
-     "n": 454,
-     "books": 18,
-     "accept": "244/454",
-     "wrong_text_pages": "127/454",
+     "n": 811,
+     "books": 39,
+     "accept": "443/811",
+     "wrong_text_pages": "211/811",
      "classes_k_of_n": {
-      "O6": "322/454",
-      "E2": "196/454",
-      "O7": "159/454",
-      "O8": "123/454",
-      "O12": "53/454",
-      "O5": "46/454",
-      "O11": "45/454",
-      "O16": "29/454",
-      "D1": "18/454",
-      "O1": "15/454",
-      "O14": "14/454",
-      "T6": "10/454",
-      "O17": "6/454",
-      "O4": "6/454",
-      "O9": "6/454",
-      "O3": "5/454",
-      "O13": "3/454",
-      "O10": "2/454",
-      "I4": "2/454"
+      "O6": "625/811",
+      "E2": "375/811",
+      "O7": "251/811",
+      "O8": "214/811",
+      "O12": "81/811",
+      "O5": "80/811",
+      "O11": "65/811",
+      "O16": "55/811",
+      "D1": "32/811",
+      "O1": "18/811",
+      "O14": "14/811",
+      "T6": "14/811",
+      "O9": "14/811",
+      "O4": "10/811",
+      "O3": "8/811",
+      "O17": "6/811",
+      "O13": "3/811",
+      "I4": "3/811",
+      "O10": "2/811",
+      "T7": "1/811",
+      "O2": "1/811"
      },
      "script_basis": {
-      "page": 454
+      "page": 811
      }
     }
    }
@@ -7026,10 +7371,10 @@
       "O3": "1/65",
       "O9": "1/65",
       "O2": "1/65",
+      "O4": "1/65",
       "O15": "1/65",
       "O14": "1/65",
-      "D1": "1/65",
-      "O4": "1/65"
+      "D1": "1/65"
      },
      "script_basis": {
       "page": 65
@@ -7187,8 +7532,8 @@
      "wrong_text_pages": "0/5",
      "classes_k_of_n": {
       "E2": "1/5",
-      "O8": "1/5",
-      "O11": "1/5"
+      "O11": "1/5",
+      "O8": "1/5"
      },
      "script_basis": {
       "page": 5
@@ -7267,13 +7612,13 @@
       "E2": "5/60",
       "O16": "4/60",
       "O12": "3/60",
+      "I6": "2/60",
       "O10": "2/60",
       "O1": "2/60",
       "O4": "2/60",
-      "I6": "2/60",
-      "O11": "1/60",
+      "O7": "1/60",
       "D1": "1/60",
-      "O7": "1/60"
+      "O11": "1/60"
      },
      "script_basis": {
       "page": 60
@@ -7333,10 +7678,10 @@
   }
  },
  "meter": {
-  "runs": 5,
-  "calls": 741,
-  "weekly_points_delta": 11,
-  "points_per_call": 0.0148,
+  "runs": 7,
+  "calls": 1144,
+  "weekly_points_delta": 13,
+  "points_per_call": 0.0114,
   "note": "upper bound: integer meter, and the account is shared with the box's other sessions"
  }
 }

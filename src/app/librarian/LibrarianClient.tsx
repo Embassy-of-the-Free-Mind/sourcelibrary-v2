@@ -65,6 +65,9 @@ interface AssistantMessage {
   steps: SearchStep[];
   content: string;
   sources: SourceCard[];
+  // Addresses this answer's tools returned (the `allowed_urls` event, or the
+  // saved message): the only off-site images and links it renders (v3#636).
+  allowedUrls?: string[];
   choices?: { text: string; options: string[]; descriptions?: (string | undefined)[] };
   notebookCount?: number;
   notebookTopic?: string;
@@ -73,6 +76,12 @@ interface AssistantMessage {
   error?: boolean;
   retryQuestion?: string;
 }
+
+// The model's reasoning notes render as text: no pictures, no links (v3#636).
+const THINKING_COMPONENTS = {
+  img: () => null,
+  a: ({ children }: { children?: React.ReactNode }) => <span>{children}</span>,
+};
 
 interface NotebookFinding {
   key: string;
@@ -723,6 +732,13 @@ export default function LibrarianClient({ featuredPassage, bookCount, lang = 'en
                   }));
                   break;
 
+                case 'allowed_urls':
+                  updateLastAssistant(m => ({
+                    ...m,
+                    allowedUrls: [...(m.allowedUrls || []), ...(event.urls || [])],
+                  }));
+                  break;
+
                 case 'chunk':
                   updateLastAssistant(m => ({
                     ...m,
@@ -872,10 +888,10 @@ export default function LibrarianClient({ featuredPassage, bookCount, lang = 'en
       .then(r => (r.ok ? r.json() : null))
       .then(data => {
         if (!data?.messages?.length) return;
-        const restored: Message[] = data.messages.map((m: { authorType: string; content: string; sources?: SourceCard[] }) =>
+        const restored: Message[] = data.messages.map((m: { authorType: string; content: string; sources?: SourceCard[]; allowedUrls?: string[] }) =>
           m.authorType === 'human'
             ? { role: 'user' as const, content: m.content }
-            : { role: 'assistant' as const, content: m.content, sources: m.sources || [], steps: [] },
+            : { role: 'assistant' as const, content: m.content, sources: m.sources || [], allowedUrls: m.allowedUrls || [], steps: [] },
         );
         // Don't clobber a conversation the user already started while the
         // fetch was in flight.
@@ -981,6 +997,11 @@ export default function LibrarianClient({ featuredPassage, bookCount, lang = 'en
 
   const isSignedIn = status !== 'loading' && !!session?.user;
 
+  // Who sees this conversation, beside the Listed toggle.
+  const visibilityHint = visibility === 'public'
+    ? t.listedHint
+    : isSignedIn ? t.onlyYou : t.notShownToOthers;
+
   return (
     // The page is one dark room with one lit object in it: the hero's library
     // continues below as the ground, and the chat card is the only light
@@ -990,7 +1011,11 @@ export default function LibrarianClient({ featuredPassage, bookCount, lang = 'en
     <div className="min-h-screen bg-[#0e0c0a]">
       <SiteHeader variant="light" />
       {/* Hero */}
-      <div className="relative bg-[#0e0c0a] overflow-hidden min-h-[200px] sm:min-h-[240px]">
+      {/* On a phone the hero is the title alone and the card below is tighter,
+          so the box to type in is on the first screen (v3#1089: measured on a
+          412 x 839 phone it sat 905 px down). The sentence hidden here is said
+          again inside the card. */}
+      <div className="relative bg-[#0e0c0a] overflow-hidden min-h-[120px] sm:min-h-[240px]">
         <div className="absolute inset-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -1003,11 +1028,11 @@ export default function LibrarianClient({ featuredPassage, bookCount, lang = 'en
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0e0c0a]/90" />
 
-        <div className="relative max-w-[var(--container-wide)] mx-auto px-6 md:px-12 pt-10 sm:pt-12 pb-10 animate-fade-in-up">
+        <div className="relative max-w-[var(--container-wide)] mx-auto px-6 md:px-12 pt-6 sm:pt-12 pb-6 sm:pb-10 animate-fade-in-up">
           <h1 className="text-4xl sm:text-5xl md:text-6xl text-white font-serif mb-3 drop-shadow-lg" style={{ fontWeight: 500 }}>
             {t.title}
           </h1>
-          <p className="text-white/80 text-base sm:text-lg font-body leading-relaxed max-w-[480px] drop-shadow-sm">
+          <p className="hidden sm:block text-white/80 text-base sm:text-lg font-body leading-relaxed max-w-[480px] drop-shadow-sm">
             {t.intro(books)}
           </p>
         </div>
@@ -1032,8 +1057,8 @@ export default function LibrarianClient({ featuredPassage, bookCount, lang = 'en
                 {/* Messages */}
                 <div ref={chatContainerRef} className="min-h-[200px] max-h-[70vh] overflow-y-auto p-6 space-y-6">
                   {messages.length === 0 && (
-                    <div className="text-center py-8">
-                      <img src="/brand/png/icon-only--black-on-transparent--96h.png" alt="" className="w-10 h-10 mx-auto mb-3 opacity-40" />
+                    <div className="text-center py-1 sm:py-8">
+                      <img src="/brand/png/icon-only--black-on-transparent--96h.png" alt="" className="hidden sm:block w-10 h-10 mx-auto mb-3 opacity-40" />
                       <p className="text-[#444] text-sm font-body max-w-[400px] mx-auto leading-relaxed">
                         {t.emptyLead(books)}
                       </p>
@@ -1041,7 +1066,7 @@ export default function LibrarianClient({ featuredPassage, bookCount, lang = 'en
                         {t.emptyDisclaimer}
                       </p>
                       <div className="flex flex-wrap justify-center gap-2 mt-5">
-                        {suggestions.map((suggestion) => (
+                        {suggestions.map((suggestion, i) => (
                           <button
                             key={suggestion}
                             // Stable hook for e2e: the chip SET is redrawn twice
@@ -1049,7 +1074,8 @@ export default function LibrarianClient({ featuredPassage, bookCount, lang = 'en
                             // cannot locate a chip by its wording (#3358).
                             data-testid="suggestion-chip"
                             onClick={() => { setInput(suggestion); inputRef.current?.focus(); }}
-                            className="px-3 py-1.5 text-xs text-[#444] bg-white border border-[#d4cfc4] rounded-full hover:border-[#c9a86c] hover:text-[#1a1612] transition-colors font-sans"
+                            // Three on a phone, six from the sm breakpoint up.
+                            className={`${i >= 3 ? 'hidden sm:inline-block ' : ''}px-3 py-1.5 text-xs text-[#444] bg-white border border-[#d4cfc4] rounded-full hover:border-[#c9a86c] hover:text-[#1a1612] transition-colors font-sans`}
                           >
                             {suggestion}
                           </button>
@@ -1090,7 +1116,7 @@ export default function LibrarianClient({ featuredPassage, bookCount, lang = 'en
                               </button>
                               {showThinking && (
                                 <div className="mt-1 text-[13px] text-[#8a8480] font-body italic leading-relaxed bg-[#faf8f4] rounded px-3 py-2 border-l-2 border-[#e8e4dc]">
-                                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{assistant.thinking}</ReactMarkdown>
+                                  <ReactMarkdown remarkPlugins={[remarkGfm]} components={THINKING_COMPONENTS}>{assistant.thinking}</ReactMarkdown>
                                 </div>
                               )}
                             </div>
@@ -1105,7 +1131,12 @@ export default function LibrarianClient({ featuredPassage, bookCount, lang = 'en
 
                           {/* Response text */}
                           {assistant.content && (
-                            <LibrarianMessageBody content={assistant.content} variant="chat-bubble" />
+                            <LibrarianMessageBody
+                              content={assistant.content}
+                              variant="chat-bubble"
+                              allowedUrls={assistant.allowedUrls}
+                              streaming={sending && i === messages.length - 1}
+                            />
                           )}
 
                           {/* One-click retry after a failed turn */}
@@ -1269,10 +1300,10 @@ export default function LibrarianClient({ featuredPassage, bookCount, lang = 'en
                     )}
                   </form>
 
-                  <div className="flex items-center justify-between mt-2">
-                    <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mt-2">
+                    <div className="flex items-center gap-4">
                       {messages.length > 0 && (
-                        <button onClick={startNewThread} className="text-[11px] text-[#6b6560] hover:text-[#1a1612] transition-colors font-sans">
+                        <button onClick={startNewThread} className="text-[11px] text-[#6b6560] hover:text-[#1a1612] transition-colors font-sans whitespace-nowrap">
                           {t.newConversation}
                         </button>
                       )}
@@ -1283,27 +1314,22 @@ export default function LibrarianClient({ featuredPassage, bookCount, lang = 'en
                         <button
                           onClick={() => setNotebookOpen(o => !o)}
                           aria-expanded={notebookOpen}
-                          className="text-[11px] text-[#6b8f5e] hover:text-[#4a6b40] transition-colors font-sans flex items-center gap-1"
+                          className="text-[11px] text-[#6b8f5e] hover:text-[#4a6b40] transition-colors font-sans whitespace-nowrap"
                         >
-                          <span aria-hidden>&#x1F4D3;</span>
-                          <span>{notebookOpen ? 'Hide' : 'Research'} notebook ({notebookFindings.length})</span>
+                          {notebookOpen ? 'Hide' : 'Research'} notebook ({notebookFindings.length})
                         </button>
                       )}
                     </div>
-                    <div className="flex items-center gap-3">
-                      <button
-                        onClick={() => setListed(visibility !== 'public')}
-                        className="text-[11px] text-[#6b6560] hover:text-[#1a1612] transition-colors font-sans flex items-center gap-1"
-                      >
-                        <span>{visibility === 'public' ? t.listed : t.notListed}</span>
-                        <span className="text-[9px]">
-                          {visibility === 'public'
-                            ? t.listedHint
-                            : isSignedIn ? t.onlyYou : t.notShownToOthers}
-                        </span>
-                      </button>
-                      <span className="text-[9px] text-[#c0b8b0] font-mono">v5</span>
-                    </div>
+                    {/* The hint says who sees the conversation. On a phone it is the
+                        button's tooltip (and screen-reader text) only, so the row stays one line (#1276). */}
+                    <button
+                      onClick={() => setListed(visibility !== 'public')}
+                      title={visibilityHint.replace(/^[(（]|[)）]$/g, '')}
+                      className="text-[11px] text-[#6b6560] hover:text-[#1a1612] transition-colors font-sans flex items-center gap-1 whitespace-nowrap"
+                    >
+                      <span>{visibility === 'public' ? t.listed : t.notListed}</span>
+                      <span className="sr-only sm:not-sr-only text-[9px]">{visibilityHint}</span>
+                    </button>
                   </div>
 
                   {!isSignedIn && status !== 'loading' && (

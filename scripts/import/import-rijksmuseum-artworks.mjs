@@ -29,6 +29,9 @@ import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import { parseArgs } from 'util';
 import sharp from 'sharp';
 import { makeBookDoc } from '../lib/book-docs.mjs';
+import { artworkBirth, insertArtwork } from '../lib/artwork-import.mjs';
+
+const SCRIPT = 'scripts/import/import-rijksmuseum-artworks.mjs';
 
 const { values: args } = parseArgs({ options: {
   'dry-run': { type: 'boolean', default: false },
@@ -150,7 +153,8 @@ async function main() {
           let base2 = slugify(title) || `rijks-${objNum}`; slug = `art-${base2}`; let n = 1;
           while (await booksCol.findOne({ slug })) { slug = `art-${base2}-${++n}`; }
           const licenseId = (img.license || '').includes('zero') ? 'CC0-1.0' : (img.license || '').includes('publicdomain') ? 'CC0-1.0' : (img.license || 'unknown');
-          await booksCol.insertOne(makeBookDoc({
+          // Stage A + B (#1362): the Linked Art object already in hand is the stored record; fields are derived from it.
+          const birth = await artworkBirth({ provider: 'rijksmuseum', identifier: String(objNum), record: { json: obj }, api_url: it.id, fetched_by: SCRIPT, fields: {
             _id: bookId, id: bookId.toHexString(), slug,
             title, display_title: title, author: 'Anonymous', language: 'Visual',
             published: date, resource_type: 'object', content_type: 'artwork',
@@ -160,7 +164,6 @@ async function main() {
             thumbnail: dispUrl, thumbnail_blob: fullUrl,
             pages_count: 0, pages_ocr: 0, pages_translated: 0,
             status: PUBLISH ? 'published' : 'imported', hidden: !PUBLISH, visible: PUBLISH,
-            categories: ['Visual Art — Object'],
             collections: ['javanese-kraton', 'visual-art'],
             metadata: { object_number: objNum, place: place || null, materials: materials(obj) || null },
             image_source: {
@@ -170,7 +173,8 @@ async function main() {
             },
             source_fingerprint: fingerprint,
             created_at: new Date(), updated_at: new Date(),
-          }));
+          } });
+          await insertArtwork(db, makeBookDoc(birth.doc), birth.sourceDoc);
           imported++;
           console.log(`  ✓ ${slug} — ${title} (${place || '?'}, ${date || '?'}) ${meta.width}x${meta.height}`);
         } catch (e) { failed++; console.log(`  ✗ ${objNum}: ${e.message}`); }

@@ -1,0 +1,12 @@
+[Unit]
+Description=Point-in-time restore drill on the restore box, quarterly (v3 #942)
+
+[Timer]
+# the first Tuesday of January, April, July and October: clear of the restore test (Wed and Sun 03:30 UTC), which
+# shares the box; about 3 h and 40 GB downloaded (about EUR 0.40 of egress)
+OnCalendar=Tue *-01,04,07,10-01..07 09:00:00 UTC
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

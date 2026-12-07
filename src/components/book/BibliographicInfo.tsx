@@ -13,6 +13,7 @@ import { firstTranslationDescription } from '@/lib/first-translation-labels';
 import { getEffectiveByline } from '@/lib/byline';
 import { resolveImprintPlace } from '@/lib/imprint';
 import { displayPublished } from '@/lib/publication-date';
+import { citableUstcId } from '@/lib/ustc-citation';
 import { resolveHoldingLibrary } from '@/lib/library-partners';
 
 const FIELD_LABELS: Record<string, string> = {
@@ -139,6 +140,9 @@ export default function BibliographicInfo({
   const [copied, setCopied] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
   const [provenanceExpanded, setProvenanceExpanded] = useState(false);
+  // Readers see a USTC number only when it is verified as this edition (#1685).
+  // The edit modal below still receives the raw book.ustc_id.
+  const ustcId = citableUstcId(book);
 
   // Format a bibliographic citation
   const formatCitation = () => {
@@ -170,9 +174,9 @@ export default function BibliographicInfo({
       parts.push(book.format);
     }
 
-    // USTC
-    if (book.ustc_id) {
-      parts.push(`USTC ${book.ustc_id}`);
+    // USTC — edition-verified numbers only (#1685)
+    if (ustcId) {
+      parts.push(`USTC ${ustcId}`);
     }
 
     return parts.join('. ') + '.';
@@ -191,7 +195,7 @@ export default function BibliographicInfo({
 
   const imprintPlace = resolveImprintPlace(book)?.display; // family resolver, #4043
   const shownPublished = displayPublished(book.published); // "Unknown" / n.d. never reach the reader (#8184)
-  const hasExtraInfo = imprintPlace || book.publisher || book.format || book.ustc_id;
+  const hasExtraInfo = imprintPlace || book.publisher || book.format || ustcId;
 
   return (
     <div className="mt-4">
@@ -478,16 +482,32 @@ export default function BibliographicInfo({
             </div>
 
             {/* USTC with link */}
-            {showExternalLinks && book.ustc_id && (
+            {showExternalLinks && ustcId && (
                 <div className="flex gap-2">
                   <span className="text-stone-500 w-24 flex-shrink-0">USTC:</span>
                   <a
-                    href={`https://www.ustc.ac.uk/editions/${book.ustc_id}`}
+                    href={`https://www.ustc.ac.uk/editions/${ustcId}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-accent-gold hover:text-accent-gold flex items-center gap-1"
                   >
-                    {book.ustc_id}
+                    {ustcId}
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+            )}
+
+            {/* Wikidata edition item (#1653): books with pages only — see editionSameAs */}
+            {showExternalLinks && pagesCount > 0 && book.wikidata_id && /^Q\d+$/.test(book.wikidata_id) && (
+                <div className="flex gap-2">
+                  <span className="text-stone-500 w-24 flex-shrink-0">Wikidata:</span>
+                  <a
+                    href={`https://www.wikidata.org/wiki/${book.wikidata_id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-accent-gold hover:text-accent-gold flex items-center gap-1"
+                  >
+                    {book.wikidata_id}
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>

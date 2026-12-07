@@ -8,10 +8,12 @@
  * via the Hetzner supabase-sync cron.
  */
 
+import { unstable_cache } from 'next/cache';
 import { supabase, supabaseAdmin, sanitizeFilterValue } from '@/lib/supabase';
 import { isSingleRealLanguage } from '@/lib/language-canonical';
 import { NON_ARTWORK_FILTERS } from '@/lib/artwork-record';
 import { matchStems, hasWordForms, keywordVariants } from '@/lib/search/word-forms';
+import { mayNameAPerson } from '@/lib/search/match-quality';
 import { READABLE_RUNGS, ENGLISH_ORIGINAL_READABLE_RUNGS, type TranslationRung } from '@/lib/page-counts';
 import { applyFirstTranslationGateSb } from '@/lib/first-translation/badge-gate';
 
@@ -339,6 +341,58 @@ export async function browseBooks(opts: {
   }
 
   return { books: await attachCardVariants((data || []) as unknown as CatalogBook[]), total: count || 0 };
+}
+
+/** One holder (`contributing_library`) or one library's provider keys: what a shelf is keyed on. */
+export type HolderShelfQuery = { provider: string | string[] } | { holder: string };
+
+/** Cache key of a shelf: the same for every book of one holder, whatever order the provider keys come in. */
+export function holderShelfKey(q: HolderShelfQuery): string {
+  return 'provider' in q
+    ? `provider:${[...new Set(Array.isArray(q.provider) ? q.provider : [q.provider])].sort().join(',')}`
+    : `holder:${q.holder}`;
+}
+
+/**
+ * The shelf on a book landing page: the 24 most-read books of the book's holder or
+ * provider, with the exact total for the "Explore N items" link.
+ *
+ * Cached a day per holder (#929). The answer is the same for every book of a holder,
+ * and until 2026-11-26 each landing page asked for it again: 56,114 exact-count
+ * catalogue queries in 23.6 hours (one in eight of all catalogue requests), 1,527 of
+ * them cut off by the database's time limit (measured for the load rehearsal, v3 #916).
+ * A day is the landing page's own `revalidate`; a shorter time here would shorten the page's.
+ *
+ * Only a complete answer is stored. A failed query throws, and a throw is not stored:
+ * the next page asks again. Callers keep their own time guard and empty-shelf fallback
+ * OUTSIDE this call, so a fallback is never what gets cached. And when the cover lookup
+ * in attachCardVariants() failed (it is non-fatal there: heavier covers for one render),
+ * this render gets those rows but they are not kept for a day.
+ */
+export async function holderShelf(q: HolderShelfQuery): Promise<HolderShelf> {
+  try {
+    return await unstable_cache(
+      async () => {
+        const shelf = await browseBooks({ ...q, sort: 'popular', limit: 24, exactCount: true });
+        // No row got a card field at all: the Mongo lookup failed. (A row or two without one is a
+        // book missing from Mongo, and would otherwise keep its holder's shelf from ever being stored.)
+        if (shelf.books.length > 0 && shelf.books.every((b) => b.image_card === undefined)) throw new ShelfNotStored(shelf);
+        return shelf;
+      },
+      ['holder-shelf-v1', holderShelfKey(q)],
+      { revalidate: 86400, tags: ['holder-shelf'] },
+    )();
+  } catch (err) {
+    if (err instanceof ShelfNotStored) return err.shelf;
+    throw err;
+  }
+}
+
+type HolderShelf = { books: CatalogBook[]; total: number };
+
+/** Carries a usable but incomplete shelf out of the cached call, so it is served once and not stored. */
+class ShelfNotStored extends Error {
+  constructor(readonly shelf: HolderShelf) { super('holder shelf served without card covers; not stored'); }
 }
 
 /**
@@ -741,18 +795,49 @@ async function typedThenRelated<T extends { id: string }>(
  *   searchBookIds → MongoDB $in lookup (~1s)
  * Now: trigram search + filters + metadata in one query (~200ms).
  */
+/** The filters every book lane of `/api/search/unified` honours (search-filters-and-lanes.md). */
+export interface CatalogSearchFilters {
+  language?: string;
+  category?: string;
+  firstTranslation?: boolean;
+  hasTranslation?: boolean;
+  library?: string;
+  yearMin?: number;
+  yearMax?: number;
+}
+
+/**
+ * The lane's filters on one `books_catalog` query, in one place, so a second
+ * query in the same lane (#1755) cannot honour fewer of them than the first.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function applyCatalogSearchFilters(query: any, opts?: CatalogSearchFilters) {
+  // Artworks share this table with texts, and a book card linking to /book/ is
+  // the wrong promise for a Met stela — the reader clicks expecting a readable
+  // scan. Search surfaces artworks in their own Images lane instead (see the
+  // artwork lanes in /api/search/unified). Measured 2026-08-30: this drops 96
+  // of 31,731 live rows, e.g. "stela" 27 results → 8, all of them books.
+  // NOT `.not('resource_type','is',null)` — that would also drop the one live
+  // record carrying content_type:'text' + resource_type:'text', a real Javanese
+  // chronicle. See isArtworkRecord().
+  for (const f of NON_ARTWORK_FILTERS) query = query.or(f);
+
+  if (opts?.language) query = query.eq('language', opts.language);
+  if (opts?.category) query = query.contains('categories', [canonicalizeCategory(opts.category)]);
+  if (opts?.firstTranslation) query = applyFirstTranslationGateSb(query); // the badge's rule (#3687)
+  if (opts?.hasTranslation) query = query.or(READABLE_IN_ENGLISH_OR);
+  // Publication-year range. Rows with a null year drop out of a bounded range,
+  // same as listBooksCatalog — an undated edition can't satisfy "after 1600".
+  if (opts?.yearMin != null) query = query.gte('year', opts.yearMin);
+  if (opts?.yearMax != null) query = query.lte('year', opts.yearMax);
+  if (opts?.library === 'bhutan') query = query.ilike('source_url', '%eap.bl.uk%');
+  else if (opts?.library) query = query.eq('image_source_provider', opts.library);
+  return query;
+}
+
 export async function searchBooksCatalog(
   text: string,
-  opts?: {
-    limit?: number;
-    language?: string;
-    category?: string;
-    firstTranslation?: boolean;
-    hasTranslation?: boolean;
-    library?: string;
-    yearMin?: number;
-    yearMax?: number;
-  }
+  opts?: CatalogSearchFilters & { limit?: number },
 ): Promise<CatalogBookDetail[]> {
   const limit = opts?.limit || 20;
 
@@ -761,39 +846,70 @@ export async function searchBooksCatalog(
   const searchText = isPhrase ? text.trim().slice(1, -1) : text;
 
   return typedThenRelated(searchText, { isPhrase, authors: true }, limit, async (orFilter) => {
-    let query = supabase
-      .from('books_catalog')
-      .select(await searchSelect())
-      .eq('visible', true)
-      .gt('pages_count', 0)
-      .or(orFilter)
-      .limit(limit);
-
-    // Artworks share this table with texts, and a book card linking to /book/ is
-    // the wrong promise for a Met stela — the reader clicks expecting a readable
-    // scan. Search surfaces artworks in their own Images lane instead (see the
-    // artwork lanes in /api/search/unified). Measured 2026-08-30: this drops 96
-    // of 31,731 live rows, e.g. "stela" 27 results → 8, all of them books.
-    // NOT `.not('resource_type','is',null)` — that would also drop the one live
-    // record carrying content_type:'text' + resource_type:'text', a real Javanese
-    // chronicle. See isArtworkRecord().
-    for (const f of NON_ARTWORK_FILTERS) query = query.or(f);
-
-    if (opts?.language) query = query.eq('language', opts.language);
-    if (opts?.category) query = query.contains('categories', [canonicalizeCategory(opts.category)]);
-    if (opts?.firstTranslation) query = applyFirstTranslationGateSb(query); // the badge's rule (#3687)
-    if (opts?.hasTranslation) query = query.or(READABLE_IN_ENGLISH_OR);
-    // Publication-year range. Rows with a null year drop out of a bounded range,
-    // same as listBooksCatalog — an undated edition can't satisfy "after 1600".
-    if (opts?.yearMin != null) query = query.gte('year', opts.yearMin);
-    if (opts?.yearMax != null) query = query.lte('year', opts.yearMax);
-    if (opts?.library === 'bhutan') query = query.ilike('source_url', '%eap.bl.uk%');
-    else if (opts?.library) query = query.eq('image_source_provider', opts.library);
-
+    const query = applyCatalogSearchFilters(
+      supabase
+        .from('books_catalog')
+        .select(await searchSelect())
+        .eq('visible', true)
+        .gt('pages_count', 0)
+        .or(orFilter)
+        .limit(limit),
+      opts,
+    );
     const { data, error } = await query;
     if (error) throw new Error(`searchBooksCatalog failed: ${error.message}`);
     return (data || []) as unknown as CatalogBookDetail[];
   });
+}
+
+/** Query words for an author-name match: letters only (they go into a regex), and a query that may name a person (`mayNameAPerson`). */
+export function authorNameWords(text: string): string[] {
+  const t = text.trim();
+  if (/^".*"$/.test(t)) return [];
+  const words = t.split(/\s+/).filter(Boolean);
+  if (words.length === 0 || words.length > 4) return [];
+  if (!words.every(w => /^[\p{L}\p{M}]{2,}$/u.test(w))) return [];
+  // The same gate as the unified lane's author rung: a particle alone, or only
+  // ordinary English words ("law", "church"), is not read as a name.
+  if (!mayNameAPerson(t)) return [];
+  return words;
+}
+
+/**
+ * The books a reader can read in English whose AUTHOR bears every query word as
+ * a whole word (#1755): "alberti" finds Leon Battista Alberti, never
+ * "Godofredi Alberti…" in a title or "Barc-hus-en" in a name.
+ *
+ * Why a second query: `searchBooksCatalog` asks PostgREST for `limit` rows of
+ * an unordered OR over title, display title and author, so for a name borne
+ * by a hundred titles the rows that come back are whichever the plan reached
+ * first, and the named author's readable books are often not among them
+ * (measured on the 200 most-held authors: 63 searches showed none of the
+ * author's readable books). Most read first, so the cap keeps the ones readers
+ * open. Same filters as the main query; readability is the stored rung
+ * (`READABLE_IN_ENGLISH_OR`, translation-state.md).
+ */
+export async function searchReadableBooksByAuthorName(
+  text: string,
+  opts?: CatalogSearchFilters & { limit?: number },
+): Promise<CatalogBookDetail[]> {
+  const words = authorNameWords(text);
+  if (words.length === 0) return [];
+  let query = supabase
+    .from('books_catalog')
+    .select(await searchSelect())
+    .eq('visible', true)
+    .gt('pages_count', 0)
+    .or(READABLE_IN_ENGLISH_OR);
+  // Postgres ARE: \m and \M are the start and end of a word; the words are letters only.
+  for (const w of words) query = query.filter('author', 'imatch', `\\m${w}\\M`);
+  query = applyCatalogSearchFilters(query, opts)
+    .order('read_count', { ascending: false, nullsFirst: false })
+    .order('id', { ascending: true })
+    .limit(opts?.limit || 12);
+  const { data, error } = await query;
+  if (error) throw new Error(`searchReadableBooksByAuthorName failed: ${error.message}`);
+  return (data || []) as unknown as CatalogBookDetail[];
 }
 
 /**

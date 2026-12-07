@@ -15,6 +15,7 @@ const SIKU = `*/15 * * * * export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:
 const OFF = `#OCRFIRST-7701 50 * * * * export PATH=/usr/local/bin:/usr/bin:/bin; f=/root/sourcelibrary/scripts/batch/cli-ocr-lane.mjs; [ -f $f ] && cd /root/sourcelibrary && flock -n /tmp/cli-ocr-correct.lock timeout 110m node --no-warnings --env-file=.env.production.local $f correct --out=/root/jobs/cli-ocr-correct/$(date +\\%F) --max-pages=3000 --concurrency=6 >> /var/log/sourcelibrary/cli-ocr-correct.log 2>&1`;
 const READER = `5 1-23/2 * * * export PATH=/usr/local/bin:/usr/bin:/bin AGY_HOME=/root/.agy-james; f=/root/sourcelibrary/scripts/batch/reader-request-lane.mjs; [ -f $f ] && cd /root/sourcelibrary && node --env-file=.env.production.local $f run --max-pages=200 --apply >> /var/log/sourcelibrary/reader-request-lane.log 2>&1`;
 const KRAKEN = `*/30 * * * * bash /root/sourcelibrary/scripts/workers/syriac-kraken-relaunch.sh >> /root/syriac-kraken/relaunch.log 2>&1 # syriac-kraken-4883 (remove when the lane is done)`;
+const IA = `30 3 * * * cd /root/sourcelibrary && node scripts/workers/ia-ocr-nightly.mjs >> /var/log/sourcelibrary/ia-ocr-nightly.log 2>&1`;
 const SPARE = `*/30 * * * * f=/root/sourcelibrary/scripts/workers/spare-lane.py; [ -f $f ] && /usr/bin/python3 $f >> /var/log/sourcelibrary/spare-lane.log 2>&1  # #6395`;
 const GPU = `*/5 * * * * /root/bin/gpu-queue.sh >> /var/log/sourcelibrary/gpu-queue.log 2>&1`;
 
@@ -82,7 +83,7 @@ describe('parseCrontab / pipelineLines', () => {
   it('leaves out a line that runs no script file', () => {
     expect(pipelineLines('*/5 * * * * find /tmp -name "*.lock" -mmin +60 -delete')).toEqual([]);
   });
-  it('never judges an other line: a silent log and no registry row leave it without a red verdict (v3#428)', () => {
+  it('an other line is judged for FAILING only: a silent log and no registry row leave it without a red verdict (v3#428, v3#1153)', () => {
     const now = new Date('2026-11-16T12:00:00Z');
     const rows = pipelineLines('0 3 * * * node scripts/maintenance/backfill-cover-cards.mjs >> /var/log/cards.log 2>&1',
       { box: 'hetzner', now, logAtOf: () => '2026-10-01T00:00:00Z' });
@@ -131,7 +132,7 @@ describe('page helpers', () => {
 
 describe('red cron lines (#8283)', () => {
   const now = new Date('2026-11-09T08:00:00Z');
-  const text = [CHAINED, SIKU, READER, KRAKEN, OFF, `*/10 * * * * node /root/sourcelibrary/scripts/batch/new-ocr-thing.mjs run >> /l 2>&1`].join('\n');
+  const text = [CHAINED, SIKU, READER, IA, OFF, `*/10 * * * * node /root/sourcelibrary/scripts/batch/new-ocr-thing.mjs run >> /l 2>&1`].join('\n');
   const totals = laneTotalsOf({ translated_per_day: [{ day: '2026-11-08', lane: 'agy-flash-translate', model: 'm', pages: 40 }], ocr_per_day: [] });
   const rows = pipelineLines(text, { box: 'hetzner', now, laneTotals: totals });
   const by = (script: string) => rows.find(r => r.script?.endsWith(script))!;
@@ -141,7 +142,7 @@ describe('red cron lines (#8283)', () => {
   });
   it('a registered current line that wrote pages is clean; one that wrote none is IDLE; a paused one is not judged idle', () => {
     expect(by('reader-request-lane.mjs').red).toEqual([]);
-    expect(by('syriac-kraken-relaunch.sh').red.map((r: { flag: string }) => r.flag)).toEqual(['IDLE 7 DAYS']);
+    expect(by('ia-ocr-nightly.mjs').red.map((r: { flag: string }) => r.flag)).toEqual(['IDLE 7 DAYS']);
     expect(by('siku-translate-lane.mjs').registry?.status).toBe('paused');
     expect(by('siku-translate-lane.mjs').red).toEqual([]);
   });
@@ -157,7 +158,7 @@ describe('red cron lines (#8283)', () => {
     expect(redSummary(docs)).toEqual([
       'hetzner: translate-batch-worker.mjs (RETIRED BUT LIVE, MATCHES A RETIRED PATTERN)',
       'hetzner: new-ocr-thing.mjs run (UNREGISTERED)',
-      'hetzner: syriac-kraken-relaunch.sh (IDLE 7 DAYS)',
+      'hetzner: ia-ocr-nightly.mjs (IDLE 7 DAYS)',
     ]);
     expect(redLines([{ box: 'hetzner', doc: { lines: rows } as never }]).length).toBe(3);
   });

@@ -30,6 +30,7 @@
 import sharp from 'sharp';
 import { getCanvases, extractCanvasImage } from '../iiif-discovery/lib/manifest-store.mjs';
 import { rateLimitedFetch, fetchPageMaster } from './iiif-utils.mjs';
+import { parseManifestBody } from './derived-manifest.mjs';
 import { classifyFetchError } from './host-breaker.mjs';
 import { assertNotQuotaPlaceholder } from './archive-failure-class.mjs';
 import { isMissFor, isBookScopedFailure, MISS_LIMIT, bookVerdict, createBookMissGuard } from './archive-miss.mjs';
@@ -50,7 +51,7 @@ export function manifestPhotos(manifest) {
 
 async function defaultFetchManifest(url) {
   const buf = await rateLimitedFetch(url, { timeout: 30_000, retries: 2 });
-  return JSON.parse(buf.toString('utf8'));
+  return parseManifestBody(url, buf.toString('utf8'));   // an image-list host (#1873) becomes a manifest here
 }
 
 /**

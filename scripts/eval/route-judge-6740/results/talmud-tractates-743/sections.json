@@ -1,0 +1,44 @@
+{
+ "6adf66debf12d2ef2059a61f": [
+  {
+   "from_page": 62,
+   "to_page": 53,
+   "section": "Piskei Tosafot",
+   "how": "p62 running head 'פסקי תוספות'; foliation continues 68-69 after the Gemara ends at 64 (p64); chapters restart at ch.1 on p60"
+  },
+  {
+   "from_page": 52,
+   "to_page": 15,
+   "section": "Rosh (Rabbenu Asher)",
+   "how": "p52 heads 'רבינו אשר' and folio restarts at א; chapters restart at ch.1"
+  },
+  {
+   "from_page": 14,
+   "to_page": 5,
+   "section": "Kitzur Piskei ha-Rosh (Jacob ben Asher)",
+   "how": "p14 title 'זה ספר קיצור פסקי הראש ... רבינו יעקב ... בעל הטורים'; running heads 'פסקי הראש' on p10, p8"
+  }
+ ],
+ "6adfbdf016aaa80a976b26b9": [
+  {
+   "from_page": 6,
+   "to_page": 5,
+   "section": "Piskei Tosafot",
+   "how": "p6 heads Piskei Tosafot with its own folio כב; set after the Gemara, which ends on p20 (קיג)"
+  },
+  {
+   "from_page": 19,
+   "to_page": 7,
+   "section": "Rosh (Rabbenu Asher)",
+   "how": "p19 opens the Rosh; folios p18 קיד .. p8 קיט continue the volume's count after the Gemara; p15, p17 carry column letters, not folios"
+  }
+ ],
+ "6adf6ab9bf12d2ef2059ca12": [
+  {
+   "from_page": 8,
+   "to_page": 5,
+   "section": "Piskei Tosafot",
+   "how": "running heads 'פיסקי תוספות גיטין' on p5-8; foliation continues צא-צב after the Gemara ends on 90b (p9, 'וסליקא מסכת גיטין')"
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "book_id": "6a425f45744db9e3105a58f6",
+ "page_id": "6a425f45744db9e3105a5956",
+ "title": "Dialogus de veris et salutaribus animi gaudiis. Angelus Politianus: Epistola ad Laurentium Medicem. Timotheus Maphaeus Veronensis: Epistola ad Matthaeum Bossum",
+ "author": "Bosso, Matteo",
+ "year": 1491,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 8,
+  "chars": 12115,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "insania",
+   "concept": "madness"
+  },
+  {
+   "la": "virtu",
+   "concept": "virtue"
+  },
+  {
+   "la": "virtutem",
+   "concept": "virtue"
+  }
+ ],
+ "terms": [
+  {
+   "la": "contemplatio",
+   "en": "contemplation"
+  },
+  {
+   "la": "animus",
+   "en": "soul"
+  },
+  {
+   "la": "mens",
+   "en": "mind"
+  },
+  {
+   "la": "virtus",
+   "en": "virtue"
+  },
+  {
+   "la": "gaudium",
+   "en": "joy"
+  },
+  {
+   "la": "caritas",
+   "en": "charity"
+  },
+  {
+   "la": "otium",
+   "en": "leisure"
+  },
+  {
+   "la": "vita activa",
+   "en": "active life"
+  },
+  {
+   "la": "vita contemplativa",
+   "en": "contemplative life"
+  },
+  {
+   "la": "vita mixta",
+   "en": "mixed life"
+  },
+  {
+   "la": "liberum arbitrium",
+   "en": "free will"
+  },
+  {
+   "la": "voluptas",
+   "en": "pleasure"
+  },
+  {
+   "la": "vitium",
+   "en": "vice"
+  },
+  {
+   "la": "insania",
+   "en": "madness"
+  },
+  {
+   "la": "ratio",
+   "en": "reason"
+  },
+  {
+   "la": "opinio",
+   "en": "opinion"
+  },
+  {
+   "la": "raptus",
+   "en": "rapture"
+  },
+  {
+   "la": "intuitus",
+   "en": "vision"
+  },
+  {
+   "la": "mysterium",
+   "en": "mystery"
+  },
+  {
+   "la": "pietas",
+   "en": "piety"
+  },
+  {
+   "la": "oratio",
+   "en": "prayer"
+  },
+  {
+   "la": "meditatio",
+   "en": "meditation"
+  },
+  {
+   "la": "caro",
+   "en": "flesh"
+  },
+  {
+   "la": "ingenium",
+   "en": "talent"
+  },
+  {
+   "la": "doctrina",
+   "en": "learning"
+  }
+ ],
+ "at": "2026-12-04T02:03:47.527Z"
+}

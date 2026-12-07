@@ -1,0 +1,42 @@
+# The standing USTC scan-link harvest (#1779). Install on GEX45 ONLY:
+#   mkdir -p /root/ustc-links-1779 && cp <list> /root/ustc-links-1779/list.txt
+#   cp infrastructure/systemd/ustc-links-1779.service infrastructure/systemd/ustc-links-1779-failed.service infrastructure/systemd/ustc-links-1779-daily.* /etc/systemd/system/
+#   systemctl daemon-reload && systemctl enable --now ustc-links-1779-daily.timer ustc-links-1779
+# Stop:      systemctl stop ustc-links-1779        (resumes where it left off when started again)
+# Progress:  tail -n 3 /root/ustc-links-1779/harvest.log; grep DAILY /root/ustc-links-1779/harvest.log | tail -n 1
+#
+# ONE fetcher for all of ustc.ac.uk, one request every 10 s or slower (robots Crawl-delay: 10). The
+# harvester's lock refuses a second run (exit 2). It reads a fixed list (Latin works we do not hold:
+# earliest edition of each, 1400s → 1700, then later editions; ustc-link-pilot-sample.mjs --standing)
+# and skips numbers already answered in Mongo `ustc_holdings`, so a restart resumes.
+# Exit 3 = refusals (3 in a row or 10 in 50), exit 4 = answers that look wrong (10 non-answers, 20 not_found
+# or 100 no_link in a row): both page ntfy and comment on #1779, and neither restarts — never restart after a refusal stop with another
+# agent string or address. Exit 0 = list finished. Other failures (Mongo down) retry every 10 minutes.
+# After exit 3 or 4 the unit disables itself (ExecStopPost), so a reboot does not restart it; a person
+# re-enables it once they have decided the stop was not a block. When the restarts run out (30 a day) the
+# unit fails and OnFailure pages through scripts/lib/ntfy.sh (ustc-links-1779-failed.service).
+[Unit]
+Description=USTC scan-link harvest, Latin works not held (#1779)
+After=network-online.target
+Wants=network-online.target
+OnFailure=ustc-links-1779-failed.service
+StartLimitIntervalSec=1d
+StartLimitBurst=30
+
+[Service]
+Type=simple
+Slice=sourcelibrary.slice
+WorkingDirectory=/root/sourcelibrary
+Environment=HOME=/root PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/node --env-file=/root/sourcelibrary/.env.production.local scripts/catalog-coverage/harvest-ustc-holdings.mjs --standing --sns-file=/root/ustc-links-1779/list.txt --run=ustc-links-1779 --notify-issue=1779
+StandardOutput=append:/root/ustc-links-1779/harvest.log
+StandardError=append:/root/ustc-links-1779/harvest.log
+Restart=on-failure
+RestartSec=600
+RestartPreventExitStatus=2 3 4
+ExecStopPost=/bin/sh -c 'case "$$EXIT_STATUS" in 3|4) systemctl disable ustc-links-1779 ;; esac'
+KillSignal=SIGTERM
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target

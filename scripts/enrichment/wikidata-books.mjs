@@ -616,8 +616,13 @@ async function main() {
     }
     const deduped = [...bestByBook.values()];
 
-    // --- Write to DB ---
-    if (!DRY_RUN) {
+    // --- Write to DB: retired (#1653) ---
+    // books.wikidata_id now holds the EDITION item, set only from a shared identifier (IA P724 / USTC
+    // P11242) by scripts/maintenance/set-book-wikidata-ids.mjs, and it is rendered as `sameAs` on the
+    // book page. A title-search WORK match written there would tell search engines our scan IS the work.
+    // This script still produces its TSV / talk-page outputs; it no longer writes the database.
+    if (!DRY_RUN) console.log('DB write retired (#1653): books.wikidata_id holds edition ids set by set-book-wikidata-ids.mjs');
+    if (false) {
       let written = 0;
       for (const m of deduped) {
         if (m.confidence === 'suggested') continue; // Don't write suggestions to DB

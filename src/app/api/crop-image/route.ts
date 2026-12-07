@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import sharp from 'sharp';
 import { images } from '@/lib/api-client';
 import { refuseImageUrl } from '@/lib/image-proxy-hosts';
-import { checkImageAccess, imageBudgetExceededBody } from '@/lib/image-gate';
+import { checkImageAccess, imageBudgetExceededBody, READING_MAX_PX } from '@/lib/image-gate';
 import { finalizeMarkedJpeg } from '@/lib/image-marks';
 import { logApiUsage } from '@/lib/api-usage';
 import type { ApiIdentity } from '@/lib/api-auth';
@@ -112,6 +112,12 @@ export async function GET(request: NextRequest) {
         withoutEnlargement: false,
         kernel: 'lanczos3',
       });
+    } else if (!access.clean && access.identity.kind !== 'internal' && Math.max(croppedW, croppedH) > READING_MAX_PX) {
+      // A full-frame "crop" (x=0,y=0,w=1,h=1) is the whole page at the master's
+      // resolution. Crops are gallery pictures and stay open, so every non-key
+      // caller gets the same reading-size answer, which keeps the public CDN
+      // cache honest (#1464). High-res is the signed-in or BPH download path.
+      pipeline = pipeline.resize(READING_MAX_PX, READING_MAX_PX, { fit: 'inside', withoutEnlargement: true });
     }
 
     // Finalize through the shared marks module: before #4366's follow-up this

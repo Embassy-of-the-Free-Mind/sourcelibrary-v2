@@ -52,6 +52,8 @@ export interface AuthorThesaurusDoc {
   entity_ids?: string[];
   viaf_id?: string;
   wikidata_id?: string;
+  /** Deutsche Nationalbibliothek authority ids (d-nb.info/gnd/<id>). */
+  gnd_ids?: string[];
   book_count?: number;
   merged_into?: string;   // dedup-2250 tombstone → canonical primary slug
   /**

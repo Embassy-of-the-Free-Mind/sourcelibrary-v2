@@ -78,7 +78,7 @@ export default async function EditCatalogEntryPage({ params }: Props) {
   // the right behaviour (don't pretend to save what we can't write).
   // `record_type` and `full_title` are newer whitelist entries; drop them too
   // if their migration hasn't run on this environment.
-  const maybeMissingCols = ['author_entity_id', 'author_canonical_name', 'author_wikidata_qid', 'collection', 'impressum_original', 'contributors', 'exhibition_history', 'record_type', 'full_title'];
+  const maybeMissingCols = ['author_entity_id', 'author_canonical_name', 'author_wikidata_qid', 'collection', 'impressum_original', 'contributors', 'exhibition_history', 'record_type', 'full_title', 'digital_copy_url'];
   const cols = ['ubn', 'uuid', ...EDITABLE_BPH_FIELDS, 'field_provenance', 'sl_book_id', 'deleted_at'].join(', ');
   const fallbackCols = ['ubn', 'uuid', ...EDITABLE_BPH_FIELDS.filter((c) => !maybeMissingCols.includes(c)), 'field_provenance', 'sl_book_id'].join(', ');
   // Address by UBN or, for the 2,012 records that have none, by uuid — the same

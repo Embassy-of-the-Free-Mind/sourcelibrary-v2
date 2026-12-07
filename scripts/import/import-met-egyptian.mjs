@@ -13,6 +13,9 @@
  */
 import { MongoClient, ObjectId } from 'mongodb';
 import { makeBookDoc, makePageDoc } from '../lib/book-docs.mjs';
+import { artworkBirth, insertArtwork } from '../lib/artwork-import.mjs';
+
+const SCRIPT = 'scripts/import/import-met-egyptian.mjs';
 
 const MONGODB_URI = process.env.MONGODB_URI;
 if (!MONGODB_URI) { console.error('MONGODB_URI not set'); process.exit(1); }
@@ -245,7 +248,7 @@ async function main() {
       const bookIdStr = bookId.toHexString();
       const slug = await generateSlug(db, title);
 
-      const bookDoc = makeBookDoc({
+      const fields = {
         _id: bookId,
         id: bookIdStr,
         slug,
@@ -308,9 +311,15 @@ async function main() {
         met_department: obj.department || null,
         created_at: new Date(),
         updated_at: new Date(),
-      });
+      };
+      // Stage A + B (#1362): a single-object artwork is born from its stored Met record, every field stamped from it.
+      const birth = contentType === 'artwork'
+        ? await artworkBirth({ provider: 'met', identifier: String(objectID), record: { json: obj }, fetched_by: SCRIPT, fields })
+        : null;
+      const bookDoc = makeBookDoc(birth ? birth.doc : fields);
 
-      await db.collection('books').insertOne(bookDoc);
+      if (birth) await insertArtwork(db, bookDoc, birth.sourceDoc);
+      else await db.collection('books').insertOne(bookDoc);
 
       // Create page documents
       const pageDocs = images.map((imgUrl, idx) => {

@@ -27,6 +27,7 @@
  */
 import { MongoClient } from 'mongodb';
 import { recordSweepAction } from './lib/sweep-log.mjs';
+import { fetchMindingErara } from './lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 const SWEEP = 'holding-library-4361';
 
@@ -230,7 +231,7 @@ async function phase3(db) {
 
   async function fetchLibrary(book, attempt = 0) {
     try {
-      const resp = await fetch(book.image_source.iiif_manifest, {
+      const resp = await fetchMindingErara(book.image_source.iiif_manifest, {
         signal: AbortSignal.timeout(10000),
         headers: { 'Accept': 'application/json' },
       });

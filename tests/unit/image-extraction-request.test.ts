@@ -133,3 +133,15 @@ describe('agy reply parse', () => {
     expect(parseAgyImageExtractionReply('')).toBeNull();
   });
 });
+
+describe('summaryText (#494 follow-up)', () => {
+  it('reads a string summary, an object summary\'s data, and nothing else', async () => {
+    // @ts-expect-error — .mjs module without types
+    const { summaryText } = await import('../../scripts/lib/image-extraction-request.mjs');
+    expect(summaryText('A book.')).toBe('A book.');
+    expect(summaryText({ data: 'A book.', model: 'x' })).toBe('A book.');
+    expect(summaryText({ brief: 1 })).toBe('');
+    expect(summaryText(undefined)).toBe('');
+  });
+});
+

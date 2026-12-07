@@ -72,6 +72,11 @@ export type PartnerTextAccess =
  * the session stack, so the proxy can use it too.
  */
 export function partnerTextAccess(request: Request, identity: ApiIdentity, declaredBot: boolean): PartnerTextAccess {
+  // A connector account token (#1699) is any free account, minted by one click:
+  // on a partner's book it reads as the anonymous connector call it replaces
+  // (the window or the preview), not as a signed-in reader on the site.
+  // Widening it is Derek's decision, not this function's.
+  if (identity.viaConnectorToken) return partnerTextAccess(request, { kind: 'anon' }, declaredBot);
   if (identity.kind === 'session' || identity.kind === 'apikey') return { kind: 'full' };
   if (identity.kind === 'bot' && identity.bot && PROVEN_CRAWLERS.has(identity.bot)) return { kind: 'full' };
 

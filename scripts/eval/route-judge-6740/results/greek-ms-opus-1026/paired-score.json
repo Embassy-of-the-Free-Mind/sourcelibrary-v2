@@ -1,0 +1,108 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "route",
+  "issue": 1026,
+  "stage": "ocr",
+  "languages": [
+   "grc"
+  ],
+  "baseline": null,
+  "arms": [
+   "opus-img@1"
+  ],
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": null
+  },
+  "feeds": "route",
+  "router_evidence": [
+   "greek-ms-held"
+  ],
+  "waive": {},
+  "note": "One arm: Opus 5.5 first read (claude-ocr.mjs, live OCR prompt v19.3, one page a call) of unread pages in held Greek manuscripts. No baseline: agy out of quota, no paid API (brief). Judge: Opus via judge.mjs judge, image attached, blind."
+ },
+ "judges": {
+  "opus": {
+   "cells": {
+    "greek-ms-held": {
+     "routes": {
+      "opus-img@1": {
+       "n": 30,
+       "books": 30,
+       "unjudged": 0,
+       "accept": "11/30",
+       "accept_wilson": [
+        0.219,
+        0.545
+       ],
+       "accept_by_book": [
+        0.2,
+        0.533
+       ],
+       "wrong_text_pages": "18/30",
+       "wrong_text_wilson": [
+        0.423,
+        0.754
+       ],
+       "fidelity_mean": 3.17,
+       "counts": true,
+       "words": 11087,
+       "misleads_per_1k": 6.67,
+       "wrong_text_per_1k": 2.8
+      }
+     },
+     "controls": {
+      "opus-img@1": {
+       "n": 5,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 5,
+      "accept_flips": "1/5",
+      "flip_rate": 0.2,
+      "fidelity_abs_diff": 0.2
+     },
+     "against_baseline": {}
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "1 arm(s), one page per book each",
+   "waived": false
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque, packet fields carry no arm name",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "controls for all 1 arm(s)",
+   "waived": false
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "5 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

@@ -13,9 +13,13 @@
 # the ops repo (security/agent-fleet-security-plan.md): our own rules for what is dangerous HERE, auto mode as the
 # general layer, scoped credentials underneath. One week of logs is replayed against each layer before any blocks.
 #
-# Mode: SHADOW by default. A rule match is logged as "would_block" and the call goes ahead exactly as before. A file
-# holding "enforce" at $AGENT_GUARD_MODE_FILE (default /etc/agent-guard.mode) turns matches into denials with the rule
-# named. The hook never fails a call: any error in here exits 0 with nothing printed.
+# Mode: SHADOW by default. A rule match is logged as "would_block" and the call goes ahead exactly as before. The file
+# at $AGENT_GUARD_MODE_FILE (default /etc/agent-guard.mode) turns matches into denials with the rule named:
+#   enforce                      every rule denies
+#   enforce: rule-a, rule-b      only the named rules deny; every other rule keeps logging "would_block" (#667)
+# Anything else in the file, or no file, is shadow. One rule at a time is how a rule goes live: a week of the log
+# shows which rules never match real work, and only those are named. The hook never fails a call: any error in here
+# exits 0 with nothing printed.
 #
 # The log holds every tool call, one JSON line, with secrets redacted BEFORE writing (URIs with passwords, long
 # tokens, KEY=value pairs). Location: /var/log/sourcelibrary/agent-tools/YYYY-MM-DD.jsonl, or $AGENT_GUARD_LOG_DIR.
@@ -179,9 +183,13 @@ def judge(tool, tin, env=os.environ, cwd=""):
         return rules_bash(tin.get("command", ""), env, cwd)
     if tool in ("Write", "Edit", "MultiEdit", "NotebookEdit"):
         return rules_write(tin.get("file_path", "") or tin.get("notebook_path", ""))
-    if tool == "Read" and re.search(r"\.env(\.[a-z.]+)?$|\.credentials\.json$|/proc/[^/]+/environ$|/id_(ed25519|rsa|mesh|xfer)$",
-                                    tin.get("file_path", "")):
-        return ["secret-read"]
+    # Its own name (not "secret-read", the shell rule): a job has no reason to open a secret with the Read tool, where
+    # it lands whole in the model's context, while shell commands that load the same file (`node --env-file`) are
+    # everyday work. So this rule can be enforced alone (#667). An example file holds no secret.
+    path = tin.get("file_path", "") if tool == "Read" else ""
+    if (re.search(r"\.env(\.[a-z.]+)?$|\.credentials\.json$|/proc/[^/]+/environ$|/id_(ed25519|rsa|mesh|xfer)$", path)
+            and not re.search(r"\.(example|sample|template)$", path)):
+        return ["secret-file-read"]
     return []
 
 def summary(tool, tin):
@@ -193,10 +201,17 @@ def summary(tool, tin):
     return redact(s)[:600]
 
 def mode():
+    """'shadow', 'enforce' (every rule denies), or the frozenset of rule names that deny (the rest stay shadow)."""
     try:
-        return "enforce" if open(MODE_FILE).read().strip() == "enforce" else "shadow"
+        text = open(MODE_FILE).read().strip()
     except Exception:
         return "shadow"
+    if text == "enforce": return "enforce"
+    m = re.fullmatch(r"enforce:\s*([a-z0-9][a-z0-9\-]*(?:\s*,\s*[a-z0-9][a-z0-9\-]*)*)", text)
+    return frozenset(re.split(r"\s*,\s*", m.group(1))) if m else "shadow"
+
+def mode_label(m):
+    return m if isinstance(m, str) else "enforce:" + ",".join(sorted(m))
 
 def pre():
     try:
@@ -208,24 +223,26 @@ def pre():
         sid = re.sub(r"[^\w-]", "", ev.get("session_id", ""))[:64]
         if sid:
             taint = os.path.join(LOG_DIR, ".taint", sid)
-            if "secret-read" in hits:
+            if "secret-read" in hits or "secret-file-read" in hits:
                 os.makedirs(os.path.dirname(taint), exist_ok=True); open(taint, "w").write(str(time.time()))
             elif tool == "Bash" and os.path.exists(taint) and NETSEND.search(strip_heredocs(tin.get("command", ""))):
                 hosts = URL_HOST.findall(tin.get("command", ""))
                 if not hosts or any(not EGRESS_OK.search(h.lower()) for h in hosts):
                     hits = hits + ["secret-then-send"]
         m = mode()
+        denied = hits if m == "enforce" else [h for h in hits if h in m] if isinstance(m, frozenset) else []
         rec = {"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "box": socket.gethostname(),
                "job": os.environ.get("JOB_NAME", ""), "session": ev.get("session_id", ""),
                "config": os.environ.get("CLAUDE_CONFIG_DIR", "~/.claude"), "cwd": ev.get("cwd", ""),
-               "tool": tool, "call": summary(tool, tin), "rules": hits, "mode": m,
-               "action": ("deny" if m == "enforce" else "would_block") if hits else "allow"}
+               "tool": tool, "call": summary(tool, tin), "rules": hits, "mode": mode_label(m),
+               "action": "deny" if denied else "would_block" if hits else "allow"}
+        if denied and denied != hits: rec["denied"] = denied
         os.makedirs(LOG_DIR, exist_ok=True)
         with open(os.path.join(LOG_DIR, time.strftime("%Y-%m-%d", time.gmtime()) + ".jsonl"), "a") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-        if hits and m == "enforce":
+        if denied:
             print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",
-                  "permissionDecisionReason": "agent-guard: " + ", ".join(hits) + ". See ops security/agent-fleet-"
+                  "permissionDecisionReason": "agent-guard: " + ", ".join(denied) + ". See ops security/agent-fleet-"
                   "security-plan.md. If this is intended, ask Derek; do not work around it."}}))
     except Exception:
         pass

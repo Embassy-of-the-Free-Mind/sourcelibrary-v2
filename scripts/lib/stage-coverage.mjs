@@ -35,6 +35,8 @@
 
 import { buildVisiblePageCountPipeline, pageCountersFromStats, PAGE_COUNTERS } from './page-counts.mjs';
 import { PAGES_MATERIALIZED_FILTER } from './pages-state.mjs';
+import { findScannerCovers } from './scanner-covers.mjs';
+import { TEXT_CHECK_FILTER } from './book-checks.mjs';
 import { ObjectId } from 'mongodb';
 
 const COUNT_MAX_TIME_MS = 10 * 60_000; // nightly job
@@ -49,7 +51,7 @@ export const LIVE_BOOK_MATCH = { visible: true, pages_count: { $gt: 0 } };
  * so its counts are untrustworthy — report the probe broken, never 0 coverage.
  */
 export function finalizeMeasurement(measurement, controlOk) {
-  const { stage, covered, total, queue_depth, queue_visible, residue, detail, per_day, also, stall_watch, sampled_at } = measurement;
+  const { stage, covered, total, queue_depth, queue_visible, residue, detail, per_day, also, stall_watch, sampled_at, stale } = measurement;
   // stall_watch:false keeps a stage out of findStalled; it is a property of the stage, so it survives a broken probe.
   const watch = stall_watch === false ? { stall_watch: false } : {};
   if (!controlOk) {
@@ -75,6 +77,7 @@ export function finalizeMeasurement(measurement, controlOk) {
     ...(per_day !== undefined ? { per_day } : {}),
     ...(also !== undefined ? { also } : {}),
     ...(sampled_at !== undefined ? { sampled_at } : {}),
+    ...(stale !== undefined ? { stale } : {}),
     ...(detail !== undefined ? { detail } : {}),
   };
 }
@@ -280,7 +283,7 @@ export async function measurePageStages(db) {
   return pageStagesFromCounters(sums, check);
 }
 
-/** summaries — live books with a summary (object with data, or legacy string). */
+/** summaries — live books with a summary (object with data, or legacy string). Kept for callers; the nightly snapshot reads measureEnrichSteps. */
 export async function measureSummaries(db) {
   const books = db.collection('books');
   const coveredPredicate = { ...LIVE_BOOK_MATCH, summary: { $exists: true, $nin: [null, ''] } };
@@ -297,7 +300,114 @@ export async function measureSummaries(db) {
   );
 }
 
-/** chapters — live books with a non-empty chapters array. */
+// ── Enrichment steps, three ways (v3#600) ──────────────────────────────────
+//
+// For each step written from a book's English (summary, index, chapters) and the two catalogue-side ones (taxonomy,
+// related books): books that HAVE it, books whose output was WRITTEN on the last full UTC day (the writer's own stamp,
+// never pipeline_auto.status: v3#518 counted books reaching status `complete`, artwork records and old books touched,
+// 1,000 a day then 0, while summaries written were 10-55), and books whose output is OUT OF DATE (written before a
+// material share of the English it was written from changed: scripts/lib/enrichment-staleness.mjs). Artwork records
+// are left out of the written-yesterday figure (content_type artwork; a museum import makes thousands in a day).
+
+/** Each step's stage name, the stamp its writer sets, and whether enrichment-staleness knows its input. */
+export const ENRICH_STEP_STAGES = Object.freeze([
+  { stage: 'summaries', step: 'summary', stamp: 'summary.generated_at', watch: true },
+  { stage: 'chapters', step: 'chapters', stamp: 'chapters_extracted_at', watch: true },
+  { stage: 'index', step: 'index', stamp: 'index.generatedAt', watch: false },
+  { stage: 'taxonomy', step: null, stamp: null, watch: false },
+  { stage: 'related', step: null, stamp: 'related_books.computed_at', watch: false },
+]);
+/** A staleness report older than this is not read: the out-of-date figure is then unknown, not zero. */
+export const STALENESS_MAX_AGE_H = 30;
+
+/** Pure: the one projection over live books the enrichment steps are counted from. */
+export function buildEnrichStepPipeline() {
+  return [
+    { $match: LIVE_BOOK_MATCH },
+    {
+      $project: {
+        _id: 0,
+        artwork: { $eq: ['$content_type', 'artwork'] },
+        summary: { $and: [{ $ne: [{ $ifNull: ['$summary', null] }, null] }, { $ne: ['$summary', ''] }] },
+        summary_at: '$summary.generated_at',
+        summary_by: { $ifNull: ['$summary.engine.cli.name', '$summary.model'] },
+        chapters: { $gt: [{ $size: { $cond: [{ $isArray: '$chapters' }, '$chapters', []] } }, 0] },
+        chapters_at: '$chapters_extracted_at',
+        index: present('index.generatedAt'),
+        index_at: '$index.generatedAt',
+        taxonomy: present('taxonomy.cluster'),
+        related: present('related_books'),
+        related_at: '$related_books.computed_at',
+      },
+    },
+  ];
+}
+
+const inDay = (v, start, end) => { if (v == null) return false; const t = new Date(v).getTime(); return t >= start.getTime() && t < end.getTime(); };
+
+/**
+ * Pure: the five enrichment stages from the projected rows, the last full UTC day and the staleness report. `controls`
+ * holds a findOne per field (a live book carrying it, found apart from the aggregation): false is a broken probe.
+ */
+export function enrichStepStages(rows, { day, start, end }, report, controls, { now = new Date() } = {}) {
+  const total = rows.length;
+  const reportAt = report?.generated_at ? new Date(report.generated_at) : null;
+  const reportFresh = !!(reportAt && now.getTime() - reportAt.getTime() <= STALENESS_MAX_AGE_H * 3600_000 && report?.counts);
+  return ENRICH_STEP_STAGES.map(({ stage, step, stamp, watch }) => {
+    const key = stage === 'summaries' ? 'summary' : stage;
+    const covered = rows.reduce((a, r) => a + (r[key] ? 1 : 0), 0);
+    let per_day;
+    if (stamp) {
+      const by = new Map();
+      for (const r of rows) {
+        if (r.artwork || !inDay(r[`${key}_at`], start, end)) continue;
+        const label = stage === 'summaries' ? (r.summary_by === 'agy' ? 'agy lane' : String(r.summary_by ?? 'unrecorded')) : 'written';
+        by.set(label, (by.get(label) ?? 0) + 1);
+      }
+      const parts = [...by.entries()].map(([label, n]) => ({ label, n }));
+      per_day = { day, n: parts.reduce((a, p) => a + p.n, 0), parts: dayPartsOf(parts) };
+    }
+    let stale;
+    if (step) {
+      const c = reportFresh ? report.counts[step] : null;
+      stale = c
+        ? { n: c.material, of: covered, at: reportAt.toISOString(), also: [{ label: 'with any English written after it', n: c.any_after }, { label: 'seam edits only', n: c.seam_only }], rule: report.rule ?? null }
+        : { n: null, of: covered, at: reportAt ? reportAt.toISOString() : null, why: report ? `the staleness report is older than ${STALENESS_MAX_AGE_H} h` : 'no staleness report (scripts/audit/enrichment-staleness.mjs)' };
+    } else {
+      stale = { n: null, of: covered, at: null, why: stage === 'taxonomy' ? 'nothing stored says what a cluster was computed from, or when' : 'nothing stored says which inputs the list was computed from' };
+    }
+    return finalizeMeasurement({
+      stage, covered, total,
+      // The summary and chapter queues are drained every night by the enrichment lanes; the others are written by hand.
+      queue_depth: watch ? Math.max(0, total - covered) : null,
+      ...(watch ? {} : { stall_watch: false }),
+      ...(per_day ? { per_day } : {}),
+      stale,
+    }, controls[stage] !== false && total > 0);
+  });
+}
+
+/** summaries, chapters, index, taxonomy, related — one pass over live books, and the staleness report (refreshed first). */
+export async function measureEnrichSteps(db, { now = new Date(), refresh = true } = {}) {
+  const books = db.collection('books');
+  const has = { $exists: true, $ne: null };
+  const { refreshStalenessReport, STALENESS_REPORT_ID } = await import('./enrichment-staleness.mjs');
+  // Incremental (the pages given English since the last report). A failed refresh leaves the stored report, whose age
+  // then decides whether it is read.
+  if (refresh) await refreshStalenessReport(db, { concurrency: 8 }).catch((e) => console.error(`[stage-coverage] staleness refresh failed: ${e.message}`));
+  const [rows, report, summaries, chapters, index, taxonomy, related] = await Promise.all([
+    books.aggregate(buildEnrichStepPipeline(), { maxTimeMS: COUNT_MAX_TIME_MS }).toArray(),
+    db.collection('ops_reports').findOne({ _id: STALENESS_REPORT_ID }, { projection: { books: 0 }, maxTimeMS: CONTROL_MAX_TIME_MS }).catch(() => null),
+    controlFound(books, { ...LIVE_BOOK_MATCH, summary: { $exists: true, $nin: [null, ''] } }),
+    controlFound(books, { ...LIVE_BOOK_MATCH, 'chapters.0': { $exists: true } }),
+    controlFound(books, { ...LIVE_BOOK_MATCH, 'index.generatedAt': has }),
+    controlFound(books, { ...LIVE_BOOK_MATCH, 'taxonomy.cluster': has }),
+    controlFound(books, { ...LIVE_BOOK_MATCH, related_books: has }),
+  ]);
+  return enrichStepStages(rows, lastFullUtcDay(now), report, { summaries, chapters, index, taxonomy, related }, { now });
+}
+
+/** chapters — live books with a non-empty chapters array. Kept for callers; the nightly snapshot reads measureEnrichSteps. */
 export async function measureChapters(db) {
   const books = db.collection('books');
   const coveredPredicate = { ...LIVE_BOOK_MATCH, 'chapters.0': { $exists: true } };
@@ -583,9 +693,13 @@ const present = (path) => ({ $ne: [{ $ifNull: [`$${path}`, null] }, null] });
  *   pictures       detected_images_count, pipeline_auto.images_done_at or .images_skipped_reason — the extraction
  *                  writers (image-extract-worker.mjs, orchestrator phase 8); runs before ~2026-10 set only the count
  *   pictures_stamp images_done_at or images_skipped_reason only: what pipeline-next-step.mjs reads as done (#425)
+ *   has_ocr        pages_ocr > 0: the book has text a quality check can read against the image
+ *   translated     pages_translated > 0
+ *   ft_needed      translated and not English: the pool scripts/ft-search/select-batch.mjs draws from
  */
 export function buildBookStepPipeline() {
   const types = { $ifNull: ['$locations.type', []] };
+  const translated = { $gt: [{ $ifNull: ['$pages_translated', 0] }, 0] };
   return [
     { $match: LIVE_BOOK_MATCH },
     {
@@ -602,15 +716,25 @@ export function buildBookStepPipeline() {
         author_place: { $or: [{ $in: ['author_birth', types] }, { $in: ['author_death', types] }] },
         pictures_stamp: { $or: [present('pipeline_auto.images_done_at'), present('pipeline_auto.images_skipped_reason')] },
         pictures_count: present('detected_images_count'),
+        has_ocr: { $gt: [{ $ifNull: ['$pages_ocr', 0] }, 0] },
+        translated,
+        ft_needed: { $and: [translated, { $not: [{ $in: [{ $ifNull: ['$language', ''] }, FT_ENGLISH_LANGUAGES] }] }] },
       },
     },
   ];
 }
 
+/** Language values select-batch.mjs treats as English: an English book needs no search for an earlier English translation. */
+export const FT_ENGLISH_LANGUAGES = ['English', 'english', 'en', 'eng'];
+/** The current search method (scripts/ft-search/select-batch.mjs METHOD). A book searched only by an older method is drawn again. */
+export const FT_METHOD = 'claude_subagent_verify';
+
 /** Hold reason the pre-OCR duplicate screen writes (scripts/audit/pre-ocr-duplicate-screen.ts HOLD_REASON). */
 export const COPY_HOLD_REASON = 'same-edition-copy-unread';
 /** sweep_log rows the printed-page fitter writes, one per book it fitted (backfill-printed-page-4291.mjs). */
 export const PRINTED_PAGE_SWEEP = { sweep: 'backfill-printed-page-4291', action: 'printed-page-fitted' };
+/** sweep_log rows the scanner notice check writes, one per book per check (scripts/lib/scanner-notice.mjs, v3#492). */
+export const SCANNER_CHECK_SWEEP = { sweep: 'scanner-notice-check-492', action: 'checked' };
 
 /**
  * Pure: the book-level stock stages from the projected live books.
@@ -621,7 +745,7 @@ export const PRINTED_PAGE_SWEEP = { sweep: 'backfill-printed-page-4291', action:
  * tried), never 0 coverage. `controls` are findOne results for the field stages, true when a live
  * book carrying the field was found independently of the aggregation.
  */
-export function bookStepStages(rows, { ftBooks, checkedBooks, pageNumberBooks }, controls) {
+export function bookStepStages(rows, { ftBooks, ftCurrentBooks = ftBooks, checkedBooks, pageNumberBooks, scannerBooks = new Set() }, controls) {
   const split = controls.split ?? {};
   const total = rows.length;
   const n = (pred) => rows.reduce((a, r) => a + (pred(r) ? 1 : 0), 0);
@@ -638,6 +762,13 @@ export function bookStepStages(rows, { ftBooks, checkedBooks, pageNumberBooks },
     stock('cover', n((r) => r.cover_page || r.cover_selected), controls.cover, {
       queue_depth: controls.coverQueue ?? null,
       detail: { with_cover_page: n((r) => r.cover_page) },
+      // Scanner notices ride beside the cover row: a broken check log drops these figures, not the row (v3#492).
+      also: [
+        ...(setOk(scannerBooks) ? [{ label: 'books checked for scanner notice pages', n: n(inSet(scannerBooks)) }] : []),
+        ...(typeof controls.scannerPagesHidden === 'number' ? [{ label: 'scanner notice pages hidden, hidden books included', n: controls.scannerPagesHidden }] : []),
+        // Live books still showing a scanner page as cover; it should read 0 (scripts/audit/scanner-covers.mjs, v3#1203).
+        ...(typeof controls.scannerCovers === 'number' ? [{ label: 'covers on a scanner page', n: controls.scannerCovers }] : []),
+      ],
     }),
     // The page-number figure rides beside the places one; a broken fitter log drops that figure, not the row.
     stock('places', n((r) => r.place), controls.place, {
@@ -651,8 +782,23 @@ export function bookStepStages(rows, { ftBooks, checkedBooks, pageNumberBooks },
     stock('image_books', n((r) => r.pictures_count || r.pictures_stamp), controls.pictures, {
       also: [{ label: 'with the done or skip stamp the waiting count reads', n: n((r) => r.pictures_stamp) }],
     }),
-    stock('ft_search', n(inSet(ftBooks)), setOk(ftBooks)),
-    stock('book_checks', n(inSet(checkedBooks)), setOk(checkedBooks)),
+    // Of the books that need the search (translated, not English), those searched by the current method.
+    // Before 2026-11-27 this was any search row over every live book, which read ~58% done at ~98% (v3#376).
+    stock('ft_search', n((r) => r.ft_needed && inSet(ftCurrentBooks)(r)), setOk(ftBooks) && setOk(ftCurrentBooks), {
+      total: n((r) => r.ft_needed),
+      also: [
+        { label: 'searched only by an older method, so drawn again', n: n((r) => r.ft_needed && inSet(ftBooks)(r) && !inSet(ftCurrentBooks)(r)) },
+        { label: 'live books with any search row', n: n(inSet(ftBooks)) },
+      ],
+    }),
+    // Of the books with OCR text (a check reads text against the image), those a check has read.
+    stock('book_checks', n((r) => r.has_ocr && inSet(checkedBooks)(r)), setOk(checkedBooks), {
+      total: n((r) => r.has_ocr),
+      also: [
+        { label: 'translated books checked', n: n((r) => r.translated && inSet(checkedBooks)(r)) },
+        { label: 'translated live books', n: n((r) => r.translated) },
+      ],
+    }),
     // A count (total null): a book has spreads or it does not, and nothing stored says which until phase 1.25 looks.
     // Waiting is phase 1.3's queue: flagged as spreads at archive_complete and not yet cut.
     finalizeMeasurement({
@@ -670,13 +816,17 @@ export async function measureBookSteps(db) {
   const books = db.collection('books');
   const opts = { maxTimeMS: CONTROL_MAX_TIME_MS };
   const has = { $exists: true, $ne: null };
-  const [rows, ftIds, checkIds, pageNumberIds, catalogue, quality_score, cover, place, coverQueue, splitControl, splitQueue, pagesCut, pictures] = await Promise.all([
+  const [rows, ftIds, ftCurrentIds, checkIds, pageNumberIds, scannerIds, scannerPagesHidden, scannerCovers, catalogue, quality_score, cover, place, coverQueue, splitControl, splitQueue, pagesCut, pictures] = await Promise.all([
     books.aggregate(buildBookStepPipeline(), { maxTimeMS: COUNT_MAX_TIME_MS }).toArray(),
     // first_translation_attempts: one row per search, written by every search lane (ft-search/ingest.mjs and the verifiers).
     db.collection('first_translation_attempts').distinct('book_id', {}, { maxTimeMS: COUNT_MAX_TIME_MS }),
+    db.collection('first_translation_attempts').distinct('book_id', { method: FT_METHOD }, { maxTimeMS: COUNT_MAX_TIME_MS }),
     // book_checks: one row per book read by a check (paired-fifths daily, v3#381; reader reports).
-    db.collection('book_checks').distinct('book_id', {}, { maxTimeMS: COUNT_MAX_TIME_MS }),
+    db.collection('book_checks').distinct('book_id', { ...TEXT_CHECK_FILTER }, { maxTimeMS: COUNT_MAX_TIME_MS }),
     db.collection('sweep_log').distinct('book_id', PRINTED_PAGE_SWEEP, { maxTimeMS: COUNT_MAX_TIME_MS }),
+    db.collection('sweep_log').distinct('book_id', SCANNER_CHECK_SWEEP, { maxTimeMS: COUNT_MAX_TIME_MS }).catch(() => []),
+    db.collection('pages').countDocuments({ page_type: 'digitizer-insert' }, opts).catch(() => null),
+    findScannerCovers(db, { maxTimeMS: COUNT_MAX_TIME_MS }).then((r) => r.counts.total).catch(() => null),
     controlFound(books, { ...LIVE_BOOK_MATCH, 'ai_metadata.enriched_at': has }),
     controlFound(books, { ...LIVE_BOOK_MATCH, quality_score: has }),
     controlFound(books, { ...LIVE_BOOK_MATCH, cover_page: has }),
@@ -701,8 +851,8 @@ export async function measureBookSteps(db) {
   const set = (ids) => new Set(ids.filter((x) => x != null).map(String));
   return bookStepStages(
     rows,
-    { ftBooks: set(ftIds), checkedBooks: set(checkIds), pageNumberBooks: set(pageNumberIds) },
-    { catalogue, quality_score, cover, place, coverQueue, pictures,
+    { ftBooks: set(ftIds), ftCurrentBooks: set(ftCurrentIds), checkedBooks: set(checkIds), pageNumberBooks: set(pageNumberIds), scannerBooks: set(scannerIds) },
+    { catalogue, quality_score, cover, place, coverQueue, pictures, scannerPagesHidden, scannerCovers,
       split: { control: splitControl, flagged: splitQueue?.flagged ?? null, flaggedVisible: splitQueue?.flaggedVisible ?? null, unchecked: splitQueue?.unchecked ?? null, pagesCut } },
   );
 }
@@ -1043,8 +1193,8 @@ export function formatSummaryLine(doc, { dryRun = false } = {}) {
 export async function measureAllStages(db, { fetchImpl = fetch } = {}) {
   const measurements = [
     [['archived', 'ocr', 'translated'], () => measurePageStages(db)],
-    ['summaries', () => measureSummaries(db)],
-    ['chapters', () => measureChapters(db)],
+    // summary, chapters, index, taxonomy, related books: have / written yesterday / out of date (v3#600).
+    [['summaries', 'chapters', 'index', 'taxonomy', 'related'], () => measureEnrichSteps(db)],
     ['images', () => measureImages(db)],
     ['embeddings', () => measureEmbeddings(db, { fetchImpl })],
     ['identity', () => measureIdentity(db)],

@@ -1,0 +1,2638 @@
+{
+ "selected_at": "2026-11-20T16:31:39.617Z",
+ "frame": 1030,
+ "frame_random": 166,
+ "frame_share": {
+  "accept": 129,
+  "reject": 37
+ },
+ "eligible_one_a_book_seen": 133,
+ "sealed_in_frame": 0,
+ "picked": [
+  {
+   "page_id": "69b6370c1c1c21a373830ce3",
+   "book_id": "69b6370c1c1c21a373830cd8",
+   "page_number": 11,
+   "cell": "latin-gpu-7263",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "93c4dc9c42bda097",
+   "sealed": false,
+   "prev_id": "69b6370c1c1c21a373830ce2",
+   "next_id": "69b6370c1c1c21a373830ce4",
+   "stored": {
+    "accept": false,
+    "fidelity": 3,
+    "defects": [
+     {
+      "class": "O7",
+      "quote": "A ij xij Marcialis",
+      "severity": "misleads",
+      "what": "the red golden number 'x' in the margin of this line is missing"
+     },
+     {
+      "class": "O7",
+      "quote": "xvij c xvi kalendas xiiij",
+      "severity": "misleads",
+      "what": "the golden number reads xviij on the page, not xvij"
+     },
+     {
+      "class": "O7",
+      "quote": "v A iiij kalendas xxvj",
+      "severity": "misleads",
+      "what": "the golden number reads vj on the page, not v"
+     },
+     {
+      "class": "O7",
+      "quote": "xiij c ij kalendas xxviij",
+      "severity": "misleads",
+      "what": "the golden number reads xiiij on the page, not xiij"
+     },
+     {
+      "class": "O5",
+      "quote": "Brigide virginis et martyris. Igna. episcopi et martyris.",
+      "severity": "cosmetic",
+      "what": "the red 'O.' rubric marks after the feasts are dropped here and on several other lines"
+     }
+    ],
+    "judged_at": "2026-10-28T20:50:46.516Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b6997a080b19f98fcfab44",
+   "book_id": "69b6997a080b19f98fcfab39",
+   "page_number": 11,
+   "cell": "latin-gpu-7263",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "a3368a975c1e401e",
+   "sealed": false,
+   "prev_id": "69b6997a080b19f98fcfab43",
+   "next_id": "69b6997a080b19f98fcfab45",
+   "stored": {
+    "accept": true,
+    "fidelity": 5,
+    "defects": [
+     {
+      "class": "D1",
+      "quote": "<vocab>Tactus, Pauſa, Tripla, Sesquialtera, Signa Repetitionis, Convenientia, Semitonium, Dieſis, Cuſtos</vocab>",
+      "severity": "cosmetic",
+      "what": "added vocabulary list in a tag that isn't part of the library's markup; it isn't page text"
+     }
+    ],
+    "judged_at": "2026-10-28T20:56:47.542Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b632ca1c1c21a3738136d2",
+   "book_id": "69b632ca1c1c21a3738136c7",
+   "page_number": 11,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "4e6408fbfd199531",
+   "sealed": false,
+   "prev_id": "69b632ca1c1c21a3738136d1",
+   "next_id": "69b632ca1c1c21a3738136d3",
+   "stored": {
+    "accept": false,
+    "fidelity": 3,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "quod nomen magis\noptime convenit ecclesie spirituali",
+      "severity": "misleads",
+      "what": "the page reads 'magis proprie' (contracted 'qprie'), not 'optime'"
+     },
+     {
+      "class": "O6",
+      "quote": "per totum mundum est diffusa\nseu diffusa",
+      "severity": "wrong_text",
+      "what": "the page reads 'est constituta seu diffusa'; 'constituta' is lost and 'diffusa' is doubled"
+     },
+     {
+      "class": "O6",
+      "quote": "vocatur.IHa\nhierusalem",
+      "severity": "misleads",
+      "what": "the page has 'Nam' (contracted), garbled here as 'IHa'"
+     },
+     {
+      "class": "O6",
+      "quote": "dans manere vnanimiter in se",
+      "severity": "cosmetic",
+      "what": "the page reads 'vnanimes in se'"
+     },
+     {
+      "class": "O6",
+      "quote": "regi deo sacrificia offertur",
+      "severity": "cosmetic",
+      "what": "the page reads 'offeruntur' (contracted)"
+     },
+     {
+      "class": "O6",
+      "quote": "Sicut enim corporali\nex congregans lapidibus construit",
+      "severity": "cosmetic",
+      "what": "the page reads 'corporalis ex congregatis lapidibus construitur'"
+     },
+     {
+      "class": "O6",
+      "quote": "spiritualis ex diversis hominibus congregat",
+      "severity": "cosmetic",
+      "what": "the page reads 'congregatur' (contracted)"
+     },
+     {
+      "class": "T6",
+      "quote": "Quandoque cenobium Quan\nsacrarium",
+      "severity": "cosmetic",
+      "what": "a line-end 'Quandoque' is cut short to 'Quan'"
+     },
+     {
+      "class": "O6",
+      "quote": "sponsa qua christus",
+      "severity": "cosmetic",
+      "what": "the page reads 'quam' (contracted 'quaʒ')"
+     }
+    ],
+    "judged_at": "2026-11-16T04:37:59.034Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69dea2564d19ec2e9ba763eb",
+   "book_id": "69dea2564d19ec2e9ba76384",
+   "page_number": 103,
+   "cell": "italian-lite",
+   "route": "lighton>agy-flash-low",
+   "lang": "Italian",
+   "stratum": "random",
+   "text_hash": "d409da86b843f474",
+   "sealed": false,
+   "prev_id": "69dea2564d19ec2e9ba763ea",
+   "next_id": "69dea2564d19ec2e9ba763ec",
+   "stored": {
+    "accept": true,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O16",
+      "quote": "<page-type>text</page-type>",
+      "severity": "cosmetic",
+      "what": "page is a music score, not running text"
+     },
+     {
+      "class": "E2",
+      "quote": "la mia vi - ta si - a la mia vi - ta si - a.\n\n*p*",
+      "severity": "cosmetic",
+      "what": "dynamic p moved: it opens each line on the page but sits after each line here"
+     },
+     {
+      "class": "E2",
+      "quote": "*p*",
+      "severity": "cosmetic",
+      "what": "f dynamics and the crescendo/diminuendo hairpins left out, though p is kept"
+     }
+    ],
+    "judged_at": "2026-10-29T01:34:57.189Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b51e4bcf111105c429a07d",
+   "book_id": "69b51e4bcf111105c429a045",
+   "page_number": 56,
+   "cell": "latin-lite",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "1bd97d9d815e74b6",
+   "sealed": false,
+   "prev_id": "69b51e4bcf111105c429a07c",
+   "next_id": "69b51e4bcf111105c429a07e",
+   "stored": {
+    "accept": true,
+    "fidelity": 5,
+    "defects": [
+     {
+      "class": "O11",
+      "quote": "<meta>violante</meta>",
+      "severity": "cosmetic",
+      "what": "catchword placed in a meta tag instead of being marked as the page's catchword"
+     },
+     {
+      "class": "D1",
+      "quote": "*sibi unitam possit*",
+      "severity": "cosmetic",
+      "what": "italics extended over 'possit', which is roman on the page"
+     }
+    ],
+    "judged_at": "2026-10-29T01:26:35.699Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b6462b18b87551bfc41505",
+   "book_id": "69b6462b18b87551bfc414ff",
+   "page_number": 6,
+   "cell": "latin-gpu-7263",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "e84a2aa3541d8fc7",
+   "sealed": false,
+   "prev_id": "69b6462b18b87551bfc41504",
+   "next_id": "69b6462b18b87551bfc41506",
+   "stored": {
+    "accept": true,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "ynidoneus",
+      "severity": "cosmetic",
+      "what": "the page reads 'inidoneus'; the initial 'y' is a misread"
+     },
+     {
+      "class": "E2",
+      "quote": "pluriſmum",
+      "severity": "cosmetic",
+      "what": "typo: an extra ſ in the expansion of 'plurimum' (abbreviated 'p̄limū' on the page)"
+     }
+    ],
+    "judged_at": "2026-10-28T20:52:19.947Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69af0cffbe5fc7f3635456a5",
+   "book_id": "69af0cffbe5fc7f36354567b",
+   "page_number": 42,
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "97a9f806bf276c17",
+   "sealed": false,
+   "prev_id": "69af0cffbe5fc7f3635456a4",
+   "next_id": "69af0cffbe5fc7f3635456a6",
+   "stored": {
+    "accept": true,
+    "fidelity": 5,
+    "defects": [
+     {
+      "class": "O8",
+      "quote": "fœcibus",
+      "severity": "cosmetic",
+      "what": "ligature normalised; the page appears to read 'fæcibus'"
+     }
+    ],
+    "judged_at": "2026-11-16T04:33:04.191Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b51e88768235dc65995177",
+   "book_id": "69b51e88768235dc659950db",
+   "page_number": 156,
+   "cell": "latin-lite",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "48312f03e37738dd",
+   "sealed": false,
+   "prev_id": "69b51e88768235dc65995176",
+   "next_id": "69b51e88768235dc65995178",
+   "stored": {
+    "accept": true,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O8",
+      "quote": "Reddere mercedem Unicuique secundum Con-",
+      "severity": "misleads",
+      "what": "the page prints 'ſavendum'; the candidate silently swaps in the expected word 'secundum'"
+     },
+     {
+      "class": "O8",
+      "quote": "nec demandare per",
+      "severity": "cosmetic",
+      "what": "the page reads 'demendare'; the candidate normalises it to 'demandare'"
+     }
+    ],
+    "judged_at": "2026-10-29T01:27:01.147Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b63b371c1c21a37384a7a3",
+   "book_id": "69b63b371c1c21a37384a796",
+   "page_number": 13,
+   "cell": "latin-gpu-7263",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "501fda3cd2de78a0",
+   "sealed": false,
+   "prev_id": "69b63b371c1c21a37384a7a2",
+   "next_id": "69b63b371c1c21a37384a7a4",
+   "stored": {
+    "accept": true,
+    "fidelity": 5,
+    "defects": [],
+    "judged_at": "2026-10-28T20:51:00.153Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b632761c1c21a373811199",
+   "book_id": "69b632761c1c21a373811188",
+   "page_number": 17,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "7f4c7920dc3a3de3",
+   "sealed": false,
+   "prev_id": "69b632761c1c21a373811198",
+   "next_id": "69b632761c1c21a37381119a",
+   "stored": {
+    "accept": false,
+    "fidelity": 3,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "vir lapis precipitans descendere posset",
+      "severity": "wrong_text",
+      "what": "page reads 'vix lapis per ipsam descendere posset'"
+     },
+     {
+      "class": "O7",
+      "quote": "Prouerb. xiiij",
+      "severity": "misleads",
+      "what": "page appears to read 'Prouerb. xx.'"
+     },
+     {
+      "class": "O6",
+      "quote": "referate celestes edes",
+      "severity": "misleads",
+      "what": "page reads 'celestes aditus'"
+     },
+     {
+      "class": "O6",
+      "quote": "Lirrex persarum",
+      "severity": "misleads",
+      "what": "page reads 'Cirus rex persarum'; the name is garbled into a non-word"
+     },
+     {
+      "class": "O5",
+      "quote": "interrogauit quos istorum dierum magis placeret",
+      "severity": "cosmetic",
+      "what": "page has 'quis ... dierum eis magis placeret'; 'eis' dropped"
+     },
+     {
+      "class": "O6",
+      "quote": "per que tribulatio patientis vite signatur",
+      "severity": "misleads",
+      "what": "page abbreviation reads 'presentis vite'"
+     },
+     {
+      "class": "O7",
+      "quote": "psalm. xlvj. Respiciat",
+      "severity": "wrong_text",
+      "what": "page cites 'Gen. xlvij.', not a psalm"
+     },
+     {
+      "class": "E2",
+      "quote": "honesto etiam obuitatu",
+      "severity": "cosmetic",
+      "what": "misspelled; page reads 'obuiatu'"
+     }
+    ],
+    "judged_at": "2026-11-16T04:35:59.239Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b6325a1c1c21a37380fff7",
+   "book_id": "69b6325a1c1c21a37380ffcd",
+   "page_number": 42,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "9c07b6c7487b38c2",
+   "sealed": false,
+   "prev_id": "69b6325a1c1c21a37380fff6",
+   "next_id": "69b6325a1c1c21a37380fff8",
+   "stored": {
+    "accept": false,
+    "fidelity": 3,
+    "defects": [
+     {
+      "class": "O16",
+      "quote": "<meta>catchword: sicut</meta>",
+      "severity": "misleads",
+      "what": "There is no catchword on this page, so the tag is made up."
+     },
+     {
+      "class": "O16",
+      "quote": "<sig>c</sig>",
+      "severity": "misleads",
+      "what": "No signature mark is visible on the leaf."
+     },
+     {
+      "class": "O8",
+      "quote": "pietatis necessitate ducte ad",
+      "severity": "cosmetic",
+      "what": "The page reads 'necessitudie'; the candidate swaps in the expected form."
+     },
+     {
+      "class": "O12",
+      "quote": "nisi per istum et praetoris, ut et ostendimus, ut. s. prox.",
+      "severity": "misleads",
+      "what": "Gloss lemma 'e Ostendimus' has lost its letter and been run into gloss d."
+     },
+     {
+      "class": "O6",
+      "quote": "Sed videtur cum quidam quartum ad cognitionem, non quartum ad remotionem; et dicit tamen esse speciale in legato a praeside consule",
+      "severity": "wrong_text",
+      "what": "Gloss b is misread. The page says 'Sed dicit quidam quantum... in legato a proconsule', so the candidate turns proconsul into praeses."
+     },
+     {
+      "class": "O6",
+      "quote": "illi ceterum a pretore mandatam habent iurisdictionem",
+      "severity": "misleads",
+      "what": "The page has 'illi cui a pretore mandata est iurisdictio'."
+     },
+     {
+      "class": "O6",
+      "quote": "committitur quasi esset tutor",
+      "severity": "wrong_text",
+      "what": "The page reads 'quasi esset iudex'."
+     },
+     {
+      "class": "O1",
+      "quote": "hoc non facit extrahit mariti actione iudicio mariti iure novo",
+      "severity": "wrong_text",
+      "what": "The page has 'sic sacrum est in arbitrio iudicis maxime iure novo'; the candidate's words are not there."
+     },
+     {
+      "class": "O6",
+      "quote": "tantum personae quandoque cuilibet legitimo, si sit removeri",
+      "severity": "misleads",
+      "what": "The page reads 'tam patrono quam cuilibet legitimo, si autem removeri'."
+     },
+     {
+      "class": "O1",
+      "quote": "C. ad legem corneli. de sicariis femina",
+      "severity": "misleads",
+      "what": "The page has only 'C. a. l. femina'; the expansion is invented."
+     },
+     {
+      "class": "O6",
+      "quote": "et sententia sic ut hic dicit, vel dicitur quandoque antequam exegerat",
+      "severity": "wrong_text",
+      "what": "The page reads 'ex vobis le. iij. ta. sed ex sententia... vel dic quod antequam gerat'."
+     },
+     {
+      "class": "O6",
+      "quote": "secundum quod per latam",
+      "severity": "misleads",
+      "what": "The page has 'secus si propter latam'. Dropping 'secus si' inverts the sense."
+     },
+     {
+      "class": "O6",
+      "quote": "nisi in dolo casu, primum",
+      "severity": "wrong_text",
+      "what": "The page reads 'nisi in duobus casibus, primus'."
+     },
+     {
+      "class": "O6",
+      "quote": "ꝗꝯ ēscripsit",
+      "severity": "cosmetic",
+      "what": "The page has 'q̄ꝫ scripsit'."
+     }
+    ],
+    "judged_at": "2026-11-16T04:34:37.970Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b632dd1c1c21a373814137",
+   "book_id": "69b632dd1c1c21a373814112",
+   "page_number": 37,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "d72c272578d08af9",
+   "sealed": false,
+   "prev_id": "69b632dd1c1c21a373814136",
+   "next_id": "69b632dd1c1c21a373814138",
+   "stored": {
+    "accept": true,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "Deiecidit ergo scilicet Helyzeus lignum",
+      "severity": "misleads",
+      "what": "the page reads 'Precedit' (praecidit, 'cut off'), not 'Deiecidit'"
+     },
+     {
+      "class": "O7",
+      "quote": "§.econtra.xxij q.fi.c.cōuenio2",
+      "severity": "misleads",
+      "what": "the page seems to read 'xxiij' (23), not 'xxij'; 'cōuenio2' garbles 'cōuenior.'"
+     },
+     {
+      "class": "E2",
+      "quote": "r.q.fi.ca.lege",
+      "severity": "cosmetic",
+      "what": "the Tironian 'et' sign (τ) is read as the letter 'r'"
+     }
+    ],
+    "judged_at": "2026-11-16T04:38:33.498Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b6325d1c1c21a3738100b3",
+   "book_id": "69b6325d1c1c21a3738100a7",
+   "page_number": 12,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "6ffde9bf0d3a92be",
+   "sealed": false,
+   "prev_id": "69b6325d1c1c21a3738100b2",
+   "next_id": "69b6325d1c1c21a3738100b4",
+   "stored": {
+    "accept": false,
+    "fidelity": 2,
+    "defects": [
+     {
+      "class": "O12",
+      "quote": "qui non diligit. §. item ut apostolus ait. unde doctores fides nostra est virtus",
+      "severity": "misleads",
+      "what": "This is the gloss continuing at the top of column 2, but it is tagged as main text under the rubric. The gloss is also split across margin blocks out of reading order."
+     },
+     {
+      "class": "O6",
+      "quote": "tene quod per papam ut in hac compilatione reperti extra de capitulis",
+      "severity": "wrong_text",
+      "what": "Garbled. The page reads 'tene quod dicitur j. de fide instru. c. pastoralis. Hic precipit papa ut in hac compilatione...'"
+     },
+     {
+      "class": "O6",
+      "quote": "quasi faceret mandati praepapatus",
+      "severity": "wrong_text",
+      "what": "The page has 'quia faciunt contra mandatum principis'."
+     },
+     {
+      "class": "O7",
+      "quote": "quis. 7. c. extra. q. i. generali",
+      "severity": "misleads",
+      "what": "The page has 'si quis. et xxv. q. i. generali'. The citation numeral is lost."
+     },
+     {
+      "class": "O6",
+      "quote": "et ordo in referat quia a fide sumpsit exordium",
+      "severity": "wrong_text",
+      "what": "The page has 'ordo nostre reparationis a fide sumpsit exordium'."
+     },
+     {
+      "class": "O6",
+      "quote": "Fides non multo modis dicitur. De fidei quoque id quod facit baptismi",
+      "severity": "wrong_text",
+      "what": "The page has 'Fides enim multis modis dicitur. Dicitur fides quandoque id quod facit baptismus'. The misreading inverts the sense."
+     },
+     {
+      "class": "O6",
+      "quote": "xlv. di. deinde",
+      "severity": "misleads",
+      "what": "The page has 'xlv. di. de iudeis'."
+     },
+     {
+      "class": "O6",
+      "quote": "pactum quod est hosti servanda extra de iureiurandi. sicut de fides conscientia",
+      "severity": "wrong_text",
+      "what": "The page has 'pactum quod etiam hosti servanda est. xxiii. q. i. noli. Item dicitur fides conscientia'. The citation is replaced."
+     },
+     {
+      "class": "O6",
+      "quote": "fides egras in actioibus",
+      "severity": "misleads",
+      "what": "The page has 'fides equitas in actionibus'."
+     },
+     {
+      "class": "O6",
+      "quote": "Spes autem fidei sunt duae",
+      "severity": "wrong_text",
+      "what": "The page has 'Species', not 'Spes'."
+     },
+     {
+      "class": "O7",
+      "quote": "Principales autem articuli fidei novem sunt. vij.",
+      "severity": "wrong_text",
+      "what": "The page gives seven articles ('vij'). 'novem' is invented."
+     },
+     {
+      "class": "O7",
+      "quote": "Sed quisdam theologos lux. vij. articuli fidei. praeparationis. apostolus quosdam hora istictu",
+      "severity": "wrong_text",
+      "what": "The page has 'Secundum quosdam theologos sunt xij articuli fidei propter xij apostolos qui eadem hora instinctu'. The numeral is wrong and the rest is garbled."
+     },
+     {
+      "class": "O6",
+      "quote": "per quibus ioannes in apocalipsi legit flumine",
+      "severity": "wrong_text",
+      "what": "The page has 'legitur flevisse'."
+     },
+     {
+      "class": "O6",
+      "quote": "forma impedimentum in celo tam terra rapud inferos",
+      "severity": "misleads",
+      "what": "The page has 'formam imprimentibus in celo et in terra et apud inferos'."
+     },
+     {
+      "class": "O6",
+      "quote": "7 per nullum test territi in violti athanasii",
+      "severity": "wrong_text",
+      "what": "The page has 'et penultimum est tertium symbolum athanasii'."
+     },
+     {
+      "class": "O6",
+      "quote": "Iura sunt modo quattuor ... sed remus est: particularium sunt",
+      "severity": "wrong_text",
+      "what": "The page has 'et ita sunt modo quattuor', followed by a struck-through 'sed verius est quod articuli xij tantum sunt'. The strike-through is not noted."
+     },
+     {
+      "class": "O6",
+      "quote": "fides est virtus qua quis credit quod diligit. charitas digniorem",
+      "severity": "misleads",
+      "what": "The page has 'fides est equitas qua quis credit quod diligit. charitas dignior est'."
+     },
+     {
+      "class": "O6",
+      "quote": "quia ordo fidei nostre debari non potest. 7 que verbo defficit fides supplet",
+      "severity": "wrong_text",
+      "what": "The page has 'probari non potest. et ubi ratio deficit fides supplet'."
+     },
+     {
+      "class": "O6",
+      "quote": "ut quod sermo format affectus sentiat",
+      "severity": "misleads",
+      "what": "The page has 'sermo sonat'."
+     },
+     {
+      "class": "O6",
+      "quote": "7 est fide de accusato",
+      "severity": "misleads",
+      "what": "The page has 'et est simile de accusato'."
+     },
+     {
+      "class": "O16",
+      "quote": "Illuminated initial F with decorative flourishing.",
+      "severity": "cosmetic",
+      "what": "The large pen-drawn bird in the lower margin is not mentioned."
+     }
+    ],
+    "judged_at": "2026-11-16T04:35:13.382Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "698fb9446b95eeda7d2d3b8c",
+   "book_id": "698fb9446b95eeda7d2d38b9",
+   "page_number": 723,
+   "cell": "latin-lite",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "e62f057346f1ffc7",
+   "sealed": false,
+   "prev_id": "698fb9446b95eeda7d2d3b8b",
+   "next_id": "698fb9446b95eeda7d2d3b8d",
+   "stored": {
+    "accept": true,
+    "fidelity": 5,
+    "defects": [
+     {
+      "class": "O8",
+      "quote": "Gomez. to. 3. c. 14. n. 8.",
+      "severity": "cosmetic",
+      "what": "the page spells it 'Gomes.' in several notes; the candidate normalises these to 'Gomez'"
+     },
+     {
+      "class": "O12",
+      "quote": "<margin>i *Ægid. Bellamera deciſ. 677.",
+      "severity": "cosmetic",
+      "what": "notes i, k and l are printed as footnotes below the text block, but the candidate tags them as marginalia"
+     },
+     {
+      "class": "E2",
+      "quote": "<vocab>vnctio extrema, Euchariſtia, Carnifex,",
+      "severity": "cosmetic",
+      "what": "an added vocabulary list that is not on the page"
+     }
+    ],
+    "judged_at": "2026-10-29T01:20:33.219Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b632b41c1c21a373812c94",
+   "book_id": "69b632b41c1c21a373812c8b",
+   "page_number": 9,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "02bfff5829acb901",
+   "sealed": false,
+   "prev_id": "69b632b41c1c21a373812c93",
+   "next_id": "69b632b41c1c21a373812c95",
+   "stored": {
+    "accept": true,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "lib. v. de phi=\nlatione phie.",
+      "severity": "misleads",
+      "what": "page has ꝯsolatione (consolatione philosophie); the candidate reads 'philatione', which is not a word"
+     },
+     {
+      "class": "O6",
+      "quote": "Sicut et anima appetens mouet",
+      "severity": "cosmetic",
+      "what": "page has 'eī' (enim), not 'et'"
+     },
+     {
+      "class": "O5",
+      "quote": "Et mirum est quod homines pfundi\nnon vident.",
+      "severity": "cosmetic",
+      "what": "the abbreviation after 'pfundi' (probably 'hoc') is dropped"
+     },
+     {
+      "class": "E2",
+      "quote": "### Capitulum .xij.\nErrores de celo et stellis.",
+      "severity": "cosmetic",
+      "what": "the page prints the heading line as 'Errores … Caplm .xij.' and the candidate swaps that order; the same happens for cap. xiii"
+     }
+    ],
+    "judged_at": "2026-11-16T04:37:01.036Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b6b41196dc15d4a16dd5d4",
+   "book_id": "69b6b41196dc15d4a16dd5c8",
+   "page_number": 12,
+   "cell": "latin-gpu-7263",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "1f74525b98e456bc",
+   "sealed": false,
+   "prev_id": "69b6b41196dc15d4a16dd5d3",
+   "next_id": "69b6b41196dc15d4a16dd5d5",
+   "stored": {
+    "accept": true,
+    "fidelity": 5,
+    "defects": [],
+    "judged_at": "2026-10-28T20:58:50.185Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b632c51c1c21a373813452",
+   "book_id": "69b632c51c1c21a37381342f",
+   "page_number": 35,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "a01cb141eccecd1c",
+   "sealed": false,
+   "prev_id": "69b632c51c1c21a373813451",
+   "next_id": "69b632c51c1c21a373813453",
+   "stored": {
+    "accept": false,
+    "fidelity": 3,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "§. demonibus ante finem",
+      "severity": "wrong_text",
+      "what": "page reads '§. denique ante finem'"
+     },
+     {
+      "class": "O7",
+      "quote": "Sacerdotes tui induantur iusticia. §. questio .j. §. dominus",
+      "severity": "misleads",
+      "what": "page has 'j. q. j. §. dominus' (causa 1, quaestio 1); the causa number became '§.'"
+     },
+     {
+      "class": "O7",
+      "quote": "xij. questio .j. capitulo .iiij.",
+      "severity": "misleads",
+      "what": "page reads 'ca. ij.'"
+     },
+     {
+      "class": "O7",
+      "quote": "Psalmo .CXXXIII.",
+      "severity": "misleads",
+      "what": "page heading is .CXXXIIII."
+     },
+     {
+      "class": "O7",
+      "quote": "xliij. distinctio capitulo quando",
+      "severity": "misleads",
+      "what": "page appears to read xliiij."
+     },
+     {
+      "class": "O7",
+      "quote": "xxxvij. distinctione capitulo omnes",
+      "severity": "misleads",
+      "what": "page appears to read xxxviij."
+     },
+     {
+      "class": "O6",
+      "quote": "predictio an. de electione",
+      "severity": "misleads",
+      "what": "page has 'p Jo. an.' (per Johannem Andreae); expanded wrongly"
+     },
+     {
+      "class": "O6",
+      "quote": "capitulo postquam qui sunt legiti",
+      "severity": "misleads",
+      "what": "page reads 'ca. p. qui fi. sint legiti.' (qui filii sint legitimi); mis-expanded"
+     },
+     {
+      "class": "O15",
+      "quote": "de expositionibus? in versiculo Christus",
+      "severity": "misleads",
+      "what": "a doubt mark sits inside the text, and the versicle word looks like 'q̄' (quam), not 'Christus'"
+     },
+     {
+      "class": "O6",
+      "quote": "Fiat filij eius orphaneti",
+      "severity": "cosmetic",
+      "what": "page reads 'orphani'"
+     },
+     {
+      "class": "O6",
+      "quote": "§. scrutetis.",
+      "severity": "cosmetic",
+      "what": "page reads 'scruteris'"
+     },
+     {
+      "class": "O6",
+      "quote": "capitulo vero. §. quod autem",
+      "severity": "cosmetic",
+      "what": "page has 'ca. q: vero' (quia vero); the 'q:' was dropped"
+     }
+    ],
+    "judged_at": "2026-11-16T04:37:39.985Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b51e13261c58d63664f2ca",
+   "book_id": "69b51e13261c58d63664f271",
+   "page_number": 89,
+   "cell": "italian-lite",
+   "route": "lighton>agy-flash-low",
+   "lang": "Italian",
+   "stratum": "random",
+   "text_hash": "18fa49ba6f3f6272",
+   "sealed": false,
+   "prev_id": "69b51e13261c58d63664f2c9",
+   "next_id": "69b51e13261c58d63664f2cb",
+   "stored": {
+    "accept": true,
+    "fidelity": 5,
+    "defects": [],
+    "judged_at": "2026-10-29T01:25:27.617Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69aebfc3e997cc01b0cab22a",
+   "book_id": "69aebfc3e997cc01b0caafe3",
+   "page_number": 583,
+   "cell": "italian-lite",
+   "route": "lighton>agy-flash-low",
+   "lang": "Italian",
+   "stratum": "random",
+   "text_hash": "46eff11b1fe767a7",
+   "sealed": false,
+   "prev_id": "69aebfc3e997cc01b0cab229",
+   "next_id": "69aebfc3e997cc01b0cab22b",
+   "stored": {
+    "accept": true,
+    "fidelity": 5,
+    "defects": [
+     {
+      "class": "O8",
+      "quote": "in l'ultima del S. Cosimo",
+      "severity": "cosmetic",
+      "what": "page prints 'l'vltima'; the candidate keeps v elsewhere ('vostre', 'Vinetia') but changed it to u here"
+     }
+    ],
+    "judged_at": "2026-10-29T01:25:00.930Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69904dd77d19f3f2aac1d546",
+   "book_id": "69904dd67d19f3f2aac1d49d",
+   "page_number": 169,
+   "cell": "latin-lite",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "188691f8d1ba44de",
+   "sealed": false,
+   "prev_id": "69904dd77d19f3f2aac1d545",
+   "next_id": "69904dd77d19f3f2aac1d547",
+   "stored": {
+    "accept": true,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "E2",
+      "quote": "holding a spherical wooden ball labelled A moving along the rim",
+      "severity": "cosmetic",
+      "what": "Image description is wrong: the engraving labels B, C, D and E, but the ball carries no A label and the E label is left out."
+     },
+     {
+      "class": "E2",
+      "quote": "*Triſmegiſtus ſermone ſuo ſecundo*",
+      "severity": "cosmetic",
+      "what": "Italics spread over 'ſuo', which is roman on the page."
+     }
+    ],
+    "judged_at": "2026-10-29T01:21:55.381Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b66b7fb3f4fc044157fae1",
+   "book_id": "69b66b7fb3f4fc044157fadb",
+   "page_number": 6,
+   "cell": "latin-gpu-7263",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "6cffd252917dabf6",
+   "sealed": false,
+   "prev_id": "69b66b7fb3f4fc044157fae0",
+   "next_id": "69b66b7fb3f4fc044157fae2",
+   "stored": {
+    "accept": false,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "Tentare, & lentè benè fragrans Ocymon ungue",
+      "severity": "misleads",
+      "what": "the page reads 'leni' (a gentle fingernail), not 'lentè' (slowly)"
+     },
+     {
+      "class": "O6",
+      "quote": "Iena Thuringiacâ quâ tangit flumina Salæ.",
+      "severity": "cosmetic",
+      "what": "the page has the genitive 'Thuringiacæ', not the ablative 'Thuringiacâ'"
+     }
+    ],
+    "judged_at": "2026-10-28T20:56:07.031Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69bd9cd86120d54bd03715f2",
+   "book_id": "69bd9cd86120d54bd037157c",
+   "page_number": 118,
+   "cell": "latin-lite",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "f4580cdfc57ea368",
+   "sealed": false,
+   "prev_id": "69bd9cd86120d54bd03715f1",
+   "next_id": "69bd9cd86120d54bd03715f3",
+   "stored": {
+    "accept": true,
+    "fidelity": 5,
+    "defects": [
+     {
+      "class": "O8",
+      "quote": "ex mercurio non ducunt",
+      "severity": "cosmetic",
+      "what": "The page has the abbreviation 'nõ'; the candidate expands it silently, although it keeps tildes elsewhere ('cõmixtione', 'dictũ')."
+     },
+     {
+      "class": "O8",
+      "quote": "Habet et electrum",
+      "severity": "cosmetic",
+      "what": "The page has 'electrũ'; the candidate expands it without saying so."
+     },
+     {
+      "class": "O8",
+      "quote": "secundum quod",
+      "severity": "cosmetic",
+      "what": "The page has the ꝙ abbreviation; the candidate expands it without saying so."
+     },
+     {
+      "class": "O12",
+      "quote": "<margin>Spiritus nõ\nliquãtur me\ntallice·</margin>",
+      "severity": "cosmetic",
+      "what": "On the page this note starts beside 'rum est substantia', one line before where the candidate puts it."
+     }
+    ],
+    "judged_at": "2026-10-29T01:28:56.866Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "6ad8550729618b77649acbba",
+   "book_id": "6ad854f929618b77649acae8",
+   "page_number": 210,
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "99f2d3c1ee94801e",
+   "sealed": false,
+   "prev_id": "6ad8550729618b77649acbb9",
+   "next_id": "6ad8550729618b77649acbbb",
+   "stored": {
+    "accept": true,
+    "fidelity": 5,
+    "defects": [
+     {
+      "class": "E2",
+      "quote": "Prãcticam",
+      "severity": "cosmetic",
+      "what": "the page's abbreviated P(r)acticam is rendered with an odd tilde on the a; the word is still clear"
+     },
+     {
+      "class": "O12",
+      "quote": "<margin><unclear>tr' q p' ur̃i</unclear></margin>",
+      "severity": "cosmetic",
+      "what": "the later-hand marginal scribble sits beside the 'monicon … in la' line but is placed one line too early; the reading is a guess, though it is marked unclear"
+     }
+    ],
+    "judged_at": "2026-11-16T04:43:07.738Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b632441c1c21a37380f362",
+   "book_id": "69b632441c1c21a37380f341",
+   "page_number": 33,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "1915bd7d62374966",
+   "sealed": false,
+   "prev_id": "69b632441c1c21a37380f361",
+   "next_id": "69b632441c1c21a37380f363",
+   "stored": {
+    "accept": false,
+    "fidelity": 3,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "Remanet cum tri-",
+      "severity": "wrong_text",
+      "what": "page reads 'et evadet cum tristicia'; 'Remanet' is not on the page"
+     },
+     {
+      "class": "O6",
+      "quote": "tota mirabilitas rerum traditur\nexperimentorum",
+      "severity": "wrong_text",
+      "what": "page reads 'rerum et radix experimentorum'; 'traditur' changes the sense"
+     },
+     {
+      "class": "O6",
+      "quote": "quando invicem conseruntur",
+      "severity": "cosmetic",
+      "what": "page reads 'conferuntur'"
+     },
+     {
+      "class": "O6",
+      "quote": "et iudicat per illud",
+      "severity": "cosmetic",
+      "what": "page reads 'iudicatur' (passive)"
+     },
+     {
+      "class": "O6",
+      "quote": "eorum ingenius",
+      "severity": "cosmetic",
+      "what": "page reads 'ingenium'"
+     },
+     {
+      "class": "O6",
+      "quote": "quam sunt re-",
+      "severity": "cosmetic",
+      "what": "page has 'que' (q with stroke) rather than 'quam'"
+     },
+     {
+      "class": "O11",
+      "quote": "catchword: ditate quod suum est. ex quo facit rem efficacem aliquam",
+      "severity": "cosmetic",
+      "what": "the last two body lines are repeated in meta and labelled as a catchword, which they are not"
+     }
+    ],
+    "judged_at": "2026-11-16T04:34:11.309Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69af0c30ca8f47eb1206acb0",
+   "book_id": "69af0c30ca8f47eb1206ac4a",
+   "page_number": 102,
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "238b03ad50d7ca6a",
+   "sealed": false,
+   "prev_id": "69af0c30ca8f47eb1206acaf",
+   "next_id": "69af0c30ca8f47eb1206acb1",
+   "stored": {
+    "accept": true,
+    "fidelity": 5,
+    "defects": [],
+    "judged_at": "2026-11-16T04:32:52.781Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "6990527f8d19cbc90d9d65f4",
+   "book_id": "6990527e8d19cbc90d9d6456",
+   "page_number": 414,
+   "cell": "latin-lite",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "b8d09e8d887b4a3a",
+   "sealed": false,
+   "prev_id": "6990527f8d19cbc90d9d65f3",
+   "next_id": "6990527f8d19cbc90d9d65f5",
+   "stored": {
+    "accept": true,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O10",
+      "quote": "ἑριγμάτῶ",
+      "severity": "misleads",
+      "what": "Greek word for 'gregis' is garbled into a non-word; the print reads approximately θρέμματος"
+     },
+     {
+      "class": "O10",
+      "quote": "Τόνδε ἥλιον, καὶ σελήνην",
+      "severity": "cosmetic",
+      "what": "the καὶ abbreviation before τόνδε is dropped"
+     }
+    ],
+    "judged_at": "2026-10-29T01:23:18.008Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b632f11c1c21a373814c5f",
+   "book_id": "69b632f11c1c21a373814c56",
+   "page_number": 9,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "093a887f392307d1",
+   "sealed": false,
+   "prev_id": "69b632f11c1c21a373814c5e",
+   "next_id": "69b632f11c1c21a373814c60",
+   "stored": {
+    "accept": false,
+    "fidelity": 3,
+    "defects": [
+     {
+      "class": "O7",
+      "quote": "Commissio de diuortio xxj lvj·",
+      "severity": "wrong_text",
+      "what": "the folio here reads xxij on the page; the next entry (per edictum, lvij) also seems to read xxij, not xxj"
+     },
+     {
+      "class": "O7",
+      "quote": "reseruata propter familiarem cardinalis xxij lx",
+      "severity": "wrong_text",
+      "what": "the folios for lviij–lxiij look one step higher on the page (xxiij, then xxiiij); the candidate never reaches xxiiij and jumps from xxiij to xxv"
+     },
+     {
+      "class": "O7",
+      "quote": "Commissio gratie Si neutri causa commissa,pro non possessore xxvj lxxij",
+      "severity": "wrong_text",
+      "what": "the title number is lxxiij; the candidate repeats lxxij from the line above"
+     },
+     {
+      "class": "O7",
+      "quote": "alijs iudicibus remittendo xxi xcij",
+      "severity": "wrong_text",
+      "what": "the folio is xxix, not xxi"
+     },
+     {
+      "class": "O7",
+      "quote": "Commissio taxationis expensarum duntaxat xxix xciij·",
+      "severity": "wrong_text",
+      "what": "the page reads xxx xciiij; the candidate copies both numbers from the line above"
+     },
+     {
+      "class": "O7",
+      "quote": "debita fallitorum in banchariorum etcetera xxx xcvij",
+      "severity": "wrong_text",
+      "what": "the title number is xcviij, not xcvij"
+     },
+     {
+      "class": "O6",
+      "quote": "Commissio priuationis mater ostensionem execrabilis",
+      "severity": "misleads",
+      "what": "the abbreviation for iuxta is misread as 'mater'"
+     },
+     {
+      "class": "O6",
+      "quote": "regula de non permittendo causam",
+      "severity": "misleads",
+      "what": "the page reads committendo (ꝯmittẽdo)"
+     },
+     {
+      "class": "E2",
+      "quote": "debita fallitorum in banchariorum",
+      "severity": "misleads",
+      "what": "added word: there is no 'in' on the page"
+     },
+     {
+      "class": "O8",
+      "quote": "per capitulo",
+      "severity": "cosmetic",
+      "what": "the abbreviation for pro is expanded as per"
+     }
+    ],
+    "judged_at": "2026-11-16T04:39:52.199Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69f73acc2a34140ad1d004a3",
+   "book_id": "69c80aee6c6f3cc53c8465ce",
+   "page_number": 655,
+   "cell": "italian-lite",
+   "route": "lighton>agy-flash-low",
+   "lang": "Italian",
+   "stratum": "random",
+   "text_hash": "33340f9cabcfc099",
+   "sealed": false,
+   "prev_id": "69f73acc2a34140ad1d004a2",
+   "next_id": "69f73acc2a34140ad1d004a8",
+   "stored": {
+    "accept": true,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O8",
+      "quote": "me non riprendo",
+      "severity": "cosmetic",
+      "what": "The page misprints 'ripreado' in the verse; the candidate silently corrects it to 'riprendo'."
+     },
+     {
+      "class": "O12",
+      "quote": "<margin>VELL.</margin>\nIn tra due cibi distanti, e mouenti",
+      "severity": "cosmetic",
+      "what": "A second 'VELL.' marker in the left margin (beside 'Similmente vn'agnello') is dropped; only the right-column one is kept."
+     },
+     {
+      "class": "O14",
+      "quote": "labelled above with letters D and B",
+      "severity": "cosmetic",
+      "what": "The woodcut also carries the label 'LVNA' at the top, which is left out of both the description and the insert."
+     },
+     {
+      "class": "E2",
+      "quote": "Decorative woodcut initial I with foliage and strapwork.",
+      "severity": "cosmetic",
+      "what": "The initial is described loosely: it shows figures or animals, not just foliage and strapwork."
+     }
+    ],
+    "judged_at": "2026-10-29T01:29:13.898Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69a5b9a7d76b98f272fcf60c",
+   "book_id": "69a5b9a7d76b98f272fcf382",
+   "page_number": 650,
+   "cell": "italian-lite",
+   "route": "lighton>agy-flash-low",
+   "lang": "Italian",
+   "stratum": "random",
+   "text_hash": "51eded34e9bb1b81",
+   "sealed": false,
+   "prev_id": "69a5b9a7d76b98f272fcf60b",
+   "next_id": "69a5b9a7d76b98f272fcf60d",
+   "stored": {
+    "accept": true,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O8",
+      "quote": "sopra un medesimo polo",
+      "severity": "cosmetic",
+      "what": "page reads 'medesmo'; the spelling was normalised to 'medesimo'"
+     },
+     {
+      "class": "O8",
+      "quote": "nel medesimo tempo",
+      "severity": "cosmetic",
+      "what": "page reads 'medesmo tēpo'; the spelling was normalised to 'medesimo' and the abbreviation silently expanded"
+     }
+    ],
+    "judged_at": "2026-10-29T01:24:03.451Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69d37046378e9d18b5fc2e20",
+   "book_id": "69c86df86c6f3cc53c856ded",
+   "page_number": 9,
+   "cell": "latin-lite",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "0c9a6a35f2ecf66e",
+   "sealed": false,
+   "prev_id": "69d37046378e9d18b5fc2e1f",
+   "next_id": "69d37046378e9d18b5fc2e21",
+   "stored": {
+    "accept": true,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "cum sibi\ncharioribus benignæ",
+      "severity": "misleads",
+      "what": "page reads 'clarioribus' (more illustrious), not 'charioribus' (dearer)"
+     }
+    ],
+    "judged_at": "2026-10-29T01:31:33.829Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69de994c1b234a773e43a7fb",
+   "book_id": "69de994c1b234a773e43a72e",
+   "page_number": 205,
+   "cell": "italian-lite",
+   "route": "lighton>agy-flash-low",
+   "lang": "Italian",
+   "stratum": "random",
+   "text_hash": "0177164ff3c77f71",
+   "sealed": false,
+   "prev_id": "69de994c1b234a773e43a7fa",
+   "next_id": "69de994c1b234a773e43a7fc",
+   "stored": {
+    "accept": true,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O8",
+      "quote": "sarà vostra moglie subito arriva suo Padre",
+      "severity": "cosmetic",
+      "what": "page reads 'arriua' (twice, lines 2 and 4); the candidate changes it to 'arriva' here but keeps 'arriua' later on the page"
+     }
+    ],
+    "judged_at": "2026-10-29T01:33:52.400Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69904fb27d19f3f2aac1d62f",
+   "book_id": "69904fb17d19f3f2aac1d59a",
+   "page_number": 149,
+   "cell": "italian-lite",
+   "route": "lighton>agy-flash-low",
+   "lang": "Italian",
+   "stratum": "random",
+   "text_hash": "1ac9467fed15d0c4",
+   "sealed": false,
+   "prev_id": "69904fb27d19f3f2aac1d62e",
+   "next_id": "69904fb27d19f3f2aac1d630",
+   "stored": {
+    "accept": true,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "E2",
+      "quote": "congregrarono",
+      "severity": "cosmetic",
+      "what": "typo: the page reads 'congregarono'; the candidate adds an extra 'r'"
+     }
+    ],
+    "judged_at": "2026-10-29T01:22:09.185Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b632ef1c1c21a373814a49",
+   "book_id": "69b632ef1c1c21a373814a22",
+   "page_number": 39,
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "bc354bac7d1df486",
+   "sealed": false,
+   "prev_id": "69b632ef1c1c21a373814a48",
+   "next_id": "69b632ef1c1c21a373814a4a",
+   "stored": {
+    "accept": true,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "Futoritatē ponit",
+      "severity": "cosmetic",
+      "what": "the page reads 'Autoritatē'; the initial letter was misread"
+     },
+     {
+      "class": "O6",
+      "quote": "Mon ideo tamen",
+      "severity": "cosmetic",
+      "what": "the page reads 'Non ideo'"
+     },
+     {
+      "class": "O5",
+      "quote": "sicut sapientia pater dicitur",
+      "severity": "cosmetic",
+      "what": "drops 'et' before 'pater' (page: 'sapia & pater')"
+     },
+     {
+      "class": "O12",
+      "quote": "<margin>Responsio</margin>conuenienter",
+      "severity": "cosmetic",
+      "what": "the marginal note is anchored two lines late; on the page it stands beside '& filius & spūssanctus. & simul omnes una'"
+     }
+    ],
+    "judged_at": "2026-11-16T04:39:24.845Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b6a41d080b19f98fd1de3b",
+   "book_id": "69b6a41d080b19f98fd1de30",
+   "page_number": 11,
+   "cell": "latin-gpu-7263",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "77a8b381272461b4",
+   "sealed": false,
+   "prev_id": "69b6a41d080b19f98fd1de3a",
+   "next_id": "69b6a41d080b19f98fd1de3c",
+   "stored": {
+    "accept": true,
+    "fidelity": 5,
+    "defects": [],
+    "judged_at": "2026-10-28T20:57:37.383Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b632f61c1c21a373814f0e",
+   "book_id": "69b632f61c1c21a373814ed8",
+   "page_number": 54,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "74e0df9b59b0a526",
+   "sealed": false,
+   "prev_id": "69b632f61c1c21a373814f0d",
+   "next_id": "69b632f61c1c21a373814f0f",
+   "stored": {
+    "accept": true,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "Nec me oculo me vidit suscipiens predicatores meos",
+      "severity": "misleads",
+      "what": "page reads 'Nec oculus me vidit sed recipiens predicatores meos'; extra 'me', wrong case, 'sed' dropped, verb changed"
+     },
+     {
+      "class": "O6",
+      "quote": "Claudifacti sunt",
+      "severity": "cosmetic",
+      "what": "page reads 'Claudi effecti sunt'"
+     },
+     {
+      "class": "O6",
+      "quote": "subiciendo populos sub me",
+      "severity": "cosmetic",
+      "what": "page reads 'subdendo' (subdēdo), not 'subiciendo'"
+     }
+    ],
+    "judged_at": "2026-11-16T04:40:07.329Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b6477c18b87551bfc4cb9a",
+   "book_id": "69b6477c18b87551bfc4cb92",
+   "page_number": 8,
+   "cell": "latin-gpu-7263",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "09ec2b2f45ef451c",
+   "sealed": false,
+   "prev_id": "69b6477c18b87551bfc4cb99",
+   "next_id": "69b6477c18b87551bfc4cb9b",
+   "stored": {
+    "accept": true,
+    "fidelity": 5,
+    "defects": [
+     {
+      "class": "O8",
+      "quote": "De proportionibus in arithmetrica",
+      "severity": "cosmetic",
+      "what": "page reads 'arismetrica' (ari smetrica); spelling normalised"
+     }
+    ],
+    "judged_at": "2026-10-28T20:52:35.571Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b632671c1c21a37381077e",
+   "book_id": "69b632671c1c21a373810760",
+   "page_number": 30,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "0847dfd13b4e903d",
+   "sealed": false,
+   "prev_id": "69b632671c1c21a37381077d",
+   "next_id": "69b632671c1c21a37381077f",
+   "stored": {
+    "accept": false,
+    "fidelity": 2,
+    "defects": [
+     {
+      "class": "O12",
+      "quote": "ter phisiologus ab hereticis scriptus ? et ibi abusoriose postgnatus apocrifus .",
+      "severity": "misleads",
+      "what": "Column 1 opens with this end-of-D.15 list of apocrypha, above the Distinctio xvi rubric, but the candidate puts it last, after the right-margin gloss. The reading order is broken."
+     },
+     {
+      "class": "O5",
+      "quote": "<image-desc size=\"small\" type=\"decorative\" significance=\"low\">Decorated initial P</image-desc>\nPostmodum",
+      "severity": "misleads",
+      "what": "The red rubric 'Distinctio .xvi.' in column 1, which starts the new distinction, is dropped."
+     },
+     {
+      "class": "O6",
+      "quote": "Postmodum canonibus apostolorum dempto rege postpositis . sicut quasdam alias leges runt dicuntur esse translatis sunt quinquaginta",
+      "severity": "wrong_text",
+      "what": "The page reads 'Apostolorum canones qui per clementem ro. pon[tificem]... sicut quidam asserunt dicuntur esse translati sunt quinquaginta'. The candidate's version is garbled and partly invented."
+     },
+     {
+      "class": "O6",
+      "quote": "Iste leo papa . nonus secundum epistolam",
+      "severity": "misleads",
+      "what": "The page has 'Item leo pa. nonus'."
+     },
+     {
+      "class": "O6",
+      "quote": "Sido? cur respillectori que suo suo Propositoque auctectoritatem apostolis apponimus?",
+      "severity": "wrong_text",
+      "what": "The page has 'Isidorus [christi] lectori conservo suo... Propter eorum auctoritatem ceteris conciliis preponimus canones'. The candidate's version is nonsense."
+     },
+     {
+      "class": "O6",
+      "quote": "Sed dubitatur terra an canones conscripserit",
+      "severity": "misleads",
+      "what": "The page has 'de ea an canones'."
+     },
+     {
+      "class": "O6",
+      "quote": "Altero librum continentem canones sancte synodi serete patriarcha viris",
+      "severity": "wrong_text",
+      "what": "The page has 'Habeo librum ... sancte synodi sexte patriarcha dixit'."
+     },
+     {
+      "class": "O6",
+      "quote": "Qui . n . sub phatino in synodo fuerunt",
+      "severity": "misleads",
+      "what": "The page has 'sub constantino'."
+     },
+     {
+      "class": "O6",
+      "quote": "ac sermones apostolorum corpori a sancto clemente vsque ad sextam filyuestrum",
+      "severity": "misleads",
+      "what": "The page has 'decreta presulum apostolicorum a sancto clemente usque ad sanctum silvestrum'."
+     },
+     {
+      "class": "O6",
+      "quote": "¶ Alio volumine . quod dicitur ceseat vnam tantum",
+      "severity": "misleads",
+      "what": "The page has 'Habeo volun[tatem]... quidam dicebant vnam'."
+     },
+     {
+      "class": "O6",
+      "quote": "Dece bis filia que scripsit magus nicolaus alexrindus marchio",
+      "severity": "misleads",
+      "what": "The page has 'Hec et his similia que ... symon magus nicolaus cherindus marchion'."
+     },
+     {
+      "class": "O6",
+      "quote": "non tamen quia ponit quaedam dicitur sexta sed ob hoc apostolorum non soluit",
+      "severity": "misleads",
+      "what": "Many misreadings in the left-margin gloss: 'non gratia ponit [contra]rietatem de canonibus apostolorum quam non soluit'."
+     },
+     {
+      "class": "O6",
+      "quote": "Omnis his aliis solutio dicitur quod non diciturnt fuisse",
+      "severity": "misleads",
+      "what": "Garbled right-margin gloss: 'Omissis aliis solutionibus dic quod non contradicunt sibi'."
+     }
+    ],
+    "judged_at": "2026-11-16T04:35:37.951Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b632f91c1c21a373815384",
+   "book_id": "69b632f91c1c21a373815366",
+   "page_number": 30,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "0e2bcae95ebe7651",
+   "sealed": false,
+   "prev_id": "69b632f91c1c21a373815383",
+   "next_id": "69b632f91c1c21a373815385",
+   "stored": {
+    "accept": false,
+    "fidelity": 3,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "in anima: quando ipsa sit beata",
+      "severity": "misleads",
+      "what": "the page has 'qn' = quin (without), not 'quando'"
+     },
+     {
+      "class": "O6",
+      "quote": "sed formaliter ipsa est beata",
+      "severity": "misleads",
+      "what": "the page has 'g' = ergo, not 'sed'"
+     },
+     {
+      "class": "O6",
+      "quote": "realiter distincti potest potest poni",
+      "severity": "wrong_text",
+      "what": "the page has 'prior potest poni'; the candidate repeats 'potest' and loses 'prior'"
+     },
+     {
+      "class": "O6",
+      "quote": "est esse intuitiua",
+      "severity": "misleads",
+      "what": "the page has 'dr' = dicitur esse"
+     },
+     {
+      "class": "O7",
+      "quote": "per 3 propositionem prius acceptam",
+      "severity": "misleads",
+      "what": "the page has 'sicut p3 p propositionem' = patet per; the '3' is a misread abbreviation"
+     },
+     {
+      "class": "O7",
+      "quote": "Genesis. vij.",
+      "severity": "misleads",
+      "what": "the page appears to read 'vj.'"
+     },
+     {
+      "class": "O6",
+      "quote": "sed posito actu intellectus: necessario ponitur beatitudo",
+      "severity": "misleads",
+      "what": "the page has 'g' = ergo, not 'sed'"
+     },
+     {
+      "class": "O6",
+      "quote": "essentiales sed deuiise",
+      "severity": "misleads",
+      "what": "the page has 'contra se diuise'; the candidate's words are garbled"
+     },
+     {
+      "class": "O5",
+      "quote": "est nobilius eo quod cadit",
+      "severity": "misleads",
+      "what": "drops 'omni' (nobilius omni eo quod)"
+     },
+     {
+      "class": "O5",
+      "quote": "Paragraphus Alij sunt quod di-",
+      "severity": "cosmetic",
+      "what": "drops 'autem' (Alij autem sunt qui di-)"
+     },
+     {
+      "class": "O6",
+      "quote": "que sunt illis que cognoscunt",
+      "severity": "misleads",
+      "what": "the page has 'insunt'"
+     },
+     {
+      "class": "O6",
+      "quote": "sicut supra dixi",
+      "severity": "cosmetic",
+      "what": "the page has 'superius'"
+     },
+     {
+      "class": "E2",
+      "quote": "in eodem oblecto",
+      "severity": "cosmetic",
+      "what": "typo for obiecto"
+     },
+     {
+      "class": "E2",
+      "quote": "contradictoxie",
+      "severity": "cosmetic",
+      "what": "typo for contradictorie"
+     },
+     {
+      "class": "E2",
+      "quote": "exntiam terminatis",
+      "severity": "cosmetic",
+      "what": "abbreviation left half-expanded (existentiam terminantis)"
+     }
+    ],
+    "judged_at": "2026-11-16T04:40:33.919Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69dbc7d71040d1d5e2094b38",
+   "book_id": "69dbc7d71040d1d5e2094b24",
+   "page_number": 20,
+   "cell": "latin-lite",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "fe5f0f81d6077b08",
+   "sealed": false,
+   "prev_id": "69dbc7d71040d1d5e2094b37",
+   "next_id": "69dbc7d71040d1d5e2094b39",
+   "stored": {
+    "accept": false,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "fluminis assumptionē",
+      "severity": "wrong_text",
+      "what": "page has ɔsumptionē (consumptionem); the con-abbreviation was read as 'as', which changes the sense"
+     },
+     {
+      "class": "O6",
+      "quote": "casuz quoqueobustionis",
+      "severity": "misleads",
+      "what": "page reads quoqz ɔbustionis (quoque combustionis); the con/com sign is dropped and the words are run together, giving a non-word"
+     },
+     {
+      "class": "O12",
+      "quote": "Sol",
+      "severity": "cosmetic",
+      "what": "red paragraph mark printed before the caption 'Sol' is left out"
+     }
+    ],
+    "judged_at": "2026-10-29T01:32:53.869Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b632ea1c1c21a373814881",
+   "book_id": "69b632ea1c1c21a37381487c",
+   "page_number": 5,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "52d4cdb3efe8e5a7",
+   "sealed": false,
+   "prev_id": "69b632ea1c1c21a373814880",
+   "next_id": "69b632ea1c1c21a373814882",
+   "stored": {
+    "accept": false,
+    "fidelity": 3,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "magis eligentes sententiam suam non corrigere puerperam",
+      "severity": "wrong_text",
+      "what": "page reads 'puersam' (peruersam, 'perverse'); 'puerperam' ('woman in childbirth') is a different word and makes no sense here"
+     },
+     {
+      "class": "O6",
+      "quote": "Istis hec inueniuntur in corpore",
+      "severity": "wrong_text",
+      "what": "page has 'ſ; tñ' (sed tamen, 'but still'), not 'Istis'"
+     },
+     {
+      "class": "O6",
+      "quote": "puto oportet vt nouerit",
+      "severity": "misleads",
+      "what": "page has 'pu⁹' (prius, 'first'), not 'puto' ('I think')"
+     },
+     {
+      "class": "O6",
+      "quote": "Vbi perniciosus et inanius",
+      "severity": "misleads",
+      "what": "page has 'Vñ pniciosi⁹' (Unde perniciosius, 'hence more harmfully'); candidate has 'Vbi' ('where') and the wrong word form"
+     },
+     {
+      "class": "O5",
+      "quote": "nec in facto prodito spiritu",
+      "severity": "cosmetic",
+      "what": "dropped the 'et' (written as ⁊) between facto and prodito"
+     },
+     {
+      "class": "E2",
+      "quote": "Sunt quidem alij",
+      "severity": "cosmetic",
+      "what": "page has 'qdā' (quidam, 'certain others'), not quidem"
+     }
+    ],
+    "judged_at": "2026-11-16T04:39:08.938Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b63c911c1c21a373854584",
+   "book_id": "69b63c911c1c21a37385457d",
+   "page_number": 7,
+   "cell": "latin-gpu-7263",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "c7cb4320b899f375",
+   "sealed": false,
+   "prev_id": "69b63c911c1c21a373854583",
+   "next_id": "69b63c911c1c21a373854585",
+   "stored": {
+    "accept": false,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "me puerum huc maioreſque meos",
+      "severity": "wrong_text",
+      "what": "the page reads 'adhuc' (\"still, even then\"); the candidate has 'huc' (\"hither\"), a different word that breaks the sense"
+     }
+    ],
+    "judged_at": "2026-10-28T20:51:29.394Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69bf61c276287c6679d5f516",
+   "book_id": "69bf61c276287c6679d5f4d7",
+   "page_number": 63,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "stratum": "random",
+   "text_hash": "9e63e691bf346030",
+   "sealed": false,
+   "prev_id": "69bf61c276287c6679d5f515",
+   "next_id": "69bf61c276287c6679d5f517",
+   "stored": {
+    "accept": false,
+    "fidelity": 3,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "administratis onem domi habet",
+      "severity": "misleads",
+      "what": "page reads 'doli' (the deceit), not 'domi'"
+     },
+     {
+      "class": "O6",
+      "quote": "vbi fides prope cauri lio ponitur",
+      "severity": "wrong_text",
+      "what": "garbled; page reads 'pro ope et auxilio'"
+     },
+     {
+      "class": "O6",
+      "quote": "summum bonum bere f. omne. s. Glycerio",
+      "severity": "misleads",
+      "what": "page reads 'here i. domine', garbled into 'f. omne'"
+     },
+     {
+      "class": "O6",
+      "quote": "vix in quovis loco paratus",
+      "severity": "misleads",
+      "what": "page reads 'vir(um)… paratum'; 'vix' and 'paratus' are misreadings"
+     },
+     {
+      "class": "O6",
+      "quote": "Uex ex ea nunc misera",
+      "severity": "cosmetic",
+      "what": "abbreviation for 'verum' left unexpanded and garbled"
+     },
+     {
+      "class": "O6",
+      "quote": "criquibusque b ara coronatur",
+      "severity": "wrong_text",
+      "what": "page reads 'ex quibus hec ara'"
+     },
+     {
+      "class": "O6",
+      "quote": "gestu stomacbatis best verbenas",
+      "severity": "misleads",
+      "what": "garbled 'stomachantis h(oc) est'"
+     },
+     {
+      "class": "O6",
+      "quote": "tumet re tatologia",
+      "severity": "misleads",
+      "what": "page reads 'tumet et tautologia'"
+     },
+     {
+      "class": "O6",
+      "quote": "suscepturus ricboaturus",
+      "severity": "cosmetic",
+      "what": "page reads 'et inchoaturus'"
+     },
+     {
+      "class": "O6",
+      "quote": "velociter spatim praepositum",
+      "severity": "misleads",
+      "what": "garbled reading of 'spatium propositi'"
+     },
+     {
+      "class": "O6",
+      "quote": "Nilne esse proprium",
+      "severity": "cosmetic",
+      "what": "page reads 'Nihilne'"
+     },
+     {
+      "class": "O6",
+      "quote": "nihil hebeo",
+      "severity": "cosmetic",
+      "what": "page reads 'habeo'"
+     },
+     {
+      "class": "O6",
+      "quote": "vex. i. sed quem dolorem",
+      "severity": "cosmetic",
+      "what": "lemma garbled"
+     }
+    ],
+    "judged_at": "2026-11-16T04:42:55.492Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b6321a1c1c21a37380d660",
+   "book_id": "69b6321a1c1c21a37380d64a",
+   "page_number": 22,
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "lang": "Latin",
+   "stratum": "flagged",
+   "text_hash": "3ebb13cae2203de7",
+   "sealed": false,
+   "prev_id": "69b6321a1c1c21a37380d65f",
+   "next_id": "69b6321a1c1c21a37380d661",
+   "stored": {
+    "accept": false,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "deliciosus regis eterni comparatus",
+      "severity": "misleads",
+      "what": "page has the abbreviation p̄parat⁹ = 'preparatus' (prepared); the candidate reads 'comparatus' (compared)"
+     },
+     {
+      "class": "O8",
+      "quote": "Ave maria gratia plena Dominus tecum.",
+      "severity": "cosmetic",
+      "what": "page prints only 'D. &c.'; the candidate fills in the familiar rest of the prayer"
+     }
+    ],
+    "judged_at": "2026-11-09T03:24:55.576Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b6321c1c1c21a37380d9e3",
+   "book_id": "69b6321c1c1c21a37380d92e",
+   "page_number": 181,
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "lang": "Latin",
+   "stratum": "flagged",
+   "text_hash": "17342418ffc564c7",
+   "sealed": false,
+   "prev_id": "69b6321c1c1c21a37380d9e2",
+   "next_id": "69b6321c1c1c21a37380d9e4",
+   "stored": {
+    "accept": false,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O7",
+      "quote": "cirogee 20.",
+      "severity": "misleads",
+      "what": "The page reads 'cirogre zc.' (the abbreviation for 'etc.'). The candidate misreads 'cirogre' and turns the 'etc.' sign into the numeral 20, which is not on the page."
+     },
+     {
+      "class": "O6",
+      "quote": "Droprietas",
+      "severity": "cosmetic",
+      "what": "The page has 'Proprietas'; the initial P was misread as D."
+     },
+     {
+      "class": "O6",
+      "quote": "Oãdecta",
+      "severity": "misleads",
+      "what": "The page has 'Pãdecta' (Pandecta), the source citation. The misread P hides the reference."
+     },
+     {
+      "class": "O6",
+      "quote": "cepax munctũ",
+      "severity": "cosmetic",
+      "what": "The page reads 'cepaꝝ' (ceparum) followed by 'munctũ'. The candidate renders the -rum abbreviation as an x."
+     },
+     {
+      "class": "O6",
+      "quote": "afmaticis",
+      "severity": "cosmetic",
+      "what": "The long s was read as f; the word is 'asmaticis'."
+     },
+     {
+      "class": "O16",
+      "quote": "ceparum, ... cirogre, Pandecta",
+      "severity": "cosmetic",
+      "what": "The vocab list gives readings ('ceparum', 'cirogre', 'Pandecta') that differ from the candidate's own body text."
+     }
+    ],
+    "judged_at": "2026-11-09T04:15:34.060Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b632261c1c21a37380dd92",
+   "book_id": "69b632261c1c21a37380dd7e",
+   "page_number": 20,
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "lang": "Latin",
+   "stratum": "flagged",
+   "text_hash": "b4048cd55c545924",
+   "sealed": false,
+   "prev_id": "69b632261c1c21a37380dd91",
+   "next_id": "69b632261c1c21a37380dd93",
+   "stored": {
+    "accept": false,
+    "fidelity": 3,
+    "defects": [
+     {
+      "class": "O7",
+      "quote": "iuste. onica.rxy.b. iij. cir. prin.",
+      "severity": "wrong_text",
+      "what": "garbled: the page reads 'iuste. dñica. xxj. s. iij. cir. pn.'; 'dominica' is broken and the sermon number xxj comes out as 'rxy'"
+     },
+     {
+      "class": "O7",
+      "quote": "<insert>ij. s. j. cir. prin.</insert>",
+      "severity": "misleads",
+      "what": "the page reads 'xj. s. j.' for the dominica number, not 'ij'"
+     },
+     {
+      "class": "O7",
+      "quote": "dōminica. vj. post tri. s. s. circa medium",
+      "severity": "misleads",
+      "what": "the sermon number is 's. ij.' on the page; 's. s.' drops the numeral"
+     },
+     {
+      "class": "O6",
+      "quote": "Oratio clamorosa quomodo fit",
+      "severity": "cosmetic",
+      "what": "the page prints 'clamosa'"
+     }
+    ],
+    "judged_at": "2026-11-09T03:51:13.257Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b631e51c1c21a37380b86d",
+   "book_id": "69b631e51c1c21a37380b84d",
+   "page_number": 32,
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "lang": "Latin",
+   "stratum": "flagged",
+   "text_hash": "c5a6b4d5153d7137",
+   "sealed": false,
+   "prev_id": "69b631e51c1c21a37380b86c",
+   "next_id": "69b631e51c1c21a37380b86e",
+   "stored": {
+    "accept": false,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "E2",
+      "quote": "Becũdo",
+      "severity": "cosmetic",
+      "what": "Leftover OCR garble: the page reads 'Secũdo' (Secundo)."
+     },
+     {
+      "class": "O6",
+      "quote": "iudicio meli' vicenciũ",
+      "severity": "misleads",
+      "what": "The page reads 'dicenciũ' (dicencium), not a nonsense word."
+     },
+     {
+      "class": "E2",
+      "quote": "punctuo",
+      "severity": "cosmetic",
+      "what": "The page reads 'punctus'."
+     },
+     {
+      "class": "O6",
+      "quote": "non sit oño tbeſauri spiri=",
+      "severity": "misleads",
+      "what": "Garbled; the page reads 'dñs thesauri' (dominus thesauri)."
+     },
+     {
+      "class": "O7",
+      "quote": "vnde dicit eciam. 9. t.",
+      "severity": "misleads",
+      "what": "The page has 's. t.' (sanctus Thomas); '9.' is a misread that hides the authority."
+     },
+     {
+      "class": "O7",
+      "quote": "dicit enim. s. 1. circa dis. xx. q. rti. quod in",
+      "severity": "misleads",
+      "what": "The page has 's. t.' and 'qrti.' (quarti); the citation is garbled."
+     },
+     {
+      "class": "O6",
+      "quote": "sicut dicit ſuß reſpõſio Won",
+      "severity": "misleads",
+      "what": "The page reads 'sup responsio Non' (supra responsio. Non); the garble is unreadable."
+     },
+     {
+      "class": "O16",
+      "quote": "<sig>A a</sig>",
+      "severity": "misleads",
+      "what": "There is no signature mark visible on this page; it appears invented."
+     }
+    ],
+    "judged_at": "2026-11-09T03:11:39.005Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b631e21c1c21a37380b844",
+   "book_id": "69b631e21c1c21a37380b83b",
+   "page_number": 9,
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "lang": "Latin",
+   "stratum": "flagged",
+   "text_hash": "074a1a4f91b596c4",
+   "sealed": false,
+   "prev_id": "69b631e21c1c21a37380b843",
+   "next_id": "69b631e21c1c21a37380b845",
+   "stored": {
+    "accept": false,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "diaboliciquez suggesto\nres et vosmet",
+      "severity": "wrong_text",
+      "what": "page reads 'res ⁊ volles'; 'vosmet' is not on the page"
+     },
+     {
+      "class": "O6",
+      "quote": "Mon paſlor ouium est",
+      "severity": "misleads",
+      "what": "'Non' misread as 'Mon' (also later 'Mon sic est')"
+     },
+     {
+      "class": "O6",
+      "quote": "Ilas feras",
+      "severity": "misleads",
+      "what": "'Has feras' misread as 'Ilas'"
+     },
+     {
+      "class": "E2",
+      "quote": "colit 4 veneratur",
+      "severity": "misleads",
+      "what": "Tironian et (⁊) rendered as numeral 4"
+     },
+     {
+      "class": "O6",
+      "quote": "mordatius esse :",
+      "severity": "cosmetic",
+      "what": "page has 'mordatius est e'/hyphenated form, not 'esse'"
+     }
+    ],
+    "judged_at": "2026-11-09T03:08:02.477Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b632301c1c21a37380e76b",
+   "book_id": "69b632301c1c21a37380e75b",
+   "page_number": 16,
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "lang": "Latin",
+   "stratum": "flagged",
+   "text_hash": "ebcadee1d015f755",
+   "sealed": false,
+   "prev_id": "69b632301c1c21a37380e76a",
+   "next_id": "69b632301c1c21a37380e76c",
+   "stored": {
+    "accept": false,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "men reficit absque emissione",
+      "severity": "wrong_text",
+      "what": "page reads 'deficit'; 'reficit' reverses the sense (foods that make semen fail vs. restore it)"
+     },
+     {
+      "class": "O6",
+      "quote": "sit nobilior preter re-",
+      "severity": "misleads",
+      "what": "page abbreviation 'pte' = 'parte' (parte remanente), not 'preter'"
+     },
+     {
+      "class": "O8",
+      "quote": "longus et gracilis",
+      "severity": "cosmetic",
+      "what": "page prints 'gratilis'; silently normalised"
+     }
+    ],
+    "judged_at": "2026-11-18T03:40:05.666Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b6c88a31b7f0d07f500c11",
+   "book_id": "69b6c88a31b7f0d07f500bfe",
+   "page_number": 19,
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "lang": "Latin",
+   "stratum": "flagged",
+   "text_hash": "b50502c84acfe080",
+   "sealed": false,
+   "prev_id": "69b6c88a31b7f0d07f500c10",
+   "next_id": "69b6c88a31b7f0d07f500c12",
+   "stored": {
+    "accept": false,
+    "fidelity": 3,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "2rd*rd*.",
+      "severity": "wrong_text",
+      "what": "The page reads '2rd.' as the middle term of the harmonic proportion. The candidate adds an extra 'rd', which changes the formula."
+     },
+     {
+      "class": "O7",
+      "quote": "*arrrdd* † 2*rrdd*.",
+      "severity": "misleads",
+      "what": "The first coefficient on the page is the numeral 2 ('2rrrdd'). The candidate misreads it as the letter 'a'."
+     },
+     {
+      "class": "D1",
+      "quote": "<-\\",
+      "severity": "cosmetic",
+      "what": "A stray backslash line break follows the centred formula lines."
+     }
+    ],
+    "judged_at": "2026-10-30T03:09:16.167Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b632371c1c21a37380ee9e",
+   "book_id": "69b632371c1c21a37380ee69",
+   "page_number": 53,
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "lang": "Latin",
+   "stratum": "flagged",
+   "text_hash": "1719e20416e7305d",
+   "sealed": false,
+   "prev_id": "69b632371c1c21a37380ee9d",
+   "next_id": "69b632371c1c21a37380ee9f",
+   "stored": {
+    "accept": false,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "magna ex om-\npietate et aliquantulum rotunda",
+      "severity": "wrong_text",
+      "what": "page reads 'ex omi pte' (= ex omni parte, 'on every side'); the candidate's 'om- pietate' is a misread that brings in 'pietate' (piety)"
+     },
+     {
+      "class": "O6",
+      "quote": "eis. significat hominem valde",
+      "severity": "cosmetic",
+      "what": "page has 'significant', not 'significat'"
+     }
+    ],
+    "judged_at": "2026-11-18T04:28:33.762Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b632171c1c21a37380d102",
+   "book_id": "69b632171c1c21a37380d0e0",
+   "page_number": 34,
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "lang": "Latin",
+   "stratum": "flagged",
+   "text_hash": "a7e28998afb090c1",
+   "sealed": false,
+   "prev_id": "69b632171c1c21a37380d101",
+   "next_id": "69b632171c1c21a37380d103",
+   "stored": {
+    "accept": false,
+    "fidelity": 3,
+    "defects": [
+     {
+      "class": "O7",
+      "quote": "Et est via ad celum. I. xiũ.xxi.",
+      "severity": "misleads",
+      "what": "page reads J.xiii.xxii; the candidate's numeral is garbled and gives the wrong article"
+     },
+     {
+      "class": "O6",
+      "quote": "Mon crescit sine charitate.",
+      "severity": "misleads",
+      "what": "page reads 'Non'"
+     },
+     {
+      "class": "O7",
+      "quote": "ciam sine misericordia habebit. D. ix. xxx.",
+      "severity": "misleads",
+      "what": "page has the book siglum P, not D"
+     },
+     {
+      "class": "O7",
+      "quote": "L. rij. arti · ij",
+      "severity": "misleads",
+      "what": "page reads C.xij.arti.ij; both the siglum and the numeral are wrong"
+     },
+     {
+      "class": "O7",
+      "quote": "P. ix. y. vi.",
+      "severity": "misleads",
+      "what": "page reads P.ix.v.vi."
+     },
+     {
+      "class": "O7",
+      "quote": "xui.",
+      "severity": "misleads",
+      "what": "page reads xiii; the candidate's numeral is garbled"
+     },
+     {
+      "class": "O7",
+      "quote": "R. v. i. r.",
+      "severity": "misleads",
+      "what": "page reads R.v.ix.x."
+     },
+     {
+      "class": "O7",
+      "quote": "D. I. xxui.",
+      "severity": "misleads",
+      "what": "page reads P.i.xxiii."
+     },
+     {
+      "class": "O7",
+      "quote": "P. xii. xiiiij",
+      "severity": "cosmetic",
+      "what": "page reads xiiij"
+     }
+    ],
+    "judged_at": "2026-11-09T03:18:11.081Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b6321e1c1c21a37380daa1",
+   "book_id": "69b6321e1c1c21a37380da8e",
+   "page_number": 19,
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "lang": "Latin",
+   "stratum": "flagged",
+   "text_hash": "924cb9045a8b607b",
+   "sealed": false,
+   "prev_id": "69b6321e1c1c21a37380daa0",
+   "next_id": "69b6321e1c1c21a37380daa2",
+   "stored": {
+    "accept": false,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "Et circa te dens ut omnino",
+      "severity": "misleads",
+      "what": "page reads 'deus' (abbreviated with a d-form); 'dens' means 'tooth'"
+     },
+     {
+      "class": "O6",
+      "quote": "on immerito igitur dies",
+      "severity": "misleads",
+      "what": "initial N of 'Non' dropped, so the negation is lost"
+     }
+    ],
+    "judged_at": "2026-11-09T03:31:45.389Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b632aa1c1c21a3738128a1",
+   "book_id": "69b632aa1c1c21a37381289d",
+   "page_number": 4,
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "lang": "Latin",
+   "stratum": "flagged",
+   "text_hash": "850d58bafb18e694",
+   "sealed": false,
+   "prev_id": "69b632aa1c1c21a3738128a0",
+   "next_id": "69b632aa1c1c21a3738128a2",
+   "stored": {
+    "accept": false,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "Tec cum posset euadere",
+      "severity": "misleads",
+      "what": "The page has 'Neq[ue]', which the candidate misreads as the non-word 'Tec', so the negation is lost"
+     },
+     {
+      "class": "T6",
+      "quote": "predicatorum\ncatorum",
+      "severity": "misleads",
+      "what": "The page splits the word as 'pdi-/catorum'. The candidate expands the first part to 'predicatorum' and then repeats 'catorum' on the next line"
+     },
+     {
+      "class": "O6",
+      "quote": "conflixerunt",
+      "severity": "cosmetic",
+      "what": "The page reads 'ꝯfixerunt' (confixerunt), not conflixerunt"
+     },
+     {
+      "class": "O6",
+      "quote": "obtestor",
+      "severity": "cosmetic",
+      "what": "The page reads 'obtester'"
+     }
+    ],
+    "judged_at": "2026-11-16T04:46:13.670Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  },
+  {
+   "page_id": "69b634361c1c21a37381e487",
+   "book_id": "69b634361c1c21a37381e47c",
+   "page_number": 11,
+   "cell": "latin-gpu-7263",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "stratum": "flagged",
+   "text_hash": "6e8582405c58f693",
+   "sealed": false,
+   "prev_id": "69b634361c1c21a37381e486",
+   "next_id": "69b634361c1c21a37381e488",
+   "stored": {
+    "accept": false,
+    "fidelity": 4,
+    "defects": [
+     {
+      "class": "O6",
+      "quote": "aggressus in proximam notam",
+      "severity": "misleads",
+      "what": "page reads 'ꝯfinē notā' (confinem notam), not 'proximam'"
+     },
+     {
+      "class": "O8",
+      "quote": "semiditonus referens in se semitonium",
+      "severity": "misleads",
+      "what": "page prints 'reserans', normalised to 'referens'"
+     },
+     {
+      "class": "O14",
+      "quote": "Musical staff notation showing Unisonus with notes on the same pitch line",
+      "severity": "cosmetic",
+      "what": "notated examples described, not transcribed; only the captions are given"
+     }
+    ],
+    "judged_at": "2026-10-30T02:59:39.670Z",
+    "prompt_template_sha": "0032976699c6d194"
+   }
+  }
+ ],
+ "controls": [
+  {
+   "arm": "single",
+   "page_id": "69b632f91c1c21a373815384",
+   "donor_id": "69b632c51c1c21a373813452"
+  },
+  {
+   "arm": "single",
+   "page_id": "69b632c51c1c21a373813452",
+   "donor_id": "69b632f91c1c21a373815384"
+  },
+  {
+   "arm": "single",
+   "page_id": "69d37046378e9d18b5fc2e20",
+   "donor_id": "69b632f91c1c21a373815384"
+  },
+  {
+   "arm": "single",
+   "page_id": "69b51e13261c58d63664f2ca",
+   "donor_id": "69904fb27d19f3f2aac1d62f"
+  },
+  {
+   "arm": "single",
+   "page_id": "69b6997a080b19f98fcfab44",
+   "donor_id": "69b632f91c1c21a373815384"
+  },
+  {
+   "arm": "single",
+   "page_id": "69b632ca1c1c21a3738136d2",
+   "donor_id": "69b632f91c1c21a373815384"
+  },
+  {
+   "arm": "pair-first",
+   "page_id": "69b632f61c1c21a373814f0e",
+   "donor_id": "69b632f91c1c21a373815384"
+  },
+  {
+   "arm": "pair-second",
+   "page_id": "69904fb27d19f3f2aac1d62f",
+   "donor_id": "69b51e13261c58d63664f2ca"
+  },
+  {
+   "arm": "pair-first",
+   "page_id": "69bd9cd86120d54bd03715f2",
+   "donor_id": "69b632f91c1c21a373815384"
+  },
+  {
+   "arm": "pair-second",
+   "page_id": "69dea2564d19ec2e9ba763eb",
+   "donor_id": "69b51e13261c58d63664f2ca"
+  },
+  {
+   "arm": "pair-first",
+   "page_id": "69b632671c1c21a37381077e",
+   "donor_id": "69b632f91c1c21a373815384"
+  },
+  {
+   "arm": "pair-second",
+   "page_id": "69b6370c1c1c21a373830ce3",
+   "donor_id": "69b632f91c1c21a373815384"
+  }
+ ]
+}

@@ -1,0 +1,466 @@
+{
+ "_about": "v3#1409 spare-route test of korean-lite/manuscript (job spare-route-20261203-gex45, 2026-12-03): judge.mjs score of scripts/eval/route-judge-6740/results/route-korean-lite-manuscript-2026-12-03 (blind Opus image judge through claude -p). Every page was drawn from the cell korean-lite/manuscript, so the draw is carried under manuscript only.",
+ "source": "scripts/eval/route-judge-6740/results/route-korean-lite-manuscript-2026-12-03/score.json",
+ "cells": {
+  "korean-lite-manuscript|manuscript": {
+   "task": "ocr",
+   "lang": "Korean",
+   "frame": {
+    "rule": "v3#1409 spare-route: the repair queue's no-route pages of router cell korean-lite/manuscript (ops_reports repair-queue:no-route, queue built 2026-11-30T06:00:30.393Z), queue order (most-read books first), one page a book; dropped: held/contained books, human-edited, rewritten since the queue, title-page/index/map/illustration, < 300 chars",
+    "rows": 120,
+    "dropped": [
+     {
+      "page_id": "69f33ec3876dd827cbc60793",
+      "book_id": "69f33ec3876dd827cbc60787",
+      "why": "book held (loop_quarantine_hold)"
+     },
+     {
+      "page_id": "69f33c78876dd827cbc5a5af",
+      "book_id": "69f33c78876dd827cbc5a5a9",
+      "why": "page type map"
+     },
+     {
+      "page_id": "69f33b56876dd827cbc58be3",
+      "book_id": "69f33b56876dd827cbc58bd8",
+      "why": "book held (wrong-leaf-contain-627)"
+     },
+     {
+      "page_id": "6a08fd5b5271a4d704d30a68",
+      "book_id": "6a08fd5b5271a4d704d30a5d",
+      "why": "image set one leaf off its page rows (image-set gate, v3#466): agy refused to read it, so the judge would read a shifted image"
+     }
+    ],
+    "pages_from": "scripts/eval/route-judge-6740/results/route-korean-lite-manuscript-2026-12-03/sample.json"
+   },
+   "controls": {
+    "lite": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "lite>opus-correct": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "lite>hydrogen-low": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "hydrogen-low": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    }
+   },
+   "routes": {
+    "lite": {
+     "served": "served (the stored draft)",
+     "n": 29,
+     "books": 29,
+     "accept": "0/29",
+     "accept_rate": 0,
+     "accept_ci": {
+      "ci95": [
+       0,
+       0
+      ],
+      "unit": "book",
+      "units": 29
+     },
+     "wrong_text_pages": "27/29",
+     "wrong_text_ci": {
+      "ci95": [
+       0.828,
+       1
+      ],
+      "unit": "book",
+      "units": 29
+     },
+     "wrong_text_classes": {
+      "O5": "20/29",
+      "O6": "19/29",
+      "O7": "9/29",
+      "O12": "2/29",
+      "O1": "1/29",
+      "O8": "1/29",
+      "O4": "1/29"
+     },
+     "classes_k_of_n": {
+      "O6": "26/29",
+      "O5": "21/29",
+      "O7": "10/29",
+      "O12": "10/29",
+      "O16": "6/29",
+      "O8": "5/29",
+      "T10": "2/29",
+      "O17": "2/29",
+      "O1": "1/29",
+      "D1": "1/29",
+      "O4": "1/29",
+      "O10": "1/29",
+      "O18": "1/29",
+      "E2": "1/29"
+     },
+     "fidelity_mean": 2.66,
+     "commonest": "O5",
+     "examples": [
+      {
+       "page": "69f33b96876dd827cbc58f61:28",
+       "quote": "○釋卦義也蓋陰求陽也勿用收得馬理",
+       "severity": "wrong_text",
+       "what": "drops 屯是卦…屯難之世弱者不能自濟必依于強以為之主故曰"
+      },
+      {
+       "page": "69f33b96876dd827cbc58f61:28",
+       "quote": "童蒙陽僻於此暗九明之象也故童蒙九三先倡",
+       "severity": "wrong_text",
+       "what": "drops 童蒙兆戟非我兆童蒙故"
+      },
+      {
+       "page": "69e0afd031946cabe6014ed6:84",
+       "quote": "皆以為辛酉年卯坐酉向",
+       "severity": "wrong_text",
+       "what": "the page reads 皆以為來辛酉年 ('the coming sinyu year'); 來 is dropped"
+      }
+     ],
+     "cost": {
+      "usd": 0.00148,
+      "basis": "gemini-3.1-flash-lite (route-costs.json)"
+     },
+     "cost_per_usable_page": null,
+     "counts": true,
+     "contain_answers": "0/29",
+     "contain_reasons": [],
+     "unchanged": "0/29",
+     "skipped": 0
+    },
+    "lite>opus-correct": {
+     "served": "this run's correction of the stored draft, not served (opus)",
+     "n": 29,
+     "books": 29,
+     "accept": "21/29",
+     "accept_rate": 0.72,
+     "accept_ci": {
+      "ci95": [
+       0.552,
+       0.862
+      ],
+      "unit": "book",
+      "units": 29
+     },
+     "wrong_text_pages": "6/29",
+     "wrong_text_ci": {
+      "ci95": [
+       0.069,
+       0.345
+      ],
+      "unit": "book",
+      "units": 29
+     },
+     "wrong_text_classes": {
+      "O5": "4/29",
+      "O8": "1/29",
+      "O12": "1/29"
+     },
+     "classes_k_of_n": {
+      "O6": "14/29",
+      "O5": "10/29",
+      "O12": "8/29",
+      "E2": "4/29",
+      "O8": "3/29",
+      "O16": "3/29",
+      "O10": "1/29"
+     },
+     "fidelity_mean": 4.28,
+     "commonest": "O5",
+     "examples": [
+      {
+       "page": "69f3273552a77bb28fdb6f93:5",
+       "quote": "아ᄃᆞᆯ을 사랑ᄒᆞ고",
+       "severity": "wrong_text",
+       "what": "drops 상 (Xiang, the favoured son's name); the page reads 아ᄃᆞᆯ 상을 사랑ᄒᆞ고"
+      },
+      {
+       "page": "69f33eee876dd827cbc60b78:129",
+       "quote": "不出所料。閔章道及援引",
+       "severity": "wrong_text",
+       "what": "drops the name 閔黯; the page reads 不出所料閔黯閔章道及援引, so one person is missing from the list of those implicated"
+      },
+      {
+       "page": "69f32a0ee174846a67c4d3ad:20",
+       "quote": "周曰囹圄",
+       "severity": "wrong_text",
+       "what": "The page reads 周曰圜土秦曰囹圄. The words 圜土秦曰 were dropped, so the candidate assigns 囹圄 to Zhou instead of Qin."
+      }
+     ],
+     "cost": {
+      "usd": 0.00148,
+      "basis": "draft + one Opus image call (route-costs claude_points_per_call (a Sonnet text call; images not metered); correct.mjs at one page a call here)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.00204
+     },
+     "counts": true,
+     "contain_answers": "0/29",
+     "contain_reasons": [],
+     "unchanged": "1/29",
+     "skipped": 0
+    },
+    "lite>hydrogen-low": {
+     "served": "this run's correction of the stored draft, not served (agy gemini-4-hydrogen-low)",
+     "n": 29,
+     "books": 29,
+     "accept": "10/29",
+     "accept_rate": 0.34,
+     "accept_ci": {
+      "ci95": [
+       0.172,
+       0.517
+      ],
+      "unit": "book",
+      "units": 29
+     },
+     "wrong_text_pages": "15/29",
+     "wrong_text_ci": {
+      "ci95": [
+       0.345,
+       0.69
+      ],
+      "unit": "book",
+      "units": 29
+     },
+     "wrong_text_classes": {
+      "O5": "7/29",
+      "O6": "6/29",
+      "O7": "4/29",
+      "O12": "2/29",
+      "O8": "1/29",
+      "O1": "1/29",
+      "O10": "1/29"
+     },
+     "classes_k_of_n": {
+      "O6": "22/29",
+      "O5": "9/29",
+      "O12": "8/29",
+      "O7": "6/29",
+      "O16": "5/29",
+      "O8": "5/29",
+      "E2": "5/29",
+      "T10": "1/29",
+      "O1": "1/29",
+      "O10": "1/29",
+      "O14": "1/29"
+     },
+     "fidelity_mean": 3.62,
+     "commonest": "O5",
+     "examples": [
+      {
+       "page": "69f33b96876dd827cbc58f61:28",
+       "quote": "不扶<unclear>立</unclear>也",
+       "severity": "wrong_text",
+       "what": "The page reads 不扶出之道也. The candidate drops 出之道 and guesses 立."
+      },
+      {
+       "page": "69f32915aeeee0fa38c6532c:9",
+       "quote": "人必驚何怪也實胡爾也衆固從天之也而自抵於無成之地",
+       "severity": "wrong_text",
+       "what": "the line is shortened and garbled: 曰 and the phrase 仍在…難成…之地 before 而自抵 are dropped"
+      },
+      {
+       "page": "69f33ddb876dd827cbc5cad4:10",
+       "quote": "人世各獨數奇",
+       "severity": "wrong_text",
+       "what": "a character (吾) between 各 and 獨 is dropped, so the seven-character verse line has only six characters"
+      }
+     ],
+     "cost": {
+      "usd": 0.00148,
+      "agy_share": 2.25e-06,
+      "basis": "draft + one agy gemini-4-hydrogen-low call"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.00429,
+      "agy_share": 6.52e-06
+     },
+     "counts": true,
+     "contain_answers": "0/29",
+     "contain_reasons": [],
+     "unchanged": "2/29",
+     "skipped": 0
+    },
+    "hydrogen-low": {
+     "served": "this run's fresh read of the image, not served (agy gemini-4-hydrogen-low)",
+     "n": 29,
+     "books": 29,
+     "accept": "15/29",
+     "accept_rate": 0.52,
+     "accept_ci": {
+      "ci95": [
+       0.345,
+       0.69
+      ],
+      "unit": "book",
+      "units": 29
+     },
+     "wrong_text_pages": "11/29",
+     "wrong_text_ci": {
+      "ci95": [
+       0.207,
+       0.552
+      ],
+      "unit": "book",
+      "units": 29
+     },
+     "wrong_text_classes": {
+      "O6": "5/29",
+      "O5": "4/29",
+      "O7": "3/29",
+      "O2": "1/29"
+     },
+     "classes_k_of_n": {
+      "O6": "21/29",
+      "O5": "9/29",
+      "E2": "6/29",
+      "O12": "5/29",
+      "O7": "5/29",
+      "O8": "4/29",
+      "O16": "2/29",
+      "O1": "2/29",
+      "O10": "2/29",
+      "D1": "1/29",
+      "O2": "1/29"
+     },
+     "fidelity_mean": 3.83,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "69f3252a52a77bb28fdb3f93:3",
+       "quote": "洪世勇",
+       "severity": "wrong_text",
+       "what": "The leaf reads 洪世英: the third character has the grass radical over 央. 勇 seems carried over from 敦勇 just before it, so the candidate names the wrong person."
+      },
+      {
+       "page": "69f33565876dd827cbc4e6e7:18",
+       "quote": "寶林者司元表大德",
+       "severity": "wrong_text",
+       "what": "the page has 因 ('because of'), not 司; with 司 the clause makes no sense"
+      },
+      {
+       "page": "69f32a72e174846a67c4dc9f:54",
+       "quote": "彼蓋其所差也",
+       "severity": "wrong_text",
+       "what": "the page has 善 (in a variant form), not 差; the candidate's word changes the meaning of what the horse's owner says"
+      }
+     ],
+     "cost": {
+      "usd": 0,
+      "agy_share": 2.25e-06,
+      "basis": "one agy gemini-4-hydrogen-low call, no draft"
+     },
+     "cost_per_usable_page": {
+      "usd": 0,
+      "agy_share": 4.35e-06
+     },
+     "counts": true,
+     "contain_answers": "0/29",
+     "contain_reasons": [],
+     "unchanged": "0/29",
+     "skipped": 0
+    }
+   },
+   "made_worse": {
+    "lite -> lite>opus-correct": {
+     "pairs": 29,
+     "identical_text": 1,
+     "fidelity_diff": 1.62,
+     "fidelity_diff_ci": [
+      1.31,
+      1.897
+     ],
+     "worse": "0/29",
+     "better": "26/29",
+     "accept_lost": "0/29",
+     "accept_gained": "21/29",
+     "wrong_text_added": "0/29",
+     "worse_pages": []
+    },
+    "lite -> lite>hydrogen-low": {
+     "pairs": 29,
+     "identical_text": 2,
+     "fidelity_diff": 0.97,
+     "fidelity_diff_ci": [
+      0.69,
+      1.241
+     ],
+     "worse": "0/29",
+     "better": "20/29",
+     "accept_lost": "0/29",
+     "accept_gained": "10/29",
+     "wrong_text_added": "0/29",
+     "worse_pages": []
+    },
+    "lite -> hydrogen-low": {
+     "pairs": 29,
+     "identical_text": 0,
+     "fidelity_diff": 1.17,
+     "fidelity_diff_ci": [
+      0.931,
+      1.414
+     ],
+     "worse": "1/29",
+     "better": "24/29",
+     "accept_lost": "0/29",
+     "accept_gained": "15/29",
+     "wrong_text_added": "1/29",
+     "worse_pages": [
+      {
+       "page": "69f32a72e174846a67c4dc9f:54",
+       "draft": 4,
+       "after": 4,
+       "accept": "false->false",
+       "note": "All 11 lines are there in the right order, but line 1 has two misreads (曰 for 日, 差 for 善), and 差 changes the sense. Everything else matches, including the inserted 而 and the scribe's 亦國也 in line 6."
+      }
+     ]
+    }
+   }
+  }
+ }
+}

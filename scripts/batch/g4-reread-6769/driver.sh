@@ -24,14 +24,15 @@
 #   7. verify (book.mjs verify: recount, every rewritten translatable page has English newer than its OCR) and release
 #      the hold only then; otherwise the book stays held and the comment says which pages
 #   8. one comment on #6769
-# Stops cleanly before the next book when $STATE/STOP exists. ntfy sourcelibrary-uptime on start, end and death.
+# Stops cleanly before the next book when $STATE/STOP exists. the ntfy alarm topic on start, end and death.
 set -uo pipefail
 QUEUE=${1:?usage: driver.sh QUEUE.tsv}
 REPO=$(cd "$(dirname "$0")/../../.." && pwd)
 ENV_FILE=${ENV_FILE:-/root/sourcelibrary/.env.production.local}
 STATE=${STATE:-/mnt/HC_Volume_105839809/jobs/g4-reread-6769/driver}
 LANE=g4-reread-6769; MODEL=gemini-4-argon-low; ISSUE=6769
-NTFY=${NTFY:-https://ntfy.sh/sourcelibrary-uptime}
+NTFY=${NTFY:-}
+for NTFY_LIB in "$(cd "$(dirname "$0")" 2>/dev/null && pwd)/../../lib/ntfy.sh" /root/sourcelibrary/scripts/lib/ntfy.sh /data/scratch/sl/sourcelibrary/scripts/lib/ntfy.sh; do [ -f "$NTFY_LIB" ] && break; done  # alarm topic + token (#444)
 POST=${POST_COMMENTS:-1}   # SUMMARY=0: no final summary comment (a one-book run)
 MIN_DISK_GB=${MIN_DISK_GB:-12}
 PILOT="$REPO/scripts/eval/g4-reread-pilot-6769"
@@ -42,7 +43,7 @@ cd "$REPO" || exit 2
 
 node_() { node --env-file="$ENV_FILE" "$@"; }
 log() { echo "$(date -u +%FT%TZ) $*" | tee -a "$STATE/driver.log"; }
-ntfy() { curl -s -m 20 -H "Title: g4-reread-6769" -d "$1" "$NTFY" >/dev/null || true; }
+ntfy() { bash "$NTFY_LIB" ${NTFY:+"--url=$NTFY"} -s -m 20 -H "Title: g4-reread-6769" -d "$1" >/dev/null || true; }
 progress() { jq -nc --arg at "$(date -u +%FT%TZ)" --arg book "$1" --arg step "$2" --arg detail "${3:-}" '{at:$at,book:$book,step:$step,detail:$detail}' >> "$STATE/progress.jsonl"; }
 comment() { if [ "$POST" = 1 ]; then gh issue comment "$ISSUE" --body-file "$1" >/dev/null 2>>"$STATE/driver.log" || log "comment failed: $1"; else log "comment (not posted): $1"; fi; }
 # Retry a command on a transient failure (Mongo, network): 3 tries, 5 min apart. Exit 3 (quota / usage limit) is

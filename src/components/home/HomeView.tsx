@@ -7,6 +7,7 @@ import HomePageSchema from '@/components/seo/HomePageSchema';
 import EditorialSpread, { featuredBookHref } from '@/components/prototype/EditorialSpread';
 import BookSlider, { type MiniBook } from '@/components/BookSlider';
 import GalleryMasonry from '@/components/GalleryMasonry';
+import PictureMapSpread from '@/components/home/PictureMapSpread';
 import ResearchNotesSlider from '@/components/home/ResearchNotesSlider';
 import { listedPosts as ARTICLES } from '@/app/articles/posts';
 import RecentlyRead from '@/components/home/RecentlyRead';
@@ -403,6 +404,11 @@ export default function HomeView({ data, lang }: { data: HomeData; lang: HomeLan
           </div>
         </section>
       )}
+
+      {/* The Picture Map, featured like a collection, right after the gallery band:
+          the reader has just seen a wall of pictures, and this is all of them (#1574).
+          English only, as the map's own page is. */}
+      {lang === 'en' && <PictureMapSpread />}
 
       {/* Readers' favorites — the most-liked books, each card showing its ♥
           count, with an invitation to like. Placed after the gallery, not

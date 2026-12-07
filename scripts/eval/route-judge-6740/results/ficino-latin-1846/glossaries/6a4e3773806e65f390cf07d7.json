@@ -1,0 +1,135 @@
+{
+ "book_id": "6a4e3773806e65f390cf07d7",
+ "page_id": "6a4e377e806e65f390cf08e8",
+ "title": "Aureorum Pythagorae carminum, quibus ratio vitae bene ac sapienter instituendae continetur, brevis explanatio. Cum eorumdem carminum textu Graeco",
+ "author": "Strazeele, Jean de",
+ "year": 1562,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 8,
+  "chars": 14668,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "memoria",
+   "concept": "memory"
+  },
+  {
+   "la": "memoriam",
+   "concept": "memory"
+  },
+  {
+   "la": "doctrina",
+   "concept": "instruction"
+  },
+  {
+   "la": "virtute",
+   "concept": "virtue"
+  },
+  {
+   "la": "virtutem",
+   "concept": "virtue"
+  },
+  {
+   "la": "mentem",
+   "concept": "mind"
+  }
+ ],
+ "terms": [
+  {
+   "la": "mens",
+   "en": "mind"
+  },
+  {
+   "la": "ratio",
+   "en": "reason"
+  },
+  {
+   "la": "virtus",
+   "en": "virtue"
+  },
+  {
+   "la": "sapientia",
+   "en": "wisdom"
+  },
+  {
+   "la": "animus",
+   "en": "soul"
+  },
+  {
+   "la": "conscientia",
+   "en": "conscience"
+  },
+  {
+   "la": "memoria",
+   "en": "memory"
+  },
+  {
+   "la": "mediocritas",
+   "en": "moderation"
+  },
+  {
+   "la": "modus",
+   "en": "measure"
+  },
+  {
+   "la": "natura",
+   "en": "nature"
+  },
+  {
+   "la": "veritas",
+   "en": "truth"
+  },
+  {
+   "la": "doctrina",
+   "en": "teaching"
+  },
+  {
+   "la": "scientia",
+   "en": "knowledge"
+  },
+  {
+   "la": "deliberatio",
+   "en": "deliberation"
+  },
+  {
+   "la": "iudicium",
+   "en": "judgment"
+  },
+  {
+   "la": "officium",
+   "en": "duty"
+  },
+  {
+   "la": "honestas",
+   "en": "moral goodness"
+  },
+  {
+   "la": "turpitudo",
+   "en": "baseness"
+  },
+  {
+   "la": "meditatio",
+   "en": "meditation"
+  },
+  {
+   "la": "recordatio",
+   "en": "recollection"
+  },
+  {
+   "la": "expiatio",
+   "en": "expiation"
+  },
+  {
+   "la": "tetras",
+   "en": "tetrad"
+  },
+  {
+   "la": "hierophanta",
+   "en": "hierophant"
+  }
+ ],
+ "at": "2026-12-04T02:05:09.316Z"
+}

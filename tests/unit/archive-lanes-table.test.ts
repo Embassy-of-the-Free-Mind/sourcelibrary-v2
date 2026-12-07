@@ -45,11 +45,19 @@ describe('archive lane table (#5448)', () => {
   it('turns a row into archive-acquired flags that the script actually parses', () => {
     const src = fs.readFileSync(path.join(ROOT, 'scripts/catalog-coverage/archive-acquired.ts'), 'utf8');
     for (const flag of ['providers', 'hosts', 'host-rate']) expect(src).toContain(`listArg('${flag}')`);
-    for (const flag of ['--gallica-openapi', '--lazy-only']) expect(src).toContain(`process.argv.includes('${flag}')`);
+    for (const flag of ['--gallica-openapi', '--lazy-only', '--live-only']) expect(src).toContain(`process.argv.includes('${flag}')`);
     const g = table.lanes.find((l: any) => l.name === 'gallica');
     expect(laneArgs(g)).toBe('--providers gallica --hosts gallica.bnf.fr --host-rate openapi.bnf.fr=2 --gallica-openapi');
     for (const line of confLines(table, 'l7a')) expect(line).toMatch(/^[a-z0-9-]+\|[1-8]\|--providers \S+ --hosts \S+/);
     expect(confLines(table, 'mac')).toHaveLength(1);
+  });
+
+  it('live_only (#58) adds --live-only to every lane, once, and only when the table says so', () => {
+    const g = table.lanes.find((l: any) => l.name === 'gallica');
+    expect(laneArgs(g, { ...table, live_only: true })).toBe('--providers gallica --hosts gallica.bnf.fr --host-rate openapi.bnf.fr=2 --gallica-openapi --live-only');
+    expect(laneArgs(g, { ...table, live_only: false })).not.toContain('--live-only');
+    expect(laneArgs({ ...g, flags: ['--live-only'] }, { ...table, live_only: true }).match(/--live-only/g)).toHaveLength(1);
+    for (const line of confLines({ ...table, live_only: true }, 'l7a')) expect(line).toMatch(/ --live-only$/);
   });
 
   it('box from the hostname, as the job wrapper decides it', () => {

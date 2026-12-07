@@ -255,9 +255,61 @@ export interface UstcLink {
   reason: string;
 }
 
+/**
+ * What was read on OUR title page or colophon, beside the USTC record's place
+ * and printer. Written by `ustc-edition-link.mjs apply` (and by hand repairs).
+ *   agrees       the page names it and it is the record's
+ *   differs      the page names another one: another printing
+ *   not_on_page  the page does not name it (or the record gives none, "s.n.")
+ *   unconfirmed  the reader said "agrees" but the words it quoted are not in
+ *                the page text it was given, so the reading is not evidence
+ */
+export type ImprintAgreement = 'agrees' | 'differs' | 'not_on_page' | 'unconfirmed';
+
+export interface UstcImprintCheck {
+  place?: ImprintAgreement | string | null;
+  printer?: ImprintAgreement | string | null;
+  /** Another USTC record with the same year, place, printer and title (`twinOf`): the imprint cannot choose between them. */
+  twin_sn?: number | string | null;
+  /** The date as the judge copied it off the page ("M. D. CVIII", "1 6 0 7"); read by `pageYear`. */
+  year_on_page?: string | null;
+}
+
+const ROMAN: Record<string, number> = { M: 1000, D: 500, C: 100, L: 50, X: 10, V: 5, I: 1 };
+
+/**
+ * The year a page prints, from the words the judge copied: Arabic digits (spaces
+ * allowed, "1 6 0 7") or the Roman numerals that end the quote ("Anno M. D. LI.",
+ * "CIƆ. IƆCVII", "M. DC. XXXI."). Null for a chronogram, a Hebrew date, or
+ * anything outside 1400–1799: an unread year withholds nothing on its own.
+ * Mirrored by `pageYear` in scripts/catalog-coverage/ustc-imprint-check.mjs.
+ */
+export function pageYear(s: string | null | undefined): number | null {
+  const t = String(s ?? '');
+  const ok = (y: number) => (y >= 1400 && y <= 1799 ? y : null);
+  const digits = t.match(/\b1\s?[4-7]\s?\d\s?\d\b/);
+  if (digits) return ok(parseInt(digits[0].replace(/\s/g, ''), 10));
+  // Early printers' forms: CIↃ = M and IↃ = D (as Ɔ, Ↄ or ɔ, I or l), ∞ = M, lower case, j for a final i.
+  const norm = t.replace(/[Ↄↄɔ]/g, 'Ɔ').replace(/[Cc][Il]Ɔ/g, 'M').replace(/[Il]Ɔ/g, 'D').replace(/∞/g, 'M').toUpperCase().replace(/J/g, 'I');
+  const toks = norm.split(/\s+/).map((w) => w.replace(/[.,;:]/g, '')).filter(Boolean);
+  const tail: string[] = [];
+  for (let i = toks.length - 1; i >= 0 && /^[MDCLXVI]+$/.test(toks[i]); i--) tail.unshift(toks[i]);
+  const r = tail.join('').replace(/^[^M]*/, ''); // a year from 1400 on starts at M ("A. C. M. D. C. XCIII")
+  if (!r) return null;
+  // A run of a smaller numeral before a larger one is subtracted whole: IIX = 8, XXXC = 70.
+  let y = 0;
+  for (let i = 0; i < r.length;) {
+    let j = i; while (r[j] === r[i]) j++;
+    const run = ROMAN[r[i]] * (j - i), next = ROMAN[r[j]] ?? 0;
+    y += ROMAN[r[i]] < next ? -run : run; i = j;
+  }
+  return ok(y);
+}
+
 interface UstcMatchRecord {
   ustc_year?: number | string | null;
   confidence?: string | null;
+  imprint_check?: UstcImprintCheck | null;
 }
 
 export interface UstcInput extends EditionKeyInput {
@@ -278,11 +330,35 @@ export interface UstcInput extends EditionKeyInput {
  * work." Treating that id as an edition authority would assert that a 1714
  * printing and a 1700 printing are one edition.
  *
- * So an id is promoted to `edition` scope only on positive proof: the match
- * record carries the USTC record's own year and it agrees with ours. Measured
- * 2026-08-07 that is a small minority (36 of 4,300 rows even carry
- * `ustc_year`), which is the honest state of the data — the remaining ~4,264
- * need their years re-fetched from USTC before they can carry authority.
+ * So an id is promoted to `edition` scope only on positive proof, and the year
+ * is not enough of it. The 60-book check of 2026-12-03 (#1685) found three books
+ * whose year matched the record while the printer or the place did not: Idrisi's
+ * *Geographia Nubiensis* (Paris 1619; Blageart on our page, Pépingué in the
+ * record), the *Anhaltische Cantzley* of 1621 (no place or printer on our page;
+ * München in the record) and Erasmus's *Explanatio symboli* of 1533 (Basel,
+ * Froben on our page; Paris, Blaubloom in the record). A much-printed work is
+ * printed in several cities in one year.
+ *
+ * The rule (#1796): the match record carries USTC's own year and it equals ours,
+ * AND `ustc_match.imprint_check` says the PRINTER was read on our title page or
+ * colophon and agrees, AND neither the printer nor the place differs. A match
+ * with no `imprint_check` stays `unverified` until a judge or a person has read
+ * the page.
+ *
+ * Why the printer and not the place alone (#1804): in the 500-book gate the
+ * place-only rows were right numbers (17 of 17, by eye), but in 4 of the 17 the
+ * place the judge quoted was not an imprint at all: a dedication dated
+ * "Viennae", a "Geben ze Zürich" in the text, and two modern library cover
+ * sheets (BSB, e-rara) that repeat the catalogue. And a place cannot tell two
+ * printers in one city apart (B23 of #1685). A place that agrees still counts
+ * beside a printer; it never counts alone.
+ *
+ * And the imprint must be able to choose the record (#1804): when another USTC
+ * record has the same year, place, printer and title (`imprint_check.twin_sn`,
+ * set by the linker from the candidates it showed the judge), our title page
+ * fits both, so the pick between them is not verified. 13 of the gate's 222
+ * edition rows were such picks, some called "an identical duplicate record" by
+ * the judge itself.
  */
 export function ustcEditionLink(book: UstcInput): UstcLink | null {
   const raw = book.ustc_id;
@@ -313,5 +389,36 @@ export function ustcEditionLink(book: UstcInput): UstcLink | null {
     };
   }
 
-  return { ustc, scope: 'edition', reason: `year verified (${bookYear})` };
+  const check = match?.imprint_check;
+  if (!check) {
+    return { ustc, scope: 'unverified', reason: `year agrees (${bookYear}); place and printer not checked against the page` };
+  }
+  const parts = [['place', check.place], ['printer', check.printer]] as const;
+  const differs = parts.filter(([, v]) => v === 'differs').map(([k]) => k);
+  if (differs.length) {
+    return {
+      ustc,
+      scope: 'unverified',
+      reason: `year agrees (${bookYear}) but the ${differs.join(' and ')} on our page ${differs.length > 1 ? 'differ' : 'differs'} from the USTC record: another printing`,
+    };
+  }
+  const agrees = parts.filter(([, v]) => v === 'agrees').map(([k]) => k);
+  if (!agrees.length) {
+    return { ustc, scope: 'unverified', reason: `year agrees (${bookYear}); neither place nor printer could be read on our page` };
+  }
+  if (check.twin_sn != null && check.twin_sn !== '') {
+    return { ustc, scope: 'unverified', reason: `year (${bookYear}) and imprint agree, but USTC ${check.twin_sn} has the same year, place, printer and title: the page cannot tell the two records apart` };
+  }
+  if (check.printer !== 'agrees') {
+    return { ustc, scope: 'unverified', reason: `year (${bookYear}) and place agree, but the printer could not be read on our page: a place alone does not verify the printing` };
+  }
+  const printed = pageYear(check.year_on_page);
+  if (printed != null && printed !== ustcYear) {
+    return { ustc, scope: 'unverified', reason: `our page prints ${printed}, the USTC record ${ustcYear}: another printing, or a misdated record` };
+  }
+  if (check.place !== 'agrees' && printed == null) {
+    return { ustc, scope: 'unverified', reason: `the printer agrees, but neither the place nor the year was read beside it: a printer's name alone (an advertisement, a dedication) does not date the printing` };
+  }
+
+  return { ustc, scope: 'edition', reason: `year (${bookYear}) and ${agrees.join(' and ')} agree with our title page or colophon` };
 }

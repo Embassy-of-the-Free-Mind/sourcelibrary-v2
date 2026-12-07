@@ -42,14 +42,14 @@
 
 import { MongoClient } from 'mongodb';
 import blockedAsnPrefixes from '../../src/lib/blocked-asn-prefixes.json' with { type: 'json' };
-import { ntfyPost } from '../lib/ntfy-send.mjs';
+import { ntfyPost, ntfyUrl } from '../lib/ntfy-send.mjs';
 import { resolveTxt } from 'node:dns/promises';
 
 // Same topic as uptime-monitor.mjs and daily-health-snapshot.mjs — the channel
 // Derek actually reads daily. Deliberately NOT email: `sync_worker_missing`
 // emailed itself every morning for seven weeks and was ignored, which is the
 // failure this detector exists to avoid repeating.
-const NTFY_TOPIC = 'https://ntfy.sh/sourcelibrary-uptime';
+const NTFY_TOPIC = ntfyUrl();
 const NO_PUSH = process.argv.includes('--no-push');
 
 async function pushNtfy(title, message, priority) {

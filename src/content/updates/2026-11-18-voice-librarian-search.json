@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-18",
+  "kind": "fixed",
+  "topic": "assistants",
+  "highlight": false,
+  "title": "Voice Librarian: searches that never answered",
+  "text": "Some spoken questions to the Librarian waited more than a minute and then failed. The voice search now uses the same indexed picture search as the written Librarian.",
+  "href": "/librarian/voice",
+  "linkLabel": "Talk to the Librarian",
+  "pr": 512
+}

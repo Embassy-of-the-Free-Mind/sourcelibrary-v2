@@ -72,7 +72,9 @@ export interface Book {
   work_id?: string;           // Canonical work slug (e.g., "zohar", "cicero-ad-atticum", "corpus-hermeticum")
 
   // USTC catalog fields
-  ustc_id?: string;           // USTC catalog number (e.g., "2029384")
+  ustc_id?: string;           // USTC catalog number (e.g., "2029384") — reader surfaces print it only via citableUstcId() (#1685)
+  /** Assigned scope of the stored USTC id (edition-key.ts ustcEditionLink). Only `edition` is shown to readers. */
+  edition_external_ids?: { ustc?: string; ustc_scope?: 'edition' | 'unverified'; ustc_reason?: string };
   place_published?: string;   // City of publication (e.g., "Hamburg") — import tier
   /** Same fact, other writers (#4043). Read via resolveImprintPlace() in
    *  src/lib/imprint.ts — never pick one of these by hand. */
@@ -189,7 +191,10 @@ export interface Book {
   };
 
   // Wikidata alignment (for Wikipedia/Wikidata outreach)
-  wikidata_id?: string;           // Q item for the work (e.g., "Q457894")
+  /** The Wikidata item for this record. For a book: its EDITION item, set only when the item carries the
+   *  same IA scan (P724) or USTC record (P11242) — scripts/maintenance/set-book-wikidata-ids.mjs (#1653).
+   *  Rendered as `sameAs`. For an artwork record: the artwork's item. Never a work item. */
+  wikidata_id?: string;
   wikidata_label?: string;        // Wikidata label for verification
   wikidata_match?: {
     confidence: 'high' | 'medium' | 'suggested';

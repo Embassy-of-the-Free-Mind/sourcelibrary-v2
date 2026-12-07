@@ -1,0 +1,76 @@
+{
+ "generated": "2026-11-24T23:27:31.758Z",
+ "books_read": 466263,
+ "with_ustc": 4422,
+ "ustc_in_frame": 4207,
+ "in_network": 1191,
+ "in_matched_cluster": 1118,
+ "in_statement_only": 73,
+ "our_role": {
+  "translation": 470,
+  "original": 721
+ },
+ "holds_original": {
+  "by_ustc": 140,
+  "by_work_id": 243,
+  "either": 275
+ },
+ "holds_other_translation": {
+  "by_ustc": 275,
+  "by_work_id": 446,
+  "either": 534
+ },
+ "original_not_held": 195,
+ "evidence": {
+  "agy": 245,
+  "statement": 344,
+  "earliest": 314,
+  "composition": 288
+ },
+ "live": 1104,
+ "language_flags": {
+  "label_right": 53,
+  "label_wrong": 71,
+  "bilingual": 26,
+  "total": 150,
+  "our_language_agrees": {
+   "label_right:ustc_label": 36,
+   "label_wrong:agy": 59,
+   "label_right:neither": 17,
+   "bilingual:neither": 9,
+   "label_wrong:ustc_label": 5,
+   "label_wrong:neither": 7,
+   "bilingual:ustc_label": 13,
+   "bilingual:agy": 4
+  }
+ },
+ "proposal": {
+  "already_linked_by_work_id": 467,
+  "translations_not_held": 377,
+  "original_not_held": 153,
+  "link_to_held_other_version": 130,
+  "link_to_held_original": 64
+ },
+ "proposal_by_evidence": {
+  "statement:already_linked_by_work_id": 129,
+  "statement:translations_not_held": 53,
+  "statement:original_not_held": 62,
+  "statement:link_to_held_other_version": 71,
+  "statement:link_to_held_original": 29,
+  "agy:original_not_held": 31,
+  "agy:translations_not_held": 72,
+  "agy:already_linked_by_work_id": 116,
+  "agy:link_to_held_original": 15,
+  "agy:link_to_held_other_version": 11,
+  "earliest:already_linked_by_work_id": 122,
+  "earliest:translations_not_held": 140,
+  "earliest:original_not_held": 32,
+  "earliest:link_to_held_original": 10,
+  "earliest:link_to_held_other_version": 10,
+  "composition:already_linked_by_work_id": 100,
+  "composition:translations_not_held": 112,
+  "composition:original_not_held": 28,
+  "composition:link_to_held_other_version": 38,
+  "composition:link_to_held_original": 10
+ }
+}

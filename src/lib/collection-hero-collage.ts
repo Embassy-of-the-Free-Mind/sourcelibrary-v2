@@ -3,6 +3,7 @@ import { after } from 'next/server';
 import sharp, { type OverlayOptions } from 'sharp';
 import { getReadDb } from '@/lib/mongodb';
 import { r2Url, storagePut } from '@/lib/storage';
+import { withMasterFence } from '@/lib/master-fence';
 
 // The collection hero collage: a MASONRY of the collection's gallery images at
 // their natural aspect ratios, packed into columns and stored on R2 as ONE webp,
@@ -78,7 +79,7 @@ async function buildCollage(id: string, COLS: number, H: number, match: string |
   // Fetch + resize to column width in parallel (natural height preserved).
   const resized = (await Promise.all(urls.map(async (u) => {
     try {
-      const res = await fetch(u);
+      const res = await fetch(u, withMasterFence(u)); // a gallery image_url can be a page master (#1664)
       if (!res.ok) return null;
       const { data, info } = await sharp(Buffer.from(await res.arrayBuffer())).resize({ width: COLW }).toBuffer({ resolveWithObject: true });
       return { data, height: info.height };

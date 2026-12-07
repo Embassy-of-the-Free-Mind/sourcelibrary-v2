@@ -41,6 +41,52 @@ export const IMAGE_CORPUS_STATS = {
  *     (the outage fallback in site-stats.ts held 159: the count falls when
  *     language values are merged, so this floor keeps a margin)
  */
+/**
+ * The three counts the giving surfaces quote: /give, /pledge and the year-end banner
+ * (src/components/donate/GivingSeasonBanner.tsx). One place, because the banner once said
+ * 73,000 books waiting while /give said 110,000.
+ *
+ * These count more than BOOK_CORPUS_STATS does. A donor is told what the library HOLDS,
+ * including books not yet public; a reader is told what they can open. Definition from
+ * v2#7748, unchanged:
+ *   held      books with page scans: pages_count > 0, without the catalogue-only records
+ *             (pages_state.state = manifest_only) and without duplicates and Kloss takedowns.
+ *   readable  public and readable in English: homepage_stats.readableInEnglish.
+ *   waiting   held minus readable.
+ *
+ * Measured 2026-11-20 (Mongo `bookstore.books`): 161,980 with scans; 158,855 held once the
+ * duplicates (hidden_reason naming a duplicate, or `duplicate_of` set) and the Kloss
+ * takedowns are out; 26,040 readable; so 132,815 waiting. Each is rounded DOWN to the
+ * thousand. On 2026-10-29 the same definition gave 131,547 and 20,278. Re-measure all three
+ * together, never one alone.
+ *
+ * Not covered: /ai-partners still carries the 29 October set (131,000 books, with page and
+ * word counts measured the same day), and /give's storage and word figures are from that
+ * day too. They need the corpus-size log re-run, not a find-and-replace.
+ */
+export const GIVE_CORPUS_STATS = {
+  held: '158,000',
+  readable: '26,000',
+  waiting: '132,000',
+} as const;
+
+/**
+ * What the library has cost and what donors have given, for the bar on /pledge.
+ * Both are Derek's figures; no script measures them.
+ * - spentUsd: "over $120,000", as the vision letter states it
+ *   (src/app/articles/vision/content.ts).
+ * - givenEur: EUR 60,540 (Derek, 2026-11-21). givenUsd is that amount at the European
+ *   Central Bank reference rate of 2026-11-20 (1 EUR = 1.0990 USD, $66,533), rounded to
+ *   the nearest $500.
+ * The year-end banner and the vision letter say "$60,000 given"; when these change,
+ * read those two as well.
+ */
+export const GIVE_MONEY = {
+  spentUsd: 120_000,
+  givenEur: 60_540,
+  givenUsd: 66_500,
+} as const;
+
 export const BOOK_CORPUS_STATS = {
   /** Readable books (visible, with pages). */
   books: '70,000+',

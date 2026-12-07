@@ -1,0 +1,3436 @@
+{
+ "unit": "per 1,000 words of the transcription; english = defects in the English over the same words",
+ "rows": "paired-fifths-check, uniform book stratum, served pages with 20+ words",
+ "calibration": {
+  "critical": {
+   "wrong_text|transcription": {
+    "ppv": 1.0,
+    "fo": 0.975,
+    "marg": 0.975,
+    "n_tc": 39,
+    "n_tn": 1
+   },
+   "wrong_text|english": {
+    "ppv": 0.917,
+    "fo": 0.925,
+    "marg": 0.925,
+    "n_tc": 36,
+    "n_tn": 4
+   },
+   "misleads|transcription": {
+    "ppv": 0.647,
+    "fo": 0.333,
+    "marg": 0.6,
+    "n_tc": 34,
+    "n_tn": 6
+   },
+   "misleads|english": {
+    "ppv": 0.667,
+    "fo": 0.4,
+    "marg": 0.6,
+    "n_tc": 30,
+    "n_tn": 10
+   },
+   "cosmetic|transcription": {
+    "ppv": 0.4,
+    "fo": 0.04,
+    "marg": 0.175,
+    "n_tc": 15,
+    "n_tn": 25
+   },
+   "cosmetic|english": {
+    "ppv": 0.143,
+    "fo": 0.091,
+    "marg": 0.1,
+    "n_tc": 7,
+    "n_tn": 33
+   }
+  },
+  "sure_critical": {
+   "wrong_text|transcription": {
+    "ppv": 0.897,
+    "fo": 0.875,
+    "marg": 0.875,
+    "n_tc": 39,
+    "n_tn": 1
+   },
+   "wrong_text|english": {
+    "ppv": 0.8,
+    "fo": 0.4,
+    "marg": 0.75,
+    "n_tc": 35,
+    "n_tn": 5
+   },
+   "misleads|transcription": {
+    "ppv": 0.424,
+    "fo": 0.429,
+    "marg": 0.425,
+    "n_tc": 33,
+    "n_tn": 7
+   },
+   "misleads|english": {
+    "ppv": 0.467,
+    "fo": 0.3,
+    "marg": 0.425,
+    "n_tc": 30,
+    "n_tn": 10
+   },
+   "cosmetic|transcription": {
+    "ppv": 0.2,
+    "fo": 0.0,
+    "marg": 0.075,
+    "n_tc": 15,
+    "n_tn": 25
+   },
+   "cosmetic|english": {
+    "ppv": 0.143,
+    "fo": 0.03,
+    "marg": 0.05,
+    "n_tc": 7,
+    "n_tn": 33
+   }
+  },
+  "critical_major": {
+   "wrong_text|transcription": {
+    "ppv": 1.0,
+    "fo": 1.0,
+    "marg": 1.0,
+    "n_tc": 40,
+    "n_tn": 0
+   },
+   "wrong_text|english": {
+    "ppv": 0.975,
+    "fo": 0.975,
+    "marg": 0.975,
+    "n_tc": 40,
+    "n_tn": 0
+   },
+   "misleads|transcription": {
+    "ppv": 0.947,
+    "fo": 0.95,
+    "marg": 0.95,
+    "n_tc": 38,
+    "n_tn": 2
+   },
+   "misleads|english": {
+    "ppv": 0.925,
+    "fo": 0.925,
+    "marg": 0.925,
+    "n_tc": 40,
+    "n_tn": 0
+   },
+   "cosmetic|transcription": {
+    "ppv": 0.684,
+    "fo": 0.095,
+    "marg": 0.375,
+    "n_tc": 19,
+    "n_tn": 21
+   },
+   "cosmetic|english": {
+    "ppv": 0.516,
+    "fo": 0.333,
+    "marg": 0.475,
+    "n_tc": 31,
+    "n_tn": 9
+   }
+  }
+ },
+ "overall": {
+  "all": {
+   "pages": 11228,
+   "books": 1222,
+   "words": 3324977,
+   "old": {
+    "transcription": 6.7,
+    "english": 5.7
+   },
+   "old_wrong_text": {
+    "transcription": 3.03,
+    "english": 2.4
+   },
+   "narrow": {
+    "transcription": 1.99,
+    "english": 1.6
+   },
+   "text_critical": {
+    "transcription": 7.76,
+    "english": 5.41
+   },
+   "critical": {
+    "transcription": 6.23,
+    "english": 4.68
+   },
+   "sure_critical": {
+    "transcription": 4.88,
+    "english": 3.65
+   },
+   "critical_major": {
+    "transcription": 8.72,
+    "english": 6.96
+   },
+   "critical_nofurn": {
+    "transcription": 5.85,
+    "english": 4.46
+   },
+   "sure_critical_nofurn": {
+    "transcription": 4.64,
+    "english": 3.5
+   }
+  },
+  "v2": {
+   "pages": 9088,
+   "books": 989,
+   "words": 2730769,
+   "old": {
+    "transcription": 8.15,
+    "english": 6.94,
+    "transcription_ci95": [
+     7.61,
+     8.78
+    ],
+    "english_ci95": [
+     6.56,
+     7.38
+    ]
+   },
+   "old_wrong_text": {
+    "transcription": 3.69,
+    "english": 2.92,
+    "transcription_ci95": [
+     3.36,
+     4.02
+    ],
+    "english_ci95": [
+     2.7,
+     3.17
+    ]
+   },
+   "narrow": {
+    "transcription": 2.42,
+    "english": 1.95,
+    "transcription_ci95": [
+     2.23,
+     2.63
+    ],
+    "english_ci95": [
+     1.8,
+     2.09
+    ]
+   },
+   "text_critical": {
+    "transcription": 9.0,
+    "english": 6.18,
+    "transcription_ci95": [
+     8.43,
+     9.6
+    ],
+    "english_ci95": [
+     5.81,
+     6.55
+    ]
+   },
+   "critical": {
+    "transcription": 7.14,
+    "english": 5.28,
+    "transcription_ci95": [
+     6.66,
+     7.64
+    ],
+    "english_ci95": [
+     4.98,
+     5.61
+    ]
+   },
+   "sure_critical": {
+    "transcription": 5.57,
+    "english": 4.09,
+    "transcription_ci95": [
+     5.19,
+     5.98
+    ],
+    "english_ci95": [
+     3.84,
+     4.35
+    ]
+   },
+   "critical_major": {
+    "transcription": 9.76,
+    "english": 7.58,
+    "transcription_ci95": [
+     9.14,
+     10.38
+    ],
+    "english_ci95": [
+     7.22,
+     7.98
+    ]
+   },
+   "critical_nofurn": {
+    "transcription": 6.68,
+    "english": 5.02,
+    "transcription_ci95": [
+     6.21,
+     7.16
+    ],
+    "english_ci95": [
+     4.72,
+     5.32
+    ]
+   },
+   "sure_critical_nofurn": {
+    "transcription": 5.28,
+    "english": 3.92,
+    "transcription_ci95": [
+     4.89,
+     5.71
+    ],
+    "english_ci95": [
+     3.68,
+     4.16
+    ]
+   }
+  },
+  "v3": {
+   "pages": 2140,
+   "books": 233,
+   "words": 594208,
+   "old": {
+    "transcription": 0.0,
+    "english": 0.0,
+    "transcription_ci95": [
+     0.0,
+     0.0
+    ],
+    "english_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "old_wrong_text": {
+    "transcription": 0.0,
+    "english": 0.0,
+    "transcription_ci95": [
+     0.0,
+     0.0
+    ],
+    "english_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "narrow": {
+    "transcription": 0.0,
+    "english": 0.0,
+    "transcription_ci95": [
+     0.0,
+     0.0
+    ],
+    "english_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "text_critical": {
+    "transcription": 2.07,
+    "english": 1.88,
+    "transcription_ci95": [
+     1.59,
+     2.64
+    ],
+    "english_ci95": [
+     1.53,
+     2.27
+    ]
+   },
+   "critical": {
+    "transcription": 2.07,
+    "english": 1.88,
+    "transcription_ci95": [
+     1.58,
+     2.66
+    ],
+    "english_ci95": [
+     1.5,
+     2.29
+    ]
+   },
+   "sure_critical": {
+    "transcription": 1.7,
+    "english": 1.62,
+    "transcription_ci95": [
+     1.25,
+     2.21
+    ],
+    "english_ci95": [
+     1.27,
+     2.01
+    ]
+   },
+   "critical_major": {
+    "transcription": 3.94,
+    "english": 4.09,
+    "transcription_ci95": [
+     3.1,
+     4.85
+    ],
+    "english_ci95": [
+     3.48,
+     4.72
+    ]
+   },
+   "critical_nofurn": {
+    "transcription": 2.04,
+    "english": 1.85,
+    "transcription_ci95": [
+     1.54,
+     2.6
+    ],
+    "english_ci95": [
+     1.49,
+     2.25
+    ]
+   },
+   "sure_critical_nofurn": {
+    "transcription": 1.68,
+    "english": 1.6,
+    "transcription_ci95": [
+     1.24,
+     2.18
+    ],
+    "english_ci95": [
+     1.27,
+     1.98
+    ]
+   }
+  }
+ },
+ "by_language": {
+  "Latin": {
+   "v2": {
+    "pages": 1104,
+    "books": 117,
+    "words": 415425,
+    "old": {
+     "transcription": 7.4,
+     "english": 5.83
+    },
+    "old_wrong_text": {
+     "transcription": 3.38,
+     "english": 2.46
+    },
+    "narrow": {
+     "transcription": 2.22,
+     "english": 1.64
+    },
+    "text_critical": {
+     "transcription": 8.27,
+     "english": 5.26
+    },
+    "critical": {
+     "transcription": 6.51,
+     "english": 4.43
+    },
+    "sure_critical": {
+     "transcription": 5.08,
+     "english": 3.45
+    },
+    "critical_major": {
+     "transcription": 8.81,
+     "english": 6.24
+    },
+    "critical_nofurn": {
+     "transcription": 6.07,
+     "english": 4.27
+    },
+    "sure_critical_nofurn": {
+     "transcription": 4.81,
+     "english": 3.34
+    }
+   },
+   "v3": {
+    "pages": 1030,
+    "books": 110,
+    "words": 293018,
+    "old": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "old_wrong_text": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "narrow": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "text_critical": {
+     "transcription": 1.64,
+     "english": 1.69
+    },
+    "critical": {
+     "transcription": 1.64,
+     "english": 1.69
+    },
+    "sure_critical": {
+     "transcription": 1.4,
+     "english": 1.45
+    },
+    "critical_major": {
+     "transcription": 3.28,
+     "english": 3.61
+    },
+    "critical_nofurn": {
+     "transcription": 1.61,
+     "english": 1.66
+    },
+    "sure_critical_nofurn": {
+     "transcription": 1.38,
+     "english": 1.44
+    }
+   }
+  },
+  "Greek": {
+   "v2": {
+    "pages": 1033,
+    "books": 108,
+    "words": 377153,
+    "old": {
+     "transcription": 9.73,
+     "english": 7.46
+    },
+    "old_wrong_text": {
+     "transcription": 5.22,
+     "english": 3.53
+    },
+    "narrow": {
+     "transcription": 3.33,
+     "english": 2.3
+    },
+    "text_critical": {
+     "transcription": 10.27,
+     "english": 6.46
+    },
+    "critical": {
+     "transcription": 8.57,
+     "english": 5.71
+    },
+    "sure_critical": {
+     "transcription": 6.94,
+     "english": 4.49
+    },
+    "critical_major": {
+     "transcription": 11.15,
+     "english": 7.98
+    },
+    "critical_nofurn": {
+     "transcription": 8.08,
+     "english": 5.49
+    },
+    "sure_critical_nofurn": {
+     "transcription": 6.6,
+     "english": 4.33
+    }
+   }
+  },
+  "German": {
+   "v2": {
+    "pages": 529,
+    "books": 60,
+    "words": 137585,
+    "old": {
+     "transcription": 4.59,
+     "english": 5.36
+    },
+    "old_wrong_text": {
+     "transcription": 1.49,
+     "english": 1.56
+    },
+    "narrow": {
+     "transcription": 1.06,
+     "english": 1.14
+    },
+    "text_critical": {
+     "transcription": 6.2,
+     "english": 4.62
+    },
+    "critical": {
+     "transcription": 4.37,
+     "english": 3.95
+    },
+    "sure_critical": {
+     "transcription": 3.1,
+     "english": 2.94
+    },
+    "critical_major": {
+     "transcription": 6.7,
+     "english": 6.41
+    },
+    "critical_nofurn": {
+     "transcription": 3.9,
+     "english": 3.65
+    },
+    "sure_critical_nofurn": {
+     "transcription": 2.9,
+     "english": 2.75
+    }
+   },
+   "v3": {
+    "pages": 345,
+    "books": 39,
+    "words": 83869,
+    "old": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "old_wrong_text": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "narrow": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "text_critical": {
+     "transcription": 1.5,
+     "english": 1.6
+    },
+    "critical": {
+     "transcription": 1.5,
+     "english": 1.6
+    },
+    "sure_critical": {
+     "transcription": 1.2,
+     "english": 1.4
+    },
+    "critical_major": {
+     "transcription": 2.8,
+     "english": 3.54
+    },
+    "critical_nofurn": {
+     "transcription": 1.49,
+     "english": 1.56
+    },
+    "sure_critical_nofurn": {
+     "transcription": 1.2,
+     "english": 1.36
+    }
+   }
+  },
+  "Arabic": {
+   "v2": {
+    "pages": 765,
+    "books": 82,
+    "words": 221828,
+    "old": {
+     "transcription": 11.51,
+     "english": 9.46
+    },
+    "old_wrong_text": {
+     "transcription": 4.4,
+     "english": 3.57
+    },
+    "narrow": {
+     "transcription": 3.0,
+     "english": 2.44
+    },
+    "text_critical": {
+     "transcription": 12.65,
+     "english": 8.34
+    },
+    "critical": {
+     "transcription": 9.74,
+     "english": 7.03
+    },
+    "sure_critical": {
+     "transcription": 7.48,
+     "english": 5.4
+    },
+    "critical_major": {
+     "transcription": 13.75,
+     "english": 9.83
+    },
+    "critical_nofurn": {
+     "transcription": 9.29,
+     "english": 6.76
+    },
+    "sure_critical_nofurn": {
+     "transcription": 7.19,
+     "english": 5.22
+    }
+   }
+  },
+  "Hebrew": {
+   "v2": {
+    "pages": 720,
+    "books": 77,
+    "words": 235722,
+    "old": {
+     "transcription": 14.42,
+     "english": 9.04
+    },
+    "old_wrong_text": {
+     "transcription": 8.53,
+     "english": 4.59
+    },
+    "narrow": {
+     "transcription": 5.35,
+     "english": 2.96
+    },
+    "text_critical": {
+     "transcription": 13.98,
+     "english": 7.89
+    },
+    "critical": {
+     "transcription": 12.45,
+     "english": 6.99
+    },
+    "sure_critical": {
+     "transcription": 10.4,
+     "english": 5.52
+    },
+    "critical_major": {
+     "transcription": 15.38,
+     "english": 9.21
+    },
+    "critical_nofurn": {
+     "transcription": 11.81,
+     "english": 6.76
+    },
+    "sure_critical_nofurn": {
+     "transcription": 9.89,
+     "english": 5.36
+    }
+   }
+  },
+  "Italian": {
+   "v2": {
+    "pages": 550,
+    "books": 57,
+    "words": 187857,
+    "old": {
+     "transcription": 2.44,
+     "english": 3.23
+    },
+    "old_wrong_text": {
+     "transcription": 0.75,
+     "english": 0.9
+    },
+    "narrow": {
+     "transcription": 0.54,
+     "english": 0.66
+    },
+    "text_critical": {
+     "transcription": 3.63,
+     "english": 3.02
+    },
+    "critical": {
+     "transcription": 2.46,
+     "english": 2.42
+    },
+    "sure_critical": {
+     "transcription": 1.68,
+     "english": 1.8
+    },
+    "critical_major": {
+     "transcription": 3.99,
+     "english": 4.08
+    },
+    "critical_nofurn": {
+     "transcription": 2.07,
+     "english": 2.16
+    },
+    "sure_critical_nofurn": {
+     "transcription": 1.48,
+     "english": 1.64
+    }
+   }
+  },
+  "Korean": {
+   "v2": {
+    "pages": 536,
+    "books": 54,
+    "words": 75797,
+    "old": {
+     "transcription": 27.93,
+     "english": 21.36
+    },
+    "old_wrong_text": {
+     "transcription": 12.97,
+     "english": 9.12
+    },
+    "narrow": {
+     "transcription": 8.48,
+     "english": 6.06
+    },
+    "text_critical": {
+     "transcription": 28.93,
+     "english": 19.49
+    },
+    "critical": {
+     "transcription": 23.75,
+     "english": 16.19
+    },
+    "sure_critical": {
+     "transcription": 18.9,
+     "english": 12.67
+    },
+    "critical_major": {
+     "transcription": 31.3,
+     "english": 22.04
+    },
+    "critical_nofurn": {
+     "transcription": 23.01,
+     "english": 15.56
+    },
+    "sure_critical_nofurn": {
+     "transcription": 18.32,
+     "english": 12.24
+    }
+   }
+  },
+  "Chinese": {
+   "v2": {
+    "pages": 245,
+    "books": 27,
+    "words": 39435,
+    "old": {
+     "transcription": 8.9,
+     "english": 13.79
+    },
+    "old_wrong_text": {
+     "transcription": 3.98,
+     "english": 4.56
+    },
+    "narrow": {
+     "transcription": 2.62,
+     "english": 3.22
+    },
+    "text_critical": {
+     "transcription": 9.36,
+     "english": 12.86
+    },
+    "critical": {
+     "transcription": 7.61,
+     "english": 10.21
+    },
+    "sure_critical": {
+     "transcription": 5.94,
+     "english": 7.82
+    },
+    "critical_major": {
+     "transcription": 10.05,
+     "english": 15.11
+    },
+    "critical_nofurn": {
+     "transcription": 7.11,
+     "english": 9.41
+    },
+    "sure_critical_nofurn": {
+     "transcription": 5.57,
+     "english": 7.25
+    }
+   },
+   "v3": {
+    "pages": 290,
+    "books": 33,
+    "words": 44537,
+    "old": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "old_wrong_text": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "narrow": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "text_critical": {
+     "transcription": 8.69,
+     "english": 7.48
+    },
+    "critical": {
+     "transcription": 8.69,
+     "english": 7.48
+    },
+    "sure_critical": {
+     "transcription": 7.25,
+     "english": 6.87
+    },
+    "critical_major": {
+     "transcription": 14.8,
+     "english": 14.53
+    },
+    "critical_nofurn": {
+     "transcription": 8.6,
+     "english": 7.34
+    },
+    "sure_critical_nofurn": {
+     "transcription": 7.18,
+     "english": 6.74
+    }
+   }
+  },
+  "French": {
+   "v2": {
+    "pages": 523,
+    "books": 55,
+    "words": 145435,
+    "old": {
+     "transcription": 2.54,
+     "english": 2.92
+    },
+    "old_wrong_text": {
+     "transcription": 0.76,
+     "english": 0.8
+    },
+    "narrow": {
+     "transcription": 0.55,
+     "english": 0.59
+    },
+    "text_critical": {
+     "transcription": 3.5,
+     "english": 2.37
+    },
+    "critical": {
+     "transcription": 2.44,
+     "english": 2.19
+    },
+    "sure_critical": {
+     "transcription": 1.7,
+     "english": 1.6
+    },
+    "critical_major": {
+     "transcription": 3.76,
+     "english": 3.97
+    },
+    "critical_nofurn": {
+     "transcription": 2.11,
+     "english": 1.91
+    },
+    "sure_critical_nofurn": {
+     "transcription": 1.54,
+     "english": 1.42
+    }
+   }
+  },
+  "Russian": {
+   "v2": {
+    "pages": 518,
+    "books": 55,
+    "words": 139557,
+    "old": {
+     "transcription": 0.66,
+     "english": 2.18
+    },
+    "old_wrong_text": {
+     "transcription": 0.37,
+     "english": 1.0
+    },
+    "narrow": {
+     "transcription": 0.24,
+     "english": 0.66
+    },
+    "text_critical": {
+     "transcription": 1.01,
+     "english": 2.26
+    },
+    "critical": {
+     "transcription": 0.77,
+     "english": 1.89
+    },
+    "sure_critical": {
+     "transcription": 0.55,
+     "english": 1.41
+    },
+    "critical_major": {
+     "transcription": 1.22,
+     "english": 3.43
+    },
+    "critical_nofurn": {
+     "transcription": 0.56,
+     "english": 1.64
+    },
+    "sure_critical_nofurn": {
+     "transcription": 0.44,
+     "english": 1.26
+    }
+   }
+  },
+  "Sanskrit": {
+   "v2": {
+    "pages": 507,
+    "books": 56,
+    "words": 90927,
+    "old": {
+     "transcription": 15.25,
+     "english": 15.35
+    },
+    "old_wrong_text": {
+     "transcription": 3.64,
+     "english": 4.37
+    },
+    "narrow": {
+     "transcription": 2.82,
+     "english": 3.21
+    },
+    "text_critical": {
+     "transcription": 19.98,
+     "english": 13.74
+    },
+    "critical": {
+     "transcription": 13.33,
+     "english": 11.08
+    },
+    "sure_critical": {
+     "transcription": 9.37,
+     "english": 8.37
+    },
+    "critical_major": {
+     "transcription": 19.68,
+     "english": 16.35
+    },
+    "critical_nofurn": {
+     "transcription": 12.22,
+     "english": 10.53
+    },
+    "sure_critical_nofurn": {
+     "transcription": 8.74,
+     "english": 7.98
+    }
+   }
+  },
+  "Dutch": {
+   "v2": {
+    "pages": 505,
+    "books": 54,
+    "words": 176073,
+    "old": {
+     "transcription": 1.93,
+     "english": 2.98
+    },
+    "old_wrong_text": {
+     "transcription": 0.6,
+     "english": 0.66
+    },
+    "narrow": {
+     "transcription": 0.43,
+     "english": 0.53
+    },
+    "text_critical": {
+     "transcription": 2.98,
+     "english": 2.63
+    },
+    "critical": {
+     "transcription": 2.06,
+     "english": 2.19
+    },
+    "sure_critical": {
+     "transcription": 1.4,
+     "english": 1.59
+    },
+    "critical_major": {
+     "transcription": 3.47,
+     "english": 3.98
+    },
+    "critical_nofurn": {
+     "transcription": 1.73,
+     "english": 1.99
+    },
+    "sure_critical_nofurn": {
+     "transcription": 1.27,
+     "english": 1.47
+    }
+   }
+  },
+  "English": {
+   "v2": {
+    "pages": 291,
+    "books": 36,
+    "words": 102151,
+    "old": {
+     "transcription": 2.09,
+     "english": 0.64
+    },
+    "old_wrong_text": {
+     "transcription": 0.82,
+     "english": 0.32
+    },
+    "narrow": {
+     "transcription": 0.56,
+     "english": 0.21
+    },
+    "text_critical": {
+     "transcription": 2.62,
+     "english": 0.57
+    },
+    "critical": {
+     "transcription": 2.0,
+     "english": 0.52
+    },
+    "sure_critical": {
+     "transcription": 1.47,
+     "english": 0.4
+    },
+    "critical_major": {
+     "transcription": 3.11,
+     "english": 0.82
+    },
+    "critical_nofurn": {
+     "transcription": 1.6,
+     "english": 0.48
+    },
+    "sure_critical_nofurn": {
+     "transcription": 1.25,
+     "english": 0.37
+    }
+   },
+   "v3": {
+    "pages": 179,
+    "books": 20,
+    "words": 59275,
+    "old": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "old_wrong_text": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "narrow": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "text_critical": {
+     "transcription": 1.0,
+     "english": 0.22
+    },
+    "critical": {
+     "transcription": 1.0,
+     "english": 0.22
+    },
+    "sure_critical": {
+     "transcription": 0.94,
+     "english": 0.2
+    },
+    "critical_major": {
+     "transcription": 1.87,
+     "english": 0.35
+    },
+    "critical_nofurn": {
+     "transcription": 1.0,
+     "english": 0.22
+    },
+    "sure_critical_nofurn": {
+     "transcription": 0.94,
+     "english": 0.2
+    }
+   }
+  },
+  "Japanese": {
+   "v2": {
+    "pages": 425,
+    "books": 51,
+    "words": 95779,
+    "old": {
+     "transcription": 19.62,
+     "english": 16.71
+    },
+    "old_wrong_text": {
+     "transcription": 7.55,
+     "english": 11.15
+    },
+    "narrow": {
+     "transcription": 5.14,
+     "english": 6.86
+    },
+    "text_critical": {
+     "transcription": 19.35,
+     "english": 15.02
+    },
+    "critical": {
+     "transcription": 15.84,
+     "english": 13.68
+    },
+    "sure_critical": {
+     "transcription": 12.56,
+     "english": 11.09
+    },
+    "critical_major": {
+     "transcription": 22.2,
+     "english": 16.76
+    },
+    "critical_nofurn": {
+     "transcription": 15.12,
+     "english": 13.23
+    },
+    "sure_critical_nofurn": {
+     "transcription": 12.02,
+     "english": 10.75
+    }
+   }
+  },
+  "Tibetan": {
+   "v2": {
+    "pages": 145,
+    "books": 18,
+    "words": 59298,
+    "old": {
+     "transcription": 0.37,
+     "english": 2.6
+    },
+    "old_wrong_text": {
+     "transcription": 0.05,
+     "english": 0.2
+    },
+    "narrow": {
+     "transcription": 0.05,
+     "english": 0.26
+    },
+    "text_critical": {
+     "transcription": 0.62,
+     "english": 2.43
+    },
+    "critical": {
+     "transcription": 0.41,
+     "english": 1.86
+    },
+    "sure_critical": {
+     "transcription": 0.24,
+     "english": 1.3
+    },
+    "critical_major": {
+     "transcription": 0.99,
+     "english": 3.72
+    },
+    "critical_nofurn": {
+     "transcription": 0.36,
+     "english": 1.61
+    },
+    "sure_critical_nofurn": {
+     "transcription": 0.22,
+     "english": 1.15
+    }
+   },
+   "v3": {
+    "pages": 90,
+    "books": 9,
+    "words": 37811,
+    "old": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "old_wrong_text": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "narrow": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "text_critical": {
+     "transcription": 0.24,
+     "english": 0.48
+    },
+    "critical": {
+     "transcription": 0.24,
+     "english": 0.48
+    },
+    "sure_critical": {
+     "transcription": 0.0,
+     "english": 0.26
+    },
+    "critical_major": {
+     "transcription": 0.56,
+     "english": 2.38
+    },
+    "critical_nofurn": {
+     "transcription": 0.24,
+     "english": 0.45
+    },
+    "sure_critical_nofurn": {
+     "transcription": 0.0,
+     "english": 0.24
+    }
+   }
+  },
+  "Spanish": {
+   "v2": {
+    "pages": 189,
+    "books": 21,
+    "words": 90505,
+    "old": {
+     "transcription": 1.99,
+     "english": 2.25
+    },
+    "old_wrong_text": {
+     "transcription": 0.7,
+     "english": 0.42
+    },
+    "narrow": {
+     "transcription": 0.48,
+     "english": 0.35
+    },
+    "text_critical": {
+     "transcription": 3.17,
+     "english": 2.17
+    },
+    "critical": {
+     "transcription": 2.13,
+     "english": 1.67
+    },
+    "sure_critical": {
+     "transcription": 1.47,
+     "english": 1.21
+    },
+    "critical_major": {
+     "transcription": 3.54,
+     "english": 2.95
+    },
+    "critical_nofurn": {
+     "transcription": 1.89,
+     "english": 1.42
+    },
+    "sure_critical_nofurn": {
+     "transcription": 1.37,
+     "english": 1.05
+    }
+   },
+   "v3": {
+    "pages": 38,
+    "books": 4,
+    "words": 16416,
+    "old": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "old_wrong_text": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "narrow": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "text_critical": {
+     "transcription": 0.79,
+     "english": 1.28
+    },
+    "critical": {
+     "transcription": 0.79,
+     "english": 1.28
+    },
+    "sure_critical": {
+     "transcription": 0.67,
+     "english": 1.1
+    },
+    "critical_major": {
+     "transcription": 1.83,
+     "english": 3.23
+    },
+    "critical_nofurn": {
+     "transcription": 0.79,
+     "english": 1.28
+    },
+    "sure_critical_nofurn": {
+     "transcription": 0.67,
+     "english": 1.1
+    }
+   }
+  },
+  "Persian": {
+   "v2": {
+    "pages": 172,
+    "books": 21,
+    "words": 44717,
+    "old": {
+     "transcription": 18.81,
+     "english": 13.28
+    },
+    "old_wrong_text": {
+     "transcription": 9.86,
+     "english": 6.73
+    },
+    "narrow": {
+     "transcription": 6.31,
+     "english": 4.33
+    },
+    "text_critical": {
+     "transcription": 18.63,
+     "english": 12.1
+    },
+    "critical": {
+     "transcription": 15.88,
+     "english": 10.37
+    },
+    "sure_critical": {
+     "transcription": 12.94,
+     "english": 8.21
+    },
+    "critical_major": {
+     "transcription": 20.0,
+     "english": 13.39
+    },
+    "critical_nofurn": {
+     "transcription": 15.46,
+     "english": 10.21
+    },
+    "sure_critical_nofurn": {
+     "transcription": 12.61,
+     "english": 8.1
+    }
+   },
+   "v3": {
+    "pages": 10,
+    "books": 1,
+    "words": 4468,
+    "old": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "old_wrong_text": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "narrow": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "text_critical": {
+     "transcription": 6.04,
+     "english": 3.8
+    },
+    "critical": {
+     "transcription": 6.04,
+     "english": 3.8
+    },
+    "sure_critical": {
+     "transcription": 6.04,
+     "english": 3.8
+    },
+    "critical_major": {
+     "transcription": 10.97,
+     "english": 8.73
+    },
+    "critical_nofurn": {
+     "transcription": 6.04,
+     "english": 3.8
+    },
+    "sure_critical_nofurn": {
+     "transcription": 6.04,
+     "english": 3.8
+    }
+   }
+  },
+  "Armenian": {
+   "v2": {
+    "pages": 60,
+    "books": 7,
+    "words": 12211,
+    "old": {
+     "transcription": 10.15,
+     "english": 9.91
+    },
+    "old_wrong_text": {
+     "transcription": 3.85,
+     "english": 2.62
+    },
+    "narrow": {
+     "transcription": 2.63,
+     "english": 1.96
+    },
+    "text_critical": {
+     "transcription": 12.94,
+     "english": 8.84
+    },
+    "critical": {
+     "transcription": 9.21,
+     "english": 6.89
+    },
+    "sure_critical": {
+     "transcription": 6.79,
+     "english": 5.32
+    },
+    "critical_major": {
+     "transcription": 12.98,
+     "english": 11.02
+    },
+    "critical_nofurn": {
+     "transcription": 8.8,
+     "english": 6.66
+    },
+    "sure_critical_nofurn": {
+     "transcription": 6.52,
+     "english": 5.16
+    }
+   },
+   "v3": {
+    "pages": 10,
+    "books": 1,
+    "words": 2247,
+    "old": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "old_wrong_text": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "narrow": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "text_critical": {
+     "transcription": 1.34,
+     "english": 1.34
+    },
+    "critical": {
+     "transcription": 1.34,
+     "english": 1.34
+    },
+    "sure_critical": {
+     "transcription": 0.45,
+     "english": 0.89
+    },
+    "critical_major": {
+     "transcription": 3.56,
+     "english": 7.12
+    },
+    "critical_nofurn": {
+     "transcription": 0.89,
+     "english": 0.89
+    },
+    "sure_critical_nofurn": {
+     "transcription": 0.45,
+     "english": 0.45
+    }
+   }
+  },
+  "Yucatec Maya": {
+   "v2": {
+    "pages": 20,
+    "books": 2,
+    "words": 4789,
+    "old": {
+     "transcription": 0.42,
+     "english": 4.39
+    },
+    "old_wrong_text": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "narrow": {
+     "transcription": 0.02,
+     "english": 0.26
+    },
+    "text_critical": {
+     "transcription": 1.25,
+     "english": 2.3
+    },
+    "critical": {
+     "transcription": 0.74,
+     "english": 2.61
+    },
+    "sure_critical": {
+     "transcription": 0.34,
+     "english": 1.78
+    },
+    "critical_major": {
+     "transcription": 1.78,
+     "english": 5.52
+    },
+    "critical_nofurn": {
+     "transcription": 0.7,
+     "english": 2.48
+    },
+    "sure_critical_nofurn": {
+     "transcription": 0.34,
+     "english": 1.71
+    }
+   },
+   "v3": {
+    "pages": 29,
+    "books": 3,
+    "words": 6069,
+    "old": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "old_wrong_text": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "narrow": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "text_critical": {
+     "transcription": 0.33,
+     "english": 1.48
+    },
+    "critical": {
+     "transcription": 0.33,
+     "english": 1.48
+    },
+    "sure_critical": {
+     "transcription": 0.16,
+     "english": 0.82
+    },
+    "critical_major": {
+     "transcription": 2.31,
+     "english": 3.62
+    },
+    "critical_nofurn": {
+     "transcription": 0.33,
+     "english": 1.48
+    },
+    "sure_critical_nofurn": {
+     "transcription": 0.16,
+     "english": 0.82
+    }
+   }
+  },
+  "Egyptian hieroglyphs": {
+   "v2": {
+    "pages": 28,
+    "books": 3,
+    "words": 14530,
+    "old": {
+     "transcription": 2.62,
+     "english": 3.58
+    },
+    "old_wrong_text": {
+     "transcription": 1.65,
+     "english": 1.03
+    },
+    "narrow": {
+     "transcription": 1.02,
+     "english": 0.75
+    },
+    "text_critical": {
+     "transcription": 2.75,
+     "english": 3.03
+    },
+    "critical": {
+     "transcription": 2.48,
+     "english": 2.61
+    },
+    "sure_critical": {
+     "transcription": 2.07,
+     "english": 1.97
+    },
+    "critical_major": {
+     "transcription": 3.19,
+     "english": 4.36
+    },
+    "critical_nofurn": {
+     "transcription": 2.36,
+     "english": 2.11
+    },
+    "sure_critical_nofurn": {
+     "transcription": 1.98,
+     "english": 1.62
+    }
+   },
+   "v3": {
+    "pages": 10,
+    "books": 1,
+    "words": 5011,
+    "old": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "old_wrong_text": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "narrow": {
+     "transcription": 0.0,
+     "english": 0.0
+    },
+    "text_critical": {
+     "transcription": 1.2,
+     "english": 0.6
+    },
+    "critical": {
+     "transcription": 1.2,
+     "english": 0.6
+    },
+    "sure_critical": {
+     "transcription": 1.0,
+     "english": 0.2
+    },
+    "critical_major": {
+     "transcription": 2.59,
+     "english": 2.0
+    },
+    "critical_nofurn": {
+     "transcription": 1.2,
+     "english": 0.6
+    },
+    "sure_critical_nofurn": {
+     "transcription": 1.0,
+     "english": 0.2
+    }
+   }
+  }
+ },
+ "same_cell": [
+  {
+   "cell": "Chinese/print",
+   "v2": {
+    "pages": 137,
+    "books": 14,
+    "words": 19367,
+    "old": {
+     "transcription": 14.2,
+     "english": 19.78,
+     "transcription_ci95": [
+      9.29,
+      19.61
+     ],
+     "english_ci95": [
+      15.38,
+      24.0
+     ]
+    },
+    "critical": {
+     "transcription": 12.02,
+     "english": 14.8,
+     "transcription_ci95": [
+      7.82,
+      16.89
+     ],
+     "english_ci95": [
+      11.62,
+      17.75
+     ]
+    },
+    "sure_critical": {
+     "transcription": 9.29,
+     "english": 11.5,
+     "transcription_ci95": [
+      5.7,
+      13.07
+     ],
+     "english_ci95": [
+      8.89,
+      13.74
+     ]
+    },
+    "narrow": {
+     "transcription": 3.97,
+     "english": 5.17,
+     "transcription_ci95": [
+      2.17,
+      5.98
+     ],
+     "english_ci95": [
+      3.63,
+      6.52
+     ]
+    }
+   },
+   "v3": {
+    "pages": 281,
+    "books": 31,
+    "words": 42661,
+    "critical": {
+     "transcription": 9.07,
+     "english": 7.71,
+     "transcription_ci95": [
+      6.32,
+      12.33
+     ],
+     "english_ci95": [
+      5.74,
+      9.68
+     ]
+    },
+    "sure_critical": {
+     "transcription": 7.57,
+     "english": 7.13,
+     "transcription_ci95": [
+      5.01,
+      10.71
+     ],
+     "english_ci95": [
+      5.23,
+      9.05
+     ]
+    },
+    "critical_major": {
+     "transcription": 15.42,
+     "english": 14.93,
+     "transcription_ci95": [
+      10.59,
+      20.54
+     ],
+     "english_ci95": [
+      11.74,
+      18.05
+     ]
+    }
+   }
+  },
+  {
+   "cell": "English/print",
+   "v2": {
+    "pages": 276,
+    "books": 33,
+    "words": 98496,
+    "old": {
+     "transcription": 2.01,
+     "english": 0.56,
+     "transcription_ci95": [
+      1.07,
+      3.04
+     ],
+     "english_ci95": [
+      0.22,
+      0.99
+     ]
+    },
+    "critical": {
+     "transcription": 1.92,
+     "english": 0.46,
+     "transcription_ci95": [
+      1.14,
+      2.82
+     ],
+     "english_ci95": [
+      0.2,
+      0.77
+     ]
+    },
+    "sure_critical": {
+     "transcription": 1.4,
+     "english": 0.36,
+     "transcription_ci95": [
+      0.77,
+      2.08
+     ],
+     "english_ci95": [
+      0.15,
+      0.59
+     ]
+    },
+    "narrow": {
+     "transcription": 0.5,
+     "english": 0.19,
+     "transcription_ci95": [
+      0.2,
+      0.91
+     ],
+     "english_ci95": [
+      0.08,
+      0.35
+     ]
+    }
+   },
+   "v3": {
+    "pages": 179,
+    "books": 20,
+    "words": 59275,
+    "critical": {
+     "transcription": 1.0,
+     "english": 0.22,
+     "transcription_ci95": [
+      0.33,
+      1.84
+     ],
+     "english_ci95": [
+      0.05,
+      0.45
+     ]
+    },
+    "sure_critical": {
+     "transcription": 0.94,
+     "english": 0.2,
+     "transcription_ci95": [
+      0.33,
+      1.8
+     ],
+     "english_ci95": [
+      0.05,
+      0.41
+     ]
+    },
+    "critical_major": {
+     "transcription": 1.87,
+     "english": 0.35,
+     "transcription_ci95": [
+      0.85,
+      3.28
+     ],
+     "english_ci95": [
+      0.1,
+      0.76
+     ]
+    }
+   }
+  },
+  {
+   "cell": "German/print",
+   "v2": {
+    "pages": 344,
+    "books": 39,
+    "words": 92276,
+    "old": {
+     "transcription": 3.01,
+     "english": 4.19,
+     "transcription_ci95": [
+      1.79,
+      4.77
+     ],
+     "english_ci95": [
+      3.22,
+      5.32
+     ]
+    },
+    "critical": {
+     "transcription": 3.22,
+     "english": 3.11,
+     "transcription_ci95": [
+      2.15,
+      4.82
+     ],
+     "english_ci95": [
+      2.35,
+      4.05
+     ]
+    },
+    "sure_critical": {
+     "transcription": 2.18,
+     "english": 2.29,
+     "transcription_ci95": [
+      1.35,
+      3.57
+     ],
+     "english_ci95": [
+      1.65,
+      3.11
+     ]
+    },
+    "narrow": {
+     "transcription": 0.73,
+     "english": 0.84,
+     "transcription_ci95": [
+      0.26,
+      1.5
+     ],
+     "english_ci95": [
+      0.44,
+      1.38
+     ]
+    }
+   },
+   "v3": {
+    "pages": 335,
+    "books": 38,
+    "words": 79660,
+    "critical": {
+     "transcription": 0.55,
+     "english": 0.88,
+     "transcription_ci95": [
+      0.33,
+      0.81
+     ],
+     "english_ci95": [
+      0.6,
+      1.17
+     ]
+    },
+    "sure_critical": {
+     "transcription": 0.36,
+     "english": 0.69,
+     "transcription_ci95": [
+      0.19,
+      0.57
+     ],
+     "english_ci95": [
+      0.44,
+      0.95
+     ]
+    },
+    "critical_major": {
+     "transcription": 1.54,
+     "english": 2.74,
+     "transcription_ci95": [
+      1.03,
+      2.11
+     ],
+     "english_ci95": [
+      2.12,
+      3.37
+     ]
+    }
+   }
+  },
+  {
+   "cell": "Latin/print",
+   "v2": {
+    "pages": 492,
+    "books": 53,
+    "words": 169146,
+    "old": {
+     "transcription": 3.88,
+     "english": 4.29,
+     "transcription_ci95": [
+      2.6,
+      5.41
+     ],
+     "english_ci95": [
+      3.57,
+      5.1
+     ]
+    },
+    "critical": {
+     "transcription": 3.71,
+     "english": 3.18,
+     "transcription_ci95": [
+      2.66,
+      4.85
+     ],
+     "english_ci95": [
+      2.63,
+      3.75
+     ]
+    },
+    "sure_critical": {
+     "transcription": 2.66,
+     "english": 2.37,
+     "transcription_ci95": [
+      1.79,
+      3.61
+     ],
+     "english_ci95": [
+      1.97,
+      2.82
+     ]
+    },
+    "narrow": {
+     "transcription": 0.93,
+     "english": 0.89,
+     "transcription_ci95": [
+      0.51,
+      1.44
+     ],
+     "english_ci95": [
+      0.69,
+      1.1
+     ]
+    }
+   },
+   "v3": {
+    "pages": 1020,
+    "books": 109,
+    "words": 288934,
+    "critical": {
+     "transcription": 1.66,
+     "english": 1.71,
+     "transcription_ci95": [
+      1.13,
+      2.27
+     ],
+     "english_ci95": [
+      1.37,
+      2.06
+     ]
+    },
+    "sure_critical": {
+     "transcription": 1.41,
+     "english": 1.47,
+     "transcription_ci95": [
+      0.86,
+      2.06
+     ],
+     "english_ci95": [
+      1.12,
+      1.84
+     ]
+    },
+    "critical_major": {
+     "transcription": 3.31,
+     "english": 3.63,
+     "transcription_ci95": [
+      2.44,
+      4.26
+     ],
+     "english_ci95": [
+      3.07,
+      4.22
+     ]
+    }
+   }
+  },
+  {
+   "cell": "Tibetan/print",
+   "v2": {
+    "pages": 145,
+    "books": 18,
+    "words": 59298,
+    "old": {
+     "transcription": 0.37,
+     "english": 2.6,
+     "transcription_ci95": [
+      0.21,
+      0.57
+     ],
+     "english_ci95": [
+      2.03,
+      3.17
+     ]
+    },
+    "critical": {
+     "transcription": 0.41,
+     "english": 1.86,
+     "transcription_ci95": [
+      0.27,
+      0.58
+     ],
+     "english_ci95": [
+      1.46,
+      2.24
+     ]
+    },
+    "sure_critical": {
+     "transcription": 0.24,
+     "english": 1.3,
+     "transcription_ci95": [
+      0.15,
+      0.35
+     ],
+     "english_ci95": [
+      1.02,
+      1.57
+     ]
+    },
+    "narrow": {
+     "transcription": 0.05,
+     "english": 0.26,
+     "transcription_ci95": [
+      0.02,
+      0.09
+     ],
+     "english_ci95": [
+      0.19,
+      0.33
+     ]
+    }
+   },
+   "v3": {
+    "pages": 90,
+    "books": 9,
+    "words": 37811,
+    "critical": {
+     "transcription": 0.24,
+     "english": 0.48,
+     "transcription_ci95": [
+      0.11,
+      0.36
+     ],
+     "english_ci95": [
+      0.27,
+      0.72
+     ]
+    },
+    "sure_critical": {
+     "transcription": 0.0,
+     "english": 0.26,
+     "transcription_ci95": [
+      0.0,
+      0.0
+     ],
+     "english_ci95": [
+      0.06,
+      0.52
+     ]
+    },
+    "critical_major": {
+     "transcription": 0.56,
+     "english": 2.38,
+     "transcription_ci95": [
+      0.38,
+      0.73
+     ],
+     "english_ci95": [
+      1.65,
+      3.15
+     ]
+    }
+   }
+  },
+  {
+   "cell": "other/print",
+   "v2": {
+    "pages": 416,
+    "books": 50,
+    "words": 113506,
+    "old": {
+     "transcription": 4.41,
+     "english": 5.2,
+     "transcription_ci95": [
+      2.74,
+      6.54
+     ],
+     "english_ci95": [
+      4.15,
+      6.64
+     ]
+    },
+    "critical": {
+     "transcription": 4.18,
+     "english": 3.86,
+     "transcription_ci95": [
+      2.78,
+      6.08
+     ],
+     "english_ci95": [
+      2.99,
+      5.04
+     ]
+    },
+    "sure_critical": {
+     "transcription": 3.1,
+     "english": 2.89,
+     "transcription_ci95": [
+      1.99,
+      4.71
+     ],
+     "english_ci95": [
+      2.23,
+      3.85
+     ]
+    },
+    "narrow": {
+     "transcription": 1.25,
+     "english": 1.08,
+     "transcription_ci95": [
+      0.71,
+      2.0
+     ],
+     "english_ci95": [
+      0.69,
+      1.59
+     ]
+    }
+   },
+   "v3": {
+    "pages": 235,
+    "books": 26,
+    "words": 85867,
+    "critical": {
+     "transcription": 2.96,
+     "english": 2.28,
+     "transcription_ci95": [
+      1.26,
+      5.27
+     ],
+     "english_ci95": [
+      1.14,
+      3.98
+     ]
+    },
+    "sure_critical": {
+     "transcription": 2.24,
+     "english": 1.86,
+     "transcription_ci95": [
+      0.84,
+      4.13
+     ],
+     "english_ci95": [
+      0.82,
+      3.46
+     ]
+    },
+    "critical_major": {
+     "transcription": 5.49,
+     "english": 4.87,
+     "transcription_ci95": [
+      2.56,
+      9.41
+     ],
+     "english_ci95": [
+      3.1,
+      7.09
+     ]
+    }
+   }
+  }
+ ],
+ "rank_agreement_with_old": {
+  "squares": 73,
+  "old_wrong_text": 0.963,
+  "narrow": 0.976,
+  "text_critical": 0.982,
+  "critical": 0.996,
+  "sure_critical": 0.996,
+  "critical_major": 0.989
+ },
+ "classes": {
+  "v2": [
+   {
+    "class": "O6",
+    "layer": "transcription",
+    "findings": 16730,
+    "critical": 15335,
+    "sure_critical": 15283,
+    "major": 898,
+    "minor": 497
+   },
+   {
+    "class": "T7",
+    "layer": "english",
+    "findings": 6688,
+    "critical": 6179,
+    "sure_critical": 6178,
+    "major": 467,
+    "minor": 42
+   },
+   {
+    "class": "T8",
+    "layer": "english",
+    "findings": 3177,
+    "critical": 2608,
+    "sure_critical": 2606,
+    "major": 531,
+    "minor": 38
+   },
+   {
+    "class": "T10",
+    "layer": "english",
+    "findings": 3035,
+    "major": 2104,
+    "minor": 97,
+    "critical": 834,
+    "sure_critical": 833
+   },
+   {
+    "class": "O5",
+    "layer": "transcription",
+    "findings": 2660,
+    "critical": 2163,
+    "sure_critical": 2158,
+    "minor": 205,
+    "major": 292
+   },
+   {
+    "class": "E2",
+    "layer": "english",
+    "findings": 2645,
+    "major": 1081,
+    "critical": 791,
+    "sure_critical": 789,
+    "minor": 773
+   },
+   {
+    "class": "O6",
+    "layer": "english",
+    "findings": 2527,
+    "critical": 2130,
+    "sure_critical": 2129,
+    "major": 364,
+    "minor": 33
+   },
+   {
+    "class": "E2",
+    "layer": "transcription",
+    "findings": 2111,
+    "minor": 969,
+    "major": 245,
+    "critical": 897,
+    "sure_critical": 896
+   },
+   {
+    "class": "T9",
+    "layer": "english",
+    "findings": 2049,
+    "critical": 1509,
+    "sure_critical": 1508,
+    "major": 473,
+    "minor": 67
+   },
+   {
+    "class": "O12",
+    "layer": "transcription",
+    "findings": 2008,
+    "major": 1444,
+    "minor": 259,
+    "critical": 305,
+    "sure_critical": 301
+   },
+   {
+    "class": "O11",
+    "layer": "transcription",
+    "findings": 1960,
+    "minor": 1403,
+    "major": 300,
+    "critical": 257,
+    "sure_critical": 256
+   },
+   {
+    "class": "O1",
+    "layer": "transcription",
+    "findings": 1691,
+    "critical": 1651,
+    "sure_critical": 1650,
+    "minor": 24,
+    "major": 16
+   },
+   {
+    "class": "O8",
+    "layer": "transcription",
+    "findings": 1690,
+    "minor": 891,
+    "critical": 760,
+    "sure_critical": 754,
+    "major": 39
+   },
+   {
+    "class": "O7",
+    "layer": "transcription",
+    "findings": 1681,
+    "critical": 1648,
+    "sure_critical": 1630,
+    "minor": 29,
+    "major": 4
+   },
+   {
+    "class": "O7",
+    "layer": "english",
+    "findings": 835,
+    "critical": 812,
+    "sure_critical": 806,
+    "minor": 13,
+    "major": 10
+   },
+   {
+    "class": "O4",
+    "layer": "transcription",
+    "findings": 609,
+    "critical": 424,
+    "sure_critical": 424,
+    "minor": 75,
+    "major": 110
+   },
+   {
+    "class": "T5",
+    "layer": "english",
+    "findings": 572,
+    "minor": 34,
+    "critical": 518,
+    "sure_critical": 518,
+    "major": 20
+   },
+   {
+    "class": "D1",
+    "layer": "english",
+    "findings": 453,
+    "minor": 410,
+    "major": 40,
+    "critical": 3,
+    "sure_critical": 3
+   },
+   {
+    "class": "O9",
+    "layer": "transcription",
+    "findings": 444,
+    "minor": 381,
+    "major": 27,
+    "critical": 36,
+    "sure_critical": 36
+   },
+   {
+    "class": "T6",
+    "layer": "english",
+    "findings": 443,
+    "minor": 74,
+    "critical": 241,
+    "sure_critical": 241,
+    "major": 128
+   },
+   {
+    "class": "T14",
+    "layer": "english",
+    "findings": 309,
+    "major": 28,
+    "critical": 271,
+    "sure_critical": 271,
+    "minor": 10
+   },
+   {
+    "class": "O3",
+    "layer": "transcription",
+    "findings": 272,
+    "critical": 271,
+    "sure_critical": 271,
+    "minor": 1
+   },
+   {
+    "class": "T13",
+    "layer": "english",
+    "findings": 257,
+    "major": 238,
+    "minor": 15,
+    "critical": 4,
+    "sure_critical": 4
+   },
+   {
+    "class": "O12",
+    "layer": "english",
+    "findings": 222,
+    "major": 163,
+    "critical": 41,
+    "sure_critical": 40,
+    "minor": 18
+   },
+   {
+    "class": "O10",
+    "layer": "transcription",
+    "findings": 222,
+    "critical": 167,
+    "sure_critical": 167,
+    "major": 44,
+    "minor": 11
+   },
+   {
+    "class": "O17",
+    "layer": "transcription",
+    "findings": 218,
+    "major": 140,
+    "critical": 68,
+    "sure_critical": 68,
+    "minor": 10
+   },
+   {
+    "class": "I3",
+    "layer": "transcription",
+    "findings": 200,
+    "major": 65,
+    "minor": 105,
+    "critical": 30,
+    "sure_critical": 30
+   },
+   {
+    "class": "O1",
+    "layer": "english",
+    "findings": 192,
+    "critical": 182,
+    "sure_critical": 182,
+    "minor": 4,
+    "major": 6
+   },
+   {
+    "class": "O13",
+    "layer": "transcription",
+    "findings": 179,
+    "minor": 42,
+    "major": 47,
+    "critical": 90,
+    "sure_critical": 90
+   },
+   {
+    "class": "O11",
+    "layer": "english",
+    "findings": 157,
+    "minor": 92,
+    "major": 41,
+    "critical": 24,
+    "sure_critical": 24
+   },
+   {
+    "class": "T16",
+    "layer": "english",
+    "findings": 156,
+    "major": 85,
+    "minor": 51,
+    "critical": 20,
+    "sure_critical": 20
+   },
+   {
+    "class": "I4",
+    "layer": "transcription",
+    "findings": 148,
+    "critical": 135,
+    "sure_critical": 135,
+    "major": 10,
+    "minor": 3
+   },
+   {
+    "class": "D1",
+    "layer": "transcription",
+    "findings": 143,
+    "minor": 116,
+    "major": 12,
+    "critical": 15,
+    "sure_critical": 15
+   },
+   {
+    "class": "O4",
+    "layer": "english",
+    "findings": 138,
+    "critical": 68,
+    "sure_critical": 68,
+    "minor": 32,
+    "major": 38
+   },
+   {
+    "class": "I6",
+    "layer": "transcription",
+    "findings": 135,
+    "major": 85,
+    "critical": 46,
+    "sure_critical": 46,
+    "minor": 4
+   },
+   {
+    "class": "O8",
+    "layer": "english",
+    "findings": 119,
+    "minor": 27,
+    "critical": 83,
+    "sure_critical": 83,
+    "major": 9
+   },
+   {
+    "class": "T3",
+    "layer": "english",
+    "findings": 119,
+    "critical": 34,
+    "sure_critical": 34,
+    "minor": 17,
+    "major": 68
+   },
+   {
+    "class": "T2",
+    "layer": "english",
+    "findings": 118,
+    "critical": 32,
+    "sure_critical": 31,
+    "major": 31,
+    "minor": 55
+   },
+   {
+    "class": "T1",
+    "layer": "english",
+    "findings": 114,
+    "critical": 104,
+    "sure_critical": 104,
+    "major": 6,
+    "minor": 4
+   },
+   {
+    "class": "O3",
+    "layer": "english",
+    "findings": 109,
+    "critical": 107,
+    "sure_critical": 107,
+    "minor": 1,
+    "major": 1
+   },
+   {
+    "class": "O15",
+    "layer": "transcription",
+    "findings": 82,
+    "major": 53,
+    "critical": 21,
+    "sure_critical": 21,
+    "minor": 8
+   },
+   {
+    "class": "I1",
+    "layer": "transcription",
+    "findings": 82,
+    "critical": 81,
+    "sure_critical": 81,
+    "minor": 1
+   },
+   {
+    "class": "T4",
+    "layer": "english",
+    "findings": 79,
+    "major": 38,
+    "critical": 35,
+    "sure_critical": 35,
+    "minor": 6
+   },
+   {
+    "class": "I1",
+    "layer": "english",
+    "findings": 72,
+    "critical": 72,
+    "sure_critical": 72
+   },
+   {
+    "class": "O14",
+    "layer": "transcription",
+    "findings": 62,
+    "critical": 38,
+    "sure_critical": 38,
+    "minor": 6,
+    "major": 18
+   },
+   {
+    "class": "I6",
+    "layer": "english",
+    "findings": 59,
+    "critical": 22,
+    "sure_critical": 22,
+    "major": 37
+   },
+   {
+    "class": "I2",
+    "layer": "transcription",
+    "findings": 54,
+    "minor": 37,
+    "critical": 17,
+    "sure_critical": 17
+   },
+   {
+    "class": "I4",
+    "layer": "english",
+    "findings": 49,
+    "major": 4,
+    "critical": 44,
+    "sure_critical": 44,
+    "minor": 1
+   },
+   {
+    "class": "O2",
+    "layer": "transcription",
+    "findings": 48,
+    "critical": 45,
+    "sure_critical": 45,
+    "minor": 2,
+    "major": 1
+   },
+   {
+    "class": "O9",
+    "layer": "english",
+    "findings": 36,
+    "minor": 26,
+    "major": 8,
+    "critical": 2,
+    "sure_critical": 2
+   },
+   {
+    "class": "I7",
+    "layer": "transcription",
+    "findings": 26,
+    "critical": 22,
+    "sure_critical": 22,
+    "major": 2,
+    "minor": 2
+   },
+   {
+    "class": "T15",
+    "layer": "english",
+    "findings": 24,
+    "major": 12,
+    "critical": 8,
+    "sure_critical": 8,
+    "minor": 4
+   },
+   {
+    "class": "O14",
+    "layer": "english",
+    "findings": 24,
+    "major": 9,
+    "critical": 14,
+    "sure_critical": 14,
+    "minor": 1
+   },
+   {
+    "class": "T12",
+    "layer": "english",
+    "findings": 23,
+    "minor": 9,
+    "major": 4,
+    "critical": 10,
+    "sure_critical": 10
+   },
+   {
+    "class": "O17",
+    "layer": "english",
+    "findings": 23,
+    "major": 15,
+    "critical": 8,
+    "sure_critical": 8
+   },
+   {
+    "class": "T6",
+    "layer": "transcription",
+    "findings": 22,
+    "critical": 16,
+    "sure_critical": 16,
+    "minor": 5,
+    "major": 1
+   },
+   {
+    "class": "I5",
+    "layer": "transcription",
+    "findings": 21,
+    "critical": 7,
+    "sure_critical": 7,
+    "major": 7,
+    "minor": 7
+   },
+   {
+    "class": "I7",
+    "layer": "english",
+    "findings": 21,
+    "critical": 21,
+    "sure_critical": 21
+   },
+   {
+    "class": "T17",
+    "layer": "english",
+    "findings": 20,
+    "critical": 13,
+    "sure_critical": 13,
+    "major": 6,
+    "minor": 1
+   },
+   {
+    "class": "O15",
+    "layer": "english",
+    "findings": 16,
+    "major": 11,
+    "critical": 3,
+    "sure_critical": 3,
+    "minor": 2
+   },
+   {
+    "class": "O13",
+    "layer": "english",
+    "findings": 16,
+    "major": 6,
+    "critical": 9,
+    "sure_critical": 9,
+    "minor": 1
+   },
+   {
+    "class": "O16",
+    "layer": "transcription",
+    "findings": 14,
+    "critical": 5,
+    "sure_critical": 5,
+    "minor": 6,
+    "major": 3
+   },
+   {
+    "class": "O5",
+    "layer": "english",
+    "findings": 13,
+    "critical": 13,
+    "sure_critical": 13
+   },
+   {
+    "class": "O18",
+    "layer": "transcription",
+    "findings": 13,
+    "critical": 13,
+    "sure_critical": 13
+   },
+   {
+    "class": "T11",
+    "layer": "english",
+    "findings": 9,
+    "critical": 3,
+    "sure_critical": 3,
+    "major": 6
+   },
+   {
+    "class": "T5",
+    "layer": "transcription",
+    "findings": 9,
+    "critical": 9,
+    "sure_critical": 9
+   },
+   {
+    "class": "I3",
+    "layer": "english",
+    "findings": 6,
+    "critical": 3,
+    "sure_critical": 3,
+    "major": 3
+   },
+   {
+    "class": "O16",
+    "layer": "english",
+    "findings": 6,
+    "critical": 3,
+    "sure_critical": 3,
+    "minor": 2,
+    "major": 1
+   },
+   {
+    "class": "I2",
+    "layer": "english",
+    "findings": 4,
+    "critical": 4,
+    "sure_critical": 4
+   },
+   {
+    "class": "O10",
+    "layer": "english",
+    "findings": 3,
+    "critical": 2,
+    "sure_critical": 2,
+    "minor": 1
+   },
+   {
+    "class": "T16",
+    "layer": "transcription",
+    "findings": 2,
+    "minor": 1,
+    "major": 1
+   },
+   {
+    "class": "T14",
+    "layer": "transcription",
+    "findings": 1,
+    "major": 1
+   },
+   {
+    "class": "T8",
+    "layer": "transcription",
+    "findings": 1,
+    "major": 1
+   }
+  ],
+  "v3": [
+   {
+    "class": "O6",
+    "layer": "transcription",
+    "findings": 2119,
+    "minor": 687,
+    "critical": 695,
+    "sure_critical": 555,
+    "major": 737
+   },
+   {
+    "class": "E2",
+    "layer": "english",
+    "findings": 700,
+    "minor": 621,
+    "major": 65,
+    "critical": 14,
+    "sure_critical": 12
+   },
+   {
+    "class": "O8",
+    "layer": "transcription",
+    "findings": 685,
+    "minor": 657,
+    "critical": 14,
+    "sure_critical": 7,
+    "major": 14
+   },
+   {
+    "class": "O6",
+    "layer": "english",
+    "findings": 645,
+    "major": 252,
+    "critical": 167,
+    "sure_critical": 131,
+    "minor": 226
+   },
+   {
+    "class": "T8",
+    "layer": "english",
+    "findings": 638,
+    "major": 241,
+    "critical": 209,
+    "sure_critical": 169,
+    "minor": 188
+   },
+   {
+    "class": "T7",
+    "layer": "english",
+    "findings": 572,
+    "critical": 252,
+    "sure_critical": 226,
+    "major": 251,
+    "minor": 69
+   },
+   {
+    "class": "O11",
+    "layer": "transcription",
+    "findings": 570,
+    "minor": 547,
+    "major": 22,
+    "critical": 1
+   },
+   {
+    "class": "E2",
+    "layer": "transcription",
+    "findings": 498,
+    "minor": 487,
+    "major": 9,
+    "critical": 2,
+    "sure_critical": 2
+   },
+   {
+    "class": "O5",
+    "layer": "transcription",
+    "findings": 440,
+    "critical": 191,
+    "sure_critical": 190,
+    "minor": 143,
+    "major": 106
+   },
+   {
+    "class": "T9",
+    "layer": "english",
+    "findings": 426,
+    "critical": 120,
+    "sure_critical": 119,
+    "minor": 159,
+    "major": 147
+   },
+   {
+    "class": "T10",
+    "layer": "english",
+    "findings": 417,
+    "major": 148,
+    "minor": 239,
+    "critical": 30,
+    "sure_critical": 23
+   },
+   {
+    "class": "O7",
+    "layer": "transcription",
+    "findings": 224,
+    "critical": 168,
+    "sure_critical": 112,
+    "minor": 24,
+    "major": 32
+   },
+   {
+    "class": "O12",
+    "layer": "transcription",
+    "findings": 193,
+    "major": 51,
+    "minor": 140,
+    "critical": 2,
+    "sure_critical": 2
+   },
+   {
+    "class": "T5",
+    "layer": "english",
+    "findings": 148,
+    "critical": 49,
+    "sure_critical": 46,
+    "major": 42,
+    "minor": 57
+   },
+   {
+    "class": "O9",
+    "layer": "transcription",
+    "findings": 123,
+    "minor": 113,
+    "major": 10
+   },
+   {
+    "class": "O7",
+    "layer": "english",
+    "findings": 120,
+    "critical": 102,
+    "sure_critical": 79,
+    "major": 11,
+    "minor": 7
+   },
+   {
+    "class": "T6",
+    "layer": "english",
+    "findings": 117,
+    "major": 28,
+    "minor": 80,
+    "critical": 9,
+    "sure_critical": 7
+   },
+   {
+    "class": "O1",
+    "layer": "transcription",
+    "findings": 101,
+    "minor": 6,
+    "major": 19,
+    "critical": 76,
+    "sure_critical": 60
+   },
+   {
+    "class": "O10",
+    "layer": "transcription",
+    "findings": 74,
+    "minor": 27,
+    "major": 37,
+    "critical": 10,
+    "sure_critical": 10
+   },
+   {
+    "class": "O1",
+    "layer": "english",
+    "findings": 52,
+    "critical": 46,
+    "sure_critical": 40,
+    "major": 5,
+    "minor": 1
+   },
+   {
+    "class": "D1",
+    "layer": "english",
+    "findings": 51,
+    "minor": 49,
+    "major": 2
+   },
+   {
+    "class": "T13",
+    "layer": "english",
+    "findings": 49,
+    "major": 27,
+    "minor": 20,
+    "critical": 2,
+    "sure_critical": 1
+   },
+   {
+    "class": "I4",
+    "layer": "transcription",
+    "findings": 48,
+    "minor": 18,
+    "major": 21,
+    "critical": 9,
+    "sure_critical": 8
+   },
+   {
+    "class": "O4",
+    "layer": "transcription",
+    "findings": 46,
+    "minor": 19,
+    "major": 10,
+    "critical": 17,
+    "sure_critical": 17
+   },
+   {
+    "class": "T14",
+    "layer": "english",
+    "findings": 40,
+    "minor": 21,
+    "critical": 6,
+    "sure_critical": 6,
+    "major": 13
+   },
+   {
+    "class": "O12",
+    "layer": "english",
+    "findings": 37,
+    "major": 12,
+    "minor": 24,
+    "critical": 1,
+    "sure_critical": 1
+   },
+   {
+    "class": "T4",
+    "layer": "english",
+    "findings": 35,
+    "critical": 30,
+    "sure_critical": 28,
+    "major": 5
+   },
+   {
+    "class": "O11",
+    "layer": "english",
+    "findings": 34,
+    "minor": 31,
+    "major": 2,
+    "critical": 1,
+    "sure_critical": 1
+   },
+   {
+    "class": "O13",
+    "layer": "transcription",
+    "findings": 33,
+    "minor": 25,
+    "major": 8
+   },
+   {
+    "class": "O17",
+    "layer": "transcription",
+    "findings": 32,
+    "minor": 10,
+    "major": 16,
+    "critical": 6,
+    "sure_critical": 6
+   },
+   {
+    "class": "O8",
+    "layer": "english",
+    "findings": 30,
+    "critical": 7,
+    "minor": 18,
+    "sure_critical": 4,
+    "major": 5
+   },
+   {
+    "class": "T16",
+    "layer": "english",
+    "findings": 30,
+    "critical": 2,
+    "sure_critical": 2,
+    "minor": 24,
+    "major": 4
+   },
+   {
+    "class": "T2",
+    "layer": "english",
+    "findings": 28,
+    "minor": 15,
+    "major": 7,
+    "critical": 6,
+    "sure_critical": 6
+   },
+   {
+    "class": "D1",
+    "layer": "transcription",
+    "findings": 26,
+    "minor": 26
+   },
+   {
+    "class": "T3",
+    "layer": "english",
+    "findings": 26,
+    "minor": 15,
+    "major": 9,
+    "critical": 2,
+    "sure_critical": 2
+   },
+   {
+    "class": "T1",
+    "layer": "english",
+    "findings": 26,
+    "critical": 19,
+    "sure_critical": 18,
+    "major": 7
+   },
+   {
+    "class": "I1",
+    "layer": "english",
+    "findings": 15,
+    "critical": 15,
+    "sure_critical": 15
+   },
+   {
+    "class": "O3",
+    "layer": "english",
+    "findings": 14,
+    "critical": 6,
+    "sure_critical": 6,
+    "major": 7,
+    "minor": 1
+   },
+   {
+    "class": "I3",
+    "layer": "transcription",
+    "findings": 14,
+    "minor": 11,
+    "major": 3
+   },
+   {
+    "class": "I2",
+    "layer": "transcription",
+    "findings": 13,
+    "critical": 11,
+    "sure_critical": 11,
+    "major": 2
+   },
+   {
+    "class": "I1",
+    "layer": "transcription",
+    "findings": 13,
+    "critical": 13,
+    "sure_critical": 13
+   },
+   {
+    "class": "I4",
+    "layer": "english",
+    "findings": 12,
+    "major": 6,
+    "critical": 3,
+    "sure_critical": 3,
+    "minor": 3
+   },
+   {
+    "class": "O15",
+    "layer": "transcription",
+    "findings": 10,
+    "minor": 9,
+    "critical": 1,
+    "sure_critical": 1
+   },
+   {
+    "class": "I6",
+    "layer": "transcription",
+    "findings": 10,
+    "major": 3,
+    "critical": 7,
+    "sure_critical": 7
+   },
+   {
+    "class": "O9",
+    "layer": "english",
+    "findings": 9,
+    "minor": 8,
+    "major": 1
+   },
+   {
+    "class": "O4",
+    "layer": "english",
+    "findings": 8,
+    "critical": 4,
+    "sure_critical": 4,
+    "minor": 2,
+    "major": 2
+   },
+   {
+    "class": "T12",
+    "layer": "english",
+    "findings": 8,
+    "minor": 3,
+    "critical": 2,
+    "sure_critical": 2,
+    "major": 3
+   },
+   {
+    "class": "O3",
+    "layer": "transcription",
+    "findings": 7,
+    "critical": 4,
+    "sure_critical": 3,
+    "major": 3
+   },
+   {
+    "class": "O10",
+    "layer": "english",
+    "findings": 7,
+    "minor": 5,
+    "critical": 2,
+    "sure_critical": 2
+   },
+   {
+    "class": "T6",
+    "layer": "transcription",
+    "findings": 6,
+    "minor": 5,
+    "major": 1
+   },
+   {
+    "class": "O13",
+    "layer": "english",
+    "findings": 6,
+    "minor": 2,
+    "major": 4
+   },
+   {
+    "class": "I2",
+    "layer": "english",
+    "findings": 5,
+    "critical": 5,
+    "sure_critical": 5
+   },
+   {
+    "class": "O15",
+    "layer": "english",
+    "findings": 5,
+    "major": 3,
+    "minor": 2
+   },
+   {
+    "class": "I6",
+    "layer": "english",
+    "findings": 4,
+    "critical": 4,
+    "sure_critical": 4
+   },
+   {
+    "class": "T15",
+    "layer": "english",
+    "findings": 3,
+    "major": 2,
+    "minor": 1
+   },
+   {
+    "class": "O5",
+    "layer": "english",
+    "findings": 3,
+    "critical": 3,
+    "sure_critical": 3
+   },
+   {
+    "class": "O2",
+    "layer": "transcription",
+    "findings": 3,
+    "critical": 3,
+    "sure_critical": 3
+   },
+   {
+    "class": "O18",
+    "layer": "transcription",
+    "findings": 2,
+    "critical": 1,
+    "sure_critical": 1,
+    "minor": 1
+   },
+   {
+    "class": "O17",
+    "layer": "english",
+    "findings": 2,
+    "major": 2
+   },
+   {
+    "class": "I5",
+    "layer": "transcription",
+    "findings": 2,
+    "major": 2
+   },
+   {
+    "class": "I7",
+    "layer": "transcription",
+    "findings": 2,
+    "critical": 1,
+    "major": 1
+   },
+   {
+    "class": "T17",
+    "layer": "english",
+    "findings": 1,
+    "major": 1
+   },
+   {
+    "class": "O14",
+    "layer": "transcription",
+    "findings": 1,
+    "major": 1
+   },
+   {
+    "class": "O14",
+    "layer": "english",
+    "findings": 1,
+    "minor": 1
+   },
+   {
+    "class": "T16",
+    "layer": "transcription",
+    "findings": 1,
+    "minor": 1
+   },
+   {
+    "class": "I7",
+    "layer": "english",
+    "findings": 1,
+    "critical": 1
+   }
+  ]
+ }
+}

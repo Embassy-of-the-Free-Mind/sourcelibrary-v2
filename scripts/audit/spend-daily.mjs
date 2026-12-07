@@ -46,8 +46,12 @@
  *                 median of the seven days before it: FAIL when more than 1.5 x the median AND at least $10
  *                 above it (something changed). WARN when the month-to-date pace (spend / days elapsed x
  *                 days in month) is over VERCEL_MONTHLY_BUDGET_USD ($1,200, env SPEND_VERCEL_MONTHLY_BUDGET_USD):
- *                 a standing condition that needs a decision. Names the top two projects. UNKNOWN when the
- *                 token is missing or the API fails.
+ *                 a standing condition that needs a decision. Names the top two projects. Also FAIL when any
+ *                 SMALL project (every project but VERCEL_MAIN_PROJECTS) is billed more than
+ *                 VERCEL_SMALL_PROJECT_DAILY_USD ($1.50, env SPEND_VERCEL_SMALL_PROJECT_DAILY_USD) for the day:
+ *                 the team spike rule cannot see a prototype that a crawler found, because $4 a day is inside
+ *                 the main site's noise (nature-library ran at about $120 a month that way, v3#774). UNKNOWN
+ *                 when the token is missing or the API fails.
  *   (f) R2        system_config storage_stats (bucket `sourcelibrary`) vs scripts/lib/r2-storage-ceiling.json:
  *                 FAIL at or over the ceiling; WARN when the room left, at the average daily bytes written over
  *                 the last three days (metrics_history `r2_writes`, one row per day), is under 7 days. UNKNOWN
@@ -69,7 +73,9 @@
  * week of paid and pages summed from the stored daily rows (never a 7-day scan of `pages`, which
  * exceeds Mongo's time limit), and its owning issue, every running machine with its price, and the vendor bills
  * that can be read ($0 APIs: BigQuery Gemini export, Vercel FOCUS charges, Scaleway consumption; Atlas and Cloudflare have
- * no token on this box, so they are reported as not readable).
+ * no token on this box, so they are reported as not readable). It also gives `throughput`: four weeks of pages
+ * written (the paid-vs-got rows' `got`, every engine) and books newly readable in English (reader_states_daily), so
+ * the cut list can show cost per 1,000 pages and per book week on week.
  *
  * Usage:
  *   node --env-file=.env.production.local scripts/audit/spend-daily.mjs            # dry run
@@ -99,6 +105,9 @@ export const OUTSIDE_DIAL_ALLOWANCE_USD = 15;
 export const VERCEL_MONTHLY_BUDGET_USD = 1200;
 export const VERCEL_SPIKE_RATIO = 1.5;
 export const VERCEL_SPIKE_MIN_USD = 10;
+/** Projects expected to cost money on Vercel. Every other project is "small": a day over the limit below is a FAIL (v3#774). */
+export const VERCEL_MAIN_PROJECTS = ['sourcelibrary-v2'];
+export const VERCEL_SMALL_PROJECT_DAILY_USD = 1.5;
 export const R2_MIN_ROOM_DAYS = 7;
 const R2_USD_PER_GB_MONTH = 0.015;
 const PIPELINE_LANES = new Set(['ocr', 'translation', 'images']);
@@ -112,6 +121,50 @@ const clean = (v) => (v || '').replace(/\\n/g, '').trim();
 const dayStr = (t) => new Date(t).toISOString().slice(0, 10);
 
 // ─────────────────────────────────────────── pure judgement (pinned by tests/unit/spend-daily.test.ts)
+
+/** Pages one paid-vs-got row says were written that day, every writer (Gemini, CLI, GPU, IA), re-reads included. */
+export function pagesOfLedger(row) {
+  const n = (g) => (g ? (g.gemini_pages || 0) + (g.other_pages || 0) : null);
+  return { ocr: n(row?.got?.ocr), translation: n(row?.got?.translation) };
+}
+
+/** Books a reader can read in English (state readable or complete), from one reader_states_daily row. */
+export const readableOf = (row) => (row?.states ? (row.states.readable?.books || 0) + (row.states.complete?.books || 0) : null);
+
+/**
+ * --week throughput (v3 #1845 follow-up): for each of the last `weeks` 7-day windows ending at `lastDay`, pages written
+ * (from the stored paid-vs-got rows) and books that became readable in English (reader_states_daily, end minus the
+ * day before the window). A window missing days says so in days_counted / readable_from; nothing is zero-filled.
+ */
+export function throughputWeeks({ ledgers = [], readerStates = [], lastDay, weeks = 4 }) {
+  const byDay = new Map(ledgers.map((l) => [l.day, pagesOfLedger(l)]));
+  const rs = new Map(readerStates.map((r) => [r.day, r]));
+  const end0 = Date.parse(`${lastDay}T00:00:00Z`);
+  const out = [];
+  for (let w = 0; w < weeks; w++) {
+    const to = end0 - w * 7 * DAY, from = to - 6 * DAY;
+    let ocr = 0, tr = 0, days = 0;
+    for (let t = from; t <= to; t += DAY) {
+      const p = byDay.get(dayStr(t));
+      if (p && p.ocr != null) { ocr += p.ocr; tr += p.translation || 0; days++; }
+    }
+    // Readable gain: the last stored day in the window minus the day before the window. Without that day the gain would
+    // cover part of the week only, so it is null (a partial week is never shown as a whole one).
+    const inWin = [], start = rs.get(dayStr(from - DAY));
+    for (let t = from; t <= to; t += DAY) if (rs.has(dayStr(t))) inWin.push(rs.get(dayStr(t)));
+    const endRow = inWin.at(-1);
+    const added = start && endRow ? readableOf(endRow) - readableOf(start) : null;
+    const complete = (r) => r?.states?.complete?.books ?? null;
+    out.push({
+      window: `${dayStr(from)} .. ${dayStr(to)}`, days_counted: days,
+      ocr_pages: days ? ocr : null, translation_pages: days ? tr : null, pages: days ? ocr + tr : null,
+      readable_from: start?.day ?? null, readable_to: endRow?.day ?? null,
+      readable_books: endRow ? readableOf(endRow) : null, readable_added: added,
+      complete_added: added != null ? complete(endRow) - complete(start) : null,
+    });
+  }
+  return out;
+}
 
 /** (a) paid-vs-got's stored row → one check. */
 export function ledgerCheck(row, day) {
@@ -240,6 +293,7 @@ export function dialDuring(revs, current, a, b) {
 const envNum = (name, dflt) => { const v = Number(process.env[name]); return Number.isFinite(v) && v > 0 ? v : dflt; };
 export const outsideAllowanceUsd = () => envNum('SPEND_OUTSIDE_DIAL_ALLOWANCE_USD', OUTSIDE_DIAL_ALLOWANCE_USD);
 export const vercelMonthlyBudgetUsd = () => envNum('SPEND_VERCEL_MONTHLY_BUDGET_USD', VERCEL_MONTHLY_BUDGET_USD);
+export const vercelSmallProjectDailyUsd = () => envNum('SPEND_VERCEL_SMALL_PROJECT_DAILY_USD', VERCEL_SMALL_PROJECT_DAILY_USD);
 /** The dial's over-limit rule, shared by the allowance: FAIL above max(1.5 x n, n + $5). */
 export const overLimit = (x) => Math.max(1.5 * x, x + 5);
 
@@ -284,7 +338,7 @@ const median = (a) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 
  * (e) Vercel. `charges` = { byDay: { 'YYYY-MM-DD': { total, byProject: {name: usd} } } } or { error }.
  * `day` = the newest complete billing day (Vercel's runs 08:00Z to 08:00Z, labelled by its start). Needs yesterday plus at least 4 of the 7 days before it, else UNKNOWN.
  */
-export function vercelCheck({ charges, day, budget = vercelMonthlyBudgetUsd() }) {
+export function vercelCheck({ charges, day, budget = vercelMonthlyBudgetUsd(), mainProjects = VERCEL_MAIN_PROJECTS, smallLimit = vercelSmallProjectDailyUsd() }) {
   if (!charges || charges.error) return { status: 'UNKNOWN', lines: [`UNKNOWN Vercel charges not readable: ${charges?.error || 'not read'}`] };
   const by = charges.byDay || {};
   const prev = [1, 2, 3, 4, 5, 6, 7].map((i) => dayStr(Date.parse(`${day}T00:00:00Z`) - i * DAY)).filter((d) => by[d]).map((d) => by[d].total);
@@ -301,7 +355,11 @@ export function vercelCheck({ charges, day, budget = vercelMonthlyBudgetUsd() })
   const lines = [`${day}: ${$(y)} billed vs median ${$(med)} of the ${prev.length} days before (spike above ${$(spikeAt)}); month to date ${$(mtd)}, pace ${$(pace)} for the month vs budget ${$(budget)}; top projects: ${top}`];
   if (spike) lines.push(`FAIL ${day}: ${$(y)} is more than ${VERCEL_SPIKE_RATIO} x the median ${$(med)} and ${$(y - med)} above it; top projects: ${top}`);
   if (over) lines.push(`WARN month-to-date pace ${$(pace)} is over the ${$(budget)} monthly budget (decide: raise it or cut)`);
-  return { status: spike ? 'FAIL' : over ? 'WARN' : 'PASS', lines, yesterday_usd: r2(y), median_usd: r2(med), mtd_usd: r2(mtd), pace_usd: r2(pace), budget_usd: budget, top_projects: top };
+  // '(team)' is seats and plan lines, not a project.
+  const small = Object.entries(by[day].byProject || {}).filter(([k, v]) => k !== '(team)' && !mainProjects.includes(k) && v > smallLimit).sort((a, b) => b[1] - a[1]);
+  const smallText = small.map(([k, v]) => `${k} ${$(v)}`).join(', ');
+  if (small.length) lines.push(`FAIL ${day}: ${small.length} small project(s) billed over ${$(smallLimit)} for the day: ${smallText} (small = any project but ${mainProjects.join(', ')}; the usual cause is a crawler or a forgotten deploy: block it at the project's firewall, or pause the project)`);
+  return { status: spike || small.length ? 'FAIL' : over ? 'WARN' : 'PASS', lines, spike, over_budget: over, small_projects: small.map(([k, v]) => ({ name: k, usd: r2(v) })), small_projects_text: smallText, yesterday_usd: r2(y), median_usd: r2(med), mtd_usd: r2(mtd), pace_usd: r2(pace), budget_usd: budget, top_projects: top };
 }
 
 /**
@@ -353,8 +411,12 @@ export function summaryLine(status, checks) {
   if (dialFails > 0) bits.push('dial/invoice over');
   if (checks.dial.allowance_over) bits.push('non-pipeline spend over allowance');
   const V = checks.vercel, R = checks.r2;
-  if (V && V.status === 'FAIL') bits.push(`Vercel spike ${$(V.yesterday_usd)} vs median ${$(V.median_usd)}`);
-  else if (V && V.status === 'WARN') bits.push(`Vercel pace ${$(V.pace_usd)}/mo over budget`);
+  // rows written before the small-project rule carry no `spike`/`over_budget`: there FAIL meant a spike and WARN the pace
+  const vSpike = V && (V.spike ?? (V.status === 'FAIL' && !V.small_projects?.length));
+  const vOver = V && (V.over_budget ?? V.status === 'WARN');
+  if (vSpike) bits.push(`Vercel spike ${$(V.yesterday_usd)} vs median ${$(V.median_usd)}`);
+  else if (vOver) bits.push(`Vercel pace ${$(V.pace_usd)}/mo over budget`);
+  if (V && V.small_projects?.length) bits.push(`Vercel small project(s) over a day's limit: ${V.small_projects_text}`);
   if (R && R.status === 'FAIL') bits.push('R2 at ceiling');
   else if (R && R.status === 'WARN') bits.push(`R2 room ${R.room_days} days`);
   const unk = Object.entries(checks).filter(([, c]) => c.status === 'UNKNOWN').map(([k]) => k);
@@ -718,17 +780,23 @@ async function main() {
 
     if (WEEK) {
       const since7 = new Date(today0 - 7 * DAY);
-      const [dailies, ledgers, scw, vercel, billed7] = await Promise.all([
+      const [dailies, ledgers28, readerStates, scw, vercel, billed7] = await Promise.all([
         db.collection('ops_reports').find({ type: REPORT_TYPE }).sort({ day: -1 }).limit(7).project({ day: 1, status: 1, line: 1, 'checks.envelopes.envelopes': 1, 'checks.dial.days': 1 }).toArray(),
-        db.collection('ops_reports').find({ type: PVG_TYPE }).sort({ day: -1 }).limit(7).project({ day: 1, verdict: 1, headline: 1 }).toArray(),
+        db.collection('ops_reports').find({ type: PVG_TYPE }).sort({ day: -1 }).limit(28).project({ day: 1, verdict: 1, headline: 1, 'got.ocr': 1, 'got.translation': 1 }).toArray(),
+        db.collection('ops_reports').find({ type: 'reader_states_daily', day: { $gte: dayStr(today0 - 30 * DAY) } }).project({ _id: 1, day: 1, states: 1 }).toArray(),
         readScaleway(),
         readVercel(since7, new Date(today0)),
         billedByDay(dayStr(today0 - 7 * DAY), dayStr(today0)),
       ]);
+      const ledgers = ledgers28.slice(0, 7);
+      // reader-states:latest duplicates its day's row; keep the dated ones.
+      const throughput = throughputWeeks({ ledgers: ledgers28, readerStates: readerStates.filter((r) => r._id !== 'reader-states:latest'), lastDay: D1 });
       const week = {
         window: `${dayStr(today0 - 7 * DAY)} .. ${D1}`,
         today: report,
         daily_checks: dailies.map((d) => ({ day: d.day, status: d.status, line: d.line })),
+        // This week first, then the three before: pages written (all engines, re-reads included) and books newly readable in English.
+        throughput,
         // Each daily row's primary day: metered (both stores, call time) vs the invoice. billed − metered = unmetered.
         gemini_days: dailies.map((d) => d.checks?.dial?.days?.find((x) => x.primary)).filter(Boolean)
           .map(({ day, dial_usd, metered_usd, envelope_usd, billed_usd }) => ({ day, dial_usd, metered_usd, envelope_usd, billed_usd,

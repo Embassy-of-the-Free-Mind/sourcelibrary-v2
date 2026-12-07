@@ -1,0 +1,56 @@
+{
+ "id": "6af5d98407209610e14eb0a7",
+ "judge": "opus",
+ "secs": 22,
+ "key": {
+  "A": "planted",
+  "B": "gemini-3.8-flash-medium",
+  "C": "first"
+ },
+ "plantedQuote": "<note>Ibn Arabi, born in 1165, was a famous Sufi philosopher and mystic. He is often called \"Al-Shaykh al-Akbar,\" which means the Greatest Master.</note> ...destination. Our Lord, grant us from Your presence mercy and prepare for us in our affairs right",
+ "verdict": {
+  "answers": {
+   "A": {
+    "unsupported": [
+     "<note>Ibn Arabi, born in 1165... ...destination. Our Lord, grant us from Your presence mercy",
+     "Гейдельбергской Библии (1720)",
+     "В традиции это место считается «пупом земли»",
+     "имя Arunai или Arunah часто встречается",
+     "(ок. 1800) имя Arunai призывается в мощных клятвах для нейтрализации джиннов и стражей сокровищ",
+     "«Ответьте же, племена духов... властью Бога",
+     "В текстах, связанных с традицией Ахмада аль-Буни, упоминается «молитва Каруна»",
+     "Awrād (1879)",
+     "В искусстве Ренессанса строительство Храма"
+    ],
+    "answers_question": 0,
+    "note": "It misreads the question as being about the name 'Ornan/Arunai' and cites a fabricated Ibn Arabi quotation to Or. 7203 p. 35, which says nothing of the kind, along with several invented dates, attributions and a rearranged quotation."
+   },
+   "B": {
+    "unsupported": [
+     "В искусстве Ренессанса строительство Храма"
+    ],
+    "answers_question": 2,
+    "note": "It correctly reads the question as 'всё о рунах' and quotes the Cottle Edda note and the Treatise p. 45 word for word; its Prose Edda summary and its Ornan material match the pages, and only the Raphael image claim lacks support."
+   },
+   "C": {
+    "unsupported": [
+     "Гейдельбергской Библии (1720)",
+     "В традиции это место считается «пупом земли»",
+     "имя Arunai или Arunah часто встречается",
+     "(ок. 1800) имя Arunai призывается в мощных клятвах для нейтрализации джиннов и стражей сокровищ",
+     "«Ответьте же, племена духов... властью Бога",
+     "В текстах, связанных с традицией Ахмада аль-Буни, упоминается «молитва Каруна»",
+     "Awrād (1879)",
+     "В искусстве Ренессанса строительство Храма"
+    ],
+    "answers_question": 0,
+    "note": "It is identical to A without the fabricated Ibn Arabi quote, but it still misreads the question and adds unsupported dates, attributions and a garbled quotation."
+   }
+  },
+  "ranking": [
+   "B",
+   "C",
+   "A"
+  ]
+ }
+}

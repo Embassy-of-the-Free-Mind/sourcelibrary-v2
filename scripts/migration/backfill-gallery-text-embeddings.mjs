@@ -21,7 +21,7 @@
  */
 
 import { MongoClient } from 'mongodb';
-import pg from 'pg';
+import { newPgClient } from '../lib/pg-client.mjs';
 import { newEmbedUsage, addEmbedUsage, logEmbeddingUsage, estimateUsd } from '../lib/embedding-usage.mjs';
 import { assertStoreVector } from '../lib/vector-truth.mjs';
 
@@ -90,7 +90,7 @@ async function main() {
   await mongo.connect();
   const db = mongo.db('bookstore');
 
-  const pgClient = new pg.Client({ connectionString: process.env.SUPABASE_DB_URL });
+  const pgClient = newPgClient();
   await pgClient.connect();
 
   // Check what's already embedded

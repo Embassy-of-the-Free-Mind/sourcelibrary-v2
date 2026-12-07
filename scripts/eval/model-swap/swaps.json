@@ -1,0 +1,5 @@
+{
+ "_prior_art": "none — the 2026-12-01 hand swap (v3 #1472) is recorded only in its issue and PR #1510; scripts/eval/model-scoreboard.json holds prices and quality per model, not swaps.",
+ "_doc": "Every automatic model swap (v3 #1599, scripts/maintenance/model-swap.mjs): which bulk model Google withdrew, the candidates and their predicted price (ratio to the withdrawn model's list $ a page), each tested candidate's paired panel numbers (n, the withdrawn model's stored usable k, the candidate's, pages gained and lost, P(within 5 points)), the winner or why none passed, the router cells waived and the day the waivers end. Written by the swap's own PR; rendered on /admin/router/models. A dry run's entry only ever lives on its draft PR.",
+ "swaps": []
+}

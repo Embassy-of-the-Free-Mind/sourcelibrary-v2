@@ -1,0 +1,170 @@
+{
+ "generated_by": "scripts/eval/pali-cell-1395/score.mjs (job pali-cell-1395, #1395)",
+ "judge": "claude -p --model opus, page.jpg opened (Read), stored OCR beside it; route-judge judgePrompt translation form + the severity-rubric note; blind (opaque ids). The judge is Opus and Opus is an arm.",
+ "cells": {
+  "pali-tr": {
+   "task": "translation",
+   "lang": "Pali",
+   "routes": {
+    "opus-cli@1": {
+     "n": 59,
+     "books": 37,
+     "accept": "46/59",
+     "wrong_text_pages": "12/59",
+     "classes_k_of_n": {
+      "E2": "30/59",
+      "T10": "29/59",
+      "O8": "15/59",
+      "O6": "12/59",
+      "O12": "11/59",
+      "T13": "10/59",
+      "O7": "7/59",
+      "T15": "6/59",
+      "T9": "5/59",
+      "D1": "3/59",
+      "T7": "3/59",
+      "O17": "2/59",
+      "T8": "2/59",
+      "T5": "2/59",
+      "T6": "1/59",
+      "O2": "1/59",
+      "O16": "1/59",
+      "T12": "1/59",
+      "O10": "1/59",
+      "T14": "1/59"
+     },
+     "per_1k_words": {
+      "cosmetic": 3.56,
+      "misleads": 1.69,
+      "wrong_text": 0.88,
+      "critical": 0.78,
+      "major": 0.85,
+      "minor": 2.15
+     },
+     "words": 28348,
+     "note": "one page a call through claude-translate.mjs read (the live lane runs Opus 10 a call); every drawn page counts"
+    },
+    "sonnet-cli@1": {
+     "n": 59,
+     "books": 37,
+     "accept": "32/59",
+     "wrong_text_pages": "24/59",
+     "classes_k_of_n": {
+      "T10": "36/59",
+      "E2": "36/59",
+      "O6": "27/59",
+      "T13": "16/59",
+      "O12": "12/59",
+      "T9": "10/59",
+      "O8": "6/59",
+      "T8": "6/59",
+      "T5": "5/59",
+      "T15": "4/59",
+      "O7": "4/59",
+      "T7": "4/59",
+      "T3": "4/59",
+      "D1": "4/59",
+      "T6": "3/59",
+      "T16": "2/59",
+      "O2": "1/59",
+      "O1": "1/59",
+      "O4": "1/59",
+      "O16": "1/59",
+      "T12": "1/59",
+      "O11": "1/59",
+      "O15": "1/59"
+     },
+     "per_1k_words": {
+      "cosmetic": 3.86,
+      "misleads": 3.41,
+      "wrong_text": 1.5,
+      "critical": 0.82,
+      "major": 1.91,
+      "minor": 3.07
+     },
+     "words": 26678,
+     "note": "one page a call through claude-translate.mjs read (the live lane runs Opus 10 a call); every drawn page counts"
+    },
+    "agy-flash-low@1": {
+     "n": 59,
+     "books": 37,
+     "accept": "42/59",
+     "wrong_text_pages": "13/59",
+     "classes_k_of_n": {
+      "E2": "36/59",
+      "T13": "23/59",
+      "O6": "22/59",
+      "O12": "14/59",
+      "T10": "12/59",
+      "O8": "7/59",
+      "T9": "6/59",
+      "T8": "5/59",
+      "T5": "4/59",
+      "O11": "4/59",
+      "O7": "3/59",
+      "T6": "2/59",
+      "T7": "2/59",
+      "T15": "1/59",
+      "O2": "1/59",
+      "O1": "1/59",
+      "I5": "1/59",
+      "O17": "1/59",
+      "T12": "1/59",
+      "T3": "1/59",
+      "D1": "1/59"
+     },
+     "per_1k_words": {
+      "cosmetic": 4.02,
+      "misleads": 3.13,
+      "wrong_text": 0.94,
+      "critical": 0.81,
+      "major": 1.33,
+      "minor": 3.04
+     },
+     "words": 23356,
+     "note": "one page a call through claude-translate.mjs read (the live lane runs Opus 10 a call); every drawn page counts"
+    },
+    "stored": {
+     "n": 57,
+     "books": 35,
+     "accept": "21/57",
+     "wrong_text_pages": "28/57",
+     "classes_k_of_n": {
+      "E2": "36/57",
+      "T13": "32/57",
+      "O6": "29/57",
+      "T9": "29/57",
+      "T10": "12/57",
+      "T8": "9/57",
+      "T5": "6/57",
+      "O7": "4/57",
+      "T7": "4/57",
+      "O8": "4/57",
+      "T3": "3/57",
+      "T6": "3/57",
+      "O12": "3/57",
+      "T16": "2/57",
+      "T12": "1/57",
+      "O14": "1/57",
+      "D1": "1/57",
+      "O11": "1/57",
+      "O5": "1/57",
+      "T15": "1/57",
+      "O1": "1/57",
+      "T1": "1/57"
+     },
+     "per_1k_words": {
+      "cosmetic": 4.47,
+      "misleads": 5.42,
+      "wrong_text": 1.95,
+      "critical": 1.62,
+      "major": 2.62,
+      "minor": 4.19
+     },
+     "words": 21021,
+     "note": "the served English before this test (mostly gemini-3.1-flash-lite); not a route"
+    }
+   }
+  }
+ }
+}

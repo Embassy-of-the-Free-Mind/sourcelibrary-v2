@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-19",
+  "kind": "improved",
+  "topic": "reading",
+  "highlight": false,
+  "title": "A caution on descriptions of music",
+  "text": "Machines cannot yet read music notation reliably. Where a translation describes a music example, the note now says so and asks you to check the page image.",
+  "pr": 545
+}

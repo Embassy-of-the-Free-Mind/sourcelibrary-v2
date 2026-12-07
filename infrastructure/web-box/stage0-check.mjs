@@ -11,6 +11,9 @@
 // 3. Redirects use the public origin: /book/<objectid> → https://sourcelibrary.org/book/<slug>.
 // 4. Requests without the secret are refused before Next.
 // 5. Trap 6: a second request for the landing page reports its ISR state (x-nextjs-cache).
+// 6. Reader policy (#904 item 1, review 909-1): an anonymous request for a page past the free sample gets the
+//    sign-in notice, as on production. Without METERED_READER=1 the box serves that page's whole text instead.
+//    SL_STAGE0_GATED_PATH=/book/<slug>/page/<page id past the sample> (not seo_indexable); unset is a FAIL.
 // Each page request costs Atlas reads only on a cache miss; the script makes at most 6.
 import https from 'node:https';
 
@@ -79,6 +82,15 @@ check('forged X-Forwarded-Host does not reach Next', !loc.includes('bph.'), loc)
 
 const again = await get(`/book/${slug}`);
 check('trap 6: landing page ISR state on a repeat (informational)', true, `x-nextjs-cache: ${again.headers['x-nextjs-cache'] || '(none)'}; cache-control: ${again.headers['cache-control'] || ''}`);
+
+const gatedPath = process.env.SL_STAGE0_GATED_PATH;
+if (!gatedPath) {
+  check('reader policy: page past the free sample is gated', false, 'SL_STAGE0_GATED_PATH not set, so not checked');
+} else {
+  const gated = await get(gatedPath, { headers: { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' } });
+  const notices = (gated.body.match(/Sign in to keep reading/g) || []).length;
+  check('reader policy: page past the free sample is gated', gated.status === 200 && notices > 0, `${gated.status} ${gatedPath}, ${notices} sign-in notices`);
+}
 
 const failed = checks.filter((c) => !c.pass);
 console.log(failed.length ? `stage-0 check: ${failed.length} FAILED` : 'stage-0 check: all pass');

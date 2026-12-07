@@ -1,0 +1,106 @@
+[
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "699201557c226bdd25f986e8",
+  "book_id": "699201557c226bdd25f9862c",
+  "page_number": 188,
+  "stored": [
+   false,
+   false
+  ],
+  "arms": {
+   "3flash>opus-correct": [
+    false,
+    false
+   ],
+   "3flash>fable-correct": [
+    false,
+    false
+   ],
+   "fable-read": [
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "6991c58c3074a1745a411b3f",
+  "book_id": "6991c58c3074a1745a411b3b",
+  "page_number": 4,
+  "stored": [
+   false,
+   false
+  ],
+  "arms": {
+   "3flash>opus-correct": [
+    false,
+    false
+   ],
+   "3flash>fable-correct": [
+    false,
+    false
+   ],
+   "fable-read": [
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "6a2032a018654bf8e19032f8",
+  "book_id": "6a2032a018654bf8e19032e5",
+  "page_number": 19,
+  "stored": [
+   false,
+   false
+  ],
+  "arms": {
+   "3flash>opus-correct": [
+    false,
+    true
+   ],
+   "3flash>fable-correct": [
+    false,
+    false
+   ],
+   "fable-read": [
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "6993895174305116d72d12c5",
+  "book_id": "6993895174305116d72d12bb",
+  "page_number": 10,
+  "stored": [
+   false,
+   false
+  ],
+  "arms": {
+   "fable-read": [
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "cell": "hebrew-flash3-ms-1752",
+  "page_id": "6a7de037fd8615d37af98e48",
+  "book_id": "6a7de037fd8615d37af98df8",
+  "page_number": 80,
+  "stored": [
+   false,
+   false
+  ],
+  "arms": {
+   "fable-read": [
+    false,
+    false
+   ]
+  }
+ }
+]

@@ -69,16 +69,120 @@ export async function latestVerdicts(db) {
  * Counts of live books (visible, pages_count > 0) by reader state, split held/free, plus what readable books miss.
  * One scan of the live books (~71K); a minute or two. For the mail and reports, not a request path.
  */
-export async function countReaderStates(db) {
+export async function countReaderStates(db, { completeIds = false } = {}) {
   const verdicts = await latestVerdicts(db);
   const out = { states: {}, missing: {}, total: 0 };
+  if (completeIds) out.completeIds = [];
   for (const s of READER_STATES) out.states[s] = { books: 0, held: 0, free: 0 };
-  const cur = db.collection('books').find({ visible: true, pages_count: { $gt: 0 } }, { projection: { ...READER_STATE_PROJECTION, _id: 0 } }).batchSize(5000);
+  // chapters: only whether there is one, so the first is enough (a chapter list can run to hundreds of entries).
+  const projection = { ...READER_STATE_PROJECTION, chapters: { $slice: 1 }, _id: 0 };
+  const cur = db.collection('books').find({ visible: true, pages_count: { $gt: 0 } }, { projection }).batchSize(5000);
   for await (const b of cur) {
     const r = readerState(b, { verdict: verdicts.get(b.id) });
     const row = out.states[r.state];
     row.books++; row[r.held ? 'held' : 'free']++; out.total++;
     if (r.state === 'readable') for (const m of r.missing) out.missing[m] = (out.missing[m] ?? 0) + 1;
+    if (completeIds && r.state === 'complete' && b.id) out.completeIds.push(String(b.id));
   }
   return out;
+}
+
+// ───────────────────────────────────────────── the daily count (the snapshot, the mail, /admin/pipeline, the brief)
+
+/**
+ * One count a UTC day, stored, so every surface shows the same figures and "complete today" is a difference of two
+ * counts rather than a status that some lanes never set (the 0 "Fully complete" of 2026-11-17).
+ *
+ *   ops_reports reader-states:<day>        the day's counts (type reader_states_daily), with `change`: the books that
+ *                                          entered and left Complete since the previous count
+ *   ops_reports reader-states:latest       a copy of the newest day, for pages that read one document
+ *   ops_reports reader-states:complete-ids the Complete book ids at the newest count, which the next count compares with
+ *
+ * Read by: daily-health-snapshot.mjs (08:00), pipeline-health-alert.mjs (07:00 mail), situation.mjs --brief,
+ * src/lib/pipeline-line.ts (/admin/pipeline). Whichever runs first on a day counts (~30 s over 71K live books); the
+ * others read its document. Nothing acts on these documents: they are reports.
+ */
+export const READER_STATES_DAILY = 'reader_states_daily';
+export const readerStatesId = (day) => `reader-states:${day}`;
+
+/** What changed in Complete between two id lists. */
+export function completeChange(beforeIds, afterIds) {
+  const before = new Set(beforeIds), after = new Set(afterIds);
+  let entered = 0, left = 0;
+  for (const id of after) if (!before.has(id)) entered++;
+  for (const id of before) if (!after.has(id)) left++;
+  return { entered, left, net: after.size - before.size };
+}
+
+/**
+ * The day's reader-state document: read if a job already counted today, else count, compare with the last count and
+ * store (unless `write` is false: a dry run counts and compares but stores nothing).
+ */
+export async function readerStatesToday(db, { now = new Date(), write = true } = {}) {
+  const ops = db.collection('ops_reports');
+  const day = now.toISOString().slice(0, 10);
+  const have = await ops.findOne({ _id: readerStatesId(day) });
+  if (have) return have;
+  const counted = await countReaderStates(db, { completeIds: true });
+  const prev = await ops.findOne({ _id: 'reader-states:complete-ids' });
+  const change = prev?.day && prev.day < day && Array.isArray(prev.ids)
+    ? { from_day: prev.day, ...completeChange(prev.ids, counted.completeIds) } : null;
+  const doc = {
+    _id: readerStatesId(day), type: READER_STATES_DAILY, day, generated_at: new Date(),
+    total: counted.total, states: counted.states, missing: counted.missing, change,
+  };
+  if (!write) return doc;
+  try {
+    await ops.insertOne(doc);
+  } catch (e) {
+    // Another job counted the same day first: its document stands, so the ids it stored are not overwritten.
+    if (e?.code === 11000) return (await ops.findOne({ _id: readerStatesId(day) })) ?? doc;
+    throw e;
+  }
+  await ops.replaceOne({ _id: 'reader-states:latest' }, { ...doc, _id: 'reader-states:latest' }, { upsert: true });
+  await ops.replaceOne({ _id: 'reader-states:complete-ids' }, { _id: 'reader-states:complete-ids', day, ids: counted.completeIds }, { upsert: true });
+  return doc;
+}
+
+const addDay = (d, n) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+
+/**
+ * Net change in Complete by the day the work was done: the count taken on day D minus the one taken on D-1 is put on
+ * D-1 (the counts run early in the UTC morning). A change over a gap of days is left out, never spread.
+ */
+export function completeSeries(docs) {
+  const out = {};
+  for (const d of docs ?? []) {
+    const c = d?.change;
+    if (c && d.day && c.from_day === addDay(d.day, -1)) out[c.from_day] = { books: c.net, entered: c.entered, left: c.left };
+  }
+  return out;
+}
+
+const n0 = (v) => (v == null ? '?' : Number(v).toLocaleString('en-US'));
+const signed = (v) => `${v >= 0 ? '+' : ''}${n0(v)}`;
+
+/** "+12 (15 in, 3 out) since the 11-17 count", or why there is no change to give. */
+export function changeText(doc) {
+  const c = doc?.change;
+  if (!c) return 'not known yet (no earlier count to compare)';
+  return `${signed(c.net)} (${n0(c.entered)} in, ${n0(c.left)} out) since the ${c.from_day.slice(5)} count`;
+}
+
+/**
+ * The four states (and the books with no pages) as plain lines for a phone, most finished first. `indent` prefixes
+ * every line after the first; `change: false` leaves out the "Complete today" line, for a report that says it elsewhere.
+ */
+export function readerStateLines(doc, { indent = '  ', change = true } = {}) {
+  if (!doc?.states) return ['Reader states: not counted'];
+  const st = doc.states;
+  const row = (k) => `${indent}${READER_STATE_LABELS[k]}: ${n0(st[k]?.books)}${st[k]?.held ? ` (${n0(st[k].held)} held)` : ''}`;
+  const readable = (st.readable?.books ?? 0) + (st.complete?.books ?? 0);
+  return [
+    `Reader states, ${n0(doc.total)} live books (counted ${String(doc.day)}):`,
+    row('complete'),
+    ...(change ? [`${indent}Complete today: ${changeText(doc)}`] : []),
+    row('readable'), row('original'), row('scans'), row('no_pages'),
+    `${indent}Readable in English or complete: ${n0(readable)} (the homepage figure). Held: kept out of every lane by a hold.`,
+  ];
 }

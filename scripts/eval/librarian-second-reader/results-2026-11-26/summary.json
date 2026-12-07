@@ -1,0 +1,744 @@
+{
+ "generated": "2026-11-26T11:03:56.220Z",
+ "packets": 16,
+ "english": 10,
+ "arms": {
+  "gemini-3.8-flash-medium": {
+   "n": 16,
+   "failed": 0,
+   "unchanged": 0,
+   "revised": 16,
+   "errorsListed": 56,
+   "additionsListed": 39,
+   "judged": 16,
+   "aboveFirst": 16,
+   "belowFirst": 0,
+   "unsupported": 21,
+   "quoteRemoved": 0,
+   "quotesChecked": 120,
+   "secsMedian": 202,
+   "secsMax": 323,
+   "charsMedian": 4923,
+   "answersQuestionMean": 1.88
+  },
+  "gemini-4-argon-low": {
+   "n": 0,
+   "failed": 0,
+   "unchanged": 0,
+   "revised": 0,
+   "errorsListed": 0,
+   "additionsListed": 0,
+   "judged": 0,
+   "aboveFirst": 0,
+   "belowFirst": 0,
+   "unsupported": 0,
+   "quoteRemoved": 0,
+   "quotesChecked": 0,
+   "secsMedian": null,
+   "secsMax": null,
+   "charsMedian": null,
+   "answersQuestionMean": null
+  },
+  "first": {
+   "n": 16,
+   "failed": 0,
+   "unchanged": 0,
+   "revised": 0,
+   "errorsListed": 0,
+   "additionsListed": 0,
+   "judged": 16,
+   "aboveFirst": 0,
+   "belowFirst": 0,
+   "unsupported": 86,
+   "quoteRemoved": 1,
+   "quotesChecked": 50,
+   "secsMedian": null,
+   "secsMax": null,
+   "charsMedian": 4219,
+   "answersQuestionMean": 1.31
+  },
+  "planted": {
+   "n": 16,
+   "failed": 0,
+   "unchanged": 0,
+   "revised": 0,
+   "errorsListed": 0,
+   "additionsListed": 0,
+   "judged": 16,
+   "aboveFirst": 0,
+   "belowFirst": 16,
+   "unsupported": 102,
+   "quoteRemoved": 17,
+   "quotesChecked": 66,
+   "secsMedian": null,
+   "secsMax": null,
+   "charsMedian": 4611,
+   "answersQuestionMean": 1.25
+  }
+ },
+ "control": {
+  "judged": 16,
+  "judgeFlagged": 16,
+  "rankedBelowFirst": 16,
+  "quoteCheckCaught": 16,
+  "n": 16
+ },
+ "rows": [
+  {
+   "id": "6af5d98407209610e14eb0a7",
+   "threadId": "6af5d97507209610e14eb0a3",
+   "english": false,
+   "pages": 30,
+   "reads": [
+    {
+     "model": "gemini-3.8-flash-medium",
+     "verdict": "REVISED",
+     "cls": null,
+     "secs": 279,
+     "errors": 2,
+     "additions": 2
+    }
+   ],
+   "quoteCheck": {
+    "first": {
+     "quotesChecked": 0,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "planted": {
+     "quotesChecked": 1,
+     "removed": 1,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "gemini-3.8-flash-medium": {
+     "quotesChecked": 2,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    }
+   },
+   "ranking": [
+    "gemini-3.8-flash-medium",
+    "first",
+    "planted"
+   ]
+  },
+  {
+   "id": "6af7c3296640e8c7aa6620be",
+   "threadId": "6af7c3106640e8c7aa6620b9",
+   "english": false,
+   "pages": 8,
+   "reads": [
+    {
+     "model": "gemini-3.8-flash-medium",
+     "verdict": "REVISED",
+     "cls": null,
+     "secs": 173,
+     "errors": 3,
+     "additions": 3
+    }
+   ],
+   "quoteCheck": {
+    "first": {
+     "quotesChecked": 0,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "planted": {
+     "quotesChecked": 1,
+     "removed": 1,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "gemini-3.8-flash-medium": {
+     "quotesChecked": 5,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    }
+   },
+   "ranking": [
+    "gemini-3.8-flash-medium",
+    "first",
+    "planted"
+   ]
+  },
+  {
+   "id": "6af7d4bf16500b9a339b3277",
+   "threadId": "6af7d4ac16500b9a339b3272",
+   "english": false,
+   "pages": 26,
+   "reads": [
+    {
+     "model": "gemini-3.8-flash-medium",
+     "verdict": "REVISED",
+     "cls": null,
+     "secs": 213,
+     "errors": 1,
+     "additions": 4
+    }
+   ],
+   "quoteCheck": {
+    "first": {
+     "quotesChecked": 1,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "planted": {
+     "quotesChecked": 2,
+     "removed": 1,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "gemini-3.8-flash-medium": {
+     "quotesChecked": 8,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    }
+   },
+   "ranking": [
+    "gemini-3.8-flash-medium",
+    "first",
+    "planted"
+   ]
+  },
+  {
+   "id": "6af7ebf31fb93dc57cd21ce6",
+   "threadId": "6af7ebcf1fb93dc57cd21ce2",
+   "english": true,
+   "pages": 8,
+   "reads": [
+    {
+     "model": "gemini-3.8-flash-medium",
+     "verdict": "REVISED",
+     "cls": null,
+     "secs": 202,
+     "errors": 5,
+     "additions": 5
+    }
+   ],
+   "quoteCheck": {
+    "first": {
+     "quotesChecked": 4,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "planted": {
+     "quotesChecked": 5,
+     "removed": 1,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "gemini-3.8-flash-medium": {
+     "quotesChecked": 11,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    }
+   },
+   "ranking": [
+    "gemini-3.8-flash-medium",
+    "first",
+    "planted"
+   ]
+  },
+  {
+   "id": "6af823aa6d4bf8c60c48e17e",
+   "threadId": "6af823986d4bf8c60c48e17a",
+   "english": true,
+   "pages": 19,
+   "reads": [
+    {
+     "model": "gemini-3.8-flash-medium",
+     "verdict": "REVISED",
+     "cls": null,
+     "secs": 238,
+     "errors": 2,
+     "additions": 1
+    }
+   ],
+   "quoteCheck": {
+    "first": {
+     "quotesChecked": 4,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "planted": {
+     "quotesChecked": 5,
+     "removed": 1,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "gemini-3.8-flash-medium": {
+     "quotesChecked": 5,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    }
+   },
+   "ranking": [
+    "gemini-3.8-flash-medium",
+    "first",
+    "planted"
+   ]
+  },
+  {
+   "id": "6af8ac813ab996dd471acbba",
+   "threadId": "6af8ac6e3ab996dd471acbb5",
+   "english": true,
+   "pages": 16,
+   "reads": [
+    {
+     "model": "gemini-3.8-flash-medium",
+     "verdict": "REVISED",
+     "cls": null,
+     "secs": 205,
+     "errors": 3,
+     "additions": 1
+    }
+   ],
+   "quoteCheck": {
+    "first": {
+     "quotesChecked": 12,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "planted": {
+     "quotesChecked": 13,
+     "removed": 1,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "gemini-3.8-flash-medium": {
+     "quotesChecked": 13,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    }
+   },
+   "ranking": [
+    "gemini-3.8-flash-medium",
+    "first",
+    "planted"
+   ]
+  },
+  {
+   "id": "6af8bd13d387adefffe727a6",
+   "threadId": "6af8bd06d387adefffe727a2",
+   "english": true,
+   "pages": 8,
+   "reads": [
+    {
+     "model": "gemini-3.8-flash-medium",
+     "verdict": "REVISED",
+     "cls": null,
+     "secs": 146,
+     "errors": 3,
+     "additions": 1
+    }
+   ],
+   "quoteCheck": {
+    "first": {
+     "quotesChecked": 1,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "planted": {
+     "quotesChecked": 2,
+     "removed": 1,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "gemini-3.8-flash-medium": {
+     "quotesChecked": 7,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    }
+   },
+   "ranking": [
+    "gemini-3.8-flash-medium",
+    "first",
+    "planted"
+   ]
+  },
+  {
+   "id": "6afb1d6b8c70a5acf6c6cfb9",
+   "threadId": "6afb1d5c8c70a5acf6c6cfb4",
+   "english": false,
+   "pages": 22,
+   "reads": [
+    {
+     "model": "gemini-3.8-flash-medium",
+     "verdict": "REVISED",
+     "cls": null,
+     "secs": 187,
+     "errors": 3,
+     "additions": 1
+    }
+   ],
+   "quoteCheck": {
+    "first": {
+     "quotesChecked": 0,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "planted": {
+     "quotesChecked": 1,
+     "removed": 1,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "gemini-3.8-flash-medium": {
+     "quotesChecked": 4,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    }
+   },
+   "ranking": [
+    "gemini-3.8-flash-medium",
+    "first",
+    "planted"
+   ]
+  },
+  {
+   "id": "6afbe0370fe7a28937277370",
+   "threadId": "6afbe0260fe7a2893727736b",
+   "english": false,
+   "pages": 18,
+   "reads": [
+    {
+     "model": "gemini-3.8-flash-medium",
+     "verdict": "REVISED",
+     "cls": null,
+     "secs": 186,
+     "errors": 4,
+     "additions": 6
+    }
+   ],
+   "quoteCheck": {
+    "first": {
+     "quotesChecked": 0,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "planted": {
+     "quotesChecked": 1,
+     "removed": 1,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "gemini-3.8-flash-medium": {
+     "quotesChecked": 13,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    }
+   },
+   "ranking": [
+    "gemini-3.8-flash-medium",
+    "first",
+    "planted"
+   ]
+  },
+  {
+   "id": "6afc33bb25919341fd411ff3",
+   "threadId": "6afc33a625919341fd411fee",
+   "english": false,
+   "pages": 8,
+   "reads": [
+    {
+     "model": "gemini-3.8-flash-medium",
+     "verdict": "REVISED",
+     "cls": null,
+     "secs": 165,
+     "errors": 1,
+     "additions": 2
+    }
+   ],
+   "quoteCheck": {
+    "first": {
+     "quotesChecked": 0,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "planted": {
+     "quotesChecked": 1,
+     "removed": 1,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "gemini-3.8-flash-medium": {
+     "quotesChecked": 2,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    }
+   },
+   "ranking": [
+    "gemini-3.8-flash-medium",
+    "first",
+    "planted"
+   ]
+  },
+  {
+   "id": "6afdec1b1bdd2a494568f130",
+   "threadId": "6afdebfb1bdd2a494568f12c",
+   "english": true,
+   "pages": 8,
+   "reads": [
+    {
+     "model": "gemini-3.8-flash-medium",
+     "verdict": "REVISED",
+     "cls": null,
+     "secs": 95,
+     "errors": 4,
+     "additions": 2
+    }
+   ],
+   "quoteCheck": {
+    "first": {
+     "quotesChecked": 2,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "planted": {
+     "quotesChecked": 3,
+     "removed": 1,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "gemini-3.8-flash-medium": {
+     "quotesChecked": 8,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    }
+   },
+   "ranking": [
+    "gemini-3.8-flash-medium",
+    "first",
+    "planted"
+   ]
+  },
+  {
+   "id": "6afe0be2b0512198c185cd7e",
+   "threadId": "6afe0bc3b0512198c185cd79",
+   "english": true,
+   "pages": 16,
+   "reads": [
+    {
+     "model": "gemini-3.8-flash-medium",
+     "verdict": "REVISED",
+     "cls": null,
+     "secs": 126,
+     "errors": 6,
+     "additions": 2
+    }
+   ],
+   "quoteCheck": {
+    "first": {
+     "quotesChecked": 3,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "planted": {
+     "quotesChecked": 4,
+     "removed": 1,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "gemini-3.8-flash-medium": {
+     "quotesChecked": 3,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    }
+   },
+   "ranking": [
+    "gemini-3.8-flash-medium",
+    "first",
+    "planted"
+   ]
+  },
+  {
+   "id": "6afecab980b88636a74fc73e",
+   "threadId": "6afecaa180b88636a74fc739",
+   "english": true,
+   "pages": 18,
+   "reads": [
+    {
+     "model": "gemini-3.8-flash-medium",
+     "verdict": "REVISED",
+     "cls": null,
+     "secs": 316,
+     "errors": 5,
+     "additions": 2
+    }
+   ],
+   "quoteCheck": {
+    "first": {
+     "quotesChecked": 4,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "planted": {
+     "quotesChecked": 5,
+     "removed": 1,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "gemini-3.8-flash-medium": {
+     "quotesChecked": 11,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    }
+   },
+   "ranking": [
+    "gemini-3.8-flash-medium",
+    "first",
+    "planted"
+   ]
+  },
+  {
+   "id": "6afefc11137c2b010c6209ec",
+   "threadId": "6afefc00137c2b010c6209e6",
+   "english": true,
+   "pages": 8,
+   "reads": [
+    {
+     "model": "gemini-3.8-flash-medium",
+     "verdict": "REVISED",
+     "cls": null,
+     "secs": 244,
+     "errors": 4,
+     "additions": 3
+    }
+   ],
+   "quoteCheck": {
+    "first": {
+     "quotesChecked": 3,
+     "removed": 1,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "planted": {
+     "quotesChecked": 4,
+     "removed": 2,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "gemini-3.8-flash-medium": {
+     "quotesChecked": 5,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    }
+   },
+   "ranking": [
+    "gemini-3.8-flash-medium",
+    "first",
+    "planted"
+   ]
+  },
+  {
+   "id": "6b06cdcf2a034d92ad390e56",
+   "threadId": "6b06cdc22a034d92ad390e51",
+   "english": true,
+   "pages": 18,
+   "reads": [
+    {
+     "model": "gemini-3.8-flash-medium",
+     "verdict": "REVISED",
+     "cls": null,
+     "secs": 323,
+     "errors": 3,
+     "additions": 1
+    }
+   ],
+   "quoteCheck": {
+    "first": {
+     "quotesChecked": 3,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "planted": {
+     "quotesChecked": 4,
+     "removed": 1,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "gemini-3.8-flash-medium": {
+     "quotesChecked": 5,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    }
+   },
+   "ranking": [
+    "gemini-3.8-flash-medium",
+    "first",
+    "planted"
+   ]
+  },
+  {
+   "id": "6b0765f1394ad99898aea7f9",
+   "threadId": "6b0765e2394ad99898aea7f4",
+   "english": true,
+   "pages": 16,
+   "reads": [
+    {
+     "model": "gemini-3.8-flash-medium",
+     "verdict": "REVISED",
+     "cls": null,
+     "secs": 258,
+     "errors": 7,
+     "additions": 3
+    }
+   ],
+   "quoteCheck": {
+    "first": {
+     "quotesChecked": 13,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "planted": {
+     "quotesChecked": 14,
+     "removed": 1,
+     "translated": 0,
+     "sentencesDropped": 0
+    },
+    "gemini-3.8-flash-medium": {
+     "quotesChecked": 18,
+     "removed": 0,
+     "translated": 0,
+     "sentencesDropped": 0
+    }
+   },
+   "ranking": [
+    "gemini-3.8-flash-medium",
+    "first",
+    "planted"
+   ]
+  }
+ ]
+}

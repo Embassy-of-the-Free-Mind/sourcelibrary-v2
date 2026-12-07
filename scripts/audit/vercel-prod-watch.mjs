@@ -15,22 +15,24 @@
  * Reads the Vercel REST API (never the CLI's text output) for the newest production deployments of
  * sourcelibrary-v2 and `origin/main` from the local checkout, and FIRES (exit 1) when either:
  *
- *   failing_streak  the newest ≥ 2 settled production builds are ERROR, or CANCELED for a commit that changed
- *                   build inputs. A CANCELED build whose commit changed nothing the ignore step diffs is the
- *                   ignore step skipping a no-op merge (deploy-and-caching.md, "Canceled after ~12s") — it
- *                   neither counts nor breaks the streak. In-flight builds are skipped.
+ *   failing_streak  the newest settled production build is ERROR, or CANCELED for a commit that changed build
+ *                   inputs (RELEASE_MIN_STREAK, 1, live since #998; MIN_STREAK, 2, in fixtures and tests). A
+ *                   CANCELED build whose commit changed nothing the ignore step diffs is the ignore step
+ *                   skipping a no-op merge (deploy-and-caching.md, "Canceled after ~12s") — it neither counts
+ *                   nor breaks the streak. In-flight builds are skipped. The cause it reports is Vercel's own
+ *                   `errorMessage` for the deployment when that names one, else the first error line of the log.
  *   behind_main     the oldest commit on origin/main that touches build inputs and is NOT in production's
  *                   commit is older than the threshold (RELEASE_BEHIND_MIN, 13 h, live since #7008; MAX_BEHIND_MIN,
  *                   60 min, in fixtures and tests). "Build inputs" are read from vercel.json's ignoreCommand,
  *                   so this check and Vercel's own skip rule cannot drift apart. This one also catches the
  *                   integration going silent (#4025): no deployment at all is created, so no streak forms.
  *
- * Exit contract (measurement-instruments.md): 0 ran, clean · 1 ran, FIRED · 2 could not measure (no token,
+ * Exit contract (detectors-that-file-issues.md): 0 ran, clean · 1 ran, FIRED · 2 could not measure (no token,
  * API/git failure, production's commit unknown, the self-test did not fire, any throw). Never branch on != 0.
  *
  * WRITES (not with --dry-run): one GitHub issue deduped by title — filed on the first FAIL, commented when the
  * incident changes (a new rule, a new oldest failing commit), closed on the next clean run; one ntfy page
- * (topic sourcelibrary-uptime) on each transition between ok / fail / unknown; a state file holding the last
+ * (the alarm topic) on each transition between ok / fail / unknown; a state file holding the last
  * level and incident key. Reads nothing else, writes nothing else, never redeploys (out of scope: #5708).
  *
  * Usage:
@@ -48,8 +50,13 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildInputs as ignoreScriptInputs } from '../vercel-ignore-build.mjs';
+import { ntfyFetch, ntfyUrl } from '../lib/ntfy-send.mjs';
 
 export const MIN_STREAK = 2;
+// Since #7008 a production build is a release, and the next one is 6 to 12 hours away. Waiting for a second
+// failure meant waiting for the next release: on 2026-11-25 the first build failed at 04:37 UTC and the streak
+// formed at 08:52 (#998). One failed release is the incident, so live runs fire on the first.
+export const RELEASE_MIN_STREAK = 1;
 export const MAX_BEHIND_MIN = 60;
 // Since #7008 production is the `release` branch, which release.yml fast-forwards to main at 07:00, 13:00
 // and 19:00 UTC. The longest planned wait is 19:00 → 07:00, 12 h, so production is "behind" only past 13 h:
@@ -61,7 +68,7 @@ const TEAM_ID = 'team_lpvBLTNADOdDvzq054wPGov8'; // dereklomas-projects
 const MAIN_DEPTH = 400; // commits of origin/main to read; production further back than this is UNKNOWN
 const DEPLOYMENT_LIMIT = 30;
 const ISSUE_TITLE = 'Vercel production: builds failing or behind main';
-const NTFY_TOPIC = process.env.VERCEL_PROD_WATCH_TOPIC || 'https://ntfy.sh/sourcelibrary-uptime';
+const NTFY_TOPIC = process.env.VERCEL_PROD_WATCH_TOPIC || ntfyUrl();
 const STATE_FILE = process.env.VERCEL_PROD_WATCH_STATE || '/var/lib/sourcelibrary/vercel-prod-watch.json';
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -153,7 +160,7 @@ export function judge(deployments, { mainCommits, now, minStreak = MIN_STREAK, m
   if (streak.length >= minStreak) {
     fails.push({
       rule: 'failing_streak',
-      text: `the newest ${streak.length} production builds failed (${streak.map((d) => `${short(d.sha)} ${d.state}`).join(', ')})`,
+      text: `${streak.length === 1 ? 'the newest production build' : `the newest ${streak.length} production builds`} failed (${streak.map((d) => `${short(d.sha)} ${d.state}`).join(', ')})`,
       first_error: streak[streak.length - 1].errorLine ?? streak[0].errorLine ?? null,
     });
   }
@@ -231,7 +238,20 @@ async function vercel(path, token, teamId) {
   return res.json();
 }
 
-/** First line of a failed build that names an error: the build events, else the deployment's errorMessage. */
+/**
+ * Vercel's own statement of why a deployment failed, when it names a cause; null when there is none or it
+ * only says that a command exited. It comes first because the build log is full of lines that say "failed"
+ * and are not the failure: on 2026-11-25 the log's first such line was a harmless search fallback on
+ * /how-it-works, and the page went out with that while `errorMessage` said "ISR page
+ * research/translation-lag is 20.05 MB, over the 20 MB limit" (#998).
+ */
+export function statedCause(d) {
+  const msg = String(d?.errorMessage ?? '').split('\n')[0].trim();
+  if (!msg || /^Command ".*" exited with \d+\.?$/i.test(msg)) return null;
+  return msg.slice(0, 300);
+}
+
+/** First line of a failed build's log that names an error, else the deployment's errorMessage. The fallback for statedCause(). */
 async function firstErrorLine(uid, token, teamId) {
   try {
     const events = await vercel(`/v3/deployments/${uid}/events?builds=1&limit=-1`, token, teamId);
@@ -298,7 +318,7 @@ async function page(r, level) {
   const body = level === 'fail' ? r.fails.map((f) => `${f.text}${f.first_error ? `\n${f.first_error}` : ''}`).join('\n')
     : level === 'unknown' ? `${r.unknown.join('\n')}\nTreat as not-clear until checked (#5708).`
       : 'Newest production build is READY and production is not behind main.';
-  const res = await fetch(NTFY_TOPIC, {
+  const res = await ntfyFetch(NTFY_TOPIC, {
     method: 'POST',
     headers: { Title: titles[level], Priority: level === 'ok' ? 'low' : level === 'fail' ? 'urgent' : 'high', Tags: 'rocket' },
     body, signal: AbortSignal.timeout(15_000),
@@ -342,11 +362,15 @@ async function main() {
     for (const d of deployments) {
       const st = String(d.readyState ?? d.state).toUpperCase();
       if (st === 'READY') break;
-      if ((st === 'ERROR' || st === 'CANCELED') && n++ < 5) d.errorLine = await firstErrorLine(d.uid, token, teamId);
+      if ((st === 'ERROR' || st === 'CANCELED') && n++ < 5) d.errorLine = statedCause(d) ?? await firstErrorLine(d.uid, token, teamId);
     }
   }
 
-  const r = judge(deployments, { mainCommits, now, maxBehindMin: fixturePath ? MAX_BEHIND_MIN : RELEASE_BEHIND_MIN });
+  const r = judge(deployments, {
+    mainCommits, now,
+    minStreak: fixturePath ? MIN_STREAK : RELEASE_MIN_STREAK,
+    maxBehindMin: fixturePath ? MAX_BEHIND_MIN : RELEASE_BEHIND_MIN,
+  });
   const text = renderText(r);
   if (JSON_OUT) console.log(JSON.stringify(r, null, 2)); else console.log(text);
   let exitCode = r.status === 'FAIL' ? 1 : r.status === 'UNKNOWN' ? 2 : 0;

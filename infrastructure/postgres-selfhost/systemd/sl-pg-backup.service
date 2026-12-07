@@ -1,0 +1,11 @@
+[Unit]
+Description=pgBackRest backup to the bucket: full on Sunday, differential otherwise (v3 #632)
+After=postgresql@17-main.service network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/sl-postgres/src/postgres-selfhost/backup/backup.sh
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+TimeoutStartSec=6h

@@ -41,8 +41,12 @@ vi.mock('@/app/api/books/[id]/quote/route', () => {
       type: 'application/json',
       text: JSON.stringify({
         citation_link: 'https://sourcelibrary.org/q/abc',
-        quote: { translation: `Page ${u.searchParams.get('page')} text.`, original: 'Textus.', page: Number(u.searchParams.get('page')), book_id: 'b1' },
+        // Page 330 breaks off mid-sentence, and the reader's next leaf is scan 333 (331 and 332 are repeat captures).
+        quote: { translation: u.searchParams.get('page') === '330' ? `${'The planets move in their orbits by a harmony that the ancients only guessed at. '.repeat(4)}And the swiftest of them all, when it is nearest to the sun, moves with a motion that` : `Page ${u.searchParams.get('page')} text.`, original: 'Textus.', page: Number(u.searchParams.get('page')), book_id: 'b1' },
         citation: { locator: `p. ${u.searchParams.get('page')}`, short_url: 'https://sourcelibrary.org/q/abc' },
+        ...(u.searchParams.get('page') === '330' && u.searchParams.get('include_context') === 'true'
+          ? { context: { next_page: 'is greater than the others.', next_page_citation: { page: 333, locator: 'p. 205', short_url: 'https://sourcelibrary.org/q/def' } } }
+          : {}),
       }),
     });
   return { GET: Object.assign(() => { throw new Error('the gated route must not run in-process'); }, { handler }) };
@@ -87,6 +91,15 @@ describe('text tools run in-process as the caller (#4307)', () => {
     expect(apiFetches()).toEqual([]);
   });
 
+  it('get_quote does not guess the next leaf\'s number, and names it once the context holds it (v3#594)', async () => {
+    const alone = JSON.stringify(JSON.parse(await callTool('get_quote', { book_id: 'b1', page: 330 })));
+    expect(alone).toContain('continues on the next leaf');
+    expect(alone).not.toContain('p.331');
+    const withContext = JSON.stringify(JSON.parse(await callTool('get_quote', { book_id: 'b1', page: 330, context: true })));
+    expect(withContext).toContain('continues on p.333 (context.next_page)');
+    expect(withContext).not.toContain('p.331');
+  });
+
   it('get_quotes sends every page in-process as the caller', async () => {
     await callTool('get_quotes', { book_id: 'b1', pages: [3, 4] });
     expect(routed.map((r) => [r.route, new URL(r.url).searchParams.get('page'), r.identity])).toEqual([
@@ -114,5 +127,35 @@ describe('text tools run in-process as the caller (#4307)', () => {
     await callTool('get_quote', { book_id: 'b1', page: 5 });
     expect(routed).toEqual([]);
     expect(apiFetches()).toEqual([expect.stringContaining('/api/books/b1/quote?page=5')]);
+  });
+});
+
+// #828: a key limited to collections is checked by the route body, as that caller.
+describe('a key limited to collections never shares a call (#828)', () => {
+  const SCOPED = { kind: 'apikey', apiKeyId: 'k2', userId: 'u2', apiKeyTier: 'domain', apiKeyCollections: ['stoicism'] } as const;
+  const params = () => new URLSearchParams({ from: '1', to: '1' });
+
+  it('a scoped key and another caller asking for the same URL at once each reach the route', async () => {
+    const { mcpApiGetText } = await import('@/lib/mcp-inprocess');
+    await Promise.all([
+      mcpApiGetText('/books/b1/text', params(), { identity: IDENTITY, ip: CALLER_IP }),
+      mcpApiGetText('/books/b1/text', params(), { identity: SCOPED, ip: CALLER_IP }),
+      mcpApiGetText('/books/b1/text', params(), { identity: IDENTITY, ip: CALLER_IP }),
+    ]);
+    // The two unscoped calls share one run; the scoped key gets its own, as itself.
+    expect(routed.map((r) => r.identity)).toEqual(expect.arrayContaining([IDENTITY, SCOPED]));
+    expect(routed).toHaveLength(2);
+  });
+
+  it('with the in-process path switched off, the text routes refuse a scoped key instead of serving it unchecked over HTTP', async () => {
+    process.env.MCP_INPROCESS = '0';
+    const { mcpApiGetText } = await import('@/lib/mcp-inprocess');
+    for (const path of ['/books/b1/text', '/books/b1/quote']) {
+      await expect(mcpApiGetText(path, params(), { identity: SCOPED, ip: CALLER_IP })).rejects.toThrow(/API 403: .*out_of_scope/);
+    }
+    expect(apiFetches()).toEqual([]);
+    // An unscoped caller still goes over HTTP, as before.
+    await mcpApiGetText('/books/b1/text', params(), { identity: IDENTITY, ip: CALLER_IP });
+    expect(apiFetches()).toHaveLength(1);
   });
 });

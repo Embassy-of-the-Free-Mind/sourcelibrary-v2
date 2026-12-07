@@ -1,0 +1,17 @@
+{
+ "seed": "1548",
+ "block": 4,
+ "cell": "latin-flash3/print",
+ "n": 200,
+ "frames": {
+  "frame_books": 8675,
+  "not_manuscript": 8573,
+  "walked": 370,
+  "no_eligible_page": 170,
+  "short_block": 0,
+  "no_image": 0
+ },
+ "drawn": 200,
+ "at": "2026-12-03T23:21:57.882Z",
+ "rule": "visible Latin books, 20-3000 pages, not artwork, no hold, not manuscript (cli-ocr-lane manuscriptReason); books in seeded order (sha256 1548:book_id); the seeded first page 15-85% into the book whose stored read is gemini-3-flash-preview, >= 400 characters, page-tagged print, not a skipped page type, not withheld, no blank/plate/image page-type tag; its block of 4 consecutive scans (page at a seeded position)"
+}

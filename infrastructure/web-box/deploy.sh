@@ -4,6 +4,9 @@
 #
 #   sl-web-deploy                 # the commit origin/release points at; no-op if already live
 #   sl-web-deploy <sha> [--force] # a named commit (stage-0 testing only)
+#   sl-web-deploy --rollback [sha] # back to a release this box has already built, and HOLD (#903)
+#   sl-web-deploy --resume         # end the hold; the timer follows `release` again within 5 min
+#   sl-web-deploy --status         # live release, hold, and the built releases a rollback can use
 #
 # Why release and not main: production is the `release` branch (#7008). A box page must
 # load its own CSS and JS (trap 1), and readers move between box and Vercel pages, so the
@@ -19,23 +22,94 @@
 # serves at /_box/_next/static/*, so a tab holding the previous release's HTML still finds
 # its chunks (the box's own skew protection). Folders older than 7 days are pruned.
 set -euo pipefail
+# The repository is private: the boxes read it over ssh with a read-only deploy key (#886), so sl-web-deploy.service
+# sets SL_WEB_REPO to the ssh address; the https default here works only for a public mirror.
 REPO="${SL_WEB_REPO:-https://github.com/Embassy-of-the-Free-Mind/sourcelibrary-v3.git}"
-ROOT=/srv/sl-web
+# SL_WEB_ROOT is for the tests (tests/unit/web-box-rollback.test.ts); a box never sets it.
+ROOT="${SL_WEB_ROOT:-/srv/sl-web}"
 PORTS="${SL_WEB_PORTS:-3101 3102 3103 3104}"
 LOG="$ROOT/log/deploy.log"
-exec 9>"$ROOT/.deploy.lock"
-flock -n 9 || { echo "another deploy is running" >&2; exit 0; }
+# While this file exists the timer's run does nothing: a rolled-back box must not be put
+# straight back on the release it was rolled back from (#903).
+HOLD="$ROOT/HOLD"
 log() { echo "$(date -u +%FT%TZ) $*" | tee -a "$LOG"; }
 as_web() { runuser -u slweb -- "$@"; }
+live_sha() { [ -L "$ROOT/current" ] && basename "$(readlink -f "$ROOT/current")" || echo none; }
+# Built releases, newest build first.
+built() { ls -1t "$ROOT"/releases/*/.built 2>/dev/null | while read -r f; do basename "$(dirname "$f")"; done; }
+
+if [ "${1:-}" = "--status" ]; then
+  echo "live: $(live_sha)"
+  echo "hold: $([ -f "$HOLD" ] && cat "$HOLD" || echo none)"
+  echo "built: $(built | tr '\n' ' ')"
+  exit 0
+fi
+
+exec 9>"$ROOT/.deploy.lock"
+if [ "${1:-}" = "--rollback" ] || [ "${1:-}" = "--resume" ]; then
+  # A person is waiting: wait out a deploy in progress (a build is under a minute) instead of leaving.
+  flock -w 300 9 || { echo "a deploy has held the lock for 5 minutes; nothing changed" >&2; exit 1; }
+else
+  flock -n 9 || { echo "another deploy is running" >&2; exit 0; }
+fi
+
+# Point `current` at a built release and restart the processes onto it: one at a time, each
+# must answer before the next goes down, so Caddy always has three upstreams.
+switch_to() {
+  local rel="$ROOT/releases/$1" p ok code
+  # Every step is checked by hand: `set -e` does not apply inside a function called as `f || …`,
+  # and a failed copy must stop here, before any process is restarted.
+  # Cumulative static folder for /_box/_next/static (see header).
+  install -d -o slweb -g slweb "$ROOT/static/_next/static" || { log "could not make the static folder; nothing switched"; return 1; }
+  as_web cp -a --update=none "$rel/.next/static/." "$ROOT/static/_next/static/" || { log "could not copy the static files of $1; nothing switched"; return 1; }
+  { ln -sfn "$rel" "$ROOT/current.new" && mv -Tf "$ROOT/current.new" "$ROOT/current"; } || { log "could not point current at $1"; return 1; }
+  for p in $PORTS; do
+    systemctl restart "sl-web@$p"
+    ok=0
+    for _ in $(seq 1 60); do
+      # A public file: proves the process serves without spending an Atlas read.
+      code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 -H 'Host: sourcelibrary.org' "http://localhost:$p/favicon.ico" || true)
+      [ "$code" = 200 ] && { ok=1; break; }
+      sleep 2
+    done
+    [ "$ok" = 1 ] || { log "port $p did not come up on $1 (last $code); stopping the roll"; return 1; }
+  done
+  log "live $1 on ports $PORTS"
+}
+
+# Rollback touches neither GitHub nor npm: it must work on the day those are the problem.
+# It only switches to a release already built here (the three newest are kept, below).
+if [ "${1:-}" = "--rollback" ]; then
+  LIVE="$(live_sha)"
+  TO="${2:-$(built | grep -v -x "$LIVE" | head -1 || true)}"
+  [ -n "$TO" ] || { echo "no built release other than the live one ($LIVE); nothing to roll back to" >&2; exit 1; }
+  [ -f "$ROOT/releases/$TO/.built" ] || { echo "$TO is not built on this box (built: $(built | tr '\n' ' ')); nothing changed" >&2; exit 1; }
+  # The hold is written first, so no later timer run can undo a half-finished roll.
+  echo "$TO since $(date -u +%FT%TZ) (rolled back from $LIVE)" > "$HOLD"
+  if [ "$LIVE" = "$TO" ]; then log "rollback: already on $TO; held"; exit 0; fi
+  log "rollback $LIVE -> $TO; held until --resume"
+  switch_to "$TO" || exit 1
+  exit 0
+fi
+if [ "${1:-}" = "--resume" ]; then
+  # Only the hold goes. The timer's next run (the unit's environment, with the deploy key)
+  # builds and rolls whatever `release` points at; a shell has no deploy key to do it here.
+  if [ -f "$HOLD" ]; then log "resume: hold removed ($(cat "$HOLD")); the timer follows release again"; rm -f "$HOLD"; else echo "no hold" >&2; fi
+  exit 0
+fi
+# The timer's run (no argument) leaves a held box alone. A named commit still deploys.
+if [ -z "${1:-}" ] && [ -f "$HOLD" ]; then echo "held: $(cat "$HOLD")" >&2; exit 0; fi
 
 [ -d "$ROOT/src/.git" ] || as_web git clone --quiet --filter=blob:none --no-checkout "$REPO" "$ROOT/src"
+# A clone made from another address (the https default, or a copy delivered by hand) follows $REPO from now on.
+[ "$(as_web git -C "$ROOT/src" remote get-url origin)" = "$REPO" ] || as_web git -C "$ROOT/src" remote set-url origin "$REPO"
 as_web git -C "$ROOT/src" fetch --quiet origin release main
 # A named commit (stage-0 testing) may sit on a feature branch.
 [ -n "${1:-}" ] && as_web git -C "$ROOT/src" fetch --quiet origin "+refs/heads/*:refs/remotes/origin/*"
 SHA="${1:-$(as_web git -C "$ROOT/src" rev-parse origin/release)}"
 SHA="$(as_web git -C "$ROOT/src" rev-parse "$SHA^{commit}")"
 FORCE="${2:-}"
-LIVE="$( [ -L "$ROOT/current" ] && basename "$(readlink -f "$ROOT/current")" || echo none)"
+LIVE="$(live_sha)"
 if [ "$LIVE" = "$SHA" ] && [ "$FORCE" != "--force" ]; then exit 0; fi
 log "deploy $SHA (live: $LIVE)"
 
@@ -66,27 +140,8 @@ if [ ! -f "$REL/.built" ]; then
   touch "$REL/.built"
 fi
 
-# Cumulative static folder for /_box/_next/static (see header).
-install -d -o slweb -g slweb "$ROOT/static/_next/static"
-as_web cp -a --update=none "$REL/.next/static/." "$ROOT/static/_next/static/"
+switch_to "$SHA" || exit 1
 find "$ROOT/static/_next/static" -mindepth 1 -maxdepth 1 -type d -mtime +7 -exec rm -rf {} + || true
-
-ln -sfn "$REL" "$ROOT/current.new" && mv -Tf "$ROOT/current.new" "$ROOT/current"
-
-# Rolling restart: one process at a time, each must answer before the next goes down,
-# so Caddy always has three upstreams.
-for p in $PORTS; do
-  systemctl restart "sl-web@$p"
-  ok=0
-  for _ in $(seq 1 60); do
-    # A public file: proves the process serves without spending an Atlas read.
-    code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 -H 'Host: sourcelibrary.org' "http://localhost:$p/favicon.ico" || true)
-    [ "$code" = 200 ] && { ok=1; break; }
-    sleep 2
-  done
-  [ "$ok" = 1 ] || { log "port $p did not come up on $SHA (last $code); stopping the roll"; exit 1; }
-done
-log "live $SHA on ports $PORTS"
 
 # Keep the three newest releases.
 ls -1dt "$ROOT"/releases/*/ 2>/dev/null | tail -n +4 | while read -r old; do

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 interface Introduction {
   id: string;
@@ -76,15 +76,19 @@ export default function IntroductionsPage() {
   // Replies written from this screen (v3#405). Writing one keeps it in the
   // outbox; sending is a separate click, here or in the outbox.
   const [messages, setMessages] = useState<ReaderMsg[]>([]);
-  const [replyDraft, setReplyDraft] = useState<Record<string, string>>({});
+  // Unsent drafts, by introduction id. A ref, not state: each reply box keeps
+  // its own text, so a keystroke re-renders that box and not all ~4,000 cards
+  // (v3#1278: 0.7 s a key on a phone). The ref keeps a draft when a filter
+  // hides its card and brings it back.
+  const drafts = useRef<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [outboxNote, setOutboxNote] = useState<string | null>(null);
 
-  const loadMessages = async () => {
+  const loadMessages = useCallback(async () => {
     const r = await fetch('/api/admin/reader-messages?kind=introduction');
     if (r.ok) setMessages((await r.json()).messages || []);
-  };
-  useEffect(() => { loadMessages(); }, []);
+  }, []);
+  useEffect(() => { loadMessages(); }, [loadMessages]);
 
   const messagesFor = useMemo(() => {
     const m = new Map<string, ReaderMsg[]>();
@@ -99,10 +103,11 @@ export default function IntroductionsPage() {
   const outbox = messages.filter(m => m.status !== 'sent');
   const queuedCount = outbox.filter(m => m.status === 'queued').length;
 
-  const writeReply = async (intro: Introduction, sendNow: boolean) => {
-    const text = (replyDraft[intro.id] || '').trim();
-    if (!text) return;
-    if (sendNow && !confirm(`Email this to ${intro.email} now?`)) return;
+  // Resolves true once the reply is saved, so the box can clear itself.
+  const writeReply = useCallback(async (intro: Introduction, draft: string, sendNow: boolean): Promise<boolean> => {
+    const text = draft.trim();
+    if (!text) return false;
+    if (sendNow && !confirm(`Email this to ${intro.email} now?`)) return false;
     setBusy(true);
     try {
       const r = await fetch('/api/admin/reader-messages', {
@@ -111,14 +116,15 @@ export default function IntroductionsPage() {
         body: JSON.stringify({ kind: 'introduction', source_id: intro.id, body: text, send_now: sendNow }),
       });
       const res = await r.json().catch(() => ({}));
-      if (!r.ok) { alert(`Could not save the reply: ${res.error || r.status}`); return; }
+      if (!r.ok) { alert(`Could not save the reply: ${res.error || r.status}`); return false; }
       if (sendNow && res.sent === false) alert('Saved, but the email failed. It is in the outbox to try again.');
-      setReplyDraft(d => { const n = { ...d }; delete n[intro.id]; return n; });
+      delete drafts.current[intro.id];
       await loadMessages();
+      return true;
     } finally {
       setBusy(false);
     }
-  };
+  }, [loadMessages]);
 
   const sendQueued = async (ids?: string[]) => {
     const n = ids ? ids.length : queuedCount;
@@ -157,7 +163,7 @@ export default function IntroductionsPage() {
     await loadMessages();
   };
 
-  const markContacted = async (email: string | null, contacted: boolean) => {
+  const markContacted = useCallback(async (email: string | null, contacted: boolean) => {
     if (!email) return;
     setContactedOverride(prev => ({ ...prev, [email]: contacted }));
     try {
@@ -171,7 +177,7 @@ export default function IntroductionsPage() {
       // Put it back rather than showing a state the server does not hold.
       setContactedOverride(prev => ({ ...prev, [email]: !contacted }));
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetch('/api/admin/introductions')
@@ -379,115 +385,160 @@ export default function IntroductionsPage() {
 
       <div className="space-y-3">
         {rows.map(i => (
-          <article key={i.id} className="border border-stone-200 rounded-lg p-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-              <div>
-                <span className="font-medium text-stone-900">{i.name || '(no name given)'}</span>
-                {i.email && (
-                  <a
-                    href={`mailto:${i.email}`}
-                    className="ml-2 text-sm text-stone-500 hover:text-accent-rust break-all"
-                  >
-                    {i.email}
-                  </a>
-                )}
-              </div>
-              <div className="flex items-center gap-2">
-                {i.volunteered && (
-                  <span className="text-[11px] uppercase tracking-wide px-1.5 py-0.5 rounded bg-accent-rust/10 text-accent-rust">
-                    volunteered
-                  </span>
-                )}
-                {i.volunteered && (
-                  <button
-                    onClick={() => markContacted(i.email, !(contactedOverride[i.email ?? ''] ?? i.contacted))}
-                    className={`text-[11px] px-2 py-0.5 rounded border transition-colors ${
-                      (contactedOverride[i.email ?? ''] ?? i.contacted)
-                        ? 'bg-stone-900 text-white border-stone-900'
-                        : 'bg-white text-stone-600 border-stone-300 hover:border-stone-500'
-                    }`}
-                    title="Whether we have written back"
-                  >
-                    {(contactedOverride[i.email ?? ''] ?? i.contacted) ? 'replied' : 'mark replied'}
-                  </button>
-                )}
-                <span className="text-xs text-stone-400">{fmtDate(i.updated_at)}</span>
-              </div>
-            </div>
-
-            {i.language && (
-              <p className="text-sm text-stone-600 mb-2">
-                <span className="text-stone-400">Reads in </span>
-                {i.language}
-              </p>
-            )}
-            {i.about && (
-              <p className="text-stone-800 whitespace-pre-wrap text-[15px] leading-relaxed">{i.about}</p>
-            )}
-            {i.help && (
-              <p className="mt-2 pt-2 border-t border-stone-100 text-stone-700 whitespace-pre-wrap text-[15px] leading-relaxed">
-                <span className="text-stone-400">Would help by </span>
-                {i.help}
-              </p>
-            )}
-
-            {(messagesFor.get(i.id) ?? []).length > 0 && (
-              <ul className="mt-3 space-y-1.5">
-                {(messagesFor.get(i.id) ?? []).map(m => (
-                  <li
-                    key={m._id}
-                    className={`text-xs rounded px-3 py-2 border ${
-                      m.status === 'sent' ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'
-                    }`}
-                  >
-                    <span className={m.status === 'sent' ? 'text-emerald-700' : 'text-amber-700'}>
-                      {m.status === 'sent'
-                        ? `↩ Emailed ${fmtDate(m.sent_at)} · ${m.read_at ? `seen on the site ${fmtDate(m.read_at)}` : 'not yet seen on the site'}`
-                        : m.status === 'failed'
-                          ? 'Failed, in the outbox'
-                          : 'In the outbox, not sent yet'}
-                      {' · '}
-                      {m.by}
-                    </span>
-                    <p className="mt-0.5 whitespace-pre-wrap text-stone-700">{m.body}</p>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            {i.email && (
-              <div className="mt-3 pt-3 border-t border-stone-100 flex gap-2 items-start">
-                <textarea
-                  rows={2}
-                  placeholder={`Reply to ${i.name || i.email}`}
-                  value={replyDraft[i.id] || ''}
-                  onChange={e => setReplyDraft(d => ({ ...d, [i.id]: e.target.value }))}
-                  className="flex-1 text-sm px-2 py-1.5 border border-stone-200 rounded resize-y focus:outline-none focus:border-accent-rust"
-                />
-                <div className="flex flex-col gap-1">
-                  <button
-                    onClick={() => writeReply(i, false)}
-                    disabled={busy || !(replyDraft[i.id] || '').trim()}
-                    className="text-xs px-3 py-1.5 bg-stone-900 text-white rounded disabled:opacity-40"
-                    title="Keep it in the outbox and send later"
-                  >
-                    Queue
-                  </button>
-                  <button
-                    onClick={() => writeReply(i, true)}
-                    disabled={busy || !(replyDraft[i.id] || '').trim()}
-                    className="text-xs px-3 py-1.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded disabled:opacity-40"
-                  >
-                    Send now
-                  </button>
-                </div>
-              </div>
-            )}
-          </article>
+          <IntroCard
+            key={i.id}
+            intro={i}
+            contacted={contactedOverride[i.email ?? ''] ?? i.contacted}
+            thread={messagesFor.get(i.id) ?? NO_MESSAGES}
+            busy={busy}
+            drafts={drafts}
+            onMarkContacted={markContacted}
+            onWriteReply={writeReply}
+          />
         ))}
         {rows.length === 0 && (
           <p className="text-stone-500 text-sm py-8 text-center">Nothing matches that filter.</p>
         )}
+      </div>
+    </div>
+  );
+}
+
+const NO_MESSAGES: ReaderMsg[] = [];
+const CARD_STYLE: React.CSSProperties = { contentVisibility: 'auto', containIntrinsicSize: 'auto 180px' };
+
+type WriteReply = (intro: Introduction, draft: string, sendNow: boolean) => Promise<boolean>;
+
+// One introduction. Memoised: typing in another card's reply box, or in the
+// search box, does not re-render this one (v3#1278).
+const IntroCard = memo(function IntroCard({ intro: i, contacted, thread, busy, drafts, onMarkContacted, onWriteReply }: {
+  intro: Introduction;
+  contacted: boolean;
+  thread: ReaderMsg[];
+  busy: boolean;
+  drafts: React.MutableRefObject<Record<string, string>>;
+  onMarkContacted: (email: string | null, contacted: boolean) => void;
+  onWriteReply: WriteReply;
+}) {
+  return (
+    // content-visibility: the browser skips layout and paint for cards off
+    // screen, so a keystroke lays out a screenful, not ~4,000 cards.
+    <article className="border border-stone-200 rounded-lg p-4" style={CARD_STYLE}>
+      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+        <div>
+          <span className="font-medium text-stone-900">{i.name || '(no name given)'}</span>
+          {i.email && (
+            <a
+              href={`mailto:${i.email}`}
+              className="ml-2 text-sm text-stone-500 hover:text-accent-rust break-all"
+            >
+              {i.email}
+            </a>
+          )}
+        </div>
+        <div className="flex items-center gap-2">
+          {i.volunteered && (
+            <span className="text-[11px] uppercase tracking-wide px-1.5 py-0.5 rounded bg-accent-rust/10 text-accent-rust">
+              volunteered
+            </span>
+          )}
+          {i.volunteered && (
+            <button
+              onClick={() => onMarkContacted(i.email, !contacted)}
+              className={`text-[11px] px-2 py-0.5 rounded border transition-colors ${
+                contacted
+                  ? 'bg-stone-900 text-white border-stone-900'
+                  : 'bg-white text-stone-600 border-stone-300 hover:border-stone-500'
+              }`}
+              title="Whether we have written back"
+            >
+              {contacted ? 'replied' : 'mark replied'}
+            </button>
+          )}
+          <span className="text-xs text-stone-400">{fmtDate(i.updated_at)}</span>
+        </div>
+      </div>
+
+      {i.language && (
+        <p className="text-sm text-stone-600 mb-2">
+          <span className="text-stone-400">Reads in </span>
+          {i.language}
+        </p>
+      )}
+      {i.about && (
+        <p className="text-stone-800 whitespace-pre-wrap text-[15px] leading-relaxed">{i.about}</p>
+      )}
+      {i.help && (
+        <p className="mt-2 pt-2 border-t border-stone-100 text-stone-700 whitespace-pre-wrap text-[15px] leading-relaxed">
+          <span className="text-stone-400">Would help by </span>
+          {i.help}
+        </p>
+      )}
+
+      {thread.length > 0 && (
+        <ul className="mt-3 space-y-1.5">
+          {thread.map(m => (
+            <li
+              key={m._id}
+              className={`text-xs rounded px-3 py-2 border ${
+                m.status === 'sent' ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'
+              }`}
+            >
+              <span className={m.status === 'sent' ? 'text-emerald-700' : 'text-amber-700'}>
+                {m.status === 'sent'
+                  ? `↩ Emailed ${fmtDate(m.sent_at)} · ${m.read_at ? `seen on the site ${fmtDate(m.read_at)}` : 'not yet seen on the site'}`
+                  : m.status === 'failed'
+                    ? 'Failed, in the outbox'
+                    : 'In the outbox, not sent yet'}
+                {' · '}
+                {m.by}
+              </span>
+              <p className="mt-0.5 whitespace-pre-wrap text-stone-700">{m.body}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {i.email && <ReplyBox intro={i} busy={busy} drafts={drafts} onWriteReply={onWriteReply} />}
+    </article>
+  );
+});
+
+function ReplyBox({ intro: i, busy, drafts, onWriteReply }: {
+  intro: Introduction;
+  busy: boolean;
+  drafts: React.MutableRefObject<Record<string, string>>;
+  onWriteReply: WriteReply;
+}) {
+  const [text, setText] = useState(() => drafts.current[i.id] || '');
+  const write = async (sendNow: boolean) => {
+    if (await onWriteReply(i, text, sendNow)) setText('');
+  };
+  return (
+    <div className="mt-3 pt-3 border-t border-stone-100 flex gap-2 items-start">
+      <textarea
+        rows={2}
+        placeholder={`Reply to ${i.name || i.email}. The email already opens with "Hi <first name>,"`}
+        value={text}
+        onChange={e => { setText(e.target.value); drafts.current[i.id] = e.target.value; }}
+        className="flex-1 text-sm px-2 py-1.5 border border-stone-200 rounded resize-y focus:outline-none focus:border-accent-rust"
+      />
+      <div className="flex flex-col gap-1">
+        <button
+          onClick={() => write(false)}
+          disabled={busy || !text.trim()}
+          className="text-xs px-3 py-1.5 bg-stone-900 text-white rounded disabled:opacity-40"
+          title="Keep it in the outbox and send later"
+        >
+          Queue
+        </button>
+        <button
+          onClick={() => write(true)}
+          disabled={busy || !text.trim()}
+          className="text-xs px-3 py-1.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded disabled:opacity-40"
+        >
+          Send now
+        </button>
       </div>
     </div>
   );

@@ -7,7 +7,6 @@ import Image from 'next/image';
 import FeedbackWidget from '@/components/feedback/FeedbackWidget';
 import FeedbackCallout from '@/components/feedback/FeedbackCallout';
 import ReaderPresence from '@/components/presence/ReaderPresence';
-import { clearConsent } from '@/lib/consent';
 import { trackEvent } from '@/lib/track-event';
 import { useIsEmbedded } from '@/hooks/useEmbedContext';
 import { visibleFooterNavColumns, type FooterLinkKey } from '@/lib/footer-nav';
@@ -107,9 +106,7 @@ export default function GlobalFooter() {
 
   const linkClass = 'text-sm text-white/60 hover:text-white transition-colors';
   const renderLink = ({ key, href }: { key: FooterLinkKey; href: string }, className = linkClass) =>
-    key === 'cookieSettings' ? (
-      <button onClick={() => clearConsent()} className={className}>{t[key]}</button>
-    ) : key === 'signUp' && sessionStatus === 'authenticated' ? (
+    key === 'signUp' && sessionStatus === 'authenticated' ? (
       <Link href="/account" className={className}>{t.account}</Link>
     ) : (
       <Link href={localePath(href)} className={className}>{t[key]}</Link>

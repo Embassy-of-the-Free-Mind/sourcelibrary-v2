@@ -1,0 +1,69 @@
+{
+ "issue": 954,
+ "frame_works": 677570,
+ "rows": [
+  {
+   "scenario": "as reported",
+   "works": 8932,
+   "share_pct": 1.32,
+   "direction": "",
+   "note": "combined-n.json"
+  },
+  {
+   "scenario": "Latin: November probe scaled up",
+   "works": 9661,
+   "share_pct": 1.43,
+   "direction": "up",
+   "note": "Latin 4,248 -> 4,977"
+  },
+  {
+   "scenario": "vernaculars: misses at the recall test upper bound",
+   "works": 10711,
+   "share_pct": 1.58,
+   "direction": "up",
+   "note": "vernaculars x (1 + 30/79)"
+  },
+  {
+   "scenario": "both of the above",
+   "works": 11440,
+   "share_pct": 1.69,
+   "direction": "up",
+   "note": ""
+  },
+  {
+   "scenario": "model verdicts: 10% of confirmed translations wrong",
+   "works": 8039,
+   "share_pct": 1.19,
+   "direction": "down",
+   "note": "illustrative; Opus error unmeasured"
+  },
+  {
+   "scenario": "translations no online index lists, at the probe 95% bound",
+   "works": 72252,
+   "share_pct": 10.66,
+   "direction": "up",
+   "note": "9.47% of the works every instrument called untranslated; point estimate 0; superseded by the two rows below"
+  },
+  {
+   "scenario": "translations no online index lists, WorldCat pooled, point estimate",
+   "works": 13175,
+   "share_pct": 1.94,
+   "direction": "up",
+   "note": "0.63% of the works every instrument called untranslated; 7 origin-N translations found in 1,200 probed works of this frame, weighted by language, each corrected by the recall of its form and language group"
+  },
+  {
+   "scenario": "translations no online index lists, WorldCat pooled, 95% bound",
+   "works": 24690,
+   "share_pct": 3.64,
+   "direction": "up",
+   "note": "2.36% of the works every instrument called untranslated"
+  },
+  {
+   "scenario": "translations no online index lists, WorldCat pooled, 95% bound, every uncertain verdict counted as a find",
+   "works": 47646,
+   "share_pct": 7.03,
+   "direction": "up",
+   "note": "5.79% of the works every instrument called untranslated; sensitivity only"
+  }
+ ]
+}

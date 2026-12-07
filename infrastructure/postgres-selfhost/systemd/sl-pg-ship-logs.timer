@@ -1,0 +1,11 @@
+[Unit]
+Description=Copy this box's logs to the bucket each night (v3 #1000)
+
+[Timer]
+# after midnight UTC, so yesterday is complete; away from the backup at 02:40
+OnCalendar=*-*-* 01:10:00 UTC
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

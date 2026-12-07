@@ -1,0 +1,105 @@
+verify-v2: 104 works with a newly screened record
+verify-v2 IT713: not_translated   18s
+verify-v2 G337: not_translated   31s
+verify-v2 G448: not_translated   38s
+verify-v2 G206: not_translated   29s
+verify-v2 G333: not_translated   31s
+verify-v2 ZH0194: not_translated   27s
+verify-v2 G153: not_translated   33s
+verify-v2 G384: not_translated   41s
+verify-v2 G278: not_translated   46s
+verify-v2 G338: not_translated   49s
+verify-v2 G692: translated complete book 30s
+verify-v2 ZH0625: uncertain complete book 41s
+verify-v2 G82: not_translated   51s
+verify-v2 G590: not_translated   78s
+verify-v2 G2: translated excerpt other 30s
+verify-v2 FR866: not_translated   37s
+verify-v2 GE650: not_translated   48s
+verify-v2 DU777: not_translated   28s
+verify-v2 IT739: not_translated   30s
+verify-v2 FR266: not_translated   48s
+verify-v2 DU290: uncertain  other 45s
+verify-v2 IT247: not_translated   22s
+verify-v2 G380: not_translated   34s
+verify-v2 IT942: not_translated   27s
+verify-v2 DU293: translated complete book 90s
+verify-v2 DU552: not_translated   24s
+verify-v2 DU848: not_translated   38s
+verify-v2 SP420: not_translated   20s
+verify-v2 FR788: FAIL   157s
+verify-v2 DU277: not_translated   193s
+verify-v2 IT860: uncertain excerpt book 227s
+verify-v2 G379: not_translated   22s
+verify-v2 IT345: not_translated   20s
+verify-v2 SP564: not_translated   39s
+verify-v2 IT998: not_translated   22s
+verify-v2 IT018: not_translated   19s
+verify-v2 FR915: translated complete appendix 234s
+verify-v2 DU095: not_translated   32s
+verify-v2 G152: not_translated   20s
+verify-v2 DU121: not_translated   65s
+verify-v2 G369: not_translated   34s
+verify-v2 DU498: not_translated   42s
+verify-v2 GE486: not_translated   29s
+verify-v2 G274: not_translated   27s
+verify-v2 DU921: not_translated   39s
+verify-v2 SP551: not_translated   40s
+verify-v2 DU870: not_translated   23s
+verify-v2 G235: not_translated   35s
+verify-v2 DU193: not_translated   38s
+verify-v2 DU445: not_translated   19s
+verify-v2 G195: not_translated   168s
+verify-v2 DU204: not_translated   74s
+verify-v2 FR441: not_translated   43s
+verify-v2 DU159: not_translated   27s
+verify-v2 FR811: not_translated   26s
+verify-v2 IT103: uncertain   21s
+verify-v2 IT840: not_translated   48s
+verify-v2 SP677: not_translated   27s
+verify-v2 IT031: not_translated   31s
+verify-v2 G694: not_translated   31s
+verify-v2 DU548: not_translated   25s
+verify-v2 FR051: not_translated   165s
+verify-v2 GE185: not_translated   104s
+verify-v2 FR647: not_translated   45s
+verify-v2 FR368: not_translated null null 167s
+verify-v2 GE709: not_translated   244s
+verify-v2 SP520: not_translated   25s
+verify-v2 GE390: not_translated   26s
+verify-v2 GE065: FAIL   26s
+verify-v2 FR079: not_translated null null 171s
+verify-v2 GE588: not_translated   24s
+verify-v2 SP829: not_translated   52s
+verify-v2 G250: not_translated   24s
+verify-v2 SP684: not_translated   34s
+verify-v2 GE433: not_translated   32s
+verify-v2 FR265: not_translated   24s
+verify-v2 GE308: not_translated   26s
+verify-v2 DU622: not_translated   193s
+verify-v2 DU131: not_translated   26s
+verify-v2 FR037: FAIL   30s
+verify-v2 IT687: not_translated   27s
+verify-v2 GE296: not_translated   18s
+verify-v2 SP749: not_translated   34s
+verify-v2 IT688: translated excerpt other 108s
+verify-v2 SP914: not_translated   133s
+verify-v2 DU130: not_translated   18s
+verify-v2 DU281: not_translated   31s
+verify-v2 IT023: not_translated null null 26s
+verify-v2 SP073: uncertain substantial appendix 35s
+verify-v2 FR911: translated excerpt article 96s
+verify-v2 FR066: not_translated   17s
+verify-v2 SP358: not_translated   19s
+verify-v2 DU570: not_translated   30s
+verify-v2 G567: not_translated   44s
+verify-v2 IT670: not_translated   65s
+verify-v2 DU972: not_translated   50s
+verify-v2 GE768: uncertain   71s
+verify-v2 GE842: uncertain   33s
+verify-v2 DU967: not_translated   36s
+verify-v2 FR376: not_translated   30s
+verify-v2 SP212: not_translated   18s
+verify-v2 SP895: not_translated   19s
+verify-v2 FR039: not_translated   170s
+verify-v2 IT486: FAIL   319s

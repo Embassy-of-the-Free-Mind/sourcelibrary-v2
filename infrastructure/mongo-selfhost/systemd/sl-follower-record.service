@@ -2,6 +2,7 @@
 Description=Source Library follower: Atlas change stream -> journal (#346)
 After=network-online.target
 Wants=network-online.target
+Conflicts=sl-reverse-record.service sl-reverse-apply.service
 
 [Service]
 User=slfollow

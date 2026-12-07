@@ -15,16 +15,20 @@
  *   --corpus       on main only, nightly. Pages translated and OCR'd per day by lane × model (last 7 days, from the
  *                  indexed translation.updated_at / ocr.updated_at), the spend dial (system_config processing_control),
  *                  the last quality gates. Upserts {_id:'pipeline-now:corpus'}.
+ *                  Also `taken_defaults` (v3#1153, scripts/lib/taken-defaults.mjs): defaults taken on an issue with the
+ *                  action left to someone that no later PR or comment carried out, read from GitHub with main's gh auth.
  *                  Also per-day hand-off counts (GPU drafts, agy corrections, translated and completed books, first-
  *                  translation searches and ingests) and `stalls` (#8482 part C, scripts/lib/hand-off-stalls.mjs): ntfy
  *                  high priority once a day per edge when a stage hands 0 for 24 h after its feeder produced.
- *   --red-ntfy     on main, Mondays: one ntfy line to sourcelibrary-uptime naming every red line across the boxes
+ *   --red-ntfy     on main, Mondays: one ntfy line to the alarm topic naming every red line across the boxes
  *                  (#8283), read from the box documents. Nothing when no line is red.
  *   --dry-run      print the document (or the ntfy line), write nothing.
  *
  * RED LINES (#8283): each live line is judged against the cron-row registry (scripts/lib/lanes.mjs CRON_ROWS,
  * judgeCronLine): UNREGISTERED, RETIRED BUT LIVE, PAST REVIEW, IDLE 7 DAYS (from the corpus document's pages per
- * stamp), MATCHES A RETIRED PATTERN, LOG SILENT (#379: the line's log unwritten for 2 of its own intervals). The verdicts ride on the line as `red`; the page shows them at the top.
+ * stamp), MATCHES A RETIRED PATTERN, LOG SILENT (#379: the line's log unwritten for 2 of its own intervals), FAILING
+ * (v3#1153: its own log shows its last 3 runs ending in the same crash; judged on `other` lines too). The verdicts ride on
+ * the line as `red`; the page shows them at the top.
  *
  * The boxes cannot ssh to each other, so each writes its own section and main's page assembles them. Claude account
  * headroom is not collected here: the page reads ops_reports `claude-limits:latest`, which main already pushes.
@@ -40,13 +44,16 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { redact } from './work-board-push.mjs';
-import { cronRowFor, judgeCronLine, judgeStops, STOP_ROWS } from '../lib/lanes.mjs';
+import { cronRowFor, judgeCronLine, judgeStops, logFailing, FAILING_TAIL_BYTES, STOP_ROWS } from '../lib/lanes.mjs';
 import { windowOf, ocrStageWindows, GPU_DRAFT_LANE_RE, ARMC_LANE, evaluateStalls, edgesToPage, recordPaged, pageText, WINDOW_HOURS } from '../lib/hand-off-stalls.mjs';
+import { ntfyFetch, ntfyUrl } from '../lib/ntfy-send.mjs';
+import { collectTakenDefaults } from '../lib/taken-defaults.mjs';
+import { AGY_BULK_MODEL } from '../lib/agy-bulk-model.mjs';
 
 export const COLLECTION = 'ops_reports';
 export const TYPE = 'pipeline-now';
 export const CORPUS_DAYS = 7;
-export const NTFY_TOPIC = 'https://ntfy.sh/sourcelibrary-uptime';
+export const NTFY_TOPIC = ntfyUrl();
 
 // ───────────────────────────────────────────── pure helpers (unit-tested)
 
@@ -187,7 +194,7 @@ export function isOneShot(schedule) {
  * its registry row id (`registry`, null when unregistered) and its red verdicts (`red`, judgeCronLine, #8283); the
  * raw command is judged here and never stored.
  */
-export function pipelineLines(text, { box = null, now = new Date(), laneTotals = null, logAtOf = () => null } = {}) {
+export function pipelineLines(text, { box = null, now = new Date(), laneTotals = null, logAtOf = () => null, logTailOf = () => null } = {}) {
   const rows = [];
   const parsed = parseCrontab(text);
   // Every live line appending to one log sets when that log is due (LOG SILENT, #379), stage or no stage.
@@ -209,10 +216,14 @@ export function pipelineLines(text, { box = null, now = new Date(), laneTotals =
     if (box) {
       const line = { cmd, schedule, stage, script: row.script, mode: row.mode, disabled, one_shot: row.one_shot };
       const reg = cronRowFor(box, line);
+      const logSchedulesOf = logSchedules.get(row.log) ?? null;
+      const logTail = row.log ? logTailOf(row.log) : null;
+      // An `other` line is judged for one thing only: a line that crashes on every run is broken whatever it runs (v3#1153).
+      const failing = stage === OTHER_STAGE ? logFailing(line, { logTail, logSchedules: logSchedulesOf }) : null;
       Object.assign(row, {
         registry: reg ? { id: reg.id, status: reg.status, issue: reg.issue ?? null, route: reg.route ?? null, review_by: reg.review_by ?? null, open: reg.open ?? null } : null,
-        red: stage === OTHER_STAGE ? []
-          : judgeCronLine(box, line, { now, laneTotals, logAt: row.log ? logAtOf(row.log) : null, logSchedules: logSchedules.get(row.log) ?? null }),
+        red: stage === OTHER_STAGE ? (failing ? [failing] : [])
+          : judgeCronLine(box, line, { now, laneTotals, logAt: row.log ? logAtOf(row.log) : null, logSchedules: logSchedulesOf, logTail }),
       });
     }
     rows.push(row);
@@ -286,11 +297,13 @@ function gpuQueue() {
 
 async function agyPools() {
   if (!hasCmd('agy')) return null;
-  const { readPools, poolName } = await import('../lib/agy-pools.mjs');
-  return readPools({ model: 'gemini-3.8-flash-low' }).map(p => ({
+  const { readPools, poolName, weeklyFloor } = await import('../lib/agy-pools.mjs');
+  return readPools({ model: AGY_BULK_MODEL }).map(p => ({
     pool: poolName(p),
     busy: Boolean(p.busy),
-    weekly: p.reading?.weekly ?? null, weekly_reset: p.reading?.weeklyReset ?? null,
+    // The bucket as Google reports it; a capped login's floor (agy-pools weeklyFloor) rides beside it, not inside.
+    weekly: p.reading?.weeklyRaw ?? p.reading?.weekly ?? null, weekly_reset: p.reading?.weeklyReset ?? null,
+    floor: weeklyFloor(p.home) || null,
     five_hour: p.reading?.fiveHour ?? null, five_hour_reset: p.reading?.fiveHourReset ?? null,
     claude: p.reading?.claude ?? null,
   }));
@@ -318,19 +331,23 @@ export function laneTotalsOf(corpus) {
   return t;
 }
 
+/** Red flags the weekly ntfy leaves out: FAILING is a report line for now; paging on it is a later decision (v3#1153). */
+export const NOT_PAGED_FLAGS = Object.freeze(['FAILING']);
+
 /** The red lines of every box document, for the weekly ntfy: "box: script mode (FLAG, FLAG)". */
 export function redSummary(docs) {
   const out = [];
   for (const d of docs) for (const l of d.lines ?? []) {
-    if (!l.red?.length) continue;
+    const red = (l.red ?? []).filter(r => !NOT_PAGED_FLAGS.includes(r.flag));
+    if (!red.length) continue;
     const name = `${l.script?.split('/').pop() ?? '(inline)'}${l.mode ? ` ${l.mode}` : ''}`;
-    out.push(`${d.box}: ${name} (${[...new Set(l.red.map(r => r.flag))].join(', ')})`);
+    out.push(`${d.box}: ${name} (${[...new Set(red.map(r => r.flag))].join(', ')})`);
   }
   return [...new Set(out)];
 }
 
 export async function collectBox({ box, now = new Date(), laneTotals = null }) {
-  const lines = pipelineLines(liveCrontab(), { box, now, laneTotals, logAtOf: mtimeIso }).map(r => ({
+  const lines = pipelineLines(liveCrontab(), { box, now, laneTotals, logAtOf: mtimeIso, logTailOf: (f) => tailOf(f, FAILING_TAIL_BYTES) }).map(r => ({
     ...r,
     log_at: r.log ? mtimeIso(r.log) : null,
     log_last: r.log ? redact(lastLine(tailOf(r.log)), 200) : null,
@@ -559,20 +576,34 @@ async function ocrWindows(db, now) {
 }
 
 /**
- * Books per day reaching pipeline_auto.status translate_complete / complete, on the indexed
- * {pipeline_auto.status, pipeline_auto.last_updated}. PROXY: `books.summary.generated_at` / `index.generatedAt` are
- * unindexed (a full books scan, 72 s on 587K docs, measured 2026-11-10), so enrichment is read as the book reaching
- * `complete`, which also counts books completed without enrichment. A book enriched on the side (a held book,
- * #8482 stall 3) does not move pipeline_auto and is not counted.
+ * Books per day reaching pipeline_auto.status translate_complete, on the indexed {pipeline_auto.status,
+ * pipeline_auto.last_updated}: the translate hand-off. Enrichment is NOT read from status any more (v3#600, v3#518):
+ * `complete` was also reached by artwork records and old books the orchestrator touched, so the counter read 1,000 a
+ * day and then 0 while 10-55 summaries were written. See summariesPerDay.
  */
 async function bookStatusPerDay(db, since, now) {
   const cut = new Date(now.getTime() - WINDOW_HOURS.last24h * HOUR);
   const cut96 = new Date(now.getTime() - (WINDOW_HOURS.last24h + WINDOW_HOURS.prev72h) * HOUR);
   const rows = await db.collection('books').aggregate([
-    { $match: { 'pipeline_auto.status': { $in: ['translate_complete', 'complete'] }, 'pipeline_auto.last_updated': { $gte: since } } },
+    { $match: { 'pipeline_auto.status': 'translate_complete', 'pipeline_auto.last_updated': { $gte: since } } },
     { $group: { _id: { s: '$pipeline_auto.status', d: { $dateToString: { format: '%Y-%m-%d', date: '$pipeline_auto.last_updated' } }, w: { $cond: [{ $gt: ['$pipeline_auto.last_updated', cut] }, 'last24h', { $cond: [{ $gt: ['$pipeline_auto.last_updated', cut96] }, 'prev72h', 'older'] }] } }, n: { $sum: 1 } } },
   ], { hint: { 'pipeline_auto.status': 1, 'pipeline_auto.last_updated': 1 }, maxTimeMS: 120_000 }).toArray();
   return rows.map(r => ({ status: r._id.s, day: r._id.d, window: r._id.w, books: r.n }));
+}
+
+/**
+ * Summaries written per day (v3#600): the writer's own stamp, `summary.generated_at`, on the summary_generated_at_partial
+ * index (ensure-indexes.mjs), artwork records left out. Rows carry status 'complete' so handoffCounts files them under
+ * enrich, as before; a book re-summarised counts on the day of its newest summary.
+ */
+async function summariesPerDay(db, since, now) {
+  const cut = new Date(now.getTime() - WINDOW_HOURS.last24h * HOUR);
+  const cut96 = new Date(now.getTime() - (WINDOW_HOURS.last24h + WINDOW_HOURS.prev72h) * HOUR);
+  const rows = await db.collection('books').aggregate([
+    { $match: { 'summary.generated_at': { $gte: since }, content_type: { $ne: 'artwork' } } },
+    { $group: { _id: { d: { $dateToString: { format: '%Y-%m-%d', date: '$summary.generated_at' } }, w: { $cond: [{ $gt: ['$summary.generated_at', cut] }, 'last24h', { $cond: [{ $gt: ['$summary.generated_at', cut96] }, 'prev72h', 'older'] }] } }, n: { $sum: 1 } } },
+  ], { hint: 'summary_generated_at_partial', maxTimeMS: 120_000 }).toArray();
+  return rows.map(r => ({ status: 'complete', day: r._id.d, window: r._id.w, books: r.n }));
 }
 
 /**
@@ -625,19 +656,25 @@ export async function collectCorpus(db, now = new Date()) {
   const ocrSplit = await safe('ocr', () => perDay(db, 'ocr', since));
   const translatedPerDay = translatedSplit?.rows ?? null, ocrPerDay = ocrSplit?.rows ?? null;
   const ocrWin = await safe('ocr windows', () => ocrWindows(db, now));
-  const bookRows = await safe('books by status', () => bookStatusPerDay(db, since, now));
+  const statusRows = await safe('books by status', () => bookStatusPerDay(db, since, now));
+  const summaryRows = await safe('summaries written', () => summariesPerDay(db, since, now));
+  const bookRows = statusRows || summaryRows ? [...(statusRows ?? []), ...(summaryRows ?? [])] : null;
   const ft = await safe('first_translation_attempts', () => ftAttempts(db, now, 14));
   const counts = handoffCounts({ ocrRows: ocrPerDay, ocrWin, bookRows, ft, translatedRows: translatedPerDay, now });
   // An unread side is UNKNOWN, never zero: drop a stage whose query failed so its edge cannot raise a false stall.
   const dropStages = (cond, ...stages) => { if (cond) for (const st of stages) delete counts.windows[st]; };
   dropStages(!ocrWin, 'gpu_draft', 'armc_correct');
-  dropStages(!bookRows, 'translate', 'enrich');
+  dropStages(!statusRows, 'translate');
+  dropStages(!summaryRows, 'enrich');
   dropStages(!ft, 'ft_search', 'ft_ingest');
   // Holds: reuse the newest daily report's `held` array (reason, issue, books, pages); no book rescan.
   const nextReport = await safe('pipeline_next_daily', () => db.collection('ops_reports').find({ type: 'pipeline_next_daily' }, { projection: { held: 1 } }).sort({ _id: -1 }).limit(1).next());
   const stops = collectCorpusStops(nextReport?.held ? nextReport : null, gates, now);
   const previous = (await db.collection(COLLECTION).findOne({ _id: `${TYPE}:corpus` }, { projection: { stalls: 1 } }).catch(() => null))?.stalls ?? [];
   const stalls = recordPaged(evaluateStalls(counts.windows), previous, [], now);
+  // Defaults taken on an issue with the action left to someone, that no later PR or comment carried out (v3#1153).
+  // Reads GitHub with this box's gh auth; a failure is stored as { error }, never as an empty list.
+  const takenDefaults = collectTakenDefaults({ now });
   return {
     _id: `${TYPE}:corpus`, type: TYPE, box: 'corpus', generated_at: now.toISOString(), since: since.toISOString(),
     dial: dial ? { paused: dial.paused ?? null, daily_budget_usd: dial.daily_budget_usd ?? null } : null,
@@ -651,6 +688,7 @@ export async function collectCorpus(db, now = new Date()) {
     handoff_windows: counts?.windows ?? null,
     stalls,
     stops,
+    taken_defaults: takenDefaults,
     errors,
   };
 }
@@ -663,7 +701,7 @@ async function pageStalls(doc, now = new Date()) {
   const due = edgesToPage(doc.stalls, doc.stalls, now);
   if (!due.length) return;
   try {
-    const res = await fetch(NTFY_TOPIC, { method: 'POST', body: pageText(due), headers: { Title: 'Pipeline: hand-off stalled', Priority: 'high', Tags: 'rotating_light' } });
+    const res = await ntfyFetch(NTFY_TOPIC, { method: 'POST', body: pageText(due), headers: { Title: 'Pipeline: hand-off stalled', Priority: 'high', Tags: 'rotating_light' } });
     console.log(`${now.toISOString()} ntfy ${res.status}: ${due.map(d => d.edge).join(', ')}`);
     if (res.ok) doc.stalls = recordPaged(doc.stalls, doc.stalls, due, now);
   } catch (e) { doc.errors.push(`ntfy: ${redact(e.message, 120)}`); }
@@ -695,7 +733,7 @@ async function main() {
       if (!red.length) { console.log(`${new Date().toISOString()} no red lines on ${docs.length} boxes`); return; }
       const body = `${red.length} red cron line${red.length === 1 ? '' : 's'}: ${red.join('; ')}. /admin/pipeline/now (#8283)`;
       if (dry) { console.log(body); return; }
-      const res = await fetch(NTFY_TOPIC, { method: 'POST', body, headers: { Title: 'Pipeline: red cron lines', Tags: 'warning' } });
+      const res = await ntfyFetch(NTFY_TOPIC, { method: 'POST', body, headers: { Title: 'Pipeline: red cron lines', Tags: 'warning' } });
       console.log(`${new Date().toISOString()} ntfy ${res.status}: ${body}`);
       return;
     }

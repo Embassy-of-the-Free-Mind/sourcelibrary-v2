@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
 import { extractFeatures, trainModel, type TrainingExample, type SplitModel } from '@/lib/page-split/splitDetectionML';
 import { withAuth } from '@/lib/auth-helpers';
+import { withMasterFence } from '@/lib/master-fence';
 
 /**
  * POST - Auto-update the ML model after user splits
@@ -82,7 +83,7 @@ export const POST = withAuth(async (request: NextRequest) => {
           imageUrl = imageUrl.replace('pct:50', 'pct:25');
         }
 
-        const imageResponse = await fetch(imageUrl);
+        const imageResponse = await fetch(imageUrl, withMasterFence(imageUrl)); // photo_original is often a master (#1664)
         if (!imageResponse.ok) {
           errors++;
           continue;

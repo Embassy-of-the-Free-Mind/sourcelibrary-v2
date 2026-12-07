@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
 import { detectSplitWithGemini, extractFeatures } from '@/lib/page-split/splitDetectionML';
 import { withAuth } from '@/lib/auth-helpers';
+import { withMasterFence } from '@/lib/master-fence';
 
 /**
  * Corpus collection for ML training - samples pages across all books
@@ -194,7 +195,7 @@ export const POST = withAuth(async (request: NextRequest) => {
           if (fetchUrl.includes('archive.org') && fetchUrl.includes('pct:50')) {
             fetchUrl = fetchUrl.replace('pct:50', 'pct:25');
           }
-          const imageResponse = await fetch(fetchUrl);
+          const imageResponse = await fetch(fetchUrl, withMasterFence(fetchUrl)); // photo_original is often a master (#1664)
           if (!imageResponse.ok) {
             bookErrors++;
             continue;

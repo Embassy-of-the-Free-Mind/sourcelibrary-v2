@@ -1,5 +1,5 @@
 {
- "_about": "Cost of one OCR call per route, the input route_ocr_v1.py prices cells with (#6740, .claude/docs/quality-research-system.md §3a). Data, not code: change a fee or a share here and re-run the router. Kinds: paid_api = list price per page; subscription = the share of the plan's quota one call uses (from the meters, scripts/eval/estimator/ocr/meter_quota_share.py), priced at run time by the PRIVATE plan-fee file route_ocr_v1.py --fees reads (ops cost ledger; never committed here, so this file and the committed results carry quota shares, not dollars); gpu = $0 on an idle card, busy_usd_per_1k when the card is busy (the compute-basis figure from scripts/eval/ocr-engine-gpu-costs.json, a stand-in for the queue delay it causes); free = no marginal cost. `engine` is the engine name in the estimator's table. `enabled: false` keeps a route in P(best) but never routes to it.",
+ "_about": "Cost of one OCR call per route, the input route_ocr_v1.py prices cells with (#6740, .claude/docs/quality-research-system.md §3a). Data, not code: change a fee or a share here and re-run the router. Kinds: paid_api = list price per page; subscription = the share of the plan's quota one call uses (from the meters, scripts/eval/estimator/ocr/meter_quota_share.py), priced at run time by the PRIVATE plan-fee file route_ocr_v1.py --fees reads (ops cost ledger; never committed here, so this file and the committed results carry quota shares, not dollars); gpu = $0 on an idle card, busy_usd_per_1k when the card is busy (the compute-basis figure from scripts/eval/ocr-engine-gpu-costs.json, a stand-in for the queue delay it causes); free = no marginal cost. `engine` is the engine name in the estimator's table. `enabled: false` keeps a route in P(best) but never routes to it. price_records: one list-price record per model and the list dollars one account-week of each plan buys, the prior model-prior.mjs reads (#1557); route_ocr_v1.py does not read it yet.",
  "fees": {
   "_note": "Plan fees are private (Derek, 2026-10-24). route_ocr_v1.py --fees <file> reads agy_month_usd and claude_usd_per_weekly_point from the private fee file (on the job box: /root/claude-jobs/est-v1-6740/plan-fees.json). Without --fees the router stops."
  },
@@ -8,7 +8,8 @@
   "agy_derivation": "2026-10-27 (scripts/eval/experiments/2026-10-27-agy-quota-pool-6740.md): read from the quota itself. `agy -p \"/quota\" --output-format json` returns the Gemini group's weekly and 5-hour remaining_fraction and spends no tokens. One weekly window (2026-10-23T21:59:44Z to 10-30T21:59:44Z) used 0.2895 of the week on 30,103 calls across all four boxes and the laptop: 30,018 3.8 Flash (29,717 low), 85 Argon. That is 9.6e-6 of a week per Flash-low call (~104K calls/week) = 2.25e-6 of a 30-day allowance. A 10-minute reading the same morning gave 1.5e-5 a week (~66K/week, share 3.5e-6), but readings minutes apart move up and down, so the cross-day figure is the one used. Google prices the pool by token cost (the CLI's own text), so an Argon call costs more than a Flash call; Argon was deliberately not measured (Derek, 2026-10-27). SUPERSEDED reading, kept for the record: meter_quota_share.py over /root/agy-quota/calls.csv, 2026-10-13T07:01 to 2026-10-24T05:30 (10.94 days): 83,551 calls succeeded and 1,936 hit the cap (so the stretch used the whole allowance) = 229,190 calls per 30 days. Cross-check: median 1,578 calls in the 5 h before a 429 burst = 227,232 per 30 days. Every agy model is counted as one call of one pool, as the meter counts them. A second reading, the median calls in the 24 h before a lock (status.json past_bursts prev24h: 5,771), gives 173K per 30 days: the share is between 4.4e-6 and 5.8e-6 a call.",
   "unused_quota_value": 1.0,
   "unused_quota_note": "1.0 = a call is worth its full share. Quota left unused at a reset is worth nothing, so near a reset with quota to spare this falls toward 0 (set it per run).",
-  "claude_pricing": "Per PAGE and per model (Derek, 2026-10-26, #6740): the old 0.0303 points a call, from 66 Sonnet TEXT calls, priced Opus as Sonnet and an image call as a text call. Each Claude route now carries claude_points_per_page; null = UNMETERED, never routed on cost. Opus and Sonnet image OCR are unmetered until job route-judge-run-6740 posts points per image call on #6740. Measured Opus rates, for the stages that use them (estimator v2, scripts/eval/estimator/chain/capacity.json): correction (correct.mjs, 10 pages a call) 1% of an account-week per 250 Latin pages = 0.004 points a page (#5924, 2026-10-24); translation (10 pages a call) 3% per 3,250 pages = 0.00092 points a page (#7263)."
+  "claude_pricing": "Per PAGE and per model (Derek, 2026-10-26, #6740): the old 0.0303 points a call, from 66 Sonnet TEXT calls, priced Opus as Sonnet and an image call as a text call. Each Claude route now carries claude_points_per_page; null = UNMETERED, never routed on cost. Measured Opus rates, for the stages that use them (estimator v2, scripts/eval/estimator/chain/capacity.json): correction (correct.mjs, 10 pages a call) 1% of an account-week per 250 Latin pages = 0.004 points a page (#5924, 2026-10-24); translation (10 pages a call) 3% per 3,250 pages = 0.00092 points a page (#7263). Image OCR for Sonnet, Opus and Haiku metered 2026-11-30 (#1380): points per page above, from each call's own list cost at the run's measured list dollars per weekly point.",
+  "agy_share_check_1380": "2026-11-30 (#1380): 240 Flash-low requests on milo moved its weekly remaining 0.0929 -> 0.0917 (five matching /quota reads), 5.0e-6 of a week a request = 1.16e-6 of a 30-day allowance, about half the 10-27 figure. Not adopted: 240 requests over 3 h is a far smaller window than the 10-27 week of 30,103 calls, and the CLI's reads lag. agy_share_per_call stays 2.25e-6; capacity-1380 reports agy with both figures as its range."
  },
  "gpu_state": "idle",
  "routes": [
@@ -38,11 +39,21 @@
    "note": "disabled: the paid Gemini API is for flash-lite only (rule since 2026-10-08, #6331)"
   },
   {
+   "route": "agy Gemini 4 Hydrogen low (CLI)",
+   "engine": "gemini-4-hydrogen-low+antigravity-cli",
+   "kind": "subscription",
+   "plan": "agy",
+   "enabled": true,
+   "agy_share_per_call": 2.21e-06,
+   "agy_share_note": "PROVISIONAL (v3 #1472, 2026-12-01): the agy bulk model since 3.8 Flash low was withdrawn. #1476 metered Hydrogen low on the 57 test-set-264 page reads at 5.3e-6 of a pool-week a page against flash-low's 5.4e-6 on the same items (#1380), so this is agy_share_per_call x 5.3/5.4. /quota lags and alternates between replicas; #1476 will re-meter a fixed batch with long idle gaps and this figure follows it."
+  },
+  {
    "route": "agy Gemini 3.8 Flash low (CLI)",
    "engine": "gemini-3.8-flash+antigravity-cli",
    "kind": "subscription",
    "plan": "agy",
-   "enabled": true
+   "enabled": false,
+   "note": "withdrawn by Google about 00:25Z 2026-12-01 (v3 #1472): agy no longer knows the model. Kept for the measured cells priced with it."
   },
   {
    "route": "agy Gemini 3.8 Flash high (CLI)",
@@ -79,8 +90,12 @@
    "kind": "subscription",
    "plan": "claude",
    "enabled": true,
-   "claude_points_per_page": null,
-   "note": "UNMETERED: an image OCR call has not been metered (route-judge-run-6740 will post it)"
+   "claude_points_per_page": 0.00164,
+   "claude_points_per_page_range": [
+    0.00137,
+    0.00255
+   ],
+   "source": "Image OCR through claude-ocr.mjs, one page a call, 60 calls, mean list $0.0342 a call. scripts/eval/experiments/2026-11-30-account-week-capacity-1380.md; per-call list cost from each call's own claude -p usage (scripts/eval/capacity-1380/results/cost-rows.jsonl), converted at the run's measured $20.80 list per weekly point (6 whole points on one login, 2026-11-29T23:41Z..11-30T02:34Z; the range runs from $24.96 (meter high) to $13.4 (ops history low, 2026-W45..W48))"
   },
   {
    "route": "claude -p Opus 5.5",
@@ -88,8 +103,26 @@
    "kind": "subscription",
    "plan": "claude",
    "enabled": true,
-   "note": "UNMETERED: an image OCR call has not been metered (route-judge-run-6740 will post it)",
-   "claude_points_per_page": null
+   "claude_points_per_page": 0.00363,
+   "claude_points_per_page_range": [
+    0.00303,
+    0.00564
+   ],
+   "source": "Image OCR through claude-ocr.mjs, one page a call, 60 calls, mean list $0.0756 a call. scripts/eval/experiments/2026-11-30-account-week-capacity-1380.md; per-call list cost from each call's own claude -p usage (scripts/eval/capacity-1380/results/cost-rows.jsonl), converted at the run's measured $20.80 list per weekly point (6 whole points on one login, 2026-11-29T23:41Z..11-30T02:34Z; the range runs from $24.96 (meter high) to $13.4 (ops history low, 2026-W45..W48))"
+  },
+  {
+   "route": "claude -p Haiku 5.5",
+   "engine": "claude-haiku-5-5",
+   "kind": "subscription",
+   "plan": "claude",
+   "enabled": false,
+   "claude_points_per_page": 0.000364,
+   "claude_points_per_page_range": [
+    0.000305,
+    0.000369
+   ],
+   "source": "Image OCR through claude-ocr.mjs, one page a call, 60 calls, mean list $0.00298 a call (#1380, scripts/eval/capacity-1380/results/cost-rows.jsonl), converted at HAIKU'S OWN measured rate, $8.19 list per weekly point: #1397 part A, 2026-11-30, a Haiku-only window on one login from the 10% tick (12:44Z) to the 13% tick (16:36Z), 3 whole points, $23.70 of Haiku list calls (3,028 categorizer calls plus part C calls, each priced from its own claude -p usage) less 0.11 points of the job's own Opus session. Range $8.08 to $9.76: the low end brackets each tick by the read before it and the session by #1380's $13.4..$24.96; the high end is the same login's four-tick window from 9% (11:33Z), whose first interval holds most of a point of the job's own session. Single intervals ran $6.04, $8.02 and $10.64 a point. Replaces a $5.01 figure from a window another Opus job overlapped. scripts/eval/experiments/2026-11-30-haiku-uses-1397.md; scripts/eval/haiku-uses-1397/results/part-a.json",
+   "note": "disabled: no router cell has Haiku image-read evidence yet. METERED 2026-11-30 (#1397): one weekly point bought about $8.2 of Haiku list-price calls against $20.80 for Sonnet and Opus (#1380), so per list dollar Haiku moves the meter about 2.5 times as much; the #1380 figure (0.000143) assumed the Sonnet/Opus ratio and was about 2.5 times too low."
   },
   {
    "route": "Mistral OCR 4.1 API",
@@ -180,5 +213,150 @@
    "enabled": true,
    "note": "busy cost: €1.10 / 1,087 pages x 1.1636 USD/EUR (ocr-engine-gpu-costs.json)"
   }
- ]
+ ],
+ "price_records": {
+  "_about": "ONE price record per model, the prior for a new-model test (#1557, scripts/eval/model-prior.mjs, skill new-model-test). list_price = USD per 1M tokens at LIST, a prior and never a bill: subscription calls (agy, claude -p) are $0 billed, so these rows must NOT be copied into scripts/lib/model-pricing.mjs, whose cost_usd reports treat every priced call as cash. plans.<plan>.list_usd_per_account_week = list dollars of calls one account-week of that plan buys (the meter's exchange rate), stored with its source and date; a model carries its own only where it differs from its plan (Claude Haiku). tokens_per_call = mean tokens per call by task, for the live route, so a candidate can be priced beside it without re-reading its calls. tokens_per_page.<arm>.<task>@<N> = mean tokens per page read on calls of N pages, with n_calls, n_pages, date and source: a route that sends N pages a call is priced from it, and from the one-item tokens_per_call only where no such entry exists (#1572). Convention, the one the constants were fitted with: thinking billed at the output rate, cached input at the full input rate.",
+  "plans": {
+   "agy": {
+    "list_usd_per_account_week": {
+     "mid": 2895,
+     "lo": 2266,
+     "hi": 3542,
+     "status": "provisional",
+     "date": "2026-12-02",
+     "source": "#1476 meter blocks (scripts/eval/gemini4-1476/results/scores.json meter_blocks, page read + translation, one root pool, 2026-12-01), each block's calls priced at list from tokens.jsonl and summed (model-prior.mjs --blocks): mid = the four arms pooled, $40.48 of list calls over 1.40 points = $2,895 (eight blocks; review note on #1560, 2026-12-02); per arm: Hydrogen Low $3,245 (0.13 points), Neon Low $2,266 (0.47), Carbon Low $2,472 (0.25), Neon Medium $3,542 (0.55); lo/hi = the lowest and highest arm. Every arm is under one point of a week, so this is PROVISIONAL; #1514's 24 h production read replaces it when it is posted (its 6 h interim, 2026-12-01 20:26Z, gives a flat 0.0744% of a week per 1M tokens, no list-dollar figure yet). #1557's table multiplied median calls and read about 3,000 / 2,200 / 2,300."
+    }
+   },
+   "claude": {
+    "list_usd_per_account_week": {
+     "mid": 2080,
+     "lo": 1340,
+     "hi": 2496,
+     "status": "measured",
+     "date": "2026-11-30",
+     "source": "#1380 (scripts/eval/experiments/2026-11-30-account-week-capacity-1380.md): $20.80 of Sonnet and Opus list calls per weekly point, 6 whole points on one login 2026-11-29T23:41Z..11-30T02:34Z; range $13.40 (ops history low, 2026-W45..W48) to $24.96 (meter high) a point."
+    }
+   }
+  },
+  "models": {
+   "gemini-4-hydrogen": {
+    "plan": "agy",
+    "list_price": {
+     "input": 1.5,
+     "output": 7.5,
+     "cached_input": 0.075,
+     "source": "Cloud Billing SKU catalogue (services/AEFD-7695-64FA), standard tier, text, read with spend-reconcile.mjs's token for #1557",
+     "read": "2026-12-02"
+    },
+    "tokens_per_call": {
+     "gemini-4-hydrogen-low": {
+      "ocr": {
+       "input": 10641,
+       "output": 1574,
+       "thinking": 866,
+       "items_per_call": 1,
+       "n": 57,
+       "source": "scripts/eval/gemini4-1476/results/tokens.jsonl (#1476, 2026-12-01; one page or picture a call; mean tokens; thinking billed as output)"
+      },
+      "translation": {
+       "input": 6670,
+       "output": 1763,
+       "thinking": 1130,
+       "items_per_call": 1,
+       "n": 70,
+       "source": "scripts/eval/gemini4-1476/results/tokens.jsonl (#1476, 2026-12-01; one page or picture a call; mean tokens; thinking billed as output)"
+      },
+      "picture": {
+       "input": 10096,
+       "output": 975,
+       "thinking": 569,
+       "items_per_call": 1,
+       "n": 90,
+       "source": "scripts/eval/gemini4-1476/results/tokens.jsonl (#1476, 2026-12-01; one page or picture a call; mean tokens; thinking billed as output)"
+      }
+     }
+    },
+    "tokens_per_page": {
+     "gemini-4-hydrogen-low": {
+      "ocr@4": {
+       "input": 3296,
+       "output": 1084,
+       "thinking": 260,
+       "pages_per_call": 3.91,
+       "n_calls": 133,
+       "n_pages": 520,
+       "date": "2026-12-02",
+       "source": "scripts/eval/route-judge-6740/results/haiku-cell-1548/calls-hydrogen.jsonl.gz (#1548, 2026-12-02 07:40-08:01Z): every stored Hydrogen Low call of the run, fresh reads of 4 consecutive scans a call through agy-guard (127 calls of 4 pages, 6 of 2; gated books and the top-up included, since the meter paid for them); the tokens of all 133 calls divided by the 520 pages they read; input includes cached input (2,268 a page), thinking billed as output, the tokens_per_call convention.",
+       "check": "#1514's production first read (ops_reports hydrogen-pf-1514:usage-bins:*, lane cli-ocr-first-read-7701, 2026-12-01 11:40-20:00Z, 9,482 calls): per call 11,644 input (6,900 of it cached), 1,566 output, 857 thinking, against #1548's 12,885 / 4,236 / 1,018. It writes 2.28 pages a call; the pages it READ a call are not recorded, so it gives no tokens per page read and is not used to price.",
+       "production": {
+        "scores": "scripts/eval/hydrogen-pf-1514/results/scores.json",
+        "arm": "gemini-4-hydrogen-low-production",
+        "lane": "first read",
+        "issue": "#1514",
+        "pages_written_per_call": "about 2",
+        "pages_written_source": "2.05 a call over the 6 h read, 2.28 over the 8 h usage bins (#1514); pages SENT a call are not recorded (#1577)",
+        "note": "#1514's 24 h production read (2026-12-01 14:05Z to 2026-12-02 14:05Z, 4 boxes, 4 pools), merged in #1598: the share of an account-week one first-read page WRITTEN used, at one pooled rate. A measured figure for what the lane writes, shown beside the predicted price of a full 4-page call, never in its place: it is per page written, the 4-a-call price per page read."
+       }
+      }
+     }
+    },
+    "note": "The live agy bulk model since 2026-12-01 (scripts/lib/agy-bulk-model.mjs). Production first reads send 4 pages a call (#1514), so a production page costs less than a one-page test call: tokens_per_page.ocr@4 prices those routes. Its 4-a-call price stays predicted; #1514's 24 h production read (#1598, scripts/eval/hydrogen-pf-1514/results/scores.json) is the measured figure for the first-read lane, which writes about 2 pages a call, and tokens_per_page.ocr@4.production points at it."
+   },
+   "gemini-4-neon": {
+    "plan": "agy",
+    "list_price": {
+     "input": 3.0,
+     "output": 15.0,
+     "cached_input": 0.15,
+     "source": "Cloud Billing SKU catalogue (services/AEFD-7695-64FA), standard tier, text, read with spend-reconcile.mjs's token for #1557",
+     "read": "2026-12-02"
+    }
+   },
+   "gemini-4-carbon": {
+    "plan": "agy",
+    "list_price": {
+     "input": 4.0,
+     "output": 20.0,
+     "cached_input": 0.2,
+     "source": "Cloud Billing SKU catalogue (services/AEFD-7695-64FA), standard tier, text, read with spend-reconcile.mjs's token for #1557",
+     "read": "2026-12-02"
+    }
+   },
+   "claude-haiku-5-5": {
+    "plan": "claude",
+    "list_price": {
+     "input": 0.1,
+     "output": 0.5,
+     "source": "Anthropic list price (claude-api skill table, cached 2026-11-03; scripts/lib/model-pricing.mjs MODEL_PRICING holds the same Sonnet and Opus rows for paid use)",
+     "read": "2026-11-03"
+    },
+    "list_usd_per_account_week": {
+     "mid": 819,
+     "lo": 808,
+     "hi": 976,
+     "status": "measured on 2.9 points, under the 5-point price floor (#1557 plan): good to about +-20%",
+     "date": "2026-11-30",
+     "source": "#1397 part A (scripts/eval/haiku-uses-1397/results/part-a.json): a Haiku-only window on one login, 10% -> 13% (3 whole points) less 0.107 points of the job's own Opus session, $23.70 of Haiku list calls = $8.19 a point; lo $8.08 (each tick bracketed by the read before it), hi $9.76 (the four-tick window from 9%). Haiku moves the meter about 2.5 times as much per list dollar as Sonnet and Opus, hence its own constant."
+    }
+   },
+   "claude-sonnet-5-5": {
+    "plan": "claude",
+    "list_price": {
+     "input": 2.0,
+     "output": 10.0,
+     "source": "Anthropic list price (claude-api skill table, cached 2026-11-03; scripts/lib/model-pricing.mjs MODEL_PRICING holds the same Sonnet and Opus rows for paid use)",
+     "read": "2026-11-03"
+    }
+   },
+   "claude-opus-5-5": {
+    "plan": "claude",
+    "list_price": {
+     "input": 4.0,
+     "output": 20.0,
+     "source": "Anthropic list price (claude-api skill table, cached 2026-11-03; scripts/lib/model-pricing.mjs MODEL_PRICING holds the same Sonnet and Opus rows for paid use)",
+     "read": "2026-11-03"
+    }
+   }
+  }
+ }
 }

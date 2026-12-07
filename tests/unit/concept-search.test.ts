@@ -89,6 +89,22 @@ describe('conceptPageSearch', () => {
     expect(out.rows.map((r) => r.book_id)).toEqual(['l1', 'l2', 'l3', 'zh']);
   });
 
+  it('author mode holds one row per author even when one book is clearly nearer (#569)', async () => {
+    const { conceptPageSearch } = await import('@/lib/search/concept-search');
+    // The production scores of 2026-11-20: Kepler's pages sat 0.0203 above the
+    // next author's, just past the 0.02 margin, and took six of the ten places.
+    state.english = [
+      en('kep', 323, 0.806), en('kep', 321, 0.7946), en('kep', 329, 0.7936), en('kep', 330, 0.7928), en('kep', 338, 0.7928),
+      en('kep', 375, 0.7871), en('kir', 309, 0.7866), en('gio', 496, 0.7765), en('mus', 16, 0.7743), en('agr', 215, 0.7727),
+    ];
+    state.books = ['kep', 'kir', 'gio', 'mus', 'agr'].map((b) => book(b, ['Renaissance & Early Modern Europe'], { author: `Author ${b}` }));
+    const out = await conceptPageSearch('harmony of the spheres tested against observation', 10, { scope: GLOBAL, diversity: 'author' });
+    // Five authors among the candidates: each has one of the first five places,
+    // and only then do the remaining places go to the best rows left.
+    expect(out.rows.slice(0, 5).map((r) => r.book_id)).toEqual(['kep', 'kir', 'gio', 'mus', 'agr']);
+    expect(out.rows).toHaveLength(10);
+  });
+
   it('drops hidden and deleted books before the caps are counted', async () => {
     const { conceptPageSearch } = await import('@/lib/search/concept-search');
     state.english = [en('hid', 1, 0.9), en('gone', 1, 0.89), en('l1', 1, 0.8), en('l2', 1, 0.79)];

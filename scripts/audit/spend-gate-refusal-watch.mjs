@@ -25,10 +25,10 @@
  * expiry decision shows which recurring work it stopped. One page per streak; the streak ends at the next
  * allowed verdict, which is logged (no page).
  *
- * Exit contract (measurement-instruments.md): 0 ran, clean · 1 ran, FIRED · 2 could not measure (a log
+ * Exit contract (detectors-that-file-issues.md): 0 ran, clean · 1 ran, FIRED · 2 could not measure (a log
  * unreadable, a throw). Never branch on != 0.
  *
- * WRITES (not with --dry-run): the state file; one ntfy page (sourcelibrary-uptime) per streak. Nothing else.
+ * WRITES (not with --dry-run): the state file; one ntfy page (alarm topic) per streak. Nothing else.
  *
  * Usage:
  *   node scripts/audit/spend-gate-refusal-watch.mjs --dry-run     # read + judge, no page, no state
@@ -42,7 +42,7 @@
 import { closeSync, mkdirSync, openSync, readFileSync, readSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ntfyPost } from '../lib/ntfy-send.mjs';
+import { ntfyPost, ntfyUrl } from '../lib/ntfy-send.mjs';
 
 export const STREAK_HOURS = 24;
 export const REFUSAL_SHARE = 0.8;
@@ -50,7 +50,7 @@ const KEEP_DAYS = 9; // embed-site-pages is weekly; keep more than one cycle of 
 const KEEP_MAX = 3000;
 const LOG_DIR = process.env.SPEND_GATE_WATCH_LOG_DIR || '/var/log/sourcelibrary';
 const STATE_FILE = process.env.SPEND_GATE_WATCH_STATE || '/var/lib/sourcelibrary/spend-gate-refusal-watch.json';
-const NTFY_TOPIC = process.env.SPEND_GATE_WATCH_TOPIC || 'https://ntfy.sh/sourcelibrary-uptime';
+const NTFY_TOPIC = process.env.SPEND_GATE_WATCH_TOPIC || ntfyUrl();
 
 /** The crons that call budgetAllowsDispatchScoped on a schedule (crontab.production). label = the gate label. */
 export const WORKERS = [

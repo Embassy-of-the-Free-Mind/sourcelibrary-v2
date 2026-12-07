@@ -1,0 +1,1994 @@
+{
+ "calls": 15,
+ "rows": {
+  "69b6e82af8a84d859cde5bb1": {
+   "page_id": "69b6e82af8a84d859cde5bb1",
+   "book_id": "69b6e82af8a84d859cde5ba3",
+   "page_number": 14,
+   "cell": "latin-gpu-7263",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "side": "B",
+   "neighbour_page": 13,
+   "neighbour_id": "69b6e82af8a84d859cde5bb0",
+   "single": {
+    "accept": true,
+    "fidelity": 5,
+    "judged_at": "2026-10-28T20:59:25.536Z"
+   },
+   "model": "claude-opus-5-5",
+   "secs": 17,
+   "pair": {
+    "accept": true,
+    "fidelity": 5,
+    "defects": 2,
+    "break_defects": []
+   },
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O11",
+        "quote": "mineralia & metallica præcipue corpora exſpecta.",
+        "severity": "cosmetic",
+        "what": "the catchword 'DISSERTATIO' at the foot of the page is left out"
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "there is no English translation for this page"
+       }
+      ],
+      "reader_note": "The Latin matches the scan line for line, from the end of the preface to the farewell. Only the tailpiece ornament and the catchword are missing. There is no English."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O11",
+        "quote": "<sig>A</sig>",
+        "severity": "cosmetic",
+        "what": "the signature A is printed at the foot of the page but is placed at the top"
+       },
+       {
+        "layer": "transcription",
+        "class": "O11",
+        "quote": "abſtruſa na-",
+        "severity": "cosmetic",
+        "what": "the catchword 'turæ' at the foot is left out"
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "there is no English translation for this page"
+       }
+      ],
+      "reader_note": "The title, the imprint 'HALÆ, ANNO M. DCC. XVI' and §. I are complete and accurate. The print's typo 'prudentet' is quietly corrected to 'prudenter'. There is no English."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "clean",
+      "defects": []
+     }
+    ],
+    "note": "Both transcriptions are faithful. The join is clean: p01's catchword DISSERTATIO is the opening word of p02. Neither page has an English translation."
+   }
+  },
+  "69904fb27d19f3f2aac1d62f": {
+   "page_id": "69904fb27d19f3f2aac1d62f",
+   "book_id": "69904fb17d19f3f2aac1d59a",
+   "page_number": 149,
+   "cell": "italian-lite",
+   "route": "lighton>agy-flash-low",
+   "lang": "Italian",
+   "side": "A",
+   "neighbour_page": 150,
+   "neighbour_id": "69904fb27d19f3f2aac1d630",
+   "single": {
+    "accept": true,
+    "fidelity": 4,
+    "judged_at": "2026-10-29T01:22:09.185Z"
+   },
+   "model": "claude-opus-5-5",
+   "secs": 13,
+   "pair": {
+    "accept": true,
+    "fidelity": 5,
+    "defects": 1,
+    "break_defects": []
+   },
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": true,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "E2",
+        "quote": "congregrarono",
+        "severity": "cosmetic",
+        "what": "likely a stray extra 'r'; the scan seems to read 'congregarono'"
+       },
+       {
+        "layer": "english",
+        "class": "T9",
+        "quote": "He distinguished the voice into words with art",
+        "severity": "cosmetic",
+        "what": "'articolarmente' (articulately) left out of the English"
+       }
+      ],
+      "reader_note": "Complete and faithful transcription of p.140 (the Prometheus/Mercury myth). The English is accurate."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": true,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "altrimente",
+        "severity": "cosmetic",
+        "what": "the scan prints 'altramente'"
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "so as not to move the Theatre to a higher grade",
+        "severity": "cosmetic",
+        "what": "very literal rendering of 'leuar … a piu alto grado' (raise to a higher level); reads awkwardly"
+       }
+      ],
+      "reader_note": "Complete transcription of p.141, including the list of images under the Prometheus of the Moon. The English is faithful."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "clean",
+      "defects": []
+     }
+    ],
+    "note": "Both pages are faithful with only cosmetic slips. The sentence 'nella / maniera' carries across the break cleanly in both the transcription and the English."
+   }
+  },
+  "69f73acc2a34140ad1d004a3": {
+   "page_id": "69f73acc2a34140ad1d004a3",
+   "book_id": "69c80aee6c6f3cc53c8465ce",
+   "page_number": 655,
+   "cell": "italian-lite",
+   "route": "lighton>agy-flash-low",
+   "lang": "Italian",
+   "side": "A",
+   "neighbour_page": 656,
+   "neighbour_id": "69f73acc2a34140ad1d004a8",
+   "single": {
+    "accept": true,
+    "fidelity": 4,
+    "judged_at": "2026-10-29T01:29:13.898Z"
+   },
+   "model": "claude-opus-5-5",
+   "secs": 47,
+   "pair": {
+    "accept": true,
+    "fidelity": 4,
+    "defects": 1,
+    "break_defects": []
+   },
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 4,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O12",
+        "quote": "<insert>D B</insert>",
+        "severity": "cosmetic",
+        "what": "the woodcut label 'LVNA' above the figures is not recorded; only 'D B' is kept"
+       },
+       {
+        "layer": "english",
+        "class": "O1",
+        "quote": "An engraving depicts a man standing between two identical lambs and two identical plates of food.",
+        "severity": "wrong_text",
+        "what": "invented description of the picture: the woodcut shows Dante and Beatrice inside the rayed sphere of the moon, not lambs or plates"
+       },
+       {
+        "layer": "english",
+        "class": "T10",
+        "quote": "often called Buridan's ass",
+        "severity": "misleads",
+        "what": "a scholarly gloss that is not on the page, added to the invented picture description"
+       },
+       {
+        "layer": "english",
+        "class": "T9",
+        "quote": "Therefore, if I remained silent, I do not reproach myself,\n> Since it was necessary; nor do I commend myself.",
+        "severity": "wrong_text",
+        "what": "the verse line 'Da li miei dubbi d'vn modo sospinto' is left out; the English has 11 lines where the page has 12"
+       },
+       {
+        "layer": "english",
+        "class": "T9",
+        "quote": "and moving, that is, equally, meaning one was no closer",
+        "severity": "misleads",
+        "what": "skips 'l'appetito. D'vn modo', so 'equally' is attached to the wrong lemma"
+       },
+       {
+        "layer": "english",
+        "class": "T5",
+        "quote": "there is no blame.",
+        "severity": "misleads",
+        "what": "finishes a sentence that only finishes on the next page"
+       }
+      ],
+      "reader_note": "The Italian follows the scan closely. The English opens with a made-up description of the woodcut and leaves out one verse line."
+     },
+     {
+      "page": "p02",
+      "accept": false,
+      "fidelity": 2,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "si fece qual si fè Daniello leuando",
+        "severity": "wrong_text",
+        "what": "the whole right-hand column beside the verse is missing ('dirà Nabucodonosor con dirli… perche a Piccar-'), so the text jumps straight to 'da, & a Gostanza'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O4",
+        "quote": "pur che se sapeuon dir qual fosse 'l sogno con la sua interpretatione, e Di che adiratos'l Re",
+        "severity": "wrong_text",
+        "what": "repeats an earlier phrase in place of 'pur che fosse lor detto, ma di dir qual fosse, ch'essi nõ lo poteuã sapere'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "fosse fatta degna di ritornar a le Canz.",
+        "severity": "wrong_text",
+        "what": "leaves out 'lucenti stelle, Laqual opinione fu toccata dal Pet. ne la'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "Che nel tuo velle, te pontano, Di pari forza",
+        "severity": "wrong_text",
+        "what": "leaves out 'Lequali ne la tua volontà, che hai di volerle mouere, Igualmēte'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "Phuomo non merita riprensione, parlando in quanto che ſeguì l'enfo",
+        "severity": "misleads",
+        "what": "long-s OCR garble runs through the page (l'enfo, difcerner, coie, frepre, due, fi metalli, in terio, auan-ni, ti, omiſ-dice)"
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "debbe interponerui la ragione",
+        "severity": "cosmetic",
+        "what": "drops 'sempre'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "Che quelli ſpirti, che t'apparino;",
+        "severity": "cosmetic",
+        "what": "the page reads 'che mo t'appariro'"
+       },
+       {
+        "layer": "english",
+        "class": "T8",
+        "quote": "Hence he says, Nor eating.",
+        "severity": "wrong_text",
+        "what": "'Nè comendo' means 'nor do I commend', not 'nor eating'"
+       },
+       {
+        "layer": "english",
+        "class": "T9",
+        "quote": "For Constance, the glory was lessened",
+        "severity": "wrong_text",
+        "what": "the missing column is not translated either, and the sentence starts as a fragment that leaves Piccarda out"
+       },
+       {
+        "layer": "english",
+        "class": "T9",
+        "quote": "This is discussed in the song To whatever animal",
+        "severity": "misleads",
+        "what": "the reference to Petrarch is missing"
+       },
+       {
+        "layer": "english",
+        "class": "T14",
+        "quote": "as long as he told it to them",
+        "severity": "cosmetic",
+        "what": "renders the scan here rather than the garbled transcription"
+       }
+      ],
+      "reader_note": "The transcription is heavily garbled and silently skips a whole column and several clauses. The English mistranslates 'Nè comendo' and also lacks the missing column."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "carry_over",
+        "layer": "english",
+        "page": "A",
+        "quote": "there is no blame.",
+        "material": false
+       }
+      ]
+     }
+    ],
+    "note": "p01's Italian is acceptable but its English invents the woodcut and drops a verse line; p02's Italian is badly garbled and omits a whole column."
+   }
+  },
+  "69f6a6ffd003c47d22ea0ed7": {
+   "page_id": "69f6a6ffd003c47d22ea0ed7",
+   "book_id": "69c880496c6f3cc53c859041",
+   "page_number": 130,
+   "cell": "latin-lite",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "side": "A",
+   "neighbour_page": 131,
+   "neighbour_id": "69f6a6ffd003c47d22ea0ed8",
+   "single": {
+    "accept": true,
+    "fidelity": 4,
+    "judged_at": "2026-10-29T01:32:01.910Z"
+   },
+   "model": "claude-opus-5-5",
+   "secs": 31,
+   "pair": {
+    "accept": true,
+    "fidelity": 4,
+    "defects": 2,
+    "break_defects": [
+     "dropped",
+     "other"
+    ]
+   },
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 4,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "non abſore diu",
+        "severity": "cosmetic",
+        "what": "the scan reads 'abfore'; the candidate's 'abſore' is a misprint-like slip, but the sense can still be recovered"
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "importunitatque conqueſta",
+        "severity": "cosmetic",
+        "what": "the scan reads 'importunitatéque'; the candidate drops the 'e'"
+       },
+       {
+        "layer": "english",
+        "class": "T9",
+        "quote": "but because I hear the day of our liberation is imminent, this",
+        "severity": "wrong_text",
+        "what": "the last printed line, 'dabo equidem Magnatibus furorem &' ('I will indeed give fury to the Magnates, and'), is not translated; the English cuts off with an invented 'this'"
+       },
+       {
+        "layer": "english",
+        "class": "T10",
+        "quote": "<note>Original catchword: \"ho\", pointing to \"hoc\"</note>",
+        "severity": "wrong_text",
+        "what": "there is no catchword 'ho' on this leaf; the note is invented"
+       },
+       {
+        "layer": "english",
+        "class": "T13",
+        "quote": "As the day was now declining, one more group was admitted",
+        "severity": "cosmetic",
+        "what": "the margin notes 'VI.' and '39. Natura' are dropped, though margins 40–42 are kept"
+       }
+      ],
+      "reader_note": "The transcription is faithful apart from two small letter slips. The English drops the page's last line and adds a catchword that is not on the page."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "E2",
+        "quote": "à verò bono que degenerant",
+        "severity": "cosmetic",
+        "what": "the scan's 'bonoque' is split into two words"
+       },
+       {
+        "layer": "transcription",
+        "class": "O11",
+        "quote": "Bonorum ve-",
+        "severity": "cosmetic",
+        "what": "the catchword 'rò' at the foot of the page is not recorded"
+       },
+       {
+        "layer": "english",
+        "class": "T8",
+        "quote": "and to strip insolence from the Governors",
+        "severity": "wrong_text",
+        "what": "the sense is inverted throughout: in the Latin, Time GIVES (dabo + dative) each vice to each group, but the English has every vice stripped FROM them"
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "will allow me to strip the silence-keepers",
+        "severity": "wrong_text",
+        "what": "an invented opening; the Latin says 'I will give the Silentiarii [the urge] to flay', and it depends on 'dabo' on the previous page"
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "Furthermore, because this day",
+        "severity": "cosmetic",
+        "what": "'Caeterum' here means 'But' / 'However'"
+       }
+      ],
+      "reader_note": "The transcription is clean. The English turns Time's handing out of vices into the removal of vices, so the whole list means the opposite of the Latin."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "dropped",
+        "layer": "english",
+        "page": "A",
+        "quote": "dabo equidem Magnatibus furorem &",
+        "material": true
+       },
+       {
+        "kind": "other",
+        "layer": "english",
+        "page": "A",
+        "quote": "this <note>Original catchword: \"ho\", pointing to \"hoc\"</note>",
+        "material": true
+       },
+       {
+        "kind": "other",
+        "layer": "english",
+        "page": "B",
+        "quote": "will allow me to strip the silence-keepers",
+        "material": true
+       }
+      ]
+     }
+    ],
+    "note": "Both transcriptions match their scans. Neither English pane is acceptable: p01 drops its last line ('dabo equidem Magnatibus furorem &') and invents a catchword, and p02 reverses the 'giving' of vices into 'stripping' them."
+   }
+  },
+  "69af0c30ca8f47eb1206acb0": {
+   "page_id": "69af0c30ca8f47eb1206acb0",
+   "book_id": "69af0c30ca8f47eb1206ac4a",
+   "page_number": 102,
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "lang": "Latin",
+   "side": "A",
+   "neighbour_page": 103,
+   "neighbour_id": "69af0c30ca8f47eb1206acb1",
+   "single": {
+    "accept": true,
+    "fidelity": 5,
+    "judged_at": "2026-11-16T04:32:52.781Z"
+   },
+   "model": "claude-opus-5-5",
+   "secs": 13,
+   "pair": {
+    "accept": true,
+    "fidelity": 5,
+    "defects": 1,
+    "break_defects": []
+   },
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O11",
+        "quote": "monte in ipsum influit, & ex eo nomen Græcum apud Germanos ui=",
+        "severity": "cosmetic",
+        "what": "the catchword 'detur' at the foot of the page is left out"
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "there is no English translation for this page"
+       }
+      ],
+      "reader_note": "The Latin matches the scan line by line, but there is no English."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O9",
+        "quote": "detur inueniſſe",
+        "severity": "cosmetic",
+        "what": "uses long ſ here, while p01 uses round s"
+       },
+       {
+        "layer": "transcription",
+        "class": "O11",
+        "quote": "<sig>H 4</sig>",
+        "severity": "cosmetic",
+        "what": "the catchword 'bore' beside the signature is left out"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "At uero etiam in Germania",
+        "severity": "cosmetic",
+        "what": "the scan seems to read 'Ac uero'"
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "there is no English translation for this page"
+       }
+      ],
+      "reader_note": "The Latin is faithful apart from switching to long ſ, but there is no English."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "clean",
+      "defects": []
+     }
+    ],
+    "note": "Both transcriptions are accurate and the split word 'ui-/detur' joins correctly at the break. Neither page has an English translation."
+   }
+  },
+  "69b64a1a18b87551bfc62c25": {
+   "page_id": "69b64a1a18b87551bfc62c25",
+   "book_id": "69b64a1a18b87551bfc62c16",
+   "page_number": 15,
+   "cell": "latin-gpu-7263",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "side": "B",
+   "neighbour_page": 14,
+   "neighbour_id": "69b64a1a18b87551bfc62c24",
+   "single": {
+    "accept": false,
+    "fidelity": 2,
+    "judged_at": "2026-10-28T20:53:37.041Z"
+   },
+   "model": "claude-opus-5-5",
+   "secs": 25,
+   "pair": {
+    "accept": true,
+    "fidelity": 4,
+    "defects": 2,
+    "break_defects": []
+   },
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 4,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "Quatenus vt,Qz.qui",
+        "severity": "misleads",
+        "what": "The page prints 'Qz vt,Qz.qui' (Quam ut, Quam qui). The first abbreviation is wrongly expanded as 'Quatenus' while the second is left as 'Qz'."
+       },
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "<sig>iij</sig>",
+        "severity": "cosmetic",
+        "what": "The signature at the foot of the page appears to read 'iiij', not 'iij'."
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "There is no English translation for this index page."
+       }
+      ],
+      "reader_note": "A faithful index listing of chapters lxix–ciiij with their folio references, except that one entry wrongly expands 'Qz' as 'Quatenus'. There is no English."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 4,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O17",
+        "quote": "<column-break/>",
+        "severity": "misleads",
+        "what": "On the page each entry and its folio reference share one line. The candidate splits them into two separate blocks of 37 lines, so a reader has to count down to pair each title with its folio."
+       },
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "Amplificandi uerba. cap. cxl.",
+        "severity": "cosmetic",
+        "what": "The page misprints 'cap.clx'. The candidate silently corrects it to 'cxl'."
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "There is no English translation for this index page."
+       }
+      ],
+      "reader_note": "All entries cv–cxli and every folio reference are correct, but the references are split off into a second block instead of standing on the same line as their entries. There is no English."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "clean",
+      "defects": []
+     }
+    ],
+    "note": "Both transcriptions are essentially accurate. The page break is clean: p01 ends at cap. ciiij and p02 begins at cap. cv. Both pages have no English translation."
+   }
+  },
+  "69dbc7d71040d1d5e2094b38": {
+   "page_id": "69dbc7d71040d1d5e2094b38",
+   "book_id": "69dbc7d71040d1d5e2094b24",
+   "page_number": 20,
+   "cell": "latin-lite",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "side": "A",
+   "neighbour_page": 21,
+   "neighbour_id": "69dbc7d71040d1d5e2094b39",
+   "single": {
+    "accept": false,
+    "fidelity": 4,
+    "judged_at": "2026-10-29T01:32:53.869Z"
+   },
+   "model": "claude-opus-5-5",
+   "secs": 21,
+   "pair": {
+    "accept": true,
+    "fidelity": 4,
+    "defects": 2,
+    "break_defects": []
+   },
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 4,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "casuz quoqueobustionis et fluminis assumptionē",
+        "severity": "misleads",
+        "what": "scan reads 'quoq͡ ꝯbustionis ꝛ fluminis ꝯsumptionē' (combustionis … consumptionem); 'combustionis' is run together with 'quoque' and its first letter lost, and 'assumptionē' is a misread of 'consumptionem'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "Et similis",
+        "severity": "cosmetic",
+        "what": "scan has the abbreviation 'similit'' (similiter)"
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "the chance of the burning of a river or its taking",
+        "severity": "wrong_text",
+        "what": "renders the garbled source; the sense is falls by fire and consumption by flood"
+       },
+       {
+        "layer": "english",
+        "class": "T9",
+        "quote": "according to what was said in the matters.",
+        "severity": "misleads",
+        "what": "drops 'of Saturn' (♄) after 'in rebus'"
+       }
+      ],
+      "reader_note": "One clause about fire and flood is garbled in both panes, and the English leaves out the reference to Saturn's matters; the rest is faithful."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 4,
+      "en_accept": true,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "aspice planetam impedientem vt supra.",
+        "severity": "cosmetic",
+        "what": "the Venus section on the scan reads 'planetã eum impedientem'; 'eum' is omitted"
+       },
+       {
+        "layer": "transcription",
+        "class": "O11",
+        "quote": "<sig>b</sig>",
+        "severity": "cosmetic",
+        "what": "signature is printed at the foot of the page but placed at the top"
+       }
+      ],
+      "reader_note": "Faithful text of the Sun and Venus sections; only small slips."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "clean",
+      "defects": []
+     }
+    ],
+    "note": "p01 has a garbled phrase ('combustionis … consumptionem'), and its English also drops 'Saturn'; p02 is sound; the break is clean (the Sol heading is on p01 and the Sol text on p02, as printed)."
+   }
+  },
+  "69b63c911c1c21a373854588": {
+   "page_id": "69b63c911c1c21a373854588",
+   "book_id": "69b63c911c1c21a37385457d",
+   "page_number": 11,
+   "cell": "latin-gpu-7263",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "side": "A",
+   "neighbour_page": 12,
+   "neighbour_id": "69b63c911c1c21a373854589",
+   "single": {
+    "accept": true,
+    "fidelity": 4,
+    "judged_at": "2026-10-28T20:51:39.685Z"
+   },
+   "model": "claude-opus-5-5",
+   "secs": 20,
+   "pair": {
+    "accept": true,
+    "fidelity": 5,
+    "defects": 2,
+    "break_defects": []
+   },
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "Adfetus quibus toni plerumque mo-",
+        "severity": "cosmetic",
+        "what": "scan reads 'Adfectus'; the 'c' is dropped"
+       },
+       {
+        "layer": "transcription",
+        "class": "O9",
+        "quote": "Dià teſſaron duobus tonis",
+        "severity": "cosmetic",
+        "what": "uses long-s here, while p02 uses round s and ae digraphs"
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "no English translation at all for a page full of Latin"
+       }
+      ],
+      "reader_note": "A faithful line-by-line transcription of both index columns, catchword 'Mensura' included, but the English pane is empty."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O13",
+        "quote": "<page-num>6</page-num>",
+        "severity": "cosmetic",
+        "what": "the '6' is a later handwritten pencil number, tagged as printed page number"
+       },
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "Musicam coficientes",
+        "severity": "cosmetic",
+        "what": "the tilde in 'cõficientes' (= conficientes) is dropped without expanding it"
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "no English translation at all"
+       }
+      ],
+      "reader_note": "A complete and accurate transcription of both columns and the 'Ex autoribus' list, but no translation is given."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "clean",
+      "defects": []
+     }
+    ],
+    "note": "Both transcriptions match their scans closely and the catchword 'Mensura' links the pages cleanly; both English panes are empty."
+   }
+  },
+  "69b632f91c1c21a373815384": {
+   "page_id": "69b632f91c1c21a373815384",
+   "book_id": "69b632f91c1c21a373815366",
+   "page_number": 30,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "side": "A",
+   "neighbour_page": 31,
+   "neighbour_id": "69b632f91c1c21a373815385",
+   "single": {
+    "accept": false,
+    "fidelity": 3,
+    "judged_at": "2026-11-16T04:40:33.919Z"
+   },
+   "model": "claude-opus-5-5",
+   "secs": 38,
+   "pair": {
+    "accept": true,
+    "fidelity": 4,
+    "defects": 8,
+    "break_defects": []
+   },
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 4,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "est esse intuitiua",
+        "severity": "misleads",
+        "what": "the scan has 'dz' (debet) esse, not 'est'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "sed formaliter ipsa est beata",
+        "severity": "misleads",
+        "what": "the scan has 'ergo' (ģ), not 'sed', so the inference is lost"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "potest potest poni sine posteriori",
+        "severity": "misleads",
+        "what": "the scan has 'prius potest'; 'prius' is dropped and 'potest' doubled"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "sed posito actu intellectus: necessario ponitur beatitudo",
+        "severity": "cosmetic",
+        "what": "the scan has 'ergo' (ģ) posito"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "sed deuiise",
+        "severity": "misleads",
+        "what": "the scan has 'contra se diuise'; garbled"
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "est nobilius eo quod cadit",
+        "severity": "cosmetic",
+        "what": "'omni' dropped (nobilius omni eo)"
+       },
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "sicut per 3 propositionem prius acceptam",
+        "severity": "misleads",
+        "what": "the scan has 'sicut patet per propositionem'; the numeral 3 is invented"
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "Paragraphus Alij sunt quod di-",
+        "severity": "cosmetic",
+        "what": "'autem' dropped"
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "no English translation provided"
+       }
+      ],
+      "reader_note": "The transcription follows the page closely in both columns, but a few misread abbreviations ('sed' for ergo, 'potest potest', 'per 3') blur the argument; there is no English."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 4,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "remanebit tamen cum 2° condicione intuitiue absente obiecto",
+        "severity": "misleads",
+        "what": "the scan has 'remanebit secundum omnes conditiones intuitiue'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "Ideo arguo per prima",
+        "severity": "misleads",
+        "what": "the scan has 'contra primam'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "Dicit quod isti",
+        "severity": "cosmetic",
+        "what": "the scan has 'Dicunt ergo isti'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "Item deus possit",
+        "severity": "cosmetic",
+        "what": "the scan has 'licet enim deus possit'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "in conclusione. galia.",
+        "severity": "cosmetic",
+        "what": "garbled 'ergo aliam'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "sed quem terminat",
+        "severity": "cosmetic",
+        "what": "the scan has 'quia terminat'"
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "no English translation provided"
+       }
+      ],
+      "reader_note": "The transcription is complete and in order, with a few misread abbreviations, two of which change the argument ('tamen cum 2°', 'per prima'); there is no English."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "clean",
+      "defects": []
+     }
+    ],
+    "note": "Both transcriptions are complete and in order, with scattered abbreviation misreads. Neither page has an English translation, so en_accept is false for both. The transcription runs cleanly across the break: p01 ends 'ergo etc' and p02 opens with '¶3° sic'."
+   }
+  },
+  "69aebfc3e997cc01b0cab1df": {
+   "page_id": "69aebfc3e997cc01b0cab1df",
+   "book_id": "69aebfc3e997cc01b0caafe3",
+   "page_number": 508,
+   "cell": "italian-lite",
+   "route": "lighton>agy-flash-low",
+   "lang": "Italian",
+   "side": "A",
+   "neighbour_page": 509,
+   "neighbour_id": "69aebfc3e997cc01b0cab1e0",
+   "single": {
+    "accept": true,
+    "fidelity": 5,
+    "judged_at": "2026-10-29T01:25:10.743Z"
+   },
+   "model": "claude-opus-5-5",
+   "secs": 29,
+   "pair": {
+    "accept": true,
+    "fidelity": 5,
+    "defects": 0,
+    "break_defects": []
+   },
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "english",
+        "class": "O6",
+        "quote": "is seen in a specialist",
+        "severity": "misleads",
+        "what": "'ispetiale' means apothecary (speziale), not specialist; this also hides the joke on the addressee's trade"
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "I blush at them in the service of princes",
+        "severity": "cosmetic",
+        "what": "awkward rendering of 'inseruigio de i principi' (I blush on the princes' behalf)"
+       }
+      ],
+      "reader_note": "The transcription of both letters matches the scan line for line, but the English calls the apothecary a 'specialist'."
+     },
+     {
+      "page": "p02",
+      "accept": false,
+      "fidelity": 4,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "che un' signore, e qualificato padre",
+        "severity": "misleads",
+        "what": "the scan reads 'vn' sigraue' (un signor grave); the word 'grave' is dropped"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "la mente di voi altissima",
+        "severity": "misleads",
+        "what": "the scan reads 'voi realissima'; 'altissima' is a misread"
+       },
+       {
+        "layer": "transcription",
+        "class": "E2",
+        "quote": "io cosi vi offeruo",
+        "severity": "cosmetic",
+        "what": "long-s misread: the scan has 'osseruo'"
+       },
+       {
+        "layer": "english",
+        "class": "O6",
+        "quote": "Candid, pure, and sincere is your most lofty mind",
+        "severity": "misleads",
+        "what": "follows the misread 'altissima'; the page says 'realissima' (most real or genuine)"
+       },
+       {
+        "layer": "english",
+        "class": "T9",
+        "quote": "a lord and qualified father",
+        "severity": "misleads",
+        "what": "'grave' (grave lord) is lost, following the transcription"
+       },
+       {
+        "layer": "english",
+        "class": "O11",
+        "quote": "TERZO. 242",
+        "severity": "cosmetic",
+        "what": "running head carried into the English as body text"
+       }
+      ],
+      "reader_note": "The text reads well, but two words are misread: 'signore' should be 'signor grave' and 'altissima' should be 'realissima'."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "clean",
+      "defects": []
+     }
+    ],
+    "note": "The letters end with dated closings on each page, so nothing carries over at the break. p01's English mistranslates 'ispetiale', and p02 has two word misreads that pass into its English."
+   }
+  },
+  "69b6370c1c1c21a373830ce7": {
+   "page_id": "69b6370c1c1c21a373830ce7",
+   "book_id": "69b6370c1c1c21a373830cd8",
+   "page_number": 15,
+   "cell": "latin-gpu-7263",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "side": "A",
+   "neighbour_page": 16,
+   "neighbour_id": "69b6370c1c1c21a373830ce8",
+   "single": {
+    "accept": false,
+    "fidelity": 3,
+    "judged_at": "2026-10-28T20:50:04.459Z"
+   },
+   "model": "claude-opus-5-5",
+   "secs": 43,
+   "pair": {
+    "accept": true,
+    "fidelity": 4,
+    "defects": 3,
+    "break_defects": []
+   },
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 4,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "Nihil pratum",
+        "severity": "misleads",
+        "what": "The month motto at the top reads 'Mihi pratum' on the scan, not 'Nihil'."
+       },
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "Duplex.",
+        "severity": "cosmetic",
+        "what": "The red rubric 'D.M.' is expanded to 'Duplex' everywhere, so the second letter is silently lost."
+       },
+       {
+        "layer": "transcription",
+        "class": "E2",
+        "quote": "C Ultimum penthecostes.",
+        "severity": "cosmetic",
+        "what": "E2 (other): the paragraph mark ¶ is rendered as the letter 'C'."
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "There is no English translation for this page."
+       }
+      ],
+      "reader_note": "A sound June calendar transcription with one misread word in the motto; there is no English at all."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 4,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "Depositio sancti germani episcopi et confessoris .cum sociis",
+        "severity": "misleads",
+        "what": "The scan ends 'epi z cf. D. ex fu.' (Duplex ex fundatione); 'cum sociis' is not on the page."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": ".festum omnium que eis oratio in communi.",
+        "severity": "misleads",
+        "what": "The scan reads 'm. so. q3 ei⁹', i.e. martyrs 'sociorumque eius'; 'festum omnium que eis' is a misreading."
+       },
+       {
+        "layer": "transcription",
+        "class": "E2",
+        "quote": "Anne matris marie virginis .S. commemoratio mar.",
+        "severity": "cosmetic",
+        "what": "E2 (other): the scan has 'vg. d.' (Duplex), not '.S.'."
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "There is no English translation for this page."
+       }
+      ],
+      "reader_note": "A complete July calendar with a few misread abbreviations, including the invented 'cum sociis' on the last line; there is no English."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "clean",
+      "defects": []
+     }
+    ],
+    "note": "Two consecutive calendar pages (June, July). Both transcriptions are complete with minor abbreviation misreads; neither page has an English translation."
+   }
+  },
+  "69b632ca1c1c21a3738136d2": {
+   "page_id": "69b632ca1c1c21a3738136d2",
+   "book_id": "69b632ca1c1c21a3738136c7",
+   "page_number": 11,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "side": "A",
+   "neighbour_page": 12,
+   "neighbour_id": "69b632ca1c1c21a3738136d3",
+   "single": {
+    "accept": false,
+    "fidelity": 3,
+    "judged_at": "2026-11-16T04:37:59.034Z"
+   },
+   "model": "claude-opus-5-5",
+   "secs": 36,
+   "pair": {
+    "accept": false,
+    "fidelity": 3,
+    "defects": 6,
+    "break_defects": []
+   },
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": false,
+      "fidelity": 3,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "ex congregans lapidibus",
+        "severity": "misleads",
+        "what": "the scan reads 'ex cogregatis' (congregatis) lapidibus"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "quod nomen magis\noptime convenit",
+        "severity": "wrong_text",
+        "what": "the scan reads 'magis proprie convenit'; 'optime' is invented"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "est diffusa\nseu diffusa",
+        "severity": "wrong_text",
+        "what": "the scan reads 'est constituta seu diffusa'; 'constituta' is lost and 'diffusa' is doubled"
+       },
+       {
+        "layer": "transcription",
+        "class": "E2",
+        "quote": "dans manere vnanimiter in se",
+        "severity": "cosmetic",
+        "what": "the scan reads 'vnanimes in se'"
+       },
+       {
+        "layer": "transcription",
+        "class": "E2",
+        "quote": "IHa\nhierusalem",
+        "severity": "cosmetic",
+        "what": "garbled reading of 'Nam' (abbreviated)"
+       },
+       {
+        "layer": "transcription",
+        "class": "E2",
+        "quote": "divina officia celebrant",
+        "severity": "cosmetic",
+        "what": "abbreviated 'celebrantur' read as 'celebrant'"
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "no English translation supplied"
+       }
+      ],
+      "reader_note": "Mostly correct, but a few misread words: 'optime' for proprie, 'diffusa seu diffusa' for constituta seu diffusa, 'congregans' for congregatis. There is no translation."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 4,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "in mores in proprium stu\ndium",
+        "severity": "misleads",
+        "what": "the scan reads 'iuniores in proprium studium'"
+       },
+       {
+        "layer": "transcription",
+        "class": "E2",
+        "quote": "volapides et politi seu qdran quod ponuntur",
+        "severity": "cosmetic",
+        "what": "garbled for 'vero lapides et politi seu quadrati qui ponuntur'"
+       },
+       {
+        "layer": "transcription",
+        "class": "E2",
+        "quote": "qui se usque ad finem",
+        "severity": "cosmetic",
+        "what": "the scan has 'que semper usque'"
+       },
+       {
+        "layer": "transcription",
+        "class": "E2",
+        "quote": "nos muro ecclesie",
+        "severity": "cosmetic",
+        "what": "the scan reads 'et nos muros ecclesie'"
+       },
+       {
+        "layer": "transcription",
+        "class": "E2",
+        "quote": "nigrescit vt rachel",
+        "severity": "cosmetic",
+        "what": "the 'et' before 'vt' is omitted"
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "no English translation supplied"
+       }
+      ],
+      "reader_note": "Complete and close to the page, with a few garbled abbreviations (muninones, muribierusalem, qdran) and the 'iuniores' misread. There is no translation."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "clean",
+      "defects": []
+     }
+    ],
+    "note": "p01 ends 'quia ppe' (propter) and p02 continues 'pressuras', so the join is seamless. p01 has three sense-affecting misreads. Neither page has an English translation."
+   }
+  },
+  "69b632cc1c1c21a3738138e3": {
+   "page_id": "69b632cc1c1c21a3738138e3",
+   "book_id": "69b632cc1c1c21a3738138d7",
+   "page_number": 12,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "side": "A",
+   "neighbour_page": 13,
+   "neighbour_id": "69b632cc1c1c21a3738138e4",
+   "single": {
+    "accept": false,
+    "fidelity": 3,
+    "judged_at": "2026-11-16T04:38:16.187Z"
+   },
+   "model": "claude-opus-5-5",
+   "secs": 28,
+   "pair": {
+    "accept": false,
+    "fidelity": 4,
+    "defects": 3,
+    "break_defects": []
+   },
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": false,
+      "fidelity": 4,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "Dignitates appetē vr̃ sit licitū sermōe pmo.p.3.z.i.b\nDesideriū humanū",
+        "severity": "wrong_text",
+        "what": "a whole index entry in column 1 is missing between 'Dignitates' and 'Desideriū humanū': 'Desideriū maloꝝ ē vita p̄sens. ser. tertio parte pma. cō.3.c'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "oxceptator",
+        "severity": "cosmetic",
+        "what": "the print reads 'exceptator'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "sermo. zi.p.i.cō.i.a",
+        "severity": "misleads",
+        "what": "the sermon number looks like '31' (3i) on the scan, not 'zi' (21)"
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "there is no English translation for this page"
+       }
+      ],
+      "reader_note": "The three-column index entries for D and the start of E are mostly faithful, but one entry ('Desiderium malorum est vita praesens') is silently missing, and there is no English."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 4,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "Euca.foumaan possit mutari",
+        "severity": "cosmetic",
+        "what": "typo for 'forma an'"
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "there is no English translation for this page"
+       }
+      ],
+      "reader_note": "The index entries from Eucharistia through Ecclesia, Elemosyna and Fides are transcribed completely and in order, with only small letter slips. There is no English."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "clean",
+      "defects": []
+     }
+    ],
+    "note": "p01 drops one column-1 entry. The split word 'glo|rificat⁹' across the break is handled correctly. Neither page has an English translation."
+   }
+  },
+  "69b633031c1c21a3738159b3": {
+   "page_id": "69b633031c1c21a3738159b3",
+   "book_id": "69b633031c1c21a373815995",
+   "page_number": 30,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "side": "A",
+   "neighbour_page": 31,
+   "neighbour_id": "69b633031c1c21a3738159b4",
+   "single": {
+    "accept": false,
+    "fidelity": 2,
+    "judged_at": "2026-11-16T04:41:46.401Z"
+   },
+   "model": "claude-opus-5-5",
+   "secs": 50,
+   "pair": {
+    "accept": false,
+    "fidelity": 3,
+    "defects": 14,
+    "break_defects": []
+   },
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": false,
+      "fidelity": 3,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "<sig>B 1</sig>",
+        "severity": "cosmetic",
+        "what": "the signature printed at the foot is B2, not B1"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "nec vox maior vel senualiter, quae subiectu tenetur active",
+        "severity": "wrong_text",
+        "what": "the scan reads 'nec formaliter vel virtualiter, quia subiectum tenetur actu pro pluribus'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "nullus indeterminatus habitus terminus communis",
+        "severity": "misleads",
+        "what": "the scan reads 'nullum indeterminatum contrahit terminum communem'; the next words ('e indeftiari') are also garbled"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "hoc est tertium discretum",
+        "severity": "wrong_text",
+        "what": "the scan reads 'sortes est terminus discretus'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "ipsa est falsa",
+        "severity": "misleads",
+        "what": "drops 'universalis' ('ipsa est universalis et falsa')"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "tunc est sensualiter una",
+        "severity": "wrong_text",
+        "what": "the scan reads 'virtualiter universalis'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "quia si secundum unam rationem",
+        "severity": "wrong_text",
+        "what": "the scan reads 'quia non secundum unam rationem'; the negation is lost"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "toxic hois et asini",
+        "severity": "wrong_text",
+        "what": "nonsense for 'significatorum hominis et asini'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "compositio huiusmodi zacialis",
+        "severity": "wrong_text",
+        "what": "the scan reads 'compositio hominis et animalis'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "Secundo capiuntur formaliter",
+        "severity": "wrong_text",
+        "what": "the scan reads 'materialiter', so the second sense becomes the same as the first"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "ideo ille propositiones species dicitur",
+        "severity": "misleads",
+        "what": "the scan reads 'specie differunt'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "ergo negatio non est propositio",
+        "severity": "misleads",
+        "what": "the scan reads 'oratio negativa non est propositio'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "homo qui non est movetur",
+        "severity": "misleads",
+        "what": "the example on the scan is 'homo qui non currit movetur'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "probati",
+        "severity": "misleads",
+        "what": "repeatedly given for 'verbali' (copula verbali)"
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "no English translation"
+       }
+      ],
+      "reader_note": "Every line of the page is there, but many abbreviations are misexpanded into nonsense or the wrong word, and several negations and key terms are wrong."
+     },
+     {
+      "page": "p02",
+      "accept": false,
+      "fidelity": 3,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "cum iste negatinegans",
+        "severity": "misleads",
+        "what": "the scan reads 'cum ibi sit negatio negans'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "habens disiuncto pro cathegorica",
+        "severity": "wrong_text",
+        "what": "garbles 'cathegorica de disiuncto predicato est affirmativa'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "homo non currit movetur",
+        "severity": "misleads",
+        "what": "drops 'qui' (the scan reads 'homo qui non currit movetur')"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "pars capitale actu non movetur non negat",
+        "severity": "wrong_text",
+        "what": "the scan reads 'pars principalis eius verbum scilicet movetur non negatur'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "ut patet per visum",
+        "severity": "misleads",
+        "what": "the scan reads 'ut prius visum est'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "Una sunt que causa, vel per qua, qualis ne vel affirmativa, quanta parte i. sin.",
+        "severity": "wrong_text",
+        "what": "misreads the mnemonic verse 'Unde versus: Que ca. vel yp. qualis ne vel af. u. quanta par. i. sin.'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "de propositione universali et expedita",
+        "severity": "wrong_text",
+        "what": "the scan reads 'de oppositione, conversione et equipollentia'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "eo quod est quesitum quantitatis. Et sibi debet responderi affirmativa",
+        "severity": "wrong_text",
+        "what": "the scan reads 'quesitum qualitatis'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "sicut dicitur magister in hoc nomine substantia secat substantia",
+        "severity": "wrong_text",
+        "what": "the scan reads 'sicut dicimus hoc nomen homo significat substantiam'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "recipit quantitas secundum quantitatem, scilicet secundum mensuram",
+        "severity": "misleads",
+        "what": "the scan reads 'quantitas similitudinarie, ut est mensura'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "ergo vere sequitur quod quaestionem de substantia tenet de quantitate",
+        "severity": "wrong_text",
+        "what": "the scan reads 'per utrum bene querimus de substantia et etiam de quantitate'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "talis equaliter unius quantitatis",
+        "severity": "wrong_text",
+        "what": "the scan reads 'qualis est quesitivum qualitatis'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "ut hic vere utta propositio est aut cathegorica",
+        "severity": "misleads",
+        "what": "the scan reads 'utrum ista propositio homo currit sit cathegorica'"
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "no English translation"
+       }
+      ],
+      "reader_note": "Complete and in order, but heavily garbled where abbreviations were misread; the mnemonic verse and several key terms (qualitatis/quantitatis) are wrong."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "clean",
+      "defects": [
+       {
+        "kind": "other",
+        "layer": "transcription",
+        "page": "A",
+        "quote": "et tamen secundum",
+        "material": false
+       }
+      ]
+     }
+    ],
+    "note": "Neither page is a wrong leaf, and the join is clean apart from p01's last word: the printed 'p' that begins 'predicatum' (continued on p02) is read as 'secundum'. Both transcriptions are complete but full of misexpanded abbreviations, and neither page has an English translation."
+   }
+  },
+  "69b632f11c1c21a373814c5f": {
+   "page_id": "69b632f11c1c21a373814c5f",
+   "book_id": "69b632f11c1c21a373814c56",
+   "page_number": 9,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "side": "A",
+   "neighbour_page": 10,
+   "neighbour_id": "69b632f11c1c21a373814c60",
+   "single": {
+    "accept": false,
+    "fidelity": 3,
+    "judged_at": "2026-11-16T04:39:52.199Z"
+   },
+   "model": "claude-opus-5-5",
+   "secs": 39,
+   "pair": {
+    "accept": false,
+    "fidelity": 3,
+    "defects": 6,
+    "break_defects": []
+   },
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": false,
+      "fidelity": 3,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "Commissio priuationis mater ostensionem execrabilis",
+        "severity": "wrong_text",
+        "what": "the scan reads 'iuxta constitutionem Execrabilis' (under the constitution Execrabilis). 'mater ostensionem' is a misread with no sense"
+       },
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "Commissio gratie Si neutri causa commissa,pro non possessore xxvj lxxij",
+        "severity": "misleads",
+        "what": "the title number is lxxiij on the scan. The candidate repeats lxxij from the line above"
+       },
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "de nouo alijs iudicibus remittendo xxi xcij",
+        "severity": "misleads",
+        "what": "the folio is xxix on the scan, not xxi"
+       },
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "Commissio taxationis expensarum duntaxat xxix xciij·",
+        "severity": "misleads",
+        "what": "the scan reads xxx xciiij. The candidate copies both numbers from the line above"
+       },
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "debita fallitorum in banchariorum etcetera xxx xcvij",
+        "severity": "misleads",
+        "what": "the title number is xcviij on the scan, so the candidate duplicates xcvij. It also adds an 'in' that is not printed"
+       },
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "Commissio dependens quando dubitatur de deuolutione cause xxiij lxj",
+        "severity": "misleads",
+        "what": "for titles lxj–lxiij the scan appears to give folio xxiiij, not xxiij (the candidate's run jumps from xxiij straight to xxv). The folios given for lvj, lvij, lix and lx look misread too"
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "there is no English translation"
+       }
+      ],
+      "reader_note": "The text of the entries is mostly right, but several folio and title numbers are wrong or repeated, and 'iuxta constitutionem' has been garbled into 'mater ostensionem'."
+     },
+     {
+      "page": "p02",
+      "accept": false,
+      "fidelity": 3,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "Modus contestandi litem super libello oblato in scriptis xxxiij iij",
+        "severity": "misleads",
+        "what": "for titles iij–vij the scan gives folio xxxiiij. The candidate has xxxiij on every one of them"
+       },
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "Libellus super pecuniarum summis diuersis rationibus subleuatis xlv xxxiij",
+        "severity": "misleads",
+        "what": "the folio is xlvj on the scan, not xlv"
+       },
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "Libellus super federe matrimonij pro viro Fo· liij xlvij",
+        "severity": "misleads",
+        "what": "the title number is xlviij on the scan. The candidate repeats xlvij from the line above"
+       },
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "contra dominum prepositum et capitulum xlvij xxxviij·",
+        "severity": "misleads",
+        "what": "the folio here and on the next entry (xxxix) appears to be xlviij on the scan"
+       },
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "Libellus super concrematione librorum computi· etcetera xliij xxix·",
+        "severity": "misleads",
+        "what": "for xxix and xxx the scan appears to give folio xliiij"
+       },
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "pro quo lata fuit absolutoria in partibus",
+        "severity": "cosmetic",
+        "what": "the scan reads 'absolutorio'"
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "there is no English translation"
+       }
+      ],
+      "reader_note": "Every entry is present in the right order, but a number of folio references are off by one or repeated, which would send a reader to the wrong leaf."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "clean",
+      "defects": []
+     }
+    ],
+    "note": "Neither page has a translation. Both transcriptions are complete as text but have repeated numeral errors in the folio and title references. Some of the folio readings are uncertain at this scan resolution. The break itself is clean: p01 ends with Inquisitio Titulo j and p02 opens with Titulo ij."
+   }
+  }
+ }
+}

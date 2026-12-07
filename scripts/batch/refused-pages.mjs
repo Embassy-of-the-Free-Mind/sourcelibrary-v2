@@ -8,7 +8,7 @@
  * refused-pages — read the pages Gemini refused, with the next reader the routing table names for their script.
  *
  * WHO RUNS IT: cron on a Hetzner box with `claude` signed in (subscription) — or a session, by hand. It calls no paid
- * API: every reader here is Opus or Sonnet through `claude -p`. Pages whose next reader is a specialist lane (Paddle
+ * API: every reader here is Opus through `claude -p` (Sonnet is off the four routes, READER_OVERRIDE). Pages whose next reader is a specialist lane (Paddle
  * for Siku manuscripts, Kraken for Syriac) are counted and left to that lane.
  *
  *   node --env-file=.env.production.local scripts/batch/refused-pages.mjs count
@@ -18,7 +18,7 @@
  * with no OCR text, in a book that is VISIBLE (released) or `held` for a reason other than containment. The hidden
  * backlog is not selected: it waits for its own spend decision, as every other lane's hidden backlog does.
  *
- * WHICH READER. ocrRefusalFallback(chart) from scripts/lib/ocr-routing.mjs: the `refused-pages` row of
+ * WHICH READER. ocrRefusalFallback(chart) from scripts/lib/ocr-routing.mjs (a Sonnet reader runs as Opus: READER_OVERRIDE), the `refused-pages` row of
  * ocr-routing-table.json, adopted from scripts/eval/estimator/routing/derive_routes.py. The chart is the estimator's
  * script chart, taken from the book's FIRST language (language-normalize.mjs).
  *
@@ -46,6 +46,14 @@ const NO_OCR = { $or: [{ 'ocr.data': { $exists: false } }, { 'ocr.data': null },
 const BLOCKED = { $or: [{ 'ocr.recitation_blocked': true }, { 'ocr.fail_blocked': true }] };
 /** Readers this job can drive itself; other lanes keep their own runners. */
 const CLAUDE_MODEL = { 'claude-opus-5-5': 'opus', 'claude-sonnet-5-5': 'sonnet' };
+/**
+ * Readers this job will not run, and the one it runs instead. Page text has four routes (agy, GPU>agy, Opus, GPU>Opus;
+ * .claude/docs/routing.md) and Sonnet is not one of them, but the routing table's refused-pages row still names Sonnet
+ * for four charts. Default taken 2026-11-11 on v2#8283 (decision 4, triage #8551): Opus only. Carried out v3#1131.
+ * To read those charts with Sonnet again, delete the entry. The table is unchanged; only this job's choice is.
+ */
+const READER_OVERRIDE = { 'claude-sonnet-5-5': 'claude-opus-5-5' };
+export const routeReader = (reader) => (READER_OVERRIDE[reader.engine] ? { ...reader, engine: READER_OVERRIDE[reader.engine], overridden: reader.engine } : reader);
 const FAMILY_CHART = { grc: 'greek', heb: 'hebrew', zho: 'chinese-print', syc: 'syriac', syr: 'syriac', hye: 'armenian', lat: 'latin', eng: 'english' };
 
 /** The estimator chart for a book: its first language's family, else Latin-script-other, else null (row `otherwise`). */
@@ -97,7 +105,7 @@ async function selectPages(db) {
   for (const p of pages) {
     const book = books.get(p.book_id);
     const chart = chartForBook(book);
-    const reader = ocrRefusalFallback(chart ?? 'none');
+    const reader = routeReader(ocrRefusalFallback(chart ?? 'none'));
     rows.push({ page: p, book, chart: chart ?? 'other', reader, eligible: !!book && eligibleBook(book), stamp: p.ocr?.recitation_blocked ? 'recitation' : 'fail' });
   }
   return rows;
@@ -132,7 +140,7 @@ async function main() {
       hands.set(id, bookHand(await loadOcrProfile(client.db('bookstore'), id)));
     }
     for (const r of rows) {
-      if (hands.get(r.page.book_id) === 'manuscript') { r.chart = 'manuscript'; r.reader = ocrRefusalFallback('manuscript'); }
+      if (hands.get(r.page.book_id) === 'manuscript') { r.chart = 'manuscript'; r.reader = routeReader(ocrRefusalFallback('manuscript')); }
     }
   }
   await client.close();

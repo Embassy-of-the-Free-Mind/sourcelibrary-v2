@@ -148,7 +148,57 @@ const PLATO: LocusWork[] = [
   { slug: 'timaeus-locrus', label: 'Timaeus Locrus, De Anima Mundi', system: 'stephanus', heads: ['TIMAEI LOCRI', 'DE ANIMA MVNDI'], aliases: ['timaeus locrus', 'de anima mundi'] },
 ];
 
-export const LOCUS_WORKS: LocusWork[] = [...ARISTOTLE, ...PLATO];
+
+/**
+ * The Babylonian Talmud — tractate names, Sefaria's spelling as the label
+ * (`Bava Metzia`, `Berakhot`), so the same string resolves on Sefaria
+ * (`sefaria.org/Gittin.68a`). Heads are the label and the Hebrew name; a
+ * Talmud anchor's `work_header` is the label, written by the leaf list
+ * (`talmudAnchorsFromLeaves`). The daf restarts in every tractate, so like
+ * Stephanus the name is load-bearing (#745).
+ */
+const TALMUD: LocusWork[] = [
+  { slug: 'berakhot', label: 'Berakhot', system: 'talmud', heads: ['Berakhot', 'ברכות'], aliases: ['berachos', 'berachot', 'berakhot', 'brachos', 'brachot'] },
+  { slug: 'shabbat', label: 'Shabbat', system: 'talmud', heads: ['Shabbat', 'שבת'], aliases: ['sabbath', 'shabbat', 'shabbos'] },
+  { slug: 'eruvin', label: 'Eruvin', system: 'talmud', heads: ['Eruvin', 'עירובין'], aliases: ['eiruvin', 'erubin', 'eruvin'] },
+  { slug: 'pesachim', label: 'Pesachim', system: 'talmud', heads: ['Pesachim', 'פסחים'], aliases: ['pesachim', 'pesahim'] },
+  { slug: 'shekalim', label: 'Shekalim', system: 'talmud', heads: ['Shekalim', 'שקלים'], aliases: ['shekalim', 'sheqalim'] },
+  { slug: 'yoma', label: 'Yoma', system: 'talmud', heads: ['Yoma', 'יומא'], aliases: ['yoma'] },
+  { slug: 'sukkah', label: 'Sukkah', system: 'talmud', heads: ['Sukkah', 'סוכה'], aliases: ['succah', 'sukka', 'sukkah'] },
+  { slug: 'beitzah', label: 'Beitzah', system: 'talmud', heads: ['Beitzah', 'ביצה'], aliases: ['beitsah', 'beitza', 'beitzah', 'betza', 'betzah'] },
+  { slug: 'rosh-hashanah', label: 'Rosh Hashanah', system: 'talmud', heads: ['Rosh Hashanah', 'ראש השנה'], aliases: ['rosh hashana', 'rosh hashanah'] },
+  { slug: 'taanit', label: 'Taanit', system: 'talmud', heads: ['Taanit', 'תענית'], aliases: ["ta'anis", "ta'anit", 'taanis', 'taanit'] },
+  { slug: 'megillah', label: 'Megillah', system: 'talmud', heads: ['Megillah', 'מגילה'], aliases: ['megila', 'megilla', 'megillah'] },
+  { slug: 'moed-katan', label: 'Moed Katan', system: 'talmud', heads: ['Moed Katan', 'מועד קטן'], aliases: ["mo'ed katan", 'moed katan', 'moed qatan'] },
+  { slug: 'chagigah', label: 'Chagigah', system: 'talmud', heads: ['Chagigah', 'חגיגה'], aliases: ['chagiga', 'chagigah', 'hagiga', 'hagigah'] },
+  { slug: 'yevamot', label: 'Yevamot', system: 'talmud', heads: ['Yevamot', 'יבמות'], aliases: ['yebamot', 'yevamos', 'yevamot'] },
+  { slug: 'ketubot', label: 'Ketubot', system: 'talmud', heads: ['Ketubot', 'כתובות'], aliases: ['kesubos', 'ketubbot', 'ketubot', 'ketuvot'] },
+  { slug: 'nedarim', label: 'Nedarim', system: 'talmud', heads: ['Nedarim', 'נדרים'], aliases: ['nedarim'] },
+  { slug: 'nazir', label: 'Nazir', system: 'talmud', heads: ['Nazir', 'נזיר'], aliases: ['nazir'] },
+  { slug: 'sotah', label: 'Sotah', system: 'talmud', heads: ['Sotah', 'סוטה'], aliases: ['sota', 'sotah'] },
+  { slug: 'gittin', label: 'Gittin', system: 'talmud', heads: ['Gittin', 'גיטין'], aliases: ['gitin', 'gittin'] },
+  { slug: 'kiddushin', label: 'Kiddushin', system: 'talmud', heads: ['Kiddushin', 'קידושין'], aliases: ['kiddushin', 'kidushin', 'qiddushin'] },
+  { slug: 'bava-kamma', label: 'Bava Kamma', system: 'talmud', heads: ['Bava Kamma', 'בבא קמא'], aliases: ['baba kamma', 'baba qamma', 'bava kama', 'bava kamma'] },
+  { slug: 'bava-metzia', label: 'Bava Metzia', system: 'talmud', heads: ['Bava Metzia', 'בבא מציעא'], aliases: ['baba metzia', 'baba mezia', 'bava metsia', 'bava metzia', 'bava mezia'] },
+  { slug: 'bava-batra', label: 'Bava Batra', system: 'talmud', heads: ['Bava Batra', 'בבא בתרא'], aliases: ['baba bathra', 'baba batra', 'bava basra', 'bava batra'] },
+  { slug: 'sanhedrin', label: 'Sanhedrin', system: 'talmud', heads: ['Sanhedrin', 'סנהדרין'], aliases: ['sanhedrin'] },
+  { slug: 'makkot', label: 'Makkot', system: 'talmud', heads: ['Makkot', 'מכות'], aliases: ['makkos', 'makkot', 'makot'] },
+  { slug: 'shevuot', label: 'Shevuot', system: 'talmud', heads: ['Shevuot', 'שבועות'], aliases: ['shebuot', 'shevuos', 'shevuot'] },
+  { slug: 'avodah-zarah', label: 'Avodah Zarah', system: 'talmud', heads: ['Avodah Zarah', 'עבודה זרה'], aliases: ['abodah zarah', 'avoda zara', 'avodah zara', 'avodah zarah'] },
+  { slug: 'horayot', label: 'Horayot', system: 'talmud', heads: ['Horayot', 'הוריות'], aliases: ['horayos', 'horayot', 'horayoth'] },
+  { slug: 'zevachim', label: 'Zevachim', system: 'talmud', heads: ['Zevachim', 'זבחים'], aliases: ['zebahim', 'zevachim', 'zevahim'] },
+  { slug: 'menachot', label: 'Menachot', system: 'talmud', heads: ['Menachot', 'מנחות'], aliases: ['menachos', 'menachot', 'menahot'] },
+  { slug: 'chullin', label: 'Chullin', system: 'talmud', heads: ['Chullin', 'חולין'], aliases: ['chulin', 'chullin', 'hullin'] },
+  { slug: 'bekhorot', label: 'Bekhorot', system: 'talmud', heads: ['Bekhorot', 'בכורות'], aliases: ['bechoros', 'bechorot', 'bekhoros', 'bekhorot'] },
+  { slug: 'arakhin', label: 'Arakhin', system: 'talmud', heads: ['Arakhin', 'ערכין'], aliases: ['arachin', 'arakhin', 'erchin'] },
+  { slug: 'temurah', label: 'Temurah', system: 'talmud', heads: ['Temurah', 'תמורה'], aliases: ['temura', 'temurah'] },
+  { slug: 'keritot', label: 'Keritot', system: 'talmud', heads: ['Keritot', 'כריתות'], aliases: ['kerisos', 'keritot', 'keritut', 'kritot'] },
+  { slug: 'meilah', label: 'Meilah', system: 'talmud', heads: ['Meilah', 'מעילה'], aliases: ["me'ilah", 'meila', 'meilah'] },
+  { slug: 'tamid', label: 'Tamid', system: 'talmud', heads: ['Tamid', 'תמיד'], aliases: ['tamid'] },
+  { slug: 'niddah', label: 'Niddah', system: 'talmud', heads: ['Niddah', 'נדה'], aliases: ['nida', 'nidah', 'niddah'] },
+];
+
+export const LOCUS_WORKS: LocusWork[] = [...ARISTOTLE, ...PLATO, ...TALMUD];
 
 function fold(s: string): string {
   return s

@@ -5,6 +5,7 @@ import { getDb } from '@/lib/mongodb';
 import { ObjectId, type Db } from 'mongodb';
 import { streamAgenticResponse, type LibrarianStep, type SourceCard, type ToolCallRecord } from '@/lib/embassy/librarian';
 import { applyCitationFixes, applyGroundingEdits, applyImageRemovals, applyLinkRemovals, type CitationFix } from '@/lib/embassy/citation-fixes';
+import { stripOffsiteMarkdown } from '@/lib/embassy/allowed-urls';
 import { checkRateLimitShared, getClientIp } from '@/lib/rate-limit';
 import { isBareGreeting, greetingReply, isKeepalivePing, pingReply, duplicateReply, sameMessage } from '@/lib/embassy/greeting';
 import { findReplayableAnswer, firstMessageKey, type ReplayableAnswer } from '@/lib/embassy/replay-cache';
@@ -30,6 +31,10 @@ const ANON_DAILY_CEILING = Number(process.env.LIBRARIAN_ANON_DAILY_CEILING) || 5
  *
  * SSE event types:
  *   threadId   — thread identifier (sent first)
+ *   allowed_urls — addresses this turn's tools returned (v3#636), sent before
+ *                    the first chunk and again with each round's additions;
+ *                    clients render an off-site image or link only if it is
+ *                    exactly on this list
  *   thinking   — Librarian's reasoning before searching
  *   tool_call  — search step starting (name + query)
  *   tool_result — search step completed (name + summary + found count)
@@ -95,7 +100,8 @@ async function anonymousGate(request: NextRequest): Promise<NextResponse | null>
 
 export async function POST(request: NextRequest) {
   // The find_passages tool's re-ranker authenticates with this deployment's
-  // OIDC token; Vercel puts it on every request (#6875).
+  // OIDC token; Vercel puts it on every request (#6875). Off Vercel there is no
+  // header and the re-ranker uses AI_GATEWAY_API_KEY instead (#1446).
   noteOidcToken(request.headers.get('x-vercel-oidc-token'));
   // Everything before the model call used to run one step after another,
   // about 1.0 s before the reader saw a thread id (#6904). It now runs in
@@ -256,13 +262,25 @@ export async function POST(request: NextRequest) {
   let linkRemovals: string[] = [];
   // Grounding edits (#5904), computed on the raw streamed text — applied first.
   let groundingEdits: Array<{ find: string; replace: string; at?: number }> = [];
+  // Addresses the tools returned this turn (v3#636): the only off-site images
+  // and links the saved answer keeps.
+  const allowedUrls = new Set<string>();
 
-  /** The text as the reader should see it: grounded, links repaired, dead images dropped. */
+  /**
+   * The text as the reader should see it: grounded, links repaired, dead images
+   * dropped, and no off-site image or clickable off-site link that no tool
+   * returned (v3#636) — saved threads are listed publicly.
+   */
   const finalizeText = (text: string) =>
-    applyLinkRemovals(
-      applyImageRemovals(applyCitationFixes(applyGroundingEdits(text, groundingEdits), citationFixes), imageRemovals),
-      linkRemovals,
+    stripOffsiteMarkdown(
+      applyLinkRemovals(
+        applyImageRemovals(applyCitationFixes(applyGroundingEdits(text, groundingEdits), citationFixes), imageRemovals),
+        linkRemovals,
+      ),
+      allowedUrls,
     );
+  /** The allowed addresses the saved answer still uses, stored so the thread page can render them. */
+  const usedAllowedUrls = (finalText: string) => [...allowedUrls].filter(u => finalText.includes(u));
 
   /** One canned step in place of the agentic loop — greeting, ping, or duplicate. */
   const cannedText: string | null = bareGreeting
@@ -279,6 +297,7 @@ export async function POST(request: NextRequest) {
   }
   /** The earlier answer, replayed as the same two steps the agent would emit. */
   async function* replaySteps(answer: ReplayableAnswer): AsyncGenerator<LibrarianStep> {
+    yield { type: 'allowed_urls', urls: answer.allowedUrls ?? [] };
     yield { type: 'text', text: answer.content };
     yield { type: 'sources', sources: answer.sources };
   }
@@ -293,11 +312,14 @@ export async function POST(request: NextRequest) {
     const aiMessageTime = new Date();
 
     try {
+      const content = finalizeText(fullText);
+      const keptUrls = usedAllowedUrls(content);
       await db.collection('embassy_messages').insertOne({
         threadId: new ObjectId(activeThreadId),
         authorType: 'ai',
         authorName: 'The Librarian',
-        content: finalizeText(fullText),
+        content,
+        ...(keptUrls.length > 0 ? { allowedUrls: keptUrls } : {}),
         sources: allSources.map(s => ({
           bookId: s.book_id,
           bookTitle: s.bookTitle,
@@ -340,6 +362,8 @@ export async function POST(request: NextRequest) {
           linkRemovals = step.removeLinks || [];
         } else if (step.type === 'grounding_edits') {
           groundingEdits = step.edits || [];
+        } else if (step.type === 'allowed_urls') {
+          for (const u of step.urls || []) allowedUrls.add(u);
         } else if (step.type === 'usage') {
           turnUsage = step.usage ?? null;
         }
@@ -364,12 +388,14 @@ export async function POST(request: NextRequest) {
 
     await saveAiResponse();
 
+    const content = finalizeText(fullText);
     return NextResponse.json({
       threadId: activeThreadId,
       message: {
         role: 'assistant',
-        content: finalizeText(fullText),
+        content,
         sources: allSources,
+        allowedUrls: usedAllowedUrls(content),
       },
     });
   }
@@ -473,6 +499,11 @@ export async function POST(request: NextRequest) {
             // The report is server-side accounting; only the edits go out.
             groundingEdits = step.edits || [];
             await send({ type: 'grounding_edits', edits: (step.edits || []).map(e => ({ find: e.find, replace: e.replace, at: e.at })) });
+            break;
+
+          case 'allowed_urls':
+            for (const u of step.urls || []) allowedUrls.add(u);
+            await send({ type: 'allowed_urls', urls: step.urls || [] });
             break;
 
           case 'notebook_update':

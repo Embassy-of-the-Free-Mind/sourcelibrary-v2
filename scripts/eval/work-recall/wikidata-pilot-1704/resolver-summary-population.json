@@ -1,0 +1,118 @@
+{
+ "frame": 13406,
+ "fetch_failed": 0,
+ "entity_batches_failed": 0,
+ "clusters_with_entity_gap": 0,
+ "author_status": {
+  "has_works": 4361,
+  "zero_works": 508,
+  "zero_items": 8537,
+  "fetch_failed": 0
+ },
+ "distinct_authors": 4070,
+ "distinct_authors_zero_works": 3194,
+ "arms": {
+  "en": {
+   "HIGH": 441,
+   "MEDIUM": 101,
+   "LOW": 540,
+   "ambiguous": 109,
+   "none": 12324,
+   "would_merge": 118,
+   "would_merge_high": 109,
+   "frame_collisions": 194,
+   "split_refused": 2,
+   "negative": {
+    "HIGH": 10,
+    "MEDIUM": 2,
+    "scored": 13406
+   }
+  },
+  "en+la": {
+   "HIGH": 610,
+   "MEDIUM": 138,
+   "LOW": 612,
+   "ambiguous": 146,
+   "none": 12046,
+   "would_merge": 150,
+   "would_merge_high": 137,
+   "frame_collisions": 317,
+   "split_refused": 2,
+   "negative": {
+    "HIGH": 15,
+    "MEDIUM": 5,
+    "scored": 13406
+   }
+  },
+  "en+la+alias": {
+   "HIGH": 712,
+   "MEDIUM": 152,
+   "LOW": 653,
+   "ambiguous": 204,
+   "none": 11889,
+   "would_merge": 188,
+   "would_merge_high": 159,
+   "frame_collisions": 408,
+   "split_refused": 3,
+   "negative": {
+    "HIGH": 20,
+    "MEDIUM": 4,
+    "scored": 13406
+   }
+  },
+  "en+la+alias+p1476": {
+   "HIGH": 726,
+   "MEDIUM": 168,
+   "LOW": 733,
+   "ambiguous": 209,
+   "none": 11779,
+   "would_merge": 188,
+   "would_merge_high": 160,
+   "frame_collisions": 420,
+   "split_refused": 3,
+   "negative": {
+    "HIGH": 20,
+    "MEDIUM": 4,
+    "scored": 13406
+   }
+  }
+ },
+ "positive": {
+  "clusters": 397,
+  "withheld_excluded": 19,
+  "arms": {
+   "en": {
+    "scorable": 392,
+    "known_in_candidates": 382,
+    "HIGH": 324,
+    "HIGH_correct": 314,
+    "HM_correct": 314,
+    "MEDIUM": 0
+   },
+   "en+la": {
+    "scorable": 392,
+    "known_in_candidates": 382,
+    "HIGH": 329,
+    "HIGH_correct": 317,
+    "HM_correct": 317,
+    "MEDIUM": 0
+   },
+   "en+la+alias": {
+    "scorable": 392,
+    "known_in_candidates": 382,
+    "HIGH": 325,
+    "HIGH_correct": 314,
+    "HM_correct": 314,
+    "MEDIUM": 0
+   },
+   "en+la+alias+p1476": {
+    "scorable": 392,
+    "known_in_candidates": 382,
+    "HIGH": 325,
+    "HIGH_correct": 314,
+    "HM_correct": 314,
+    "MEDIUM": 0
+   }
+  }
+ }
+}

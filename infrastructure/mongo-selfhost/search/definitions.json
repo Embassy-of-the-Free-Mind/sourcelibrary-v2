@@ -1,0 +1,267 @@
+{
+  "database": "bookstore",
+  "read_at": "2026-11-24",
+  "indexes": [
+    {
+      "collection": "books",
+      "name": "books_search",
+      "type": "search",
+      "definition": {
+        "analyzers": [
+          {
+            "name": "standard_diacritic",
+            "tokenFilters": [
+              {
+                "type": "lowercase"
+              },
+              {
+                "type": "asciiFolding"
+              }
+            ],
+            "tokenizer": {
+              "type": "standard"
+            }
+          },
+          {
+            "name": "greek_folding",
+            "tokenFilters": [
+              {
+                "type": "icuFolding"
+              },
+              {
+                "type": "lowercase"
+              }
+            ],
+            "tokenizer": {
+              "type": "standard"
+            }
+          }
+        ],
+        "mappings": {
+          "dynamic": false,
+          "fields": {
+            "author": [
+              {
+                "analyzer": "standard_diacritic",
+                "type": "string"
+              },
+              {
+                "analyzer": "standard_diacritic",
+                "maxGrams": 15,
+                "minGrams": 2,
+                "tokenization": "edgeGram",
+                "type": "autocomplete"
+              }
+            ],
+            "categories": {
+              "type": "token"
+            },
+            "display_title": [
+              {
+                "analyzer": "standard_diacritic",
+                "type": "string"
+              },
+              {
+                "analyzer": "standard_diacritic",
+                "maxGrams": 15,
+                "minGrams": 2,
+                "tokenization": "edgeGram",
+                "type": "autocomplete"
+              }
+            ],
+            "english_title": [
+              {
+                "analyzer": "standard_diacritic",
+                "type": "string"
+              },
+              {
+                "analyzer": "standard_diacritic",
+                "maxGrams": 15,
+                "minGrams": 2,
+                "tokenization": "edgeGram",
+                "type": "autocomplete"
+              }
+            ],
+            "hidden": {
+              "type": "boolean"
+            },
+            "is_first_translation": {
+              "type": "boolean"
+            },
+            "language": {
+              "type": "token"
+            },
+            "name_forms": [
+              {
+                "analyzer": "greek_folding",
+                "searchAnalyzer": "greek_folding",
+                "type": "string"
+              }
+            ],
+            "pages_count": {
+              "type": "number"
+            },
+            "pages_translated": {
+              "type": "number"
+            },
+            "reading_summary": {
+              "fields": {
+                "overview": {
+                  "analyzer": "lucene.standard",
+                  "type": "string"
+                }
+              },
+              "type": "document"
+            },
+            "title": [
+              {
+                "analyzer": "standard_diacritic",
+                "type": "string"
+              },
+              {
+                "analyzer": "standard_diacritic",
+                "maxGrams": 15,
+                "minGrams": 2,
+                "tokenization": "edgeGram",
+                "type": "autocomplete"
+              }
+            ],
+            "year": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    {
+      "collection": "entities",
+      "name": "entities_search",
+      "type": "search",
+      "definition": {
+        "mappings": {
+          "dynamic": false,
+          "fields": {
+            "aliases": [
+              {
+                "analyzer": "lucene.standard",
+                "type": "string"
+              },
+              {
+                "maxGrams": 15,
+                "minGrams": 2,
+                "tokenization": "edgeGram",
+                "type": "autocomplete"
+              }
+            ],
+            "book_count": {
+              "type": "number"
+            },
+            "name": [
+              {
+                "analyzer": "lucene.standard",
+                "type": "string"
+              },
+              {
+                "maxGrams": 15,
+                "minGrams": 2,
+                "tokenization": "edgeGram",
+                "type": "autocomplete"
+              }
+            ],
+            "type": {
+              "type": "token"
+            }
+          }
+        },
+        "numPartitions": 1
+      }
+    },
+    {
+      "collection": "gallery_images",
+      "name": "gallery_search",
+      "type": "search",
+      "definition": {
+        "mappings": {
+          "dynamic": false,
+          "fields": {
+            "book_id": {
+              "type": "token"
+            },
+            "book_title": {
+              "analyzer": "lucene.standard",
+              "type": "string"
+            },
+            "description": [
+              {
+                "analyzer": "lucene.standard",
+                "type": "string"
+              },
+              {
+                "maxGrams": 15,
+                "minGrams": 2,
+                "tokenization": "edgeGram",
+                "type": "autocomplete"
+              }
+            ],
+            "gallery_quality": {
+              "type": "number"
+            },
+            "metadata.figures": {
+              "analyzer": "lucene.standard",
+              "type": "string"
+            },
+            "metadata.subjects": {
+              "analyzer": "lucene.standard",
+              "type": "string"
+            },
+            "museum_description": {
+              "analyzer": "lucene.standard",
+              "type": "string"
+            }
+          }
+        },
+        "numPartitions": 1
+      }
+    },
+    {
+      "collection": "pages",
+      "name": "pages_search",
+      "type": "search",
+      "definition": {
+        "mappings": {
+          "dynamic": false,
+          "fields": {
+            "book_id": {
+              "type": "token"
+            },
+            "id": {
+              "type": "token"
+            },
+            "ocr": {
+              "fields": {
+                "data": {
+                  "analyzer": "lucene.standard",
+                  "type": "string"
+                }
+              },
+              "type": "document"
+            },
+            "page_number": {
+              "type": "number"
+            },
+            "translation": {
+              "fields": {
+                "data": {
+                  "analyzer": "lucene.standard",
+                  "type": "string"
+                }
+              },
+              "type": "document"
+            }
+          }
+        },
+        "numPartitions": 1
+      }
+    }
+  ]
+}

@@ -10,6 +10,8 @@ import { stripEditorialWrappers } from '@/lib/strip-editorial-wrappers';
 import { isEnglishOriginalBook } from '@/lib/english-original-text';
 import { facingTranslationOf, leafRole } from '@/lib/facing-translation';
 import { getTranslationText } from '@/lib/translation-text';
+import { CONTENT_LICENSE } from '@/lib/license-info';
+import { bookNodeId, personNodeId } from '@/lib/jsonld';
 
 // Schema.org structured data for a translated page, so it surfaces as a
 // citable scholarly work in web search (#2822). Only emitted for indexable
@@ -19,7 +21,14 @@ import { getTranslationText } from '@/lib/translation-text';
 // isPartOf carries the book's URL and a BreadcrumbList names it, so a search
 // engine that indexes a page is pointed at the book's front page (contents and
 // summary) as the parent: the page is the way in, the book is the place.
-export function buildPageJsonLd(book: Book, page: Page, pageUrl: string, bookUrl: string): Record<string, unknown> | null {
+//
+// `listed` (#1158): the caller passes readerPageIndexable (src/lib/single-page-crawlers.ts),
+// the same answer as the page's robots meta, so a noindex page carries no JSON-LD.
+// While Googlebot and bingbot keep single pages that is every page. seo_indexable
+// stays required too: it is what makes the page free to read signed out, so
+// `isAccessibleForFree: true` stays true.
+export function buildPageJsonLd(book: Book, page: Page, pageUrl: string, bookUrl: string, listed = true): Record<string, unknown> | null {
+  if (!listed) return null;
   if ((page as unknown as { seo_indexable?: boolean }).seo_indexable !== true) return null;
   const bookTitle = book.display_title || book.title;
   const translation = getTranslationText(page);
@@ -37,19 +46,19 @@ export function buildPageJsonLd(book: Book, page: Page, pageUrl: string, bookUrl
     url: pageUrl,
     inLanguage: (printedEnglish ? 'en' : book.language) || undefined,
     datePublished: book.published || undefined,
-    author: book.author ? { '@type': 'Person', name: book.author } : undefined,
+    author: book.author ? { '@type': 'Person', name: book.author, ...(book.author_id ? { '@id': personNodeId(book.author_id) } : {}) } : undefined,
     ...(printedEnglish
       ? (facing?.translator ? { translator: { '@type': 'Person', name: facing.translator } } : {})
       : isEnglishOriginalBook(book) ? {} : { translator: { '@type': 'Organization', name: 'Source Library' } }),
     isPartOf: {
       '@type': 'Book',
-      '@id': bookUrl,
+      '@id': bookNodeId(book.id),
       url: bookUrl,
       name: bookTitle,
-      ...(book.author ? { author: { '@type': 'Person', name: book.author } } : {}),
+      ...(book.author ? { author: { '@type': 'Person', name: book.author, ...(book.author_id ? { '@id': personNodeId(book.author_id) } : {}) } } : {}),
       ...(book.doi ? { sameAs: `https://doi.org/${book.doi}` } : {}),
     },
-    license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+    license: CONTENT_LICENSE.url,
     isAccessibleForFree: true,
     ...(excerpt ? { text: excerpt } : {}),
   };

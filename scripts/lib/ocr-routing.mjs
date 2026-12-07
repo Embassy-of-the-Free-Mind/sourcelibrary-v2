@@ -29,6 +29,7 @@ import { createRequire } from 'node:module';
 import { LATIN_SCRIPT_LANGUAGES, MODEL_FLASH, MODEL_LITE } from './translate-core.mjs';
 import { toLanguageCodes, codeFamily } from './language-normalize.mjs';
 import { FIRST_READ_CELL, liteReadAllowed as liteReadAllowedIn, batchOcrStamps, BATCH_OCR_LANE } from './ocr-lite-gate.mjs';
+import { AGY_BULK_MODEL } from './agy-bulk-model.mjs';
 
 // Re-exported under OCR-phase names so call sites read honestly. There is one
 // pair of models, not two — these ARE translate-core's constants.
@@ -158,7 +159,7 @@ export function ocrEscalationModel() {
 }
 
 /** The reader models a router cell can name: both run on a subscription lane, never the paid API. */
-export const OCR_MODEL_AGY = 'gemini-3.8-flash-low';
+export const OCR_MODEL_AGY = AGY_BULK_MODEL;
 export const OCR_MODEL_OPUS = 'claude-opus-5-5';
 const READER_MODEL = Object.freeze({ agy: OCR_MODEL_AGY, opus: OCR_MODEL_OPUS });
 
@@ -218,7 +219,7 @@ export function getOcrModelForBook(book, opts = {}) {
 //
 // NO MODEL RUNS ON THE PAID API FOR OCR (Derek, 2026-11-06: "no one should use lite", "everything on agy", "its just
 // better and cheaper"). The set is empty, so every book reads on the agy CLI lane, a book routed to flash-lite
-// included (scripts/batch/cli-ocr-lane.mjs CLI_MODEL_FOR maps it to gemini-3.8-flash-low), and assertApiOcrModel
+// included (scripts/batch/cli-ocr-lane.mjs CLI_MODEL_FOR maps it to AGY_BULK_MODEL, scripts/lib/agy-bulk-model.mjs), and assertApiOcrModel
 // refuses every paid OCR submission. That day a session released seven imports to the queue and they were headed for
 // the paid lane because this set still held lite; a rule a session must remember had failed, so the default changed.
 export const API_OCR_MODELS = Object.freeze(new Set());

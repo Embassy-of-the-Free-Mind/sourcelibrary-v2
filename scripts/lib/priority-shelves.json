@@ -18,6 +18,36 @@
       "id": "harmony",
       "asked": "Derek, 2026-10 (memory: harmony books are pre-approved for OCR and translation)",
       "categories": ["music-harmony", "music-theory", "music", "pythagoreanism"]
+    },
+    {
+      "id": "gnosticism",
+      "asked": "Derek, 2026-12-04: \"lets prioritize gnosticism, hermeticism, rosicrucianism, neoplatonism -- anything in the circle of ficino, medici, etc\"",
+      "categories": ["gnosticism"],
+      "collections": ["gnostic-texts"],
+      "author_ids": ["irenaeus-of-lyon"]
+    },
+    {
+      "id": "hermeticism",
+      "asked": "Derek, 2026-12-04 (same request as gnosticism)",
+      "categories": ["hermeticism", "hermetica", "corpus-hermeticum", "hermetic-philosophy", "hermetic", "prisca-theologia"],
+      "collections": ["hermetica", "corpus-hermeticum", "hermetic-revival", "paracelsian-hermetica"],
+      "author_ids": ["hermes-trismegistus", "heinrich-cornelius-agrippa", "jacques-lefevre-d-etaples", "symphorien-champier", "agostino-steuco", "francesco-giorgi-zorzi"],
+      "author_pattern": "trismegist"
+    },
+    {
+      "id": "rosicrucianism",
+      "asked": "Derek, 2026-12-04 (same request as gnosticism)",
+      "categories": ["rosicrucianism", "rosicrucian"],
+      "collections": ["rosicrucian-tradition", "rosicrucian-alchemy", "rosicrucian-moment", "rosicrucian", "kloss-rosicrucianism"],
+      "author_ids": ["robert-fludd", "johannes-valentinus-andreae", "heinrich-khunrath", "michael-maier"]
+    },
+    {
+      "id": "florentine-neoplatonism",
+      "asked": "Derek, 2026-12-04 (same request as gnosticism): \"anything in the circle of ficino, medici, etc\" — the Florentine circle, and the Neoplatonists Ficino translated",
+      "categories": ["neoplatonism", "florentine-platonism", "theurgy", "platonic-love", "ficino"],
+      "collections": ["neoplatonism", "florentine-neoplatonism", "ficinos-florence", "ficinos-circle"],
+      "author_ids": ["marsilio-ficino", "marsile-ficin", "giovanni-pico-della-mirandola", "giovanni-francesco-pico-della-mirandola", "agnolo-poliziano", "cristoforo-landino", "lorenzo-de-medici", "girolamo-benivieni", "gemistus-pletho", "basilios-bessarion", "johann-reuchlin", "plotinus", "proclus", "porphyry", "iamblichus", "iamblichus-chalcidensis-250-325", "michael-psellos", "synesius-of-cyrene"],
+      "author_pattern": "ficin|pico della mirandola|poliziano|politian|landino|plotin|proclus|iamblich"
     }
   ]
 }

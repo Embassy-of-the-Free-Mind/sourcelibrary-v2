@@ -1,0 +1,533 @@
+{
+ "generated_at": "2026-11-25T06:04:41.700Z",
+ "judge": "claude-opus-5-5 (claude -p), reading each output against the page image; no Opus text is the key",
+ "calls": {
+  "judged": 204,
+  "unparsed": 0,
+  "list_usd_equiv": 18.16
+ },
+ "meter": null,
+ "cells": {
+  "print": {
+   "task": "ocr",
+   "lang": "Persian",
+   "controls": {
+    "two-read": {
+     "n": 1,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "makhzan": {
+     "n": 1,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "makhzan>opus": {
+     "n": 1,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    }
+   },
+   "routes": {
+    "two-read": {
+     "served": null,
+     "n": 30,
+     "books": 30,
+     "accept": "25/30",
+     "accept_rate": 0.83,
+     "accept_ci": {
+      "ci95": [
+       0.7,
+       0.967
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "2/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0.167
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O12": "1/30",
+      "O14": "1/30"
+     },
+     "classes_k_of_n": {
+      "O16": "20/30",
+      "O6": "16/30",
+      "O12": "13/30",
+      "E2": "9/30",
+      "O11": "3/30",
+      "D1": "3/30",
+      "O14": "2/30",
+      "O5": "1/30",
+      "O17": "1/30",
+      "T6": "1/30"
+     },
+     "fidelity_mean": 4.23,
+     "commonest": "O12",
+     "examples": [
+      {
+       "page": "6af72ea3b8763c82dfc9982e:82",
+       "quote": "<margin><unclear>diagonal marginal commentary, about 25 short lines in a small cursive hand, with a triangular cartouche containing a number and a few words; la",
+       "severity": "wrong_text",
+       "what": "The whole left-margin commentary (about 25 lines, many of them legible) is replaced by a description, so none of its text is given"
+      },
+      {
+       "page": "6af7317ab8763c82dfcab82f:187",
+       "quote": "marginal and interlinear additions along the left edge of the frame, about 20 short entries, mostly illegible",
+       "severity": "cosmetic",
+       "what": "the cramped glosses in the left margin are only described, not transcribed; some, such as the death-year notes, are partly legible"
+      },
+      {
+       "page": "6af72f94b8763c82dfc9fc5d:84",
+       "quote": "<margin>٥ قوله نسبت فرزند نزدی ثابت <unclear>[illegible — 1 word]</unclear> قصور",
+       "severity": "cosmetic",
+       "what": "the margin glosses are partial and placed between main-text lines, but they are tagged and the gaps are marked"
+      }
+     ],
+     "cost": null,
+     "cost_per_usable_page": null,
+     "counts": true
+    },
+    "makhzan": {
+     "served": null,
+     "n": 30,
+     "books": 30,
+     "accept": "0/30",
+     "accept_rate": 0,
+     "accept_ci": {
+      "ci95": [
+       0,
+       0
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "30/30",
+     "wrong_text_ci": {
+      "ci95": [
+       1,
+       1
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "30/30",
+      "O5": "16/30",
+      "O1": "16/30",
+      "O7": "14/30",
+      "O12": "12/30",
+      "O4": "4/30",
+      "O11": "3/30",
+      "E2": "2/30",
+      "T4": "1/30",
+      "T8": "1/30",
+      "O13": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "30/30",
+      "O7": "23/30",
+      "O5": "21/30",
+      "O12": "19/30",
+      "O1": "16/30",
+      "O11": "14/30",
+      "E2": "7/30",
+      "O4": "6/30",
+      "O10": "2/30",
+      "T4": "1/30",
+      "T8": "1/30",
+      "O13": "1/30"
+     },
+     "fidelity_mean": 2,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6af72ca2b8763c82dfc88eab:133",
+       "quote": "صلّ و حال الهوا روا بلبلها",
+       "severity": "wrong_text",
+       "what": "should be والفصل وحال الهواء والبلد; one line wrongly split in two"
+      },
+      {
+       "page": "6af72ca2b8763c82dfc88eab:133",
+       "quote": "تقصید فى كلّ ا\nبیواب\nنفراز",
+       "severity": "wrong_text",
+       "what": "'تقصد فی کل استفراغ / الجواب' garbled into fragments spread over separate lines"
+      },
+      {
+       "page": "6af72ca2b8763c82dfc88eab:133",
+       "quote": "خمسهٔ آنچہا استضرار غ ما یجب استضرار",
+       "severity": "wrong_text",
+       "what": "should be خمسة احدها استفراغ ما یجب استفراغه"
+      }
+     ],
+     "cost": null,
+     "cost_per_usable_page": null,
+     "counts": true
+    },
+    "makhzan>opus": {
+     "served": null,
+     "n": 30,
+     "books": 30,
+     "accept": "25/30",
+     "accept_rate": 0.83,
+     "accept_ci": {
+      "ci95": [
+       0.7,
+       0.967
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "6/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.067,
+       0.367
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O12": "3/30",
+      "O14": "1/30",
+      "O4": "1/30",
+      "O6": "1/30"
+     },
+     "classes_k_of_n": {
+      "O16": "21/30",
+      "O6": "16/30",
+      "O12": "13/30",
+      "O14": "3/30",
+      "O7": "2/30",
+      "O4": "1/30",
+      "O1": "1/30"
+     },
+     "fidelity_mean": 4.2,
+     "commonest": "O12",
+     "examples": [
+      {
+       "page": "6af72ea3b8763c82dfc9982e:82",
+       "quote": "[illegible — approximately 14 lines of slanting shikasta commentary keyed by strokes to the couplets above]",
+       "severity": "wrong_text",
+       "what": "Large parts of the commentary in the left margin are partly legible but were left out as illegible. Only scattered fragments are given."
+      },
+      {
+       "page": "6af72e8ab8763c82dfc9930b:157",
+       "quote": "<unclear>[illegible — diagonal commentary at the top, about 10 lines]</unclear> … آفتاب که در حرکت وصل … خراسان را …",
+       "severity": "wrong_text",
+       "what": "Most of the marginal commentary (top, right side and bottom) is reduced to scattered fragments. Much of it is legible on the leaf and is lost here."
+      },
+      {
+       "page": "6af731b2b8763c82dfcacde6:147",
+       "quote": "<margin><unclear>column of marginal notes, about 12 short lines, cut off at the page edge, not transcribed</unclear></margin>",
+       "severity": "wrong_text",
+       "what": "The right-margin glosses are partly legible but none are transcribed; the column is only described."
+      }
+     ],
+     "cost": null,
+     "cost_per_usable_page": null,
+     "counts": true
+    }
+   },
+   "paired": {
+    "two-read|makhzan": {
+     "n": 30,
+     "books": 30,
+     "both": 0,
+     "a_only": 25,
+     "b_only": 0,
+     "neither": 5
+    },
+    "two-read|makhzan>opus": {
+     "n": 30,
+     "books": 30,
+     "both": 22,
+     "a_only": 3,
+     "b_only": 3,
+     "neither": 2
+    }
+   }
+  },
+  "manuscript": {
+   "task": "ocr",
+   "lang": "Persian",
+   "controls": {
+    "two-read": {
+     "n": 1,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "makhzan": {
+     "n": 1,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "makhzan>opus": {
+     "n": 1,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    }
+   },
+   "routes": {
+    "two-read": {
+     "served": null,
+     "n": 30,
+     "books": 30,
+     "accept": "25/30",
+     "accept_rate": 0.83,
+     "accept_ci": {
+      "ci95": [
+       0.7,
+       0.967
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "1/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0.1
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "20/30",
+      "E2": "11/30",
+      "O16": "8/30",
+      "D1": "8/30",
+      "T6": "4/30",
+      "O8": "2/30",
+      "O11": "2/30",
+      "O5": "1/30",
+      "O1": "1/30",
+      "O12": "1/30",
+      "T10": "1/30"
+     },
+     "fidelity_mean": 4.07,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "69c1b95b8522835be8450425:112",
+       "quote": "صاحب کرمی که <unclear>هست</unclear> نانش",
+       "severity": "wrong_text",
+       "what": "The leaf reads «که نیست نانش» (who has no bread); «هست» (who has bread) reverses the meaning of the hemistich"
+      },
+      {
+       "page": "6af74a192464ad3ddc816cdf:114",
+       "quote": "یافته شود حروف اول تهجی است",
+       "severity": "misleads",
+       "what": "The leaf seems to read نشود (\"is not found\"), and the rule needs it: a letter found only in the first verse counts as 1, which is alef. The candidate's شود (\"is found\") drops the negation and reverses the example."
+      },
+      {
+       "page": "6af74b332464ad3ddc81c0a8:63",
+       "quote": "ز اشک چهرهٔ زردم",
+       "severity": "misleads",
+       "what": "The first word shows no teeth for ش. It reads more like زرنگ/زانک ('from the colour of my yellow face') than ز اشک."
+      }
+     ],
+     "cost": null,
+     "cost_per_usable_page": null,
+     "counts": true
+    },
+    "makhzan": {
+     "served": null,
+     "n": 30,
+     "books": 30,
+     "accept": "0/30",
+     "accept_rate": 0,
+     "accept_ci": {
+      "ci95": [
+       0,
+       0
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "30/30",
+     "wrong_text_ci": {
+      "ci95": [
+       1,
+       1
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "29/30",
+      "O5": "24/30",
+      "O1": "23/30",
+      "O7": "14/30",
+      "O4": "2/30",
+      "I4": "2/30",
+      "E2": "1/30",
+      "O12": "1/30",
+      "O2": "1/30",
+      "O11": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "29/30",
+      "O5": "24/30",
+      "O1": "23/30",
+      "O7": "19/30",
+      "O12": "15/30",
+      "O11": "14/30",
+      "E2": "8/30",
+      "T6": "3/30",
+      "O4": "3/30",
+      "I4": "2/30",
+      "O13": "1/30",
+      "O2": "1/30"
+     },
+     "fidelity_mean": 1.93,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6af74b572464ad3ddc81cabb:282",
+       "quote": "لذیع بردار جلیرا نوش از داع بردار",
+       "severity": "wrong_text",
+       "what": "garbled reading of 'خبر از پر زبال زاغ بردار / جگر را نوش از داغ بردار'"
+      },
+      {
+       "page": "6af74b572464ad3ddc81cabb:282",
+       "quote": "کانگاہ حروف قد مزن یغم جون شود اکناد دمر زن",
+       "severity": "wrong_text",
+       "what": "garbled and scrambled; the page has 'سوی آن کاه خسرو قدم زن / ز تیغم خون شود آنگاه دم زن'"
+      },
+      {
+       "page": "6af74b572464ad3ddc81cabb:282",
+       "quote": "نکر کب چون تر هرچشم نشیر خندک بمنار",
+       "severity": "wrong_text",
+       "what": "garbled; the page has 'شکر لب چون ز هر چشم شد سیر / خدنگ بیمارش کرد نخچیر'"
+      }
+     ],
+     "cost": null,
+     "cost_per_usable_page": null,
+     "counts": true
+    },
+    "makhzan>opus": {
+     "served": null,
+     "n": 30,
+     "books": 30,
+     "accept": "26/30",
+     "accept_rate": 0.87,
+     "accept_ci": {
+      "ci95": [
+       0.733,
+       0.967
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "3/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0.233
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "3/30"
+     },
+     "classes_k_of_n": {
+      "O6": "19/30",
+      "E2": "7/30",
+      "O12": "5/30",
+      "O16": "3/30",
+      "O8": "2/30",
+      "O5": "2/30",
+      "O7": "1/30",
+      "O10": "1/30",
+      "O4": "1/30"
+     },
+     "fidelity_mean": 4.17,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6ac5091f6d65b81ede1cfe42:146",
+       "quote": "<unclear>نهایت</unclear> و <unclear>[illegible — 2 words]</unclear> حال <unclear>[illegible — 2-3 words]</unclear>",
+       "severity": "wrong_text",
+       "what": "the last four lines are mostly unread or guessed, although the stained lines are partly legible (e.g. 'بیت و گلگونت … حال')"
+      },
+      {
+       "page": "6af74b252464ad3ddc81bc8e:39",
+       "quote": "زیور نمی‌باید از عالم اعراض بود",
+       "severity": "wrong_text",
+       "what": "page reads میباید ('should be'); candidate adds a negation, flipping the premise of the objection"
+      },
+      {
+       "page": "6af74b5f2464ad3ddc81ce4b:124",
+       "quote": "چون شب بلند خورشید درهم شکست",
+       "severity": "wrong_text",
+       "what": "The leaf reads «چون شب عقد خورشید درهم شکست», which the commentary repeats below; «بلند» is a misreading."
+      }
+     ],
+     "cost": null,
+     "cost_per_usable_page": null,
+     "counts": true
+    }
+   },
+   "paired": {
+    "two-read|makhzan": {
+     "n": 30,
+     "books": 30,
+     "both": 0,
+     "a_only": 25,
+     "b_only": 0,
+     "neither": 5
+    },
+    "two-read|makhzan>opus": {
+     "n": 30,
+     "books": 30,
+     "both": 23,
+     "a_only": 2,
+     "b_only": 3,
+     "neither": 2
+    }
+   }
+  }
+ },
+ "contain_candidates": []
+}

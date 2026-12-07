@@ -25,11 +25,11 @@
  * We SET it explicitly below. A failed CONCURRENTLY build leaves an INVALID
  * index; this script drops any such leftover before (re)building.
  */
-import pg from 'pg';
+import { newPgClient } from '../lib/pg-client.mjs';
 
 const url = process.env.SUPABASE_DB_URL;
 if (!url) { console.error('Missing SUPABASE_DB_URL'); process.exit(1); }
-const client = new pg.Client({ connectionString: url.replace(':6543/', ':5432/') });
+const client = newPgClient({ connectionString: url, direct: true });
 
 await client.connect();
 await client.query('SET statement_timeout = 0');

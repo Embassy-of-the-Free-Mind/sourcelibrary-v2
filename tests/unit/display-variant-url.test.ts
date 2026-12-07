@@ -11,6 +11,23 @@ describe('getBookThumbnailUrl: Munich IIIF covers', () => {
   });
 });
 
+describe('getBookThumbnailUrl: Internet Archive BookReader covers (v3#1203)', () => {
+  it("swaps a BookReader leaf for the Archive's small item thumbnail", () => {
+    expect(getBookThumbnailUrl({ thumbnail: 'https://archive.org/download/opusmagocabbalis00well/page/n5/full/full/0/default.jpg' }))
+      .toBe('https://archive.org/services/img/opusmagocabbalis00well');
+  });
+  it("shows no cover for a Google scan, whose item thumbnail is Google's notice sheet", () => {
+    expect(getBookThumbnailUrl({ thumbnail: 'https://archive.org/download/bub_gb_Xk1cAAAAcAAJ/page/n8/full/full/0/default.jpg' })).toBeNull();
+    expect(getBookThumbnailUrl({ image_display: 'https://archive.org/download/dieheiligeschrif00luthgoog/page/n0/full/pct:15/0/default.jpg' })).toBeNull();
+  });
+  it('does not take an identifier that only mentions goog or bub for a Google scan', () => {
+    expect(getBookThumbnailUrl({ thumbnail: 'https://archive.org/download/googlebooksstudy00smit/page/n3/full/full/0/default.jpg' }))
+      .toBe('https://archive.org/services/img/googlebooksstudy00smit');
+    expect(getBookThumbnailUrl({ thumbnail: 'https://archive.org/download/bubonicplague00smit/page/n3/full/full/0/default.jpg' }))
+      .toBe('https://archive.org/services/img/bubonicplague00smit');
+  });
+});
+
 const R2 = 'https://images.sourcelibrary.org';
 
 describe('toDisplayVariantUrl (#6092)', () => {

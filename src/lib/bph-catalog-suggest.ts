@@ -14,18 +14,30 @@
 
 import { levenshtein } from '@/lib/fuzzy';
 import { normalizeBphSearchText } from '@/lib/text-normalize';
+import {
+  BPH_NAME_FIELD_COLUMNS,
+  bphFewerWordQueries,
+  hasBphNarrowing,
+  withoutBphNarrowing,
+  type BphFilters,
+} from '@/lib/bph-catalog-filters';
 
 /**
  * Public columns only. `search_norm` feeds a public box and deliberately leaves
  * out staff notes, prices and workflow fields, because a match would disclose
  * them (scripts/migration/expand-bph-search-norm.sql). A suggestion discloses
- * the word itself, so this list must stay a subset of the public fields.
+ * the word itself, so this list must stay a subset of the columns named there;
+ * tests/unit/bph-catalog-suggest.test.ts reads that file and checks it.
+ *
+ * Every name field of the Advanced form is here by construction, plus the full
+ * title and the subject keywords. Free-text notes (remarks, bibliography) are
+ * left out on purpose: measured on 30 days of failed searches (2026-11-25) they
+ * corrected none that the name fields did not, and more words mean more wrong
+ * corrections.
  */
-export const BPH_VOCABULARY_COLUMNS = [
-  'title', 'full_title', 'parallel_title', 'uniform_title',
-  'author', 'variant_author', 'pseudonym', 'editor',
-  'place', 'keywords',
-] as const;
+export const BPH_VOCABULARY_COLUMNS: readonly string[] = [
+  ...new Set<string>([...Object.values(BPH_NAME_FIELD_COLUMNS).flat(), 'full_title', 'keywords']),
+];
 
 /** Words shorter than this are never in the vocabulary. */
 const MIN_WORD_LENGTH = 4;
@@ -154,4 +166,80 @@ export function suggestBphQueries(query: string, vocabulary: BphVocabulary, limi
     );
   }
   return [...candidates];
+}
+
+/** A search that would find something where the reader's search found nothing. */
+export interface BphWiderSearch {
+  /** Works holding the same words once the reader's filters are off; null when no filter is on or none do. */
+  unfilteredTotal: number | null;
+  /** A corrected spelling that finds something, and whether only outside the reader's filters. */
+  suggestion: string | null;
+  suggestionOutsideFilters: boolean;
+  /** How many works `suggestion` finds; 0 when there is none. */
+  total: number;
+  /** The search with one word left out, most specific first. */
+  fewerWords: Array<{ query: string; without: string; total: number; outsideFilters: boolean }>;
+}
+
+const NOTHING_WIDER: BphWiderSearch = {
+  unfilteredTotal: null,
+  suggestion: null,
+  suggestionOutsideFilters: false,
+  total: 0,
+  fewerWords: [],
+};
+
+/** At most this many one-word-fewer searches are offered. */
+const MAX_FEWER_WORD_OFFERS = 2;
+
+/**
+ * What to offer after a search that found nothing. One thing is changed at a
+ * time, the smallest change first, and the first that finds something is the
+ * answer: the filters, then the spelling, then one word. Each offer was counted,
+ * so no link leads to another empty page.
+ *
+ * Measured on 30 days of failed catalogue searches (1,123, 2026-11-25): in 39% the
+ * catalogue held the words and a filter hid them (mostly the digitised-only view),
+ * in 15% a spelling was correctable, in 18% one word was the obstacle. Before
+ * #984 only the spelling case was answered.
+ *
+ * `count` runs the real search and returns its total. `vocabulary` is a function
+ * because loading it reads the whole table and the first step does not need it.
+ */
+export async function widerBphSearch(
+  filters: BphFilters,
+  vocabulary: () => Promise<BphVocabulary>,
+  count: (filters: BphFilters) => Promise<number>,
+): Promise<BphWiderSearch> {
+  const narrowed = hasBphNarrowing(filters);
+  const open = withoutBphNarrowing(filters);
+
+  if (narrowed) {
+    const unfilteredTotal = await count(open);
+    if (unfilteredTotal > 0) return { ...NOTHING_WIDER, unfilteredTotal };
+  }
+
+  // Inside the reader's filters first; outside them only if that finds nothing.
+  const scopes = narrowed
+    ? [{ base: filters, outsideFilters: false }, { base: open, outsideFilters: true }]
+    : [{ base: filters, outsideFilters: false }];
+
+  const candidates = suggestBphQueries(filters.q, await vocabulary());
+  for (const { base, outsideFilters } of scopes) {
+    for (const suggestion of candidates) {
+      const total = await count({ ...base, q: suggestion });
+      if (total > 0) return { ...NOTHING_WIDER, suggestion, suggestionOutsideFilters: outsideFilters, total };
+    }
+  }
+
+  const fewer = bphFewerWordQueries(filters.q);
+  for (const { base, outsideFilters } of scopes) {
+    const counted = await Promise.all(
+      fewer.map(async (c) => ({ ...c, total: await count({ ...base, q: c.query }), outsideFilters })),
+    );
+    const found = counted.filter((c) => c.total > 0).sort((a, b) => a.total - b.total);
+    if (found.length > 0) return { ...NOTHING_WIDER, fewerWords: found.slice(0, MAX_FEWER_WORD_OFFERS) };
+  }
+
+  return NOTHING_WIDER;
 }

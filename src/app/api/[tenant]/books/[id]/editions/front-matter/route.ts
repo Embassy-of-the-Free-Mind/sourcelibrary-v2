@@ -7,6 +7,7 @@ import { resolveTenantId } from '@/lib/tenant-context';
 import { resolveImprintPlace } from '@/lib/imprint';
 import { getGeminiClient } from '@/lib/gemini-client';
 import { getBookIndexFields, type BookIndexProjectionField } from '@/lib/book-index';
+import { citableUstcId } from '@/lib/ustc-citation';
 
 /** What buildBookContext reads off `book.index` (#5184). */
 const FRONT_MATTER_INDEX_FIELDS: readonly BookIndexProjectionField[] = ['bookSummary', 'people', 'concepts'];
@@ -131,7 +132,7 @@ function buildBookContext(book: Book, pages: Page[]): string {
   const imprintPlace = resolveImprintPlace(book)?.display; // family resolver, #4043
   if (imprintPlace) parts.push(`Place of publication: ${imprintPlace}`);
   if (book.publisher) parts.push(`Printer/Publisher: ${book.publisher}`);
-  if (book.ustc_id) parts.push(`USTC catalog number: ${book.ustc_id}`);
+  if (citableUstcId(book)) parts.push(`USTC catalog number: ${citableUstcId(book)}`); // edition-verified only (#1685)
   if (bookAny.is_first_translation) parts.push('NOTE: This is believed to be the FIRST English translation of this work.');
   if (bookAny.ia_identifier) parts.push(`Source scan: Internet Archive (${bookAny.ia_identifier})`);
 

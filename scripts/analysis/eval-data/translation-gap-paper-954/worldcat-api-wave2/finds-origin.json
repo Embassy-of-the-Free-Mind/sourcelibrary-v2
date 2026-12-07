@@ -1,0 +1,33 @@
+{
+ "note": "Origin of each wave-2 negative the Opus verify step judged 'translated', by the paper's own tags (N: written in the frame edition's language; V: the frame edition is itself a translation from a third language; E: the frame edition is a translation from English; X: not this work after all). Set on 2026-11-27 after opening the evidence again (pages fetched and searched by this job, not taken from the verify row). The tag does not record extent: IT533 and FR096 are excerpts, which the paper's headline (whole or a substantial part) would not count; summary.json gives the rate with and without them.",
+ "FR060": {
+  "origin": "N",
+  "extent": "complete",
+  "url": "https://dn720404.ca.archive.org/0/items/bim_early-english-books-1641-1700_the-french-kings-declar_louis-xiv-king-of-franc_1695/bim_early-english-books-1641-1700_the-french-kings-declar_louis-xiv-king-of-franc_1695_djvu.txt",
+  "why": "The OCR of The French King's Declaration for settling the general poll-tax (London: Richard Baldwin, 1695) carries 'TARIF, A Bill of Rates, containing the Distribution of the Classis ... of the General Poll-Tax', the classes listed one by one; a French royal tariff, written in French, translated in full inside a book catalogued under the Declaration's title."
+ },
+ "SP019": {
+  "origin": "N",
+  "extent": "complete",
+  "url": "https://bibbase.org/network/publication/anonymous-thetheaterofiaponiasconstancyinwhichanhundredandeighteenegloriousmartyrssuffereddeathforchristintheyeareofourlord1622alsoabrieferelationofthemanyandwonderfullmiraclesithathpleasedgodlatelytoworkebythemeritsandintercessionofsignatiusfounderofthesocietyofiesusatmunebregaatowneinspayneinthemonethsofaprillandmayoftheyeare1623bothfaithfullytranslatedoutofspanishoriginallslatelyprintedatmadrid-1624",
+  "why": "The Theater of Iaponia's Constancy (Saint-Omer, 1624) is catalogued with 'Also a briefe relation of the many and wonderfull miracles ... of S. Ignatius ... at Munebrega a towne in Spayne, in the monethes of Aprill and May of the yeare 1623. Both faithfully translated out of Spanish originalls lately printed at Madrid' (NDL record of the 1972 Scolar reprint confirms the translation from Spanish); a Spanish relation, catalogued in English under the other work's title. Andrade is not named in the English."
+ },
+ "IT533": {
+  "origin": "N",
+  "extent": "excerpt",
+  "url": "https://bridwell.omeka.net/exhibits/show/heresyerror/savonarola/ruthsermon2",
+  "why": "Bridwell describes the Venice 1520 Arrivabene 'Prediche ... per tutto lanno' as holding the Ruth sermons (the 1540 reprint is 'sermons on the Books of Ruth and Micah'); Selected Writings of Girolamo Savonarola (Yale, 2006; archive.org) translates from the Italian one sermon of that cycle, 'Ruth and Micheas, Sermon XXVIII, The Art of Dying Well' (2 November 1496). Preached in Italian. That Sermon XXVIII is in the 1520 edition is inferred from the editions' title (sermons for the whole year) and the 1540 reprint's contents; no page opened lists the 1520 contents. One sermon of the cycle, so an excerpt either way."
+ },
+ "FR096": {
+  "origin": "N",
+  "extent": "excerpt",
+  "url": "https://sanmin.com.tw/product/index/002014034",
+  "why": "Norman R. Shapiro, French Women Poets of Nine Centuries (Johns Hopkins, 2008), bilingual, lists Antoinette Deshoulières among its poets, so it gives English for some of her poems; which poems, and how many, no page opened shows. Written in French; a selection inside an anthology, so an excerpt."
+ },
+ "G199": {
+  "origin": "V",
+  "extent": "complete",
+  "url": "https://openlibrary.org/books/OL25022862M",
+  "why": "The 1540 'Biblia sacrosancta ... juxta vulgatam' is the Latin Vulgate, itself a translation from Hebrew and Greek; the Dumbarton Oaks Vulgate Bible (Douay-Rheims, Harvard 2010-13) is its English. The Ames name on the record is not an author."
+ }
+}

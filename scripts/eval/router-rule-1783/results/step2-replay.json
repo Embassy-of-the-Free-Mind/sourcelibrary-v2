@@ -1,0 +1,2082 @@
+[
+ {
+  "source": "rules.json",
+  "cell": "latin-lite",
+  "routes": [
+   "haiku-read@1",
+   "agy-h4-low@4-read"
+  ],
+  "n": 32,
+  "books": 32,
+  "both": 11,
+  "a_only": 0,
+  "b_only": 16,
+  "neither": 5,
+  "reference": "agy-h4-low@4-read",
+  "candidate": "haiku-read@1",
+  "acc_ref": 0.844,
+  "acc_cand": 0.344,
+  "arms": {
+   "a": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 1.0,
+    "HOLD": 0.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 1.0,
+    "HOLD": 0.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "latin-lite",
+  "routes": [
+   "haiku-read@1",
+   "agy-flash-low-read"
+  ],
+  "n": 14,
+  "books": 14,
+  "both": 10,
+  "a_only": 0,
+  "b_only": 3,
+  "neither": 1,
+  "reference": "agy-flash-low-read",
+  "candidate": "haiku-read@1",
+  "acc_ref": 0.929,
+  "acc_cand": 0.714,
+  "arms": {
+   "a": {
+    "PASS": 0.011,
+    "WORSE": 0.0,
+    "HOLD": 0.989
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "latin-lite",
+  "routes": [
+   "lite>sonnet",
+   "lite"
+  ],
+  "n": 20,
+  "books": 20,
+  "both": 4,
+  "a_only": 7,
+  "b_only": 1,
+  "neither": 8,
+  "reference": "lite>sonnet",
+  "candidate": "lite",
+  "acc_ref": 0.55,
+  "acc_cand": 0.25,
+  "arms": {
+   "a": {
+    "PASS": 0.028,
+    "WORSE": 0.0,
+    "HOLD": 0.972
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.043,
+    "HOLD": 0.957
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 1.0,
+    "HOLD": 0.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "latin-flash3",
+  "routes": [
+   "haiku-read@1",
+   "agy-h4-low@4-read"
+  ],
+  "n": 28,
+  "books": 28,
+  "both": 16,
+  "a_only": 2,
+  "b_only": 10,
+  "neither": 0,
+  "reference": "agy-h4-low@4-read",
+  "candidate": "haiku-read@1",
+  "acc_ref": 0.929,
+  "acc_cand": 0.643,
+  "arms": {
+   "a": {
+    "PASS": 0.054,
+    "WORSE": 0.0,
+    "HOLD": 0.946
+   },
+   "a90": {
+    "PASS": 0.002,
+    "WORSE": 0.0,
+    "HOLD": 0.998
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.21,
+    "HOLD": 0.79
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.615,
+    "HOLD": 0.385
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "latin-flash3",
+  "routes": [
+   "sonnet-read",
+   "3flash"
+  ],
+  "n": 30,
+  "books": 30,
+  "both": 19,
+  "a_only": 6,
+  "b_only": 2,
+  "neither": 3,
+  "reference": "sonnet-read",
+  "candidate": "3flash",
+  "acc_ref": 0.833,
+  "acc_cand": 0.7,
+  "arms": {
+   "a": {
+    "PASS": 0.368,
+    "WORSE": 0.0,
+    "HOLD": 0.632
+   },
+   "a90": {
+    "PASS": 0.02,
+    "WORSE": 0.0,
+    "HOLD": 0.98
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.121,
+    "HOLD": 0.879
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "latin-tr-first",
+  "routes": [
+   "agy-h4-low@1",
+   "agy-flash-low@1"
+  ],
+  "n": 15,
+  "books": 15,
+  "both": 11,
+  "a_only": 1,
+  "b_only": 0,
+  "neither": 3,
+  "reference": "agy-h4-low@1",
+  "candidate": "agy-flash-low@1",
+  "acc_ref": 0.8,
+  "acc_cand": 0.733,
+  "arms": {
+   "a": {
+    "PASS": 1.0,
+    "WORSE": 0.0,
+    "HOLD": 0.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "latin-tr-first",
+  "routes": [
+   "agy-flash-low@4",
+   "flash-lite"
+  ],
+  "n": 30,
+  "books": 30,
+  "both": 10,
+  "a_only": 6,
+  "b_only": 1,
+  "neither": 13,
+  "reference": "agy-flash-low@4",
+  "candidate": "flash-lite",
+  "acc_ref": 0.533,
+  "acc_cand": 0.367,
+  "arms": {
+   "a": {
+    "PASS": 0.204,
+    "WORSE": 0.0,
+    "HOLD": 0.796
+   },
+   "a90": {
+    "PASS": 0.008,
+    "WORSE": 0.0,
+    "HOLD": 0.992
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.001,
+    "HOLD": 0.999
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.303,
+    "HOLD": 0.697
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "german-tr-first",
+  "routes": [
+   "agy-h4-low@1",
+   "agy-flash-low@1"
+  ],
+  "n": 15,
+  "books": 15,
+  "both": 11,
+  "a_only": 3,
+  "b_only": 0,
+  "neither": 1,
+  "reference": "agy-h4-low@1",
+  "candidate": "agy-flash-low@1",
+  "acc_ref": 0.933,
+  "acc_cand": 0.733,
+  "arms": {
+   "a": {
+    "PASS": 0.022,
+    "WORSE": 0.0,
+    "HOLD": 0.978
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "german-tr-first",
+  "routes": [
+   "agy-flash-low@4",
+   "flash-lite"
+  ],
+  "n": 30,
+  "books": 30,
+  "both": 18,
+  "a_only": 4,
+  "b_only": 2,
+  "neither": 6,
+  "reference": "agy-flash-low@4",
+  "candidate": "flash-lite",
+  "acc_ref": 0.733,
+  "acc_cand": 0.667,
+  "arms": {
+   "a": {
+    "PASS": 0.729,
+    "WORSE": 0.0,
+    "HOLD": 0.271
+   },
+   "a90": {
+    "PASS": 0.071,
+    "WORSE": 0.0,
+    "HOLD": 0.929
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.026,
+    "HOLD": 0.974
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "italian-tr-first",
+  "routes": [
+   "agy-h4-low@1",
+   "agy-flash-low@1"
+  ],
+  "n": 10,
+  "books": 10,
+  "both": 10,
+  "a_only": 0,
+  "b_only": 0,
+  "neither": 0,
+  "reference": "agy-h4-low@1",
+  "candidate": "agy-flash-low@1",
+  "acc_ref": 1.0,
+  "acc_cand": 1.0,
+  "arms": {
+   "a": {
+    "PASS": 1.0,
+    "WORSE": 0.0,
+    "HOLD": 0.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "italian-tr-first",
+  "routes": [
+   "agy-flash-low@4",
+   "flash-lite"
+  ],
+  "n": 23,
+  "books": 23,
+  "both": 12,
+  "a_only": 5,
+  "b_only": 1,
+  "neither": 5,
+  "reference": "agy-flash-low@4",
+  "candidate": "flash-lite",
+  "acc_ref": 0.739,
+  "acc_cand": 0.565,
+  "arms": {
+   "a": {
+    "PASS": 0.182,
+    "WORSE": 0.0,
+    "HOLD": 0.818
+   },
+   "a90": {
+    "PASS": 0.001,
+    "WORSE": 0.0,
+    "HOLD": 0.999
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.115,
+    "HOLD": 0.885
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "french-tr-first",
+  "routes": [
+   "agy-h4-low@1",
+   "agy-flash-low@1"
+  ],
+  "n": 10,
+  "books": 10,
+  "both": 9,
+  "a_only": 0,
+  "b_only": 1,
+  "neither": 0,
+  "reference": "agy-flash-low@1",
+  "candidate": "agy-h4-low@1",
+  "acc_ref": 1.0,
+  "acc_cand": 0.9,
+  "arms": {
+   "a": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "french-tr-first",
+  "routes": [
+   "agy-flash-low@4",
+   "flash-lite"
+  ],
+  "n": 30,
+  "books": 30,
+  "both": 15,
+  "a_only": 5,
+  "b_only": 2,
+  "neither": 8,
+  "reference": "agy-flash-low@4",
+  "candidate": "flash-lite",
+  "acc_ref": 0.667,
+  "acc_cand": 0.567,
+  "arms": {
+   "a": {
+    "PASS": 0.521,
+    "WORSE": 0.0,
+    "HOLD": 0.479
+   },
+   "a90": {
+    "PASS": 0.022,
+    "WORSE": 0.0,
+    "HOLD": 0.978
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.054,
+    "HOLD": 0.946
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "chinese-flash3",
+  "routes": [
+   "sonnet-read",
+   "3flash"
+  ],
+  "n": 20,
+  "books": 20,
+  "both": 1,
+  "a_only": 6,
+  "b_only": 1,
+  "neither": 12,
+  "reference": "sonnet-read",
+  "candidate": "3flash",
+  "acc_ref": 0.35,
+  "acc_cand": 0.1,
+  "arms": {
+   "a": {
+    "PASS": 0.047,
+    "WORSE": 0.0,
+    "HOLD": 0.953
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.007,
+    "HOLD": 0.993
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 1.0,
+    "HOLD": 0.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "english-lite",
+  "routes": [
+   "haiku-read@1",
+   "agy-h4-low@4-read"
+  ],
+  "n": 60,
+  "books": 60,
+  "both": 46,
+  "a_only": 4,
+  "b_only": 7,
+  "neither": 3,
+  "reference": "agy-h4-low@4-read",
+  "candidate": "haiku-read@1",
+  "acc_ref": 0.883,
+  "acc_cand": 0.833,
+  "arms": {
+   "a": {
+    "PASS": 1.0,
+    "WORSE": 0.0,
+    "HOLD": 0.0
+   },
+   "a90": {
+    "PASS": 0.188,
+    "WORSE": 0.0,
+    "HOLD": 0.812
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.002,
+    "WORSE": 0.061,
+    "HOLD": 0.937
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "latin-blank",
+  "routes": [
+   "pero>agy-flash-low@4-written",
+   "pero>agy-flash-low-written"
+  ],
+  "n": 15,
+  "books": 15,
+  "both": 14,
+  "a_only": 0,
+  "b_only": 1,
+  "neither": 0,
+  "reference": "pero>agy-flash-low-written",
+  "candidate": "pero>agy-flash-low@4-written",
+  "acc_ref": 1.0,
+  "acc_cand": 0.933,
+  "arms": {
+   "a": {
+    "PASS": 1.0,
+    "WORSE": 0.0,
+    "HOLD": 0.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "german-blank",
+  "routes": [
+   "agy-flash-low@8-written",
+   "agy-flash-low@4-written"
+  ],
+  "n": 21,
+  "books": 21,
+  "both": 17,
+  "a_only": 0,
+  "b_only": 1,
+  "neither": 3,
+  "reference": "agy-flash-low@4-written",
+  "candidate": "agy-flash-low@8-written",
+  "acc_ref": 0.857,
+  "acc_cand": 0.81,
+  "arms": {
+   "a": {
+    "PASS": 1.0,
+    "WORSE": 0.0,
+    "HOLD": 0.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "german-blank",
+  "routes": [
+   "lighton-written",
+   "agy-flash-low@4-written"
+  ],
+  "n": 24,
+  "books": 24,
+  "both": 9,
+  "a_only": 1,
+  "b_only": 12,
+  "neither": 2,
+  "reference": "agy-flash-low@4-written",
+  "candidate": "lighton-written",
+  "acc_ref": 0.875,
+  "acc_cand": 0.417,
+  "arms": {
+   "a": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.957,
+    "HOLD": 0.043
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 1.0,
+    "HOLD": 0.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "german-blank",
+  "routes": [
+   "pero-written",
+   "agy-flash-low@4-written"
+  ],
+  "n": 23,
+  "books": 23,
+  "both": 7,
+  "a_only": 2,
+  "b_only": 13,
+  "neither": 1,
+  "reference": "agy-flash-low@4-written",
+  "candidate": "pero-written",
+  "acc_ref": 0.87,
+  "acc_cand": 0.391,
+  "arms": {
+   "a": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.638,
+    "HOLD": 0.362
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 1.0,
+    "HOLD": 0.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "german-blank",
+  "routes": [
+   "lighton>agy-flash-low@4-written",
+   "agy-flash-low@4-written"
+  ],
+  "n": 20,
+  "books": 20,
+  "both": 13,
+  "a_only": 2,
+  "b_only": 4,
+  "neither": 1,
+  "reference": "agy-flash-low@4-written",
+  "candidate": "lighton>agy-flash-low@4-written",
+  "acc_ref": 0.85,
+  "acc_cand": 0.75,
+  "arms": {
+   "a": {
+    "PASS": 0.377,
+    "WORSE": 0.0,
+    "HOLD": 0.623
+   },
+   "a90": {
+    "PASS": 0.01,
+    "WORSE": 0.0,
+    "HOLD": 0.99
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "german-blank",
+  "routes": [
+   "pero>agy-flash-low@4-written",
+   "agy-flash-low@4-written"
+  ],
+  "n": 19,
+  "books": 19,
+  "both": 13,
+  "a_only": 1,
+  "b_only": 5,
+  "neither": 0,
+  "reference": "agy-flash-low@4-written",
+  "candidate": "pero>agy-flash-low@4-written",
+  "acc_ref": 0.947,
+  "acc_cand": 0.737,
+  "arms": {
+   "a": {
+    "PASS": 0.082,
+    "WORSE": 0.0,
+    "HOLD": 0.918
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "german-blank",
+  "routes": [
+   "agy-flash-low@4-written",
+   "agy-flash-low@4>agy-flash-low-written"
+  ],
+  "n": 44,
+  "books": 44,
+  "both": 41,
+  "a_only": 1,
+  "b_only": 2,
+  "neither": 0,
+  "reference": "agy-flash-low@4>agy-flash-low-written",
+  "candidate": "agy-flash-low@4-written",
+  "acc_ref": 0.977,
+  "acc_cand": 0.955,
+  "arms": {
+   "a": {
+    "PASS": 1.0,
+    "WORSE": 0.0,
+    "HOLD": 0.0
+   },
+   "a90": {
+    "PASS": 0.254,
+    "WORSE": 0.0,
+    "HOLD": 0.746
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "german-blank",
+  "routes": [
+   "agy-flash-low@4>agy-flash-low@4-written",
+   "agy-flash-low@4>agy-flash-low-written"
+  ],
+  "n": 20,
+  "books": 20,
+  "both": 20,
+  "a_only": 0,
+  "b_only": 0,
+  "neither": 0,
+  "reference": "agy-flash-low@4>agy-flash-low@4-written",
+  "candidate": "agy-flash-low@4>agy-flash-low-written",
+  "acc_ref": 1.0,
+  "acc_cand": 1.0,
+  "arms": {
+   "a": {
+    "PASS": 1.0,
+    "WORSE": 0.0,
+    "HOLD": 0.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "german-blank",
+  "routes": [
+   "agy-flash-low@4>agy-flash-low@4-written",
+   "agy-flash-low@4-written"
+  ],
+  "n": 20,
+  "books": 20,
+  "both": 19,
+  "a_only": 1,
+  "b_only": 0,
+  "neither": 0,
+  "reference": "agy-flash-low@4>agy-flash-low@4-written",
+  "candidate": "agy-flash-low@4-written",
+  "acc_ref": 1.0,
+  "acc_cand": 0.95,
+  "arms": {
+   "a": {
+    "PASS": 1.0,
+    "WORSE": 0.0,
+    "HOLD": 0.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "german-blank-fraktur",
+  "routes": [
+   "agy-flash-low@8-written",
+   "agy-flash-low@4-written"
+  ],
+  "n": 14,
+  "books": 14,
+  "both": 11,
+  "a_only": 0,
+  "b_only": 1,
+  "neither": 2,
+  "reference": "agy-flash-low@4-written",
+  "candidate": "agy-flash-low@8-written",
+  "acc_ref": 0.857,
+  "acc_cand": 0.786,
+  "arms": {
+   "a": {
+    "PASS": 0.304,
+    "WORSE": 0.0,
+    "HOLD": 0.696
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "german-blank-fraktur",
+  "routes": [
+   "lighton-written",
+   "agy-flash-low@4-written"
+  ],
+  "n": 15,
+  "books": 15,
+  "both": 2,
+  "a_only": 0,
+  "b_only": 11,
+  "neither": 2,
+  "reference": "agy-flash-low@4-written",
+  "candidate": "lighton-written",
+  "acc_ref": 0.867,
+  "acc_cand": 0.133,
+  "arms": {
+   "a": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 1.0,
+    "HOLD": 0.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "german-blank-fraktur",
+  "routes": [
+   "pero-written",
+   "agy-flash-low@4-written"
+  ],
+  "n": 15,
+  "books": 15,
+  "both": 1,
+  "a_only": 1,
+  "b_only": 12,
+  "neither": 1,
+  "reference": "agy-flash-low@4-written",
+  "candidate": "pero-written",
+  "acc_ref": 0.867,
+  "acc_cand": 0.133,
+  "arms": {
+   "a": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 1.0,
+    "HOLD": 0.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "german-blank-fraktur",
+  "routes": [
+   "lighton>agy-flash-low@4-written",
+   "agy-flash-low@4-written"
+  ],
+  "n": 11,
+  "books": 11,
+  "both": 7,
+  "a_only": 1,
+  "b_only": 2,
+  "neither": 1,
+  "reference": "agy-flash-low@4-written",
+  "candidate": "lighton>agy-flash-low@4-written",
+  "acc_ref": 0.818,
+  "acc_cand": 0.727,
+  "arms": {
+   "a": {
+    "PASS": 0.164,
+    "WORSE": 0.0,
+    "HOLD": 0.836
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "german-blank-fraktur",
+  "routes": [
+   "pero>agy-flash-low@4-written",
+   "agy-flash-low@4-written"
+  ],
+  "n": 12,
+  "books": 12,
+  "both": 7,
+  "a_only": 1,
+  "b_only": 4,
+  "neither": 0,
+  "reference": "agy-flash-low@4-written",
+  "candidate": "pero>agy-flash-low@4-written",
+  "acc_ref": 0.917,
+  "acc_cand": 0.667,
+  "arms": {
+   "a": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "german-blank-fraktur",
+  "routes": [
+   "kraken-written",
+   "agy-flash-low@4-written"
+  ],
+  "n": 15,
+  "books": 15,
+  "both": 0,
+  "a_only": 0,
+  "b_only": 13,
+  "neither": 2,
+  "reference": "agy-flash-low@4-written",
+  "candidate": "kraken-written",
+  "acc_ref": 0.867,
+  "acc_cand": 0.0,
+  "arms": {
+   "a": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 1.0,
+    "HOLD": 0.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "german-blank-fraktur",
+  "routes": [
+   "kraken>agy-flash-low@4-written",
+   "agy-flash-low@4-written"
+  ],
+  "n": 2,
+  "books": 2,
+  "both": 0,
+  "a_only": 0,
+  "b_only": 1,
+  "neither": 1,
+  "reference": "agy-flash-low@4-written",
+  "candidate": "kraken>agy-flash-low@4-written",
+  "acc_ref": 0.5,
+  "acc_cand": 0.0,
+  "arms": {
+   "a": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "german-blank-antiqua",
+  "routes": [
+   "agy-flash-low@8-written",
+   "agy-flash-low@4-written"
+  ],
+  "n": 7,
+  "books": 7,
+  "both": 6,
+  "a_only": 0,
+  "b_only": 0,
+  "neither": 1,
+  "reference": "agy-flash-low@8-written",
+  "candidate": "agy-flash-low@4-written",
+  "acc_ref": 0.857,
+  "acc_cand": 0.857,
+  "arms": {
+   "a": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "german-blank-antiqua",
+  "routes": [
+   "lighton-written",
+   "agy-flash-low@4-written"
+  ],
+  "n": 9,
+  "books": 9,
+  "both": 7,
+  "a_only": 1,
+  "b_only": 1,
+  "neither": 0,
+  "reference": "lighton-written",
+  "candidate": "agy-flash-low@4-written",
+  "acc_ref": 0.889,
+  "acc_cand": 0.889,
+  "arms": {
+   "a": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "german-blank-antiqua",
+  "routes": [
+   "pero-written",
+   "agy-flash-low@4-written"
+  ],
+  "n": 8,
+  "books": 8,
+  "both": 6,
+  "a_only": 1,
+  "b_only": 1,
+  "neither": 0,
+  "reference": "pero-written",
+  "candidate": "agy-flash-low@4-written",
+  "acc_ref": 0.875,
+  "acc_cand": 0.875,
+  "arms": {
+   "a": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "german-blank-antiqua",
+  "routes": [
+   "lighton>agy-flash-low@4-written",
+   "agy-flash-low@4-written"
+  ],
+  "n": 9,
+  "books": 9,
+  "both": 6,
+  "a_only": 1,
+  "b_only": 2,
+  "neither": 0,
+  "reference": "agy-flash-low@4-written",
+  "candidate": "lighton>agy-flash-low@4-written",
+  "acc_ref": 0.889,
+  "acc_cand": 0.778,
+  "arms": {
+   "a": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "german-blank-antiqua",
+  "routes": [
+   "pero>agy-flash-low@4-written",
+   "agy-flash-low@4-written"
+  ],
+  "n": 7,
+  "books": 7,
+  "both": 6,
+  "a_only": 0,
+  "b_only": 1,
+  "neither": 0,
+  "reference": "agy-flash-low@4-written",
+  "candidate": "pero>agy-flash-low@4-written",
+  "acc_ref": 1.0,
+  "acc_cand": 0.857,
+  "arms": {
+   "a": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "french-blank",
+  "routes": [
+   "agy-flash-low@4-written",
+   "agy-flash-low-written"
+  ],
+  "n": 21,
+  "books": 21,
+  "both": 20,
+  "a_only": 1,
+  "b_only": 0,
+  "neither": 0,
+  "reference": "agy-flash-low@4-written",
+  "candidate": "agy-flash-low-written",
+  "acc_ref": 1.0,
+  "acc_cand": 0.952,
+  "arms": {
+   "a": {
+    "PASS": 1.0,
+    "WORSE": 0.0,
+    "HOLD": 0.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "persian-print",
+  "routes": [
+   "opus-read",
+   "strips"
+  ],
+  "n": 30,
+  "books": 30,
+  "both": 15,
+  "a_only": 3,
+  "b_only": 9,
+  "neither": 3,
+  "reference": "strips",
+  "candidate": "opus-read",
+  "acc_ref": 0.8,
+  "acc_cand": 0.6,
+  "arms": {
+   "a": {
+    "PASS": 0.21,
+    "WORSE": 0.0,
+    "HOLD": 0.79
+   },
+   "a90": {
+    "PASS": 0.002,
+    "WORSE": 0.0,
+    "HOLD": 0.998
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.034,
+    "HOLD": 0.966
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.248,
+    "HOLD": 0.752
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "persian-print",
+  "routes": [
+   "opus-read",
+   "two-read"
+  ],
+  "n": 30,
+  "books": 30,
+  "both": 16,
+  "a_only": 2,
+  "b_only": 9,
+  "neither": 3,
+  "reference": "two-read",
+  "candidate": "opus-read",
+  "acc_ref": 0.833,
+  "acc_cand": 0.6,
+  "arms": {
+   "a": {
+    "PASS": 0.117,
+    "WORSE": 0.0,
+    "HOLD": 0.883
+   },
+   "a90": {
+    "PASS": 0.003,
+    "WORSE": 0.0,
+    "HOLD": 0.997
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.077,
+    "HOLD": 0.923
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 1.0,
+    "HOLD": 0.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "persian-print",
+  "routes": [
+   "two-read",
+   "makhzan"
+  ],
+  "n": 30,
+  "books": 30,
+  "both": 0,
+  "a_only": 25,
+  "b_only": 0,
+  "neither": 5,
+  "reference": "two-read",
+  "candidate": "makhzan",
+  "acc_ref": 0.833,
+  "acc_cand": 0.0,
+  "arms": {
+   "a": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 1.0,
+    "HOLD": 0.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 1.0,
+    "HOLD": 0.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "persian-print",
+  "routes": [
+   "two-read",
+   "makhzan>opus"
+  ],
+  "n": 30,
+  "books": 30,
+  "both": 22,
+  "a_only": 3,
+  "b_only": 3,
+  "neither": 2,
+  "reference": "two-read",
+  "candidate": "makhzan>opus",
+  "acc_ref": 0.833,
+  "acc_cand": 0.833,
+  "arms": {
+   "a": {
+    "PASS": 1.0,
+    "WORSE": 0.0,
+    "HOLD": 0.0
+   },
+   "a90": {
+    "PASS": 0.242,
+    "WORSE": 0.0,
+    "HOLD": 0.758
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "persian-manuscript",
+  "routes": [
+   "opus-read",
+   "strips"
+  ],
+  "n": 30,
+  "books": 30,
+  "both": 15,
+  "a_only": 2,
+  "b_only": 8,
+  "neither": 5,
+  "reference": "strips",
+  "candidate": "opus-read",
+  "acc_ref": 0.767,
+  "acc_cand": 0.567,
+  "arms": {
+   "a": {
+    "PASS": 0.182,
+    "WORSE": 0.0,
+    "HOLD": 0.818
+   },
+   "a90": {
+    "PASS": 0.009,
+    "WORSE": 0.0,
+    "HOLD": 0.991
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.044,
+    "HOLD": 0.956
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 1.0,
+    "HOLD": 0.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "persian-manuscript",
+  "routes": [
+   "opus-read",
+   "two-read"
+  ],
+  "n": 30,
+  "books": 30,
+  "both": 14,
+  "a_only": 3,
+  "b_only": 11,
+  "neither": 2,
+  "reference": "two-read",
+  "candidate": "opus-read",
+  "acc_ref": 0.833,
+  "acc_cand": 0.567,
+  "arms": {
+   "a": {
+    "PASS": 0.1,
+    "WORSE": 0.0,
+    "HOLD": 0.9
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.159,
+    "HOLD": 0.841
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 1.0,
+    "HOLD": 0.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "persian-manuscript",
+  "routes": [
+   "two-read",
+   "makhzan"
+  ],
+  "n": 30,
+  "books": 30,
+  "both": 0,
+  "a_only": 25,
+  "b_only": 0,
+  "neither": 5,
+  "reference": "two-read",
+  "candidate": "makhzan",
+  "acc_ref": 0.833,
+  "acc_cand": 0.0,
+  "arms": {
+   "a": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 1.0,
+    "HOLD": 0.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 1.0,
+    "HOLD": 0.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "persian-manuscript",
+  "routes": [
+   "two-read",
+   "makhzan>opus"
+  ],
+  "n": 30,
+  "books": 30,
+  "both": 23,
+  "a_only": 2,
+  "b_only": 3,
+  "neither": 2,
+  "reference": "makhzan>opus",
+  "candidate": "two-read",
+  "acc_ref": 0.867,
+  "acc_cand": 0.833,
+  "arms": {
+   "a": {
+    "PASS": 1.0,
+    "WORSE": 0.0,
+    "HOLD": 0.0
+   },
+   "a90": {
+    "PASS": 0.104,
+    "WORSE": 0.0,
+    "HOLD": 0.896
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "rules.json",
+  "cell": "pali-tr",
+  "routes": [
+   "agy-h4-low@1",
+   "agy-flash-low@1"
+  ],
+  "n": 10,
+  "books": 10,
+  "both": 6,
+  "a_only": 1,
+  "b_only": 1,
+  "neither": 2,
+  "reference": "agy-h4-low@1",
+  "candidate": "agy-flash-low@1",
+  "acc_ref": 0.7,
+  "acc_cand": 0.7,
+  "arms": {
+   "a": {
+    "PASS": 1.0,
+    "WORSE": 0.0,
+    "HOLD": 0.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "production-pairs",
+  "cell": "latin-blank/print",
+  "routes": [
+   "agy-h4-low@4-written",
+   "haiku-read"
+  ],
+  "n": 9,
+  "books": 5,
+  "both": 3,
+  "a_only": 4,
+  "b_only": 0,
+  "neither": 2,
+  "reference": "agy-h4-low@4-written",
+  "candidate": "haiku-read",
+  "acc_ref": 0.778,
+  "acc_cand": 0.333,
+  "arms": {
+   "a": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "production-pairs",
+  "cell": "german-blank/print",
+  "routes": [
+   "agy-h4-low@4-written",
+   "haiku-read"
+  ],
+  "n": 3,
+  "books": 3,
+  "both": 0,
+  "a_only": 3,
+  "b_only": 0,
+  "neither": 0,
+  "reference": "agy-h4-low@4-written",
+  "candidate": "haiku-read",
+  "acc_ref": 1.0,
+  "acc_cand": 0.0,
+  "arms": {
+   "a": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "production-pairs",
+  "cell": "italian-cli-agy4",
+  "routes": [
+   "italian-cli-agy4:gemini-4-hydrogen-low+agy-cli",
+   "sonnet-translate@1"
+  ],
+  "n": 2,
+  "books": 1,
+  "both": 2,
+  "a_only": 0,
+  "b_only": 0,
+  "neither": 0,
+  "reference": "italian-cli-agy4:gemini-4-hydrogen-low+agy-cli",
+  "candidate": "sonnet-translate@1",
+  "acc_ref": 1.0,
+  "acc_cand": 1.0,
+  "arms": {
+   "a": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "production-pairs",
+  "cell": "latin-cli-agy4",
+  "routes": [
+   "latin-cli-agy4:gemini-4-hydrogen-low+agy-cli",
+   "sonnet-translate@1"
+  ],
+  "n": 26,
+  "books": 15,
+  "both": 23,
+  "a_only": 1,
+  "b_only": 0,
+  "neither": 2,
+  "reference": "latin-cli-agy4:gemini-4-hydrogen-low+agy-cli",
+  "candidate": "sonnet-translate@1",
+  "acc_ref": 0.923,
+  "acc_cand": 0.885,
+  "arms": {
+   "a": {
+    "PASS": 1.0,
+    "WORSE": 0.0,
+    "HOLD": 0.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "production-pairs",
+  "cell": "german-cli-agy4",
+  "routes": [
+   "german-cli-agy4:gemini-4-hydrogen-low+agy-cli",
+   "sonnet-translate@1"
+  ],
+  "n": 32,
+  "books": 17,
+  "both": 27,
+  "a_only": 2,
+  "b_only": 2,
+  "neither": 1,
+  "reference": "german-cli-agy4:gemini-4-hydrogen-low+agy-cli",
+  "candidate": "sonnet-translate@1",
+  "acc_ref": 0.906,
+  "acc_cand": 0.906,
+  "arms": {
+   "a": {
+    "PASS": 0.999,
+    "WORSE": 0.0,
+    "HOLD": 0.001
+   },
+   "a90": {
+    "PASS": 0.308,
+    "WORSE": 0.0,
+    "HOLD": 0.692
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ },
+ {
+  "source": "production-pairs",
+  "cell": "german-cli-agy4",
+  "routes": [
+   "german-cli-agy4:gemini-3.8-flash+agy-cli",
+   "sonnet-translate@1"
+  ],
+  "n": 2,
+  "books": 1,
+  "both": 1,
+  "a_only": 0,
+  "b_only": 1,
+  "neither": 0,
+  "reference": "sonnet-translate@1",
+  "candidate": "german-cli-agy4:gemini-3.8-flash+agy-cli",
+  "acc_ref": 1.0,
+  "acc_cand": 0.5,
+  "arms": {
+   "a": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "a90": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "b": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   },
+   "c": {
+    "PASS": 0.0,
+    "WORSE": 0.0,
+    "HOLD": 1.0
+   }
+  }
+ }
+]

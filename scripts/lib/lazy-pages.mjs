@@ -46,6 +46,7 @@ import { recountBook, VISIBLE_PAGE_MATCH } from './page-counts.mjs';
 import { getCanvases, extractCanvasImage } from '../iiif-discovery/lib/manifest-store.mjs';
 import { LAZY_PAGES_FILTER, isLazyPagesBook } from './pages-state.mjs';
 import { LEDGER_FIELD, ledgerFieldsFor } from './manifest-ledger.mjs';
+import { parseManifestBody } from './derived-manifest.mjs';
 
 export {
   PAGES_STATES, LAZY_STATES, LAZY_PAGES_FILTER, PAGES_MATERIALIZED_FILTER, isLazyPagesBook, initialPagesState,
@@ -137,12 +138,17 @@ async function defaultFetchManifest(url, { timeoutMs = 20_000 } = {}) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    const res = await fetch(url, {
+    // On a box, an e-rara manifest goes through the one door (scripts/lib/erara-fetch.mjs, v3#466). Imported only then:
+    // the app imports this file too, and on Vercel there is no box-wide state to share.
+    const viaDoor = !process.env.VERCEL && /(^|\.)e-rara\.ch$/i.test((() => { try { return new URL(url).hostname; } catch { return ''; } })());
+    const doFetch = viaDoor ? (await import('./erara-fetch.mjs')).eraraFetch : fetch;
+    const res = await doFetch(url, {
       headers: { 'User-Agent': USER_AGENT, Accept: 'application/json, application/ld+json' },
       signal: ctrl.signal,
     });
     if (!res.ok) throw new Error(`manifest HTTP ${res.status}`);
-    return await res.json();
+    // A library with no IIIF manifest stores its own image list here (#1873); this converts it.
+    return parseManifestBody(url, await res.text());
   } finally {
     clearTimeout(t);
   }

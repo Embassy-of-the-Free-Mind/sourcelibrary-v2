@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-13",
+  "kind": "improved",
+  "topic": "assistants",
+  "highlight": false,
+  "title": "Librarian: only the pages an answer cites",
+  "text": "Beside an answer, the Librarian page now shows the pages that answer cites, in place of everything its search touched.",
+  "href": "/librarian",
+  "linkLabel": "Ask the Librarian",
+  "pr": 255
+}

@@ -16,15 +16,11 @@ interface LayoutProps {
 
 export async function generateMetadata(props: LayoutProps): Promise<Metadata> {
   const base = await baseMetadata({ ...props, lang: 'nl' });
-  const { id, pageId } = await props.params;
-  const path = `/book/${id}/page/${pageId}`;
+  // robots, canonical and the hreflang alternates come from the base layout
+  // (readerPageSeo in src/lib/single-page-crawlers.ts): this twin is its own canonical
+  // while Googlebot and bingbot keep single pages, noindex once they do not (#1158).
   return {
     ...base,
-    alternates: {
-      ...(base.alternates || {}),
-      canonical: `/nl${path}`,
-      languages: { en: path, nl: `/nl${path}`, 'x-default': path },
-    },
     openGraph: { ...(base.openGraph || {}), locale: 'la_VA' },
   };
 }

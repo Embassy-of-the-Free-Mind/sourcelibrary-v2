@@ -1,0 +1,4774 @@
+{
+ "source": "PostHog EU project 148667, HogQL query API",
+ "exported": "2026-11-23",
+ "range": {
+  "from": "2026-03-01",
+  "to_exclusive": "2026-11-24"
+ },
+ "note": "Pageviews by referring domain and month, main site hosts. Domains with fewer than 5 pageviews over the whole period, IP addresses, localhost and preview deployments are folded into \"(other)\". \"$direct\" is no referrer. utm_source is the value in the landing URL, which is how ChatGPT traffic shows (it rarely sends a referrer).",
+ "reader_like": "device type Mobile, or a referring domain other than none and our own (the PH_READER rule in scripts/analytics/snapshot-metrics.mjs). Pageviews outside it are mostly automated desktop loads.",
+ "query": "select formatDateTime(toStartOfMonth(timestamp), '%Y-%m') ym, if(properties.$referring_domain in (select properties.$referring_domain from events where event = '$pageview' and timestamp >= '2026-03-01' and timestamp < '2026-11-24' and properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') group by 1 having count() >= 5), coalesce(properties.$referring_domain, ''), '(other)') referring_domain, coalesce(extract(properties.$current_url, '[?&]utm_source=([A-Za-z0-9_.-]+)'), '') utm_source, count() pageviews, countIf(properties.$device_type = 'Mobile') mobile_pageviews from events where event = '$pageview' and timestamp >= '2026-03-01' and timestamp < '2026-11-24' and properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') group by ym, referring_domain, utm_source order by ym, pageviews desc limit 30000",
+ "row_count": 680,
+ "rows": [
+  {
+   "ym": "2026-03",
+   "referring_domain": "$direct",
+   "utm_source": "",
+   "pageviews": 188,
+   "mobile_pageviews": 27
+  },
+  {
+   "ym": "2026-03",
+   "referring_domain": "(other)",
+   "utm_source": "",
+   "pageviews": 42,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-03",
+   "referring_domain": "sourcelibrary.org",
+   "utm_source": "",
+   "pageviews": 23,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-03",
+   "referring_domain": "www.bing.com",
+   "utm_source": "",
+   "pageviews": 17,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-03",
+   "referring_domain": "en.wikipedia.org",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 5
+  },
+  {
+   "ym": "2026-03",
+   "referring_domain": "l.instagram.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-03",
+   "referring_domain": "www.google.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "referring_domain": "$direct",
+   "utm_source": "",
+   "pageviews": 1977,
+   "mobile_pageviews": 285
+  },
+  {
+   "ym": "2026-04",
+   "referring_domain": "sourcelibrary.org",
+   "utm_source": "",
+   "pageviews": 344,
+   "mobile_pageviews": 41
+  },
+  {
+   "ym": "2026-04",
+   "referring_domain": "www.bing.com",
+   "utm_source": "",
+   "pageviews": 40,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-04",
+   "referring_domain": "(other)",
+   "utm_source": "",
+   "pageviews": 18,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-04",
+   "referring_domain": "accounts.google.com",
+   "utm_source": "",
+   "pageviews": 13,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-04",
+   "referring_domain": "duckduckgo.com",
+   "utm_source": "",
+   "pageviews": 12,
+   "mobile_pageviews": 9
+  },
+  {
+   "ym": "2026-04",
+   "referring_domain": "en.wikipedia.org",
+   "utm_source": "",
+   "pageviews": 7,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-04",
+   "referring_domain": "$direct",
+   "utm_source": "copilot.com",
+   "pageviews": 5,
+   "mobile_pageviews": 5
+  },
+  {
+   "ym": "2026-04",
+   "referring_domain": "www.google.com",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-04",
+   "referring_domain": "www.facebook.com",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "referring_domain": "l.instagram.com",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 5
+  },
+  {
+   "ym": "2026-04",
+   "referring_domain": "$direct",
+   "utm_source": "chatgpt.com",
+   "pageviews": 4,
+   "mobile_pageviews": 4
+  },
+  {
+   "ym": "2026-04",
+   "referring_domain": "www.ecosia.org",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-04",
+   "referring_domain": "gemini.google.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "referring_domain": "$direct",
+   "utm_source": "ig",
+   "pageviews": 2,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-04",
+   "referring_domain": "com.google.android.gm",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-04",
+   "referring_domain": "m.facebook.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-04",
+   "referring_domain": "r.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-04",
+   "referring_domain": "www.ancientwisdomtrust.org",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "referring_domain": "l.instagram.com",
+   "utm_source": "ig",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-05",
+   "referring_domain": "sourcelibrary.org",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-05",
+   "referring_domain": "search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-05",
+   "referring_domain": "$direct",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "$direct",
+   "utm_source": "",
+   "pageviews": 40772,
+   "mobile_pageviews": 8286
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "sourcelibrary.org",
+   "utm_source": "",
+   "pageviews": 6923,
+   "mobile_pageviews": 1594
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.google.com",
+   "utm_source": "",
+   "pageviews": 5240,
+   "mobile_pageviews": 3909
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "l.instagram.com",
+   "utm_source": "ig",
+   "pageviews": 4196,
+   "mobile_pageviews": 4118
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "l.instagram.com",
+   "utm_source": "",
+   "pageviews": 3146,
+   "mobile_pageviews": 3038
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.embassyofthefreemind.com",
+   "utm_source": "",
+   "pageviews": 1314,
+   "mobile_pageviews": 875
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "$direct",
+   "utm_source": "ig",
+   "pageviews": 1301,
+   "mobile_pageviews": 1211
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "com.google.android.gm",
+   "utm_source": "",
+   "pageviews": 995,
+   "mobile_pageviews": 966
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "accounts.google.com",
+   "utm_source": "",
+   "pageviews": 629,
+   "mobile_pageviews": 558
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "com.google.android.googlequicksearchbox",
+   "utm_source": "",
+   "pageviews": 481,
+   "mobile_pageviews": 449
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.bing.com",
+   "utm_source": "",
+   "pageviews": 473,
+   "mobile_pageviews": 16
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "cn.bing.com",
+   "utm_source": "",
+   "pageviews": 322,
+   "mobile_pageviews": 6
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "duckduckgo.com",
+   "utm_source": "",
+   "pageviews": 194,
+   "mobile_pageviews": 86
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "l.threads.com",
+   "utm_source": "",
+   "pageviews": 91,
+   "mobile_pageviews": 89
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "$direct",
+   "utm_source": "chatgpt.com",
+   "pageviews": 69,
+   "mobile_pageviews": 55
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "images.sourcelibrary.org",
+   "utm_source": "",
+   "pageviews": 61,
+   "mobile_pageviews": 61
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "search.brave.com",
+   "utm_source": "",
+   "pageviews": 51,
+   "mobile_pageviews": 36
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "m.facebook.com",
+   "utm_source": "",
+   "pageviews": 45,
+   "mobile_pageviews": 44
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "en.wikipedia.org",
+   "utm_source": "",
+   "pageviews": 43,
+   "mobile_pageviews": 10
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "instagram.com",
+   "utm_source": "",
+   "pageviews": 37,
+   "mobile_pageviews": 37
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.ecosia.org",
+   "utm_source": "",
+   "pageviews": 33,
+   "mobile_pageviews": 25
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "(other)",
+   "utm_source": "",
+   "pageviews": 52,
+   "mobile_pageviews": 12
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.ancientwisdomtrust.org",
+   "utm_source": "",
+   "pageviews": 28,
+   "mobile_pageviews": 12
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.facebook.com",
+   "utm_source": "",
+   "pageviews": 26,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "l.facebook.com",
+   "utm_source": "",
+   "pageviews": 23,
+   "mobile_pageviews": 4
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.youtube.com",
+   "utm_source": "",
+   "pageviews": 19,
+   "mobile_pageviews": 7
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "lm.facebook.com",
+   "utm_source": "",
+   "pageviews": 18,
+   "mobile_pageviews": 18
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.ficinosociety.org",
+   "utm_source": "",
+   "pageviews": 18,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "com.reddit.frontpage",
+   "utm_source": "",
+   "pageviews": 18,
+   "mobile_pageviews": 18
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "chatgpt.com",
+   "utm_source": "",
+   "pageviews": 18,
+   "mobile_pageviews": 7
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "bing.com",
+   "utm_source": "",
+   "pageviews": 17,
+   "mobile_pageviews": 6
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 15,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.reddit.com",
+   "utm_source": "",
+   "pageviews": 15,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "mail.google.com",
+   "utm_source": "",
+   "pageviews": 13,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "facebook.com",
+   "utm_source": "",
+   "pageviews": 10,
+   "mobile_pageviews": 10
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.google.com.mx",
+   "utm_source": "",
+   "pageviews": 9,
+   "mobile_pageviews": 9
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "copilot.microsoft.com",
+   "utm_source": "",
+   "pageviews": 9,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "$direct",
+   "utm_source": "copilot.com",
+   "pageviews": 8,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "nl.wikipedia.org",
+   "utm_source": "",
+   "pageviews": 8,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "copilot.microsoft.com",
+   "utm_source": "copilot.com",
+   "pageviews": 8,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "instagram.com",
+   "utm_source": "ig",
+   "pageviews": 8,
+   "mobile_pageviews": 8
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "sourcelibrary.org",
+   "utm_source": "ig",
+   "pageviews": 7,
+   "mobile_pageviews": 7
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "web.telegram.org",
+   "utm_source": "",
+   "pageviews": 7,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.google.ca",
+   "utm_source": "",
+   "pageviews": 6,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.internetarchive.eu",
+   "utm_source": "",
+   "pageviews": 6,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "embassyofthefreemind.webflow.io",
+   "utm_source": "",
+   "pageviews": 6,
+   "mobile_pageviews": 4
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "chatgpt.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 6,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "com.linkedin.android",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 5
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.privacywall.org",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "es.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.facebook.com",
+   "utm_source": "ig",
+   "pageviews": 5,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.google.cl",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 4
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "org.telegram.messenger",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 5
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "com.google.android.googlequicksearchbox",
+   "utm_source": "ig",
+   "pageviews": 5,
+   "mobile_pageviews": 5
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.google.nl",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 4
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.linkedin.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "in.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.qwant.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "it.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "news.ycombinator.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "r.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "m.youtube.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.google.com.co",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "espanol.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.instagram.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "kagi.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "outlook.live.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.perplexity.ai",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "ca.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "cl.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "statics.teams.cdn.office.net",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "datahoarding.org",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "t.co",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "shwep.net",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "keep.google.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.nuevoreino.uy",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "au.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "mx.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.perplexity.ai",
+   "utm_source": "perplexity",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "jurn.link",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.instagram.com",
+   "utm_source": "ig",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "teams.public.onecdn.static.microsoft",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.google.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "noai.duckduckgo.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "www.startpage.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "github.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "referring_domain": "hackerweb.app",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "$direct",
+   "utm_source": "",
+   "pageviews": 414926,
+   "mobile_pageviews": 8498
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "sourcelibrary.org",
+   "utm_source": "",
+   "pageviews": 9163,
+   "mobile_pageviews": 1312
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.google.com",
+   "utm_source": "",
+   "pageviews": 4201,
+   "mobile_pageviews": 2970
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "news.ycombinator.com",
+   "utm_source": "",
+   "pageviews": 1546,
+   "mobile_pageviews": 755
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "l.instagram.com",
+   "utm_source": "ig",
+   "pageviews": 1360,
+   "mobile_pageviews": 1313
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "com.google.android.gm",
+   "utm_source": "",
+   "pageviews": 938,
+   "mobile_pageviews": 858
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.bing.com",
+   "utm_source": "",
+   "pageviews": 913,
+   "mobile_pageviews": 45
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.embassyofthefreemind.com",
+   "utm_source": "",
+   "pageviews": 899,
+   "mobile_pageviews": 511
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "l.instagram.com",
+   "utm_source": "",
+   "pageviews": 845,
+   "mobile_pageviews": 770
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "$direct",
+   "utm_source": "ig",
+   "pageviews": 583,
+   "mobile_pageviews": 541
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "duckduckgo.com",
+   "utm_source": "",
+   "pageviews": 503,
+   "mobile_pageviews": 161
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "accounts.google.com",
+   "utm_source": "",
+   "pageviews": 358,
+   "mobile_pageviews": 255
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "com.google.android.googlequicksearchbox",
+   "utm_source": "",
+   "pageviews": 314,
+   "mobile_pageviews": 301
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "l.facebook.com",
+   "utm_source": "",
+   "pageviews": 208,
+   "mobile_pageviews": 29
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "kadimkutuphane.com",
+   "utm_source": "",
+   "pageviews": 168,
+   "mobile_pageviews": 88
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "search.brave.com",
+   "utm_source": "",
+   "pageviews": 153,
+   "mobile_pageviews": 98
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "lm.facebook.com",
+   "utm_source": "",
+   "pageviews": 96,
+   "mobile_pageviews": 93
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "facebook.com",
+   "utm_source": "",
+   "pageviews": 88,
+   "mobile_pageviews": 72
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "en.wikipedia.org",
+   "utm_source": "",
+   "pageviews": 83,
+   "mobile_pageviews": 27
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "bing.com",
+   "utm_source": "",
+   "pageviews": 74,
+   "mobile_pageviews": 21
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 70,
+   "mobile_pageviews": 8
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.ecosia.org",
+   "utm_source": "",
+   "pageviews": 65,
+   "mobile_pageviews": 39
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.voynich.ninja",
+   "utm_source": "",
+   "pageviews": 56,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "(other)",
+   "utm_source": "",
+   "pageviews": 55,
+   "mobile_pageviews": 22
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "$direct",
+   "utm_source": "chatgpt.com",
+   "pageviews": 45,
+   "mobile_pageviews": 43
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.ancientwisdomtrust.org",
+   "utm_source": "",
+   "pageviews": 43,
+   "mobile_pageviews": 15
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "cn.bing.com",
+   "utm_source": "",
+   "pageviews": 35,
+   "mobile_pageviews": 10
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "jurn.link",
+   "utm_source": "",
+   "pageviews": 34,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.facebook.com",
+   "utm_source": "",
+   "pageviews": 33,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "teams.public.onecdn.static.microsoft",
+   "utm_source": "",
+   "pageviews": 32,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.linkedin.com",
+   "utm_source": "",
+   "pageviews": 31,
+   "mobile_pageviews": 25
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "l.threads.com",
+   "utm_source": "",
+   "pageviews": 25,
+   "mobile_pageviews": 25
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "chatgpt.com",
+   "utm_source": "",
+   "pageviews": 24,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "com.linkedin.android",
+   "utm_source": "",
+   "pageviews": 20,
+   "mobile_pageviews": 20
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "$direct",
+   "utm_source": "copilot.com",
+   "pageviews": 18,
+   "mobile_pageviews": 14
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.youtube.com",
+   "utm_source": "",
+   "pageviews": 17,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "chatgpt.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 17,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "claude.ai",
+   "utm_source": "",
+   "pageviews": 16,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "m.facebook.com",
+   "utm_source": "",
+   "pageviews": 16,
+   "mobile_pageviews": 16
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "t.co",
+   "utm_source": "",
+   "pageviews": 16,
+   "mobile_pageviews": 14
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "github.com",
+   "utm_source": "",
+   "pageviews": 16,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "copilot.microsoft.com",
+   "utm_source": "copilot.com",
+   "pageviews": 15,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "com.pinterest",
+   "utm_source": "",
+   "pageviews": 14,
+   "mobile_pageviews": 14
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "org.telegram.messenger",
+   "utm_source": "",
+   "pageviews": 13,
+   "mobile_pageviews": 7
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "outlook.live.com",
+   "utm_source": "",
+   "pageviews": 13,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "onceastral.carrd.co",
+   "utm_source": "",
+   "pageviews": 13,
+   "mobile_pageviews": 7
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "in.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 12,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.internetarchive.eu",
+   "utm_source": "",
+   "pageviews": 12,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "ca.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 11,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.google.es",
+   "utm_source": "",
+   "pageviews": 10,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.reddit.com",
+   "utm_source": "",
+   "pageviews": 10,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "hackerweb.app",
+   "utm_source": "",
+   "pageviews": 9,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "com.reddit.frontpage",
+   "utm_source": "",
+   "pageviews": 9,
+   "mobile_pageviews": 9
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "r.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 8,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "shwep.net",
+   "utm_source": "",
+   "pageviews": 8,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.qwant.com",
+   "utm_source": "",
+   "pageviews": 8,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "fr.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 8,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "uk.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 8,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.ficinosociety.org",
+   "utm_source": "",
+   "pageviews": 8,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "mail.google.com",
+   "utm_source": "",
+   "pageviews": 7,
+   "mobile_pageviews": 4
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "instagram.com",
+   "utm_source": "",
+   "pageviews": 7,
+   "mobile_pageviews": 7
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "statics.teams.cdn.office.net",
+   "utm_source": "",
+   "pageviews": 7,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "embassyofthefreemind.webflow.io",
+   "utm_source": "",
+   "pageviews": 6,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.sourcelibrary.org",
+   "utm_source": "ig",
+   "pageviews": 6,
+   "mobile_pageviews": 6
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "it.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 6,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "kagi.com",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "usc-word-edit.officeapps.live.com",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.facebook.com",
+   "utm_source": "ig",
+   "pageviews": 5,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.nuevoreino.uy",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.startpage.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 4
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "news.hada.io",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "ch.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "mariamarques.substack.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "noai.duckduckgo.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "datahoarding.org",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "web.telegram.org",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.sourcelibrary.org",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "lm.facebook.com",
+   "utm_source": "ig",
+   "pageviews": 3,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.google.com.co",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "m.youtube.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "sourcelibrary.org",
+   "utm_source": "ig",
+   "pageviews": 2,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.kadimkutuphane.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "gemini.google.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.google.com.mx",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "(other)",
+   "utm_source": "ig",
+   "pageviews": 2,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.instagram.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "com.google.android.googlequicksearchbox",
+   "utm_source": "ig",
+   "pageviews": 2,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "keep.google.com",
+   "utm_source": "ig",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "espanol.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "images.sourcelibrary.org",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.privacywall.org",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "yuanbao.tencent.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "mail.google.com",
+   "utm_source": "ig",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "zenodo.org",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "de.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "mx.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "(other)",
+   "utm_source": "substack",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "instagram.com",
+   "utm_source": "ig",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "au.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "teams.public.onecdn.static.microsoft",
+   "utm_source": "chatgpt.com",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "$direct",
+   "utm_source": "linktree",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "l.threads.com",
+   "utm_source": "threads",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "copilot.microsoft.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "keep.google.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "www.google.com",
+   "utm_source": "ig",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "referring_domain": "m.facebook.com",
+   "utm_source": "ig",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "$direct",
+   "utm_source": "",
+   "pageviews": 506273,
+   "mobile_pageviews": 8636
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "sourcelibrary.org",
+   "utm_source": "",
+   "pageviews": 9936,
+   "mobile_pageviews": 1072
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.google.com",
+   "utm_source": "",
+   "pageviews": 3379,
+   "mobile_pageviews": 2209
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "l.instagram.com",
+   "utm_source": "",
+   "pageviews": 1278,
+   "mobile_pageviews": 1197
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.embassyofthefreemind.com",
+   "utm_source": "",
+   "pageviews": 624,
+   "mobile_pageviews": 412
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "com.google.android.gm",
+   "utm_source": "",
+   "pageviews": 590,
+   "mobile_pageviews": 568
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "l.instagram.com",
+   "utm_source": "ig",
+   "pageviews": 540,
+   "mobile_pageviews": 509
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "news.ycombinator.com",
+   "utm_source": "",
+   "pageviews": 516,
+   "mobile_pageviews": 213
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.bing.com",
+   "utm_source": "",
+   "pageviews": 385,
+   "mobile_pageviews": 33
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "$direct",
+   "utm_source": "chatgpt.com",
+   "pageviews": 370,
+   "mobile_pageviews": 334
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "accounts.google.com",
+   "utm_source": "",
+   "pageviews": 279,
+   "mobile_pageviews": 217
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "$direct",
+   "utm_source": "ig",
+   "pageviews": 276,
+   "mobile_pageviews": 257
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "kadimkutuphane.com",
+   "utm_source": "",
+   "pageviews": 264,
+   "mobile_pageviews": 171
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "com.google.android.googlequicksearchbox",
+   "utm_source": "",
+   "pageviews": 226,
+   "mobile_pageviews": 215
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "duckduckgo.com",
+   "utm_source": "",
+   "pageviews": 193,
+   "mobile_pageviews": 85
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "$direct",
+   "utm_source": "tr.ios.editiego",
+   "pageviews": 146,
+   "mobile_pageviews": 77
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.trouw.nl",
+   "utm_source": "",
+   "pageviews": 138,
+   "mobile_pageviews": 44
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "bing.com",
+   "utm_source": "",
+   "pageviews": 135,
+   "mobile_pageviews": 40
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "l.facebook.com",
+   "utm_source": "",
+   "pageviews": 134,
+   "mobile_pageviews": 28
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "chatgpt.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 105,
+   "mobile_pageviews": 15
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "$direct",
+   "utm_source": "be.persgroep.android.news.mobiletr",
+   "pageviews": 82,
+   "mobile_pageviews": 62
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.ecosia.org",
+   "utm_source": "",
+   "pageviews": 81,
+   "mobile_pageviews": 58
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "org.telegram.messenger",
+   "utm_source": "",
+   "pageviews": 79,
+   "mobile_pageviews": 72
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "(other)",
+   "utm_source": "",
+   "pageviews": 103,
+   "mobile_pageviews": 17
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "en.wikipedia.org",
+   "utm_source": "",
+   "pageviews": 70,
+   "mobile_pageviews": 22
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "facebook.com",
+   "utm_source": "",
+   "pageviews": 58,
+   "mobile_pageviews": 47
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "search.brave.com",
+   "utm_source": "",
+   "pageviews": 58,
+   "mobile_pageviews": 40
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "chatgpt.com",
+   "utm_source": "",
+   "pageviews": 56,
+   "mobile_pageviews": 8
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.sourcelibrary.org",
+   "utm_source": "",
+   "pageviews": 49,
+   "mobile_pageviews": 49
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 49,
+   "mobile_pageviews": 8
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "t.me",
+   "utm_source": "",
+   "pageviews": 45,
+   "mobile_pageviews": 7
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "lm.facebook.com",
+   "utm_source": "",
+   "pageviews": 43,
+   "mobile_pageviews": 43
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "t.co",
+   "utm_source": "",
+   "pageviews": 39,
+   "mobile_pageviews": 25
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "mail.google.com",
+   "utm_source": "",
+   "pageviews": 39,
+   "mobile_pageviews": 22
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.qwant.com",
+   "utm_source": "",
+   "pageviews": 31,
+   "mobile_pageviews": 12
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.linkedin.com",
+   "utm_source": "",
+   "pageviews": 30,
+   "mobile_pageviews": 20
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "hckrnews.com",
+   "utm_source": "",
+   "pageviews": 29,
+   "mobile_pageviews": 7
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.facebook.com",
+   "utm_source": "",
+   "pageviews": 28,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "forums.somethingawful.com",
+   "utm_source": "",
+   "pageviews": 27,
+   "mobile_pageviews": 4
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "l.threads.com",
+   "utm_source": "",
+   "pageviews": 24,
+   "mobile_pageviews": 23
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.youtube.com",
+   "utm_source": "",
+   "pageviews": 24,
+   "mobile_pageviews": 10
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.ancientwisdomtrust.org",
+   "utm_source": "",
+   "pageviews": 22,
+   "mobile_pageviews": 5
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "cn.bing.com",
+   "utm_source": "",
+   "pageviews": 20,
+   "mobile_pageviews": 6
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "zenodo.org",
+   "utm_source": "",
+   "pageviews": 19,
+   "mobile_pageviews": 6
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "m.facebook.com",
+   "utm_source": "",
+   "pageviews": 17,
+   "mobile_pageviews": 16
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "yuanbao.tencent.com",
+   "utm_source": "",
+   "pageviews": 16,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "github.com",
+   "utm_source": "",
+   "pageviews": 15,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "teams.public.onecdn.static.microsoft",
+   "utm_source": "",
+   "pageviews": 14,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "brightspace.uakron.edu",
+   "utm_source": "",
+   "pageviews": 14,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "wx.mail.qq.com",
+   "utm_source": "",
+   "pageviews": 13,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "mx.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 13,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "away.vk.ru",
+   "utm_source": "",
+   "pageviews": 12,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "com.linkedin.android",
+   "utm_source": "",
+   "pageviews": 11,
+   "mobile_pageviews": 11
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "claude.ai",
+   "utm_source": "",
+   "pageviews": 10,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "shwep.net",
+   "utm_source": "",
+   "pageviews": 10,
+   "mobile_pageviews": 10
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "nl.wikipedia.org",
+   "utm_source": "",
+   "pageviews": 9,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.inoreader.com",
+   "utm_source": "",
+   "pageviews": 8,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "onceastral.carrd.co",
+   "utm_source": "",
+   "pageviews": 8,
+   "mobile_pageviews": 6
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "org.telegram.messenger.web",
+   "utm_source": "",
+   "pageviews": 8,
+   "mobile_pageviews": 4
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "web.telegram.org",
+   "utm_source": "",
+   "pageviews": 7,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.google.it",
+   "utm_source": "",
+   "pageviews": 7,
+   "mobile_pageviews": 7
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "$direct",
+   "utm_source": "copilot.com",
+   "pageviews": 7,
+   "mobile_pageviews": 6
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.patreon.com",
+   "utm_source": "",
+   "pageviews": 6,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "adcon.info",
+   "utm_source": "",
+   "pageviews": 6,
+   "mobile_pageviews": 5
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "copilot.microsoft.com",
+   "utm_source": "",
+   "pageviews": 6,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "org.telegram.plus",
+   "utm_source": "",
+   "pageviews": 6,
+   "mobile_pageviews": 6
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.reddit.com",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.ficinosociety.org",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "es.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "ca.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "$direct",
+   "utm_source": "perplexity",
+   "pageviews": 4,
+   "mobile_pageviews": 4
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "instagram.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 4
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "it.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.internetarchive.eu",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "nl.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "yandex.ru",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "datahoarding.org",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "copilot.microsoft.com",
+   "utm_source": "copilot.com",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.google.com.co",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.kadimkutuphane.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.google.nl",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.google.cl",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.instagram.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "uk.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.startpage.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "e.mail.ru",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "(other)",
+   "utm_source": "be.persgroep.android.news.mobiletr",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "kagi.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "outlook.live.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.google.com.hk",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.yandex.ru",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.privacywall.org",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "r.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.nuevoreino.uy",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "com.reddit.frontpage",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "com.google.android.googlequicksearchbox",
+   "utm_source": "ig",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "hackerweb.app",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.sourcelibrary.org",
+   "utm_source": "ig",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "l.facebook.com",
+   "utm_source": "ig",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "mariamarques.substack.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "com.pinterest",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.facebook.com",
+   "utm_source": "--sanitized--",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "substack.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "embassyofthefreemind.webflow.io",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "instagram.com",
+   "utm_source": "ig",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "lm.facebook.com",
+   "utm_source": "ig",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "www.voynich.ninja",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "m.facebook.com",
+   "utm_source": "--sanitized--",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "(other)",
+   "utm_source": "ig",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "cl.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "referring_domain": "fr.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "$direct",
+   "utm_source": "",
+   "pageviews": 175383,
+   "mobile_pageviews": 5214
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "sourcelibrary.org",
+   "utm_source": "",
+   "pageviews": 6804,
+   "mobile_pageviews": 1005
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.google.com",
+   "utm_source": "",
+   "pageviews": 1476,
+   "mobile_pageviews": 994
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "news.ycombinator.com",
+   "utm_source": "",
+   "pageviews": 794,
+   "mobile_pageviews": 483
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "l.instagram.com",
+   "utm_source": "",
+   "pageviews": 586,
+   "mobile_pageviews": 552
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "$direct",
+   "utm_source": "chatgpt.com",
+   "pageviews": 570,
+   "mobile_pageviews": 472
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "bing.com",
+   "utm_source": "",
+   "pageviews": 533,
+   "mobile_pageviews": 209
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.embassyofthefreemind.com",
+   "utm_source": "",
+   "pageviews": 467,
+   "mobile_pageviews": 266
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "accounts.google.com",
+   "utm_source": "",
+   "pageviews": 453,
+   "mobile_pageviews": 231
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.bing.com",
+   "utm_source": "",
+   "pageviews": 338,
+   "mobile_pageviews": 17
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "l.instagram.com",
+   "utm_source": "ig",
+   "pageviews": 275,
+   "mobile_pageviews": 256
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "duckduckgo.com",
+   "utm_source": "",
+   "pageviews": 166,
+   "mobile_pageviews": 77
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "chatgpt.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 159,
+   "mobile_pageviews": 10
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "kadimkutuphane.com",
+   "utm_source": "",
+   "pageviews": 128,
+   "mobile_pageviews": 64
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "com.google.android.gm",
+   "utm_source": "",
+   "pageviews": 117,
+   "mobile_pageviews": 110
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "chatgpt.com",
+   "utm_source": "",
+   "pageviews": 81,
+   "mobile_pageviews": 8
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "$direct",
+   "utm_source": "ig",
+   "pageviews": 64,
+   "mobile_pageviews": 59
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "com.google.android.googlequicksearchbox",
+   "utm_source": "",
+   "pageviews": 60,
+   "mobile_pageviews": 58
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.ecosia.org",
+   "utm_source": "",
+   "pageviews": 55,
+   "mobile_pageviews": 33
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "zenodo.org",
+   "utm_source": "",
+   "pageviews": 55,
+   "mobile_pageviews": 14
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.sourcelibrary.org",
+   "utm_source": "",
+   "pageviews": 48,
+   "mobile_pageviews": 48
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 47,
+   "mobile_pageviews": 7
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "en.wikipedia.org",
+   "utm_source": "",
+   "pageviews": 42,
+   "mobile_pageviews": 17
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "(other)",
+   "utm_source": "",
+   "pageviews": 54,
+   "mobile_pageviews": 18
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "cn.bing.com",
+   "utm_source": "",
+   "pageviews": 40,
+   "mobile_pageviews": 5
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "sourcelibrary.org",
+   "utm_source": "chatgpt.com",
+   "pageviews": 36,
+   "mobile_pageviews": 32
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.facebook.com",
+   "utm_source": "",
+   "pageviews": 35,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "yandex.ru",
+   "utm_source": "",
+   "pageviews": 34,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "l.facebook.com",
+   "utm_source": "",
+   "pageviews": 29,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "copilot.microsoft.com",
+   "utm_source": "copilot.com",
+   "pageviews": 26,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "lm.facebook.com",
+   "utm_source": "",
+   "pageviews": 24,
+   "mobile_pageviews": 24
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "mx.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 24,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "ya.ru",
+   "utm_source": "",
+   "pageviews": 17,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "r.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 17,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.linkedin.com",
+   "utm_source": "",
+   "pageviews": 17,
+   "mobile_pageviews": 5
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "accounts.google.co.cr",
+   "utm_source": "",
+   "pageviews": 17,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "wap.mail.qq.com",
+   "utm_source": "",
+   "pageviews": 14,
+   "mobile_pageviews": 14
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "facebook.com",
+   "utm_source": "",
+   "pageviews": 13,
+   "mobile_pageviews": 12
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "accounts.google.ru",
+   "utm_source": "",
+   "pageviews": 13,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "l.threads.com",
+   "utm_source": "",
+   "pageviews": 11,
+   "mobile_pageviews": 11
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.trouw.nl",
+   "utm_source": "",
+   "pageviews": 10,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.ancientwisdomtrust.org",
+   "utm_source": "",
+   "pageviews": 10,
+   "mobile_pageviews": 6
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "m.facebook.com",
+   "utm_source": "",
+   "pageviews": 9,
+   "mobile_pageviews": 9
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.ficinosociety.org",
+   "utm_source": "",
+   "pageviews": 8,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "teams.public.onecdn.static.microsoft",
+   "utm_source": "",
+   "pageviews": 8,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "brightspace.uakron.edu",
+   "utm_source": "",
+   "pageviews": 7,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "$direct",
+   "utm_source": "be.persgroep.android.news.mobiletr",
+   "pageviews": 6,
+   "mobile_pageviews": 4
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "alchemyforums.com",
+   "utm_source": "",
+   "pageviews": 6,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "yuanbao.tencent.com",
+   "utm_source": "",
+   "pageviews": 6,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "search.brave.com",
+   "utm_source": "",
+   "pageviews": 6,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "$direct",
+   "utm_source": "copilot.com",
+   "pageviews": 6,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "wx.mail.qq.com",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.reddit.com",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "mail.google.com",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "accounts.google.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 5,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "m.sogou.com",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 5
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "kutsaladonus.com",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "forums.somethingawful.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "org.telegram.messenger",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 4
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "l.facebook.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 4,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "de.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "$direct",
+   "utm_source": "dvy.io",
+   "pageviews": 4,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.aocr.org",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.tiktok.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 4
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "claude.ai",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "github.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.facebook.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 4,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.google.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 3,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.google.com.hk",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "es.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "nz.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "com.reddit.frontpage",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "$direct",
+   "utm_source": "tr.ios.editiego",
+   "pageviews": 3,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "shwep.net",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "my.noodletools.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "l.instagram.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "in.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.qwant.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "uk.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "copilot.microsoft.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "$direct",
+   "utm_source": "perplexity",
+   "pageviews": 2,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "fr.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "embassyofthefreemind.webflow.io",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "au.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "web.telegram.org",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.google.com.co",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "nl.wikipedia.org",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.instagram.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.startpage.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "lm.facebook.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.youtube.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.perplexity.ai",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.pinterest.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "t.me",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "keep.google.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "www.facebook.com",
+   "utm_source": "ig",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "news.hada.io",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "instagram.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "nl.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "(other)",
+   "utm_source": "chatgpt.com",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "com.linkedin.android",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "m.facebook.com",
+   "utm_source": "ig",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "ca.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "referring_domain": "app.raindrop.io",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "$direct",
+   "utm_source": "",
+   "pageviews": 80413,
+   "mobile_pageviews": 7798
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "sourcelibrary.org",
+   "utm_source": "",
+   "pageviews": 11279,
+   "mobile_pageviews": 1832
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "$direct",
+   "utm_source": "chatgpt.com",
+   "pageviews": 4355,
+   "mobile_pageviews": 3101
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "www.google.com",
+   "utm_source": "",
+   "pageviews": 1696,
+   "mobile_pageviews": 1057
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "bing.com",
+   "utm_source": "",
+   "pageviews": 1237,
+   "mobile_pageviews": 937
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "accounts.google.com",
+   "utm_source": "",
+   "pageviews": 807,
+   "mobile_pageviews": 238
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "www.bing.com",
+   "utm_source": "",
+   "pageviews": 554,
+   "mobile_pageviews": 33
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "www.embassyofthefreemind.com",
+   "utm_source": "",
+   "pageviews": 540,
+   "mobile_pageviews": 334
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "duckduckgo.com",
+   "utm_source": "",
+   "pageviews": 224,
+   "mobile_pageviews": 89
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "l.instagram.com",
+   "utm_source": "ig",
+   "pageviews": 195,
+   "mobile_pageviews": 185
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "l.instagram.com",
+   "utm_source": "",
+   "pageviews": 186,
+   "mobile_pageviews": 176
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "sourcelibrary.org",
+   "utm_source": "chatgpt.com",
+   "pageviews": 167,
+   "mobile_pageviews": 134
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "chatgpt.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 146,
+   "mobile_pageviews": 37
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "yandex.ru",
+   "utm_source": "",
+   "pageviews": 143,
+   "mobile_pageviews": 49
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "cn.bing.com",
+   "utm_source": "",
+   "pageviews": 113,
+   "mobile_pageviews": 53
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "com.google.android.gm",
+   "utm_source": "",
+   "pageviews": 96,
+   "mobile_pageviews": 96
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "accounts.google.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 77,
+   "mobile_pageviews": 18
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "www.reddit.com",
+   "utm_source": "",
+   "pageviews": 72,
+   "mobile_pageviews": 55
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "claude.ai",
+   "utm_source": "",
+   "pageviews": 70,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "l.facebook.com",
+   "utm_source": "",
+   "pageviews": 61,
+   "mobile_pageviews": 7
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "chatgpt.com",
+   "utm_source": "",
+   "pageviews": 59,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "(other)",
+   "utm_source": "",
+   "pageviews": 89,
+   "mobile_pageviews": 20
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "www.ecosia.org",
+   "utm_source": "",
+   "pageviews": 54,
+   "mobile_pageviews": 40
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "$direct",
+   "utm_source": "ig",
+   "pageviews": 51,
+   "mobile_pageviews": 44
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "lm.facebook.com",
+   "utm_source": "",
+   "pageviews": 50,
+   "mobile_pageviews": 50
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "com.google.android.googlequicksearchbox",
+   "utm_source": "",
+   "pageviews": 50,
+   "mobile_pageviews": 37
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "kadimkutuphane.com",
+   "utm_source": "",
+   "pageviews": 45,
+   "mobile_pageviews": 5
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 40,
+   "mobile_pageviews": 7
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "en.wikipedia.org",
+   "utm_source": "",
+   "pageviews": 38,
+   "mobile_pageviews": 13
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "zenodo.org",
+   "utm_source": "",
+   "pageviews": 33,
+   "mobile_pageviews": 17
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "news.ycombinator.com",
+   "utm_source": "",
+   "pageviews": 26,
+   "mobile_pageviews": 16
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "www.ancientwisdomtrust.org",
+   "utm_source": "",
+   "pageviews": 23,
+   "mobile_pageviews": 21
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "facebook.com",
+   "utm_source": "",
+   "pageviews": 23,
+   "mobile_pageviews": 22
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "m.facebook.com",
+   "utm_source": "",
+   "pageviews": 22,
+   "mobile_pageviews": 20
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "www.facebook.com",
+   "utm_source": "",
+   "pageviews": 22,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "instagram.com",
+   "utm_source": "",
+   "pageviews": 21,
+   "mobile_pageviews": 21
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "out.reddit.com",
+   "utm_source": "",
+   "pageviews": 20,
+   "mobile_pageviews": 15
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "www.ficinosociety.org",
+   "utm_source": "",
+   "pageviews": 19,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "www.embassyofthefreemind.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 19,
+   "mobile_pageviews": 19
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "www.thedaobums.com",
+   "utm_source": "",
+   "pageviews": 19,
+   "mobile_pageviews": 10
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "copilot.microsoft.com",
+   "utm_source": "copilot.com",
+   "pageviews": 17,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "teams.public.onecdn.static.microsoft",
+   "utm_source": "",
+   "pageviews": 15,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "www.perplexity.ai",
+   "utm_source": "",
+   "pageviews": 14,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "m.sogou.com",
+   "utm_source": "",
+   "pageviews": 13,
+   "mobile_pageviews": 13
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "ya.ru",
+   "utm_source": "",
+   "pageviews": 13,
+   "mobile_pageviews": 8
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "www.startpage.com",
+   "utm_source": "",
+   "pageviews": 11,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "accounts.youtube.com",
+   "utm_source": "",
+   "pageviews": 10,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "www.sourcelibrary.org",
+   "utm_source": "",
+   "pageviews": 9,
+   "mobile_pageviews": 4
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "$direct",
+   "utm_source": "perplexity",
+   "pageviews": 9,
+   "mobile_pageviews": 9
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "uk.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 9,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "www.qwant.com",
+   "utm_source": "",
+   "pageviews": 9,
+   "mobile_pageviews": 4
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "mail.google.com",
+   "utm_source": "",
+   "pageviews": 9,
+   "mobile_pageviews": 8
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "onceastral.carrd.co",
+   "utm_source": "",
+   "pageviews": 7,
+   "mobile_pageviews": 7
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "www.aocr.org",
+   "utm_source": "",
+   "pageviews": 7,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "thenaturelibrary.org",
+   "utm_source": "",
+   "pageviews": 7,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "away.vk.ru",
+   "utm_source": "",
+   "pageviews": 7,
+   "mobile_pageviews": 5
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "yuanbao.tencent.com",
+   "utm_source": "",
+   "pageviews": 6,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "in.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 6,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "r.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "search.brave.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "(other)",
+   "utm_source": "chatgpt.com",
+   "pageviews": 4,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "com.google.android.googlequicksearchbox",
+   "utm_source": "ig",
+   "pageviews": 4,
+   "mobile_pageviews": 4
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "www.linkedin.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "e.mail.ru",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "$direct",
+   "utm_source": "copilot.com",
+   "pageviews": 3,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "es.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "it.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "copilot.microsoft.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "www.tiktok.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "www.youtube.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "forums.somethingawful.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "kutsaladonus.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "wx.mail.qq.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "org.telegram.messenger",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "l.threads.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "shwep.net",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "outlook.live.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "onceastral.carrd.co",
+   "utm_source": "ig",
+   "pageviews": 2,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "github.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "noai.duckduckgo.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "de.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "$direct",
+   "utm_source": "tr.ios.editiego",
+   "pageviews": 2,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "www.trouw.nl",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "au.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "my.noodletools.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "cl.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "com.google.android.gm",
+   "utm_source": "ig",
+   "pageviews": 2,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "(other)",
+   "utm_source": "openai",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "embassyofthefreemind.webflow.io",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "ca.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "usc-word-edit.officeapps.live.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "news.hada.io",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "$direct",
+   "utm_source": "openai",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "accounts.google.com",
+   "utm_source": "openai",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "www.google.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "www.facebook.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "fr.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "alchemyforums.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "instagram.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "teams.public.onecdn.static.microsoft",
+   "utm_source": "chatgpt.com",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "t.co",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "t.me",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "com.reddit.frontpage",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "yandex.by",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "referring_domain": "org.telegram.messenger.web",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "$direct",
+   "utm_source": "",
+   "pageviews": 48436,
+   "mobile_pageviews": 10418
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "sourcelibrary.org",
+   "utm_source": "",
+   "pageviews": 34769,
+   "mobile_pageviews": 4174
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "$direct",
+   "utm_source": "chatgpt.com",
+   "pageviews": 5735,
+   "mobile_pageviews": 3764
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "l.threads.com",
+   "utm_source": "",
+   "pageviews": 4370,
+   "mobile_pageviews": 4276
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.google.com",
+   "utm_source": "",
+   "pageviews": 3866,
+   "mobile_pageviews": 2550
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "accounts.google.com",
+   "utm_source": "",
+   "pageviews": 2101,
+   "mobile_pageviews": 729
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "sourcelibrary.org",
+   "utm_source": "chatgpt.com",
+   "pageviews": 748,
+   "mobile_pageviews": 445
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "l.instagram.com",
+   "utm_source": "ig",
+   "pageviews": 724,
+   "mobile_pageviews": 689
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.bing.com",
+   "utm_source": "",
+   "pageviews": 615,
+   "mobile_pageviews": 25
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.youtube.com",
+   "utm_source": "",
+   "pageviews": 524,
+   "mobile_pageviews": 300
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.embassyofthefreemind.com",
+   "utm_source": "",
+   "pageviews": 343,
+   "mobile_pageviews": 241
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "bing.com",
+   "utm_source": "",
+   "pageviews": 342,
+   "mobile_pageviews": 300
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "duckduckgo.com",
+   "utm_source": "",
+   "pageviews": 278,
+   "mobile_pageviews": 160
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "com.google.android.gm",
+   "utm_source": "",
+   "pageviews": 248,
+   "mobile_pageviews": 237
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "$direct",
+   "utm_source": "ig",
+   "pageviews": 205,
+   "mobile_pageviews": 188
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "yandex.ru",
+   "utm_source": "",
+   "pageviews": 178,
+   "mobile_pageviews": 124
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "l.instagram.com",
+   "utm_source": "",
+   "pageviews": 176,
+   "mobile_pageviews": 161
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "cn.bing.com",
+   "utm_source": "",
+   "pageviews": 116,
+   "mobile_pageviews": 23
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "(other)",
+   "utm_source": "",
+   "pageviews": 132,
+   "mobile_pageviews": 33
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "facebook.com",
+   "utm_source": "",
+   "pageviews": 104,
+   "mobile_pageviews": 102
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "com.google.android.googlequicksearchbox",
+   "utm_source": "",
+   "pageviews": 98,
+   "mobile_pageviews": 98
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "lm.facebook.com",
+   "utm_source": "",
+   "pageviews": 85,
+   "mobile_pageviews": 85
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "m.facebook.com",
+   "utm_source": "",
+   "pageviews": 82,
+   "mobile_pageviews": 80
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.ecosia.org",
+   "utm_source": "",
+   "pageviews": 79,
+   "mobile_pageviews": 60
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "away.vk.ru",
+   "utm_source": "",
+   "pageviews": 71,
+   "mobile_pageviews": 50
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "l.facebook.com",
+   "utm_source": "",
+   "pageviews": 69,
+   "mobile_pageviews": 16
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "l.threads.com",
+   "utm_source": "ig_text_post_permalink",
+   "pageviews": 61,
+   "mobile_pageviews": 61
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 57,
+   "mobile_pageviews": 22
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.facebook.com",
+   "utm_source": "",
+   "pageviews": 48,
+   "mobile_pageviews": 8
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "accounts.google.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 47,
+   "mobile_pageviews": 36
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "claude.ai",
+   "utm_source": "",
+   "pageviews": 40,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.patreon.com",
+   "utm_source": "",
+   "pageviews": 40,
+   "mobile_pageviews": 37
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "t.co",
+   "utm_source": "",
+   "pageviews": 35,
+   "mobile_pageviews": 31
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "$direct",
+   "utm_source": "ig_text_post_permalink",
+   "pageviews": 31,
+   "mobile_pageviews": 31
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "web.telegram.org",
+   "utm_source": "",
+   "pageviews": 29,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "teams.public.onecdn.static.microsoft",
+   "utm_source": "chatgpt.com",
+   "pageviews": 28,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.ancientwisdomtrust.org",
+   "utm_source": "",
+   "pageviews": 27,
+   "mobile_pageviews": 22
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "news.ycombinator.com",
+   "utm_source": "",
+   "pageviews": 25,
+   "mobile_pageviews": 17
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.aocr.org",
+   "utm_source": "",
+   "pageviews": 25,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "zenodo.org",
+   "utm_source": "",
+   "pageviews": 24,
+   "mobile_pageviews": 12
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "en.wikipedia.org",
+   "utm_source": "",
+   "pageviews": 20,
+   "mobile_pageviews": 6
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "kadimkutuphane.com",
+   "utm_source": "",
+   "pageviews": 19,
+   "mobile_pageviews": 6
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "org.telegram.messenger",
+   "utm_source": "",
+   "pageviews": 18,
+   "mobile_pageviews": 18
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "$direct",
+   "utm_source": "perplexity",
+   "pageviews": 17,
+   "mobile_pageviews": 10
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "mail.google.com",
+   "utm_source": "",
+   "pageviews": 17,
+   "mobile_pageviews": 6
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "chatgpt.com",
+   "utm_source": "",
+   "pageviews": 15,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "com.pinterest",
+   "utm_source": "Pinterest",
+   "pageviews": 15,
+   "mobile_pageviews": 14
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "m.sogou.com",
+   "utm_source": "",
+   "pageviews": 15,
+   "mobile_pageviews": 15
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.linkedin.com",
+   "utm_source": "",
+   "pageviews": 15,
+   "mobile_pageviews": 6
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.perplexity.ai",
+   "utm_source": "",
+   "pageviews": 14,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "substack.com",
+   "utm_source": "",
+   "pageviews": 14,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.google.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 13,
+   "mobile_pageviews": 5
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "github.com",
+   "utm_source": "",
+   "pageviews": 11,
+   "mobile_pageviews": 10
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "l.facebook.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 11,
+   "mobile_pageviews": 11
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "substack.com",
+   "utm_source": "substack",
+   "pageviews": 11,
+   "mobile_pageviews": 6
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "yuanbao.tencent.com",
+   "utm_source": "",
+   "pageviews": 11,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "worldastrologyreport.substack.com",
+   "utm_source": "",
+   "pageviews": 11,
+   "mobile_pageviews": 4
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.yandex.ru",
+   "utm_source": "",
+   "pageviews": 11,
+   "mobile_pageviews": 11
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "search.brave.com",
+   "utm_source": "",
+   "pageviews": 11,
+   "mobile_pageviews": 7
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "wx.mail.qq.com",
+   "utm_source": "",
+   "pageviews": 10,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "ya.ru",
+   "utm_source": "",
+   "pageviews": 10,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "m.youtube.com",
+   "utm_source": "",
+   "pageviews": 10,
+   "mobile_pageviews": 9
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "e.mail.ru",
+   "utm_source": "",
+   "pageviews": 10,
+   "mobile_pageviews": 4
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.facebook.com",
+   "utm_source": "ig_text_post_permalink",
+   "pageviews": 9,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "sourcelibrary.org",
+   "utm_source": "ig",
+   "pageviews": 9,
+   "mobile_pageviews": 9
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "bhutaneseliterature.com",
+   "utm_source": "",
+   "pageviews": 8,
+   "mobile_pageviews": 5
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "yandex.by",
+   "utm_source": "",
+   "pageviews": 8,
+   "mobile_pageviews": 4
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "library.suneyalabs.com",
+   "utm_source": "",
+   "pageviews": 7,
+   "mobile_pageviews": 5
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.thedaobums.com",
+   "utm_source": "",
+   "pageviews": 7,
+   "mobile_pageviews": 6
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "google.com",
+   "utm_source": "",
+   "pageviews": 7,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "instagram.com",
+   "utm_source": "",
+   "pageviews": 7,
+   "mobile_pageviews": 7
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "tr.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 6,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "in.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 6,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.qwant.com",
+   "utm_source": "",
+   "pageviews": 6,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.google.com.hk",
+   "utm_source": "",
+   "pageviews": 6,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "accounts.google.ae",
+   "utm_source": "",
+   "pageviews": 6,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "uk.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 6,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "teams.public.onecdn.static.microsoft",
+   "utm_source": "",
+   "pageviews": 6,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "exmail.qq.com",
+   "utm_source": "",
+   "pageviews": 6,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "r.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.reddit.com",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "archangelraziel.com",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 5
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "accounts.google.com.mx",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "app.raindrop.io",
+   "utm_source": "",
+   "pageviews": 5,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "es.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "$direct",
+   "utm_source": "openai",
+   "pageviews": 4,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "kagi.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.pinterest.com",
+   "utm_source": "Pinterest",
+   "pageviews": 4,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "it.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 4,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "accounts.youtube.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "(other)",
+   "utm_source": "Pinterest",
+   "pageviews": 3,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.sourcelibrary.org",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "my.noodletools.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "chatgpt.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "nl.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "outlook.live.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "de.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 3,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.sourcelibrary.org",
+   "utm_source": "ig",
+   "pageviews": 3,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.embassyofthefreemind.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 3,
+   "mobile_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "noai.duckduckgo.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.trouw.nl",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "$direct",
+   "utm_source": "tr.ios.editiego",
+   "pageviews": 2,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "espanol.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.facebook.com",
+   "utm_source": "ig",
+   "pageviews": 2,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.pinterest.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "gemini.google.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "shwep.net",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "nl.wikipedia.org",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "l.threads.com",
+   "utm_source": "threads",
+   "pageviews": 2,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.facebook.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "com.pinterest",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "nz.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "thenaturelibrary.org",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "fr.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 2,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.google.com.co",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "copilot.microsoft.com",
+   "utm_source": "copilot.com",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "$direct",
+   "utm_source": "chatgpt.comhttps",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "sourcelibrary.org",
+   "utm_source": "Pinterest",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "yandex.ru",
+   "utm_source": "chatgpt.com",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.startpage.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "sourcelibrary.org",
+   "utm_source": "substack",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "ca.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "lm.facebook.com",
+   "utm_source": "ig",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "au.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.facebook.com",
+   "utm_source": "--sanitized--",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "lm.facebook.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "datahoarding.org",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "ch.search.yahoo.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "$direct",
+   "utm_source": "copilot.com",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "com.google.android.googlequicksearchbox",
+   "utm_source": "chatgpt.com",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "keep.google.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "m.facebook.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "embassyofthefreemind.webflow.io",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.ficinosociety.org",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "www.instagram.com",
+   "utm_source": "chatgpt.com",
+   "pageviews": 1,
+   "mobile_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "kutsaladonus.com",
+   "utm_source": "",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "referring_domain": "m.youtube.com",
+   "utm_source": "ig",
+   "pageviews": 1,
+   "mobile_pageviews": 1
+  }
+ ]
+}

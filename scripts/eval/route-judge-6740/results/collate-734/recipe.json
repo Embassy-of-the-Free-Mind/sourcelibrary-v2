@@ -1,0 +1,32 @@
+{
+  "question": "prompt",
+  "issue": 734,
+  "stage": "ocr",
+  "languages": [
+    "he"
+  ],
+  "baseline": "free-read",
+  "arms": [
+    "free-read",
+    "collate",
+    "collate-wrong"
+  ],
+  "arm_notes": {
+    "free-read": "Opus (claude -p), live OCR prompt v19.3 Hebrew slot, page.jpg + three enlarged crops",
+    "collate": "same + the Sefaria edition window of the passage (evidence span ± ~30%) and collation rules; VARIANTS list after the transcription (stripped before judging)",
+    "collate-wrong": "copy-rate control on 10 of the 30 pages: same as collate, but the edition window is a DIFFERENT passage of the same work, similar length"
+  },
+  "batch": {
+    "pages_per_call": 1,
+    "tested": null
+  },
+  "noise_floor": {
+    "repeat_kind": "repeat",
+    "from": null
+  },
+  "feeds": "none",
+  "router_evidence": null,
+  "judge": "Opus via claude -p, one output per call, page.jpg + 3 crops, blind opaque ids, the TRUE edition window given to every item as a REFERENCE (another witness; the image decides)",
+  "waive": {},
+  "feeds_note": "a pilot of a reading method for Hebrew manuscripts of known texts; no router cell"
+}

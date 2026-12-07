@@ -39,6 +39,7 @@ import { VISIBLE_PAGE_MATCH } from '../../lib/page-counts.mjs';
 import { weeklyMeter } from '../refused-pages.mjs';
 import { pageState, writeGate, MODEL_RE } from './frame.mjs';
 import { bigrams, dice } from './bigrams.mjs';
+import { ntfyCurlSync } from '../../lib/ntfy-send.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../../..');
@@ -128,7 +129,7 @@ function pack(setDir) {
 }
 
 async function notify(title, body) {
-  spawnSync('curl', ['-s', '-m', '20', '-H', `Title: ${title}`, '-H', 'Priority: high', '-d', body.slice(0, 1500), 'https://ntfy.sh/sourcelibrary-uptime'], { stdio: 'ignore' });
+  ntfyCurlSync({ headers: { Title: title, Priority: 'high' }, body: body.slice(0, 1500), stdio: 'ignore' });
   spawnSync('gh', ['issue', 'comment', String(ISSUE), '--repo', 'Embassy-of-the-Free-Mind/sourcelibrary-v2', '--body', `**${title}**\n\n${body}`], { stdio: 'ignore', cwd: ROOT });
 }
 

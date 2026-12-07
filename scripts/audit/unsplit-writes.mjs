@@ -24,7 +24,6 @@
 import { withMongo } from '../lib/mongo.mjs';
 import { UNSPLIT_SPREAD } from '../lib/pipeline-hold.mjs';
 import { ntfyPost } from '../lib/ntfy-send.mjs';
-import { NTFY_TOPIC } from '../lib/quality-gate.mjs';
 
 const args = process.argv.slice(2);
 const arg = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
@@ -61,6 +60,6 @@ if (!total) { console.log('CLEAR: no OCR or translation written onto an unsplit 
 for (const r of found.rows) console.log(`  ${r.field.padEnd(11)} ${String(r.pages).padStart(6)} pages ${String(r.books).padStart(4)} books  ${r.model} | ${r.call_site}  e.g. ${r.sample[0]}`);
 if (args.includes('--ntfy')) {
   const lines = found.rows.slice(0, 6).map((r) => `${r.field} ${r.pages}p/${r.books}b ${r.model} (${r.call_site})`).join('\n');
-  await ntfyPost(NTFY_TOPIC, { headers: { Title: `Unsplit spreads were read: ${total} pages in ${HOURS} h (#7605)`, Priority: 'default', Tags: 'warning' }, body: `${lines}\nRule: split before OCR/translation. Run scripts/audit/unsplit-writes.mjs for the list.` }).catch(() => {});
+  await ntfyPost(null, { headers: { Title: `Unsplit spreads were read: ${total} pages in ${HOURS} h (#7605)`, Priority: 'default', Tags: 'warning' }, body: `${lines}\nRule: split before OCR/translation. Run scripts/audit/unsplit-writes.mjs for the list.` }).catch(() => {});
 }
 process.exit(1);

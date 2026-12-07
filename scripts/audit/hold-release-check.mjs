@@ -30,7 +30,7 @@
  * decision anyone is sitting on (#7860 group 1). `test` conditions are counted, not run.
  *
  * Exit 0 = nothing flagged, 1 = flagged, 2 = could not measure (Mongo, GitHub or both ops files
- * unreadable for a check that needs them). UNKNOWN is not PASS (measurement-instruments.md).
+ * unreadable for a check that needs them). UNKNOWN is not PASS (detectors-that-file-issues.md).
  *
  * --alert keeps ONE GitHub issue (deduped by title): filed when anything is flagged, its body rewritten
  * each run, a comment when the flagged set of reasons changes, closed on the first clean run.

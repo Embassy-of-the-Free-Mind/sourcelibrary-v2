@@ -81,13 +81,17 @@ type Panel = {
   kind: string; role: string; heading: string | null; n_pages: number; n_works: number; reference: string;
   grade: Grade; toDecide: string[] | null; frontier: boolean; noise: Noise | null; date: string | null; verdict: string;
   notes: string[]; points: Point[]; extraHeads: { head: string; title: string }[];
+  /** replaces the works · pages · reference line, where the items are not pages of works (the usable-share charts) */
+  sampleText?: string;
+  /** no engine has a paired difference from the engine in use, so no forest plot */
+  noForest?: boolean;
 };
 export type Chart = { id: string; title: string; production_label: string; caption: string | null; storedNow: string | null; mentions: string[]; panels: Panel[] };
 type NoChartRow = { title: string; why: string; source: string };
 
 /** Everything that differs between the OCR and the translation figures. No figures in here either. */
 export type Measure = {
-  key: 'ocr' | 'translation';
+  key: 'ocr' | 'translation' | 'usable';
   anchor: string;
   /** "OCR · Latin print": every chart title says which half it is in */
   title: (c: Chart) => string;
@@ -105,6 +109,9 @@ export type Measure = {
   /** the summary table's gain column */
   gainHead: string;
   yColumn: string;
+  /** the price column's head, and what the price beside $0 billed is, where not the API's price per 1,000 pages */
+  priceHead?: string;
+  priceNote?: string;
   charts: Chart[];
   noChart: NoChartRow[];
   gradeRules: Record<Grade['level'], string>;
@@ -181,6 +188,27 @@ export function translationPanel(p: RawPanel<XPoint>, i = 0): Panel {
       .sort((a, b) => b.y - a.y || a.engine.localeCompare(b.engine)),
   };
 }
+/** #1476: usable share against $ per 1,000 usable (scripts/eval/lib/usable-panels.mjs), a measure of its own. */
+type UsablePoint = {
+  engine: string; label: string; production: boolean; accuracy: number; accuracy_ci95: number[] | null; usable: { k: number; n: number };
+  median_cer: number | null; usd_per_1k_range: { lo: number; hi: number } | null; cost: RawCost; on_frontier?: boolean;
+};
+type UsablePanel = RawPanel<UsablePoint> & { sample: string };
+export function usablePanel(p: UsablePanel, i = 0): Panel {
+  const cer = p.placed.some(x => x.median_cer != null);
+  return {
+    ...base(p, i), sampleText: p.sample, noForest: true,
+    extraHeads: [
+      { head: 'usable', title: 'items that cleared the bar, of the items every engine was run on' },
+      { head: 'price range', title: 'the range the conversion or the meter gave for the dollar price per 1,000 usable items; the dot is at the middle of it' },
+      ...(cer ? [{ head: 'median CER', title: 'median character error rate of the pages it read' }] : []),
+    ],
+    points: [...p.placed, ...p.no_cost].map((x, order) => ({
+      ...common({ ...x, vs_in_use: null }), order, y: x.accuracy, y_ci95: x.accuracy_ci95,
+      extra: [`${x.usable.k}/${x.usable.n}`, x.usd_per_1k_range ? `${usd(x.usd_per_1k_range.lo)} to ${usd(x.usd_per_1k_range.hi)}` : null, ...(cer ? [x.median_cer == null ? null : x.median_cer.toFixed(3)] : [])],
+    })).sort((a, b) => b.y - a.y || a.engine.localeCompare(b.engine)),
+  };
+}
 const adapt = <P,>(c: RawChart<P>, f: (p: RawPanel<P>, i: number) => Panel): Chart => ({
   id: c.id, title: c.title, production_label: c.production_label, caption: c.caption ?? null, storedNow: c.stored_now ?? null, mentions: c.mentions ?? [], panels: c.panels.map(f),
 });
@@ -188,6 +216,7 @@ const adapt = <P,>(c: RawChart<P>, f: (p: RawPanel<P>, i: number) => Panel): Cha
 type Data<P> = { charts: RawChart<P>[]; no_chart: NoChartRow[]; grade_rules: Record<Grade['level'], string> };
 const ocrData = pareto as unknown as Data<OcrPoint>;
 const xData = xlate as unknown as Data<XPoint>;
+const usableCharts = ((pareto as unknown as { usable_charts?: RawChart<UsablePoint>[] }).usable_charts ?? []) as RawChart<UsablePoint>[];
 
 export const OCR: Measure = {
   key: 'ocr', anchor: 'pareto-',
@@ -219,13 +248,28 @@ export const TRANSLATION: Measure = {
   gradeRules: xData.grade_rules,
 };
 
+/** Usable share against price: one chart per task, beside (never inside) the accuracy charts. */
+export const USABLE: Measure = {
+  key: 'usable', anchor: 'pareto-usable-',
+  title: c => `Usable share · ${c.title}`,
+  exportTitle: c => `Usable share · ${c.title}: usable share against price`,
+  yAxis: 'usable share', scatterY: 'usable share, with 95% interval',
+  fmtY: v => pctOf(v, 0),
+  fmtTick: (v, step) => `${(v * 100).toFixed(decimals(step * 100))}%`,
+  fmtDiff: d => signed(Math.abs(d * 100).toFixed(1), d), diffUnit: 'points', gainHead: 'Gain, points',
+  yColumn: 'usable share', priceHead: 'per 1,000 usable', priceNote: 'at the pool-week price, for comparison',
+  charts: usableCharts.map(c => adapt(c, (p, i) => usablePanel(p as UsablePanel, i))),
+  noChart: [],
+  gradeRules: ocrData.grade_rules,
+};
+
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const listOf = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 const GRADE_LABEL: Record<Grade['level'], string> = { decide: 'Decide', directional: 'Directional', not_fit: 'Not fit to rank' };
 const GRADE_COLOR: Record<Grade['level'], string> = { decide: BETTER, directional: PRODUCTION, not_fit: MUTED };
 
 /** "44 works · 44 pages · Wikisource transcriptions": always beside the verdict. */
-const sample = (p: Panel) => `${plural(p.n_works, 'work')} · ${plural(p.n_pages, 'page')} · ${p.reference}`;
+const sample = (p: Panel) => p.sampleText ?? `${plural(p.n_works, 'work')} · ${plural(p.n_pages, 'page')} · ${p.reference}`;
 const ciText = (m: Measure, ci: number[] | null) => (ci ? `${m.fmtDiff(ci[0])} to ${m.fmtDiff(ci[1])}` : 'no interval');
 
 const BILLED_NOTHING = '$0 billed';
@@ -654,7 +698,7 @@ type Row = { p: Point; diff: number; ci: number[] | null };
 
 /** Engines sorted by their paired difference from the engine in use, which sits at zero. An engine with no
  *  paired difference (it shared no page with the engine in use) is left to the table. */
-const forestRows = (panel: Panel): Row[] => (panel.points.some(p => p.production) ? panel.points
+const forestRows = (panel: Panel): Row[] => (panel.points.some(p => p.production) && !panel.noForest ? panel.points
   .filter(p => p.production || p.vs)
   .map(p => ({ p, diff: p.vs?.diff ?? 0, ci: p.vs?.ci95 ?? null }))
   .sort((a, b) => b.diff - a.diff || Number(b.p.production) - Number(a.p.production) || a.p.order - b.p.order) : []);
@@ -780,7 +824,7 @@ function ExportSvg({ chart, panel, m }: { chart: Chart; panel: Panel; m: Measure
   const keyLine = plot.keyed.map(([n, p]) => `${n} ${p.label}`).join(' · ');
   y = plotY + plot.H + f * 1.2;
   const notes = [
-    'Filled: we can run it today. Hollow: not runnable today. Ringed: the engine in use. Solid line: frontier of what we can run; grey: of everything measured. †: run on a subscription, $0 billed, placed at the API price.',
+    'Filled: we can run it today. Hollow: not runnable today. Ringed: the engine in use. Solid line: frontier of what we can run; grey: of everything measured. †: run on a subscription, $0 billed, placed at ' + (m.key === 'usable' ? 'the pool-week price.' : 'the API price.'),
     ...(keyLine ? [keyLine] : []),
   ].flatMap(t => wrap(t, chars + 10));
   const noteEls = notes.map((t, i) => <text key={i} x={pad} y={y + i * f * 1.2} fontSize={f * 0.8} fill={MUTED}>{t}</text>);
@@ -843,7 +887,7 @@ function Table({ panel, m }: { panel: Panel; m: Measure }) {
           <th className="font-normal py-1 pr-2 text-left">route</th>
           <th className="font-normal py-1 pr-2 text-left">today</th>
           {timed && <th className="font-normal py-1 pr-2 text-right" title="median seconds a page from the run's own meter, on these pages">seconds a page</th>}
-          <th className="font-normal py-1 text-right">per 1,000 pages</th>
+          <th className="font-normal py-1 text-right">{m.priceHead ?? 'per 1,000 pages'}</th>
         </tr>
       </thead>
       <tbody>
@@ -859,7 +903,7 @@ function Table({ panel, m }: { panel: Panel; m: Measure }) {
             <td className="py-1 text-right">
               {p.cost ? (
                 <a href={`${GH}${p.cost.source}`} title={p.cost.detail} className="text-stone-800 hover:text-amber-800">
-                  {isSub(p) ? <>{BILLED_NOTHING} <span className="text-stone-600 whitespace-nowrap">({usd(p.cost.usd_per_1k)} at the API price, for comparison)</span></> : usd(p.cost.usd_per_1k)}
+                  {isSub(p) ? <>{BILLED_NOTHING} <span className="text-stone-600 whitespace-nowrap">({usd(p.cost.usd_per_1k)} {m.priceNote ?? 'at the API price, for comparison'})</span></> : usd(p.cost.usd_per_1k)}
                 </a>
               ) : <span className="text-stone-600" title={p.no_price ?? undefined}>{isSub(p) ? BILLED_NOTHING : 'no price'}</span>}
             </td>
@@ -1037,7 +1081,7 @@ export function ChartLegend({ m, short = false }: { m?: Measure; short?: boolean
         <span className={item}>{line(INK, 2)}frontier of what we can run</span>
         <span className={item}>{line(FAINT, 1.25)}frontier of everything measured</span>
       </p>
-      {!short && <p>† On the price view, an engine run on a subscription is $0 billed; it is placed at the API price for the same requests, for comparison.</p>}
+      {!short && <p>† On the price view, an engine run on a subscription is $0 billed; it is placed at {m?.key === 'usable' ? 'the pool-week price (the plan fee times the share of a pool-week an item uses)' : 'the API price for the same requests'}, for comparison.</p>}
       {lane && <p>{ROSTER.production_lane_note}</p>}
     </div>
   );

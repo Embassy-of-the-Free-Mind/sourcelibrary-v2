@@ -18,6 +18,7 @@
  *   node --env-file=.env.production.local scripts/maintenance/audit-covers.mjs [--collection=slug] [--limit=N] [--fix]
  */
 import { MongoClient } from 'mongodb';
+import { purgeUrls } from '../lib/cloudflare-purge.mjs';
 
 const arg = (n, d) => (process.argv.find(a => a.startsWith(`--${n}=`)) || `--${n}=${d}`).split('=')[1];
 const COLLECTION = arg('collection', '');
@@ -63,13 +64,9 @@ if (FIX) {
   if (!t || !z) { console.error('\nNo Cloudflare credentials; cannot purge.'); }
   else {
     const urls = broken.map(x => x.url).filter(u => u.startsWith('http'));
-    for (let i = 0; i < urls.length; i += 30) {
-      const r = await fetch(`https://api.cloudflare.com/client/v4/zones/${z}/purge_cache`, {
-        method: 'POST', headers: { Authorization: `Bearer ${t}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ files: urls.slice(i, i + 30) }),
-      });
-      console.log(`\npurge batch ${i / 30 + 1}: ${r.status}`);
-    }
+    // The shared purge (#904 item 8). Cover URLs are image-host URLs, so no box copy is added.
+    const r = await purgeUrls(urls);
+    console.log(`\npurged ${r.purged} of ${r.requested} cover URLs${r.errors.length ? `; failed: ${r.errors.join('; ')}` : ''}`);
     console.log('Re-run without --fix to see what remains genuinely missing.');
   }
 }

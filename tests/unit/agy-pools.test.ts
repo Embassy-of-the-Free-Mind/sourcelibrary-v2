@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {
-  weeklyReserve, LANE_RESERVES, RESERVE_DROP_HOURS, quotaError, noteAuthLoss, AUTH_PAGE_EVERY_MS,
+  weeklyReserve, LANE_RESERVES, RESERVE_DROP_HOURS, quotaError, noteAuthLoss, noteAuthOk, AUTH_PAGE_EVERY_MS, AUTH_CONFIRM_MS,
   FINISH_RESERVE, FINISH_QUEUE_MAX_AGE_H, FINISH_QUEUE_PULL_EVERY_MS, FINISH_QUEUE_COLLECTION,
   writeFinishQueue, shareFinishQueue, pullFinishQueue, finishQueueOpen, finishQueueNote, forgetSharedFinishQueue,
 } from '../../scripts/lib/agy-pools.mjs';
@@ -77,23 +77,57 @@ describe('quotaError', () => {
   });
 });
 
-describe('noteAuthLoss pages once per window per pool', () => {
+describe('noteAuthLoss pages a login that stays lost, once per window per pool', () => {
   const dir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'agy-auth-'));
   const t0 = Date.parse('2026-11-08T11:00:00Z');
-  it('pages the first time, not again inside the window, and again after it', () => {
+  const lose = (d: string, send: (t: string, m: string) => void, at: number, home: string | null = '/root/.agy-milo', host = 'gex45-1') =>
+    noteAuthLoss(home, { now: at, stampDir: d, send, host });
+  it('does not page the first failure, nor one inside the wait', () => {
     const d = dir(), sent: string[] = [], send = (t: string) => { sent.push(t); };
-    expect(noteAuthLoss('/root/.agy-milo', { now: t0, stampDir: d, send, host: 'gex45-1' }).paged).toBe(true);
+    expect(lose(d, send, t0).paged).toBe(false);
+    expect(lose(d, send, t0 + AUTH_CONFIRM_MS - 1).paged).toBe(false);
+    expect(sent).toHaveLength(0);
+  });
+  it('pages once the failures have lasted the wait, says for how long, not again inside the window, and again after it', () => {
+    const d = dir(), sent: string[] = [], msgs: string[] = [], send = (t: string, m: string) => { sent.push(t); msgs.push(m); };
+    lose(d, send, t0);
+    expect(lose(d, send, t0 + AUTH_CONFIRM_MS).paged).toBe(true);
     expect(sent[0]).toBe('agy NOT LOGGED IN: .agy-milo on gex45-1');
-    expect(noteAuthLoss('/root/.agy-milo', { now: t0 + 60e3, stampDir: d, send, host: 'gex45-1' }).paged).toBe(false);
+    expect(msgs[0]).toContain('for 15 min with no good read in between');
+    expect(lose(d, send, t0 + AUTH_CONFIRM_MS + 60e3).paged).toBe(false);
     const old = new Date(t0 - AUTH_PAGE_EVERY_MS - 1);
     fs.utimesSync(path.join(d, '.agy-milo.stamp'), old, old);
-    expect(noteAuthLoss('/root/.agy-milo', { now: t0 + 60e3, stampDir: d, send, host: 'gex45-1' }).paged).toBe(true);
+    expect(lose(d, send, t0 + AUTH_CONFIRM_MS + 60e3).paged).toBe(true);
     expect(sent).toHaveLength(2);
   });
-  it('twin: a second pool on the same box has its own window', () => {
+  it('a good read in between starts the wait again (the 2026-11-26 case: a restore fixed it)', () => {
     const d = dir(), sent: string[] = [], send = (t: string) => { sent.push(t); };
-    noteAuthLoss('/root/.agy-milo', { now: t0, stampDir: d, send, host: 'h' });
-    expect(noteAuthLoss(null, { now: t0, stampDir: d, send, host: 'h' }).paged).toBe(true);
+    lose(d, send, t0);
+    noteAuthOk('/root/.agy-milo', { stampDir: d });
+    expect(fs.existsSync(path.join(d, '.agy-milo.first'))).toBe(false);
+    expect(lose(d, send, t0 + AUTH_CONFIRM_MS).paged).toBe(false);
+    expect(lose(d, send, t0 + 2 * AUTH_CONFIRM_MS).paged).toBe(true);
+    expect(sent).toHaveLength(1);
+  });
+  it('a good read on one pool does not clear another, and clearing nothing is quiet', () => {
+    const d = dir(), sent: string[] = [], send = (t: string) => { sent.push(t); };
+    lose(d, send, t0);
+    noteAuthOk(null, { stampDir: d });
+    noteAuthOk('/root/.agy-james', { stampDir: path.join(d, 'not-there') });
+    expect(lose(d, send, t0 + AUTH_CONFIRM_MS).paged).toBe(true);
+  });
+  it('a first-failure file that is not a date starts the wait now instead of never paging', () => {
+    const d = dir(), sent: string[] = [], send = (t: string) => { sent.push(t); };
+    fs.writeFileSync(path.join(d, '.agy-milo.first'), '');
+    expect(lose(d, send, t0).paged).toBe(false);
+    expect(lose(d, send, t0 + AUTH_CONFIRM_MS).paged).toBe(true);
+  });
+  it('twin: a second pool on the same box has its own wait and its own window', () => {
+    const d = dir(), sent: string[] = [], send = (t: string) => { sent.push(t); };
+    lose(d, send, t0, '/root/.agy-milo', 'h');
+    lose(d, send, t0, null, 'h');
+    lose(d, send, t0 + AUTH_CONFIRM_MS, '/root/.agy-milo', 'h');
+    expect(lose(d, send, t0 + AUTH_CONFIRM_MS, null, 'h').paged).toBe(true);
     expect(sent).toEqual(['agy NOT LOGGED IN: .agy-milo on h', 'agy NOT LOGGED IN: default on h']);
   });
 });

@@ -37,7 +37,7 @@ import { phase4Lane, phase4ExcludedBookIds, enrolForPhase4, PHASE4_MAX_OPEN, REA
 import { healthBlockedResidue, nameBlockedPages, BLOCKED_JOB_STATUS } from '../lib/translate-job-outcome.mjs';
 import { RUNS_COLLECTION as TRANSLATE_RUNS_COLLECTION } from '../lib/translate-batch-seam.mjs';
 import { batchJobProvenance, contentHash } from '../lib/write-provenance.mjs';
-import { getOcrModelForBook, ocrEscalationModel, OCR_MODEL_FLASH, OCR_MODEL_LITE, isApiOcrModel, assertApiOcrModel, CLI_FLASH_OCR_HOLD } from '../lib/ocr-routing.mjs';
+import { getOcrModelForBook, ocrLaneForBook, ocrEscalationModel, OCR_MODEL_FLASH, OCR_MODEL_LITE, isApiOcrModel, assertApiOcrModel, CLI_FLASH_OCR_HOLD } from '../lib/ocr-routing.mjs';
 import { LONG_S_GLYPH_VARIANT, withLongSLine, longSRetryApplies } from '../lib/ocr-long-s-retry.mjs';
 import { SQSClient, SendMessageBatchCommand } from '@aws-sdk/client-sqs';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
@@ -59,11 +59,16 @@ import { isPaused, pausedKeys, PHASE_PAUSE_KEY } from '../lib/pause.mjs';
 import { enrolBrake } from '../lib/quality-gate.mjs';
 import { drainStalledImageJobs, countNoResultDispatches, MAX_NO_RESULT_DISPATCHES } from './lib/image-job-drain.mjs';
 import { holdViolation, holdBook, isUnsplitSpread, NOT_UNSPLIT_SPREAD } from '../lib/pipeline-hold.mjs';
+import { splitWindowFilter, splitCheckWaitUpdate, splitCheckedUpdate, SPLIT_FETCH_MAX_FAILURES, NON_FAILING_WAIT_HOURS, SPLIT_AGY_MAX_PER_CYCLE, SPLIT_AGY_CONCURRENCY, WAITING_ON_DIAL,
+  ocrRouteWindowFilter, runClosedDialOcrPass, CLOSED_DIAL_ROUTE_LIMIT, CLI_QUEUE_CAP_PAGES } from './lib/closed-dial-flow.mjs';
+import { askLeafCount, ensureAgyOnPath, LEAF_COUNT_MODEL } from '../lib/spread-leaf-count.mjs';
 import { PAGES_MATERIALIZED_FILTER, LAZY_PAGES_FILTER, isLazyPagesBook, ensurePages } from '../lib/lazy-pages.mjs';
 import { setPublication } from '../lib/publication.mjs';
+import { claimWindow, releaseWindow } from '../lib/once-per-window.mjs';
 import { iaOcrMinAgreement } from '../lib/ia-ocr-gate.mjs';
 import { interiorSpread } from '../lib/interior-sample.mjs';
 import { startWorkerBeacon } from './lib/worker-heartbeat.mjs';
+import { buildClassifyPrompt, buildCatalogueUpdates, parseClassifyReply, ocrSamplesFrom, MAX_METADATA_OCR_PAGES } from '../lib/catalogue-classify.mjs';
 import { ACTIVE_OCR_JOB_STATUSES, claimBookForOcrSubmit, releaseOcrSubmitClaims, loadOcrPagesInFlight, partitionGuardedPages, describeSkips } from '../lib/ocr-submit-guard.mjs';
 import { reuseKeptReads } from '../lib/kept-read-reuse.mjs';
 import { projectCanonicals, projectTotal, projectMembers, keysWithRoom, isFileQuotaError } from '../lib/gemini-batch-keys.mjs';
@@ -330,6 +335,11 @@ let IA_REFERENCE_LIMIT = 20; // Books per run to seed a gate reference for
 const PREVIEW_BATCH_RETRY_HOURS = 12;
 const MAX_RETRIES = 3;
 const ENROLL_WINDOW_DAYS = 14;
+// The convergence tail below Phase 0 runs at most once per this many hours, and enrols up to this many books
+// when it does (v3#1474). It was 25 a cycle, every cycle; once a day at 200 keeps the pace for a real backlog.
+const CONVERGENCE_TAIL_HOURS = 23;
+const CONVERGENCE_TAIL_LIMIT = 200;
+const CONVERGENCE_TAIL_KEY = 'orchestrator-convergence-tail';
 
 // Art/visual object providers — these are not text books and should never enter the pipeline
 const ART_PROVIDERS = ['wikimedia_commons', 'rijksmuseum', 'met', 'cleveland'];
@@ -530,6 +540,7 @@ function isNonLatin(language) {
 
 // Cover scoring — imported from shared module
 import { scorePageForCover } from '../lib/cover-scoring.mjs';
+import { fetchPageImage } from '../lib/master-read.mjs';  // e-rara through its one door (v3#466); a master that left R2 from the Storage Box or e2 (#1637)
 
 /**
  * Select the best cover page for a book from its first N pages.
@@ -704,7 +715,9 @@ function headers() {
 // then applies high-confidence suggestions to fill missing/Unknown fields.
 // No Gemini dependency — pure catalog lookups.
 
-const SUPABASE_URL = 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+// From the settings file, like the key: when the Postgres API moves to our own boxes (#943) the address and the key
+// change together, and a hard-coded address would keep sending the new key to the old host.
+const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY;
 
 function metaNormalize(text) {
@@ -812,6 +825,9 @@ async function verifyMetadataInline(db, book) {
             });
           }
         }
+      } else {
+        // A refused lookup (401 after a key change, 5xx) used to read as "no USTC match".
+        console.log(`  [metadata] USTC search refused for ${book.id}: HTTP ${enrichRes.status}`);
       }
     }
   } catch (e) {
@@ -1063,6 +1079,11 @@ async function markFailed(db, bookId, error, retryCount) {
 let PAUSED_PHASES = new Set();
 let PAUSE_CONTROL = null;
 
+// Phase 4 (translation dispatch) and Phase 8 (image extraction dispatch) are the paid-API generation:
+// every run was refused at the $0 dial and wrote nothing (#403, Derek 2026-11-20). Translation and
+// images run on the subscription and GPU lanes. Set false (or revert the PR) to bring them back.
+const PAID_DISPATCH_RETIRED = true;
+
 // `phase` is the pause switch: paused_phases:[phase] stops this phase and nothing else.
 // `cronPhase` is the `--phase N` run the phase rides in, for phases with no cron line of
 // their own (Phase 0.5 runs in `--phase 1`). It does not make
@@ -1266,7 +1287,7 @@ async function canSubmitMore() {
  */
 async function fetchImageBase64(url, { maxDim } = {}) {
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
+    const response = await fetchPageImage(url, { signal: AbortSignal.timeout(30000) });
     if (!response.ok) return null;
     let buf = Buffer.from(await response.arrayBuffer());
     let mimeType = (response.headers.get('content-type') || 'image/jpeg').split(';')[0].trim();
@@ -1552,7 +1573,7 @@ async function submitOcrDirectly(db, book, opts = {}) {
   const lease = await claimBookForOcrSubmit(db, book.id, { owner: OCR_SUBMIT_OWNER });
   if (!lease.ok) {
     console.log(`    Skipping: ${lease.reason}`);
-    return { submitted: 0, jobName: null, alreadyDone: false, skippedDuplicate: true, skipReason: lease.reason };
+    return { submitted: 0, jobName: null, alreadyDone: false, skippedDuplicate: true, leaseBusy: true, skipReason: lease.reason };
   }
   try {
     return await submitOcrDirectlyUnderLease(db, book, opts);
@@ -1561,7 +1582,7 @@ async function submitOcrDirectly(db, book, opts = {}) {
   }
 }
 
-async function submitOcrDirectlyUnderLease(db, book, { modelOverride, maxPages, promptVariant } = {}) {
+async function submitOcrDirectlyUnderLease(db, book, { modelOverride, maxPages, promptVariant, cliOnly = false } = {}) {
   // Split before read (#7605): a needs_splitting book is never OCR'd whole any more. Phase 2 used to read it
   // with the spread prompt (<split-position>/<page-break/>) and Phase 3.1 cut it afterwards; that put 1,149 pages
   // of two-leaf text on spread records in two weeks. Phase 1.3 splits such books first; books that already
@@ -1637,7 +1658,12 @@ async function submitOcrDirectlyUnderLease(db, book, { modelOverride, maxPages, 
   // waits there. (After the "nothing left" check, so a finished book still advances.)
   if (!isApiOcrModel(ocrModel)) {
     const routed = await routeBookToCliOcrLane(db, book, ocrModel);
-    return { submitted: 0, jobName: null, alreadyDone: false, skippedDuplicate: true, routedToCli: true, skipReason: `CLI lane (${ocrModel}): ${routed.outcome}` };
+    return { submitted: 0, jobName: null, alreadyDone: false, skippedDuplicate: true, routedToCli: true, cliOutcome: routed.outcome, skipReason: `CLI lane (${ocrModel}): ${routed.outcome}` };
+  }
+  // Closed dial (#1078): everything above is free (reads, a hold, a status advance); everything
+  // below buys OCR. The closed-dial Phase 2 pass stops here for a book the router sends to the API.
+  if (cliOnly) {
+    return { submitted: 0, jobName: null, alreadyDone: false, skippedDuplicate: true, waitingOnDial: true, skipReason: `routed to ${ocrModel} on the paid API: waits for the dial (#1078)` };
   }
 
   // Page-level guard (#5498). If it refuses EVERY page, that is "already bought", not "done":
@@ -2842,11 +2868,17 @@ async function run() {
 
       // Convergence tail (#3756): the 14-day window turned "recent" into a
       // permanent exclusion — 6,874 books / 2.37M pages could never enter the
-      // pipeline (archaeology I89). Enroll a small OLDEST-first batch each
-      // cycle too; archiving is free and the dial gates all paid phases, so
+      // pipeline (archaeology I89). Enroll an OLDEST-first batch
+      // too; archiving is free and the dial gates all paid phases, so
       // this converges the stranded backlog at bounded pace with zero
       // unbudgeted spend.
-      if (!DRY_RUN) {
+      //
+      // At most once a day (v3#1474): no index serves this query, so every cycle walked the
+      // whole books index (2.0B keys a week) to find the 3 of 599,012 books that lacked
+      // pipeline_auto on 2026-12-01. The stamp is `once:orchestrator-convergence-tail` in ops_reports.
+      // A query that fails gives the claim back, so the next cycle retries instead of waiting a day.
+      const tailClaim = DRY_RUN ? null : await claimWindow(db, CONVERGENCE_TAIL_KEY, CONVERGENCE_TAIL_HOURS);
+      if (tailClaim?.claimed) {
         const strays = await db.collection('books')
           .find({
             pipeline_auto: { $exists: false },
@@ -2856,8 +2888,9 @@ async function run() {
           })
           .project({ id: 1, language: 1 })
           .sort({ created_at: 1 })
-          .limit(25)
-          .toArray();
+          .limit(CONVERGENCE_TAIL_LIMIT)
+          .toArray()
+          .catch(async (e) => { await releaseWindow(db, CONVERGENCE_TAIL_KEY, tailClaim).catch(() => {}); throw e; });
         const ENGLISH_VARIANTS_STRAY = ['english', 'eng', 'en'];
         for (const book of strays) {
           const lang = (book.language || '').toLowerCase();
@@ -2970,6 +3003,22 @@ async function run() {
           { $limit: ARCHIVE_LIMIT },
         ])
         .toArray();
+      // The window above is a fixed sort that never rotates: its head is books still waiting on
+      // pages, so a book behind it was never looked at, however complete (#1061: every run logged
+      // `Archive completed: 0/500` while 167 books holding 50,457 pages, 35 of them live, sat at
+      // `archiving` fully archived by their counter). Check those first. The counter only nominates a
+      // book; the page counts below still decide.
+      const counterComplete = await db.collection('books')
+        .find({ 'pipeline_auto.status': 'archiving', pages_count: { $gt: 0 },
+          $expr: { $gte: [{ $ifNull: ['$pages_archived', 0] }, '$pages_count'] } })
+        .project({ id: 1, pages_count: 1 })
+        .limit(ARCHIVE_LIMIT)
+        .toArray();
+      if (counterComplete.length) {
+        const seen = new Set(counterComplete.map(b => b.id));
+        archivingBooks = [...counterComplete, ...archivingBooks.filter(b => !seen.has(b.id))];
+        console.log(`  Archiving books complete by counter, checked first: ${counterComplete.length}`);
+      }
       if (SCOPE_ACTIVE) archivingBooks = await applyBookOverride(db, archivingBooks, { id: 1, pages_count: 1 });
 
       let archiveCompleted = 0;
@@ -3058,19 +3107,17 @@ async function run() {
     // ── Phase 1.25: Split detection for spread scans ──
     // Three-step flow:
     //   1. AR screening (free, sharp metadata) — filters obvious portrait pages
-    //   2. Gemini visual check (cheap flash-lite) — confirms spread vs foldout/map/table
-    //   3. Flag needs_splitting=true → Phase 2 OCR uses spread-aware prompt with
-    //      <split-position> + <page-break/> → post-OCR split crops images
+    //   2. agy leaf count (gemini-3.8-flash-low on the subscription, #1078) — spread vs
+    //      a single wide page (foldout, map, table, pothi folio)
+    //   3. Flag needs_splitting=true → Phase 1.3 splits the book before any read (#7605)
     // AR > 1.2 is necessary but NOT sufficient — foldouts and maps are wide single pages.
     // See: https://github.com/Embassy-of-the-Free-Mind/sourcelibrary-v2/issues/824
+    // No paid call here since #1078 (Derek 2026-11-26: everything on this lane runs on agy).
+    // The confirm used to be gemini-3.1-flash-lite on the API, so at a $0 dial every wide
+    // book waited unchecked, and ~92 of them held this 100-book window for weeks.
     if (shouldRun(1.25)) {
-      console.log('\n--- Phase 1.25: Split detection (AR screen → Gemini confirm) ---');
-
-      // The AR screen is free; only the confirm spends. Asked once per cycle so
-      // the free screen keeps running when the dial is closed — gating the whole
-      // phase would stop `split_checked` being written, and Phase 1.5 requires
-      // it, so a closed dial would silently stall preview OCR as well.
-      const splitConfirmAllowed = await budgetAllowsDispatchForPhase('Phase 1.25 (split confirm)');
+      console.log('\n--- Phase 1.25: Split detection (AR screen → agy leaf count) ---');
+      const splitNow = new Date();
 
       // Scoped mode raises the window so allowlisted books behind the backlog
       // aren't stranded (work stays confined by applyBookOverride below). The
@@ -3079,25 +3126,51 @@ async function run() {
       const SPLIT_LIMIT = SCOPED_MODE ? 100000 : 100; // Max books per cycle
       const ASPECT_RATIO_THRESHOLD = 1.2; // Width/height > 1.2 = likely spread
 
-      // Find archive_complete books that haven't been split-checked yet
+      // Find archive_complete books that haven't been split-checked yet. A book the check
+      // could not resolve carries split_check_wait.next_at and is skipped until then (#1078):
+      // before that stamp, ~92 such books refilled this window every cycle and it marked 0
+      // books in every cycle on record, so the portrait books behind them never got a turn.
+      const SPLIT_PROJECTION = { id: 1, title: 1, pages_count: 1, 'pipeline_auto.split_check_wait': 1 };
       let candidates = await db.collection('books')
         .find({
           'pipeline_auto.status': 'archive_complete',
           'pipeline_auto.split_checked': { $ne: true },
+          ...splitWindowFilter(splitNow),
         })
         // processing_priority first (#5308): Phase 1.5 requires split_checked, so an
         // unsorted window here delays priority books exactly as Phase 1.97 did.
         .sort({ processing_priority: -1, hidden: 1, ...NEWEST_FIRST })
-        .project({ id: 1, title: 1, pages_count: 1, 'pipeline_auto.split_confirm_failures': 1 })
+        .project(SPLIT_PROJECTION)
         .limit(SPLIT_LIMIT)
         .toArray();
-      if (SCOPE_ACTIVE) candidates = await applyBookOverride(db, candidates, { id: 1, title: 1, pages_count: 1, 'pipeline_auto.split_confirm_failures': 1 });
+      if (SCOPE_ACTIVE) candidates = await applyBookOverride(db, candidates, SPLIT_PROJECTION);
 
       console.log(`  Candidates for split check: ${candidates.length}`);
 
       let splitChecked = 0;
       let splitFlagged = 0;
+      const splitWaits = { image_fetch_failed: 0, check_error: 0, agy_unavailable: 0, agy_budget: 0, multi_leaf: 0, parked: 0 };
+      // A book the check could not resolve leaves the window with a reason and a next try (#1078),
+      // or goes to needs_attention after SPLIT_FETCH_MAX_FAILURES. Never a bare retry at the head of the window.
+      const splitWait = async (book, reason, detail) => {
+        splitWaits[reason]++;
+        const w = splitCheckWaitUpdate(book, reason, { now: splitNow, detail });
+        if (DRY_RUN) return w;
+        await db.collection('books').updateOne({ id: book.id, 'pipeline_auto.status': 'archive_complete' }, { $set: w.$set });
+        if (w.park) {
+          splitWaits.parked++;
+          await setPipelineStatus(db, book.id, 'needs_attention', { error: `Split check failed ${w.failures} times (#1078): ${String(detail || reason).slice(0, 120)}` });
+          log.needs_attention++;
+        }
+        return w;
+      };
+      const markChecked = async (book, extra = {}) => {
+        if (!DRY_RUN) await db.collection('books').updateOne({ id: book.id }, splitCheckedUpdate(new Date(), extra));
+        splitChecked++;
+      };
 
+      const sharp = (await import('sharp')).default;
+      const toConfirm = []; // wide books: asked of agy after the free screen, a few at a time
       for (const book of candidates) {
         try {
           const label = (book.title || '').substring(0, 50);
@@ -3112,182 +3185,101 @@ async function run() {
 
           if (samplePages.length === 0) {
             // No pages without crop — already split or single-page
-            if (!DRY_RUN) {
-              await db.collection('books').updateOne(
-                { id: book.id },
-                { $set: { 'pipeline_auto.split_checked': true, 'pipeline_auto.last_updated': new Date() } }
-              );
-            }
-            splitChecked++;
+            await markChecked(book);
             continue;
           }
 
-          // Check aspect ratio of sample pages
-          const sharp = (await import('sharp')).default;
-          let isSpread = false;
+          let wide = null; // { ar, buf } of the first page wider than the threshold
           let checkedAny = false;
-          let detectedAr = null;
-          let spreadImageBuffer = null; // Keep buffer for Gemini confirmation
+          let lastFetchError = null; // why no page could be read, for the wait stamp (#1078)
 
           for (const page of samplePages) {
             const imageUrl = page.archived_photo || page.photo_original || page.photo;
             if (!imageUrl) continue;
-
             try {
-              const imgRes = await fetch(imageUrl, { signal: AbortSignal.timeout(15000) });
-              if (!imgRes.ok) continue;
+              const imgRes = await fetchPageImage(imageUrl, { signal: AbortSignal.timeout(15000) });
+              if (!imgRes.ok) { lastFetchError = `HTTP ${imgRes.status} p${page.page_number}`; continue; }
               const buffer = Buffer.from(await imgRes.arrayBuffer());
               const meta = await sharp(buffer).metadata();
               if (meta.width && meta.height) {
                 checkedAny = true;
                 const ratio = meta.width / meta.height;
-                if (ratio > ASPECT_RATIO_THRESHOLD) {
-                  isSpread = true;
-                  detectedAr = ratio;
-                  spreadImageBuffer = buffer;
-                  break; // One wide page is enough to flag the book
-                }
+                if (ratio > ASPECT_RATIO_THRESHOLD) { wide = { ar: ratio, buf: buffer }; break; } // One wide page is enough
               }
             } catch (err) {
+              lastFetchError = `${err.message?.slice(0, 60)} p${page.page_number}`;
               console.log(`    ${label}: AR check failed p${page.page_number}: ${err.message?.slice(0, 60)}`);
             }
           }
 
           if (!checkedAny) {
-            console.log(`    ${label}: could not check any page images, skipping`);
-            continue; // Don't mark split_checked — retry next cycle
+            // Not marked (nothing was looked at), and out of the window until its next try (#1078).
+            const w = await splitWait(book, 'image_fetch_failed', lastFetchError || 'no page has an image URL');
+            console.log(`    ${label}: could not check any page images (${lastFetchError || 'no image URL'}) — failure ${w.failures}/${SPLIT_FETCH_MAX_FAILURES}${w.park ? ', PARKED at needs_attention' : `, next try ${w.nextAt.toISOString().slice(0, 16)}Z`}`);
+            continue;
           }
 
-          if (!isSpread) {
-            // All pages are portrait — no spread, mark as checked
-            if (!DRY_RUN) {
-              await db.collection('books').updateOne(
-                { id: book.id },
-                { $set: { 'pipeline_auto.split_checked': true, 'pipeline_auto.last_updated': new Date() } }
-              );
-            }
+          if (!wide) {
+            await markChecked(book);
             console.log(`    ${label}: portrait pages, no split needed`);
-            splitChecked++;
             continue;
           }
-
-          // AR > threshold — confirm with Gemini before flagging for spread-aware OCR.
-          // This prevents wasting the spread OCR prompt on foldouts, maps, and wide tables.
-          if (!splitConfirmAllowed) {
-            // Leave the book unmarked rather than marking it checked without
-            // having checked it — it should be retried once the dial reopens.
-            console.log(`    ${label}: AR=${detectedAr.toFixed(2)}, confirm SKIPPED (spend ceiling) — leaving unchecked`);
-            continue;
-          }
-          console.log(`    ${label}: AR=${detectedAr.toFixed(2)}, confirming with Gemini...`);
-
-          if (DRY_RUN) {
-            console.log(`    Would confirm with Gemini: ${label}`);
-            splitChecked++;
-            continue;
-          }
-
-          let isConfirmedSpread = false;
-          try {
-            // Use the already-downloaded buffer from AR check, resize for cheap call
-            const candidateBuf = spreadImageBuffer;
-            const resized = await sharp(candidateBuf).resize(1024).jpeg({ quality: 80 }).toBuffer();
-            const base64 = resized.toString('base64');
-
-            const SPLIT_CONFIRM_KEY = process.env.GEMINI_API_KEY_TIER3 || process.env.GEMINI_API_KEY;
-            const SPLIT_CONFIRM_MODEL = 'gemini-3.1-flash-lite';
-            const geminiUrl = `${GEMINI_API_BASE}/models/${SPLIT_CONFIRM_MODEL}:generateContent?key=${SPLIT_CONFIRM_KEY}`;
-            const geminiRes = await fetch(geminiUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                contents: [{
-                  parts: [
-                    { text: `Is this a TWO-PAGE SPREAD (two book pages photographed together with a gutter in the middle) or a SINGLE WIDE PAGE (foldout, map, table, or illustration)?
-
-Look for: central gutter/binding shadow, two separate text blocks, page numbers on both margins.
-
-Reply with ONLY: {"is_spread": true} or {"is_spread": false}` },
-                    { inline_data: { mime_type: 'image/jpeg', data: base64 } },
-                  ],
-                }],
-                generationConfig: { temperature: 0, maxOutputTokens: 30 },
-              }),
-              signal: AbortSignal.timeout(20000),
-            });
-
-            // A non-OK response or an unparseable answer is a FAILED check, not a
-            // "not a spread" verdict — before #4796 a 429 here silently wrote
-            // needs_splitting:false + split_checked:true and the book was never
-            // looked at again.
-            if (!geminiRes.ok) throw new Error(`Gemini HTTP ${geminiRes.status}`);
-            const geminiData = await geminiRes.json();
-            // This call wrote no usage row at all (#4599): 50-550 calls a day on the soma key.
-            const splitUsage = geminiData.usageMetadata || {};
-            const splitIn = splitUsage.promptTokenCount || 0;
-            const splitOut = outputTokensFrom(splitUsage);
-            logUsageAsync({
-              type: 'split_confirm', mode: 'realtime', model: SPLIT_CONFIRM_MODEL,
-              book_id: book.id, input_tokens: splitIn, output_tokens: splitOut,
-              cost_usd: calculateUsageCost(SPLIT_CONFIRM_MODEL, splitIn, splitOut, false),
-              status: 'success', endpoint: 'hetzner/pipeline-split-confirm',
-            }, db);
-            const rawText = geminiData.candidates?.[0]?.content?.parts?.[0]?.text || '';
-            const jsonMatch = rawText.match(/\{[\s\S]*\}/);
-            if (!jsonMatch) throw new Error(`Gemini returned no JSON: ${rawText.slice(0, 40)}`);
-            isConfirmedSpread = !!JSON.parse(jsonMatch[0]).is_spread;
-          } catch (err) {
-            // Fail CLOSED (#4796). A classifier that could not see the image must
-            // not guess — the old branch "assumed spread", which sent single wide
-            // pages (maps, foldouts) into the splitter. Leave split_checked unset
-            // so the next cycle retries; after 3 failures park for a human.
-            const fails = (book.pipeline_auto?.split_confirm_failures || 0) + 1;
-            const $set = { 'pipeline_auto.split_confirm_failures': fails, 'pipeline_auto.last_updated': new Date() };
-            if (fails >= 3) {
-              $set['pipeline_auto.status'] = 'needs_attention';
-              $set['pipeline_auto.error'] = `Spread confirmation failed ${fails} times (#4796): ${err.message?.slice(0, 120)}`;
-            }
-            await db.collection('books').updateOne({ id: book.id }, { $set });
-            console.log(`    ${label}: Gemini check failed (${err.message?.slice(0, 60)}) — left unchecked, ${fails}/3${fails >= 3 ? ', PARKED' : ''}`);
-            continue;
-          }
-
-          if (!isConfirmedSpread) {
-            // Gemini says NOT a spread — mark checked, skip spread-aware OCR
-            await db.collection('books').updateOne(
-              { id: book.id },
-              { $set: {
-                needs_splitting: false,
-                'pipeline_auto.split_checked': true,
-                'pipeline_auto.split_ar': detectedAr,
-                'pipeline_auto.last_updated': new Date(),
-              } }
-            );
-            console.log(`    ${label}: Gemini says NOT a spread (wide single page), skipping`);
-            splitChecked++;
-            continue;
-          }
-
-          // Confirmed spread — flag for spread-aware OCR in Phase 2
-          await db.collection('books').updateOne(
-            { id: book.id },
-            { $set: {
-              needs_splitting: true,
-              'pipeline_auto.split_checked': true,
-              'pipeline_auto.split_ar': detectedAr,
-              'pipeline_auto.last_updated': new Date(),
-            } }
-          );
-          console.log(`    ${label}: SPREAD confirmed, flagged for spread-aware OCR`);
-          splitChecked++;
-          splitFlagged++;
-
+          toConfirm.push({ book, label, ar: wide.ar, buf: wide.buf });
         } catch (err) {
           console.log(`    ${book.title?.slice(0, 50)}: ERROR — ${err.message?.slice(0, 120)}`);
+          // Out of the window too (#1078): an error that repeats every cycle is the same jam.
+          try { await splitWait(book, 'check_error', err.message); } catch { /* the next cycle tries again */ }
         }
       }
 
-      console.log(`  Split checked: ${splitChecked}, flagged for splitting: ${splitFlagged}`);
+      // agy confirm (#1078): one leaf-count question per wide book, on the subscription, never the paid API.
+      // A book agy cannot answer for this cycle waits a few hours (not its failure); one over the per-cycle
+      // budget waits an hour; an answer in the wrong shape counts toward parking.
+      let agyStop = toConfirm.length && !DRY_RUN && !ensureAgyOnPath() ? 'agy is not installed on this host' : null;
+      const confirmOne = async ({ book, label, ar, buf }) => {
+        try {
+          if (DRY_RUN) { console.log(`    ${label}: AR=${ar.toFixed(2)}, would ask agy (${LEAF_COUNT_MODEL})`); splitChecked++; return; }
+          if (agyStop) { await splitWait(book, 'agy_unavailable', agyStop); return; }
+          const a = await askLeafCount(buf);
+          if (a.cls) {
+            agyStop ??= `agy ${a.cls}: ${a.err}`;
+            await splitWait(book, 'agy_unavailable', `agy ${a.cls}: ${a.err}`);
+            console.log(`    ${label}: AR=${ar.toFixed(2)}, agy did not answer (${a.cls}) — waits ${NON_FAILING_WAIT_HOURS.agy_unavailable}h; no more agy this cycle`);
+            return;
+          }
+          if (!a.verdict) { await splitWait(book, 'check_error', a.err); console.log(`    ${label}: AR=${ar.toFixed(2)}, agy answer unreadable (${a.err})`); return; }
+          const confirm = { by: 'agy', model: LEAF_COUNT_MODEL, pages: a.pages, layout: a.layout, at: new Date() };
+          if (a.verdict === 'multi') {
+            // Several leaves in one frame (stacked palm leaves, 3+ folios): not the two-leaf splitter's case.
+            splitWaits.multi_leaf++;
+            await db.collection('books').updateOne({ id: book.id }, { $set: { 'pipeline_auto.split_ar': ar, 'pipeline_auto.split_confirm': confirm } });
+            await setPipelineStatus(db, book.id, 'needs_attention', { error: `Split check: a frame holds ${a.pages} leaves (${a.layout || 'layout ?'}), not a two-page spread; split by hand or with split-pecha (#1078)` });
+            log.needs_attention++;
+            console.log(`    ${label}: AR=${ar.toFixed(2)}, agy: ${a.pages} leaves (${a.layout}) — needs_attention`);
+            return;
+          }
+          const spread = a.verdict === 'spread';
+          await markChecked(book, { needs_splitting: spread, 'pipeline_auto.split_ar': ar, 'pipeline_auto.split_confirm': confirm });
+          if (spread) splitFlagged++;
+          console.log(`    ${label}: AR=${ar.toFixed(2)}, agy: ${spread ? 'SPREAD — flagged for Phase 1.3 split' : 'one page (wide single page), no split'}`);
+        } catch (err) {
+          console.log(`    ${label}: agy confirm ERROR — ${err.message?.slice(0, 120)}`);
+          try { await splitWait(book, 'check_error', err.message); } catch { /* the next cycle tries again */ }
+        }
+      };
+      const asked = toConfirm.slice(0, SPLIT_AGY_MAX_PER_CYCLE);
+      let nextAsk = 0;
+      await Promise.all(Array.from({ length: Math.min(SPLIT_AGY_CONCURRENCY, asked.length) }, async () => {
+        while (nextAsk < asked.length) await confirmOne(asked[nextAsk++]);
+      }));
+      for (const w of toConfirm.slice(SPLIT_AGY_MAX_PER_CYCLE)) {
+        if (DRY_RUN) { splitWaits.agy_budget++; continue; }
+        await splitWait(w.book, 'agy_budget', `AR=${w.ar.toFixed(2)}: over ${SPLIT_AGY_MAX_PER_CYCLE} agy confirms this cycle`);
+      }
+
+      // One line a cycle that says why the window did not empty (#1078: it read
+      // "Split checked: 0" for weeks and said nothing else).
+      console.log(`  Split checked: ${splitChecked}, flagged for splitting: ${splitFlagged}; wide books asked of agy: ${asked.length} of ${toConfirm.length}${agyStop ? ` (stopped: ${agyStop.slice(0, 80)})` : ''}; left the window: ${splitWaits.image_fetch_failed} image fetch failure(s), ${splitWaits.agy_unavailable} agy unavailable, ${splitWaits.agy_budget} over the agy budget, ${splitWaits.check_error} error(s), ${splitWaits.multi_leaf} multi-leaf frame(s) and ${splitWaits.parked} failure(s) parked at needs_attention`);
     }
 
     // ── Phase 1.3: Split spreads at detection time (#2454) ──
@@ -3625,20 +3617,6 @@ Reply with ONLY: {"is_spread": true} or {"is_spread": false}` },
 
       const metadataApiKey = process.env.GEMINI_API_KEY_TIER3 || process.env.GEMINI_API_KEY;
       const metadataModel = OCR_MODEL_LITE; // flash-lite is sufficient for structured metadata extraction
-      const MAX_METADATA_OCR_PAGES = 25;
-      const MAX_TEXT_PER_PAGE = 2000;
-      const METADATA_CATEGORIES = [
-        'alchemy', 'hermeticism', 'jewish-kabbalah', 'christian-cabala', 'neoplatonism',
-        'rosicrucianism', 'freemasonry', 'natural-philosophy', 'astrology', 'natural-magic',
-        'ritual-magic', 'theurgy', 'mysticism', 'theology', 'medicine', 'gnosticism',
-        'theosophy', 'pythagoreanism', 'divination', 'ars-notoria', 'paracelsian',
-        'spiritual-alchemy', 'christian-mysticism', 'prisca-theologia', 'florentine-platonism',
-        'astronomy', 'mathematics', 'botany', 'chemistry', 'geography', 'history',
-        'law', 'literature', 'linguistics', 'music', 'architecture', 'art',
-        'military', 'politics', 'philosophy',
-        'sufism', 'vedanta', 'buddhism', 'daoism', 'biblical-studies',
-      ];
-
       // Find books with preview OCR done but no AI metadata yet
       let readyForMetadata = await db.collection('books')
         .find({
@@ -3686,58 +3664,9 @@ Reply with ONLY: {"is_spread": true} or {"is_spread": false}` },
             continue;
           }
 
-          const ocrSamples = ocrPages.map(p => ({
-            pageNumber: p.page_number,
-            text: (p.ocr?.data || '').substring(0, MAX_TEXT_PER_PAGE),
-          }));
+          const ocrSamples = ocrSamplesFrom(ocrPages);
 
-          const ocrSection = `\n\nHere is the OCR text from ${ocrSamples.length} pages of this book:\n\n` +
-            ocrSamples.map(s => `--- Page ${s.pageNumber} ---\n${s.text}`).join('\n\n');
-
-          const classifyPrompt = `You are a rare books librarian and translation scholar examining transcribed text from a historical book.
-
-Book metadata:
-- Title: "${book.display_title || book.title || 'Unknown'}"
-- Author: ${book.author || 'Unknown'}
-- Current language field: ${book.language || 'Unknown'}
-- Published: ${book.published || 'Unknown'}
-- Year: ${book.year || 'Unknown'}
-${ocrSection}
-
-Based on this text and metadata, classify the book. Respond with JSON only — no markdown fences, no explanation.
-
-{
-  "language": "<primary language of the text>",
-  "author": "<detected author name from title page. null if not identifiable>",
-  "secondary_languages": ["<any other languages present>"],
-  "script": "<writing system: Latin alphabet, Fraktur, Greek, Chinese characters, Hebrew, Arabic, Devanagari, etc.>",
-  "categories": ["<1-4 subject tags from EXACTLY this list: ${METADATA_CATEGORIES.join(', ')}>"],
-  "estimated_year": "<best estimate of publication year as number. null if impossible>",
-  "estimated_century": "<e.g. '17th century' — fallback if exact year unclear>",
-  "description": "<1-2 sentence scholarly description. No em-dashes (—). No filler: no 'delves into', 'rich tapestry', 'profound', 'pivotal', 'meticulous', 'intricate', 'vibrant', 'interplay', 'showcases', 'landscape of', 'a testament to', 'not only X but also Y'.>",
-  "display_title": "<Clear English title. Must be ENTIRELY in English — no foreign words. null for English books.>",
-  "confidence": "<high, medium, or low>",
-  "subject_keywords": ["<3-5 subject keywords>"],
-  "first_translation": {
-    "status": "<confirmed_first, likely_first, uncertain, has_partial, has_translation, not_applicable>",
-    "reasoning": "<1-2 sentences>",
-    "known_translations": ["<any known English translations>"],
-    "confidence": "<high, medium, or low>"
-  },
-  "source_work_dates": {
-    "layers": [{ "type": "<composition|translation|compilation|commentary|redaction|edition|abridgement>", "date": "<year string>", "date_display": "<human readable>", "date_precision": "<exact|decade|century|millennium>", "author": "<person>", "work_title": "<if different>", "language": "<language>", "notes": "<brief>" }],
-    "confidence": "<high|medium|low>",
-    "reasoning": "<1-2 sentences>"
-  }
-}
-
-Rules:
-- For language, identify the LANGUAGE OF THE TEXT, not library annotations
-- For categories, use ONLY exact slugs from the list above
-- Most pre-1800 non-English texts were NEVER translated to English
-- If the book IS in English, set first_translation status to "not_applicable"
-- For display_title: conventional English names when they exist, literal translation otherwise. No shelfmarks, library names, or edition info.
-- For source_work_dates: empty layers [] if book IS the original work. Include composition/translation layers for older works.`;
+          const classifyPrompt = buildClassifyPrompt(book, ocrSamples);
 
           const startTime = Date.now();
           const url = `${GEMINI_API_BASE}/models/${metadataModel}:generateContent?key=${metadataApiKey}`;
@@ -3787,166 +3716,9 @@ Rules:
             endpoint: 'hetzner/pipeline-metadata',
           }, db);
 
-          let parsed;
-          try {
-            parsed = JSON.parse(rawText);
-          } catch {
-            const jsonMatch = rawText.match(/\{[\s\S]*\}/);
-            if (jsonMatch) {
-              parsed = JSON.parse(jsonMatch[0]);
-            } else {
-              throw new Error('Failed to parse JSON response');
-            }
-          }
-
-          // Build updates — only apply at medium+ confidence
-          const confidence = parsed.confidence || 'low';
-          const now = new Date();
-          const changes = [];
-          const updates = { updated_at: now };
-
-          if (confidence !== 'low') {
-            // Language: update if Unknown
-            const currentLang = book.language || 'Unknown';
-            const aiLang = parsed.language || '';
-            // ONE typed provenance entry, not three private fields (2026-09-10) — this mirrors
-            // src/lib/metadata-enrichment.ts, which had the same three writes. language_source /
-            // language_confidence / ai_detected_language were read by nothing.
-            // Held here and folded into the whole `field_provenance` object below: a dotted
-            // 'field_provenance.language' in the same $set as 'field_provenance' is a Mongo path
-            // conflict, so the write threw on every such book and the book was re-asked every run
-            // (~6,000 billed calls/day from 2026-10-01, #4599).
-            let languageProvenance = null;
-            if (aiLang && currentLang === 'Unknown') {
-              updates.language = aiLang;
-              languageProvenance = {
-                source: 'enrichment', value: aiLang, chosen_from: 'gemini_text', confidence,
-                claims: [{ source: 'gemini_text', value: aiLang }], date: now.toISOString(),
-              };
-              changes.push({ field: 'language', previous: currentLang, new_value: aiLang });
-            } else if (aiLang && aiLang.toLowerCase() !== currentLang.toLowerCase() && confidence === 'high') {
-              languageProvenance = {
-                source: 'enrichment', value: currentLang, chosen_from: 'catalogue', confidence, conflict: true,
-                claims: [
-                  { source: 'catalogue', value: currentLang },
-                  { source: 'gemini_text', value: aiLang },
-                ],
-                date: now.toISOString(),
-              };
-            }
-
-            // Author: update if Unknown/missing
-            const currentAuthor = book.author || 'Unknown';
-            const aiAuthor = parsed.author || '';
-            if (aiAuthor && (currentAuthor === 'Unknown' || !currentAuthor)) {
-              updates.author = aiAuthor;
-              changes.push({ field: 'author', previous: currentAuthor, new_value: aiAuthor });
-            }
-
-            // Year: set if missing
-            if (!book.year && parsed.estimated_year) {
-              const year = parseInt(String(parsed.estimated_year));
-              if (!isNaN(year) && year > 0 && year < 2100) {
-                updates.year = year;
-                changes.push({ field: 'year', previous: null, new_value: year });
-                if (!book.published || book.published === 'Unknown') {
-                  updates.published = String(year);
-                }
-              }
-            }
-
-            // Categories: merge with existing. Canonicalize (lowercase, trim,
-            // spaces → hyphens) so the AI's free-form casing ("Philosophy",
-            // "Natural Philosophy") folds into the curated category ids instead
-            // of drifting into separate buckets that `categories @> [id]` can't
-            // match. Keep in sync with canonicalizeCategory() in src/lib/books-catalog.ts.
-            if (parsed.categories?.length > 0) {
-              const canon = (s) => String(s).toLowerCase().trim().replace(/\s+/g, '-');
-              const existing = (book.categories || []).map(canon);
-              const merged = [...new Set([...existing, ...parsed.categories.map(canon)])].filter(Boolean);
-              const changed = merged.length !== existing.length ||
-                merged.some((c, i) => c !== (book.categories || [])[i]);
-              if (changed) {
-                updates.categories = merged;
-                changes.push({ field: 'categories', previous: book.categories || [], new_value: merged });
-              }
-            }
-
-            // Description: set if missing
-            if (parsed.description && !book.description) {
-              updates.description = parsed.description;
-              changes.push({ field: 'description', previous: null, new_value: parsed.description });
-            }
-
-            // Display title: set if missing and non-English
-            const effectiveLang = (updates.language || book.language || '').toLowerCase();
-            if (parsed.display_title && !book.display_title && effectiveLang !== 'english') {
-              updates.display_title = parsed.display_title;
-              changes.push({ field: 'display_title', previous: null, new_value: parsed.display_title });
-            }
-
-            // Subject keywords
-            if (parsed.subject_keywords?.length > 0) {
-              updates.subject_keywords = parsed.subject_keywords;
-            }
-
-            // First translation: refine the INTERNAL pipeline flag only.
-            // The public boolean is no longer written here (#3881/#4536,
-            // 2026-09-01): a content-based read of the book's own pages cannot
-            // establish whether someone else already published a translation —
-            // that is a catalog fact, and the sanctioned path to the public
-            // badge is the reviewed Translation Card (work_translation_history).
-            // pipeline_auto.likely_first_translation stays: it is a routing
-            // signal (enrichment priority sort keys read it), never rendered.
-            if (parsed.first_translation?.status) {
-              const isFirst = ['confirmed_first', 'likely_first'].includes(parsed.first_translation.status);
-              updates['pipeline_auto.likely_first_translation'] = isFirst;
-              changes.push({ field: 'pipeline_auto.likely_first_translation', previous: book.pipeline_auto?.likely_first_translation ?? null, new_value: isFirst, public_badge_skipped: 'ft_demolition_3881' });
-            }
-
-            // Source work dates
-            if (parsed.source_work_dates?.layers?.length > 0 && !book.source_work_dates) {
-              const validTypes = ['composition', 'translation', 'compilation', 'commentary', 'redaction', 'edition', 'abridgement', 'adaptation'];
-              const validPrecisions = ['exact', 'decade', 'century', 'millennium'];
-              const validLayers = parsed.source_work_dates.layers.filter(l =>
-                l.type && l.date && l.date_display && l.date_precision &&
-                validTypes.includes(l.type.split('|')[0].trim()) &&
-                validPrecisions.includes(l.date_precision)
-              );
-              if (validLayers.length > 0) {
-                updates.source_work_dates = validLayers;
-                updates.source_work_dates_meta = {
-                  enriched_at: now, model: metadataModel,
-                  confidence: parsed.source_work_dates.confidence || 'medium',
-                  source: 'ai_enrichment',
-                  reasoning: parsed.source_work_dates.reasoning || '',
-                };
-              }
-            }
-
-            // Field provenance
-            const provenance = book.field_provenance || {};
-            const aiSource = { source: 'ai_enrichment', model: metadataModel, date: now, confidence, pages_checked: ocrSamples.length };
-            if (languageProvenance) provenance.language = languageProvenance;
-            if (updates.author) provenance.author = { ...aiSource, previous_value: book.author };
-            if (updates.is_first_translation !== undefined) provenance.is_first_translation = aiSource;
-            if (updates.year) provenance.year = { ...aiSource, previous_value: null };
-            if (updates.categories) provenance.categories = { ...aiSource, previous_value: book.categories || [] };
-            if (updates.display_title) provenance.display_title = aiSource;
-            if (updates.description) provenance.description = aiSource;
-            if (updates.subject_keywords) provenance.subject_keywords = aiSource;
-            updates.field_provenance = provenance;
-          }
-
-          // Always save ai_metadata (even at low confidence)
-          updates.ai_metadata = {
-            ...parsed,
-            model: metadataModel,
-            pages_checked: ocrSamples.length,
-            enriched_at: now,
-            enrichment_method: 'text',
-            changes,
-          };
+          const parsed = parseClassifyReply(rawText);
+          // Prompt and write rules: scripts/lib/catalogue-classify.mjs (shared with the agy catalogue lane).
+          const { updates, changes, confidence } = buildCatalogueUpdates(book, parsed, { model: metadataModel, pagesChecked: ocrSamples.length });
 
           await db.collection('books').updateOne({ id: book.id }, { $set: updates });
 
@@ -3967,7 +3739,7 @@ Rules:
               book_id: book.id,
               book_title: book.display_title || book.title,
               metadata: { source: 'ai_enrichment', model: metadataModel, confidence, changes },
-              created_at: now,
+              created_at: updates.ai_metadata.enriched_at,
             }).catch(() => {});
           }
 
@@ -4066,11 +3838,78 @@ Rules:
     // Shared Gemini active job count — queried once, reused by OCR (Phase 2) and image extraction (Phase 5)
     let geminiActiveJobs = null;
 
+    // ── Phase 2: the dial is asked once, and it gates only the PAID submit (#1078) ──
+    // Before #1078 the dial wrapped the whole phase, so at a $0 dial routeBookToCliOcrLane (a hold,
+    // no spend) never ran either: no ocr-flash-cli-7075 hold was placed after 2026-11-21 and the
+    // CLI lane's runs ended "queue empty" while 19K split-checked books waited at archive_complete.
+    // null = the phase does not run (not selected, or the OCR brake is on); false = closed dial.
+    const phase2DialOpen = shouldRun(2) && !(await enrolBrake(db, 'ocr')).paused
+      ? await budgetAllowsDispatchForPhase('Phase 2 (OCR submit)')
+      : null;
+
+    // ── Phase 2 at a closed dial: route to the free lanes, submit nothing (#1078) ──
+    // A book the router sends to the agy CLI lane is held for it (CLI_FLASH_OCR_HOLD); a book with
+    // nothing left to read advances; a book whose lane is the paid API waits, stamped and counted.
+    // submitOcrDirectly runs with cliOnly, which returns before every paid path. Throttled by the
+    // lane's queue (CLI_QUEUE_CAP_PAGES), not by spend: holds cost nothing, reads cost quota.
+    if (shouldRun(2) && phase2DialOpen === false) {
+      console.log('\n--- Phase 2: OCR routing at a closed dial (free CLI lane only, #1078) ---');
+      const routeNow = new Date();
+      const routeDedupGate = !PAUSED_PHASES.has(1.97) ? { 'pipeline_auto.dedup_complete': true } : {};
+      const ROUTE_PROJECTION = { id: 1, title: 1, language: 1, script_type: 1, visible: 1, pages_count: 1, pages_ocr: 1, needs_splitting: 1, split_completed: 1, processing_priority: 1, created_at: 1, 'image_source.provider': 1, 'pipeline_auto.recitation_retry': 1, 'pipeline_auto.recitation_retry_lite': 1 };
+      let routeCandidates = await db.collection('books')
+        .find({
+          'pipeline_auto.status': 'archive_complete',
+          'pipeline_auto.split_checked': true,
+          'pipeline_auto.recitation_blocked': { $ne: true },
+          ...NOT_UNSPLIT_SPREAD, // Phase 1.3 splits these first (#7605)
+          ...routeDedupGate,      // Phase 1.97 first, as in the paid passes
+          ...ocrRouteWindowFilter(routeNow),
+        })
+        .sort({ processing_priority: -1, hidden: 1, ...NEWEST_FIRST })
+        .project(ROUTE_PROJECTION)
+        .limit(SCOPED_MODE ? OCR_SUBMIT_LIMIT : CLOSED_DIAL_ROUTE_LIMIT)
+        .toArray();
+      if (SCOPE_ACTIVE) routeCandidates = await applyBookOverride(db, routeCandidates, ROUTE_PROJECTION);
+
+      // Free IA text first does not apply here: that rule (IA_FREE_TEXT_CANDIDATE) keeps the paid passes
+      // from BUYING OCR that Phase 1.45 might get free, and Phase 1.45 (a paid reference read, no agy
+      // route) never runs at a closed dial, so its ~800 books would wait forever. The CLI lane spends
+      // quota, not dollars (Derek 2026-11-26: OCR everything on the subscription lanes).
+      // The lane's queue: unread pages on books it can read (held for it and split-checked).
+      const [queue] = await db.collection('books').aggregate([
+        { $match: { 'pipeline_auto.status': 'held', 'pipeline_auto.hold.reason': CLI_FLASH_OCR_HOLD.reason, 'pipeline_auto.split_checked': true } },
+        { $group: { _id: null, books: { $sum: 1 }, pages: { $sum: { $max: [0, { $subtract: [{ $ifNull: ['$pages_count', 0] }, { $ifNull: ['$pages_ocr', 0] }] }] } } } },
+      ]).toArray();
+      const queuedBefore = queue?.pages ?? 0;
+      console.log(`  Candidates: ${routeCandidates.length} | CLI lane queue: ${queue?.books ?? 0} books, ~${queuedBefore.toLocaleString()} unread pages (cap ${CLI_QUEUE_CAP_PAGES.toLocaleString()})`);
+
+      const r2 = await runClosedDialOcrPass(db, routeCandidates, {
+        laneFor: (b) => ocrLaneForBook(b),
+        queuedPages: queuedBefore,
+        now: routeNow,
+        dryRun: DRY_RUN,
+        routeFree: async (book, model) => {
+          const label = (book.title || '').substring(0, 50);
+          if (DRY_RUN) { console.log(`  Would hold for the CLI lane (${model}): ${label}`); return { outcome: 'dry_run' }; }
+          const res = await submitOcrDirectly(db, book, { cliOnly: true });
+          if (res.alreadyDone) { await setPipelineStatus(db, book.id, 'ocr_complete'); log.ocr_advanced++; return { outcome: 'advanced' }; }
+          if (res.waitingOnDial) return { outcome: WAITING_ON_DIAL, why: res.skipReason };
+          if (res.leaseBusy) return { outcome: 'busy', why: res.skipReason }; // another worker has it this minute: no stamp
+          if (res.routedToCli && (res.cliOutcome === 'held' || res.cliOutcome === 'already_held')) return { outcome: 'held' };
+          return { outcome: 'skipped', why: res.skipReason || (res.skippedUnsplit ? 'unsplit spread (#7605)' : `CLI route: ${res.cliOutcome ?? 'no outcome'}`) };
+        },
+      });
+      for (const s of r2.skipped.slice(0, 10)) console.log(`  skipped ${s.id}: ${s.why}`);
+      const dialWaitTotal = await db.collection('books').countDocuments({ 'pipeline_auto.status': 'archive_complete', 'pipeline_auto.ocr_route_wait.reason': WAITING_ON_DIAL });
+      console.log(`  Phase 2 (dial closed): held ${r2.held.length} for the CLI lane, advanced ${r2.advanced.length}, waiting on the dial ${r2.waitingOnDial.length} (${dialWaitTotal} in all), skipped ${r2.skipped.length}, deferred ${r2.deferred} (lane queue full) — lane queue now ~${r2.queuedPages.toLocaleString()} pages`);
+    }
+
     // ── Phase 2: Submit OCR via Gemini Batch API (archive_complete -> ocr_submitted) ──
     // Two-pass strategy:
     //   Pass 1 ("preview"): First 25 pages of first-translation books — gives readers content fast
     //   Pass 2 ("full"): Remaining pages for books that already have preview OCR
-    if (shouldRun(2) && !(await enrolBrake(db, 'ocr')).paused && await budgetAllowsDispatchForPhase('Phase 2 (OCR submit)')) {
+    if (shouldRun(2) && phase2DialOpen === true) {
       console.log('\n--- Phase 2: OCR submission ---');
 
       // Ordering gate: never OCR a book before Phase 1.97 has deduped it, else
@@ -4807,7 +4646,7 @@ Rules:
     // ── Phase 4: Dispatch translation to Lambda via SQS FIFO ──
     // Hetzner focuses on OCR; Lambdas scale out translation.
     // Creates a job record, enqueues pages to SQS FIFO, Lambdas process sequentially per book.
-    if (shouldRun(4) && await budgetAllowsDispatchForPhase('Phase 4 (translation dispatch)')) {
+    if (shouldRun(4) && !PAID_DISPATCH_RETIRED && await budgetAllowsDispatchForPhase('Phase 4 (translation dispatch)')) {
       console.log('\n--- Phase 4: Dispatch translation to Lambda (SQS FIFO) ---');
 
       // Zombie job reaper: cancel ANY job stuck in processing with no update for >1h.
@@ -5489,7 +5328,7 @@ Rules:
     }
 
     // ── Phase 8: Image extraction (chapters_complete -> images_submitted/complete) ──
-    if (shouldRun(8) && await budgetAllowsDispatchForPhase('Phase 8 (image extraction)')) {
+    if (shouldRun(8) && !PAID_DISPATCH_RETIRED && await budgetAllowsDispatchForPhase('Phase 8 (image extraction)')) {
       console.log('\n--- Phase 8: Image extraction ---');
 
       const USE_BATCH = process.env.IMAGE_EXTRACTION_USE_BATCH !== 'false'; // Default: true (batch)

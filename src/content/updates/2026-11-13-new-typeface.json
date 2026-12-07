@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-13",
+  "kind": "improved",
+  "topic": "reading",
+  "highlight": false,
+  "title": "A new typeface for menus and labels",
+  "text": "Navigation, labels, buttons and tables are now set in Source Sans 3 in place of Inter. Headings and reading text keep their serif faces.",
+  "pr": 319
+}

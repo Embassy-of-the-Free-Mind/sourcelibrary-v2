@@ -41,6 +41,7 @@
 import { chromium } from 'playwright';
 import { getScriptClient } from '../lib/mongo.mjs';
 import { manifestToPages, manifestRights, extractLabel, extractManifestMetadata } from './lib/iiif-metadata.mjs';
+import { fetchMindingErara } from '../lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 const args = Object.fromEntries(
   process.argv.slice(2).filter(a => a.startsWith('--')).map(a => { const [k, v] = a.slice(2).split('='); return [k, v ?? true]; })
@@ -69,7 +70,7 @@ const fetcherFor = src => args.fetcher || FETCHERS[src] || 'plain';
 async function fetchPlain(url) {
   for (let t = 0; t < 4; t++) {
     try {
-      const r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json,application/ld+json,*/*' } });
+      const r = await fetchMindingErara(url, { headers: { 'User-Agent': UA, Accept: 'application/json,application/ld+json,*/*' } });
       if (r.status === 429 || r.status >= 500) { await sleep(2000 * (t + 1)); continue; }
       if (!r.ok) return { error: r.status };
       const txt = await r.text();

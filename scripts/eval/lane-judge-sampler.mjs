@@ -16,6 +16,7 @@
  *   node --env-file=/root/sourcelibrary/.env.production.local scripts/eval/lane-judge-sampler.mjs run --out=DIR
  *        [--since=ISO] [--until=ISO] [--seed=N] [--dry-run] [--cap-points=1] [--max-calls=N] [--draft-share=1]
  *        [--planted=2]                       planted-error controls per cell x route per ISO week (#7611; 0 = none)
+ *        [--flagged-share=1]                 the most of a run's calls the check-flag stratum may take (v3#604); 1 = no cap
  *        [--lane=NAME]                     one lane only (seeding a new lane's cell, #7611); never moves the nightly window
  *        [--book=ID[,ID] [--per-book=3]]   book-depth (#7263 pilots): N random written pages of each named book, no rate
  *                                          or per-book cap; window from 2026-10-27 unless --since; never moves the nightly window
@@ -23,7 +24,11 @@
  *   ... lane-judge-sampler.mjs rebuild --out=DIR [--export=FILE] [--no-publish] [--no-post] [--no-bind]
  *                                                      build.py on origin/main + this export; publish; post flips,
  *                                                      and the router binding (maintenance/router-board-push.mjs) when it changes;
- *                                                      then moves current.json itself: a tier:auto PR when a bound route changes (#8283)
+ *                                                      then moves current.json itself: a tier:auto PR when a bound route changes (#8283),
+ *                                                      behind the guard (v3 #360): at most 3 cells and 200,000 waiting pages apply,
+ *                                                      a larger move is held (issue + one page); waivered cells are left alone
+ *        [--bind-dry-run]                              the guard's verdict and diff only (OUT/binds/), nothing pushed or posted
+ *        [--accept-large="<who, why, note link>"]       a session applies a held bind past the guard
  *   ... lane-judge-sampler.mjs annotate                    give older store records their script type (print / manuscript)
  *   ... lane-judge-sampler.mjs nightly --out=DIR           run, annotate, export, rebuild (the cron line)
  *   ... lane-judge-sampler.mjs weekly-pr --out=DIR         the repo copy: a PR with the export + rules.json entries
@@ -38,7 +43,12 @@
  * w = 1 + ln(1 + books.human_read_count) — the reader-opened count (#5048) the other lanes queue by; read_count counts
  * bots. One page per book per run, uniform among its written pages; at most 2 pages per book over all runs (pages of
  * one book are one observation). CHECK FLAG (#7263): a page its lane flagged (engine.input.draft.check_flag) is drawn
- * ALWAYS, beside the random draw, as stratum 'flagged', first in the queue; it is reported apart and is never evidence. Rate: every eligible book while the route has fewer than 60 books judged in that
+ * ALWAYS, beside the random draw, as stratum 'flagged', first in the queue; it is reported apart and is never evidence.
+ * --flagged-share=S (v3#604) caps it: with S < 1 the stratum takes at most S of the run's calls, a seeded random subset of
+ * the flagged pages, and the rest of the run goes to the random draw. A flagged page the cap leaves out is drawn again only
+ * while the window stays (a run the weekly cap or the meter stopped); once a run finishes its queue the window moves on and
+ * that page is not judged. Under a cap the stratum is a sample, no longer a census. Without a cap the flagged backlog took the whole
+ * weekly cap: 732 of 762 page verdicts in the 14 days to 2026-11-20, and 30 of router evidence. Rate: every eligible book while the route has fewer than 60 books judged in that
  * cell, then 5% (a drift check). A page judged once is never drawn again. The seed (default: the run date as
  * yyyymmdd) and every draw decision go to DIR/draw.json and the run record, so a draw can be reproduced.
  *
@@ -91,16 +101,18 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { makeRng } from './lib/paired-stats.mjs';
 import { judgePrompt, opusCall, parseVerdict, clusterCI } from './route-judge-6740/judge.mjs';
-import { CORRECT_LANE, LITE_MODELS, CORRECT_LANGUAGES, GPU_LANE, GPU_ROUTE, GPU_LANE_REASON, FIRST_READ_LANE, FIRST_READ_CORRECT_LANE, FIRST_READ_REASON, FIRST_READ_CORRECT_REASON, FIRST_READ_MODEL, firstReadLanguage, ARMC_LANE, ARMC_REASON, ARMC_ENGINES, armcLang, ARMC_FIRST_READ_LANE, ARMC_FIRST_READ_REASON } from '../batch/cli-ocr-lane.mjs';
+import { CORRECT_LANE, LITE_MODELS, CORRECT_LANGUAGES, GPU_LANE, GPU_ROUTE, GPU_LANE_REASON, FIRST_READ_LANE, FIRST_READ_CORRECT_LANE, FIRST_READ_REASON, FIRST_READ_CORRECT_REASON, FIRST_READ_MODEL, firstReadLanguage, ARMC_LANE, ARMC_REASON, ARMC_ENGINES, armcLang, ARMC_FIRST_READ_LANE, ARMC_FIRST_READ_REASON, REREAD_FLASH3_LANE, REREAD_SOURCES } from '../batch/cli-ocr-lane.mjs';
 import { extractScriptType } from '../lib/ocr-result-parse.mjs';
 import { bookHand } from '../lib/ocr-trust-gate.mjs';
 import { plantError, scorePlant, langCode, ERROR_KINDS } from './lib/plant-ocr-errors.mjs';
 import { wilson } from './lib/agreement-stats.mjs';
 import { REASON as SIKU_REASON, MODEL as SIKU_MODEL } from '../batch/siku-translate-lane.mjs';
 import { verdictQuery, isLive } from './lib/judge-rows.mjs';
-import { loadCurrentTable, checkBinding, describeFinding, planBind, trFirstLanguage, translationDisagrees, ocrCellNoLane } from '../lib/router-binding.mjs';
+import { loadCurrentTable, checkBinding, describeFinding, planBind, bindGuard, bindSignature, bindDiffMarkdown, trFirstLanguage, translationDisagrees, ocrCellNoLane } from '../lib/router-binding.mjs';
+import { ntfyPost } from '../lib/ntfy-send.mjs';
 import { FIRST_READ_CELL } from '../lib/ocr-routing.mjs';
 import { translateLaneForBook } from '../lib/translation-routing.mjs';
+import { AGY_BULK_HISTORY, routeForModel } from '../lib/agy-bulk-model.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
@@ -141,6 +153,13 @@ export const firstReadRoute = (lang, page) => {
 };
 export const FIRST_READ_CELLS = Object.freeze({ lat: ['latin-blank', 'agy-flash-low@4-written'], deu: ['german-blank', 'agy-flash-low@4-written'], fra: ['french-blank', 'agy-flash-low-written'] });
 export const FIRST_READ_CORRECT_CELLS = Object.freeze({ lat: ['latin-blank', 'agy-flash-low@4>agy-flash-low-written'], deu: ['german-blank', 'agy-flash-low@4>agy-flash-low-written'], fra: ['french-blank', 'agy-flash-low>agy-flash-low-written'] });
+/**
+ * The route a page is credited to (v3 #1472): the lane's route id with its agy stage named for the model that WROTE the
+ * text (p.<field>.model, or the revision row's for a draft). The lanes ran 3.8 Flash low until 2026-12-01 and Gemini 4
+ * Hydrogen low since, under one lane id; a Hydrogen page filed under agy-flash-low would add its verdict to flash-low's
+ * measured k/n. A model that is neither leaves the id as the lane names it.
+ */
+export const routeForWrite = (route, model) => (route && AGY_BULK_HISTORY.includes(model || '') ? routeForModel(route, model) : route);
 export const LANES = [
   { lane: CORRECT_LANE, enabled: true, field: 'ocr', stamp: { 'ocr.pipeline': CORRECT_LANE }, reason: /^#7558 correction lane/,
     route: 'lite>agy-flash-low', draft_route: 'lite', draft_models: LITE_MODELS, hand: 'print',
@@ -158,6 +177,12 @@ export const LANES = [
   { lane: ARMC_LANE, enabled: true, field: 'ocr', stamp: { 'ocr.pipeline': ARMC_LANE }, reason: new RegExp(`^${ARMC_REASON}`),
     route: (lang) => ARMC_ENGINES[armcLang(lang)]?.route ?? null, draft_route: 'lite', draft_models: LITE_MODELS, hand: 'print',
     cell: (lang) => ARMC_ENGINES[armcLang(lang)]?.cell ?? null, lang: (lang) => ({ la: 'Latin', it: 'Italian' }[armcLang(lang)] ?? null), languages: /^(Latin|Italian)/ },
+  // #1827: the old 3 Flash text of Latin print re-read by the agy bulk model, 4 pages a call (cli-ocr-lane.mjs correct
+  // --reread-source=flash3), written OVER the stored 3 Flash read (the revision row's data): judged beside it, so the
+  // lane's own rows say whether the new text is accepted more often than the text it replaced (#1821 is the stop check).
+  { lane: REREAD_FLASH3_LANE, enabled: true, field: 'ocr', stamp: { 'ocr.pipeline': REREAD_FLASH3_LANE }, reason: /^#1827 Latin 3 Flash re-read lane/,
+    route: 'agy-flash-low@4-read', draft_route: '3flash', draft_models: REREAD_SOURCES.flash3.models, hand: 'print',
+    cell: (lang) => (/^Latin/.test(lang) ? 'latin-flash3' : null), lang: (lang) => (/^Latin/.test(lang) ? 'Latin' : null), languages: /^Latin/ },
   { lane: 'tib-correct-6560', enabled: false, why: 'Tibetan: the judge alone does not decide the cell (planted-syllable catch below 0.80 hands it to Derge, judge.mjs tib-kangyur); needs the Derge stage' },
   { lane: 'tib_gutter_vllm_6871', enabled: false, why: 'GPU Yigdzin gutter reads: no rules.json route for them yet' },
   // #7701: first reads of pages with no OCR in visible books held as scans only (cli-ocr-lane.mjs run --cohort), agy
@@ -171,7 +196,7 @@ export const LANES = [
   // first read the revision row holds, so it is judged beside it (worse than the draft).
   { lane: FIRST_READ_CORRECT_LANE, enabled: true, field: 'ocr', stamp: { 'ocr.pipeline': FIRST_READ_CORRECT_LANE }, reason: new RegExp(`^${FIRST_READ_CORRECT_REASON}`),
     route: (lang) => FIRST_READ_CORRECT_CELLS[firstReadLanguage({ language: lang })]?.[1] ?? null,
-    draft_route: (lang) => FIRST_READ_CELLS[firstReadLanguage({ language: lang })]?.[1] ?? null, draft_models: [FIRST_READ_MODEL], hand: 'print',
+    draft_route: (lang) => FIRST_READ_CELLS[firstReadLanguage({ language: lang })]?.[1] ?? null, draft_models: [...AGY_BULK_HISTORY], hand: 'print',
     cell: (lang) => FIRST_READ_CORRECT_CELLS[firstReadLanguage({ language: lang })]?.[0] ?? null,
     lang: (lang) => ({ lat: 'Latin', deu: 'German', fra: 'French' })[firstReadLanguage({ language: lang })] ?? null, languages: /^(Latin|German|French|la|de|fr)$/i },
   // #7701 cheap routes: Latin pages with no OCR, the PERO draft corrected by agy Flash-low with the image, one page a call
@@ -288,6 +313,43 @@ export function flaggedStratum(cands, drawn, hist) {
 }
 
 /** The weekly cap: calls allowed in any 7 days = floor(capPoints / pointsPerCall); left = that minus calls made. */
+/**
+ * The most calls of one run the check-flag stratum may take (v3#604): `share` of the run's calls, rounded down.
+ * A share of 1 or more, or none given, is no cap (the behaviour before #604); so is a run with no finite call budget.
+ */
+export function flaggedCallCap(maxCalls, share) {
+  const s = Number(share);
+  if (!(s < 1) || !Number.isFinite(maxCalls)) return Infinity;   // a run with no call budget of its own has nothing to share out
+  return Math.max(0, Math.floor(Math.max(0, s) * maxCalls));
+}
+
+/**
+ * The run's page items in queue order: the flagged stratum first, then the random draw (book depth: the random draw
+ * first). Under a cap (`flaggedCap` calls, an item and its draft counted together) the flagged pages are taken in a
+ * seeded random order, so the ones judged are a sample of the stratum. The rest (`flagged_left`) are not queued: a
+ * later run draws them again only if the window has not moved on.
+ * Returns { items, flagged_left }.
+ */
+export function queueItems(randomItems, flaggedDrawn, { booksMode = false, flaggedCap = Infinity, draftShare = 1, rnd, capRnd = rnd } = {}) {
+  let flagged = flaggedDrawn;
+  if (Number.isFinite(flaggedCap)) {
+    flagged = [...flaggedDrawn];
+    for (let i = flagged.length - 1; i > 0; i--) { const j = Math.floor(capRnd() * (i + 1)); [flagged[i], flagged[j]] = [flagged[j], flagged[i]]; }
+  }
+  const items = [];
+  let flaggedCalls = 0, left = 0;
+  for (const d of booksMode ? [...randomItems, ...flagged] : [...flagged, ...randomItems]) {
+    const mine = [{ kind: 'item', d, route: d.route }];
+    if (d.draft_route && rnd() < draftShare) mine.push({ kind: 'draft', d, route: d.draft_route });
+    if (d.stratum === 'flagged') {
+      if (flaggedCalls + mine.length > flaggedCap) { left++; continue; }
+      flaggedCalls += mine.length;
+    }
+    items.push(...mine);
+  }
+  return { items, flagged_left: left };
+}
+
 export function weeklyBudget({ callsLast7d, pointsPerCall, capPoints }) {
   if (!(pointsPerCall > 0) || !(capPoints >= 0)) throw new Error('weeklyBudget: pointsPerCall > 0 and capPoints >= 0');
   const maxCalls = Math.floor(capPoints / pointsPerCall + 1e-9);
@@ -595,7 +657,7 @@ async function findWrites(db, since, until, only = null) {
       // The script tag lives in the OCR (a translation lane's page too).
       const sc = scriptClass(p.ocr?.data, p.script_type, bookHand(prof.get(p.book_id)));
       F.script[sc.script_type] = (F.script[sc.script_type] ?? 0) + 1;
-      out.push({ page_id: p.id, book_id: p.book_id, page_number: p.page_number, cell, route: typeof L.route === 'function' ? L.route(b.language, p) : L.route, draft_route: typeof L.draft_route === 'function' ? L.draft_route(b.language) : L.draft_route, lane: L.lane, lang: L.lang(b.language),
+      out.push({ page_id: p.id, book_id: p.book_id, page_number: p.page_number, cell, route: routeForWrite(typeof L.route === 'function' ? L.route(b.language, p) : L.route, p[L.field]?.model), draft_route: routeForWrite(typeof L.draft_route === 'function' ? L.draft_route(b.language) : L.draft_route, r.model), lane: L.lane, lang: L.lang(b.language),
         task: L.task ?? 'ocr', field: L.field, weight: bookWeight(b), human_read_count: b.human_read_count ?? 0, ...sc, cell_hand: L.hand,
         write: { revision_id: r.id, run_id: r.run_id ?? null, written_at: r.created_at, text_hash: r.next_hash, model: p[L.field].model },
         draft_model: r.model, ...(L.unread && { check_flag: !!p[L.field].engine?.input?.draft?.check_flag, change_share: p[L.field].engine?.input?.draft?.change_share ?? null }) });
@@ -659,14 +721,14 @@ async function run() {
     const rnd = makeRng(seed ^ 0x7611);
     // Items in draw order: the lane's output, then its draft (the draft share is seeded per page).
     const week = isoWeek(until);
-    const items = [];
-    // The flagged stratum first (judged always), then the random draw in draw order. Book depth (a pilot) puts the random
-    // draw first instead: the pilot's decision rests on it, and a meter stop must not leave it half judged.
+    // The flagged stratum first (judged always, or up to --flagged-share of the run's calls, v3#604), then the random
+    // draw in draw order. Book depth (a pilot) puts the random draw first instead: the pilot's decision rests on it, and
+    // a meter stop must not leave it half judged; it takes no cap.
+    const flaggedShare = Number(arg('flagged-share') ?? 1);
+    const flaggedCap = BOOKS ? Infinity : flaggedCallCap(maxCalls, flaggedShare);
     const randomItems = drawn.filter((x) => x.stratum !== 'flagged');
-    for (const d of BOOKS ? [...randomItems, ...flaggedDrawn] : [...flaggedDrawn, ...randomItems]) {
-      items.push({ kind: 'item', d, route: d.route });
-      if (d.draft_route && rnd() < draftShare) items.push({ kind: 'draft', d, route: d.draft_route });
-    }
+    const { items, flagged_left: flaggedLeft } = queueItems(randomItems, flaggedDrawn, { booksMode: !!BOOKS, flaggedCap, draftShare, rnd, capRnd: makeRng(seed ^ 0x604) });
+    if (Number.isFinite(flaggedCap)) { log.flagged_cap_calls = flaggedCap; log.flagged_left = flaggedLeft; }
     // Wrong-page controls: two per cell x route per ISO week, first in line (a route whose control fails does not count).
     const controls = [];
     for (const g of [...new Set(drawn.map((d) => `${d.cell}|${d.route}`))]) {
@@ -768,7 +830,7 @@ async function run() {
     const meter1 = await claudeMeter(limits);
     if (retry.length) fs.writeFileSync(path.join(OUT, `retry-queue-${runId}.jsonl`), retry.map((r) => JSON.stringify(r)).join('\n') + '\n');
     const runDoc = { _id: runId, dry_run: false, mode: MODE, ...(LANE && { lane: LANE }), ...(BOOKS && { books: [...BOOKS], per_book: PER_BOOK }), since, until, seed, frame, draw_log: log, drawn: drawn.length, queue: queue.length, calls, stop, budget, cap_points: capPoints,
-      draft_share: draftShare, meter_before: meter0, meter_after: meter1, prompt_template_sha: PROMPT_TEMPLATE_SHA, retry_queue: retry, host: os.hostname(), at: new Date().toISOString() };
+      draft_share: draftShare, flagged_share: flaggedShare, meter_before: meter0, meter_after: meter1, prompt_template_sha: PROMPT_TEMPLATE_SHA, retry_queue: retry, host: os.hostname(), at: new Date().toISOString() };
     runDoc.next_since = stop ? since : until;
     await db.collection(RUNS).insertOne(runDoc);
     console.log(`judged ${calls} calls; ${stop ? `STOPPED: ${stop}` : 'queue done'}; ${retry.length} rejected -> retry queue`);
@@ -821,8 +883,19 @@ export function rebuildInputs(rules, RT = 'scripts/eval/estimator/router-table')
   const ss = rules.script_split?.on ? [rules.script_split.waiting].filter(Boolean) : [];
   // defect-rate.py and the 2026-10-30 inventory: route-evidence.mjs export rebuilds defect-rates.json in this copy
   return [...new Set([RT, 'scripts/eval/estimator/ocr', 'scripts/eval/estimator/chain', 'scripts/eval/route-judge-6740/defect-rate.py', 'scripts/eval/route-judge-6740/results/defect-rate-2026-10-30', ...Object.values(rules.inputs), ...ss,
-    ...rules.cells.flatMap((c) => c.routes.flatMap((r) => (r.evidence || []).map((e) => e.score)))])]
+    ...rules.cells.flatMap((c) => c.routes.flatMap((r) => (r.evidence || []).map((e) => e.score))),
+    // every other file rules.json names (typed_edition sources since #1015, and whatever a later block adds): the copy
+    // must hold all of build.py's inputs, or the nightly fails before the bind (v3 #360: typed-gt-845 was missing)
+    ...repoPaths(rules)])]
     .filter((p) => p !== EVIDENCE_PATH && p !== BY_SCRIPT_PATH);
+}
+
+/** Every string value in obj that names a repo path under scripts/ (rules.json's inputs, wherever they sit). */
+export function repoPaths(obj, out = []) {
+  if (Array.isArray(obj)) for (const v of obj) repoPaths(v, out);
+  else if (obj && typeof obj === 'object') for (const v of Object.values(obj)) repoPaths(v, out);
+  else if (typeof obj === 'string' && /^scripts\/[\w./@+-]+$/.test(obj)) out.push(obj);
+  return out;
 }
 
 /** build.py on a copy of origin/main, before and after the export; publish; comment on #7263 when a decision flips. */
@@ -830,11 +903,18 @@ async function rebuild() {
   const OUT = path.resolve(arg('out') || path.join(process.env.JOB_SCRATCH || os.tmpdir(), 'lane-judge-sampler'));
   const stamp = new Date().toISOString().slice(0, 10), dir = path.join(OUT, 'rebuild', stamp);
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+  // a nightly leaves one copy of the build inputs a day: keep the last 7 (v3 #360, the bind's own cron line)
+  for (const d of fs.readdirSync(path.dirname(dir)).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort().slice(0, -7)) fs.rmSync(path.join(path.dirname(dir), d), { recursive: true, force: true });
   const ref = arg('ref') || 'origin/main', RT = 'scripts/eval/estimator/router-table';
   sh('git', ['-C', REPO(), 'fetch', '-q', 'origin', 'main']);
   const rulesText = sh('git', ['-C', REPO(), 'show', `${ref}:${RT}/rules.json`]);
   const rules = JSON.parse(rulesText);
-  const need = rebuildInputs(rules, RT);
+  // only paths present at the ref: rules.json also names records (experiment .md files) that a later PR may move,
+  // and one missing path would fail git archive and with it the whole nightly
+  const atRef = sh('git', ['-C', REPO(), 'ls-tree', '-r', '--name-only', ref, '--', ...rebuildInputs(rules, RT)]).split('\n').filter(Boolean);
+  const need = rebuildInputs(rules, RT).filter((p) => atRef.some((f) => f === p || f.startsWith(`${p.replace(/\/$/, '')}/`)));
+  const gone = rebuildInputs(rules, RT).filter((p) => !need.includes(p));
+  if (gone.length) console.log(`rebuild: not at ${ref}, not copied: ${gone.join(', ')}`);
   const tar = spawnSync('git', ['-C', REPO(), 'archive', '--format=tar', ref, ...need], { maxBuffer: 1 << 30 });
   if (tar.status !== 0) throw new Error(`git archive: ${tar.stderr}`);
   sh('tar', ['-x', '-C', dir], { input: tar.stdout, encoding: undefined });
@@ -900,7 +980,8 @@ async function rebuild() {
     for (const x of fresh) seen.add(`${x.page_id}:${x.route}`);
     fs.writeFileSync(seenFile, JSON.stringify([...seen]));
   }
-  if (!flag('no-bind') && !flag('no-publish') && !arg('export')) await autoBind({ OUT, dir, RT, ref, table, stamp, sha });
+  // --bind-dry-run: the guard's verdict and diff on this rebuild, written to OUT/binds/ only (no push, page, issue or record)
+  if (!flag('no-bind') && (flag('bind-dry-run') || (!flag('no-publish') && !arg('export')))) await autoBind({ OUT, dir, RT, ref, table, stamp, sha });
   return { flips, added, sha };
 }
 
@@ -916,16 +997,92 @@ export function bindPrBody({ plan, mismatches, sha, name }) {
     'Part of #8283', '', '🤖 Generated with [Claude Code](https://claude.com/claude-code)'].join('\n');
 }
 
+export const BIND_REPO = 'Embassy-of-the-Free-Mind/sourcelibrary-v3';
+export const HELD_ISSUE_TITLE = 'Router: the nightly bind is held for a session (#360 guard)';
+export const BIND_RECORD_TYPE = 'router-bind';
+
+/** The how-to a held bind's issue carries: who lifts it, and the two ways (v3 #360). */
+export const HELD_HOW = (OUT) => ['**Who lifts a held bind:** a session, with a note on this issue saying what it checked and why. Either',
+  `- apply it: \`node --env-file=/root/sourcelibrary/.env.production.local scripts/eval/lane-judge-sampler.mjs rebuild --out=${OUT} --no-post --accept-large="<who, why, link to the note>"\` (the same bind, past the size guard, as a tier:auto PR), or`,
+  '- move the cells you agree with by hand in `current.json` (`cells` pins), and leave the rest: the next nightly then holds only what is left.',
+  'A hand block (the `blocked` label on an open `router-bind/nightly` PR) is lifted the same way: by a session, with a note on #360.'].join('\n');
+
+/** One ops_reports record per bind (applied, held, hand-blocked or nothing to bind), shown on /admin/router. */
+export function bindRecord({ name, stamp, sha, plan, guard, outcome, pr = null, issue = null, accepted = null, now = new Date() }) {
+  return { _id: `${BIND_RECORD_TYPE}:${stamp}`, type: BIND_RECORD_TYPE, generated_at: now, name, main_sha: sha, outcome, pr, issue, accepted,
+    cells: guard.cells, pages: guard.pages, limits: guard.limits, over: guard.over,
+    moved: plan.moved.map(({ cell, from, to, kn_from, kn_to, pages_waiting, decision }) => ({ cell, from, to, kn_from, kn_to, pages_waiting, decision: String(decision || '').slice(0, 160) })),
+    waived: plan.blocked.filter((b) => b.waived).map((b) => ({ cell: b.cell, until: b.waived })),
+    not_moved: plan.blocked.filter((b) => !b.waived).map((b) => ({ cell: b.cell, why: String(b.why).slice(0, 160) })) };
+}
+
+async function saveBindRecord(rec) {
+  const { c, db } = await mongo();
+  try { await db.collection('ops_reports').replaceOne({ _id: rec._id }, rec, { upsert: true }); } finally { await c.close(); }
+}
+
+const ghRepo = ['--repo', BIND_REPO];
+function heldIssue({ create, body }) {
+  const found = sh('gh', ['issue', 'list', ...ghRepo, '--state', 'open', '--search', `in:title "${HELD_ISSUE_TITLE}"`, '--json', 'number,title', '--jq', `[.[] | select(.title == "${HELD_ISSUE_TITLE}")][0].number // empty`]).trim();
+  if (found) { sh('gh', ['issue', 'comment', found, ...ghRepo, '--body', body]); return Number(found); }
+  if (!create) return null;
+  const url = sh('gh', ['issue', 'create', ...ghRepo, '--title', HELD_ISSUE_TITLE, '--body', body]).trim();
+  return Number(url.split('/').pop());
+}
+
+/**
+ * The nightly bind (#8283) behind the guard (v3 #360). planBind gives the moves; bindGuard applies them by a tier:auto PR
+ * when they are at most 3 cells and 200,000 waiting pages, and otherwise holds: the live table stays, the diff goes to
+ * OUT/binds/, to one open issue (HELD_ISSUE_TITLE), and to ntfy once per distinct diff. --bind-dry-run prints and writes
+ * the diff only. --accept-large="<note>" is a session lifting a held bind. Every run's outcome is an ops_reports record.
+ */
 async function autoBind({ OUT, dir, RT, ref, table, stamp, sha }) {
+  const dry = flag('bind-dry-run'), accepted = arg('accept-large') || null;
   const last = sh('git', ['-C', REPO(), 'log', '-1', '--format=%s', ref, '--', `${RT}/current.json`]).trim();
   if (/^Revert\b/.test(last)) { console.log(`auto-bind: paused, the last move of current.json is a revert (${last})`); return null; }
   const translations = JSON.parse(sh('git', ['-C', REPO(), 'show', `${ref}:scripts/lib/translation-routing-table.json`]));
   const refuse = (row) => { const language = trFirstLanguage(row.id); return ocrCellNoLane(row, Object.values(FIRST_READ_CELL)) || (language && translationDisagrees(row, translateLaneForBook(translations, { language }))); };
   const name = `${stamp}-nightly`, plan = planBind(loadCurrentTable(path.join(dir, RT)), table, { name, today: stamp, refuse });
-  console.log(`auto-bind: ${plan.moved.length} move(s), ${plan.blocked.length} not auto-bound`);
-  if (!plan.moved.length) return null;
+  const guard = bindGuard(plan), diff = bindDiffMarkdown(plan, guard, { name, sha }), signature = bindSignature(plan);
+  const bindsDir = path.join(OUT, 'binds'); fs.mkdirSync(bindsDir, { recursive: true });
+  const base = path.join(bindsDir, `${name}${dry ? '.dry' : ''}`);
+  fs.writeFileSync(`${base}.md`, diff + '\n');
+  fs.writeFileSync(`${base}.json`, JSON.stringify({ name, sha, guard, signature, moved: plan.moved, blocked: plan.blocked }, null, 1));
+  console.log(`auto-bind: ${guard.verdict.toUpperCase()}: ${guard.cells} cell(s), ${guard.pages} pages waiting; ${plan.blocked.length} not moved (${plan.blocked.filter((b) => b.waived).length} left to waivers). Diff: ${base}.md`);
+  if (dry) { console.log(diff); return { guard, plan, diff }; }
+  const heldFile = path.join(OUT, 'bind-held.json');
+  const held = fs.existsSync(heldFile) ? JSON.parse(fs.readFileSync(heldFile, 'utf8')) : null;
+  const record = (outcome, extra = {}) => saveBindRecord(bindRecord({ name, stamp, sha, plan, guard, outcome, accepted, ...extra }));
+
+  if (guard.verdict === 'hold' && !accepted) {
+    let issue = held?.issue ?? null;
+    if (held?.signature !== signature) {   // a new diff: one comment and one page; the same diff tomorrow stays quiet
+      issue = heldIssue({ create: true, body: [diff, '', HELD_HOW(OUT), '', 'Filed by `lane-judge-sampler.mjs rebuild` (the nightly bind guard, #360). It closes itself when a bind applies or nothing is left to bind.'].join('\n') });
+      try {
+        await ntfyPost(null, { method: 'POST', headers: { Title: `Router nightly bind held: ${guard.cells} cells, ${guard.pages.toLocaleString('en-US')} pages`, Priority: 'default', Tags: 'twisted_rightwards_arrows' },
+          body: `${guard.over.join('; ')}. The live table is unchanged; a session decides. https://github.com/${BIND_REPO}/issues/${issue}` });
+      } catch { /* the issue carries it */ }
+      fs.writeFileSync(heldFile, JSON.stringify({ at: new Date().toISOString(), name, signature, issue }));
+    }
+    await record('held', { issue });
+    console.log(`auto-bind: HELD (${guard.over.join('; ')}); issue #${issue}`);
+    return null;
+  }
+  const closeHeld = (why) => {
+    if (!held?.issue) return;
+    try { sh('gh', ['issue', 'close', String(held.issue), ...ghRepo, '--comment', `${why} (${name}, main ${sha}).`]); } catch (e) { console.log(`auto-bind: could not close #${held.issue}: ${e.message}`); }
+    fs.rmSync(heldFile, { force: true });
+  };
+  if (guard.verdict === 'none') { closeHeld('Nothing is left to bind: the live table already runs what the build binds'); await record('none'); return null; }
+
   const branch = 'router-bind/nightly';
-  return inMainWorktree(OUT, branch, async (wt) => {
+  const open = JSON.parse(sh('gh', ['pr', 'list', ...ghRepo, '--head', branch, '--state', 'open', '--json', 'number,labels']) || '[]')[0];
+  if (open?.labels?.some((l) => l.name === 'blocked')) {   // a hand block stays until a session lifts it, with a note on #360
+    await record('hand-blocked', { pr: open.number });
+    console.log(`auto-bind: #${open.number} carries a hand-applied \`blocked\`; not pushed`);
+    return null;
+  }
+  const pushed = await inMainWorktree(OUT, branch, async (wt) => {
     for (const ext of ['json', 'md']) fs.copyFileSync(path.join(dir, RT, `lane-judge.${ext}`), path.join(wt, RT, `${name}.${ext}`));
     fs.writeFileSync(path.join(wt, RT, 'current.json'), JSON.stringify(plan.pointer, null, 1) + '\n');
     sh('node', ['scripts/maintenance/router-routing-rows.mjs', '--write'], { cwd: wt });
@@ -933,15 +1090,18 @@ async function autoBind({ OUT, dir, RT, ref, table, stamp, sha }) {
     const served = defaultCrontabs(wt).flatMap((f) => servedByCrontab(fs.readFileSync(path.join(wt, f), 'utf8')));
     const mismatches = checkBinding(loadCurrentTable(path.join(wt, RT)), served, { today: stamp }).filter((f) => f.status === 'mismatch');
     sh('git', ['-C', wt, 'add', RT, 'scripts/lib/ocr-routing-table.json', 'scripts/lib/translation-routing-table.json', '.claude/docs/routing.md', 'scripts/eval/ocr-routing/README.md']);
-    sh('git', ['-C', wt, 'commit', '-s', '-q', '-m', `router(#8283): bind ${name}\n\n${plan.moved.length} cell(s) move; made by lane-judge-sampler.mjs rebuild.`]);
+    sh('git', ['-C', wt, 'commit', '-s', '-q', '-m', `router(#8283): bind ${name}\n\n${plan.moved.length} cell(s) move, ${guard.pages} pages waiting; made by lane-judge-sampler.mjs rebuild${accepted ? ` past the #360 guard (accepted: ${accepted})` : ' within the #360 guard'}.`]);
     sh('git', ['-C', wt, 'push', '-q', '-f', '-u', 'origin', branch]);
-    const body = bindPrBody({ plan, mismatches, sha, name }), repo = ['--repo', 'Embassy-of-the-Free-Mind/sourcelibrary-v3'];
-    const existing = sh('gh', ['pr', 'list', ...repo, '--head', branch, '--state', 'open', '--json', 'number', '--jq', '.[0].number']).trim();
-    if (existing) sh('gh', ['pr', 'edit', existing, ...repo, '--title', `router(#8283): bind ${name}`, '--body', body]);
-    else sh('gh', ['pr', 'create', ...repo, '--base', 'main', '--head', branch, '--label', 'tier:auto', '--title', `router(#8283): bind ${name}`, '--body', body]);
-    console.log(`auto-bind: ${existing ? `updated #${existing}` : 'opened'} ${branch}`);
-    return branch;
+    const body = [diff, ...(accepted ? ['', `**Past the size guard by a session:** ${accepted}`] : []), '', '---', '', bindPrBody({ plan, mismatches, sha, name })].join('\n');
+    if (open) { sh('gh', ['pr', 'edit', String(open.number), ...ghRepo, '--title', `router(#8283): bind ${name}`, '--body', body]); return open.number; }
+    const url = sh('gh', ['pr', 'create', ...ghRepo, '--base', 'main', '--head', branch, '--label', 'tier:auto', '--title', `router(#8283): bind ${name}`, '--body', body]).trim();
+    return Number(url.split('/').pop());
   });
+  await record('applied', { pr: pushed });
+  if (accepted) closeHeld(`A session applied the held bind past the guard as PR #${pushed}: ${accepted}`);
+  else closeHeld(`The bind is within the guard and applies by itself as PR #${pushed}`);
+  console.log(`auto-bind: APPLIED as #${pushed} (tier:auto)`);
+  return branch;
 }
 
 /** fn(wt) on a fresh worktree of origin/main at branch `branch`, with the file the pre-commit hook needs; removed after. */

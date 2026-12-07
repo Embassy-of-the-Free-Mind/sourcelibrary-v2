@@ -103,11 +103,63 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Exit 0 allows a few unchecked links (a timeout, a 5xx). One of them
+          # may be the broken link the open issue is about, so only a run that
+          # checked every link closes it.
+          if grep -q "could not be checked" report.txt; then
+            echo "Some links were not checked; leaving any open rot issue as it is."
+            exit 0
+          fi
           TITLE="Blog link rot: weekly sweep found broken deep links"
           EXISTING=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number')
           if [ -n "$EXISTING" ]; then
             gh issue close "$EXISTING" --comment "The link sweep passed on $(date -u +%F): every hard-coded deep link and shortlink resolves."
           fi
+      # A red scheduled job tells nobody. A run that could not check files an
+      # issue once, and the next run that does check closes it (#1128).
+      - name: Open not-checked issue
+        if: steps.check.outputs.exit_code != '0' && steps.check.outputs.exit_code != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Blog link check did not run: the links were not checked"
+          EXISTING=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number')
+          if [ -n "$EXISTING" ]; then
+            echo "#$EXISTING is already open for this; not filing again."
+            exit 0
+          fi
+          {
+            echo "The daily link sweep ended with exit code ${{ steps.check.outputs.exit_code }} on $(date -u +%F): it could not check the links, so it says nothing about whether they work."
+            echo
+            echo "Exit 3 means too many requests got no page (a challenge, 403, 429, 5xx or a timeout). The usual cause is the edge refusing the runner's address: another job loading book pages from the same box, or a new edge rule. Any other code is a crash or a usage error."
+            echo
+            echo '```'
+            tail -n 40 report.txt
+            echo '```'
+            echo
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo "By hand: \`node scripts/maintenance/check-blog-links.mjs --all\` (about 45 minutes at the default pace)."
+            echo "This issue closes itself on the next run that checks the links."
+          } > not-checked-body.md
+          gh issue create --title "$TITLE" --body-file not-checked-body.md
+      - name: Close not-checked issue when the sweep ran
+        if: steps.check.outputs.exit_code == '0' || steps.check.outputs.exit_code == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Blog link check did not run: the links were not checked"
+          EXISTING=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number')
+          if [ -n "$EXISTING" ]; then
+            gh issue close "$EXISTING" --comment "The link sweep ran on $(date -u +%F) and checked the links (exit code ${{ steps.check.outputs.exit_code }})."
+          fi
       - name: Fail job if links broken
         if: steps.check.outputs.exit_code == '1'
         run: exit 1
+      # Exit 3 (or a crash) means the links were not checked. For at least eight
+      # days in November 2026 the edge refused 80% of this job's requests and the
+      # run passed (#1128): a sweep that did not check must go red.
+      - name: Fail job if the links could not be checked
+        if: steps.check.outputs.exit_code != '0' && steps.check.outputs.exit_code != '1'
+        run: |
+          echo "check-blog-links.mjs exited ${{ steps.check.outputs.exit_code }}: the links were not checked. Read the report in the step above."
+          exit 1

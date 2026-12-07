@@ -24,6 +24,12 @@ export interface OutboundClickInput {
    */
   amount?: number;
   frequency?: 'once' | 'monthly';
+  /**
+   * The year-end banner message this visit was shown, when one was
+   * (visitBannerMessage in giving-banner-gate.ts). Sent on give clicks only, so a
+   * click on a payment link can be tied to the message that came before it.
+   */
+  variant?: string | null;
 }
 
 export interface OutboundClickPayload {
@@ -38,6 +44,7 @@ export function outboundClickPayload({
   intent = 'donate',
   amount,
   frequency,
+  variant,
 }: OutboundClickInput): OutboundClickPayload {
   const props: Record<string, string | number> = { surface, channel };
   // Omit rather than send undefined: trackEvent strips undefined anyway, but an
@@ -49,6 +56,8 @@ export function outboundClickPayload({
   // real choice of nothing.
   if (typeof amount === 'number' && Number.isFinite(amount)) props.amount = amount;
   if (frequency) props.frequency = frequency;
+  // The banner asks for gifts, not partnerships: an inquiry click never carries it.
+  if (variant && intent === 'donate') props.variant = variant;
 
   return {
     event: intent === 'donate' ? 'donate_click' : 'inquiry_click',

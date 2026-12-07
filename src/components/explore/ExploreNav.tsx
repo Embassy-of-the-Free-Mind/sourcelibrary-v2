@@ -22,6 +22,41 @@ interface VizCard {
 
 const VIZ_CARDS: VizCard[] = [
   {
+    href: '/explore/book-map',
+    title: 'Book Map',
+    description: 'Every readable book on one map, placed near the books whose pages say similar things. Search an idea and watch it light up across languages.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8">
+        <circle cx="6" cy="7" r="1.5" fill="currentColor" />
+        <circle cx="9" cy="10" r="1.5" fill="currentColor" />
+        <circle cx="16" cy="6" r="1.5" fill="currentColor" />
+        <circle cx="18" cy="9" r="1.5" fill="currentColor" />
+        <circle cx="11" cy="17" r="1.5" fill="currentColor" />
+        <circle cx="14" cy="18" r="1.5" fill="currentColor" />
+        <circle cx="12" cy="14" r="1.5" fill="currentColor" />
+      </svg>
+    ),
+    color: 'var(--accent-gold)',
+    available: true,
+  },
+  {
+    href: '/gallery/map',
+    title: 'Picture Map',
+    description: 'Every picture in the library on one map, placed near the pictures it looks like. Zoom in until the points become the pictures, or search for a serpent or a furnace.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8">
+        <rect x="3" y="4" width="7" height="6" rx="0.5" />
+        <rect x="14" y="3" width="6" height="5" rx="0.5" />
+        <rect x="12" y="13" width="8" height="7" rx="0.5" />
+        <circle cx="6" cy="16" r="1.5" fill="currentColor" />
+        <circle cx="9" cy="19" r="1" fill="currentColor" />
+        <circle cx="4" cy="20" r="1" fill="currentColor" />
+      </svg>
+    ),
+    color: 'var(--accent-gold)',
+    available: true,
+  },
+  {
     href: '/explore/map',
     title: 'Map',
     description: 'Geographic distribution of places, institutions, and people across Europe and beyond.',

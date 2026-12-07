@@ -43,6 +43,71 @@ export const LINKED_PAGES: BlogPost[] = [
 
 export const posts: BlogPost[] = [
   {
+    slug: 'first-thanksgiving-ceres-horn-of-plenty',
+    title: 'The First Thanksgiving Is One Paragraph Long',
+    subtitle:
+      'It names no turkey and never says thanksgiving. Where the rest of the holiday comes from, page by page: the name, the bird, the Thursday, the harvest supper and the horn of plenty.',
+    summary:
+      'The 1621 Plymouth feast is one paragraph by Edward Winslow. Where the name, the turkey, the Thursday and the horn of plenty come from, page by page.',
+    date: '26 November 2026',
+    readTime: '13 min read',
+    kind: 'stories',
+    image: 'https://images.sourcelibrary.org/artwork/art-goltzius-avgvstvs.jpg',
+    imageAlt:
+      'Engraving headed AVGVSTVS from a Netherlandish series of the months: reapers rest and eat beside a field of standing grain, with a stone bridge, trees and a farmhouse.',
+  },
+  {
+    slug: 'how-europe-read-mesoamerican-books',
+    title: 'How Europe Read the Books of Mesoamerica',
+    subtitle:
+      'From two books on a list of 1519 to the syllables of 1952: who saw one, who copied whom, and what the people who made them said.',
+    summary:
+      'Two books on a list of 1519, then four centuries of misreading: Martyr, Landa, the Popol Vuh, Humboldt, Förstemann and Brinton on Mesoamerican writing.',
+    date: '20 November 2026',
+    readTime: '18 min read',
+    kind: 'stories',
+    image: '/articles/how-europe-read-mesoamerican-books/humboldt-plate-45.jpg',
+    imageAlt:
+      "Five leaves of the Dresden Codex in the coloured engraving from Humboldt's Vues des cordillères, with columns of signs, bars and dots and painted panels of gods.",
+  },
+  {
+    slug: 'harmony-made-by-hand',
+    title: 'Harmony Made by Hand',
+    subtitle:
+      'How people in the past actually made harmony and used it: the string and the monochord, the comma that will not close, the instrument, jars tuned inside a theatre, music as medicine, pitch pipes as the standard of weights and measures, the spheres, two clocks that fell into step, and a cabinet of stranger uses.',
+    summary:
+      'Monochords, the Pythagorean comma, Vitruvius’s theatre jars, Zhu Zaiyu’s pipes, the tarantella cure and Kepler: how harmony was made by hand.',
+    date: '19 November 2026',
+    readTime: '33 min read',
+    kind: 'stories',
+    image:
+      'https://images.sourcelibrary.org/artwork/art-musicians-from-the-de-rerum-naturis-manuscript-monte-cassino-ms-casin-132.jpg',
+    imageAlt:
+      'Eleventh-century manuscript painting from Monte Cassino: three musicians with cymbals, a stringed instrument and a lute, and a small six-string frame labelled musica.',
+    epub: {
+      colour: { href: 'https://images.sourcelibrary.org/article-epubs/harmony-made-by-hand-3528b975.epub', mb: 15 },
+      eink: { href: 'https://images.sourcelibrary.org/article-epubs/harmony-made-by-hand-bw-dca9b0de.epub', mb: 6 },
+    },
+  },
+  {
+    slug: 'the-pythagorean-life',
+    title: 'The Pythagorean Life',
+    subtitle:
+      'How the Pythagoreans lived, practice by practice: the testing of newcomers and the years of silence, the morning walk and the review before sleep, beans, meat and wine, music as medicine, the riddling rules and how they were read, friendship, and the fire that ended the school, with a cabinet of stranger stories from the golden thigh to the bean field.',
+    summary:
+      'How the Pythagoreans lived: the silence, the morning walk, the review before sleep, beans, music as medicine, friendship, and the fire that ended it.',
+    date: '19 November 2026',
+    readTime: '30 min read',
+    kind: 'stories',
+    image: '/articles/the-pythagorean-life/raphael-pythagoras.jpg',
+    imageAlt:
+      'Raphael, study for the School of Athens: Pythagoras seated and writing in a book, with pupils crowding round to watch.',
+    epub: {
+      colour: { href: 'https://images.sourcelibrary.org/article-epubs/the-pythagorean-life-41ffc005.epub', mb: 14 },
+      eink: { href: 'https://images.sourcelibrary.org/article-epubs/the-pythagorean-life-bw-c0de5f13.epub', mb: 5 },
+    },
+  },
+  {
     slug: 'what-the-bath-does',
     collection: 'bathing',
     title: 'What the Bath Does: Bathing in Historical Sources',
@@ -57,8 +122,8 @@ export const posts: BlogPost[] = [
     imageAlt:
       'Manuscript painting of naked bathers crowded in a vaulted sweating chamber beside a stream, one filling a jug from the stream, while two haloed figures sit in a cave in the rock above.',
     epub: {
-      colour: { href: 'https://images.sourcelibrary.org/article-epubs/what-the-bath-does-e091bc87.epub', mb: 7 },
-      eink: { href: 'https://images.sourcelibrary.org/article-epubs/what-the-bath-does-bw-cd0b30c3.epub', mb: 3 },
+      colour: { href: 'https://images.sourcelibrary.org/article-epubs/what-the-bath-does-7068fec3.epub', mb: 9 },
+      eink: { href: 'https://images.sourcelibrary.org/article-epubs/what-the-bath-does-bw-744c0b05.epub', mb: 5 },
     },
   },
   {
@@ -66,18 +131,18 @@ export const posts: BlogPost[] = [
     collection: 'bathing',
     title: 'Sacred Baths',
     subtitle:
-      'A goddess who spat on an emperor, a grandmother who lives in the Nahua sweat house, Scythians howling in hemp steam, Seneca lodging over a bathhouse, forty seah measured in Amsterdam beer mugs, the sun born from a washed eye, and a dinner table afloat at Baden: what people sought in hot water, in their own words.',
+      'How the sacred baths of the past were built and used, room by room: the prayer at the door, the god in the spring, the round dark sweat house and its keeper, the hammam’s sequence of heat, the silent Chan bath and the floating table at Baden, the descent into living water, the visions that came after, and a cabinet of stranger uses, from the river ordeal to a bath walled up for its ghosts.',
     summary:
-      'The goddess of Mount Li, a Nahua midwife’s sweat house, Scythian steam, Seneca’s bathhouse, the hammam, the Ganges and Baden, in their own words.',
+      'How the sacred baths of the past were built and used, from the door to the long rest after, and the strangest things people did in them.',
     date: '12 November 2026',
-    readTime: '24 min read',
+    readTime: '22 min read',
     kind: 'stories',
     image: '/articles/sacred-baths/tudela-temazcal.jpg',
     imageAlt:
-      'Painting from the Codex Tudela (about 1553): a Nahua sweat house with a face over its door, a man stoking its fire, and a healer offering a vessel to two patients.',
+      'Painting from the Codex Tudela (mid-sixteenth century): a Nahua sweat house with a face over its door, a man stoking its fire, and a healer offering a vessel to two patients.',
     epub: {
-      colour: { href: 'https://images.sourcelibrary.org/article-epubs/sacred-baths-dabca65a.epub', mb: 10 },
-      eink: { href: 'https://images.sourcelibrary.org/article-epubs/sacred-baths-bw-54d4c396.epub', mb: 4 },
+      colour: { href: 'https://images.sourcelibrary.org/article-epubs/sacred-baths-e32e0f03.epub', mb: 11 },
+      eink: { href: 'https://images.sourcelibrary.org/article-epubs/sacred-baths-bw-e02df65c.epub', mb: 5 },
     },
   },
   {
@@ -94,8 +159,8 @@ export const posts: BlogPost[] = [
     imageAlt:
       'Engraved view of Hormuz from the sea with European ships and a plan of the island, from Kaempfer’s Amoenitates exoticae (1712).',
     epub: {
-      colour: { href: 'https://images.sourcelibrary.org/article-epubs/sea-road-china-gulf-d5c0e379.epub', mb: 6 },
-      eink: { href: 'https://images.sourcelibrary.org/article-epubs/sea-road-china-gulf-bw-afcb89e9.epub', mb: 4 },
+      colour: { href: 'https://images.sourcelibrary.org/article-epubs/sea-road-china-gulf-9d7e2e66.epub', mb: 6 },
+      eink: { href: 'https://images.sourcelibrary.org/article-epubs/sea-road-china-gulf-bw-6d3c4af8.epub', mb: 4 },
     },
   },
   {
@@ -191,10 +256,10 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'vision',
-    title: 'Our Vision: A Letter from the Founder',
+    title: 'Our Vision: A Letter from the Director',
     subtitle: 'Why Source Library exists, what it will take to translate the world’s untranslated books, and what that costs over five years.',
     summary:
-      'Derek Lomas, who founded Source Library, on why it exists, what it takes to translate the world’s untranslated books, and the five-year budget.',
+      'Derek Lomas, director and co-founder of Source Library, on why it exists, what translating the world’s untranslated books takes, and the five-year budget.',
     date: '19 June 2026',
     readTime: '',
     kind: 'library',
@@ -258,6 +323,10 @@ export const posts: BlogPost[] = [
     image: 'https://images.sourcelibrary.org/artwork/art-a-palace-concert.jpg',
     imageAlt:
       'Chinese painting on silk: court women around a long table drink and play a lute, pipes and a flute while one keeps time with clappers.',
+    epub: {
+      colour: { href: 'https://images.sourcelibrary.org/article-epubs/concords-not-unisons-a6b8d885.epub', mb: 5 },
+      eink: { href: 'https://images.sourcelibrary.org/article-epubs/concords-not-unisons-bw-a1db28bb.epub', mb: 2 },
+    },
   },
   {
     slug: 'harmony-map',
@@ -274,6 +343,10 @@ export const posts: BlogPost[] = [
     imageAlt:
       'Engraving: a hand from a cloud tunes a single string that runs from the earth through the planets to the stars, with musical ratios marked beside it.',
     imagePosition: 'center 20%',
+    epub: {
+      colour: { href: 'https://images.sourcelibrary.org/article-epubs/harmony-map-4e324eb4.epub', mb: 2 },
+      eink: { href: 'https://images.sourcelibrary.org/article-epubs/harmony-map-bw-3bfef2d5.epub', mb: 2 },
+    },
   },
   {
     slug: 'harmonic-justice',
@@ -289,6 +362,10 @@ export const posts: BlogPost[] = [
     image: 'https://images.sourcelibrary.org/artwork/art-goltzius-print-satirical-print.jpg',
     imageAlt:
       'Engraving: Money, a coin on bird legs, runs off while Prodigality scatters coins and the scales of Justice lie on the ground; hounds named Diligence, Industry and Labour on leashes.',
+    epub: {
+      colour: { href: 'https://images.sourcelibrary.org/article-epubs/harmonic-justice-c624daaf.epub', mb: 5 },
+      eink: { href: 'https://images.sourcelibrary.org/article-epubs/harmonic-justice-bw-b8c8bf2b.epub', mb: 4 },
+    },
   },
   {
     slug: 'maya-ritual-in-the-colonial-dictionaries',
@@ -393,8 +470,8 @@ export const posts: BlogPost[] = [
     image: 'https://images.sourcelibrary.org/artwork/art-phaetons-sisters-changed-into-poplars-cygnus-into-a-swan.jpg',
     imageAlt: 'Engraving after Hendrick Goltzius: the sisters of Phaethon turning into poplars by the river Eridanus',
     epub: {
-      colour: { href: 'https://images.sourcelibrary.org/article-epubs/hyperborea-a62134b9.epub', mb: 11 },
-      eink: { href: 'https://images.sourcelibrary.org/article-epubs/hyperborea-bw-d7844422.epub', mb: 4 },
+      colour: { href: 'https://images.sourcelibrary.org/article-epubs/hyperborea-4d2f0f28.epub', mb: 10 },
+      eink: { href: 'https://images.sourcelibrary.org/article-epubs/hyperborea-bw-24b552ee.epub', mb: 5 },
     },
   },
   {
@@ -725,6 +802,10 @@ export const posts: BlogPost[] = [
     image: 'https://images.sourcelibrary.org/artwork/art-anima-mundi-the-world-soul.jpg',
     imageAlt:
       "Fludd's 1617 engraving Integrae Naturae Speculum, Artisque Imago: Nature chained to the divine name above and to the ape of Art below.",
+    epub: {
+      colour: { href: 'https://images.sourcelibrary.org/article-epubs/nature-of-harmony-ed6887b0.epub', mb: 3 },
+      eink: { href: 'https://images.sourcelibrary.org/article-epubs/nature-of-harmony-bw-5e2f2938.epub', mb: 3 },
+    },
   },
   {
     slug: 'show-me-the-number',
@@ -862,11 +943,11 @@ export const posts: BlogPost[] = [
   {
     slug: 'how-long-to-translate',
     title: 'How Long Would It Take to Translate the Renaissance?',
-    subtitle: 'We measured the rate of new Latin translations and counted what is left. At the current pace, the Latin Renaissance alone would take about ten thousand years to finish.',
+    subtitle: 'We measured how many Renaissance Latin works reach English for the first time each year. At that pace the rest would take about 7,500 years.',
     summary:
-      'We measured how fast new Latin translations appear and counted what is left. At this pace the Latin Renaissance alone would take ten thousand years.',
+      'About 15 Renaissance Latin works a year are published in English for the first time. At that pace the rest would take about 7,500 years.',
     date: '31 May 2026',
-    readTime: '8 min read',
+    readTime: '7 min read',
     kind: 'research',
     image: 'https://images.sourcelibrary.org/artwork/art-usa-national-gallery-of-art0.jpg',
     imageAlt: 'Detail of El Greco’s Saint Jerome, translator of the Vulgate: his hand on an open book beside an inkwell.',
@@ -1146,9 +1227,9 @@ export const posts: BlogPost[] = [
   {
     slug: 'how-many-translated-into-english',
     title: 'How Many Old Books Have Been Translated into English?',
-    subtitle: 'An estimate for the books printed in Europe before 1700, made three ways.',
+    subtitle: 'A count for the books printed in Europe from 1400 to 1700, and how fast the rest is being translated.',
     summary:
-      'Of some 815,000 works printed in Europe before 1700, about 18,000 to 39,000 have ever been put into English. Three estimates, and why catalogues miss most.',
+      'Of about 678,000 works printed in six European languages from 1400 to 1700, about 8,900 have been published in English: 1.3%. How we counted, and the pace.',
     date: '2 November 2026',
     readTime: '9 min read',
     kind: 'research',
@@ -1160,7 +1241,7 @@ export const posts: BlogPost[] = [
     title: 'How Much of the Written Past Can You Read in English?',
     subtitle: 'What survives, what is scanned, and what has been translated, tradition by tradition, from Latin print to Tibetan and Japanese.',
     summary:
-      'How many old books and manuscripts survive in Latin, Arabic, Sanskrit, Tibetan, Chinese and more, how many are scanned, and how few are in English.',
+      'How many old books survive in Latin, Arabic, Sanskrit, Chinese and more, how many are scanned, and how few are in English: 1.3% of European print to 1700.',
     date: '30 October 2026',
     readTime: '9 min read',
     kind: 'research',

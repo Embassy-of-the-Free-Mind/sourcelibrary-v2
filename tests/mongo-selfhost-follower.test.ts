@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { BSON } from 'mongodb';
 import {
   decodeLine, planSteps, ddlAction, syncDecision, keyOf, lagSummary, completeLines, duplicateKeyFilter, ignoredCollection,
+  lockRefusal, sameSet,
 } from '../infrastructure/mongo-selfhost/follower/lib.mjs';
 
 const { EJSON, ObjectId } = BSON;
@@ -131,5 +132,29 @@ describe('helpers', () => {
     const msg = 'E11000 duplicate key error collection: bookstore.x index: slug_1_lang_1 dup key: { slug: "a", meta.lang: "la" }';
     expect(duplicateKeyFilter(msg, specs, { _id: 1, slug: 'a', meta: { lang: 'la' } })).toEqual({ slug: 'a', 'meta.lang': 'la' });
     expect(duplicateKeyFilter('E11000 something else', specs, {})).toBeNull();
+  });
+});
+
+describe('two directions (reverse follower, #346 stage 2)', () => {
+  it('renames inside the TARGET database when source and target names differ (scratch tests)', () => {
+    const r = ddlAction(ev(1, 'rename', 'old', undefined, { od: { to: { db: 'sl_src', coll: 'new' } } }), 'sl_src', 'sl_dst');
+    expect(r).toMatchObject({ type: 'command', command: { renameCollection: 'sl_dst.old', to: 'sl_dst.new' } });
+    expect(ddlAction(ev(1, 'rename', 'old', undefined, { od: { to: { db: 'sl_dst', coll: 'x' } } }), 'sl_src', 'sl_dst').type).toBe('stop');
+    const steps = planSteps([ev(1, 'rename', 'old', undefined, { od: { to: { db: 'sl_src', coll: 'new' } } })], 'sl_src', 'sl_dst');
+    expect((steps[0] as any).action.command.to).toBe('sl_dst.new');
+  });
+  it('lock: the other direction holding a live lock refuses; a dead holder or our own pid does not', () => {
+    const me = { pid: 20, direction: 'reverse', since: 'now' };
+    expect(lockRefusal(null, false, me)).toBeNull();
+    expect(lockRefusal({ pid: 10, direction: 'forward', since: 'x' }, true, me)).toMatch(/forward follower .* holds the apply lock/);
+    expect(lockRefusal({ pid: 10, direction: 'forward', since: 'x' }, false, me)).toBeNull();
+    expect(lockRefusal({ pid: 20, direction: 'reverse', since: 'x' }, true, me)).toBeNull();
+  });
+  it('same set: refuses source == target, allows two different sets', () => {
+    const ours = { setName: 'rs0', hosts: ['member-a:27017', 'member-b:27017'] };
+    expect(sameSet(ours, { setName: 'rs0', hosts: ['member-b:27017'] })).toBe(true);
+    expect(sameSet(ours, { setName: 'atlas-abc-shard-0', hosts: ['a.mongodb.net:27017'] })).toBe(false);
+    expect(sameSet(ours, { setName: 'rs0', hosts: ['127.0.0.1:27119'] })).toBe(false);
+    expect(sameSet(ours, {})).toBe(false);
   });
 });

@@ -150,6 +150,63 @@ export function createSourceTally() {
   };
 }
 
+// ── Social networks: a grouping laid over the source, not a second source rule ──
+//
+// The social desk (#1225) asks "what did Threads send us", and Threads arrives under
+// several names: the referrer `l.threads.com`, the tag `ig_text_post_permalink` that
+// Threads puts on shared links, and, since 2026-11-24, an in-app browser with no
+// referrer at all. `pageviewSource()` above still names the row; this only says which
+// network that name belongs to. One extra rule: when the row has no source (direct)
+// and the beacon saw a social app's in-app browser (`in_app`, stored from
+// 2026-11-24), the app is the network. A direct row in any other browser stays direct.
+
+/**
+ * Networks the desk reports, with every source name (lower case) that belongs to each.
+ * `suffix` catches per-publication hosts (`<name>.substack.com`); `apps` are `in_app` values.
+ */
+export const SOCIAL_NETWORKS = [
+  { label: 'Threads', keys: ['l.threads.com', 'threads.com', 'www.threads.com', 'threads.net', 'www.threads.net', 'l.threads.net', 'threads', 'ig_text_post_permalink'], apps: ['Threads'] },
+  { label: 'Instagram', keys: ['l.instagram.com', 'instagram.com', 'www.instagram.com', 'ig', 'instagram'], apps: ['Instagram'] },
+  { label: 'YouTube', keys: ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be', 'youtube', 'com.google.android.youtube'] },
+  { label: 'Facebook', keys: ['facebook.com', 'www.facebook.com', 'm.facebook.com', 'l.facebook.com', 'lm.facebook.com', 'web.facebook.com', 'mbasic.facebook.com', 'fb', 'facebook', 'com.facebook.katana'], apps: ['Facebook'] },
+  { label: 'LinkedIn', keys: ['linkedin.com', 'www.linkedin.com', 'lnkd.in', 'com.linkedin.android', 'linkedin'], apps: ['LinkedIn'] },
+  { label: 'X', keys: ['t.co', 'x.com', 'twitter.com', 'mobile.twitter.com', 'com.twitter.android', 'twitter'], apps: ['X', 'Twitter'] },
+  { label: 'Substack', keys: ['substack.com', 'substack'], suffix: ['.substack.com'] },
+  { label: 'TikTok', keys: ['tiktok.com', 'www.tiktok.com', 'vm.tiktok.com', 'vt.tiktok.com', 'tiktok', 'com.zhiliaoapp.musically'], apps: ['TikTok'] },
+  { label: 'Reddit', keys: ['reddit.com', 'www.reddit.com', 'old.reddit.com', 'out.reddit.com', 'com.reddit.frontpage', 'reddit'], apps: ['Reddit'] },
+  { label: 'Pinterest', keys: ['pinterest.com', 'com.pinterest', 'pinterest'], suffix: ['.pinterest.com'], apps: ['Pinterest'] },
+  { label: 'Bluesky', keys: ['bsky.app', 'go.bsky.app', 'bsky', 'bluesky'] },
+];
+
+const NETWORK_BY_KEY = new Map(SOCIAL_NETWORKS.flatMap((n) => n.keys.map((k) => [k, n.label])));
+const NETWORK_BY_APP = new Map(SOCIAL_NETWORKS.flatMap((n) => (n.apps || []).map((a) => [a.toLowerCase(), n.label])));
+const NETWORK_SUFFIXES = SOCIAL_NETWORKS.flatMap((n) => (n.suffix || []).map((s) => [s, n.label]));
+
+/** The network a source name (as `pageviewSource()` returns it) belongs to, or null. */
+export function networkOfSource(source) {
+  if (typeof source !== 'string' || !source) return null;
+  const s = source.toLowerCase();
+  const exact = NETWORK_BY_KEY.get(s);
+  if (exact) return exact;
+  for (const [suffix, label] of NETWORK_SUFFIXES) if (s.endsWith(suffix)) return label;
+  return null;
+}
+
+/**
+ * The social network one `analytics_pageviews` row arrived from, or null.
+ * @param {{ referrer?: string | null, utm?: { source?: string | null } | null, in_app?: string | null }} row
+ * @returns {{ network: string, via: 'utm' | 'referrer' | 'in_app' } | null}
+ */
+export function socialNetwork(row) {
+  const { source, via } = pageviewSource(row);
+  if (via !== 'direct') {
+    const network = networkOfSource(source);
+    return network ? { network, via } : null;
+  }
+  const app = typeof row?.in_app === 'string' ? NETWORK_BY_APP.get(row.in_app.trim().toLowerCase()) : null;
+  return app ? { network: app, via: 'in_app' } : null;
+}
+
 // ── The same rule as MongoDB expressions, for reports that group in the database ──
 
 const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

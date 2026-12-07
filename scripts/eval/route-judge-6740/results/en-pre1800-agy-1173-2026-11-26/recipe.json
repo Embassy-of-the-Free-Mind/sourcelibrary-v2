@@ -1,0 +1,14 @@
+{
+ "question": "route",
+ "issue": 1173,
+ "stage": "ocr",
+ "languages": ["en"],
+ "baseline": null,
+ "_baseline": "no stored text: the cell's current route is scans-only (nothing served), so there is no arm to pair with; the route is judged against the image and the rule's absolute bars (RULE.md)",
+ "arms": ["agy-flash-low"],
+ "batch": { "pages_per_call": 1, "tested": null },
+ "noise_floor": { "repeat_kind": "repeat", "from": null },
+ "feeds": "route",
+ "router_evidence": ["english-blank-pre1800"],
+ "waive": {}
+}

@@ -18,6 +18,9 @@ import { MongoClient } from 'mongodb';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import sharp from 'sharp';
 import { makeBookDoc } from './lib/book-docs.mjs';
+import { artworkBirth, insertArtwork, ArtworkSourceError } from './lib/artwork-import.mjs';
+
+const SCRIPT = 'scripts/import-rijks-artworks.mjs';
 
 const SEARCH_BASE = 'https://data.rijksmuseum.nl/search/collection';
 const RESOLVER = 'https://id.rijksmuseum.nl';
@@ -444,67 +447,76 @@ async function main() {
         }
       }
 
-      const doc = makeBookDoc({
-        id: generateId(),
-        slug,
-        title: obj.title,
-        display_title: obj.title,
-        author: target.artistName,
-        language: 'Visual',
-        published: year,
-        resource_type: target.resourceType,
-        medium: obj.materialNames?.join(', ') || '',
-        dimensions_display: obj.dimensions,
-        thumbnail: thumbUrl,
-        thumbnail_blob: displayUrl,
-        pages_count: 1,
-        pages_ocr: 0,
-        pages_translated: 0,
-        status: 'published',
-        visible: true,
-        categories: [`Visual Art — ${target.resourceType.charAt(0).toUpperCase() + target.resourceType.slice(1)}`],
-        created_at: new Date(),
-        updated_at: new Date(),
-        commons_width: width,
-        commons_height: height,
-        commons_title: `Rijksmuseum: ${obj.title}`,
-        commons_url: obj.webUrl,
-        commons_full_url: iiif.iiifUrl,
-        commons_license: 'CC0 1.0',
-        commons_description: obj.description,
-        commons_categories: obj.catalogueRefs || [],
-        // Iconclass codes from Rijksmuseum Linked Art (authoritative, not AI-generated)
-        ...(iiif.iconclassCodes?.length > 0 && {
-          enrichment: {
-            iconclass: iiif.iconclassCodes,
-            iconclass_source: 'rijksmuseum',
+      let birth;
+      try {
+        birth = await artworkBirth({ provider: 'rijksmuseum', identifier: String(obj.objectNumber), record: null, fetched_by: SCRIPT, fields: {
+          id: generateId(),
+          slug,
+          title: obj.title,
+          display_title: obj.title,
+          author: target.artistName,
+          language: 'Visual',
+          published: year,
+          resource_type: target.resourceType,
+          medium: obj.materialNames?.join(', ') || '',
+          dimensions_display: obj.dimensions,
+          thumbnail: thumbUrl,
+          thumbnail_blob: displayUrl,
+          pages_count: 1,
+          pages_ocr: 0,
+          pages_translated: 0,
+          status: 'published',
+          visible: true,
+          created_at: new Date(),
+          updated_at: new Date(),
+          commons_width: width,
+          commons_height: height,
+          commons_title: `Rijksmuseum: ${obj.title}`,
+          commons_url: obj.webUrl,
+          commons_full_url: iiif.iiifUrl,
+          commons_license: 'CC0 1.0',
+          commons_description: obj.description,
+          commons_categories: obj.catalogueRefs || [],
+          // Iconclass codes from Rijksmuseum Linked Art (authoritative, not AI-generated)
+          ...(iiif.iconclassCodes?.length > 0 && {
+            enrichment: {
+              iconclass: iiif.iconclassCodes,
+              iconclass_source: 'rijksmuseum',
+            },
+          }),
+          // Rich Linked Art metadata
+          linked_art: {
+            technique: obj.technique,
+            place_of_production: obj.placeOfProduction,
+            ulan_id: obj.ulanId,
+            material_aats: obj.materialAats,
+            object_type: obj.objectType,
+            catalogue_refs: obj.catalogueRefs,
+            persistent_id: obj.persistentId,
+            rijksmuseum_id: obj.id,
           },
-        }),
-        // Rich Linked Art metadata
-        linked_art: {
-          technique: obj.technique,
-          place_of_production: obj.placeOfProduction,
-          ulan_id: obj.ulanId,
-          material_aats: obj.materialAats,
-          object_type: obj.objectType,
-          catalogue_refs: obj.catalogueRefs,
-          persistent_id: obj.persistentId,
-          rijksmuseum_id: obj.id,
-        },
-        image_source: {
-          provider: 'rijksmuseum',
-          provider_name: 'Rijksmuseum',
-          source_url: obj.webUrl,
-          identifier: `rijks-${obj.objectNumber}`,
-          license: 'CC0 1.0',
-          attribution: 'Rijksmuseum, Amsterdam',
-          contributing_library: 'Rijksmuseum, Amsterdam',
-          access_date: new Date().toISOString(),
-        },
-        harvested_at: new Date(),
-      });
+          image_source: {
+            provider: 'rijksmuseum',
+            provider_name: 'Rijksmuseum',
+            source_url: obj.webUrl,
+            identifier: `rijks-${obj.objectNumber}`,
+            license: 'CC0 1.0',
+            attribution: 'Rijksmuseum, Amsterdam',
+            contributing_library: 'Rijksmuseum, Amsterdam',
+            access_date: new Date().toISOString(),
+          },
+          harvested_at: new Date(),
+        } });
+      } catch (err) {
+        // No stored provider record, no row (#1362): skip this object, keep the run going.
+        if (!(err instanceof ArtworkSourceError)) throw err;
+        console.error(`  ✗ ${err.message}`);
+        totalErrors++;
+        continue;
+      }
+      const doc = makeBookDoc(birth.doc);
 
-      await books.insertOne(doc);
+      await insertArtwork(db, doc, birth.sourceDoc);
       const icLabel = iiif.iconclassCodes?.length > 0 ? ` [IC: ${iiif.iconclassCodes.join(', ')}]` : '';
       console.log(`  ✓ ${slug} — ${obj.title.substring(0, 50)} (${year}) ${width}x${height}${icLabel}`);
       totalImported++;

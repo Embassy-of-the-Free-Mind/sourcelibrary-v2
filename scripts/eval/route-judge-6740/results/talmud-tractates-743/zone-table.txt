@@ -1,0 +1,43 @@
+== ey
+route type n_zones mean_cov mean_acc(n) pages_w_invented mislabelled out_of_order
+Z main 16 100.0 98.4(16) 0 0 0
+Z other 2 99.5 98.5(2) 0 0 0
+Z rashi 139 99.8 95.5(139) 3 1 2
+pages with any invented span: {'Z': 3} of 17
+accept: {('Z', True): 17}
+fidelity mean: {'P': None, 'Z': 4.1}
+wrong_page Z 97 accept= False fid= 1
+repeat Z 26 accept= True fid= 4
+repeat Z 181 accept= True fid= 4
+== ber
+route type n_zones mean_cov mean_acc(n) pages_w_invented mislabelled out_of_order
+Z main 8 100.0 97.8(8) 0 0 0
+Z other 4 100.0 98.3(3) 0 0 0
+Z rashi 31 89.3 84.3(31) 5 1 0
+pages with any invented span: {'Z': 5} of 12
+accept: {('Z', True): 12}
+fidelity mean: {'P': None, 'Z': 4.0}
+wrong_page Z 117 accept= False fid= 1
+repeat Z 27 accept= True fid= 4
+repeat Z 156 accept= True fid= 4
+== git
+route type n_zones mean_cov mean_acc(n) pages_w_invented mislabelled out_of_order
+Z main 16 99.9 97.8(16) 0 0 0
+Z rashi 61 94.4 84.0(61) 3 1 2
+pages with any invented span: {'Z': 3} of 16
+accept: {('Z', True): 15, ('Z', False): 1}
+fidelity mean: {'P': None, 'Z': 4.0}
+wrong_page Z 137 accept= False fid= 1
+repeat Z 52 accept= True fid= 4
+repeat Z 236 accept= True fid= 4
+== san
+route type n_zones mean_cov mean_acc(n) pages_w_invented mislabelled out_of_order
+Z main 15 99.9 97.3(15) 2 0 0
+Z other 1 85.0 100.0(1) 0 0 0
+Z rashi 64 97.9 93.4(64) 3 4 0
+pages with any invented span: {'Z': 5} of 16
+accept: {('Z', True): 16}
+fidelity mean: {'P': None, 'Z': 4.0}
+wrong_page Z 144 accept= False fid= 1
+repeat Z 74 accept= True fid= 4
+repeat Z 228 accept= True fid= 4

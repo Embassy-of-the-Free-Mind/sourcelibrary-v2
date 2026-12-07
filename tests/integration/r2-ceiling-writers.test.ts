@@ -16,6 +16,11 @@ import os from 'os';
 import path from 'path';
 import zlib from 'zlib';
 import { MongoClient } from 'mongodb';
+import { usePrivateMongod } from '../setup';
+
+// deepzoom-tile-pages.mjs opens `bookstore` by name, so this file cannot use a per-file database on the run's
+// shared mongod (#580): a server of its own.
+usePrivateMongod();
 
 const ROOT = path.resolve(__dirname, '../..');
 let client: MongoClient;

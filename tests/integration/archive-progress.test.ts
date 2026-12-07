@@ -41,7 +41,7 @@ describe('archive progress (#5448 step 6)', () => {
       { id: 'f', pages_count: 0, image_source: { provider: 'sbb' } },
     ]);
     const m = await measureByProvider(getTestDb());
-    expect(m.sbb).toEqual({ books: 4, pages: 230, archived: 120, remaining: 60 + 30 + 20, lazy_books: 2, books_done: 1, catalogue_only_books: 0, catalogue_only_pages: 0 });
+    expect(m.sbb).toEqual({ books: 4, pages: 230, archived: 120, remaining: 60 + 30 + 20, remaining_live: 0, lazy_books: 2, books_done: 1, catalogue_only_books: 0, catalogue_only_pages: 0 });
     expect(m.erara.remaining).toBe(0);
     expect(m.erara.books_done).toBe(1);
     expect(archivedBooksTotal(m)).toBe(2);
@@ -86,6 +86,8 @@ describe('archive progress (#5448 step 6)', () => {
     expect(m.sbb.catalogue_only_pages).toBe(100 + 50 + 30);
     // started 30 + released 20 + other-hold 20 + published 20 + materialized 15; the 180 unwanted pages are not owed.
     expect(m.sbb.remaining).toBe(30 + 20 + 20 + 20 + 15);
+    // Visible books only (#58 live_only): just the published one.
+    expect(m.sbb.remaining_live).toBe(20);
     expect(m.sbb.books).toBe(8);
   });
 
@@ -124,6 +126,17 @@ describe('archive progress (#5448 step 6)', () => {
     // Quiet but done: nothing owed, no alarm.
     const done = laneRates([snap(QUIET_HOURS + 1, { sbb: row(150, 0) }), snap(0, { sbb: row(150, 0) })], laneOf, { now: NOW });
     expect(quietLanes(done, TABLE.lanes)).toEqual([]);
+  });
+
+  it('live_only (#58): a lane whose visible books are done is not alarmed, though held books still owe pages', () => {
+    const live = (archived: number, remaining: number, remaining_live: number) => ({ ...row(archived, remaining), remaining_live });
+    const snaps = [snap(7, { sbb: live(100, 50, 0), harvard: live(0, 9, 9) }), snap(0, { sbb: live(100, 50, 0), harvard: live(0, 9, 9) })];
+    expect(quietLanes(laneRates(snaps, laneOf, { now: NOW, liveOnly: true }), TABLE.lanes)).toEqual([]);
+    // Negative control: the same snapshots without live_only still page for sbb's held pages.
+    expect(quietLanes(laneRates(snaps, laneOf, { now: NOW }), TABLE.lanes)).toEqual([{ lane: 'sbb', box: 'l7a', remaining: 50 }]);
+    // A lane that still owes visible pages and archived nothing IS alarmed under live_only.
+    const stuck = [snap(7, { sbb: live(100, 50, 7) }), snap(0, { sbb: live(100, 50, 7) })];
+    expect(quietLanes(laneRates(stuck, laneOf, { now: NOW, liveOnly: true }), TABLE.lanes)).toEqual([{ lane: 'sbb', box: 'l7a', remaining: 7 }]);
   });
 
   it('pages ONCE per quiet spell, and says when the lane resumes', () => {

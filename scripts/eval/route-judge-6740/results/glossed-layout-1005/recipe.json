@@ -1,0 +1,34 @@
+{
+ "question": "route",
+ "issue": "v3#1005",
+ "stage": "ocr",
+ "languages": [
+  "Latin"
+ ],
+ "baseline": "B",
+ "arms": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E"
+ ],
+ "batch": {
+  "pages_per_call": 1,
+  "tested": null
+ },
+ "noise_floor": {
+  "repeat_kind": "repeat",
+  "from": null
+ },
+ "feeds": "route",
+ "router_evidence": "none \u2014 a 20-leaf pilot drawn by eye from a title list (glossed leaves only), not a random draw of a router cell; no glossed sub-cell exists in rules.json, so the rows are recorded as evidence notes only",
+ "waive": {},
+ "_arms": {
+  "A": "stored read as served (13 agy gemini-3.8-flash-low, 6 gemini-3.1-flash-lite, 1 gemini-3-flash)",
+  "B": "agy gemini-3.8-flash-low, live prompt Standard OCR 19.3 (cli-ocr.mjs read)",
+  "C": "agy gemini-3.8-flash-low, candidate prompt scripts/eval/glossed-layout-1005/candidate-ocr-prompt.md (md5 88c4987c...)",
+  "D": "Opus 5.5 through claude -p, live prompt (claude-ocr.mjs --reread --fresh --per-call=1)",
+  "E": "Opus 5.5 through claude -p, candidate prompt (claude-ocr.mjs --prompt-file)"
+ }
+}

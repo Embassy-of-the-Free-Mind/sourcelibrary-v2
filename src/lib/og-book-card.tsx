@@ -7,6 +7,7 @@ import { Book } from '@/lib/types';
 import type { Locale } from '@/lib/locale-path';
 import { BOOK_STRINGS, languageName } from '@/lib/book-i18n';
 import { localizedTitle, originalTitleIfDifferent, type LocalizedBookMap } from '@/lib/localized';
+import { fetchOwnImage, firstOwnImageUrl } from '@/lib/og-own-image';
 
 /**
  * The book share card, in the reader's language.
@@ -48,28 +49,61 @@ async function getData(id: string, tenantId?: string) {
     const db = await getReadDb();
     const result = await findBookByIdOrSlug(db, id, {
       _id: 0, id: 1, title: 1, display_title: 1, author: 1, published: 1,
-      language: 1, pages_count: 1, thumbnail: 1, image_display: 1,
+      language: 1, pages_count: 1, thumbnail: 1, image_display: 1, image_card: 1,
       source_work_dates: 1, hero_mosaic_url: 1, slug: 1, localized: 1,
     }, tenantId);
     if (!result) return null;
     const book = result.book as unknown as OgBook;
+    // Only images on our own image host, fetched here, never by the renderer
+    // (#1254, src/lib/og-own-image.ts). A cover on another library's server
+    // gives the plain card: about 30% of live books on 2026-11-30.
+    const coverUrl = firstOwnImageUrl(book.thumbnail, book.image_display, (book as { image_card?: string }).image_card);
+    const [bg, cover] = await Promise.all([loadHero(book.hero_mosaic_url), loadCover(coverUrl)]);
+    return { book, bg, cover };
+  } catch {
+    return null;
+  }
+}
 
-    // Reuse the composited hero mosaic — but convert its AVIF (which the OG
-    // renderer can't decode) to a PNG data URI so it can be used as the bg.
-    let bg: string | null = null;
-    if (book.hero_mosaic_url) {
-      try {
-        const res = await fetch(book.hero_mosaic_url, { signal: AbortSignal.timeout(6000) });
-        if (res.ok) {
-          const png = await sharp(Buffer.from(await res.arrayBuffer()))
-            .resize({ width: 1200, height: 630, fit: 'cover', position: 'top' })
-            .png()
-            .toBuffer();
-          bg = `data:image/png;base64,${png.toString('base64')}`;
-        }
-      } catch { /* fall back to the plain dark panel */ }
-    }
-    return { book, bg };
+/**
+ * The composited hero mosaic as the background: its AVIF (which the OG
+ * renderer can't decode) converted to a PNG data URI. Null on any failure, and
+ * the card falls back to the plain dark panel.
+ */
+async function loadHero(url: string | undefined): Promise<string | null> {
+  const img = url ? await fetchOwnImage(url, 6000) : null;
+  if (!img) return null;
+  try {
+    const png = await sharp(img.bytes)
+      .resize({ width: 1200, height: 630, fit: 'cover', position: 'top' })
+      .png()
+      .toBuffer();
+    return `data:image/png;base64,${png.toString('base64')}`;
+  } catch {
+    return null;
+  }
+}
+
+/** The cover's slot: 42% of the 1072px content row, and the row's 480px cap. */
+const COVER_BOX = { width: 450, height: 480 };
+
+/**
+ * The cover as a JPEG data URI with its own width and height, so the renderer
+ * neither fetches nor measures anything (an image it cannot measure fails the
+ * whole card: "Image size cannot be determined"). Any format sharp reads
+ * (JPEG, PNG, the AVIF card variant) is accepted. Never enlarged, as before.
+ */
+async function loadCover(url: string | null): Promise<{ src: string; width: number; height: number } | null> {
+  const img = url ? await fetchOwnImage(url, 5000) : null;
+  if (!img) return null;
+  try {
+    const { data, info } = await sharp(img.bytes)
+      .resize({ ...COVER_BOX, fit: 'inside', withoutEnlargement: true })
+      .flatten({ background: '#14100c' })
+      .jpeg({ quality: 85 })
+      .toBuffer({ resolveWithObject: true });
+    if (!info.width || !info.height) return null;
+    return { src: `data:image/jpeg;base64,${data.toString('base64')}`, width: info.width, height: info.height };
   } catch {
     return null;
   }
@@ -81,11 +115,11 @@ export async function renderBookOgImage(id: string, lang: Locale = 'en') {
   const data = await getData(id, ctx?.id ?? undefined);
   const book = data?.book;
   const bg = data?.bg;
+  const cover = data?.cover;
 
   const shown = book ? localizedTitle(book, lang) : '';
   const title = clamp(shown || (lang === 'es' ? 'Sin título' : 'Untitled'), 56);
   const author = book?.author ? clamp(String(book.author), 46) : '';
-  const cover = book?.thumbnail || (book as { image_display?: string } | undefined)?.image_display;
   const originalTitle = book ? originalTitleIfDifferent(book, lang) : null;
   const original = originalTitle ? clamp(originalTitle, 64) : '';
 
@@ -118,7 +152,7 @@ export async function renderBookOgImage(id: string, lang: Locale = 'en') {
         <div style={{ position: 'relative', display: 'flex', width: '100%', height: '100%', alignItems: 'center', gap: 52, padding: '54px 64px' }}>
           {cover ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={cover} alt="" style={{ maxWidth: '42%', maxHeight: 480, objectFit: 'contain', filter: 'drop-shadow(0 24px 44px rgba(0,0,0,0.62))' }} />
+            <img src={cover.src} alt="" width={cover.width} height={cover.height} style={{ width: cover.width, height: cover.height, objectFit: 'contain', filter: 'drop-shadow(0 24px 44px rgba(0,0,0,0.62))' }} />
           ) : null}
 
           {/* Meta — no action buttons */}

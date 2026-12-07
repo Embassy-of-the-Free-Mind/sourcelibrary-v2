@@ -44,6 +44,7 @@ import sharp from 'sharp';
 import { withMongo } from '../lib/mongo.mjs';
 import { UNSPLIT_SPREAD } from '../lib/pipeline-hold.mjs';
 import { gatedImageCall, firstJson } from '../lib/agy-cli.mjs';
+import { LEAF_COUNT_PROMPT, LEAF_COUNT_MODEL } from '../lib/spread-leaf-count.mjs';
 
 const args = process.argv.slice(2);
 const arg = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
@@ -51,15 +52,12 @@ const CONTROL_ONLY = args.includes('--control');
 const OUT_DIR = arg('--out', null);
 const LIMIT = Number(arg('--limit', 0));
 const CONCURRENCY = Number(arg('--concurrency', 3));
-const MODEL = 'gemini-3.8-flash-low';
+const MODEL = LEAF_COUNT_MODEL;
 const PILOT = '69bd0afdb01b17638a098546'; // spread-screen.mjs's control book: archived spreads + live split leaves
 const LEAF = { split_from_spread: { $exists: false }, split_from_pecha: { $exists: false }, cropped_photo: { $in: [null, ''] }, crop: { $exists: false } };
 
-const PROMPT = (f) => `Look at this scanned image from a book or manuscript: @./${f}
-How many separate pages or leaves does it show? An open book photographed flat shows TWO facing pages side by side, joined at the binding. A frame can also hold several loose leaves (palm leaves, pothi folios) laid side by side or stacked one above another: count each. A single page, a cover, a plate or a fold-out counts as ONE, even if it is wide, has two columns, or has a thin strip of the facing page or the scanner bed at one edge.
-
-Do not use any tool other than viewing the attached image. Reply with exactly one line of JSON and nothing else:
-{"pages": the number of separate pages or leaves, "layout": "single", "side-by-side" or "stacked"}`;
+// The question lives in scripts/lib/spread-leaf-count.mjs, so this census and pipeline Phase 1.25 ask the same one (#1078).
+const PROMPT = LEAF_COUNT_PROMPT;
 
 const fetchBuf = async (url) => {
   const r = await fetch(url, { signal: AbortSignal.timeout(60_000) });

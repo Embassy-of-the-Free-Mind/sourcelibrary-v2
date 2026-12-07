@@ -15,6 +15,10 @@ describe('ocrReadProblem (#6420)', () => {
     expect(ocrReadProblem('')).toBe('empty');
     expect(ocrReadProblem(page('Please review the implementation plan in [ocr_plan.md](file:///root/.gemini/antigravity-cli/brain/x/ocr_plan.md).'))).toBe('plan-mode reply');
     expect(ocrReadProblem(page('I cannot provide a verbatim transcription of this page.'))).toBe('refusal or summary');
+    // #1256: printed prose that says "once approved" is a page, not a plan; the agent's own phrasings still are.
+    expect(ocrReadProblem(page('for serious as it is to make a mistake in one\'s haste at the outset, it is yet more serious to give up in dismay the plan once approved.'))).toBeNull();
+    expect(ocrReadProblem(page('Once you approve the plan, I will transcribe the page.'))).toBe('plan-mode reply');
+    expect(ocrReadProblem(page('Please look over the steps. Once approved, I will proceed with the transcription.'))).toBe('plan-mode reply');
     expect(ocrReadProblem('Quoniam de natura')).toBe('no <page-type> tag');
     expect(ocrReadProblem(page('Quoniam') + '\n' + page('Quoniam'))).toBe('restarted read');
     expect(ocrReadProblem('Here is the transcription:\n' + page(latin))).toBe('conversational opener');

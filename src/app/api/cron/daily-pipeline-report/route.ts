@@ -1,4 +1,5 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import { verifyCronAuth } from '@/lib/cron-auth';
 import { getDb } from '@/lib/mongodb';
 import { createCronLogger } from '@/lib/cron-logger';
 
@@ -12,7 +13,10 @@ export const preferredRegion = 'fra1';
  *
  * Scheduled at 06:00 UTC — after sync-page-counts has refreshed book caches.
  */
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const authError = verifyCronAuth(request);
+  if (authError) return authError;
+
   const log = createCronLogger('daily-pipeline-report');
 
   try {

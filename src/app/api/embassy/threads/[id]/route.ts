@@ -76,6 +76,8 @@ export async function GET(
       ),
       content: m.content,
       sources: m.sources || [],
+      // The off-site addresses this answer may render (v3#636); none for older answers.
+      allowedUrls: Array.isArray(m.allowedUrls) ? m.allowedUrls : [],
       createdAt: m.createdAt,
     })),
   });

@@ -1,0 +1,167 @@
+{
+ "book_id": "6a504aa078825bd7fdd887db",
+ "page_id": "6a504aa078825bd7fdd887fe",
+ "title": "Ioannis Francisci Pici Mirandvlae Domini Et Concordiae Comitis, De Rervm Praenotione Libri Novem. Pro Veritate Religionis Contra Superstitiosas Vanitates Editi :De fide theoremata. De morte Christi, & propria cogitanda: Libri tres. De studio diuinae, & humanae philosophiae: Duo. De diuini amoris imaginatione: Vnus. Vita patrui, & defensio de uno & ente ... Expositio tex. Decreti de con. dis. ij. Hilarij. Epistolarum libri Quattuor. Iustini tralatio ...",
+ "author": "Pico della Mirandola, Giovanni Francesco",
+ "year": 1506,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 0,
+  "chars": 16045,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "memoriam",
+   "concept": "memory"
+  },
+  {
+   "la": "doctrina",
+   "concept": "instruction"
+  },
+  {
+   "la": "initia",
+   "concept": "initiation"
+  },
+  {
+   "la": "animae",
+   "concept": "soul"
+  },
+  {
+   "la": "animam",
+   "concept": "soul"
+  },
+  {
+   "la": "intellectus",
+   "concept": "intellect"
+  },
+  {
+   "la": "insania",
+   "concept": "madness"
+  },
+  {
+   "la": "mens",
+   "concept": "mind"
+  },
+  {
+   "la": "mentem",
+   "concept": "mind"
+  },
+  {
+   "la": "contemplatione",
+   "concept": "contemplatio"
+  },
+  {
+   "la": "daemones",
+   "concept": "daimōn"
+  },
+  {
+   "la": "concordia",
+   "concept": "concord"
+  }
+ ],
+ "terms": [
+  {
+   "la": "mens",
+   "en": "mind"
+  },
+  {
+   "la": "anima",
+   "en": "soul"
+  },
+  {
+   "la": "animus",
+   "en": "spirit"
+  },
+  {
+   "la": "intellectus",
+   "en": "intellect"
+  },
+  {
+   "la": "ratio",
+   "en": "reason"
+  },
+  {
+   "la": "contemplatio",
+   "en": "contemplation"
+  },
+  {
+   "la": "philosophia",
+   "en": "philosophy"
+  },
+  {
+   "la": "scientia",
+   "en": "knowledge"
+  },
+  {
+   "la": "cognitio",
+   "en": "cognition"
+  },
+  {
+   "la": "doctrina",
+   "en": "learning"
+  },
+  {
+   "la": "virtus",
+   "en": "virtue"
+  },
+  {
+   "la": "affectus",
+   "en": "affection"
+  },
+  {
+   "la": "spiritus",
+   "en": "spirit"
+  },
+  {
+   "la": "caro",
+   "en": "flesh"
+  },
+  {
+   "la": "corpus",
+   "en": "body"
+  },
+  {
+   "la": "latria",
+   "en": "worship"
+  },
+  {
+   "la": "sacramentum",
+   "en": "sacrament"
+  },
+  {
+   "la": "daemon",
+   "en": "demon"
+  },
+  {
+   "la": "humor",
+   "en": "humor"
+  },
+  {
+   "la": "memoria",
+   "en": "memory"
+  },
+  {
+   "la": "insania",
+   "en": "madness"
+  },
+  {
+   "la": "charitas",
+   "en": "charity"
+  },
+  {
+   "la": "salus",
+   "en": "salvation"
+  },
+  {
+   "la": "passio",
+   "en": "passion"
+  },
+  {
+   "la": "fortitudo",
+   "en": "fortitude"
+  }
+ ],
+ "at": "2026-12-04T02:04:40.008Z"
+}

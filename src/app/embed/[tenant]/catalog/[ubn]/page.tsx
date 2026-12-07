@@ -21,6 +21,8 @@ import { effectiveCatalogRole, isCatalogAdmin, normalizeCatalogRole } from '@/li
 import CatalogueUnavailable from '@/components/embed/CatalogueUnavailable';
 import GenericCatalogEntry, { generateGenericMetadata } from './GenericCatalogEntry';
 import { catalogKeyColumn } from '@/lib/bph-catalog-key';
+import { displayYear } from '@/lib/bph-year';
+import { digitalCopyHost } from '@/lib/bph-digital-copy';
 
 // Catalogue entry routing
 // - BPH (providerKey === 'bph'): legacy `bph_works` table + bespoke fields
@@ -99,6 +101,8 @@ interface BphWorkRow {
   variant_printer: string | null;
   variant_publisher: string | null;
   year: number | null;
+  /** The date as catalogued ([1737], 1903-1912); see src/lib/bph-year.ts. */
+  year_raw?: string | null;
   shelf_mark: string | null;
   state_shelf_mark: string | null;
   present_location: string | null;
@@ -124,6 +128,7 @@ interface BphWorkRow {
   impressum_original: string | null;
   contributors: BphContributor[] | null;
   ia_identifier: string | null;
+  digital_copy_url?: string | null;
   ustc_sn: string | null;
   sl_book_id: string | null;
   sl_book_slug: string | null;
@@ -210,12 +215,12 @@ async function fetchWorkBy(col: 'ubn' | 'uuid' | 'id', ubn: string): Promise<Bph
       author, variant_author, pseudonym, editor, variant_editor,
       author_entity_id, author_canonical_name, author_wikidata_qid, author_viaf_id,
       place, printer, publisher, variant_printer, variant_publisher,
-      year, shelf_mark, state_shelf_mark, present_location,
+      year, year_raw, shelf_mark, state_shelf_mark, present_location,
       keywords, language, series_title, volume_title,
       bibliography, remarks, internal_remarks, exhibition_history, number_of_copies, object_size_cm, bibliographic_format,
       binding, bound_with,
       provenance, collection, impressum_original, contributors,
-      ia_identifier, ustc_sn, sl_book_id, sl_book_slug,
+      ia_identifier, digital_copy_url, ustc_sn, sl_book_id, sl_book_slug,
       sl_external_book_id, sl_external_slug, sl_external_source,
       field_provenance,
       picturae_barcode, memorix_files, deleted_at, deleted_by, deleted_reason, previous_ubns
@@ -224,6 +229,7 @@ async function fetchWorkBy(col: 'ubn' | 'uuid' | 'id', ubn: string): Promise<Bph
   // then external-link columns, then author-authority columns. Each migration
   // runs independently per environment — the page renders if any are missing.
   const fallbackSelect = select
+    .replace('ia_identifier, digital_copy_url,', 'ia_identifier,')
     .replace('remarks, internal_remarks, exhibition_history,', 'remarks,')
     .replace('provenance, collection, impressum_original, contributors,', 'provenance,')
     .replace(
@@ -399,7 +405,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!work || work.deleted_at) return { title: 'Catalogue entry not found - BPH', robots: { index: false, follow: false } };
   const title = work.title || work.full_title || work.parallel_title || work.uniform_title || `BPH catalogue entry ${ubn}`;
   const author = work.author || work.variant_author || '';
-  const description = `BPH catalogue entry. ${author ? author + '. ' : ''}${work.year ? `(${work.year}). ` : ''}Shelf mark: ${work.shelf_mark || '–'}.`;
+  const description = `BPH catalogue entry. ${author ? author + '. ' : ''}${displayYear(work) ? `(${displayYear(work)}). ` : ''}Shelf mark: ${work.shelf_mark || '–'}.`;
   return { title: `${title} - BPH catalogue`, description };
 }
 
@@ -548,7 +554,7 @@ export default async function CatalogEntryPage({ params }: Props) {
           {(work.author || work.variant_author) && (
             <span>{work.author || work.variant_author}</span>
           )}
-          {work.year && <span className="tabular-nums">{work.year}</span>}
+          {displayYear(work) && <span className="tabular-nums">{displayYear(work)}</span>}
           {work.place && <span>{work.place}</span>}
           {work.language && <span className="text-muted">{work.language}</span>}
         </div>
@@ -770,7 +776,7 @@ export default async function CatalogEntryPage({ params }: Props) {
 
         <Section title="Imprint">
           <Field label="Place of publication" value={work.place} />
-          <Field label="Year of publication" value={work.year ? String(work.year) : null} />
+          <Field label="Year of publication" value={displayYear(work)} />
           <Field label="Printer" value={work.printer} />
           <Field label="Printer (variant)" value={work.variant_printer} />
           <Field label="Publisher" value={work.publisher} />
@@ -857,6 +863,19 @@ export default async function CatalogEntryPage({ params }: Props) {
                 className="inline-flex items-center gap-1 text-accent-rust hover:underline"
               >
                 {work.ia_identifier}
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </FieldRaw>
+          )}
+          {digitalCopyHost(work.digital_copy_url) && (
+            <FieldRaw label="Digital copy">
+              <a
+                href={work.digital_copy_url!}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="inline-flex items-center gap-1 text-accent-rust hover:underline"
+              >
+                {digitalCopyHost(work.digital_copy_url)}
                 <ExternalLink className="w-3 h-3" />
               </a>
             </FieldRaw>

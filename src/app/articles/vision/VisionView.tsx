@@ -463,6 +463,54 @@ export default function VisionView({
               )}
             </div>
           </div>
+
+          {/* ── Founders ── */}
+          <section className="mt-16 border-t border-primary/10 pt-10">
+            {F({
+              as: 'h2',
+              path: 'founders.heading',
+              value: content.founders.heading,
+              className: 'font-serif text-2xl md:text-3xl text-primary leading-snug mb-3',
+            })}
+            {F({
+              as: 'p',
+              path: 'founders.intro',
+              value: content.founders.intro,
+              className: 'text-secondary leading-relaxed mb-8',
+            })}
+            {content.founders.groups.map((group, g) => (
+              <div key={`${version}:fg:${g}`} className="mb-8">
+                {F({
+                  as: 'h3',
+                  path: `founders.groups.${g}.label`,
+                  value: group.label,
+                  className: 'text-muted text-sm uppercase tracking-wide mb-3',
+                })}
+                <ul className="divide-y divide-primary/10 border-y border-primary/10">
+                  {group.people.map((person, i) => (
+                    <li
+                      key={`${version}:fg:${g}:${i}`}
+                      className="grid grid-cols-1 sm:grid-cols-[minmax(0,14rem)_1fr] gap-1 sm:gap-8 py-3 items-baseline"
+                    >
+                      {F({
+                        as: 'span',
+                        path: `founders.groups.${g}.people.${i}.name`,
+                        value: person.name,
+                        className: 'font-serif text-primary text-lg',
+                      })}
+                      {person.note !== undefined &&
+                        F({
+                          as: 'span',
+                          path: `founders.groups.${g}.people.${i}.note`,
+                          value: person.note,
+                          className: 'text-secondary leading-relaxed',
+                        })}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </section>
         </article>
 
         {/* ── The plan ── */}

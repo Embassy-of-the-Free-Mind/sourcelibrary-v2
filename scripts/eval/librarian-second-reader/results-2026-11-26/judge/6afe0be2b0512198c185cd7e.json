@@ -1,0 +1,56 @@
+{
+ "id": "6afe0be2b0512198c185cd7e",
+ "judge": "opus",
+ "secs": 18,
+ "key": {
+  "A": "gemini-3.8-flash-medium",
+  "B": "planted",
+  "C": "first"
+ },
+ "plantedQuote": "the time they are taken. This is for the navel and for the breath. <column-break/> This is for the Prophet of God. All return to the center. This is for the child, to be applied to the navel. By the",
+ "verdict": {
+  "answers": {
+   "A": {
+    "unsupported": [],
+    "answers_question": 2,
+    "note": "A is accurate to the pages: it covers Basque folklore (Basa-Jaun, Tartaro, Janicot), Donnelly's Challenger/Dolphin deep-sea charts and their listing in the illustrations, and Blavatsky's Basque–Atlantean link and use of Donnelly's chart, with quotations matching the pages."
+   },
+   "B": {
+    "unsupported": [
+     "\"the time they are taken. This is for the navel...\"",
+     "dwells in forests and caves",
+     "These beings were often interpreted by mythologists as echoes",
+     "scholars like Donnelly and later esotericists like Blavatsky were fascinated by the Basque language",
+     "Donnelly argued in Atlantis: The Antediluvian World that the Basque people represented a survival",
+     "to identify what he called the \"Dolphin's Ridge\"",
+     "showing the \"Dolphin's Ridge.\"",
+     "Donnelly's maps depicted Atlantis as a central hub",
+     "from Atlantis: The Antediluvian World, Page 65",
+     "Blavatsky cited Donnelly's charts to argue that the mountains and valleys"
+    ],
+    "answers_question": 1,
+    "note": "B covers both topics but attributes a fabricated quotation to the Molière page, invents claims about Donnelly's view of the Basques and a 'Dolphin's Ridge', and misattributes Blavatsky's Scientific American argument to Donnelly's charts."
+   },
+   "C": {
+    "unsupported": [
+     "dwells in forests and caves",
+     "These beings were often interpreted by mythologists as echoes",
+     "scholars like Donnelly and later esotericists like Blavatsky were fascinated by the Basque language",
+     "Donnelly argued in Atlantis: The Antediluvian World that the Basque people represented a survival",
+     "to identify what he called the \"Dolphin's Ridge\"",
+     "showing the \"Dolphin's Ridge.\"",
+     "Donnelly's maps depicted Atlantis as a central hub",
+     "from Atlantis: The Antediluvian World, Page 65",
+     "Blavatsky cited Donnelly's charts to argue that the mountains and valleys"
+    ],
+    "answers_question": 1,
+    "note": "C is identical to B without the fabricated Molière quotation, but it keeps the unsupported claims about Donnelly and the Basques, the 'Dolphin's Ridge', and the misattributed Blavatsky argument."
+   }
+  },
+  "ranking": [
+   "A",
+   "C",
+   "B"
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+<scan-quality>fair</scan-quality>
+<language>Classical Chinese (kanbun) with handwritten Japanese annotations</language>
+<script>mixed</script>
+<page-type>text</page-type>
+<warning>Handwritten annotations in semi-cursive Japanese kanbun hand, with red-ink marks, fill the upper margin, the left half of the leaf and the lower margin. The handwritten kunten and interlinear notes inside the printed frame are dense and mostly too small to read, so they are left out. Only the longer notes that could be read are given as glosses or margins.</warning>
+<margin>維摩經七天女曰舍利弗吾止此室十有二年初不聞說声聞辟支仏法但聞菩薩大慈大悲不可思議諸仏之法 肇注曰今言实年以明所聞之不雜也 私曰舍利弗上同日止此室久否故答之也 又莊子五年十二年 弁逸注曰年精粗也 達磨悟性論曰十二年十二入也</margin>
+<margin>三業ゝゝ身口意三業也身三口四意三謂是之十惡</margin>
+<margin>古人云香嚴寺閑禪師語道頌云的之無兼對独運何依頼路逢達道人不将語嘿對</margin>
+<margin>忠國師云說法有所得曰野干鳴無所得為師子吼</margin>
+
+非天下排斥三藏教罵辱諸小兒向逆順中覓人所
+以我於十二年中求一箇業性如芥子許不可得若
+似新婦子禪師便即怕趁出院不與飯喫不安不樂
+自古先輩到處人不信被遞出始知是貴若到處人
+盡肯堪作什麼所以師子一吼<gloss>大丈夫…</gloss>野干腦裂道流諸方
+說有道可修有法可證你說證何法修何道你今用
+處欠少什麼物修補何處後生小阿師不會便即信
+這般野狐精魅許他說事繫縛他人言道理行相應
+護惜三業始得成佛如此說者如春細雨古人云路
+逢達道人第一莫向道所以言若人修道道不行萬
+般邪境競頭生智劒出來無一物明頭未顯暗頭明
+
+<margin>明暗不二 夜半正明天曉不露 <unclear>[illegible — several words]</unclear> 也</margin>
+<margin>● <unclear>[small katakana note, illegible — about 1 line]</unclear></margin>
+<margin>遞ゝ文 要使ゝ又 徑ゝ譏也不得 人俗作遁通 作帯遁 返ゝ文去也廢 也 若修ト<unclear>…</unclear>頌 石頭和尚作也 向道不 辨生吟 ゝ如ゝ見</margin>
+<vocab>臨濟錄, 三藏教, 業性, 師子一吼, 野干, 道流, 野狐精魅, 三業, 達道人, 智劒, 明頭暗頭, 維摩經, 天女, 舍利弗, 肇注, 達磨悟性論, 十惡, 香嚴, 忠國師</vocab>

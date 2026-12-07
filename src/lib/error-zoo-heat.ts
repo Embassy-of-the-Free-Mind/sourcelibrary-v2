@@ -24,6 +24,9 @@ export interface HeatCell {
   books?: number;
   findings?: number;
   by?: Partial<Record<'minor' | 'moderate' | 'serious', number>>;
+  /** The pooled map's pages by check: the weekly audit's and the ten-page check's (pooled-defects.py). */
+  weekly_pages?: number;
+  fifths_pages?: number;
 }
 
 export interface HeatData {
@@ -78,4 +81,45 @@ export function buildHeatGrid(data: HeatData, opts: GridOptions | number = {}): 
   });
   rows.sort((a, b) => b.pages - a.pages);
   return { bins, rows };
+}
+
+// ---- router cells behind a square (#1354 stage 2) ------------------------------------------------------------------
+// scripts/eval/error-zoo/heat-cells.mjs writes, per square ("Lang|bin"), the router cells of the ten-page-check pages
+// it can place (route-evidence.mjs servedCell over the verdict store's served rows). Counts only; the rate stays the map's.
+
+export interface CellCount { cell: string; pages: number }
+export type SquareCellMap = Record<string, CellCount[]>;
+
+export interface SquareBreakdown {
+  cells: CellCount[];
+  /** Pages placed in a router cell. */
+  placed: number;
+  /** Ten-page-check pages the store holds no cell for (no cell for the language, another judge, text replaced since). */
+  unplaced: number;
+  /** Weekly-audit pages: their records are not in the verdict store, so no cell. */
+  weekly: number;
+}
+
+export const squareKey = (lang: string, bin: string) => `${lang}|${bin}`;
+/** The id a square's breakdown panel carries, and the fragment its square links to. */
+export const squareId = (lang: string, bin: string) =>
+  `heat-${`${lang}-${bin}`.normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase()}`;
+
+/** A square's router cells and what they leave out. null when the map's cell carries no per-check counts. */
+export function squareBreakdown(c: HeatCell | undefined, cells: SquareCellMap): SquareBreakdown | null {
+  if (!c || c.fifths_pages == null || c.weekly_pages == null) return null;
+  const list = cells[squareKey(c.lang, c.bin)] ?? [];
+  const placed = list.reduce((s, x) => s + x.pages, 0);
+  // never more placed than the square holds: a book re-dated since the map was built moves its pages between squares
+  return { cells: list, placed, unplaced: Math.max(0, c.fifths_pages - placed), weekly: c.weekly_pages };
+}
+
+/** /quality/test-set's anchor for one of its groups. */
+export const testSetAnchor = (id: string) => `cell-${id.replace(/[^a-z0-9]+/gi, '-')}`;
+
+/** Router cell -> the /quality/test-set anchor of the group (src/data/test-set-264.json) that lists it. */
+export function testSetAnchors(groups: { id: string; router_cells: string[] }[]): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const g of groups) for (const rc of g.router_cells) out.set(rc, testSetAnchor(g.id));
+  return out;
 }

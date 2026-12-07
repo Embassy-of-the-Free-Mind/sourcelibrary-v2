@@ -1,32 +1,25 @@
 'use client';
 
 import { useEffect } from 'react';
+import { reportError } from '@/components/providers/ErrorReporter';
 
 /**
- * Reports the NextAuth (Auth.js v5) error code to PostHog Error Tracking as a
- * real `$exception`, so the auth-failure classes — `Verification` (spent magic
- * link) and `Configuration` (OAuth handshake dying inside an in-app browser
- * webview, e.g. Instagram) — show up grouped, trended, and alertable, not just
- * as `$pageview`s on /auth/error. The page itself is a server component that
- * renders an error STATE rather than throwing, so the global window.onerror /
- * React-boundary funnel never sees it — this is the one place that does.
+ * Records a failed sign-in in our own error log (`application_errors`, source
+ * `auth_error_page`), with the NextAuth (Auth.js v5) error code in the message:
+ * `Verification` is a spent or expired magic link, `Configuration` an OAuth handshake
+ * that died, often inside an in-app browser such as Instagram's.
  *
- * Best-effort and dedup-safe: fires once per mount. Respects the same Decline
- * opt-out that gates all PostHog capture.
+ * /auth/error is a server component that renders an error STATE and does not throw,
+ * so window.onerror and the React error boundary never see it. This is the one place
+ * that does. Until #804 it reported to PostHog alone, and our own log held none of
+ * these failures. `reportError` is the single client-error funnel, so whatever it
+ * mirrors to receives this too.
+ *
+ * Fires once per mount.
  */
 export default function AuthErrorCapture({ code }: { code?: string }) {
   useEffect(() => {
-    const ph = (window as unknown as {
-      posthog?: { captureException?: (e: unknown, p?: Record<string, unknown>) => void };
-    }).posthog;
-    if (!ph || typeof ph.captureException !== 'function') return;
-
-    const err = new Error(`Auth sign-in failed: ${code || 'unknown'}`);
-    err.name = 'AuthError';
-    ph.captureException(err, {
-      error_source: 'auth_error_page',
-      auth_error_code: code || 'unknown',
-    });
+    reportError({ message: `Auth sign-in failed: ${code || 'unknown'}`, source: 'auth_error_page' });
   }, [code]);
 
   return null;

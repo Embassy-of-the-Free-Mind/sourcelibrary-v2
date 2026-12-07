@@ -177,7 +177,6 @@ export interface FooterStrings {
   research: string;
   researchNotes: string;
   privacy: string;
-  cookieSettings: string;
   hiddenMarks: string;
   terms: string;
   copyright: string;
@@ -198,6 +197,7 @@ export interface FooterStrings {
   blurb: string;
   signUp: string;
   faq: string;
+  whatsNew: string;
   press: string;
   languages: string;
   dataset: string;
@@ -397,7 +397,6 @@ export const FOOTER_STRINGS: Record<Locale, FooterStrings> = {
     research: 'Research',
     researchNotes: 'Articles',
     privacy: 'Privacy',
-    cookieSettings: 'Cookie settings',
     hiddenMarks: 'Hidden marks',
     terms: 'Terms',
     copyright: 'Copyright & DMCA',
@@ -417,6 +416,7 @@ export const FOOTER_STRINGS: Record<Locale, FooterStrings> = {
     blurb: "Rare texts from the world's libraries, transcribed and translated for a new renaissance.",
     signUp: 'Sign up',
     faq: 'FAQ',
+    whatsNew: 'What’s new',
     press: 'Press',
     languages: 'Languages',
     dataset: 'Dataset',
@@ -452,7 +452,6 @@ export const FOOTER_STRINGS: Record<Locale, FooterStrings> = {
     research: 'Investigación',
     researchNotes: 'Artículos',
     privacy: 'Privacidad',
-    cookieSettings: 'Preferencias de cookies',
     hiddenMarks: 'Marcas ocultas',
     terms: 'Términos',
     copyright: 'Derechos de autor y DMCA',
@@ -472,6 +471,7 @@ export const FOOTER_STRINGS: Record<Locale, FooterStrings> = {
     blurb: 'Textos raros de las bibliotecas del mundo, transcritos y traducidos para un nuevo renacimiento.',
     signUp: 'Regístrate',
     faq: 'Preguntas frecuentes',
+    whatsNew: 'Novedades',
     press: 'Prensa',
     languages: 'Idiomas',
     dataset: 'Conjunto de datos',
@@ -508,7 +508,6 @@ export const FOOTER_STRINGS: Record<Locale, FooterStrings> = {
     research: 'Investigatio',
     researchNotes: 'Commentarii',
     privacy: 'De secreto',
-    cookieSettings: 'Optiones crustulorum',
     hiddenMarks: 'Notae occultae',
     terms: 'Condiciones',
     copyright: 'Ius auctoris et DMCA',
@@ -528,6 +527,7 @@ export const FOOTER_STRINGS: Record<Locale, FooterStrings> = {
     blurb: 'Textus rari ex bibliothecis orbis terrarum, descripti et conversi ad novam renascentiam.',
     signUp: 'Nomen da',
     faq: 'Quaestiones frequentes',
+    whatsNew: 'Quid novi',
     press: 'Nuntii publici',
     languages: 'Linguae',
     dataset: 'Data',
@@ -564,7 +564,6 @@ export const FOOTER_STRINGS: Record<Locale, FooterStrings> = {
     research: 'Onderzoek',
     researchNotes: 'Artikelen',
     privacy: 'Privacy',
-    cookieSettings: 'Cookie-instellingen',
     hiddenMarks: 'Verborgen merktekens',
     terms: 'Voorwaarden',
     copyright: 'Auteursrecht en DMCA',
@@ -584,6 +583,7 @@ export const FOOTER_STRINGS: Record<Locale, FooterStrings> = {
     blurb: 'Zeldzame teksten uit de bibliotheken van de wereld, getranscribeerd en vertaald voor een nieuwe renaissance.',
     signUp: 'Aanmelden',
     faq: 'Veelgestelde vragen',
+    whatsNew: 'Wat is er nieuw',
     press: 'Pers',
     languages: 'Talen',
     dataset: 'Dataset',
@@ -619,7 +619,6 @@ export const FOOTER_STRINGS: Record<Locale, FooterStrings> = {
     research: '研究',
     researchNotes: '文章',
     privacy: '隐私',
-    cookieSettings: 'Cookie 设置',
     hiddenMarks: '隐藏标记',
     terms: '条款',
     copyright: '版权与 DMCA',
@@ -639,6 +638,7 @@ export const FOOTER_STRINGS: Record<Locale, FooterStrings> = {
     blurb: '来自世界各地图书馆的珍稀文献，经转录与翻译，迎接新的文艺复兴。',
     signUp: '注册',
     faq: '常见问题',
+    whatsNew: '最新动态',
     press: '媒体',
     languages: '语言',
     dataset: '数据集',

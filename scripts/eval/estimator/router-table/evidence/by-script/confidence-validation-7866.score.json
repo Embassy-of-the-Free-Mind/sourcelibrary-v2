@@ -1,0 +1,908 @@
+{
+ "source": "scripts/eval/estimator/router-table/evidence/confidence-validation-7866.score.json",
+ "generated_by": "scripts/eval/router-next-7263/split_unsplit_12.mjs (extracted from committed by_script_cells)",
+ "cells": {
+  "arabic-flash3|manuscript": {
+   "routes": {
+    "3flash": {
+     "n": 5,
+     "books": 1,
+     "accept": "0/5",
+     "wrong_text_pages": "3/5",
+     "classes_k_of_n": {
+      "O6": "5/5",
+      "I3": "3/5",
+      "O12": "3/5",
+      "O5": "2/5",
+      "O8": "1/5",
+      "O16": "1/5"
+     },
+     "script_basis": {
+      "page": 5
+     }
+    }
+   }
+  },
+  "arabic-lite|manuscript": {
+   "routes": {
+    "lite": {
+     "n": 5,
+     "books": 1,
+     "accept": "0/5",
+     "wrong_text_pages": "5/5",
+     "classes_k_of_n": {
+      "O6": "5/5",
+      "O5": "4/5",
+      "I4": "3/5",
+      "E2": "2/5",
+      "O11": "2/5",
+      "O16": "1/5",
+      "O12": "1/5",
+      "O8": "1/5"
+     },
+     "script_basis": {
+      "page": 5
+     }
+    }
+   }
+  },
+  "chinese-flash3|print": {
+   "routes": {
+    "3flash": {
+     "n": 6,
+     "books": 6,
+     "accept": "0/6",
+     "wrong_text_pages": "4/6",
+     "classes_k_of_n": {
+      "O6": "4/6",
+      "O5": "3/6",
+      "O8": "2/6",
+      "O16": "2/6",
+      "O1": "1/6",
+      "O12": "1/6",
+      "O11": "1/6",
+      "O10": "1/6",
+      "O7": "1/6",
+      "D1": "1/6",
+      "O4": "1/6",
+      "O3": "1/6"
+     },
+     "script_basis": {
+      "page": 6
+     }
+    }
+   }
+  },
+  "chinese-flash3|unknown": {
+   "routes": {
+    "3flash": {
+     "n": 6,
+     "books": 2,
+     "accept": "0/6",
+     "wrong_text_pages": "4/6",
+     "classes_k_of_n": {
+      "O5": "5/6",
+      "O6": "5/6",
+      "O12": "3/6",
+      "O11": "3/6",
+      "O7": "1/6",
+      "O17": "1/6",
+      "E2": "1/6"
+     },
+     "script_basis": {
+      "page": 6
+     }
+    }
+   }
+  },
+  "danish-lite|print": {
+   "routes": {
+    "lite": {
+     "n": 5,
+     "books": 1,
+     "accept": "4/5",
+     "wrong_text_pages": "0/5",
+     "classes_k_of_n": {
+      "O5": "3/5",
+      "O8": "2/5",
+      "O6": "2/5",
+      "O16": "2/5",
+      "E2": "1/5"
+     },
+     "script_basis": {
+      "page": 5
+     }
+    }
+   }
+  },
+  "english-blank-pre1800|unknown": {
+   "routes": {
+    "lighton-written": {
+     "n": 10,
+     "books": 3,
+     "accept": "10/10",
+     "wrong_text_pages": "0/10",
+     "classes_k_of_n": {
+      "O12": "1/10",
+      "O8": "1/10",
+      "E2": "1/10",
+      "O17": "1/10",
+      "O16": "1/10",
+      "O13": "1/10"
+     },
+     "script_basis": {
+      "page": 10
+     }
+    }
+   }
+  },
+  "english-flash3|print": {
+   "routes": {
+    "3flash": {
+     "n": 7,
+     "books": 3,
+     "accept": "4/7",
+     "wrong_text_pages": "1/7",
+     "classes_k_of_n": {
+      "O6": "3/7",
+      "O8": "2/7",
+      "O11": "2/7",
+      "E2": "2/7",
+      "T6": "1/7",
+      "O12": "1/7"
+     },
+     "script_basis": {
+      "page": 7
+     }
+    }
+   }
+  },
+  "english-flash3|unknown": {
+   "routes": {
+    "3flash": {
+     "n": 29,
+     "books": 8,
+     "accept": "29/29",
+     "wrong_text_pages": "0/29",
+     "classes_k_of_n": {
+      "O8": "9/29",
+      "E2": "5/29",
+      "O12": "4/29",
+      "O16": "4/29",
+      "O6": "1/29",
+      "O11": "1/29",
+      "D1": "1/29",
+      "O13": "1/29"
+     },
+     "script_basis": {
+      "page": 29
+     }
+    }
+   }
+  },
+  "english-lite|print": {
+   "routes": {
+    "lite": {
+     "n": 29,
+     "books": 8,
+     "accept": "25/29",
+     "wrong_text_pages": "1/29",
+     "classes_k_of_n": {
+      "E2": "8/29",
+      "O8": "5/29",
+      "O16": "5/29",
+      "O6": "3/29",
+      "O11": "3/29",
+      "T6": "2/29",
+      "O12": "2/29",
+      "O5": "1/29"
+     },
+     "script_basis": {
+      "page": 29
+     }
+    }
+   }
+  },
+  "french-flash3|unknown": {
+   "routes": {
+    "3flash": {
+     "n": 5,
+     "books": 1,
+     "accept": "2/5",
+     "wrong_text_pages": "1/5",
+     "classes_k_of_n": {
+      "D1": "2/5",
+      "O6": "2/5",
+      "E2": "2/5",
+      "O8": "2/5",
+      "O7": "1/5",
+      "O17": "1/5"
+     },
+     "script_basis": {
+      "page": 5
+     }
+    }
+   }
+  },
+  "french-lite|print": {
+   "routes": {
+    "lite": {
+     "n": 9,
+     "books": 2,
+     "accept": "8/9",
+     "wrong_text_pages": "0/9",
+     "classes_k_of_n": {
+      "O8": "6/9",
+      "E2": "2/9",
+      "O16": "1/9",
+      "O5": "1/9",
+      "O6": "1/9"
+     },
+     "script_basis": {
+      "page": 9
+     }
+    }
+   }
+  },
+  "german-flash3|print": {
+   "routes": {
+    "3flash": {
+     "n": 28,
+     "books": 7,
+     "accept": "24/28",
+     "wrong_text_pages": "3/28",
+     "classes_k_of_n": {
+      "O8": "18/28",
+      "O6": "12/28",
+      "E2": "10/28",
+      "O12": "3/28",
+      "O7": "2/28",
+      "O16": "2/28",
+      "O10": "1/28",
+      "T6": "1/28",
+      "O14": "1/28",
+      "D1": "1/28"
+     },
+     "script_basis": {
+      "page": 28
+     }
+    }
+   }
+  },
+  "german-flash3|manuscript": {
+   "routes": {
+    "3flash": {
+     "n": 2,
+     "books": 2,
+     "accept": "1/2",
+     "wrong_text_pages": "1/2",
+     "classes_k_of_n": {
+      "E2": "1/2",
+      "O6": "1/2",
+      "O1": "1/2",
+      "O8": "1/2",
+      "O16": "1/2"
+     },
+     "script_basis": {
+      "page": 2
+     }
+    }
+   }
+  },
+  "german-flash3|unknown": {
+   "routes": {
+    "3flash": {
+     "n": 12,
+     "books": 4,
+     "accept": "11/12",
+     "wrong_text_pages": "1/12",
+     "classes_k_of_n": {
+      "O8": "8/12",
+      "T6": "4/12",
+      "O6": "3/12",
+      "O13": "3/12",
+      "E2": "2/12",
+      "O5": "2/12",
+      "O16": "1/12",
+      "O11": "1/12"
+     },
+     "script_basis": {
+      "page": 12
+     }
+    }
+   }
+  },
+  "german-lite|print": {
+   "routes": {
+    "lite": {
+     "n": 32,
+     "books": 8,
+     "accept": "21/32",
+     "wrong_text_pages": "7/32",
+     "classes_k_of_n": {
+      "O8": "22/32",
+      "O6": "22/32",
+      "E2": "9/32",
+      "O16": "8/32",
+      "O5": "7/32",
+      "O11": "7/32",
+      "T6": "6/32",
+      "O12": "3/32",
+      "O7": "2/32",
+      "O4": "1/32",
+      "D1": "1/32",
+      "I4": "1/32"
+     },
+     "script_basis": {
+      "page": 32
+     }
+    }
+   }
+  },
+  "greek-flash3|print": {
+   "routes": {
+    "3flash": {
+     "n": 2,
+     "books": 1,
+     "accept": "0/2",
+     "wrong_text_pages": "2/2",
+     "classes_k_of_n": {
+      "O5": "2/2",
+      "O6": "2/2",
+      "O7": "1/2",
+      "O4": "1/2",
+      "O16": "1/2"
+     },
+     "script_basis": {
+      "page": 2
+     }
+    }
+   }
+  },
+  "greek-flash3|unknown": {
+   "routes": {
+    "3flash": {
+     "n": 27,
+     "books": 6,
+     "accept": "8/27",
+     "wrong_text_pages": "18/27",
+     "classes_k_of_n": {
+      "O6": "19/27",
+      "O12": "9/27",
+      "O1": "7/27",
+      "O8": "6/27",
+      "I3": "5/27",
+      "O11": "3/27",
+      "O7": "3/27",
+      "E2": "3/27",
+      "O4": "2/27",
+      "O5": "2/27",
+      "O17": "1/27",
+      "T10": "1/27",
+      "O10": "1/27",
+      "O14": "1/27",
+      "I4": "1/27",
+      "D1": "1/27"
+     },
+     "script_basis": {
+      "page": 27
+     }
+    }
+   }
+  },
+  "greek-lite|print": {
+   "routes": {
+    "lite": {
+     "n": 1,
+     "books": 1,
+     "accept": "1/1",
+     "wrong_text_pages": "0/1",
+     "classes_k_of_n": {
+      "O8": "1/1",
+      "O5": "1/1",
+      "O11": "1/1",
+      "I4": "1/1"
+     },
+     "script_basis": {
+      "page": 1
+     }
+    }
+   }
+  },
+  "italian-flash3|print": {
+   "routes": {
+    "3flash": {
+     "n": 5,
+     "books": 1,
+     "accept": "2/5",
+     "wrong_text_pages": "3/5",
+     "classes_k_of_n": {
+      "O6": "5/5",
+      "O8": "4/5",
+      "O11": "3/5",
+      "O16": "2/5",
+      "O5": "1/5",
+      "O7": "1/5"
+     },
+     "script_basis": {
+      "page": 5
+     }
+    }
+   }
+  },
+  "italian-flash3|unknown": {
+   "routes": {
+    "3flash": {
+     "n": 5,
+     "books": 1,
+     "accept": "4/5",
+     "wrong_text_pages": "0/5",
+     "classes_k_of_n": {
+      "E2": "3/5",
+      "O5": "2/5",
+      "O8": "2/5",
+      "O6": "2/5"
+     },
+     "script_basis": {
+      "page": 5
+     }
+    }
+   }
+  },
+  "korean-lite|manuscript": {
+   "routes": {
+    "lite": {
+     "n": 15,
+     "books": 3,
+     "accept": "0/15",
+     "wrong_text_pages": "13/15",
+     "classes_k_of_n": {
+      "O6": "10/15",
+      "O1": "7/15",
+      "O5": "7/15",
+      "O8": "6/15",
+      "O4": "4/15",
+      "O16": "4/15",
+      "T10": "4/15",
+      "O7": "3/15",
+      "E2": "1/15",
+      "O15": "1/15"
+     },
+     "script_basis": {
+      "page": 15
+     }
+    }
+   }
+  },
+  "latin-flash3|print": {
+   "routes": {
+    "3flash": {
+     "n": 55,
+     "books": 13,
+     "accept": "38/55",
+     "wrong_text_pages": "13/55",
+     "classes_k_of_n": {
+      "O6": "29/55",
+      "O8": "27/55",
+      "E2": "19/55",
+      "O16": "10/55",
+      "O5": "8/55",
+      "O11": "6/55",
+      "T6": "6/55",
+      "O7": "5/55",
+      "O10": "4/55",
+      "O12": "3/55",
+      "I1": "2/55",
+      "O1": "2/55",
+      "O3": "1/55",
+      "O9": "1/55",
+      "O2": "1/55",
+      "O15": "1/55",
+      "O14": "1/55",
+      "D1": "1/55",
+      "O4": "1/55"
+     },
+     "script_basis": {
+      "page": 55
+     }
+    }
+   }
+  },
+  "latin-flash3|manuscript": {
+   "routes": {
+    "3flash": {
+     "n": 3,
+     "books": 2,
+     "accept": "0/3",
+     "wrong_text_pages": "2/3",
+     "classes_k_of_n": {
+      "O6": "2/3",
+      "O8": "2/3",
+      "O16": "2/3",
+      "O12": "1/3",
+      "O5": "1/3",
+      "E2": "1/3",
+      "O11": "1/3"
+     },
+     "script_basis": {
+      "page": 3
+     }
+    }
+   }
+  },
+  "latin-flash3|unknown": {
+   "routes": {
+    "3flash": {
+     "n": 55,
+     "books": 12,
+     "accept": "38/55",
+     "wrong_text_pages": "12/55",
+     "classes_k_of_n": {
+      "O6": "24/55",
+      "O8": "17/55",
+      "E2": "11/55",
+      "O16": "10/55",
+      "O11": "6/55",
+      "T6": "5/55",
+      "O12": "5/55",
+      "I1": "4/55",
+      "O5": "4/55",
+      "O7": "3/55",
+      "D1": "1/55",
+      "O3": "1/55",
+      "O10": "1/55"
+     },
+     "script_basis": {
+      "page": 55
+     }
+    }
+   }
+  },
+  "latin-lite|print": {
+   "routes": {
+    "lite": {
+     "n": 21,
+     "books": 6,
+     "accept": "9/21",
+     "wrong_text_pages": "8/21",
+     "classes_k_of_n": {
+      "O6": "18/21",
+      "E2": "9/21",
+      "O5": "8/21",
+      "O8": "5/21",
+      "O11": "4/21",
+      "O16": "4/21",
+      "O7": "3/21",
+      "O12": "2/21",
+      "O14": "2/21",
+      "O17": "1/21"
+     },
+     "script_basis": {
+      "page": 21
+     }
+    },
+    "pero>agy-flash-low": {
+     "n": 1,
+     "books": 1,
+     "accept": "1/1",
+     "wrong_text_pages": "0/1",
+     "classes_k_of_n": {
+      "O6": "1/1"
+     },
+     "script_basis": {
+      "page": 1
+     }
+    }
+   }
+  },
+  "latin-lite|manuscript": {
+   "routes": {
+    "lite": {
+     "n": 5,
+     "books": 1,
+     "accept": "1/5",
+     "wrong_text_pages": "4/5",
+     "classes_k_of_n": {
+      "O6": "4/5",
+      "O12": "2/5",
+      "O16": "2/5",
+      "O8": "2/5",
+      "T6": "1/5",
+      "O13": "1/5",
+      "O5": "1/5",
+      "E2": "1/5"
+     },
+     "script_basis": {
+      "page": 5
+     }
+    }
+   }
+  },
+  "latin-lite|unknown": {
+   "routes": {
+    "lite": {
+     "n": 1,
+     "books": 1,
+     "accept": "0/1",
+     "wrong_text_pages": "0/1",
+     "classes_k_of_n": {
+      "O6": "1/1",
+      "E2": "1/1",
+      "O8": "1/1",
+      "O12": "1/1",
+      "T6": "1/1"
+     },
+     "script_basis": {
+      "page": 1
+     }
+    }
+   }
+  },
+  "russian-flash3|print": {
+   "routes": {
+    "3flash": {
+     "n": 10,
+     "books": 2,
+     "accept": "9/10",
+     "wrong_text_pages": "0/10",
+     "classes_k_of_n": {
+      "O11": "2/10",
+      "O8": "2/10",
+      "E2": "2/10",
+      "O16": "1/10"
+     },
+     "script_basis": {
+      "page": 10
+     }
+    }
+   }
+  },
+  "russian-flash3|unknown": {
+   "routes": {
+    "3flash": {
+     "n": 5,
+     "books": 1,
+     "accept": "5/5",
+     "wrong_text_pages": "0/5",
+     "classes_k_of_n": {
+      "E2": "1/5",
+      "O8": "1/5",
+      "O11": "1/5"
+     },
+     "script_basis": {
+      "page": 5
+     }
+    }
+   }
+  },
+  "sanskrit-flash3|print": {
+   "routes": {
+    "3flash": {
+     "n": 5,
+     "books": 1,
+     "accept": "1/5",
+     "wrong_text_pages": "4/5",
+     "classes_k_of_n": {
+      "O6": "5/5",
+      "O8": "4/5",
+      "O5": "2/5",
+      "E2": "1/5",
+      "O12": "1/5"
+     },
+     "script_basis": {
+      "page": 5
+     }
+    }
+   }
+  },
+  "sanskrit-flash3|manuscript": {
+   "routes": {
+    "3flash": {
+     "n": 2,
+     "books": 1,
+     "accept": "0/2",
+     "wrong_text_pages": "2/2",
+     "classes_k_of_n": {
+      "O6": "2/2",
+      "O16": "2/2",
+      "O8": "1/2",
+      "O12": "1/2"
+     },
+     "script_basis": {
+      "page": 2
+     }
+    }
+   }
+  },
+  "sanskrit-flash3|unknown": {
+   "routes": {
+    "3flash": {
+     "n": 5,
+     "books": 1,
+     "accept": "3/5",
+     "wrong_text_pages": "1/5",
+     "classes_k_of_n": {
+      "O6": "3/5",
+      "E2": "2/5",
+      "O7": "2/5",
+      "O8": "1/5",
+      "O16": "1/5",
+      "O10": "1/5",
+      "O5": "1/5"
+     },
+     "script_basis": {
+      "page": 5
+     }
+    }
+   }
+  },
+  "sanskrit-lite|print": {
+   "routes": {
+    "lite": {
+     "n": 3,
+     "books": 1,
+     "accept": "0/3",
+     "wrong_text_pages": "3/3",
+     "classes_k_of_n": {
+      "O6": "3/3",
+      "O5": "2/3",
+      "O7": "2/3",
+      "O12": "1/3",
+      "O11": "1/3",
+      "O16": "1/3"
+     },
+     "script_basis": {
+      "page": 3
+     }
+    }
+   }
+  },
+  "tibetan-yigdzin|manuscript": {
+   "routes": {
+    "yigdzin": {
+     "n": 16,
+     "books": 5,
+     "accept": "9/16",
+     "wrong_text_pages": "6/16",
+     "classes_k_of_n": {
+      "O12": "11/16",
+      "E2": "7/16",
+      "O6": "7/16",
+      "O4": "4/16",
+      "O9": "3/16",
+      "O7": "2/16",
+      "O8": "1/16",
+      "O10": "1/16",
+      "I5": "1/16",
+      "D1": "1/16"
+     },
+     "script_basis": {
+      "page": 16
+     }
+    },
+    "yigdzin>agy-flash-low": {
+     "n": 1,
+     "books": 1,
+     "accept": "1/1",
+     "wrong_text_pages": "0/1",
+     "classes_k_of_n": {
+      "O12": "1/1",
+      "E2": "1/1"
+     },
+     "script_basis": {
+      "page": 1
+     }
+    }
+   }
+  },
+  "tibetan-yigdzin|unknown": {
+   "routes": {
+    "yigdzin": {
+     "n": 15,
+     "books": 5,
+     "accept": "11/15",
+     "wrong_text_pages": "4/15",
+     "classes_k_of_n": {
+      "O6": "8/15",
+      "O12": "7/15",
+      "E2": "5/15",
+      "T5": "2/15",
+      "O5": "2/15",
+      "O4": "1/15",
+      "O8": "1/15",
+      "O10": "1/15",
+      "O7": "1/15"
+     },
+     "script_basis": {
+      "page": 15
+     }
+    },
+    "yigdzin>agy-flash-low": {
+     "n": 3,
+     "books": 1,
+     "accept": "3/3",
+     "wrong_text_pages": "0/3",
+     "classes_k_of_n": {
+      "O6": "2/3",
+      "E2": "1/3",
+      "O12": "1/3"
+     },
+     "script_basis": {
+      "page": 3
+     }
+    }
+   }
+  },
+  "zh-lite|print": {
+   "routes": {
+    "lite": {
+     "n": 3,
+     "books": 3,
+     "accept": "1/3",
+     "wrong_text_pages": "2/3",
+     "classes_k_of_n": {
+      "O5": "3/3",
+      "O6": "2/3",
+      "O4": "2/3",
+      "E2": "1/3",
+      "O11": "1/3",
+      "O12": "1/3"
+     },
+     "script_basis": {
+      "page": 3
+     }
+    }
+   }
+  },
+  "zh-paddle-dice-lt090|print": {
+   "routes": {
+    "paddle": {
+     "n": 1,
+     "books": 1,
+     "accept": "0/1",
+     "wrong_text_pages": "1/1",
+     "classes_k_of_n": {
+      "O16": "1/1",
+      "O6": "1/1",
+      "O7": "1/1",
+      "O5": "1/1",
+      "O10": "1/1"
+     },
+     "script_basis": {
+      "page": 1
+     }
+    }
+   }
+  },
+  "zh-paddle-dice-lt090|manuscript": {
+   "routes": {
+    "paddle": {
+     "n": 277,
+     "books": 58,
+     "accept": "181/277",
+     "wrong_text_pages": "63/277",
+     "classes_k_of_n": {
+      "O11": "136/277",
+      "O6": "118/277",
+      "O12": "61/277",
+      "O16": "47/277",
+      "O5": "35/277",
+      "E2": "29/277",
+      "O8": "18/277",
+      "O7": "18/277",
+      "O1": "10/277",
+      "O4": "7/277",
+      "O17": "6/277",
+      "T4": "1/277",
+      "O10": "1/277",
+      "I4": "1/277",
+      "O14": "1/277"
+     },
+     "script_basis": {
+      "page": 277
+     }
+    }
+   }
+  }
+ }
+}

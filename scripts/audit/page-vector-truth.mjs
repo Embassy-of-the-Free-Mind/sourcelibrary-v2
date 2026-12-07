@@ -53,7 +53,7 @@
  * READ-ONLY on Supabase and Mongo, except gemini_usage rows.
  */
 import { MongoClient } from 'mongodb';
-import pg from 'pg';
+import { newPgClient } from '../lib/pg-client.mjs';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -133,7 +133,7 @@ const sha = (s) => crypto.createHash('sha1').update(s).digest('hex');
 
 const mongo = await MongoClient.connect(process.env.MONGODB_URI);
 const db = mongo.db('bookstore');
-const sql = new pg.Client({ connectionString: process.env.SUPABASE_DB_URL, ssl: { rejectUnauthorized: false } });
+const sql = newPgClient({ connectionString: process.env.SUPABASE_DB_URL });
 await sql.connect();
 await sql.query("SET statement_timeout = '120s'");
 
@@ -205,7 +205,7 @@ async function sampleRows(books) {
   const rows = [];
   let next = 0, done = 0, noRows = 0;
   await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
-    const client = new pg.Client({ connectionString: process.env.SUPABASE_DB_URL, ssl: { rejectUnauthorized: false } });
+    const client = newPgClient({ connectionString: process.env.SUPABASE_DB_URL });
     await client.connect();
     await client.query("SET statement_timeout = '120s'");
     try {

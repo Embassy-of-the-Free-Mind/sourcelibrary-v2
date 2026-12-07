@@ -28,6 +28,15 @@ export interface LocusEdition {
    * (mechanism B) — Burnet's OCT, the Oxford translation.
    */
   frame: boolean;
+  /**
+   * Where the anchors come from. Absent: parsed from each page's OCR
+   * `<page-num>` (Bekker, Stephanus). `leaf-list`: a reviewed list of leaves
+   * read by eye (the Talmud, #745), validated by `talmudAnchorsFromLeaves`.
+   * `scan_direction` is the order the scan runs through the codex: `reverse`
+   * when page n+1 is the leaf BEFORE page n (BSB scans many Hebrew books back
+   * to front), which decides where the verso of a recto is.
+   */
+  source?: { kind: 'leaf-list'; path: string; scan_direction: 'forward' | 'reverse' };
   /** What a reviewed run produced. Drift here is a failure, not a new baseline. */
   expect?: {
     /** printed − scan, for a frame edition. */
@@ -137,6 +146,35 @@ export const LOCUS_EDITIONS: LocusEdition[] = [
     label: 'Burnet, Platonis Opera (Laws, Epinomis, Letters, Definitions), OCT 1907 — Greek',
     frame: false,
     expect: { ref_range: [309, 992], min_anchors: 650 },
+  },
+
+  // ── Talmud Bavli: tractate, folio and side (#745) ─────────────────
+  //
+  // Mechanism A, like Bekker: the folio printed on the leaf is the citation.
+  // `frame: false` on purpose — there is no offset filling for the Talmud, and
+  // the extractor refuses a leaf-list edition declared as a frame. Anchors come
+  // from a leaf list, not OCR, so `expect.min_anchors` pins the list's size.
+  //
+  // Registered: visible books only. The Basel 1579 Gittin and Berakhot and the
+  // 1694 Sanhedrin (`6adf6ab9`, `6adf66de`, `6adfbdf0`) are hidden; their rows
+  // stay in the leaf list and are registered when the books are shown.
+  {
+    book_id: '6ac5110f4ba7223afe053212',
+    system: 'talmud',
+    label: 'Talmud Bavli (1578) — Hebrew/Aramaic',
+    frame: false,
+    // p219 prints מגילה יח, p220 nothing, p221 מגילה יט: page n+1 is the next leaf.
+    source: { kind: 'leaf-list', path: 'scripts/locus/talmud-leaves/pilot-736.json', scan_direction: 'forward' },
+    expect: { ref_range: [8, 19], min_anchors: 6 },
+  },
+  {
+    book_id: '6af0d36f476821f68cbc5de0',
+    system: 'talmud',
+    label: 'Talmud Bavli, Bava Metzia (Vilna, Romm, 1882) — Hebrew/Aramaic',
+    frame: false,
+    // p125 prints נט (59a), p126 prints the Arabic page 118 (59b).
+    source: { kind: 'leaf-list', path: 'scripts/locus/talmud-leaves/pilot-736.json', scan_direction: 'forward' },
+    expect: { ref_range: [59, 59], min_anchors: 2 },
   },
 ];
 

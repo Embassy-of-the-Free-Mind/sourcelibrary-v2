@@ -1,6 +1,8 @@
+import { hostname } from 'node:os';
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
 import { verifyCronAuth } from '@/lib/cron-auth';
+import { ntfyFetch } from '@/lib/ntfy';
 import {
   WITNESSES,
   judgeSchedulerLiveness,
@@ -15,17 +17,19 @@ export const dynamic = 'force-dynamic';
 /**
  * Off-box watchdog for the main box's cron.service (v2#4528).
  *
- * Runs as a VERCEL cron, deliberately: every other check on the pipeline is a crontab line on the
- * box it watches, so when cron.service died on 2026-08-31 they all died with it and the outage ran
- * 25 hours unnoticed. A Vercel outage does not stop the box's cron, and the box dying does not stop
- * this route, so the two cannot fail silently together.
+ * Runs OFF the box it watches, deliberately: every other check on the pipeline is a crontab line on
+ * main, so when cron.service died there on 2026-08-31 they all died with it and the outage ran 25 hours
+ * unnoticed. It was a Vercel cron until 2026-12-01; since #1447 it is a crontab line on gex45
+ * (infrastructure/gex45-crontab), which runs this handler in-process through
+ * scripts/workers/run-cron-route.mjs. gex45 going down does not stop main's cron, and main going down
+ * does not stop this check, so the two cannot fail silently together. It must never run on main
+ * (tests/unit/vercel-crons-on-boxes.test.ts).
  *
- * Pages ntfy (the same `sourcelibrary-uptime` topic the box alarms use) and emails ALERT_EMAIL.
+ * Pages ntfy (the same alarm topic the box alarms use, via src/lib/ntfy.ts (#444)) and emails ALERT_EMAIL.
  * "Could not measure" pages too: an unreachable database must never read as a quiet pipeline.
  * Judge and cooldown rules: src/lib/scheduler-liveness.ts.
  */
 
-const NTFY_TOPIC = 'https://ntfy.sh/sourcelibrary-uptime';
 const ALERT_EMAIL = process.env.ALERT_EMAIL || 'derek@sourcelibrary.org';
 const STATE_ID = 'scheduler_liveness_alert_state';
 
@@ -34,10 +38,9 @@ type PageTag = 'rotating_light' | 'warning' | 'white_check_mark' | 'test_tube';
 async function page(title: string, body: string, priority: 'high' | 'default', tag: PageTag) {
   const sent: string[] = [];
   try {
-    const res = await fetch(NTFY_TOPIC, {
-      method: 'POST',
+    const res = await ntfyFetch({
       headers: { Title: title, Priority: priority, Tags: tag },
-      body: `${body}\nsrc: /api/cron/scheduler-liveness@vercel`,
+      body: `${body}\nsrc: /api/cron/scheduler-liveness@${hostname()}`,
     });
     if (res.ok) sent.push('ntfy');
   } catch (e) {

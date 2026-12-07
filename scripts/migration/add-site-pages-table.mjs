@@ -10,7 +10,7 @@
  *
  * Env: SUPABASE_DB_URL (the direct-postgres URL — the service-role key cannot run DDL).
  */
-import pg from 'pg';
+import { newPgClient } from '../lib/pg-client.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,7 +22,7 @@ if (!SUPABASE_DB_URL) {
   process.exit(1);
 }
 
-const client = new pg.Client({ connectionString: SUPABASE_DB_URL });
+const client = newPgClient({ connectionString: SUPABASE_DB_URL });
 await client.connect();
 try {
   const file = path.basename(process.argv[2] || 'add-site-pages-table.sql');

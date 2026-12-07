@@ -32,7 +32,7 @@ export default function GiantsPage() {
           image="https://images.sourcelibrary.org/archived/6952dac677f38f6761bc683a/13.jpg"
           imageAlt="Robert Fludd&rsquo;s Integra Naturae, from Utriusque Cosmi Historia, 1617"
         >
-          <p className="text-stone-400 text-sm mt-4">21 June 2026 &middot; 6 min read</p>
+          <p className="text-stone-400 text-sm mt-4">21 June 2026, revised 25 November 2026 &middot; 6 min read</p>
         </ContentHeader>
       }
       bg="bg-cream"
@@ -116,48 +116,45 @@ export default function GiantsPage() {
           story. Start with the <em>Universal Short Title Catalogue</em>, the union catalog of nearly everything
           printed in Europe before 1700: about 1.6 million editions, of which roughly half a million are in
           Latin. Editions are not works (a popular text was reprinted dozens of times), so collapse
-          them down to distinct titles, and you are left with on the order of{' '}
-          <strong>four hundred thousand distinct Latin works.</strong>
+          them down to distinct works, and you are left with about{' '}
+          <strong>266,593 distinct Latin works printed from 1400 to 1700.</strong>
         </p>
 
         <p>
-          Now the other side of the ratio. We gathered every English translation we could find (thirty
-          catalogs, from the UNESCO Index Translationum to Harvard&rsquo;s I Tatti library to library holdings
-          worldwide) and matched them, work by work, against that corpus. The number that lands a
-          translation is <strong>fewer than nine thousand.</strong> About <strong>one in fifty.</strong> You can
+          Now the other side of the ratio. Catalogs of translations miss most of them, so we drew a random
+          sample of 2,000 works and searched each one for a published English translation, then checked
+          every translation found at its source. Of the works written in the Renaissance,{' '}
+          <strong>1.7% have been published in English</strong> (1.1% to 2.4%). You can
           search the whole census, author by author, at{' '}
           <Link href="/census" className="text-accent-rust hover:underline">/census</Link>.
         </p>
 
         <p>
-          We have tried hard to break that figure, in both directions, and it keeps its shape. The count of
-          translations is surely <em>too low</em>: catalogs are incomplete, and we already know we are
-          missing volumes of I Tatti and Brill. And the corpus is surely a little <em>too high</em>: some
-          of those &ldquo;works&rdquo; are reprints of antiquity that slipped the filter, and our
-          edition-to-work clustering is conservative. But push every lever as far as it will honestly go and the
-          translated share still comes out at a percent or two. The order of magnitude does not move. (The full
-          method, and exactly where it is shaky, is written up at{' '}
-          <Link href="/research/translation-gap" className="text-accent-rust hover:underline">
-            /research/translation-gap
+          We have tried to break that figure. It may be <em>too low</em>: a translation in a thesis or a
+          small-press book that no online index lists is invisible to any search, and every verdict was made
+          by an AI model that human readers have not yet checked. But counted every way we know, the
+          translated share comes out at a percent or two. The order of magnitude does not move. (The full
+          method, and exactly where it is shaky, is written up in{' '}
+          <Link href="/articles/how-many-translated-into-english" className="text-accent-rust hover:underline">
+            How Many Old Books Have Been Translated into English?
           </Link>
           .)
         </p>
 
         <p>
           And the work is slow. We measured the pace of genuinely new translations (distinct works opened
-          for the <em>first</em> time, with retranslations of Plato and Cicero stripped out) across the
-          late twentieth century: roughly <strong>twenty to thirty a year.</strong> It is accelerating, which is
-          the hopeful part. But divide the hundreds of thousands still untouched by a few dozen a year and the
-          arithmetic is brutal:{' '}
+          for the <em>first</em> time, with retranslations of Plato and Cicero stripped out) from 1980 to
+          2025: about <strong>fifteen Renaissance Latin works a year.</strong> Divide the 112,077 still
+          untouched by that and the arithmetic is brutal:{' '}
           <Link href="/articles/how-long-to-translate" className="text-accent-rust hover:underline">
             at the human pace
           </Link>
           , finishing the Latin Renaissance alone would take{' '}
-          <strong>on the order of ten thousand years.</strong>
+          <strong>about 7,500 years.</strong>
         </p>
 
         <p className="text-xl text-secondary leading-relaxed my-8 font-body">
-          Ten thousand years to read our own inheritance.
+          Seven and a half thousand years to read our own inheritance.
         </p>
 
         <h2>Why we built this</h2>
@@ -171,7 +168,7 @@ export default function GiantsPage() {
 
         <p>
           It does not replace the scholars. The I Tatti volumes are masterpieces, and a careful human edition of
-          Fludd will always be worth more than a machine draft. But ten thousand years is ten thousand years.
+          Fludd will always be worth more than a machine draft. But 7,500 years is 7,500 years.
           The choice is not between a perfect translation and a quick one. It is between a quick one and{' '}
           <em>nothing at all, for centuries.</em>
         </p>

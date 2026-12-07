@@ -37,10 +37,12 @@ import { gatedTextCall } from '../../lib/agy-cli.mjs';
 import { buildPrompt, buildBatchPrompt, parseReply, parseBatchReply, PROMPT_VERSION, LEAN_PROMPT_VERSION, buildLeanPrompt, parseLeanReply,
   buildLeanEditionPrompt, parseLeanEditionReply, buildTibetanWorkPrompt, parseTibetanWorkReply, TIBETAN_PROMPT_VERSION,
   buildRolePrompt, parseRoleReply, ROLE_PROMPT_VERSION, WHY_PROMPT_VERSION, buildWhyPrompt, parseWhyReply } from '../../lib/date-works.mjs';
+import { claudeEnv } from '../../lib/claude-cli-env.mjs';  // allowlist, not a strip (#636)
+import { AGY_BULK_MODEL } from '../../lib/agy-bulk-model.mjs';
 
 const [IN, OUT] = process.argv.slice(2, 4);
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const ENGINE = arg('--engine', 'agy'); const MODEL = arg('--model', ENGINE === 'claude' ? 'haiku' : 'gemini-3.8-flash-low');
+const ENGINE = arg('--engine', 'agy'); const MODEL = arg('--model', ENGINE === 'claude' ? 'haiku' : AGY_BULK_MODEL);
 const LEAN = arg('--lean', null); if (LEAN && !['work', 'edition', 'tibetan', 'role', 'why'].includes(LEAN)) { console.error('--lean work|edition|tibetan|role|why'); process.exit(2); }
 const EFFORT = arg('--effort', LEAN ? 'low' : null);
 const BATCH = +arg('--batch', LEAN === 'work' || LEAN === 'why' ? 100 : LEAN === 'edition' ? 25 : LEAN === 'tibetan' ? 10 : LEAN === 'role' ? 100 : 15); const VARIANT = arg('--prompt-variant', null); const CONC = +arg('--conc', 4); const MAX = +arg('--max', 0); const PER_HOUR = +arg('--per-hour', 0);
@@ -66,7 +68,6 @@ const groups = []; for (let k = 0; k < todo.length; k += BATCH) groups.push(todo
 console.log(`${new Date().toISOString()} ${rows.length} books, ${done.size} dated, ${todo.length} to date in ${groups.length} calls: ${ENGINE}/${MODEL} batch ${BATCH} (shard ${SH}/${NSH}, ${PROMPT_VERSION})`);
 
 const CLAUDE_LIMIT = /usage limit|limit reached|rate limit|429|overloaded|Please run \/login|Not logged in/i;
-function claudeEnv() { const e = { ...process.env }; for (const k of Object.keys(e)) if (/^ANTHROPIC_|^CLAUDE_CODE_USE_|^OPENROUTER/.test(k)) delete e[k]; return e; }
 function claudeCall(prompt) {
   return new Promise((resolve) => {
     const t0 = Date.now(); const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'date-claude-'));

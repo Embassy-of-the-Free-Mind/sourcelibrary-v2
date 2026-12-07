@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-19",
+  "kind": "fixed",
+  "topic": "explore",
+  "highlight": false,
+  "title": "BPH catalogue: a failed search says so",
+  "text": "When a search in the Bibliotheca Philosophica Hermetica catalogue failed to complete, the page showed \"No works found\", as if nothing matched. It now says that the search failed.",
+  "pr": 535
+}

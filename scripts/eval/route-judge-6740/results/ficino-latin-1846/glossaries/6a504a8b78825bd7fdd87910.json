@@ -1,0 +1,147 @@
+{
+ "book_id": "6a504a8b78825bd7fdd87910",
+ "page_id": "6a504a8b78825bd7fdd8794c",
+ "title": "Apologia",
+ "author": "Pico della Mirandola, Giovanni",
+ "year": 1487,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 0,
+  "chars": 13327,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "doctrina",
+   "concept": "instruction"
+  },
+  {
+   "la": "intellectus",
+   "concept": "intellect"
+  },
+  {
+   "la": "virtute",
+   "concept": "virtue"
+  },
+  {
+   "la": "uirtus",
+   "concept": "virtue"
+  },
+  {
+   "la": "magia",
+   "concept": "magic"
+  },
+  {
+   "la": "magie",
+   "concept": "magic"
+  },
+  {
+   "la": "magia naturalis",
+   "concept": "natural magic"
+  }
+ ],
+ "terms": [
+  {
+   "la": "suppositum",
+   "en": "supposit"
+  },
+  {
+   "la": "paneitas",
+   "en": "paneity"
+  },
+  {
+   "la": "communicatio idiomatum",
+   "en": "communication of idioms"
+  },
+  {
+   "la": "cabala",
+   "en": "Kabbalah"
+  },
+  {
+   "la": "magia naturalis",
+   "en": "natural magic"
+  },
+  {
+   "la": "suppositatio",
+   "en": "suppositation"
+  },
+  {
+   "la": "sacramentum",
+   "en": "sacrament"
+  },
+  {
+   "la": "intellectus",
+   "en": "intellect"
+  },
+  {
+   "la": "ratio",
+   "en": "reason"
+  },
+  {
+   "la": "uirtus",
+   "en": "power"
+  },
+  {
+   "la": "substantia",
+   "en": "substance"
+  },
+  {
+   "la": "natura",
+   "en": "nature"
+  },
+  {
+   "la": "deitas",
+   "en": "deity"
+  },
+  {
+   "la": "humanitas",
+   "en": "humanity"
+  },
+  {
+   "la": "conuersio",
+   "en": "conversion"
+  },
+  {
+   "la": "assumptio",
+   "en": "assumption"
+  },
+  {
+   "la": "consecratio",
+   "en": "consecration"
+  },
+  {
+   "la": "species",
+   "en": "species"
+  },
+  {
+   "la": "doctrina",
+   "en": "doctrine"
+  },
+  {
+   "la": "conclusio",
+   "en": "conclusion"
+  },
+  {
+   "la": "ars combinandi",
+   "en": "art of combining"
+  },
+  {
+   "la": "necromantes",
+   "en": "necromancer"
+  },
+  {
+   "la": "superstitio",
+   "en": "superstition"
+  },
+  {
+   "la": "hereticus",
+   "en": "heretical"
+  },
+  {
+   "la": "erroneus",
+   "en": "erroneous"
+  }
+ ],
+ "at": "2026-12-04T02:03:07.495Z"
+}

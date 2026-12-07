@@ -11,7 +11,7 @@ import { CLIP_URL, clipHeaders } from '@/lib/clip';
 import { withIiifRefs } from '@/lib/iiif-refs';
 import { mergedGalleryBrowse, artworkToGalleryItem, galleryMemo, filterKey } from '@/lib/gallery-merge';
 import { queryTerms, evidenceScore, plateFields, artworkFields } from '@/lib/search-grounding';
-import { parseGalleryNarrowing, narrowingMatch, galleryMinQuality, resolveGalleryBookIds, intersectBookIds, gallerySearchStage, gallerySearchMatch } from '@/lib/gallery-query';
+import { parseGalleryNarrowing, narrowingMatch, subjectMatch, galleryMinQuality, resolveGalleryBookIds, intersectBookIds, gallerySearchStage, gallerySearchMatch } from '@/lib/gallery-query';
 import { parseGallerySort, parseSeed, findSorted, searchSortStage, searchSortStages, compareGalleryItems } from '@/lib/gallery-sort';
 
 export const maxDuration = 30;
@@ -131,6 +131,7 @@ let cachedFilters: { data: { types: string[]; subjects: string[]; yearRange: { m
  *     for whom a low cap is an invisible ceiling rather than curation.
  *   - includeArchive: show 0.5+ quality images (overrides minQuality to 0.5)
  *   - semantic: use embedding search
+ *   - count=0: skip the exact search total (`total` becomes an estimate); for callers that need only the top rows
  */
 export async function GET(request: NextRequest) {
   // Per-stage wall time, returned as Server-Timing (#4692, #6854).
@@ -165,6 +166,7 @@ export async function GET(request: NextRequest) {
     // Semantic search mode — uses text embeddings
     const semantic = searchParams.get('semantic') === 'true';
     const searchQuery = searchParams.get('q');
+    const skipCount = searchParams.get('count') === '0';
 
     // The book set every vector lane below ranks inside (#4330). These two
     // modes returned before any tenant filter was built and served the global
@@ -207,8 +209,9 @@ export async function GET(request: NextRequest) {
     const offset = Math.max(0, parseInt(searchParams.get('offset') || '0') || 0);
     const collectionSlug = searchParams.get('collection');
     const libraryFilter = searchParams.get('library');
-    // `topic` expands to every raw subject string mapped to it; either way the
-    // value lands on `metadata.subjects`, which is indexed. See gallery-query.ts.
+    // `topic` expands to every raw subject string mapped to it, OR'd with its term
+    // ids on the derived layer (`derived.topics`, #1358); both are indexed. See
+    // gallery-query.ts subjectMatch.
     const narrowing = parseGalleryNarrowing(searchParams);
     const { imageType, subjectFilter, figureFilter, symbolFilter, iconclassFilter, yearStart, yearEnd } = narrowing;
     // Uncapped by DEFAULT for API callers (#4509 follow-up). The cap exists so
@@ -352,7 +355,10 @@ export async function GET(request: NextRequest) {
         // Kick off the count in parallel (only meaningful when Atlas Search ran,
         // not the $text fallback). Guarded so a slow/failed count degrades to the
         // old estimate rather than breaking the request.
-        atlasSearchCount = db.collection('gallery_images').aggregate([
+        // `count=0`: the caller needs only the top rows (the Picture Map); the
+        // $count pass is ~1 s on a common word ("lion": 2,602 rows), so skip it
+        // and let `total` fall back to the estimate below.
+        if (!skipCount) atlasSearchCount = db.collection('gallery_images').aggregate([
           searchStage,
           matchStage,
           { $count: 'total' },
@@ -492,7 +498,7 @@ export async function GET(request: NextRequest) {
             ...(bookId ? { book_id: bookId } : {}),
             // Ownership marks out unless asked for by type — as galleryFilter (#5200).
             type: imageType || { $nin: [...OWNERSHIP_IMAGE_TYPES] },
-            ...(subjectFilter ? { 'metadata.subjects': subjectFilter } : {}),
+            ...subjectMatch(narrowing),
             ...(figureFilter ? { 'metadata.figures': figureFilter } : {}),
             ...(symbolFilter ? { 'metadata.symbols': symbolFilter } : {}),
             ...(yearStart !== null || yearEnd !== null ? {

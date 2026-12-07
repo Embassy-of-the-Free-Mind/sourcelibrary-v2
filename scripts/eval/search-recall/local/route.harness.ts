@@ -29,6 +29,8 @@ vi.mock('@/lib/search-log', () => ({ logSearchQuery: (x: any) => { logged.push({
 vi.mock('@/lib/search-event-log', () => ({ logSearchEvent: () => {} }));
 // The unified route's anonymous gate reads the session; the harness is no visitor.
 vi.mock('@/lib/anon-gate', () => ({ anonSearchGate: async () => ({ allowed: true }), SIGNIN_URL: '' }));
+// Nor is it one client to rate-limit: 200 queries in a minute tripped the unified route's 60/min (#1755).
+vi.mock('@/lib/rate-limit', async (orig) => ({ ...(await orig<typeof import('@/lib/rate-limit')>()), checkRateLimit: () => ({ allowed: true }) }));
 
 const NAV = process.env.SUITE === 'nav';
 

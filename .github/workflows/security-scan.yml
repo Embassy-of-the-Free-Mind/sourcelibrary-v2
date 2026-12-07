@@ -1,0 +1,358 @@
+name: Security scan
+
+# Per-PR: gitleaks over the PR's own commits. Weekly (private repo only):
+# gitleaks over the full history of every branch, kept in one `security` issue
+# (redacted; closed when a run comes back clean).
+#
+# Runs on our own runners ([self-hosted, sl]: ARM64 and X64 boxes, no Docker,
+# shared by concurrent jobs). Nothing is installed on the boxes: each job
+# downloads the pinned gitleaks and jq releases into $RUNNER_TEMP, checks their
+# sha256 against the values below, and removes them at the end. Only
+# $RUNNER_TEMP and the workspace are written.
+#
+# Cost: PRs that touch no code skip this workflow entirely (paths filter). On a
+# code PR it is one job and a shallow checkout, under a minute (#10).
+#
+# gitleaks writes what it read (commits, files) to the job summary and the
+# log, and the job fails if it read no commits: a clean result from a scan of
+# nothing is not a result. Each finding is also an error annotation naming
+# rule, file and line; values are always redacted.
+#
+# Semgrep was part of this workflow's first draft and is split out: pip-
+# installing it took 270 s on an X64 runner (26 s on ARM64), which put a
+# normal code PR at the 5-minute limit. Follow-up issue linked from #10.
+#
+# Not a required check and not gating in auto-merge.mjs (which gates on named
+# checks only: test, DCO, next-build, issue-link, experiments-valid). Watch it
+# for a while, then make `security-scan` required or add it to that list.
+#
+# No third-party actions and no scanner accounts. gitleaks: the official
+# release binary (https://github.com/gitleaks/gitleaks/releases), sha256-pinned
+# per architecture; jq likewise (https://github.com/jqlang/jq/releases). Their
+# only network access is the download from GitHub releases; gitleaks sends no
+# telemetry. gitleaks-action is not used (it needs a paid licence for
+# organisations).
+#
+# To turn it off: disable the workflow (Actions tab, or
+# `gh workflow disable security-scan.yml`), or delete this file. Nothing
+# else depends on it.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'workers/**'
+      - 'mcp-server/**'
+      - 'infrastructure/**'
+      - 'supabase/**'
+      - '.claude/hooks/**'
+      - '.github/**'
+      - '**/package.json'
+      - '**/package-lock.json'
+      - '*.config.*'
+      - 'next.config.ts'
+      - 'vercel.json'
+      - '.gitleaks.toml'
+      - '**/.env*'
+  schedule:
+    - cron: '23 5 * * 0'   # Sundays 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-scan-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Bump the version and both checksums together. The checksums are those in
+  # the release's gitleaks_<version>_checksums.txt.
+  GITLEAKS_VERSION: 8.30.1
+  GITLEAKS_SHA256_X64: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+  GITLEAKS_SHA256_ARM64: e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080
+  # jq is not on every runner box (the ARM64 ones lack it), so it is fetched
+  # the same way. Checksums from the release's sha256sum.txt.
+  JQ_VERSION: 1.7.1
+  JQ_SHA256_X64: 5942c9b0934e510ee61eb3e30273f1b3fe2590df93933a93d7c58b81d19c8ff5
+  JQ_SHA256_ARM64: 4dd2d8a0661df0b22f1bb9a1f9830f06b6f3b8f7d91211a1ef5d7c4f06a8b4a5
+
+jobs:
+  security-scan:
+    if: github.event_name == 'pull_request'
+    runs-on: [self-hosted, sl]
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read   # to list the PR's commits
+    steps:
+      # The merge commit, two deep: HEAD^1 is main, HEAD^2 is the PR head.
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Install gitleaks and jq (pinned releases, into RUNNER_TEMP)
+        run: |
+          case "$RUNNER_ARCH" in
+            X64)   arch=x64;   sum=$GITLEAKS_SHA256_X64;   jqarch=amd64; jqsum=$JQ_SHA256_X64 ;;
+            ARM64) arch=arm64; sum=$GITLEAKS_SHA256_ARM64; jqarch=arm64; jqsum=$JQ_SHA256_ARM64 ;;
+            *) echo "::error::no pinned gitleaks for $RUNNER_ARCH"; exit 1 ;;
+          esac
+          dir="$RUNNER_TEMP/gitleaks-bin"; mkdir -p "$dir"
+          tgz="$dir/gitleaks.tar.gz"
+          curl -sSfL --retry 3 -o "$tgz" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_${arch}.tar.gz"
+          echo "$sum  $tgz" | sha256sum -c --strict -
+          tar -xzf "$tgz" -C "$dir" gitleaks
+          "$dir/gitleaks" version
+          echo "GITLEAKS=$dir/gitleaks" >> "$GITHUB_ENV"
+          curl -sSfL --retry 3 -o "$dir/jq" \
+            "https://github.com/jqlang/jq/releases/download/jq-${JQ_VERSION}/jq-linux-${jqarch}"
+          echo "$jqsum  $dir/jq" | sha256sum -c --strict -
+          chmod +x "$dir/jq"
+          "$dir/jq" --version
+          echo "$dir" >> "$GITHUB_PATH"
+
+      - name: Fetch the PR's commits
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          COMMITS: ${{ github.event.pull_request.commits }}
+          PR: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Depth COMMITS+1 from the head holds every PR commit and its parent:
+          # any path from the head to a PR commit runs through PR commits only.
+          depth=$(( COMMITS + 1 )); [ "$depth" -gt 300 ] && depth=300
+          # The checkout does not keep its token (the scanner reads this
+          # directory), and a private repo cannot be fetched without one.
+          # Pass it to this one command through the environment, so it reaches
+          # neither .git/config nor a command line.
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')
+          echo "::add-mask::$auth"
+          GIT_CONFIG_COUNT=1 \
+          GIT_CONFIG_KEY_0="http.$GITHUB_SERVER_URL/.extraheader" \
+          GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" \
+            git fetch --no-tags --quiet --depth="$depth" origin "$HEAD_SHA"
+          # Which commits are the PR's own: GitHub's list (commits in the head
+          # and not in main), merges dropped. That keeps out main's changes
+          # when main is merged into the branch, and keeps in commits on any
+          # other branch merged into it. The API lists at most 250 commits.
+          # The token goes to curl on stdin (printf is a shell builtin), never
+          # on a command line other jobs on the box could read.
+          list="$RUNNER_TEMP/pr-commits.txt"; : > "$list"
+          for page in 1 2 3; do
+            printf 'header = "Authorization: Bearer %s"\n' "$GH_TOKEN" \
+              | curl -sSf --retry 3 -K - -H "Accept: application/vnd.github+json" \
+                  "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/pulls/$PR/commits?per_page=100&page=$page" \
+                  > "$RUNNER_TEMP/pr-commits-page.json"
+            jq -r '.[] | select((.parents | length) == 1) | .sha' "$RUNNER_TEMP/pr-commits-page.json" >> "$list"
+            [ "$(jq length "$RUNNER_TEMP/pr-commits-page.json")" -lt 100 ] && break
+          done
+          echo "The PR lists $(wc -l < "$list") non-merge commit(s) of $COMMITS."
+          if [ "$COMMITS" -gt 250 ]; then echo "::error::the PR has $COMMITS commits; the API lists 250 at most, so some would go unread"; exit 1; fi
+
+      - name: Secrets (gitleaks, PR commits)
+        id: gitleaks
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          COMMITS: ${{ github.event.pull_request.commits }}
+        run: |
+          base=$(git rev-parse HEAD^1)
+          # Config from main, not from the PR, so a PR cannot allowlist itself.
+          # Always pass one: with no --config gitleaks would load the PR's own
+          # .gitleaks.toml from the checkout. For the same reason the ignore
+          # file is looked up in an empty directory (not the PR's
+          # .gitleaksignore) and inline `gitleaks:allow` comments are ignored.
+          if ! git show "$base:.gitleaks.toml" > "$RUNNER_TEMP/gitleaks.toml" 2>/dev/null; then
+            printf '[extend]\nuseDefault = true\n' > "$RUNNER_TEMP/gitleaks.toml"
+          fi
+          mkdir -p "$RUNNER_TEMP/gitleaks-noignore"
+          # Exactly the commits listed in the previous step, each against its
+          # own parent (--no-walk: no walking into history).
+          mapfile -t commits < "$RUNNER_TEMP/pr-commits.txt"
+          expected=${#commits[@]}
+          # A commit where the shallow history stops shows as parentless, so
+          # its diff would be its whole tree. The fetch depth should rule that
+          # out; if it does not, say so rather than scan the repo as the PR's.
+          if [ -s .git/shallow ]; then
+            for c in "${commits[@]}"; do
+              if grep -qx "$c" .git/shallow; then echo "::error::PR commit $c is at the shallow boundary"; exit 1; fi
+            done
+          fi
+          files=0; added=0
+          if [ "$expected" -gt 0 ]; then
+            files=$(git log --no-walk --format= --name-only "${commits[@]}" | sort -u | grep -c . || true)
+            # Commits that add at least one line of text: gitleaks counts only
+            # those (a commit that only deletes, or only adds binaries, has
+            # nothing for it to read).
+            added=$(for c in "${commits[@]}"; do
+              git show --format= --numstat "$c" | awk '$1 != "-" && $1 > 0 {f=1} END {exit !f}' && echo "$c"
+            done | grep -c . || true)
+          fi
+          rc=0
+          "$GITLEAKS" git . --config "$RUNNER_TEMP/gitleaks.toml" \
+            --gitleaks-ignore-path "$RUNNER_TEMP/gitleaks-noignore" --ignore-gitleaks-allow \
+            --no-banner --redact --exit-code 42 \
+            --log-opts="--no-walk ${commits[*]}" \
+            --report-format json --report-path "$RUNNER_TEMP/gitleaks.json" \
+            > "$RUNNER_TEMP/gitleaks.log" 2>&1 || rc=$?
+          cat "$RUNNER_TEMP/gitleaks.log"
+          # What gitleaks itself says it read, not what we asked it to read.
+          # (Its log lines carry colour codes even without a terminal.)
+          scanned=$(sed -E 's/\x1b\[[0-9;]*m//g' "$RUNNER_TEMP/gitleaks.log" \
+            | sed -nE 's/(^|.*[^0-9])([0-9]+) commits scanned.*/\2/p' | tail -1)
+          scanned=${scanned:-0}
+          coverage="gitleaks read $scanned commit(s); the PR has $expected non-merge commit(s) ($COMMITS in all), $added of them adding text, touching $files file(s)."
+          echo "$coverage"
+          # 42 = leaks found; anything else non-zero = gitleaks itself failed.
+          if [ "$rc" -ne 0 ] && [ "$rc" -ne 42 ]; then echo "::error::gitleaks failed to run (exit $rc)"; exit 1; fi
+          # No fallback: a report that cannot be read is a failed scan, not 0.
+          n=$(jq 'length' "$RUNNER_TEMP/gitleaks.json")
+          if [ "$rc" -eq 42 ] && [ "$n" -eq 0 ]; then echo "::error::gitleaks found leaks but the report lists none"; exit 1; fi
+          {
+            echo "### Secrets (gitleaks): $n finding(s) in this PR's commits"
+            echo
+            echo "Scanned: $coverage"
+            if [ "$n" -gt 0 ]; then
+              echo
+              echo "| rule | file | line | commit |"
+              echo "|---|---|---|---|"
+              jq -r '.[] | "| \(.RuleID) | `\(.File)` | \(.StartLine) | \(.Commit[0:8]) |"' "$RUNNER_TEMP/gitleaks.json"
+              echo
+              echo "Values are redacted. A real secret must be rotated; removing it in a later commit does not remove it from history. A public-by-design value goes in \`.gitleaks.toml\` on main."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          # The same rows as error annotations, so the PR's checks name the
+          # file without anyone opening the summary. No value, ever.
+          jq -r '.[] | "::error file=\(.File),line=\(.StartLine),title=gitleaks \(.RuleID)::\(.RuleID) in commit \(.Commit[0:8]) (value redacted)"' "$RUNNER_TEMP/gitleaks.json" | head -50
+          # Reading none when commits add text means the list or the history
+          # was wrong, and "no findings" would mean nothing. (gitleaks also
+          # reports 0 when git itself fails on the commit list.) Fewer than
+          # that is flagged, not failed: a commit whose only text is in a file
+          # the config skips (package-lock.json) is not counted either.
+          if [ "$scanned" -eq 0 ] && [ "$added" -gt 0 ]; then echo "::error::gitleaks read no commits; $added add text"; exit 1; fi
+          if [ "$scanned" -lt "$added" ]; then echo "::warning::gitleaks read $scanned commit(s); $added add text"; fi
+          if [ "$added" -eq 0 ]; then echo "::notice::the PR's commits add no text, so there was nothing to scan"; fi
+          echo "leaks=$([ "$rc" -eq 42 ] && echo 1 || echo 0)" >> "$GITHUB_OUTPUT"
+
+      - name: Verdict
+        if: always()
+        env:
+          GL: ${{ steps.gitleaks.outputs.leaks }}
+          GL_OUTCOME: ${{ steps.gitleaks.outcome }}
+        run: |
+          [ "$GL_OUTCOME" = success ] || { echo "the gitleaks step failed to run"; exit 1; }
+          [ "$GL" = 0 ] || { echo "gitleaks: secrets in this PR's commits (see the annotations and summary)"; exit 1; }
+          echo "clean"
+
+      - name: Remove the tools
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/gitleaks-bin"
+
+  # OFF while the repo is public: file/line/commit of old findings in a public
+  # issue (or public logs) is a map to them. Switches on by itself once the
+  # repo goes private; workflow_dispatch is under the same gate.
+  # Two gates: the job-level one stops a dispatch on a public repo before a
+  # runner starts; a `schedule` payload carries no `repository` object (null,
+  # so it passes), and the first step asks the API instead.
+  history:
+    if: github.event_name != 'pull_request' && github.event.repository.private != false
+    runs-on: [self-hosted, sl]
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Only on a private repo
+        id: vis
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          private=$(gh api "repos/${{ github.repository }}" --jq .private)
+          echo "private=$private" >> "$GITHUB_OUTPUT"
+          [ "$private" = true ] || echo "Repo is public: history scan skipped."
+
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        if: steps.vis.outputs.private == 'true'
+        with:
+          fetch-depth: 0   # every branch and tag
+          persist-credentials: false
+
+      - name: Install gitleaks and jq (pinned releases, into RUNNER_TEMP)
+        if: steps.vis.outputs.private == 'true'
+        run: |
+          case "$RUNNER_ARCH" in
+            X64)   arch=x64;   sum=$GITLEAKS_SHA256_X64;   jqarch=amd64; jqsum=$JQ_SHA256_X64 ;;
+            ARM64) arch=arm64; sum=$GITLEAKS_SHA256_ARM64; jqarch=arm64; jqsum=$JQ_SHA256_ARM64 ;;
+            *) echo "::error::no pinned gitleaks for $RUNNER_ARCH"; exit 1 ;;
+          esac
+          dir="$RUNNER_TEMP/gitleaks-bin"; mkdir -p "$dir"
+          tgz="$dir/gitleaks.tar.gz"
+          curl -sSfL --retry 3 -o "$tgz" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_${arch}.tar.gz"
+          echo "$sum  $tgz" | sha256sum -c --strict -
+          tar -xzf "$tgz" -C "$dir" gitleaks
+          "$dir/gitleaks" version
+          echo "GITLEAKS=$dir/gitleaks" >> "$GITHUB_ENV"
+          curl -sSfL --retry 3 -o "$dir/jq" \
+            "https://github.com/jqlang/jq/releases/download/jq-${JQ_VERSION}/jq-linux-${jqarch}"
+          echo "$jqsum  $dir/jq" | sha256sum -c --strict -
+          chmod +x "$dir/jq"
+          "$dir/jq" --version
+          echo "$dir" >> "$GITHUB_PATH"
+
+      - name: Secrets (gitleaks, all history)
+        if: steps.vis.outputs.private == 'true'
+        run: |
+          "$GITLEAKS" git . --config .gitleaks.toml --no-banner --redact --exit-code 0 \
+            --log-opts="--all" --report-format json --report-path "$RUNNER_TEMP/gitleaks.json"
+          jq 'length' "$RUNNER_TEMP/gitleaks.json"
+
+      - name: Keep the tracking issue in sync
+        if: steps.vis.outputs.private == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Secret scan: findings in git history"
+          report="$RUNNER_TEMP/gitleaks.json"
+          n=$(jq 'length' "$report")
+          issue=$(gh issue list --label security --state open --search "in:title \"$title\"" --json number,title \
+            --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if [ "$n" -eq 0 ]; then
+            echo "clean"
+            [ -n "$issue" ] && gh issue close "$issue" --comment "Clean as of $(date -u +%F) ($RUN_URL)."
+            exit 0
+          fi
+          {
+            echo "Weekly gitleaks scan of every branch's history (\`.github/workflows/security-scan.yml\`). Values are redacted and never written here."
+            echo
+            echo "**$n finding(s)** as of $(date -u +%F) — [run]($RUN_URL)"
+            echo
+            echo "| rule | findings |"
+            echo "|---|---|"
+            jq -r 'group_by(.RuleID) | map("| \(.[0].RuleID) | \(length) |") | .[]' "$report"
+            echo
+            echo "<details><summary>Where (file, line, commit)</summary>"
+            echo
+            echo "| rule | file | line | commit | date |"
+            echo "|---|---|---|---|---|"
+            jq -r 'sort_by(.Date) | reverse | .[:200][] | "| \(.RuleID) | `\(.File)` | \(.StartLine) | \(.Commit[0:8]) | \(.Date[0:10]) |"' "$report"
+            [ "$n" -gt 200 ] && echo && echo "(newest 200 shown)"
+            echo
+            echo "</details>"
+            echo
+            echo "To resolve: rotate any real credential (history is public; deleting the line does not help), or add a public-by-design value to \`.gitleaks.toml\`. This issue closes itself when a run comes back clean."
+          } > "$RUNNER_TEMP/body.md"
+          if [ -n "$issue" ]; then
+            gh issue edit "$issue" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create --title "$title" --label security --body-file "$RUNNER_TEMP/body.md"
+          fi
+
+      - name: Remove the tools
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/gitleaks-bin"

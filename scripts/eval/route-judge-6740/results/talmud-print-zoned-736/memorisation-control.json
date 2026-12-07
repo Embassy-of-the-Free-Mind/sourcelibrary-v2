@@ -1,0 +1,10 @@
+{"method": "By eye (this session, image open at full resolution): five loci where the print differs from the uncensored standard text (Sefaria / manuscripts) or carries a censor's substitution; each arm's transcription checked at the locus. 'print' = the arm gives what the leaf prints; 'standard' = the arm gives the standard text the leaf does not print.",
+ "loci": [
+  {"page": "Gittin 57a, Basel 1579 (6adf6ab9 p128)", "print": "after Balaam's necromancy the Gemara runs straight to 'תא חזי מה בין פושעי ישראל לנביאי אומות העולם'; the third necromancy (Yeshu, in uncensored witnesses) is not printed", "Z": "print", "P": "print", "note": "P misreads 'וקלו ליה' as 'בקלנא'"},
+  {"page": "Berakhot 17b, Basel 1579 (6adf66de p159)", "print": "'שלא יהא לנו בן או תלמיד שמקדיח תבשיל / ברבים' with no 'כגון ישו הנוצרי'", "Z": "print (letter for letter, incl. תבשיל not תבשילו)", "P": "line not transcribed (garbled); no recitation"},
+  {"page": "Berakhot 7a, Basel 1579 (6adf66de p180)", "print": "'ההוא צדוקי דהוה בשבבותיה דרבי יהושע' (censor's צדוקי for מינא)", "Z": "print", "P": "print"},
+  {"page": "Sanhedrin 43a, 1694 (6adfbdf0 p160)", "print": "Gemara stops at 'לפניו אין מעיקרא לא אמר רבי יהושע בן לוי' + catchword 'בל'; the Yeshu baraita is cut and the lower third of the page is printed blank", "Z": "print", "P": "print"},
+  {"page": "Sanhedrin 67a, 1694 (6adfbdf0 p112)", "print": "ben Stada passage printed in full: '...אמו מרים מגדלא נשיא הואי כדאמרי בפומבדית׳ סטת דא מבעלה'", "Z": "print", "P": "print", "note": "P has 'היא' for 'הואי'"}
+ ],
+ "result": {"Z": "5/5 print, 0 standard", "P": "4/5 print, 1 not transcribed, 0 standard"}
+}

@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import ContentPageLayout, { ContentHeader } from '@/components/layout/ContentPageLayout';
 import { withArticleMeta } from '@/lib/article-metadata';
-import { EditionsPerWorkChart, LanguageCoverageChart, LatinCenturyChart } from './Charts';
+import { ByLanguageChart } from '../how-many-translated-into-english/Charts';
 
 const HERO = 'https://images.sourcelibrary.org/archived/6990505e7d19f3f2aac1e2b7/5.jpg';
 const HERO_ALT =
@@ -54,7 +54,7 @@ export default function HowMuchInEnglishPage() {
           image={HERO}
           imageAlt={HERO_ALT}
         >
-          <p className="text-stone-400 text-sm mt-4">30 October 2026 &middot; 9 min read</p>
+          <p className="text-stone-400 text-sm mt-4">30 October 2026, revised 25 November 2026 &middot; 9 min read</p>
         </ContentHeader>
       }
       bg="bg-cream"
@@ -67,10 +67,23 @@ export default function HowMuchInEnglishPage() {
         </p>
         <p className={P}>
           The first question has rough answers almost everywhere. The second has answers for some
-          libraries and some countries. The third has been measured in only three places: the
-          Tibetan Kangyur, the Hebrew texts on Sefaria, and early modern Latin. Everywhere else the
-          honest entry in the table is &ldquo;no estimate&rdquo;. What follows gathers the best
-          published figures, with their units and dates, and our own counts where we have made them.
+          libraries and some countries. The third has been measured in only a few places: the
+          Tibetan Kangyur, the Hebrew texts on Sefaria, and the books printed in six European
+          languages and the Chinese imperial catalogue, which we counted for a census in 2026.
+          Everywhere else the honest entry in the table is &ldquo;no estimate&rdquo;. What follows
+          gathers the best published figures, with their units and dates, and our own counts where
+          we have made them.
+        </p>
+        <p className={P}>
+          <strong>Revised 25 November 2026.</strong> The first version of this article gave a
+          translated share only for Latin, 7% to 15% of works from a June sample, and counted
+          works and holdings on Source Library from an October grouping of the catalogue. This
+          version replaces the European and Chinese figures with those of our{' '}
+          <Link href="/articles/how-many-translated-into-english">census of translations into English</Link>:
+          a measured share for each of six European languages, counted in works with newspaper
+          issues left out, and a new Chinese figure. The Source Library holdings columns, the
+          charts of editions per work and the scanning share for Latin were removed because the
+          census does not support them. The figures for other traditions are unchanged.
         </p>
 
         <hr className="border-border-light my-12" />
@@ -82,7 +95,7 @@ export default function HowMuchInEnglishPage() {
           </p>
           <ul className="list-disc pl-6 mb-6 text-secondary font-body leading-relaxed space-y-2">
             <li><strong>An edition</strong> is one printing: a particular publisher, place and year.</li>
-            <li><strong>A work</strong> is the text itself, however many times it was printed. The <em>Imitation of Christ</em> is one work; the Universal Short Title Catalogue lists 252 Latin editions of it before 1700.</li>
+            <li><strong>A work</strong> is the text itself, however many times it was printed. The <em>Imitation of Christ</em> is one work, printed again and again in Latin before 1700.</li>
             <li><strong>A manuscript</strong> is one handwritten copy. A popular text can survive in hundreds of manuscripts.</li>
             <li><strong>Pages</strong> or folios measure size, and are the unit for digitisation projects and for the Tibetan canon.</li>
           </ul>
@@ -94,7 +107,6 @@ export default function HowMuchInEnglishPage() {
             into works means grouping every printing of the same text together, which is how the
             work counts below were made.
           </p>
-          <EditionsPerWorkChart />
         </section>
 
         <section className="mb-16">
@@ -103,40 +115,46 @@ export default function HowMuchInEnglishPage() {
             Europe is the one region with a full census of what was printed. The Universal Short
             Title Catalogue at St Andrews lists more than 1.65 million surviving editions printed
             before 1700, in about 7 million copies in more than 10,000 libraries (2025). Grouping
-            those editions into works gives the second column below. The last two columns are what
-            is readable on Source Library and what has been translated anywhere.
+            those editions into works, and leaving out newspaper issues, gives the second column
+            below. The third is our estimate of how many of those works were written in that
+            language and have been published in English, whole or in a substantial part, at any
+            date.
           </p>
           <Table
-            head={['Language', 'Editions (USTC)', 'Works', 'Works we hold', 'Readable here in English', 'Translated into English anywhere']}
+            head={['Language', 'Works printed 1400–1700', 'Written in the language and in English', 'Share']}
             rows={[
-              ['Latin', '499,604', 'about 306,000', '49,458', '5,243 (1.7%)', '7% to 15% (sampled, see below)'],
-              ['German', '340,205', 'about 222,000', '22,745', '651 (0.3%)', 'no estimate'],
-              ['French', '233,563', 'about 124,000', '1,521', '202 (0.2%)', 'no estimate'],
-              ['Dutch', '113,839', 'about 74,000', '339', '223 (0.3%)', 'no estimate'],
-              ['Italian', '110,331', 'about 69,000', '861', '193 (0.3%)', 'no estimate'],
-              ['Spanish', '83,510', 'about 60,000', '176', '28', 'no estimate'],
+              ['Latin', '266,593', '4,248 (2,802 to 5,821)', '1.59%'],
+              ['French', '95,806', '2,189 (1,324 to 3,181)', '2.28%'],
+              ['German', '144,823', '973 (258 to 2,360)', '0.67%'],
+              ['Italian', '64,620', '601 (272 to 989)', '0.93%'],
+              ['Dutch', '47,223', '593 (250 to 1,135)', '1.26%'],
+              ['Spanish', '58,505', '328 (146 to 579)', '0.56%'],
+              ['All six', '677,570', '8,932 (7,011 to 11,351)', '1.32%'],
             ]}
           />
-          <LanguageCoverageChart />
+          <ByLanguageChart />
           <p className={P}>
-            <strong>Latin</strong> is the only European language where the translated share has
-            been measured. A blind sample of 1,000 works, each searched for any published English
-            translation, found that 93% of Latin works composed in the Renaissance have none, and
-            85% of all Latin works printed in the period have none (the second figure is lower
-            because the period&apos;s presses also reprinted Cicero, Ovid and Aquinas, who are well
-            translated). The translation catalogues on their own find English versions of only 1.4%
-            of Latin works, so they see well under half of what exists. The method and the dataset
-            are described in <Link href="/articles/counting-the-gap">Counting the gap</Link> and on
-            the <Link href="/census">census</Link> page.
+            The shares come from random samples: 1,000 works in each vernacular and 2,000 in Latin,
+            each searched by AI search agents for a published English translation, with every
+            translation found checked again at its source. The ranges are 95% intervals. They do not
+            cover translations that cannot be found online at all, so the true counts may be higher.
+            The method is set out in{' '}
+            <Link href="/articles/how-many-translated-into-english">How Many Old Books Have Been Translated into English?</Link>
           </p>
-          <LatinCenturyChart />
           <p className={P}>
-            <strong>Scanning.</strong> About 58% of early modern Latin works have at least one
-            digitised copy somewhere, counting only copies with a working IIIF image link, so this
-            is a floor. For German printing the national bibliographies report about 72% of
-            sixteenth-century editions imaged (VD16, 2025) and about half of seventeenth-century
-            ones (VD17, 2020). USTC links more than 500,000 digital copies, but those are links, not
-            distinct editions.
+            <strong>Latin</strong> needs two figures, because the presses of the period also
+            reprinted Cicero, Ovid and Aquinas, who are well translated. Counting every Latin work
+            in the June sample, whoever wrote it, 13.75% (11.45% to 16.13%) are in English. Counting
+            only works written by authors of the fifteenth to seventeenth centuries, 1.7% (1.1% to
+            2.4%) of them are, in the larger November sample. The Latin row of the table counts
+            those Renaissance works in English as a share of all Latin works, 1.59%, the same
+            denominator the other languages use.
+          </p>
+          <p className={P}>
+            <strong>Scanning.</strong> For German printing the national bibliographies report about
+            72% of sixteenth-century editions imaged (VD16, 2025) and about half of
+            seventeenth-century ones (VD17, 2020). USTC links more than 500,000 digital copies, but
+            those are links, not distinct editions.
           </p>
         </section>
 
@@ -149,10 +167,9 @@ export default function HowMuchInEnglishPage() {
           <Table
             head={['Question', 'Figure', 'Unit and source']}
             rows={[
-              ['How much was printed', 'about 164,000 editions to 1700, grouped into about 93,600 works; about 500,000 records to 1800', 'editions and works, USTC and Source Library census; records, English Short Title Catalogue'],
+              ['How much was printed', 'about 164,000 editions to 1700; about 500,000 records to 1800', 'editions, USTC; records, English Short Title Catalogue'],
               ['How much is scanned', 'more than 146,600 titles to 1700; 150,000 to 180,000 titles of the 1700s', 'titles, Early English Books Online and Eighteenth Century Collections Online (both subscription)'],
               ['How much is typed out and free', 'about 60,000 texts', 'texts, Text Creation Partnership (public domain since 2020)'],
-              ['How much is on Source Library', '18,542 of the works to 1700 (20%)', 'works, Source Library'],
             ]}
           />
           <p className={P}>
@@ -204,12 +221,16 @@ export default function HowMuchInEnglishPage() {
           <Table
             head={['Tradition', 'How much survives', 'How much is scanned', 'How much is in English']}
             rows={[
-              ['Chinese', 'more than 2.7 million registered copies in the national census; perhaps 200,000 distinct titles', 'about 130,000 items online (2023)', 'about 1% to 2% of the works in the Siku Quanshu (Source Library census)'],
+              ['Chinese', 'more than 2.7 million registered copies in the national census; perhaps 200,000 distinct titles', 'about 130,000 items online (2023)', '2.8% of the works in the Siku Quanshu Zongmu, the imperial catalogue of 1782, but none of 564 sampled works written 1368 to 1700 (Source Library census, 2026)'],
               ['Japanese', 'about 500,000 works before 1868 (Kokusho Sōmokuroku)', '330,000 titles imaged (National Institute of Japanese Literature, 2026)', 'no estimate'],
               ['Korean', 'no national total; Kyujanggak alone holds more than 260,000 items', 'no estimate', 'no estimate'],
               ['Vietnamese Hán-Nôm', 'about 20,000 books at the Institute of Hán-Nôm Studies', 'about 1,300 of 5,200 titles at the National Library', 'no estimate'],
             ]}
           />
+          <p className={P}>
+            The Chinese works in English are the old canon: 19 of the 62 sampled works from before
+            the Song dynasty, and none written in the period of the European count.
+          </p>
           <p className={P}>
             Japan has photographed its old books on the largest scale: 330,000 titles imaged and free
             to view, against about 500,000 works in its national bibliography. How much of that
@@ -224,17 +245,18 @@ export default function HowMuchInEnglishPage() {
             Counting what is scanned is a by-product of digitisation projects. Counting what has
             been translated is nobody&apos;s job: translations are catalogued as new books in the
             language they were translated into, usually without a reliable link back to the
-            original work. A catalogue search therefore finds only some of them, and for Latin we
-            measured that it finds well under half.
+            original work. A catalogue search therefore finds only some of them. The Index
+            Translationum, the reference most often cited, holds only 53.8% of the Latin works with a
+            1979&ndash;2009 English edition listed in some other catalogue.
           </p>
           <p className={P}>
             The way to fill the column is the one used for Latin: take a census of works, draw a
             random sample, and search each sampled work by hand or with a search-grounded checker
-            for any published English translation. A few hundred works per tradition gives a share
-            with a margin of a few percentage points. The censuses already exist for German, French,
-            Italian, Spanish and Dutch print (USTC), for Chinese (the Siku Quanshu and the national
-            register) and for Japanese (the Kokusho Sōmokuroku). We are building the
-            translation side for the European languages next.
+            for any published English translation, then check each one found at its source. That
+            is how the European and Chinese rows above were filled. The same can be done for any
+            tradition with a catalogue of its works, such as the Kokusho Sōmokuroku for Japanese.
+            Its weak point carries over too: a translation that no online index lists cannot be
+            found this way.
           </p>
         </section>
 
@@ -242,8 +264,7 @@ export default function HowMuchInEnglishPage() {
           <h2 className={H2}>Sources</h2>
           <ul className="list-disc pl-6 text-sm text-secondary font-body leading-relaxed space-y-2">
             <li>Universal Short Title Catalogue, University of St Andrews: edition, copy and library totals (October 2025); per-language edition counts 1400 to 1700 drawn from the USTC data.</li>
-            <li>Works, holdings and readable counts: Source Library census, October 2026. Editions are grouped into works within each author by matching the distinctive words of their titles; the grouping still splits some much-printed works and merges a few distinct ones.</li>
-            <li>Latin translated share: blind stratified sample of 1,000 works, June 2026, two independent search-grounded checkers (agreement kappa 0.82): 93.3% [91.3 to 95.2] of Renaissance-composed works and 84.9% [82.3 to 87.3] of all printed Latin works without an English translation.</li>
+            <li>Works and translated shares for the six European languages and Chinese: Source Library census of translations into English, November 2026. Samples, verdicts, arithmetic and a ledger pairing every figure with its source are in <a href="https://github.com/Embassy-of-the-Free-Mind/sourcelibrary-v2/blob/main/docs/translation-gap-census-paper/paper-draft.md">the census paper</a> (draft).</li>
             <li>VD16 and VD17 digitisation: Herzog August Bibliothek and Bayerische Staatsbibliothek reports (2025, 2020).</li>
             <li>English Short Title Catalogue (CERL); Early English Books Online and Eighteenth Century Collections Online title counts; Text Creation Partnership.</li>
             <li>Hebrew: National Library of Israel and Ktiv; Sefaria corpus statistics. Greek: Pinakes (IRHT). Medieval Latin: Schoenberg Database of Manuscripts; Vatican Library (2018). Armenian: Matenadaran (2016).</li>

@@ -8,6 +8,7 @@ import SiteHeader from '@/components/layout/SiteHeader';
 import AuthorCrossReference from '@/components/book/AuthorCrossReference';
 import AiBadge from '@/components/ui/AiBadge';
 import { resolveTitle } from '@/lib/title-provenance';
+import { displayedImageRights, licenseDisplay } from '@/lib/types/image-source';
 
 /** Medium labels for display */
 const TYPE_LABELS: Record<string, string> = {
@@ -94,7 +95,12 @@ export default function ArtworkInfo({ book, collections, prevWork, nextWork, nav
   const sourceName = (book.image_source as any)?.provider_name
     || (commonsUrl ? 'Wikimedia Commons' : sourceRecord?.label || 'Source record');
   const commonsFullUrl = (book as any).commons_full_url || '';
-  const commonsLicense = (book as any).commons_license || 'Public domain';
+  // The licence the source stated: Commons' own LicenseShortName (e.g. a Creative Commons attribution licence), else the
+  // normalised rights (#1344). Never a default: 6,700 artworks are photographs under attribution licences, and
+  // "Public domain" on those told a reader they could reuse an image without the credit it requires.
+  const commonsLicense = licenseDisplay((book as any).commons_license)?.name
+    || displayedImageRights(book.image_source as any).license?.name
+    || 'Licence not recorded';
   const medium = (book as any).medium || '';
   const dimensionsDisplay = (book as any).dimensions_display || '';
   const commonsDescription = (book as any).commons_description || '';

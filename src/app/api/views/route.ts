@@ -4,8 +4,9 @@
  * POST /api/views - Record a view (fire-and-forget beacon from the client)
  * GET  /api/views - Get view counts for a batch of targets
  *
- * Why this exists: the only per-item view signals were GA `view_item` events
- * (consent-gated, captures almost nothing) and `analytics_pageviews`
+ * Why this exists: the only per-item view signals were a third-party tracker's
+ * `view_item` events (consent-gated, captured almost nothing; the tracker was
+ * removed in #800) and `analytics_pageviews`
  * (path-level, no TTL, misses in-lightbox navigation). This collection
  * keeps a tiny permanent counter per target so "most viewed" is a real,
  * queryable thing — same target keying as the likes system.

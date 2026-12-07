@@ -7,7 +7,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 // @ts-expect-error — scripts-side module, no types
-import { judge, selfTest, buildInputsFromIgnoreCommand, renderText, MAX_BEHIND_MIN } from '../../scripts/audit/vercel-prod-watch.mjs';
+import { judge, selfTest, statedCause, buildInputsFromIgnoreCommand, renderText, MAX_BEHIND_MIN, RELEASE_MIN_STREAK, RELEASE_BEHIND_MIN } from '../../scripts/audit/vercel-prod-watch.mjs';
 
 type Dep = { uid: string; readyState: string; createdAt: number; readyAt: number; meta: { githubCommitSha: string; githubCommitMessage: string }; errorMessage?: string };
 type Commit = { sha: string; date: string; subject: string; touches_inputs: boolean };
@@ -135,6 +135,80 @@ describe('vercel-prod-watch judge', () => {
 
   it('the per-run self-test fires', () => {
     expect(selfTest()).toBe(true);
+  });
+});
+
+/**
+ * 2026-11-25 (#998), with the times, commits and `errorMessage` the Vercel API returned for that day. Releases
+ * are 6 to 12 hours apart, so the first failed build has to fire, and it has to name Vercel's cause: that day
+ * the page waited for a second failure and carried a harmless line from the build log.
+ */
+describe('vercel-prod-watch on the 2026-11-25 releases (live thresholds)', () => {
+  const OVERSIZE = (mb: string) => `ISR page research/translation-lag is ${mb} MB, over the 20 MB limit, and will fail at runtime (FALLBACK_BODY_TOO_LARGE). Reduce its size and redeploy, or set VERCEL_BYPASS_FALLBACK_OVERSIZED_ERROR=1 to deploy anyway.`;
+  const main = [
+    { sha: '3f40c4b5db0785b468b5be8074e2c4fadf0b441d', date: '2026-11-24T18:20:00Z', subject: 'web-origin Worker', touches_inputs: true },
+    { sha: '7447f2d000000000000000000000000000000000', date: '2026-11-24T19:12:16Z', subject: 'web boxes', touches_inputs: true },
+    { sha: 'd64fdfde3d32a4e65023e73037a8668706c00617', date: '2026-11-25T04:30:00Z', subject: 'Backups', touches_inputs: true },
+    { sha: '5c7b6e4896d385117b64c0becd59439a3297766c', date: '2026-11-25T08:40:00Z', subject: 'chore(eval)', touches_inputs: false },
+  ];
+  const dep = (sha: string, state: string, created: string, errorMessage?: string) => ({
+    uid: `dpl_${sha.slice(0, 7)}`, readyState: state, createdAt: Date.parse(created), meta: { githubCommitSha: sha }, ...(errorMessage ? { errorMessage } : {}),
+  });
+  const deployments = [
+    dep(main[0].sha, 'READY', '2026-11-24T18:28:25Z'),
+    dep(main[2].sha, 'ERROR', '2026-11-25T04:37:17Z', OVERSIZE('20.05')),
+    dep(main[3].sha, 'ERROR', '2026-11-25T08:46:18Z', OVERSIZE('20.09')),
+  ];
+  const live = (when: string) => {
+    const now = new Date(when);
+    return judge(deployments.filter((d) => d.createdAt <= now.getTime()), {
+      mainCommits: main.filter((c) => Date.parse(c.date) <= now.getTime()), now,
+      minStreak: RELEASE_MIN_STREAK, maxBehindMin: RELEASE_BEHIND_MIN,
+    });
+  };
+
+  it('FIRES on the first failed release, 15 minutes after it, with the cause Vercel states', () => {
+    const r = live('2026-11-25T04:52:00Z');
+    expect(r.status).toBe('FAIL');
+    expect(r.fails.map((f: { rule: string }) => f.rule)).toEqual(['failing_streak']);
+    expect(r.fails[0].text).toBe('the newest production build failed (d64fdfd ERROR)');
+    expect(r.fails[0].first_error).toContain('research/translation-lag is 20.05 MB, over the 20 MB limit');
+    expect(r.incident_key).toBe('failing_streak@d64fdfd');
+  });
+
+  it('with the old threshold of two it stayed clean until the next release failed, four hours later', () => {
+    const at2 = (when: string) => {
+      const now = new Date(when);
+      return judge(deployments.filter((d) => d.createdAt <= now.getTime()), { mainCommits: main.filter((c) => Date.parse(c.date) <= now.getTime()), now, maxBehindMin: RELEASE_BEHIND_MIN });
+    };
+    expect(at2('2026-11-25T04:52:00Z').status).toBe('PASS');
+    expect(at2('2026-11-25T08:52:00Z').fails.map((f: { rule: string }) => f.rule)).toEqual(['failing_streak', 'behind_main']);
+  });
+
+  it('the second failed release stays the same incident, keyed by the first failing commit; the key changes once, when production also falls 13 h behind', () => {
+    expect(live('2026-11-25T08:10:00Z').incident_key).toBe('failing_streak@d64fdfd');
+    const r = live('2026-11-25T08:52:00Z');
+    expect(r.streak).toHaveLength(2);
+    expect(r.incident_key).toBe('failing_streak+behind_main@d64fdfd');
+  });
+
+  it('is clean before the failed release', () => {
+    expect(live('2026-11-25T04:30:00Z').status).toBe('PASS');
+  });
+});
+
+describe('statedCause: what Vercel says failed, before anything grepped from the log', () => {
+  it('returns the first line of errorMessage', () => {
+    expect(statedCause({ errorMessage: 'ISR page x is 20.13 MB, over the 20 MB limit\nmore' })).toBe('ISR page x is 20.13 MB, over the 20 MB limit');
+  });
+  it('returns null when Vercel only says a command exited, so the log is read instead', () => {
+    expect(statedCause({ errorMessage: 'Command "npm run build" exited with 1' })).toBeNull();
+    expect(statedCause({ errorMessage: 'Command "node scripts/vercel-ignore-build.mjs" exited with 128.' })).toBeNull();
+  });
+  it('returns null when there is no message', () => {
+    expect(statedCause({})).toBeNull();
+    expect(statedCause({ errorMessage: '   ' })).toBeNull();
+    expect(statedCause(undefined)).toBeNull();
   });
 });
 

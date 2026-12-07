@@ -205,7 +205,7 @@ export function checkSentences(d: JourneyData): { checks?: string; revisions: st
       : 'A correction is saved as a revision of the page, with its reason; the earlier version is never overwritten.',
     queue: 'Readers who know the language can check pages in a review queue, and any reader can report a problem on any page.',
     label: d.machineDraft
-      ? `Until a scholar has reviewed it, every translated page carries the label “${READER_UI_STRINGS.en.info.machineDraftNotice}”`
+      ? `The English is an AI translation, labelled on the page “${READER_UI_STRINGS.en.info.machineDraftNotice}”`
       : 'A person has edited this page’s English since the first AI translation.',
   };
 }

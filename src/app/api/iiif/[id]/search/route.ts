@@ -18,6 +18,9 @@ import { stripEditorialWrappers } from '@/lib/strip-editorial-wrappers';
 import { aiGenerator } from '@/lib/iiif-provenance';
 import { isBookReadable } from '@/lib/book-access';
 import { iiifCanvasId } from '@/lib/iiif-refs';
+import { isMeteredAnonRequest } from '@/lib/metered-gate';
+import { isPageFree } from '@/lib/free-preview';
+import { getTenantContextFromRequest } from '@/lib/tenant-context';
 
 const BASE = 'https://sourcelibrary.org';
 const MAX_RESULTS = 200;
@@ -122,6 +125,13 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
       });
     }
 
+    // Metered reader (#1470): every hit returns up to 500 characters of the
+    // page plus context around each match, so for an anonymous human this is
+    // a text door like the canvas route. Hits outside the free sample are
+    // dropped for them (same isPageFree math and exemptions as the canvas
+    // route: signed-in, cron, trusted bots and tenant surfaces see all hits).
+    const meteredAnon = !getTenantContextFromRequest(request).id && (await isMeteredAnonRequest(request));
+
     // Use MongoDB $regex to filter pages server-side (scoped to one book, safe)
     const regexFilter = { $regex: query, $options: 'i' };
     const textFilter: Record<string, unknown>[] = [];
@@ -150,6 +160,7 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
       .find(pageFilter, {
         projection: {
           page_number: 1,
+          seo_indexable: 1,
           'ocr.data': 1,
           'ocr.language': 1,
           'ocr.model': 1,
@@ -169,6 +180,7 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
 
     for (const page of pages) {
       if (totalMatches >= MAX_RESULTS) break;
+      if (meteredAnon && !isPageFree(page as { page_number?: number | null; seo_indexable?: boolean }, pagesCount)) continue;
       const pageNum = page.page_number;
       const canvasId = iiifCanvasId(bookId, pageNum);
 

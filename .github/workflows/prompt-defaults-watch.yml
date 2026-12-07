@@ -65,7 +65,7 @@ jobs:
       # Exit 1 is a measurement, exit 2 is the instrument. Branching on `!= 0`
       # is the single line that filed three weeks of fabricated findings from a
       # missing MONGODB_URI on a sibling workflow — see
-      # .claude/docs/invariants/measurement-instruments.md.
+      # .claude/docs/invariants/detectors-that-file-issues.md.
       - name: File findings
         if: steps.run.outputs.fired == '1'
         env:

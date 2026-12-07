@@ -1,0 +1,83 @@
+{
+ "question": "which passage would make a reader want to open this book?",
+ "judge": "claude-opus-5-5 (claude -p), blind, both orders",
+ "pick_model": "gemini-3.8-flash-low",
+ "all": {
+  "books": 73,
+  "A": 16,
+  "B": 55,
+  "tie": 2,
+  "missing": 0,
+  "split_orders": 2,
+  "same_as_opening": 27,
+  "n": 100,
+  "b_win_rate": 0.55,
+  "b_win_ci": [
+   0.4524442703164345,
+   0.6438562489359655
+  ],
+  "a_win_rate": 0.16
+ },
+ "en": {
+  "books": 40,
+  "A": 13,
+  "B": 25,
+  "tie": 2,
+  "missing": 0,
+  "split_orders": 2,
+  "same_as_opening": 10,
+  "n": 50,
+  "b_win_rate": 0.5,
+  "b_win_ci": [
+   0.36644286412332855,
+   0.6335571358766715
+  ],
+  "a_win_rate": 0.26
+ },
+ "tr": {
+  "books": 33,
+  "A": 3,
+  "B": 30,
+  "tie": 0,
+  "missing": 0,
+  "split_orders": 0,
+  "same_as_opening": 17,
+  "n": 50,
+  "b_win_rate": 0.6,
+  "b_win_ci": [
+   0.46181189102759373,
+   0.7239181021375426
+  ],
+  "a_win_rate": 0.06
+ },
+ "noise_floor": {
+  "books": 25,
+  "A": 0,
+  "A2": 0,
+  "tie": 25,
+  "missing": 0,
+  "split_orders": 0,
+  "spurious_win_rate": 0,
+  "spurious_win_ci": [
+   0,
+   0.13319649395317873
+  ]
+ },
+ "positive_control": {
+  "books": 7,
+  "famous": 6,
+  "dull": 0,
+  "tie": 1,
+  "missing": 0,
+  "split_orders": 1,
+  "famous_win_rate": 0.8571428571428571
+ },
+ "position_bias": {
+  "judged": 146,
+  "first_chosen": 71,
+  "second_chosen": 75,
+  "same": 0
+ },
+ "rule": "B wins on >= 65% of books, its lower 95% bound above the upper bound of the same-arm spurious win rate, and the positive control passes (famous wins >= 70%)",
+ "ships": false
+}

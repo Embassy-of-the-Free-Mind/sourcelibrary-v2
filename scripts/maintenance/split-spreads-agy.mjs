@@ -23,7 +23,7 @@
  *            After `propose --sheets` (#7605): one agy strip question per cut frame; the review then reads only the
  *            flagged, WHOLE and random-sample sheets it renders (see screen() below).
  *   apply    node --env-file=.env.production.local scripts/maintenance/split-spreads-agy.mjs apply --out=DIR
- *              --verdicts=FILE [--book=ID,ID] [--apply]
+ *              --verdicts=FILE [--book=ID,ID | --books-file=FILE] [--apply]
  *            Dry run unless --apply. A book is split only when EVERY frame has an `ok` row in FILE (JSONL
  *            {book_id, page_number, verdict: ok|bad, checked_by, note}, written by the person or session that opened
  *            the review images) and its proposal still matches the book (same frames, same image URLs). Runs
@@ -35,6 +35,7 @@
  *            the leaves are built HIDDEN with the spread OCR cut at its <page-break/> onto the leaf DIR/<id>/text-sides.json
  *            (split-text-sides.mjs) says it was read from, the spreads stay live, and the
  *            check is one staged leaf per expected leaf with every frame still live. split-swap.mjs makes them live.
+ *            `--stage --cut-at-column-break` (#1256): the Loeb cut, at the frame's single <column-break/> instead.
  *
  * THE RULE FOR THE CUT (decided on the #7454 census: a "confident" pixel cut on Hidayah Vol-II frame 2 sat at 398
  * with the fold at ~500): agy says one leaf → the frame stays whole. agy says two → the pixel cut when the pixel
@@ -51,9 +52,10 @@ import sharp from 'sharp';
 import { detectGutterPixel } from '../lib/gutter-detect.mjs';
 import { CLI_SAFE_ARGS, agyCall, installToolGate, gateCalls, unwrapRead, gatedImageCall } from '../lib/agy-cli.mjs';
 import { stagedLeavesQuery } from '../lib/split-stage.mjs';
+import { AGY_BULK_MODEL } from '../lib/agy-bulk-model.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-export const MODEL = 'gemini-3.8-flash-low';
+export const MODEL = AGY_BULK_MODEL;
 export const AGREE_TOL = 40;     // 0–1000: pixel and agy within 4% → use the pixel cut (it measures the image)
 export const OVERLAP = 0.03;     // split-book.mjs's default overlap on each crop; the review images use the same
 export const FOLD_MIN = 200, FOLD_MAX = 800; // split-book.mjs refuses a reviewed fold outside 20–80%
@@ -378,7 +380,9 @@ async function propose(db) {
   const OUT = path.resolve(arg('out'));
   const SHEETS = process.argv.includes('--sheets');
   const hold = arg('hold') || 'ocr-flash-cli-7075';
-  // --books-file=FILE (one id per line, #7605): a census-picked list, not a hold; the hold filter is then dropped.
+  // --books-file=FILE (one id per line, #7605): a census-picked list, not a hold; the hold filter is then dropped, and
+  // so is needs_splitting: the two-page Loebs (#1256) were never marked, and marking them would hand them to the split
+  // lanes that read that flag. The list is the authority; propose writes nothing to Mongo either way.
   const booksFile = arg('books-file');
   const only = booksFile ? fs.readFileSync(booksFile, 'utf8').split(/\s+/).filter(Boolean) : arg('book')?.split(',');
   const limit = Number(arg('limit') || 0);
@@ -387,11 +391,11 @@ async function propose(db) {
   const wsRoot = path.join(OUT, '.ws');
   fs.mkdirSync(wsRoot, { recursive: true });
   let books = await db.collection('books').find(
-    { needs_splitting: true, ...(!booksFile && { 'pipeline_auto.hold.reason': hold }), ...(only && { id: { $in: only } }) },
+    { ...(!booksFile && { needs_splitting: true, 'pipeline_auto.hold.reason': hold }), ...(only && { id: { $in: only } }) },
     { projection: { id: 1, title: 1, language: 1, split_completed: 1, split_page_order: 1 } },
   ).sort({ id: 1 }).toArray();
   if (limit) books = books.slice(0, limit);
-  console.log(`${books.length} needs_splitting books ${booksFile ? `from ${booksFile}` : `in hold ${hold}`}`);
+  console.log(`${books.length} ${booksFile ? `books from ${booksFile}` : `needs_splitting books in hold ${hold}`}`);
   let quota = false;
   for (const book of books) {
     if (quota) break;
@@ -577,21 +581,28 @@ async function apply(db) {
   const OUT = path.resolve(arg('out'));
   const APPLY = process.argv.includes('--apply');
   const STAGE = process.argv.includes('--stage');
+  // --cut-at-column-break (#1256, the Loeb cut): passed to split-book.mjs; the text is cut at the frame's single
+  // <column-break/> (split-stage.mjs cutAtColumnBreak). Stage only.
+  const CUT_CB = process.argv.includes('--cut-at-column-break');
+  if (CUT_CB && !STAGE) { console.error('--cut-at-column-break applies to --stage'); process.exit(2); }
   const verdicts = readVerdicts(arg('verdicts'));
-  const only = arg('book')?.split(',');
+  // --books-file=FILE (#1256): as for propose, the list is the authority and needs_splitting is not required (the
+  // two-page Loebs were never marked, and marking them would hand them to the split lanes that read that flag).
+  const booksFile = arg('books-file');
+  const only = booksFile ? fs.readFileSync(booksFile, 'utf8').split(/\s+/).filter(Boolean) : arg('book')?.split(',');
   const ids = fs.readdirSync(OUT).filter((d) => /^[0-9a-f]{24}$/.test(d) && (!only || only.includes(d)));
   const report = [];
   for (const id of ids) {
     const proposal = JSON.parse(fs.readFileSync(path.join(OUT, id, 'proposal.json'), 'utf8'));
     const book = await db.collection('books').findOne({ id }, { projection: { id: 1, title: 1, needs_splitting: 1, split_completed: 1 } });
-    if (!book?.needs_splitting || book.split_completed === true) { report.push({ id, result: 'skipped', why: 'no longer needs_splitting / already split' }); continue; }
+    if (!book || (!booksFile && !book.needs_splitting) || book.split_completed === true) { report.push({ id, result: 'skipped', why: 'no longer needs_splitting / already split' }); continue; }
     const pages = await db.collection('pages').find({ book_id: id, page_number: { $gte: 0 }, page_type: { $ne: 'archived-spread' } }, { projection: { id: 1, page_number: 1, archived_photo: 1, photo: 1 } }).sort({ page_number: 1 }).toArray();
     const screenFile = path.join(OUT, id, 'screen.json');
     const bookVerdicts = expandSheetVerdicts(proposal, verdicts, fs.existsSync(screenFile) ? JSON.parse(fs.readFileSync(screenFile, 'utf8')) : null);
     const why = applyRefusal(proposal, bookVerdicts, pages, id);
     if (why) { report.push({ id, result: 'refused', why }); console.log(`${id}: REFUSED — ${why}`); continue; }
     const by = [...new Set(proposal.frames.map((f) => bookVerdicts.get(`${id}:${f.page_number}`).checked_by))].join('+');
-    const argv = [path.join(HERE, '..', 'split-book.mjs'), id, ...(STAGE ? ['--stage', ...(fs.existsSync(path.join(OUT, id, 'text-sides.json')) ? [`--text-sides=${path.join(OUT, id, 'text-sides.json')}`] : [])] : ['--gutter-only']), `--positions-file=${path.join(OUT, id, 'positions.json')}`, `--page-order=${proposal.page_order}`, `--by=${by}`, ...(APPLY ? [] : ['--dry-run'])];
+    const argv = [path.join(HERE, '..', 'split-book.mjs'), id, ...(STAGE ? ['--stage', ...(fs.existsSync(path.join(OUT, id, 'text-sides.json')) ? [`--text-sides=${path.join(OUT, id, 'text-sides.json')}`] : []), ...(CUT_CB ? ['--cut-at-column-break'] : [])] : ['--gutter-only']), `--positions-file=${path.join(OUT, id, 'positions.json')}`, `--page-order=${proposal.page_order}`, `--by=${by}`, ...(APPLY ? [] : ['--dry-run'])];
     const r = spawnSync(process.execPath, argv, { encoding: 'utf8', env: process.env, timeout: 600_000 });
     fs.writeFileSync(path.join(OUT, id, APPLY ? 'split-apply.log' : 'split-dry.log'), `${r.stdout}\n${r.stderr}`);
     if (r.status !== 0) { report.push({ id, result: 'split-book failed', why: `exit ${r.status}: ${(r.stderr || r.stdout).trim().split('\n').pop()}` }); console.log(`${id}: split-book exit ${r.status}`); continue; }
@@ -633,7 +644,7 @@ async function apply(db) {
 async function main() {
   const stage = process.argv[2];
   if (!['propose', 'screen', 'apply', 'refold'].includes(stage) || !arg('out') || (stage === 'apply' && !arg('verdicts'))) {
-    console.error('usage: split-spreads-agy.mjs propose --out=DIR [--sheets] [--hold=H] [--book=ID,.. | --books-file=FILE] [--limit=N] | screen --out=DIR [--book=ID,..] [--concurrency=4] | refold --out=DIR --book=ID --page=N --fold=F|whole --by=NAME | apply --out=DIR --verdicts=FILE [--book=ID,..] [--stage] [--apply]');
+    console.error('usage: split-spreads-agy.mjs propose --out=DIR [--sheets] [--hold=H] [--book=ID,.. | --books-file=FILE] [--limit=N] | screen --out=DIR [--book=ID,..] [--concurrency=4] | refold --out=DIR --book=ID --page=N --fold=F|whole --by=NAME | apply --out=DIR --verdicts=FILE [--book=ID,.. | --books-file=FILE] [--stage [--cut-at-column-break]] [--apply]');
     process.exit(2);
   }
   if (stage === 'refold') return refold(null);

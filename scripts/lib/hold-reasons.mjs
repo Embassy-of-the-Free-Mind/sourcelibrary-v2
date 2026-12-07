@@ -32,3 +32,13 @@ export const ZH_COMPLETE_SETS_HOLD = 'zh-complete-sets-8053';
 // on its 25-page sample before the #4719 guard; holding one is how a wave reaches the first-read lane.
 export const PREVIEW_STUB_FIRST_READ_HOLD = 'preview-stub-first-read-8181';
 export const FIRST_READ_HOLDS = Object.freeze(['scans-only-publish-7176', 'acquisition-wave-2026-10-images-only', 'warehouse-promotion-5470', 'scans-only-publish-7270', PREVIEW_STUB_FIRST_READ_HOLD]);
+
+// Holds placed FOR repair (v3#627): a check found another leaf's text on a served page, its English was withheld, and
+// the book is held so the translate lanes do not translate the same wrong transcription again. The repair is what the
+// hold waits for, so the repair queue does not defer these books as it defers every other held one
+// (scripts/eval/error-zoo/repair-queue.mjs). wrong-leaf-auto: placed by the recorder when a lane's check records a
+// wrong_page finding (scripts/lib/wrong-leaf-containment.mjs). wrong-leaf-contain-627: the 2026-11-20 backlog,
+// contained by hand on #627.
+export const WRONG_LEAF_AUTO_HOLD = 'wrong-leaf-auto';
+export const REPAIR_HOLD_REASONS = Object.freeze([WRONG_LEAF_AUTO_HOLD, 'wrong-leaf-contain-627']);
+export const isRepairHold = (reason) => REPAIR_HOLD_REASONS.includes(reason);

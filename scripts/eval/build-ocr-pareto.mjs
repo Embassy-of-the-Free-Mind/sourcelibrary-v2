@@ -29,6 +29,7 @@
  *   node scripts/eval/build-ocr-pareto.mjs --check   # exit 1 if the committed file is stale
  *   node scripts/eval/build-ocr-pareto.mjs --dump-sets=<file>   # each chart's primary page keys and engines
  *   node scripts/eval/build-ocr-pareto.mjs --dump-rows=<file>   # every scored page × engine per chart
+ *   (#1476: it also writes `usable_charts`, the usable-share panels from scripts/eval/lib/usable-panels.mjs)
  *   node scripts/eval/build-ocr-pareto.mjs --keep-dropped   # with the pages #6304 dropped put back
  *   node scripts/eval/build-ocr-pareto.mjs --exclude=<file> --out=<file>   # sensitivity rebuilds; never the committed file
  *
@@ -60,6 +61,7 @@ import { readBenchmarkRows, BENCHMARK_DIR } from './lib/benchmark-rows.mjs';
 import { getOcrModelForBook, OCR_ROUTING_TABLE } from '../lib/ocr-routing.mjs';
 import { r3, median, mean, hash, clusterCI, pairedDiff, noiseOf, verdictOf, gradePanel, toDecide, GRADE_RULES, MARGIN, markFrontier, verdictSentence } from './lib/pareto-stats.mjs';
 import { canRunToday } from './lib/model-availability.mjs';
+import { buildUsableCharts } from './lib/usable-panels.mjs';
 import { readFailure, READ_FAILURE_KINDS } from '../lib/read-failure.mjs';
 import { extractTranscription } from '../lib/cli-chatter.mjs';
 
@@ -237,6 +239,13 @@ LABEL['gemini-4-argon-low+antigravity-cli'] = 'Gemini 4 Argon low (CLI)';
 NO_PRICE['gemini-4-argon-low+antigravity-cli'] = 'no API list price; $0 billed on the Google subscription (Antigravity CLI, #6707)';
 const OPEN_ENGINE_DIRS = ['open-engine-print-5660/scored', 'open-engine-print-5660/scored-olmocr', 'engine-wave1-6011/scored', 'engine-wave2-6011/scored', 'ocr-pareto-6293/scored'];
 const DIR_ENGINES = { 'engine-wave1-6011/scored': WAVE_ENGINES, 'engine-wave2-6011/scored': WAVE_ENGINES, 'ocr-pareto-6293/scored': CLI_6293_ENGINES };
+// #1397: Claude Haiku 5.5 through `claude -p` on the subscription over the same eight wave-2 sets (the panel's GENERIC
+// prompt, one page a call, the page opened with the Read tool; scripts/eval/haiku-uses-1397/bench-claude.mjs), scored by
+// benchmark-score.mjs against the same references. The scored files keep only the Haiku cells.
+const HAIKU_1397 = 'claude-haiku-5-5+claude-cli';
+OPEN_ENGINE_DIRS.push('haiku-panels-1397/scored');
+DIR_ENGINES['haiku-panels-1397/scored'] = new Set([HAIKU_1397]);
+LABEL[HAIKU_1397] = 'Claude Haiku 5.5 (Claude CLI)';
 const isRepeatArm = e => /-b$/.test(e); // the A-vs-A repeat of production: the noise band, never a point
 const benchRows = [];
 {
@@ -272,6 +281,17 @@ for (const f of fs.readdirSync(path.join(__dirname, 'results', 'ocr-pareto-6293'
     CLI_REPLY.set(k, { ...CLI_REPLY.get(k), ...(f.startsWith('outputs') ? { text: o.text } : { finishReason: o.finishReason, error: o.error }) });
     if (f.startsWith('meter')) meterSecs(`${o.stratum}|${o.slug}`, o.engine, o.secs, path.join(__dirname, 'results', 'ocr-pareto-6293', f));
   }
+}
+// #1397's Haiku arm: seconds a page from its own meter, and its price placed at the API Batch rate (half the list
+// cost the CLI reported for these same requests), billed to the plan rather than per page.
+{
+  const f = path.join(__dirname, 'results', 'haiku-panels-1397', 'meter-haiku.jsonl');
+  const rows = fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
+  for (const o of rows) meterSecs(`${o.stratum}|${o.slug}`, o.engine, o.secs, f);
+  const usd = rows.reduce((t, o) => t + (o.listUsd || 0), 0);
+  COST[HAIKU_1397] = [{ charts: null, usd_per_1k: r3(usd / rows.length * 1000 / 2), basis: 'quota', route: 'subscription',
+    detail: `run through claude -p on the Claude subscription, billed to the plan and not per page; placed at Haiku 5.5's API Batch price (half the list cost the CLI reported for these ${rows.length} requests)`,
+    source: path.relative(REPO, f) }];
 }
 // ONE FAILURE RULE (#6523, Derek 2026-10-11: "Count them but don't score them. We only want to know quality when it
 // works."): a read that failed (copy filter, other refusal, empty, timeout, or chat with no transcription) is NOT
@@ -634,6 +654,8 @@ const out = {
   grade_rules: GRADE_RULES,
   cost_sources: { metered: `scripts/eval/results/ocr-cost/${costFile}`, other: 'scripts/eval/ocr-engine-gpu-costs.json', usd_per_eur: gpu.usd_per_eur },
   charts,
+  // #1476: usable share against $ per 1,000 usable, a different measure from the panels above (scripts/eval/lib/usable-panels.mjs)
+  usable_charts: buildUsableCharts(REPO),
   no_chart: [...noChart, ...NO_REFERENCE],
 };
 const json = JSON.stringify(out, null, 1) + '\n';

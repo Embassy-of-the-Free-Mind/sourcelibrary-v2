@@ -25,6 +25,7 @@ import { agyBlocked } from '../../lib/model-limits.mjs';
 import { PROMPT, LABELS, validRepair, itemPrompt } from '../../eval/seams-6742/opus-reference.mjs';
 import { extractJson, pool } from '../../eval/seams-6742/lib.mjs';
 import { PACK_HEAD, joinText, packs, placed, verdicts } from './seam-repair.mjs';
+import { AGY_BULK_MODEL } from '../../lib/agy-bulk-model.mjs';
 
 const arg = (k, d) => process.argv.find(a => a.startsWith(`--${k}=`))?.split('=').slice(1).join('=') ?? d;
 const readJsonl = (f) => fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
@@ -32,7 +33,7 @@ const append = (f, x) => fs.appendFileSync(f, JSON.stringify(x) + '\n');
 const SEAMS = path.join(path.dirname(new URL(import.meta.url).pathname), '../../eval/results/seams-6742');
 const gz = (f) => zlib.gunzipSync(fs.readFileSync(f)).toString('utf8').trim().split('\n').map(l => JSON.parse(l));
 export const MARKERS = '\n\nDo not open, read or write any file and do not use any tool: the joins are above. Write your JSON between two marker lines, <<<BEGIN>>> and <<<END>>>. Output nothing outside the markers.\n';
-export const DEFAULT_MODEL = 'gemini-3.8-flash-low';
+export const DEFAULT_MODEL = AGY_BULK_MODEL;
 
 /** Is agy usable for `model` now? (the meter's view; a missing file counts as open) */
 export function agyOpen(model) {

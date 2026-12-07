@@ -1,0 +1,1637 @@
+{
+ "generated": "2026-11-28",
+ "issue": 1303,
+ "about": "Are the six languages' denominators comparable? Share of each frame sample that is a translation INTO the",
+ "frames": {
+  "nov-783": {
+   "german": {
+    "n": 686,
+    "translation_into": {
+     "yes": 47,
+     "unclear": 10,
+     "share": 0.0685,
+     "wilson95": [
+      0.0519,
+      0.0899
+     ],
+     "share_counting_unclear_as_yes": 0.0831
+    },
+    "ephemeral": {
+     "yes": 438,
+     "unclear": 0,
+     "share": 0.6385,
+     "wilson95": [
+      0.6019,
+      0.6736
+     ],
+     "share_counting_unclear_as_yes": 0.6385
+    },
+    "translation_or_ephemeral": {
+     "yes": 478,
+     "share": 0.6968,
+     "wilson95": [
+      0.6614,
+      0.73
+     ]
+    },
+    "ephemeral_kinds": {
+     "funeral or occasional sermon": 166,
+     "occasional verse": 85,
+     "other": 69,
+     "ordinance/placard/edict": 46,
+     "under-8-leaves": 31,
+     "broadsheet": 25,
+     "almanac": 13,
+     "thesis/disputation": 3
+    },
+    "translation_sources": {
+     "latin": 19,
+     "spanish": 5,
+     "french": 5,
+     "italian": 5,
+     "dutch": 5,
+     "english": 3,
+     "hebrew": 2,
+     "swedish": 2,
+     "czech": 1
+    },
+    "n_positives": {
+     "n": 8,
+     "tagged_translation_into": [],
+     "tagged_ephemeral": [
+      "GE697",
+      "GE736"
+     ],
+     "tagged_unclear": []
+    },
+    "known_translations_recall": {
+     "n": 21,
+     "tagged_yes": 15,
+     "note": "#783 positives of origin V/E: the edition is itself a translation into the language"
+    },
+    "n_share": {
+     "headline": {
+      "share": 0.0067,
+      "source": "combined-n.json"
+     },
+     "all_works_this_sample": {
+      "share": 0.0067,
+      "ci95": [
+       0.0017,
+       0.0163
+      ]
+     },
+     "originals_only": {
+      "share": 0.0071,
+      "ci95": [
+       0.0018,
+       0.0171
+      ],
+      "denominator_kept": 0.9478,
+      "n_positives_kept": 1.0,
+      "frame_works": 137260
+     },
+     "original_non_ephemeral": {
+      "share": 0.0165,
+      "ci95": [
+       0.0026,
+       0.0476
+      ],
+      "denominator_kept": 0.2682,
+      "n_positives_kept": 0.6606,
+      "frame_works": 38841
+     },
+     "interval_method": "bootstrap 5,000 over the sampled non-issue works for the kept shares, times a split-normal draw of the #783 capture-adjusted count and a split-factor bootstrap draw (combined-n.py); seed 1303"
+    }
+   },
+   "french": {
+    "n": 851,
+    "translation_into": {
+     "yes": 97,
+     "unclear": 26,
+     "share": 0.114,
+     "wilson95": [
+      0.0943,
+      0.1371
+     ],
+     "share_counting_unclear_as_yes": 0.1445
+    },
+    "ephemeral": {
+     "yes": 375,
+     "unclear": 0,
+     "share": 0.4407,
+     "wilson95": [
+      0.4076,
+      0.4742
+     ],
+     "share_counting_unclear_as_yes": 0.4407
+    },
+    "translation_or_ephemeral": {
+     "yes": 464,
+     "share": 0.5452,
+     "wilson95": [
+      0.5117,
+      0.5784
+     ]
+    },
+    "ephemeral_kinds": {
+     "ordinance/placard/edict": 167,
+     "other": 115,
+     "under-8-leaves": 43,
+     "occasional verse": 21,
+     "funeral or occasional sermon": 16,
+     "almanac": 6,
+     "broadsheet": 6,
+     "thesis/disputation": 1
+    },
+    "translation_sources": {
+     "latin": 46,
+     "italian": 15,
+     "greek": 10,
+     "spanish": 7,
+     "hebrew": 6,
+     "english": 5,
+     "dutch": 3,
+     "portuguese": 2,
+     "german": 2,
+     "hebrew and greek": 1
+    },
+    "n_positives": {
+     "n": 28,
+     "tagged_translation_into": [
+      "FR010",
+      "FR083",
+      "FR352",
+      "FR647"
+     ],
+     "tagged_ephemeral": [
+      "FR065",
+      "FR254",
+      "FR496"
+     ],
+     "tagged_unclear": []
+    },
+    "known_translations_recall": {
+     "n": 33,
+     "tagged_yes": 30,
+     "note": "#783 positives of origin V/E: the edition is itself a translation into the language"
+    },
+    "n_share": {
+     "headline": {
+      "share": 0.0228,
+      "source": "combined-n.json"
+     },
+     "all_works_this_sample": {
+      "share": 0.0228,
+      "ci95": [
+       0.0139,
+       0.0329
+      ]
+     },
+     "originals_only": {
+      "share": 0.0252,
+      "ci95": [
+       0.0154,
+       0.0363
+      ],
+      "denominator_kept": 0.9083,
+      "n_positives_kept": 1.0,
+      "frame_works": 87024
+     },
+     "original_non_ephemeral": {
+      "share": 0.0459,
+      "ci95": [
+       0.0268,
+       0.069
+      ],
+      "denominator_kept": 0.4401,
+      "n_positives_kept": 0.8842,
+      "frame_works": 42167
+     },
+     "interval_method": "bootstrap 5,000 over the sampled non-issue works for the kept shares, times a split-normal draw of the #783 capture-adjusted count and a split-factor bootstrap draw (combined-n.py); seed 1303"
+    }
+   },
+   "italian": {
+    "n": 1000,
+    "translation_into": {
+     "yes": 78,
+     "unclear": 10,
+     "share": 0.078,
+     "wilson95": [
+      0.0629,
+      0.0963
+     ],
+     "share_counting_unclear_as_yes": 0.088
+    },
+    "ephemeral": {
+     "yes": 412,
+     "unclear": 0,
+     "share": 0.412,
+     "wilson95": [
+      0.3819,
+      0.4428
+     ],
+     "share_counting_unclear_as_yes": 0.412
+    },
+    "translation_or_ephemeral": {
+     "yes": 484,
+     "share": 0.484,
+     "wilson95": [
+      0.4531,
+      0.515
+     ]
+    },
+    "ephemeral_kinds": {
+     "ordinance/placard/edict": 162,
+     "other": 89,
+     "occasional verse": 68,
+     "under-8-leaves": 44,
+     "funeral or occasional sermon": 23,
+     "broadsheet": 16,
+     "almanac": 8,
+     "thesis/disputation": 2
+    },
+    "translation_sources": {
+     "latin": 37,
+     "spanish": 20,
+     "french": 14,
+     "english": 2,
+     "german": 2,
+     "italian": 1,
+     "arabic": 1,
+     "arabic, persian, turkish": 1
+    },
+    "n_positives": {
+     "n": 17,
+     "tagged_translation_into": [],
+     "tagged_ephemeral": [],
+     "tagged_unclear": []
+    },
+    "known_translations_recall": {
+     "n": 25,
+     "tagged_yes": 22,
+     "note": "#783 positives of origin V/E: the edition is itself a translation into the language"
+    },
+    "n_share": {
+     "headline": {
+      "share": 0.0093,
+      "source": "combined-n.json"
+     },
+     "all_works_this_sample": {
+      "share": 0.0093,
+      "ci95": [
+       0.0042,
+       0.0155
+      ]
+     },
+     "originals_only": {
+      "share": 0.0099,
+      "ci95": [
+       0.0045,
+       0.0164
+      ],
+      "denominator_kept": 0.9421,
+      "n_positives_kept": 1.0,
+      "frame_works": 60880
+     },
+     "original_non_ephemeral": {
+      "share": 0.0194,
+      "ci95": [
+       0.0087,
+       0.0326
+      ],
+      "denominator_kept": 0.4803,
+      "n_positives_kept": 1.0,
+      "frame_works": 31038
+     },
+     "interval_method": "bootstrap 5,000 over the sampled non-issue works for the kept shares, times a split-normal draw of the #783 capture-adjusted count and a split-factor bootstrap draw (combined-n.py); seed 1303"
+    }
+   },
+   "spanish": {
+    "n": 1000,
+    "translation_into": {
+     "yes": 50,
+     "unclear": 14,
+     "share": 0.05,
+     "wilson95": [
+      0.0381,
+      0.0653
+     ],
+     "share_counting_unclear_as_yes": 0.064
+    },
+    "ephemeral": {
+     "yes": 444,
+     "unclear": 0,
+     "share": 0.444,
+     "wilson95": [
+      0.4135,
+      0.475
+     ],
+     "share_counting_unclear_as_yes": 0.444
+    },
+    "translation_or_ephemeral": {
+     "yes": 488,
+     "share": 0.488,
+     "wilson95": [
+      0.4571,
+      0.519
+     ]
+    },
+    "ephemeral_kinds": {
+     "other": 144,
+     "under-8-leaves": 113,
+     "ordinance/placard/edict": 92,
+     "funeral or occasional sermon": 46,
+     "broadsheet": 26,
+     "occasional verse": 16,
+     "almanac": 7
+    },
+    "translation_sources": {
+     "latin": 29,
+     "french": 7,
+     "italian": 6,
+     "greek": 5,
+     "english": 1,
+     "arabic": 1,
+     "dutch": 1
+    },
+    "n_positives": {
+     "n": 16,
+     "tagged_translation_into": [
+      "SP384"
+     ],
+     "tagged_ephemeral": [
+      "SP072",
+      "SP778"
+     ],
+     "tagged_unclear": []
+    },
+    "known_translations_recall": {
+     "n": 22,
+     "tagged_yes": 17,
+     "note": "#783 positives of origin V/E: the edition is itself a translation into the language"
+    },
+    "n_share": {
+     "headline": {
+      "share": 0.0056,
+      "source": "combined-n.json"
+     },
+     "all_works_this_sample": {
+      "share": 0.0056,
+      "ci95": [
+       0.0024,
+       0.0101
+      ]
+     },
+     "originals_only": {
+      "share": 0.0058,
+      "ci95": [
+       0.0025,
+       0.0104
+      ],
+      "denominator_kept": 0.966,
+      "n_positives_kept": 1.0,
+      "frame_works": 56515
+     },
+     "original_non_ephemeral": {
+      "share": 0.0088,
+      "ci95": [
+       0.0033,
+       0.0174
+      ],
+      "denominator_kept": 0.5036,
+      "n_positives_kept": 0.7875,
+      "frame_works": 29463
+     },
+     "interval_method": "bootstrap 5,000 over the sampled non-issue works for the kept shares, times a split-normal draw of the #783 capture-adjusted count and a split-factor bootstrap draw (combined-n.py); seed 1303"
+    }
+   },
+   "dutch": {
+    "n": 722,
+    "translation_into": {
+     "yes": 129,
+     "unclear": 42,
+     "share": 0.1787,
+     "wilson95": [
+      0.1525,
+      0.2083
+     ],
+     "share_counting_unclear_as_yes": 0.2368
+    },
+    "ephemeral": {
+     "yes": 404,
+     "unclear": 0,
+     "share": 0.5596,
+     "wilson95": [
+      0.5231,
+      0.5954
+     ],
+     "share_counting_unclear_as_yes": 0.5596
+    },
+    "translation_or_ephemeral": {
+     "yes": 484,
+     "share": 0.6704,
+     "wilson95": [
+      0.6352,
+      0.7037
+     ]
+    },
+    "ephemeral_kinds": {
+     "ordinance/placard/edict": 189,
+     "other": 85,
+     "broadsheet": 40,
+     "under-8-leaves": 37,
+     "occasional verse": 27,
+     "almanac": 15,
+     "funeral or occasional sermon": 6,
+     "thesis/disputation": 5
+    },
+    "translation_sources": {
+     "english": 36,
+     "french": 32,
+     "latin": 28,
+     "german": 10,
+     "spanish": 7,
+     "hebrew": 5,
+     "italian": 5,
+     "greek": 3,
+     "hebrew and greek": 1,
+     "persian": 1,
+     "greek, hebrew": 1
+    },
+    "n_positives": {
+     "n": 10,
+     "tagged_translation_into": [],
+     "tagged_ephemeral": [
+      "DU523",
+      "DU622",
+      "DU888"
+     ],
+     "tagged_unclear": []
+    },
+    "known_translations_recall": {
+     "n": 62,
+     "tagged_yes": 57,
+     "note": "#783 positives of origin V/E: the edition is itself a translation into the language"
+    },
+    "n_share": {
+     "headline": {
+      "share": 0.0126,
+      "source": "combined-n.json"
+     },
+     "all_works_this_sample": {
+      "share": 0.0126,
+      "ci95": [
+       0.0054,
+       0.0244
+      ]
+     },
+     "originals_only": {
+      "share": 0.0148,
+      "ci95": [
+       0.0063,
+       0.0288
+      ],
+      "denominator_kept": 0.8484,
+      "n_positives_kept": 1.0,
+      "frame_works": 40065
+     },
+     "original_non_ephemeral": {
+      "share": 0.0327,
+      "ci95": [
+       0.0119,
+       0.0682
+      ],
+      "denominator_kept": 0.3022,
+      "n_positives_kept": 0.788,
+      "frame_works": 14272
+     },
+     "interval_method": "bootstrap 5,000 over the sampled non-issue works for the kept shares, times a split-normal draw of the #783 capture-adjusted count and a split-factor bootstrap draw (combined-n.py); seed 1303"
+    }
+   }
+  },
+  "nov-832-latin": {
+   "latin": {
+    "n": 1918,
+    "translation_into": {
+     "yes": 80,
+     "unclear": 11,
+     "share": 0.0417,
+     "wilson95": [
+      0.0336,
+      0.0516
+     ],
+     "share_counting_unclear_as_yes": 0.0474
+    },
+    "ephemeral": {
+     "yes": 752,
+     "unclear": 0,
+     "share": 0.3921,
+     "wilson95": [
+      0.3705,
+      0.4141
+     ],
+     "share_counting_unclear_as_yes": 0.3921
+    },
+    "translation_or_ephemeral": {
+     "yes": 826,
+     "share": 0.4307,
+     "wilson95": [
+      0.4087,
+      0.4529
+     ]
+    },
+    "ephemeral_kinds": {
+     "thesis/disputation": 310,
+     "occasional verse": 190,
+     "funeral or occasional sermon": 63,
+     "under-8-leaves": 54,
+     "ordinance/placard/edict": 45,
+     "other": 41,
+     "broadsheet": 37,
+     "almanac": 12
+    },
+    "translation_sources": {
+     "greek": 40,
+     "hebrew": 14,
+     "italian": 7,
+     "german": 4,
+     "english": 3,
+     "arabic": 2,
+     "dutch": 2,
+     "spanish": 2,
+     "hebrew and greek": 2,
+     "hebrew, greek": 1,
+     "french": 1,
+     "swedish": 1,
+     "polish": 1
+    },
+    "n_positives": {
+     "n": 48,
+     "tagged_translation_into": [
+      "L0622",
+      "L0736"
+     ],
+     "tagged_ephemeral": [
+      "L0536",
+      "L0800"
+     ],
+     "tagged_unclear": []
+    },
+    "n_share": {
+     "headline": {
+      "share": 0.0159,
+      "source": "combined-n.json"
+     },
+     "all_works_this_sample": {
+      "share": 0.0159,
+      "ci95": [
+       0.0105,
+       0.022
+      ]
+     },
+     "originals_only": {
+      "share": 0.0164,
+      "ci95": [
+       0.0109,
+       0.0227
+      ],
+      "denominator_kept": 0.9708,
+      "n_positives_kept": 1.0,
+      "frame_works": 258798
+     },
+     "original_non_ephemeral": {
+      "share": 0.0304,
+      "ci95": [
+       0.0198,
+       0.042
+      ],
+      "denominator_kept": 0.4783,
+      "n_positives_kept": 0.9136,
+      "frame_works": 127520
+     },
+     "interval_method": "bootstrap 5,000 over the 832 well-posed clusters, numerator and denominator together; seed 1303"
+    }
+   }
+  },
+  "june-latin": {
+   "latin": {
+    "n": 1000,
+    "translation_into_share_weighted": 0.0664,
+    "ephemeral_share_weighted": 0.3709
+   }
+  },
+  "nov-832-vern": {
+   "german": {
+    "n": 346,
+    "translation_into": {
+     "yes": 23,
+     "unclear": 6,
+     "share": 0.0665,
+     "wilson95": [
+      0.0447,
+      0.0978
+     ],
+     "share_counting_unclear_as_yes": 0.0838
+    },
+    "ephemeral": {
+     "yes": 212,
+     "unclear": 0,
+     "share": 0.6127,
+     "wilson95": [
+      0.5604,
+      0.6625
+     ],
+     "share_counting_unclear_as_yes": 0.6127
+    },
+    "translation_or_ephemeral": {
+     "yes": 230,
+     "share": 0.6647,
+     "wilson95": [
+      0.6134,
+      0.7124
+     ]
+    },
+    "ephemeral_kinds": {
+     "funeral or occasional sermon": 76,
+     "other": 40,
+     "occasional verse": 37,
+     "ordinance/placard/edict": 24,
+     "under-8-leaves": 14,
+     "broadsheet": 12,
+     "almanac": 9
+    },
+    "translation_sources": {
+     "latin": 10,
+     "french": 5,
+     "dutch": 3,
+     "hebrew": 2,
+     "greek": 2,
+     "english": 1
+    }
+   },
+   "french": {
+    "n": 242,
+    "translation_into": {
+     "yes": 23,
+     "unclear": 9,
+     "share": 0.095,
+     "wilson95": [
+      0.0642,
+      0.1386
+     ],
+     "share_counting_unclear_as_yes": 0.1322
+    },
+    "ephemeral": {
+     "yes": 116,
+     "unclear": 0,
+     "share": 0.4793,
+     "wilson95": [
+      0.4172,
+      0.5421
+     ],
+     "share_counting_unclear_as_yes": 0.4793
+    },
+    "translation_or_ephemeral": {
+     "yes": 135,
+     "share": 0.5579,
+     "wilson95": [
+      0.4949,
+      0.619
+     ]
+    },
+    "ephemeral_kinds": {
+     "ordinance/placard/edict": 54,
+     "other": 29,
+     "under-8-leaves": 18,
+     "funeral or occasional sermon": 7,
+     "broadsheet": 4,
+     "occasional verse": 3,
+     "almanac": 1
+    },
+    "translation_sources": {
+     "latin": 8,
+     "italian": 4,
+     "dutch": 3,
+     "spanish": 2,
+     "greek": 2,
+     "english": 1,
+     "hebrew": 1,
+     "german": 1,
+     "hebrew and greek": 1
+    }
+   },
+   "italian": {
+    "n": 156,
+    "translation_into": {
+     "yes": 10,
+     "unclear": 2,
+     "share": 0.0641,
+     "wilson95": [
+      0.0352,
+      0.114
+     ],
+     "share_counting_unclear_as_yes": 0.0769
+    },
+    "ephemeral": {
+     "yes": 70,
+     "unclear": 0,
+     "share": 0.4487,
+     "wilson95": [
+      0.3728,
+      0.5271
+     ],
+     "share_counting_unclear_as_yes": 0.4487
+    },
+    "translation_or_ephemeral": {
+     "yes": 80,
+     "share": 0.5128,
+     "wilson95": [
+      0.435,
+      0.59
+     ]
+    },
+    "ephemeral_kinds": {
+     "ordinance/placard/edict": 26,
+     "occasional verse": 14,
+     "other": 13,
+     "under-8-leaves": 10,
+     "funeral or occasional sermon": 4,
+     "almanac": 2,
+     "broadsheet": 1
+    },
+    "translation_sources": {
+     "latin": 7,
+     "greek": 2,
+     "french": 1
+    }
+   },
+   "spanish": {
+    "n": 135,
+    "translation_into": {
+     "yes": 7,
+     "unclear": 2,
+     "share": 0.0519,
+     "wilson95": [
+      0.0253,
+      0.1032
+     ],
+     "share_counting_unclear_as_yes": 0.0667
+    },
+    "ephemeral": {
+     "yes": 62,
+     "unclear": 0,
+     "share": 0.4593,
+     "wilson95": [
+      0.3775,
+      0.5433
+     ],
+     "share_counting_unclear_as_yes": 0.4593
+    },
+    "translation_or_ephemeral": {
+     "yes": 68,
+     "share": 0.5037,
+     "wilson95": [
+      0.4204,
+      0.5868
+     ]
+    },
+    "ephemeral_kinds": {
+     "under-8-leaves": 19,
+     "other": 19,
+     "ordinance/placard/edict": 12,
+     "funeral or occasional sermon": 9,
+     "broadsheet": 3
+    },
+    "translation_sources": {
+     "italian": 4,
+     "latin": 2,
+     "hebrew": 1
+    }
+   },
+   "dutch": {
+    "n": 121,
+    "translation_into": {
+     "yes": 17,
+     "unclear": 3,
+     "share": 0.1405,
+     "wilson95": [
+      0.0896,
+      0.2135
+     ],
+     "share_counting_unclear_as_yes": 0.1653
+    },
+    "ephemeral": {
+     "yes": 65,
+     "unclear": 0,
+     "share": 0.5372,
+     "wilson95": [
+      0.4486,
+      0.6235
+     ],
+     "share_counting_unclear_as_yes": 0.5372
+    },
+    "translation_or_ephemeral": {
+     "yes": 77,
+     "share": 0.6364,
+     "wilson95": [
+      0.5477,
+      0.7167
+     ]
+    },
+    "ephemeral_kinds": {
+     "ordinance/placard/edict": 29,
+     "other": 12,
+     "broadsheet": 7,
+     "occasional verse": 7,
+     "funeral or occasional sermon": 4,
+     "under-8-leaves": 3,
+     "almanac": 3
+    },
+    "translation_sources": {
+     "latin": 6,
+     "french": 5,
+     "english": 3,
+     "german": 1,
+     "spanish": 1,
+     "italian": 1
+    }
+   }
+  }
+ },
+ "first_pass_model": "haiku",
+ "first_pass_agreement": {
+  "nov-783:dutch": {
+   "n": 722,
+   "translation_into": 652,
+   "ephemeral": 698,
+   "translation_into_agree": 0.903,
+   "ephemeral_agree": 0.967
+  },
+  "nov-783:french": {
+   "n": 851,
+   "translation_into": 799,
+   "ephemeral": 786,
+   "translation_into_agree": 0.939,
+   "ephemeral_agree": 0.924
+  },
+  "nov-783:german": {
+   "n": 686,
+   "translation_into": 662,
+   "ephemeral": 665,
+   "translation_into_agree": 0.965,
+   "ephemeral_agree": 0.969
+  },
+  "nov-783:italian": {
+   "n": 1000,
+   "translation_into": 970,
+   "ephemeral": 968,
+   "translation_into_agree": 0.97,
+   "ephemeral_agree": 0.968
+  },
+  "nov-783:spanish": {
+   "n": 1000,
+   "translation_into": 974,
+   "ephemeral": 913,
+   "translation_into_agree": 0.974,
+   "ephemeral_agree": 0.913
+  },
+  "nov-832-vern:dutch": {
+   "n": 121,
+   "translation_into": 110,
+   "ephemeral": 119,
+   "translation_into_agree": 0.909,
+   "ephemeral_agree": 0.983
+  },
+  "nov-832-vern:french": {
+   "n": 242,
+   "translation_into": 227,
+   "ephemeral": 224,
+   "translation_into_agree": 0.938,
+   "ephemeral_agree": 0.926
+  },
+  "nov-832-vern:german": {
+   "n": 346,
+   "translation_into": 324,
+   "ephemeral": 335,
+   "translation_into_agree": 0.936,
+   "ephemeral_agree": 0.968
+  },
+  "nov-832-vern:italian": {
+   "n": 156,
+   "translation_into": 146,
+   "ephemeral": 150,
+   "translation_into_agree": 0.936,
+   "ephemeral_agree": 0.962
+  },
+  "nov-832-vern:spanish": {
+   "n": 135,
+   "translation_into": 133,
+   "ephemeral": 129,
+   "translation_into_agree": 0.985,
+   "ephemeral_agree": 0.956
+  },
+  "june-latin:latin": {
+   "n": 1000,
+   "translation_into": 970,
+   "ephemeral": 987,
+   "translation_into_agree": 0.97,
+   "ephemeral_agree": 0.987
+  },
+  "nov-832-latin:latin": {
+   "n": 2000,
+   "translation_into": 1942,
+   "ephemeral": 1931,
+   "translation_into_agree": 0.971,
+   "ephemeral_agree": 0.966
+  }
+ },
+ "sonnet_tiebreaks": 694,
+ "opus_spot_check": {
+  "final": {
+   "dutch": {
+    "translation_into": {
+     "n": 47,
+     "err": 0,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 0,
+     "model_unclear": 0,
+     "error_rate": 0.0,
+     "error_rate_wilson95": [
+      0.0,
+      0.0756
+     ]
+    },
+    "ephemeral": {
+     "n": 50,
+     "err": 1,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 1,
+     "model_unclear": 0,
+     "error_rate": 0.02,
+     "error_rate_wilson95": [
+      0.0035,
+      0.105
+     ]
+    },
+    "shares_on_spot_sample": {
+     "translation_into": {
+      "opus": 0.24,
+      "model": 0.24
+     },
+     "ephemeral": {
+      "opus": 0.5,
+      "model": 0.48
+     }
+    }
+   },
+   "french": {
+    "translation_into": {
+     "n": 47,
+     "err": 2,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 1,
+     "model_unclear": 1,
+     "error_rate": 0.043,
+     "error_rate_wilson95": [
+      0.0117,
+      0.1425
+     ]
+    },
+    "ephemeral": {
+     "n": 50,
+     "err": 3,
+     "model_yes_opus_no": 2,
+     "model_no_opus_yes": 1,
+     "model_unclear": 0,
+     "error_rate": 0.06,
+     "error_rate_wilson95": [
+      0.0206,
+      0.1622
+     ]
+    },
+    "shares_on_spot_sample": {
+     "translation_into": {
+      "opus": 0.24,
+      "model": 0.22
+     },
+     "ephemeral": {
+      "opus": 0.42,
+      "model": 0.44
+     }
+    }
+   },
+   "german": {
+    "translation_into": {
+     "n": 49,
+     "err": 3,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 2,
+     "model_unclear": 1,
+     "error_rate": 0.061,
+     "error_rate_wilson95": [
+      0.021,
+      0.1652
+     ]
+    },
+    "ephemeral": {
+     "n": 50,
+     "err": 3,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 3,
+     "model_unclear": 0,
+     "error_rate": 0.06,
+     "error_rate_wilson95": [
+      0.0206,
+      0.1622
+     ]
+    },
+    "shares_on_spot_sample": {
+     "translation_into": {
+      "opus": 0.14,
+      "model": 0.1
+     },
+     "ephemeral": {
+      "opus": 0.72,
+      "model": 0.66
+     }
+    }
+   },
+   "italian": {
+    "translation_into": {
+     "n": 49,
+     "err": 1,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 1,
+     "model_unclear": 0,
+     "error_rate": 0.02,
+     "error_rate_wilson95": [
+      0.0036,
+      0.1069
+     ]
+    },
+    "ephemeral": {
+     "n": 50,
+     "err": 2,
+     "model_yes_opus_no": 2,
+     "model_no_opus_yes": 0,
+     "model_unclear": 0,
+     "error_rate": 0.04,
+     "error_rate_wilson95": [
+      0.011,
+      0.1346
+     ]
+    },
+    "shares_on_spot_sample": {
+     "translation_into": {
+      "opus": 0.1,
+      "model": 0.08
+     },
+     "ephemeral": {
+      "opus": 0.36,
+      "model": 0.4
+     }
+    }
+   },
+   "spanish": {
+    "translation_into": {
+     "n": 49,
+     "err": 1,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 1,
+     "model_unclear": 0,
+     "error_rate": 0.02,
+     "error_rate_wilson95": [
+      0.0036,
+      0.1069
+     ]
+    },
+    "ephemeral": {
+     "n": 50,
+     "err": 5,
+     "model_yes_opus_no": 3,
+     "model_no_opus_yes": 2,
+     "model_unclear": 0,
+     "error_rate": 0.1,
+     "error_rate_wilson95": [
+      0.0435,
+      0.2136
+     ]
+    },
+    "shares_on_spot_sample": {
+     "translation_into": {
+      "opus": 0.02,
+      "model": 0.02
+     },
+     "ephemeral": {
+      "opus": 0.44,
+      "model": 0.46
+     }
+    }
+   },
+   "latin": {
+    "translation_into": {
+     "n": 50,
+     "err": 1,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 1,
+     "model_unclear": 0,
+     "error_rate": 0.02,
+     "error_rate_wilson95": [
+      0.0035,
+      0.105
+     ]
+    },
+    "ephemeral": {
+     "n": 50,
+     "err": 2,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 2,
+     "model_unclear": 0,
+     "error_rate": 0.04,
+     "error_rate_wilson95": [
+      0.011,
+      0.1346
+     ]
+    },
+    "shares_on_spot_sample": {
+     "translation_into": {
+      "opus": 0.08,
+      "model": 0.06
+     },
+     "ephemeral": {
+      "opus": 0.36,
+      "model": 0.32
+     }
+    }
+   }
+  },
+  "pass_a": {
+   "dutch": {
+    "translation_into": {
+     "n": 47,
+     "err": 2,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 1,
+     "model_unclear": 1,
+     "error_rate": 0.043,
+     "error_rate_wilson95": [
+      0.0117,
+      0.1425
+     ]
+    },
+    "ephemeral": {
+     "n": 50,
+     "err": 2,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 2,
+     "model_unclear": 0,
+     "error_rate": 0.04,
+     "error_rate_wilson95": [
+      0.011,
+      0.1346
+     ]
+    },
+    "shares_on_spot_sample": {
+     "translation_into": {
+      "opus": 0.24,
+      "model": 0.2
+     },
+     "ephemeral": {
+      "opus": 0.5,
+      "model": 0.46
+     }
+    }
+   },
+   "french": {
+    "translation_into": {
+     "n": 47,
+     "err": 3,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 1,
+     "model_unclear": 2,
+     "error_rate": 0.064,
+     "error_rate_wilson95": [
+      0.0219,
+      0.1716
+     ]
+    },
+    "ephemeral": {
+     "n": 50,
+     "err": 7,
+     "model_yes_opus_no": 2,
+     "model_no_opus_yes": 5,
+     "model_unclear": 0,
+     "error_rate": 0.14,
+     "error_rate_wilson95": [
+      0.0695,
+      0.2619
+     ]
+    },
+    "shares_on_spot_sample": {
+     "translation_into": {
+      "opus": 0.24,
+      "model": 0.22
+     },
+     "ephemeral": {
+      "opus": 0.42,
+      "model": 0.36
+     }
+    }
+   },
+   "german": {
+    "translation_into": {
+     "n": 49,
+     "err": 4,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 2,
+     "model_unclear": 2,
+     "error_rate": 0.082,
+     "error_rate_wilson95": [
+      0.0322,
+      0.1919
+     ]
+    },
+    "ephemeral": {
+     "n": 50,
+     "err": 3,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 3,
+     "model_unclear": 0,
+     "error_rate": 0.06,
+     "error_rate_wilson95": [
+      0.0206,
+      0.1622
+     ]
+    },
+    "shares_on_spot_sample": {
+     "translation_into": {
+      "opus": 0.14,
+      "model": 0.1
+     },
+     "ephemeral": {
+      "opus": 0.72,
+      "model": 0.66
+     }
+    }
+   },
+   "italian": {
+    "translation_into": {
+     "n": 49,
+     "err": 1,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 0,
+     "model_unclear": 1,
+     "error_rate": 0.02,
+     "error_rate_wilson95": [
+      0.0036,
+      0.1069
+     ]
+    },
+    "ephemeral": {
+     "n": 50,
+     "err": 2,
+     "model_yes_opus_no": 2,
+     "model_no_opus_yes": 0,
+     "model_unclear": 0,
+     "error_rate": 0.04,
+     "error_rate_wilson95": [
+      0.011,
+      0.1346
+     ]
+    },
+    "shares_on_spot_sample": {
+     "translation_into": {
+      "opus": 0.1,
+      "model": 0.08
+     },
+     "ephemeral": {
+      "opus": 0.36,
+      "model": 0.4
+     }
+    }
+   },
+   "spanish": {
+    "translation_into": {
+     "n": 49,
+     "err": 2,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 1,
+     "model_unclear": 1,
+     "error_rate": 0.041,
+     "error_rate_wilson95": [
+      0.0113,
+      0.1371
+     ]
+    },
+    "ephemeral": {
+     "n": 50,
+     "err": 5,
+     "model_yes_opus_no": 3,
+     "model_no_opus_yes": 2,
+     "model_unclear": 0,
+     "error_rate": 0.1,
+     "error_rate_wilson95": [
+      0.0435,
+      0.2136
+     ]
+    },
+    "shares_on_spot_sample": {
+     "translation_into": {
+      "opus": 0.02,
+      "model": 0.02
+     },
+     "ephemeral": {
+      "opus": 0.44,
+      "model": 0.46
+     }
+    }
+   },
+   "latin": {
+    "translation_into": {
+     "n": 50,
+     "err": 1,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 1,
+     "model_unclear": 0,
+     "error_rate": 0.02,
+     "error_rate_wilson95": [
+      0.0035,
+      0.105
+     ]
+    },
+    "ephemeral": {
+     "n": 50,
+     "err": 2,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 2,
+     "model_unclear": 0,
+     "error_rate": 0.04,
+     "error_rate_wilson95": [
+      0.011,
+      0.1346
+     ]
+    },
+    "shares_on_spot_sample": {
+     "translation_into": {
+      "opus": 0.08,
+      "model": 0.06
+     },
+     "ephemeral": {
+      "opus": 0.36,
+      "model": 0.32
+     }
+    }
+   }
+  },
+  "pass_b": {
+   "dutch": {
+    "translation_into": {
+     "n": 47,
+     "err": 3,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 0,
+     "model_unclear": 3,
+     "error_rate": 0.064,
+     "error_rate_wilson95": [
+      0.0219,
+      0.1716
+     ]
+    },
+    "ephemeral": {
+     "n": 50,
+     "err": 4,
+     "model_yes_opus_no": 3,
+     "model_no_opus_yes": 1,
+     "model_unclear": 0,
+     "error_rate": 0.08,
+     "error_rate_wilson95": [
+      0.0315,
+      0.1884
+     ]
+    },
+    "shares_on_spot_sample": {
+     "translation_into": {
+      "opus": 0.24,
+      "model": 0.2
+     },
+     "ephemeral": {
+      "opus": 0.5,
+      "model": 0.54
+     }
+    }
+   },
+   "french": {
+    "translation_into": {
+     "n": 47,
+     "err": 2,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 0,
+     "model_unclear": 2,
+     "error_rate": 0.043,
+     "error_rate_wilson95": [
+      0.0117,
+      0.1425
+     ]
+    },
+    "ephemeral": {
+     "n": 50,
+     "err": 5,
+     "model_yes_opus_no": 3,
+     "model_no_opus_yes": 2,
+     "model_unclear": 0,
+     "error_rate": 0.1,
+     "error_rate_wilson95": [
+      0.0435,
+      0.2136
+     ]
+    },
+    "shares_on_spot_sample": {
+     "translation_into": {
+      "opus": 0.24,
+      "model": 0.22
+     },
+     "ephemeral": {
+      "opus": 0.42,
+      "model": 0.44
+     }
+    }
+   },
+   "german": {
+    "translation_into": {
+     "n": 49,
+     "err": 4,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 2,
+     "model_unclear": 2,
+     "error_rate": 0.082,
+     "error_rate_wilson95": [
+      0.0322,
+      0.1919
+     ]
+    },
+    "ephemeral": {
+     "n": 50,
+     "err": 1,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 1,
+     "model_unclear": 0,
+     "error_rate": 0.02,
+     "error_rate_wilson95": [
+      0.0035,
+      0.105
+     ]
+    },
+    "shares_on_spot_sample": {
+     "translation_into": {
+      "opus": 0.14,
+      "model": 0.1
+     },
+     "ephemeral": {
+      "opus": 0.72,
+      "model": 0.7
+     }
+    }
+   },
+   "italian": {
+    "translation_into": {
+     "n": 49,
+     "err": 1,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 1,
+     "model_unclear": 0,
+     "error_rate": 0.02,
+     "error_rate_wilson95": [
+      0.0036,
+      0.1069
+     ]
+    },
+    "ephemeral": {
+     "n": 50,
+     "err": 3,
+     "model_yes_opus_no": 3,
+     "model_no_opus_yes": 0,
+     "model_unclear": 0,
+     "error_rate": 0.06,
+     "error_rate_wilson95": [
+      0.0206,
+      0.1622
+     ]
+    },
+    "shares_on_spot_sample": {
+     "translation_into": {
+      "opus": 0.1,
+      "model": 0.08
+     },
+     "ephemeral": {
+      "opus": 0.36,
+      "model": 0.42
+     }
+    }
+   },
+   "spanish": {
+    "translation_into": {
+     "n": 49,
+     "err": 1,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 1,
+     "model_unclear": 0,
+     "error_rate": 0.02,
+     "error_rate_wilson95": [
+      0.0036,
+      0.1069
+     ]
+    },
+    "ephemeral": {
+     "n": 50,
+     "err": 10,
+     "model_yes_opus_no": 8,
+     "model_no_opus_yes": 2,
+     "model_unclear": 0,
+     "error_rate": 0.2,
+     "error_rate_wilson95": [
+      0.1124,
+      0.3304
+     ]
+    },
+    "shares_on_spot_sample": {
+     "translation_into": {
+      "opus": 0.02,
+      "model": 0.02
+     },
+     "ephemeral": {
+      "opus": 0.44,
+      "model": 0.56
+     }
+    }
+   },
+   "latin": {
+    "translation_into": {
+     "n": 50,
+     "err": 2,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 1,
+     "model_unclear": 1,
+     "error_rate": 0.04,
+     "error_rate_wilson95": [
+      0.011,
+      0.1346
+     ]
+    },
+    "ephemeral": {
+     "n": 50,
+     "err": 1,
+     "model_yes_opus_no": 0,
+     "model_no_opus_yes": 1,
+     "model_unclear": 0,
+     "error_rate": 0.02,
+     "error_rate_wilson95": [
+      0.0035,
+      0.105
+     ]
+    },
+    "shares_on_spot_sample": {
+     "translation_into": {
+      "opus": 0.08,
+      "model": 0.06
+     },
+     "ephemeral": {
+      "opus": 0.36,
+      "model": 0.34
+     }
+    }
+   }
+  }
+ },
+ "ranking": {
+  "headline": [
+   "french",
+   "latin",
+   "dutch",
+   "italian",
+   "german",
+   "spanish"
+  ],
+  "originals_only": [
+   "french",
+   "latin",
+   "dutch",
+   "italian",
+   "german",
+   "spanish"
+  ],
+  "original_non_ephemeral": [
+   "french",
+   "dutch",
+   "latin",
+   "italian",
+   "german",
+   "spanish"
+  ]
+ },
+ "french_over_german": {
+  "headline": 3.4,
+  "originals_only": 3.55,
+  "original_non_ephemeral": 2.78
+ }
+}

@@ -1,0 +1,965 @@
+{
+ "pages": 75,
+ "arms": {
+  "FABLECORR-d1": {
+   "read": 69,
+   "did_not_read": {
+    "missing": 6
+   },
+   "mcer": [
+    0.07516797512369038,
+    0.05492614933195987,
+    0.09859818461273225
+   ],
+   "out_tokens_mean": 2260.855072463768,
+   "usd_per_page": 0.1988931884057971,
+   "by_group": {
+    "early-modern": {
+     "read": 20,
+     "mcer": [
+      0.05217130631129853,
+      0.032865098402380714,
+      0.0693209132485462
+     ]
+    },
+    "english-18-19": {
+     "read": 20,
+     "mcer": [
+      0.03865920970774431,
+      0.020150580284641947,
+      0.058704164275408
+     ]
+    },
+    "medieval-latin": {
+     "read": 18,
+     "mcer": [
+      0.14560405877707494,
+      0.09249047678086461,
+      0.21310151068741917
+     ]
+    },
+    "non-latin": {
+     "read": 11,
+     "mcer": [
+      0.06810062774240269,
+      0.03990154760116337,
+      0.09493351914541459
+     ]
+    }
+   }
+  },
+  "FABLEREAD-d1": {
+   "read": 69,
+   "did_not_read": {
+    "missing": 6
+   },
+   "mcer": [
+    0.07251289316790405,
+    0.050676052589132735,
+    0.09935995857045415
+   ],
+   "out_tokens_mean": 1559.8840579710145,
+   "usd_per_page": 0.14404840579710146,
+   "by_group": {
+    "early-modern": {
+     "read": 20,
+     "mcer": [
+      0.048695490195101526,
+      0.030241910844514597,
+      0.06497957835240638
+     ]
+    },
+    "english-18-19": {
+     "read": 20,
+     "mcer": [
+      0.036465335510267614,
+      0.0180185251371568,
+      0.0567730418668595
+     ]
+    },
+    "medieval-latin": {
+     "read": 18,
+     "mcer": [
+      0.1459570167300145,
+      0.08096056872126417,
+      0.22335304253180072
+     ]
+    },
+    "non-latin": {
+     "read": 11,
+     "mcer": [
+      0.06117698303070327,
+      0.03424984020365451,
+      0.0879782728917662
+     ]
+    }
+   }
+  },
+  "OPUSCORR-d1": {
+   "read": 69,
+   "did_not_read": {
+    "missing": 6
+   },
+   "mcer": [
+    0.09086683202323968,
+    0.0642926755945881,
+    0.12255958913494804
+   ],
+   "out_tokens_mean": 2342.68115942029,
+   "usd_per_page": 0.10171391304347827,
+   "by_group": {
+    "early-modern": {
+     "read": 20,
+     "mcer": [
+      0.05479402454353777,
+      0.03379419559486144,
+      0.07411663226967558
+     ]
+    },
+    "english-18-19": {
+     "read": 20,
+     "mcer": [
+      0.039302900575824286,
+      0.020846034147128455,
+      0.05926599271973708
+     ]
+    },
+    "medieval-latin": {
+     "read": 18,
+     "mcer": [
+      0.18693359708241244,
+      0.11318708343097586,
+      0.28076431950457126
+     ]
+    },
+    "non-latin": {
+     "read": 11,
+     "mcer": [
+      0.09300619633935217,
+      0.05747609904914638,
+      0.12712295678272964
+     ]
+    }
+   }
+  },
+  "OPUSREAD-d1": {
+   "read": 67,
+   "did_not_read": {
+    "restarted": 2,
+    "missing": 6
+   },
+   "mcer": [
+    0.08418968621155536,
+    0.05914731276661963,
+    0.1151161244439212
+   ],
+   "out_tokens_mean": 1770.623188405797,
+   "usd_per_page": 0.07657492753623188,
+   "by_group": {
+    "early-modern": {
+     "read": 20,
+     "mcer": [
+      0.05221478233831942,
+      0.03197316176922769,
+      0.07006159915227797
+     ]
+    },
+    "english-18-19": {
+     "read": 20,
+     "mcer": [
+      0.038162737381045336,
+      0.020195406156772514,
+      0.05807435956293079
+     ]
+    },
+    "medieval-latin": {
+     "read": 16,
+     "mcer": [
+      0.16727029670369,
+      0.09158057519494972,
+      0.27291188376312314
+     ]
+    },
+    "non-latin": {
+     "read": 11,
+     "mcer": [
+      0.1051667122298067,
+      0.05675943948912471,
+      0.1501247570200743
+     ]
+    }
+   }
+  },
+  "stored-pro": {
+   "read": 72,
+   "did_not_read": {
+    "restarted": 3
+   },
+   "mcer": [
+    0.14060996279817464,
+    0.09604884723004688,
+    0.19230848117720012
+   ],
+   "out_tokens_mean": null,
+   "usd_per_page": null,
+   "by_group": {
+    "early-modern": {
+     "read": 20,
+     "mcer": [
+      0.0646238738121699,
+      0.03902215321692766,
+      0.08979613586220282
+     ]
+    },
+    "english-18-19": {
+     "read": 17,
+     "mcer": [
+      0.032914951197642844,
+      0.013151825935625546,
+      0.05765248264681797
+     ]
+    },
+    "medieval-latin": {
+     "read": 18,
+     "mcer": [
+      0.2947743864490456,
+      0.1771720301709545,
+      0.4433943561514119
+     ]
+    },
+    "non-latin": {
+     "read": 17,
+     "mcer": [
+      0.17446745404602523,
+      0.1090893394956111,
+      0.25142076735199365
+     ]
+    }
+   }
+  },
+  "stored-corr-opus": {
+   "read": 75,
+   "did_not_read": {},
+   "mcer": [
+    0.09631737685171987,
+    0.06883264453835827,
+    0.12924089413049517
+   ],
+   "out_tokens_mean": null,
+   "usd_per_page": 0.09473912533333333,
+   "by_group": {
+    "early-modern": {
+     "read": 20,
+     "mcer": [
+      0.05657874330279561,
+      0.03442994521178612,
+      0.07758107247232034
+     ]
+    },
+    "english-18-19": {
+     "read": 20,
+     "mcer": [
+      0.038422466980859944,
+      0.019526014358157436,
+      0.05889133799059393
+     ]
+    },
+    "medieval-latin": {
+     "read": 18,
+     "mcer": [
+      0.19925482841232467,
+      0.11624622079778231,
+      0.30700880155521276
+     ]
+    },
+    "non-latin": {
+     "read": 17,
+     "mcer": [
+      0.10218777334023739,
+      0.07029645316727894,
+      0.1358242441137943
+     ]
+    }
+   }
+  }
+ },
+ "pairs": {
+  "FABLECORR-d1 − OPUSCORR-d1": [
+   -0.015698856899549325,
+   -0.025303304869077888,
+   -0.008084663800863015,
+   69
+  ],
+  "FABLEREAD-d1 − OPUSREAD-d1": [
+   -0.019431656952762978,
+   -0.035705471796429133,
+   -0.007586643618936819,
+   67
+  ],
+  "FABLECORR-d1 − FABLEREAD-d1": [
+   0.002655081955786317,
+   -0.009657258914573048,
+   0.01142566174546705,
+   69
+  ],
+  "OPUSCORR-d1 − OPUSREAD-d1": [
+   -0.003174399349871454,
+   -0.013613473732052331,
+   0.005939238647695132,
+   67
+  ],
+  "FABLECORR-d1 − stored-pro": [
+   -0.06272682189415314,
+   -0.09759901380768629,
+   -0.032773480510721625,
+   66
+  ],
+  "OPUSCORR-d1 − stored-pro": [
+   -0.046303065044782724,
+   -0.07258684153520974,
+   -0.023358109181816175,
+   66
+  ],
+  "FABLEREAD-d1 − stored-pro": [
+   -0.06505274683827858,
+   -0.09912519456674415,
+   -0.03574461781661774,
+   66
+  ],
+  "OPUSCORR-d1 − stored-corr-opus": [
+   -0.004466875198050018,
+   -0.00918145080682225,
+   -0.0008404832360996596,
+   69
+  ]
+ },
+ "pairs_by_group": {
+  "FABLECORR-d1 − OPUSCORR-d1 | early-modern": [
+   -0.0026227182322392318,
+   -0.005795959392309716,
+   -0.00024008166857130732,
+   20
+  ],
+  "FABLECORR-d1 − OPUSCORR-d1 | english-18-19": [
+   -0.0006436908680799794,
+   -0.001874155509293975,
+   0.00021502514081888914,
+   20
+  ],
+  "FABLECORR-d1 − OPUSCORR-d1 | medieval-latin": [
+   -0.04132953830533749,
+   -0.06967112063389642,
+   -0.01833716914119466,
+   18
+  ],
+  "FABLECORR-d1 − OPUSCORR-d1 | non-latin": [
+   -0.024905568596949482,
+   -0.03791511374502991,
+   -0.011736539810588692,
+   11
+  ],
+  "FABLEREAD-d1 − OPUSREAD-d1 | early-modern": [
+   -0.003519292143217895,
+   -0.008254128439719335,
+   0.0011146670805763726,
+   20
+  ],
+  "FABLEREAD-d1 − OPUSREAD-d1 | english-18-19": [
+   -0.0016974018707777206,
+   -0.004185711093057834,
+   0.00038884286824201754,
+   20
+  ],
+  "FABLEREAD-d1 − OPUSREAD-d1 | medieval-latin": [
+   -0.044606257147816845,
+   -0.11042814005884495,
+   -0.010419183202236842,
+   16
+  ],
+  "FABLEREAD-d1 − OPUSREAD-d1 | non-latin": [
+   -0.043989729199103426,
+   -0.07473028112728806,
+   -0.013249177270918799,
+   11
+  ],
+  "FABLECORR-d1 − FABLEREAD-d1 | early-modern": [
+   0.0034758161161970043,
+   0.0007268513294170067,
+   0.005961475519962666,
+   20
+  ],
+  "FABLECORR-d1 − FABLEREAD-d1 | english-18-19": [
+   0.0021938741974766906,
+   -0.0010818122154893826,
+   0.006495184696405981,
+   20
+  ],
+  "FABLECORR-d1 − FABLEREAD-d1 | medieval-latin": [
+   -0.0003529579529395342,
+   -0.04481964729700433,
+   0.03151868134426586,
+   18
+  ],
+  "FABLECORR-d1 − FABLEREAD-d1 | non-latin": [
+   0.006923644711699415,
+   0.0024017833018791903,
+   0.014709794180019387,
+   11
+  ],
+  "OPUSCORR-d1 − OPUSREAD-d1 | early-modern": [
+   0.0025792422052183417,
+   -0.0026436687206857616,
+   0.00900279710132672,
+   20
+  ],
+  "OPUSCORR-d1 − OPUSREAD-d1 | english-18-19": [
+   0.001140163194778949,
+   -0.0015519847191974305,
+   0.004802438518438089,
+   20
+  ],
+  "OPUSCORR-d1 − OPUSREAD-d1 | medieval-latin": [
+   -0.00958169935289584,
+   -0.04995187713536842,
+   0.021335316296785128,
+   16
+  ],
+  "OPUSCORR-d1 − OPUSREAD-d1 | non-latin": [
+   -0.012160515890454525,
+   -0.03738023495916223,
+   0.012052334733527613,
+   11
+  ],
+  "FABLECORR-d1 − stored-pro | early-modern": [
+   -0.012452567500871361,
+   -0.02186649536717716,
+   -0.004748253475996181,
+   20
+  ],
+  "FABLECORR-d1 − stored-pro | english-18-19": [
+   -2.5459465219427334e-05,
+   -0.000707370320823744,
+   0.0009439136123733845,
+   17
+  ],
+  "FABLECORR-d1 − stored-pro | medieval-latin": [
+   -0.1491703276719706,
+   -0.2307015486126004,
+   -0.08253172102889388,
+   18
+  ],
+  "FABLECORR-d1 − stored-pro | non-latin": [
+   -0.1095836532720435,
+   -0.2123484131875044,
+   -0.04085542320890591,
+   11
+  ],
+  "OPUSCORR-d1 − stored-pro | early-modern": [
+   -0.00982984926863213,
+   -0.01651292213253509,
+   -0.0037224285000715166,
+   20
+  ],
+  "OPUSCORR-d1 − stored-pro | english-18-19": [
+   0.0007757548495537503,
+   -0.0005791908212395181,
+   0.002456944675203767,
+   17
+  ],
+  "OPUSCORR-d1 − stored-pro | medieval-latin": [
+   -0.10784078936663315,
+   -0.16442242716816957,
+   -0.06256303256085562,
+   18
+  ],
+  "OPUSCORR-d1 − stored-pro | non-latin": [
+   -0.08467808467509402,
+   -0.18476835737527608,
+   -0.02406077905340132,
+   11
+  ],
+  "FABLEREAD-d1 − stored-pro | early-modern": [
+   -0.015928383617068366,
+   -0.02657643266720457,
+   -0.0059849857583793254,
+   20
+  ],
+  "FABLEREAD-d1 − stored-pro | english-18-19": [
+   -0.0008600403659580598,
+   -0.003631036838542604,
+   0.0014589153881546428,
+   17
+  ],
+  "FABLEREAD-d1 − stored-pro | medieval-latin": [
+   -0.1488173697190311,
+   -0.23079224751152388,
+   -0.08450744058558186,
+   18
+  ],
+  "FABLEREAD-d1 − stored-pro | non-latin": [
+   -0.11650729798374292,
+   -0.21948321066918616,
+   -0.04950547721358086,
+   11
+  ],
+  "OPUSCORR-d1 − stored-corr-opus | early-modern": [
+   -0.0017847187592578474,
+   -0.004461297479325443,
+   0.0005987625387779024,
+   20
+  ],
+  "OPUSCORR-d1 − stored-corr-opus | english-18-19": [
+   0.0008804335949643437,
+   -0.00014241685343912742,
+   0.002252474882392045,
+   20
+  ],
+  "OPUSCORR-d1 − stored-corr-opus | medieval-latin": [
+   -0.012321231329912252,
+   -0.02804467808959676,
+   -0.0001393836945425867,
+   18
+  ],
+  "OPUSCORR-d1 − stored-corr-opus | non-latin": [
+   -0.0062133201310146,
+   -0.010440423310925762,
+   -0.000850325678048402,
+   11
+  ]
+ },
+ "page_cer": {
+  "FABLECORR-d1": {
+   "bentham-r0|096_098_003": 0.0,
+   "bentham-r0|115_067_003": 0.0046,
+   "bentham-r0|116_627_002": 0.0039,
+   "bentham-r0|115_084_001": 0.0635,
+   "bentham-r0|116_100_002": 0.0859,
+   "bentham-r0|115_008_001": 0.0,
+   "bentham-r0|116_618_001": 0.0116,
+   "bentham-r0|115_010_002": 0.003,
+   "bentham-r0|115_108_003": 0.0,
+   "bentham-r0|115_072_001": 0.0826,
+   "bentham-r0|116_405_004": 0.0022,
+   "bentham-r0|071_192_002": 0.1189,
+   "bentham-r0|115_107_001": 0.0267,
+   "bentham-r0|115_012_001": 0.0251,
+   "bentham-r0|073_073_001": 0.0014,
+   "bentham-r0|116_287_002": 0.0553,
+   "bentham-r0|115_078_002": 0.1553,
+   "bentham-r0|035_323_001": 0.0729,
+   "bentham-r0|115_101_004": 0.0,
+   "bentham-r0|096_052_003": 0.0603,
+   "cremma-medii-aevi|WettF0015/e-codices_kba-WettF0015_108v_max": 0.1472,
+   "cremma-medii-aevi|PalLat373/Biblioteca Apostolica Vaticana, ms. Cod. pal. lat. 373 - 4r": 0.1689,
+   "cremma-medii-aevi|WettF0015/e-codices_kba-WettF0015_109r_max": 0.1386,
+   "cremma-medii-aevi|CLM13027/38r": 0.1134,
+   "cremma-medii-aevi|CCCC-MSS-165/29": 0.0376,
+   "cremma-medii-aevi|BIS-193/BIS_00_00615_0448": 0.2912,
+   "cremma-medii-aevi|CCCC-MSS-165/30": 0.0624,
+   "cremma-medii-aevi|UBL758/UBL_Ms758_222r": 0.0553,
+   "cremma-medii-aevi|PalLat373/Biblioteca Apostolica Vaticana, ms. Cod. pal. lat. 373 - 3r": 0.2025,
+   "cremma-medii-aevi|Mazarine915/751063002_MSS000915_0000000_0430": 0.3704,
+   "cremma-medii-aevi|CLM13027/38v": 0.0972,
+   "cremma-medii-aevi|Egerton821/55r": 0.0609,
+   "cremma-medii-aevi|LaurentianusPluteus53.08/Plut._53.08_102v": 0.1225,
+   "cremma-medii-aevi|UBL758/UBL_Ms758_228r": 0.0169,
+   "cremma-medii-aevi|LaurentianusPluteus53.08/Plut._53.08_103r": 0.1504,
+   "cremma-medii-aevi|BIS-193/BIS_00_00615_0447": 0.3642,
+   "cremma-medii-aevi|Egerton821/55v": 0.0954,
+   "cremma-medii-aevi|Phi_10a135/6025_0009-0": 0.126,
+   "htromance-modern|bnf-français-3816/Recueil_de_lettres_originales__btv1b52507597h_15": 0.0507,
+   "htromance-modern|bnf-ms-dupuy-63/_Lettres_de_plusieurs_grands_..._btv1b53069062j3.pdf_page_4": 0.0522,
+   "htromance-modern|bnf-naf-1992/Lettres_originales_de_Madame_DE_[...]_btv1b525057373_19": 0.0822,
+   "htromance-modern|bnf-4-s-3789-(-2)/4-S-3789 (2)_f14": 0.0523,
+   "htromance-modern|bnf-français-3816/Recueil_de_lettres_originales__btv1b52507597h_29": 0.1029,
+   "htromance-modern|bnf-ms-dupuy-63/_Lettres_de_plusieurs_grands_..._btv1b53069062j2.pdf_page_3": 0.0409,
+   "htromance-modern|bnf-français-3640/Recueil_de_lettres_originales_et_[...]_btv1b525187271_99": 0.1068,
+   "htromance-modern|bnf-français-2394/Français 2394_f26": 0.0181,
+   "htromance-modern|bnf-bibliothèque-de-l'-arsenal.-ms-9314/Papiers_Tardif_1675-1786__btv1b52509569v_114": 0.0323,
+   "htromance-modern|bnf-naf-12303-#-0/Fable_autographe_de_Jean_de_..._btv1b525103983.pdf_page_3": 0.0125,
+   "htromance-modern|bnf-naf-1992/Lettres_originales_de_Madame_DE_[...]_btv1b525057373_59": 0.0622,
+   "htromance-modern|bnf-français-17217/_Livre_danticques_tirées_daprès_..._btv1b52517132k.pdf_page_9": 0.0128,
+   "htromance-modern|bnf-ms-baluze-209/bnf_ark_12148_btv1b90016228_f141": 0.1481,
+   "htromance-modern|bnf-français-2394/Français 2394_f27": 0.0091,
+   "htromance-modern|bnf-français-4108/Français 4108_f11": 0.0258,
+   "htromance-modern|bnf-français-17217/_Livre_danticques_tirées_daprès_..._btv1b52517132k.pdf_page_7": 0.0143,
+   "htromance-modern|bnf-ms-baluze-209/bnf_ark_12148_btv1b90016228_f179": 0.0346,
+   "htromance-modern|bnf-français-3640/Recueil_de_lettres_originales_et_[...]_btv1b525187271_122": 0.1032,
+   "htromance-modern|bnf-ms-picardie-13/bnf_ark_12148_btv1b100338839_f23": 0.0462,
+   "htromance-modern|bnf-français-2982/Recueil_de_lettres_et_de_[...]Soliman_I_btv1b10023857j_8": 0.0361,
+   "rasam|BULAC_MS_ARA_1977_0075": 0.0734,
+   "rasam|BULAC_MS_ARA_417_0040": 0.0236,
+   "rasam|BULAC_MS_ARA_1977_0062": 0.091,
+   "rasam|BULAC_MS_ARA_1944_0005": 0.1575,
+   "rasam|BULAC_MS_ARA_1944_0013": 0.0764,
+   "rasam|BULAC_MS_ARA_1946_0077": 0.1402,
+   "rasam|BULAC_MS_ARA_24_41491": 0.03,
+   "rasam|BULAC_MS_ARA_1946_0059": 0.0381,
+   "rasam|BULAC_MS_ARA_24_41322": 0.0749,
+   "rasam|BULAC_MS_ARA_23_42113": 0.021,
+   "rasam|BULAC_MS_ARA_23_42191": 0.023
+  },
+  "FABLEREAD-d1": {
+   "bentham-r0|096_098_003": 0.011,
+   "bentham-r0|115_067_003": 0.0046,
+   "bentham-r0|116_627_002": 0.0039,
+   "bentham-r0|115_084_001": 0.0635,
+   "bentham-r0|116_100_002": 0.0859,
+   "bentham-r0|115_008_001": 0.0,
+   "bentham-r0|116_618_001": 0.0116,
+   "bentham-r0|115_010_002": 0.003,
+   "bentham-r0|115_108_003": 0.0,
+   "bentham-r0|115_072_001": 0.0826,
+   "bentham-r0|116_405_004": 0.0022,
+   "bentham-r0|071_192_002": 0.1211,
+   "bentham-r0|115_107_001": 0.0018,
+   "bentham-r0|115_012_001": 0.0226,
+   "bentham-r0|073_073_001": 0.0014,
+   "bentham-r0|116_287_002": 0.0553,
+   "bentham-r0|115_078_002": 0.1553,
+   "bentham-r0|035_323_001": 0.0432,
+   "bentham-r0|115_101_004": 0.0,
+   "bentham-r0|096_052_003": 0.0603,
+   "cremma-medii-aevi|WettF0015/e-codices_kba-WettF0015_108v_max": 0.1126,
+   "cremma-medii-aevi|PalLat373/Biblioteca Apostolica Vaticana, ms. Cod. pal. lat. 373 - 4r": 0.3473,
+   "cremma-medii-aevi|WettF0015/e-codices_kba-WettF0015_109r_max": 0.1266,
+   "cremma-medii-aevi|CLM13027/38r": 0.1006,
+   "cremma-medii-aevi|CCCC-MSS-165/29": 0.0449,
+   "cremma-medii-aevi|BIS-193/BIS_00_00615_0448": 0.2741,
+   "cremma-medii-aevi|CCCC-MSS-165/30": 0.0699,
+   "cremma-medii-aevi|UBL758/UBL_Ms758_222r": 0.0531,
+   "cremma-medii-aevi|PalLat373/Biblioteca Apostolica Vaticana, ms. Cod. pal. lat. 373 - 3r": 0.3523,
+   "cremma-medii-aevi|Mazarine915/751063002_MSS000915_0000000_0430": 0.3018,
+   "cremma-medii-aevi|CLM13027/38v": 0.0765,
+   "cremma-medii-aevi|Egerton821/55r": 0.0592,
+   "cremma-medii-aevi|LaurentianusPluteus53.08/Plut._53.08_102v": 0.068,
+   "cremma-medii-aevi|UBL758/UBL_Ms758_228r": 0.0287,
+   "cremma-medii-aevi|LaurentianusPluteus53.08/Plut._53.08_103r": 0.0751,
+   "cremma-medii-aevi|BIS-193/BIS_00_00615_0447": 0.3628,
+   "cremma-medii-aevi|Egerton821/55v": 0.0604,
+   "cremma-medii-aevi|Phi_10a135/6025_0009-0": 0.1134,
+   "htromance-modern|bnf-français-3816/Recueil_de_lettres_originales__btv1b52507597h_15": 0.0463,
+   "htromance-modern|bnf-ms-dupuy-63/_Lettres_de_plusieurs_grands_..._btv1b53069062j3.pdf_page_4": 0.0376,
+   "htromance-modern|bnf-naf-1992/Lettres_originales_de_Madame_DE_[...]_btv1b525057373_19": 0.0756,
+   "htromance-modern|bnf-4-s-3789-(-2)/4-S-3789 (2)_f14": 0.0523,
+   "htromance-modern|bnf-français-3816/Recueil_de_lettres_originales__btv1b52507597h_29": 0.0957,
+   "htromance-modern|bnf-ms-dupuy-63/_Lettres_de_plusieurs_grands_..._btv1b53069062j2.pdf_page_3": 0.0331,
+   "htromance-modern|bnf-français-3640/Recueil_de_lettres_originales_et_[...]_btv1b525187271_99": 0.1055,
+   "htromance-modern|bnf-français-2394/Français 2394_f26": 0.0144,
+   "htromance-modern|bnf-bibliothèque-de-l'-arsenal.-ms-9314/Papiers_Tardif_1675-1786__btv1b52509569v_114": 0.0323,
+   "htromance-modern|bnf-naf-12303-#-0/Fable_autographe_de_Jean_de_..._btv1b525103983.pdf_page_3": 0.0125,
+   "htromance-modern|bnf-naf-1992/Lettres_originales_de_Madame_DE_[...]_btv1b525057373_59": 0.0733,
+   "htromance-modern|bnf-français-17217/_Livre_danticques_tirées_daprès_..._btv1b52517132k.pdf_page_9": 0.0128,
+   "htromance-modern|bnf-ms-baluze-209/bnf_ark_12148_btv1b90016228_f141": 0.133,
+   "htromance-modern|bnf-français-2394/Français 2394_f27": 0.0073,
+   "htromance-modern|bnf-français-4108/Français 4108_f11": 0.0258,
+   "htromance-modern|bnf-français-17217/_Livre_danticques_tirées_daprès_..._btv1b52517132k.pdf_page_7": 0.0125,
+   "htromance-modern|bnf-ms-baluze-209/bnf_ark_12148_btv1b90016228_f179": 0.0304,
+   "htromance-modern|bnf-français-3640/Recueil_de_lettres_originales_et_[...]_btv1b525187271_122": 0.0903,
+   "htromance-modern|bnf-ms-picardie-13/bnf_ark_12148_btv1b100338839_f23": 0.0486,
+   "htromance-modern|bnf-français-2982/Recueil_de_lettres_et_de_[...]Soliman_I_btv1b10023857j_8": 0.0346,
+   "rasam|BULAC_MS_ARA_1977_0075": 0.0687,
+   "rasam|BULAC_MS_ARA_417_0040": 0.0202,
+   "rasam|BULAC_MS_ARA_1977_0062": 0.0918,
+   "rasam|BULAC_MS_ARA_1944_0005": 0.167,
+   "rasam|BULAC_MS_ARA_1944_0013": 0.0625,
+   "rasam|BULAC_MS_ARA_1946_0077": 0.079,
+   "rasam|BULAC_MS_ARA_24_41491": 0.0339,
+   "rasam|BULAC_MS_ARA_1946_0059": 0.0505,
+   "rasam|BULAC_MS_ARA_24_41322": 0.0613,
+   "rasam|BULAC_MS_ARA_23_42113": 0.0161,
+   "rasam|BULAC_MS_ARA_23_42191": 0.0219
+  },
+  "OPUSCORR-d1": {
+   "bentham-r0|096_098_003": 0.011,
+   "bentham-r0|115_067_003": 0.0046,
+   "bentham-r0|116_627_002": 0.0039,
+   "bentham-r0|115_084_001": 0.0635,
+   "bentham-r0|116_100_002": 0.0859,
+   "bentham-r0|115_008_001": 0.0,
+   "bentham-r0|116_618_001": 0.0136,
+   "bentham-r0|115_010_002": 0.003,
+   "bentham-r0|115_108_003": 0.0,
+   "bentham-r0|115_072_001": 0.0826,
+   "bentham-r0|116_405_004": 0.0022,
+   "bentham-r0|071_192_002": 0.12,
+   "bentham-r0|115_107_001": 0.0267,
+   "bentham-r0|115_012_001": 0.0226,
+   "bentham-r0|073_073_001": 0.0014,
+   "bentham-r0|116_287_002": 0.0545,
+   "bentham-r0|115_078_002": 0.1574,
+   "bentham-r0|035_323_001": 0.0729,
+   "bentham-r0|115_101_004": 0.0,
+   "bentham-r0|096_052_003": 0.0603,
+   "cremma-medii-aevi|WettF0015/e-codices_kba-WettF0015_108v_max": 0.1746,
+   "cremma-medii-aevi|PalLat373/Biblioteca Apostolica Vaticana, ms. Cod. pal. lat. 373 - 4r": 0.2679,
+   "cremma-medii-aevi|WettF0015/e-codices_kba-WettF0015_109r_max": 0.1765,
+   "cremma-medii-aevi|CLM13027/38r": 0.1589,
+   "cremma-medii-aevi|CCCC-MSS-165/29": 0.0582,
+   "cremma-medii-aevi|BIS-193/BIS_00_00615_0448": 0.516,
+   "cremma-medii-aevi|CCCC-MSS-165/30": 0.0691,
+   "cremma-medii-aevi|UBL758/UBL_Ms758_222r": 0.0567,
+   "cremma-medii-aevi|PalLat373/Biblioteca Apostolica Vaticana, ms. Cod. pal. lat. 373 - 3r": 0.2578,
+   "cremma-medii-aevi|Mazarine915/751063002_MSS000915_0000000_0430": 0.4317,
+   "cremma-medii-aevi|CLM13027/38v": 0.1385,
+   "cremma-medii-aevi|Egerton821/55r": 0.0876,
+   "cremma-medii-aevi|LaurentianusPluteus53.08/Plut._53.08_102v": 0.1317,
+   "cremma-medii-aevi|UBL758/UBL_Ms758_228r": 0.0194,
+   "cremma-medii-aevi|LaurentianusPluteus53.08/Plut._53.08_103r": 0.157,
+   "cremma-medii-aevi|BIS-193/BIS_00_00615_0447": 0.4101,
+   "cremma-medii-aevi|Egerton821/55v": 0.0915,
+   "cremma-medii-aevi|Phi_10a135/6025_0009-0": 0.1617,
+   "htromance-modern|bnf-français-3816/Recueil_de_lettres_originales__btv1b52507597h_15": 0.0551,
+   "htromance-modern|bnf-ms-dupuy-63/_Lettres_de_plusieurs_grands_..._btv1b53069062j3.pdf_page_4": 0.0635,
+   "htromance-modern|bnf-naf-1992/Lettres_originales_de_Madame_DE_[...]_btv1b525057373_19": 0.0867,
+   "htromance-modern|bnf-4-s-3789-(-2)/4-S-3789 (2)_f14": 0.0523,
+   "htromance-modern|bnf-français-3816/Recueil_de_lettres_originales__btv1b52507597h_29": 0.0957,
+   "htromance-modern|bnf-ms-dupuy-63/_Lettres_de_plusieurs_grands_..._btv1b53069062j2.pdf_page_3": 0.0348,
+   "htromance-modern|bnf-français-3640/Recueil_de_lettres_originales_et_[...]_btv1b525187271_99": 0.1081,
+   "htromance-modern|bnf-français-2394/Français 2394_f26": 0.0199,
+   "htromance-modern|bnf-bibliothèque-de-l'-arsenal.-ms-9314/Papiers_Tardif_1675-1786__btv1b52509569v_114": 0.0323,
+   "htromance-modern|bnf-naf-12303-#-0/Fable_autographe_de_Jean_de_..._btv1b525103983.pdf_page_3": 0.0125,
+   "htromance-modern|bnf-naf-1992/Lettres_originales_de_Madame_DE_[...]_btv1b525057373_59": 0.0644,
+   "htromance-modern|bnf-français-17217/_Livre_danticques_tirées_daprès_..._btv1b52517132k.pdf_page_9": 0.0128,
+   "htromance-modern|bnf-ms-baluze-209/bnf_ark_12148_btv1b90016228_f141": 0.1566,
+   "htromance-modern|bnf-français-2394/Français 2394_f27": 0.0091,
+   "htromance-modern|bnf-français-4108/Français 4108_f11": 0.0258,
+   "htromance-modern|bnf-français-17217/_Livre_danticques_tirées_daprès_..._btv1b52517132k.pdf_page_7": 0.0143,
+   "htromance-modern|bnf-ms-baluze-209/bnf_ark_12148_btv1b90016228_f179": 0.0373,
+   "htromance-modern|bnf-français-3640/Recueil_de_lettres_originales_et_[...]_btv1b525187271_122": 0.1323,
+   "htromance-modern|bnf-ms-picardie-13/bnf_ark_12148_btv1b100338839_f23": 0.0462,
+   "htromance-modern|bnf-français-2982/Recueil_de_lettres_et_de_[...]Soliman_I_btv1b10023857j_8": 0.0361,
+   "rasam|BULAC_MS_ARA_1977_0075": 0.1266,
+   "rasam|BULAC_MS_ARA_417_0040": 0.0673,
+   "rasam|BULAC_MS_ARA_1977_0062": 0.1181,
+   "rasam|BULAC_MS_ARA_1944_0005": 0.2125,
+   "rasam|BULAC_MS_ARA_1944_0013": 0.0961,
+   "rasam|BULAC_MS_ARA_1946_0077": 0.1468,
+   "rasam|BULAC_MS_ARA_24_41491": 0.0627,
+   "rasam|BULAC_MS_ARA_1946_0059": 0.0458,
+   "rasam|BULAC_MS_ARA_24_41322": 0.0999,
+   "rasam|BULAC_MS_ARA_23_42113": 0.021,
+   "rasam|BULAC_MS_ARA_23_42191": 0.0263
+  },
+  "OPUSREAD-d1": {
+   "bentham-r0|096_098_003": 0.011,
+   "bentham-r0|115_067_003": 0.0053,
+   "bentham-r0|116_627_002": 0.0054,
+   "bentham-r0|115_084_001": 0.0628,
+   "bentham-r0|116_100_002": 0.0859,
+   "bentham-r0|115_008_001": 0.0,
+   "bentham-r0|116_618_001": 0.0262,
+   "bentham-r0|115_010_002": 0.003,
+   "bentham-r0|115_108_003": 0.0,
+   "bentham-r0|115_072_001": 0.0826,
+   "bentham-r0|116_405_004": 0.0033,
+   "bentham-r0|071_192_002": 0.12,
+   "bentham-r0|115_107_001": 0.0203,
+   "bentham-r0|115_012_001": 0.0226,
+   "bentham-r0|073_073_001": 0.0014,
+   "bentham-r0|116_287_002": 0.0478,
+   "bentham-r0|115_078_002": 0.1579,
+   "bentham-r0|035_323_001": 0.0432,
+   "bentham-r0|115_101_004": 0.0027,
+   "bentham-r0|096_052_003": 0.0619,
+   "cremma-medii-aevi|WettF0015/e-codices_kba-WettF0015_108v_max": 0.1344,
+   "cremma-medii-aevi|PalLat373/Biblioteca Apostolica Vaticana, ms. Cod. pal. lat. 373 - 4r": 0.3301,
+   "cremma-medii-aevi|WettF0015/e-codices_kba-WettF0015_109r_max": 0.1286,
+   "cremma-medii-aevi|CLM13027/38r": 0.1174,
+   "cremma-medii-aevi|CCCC-MSS-165/29": 0.0685,
+   "cremma-medii-aevi|BIS-193/BIS_00_00615_0448": 0.7037,
+   "cremma-medii-aevi|CCCC-MSS-165/30": 0.1191,
+   "cremma-medii-aevi|UBL758/UBL_Ms758_222r": 0.0467,
+   "cremma-medii-aevi|PalLat373/Biblioteca Apostolica Vaticana, ms. Cod. pal. lat. 373 - 3r": 0.3598,
+   "cremma-medii-aevi|CLM13027/38v": 0.1274,
+   "cremma-medii-aevi|Egerton821/55r": 0.0678,
+   "cremma-medii-aevi|LaurentianusPluteus53.08/Plut._53.08_102v": 0.1111,
+   "cremma-medii-aevi|UBL758/UBL_Ms758_228r": 0.032,
+   "cremma-medii-aevi|LaurentianusPluteus53.08/Plut._53.08_103r": 0.0934,
+   "cremma-medii-aevi|Egerton821/55v": 0.0691,
+   "cremma-medii-aevi|Phi_10a135/6025_0009-0": 0.1672,
+   "htromance-modern|bnf-français-3816/Recueil_de_lettres_originales__btv1b52507597h_15": 0.0419,
+   "htromance-modern|bnf-ms-dupuy-63/_Lettres_de_plusieurs_grands_..._btv1b53069062j3.pdf_page_4": 0.0498,
+   "htromance-modern|bnf-naf-1992/Lettres_originales_de_Madame_DE_[...]_btv1b525057373_19": 0.0867,
+   "htromance-modern|bnf-4-s-3789-(-2)/4-S-3789 (2)_f14": 0.0488,
+   "htromance-modern|bnf-français-3816/Recueil_de_lettres_originales__btv1b52507597h_29": 0.1329,
+   "htromance-modern|bnf-ms-dupuy-63/_Lettres_de_plusieurs_grands_..._btv1b53069062j2.pdf_page_3": 0.0348,
+   "htromance-modern|bnf-français-3640/Recueil_de_lettres_originales_et_[...]_btv1b525187271_99": 0.0854,
+   "htromance-modern|bnf-français-2394/Français 2394_f26": 0.0126,
+   "htromance-modern|bnf-bibliothèque-de-l'-arsenal.-ms-9314/Papiers_Tardif_1675-1786__btv1b52509569v_114": 0.0272,
+   "htromance-modern|bnf-naf-12303-#-0/Fable_autographe_de_Jean_de_..._btv1b525103983.pdf_page_3": 0.0143,
+   "htromance-modern|bnf-naf-1992/Lettres_originales_de_Madame_DE_[...]_btv1b525057373_59": 0.0667,
+   "htromance-modern|bnf-français-17217/_Livre_danticques_tirées_daprès_..._btv1b52517132k.pdf_page_9": 0.0128,
+   "htromance-modern|bnf-ms-baluze-209/bnf_ark_12148_btv1b90016228_f141": 0.1684,
+   "htromance-modern|bnf-français-2394/Français 2394_f27": 0.0073,
+   "htromance-modern|bnf-français-4108/Français 4108_f11": 0.0258,
+   "htromance-modern|bnf-français-17217/_Livre_danticques_tirées_daprès_..._btv1b52517132k.pdf_page_7": 0.0134,
+   "htromance-modern|bnf-ms-baluze-209/bnf_ark_12148_btv1b90016228_f179": 0.0346,
+   "htromance-modern|bnf-français-3640/Recueil_de_lettres_originales_et_[...]_btv1b525187271_122": 0.1,
+   "htromance-modern|bnf-ms-picardie-13/bnf_ark_12148_btv1b100338839_f23": 0.0403,
+   "htromance-modern|bnf-français-2982/Recueil_de_lettres_et_de_[...]Soliman_I_btv1b10023857j_8": 0.0406,
+   "rasam|BULAC_MS_ARA_1977_0075": 0.1197,
+   "rasam|BULAC_MS_ARA_417_0040": 0.064,
+   "rasam|BULAC_MS_ARA_1977_0062": 0.2437,
+   "rasam|BULAC_MS_ARA_1944_0005": 0.2389,
+   "rasam|BULAC_MS_ARA_1944_0013": 0.0822,
+   "rasam|BULAC_MS_ARA_1946_0077": 0.0667,
+   "rasam|BULAC_MS_ARA_24_41491": 0.1005,
+   "rasam|BULAC_MS_ARA_1946_0059": 0.0667,
+   "rasam|BULAC_MS_ARA_24_41322": 0.1351,
+   "rasam|BULAC_MS_ARA_23_42113": 0.0173,
+   "rasam|BULAC_MS_ARA_23_42191": 0.0219
+  },
+  "stored-pro": {
+   "bentham-r0|096_098_003": 0.0,
+   "bentham-r0|115_067_003": 0.0046,
+   "bentham-r0|116_627_002": 0.0046,
+   "bentham-r0|115_084_001": 0.0642,
+   "bentham-r0|115_008_001": 0.0,
+   "bentham-r0|116_618_001": 0.0126,
+   "bentham-r0|115_010_002": 0.003,
+   "bentham-r0|115_108_003": 0.0,
+   "bentham-r0|115_072_001": 0.0826,
+   "bentham-r0|116_405_004": 0.0022,
+   "bentham-r0|071_192_002": 0.1189,
+   "bentham-r0|115_107_001": 0.0203,
+   "bentham-r0|115_012_001": 0.0259,
+   "bentham-r0|073_073_001": 0.0042,
+   "bentham-r0|115_078_002": 0.1553,
+   "bentham-r0|115_101_004": 0.0,
+   "bentham-r0|096_052_003": 0.0611,
+   "cremma-medii-aevi|WettF0015/e-codices_kba-WettF0015_108v_max": 0.239,
+   "cremma-medii-aevi|PalLat373/Biblioteca Apostolica Vaticana, ms. Cod. pal. lat. 373 - 4r": 0.4828,
+   "cremma-medii-aevi|WettF0015/e-codices_kba-WettF0015_109r_max": 0.2642,
+   "cremma-medii-aevi|CLM13027/38r": 0.2283,
+   "cremma-medii-aevi|CCCC-MSS-165/29": 0.1141,
+   "cremma-medii-aevi|BIS-193/BIS_00_00615_0448": 0.7486,
+   "cremma-medii-aevi|CCCC-MSS-165/30": 0.0858,
+   "cremma-medii-aevi|UBL758/UBL_Ms758_222r": 0.0732,
+   "cremma-medii-aevi|PalLat373/Biblioteca Apostolica Vaticana, ms. Cod. pal. lat. 373 - 3r": 0.4241,
+   "cremma-medii-aevi|Mazarine915/751063002_MSS000915_0000000_0430": 0.7794,
+   "cremma-medii-aevi|CLM13027/38v": 0.2457,
+   "cremma-medii-aevi|Egerton821/55r": 0.1639,
+   "cremma-medii-aevi|LaurentianusPluteus53.08/Plut._53.08_102v": 0.198,
+   "cremma-medii-aevi|UBL758/UBL_Ms758_228r": 0.0202,
+   "cremma-medii-aevi|LaurentianusPluteus53.08/Plut._53.08_103r": 0.2513,
+   "cremma-medii-aevi|BIS-193/BIS_00_00615_0447": 0.6267,
+   "cremma-medii-aevi|Egerton821/55v": 0.1422,
+   "cremma-medii-aevi|Phi_10a135/6025_0009-0": 0.2183,
+   "htromance-modern|bnf-français-3816/Recueil_de_lettres_originales__btv1b52507597h_15": 0.0617,
+   "htromance-modern|bnf-ms-dupuy-63/_Lettres_de_plusieurs_grands_..._btv1b53069062j3.pdf_page_4": 0.0789,
+   "htromance-modern|bnf-naf-1992/Lettres_originales_de_Madame_DE_[...]_btv1b525057373_19": 0.0867,
+   "htromance-modern|bnf-4-s-3789-(-2)/4-S-3789 (2)_f14": 0.0523,
+   "htromance-modern|bnf-français-3816/Recueil_de_lettres_originales__btv1b52507597h_29": 0.1286,
+   "htromance-modern|bnf-ms-dupuy-63/_Lettres_de_plusieurs_grands_..._btv1b53069062j2.pdf_page_3": 0.0436,
+   "htromance-modern|bnf-français-3640/Recueil_de_lettres_originales_et_[...]_btv1b525187271_99": 0.1202,
+   "htromance-modern|bnf-français-2394/Français 2394_f26": 0.0199,
+   "htromance-modern|bnf-bibliothèque-de-l'-arsenal.-ms-9314/Papiers_Tardif_1675-1786__btv1b52509569v_114": 0.0323,
+   "htromance-modern|bnf-naf-12303-#-0/Fable_autographe_de_Jean_de_..._btv1b525103983.pdf_page_3": 0.0269,
+   "htromance-modern|bnf-naf-1992/Lettres_originales_de_Madame_DE_[...]_btv1b525057373_59": 0.0644,
+   "htromance-modern|bnf-français-17217/_Livre_danticques_tirées_daprès_..._btv1b52517132k.pdf_page_9": 0.0128,
+   "htromance-modern|bnf-ms-baluze-209/bnf_ark_12148_btv1b90016228_f141": 0.1869,
+   "htromance-modern|bnf-français-2394/Français 2394_f27": 0.02,
+   "htromance-modern|bnf-français-4108/Français 4108_f11": 0.0258,
+   "htromance-modern|bnf-français-17217/_Livre_danticques_tirées_daprès_..._btv1b52517132k.pdf_page_7": 0.0143,
+   "htromance-modern|bnf-ms-baluze-209/bnf_ark_12148_btv1b90016228_f179": 0.0373,
+   "htromance-modern|bnf-français-3640/Recueil_de_lettres_originales_et_[...]_btv1b525187271_122": 0.1903,
+   "htromance-modern|bnf-ms-picardie-13/bnf_ark_12148_btv1b100338839_f23": 0.0521,
+   "htromance-modern|bnf-français-2982/Recueil_de_lettres_et_de_[...]Soliman_I_btv1b10023857j_8": 0.0376,
+   "rasam|BULAC_MS_ARA_1977_0075": 0.1464,
+   "rasam|BULAC_MS_ARA_609_00012": 0.1911,
+   "rasam|BULAC_MS_ARA_609_00166": 0.39,
+   "rasam|BULAC_MS_ARA_417_0040": 0.0976,
+   "rasam|BULAC_MS_ARA_1977_0062": 0.1361,
+   "rasam|BULAC_MS_ARA_9_47090": 0.0902,
+   "rasam|BULAC_MS_ARA_1944_0005": 0.2558,
+   "rasam|BULAC_MS_ARA_1944_0013": 0.1748,
+   "rasam|BULAC_MS_ARA_1946_0077": 0.1958,
+   "rasam|BULAC_MS_ARA_6_49810": 0.0934,
+   "rasam|BULAC_MS_ARA_6_49803": 0.1544,
+   "rasam|BULAC_MS_ARA_9_47051": 0.0924,
+   "rasam|BULAC_MS_ARA_24_41491": 0.5614,
+   "rasam|BULAC_MS_ARA_1946_0059": 0.0734,
+   "rasam|BULAC_MS_ARA_24_41322": 0.2316,
+   "rasam|BULAC_MS_ARA_23_42113": 0.0544,
+   "rasam|BULAC_MS_ARA_23_42191": 0.0274
+  },
+  "stored-corr-opus": {
+   "bentham-r0|096_098_003": 0.0,
+   "bentham-r0|115_067_003": 0.0046,
+   "bentham-r0|116_627_002": 0.0039,
+   "bentham-r0|115_084_001": 0.0635,
+   "bentham-r0|116_100_002": 0.0859,
+   "bentham-r0|115_008_001": 0.0,
+   "bentham-r0|116_618_001": 0.0116,
+   "bentham-r0|115_010_002": 0.003,
+   "bentham-r0|115_108_003": 0.0,
+   "bentham-r0|115_072_001": 0.0826,
+   "bentham-r0|116_405_004": 0.0022,
+   "bentham-r0|071_192_002": 0.1211,
+   "bentham-r0|115_107_001": 0.0203,
+   "bentham-r0|115_012_001": 0.0226,
+   "bentham-r0|073_073_001": 0.0014,
+   "bentham-r0|116_287_002": 0.053,
+   "bentham-r0|115_078_002": 0.1595,
+   "bentham-r0|035_323_001": 0.0729,
+   "bentham-r0|115_101_004": 0.0,
+   "bentham-r0|096_052_003": 0.0603,
+   "cremma-medii-aevi|WettF0015/e-codices_kba-WettF0015_108v_max": 0.1765,
+   "cremma-medii-aevi|PalLat373/Biblioteca Apostolica Vaticana, ms. Cod. pal. lat. 373 - 4r": 0.275,
+   "cremma-medii-aevi|WettF0015/e-codices_kba-WettF0015_109r_max": 0.1735,
+   "cremma-medii-aevi|CLM13027/38r": 0.1908,
+   "cremma-medii-aevi|CCCC-MSS-165/29": 0.0722,
+   "cremma-medii-aevi|BIS-193/BIS_00_00615_0448": 0.3997,
+   "cremma-medii-aevi|CCCC-MSS-165/30": 0.0658,
+   "cremma-medii-aevi|UBL758/UBL_Ms758_222r": 0.0581,
+   "cremma-medii-aevi|PalLat373/Biblioteca Apostolica Vaticana, ms. Cod. pal. lat. 373 - 3r": 0.292,
+   "cremma-medii-aevi|Mazarine915/751063002_MSS000915_0000000_0430": 0.4576,
+   "cremma-medii-aevi|CLM13027/38v": 0.1498,
+   "cremma-medii-aevi|Egerton821/55r": 0.073,
+   "cremma-medii-aevi|LaurentianusPluteus53.08/Plut._53.08_102v": 0.137,
+   "cremma-medii-aevi|UBL758/UBL_Ms758_228r": 0.0194,
+   "cremma-medii-aevi|LaurentianusPluteus53.08/Plut._53.08_103r": 0.1283,
+   "cremma-medii-aevi|BIS-193/BIS_00_00615_0447": 0.6603,
+   "cremma-medii-aevi|Egerton821/55v": 0.1052,
+   "cremma-medii-aevi|Phi_10a135/6025_0009-0": 0.1526,
+   "htromance-modern|bnf-français-3816/Recueil_de_lettres_originales__btv1b52507597h_15": 0.0617,
+   "htromance-modern|bnf-ms-dupuy-63/_Lettres_de_plusieurs_grands_..._btv1b53069062j3.pdf_page_4": 0.0642,
+   "htromance-modern|bnf-naf-1992/Lettres_originales_de_Madame_DE_[...]_btv1b525057373_19": 0.0867,
+   "htromance-modern|bnf-4-s-3789-(-2)/4-S-3789 (2)_f14": 0.0523,
+   "htromance-modern|bnf-français-3816/Recueil_de_lettres_originales__btv1b52507597h_29": 0.1029,
+   "htromance-modern|bnf-ms-dupuy-63/_Lettres_de_plusieurs_grands_..._btv1b53069062j2.pdf_page_3": 0.0418,
+   "htromance-modern|bnf-français-3640/Recueil_de_lettres_originales_et_[...]_btv1b525187271_99": 0.1215,
+   "htromance-modern|bnf-français-2394/Français 2394_f26": 0.0199,
+   "htromance-modern|bnf-bibliothèque-de-l'-arsenal.-ms-9314/Papiers_Tardif_1675-1786__btv1b52509569v_114": 0.0323,
+   "htromance-modern|bnf-naf-12303-#-0/Fable_autographe_de_Jean_de_..._btv1b525103983.pdf_page_3": 0.0125,
+   "htromance-modern|bnf-naf-1992/Lettres_originales_de_Madame_DE_[...]_btv1b525057373_59": 0.0644,
+   "htromance-modern|bnf-français-17217/_Livre_danticques_tirées_daprès_..._btv1b52517132k.pdf_page_9": 0.0128,
+   "htromance-modern|bnf-ms-baluze-209/bnf_ark_12148_btv1b90016228_f141": 0.1481,
+   "htromance-modern|bnf-français-2394/Français 2394_f27": 0.0091,
+   "htromance-modern|bnf-français-4108/Français 4108_f11": 0.0258,
+   "htromance-modern|bnf-français-17217/_Livre_danticques_tirées_daprès_..._btv1b52517132k.pdf_page_7": 0.0143,
+   "htromance-modern|bnf-ms-baluze-209/bnf_ark_12148_btv1b90016228_f179": 0.0373,
+   "htromance-modern|bnf-français-3640/Recueil_de_lettres_originales_et_[...]_btv1b525187271_122": 0.1419,
+   "htromance-modern|bnf-ms-picardie-13/bnf_ark_12148_btv1b100338839_f23": 0.0474,
+   "htromance-modern|bnf-français-2982/Recueil_de_lettres_et_de_[...]Soliman_I_btv1b10023857j_8": 0.0346,
+   "rasam|BULAC_MS_ARA_1977_0075": 0.1202,
+   "rasam|BULAC_MS_ARA_609_00012": 0.125,
+   "rasam|BULAC_MS_ARA_609_00166": 0.2636,
+   "rasam|BULAC_MS_ARA_417_0040": 0.0572,
+   "rasam|BULAC_MS_ARA_1977_0062": 0.1244,
+   "rasam|BULAC_MS_ARA_9_47090": 0.0451,
+   "rasam|BULAC_MS_ARA_1944_0005": 0.223,
+   "rasam|BULAC_MS_ARA_1944_0013": 0.1065,
+   "rasam|BULAC_MS_ARA_1946_0077": 0.1702,
+   "rasam|BULAC_MS_ARA_6_49810": 0.0537,
+   "rasam|BULAC_MS_ARA_6_49803": 0.0905,
+   "rasam|BULAC_MS_ARA_9_47051": 0.0679,
+   "rasam|BULAC_MS_ARA_24_41491": 0.0574,
+   "rasam|BULAC_MS_ARA_1946_0059": 0.0486,
+   "rasam|BULAC_MS_ARA_24_41322": 0.1203,
+   "rasam|BULAC_MS_ARA_23_42113": 0.0383,
+   "rasam|BULAC_MS_ARA_23_42191": 0.0252
+  }
+ }
+}

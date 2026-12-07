@@ -1,0 +1,53 @@
+{
+ "generated": "2026-11-24T23:27:47.024Z",
+ "edges": {
+  "title_check_added": 4996,
+  "hi": 10536,
+  "borderline": 23249,
+  "borderline_judged": 23249,
+  "borderline_accepted": 12588,
+  "used": 28120
+ },
+ "components": {
+  "components": 8988,
+  "rule": {
+   "earliest": 3733,
+   "statement": 826,
+   "agy": 3269,
+   "ancient": 1001,
+   "composition": 159
+  },
+  "review_reason": {},
+  "versions": 11977,
+  "ancient_changed_original": 42
+ },
+ "filtered": {
+  "editions_relabelled_moved": 4688,
+  "editions_relabelled_out": 830,
+  "versions_emptied_by_relabel": 2767,
+  "components_collapsed_by_relabel": 2334,
+  "statement_relabelled": 0,
+  "title_language": 0,
+  "same_title": 175,
+  "editions_same_title": 534,
+  "serial_annual": 72,
+  "statement_title_language": 120,
+  "editions_set_aside_title_language": 0
+ },
+ "statement_only": {
+  "relations": 4187,
+  "target_only_statements_unplaced": 2389
+ },
+ "review_queue": 0,
+ "author_queue": 0,
+ "langcheck_queue": 0,
+ "era_queue": 0,
+ "title_check": {
+  "editions_flagged_read_by_agy": 11024
+ },
+ "relations": {
+  "total": 16164,
+  "matched": 11977,
+  "statement_only": 4187
+ }
+}

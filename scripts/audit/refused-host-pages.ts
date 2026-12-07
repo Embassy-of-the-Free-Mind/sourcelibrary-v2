@@ -37,7 +37,7 @@
  * Not measured: CSP `img-src` misses (a direct IIIF URL the browser blocks). That is
  * the other allowlist — .claude/docs/invariants/image-host-allowlists.md.
  *
- * EXIT CONTRACT (.claude/docs/invariants/measurement-instruments.md)
+ * EXIT CONTRACT (.claude/docs/invariants/detectors-that-file-issues.md)
  *   0  ran; no sampled page resolves to a refused proxy URL (prints sample size and
  *      the 95% upper bound on the book rate — a sample is never "clean")
  *   1  ran, found at least one

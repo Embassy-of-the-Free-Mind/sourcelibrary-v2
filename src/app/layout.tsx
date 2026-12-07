@@ -4,13 +4,12 @@ import { FEED_LINKS } from "@/lib/feed-links";
 import ConditionalFooter from "@/components/layout/ConditionalFooter";
 import Providers from "@/components/providers/Providers";
 import PageTracker from "@/components/reader/PageTracker";
+import PageMeasures from "@/components/analytics/PageMeasures";
 import BrokenImageReporter from "@/components/BrokenImageReporter";
 import SiteModeIndicator from "@/components/providers/SiteModeIndicator";
 import ClientToaster from "@/components/providers/ClientToaster";
-import CookieConsent from "@/components/providers/CookieConsent";
 import LocaleCarry from "@/components/providers/LocaleCarry";
 import HtmlLang from "@/components/providers/HtmlLang";
-import AnalyticsScripts from "@/components/providers/AnalyticsScripts";
 import EmbedLinkInterceptor from "@/components/embed/EmbedLinkInterceptor";
 import EmbedHostNavigationListener from "@/components/embed/EmbedHostNavigationListener";
 import EmbedHistoryPatch from "@/components/embed/EmbedHistoryPatch";
@@ -153,7 +152,6 @@ export default async function RootLayout({
         {FEED_LINKS.map((feed) => (
           <link key={feed.href} rel="alternate" type={feed.type} href={feed.href} title={feed.title} />
         ))}
-        {/* Analytics scripts loaded conditionally via AnalyticsScripts (consent-gated) */}
       </head>
       <body className="antialiased min-h-screen flex flex-col" suppressHydrationWarning>
         <a href="#main-content" className="skip-link">
@@ -172,11 +170,10 @@ export default async function RootLayout({
           <PageStatusBar />
         </Providers>
         <ClientToaster />
-        <CookieConsent />
         <LocaleCarry />
         <HtmlLang />
-        <AnalyticsScripts />
         <PageTracker />
+        <PageMeasures />
         <BrokenImageReporter />
         <HuntConsoleNote />
       </body>

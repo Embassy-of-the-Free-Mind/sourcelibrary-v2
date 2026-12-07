@@ -70,15 +70,16 @@ export default function TechniqueIsLocalPage() {
           </p>
           <p className="text-muted text-sm">
             Buddhaghosa, <em>Visuddhimagga</em>, ch. 8,{' '}
-            <Link href="/q/BiX2Rr6BNVhkPqpCVWX" className="text-accent-rust hover:text-accent-rust underline">
-              p. 493
-            </Link>
+            <Link href="/q/BkgjVfPL1GZCKciSHia" className="text-accent-rust hover:text-accent-rust underline">
+              p. 304
+            </Link>{' '}
+            (Pali Text Society edition, 1920)
           </p>
         </div>
 
         <p className="text-secondary leading-relaxed mb-8">
           The same manual prescribes practices by temperament (
-          <Link href="/q/BiX2Rr6BNVhkPqpCVST" className="text-accent-rust hover:text-accent-rust underline">
+          <Link href="/q/BkgjVfPL1GZCKciSHfl" className="text-accent-rust hover:text-accent-rust underline">
             breath for the deluded and the discursive, the divine abidings for the angry, foulness for
             the lustful
           </Link>

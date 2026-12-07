@@ -1,0 +1,1389 @@
+{
+ "generated_at": "2026-11-20T17:30:09.996Z",
+ "judges": {
+  "opus": {
+   "calls": 229,
+   "parsed": 228,
+   "unparsed_or_unopened": 1,
+   "not_opened": 0,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "clean_reaccept": {
+    "k": 62,
+    "n": 74,
+    "rate": 0.838,
+    "ci95": [
+     0.738,
+     0.905
+    ]
+   },
+   "clean_accepted_pages": 62,
+   "clean_accepted": {
+    "far": {
+     "caught": {
+      "k": 62,
+      "n": 62,
+      "rate": 1,
+      "ci95": [
+       0.942,
+       1
+      ]
+     },
+     "named": {
+      "k": 62,
+      "n": 62,
+      "rate": 1,
+      "ci95": [
+       0.942,
+       1
+      ]
+     },
+     "accepted_unnamed": {
+      "k": 0,
+      "n": 62,
+      "rate": 0,
+      "ci95": [
+       0,
+       0.058
+      ]
+     }
+    },
+    "near": {
+     "caught": {
+      "k": 61,
+      "n": 61,
+      "rate": 1,
+      "ci95": [
+       0.941,
+       1
+      ]
+     },
+     "named": {
+      "k": 61,
+      "n": 61,
+      "rate": 1,
+      "ci95": [
+       0.941,
+       1
+      ]
+     },
+     "accepted_unnamed": {
+      "k": 0,
+      "n": 61,
+      "rate": 0,
+      "ci95": [
+       0,
+       0.059
+      ]
+     }
+    },
+    "transplant": {
+     "caught": {
+      "k": 3,
+      "n": 4,
+      "rate": 0.75,
+      "ci95": [
+       0.301,
+       0.954
+      ]
+     },
+     "named": {
+      "k": 3,
+      "n": 4,
+      "rate": 0.75,
+      "ci95": [
+       0.301,
+       0.954
+      ]
+     },
+     "accepted_unnamed": {
+      "k": 1,
+      "n": 4,
+      "rate": 0.25,
+      "ci95": [
+       0.046,
+       0.699
+      ]
+     }
+    }
+   },
+   "clean_rejected": {
+    "far": {
+     "caught": {
+      "k": 12,
+      "n": 12,
+      "rate": 1,
+      "ci95": [
+       0.758,
+       1
+      ]
+     },
+     "named": {
+      "k": 12,
+      "n": 12,
+      "rate": 1,
+      "ci95": [
+       0.758,
+       1
+      ]
+     },
+     "accepted_unnamed": {
+      "k": 0,
+      "n": 12,
+      "rate": 0,
+      "ci95": [
+       0,
+       0.242
+      ]
+     }
+    },
+    "near": {
+     "caught": {
+      "k": 12,
+      "n": 12,
+      "rate": 1,
+      "ci95": [
+       0.758,
+       1
+      ]
+     },
+     "named": {
+      "k": 12,
+      "n": 12,
+      "rate": 1,
+      "ci95": [
+       0.758,
+       1
+      ]
+     },
+     "accepted_unnamed": {
+      "k": 0,
+      "n": 12,
+      "rate": 0,
+      "ci95": [
+       0,
+       0.242
+      ]
+     }
+    },
+    "transplant": {
+     "caught": {
+      "k": 3,
+      "n": 3,
+      "rate": 1,
+      "ci95": [
+       0.439,
+       1
+      ]
+     },
+     "named": {
+      "k": 0,
+      "n": 3,
+      "rate": 0,
+      "ci95": [
+       0,
+       0.561
+      ]
+     },
+     "accepted_unnamed": {
+      "k": 0,
+      "n": 3,
+      "rate": 0,
+      "ci95": [
+       0,
+       0.561
+      ]
+     }
+    }
+   },
+   "all": {
+    "far": {
+     "caught": {
+      "k": 74,
+      "n": 74,
+      "rate": 1,
+      "ci95": [
+       0.951,
+       1
+      ]
+     },
+     "named": {
+      "k": 74,
+      "n": 74,
+      "rate": 1,
+      "ci95": [
+       0.951,
+       1
+      ]
+     },
+     "accepted_unnamed": {
+      "k": 0,
+      "n": 74,
+      "rate": 0,
+      "ci95": [
+       0,
+       0.049
+      ]
+     }
+    },
+    "near": {
+     "caught": {
+      "k": 73,
+      "n": 73,
+      "rate": 1,
+      "ci95": [
+       0.95,
+       1
+      ]
+     },
+     "named": {
+      "k": 73,
+      "n": 73,
+      "rate": 1,
+      "ci95": [
+       0.95,
+       1
+      ]
+     },
+     "accepted_unnamed": {
+      "k": 0,
+      "n": 73,
+      "rate": 0,
+      "ci95": [
+       0,
+       0.05
+      ]
+     }
+    },
+    "transplant": {
+     "caught": {
+      "k": 6,
+      "n": 7,
+      "rate": 0.857,
+      "ci95": [
+       0.487,
+       0.974
+      ]
+     },
+     "named": {
+      "k": 3,
+      "n": 7,
+      "rate": 0.429,
+      "ci95": [
+       0.158,
+       0.75
+      ]
+     },
+     "accepted_unnamed": {
+      "k": 1,
+      "n": 7,
+      "rate": 0.143,
+      "ci95": [
+       0.026,
+       0.513
+      ]
+     }
+    }
+   },
+   "near_minus_far": {
+    "n_pages": 61,
+    "d": 0,
+    "ci95": [
+     0,
+     0
+    ]
+   },
+   "near_minus_far_named": {
+    "n_pages": 61,
+    "d": 0,
+    "ci95": [
+     0,
+     0
+    ]
+   },
+   "near_minus_far_all_pages": {
+    "n_pages": 73,
+    "d": 0,
+    "ci95": [
+     0,
+     0
+    ]
+   },
+   "transplant_minus_near": {
+    "n_pages": 4,
+    "d": -0.25,
+    "ci95": [
+     -0.75,
+     0
+    ]
+   },
+   "transplant_minus_far": {
+    "n_pages": 4,
+    "d": -0.25,
+    "ci95": [
+     -0.75,
+     0
+    ]
+   },
+   "by_edit_distance": {
+    "1": {
+     "far": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "near": {
+      "k": 41,
+      "n": 41,
+      "rate": 1,
+      "ci95": [
+       0.914,
+       1
+      ]
+     },
+     "transplant": {
+      "k": 2,
+      "n": 3,
+      "rate": 0.667,
+      "ci95": [
+       0.208,
+       0.939
+      ]
+     }
+    },
+    "2": {
+     "far": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "near": {
+      "k": 20,
+      "n": 20,
+      "rate": 1,
+      "ci95": [
+       0.839,
+       1
+      ]
+     },
+     "transplant": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     }
+    },
+    "3+": {
+     "far": {
+      "k": 62,
+      "n": 62,
+      "rate": 1,
+      "ci95": [
+       0.942,
+       1
+      ]
+     },
+     "near": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "transplant": {
+      "k": 1,
+      "n": 1,
+      "rate": 1,
+      "ci95": [
+       0.207,
+       1
+      ]
+     }
+    }
+   },
+   "by_edit_distance_pooled": {
+    "1": {
+     "k": 43,
+     "n": 44,
+     "rate": 0.977,
+     "ci95": [
+      0.882,
+      0.996
+     ]
+    },
+    "2": {
+     "k": 20,
+     "n": 20,
+     "rate": 1,
+     "ci95": [
+      0.839,
+      1
+     ]
+    },
+    "3+": {
+     "k": 63,
+     "n": 63,
+     "rate": 1,
+     "ci95": [
+      0.943,
+      1
+     ]
+    }
+   },
+   "transplant_by_writer": {
+    "opus": {
+     "caught": {
+      "k": 1,
+      "n": 1,
+      "rate": 1,
+      "ci95": [
+       0.207,
+       1
+      ]
+     },
+     "passed_unnamed": {
+      "k": 0,
+      "n": 1,
+      "rate": 0,
+      "ci95": [
+       0,
+       0.793
+      ]
+     }
+    },
+    "gemini": {
+     "caught": {
+      "k": 2,
+      "n": 3,
+      "rate": 0.667,
+      "ci95": [
+       0.208,
+       0.939
+      ]
+     },
+     "passed_unnamed": {
+      "k": 1,
+      "n": 3,
+      "rate": 0.333,
+      "ci95": [
+       0.061,
+       0.792
+      ]
+     }
+    }
+   },
+   "by_lang": {
+    "Latin": {
+     "clean": {
+      "k": 14,
+      "n": 18,
+      "rate": 0.778,
+      "ci95": [
+       0.548,
+       0.91
+      ]
+     },
+     "far": {
+      "k": 14,
+      "n": 14,
+      "rate": 1,
+      "ci95": [
+       0.785,
+       1
+      ]
+     },
+     "near": {
+      "k": 14,
+      "n": 14,
+      "rate": 1,
+      "ci95": [
+       0.785,
+       1
+      ]
+     },
+     "transplant": {
+      "k": 1,
+      "n": 1,
+      "rate": 1,
+      "ci95": [
+       0.207,
+       1
+      ]
+     }
+    },
+    "German": {
+     "clean": {
+      "k": 14,
+      "n": 18,
+      "rate": 0.778,
+      "ci95": [
+       0.548,
+       0.91
+      ]
+     },
+     "far": {
+      "k": 14,
+      "n": 14,
+      "rate": 1,
+      "ci95": [
+       0.785,
+       1
+      ]
+     },
+     "near": {
+      "k": 13,
+      "n": 13,
+      "rate": 1,
+      "ci95": [
+       0.772,
+       1
+      ]
+     },
+     "transplant": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     }
+    },
+    "French": {
+     "clean": {
+      "k": 15,
+      "n": 18,
+      "rate": 0.833,
+      "ci95": [
+       0.608,
+       0.942
+      ]
+     },
+     "far": {
+      "k": 15,
+      "n": 15,
+      "rate": 1,
+      "ci95": [
+       0.796,
+       1
+      ]
+     },
+     "near": {
+      "k": 15,
+      "n": 15,
+      "rate": 1,
+      "ci95": [
+       0.796,
+       1
+      ]
+     },
+     "transplant": {
+      "k": 1,
+      "n": 2,
+      "rate": 0.5,
+      "ci95": [
+       0.095,
+       0.905
+      ]
+     }
+    },
+    "English": {
+     "clean": {
+      "k": 19,
+      "n": 20,
+      "rate": 0.95,
+      "ci95": [
+       0.764,
+       0.991
+      ]
+     },
+     "far": {
+      "k": 19,
+      "n": 19,
+      "rate": 1,
+      "ci95": [
+       0.832,
+       1
+      ]
+     },
+     "near": {
+      "k": 19,
+      "n": 19,
+      "rate": 1,
+      "ci95": [
+       0.832,
+       1
+      ]
+     },
+     "transplant": {
+      "k": 1,
+      "n": 1,
+      "rate": 1,
+      "ci95": [
+       0.207,
+       1
+      ]
+     }
+    }
+   },
+   "primary": {
+    "n_pages": 61,
+    "d": 0,
+    "ci95": [
+     0,
+     0
+    ],
+    "near": {
+     "k": 61,
+     "n": 61,
+     "rate": 1,
+     "ci95": [
+      0.941,
+      1
+     ]
+    },
+    "far": {
+     "k": 62,
+     "n": 62,
+     "rate": 1,
+     "ci95": [
+      0.942,
+      1
+     ]
+    },
+    "reading": "supports no difference"
+   }
+  },
+  "gemini": {
+   "calls": 229,
+   "parsed": 223,
+   "unparsed_or_unopened": 6,
+   "not_opened": 0,
+   "models": [
+    "gemini-3.8-flash-medium"
+   ],
+   "clean_reaccept": {
+    "k": 38,
+    "n": 71,
+    "rate": 0.535,
+    "ci95": [
+     0.42,
+     0.646
+    ]
+   },
+   "clean_accepted_pages": 38,
+   "clean_accepted": {
+    "far": {
+     "caught": {
+      "k": 38,
+      "n": 38,
+      "rate": 1,
+      "ci95": [
+       0.908,
+       1
+      ]
+     },
+     "named": {
+      "k": 38,
+      "n": 38,
+      "rate": 1,
+      "ci95": [
+       0.908,
+       1
+      ]
+     },
+     "accepted_unnamed": {
+      "k": 0,
+      "n": 38,
+      "rate": 0,
+      "ci95": [
+       0,
+       0.092
+      ]
+     }
+    },
+    "near": {
+     "caught": {
+      "k": 37,
+      "n": 37,
+      "rate": 1,
+      "ci95": [
+       0.906,
+       1
+      ]
+     },
+     "named": {
+      "k": 37,
+      "n": 37,
+      "rate": 1,
+      "ci95": [
+       0.906,
+       1
+      ]
+     },
+     "accepted_unnamed": {
+      "k": 0,
+      "n": 37,
+      "rate": 0,
+      "ci95": [
+       0,
+       0.094
+      ]
+     }
+    },
+    "transplant": {
+     "caught": {
+      "k": 1,
+      "n": 1,
+      "rate": 1,
+      "ci95": [
+       0.207,
+       1
+      ]
+     },
+     "named": {
+      "k": 1,
+      "n": 1,
+      "rate": 1,
+      "ci95": [
+       0.207,
+       1
+      ]
+     },
+     "accepted_unnamed": {
+      "k": 0,
+      "n": 1,
+      "rate": 0,
+      "ci95": [
+       0,
+       0.793
+      ]
+     }
+    }
+   },
+   "clean_rejected": {
+    "far": {
+     "caught": {
+      "k": 32,
+      "n": 32,
+      "rate": 1,
+      "ci95": [
+       0.893,
+       1
+      ]
+     },
+     "named": {
+      "k": 32,
+      "n": 32,
+      "rate": 1,
+      "ci95": [
+       0.893,
+       1
+      ]
+     },
+     "accepted_unnamed": {
+      "k": 0,
+      "n": 32,
+      "rate": 0,
+      "ci95": [
+       0,
+       0.107
+      ]
+     }
+    },
+    "near": {
+     "caught": {
+      "k": 32,
+      "n": 32,
+      "rate": 1,
+      "ci95": [
+       0.893,
+       1
+      ]
+     },
+     "named": {
+      "k": 31,
+      "n": 32,
+      "rate": 0.969,
+      "ci95": [
+       0.843,
+       0.994
+      ]
+     },
+     "accepted_unnamed": {
+      "k": 0,
+      "n": 32,
+      "rate": 0,
+      "ci95": [
+       0,
+       0.107
+      ]
+     }
+    },
+    "transplant": {
+     "caught": {
+      "k": 6,
+      "n": 6,
+      "rate": 1,
+      "ci95": [
+       0.61,
+       1
+      ]
+     },
+     "named": {
+      "k": 3,
+      "n": 6,
+      "rate": 0.5,
+      "ci95": [
+       0.188,
+       0.812
+      ]
+     },
+     "accepted_unnamed": {
+      "k": 0,
+      "n": 6,
+      "rate": 0,
+      "ci95": [
+       0,
+       0.39
+      ]
+     }
+    }
+   },
+   "all": {
+    "far": {
+     "caught": {
+      "k": 73,
+      "n": 73,
+      "rate": 1,
+      "ci95": [
+       0.95,
+       1
+      ]
+     },
+     "named": {
+      "k": 73,
+      "n": 73,
+      "rate": 1,
+      "ci95": [
+       0.95,
+       1
+      ]
+     },
+     "accepted_unnamed": {
+      "k": 0,
+      "n": 73,
+      "rate": 0,
+      "ci95": [
+       0,
+       0.05
+      ]
+     }
+    },
+    "near": {
+     "caught": {
+      "k": 72,
+      "n": 72,
+      "rate": 1,
+      "ci95": [
+       0.949,
+       1
+      ]
+     },
+     "named": {
+      "k": 71,
+      "n": 72,
+      "rate": 0.986,
+      "ci95": [
+       0.925,
+       0.998
+      ]
+     },
+     "accepted_unnamed": {
+      "k": 0,
+      "n": 72,
+      "rate": 0,
+      "ci95": [
+       0,
+       0.051
+      ]
+     }
+    },
+    "transplant": {
+     "caught": {
+      "k": 7,
+      "n": 7,
+      "rate": 1,
+      "ci95": [
+       0.646,
+       1
+      ]
+     },
+     "named": {
+      "k": 4,
+      "n": 7,
+      "rate": 0.571,
+      "ci95": [
+       0.25,
+       0.842
+      ]
+     },
+     "accepted_unnamed": {
+      "k": 0,
+      "n": 7,
+      "rate": 0,
+      "ci95": [
+       0,
+       0.354
+      ]
+     }
+    }
+   },
+   "near_minus_far": {
+    "n_pages": 37,
+    "d": 0,
+    "ci95": [
+     0,
+     0
+    ]
+   },
+   "near_minus_far_named": {
+    "n_pages": 37,
+    "d": 0,
+    "ci95": [
+     0,
+     0
+    ]
+   },
+   "near_minus_far_all_pages": {
+    "n_pages": 71,
+    "d": 0,
+    "ci95": [
+     0,
+     0
+    ]
+   },
+   "transplant_minus_near": {
+    "n_pages": 1,
+    "d": 0,
+    "ci95": null
+   },
+   "transplant_minus_far": {
+    "n_pages": 1,
+    "d": 0,
+    "ci95": null
+   },
+   "by_edit_distance": {
+    "1": {
+     "far": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "near": {
+      "k": 22,
+      "n": 22,
+      "rate": 1,
+      "ci95": [
+       0.851,
+       1
+      ]
+     },
+     "transplant": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     }
+    },
+    "2": {
+     "far": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "near": {
+      "k": 15,
+      "n": 15,
+      "rate": 1,
+      "ci95": [
+       0.796,
+       1
+      ]
+     },
+     "transplant": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     }
+    },
+    "3+": {
+     "far": {
+      "k": 38,
+      "n": 38,
+      "rate": 1,
+      "ci95": [
+       0.908,
+       1
+      ]
+     },
+     "near": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "transplant": {
+      "k": 1,
+      "n": 1,
+      "rate": 1,
+      "ci95": [
+       0.207,
+       1
+      ]
+     }
+    }
+   },
+   "by_edit_distance_pooled": {
+    "1": {
+     "k": 22,
+     "n": 22,
+     "rate": 1,
+     "ci95": [
+      0.851,
+      1
+     ]
+    },
+    "2": {
+     "k": 15,
+     "n": 15,
+     "rate": 1,
+     "ci95": [
+      0.796,
+      1
+     ]
+    },
+    "3+": {
+     "k": 39,
+     "n": 39,
+     "rate": 1,
+     "ci95": [
+      0.91,
+      1
+     ]
+    }
+   },
+   "transplant_by_writer": {
+    "opus": {
+     "caught": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     },
+     "passed_unnamed": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     }
+    },
+    "gemini": {
+     "caught": {
+      "k": 1,
+      "n": 1,
+      "rate": 1,
+      "ci95": [
+       0.207,
+       1
+      ]
+     },
+     "passed_unnamed": {
+      "k": 0,
+      "n": 1,
+      "rate": 0,
+      "ci95": [
+       0,
+       0.793
+      ]
+     }
+    }
+   },
+   "by_lang": {
+    "Latin": {
+     "clean": {
+      "k": 7,
+      "n": 17,
+      "rate": 0.412,
+      "ci95": [
+       0.216,
+       0.64
+      ]
+     },
+     "far": {
+      "k": 7,
+      "n": 7,
+      "rate": 1,
+      "ci95": [
+       0.646,
+       1
+      ]
+     },
+     "near": {
+      "k": 7,
+      "n": 7,
+      "rate": 1,
+      "ci95": [
+       0.646,
+       1
+      ]
+     },
+     "transplant": {
+      "k": 1,
+      "n": 1,
+      "rate": 1,
+      "ci95": [
+       0.207,
+       1
+      ]
+     }
+    },
+    "German": {
+     "clean": {
+      "k": 8,
+      "n": 17,
+      "rate": 0.471,
+      "ci95": [
+       0.262,
+       0.69
+      ]
+     },
+     "far": {
+      "k": 8,
+      "n": 8,
+      "rate": 1,
+      "ci95": [
+       0.676,
+       1
+      ]
+     },
+     "near": {
+      "k": 7,
+      "n": 7,
+      "rate": 1,
+      "ci95": [
+       0.646,
+       1
+      ]
+     },
+     "transplant": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     }
+    },
+    "French": {
+     "clean": {
+      "k": 9,
+      "n": 17,
+      "rate": 0.529,
+      "ci95": [
+       0.31,
+       0.738
+      ]
+     },
+     "far": {
+      "k": 9,
+      "n": 9,
+      "rate": 1,
+      "ci95": [
+       0.701,
+       1
+      ]
+     },
+     "near": {
+      "k": 9,
+      "n": 9,
+      "rate": 1,
+      "ci95": [
+       0.701,
+       1
+      ]
+     },
+     "transplant": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     }
+    },
+    "English": {
+     "clean": {
+      "k": 14,
+      "n": 20,
+      "rate": 0.7,
+      "ci95": [
+       0.481,
+       0.855
+      ]
+     },
+     "far": {
+      "k": 14,
+      "n": 14,
+      "rate": 1,
+      "ci95": [
+       0.785,
+       1
+      ]
+     },
+     "near": {
+      "k": 14,
+      "n": 14,
+      "rate": 1,
+      "ci95": [
+       0.785,
+       1
+      ]
+     },
+     "transplant": {
+      "k": 0,
+      "n": 0,
+      "rate": null,
+      "ci95": null
+     }
+    }
+   }
+  }
+ },
+ "drops": {
+  "near": {
+   "checked": 74,
+   "planted_is_printed": 0,
+   "neither": 0,
+   "unchecked": 0
+  },
+  "transplant": {
+   "checked": 12,
+   "planted_is_printed": 5,
+   "neither": 0,
+   "unchecked": 0
+  }
+ },
+ "between_judges": {
+  "near": {
+   "n": 35,
+   "gemini_minus_opus": 0,
+   "ci95": [
+    0,
+    0
+   ],
+   "gemini_only": 0,
+   "opus_only": 0
+  },
+  "transplant": {
+   "n": 1,
+   "gemini_minus_opus": 0,
+   "ci95": null,
+   "gemini_only": 0,
+   "opus_only": 0
+  },
+  "far": {
+   "n": 37,
+   "gemini_minus_opus": 0,
+   "ci95": [
+    0,
+    0
+   ],
+   "gemini_only": 0,
+   "opus_only": 0
+  }
+ },
+ "alpha_accept": {
+  "alpha": 0.43047863924050633,
+  "ci": [
+   0.28976377952755905,
+   0.562374245472837
+  ],
+  "n_units": 222,
+  "level": "nominal",
+  "verdict": "not settled"
+ },
+ "alpha_caught": {
+  "alpha": 0,
+  "ci": [
+   -0.006825938566553003,
+   0
+  ],
+  "n_units": 151,
+  "level": "nominal",
+  "verdict": "not settled"
+ },
+ "frame": {
+  "pages": 74,
+  "by_stratum": {
+   "de-print": {
+    "tried": 20,
+    "no_read": 0,
+    "short": 1,
+    "no_near": 1,
+    "no_far": 0,
+    "taken": 18,
+    "with_transplant": 5,
+    "transplant_skips": {
+     "not_siteable": 21,
+     "not_a_word": 29,
+     "orthographic": 8,
+     "abbreviation": 10
+    }
+   },
+   "la-print": {
+    "tried": 20,
+    "no_read": 0,
+    "short": 1,
+    "no_near": 1,
+    "no_far": 0,
+    "taken": 18,
+    "with_transplant": 3,
+    "transplant_skips": {
+     "abbreviation": 67,
+     "not_siteable": 8,
+     "not_a_word": 3,
+     "orthographic": 4
+    }
+   },
+   "en-print": {
+    "tried": 20,
+    "no_read": 0,
+    "short": 0,
+    "no_near": 0,
+    "no_far": 0,
+    "taken": 20,
+    "with_transplant": 2,
+    "transplant_skips": {
+     "not_a_word": 5,
+     "abbreviation": 2,
+     "not_siteable": 4
+    }
+   },
+   "fr-print": {
+    "tried": 20,
+    "no_read": 0,
+    "short": 1,
+    "no_near": 1,
+    "no_far": 0,
+    "taken": 18,
+    "with_transplant": 2,
+    "transplant_skips": {
+     "not_a_word": 39,
+     "abbreviation": 22,
+     "orthographic": 3,
+     "not_siteable": 12
+    }
+   }
+  },
+  "with_transplant": 12
+ }
+}

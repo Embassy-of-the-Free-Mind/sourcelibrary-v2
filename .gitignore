@@ -184,3 +184,6 @@ scripts/import/*-ledger.jsonl
 __pycache__/
 *.pyc
 scripts/maintenance/output/
+
+# Scratch the worktree reaper moved out of reaped worktrees (v3#1178). Never committed.
+.claude/worktree-rescue/

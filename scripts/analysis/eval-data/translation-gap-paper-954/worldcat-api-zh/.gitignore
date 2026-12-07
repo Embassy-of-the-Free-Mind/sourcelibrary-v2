@@ -1,0 +1,2 @@
+# The unpacked search (9 MB). The .gz copy is committed; `gunzip -k` it to work.
+/queries.jsonl

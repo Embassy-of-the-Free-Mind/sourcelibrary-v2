@@ -1,0 +1,151 @@
+{
+ "book_id": "6a504b0a78825bd7fdd8d659",
+ "page_id": "6a504b0a78825bd7fdd8d66c",
+ "title": "Ioannis Francisci Pici Mirandulae de studio divinae & humanae philosophiae; libri duo",
+ "author": "Pico della Mirandola, Giovanni Francesco",
+ "year": 1510,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 0,
+  "chars": 16789,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "memoria",
+   "concept": "memory"
+  },
+  {
+   "la": "doctrina",
+   "concept": "instruction"
+  },
+  {
+   "la": "mentem",
+   "concept": "mind"
+  },
+  {
+   "la": "sapientia",
+   "concept": "wisdom"
+  },
+  {
+   "la": "resonantia",
+   "concept": "resonance"
+  }
+ ],
+ "terms": [
+  {
+   "la": "philosophia",
+   "en": "philosophy"
+  },
+  {
+   "la": "eloquentia",
+   "en": "eloquence"
+  },
+  {
+   "la": "sapientia",
+   "en": "wisdom"
+  },
+  {
+   "la": "doctrina",
+   "en": "learning"
+  },
+  {
+   "la": "intellectus",
+   "en": "intellect"
+  },
+  {
+   "la": "mens",
+   "en": "mind"
+  },
+  {
+   "la": "animus",
+   "en": "soul"
+  },
+  {
+   "la": "ratio",
+   "en": "reason"
+  },
+  {
+   "la": "scientia",
+   "en": "knowledge"
+  },
+  {
+   "la": "ingenium",
+   "en": "talent"
+  },
+  {
+   "la": "dogma",
+   "en": "doctrine"
+  },
+  {
+   "la": "haeresis",
+   "en": "heresy"
+  },
+  {
+   "la": "haereticus",
+   "en": "heretic"
+  },
+  {
+   "la": "astrologia",
+   "en": "astrology"
+  },
+  {
+   "la": "superstitio",
+   "en": "superstition"
+  },
+  {
+   "la": "contemplatio",
+   "en": "contemplation"
+  },
+  {
+   "la": "oratio",
+   "en": "prayer"
+  },
+  {
+   "la": "mysterium",
+   "en": "mystery"
+  },
+  {
+   "la": "arcanum",
+   "en": "secret"
+  },
+  {
+   "la": "theorema",
+   "en": "theorem"
+  },
+  {
+   "la": "argumentum",
+   "en": "argument"
+  },
+  {
+   "la": "argumentatio",
+   "en": "argumentation"
+  },
+  {
+   "la": "elocutio",
+   "en": "diction"
+  },
+  {
+   "la": "stilus",
+   "en": "style"
+  },
+  {
+   "la": "facundia",
+   "en": "fluency"
+  },
+  {
+   "la": "memoria",
+   "en": "memory"
+  },
+  {
+   "la": "resonantia",
+   "en": "resonance"
+  },
+  {
+   "la": "sanctimonia",
+   "en": "holiness"
+  }
+ ],
+ "at": "2026-12-04T02:07:11.446Z"
+}

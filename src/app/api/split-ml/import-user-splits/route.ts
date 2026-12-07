@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
 import { extractFeatures } from '@/lib/page-split/splitDetectionML';
 import { withAuth } from '@/lib/auth-helpers';
+import { withMasterFence } from '@/lib/master-fence';
 
 /**
  * Import existing user splits as training data
@@ -143,7 +144,7 @@ export const POST = withAuth(async (request: NextRequest) => {
         if (imageUrl.includes('archive.org') && imageUrl.includes('pct:50')) {
           imageUrl = imageUrl.replace('pct:50', 'pct:25');
         }
-        const imageResponse = await fetch(imageUrl);
+        const imageResponse = await fetch(imageUrl, withMasterFence(imageUrl)); // photo_original is often a master (#1664)
         if (!imageResponse.ok) {
           errors++;
           const br = bookResults.get(page.book_id) || { imported: 0, errors: 0 };

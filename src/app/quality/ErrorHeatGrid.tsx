@@ -1,4 +1,7 @@
-import { buildHeatGrid, MIN_BOOKS, MIN_PAGES, STEP_BOUNDS, type HeatData, type Square } from '@/lib/error-zoo-heat';
+import {
+  buildHeatGrid, squareBreakdown, squareId, squareKey, MIN_BOOKS, MIN_PAGES, STEP_BOUNDS,
+  type HeatCell, type HeatData, type Square, type SquareBreakdown, type SquareCellMap,
+} from '@/lib/error-zoo-heat';
 
 /** Colour steps, light to dark, in the page's amber scale (same family as the share bars above). */
 const STEP_CLASS = ['bg-amber-100', 'bg-amber-200', 'bg-amber-400', 'bg-amber-600', 'bg-amber-800'];
@@ -20,21 +23,54 @@ function stepLabel(i: number, bounds: number[], unit: Unit) {
 
 const sizeText = (pages: number, books?: number) => `${pages} pages${books != null ? ` from ${books} books` : ''}`;
 
-function Cell({ lang, bin, sq, what, unit }: { lang: string; bin: string; sq: Square; what: string; unit: Unit }) {
+function Cell({ lang, bin, sq, what, unit, href }: { lang: string; bin: string; sq: Square; what: string; unit: Unit; href?: string }) {
   if (sq.kind === 'empty') return <div className="h-9" aria-hidden />;
-  if (sq.kind === 'thin') {
-    return (
-      <div className="h-9 rounded-sm bg-stone-100 border border-dashed border-stone-300" title={`${lang}, ${bin}: ${sizeText(sq.pages, sq.books)}, too few for a share`} />
-    );
+  const ring = href ? ' hover:ring-2 hover:ring-stone-500 focus-visible:ring-2 focus-visible:ring-stone-700 outline-none' : '';
+  const thin = sq.kind === 'thin';
+  const title = thin
+    ? `${lang}, ${bin}: ${sizeText(sq.pages, sq.books)}, too few for a share`
+    : unit === 'share'
+      ? `${lang}, ${bin}: ${pct(sq.rate)} of ${sizeText(sq.pages, sq.books)} ${what}`
+      : `${lang}, ${bin}: ${per1k(sq.rate)} ${what}, over ${sizeText(sq.pages, sq.books)}`;
+  const className = thin
+    ? `h-9 rounded-sm bg-stone-100 border border-dashed border-stone-300 block${ring}`
+    : `h-9 rounded-sm flex items-center justify-center text-xs font-semibold tabular-nums ${STEP_CLASS[sq.step]} ${STEP_TEXT[sq.step]}${ring}`;
+  const body = thin ? null : fmt(sq.rate, unit);
+  if (href) {
+    const label = `${title}. Which router cells its pages come from`;
+    return <a href={href} className={className} title={label} aria-label={label}>{body}</a>;
   }
+  return <div className={className} title={title}>{body}</div>;
+}
+
+const n = (x: number) => x.toLocaleString('en-US');
+
+/** One square's router cells, shown under the grid when its square is clicked (:target, no script). */
+function CellsPanel({ c, b, cellLinks, closeHref }: { c: HeatCell; b: SquareBreakdown; cellLinks?: Map<string, string>; closeHref: string }) {
+  const left: string[] = [];
+  if (b.unplaced) left.push(`${n(b.unplaced)} from the ten-page check that no router cell holds (a language the router has no cell for, or text replaced since the check)`);
+  if (b.weekly) left.push(`${n(b.weekly)} from the weekly check, which is not yet tied to router cells`);
   return (
-    <div
-      className={`h-9 rounded-sm flex items-center justify-center text-xs font-semibold tabular-nums ${STEP_CLASS[sq.step]} ${STEP_TEXT[sq.step]}`}
-      title={unit === 'share'
-        ? `${lang}, ${bin}: ${pct(sq.rate)} of ${sizeText(sq.pages, sq.books)} ${what}`
-        : `${lang}, ${bin}: ${per1k(sq.rate)} ${what}, over ${sizeText(sq.pages, sq.books)}`}
-    >
-      {fmt(sq.rate, unit)}
+    <div id={squareId(c.lang, c.bin)} className="hidden target:block scroll-mt-24 mt-3 rounded-sm border border-stone-300 bg-stone-50 p-3 text-sm text-stone-700">
+      <p className="mb-2">
+        <span className="font-semibold text-stone-900">{c.lang}, {c.bin}</span>: {n(c.pages)} pages.{' '}
+        {b.placed ? `${n(b.placed)} of them come from these router cells:` : 'None of them can be placed in a router cell yet.'}
+        <a href={closeHref} className="float-right text-xs text-stone-500 hover:underline">close</a>
+      </p>
+      {b.cells.length > 0 && (
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 mb-2">
+          {b.cells.map(x => {
+            const href = cellLinks?.get(x.cell);
+            return (
+              <li key={x.cell} className="tabular-nums">
+                {href ? <a href={href} className="font-mono text-amber-800 underline decoration-amber-800/30 underline-offset-2 hover:decoration-amber-800">{x.cell}</a> : <span className="font-mono">{x.cell}</span>}
+                {' '}<span className="text-stone-500">{n(x.pages)} pages</span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      {left.length > 0 && <p className="text-xs text-stone-500">Not placed: {left.join('; ')}.</p>}
     </div>
   );
 }
@@ -44,10 +80,18 @@ function Cell({ lang, bin, sq, what, unit }: { lang: string; bin: string; sq: Sq
  * error"). unit 'per1k': each square is a rate per 1,000 words, `what` naming it ("errors that change the sense
  * per 1,000 words").
  */
-export default function ErrorHeatGrid({ data, minPages = MIN_PAGES, minBooks = MIN_BOOKS, bounds = STEP_BOUNDS, what = 'with a serious error', unit = 'share' }: {
+export default function ErrorHeatGrid({ data, minPages = MIN_PAGES, minBooks = MIN_BOOKS, bounds = STEP_BOUNDS, what = 'with a serious error', unit = 'share', squareCells, cellLinks, closeHref = '#' }: {
   data: HeatData; minPages?: number; minBooks?: number; bounds?: number[]; what?: string; unit?: Unit;
+  /** Router cells behind each square (heat-cells.mjs): squares become links to a panel listing them (#1354). */
+  squareCells?: SquareCellMap;
+  /** Router cell -> where its link goes. A cell with none is shown unlinked. */
+  cellLinks?: Map<string, string>;
+  /** Where a panel's "close" link goes: the section the grid sits in. */
+  closeHref?: string;
 }) {
   const { bins, rows } = buildHeatGrid(data, { minPages, minBooks, bounds });
+  const byKey = new Map(data.cells.map(c => [squareKey(c.lang, c.bin), c]));
+  const breakdown = (lang: string, bin: string) => (squareCells ? squareBreakdown(byKey.get(squareKey(lang, bin)), squareCells) : null);
   const hasBooks = data.cells.some(c => c.books != null);
   const cols = `minmax(5.5rem,7rem) repeat(${bins.length}, minmax(2.75rem,1fr))`;
   return (
@@ -66,7 +110,11 @@ export default function ErrorHeatGrid({ data, minPages = MIN_PAGES, minBooks = M
                 <span className="font-semibold text-stone-900">{r.lang}</span>
                 <span className="block text-xs text-stone-500">{r.pages.toLocaleString('en-US')} pages</span>
               </div>
-              {r.squares.map((sq, i) => <div key={bins[i]} role="cell"><Cell lang={r.lang} bin={bins[i]} sq={sq} what={what} unit={unit} /></div>)}
+              {r.squares.map((sq, i) => (
+                <div key={bins[i]} role="cell">
+                  <Cell lang={r.lang} bin={bins[i]} sq={sq} what={what} unit={unit} href={sq.kind !== 'empty' && breakdown(r.lang, bins[i]) ? `#${squareId(r.lang, bins[i])}` : undefined} />
+                </div>
+              ))}
             </div>
           ))}
         </div>
@@ -80,6 +128,11 @@ export default function ErrorHeatGrid({ data, minPages = MIN_PAGES, minBooks = M
           fewer than {minPages} pages{hasBooks ? ` or ${minBooks} books` : ''}
         </span>
       </p>
+      {squareCells && rows.flatMap(r => r.squares.map((sq, i) => {
+        const c = byKey.get(squareKey(r.lang, bins[i]));
+        const b = sq.kind !== 'empty' ? breakdown(r.lang, bins[i]) : null;
+        return c && b ? <CellsPanel key={squareKey(r.lang, bins[i])} c={c} b={b} cellLinks={cellLinks} closeHref={closeHref} /> : null;
+      }))}
     </div>
   );
 }

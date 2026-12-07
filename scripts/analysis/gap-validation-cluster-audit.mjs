@@ -24,6 +24,8 @@
  *         (phase 11 input, one row per USTC edition); optional --work-graph <work-graph.jsonl>
  * Writes: eval-data/gap-validation-cluster-audit.jsonl (one row per cluster; resumable)
  * Usage:  node scripts/analysis/gap-validation-cluster-audit.mjs --editions F [--work-graph F] [--concurrency 4] [--limit N]
+ *         [--frame F --out F --keys K1,K2|keys.json]   (#832: another sample, only some keys)
+ *         [--packets-out F | --packets F]   (#832: build packets here, judge elsewhere)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -44,11 +46,18 @@ const LIMIT = Number(arg('limit', 1e9));
 // gemini-script-client so thinking is off and usage is logged). On 2026-10-30 the Sonnet run stopped at
 // 131 clusters when the box's Claude account hit its weekly pace guard; flash-lite judged all 1000.
 const JUDGE = arg('judge', 'sonnet');
-const OUT = path.join(EVAL, JUDGE === 'sonnet' ? 'gap-validation-cluster-audit.jsonl' : `gap-validation-cluster-audit-${JUDGE}.jsonl`);
+// --frame / --out / --keys (#832): audit another sample's clusters (e.g. the pace supplement), or only the listed keys
+// (comma list or a JSON array file); defaults are the June frame and the June output files, unchanged.
+const OUT = arg('out') || path.join(EVAL, JUDGE === 'sonnet' ? 'gap-validation-cluster-audit.jsonl' : `gap-validation-cluster-audit-${JUDGE}.jsonl`);
+const FRAME = arg('frame') || path.join(EVAL, 'gap-validation-n250-frame.json');
+const KEYS = arg('keys') ? new Set(fs.existsSync(arg('keys')) ? JSON.parse(fs.readFileSync(arg('keys'), 'utf8')) : arg('keys').split(',')) : null;
 const MAX_MEMBERS = 15, MAX_CANDS = 30;
-if (!EDITIONS) { console.error('--editions <ustc-latin-editions.jsonl> is required'); process.exit(2); }
+// --packets-out F writes the packets still to run (JSONL) and exits; --packets F judges those packets without
+// loading --editions / --work-graph (#832: build here, judge on a box with Claude quota but not the 330 MB inputs).
+const PACKETS_IN = arg('packets'), PACKETS_OUT = arg('packets-out');
+if (!EDITIONS && !PACKETS_IN) { console.error('--editions <ustc-latin-editions.jsonl> is required'); process.exit(2); }
 
-const frame = JSON.parse(fs.readFileSync(path.join(EVAL, 'gap-validation-n250-frame.json'), 'utf8')).works;
+const frame = JSON.parse(fs.readFileSync(FRAME, 'utf8')).works.filter((w) => !KEYS || KEYS.has(w.key));
 const norm = (t) => deaccent(t || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 const prefix = (cid) => String(cid).split('::')[0];
 
@@ -60,7 +69,7 @@ async function readJsonl(f, onRow) {
 // --- clusters: members, titles, author key ---
 const byCid = new Map();          // cid -> { titles: Map(normTitle -> {title,n,years}), n, sns: [] }
 const cidOfSn = new Map();
-await readJsonl(EDITIONS, (e) => {
+if (!PACKETS_IN) await readJsonl(EDITIONS, (e) => {
   if (!e.work_cluster_id) return;          // 1 edition with no cluster id
   let c = byCid.get(e.work_cluster_id);
   if (!c) { c = { titles: new Map(), n: 0, sns: [], author: e.author_1 || '' }; byCid.set(e.work_cluster_id, c); }
@@ -83,7 +92,7 @@ for (const cid of byCid.keys()) { const p = prefix(cid); if (!byPrefix.has(p)) b
 
 // optional: phase-11 work graph, edition sn -> work id
 const workOfSn = new Map(), snsOfWork = new Map();
-if (WORK_GRAPH && fs.existsSync(WORK_GRAPH)) {
+if (!PACKETS_IN && WORK_GRAPH && fs.existsSync(WORK_GRAPH)) {
   await readJsonl(WORK_GRAPH, (w) => { snsOfWork.set(w.work, w.ustc_sns || []); for (const sn of w.ustc_sns || []) workOfSn.set(sn, w.work); });
   console.log(`work graph: ${snsOfWork.size.toLocaleString()} works`);
 }
@@ -179,7 +188,10 @@ function runOne(p) {
 
 const done = new Set();
 if (fs.existsSync(OUT)) for (const l of fs.readFileSync(OUT, 'utf8').split('\n')) if (l.trim()) { try { const r = JSON.parse(l); if (!r.fail) done.add(r.key); } catch { /* skip */ } }
-const todo = frame.filter((w) => !done.has(w.key)).slice(0, LIMIT).map(packet);
+const todo = PACKETS_IN
+  ? fs.readFileSync(PACKETS_IN, 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l)).filter((p) => !done.has(p.key) && (!KEYS || KEYS.has(p.key))).slice(0, LIMIT)
+  : frame.filter((w) => !done.has(w.key)).slice(0, LIMIT).map(packet);
+if (PACKETS_OUT) { fs.writeFileSync(PACKETS_OUT, todo.map((p) => JSON.stringify(p)).join('\n') + '\n'); console.log(`wrote ${todo.length} packets to ${PACKETS_OUT}`); process.exit(0); }
 console.log(`${frame.length} clusters; ${done.size} done; ${todo.length} to run; concurrency ${CONC}`);
 let i = 0, n = 0;
 async function worker() {

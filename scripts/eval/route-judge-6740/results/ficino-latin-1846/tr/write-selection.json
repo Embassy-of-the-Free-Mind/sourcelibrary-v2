@@ -1,0 +1,32 @@
+{
+ "rule": "per page: the arm whose translation the judge accepted with no wrong_text defect; higher fidelity wins; a tie goes to latin-cli-agy4 (the live route); a page where neither is clean takes the accepted one",
+ "pages": {
+  "6a504ab778825bd7fdd89b30": "latin-cli-agy4",
+  "6a504b4278825bd7fdd8fb8d": "latin-cli-agy4",
+  "6a5088f378825bd7fde8beec": "latin-cli-agy4",
+  "6a942890794a02fa75ce0f84": "latin-cli-agy4",
+  "6a504b2f78825bd7fdd8ee19": "latin-cli-agy4",
+  "6a425f45744db9e3105a5956": "latin-cli-agy4",
+  "6a425fe6dfbbb4d07aa64a44": "latin-cli-agy4+glossary",
+  "6a26b85161b3857ed05a5a90": "latin-cli-agy4",
+  "6a5049e578825bd7fdd86a1e": "latin-cli-agy4",
+  "6a50459878825bd7fdd7ad7d": "latin-cli-agy4",
+  "6a504aa078825bd7fdd887fe": "latin-cli-agy4",
+  "6a26bbded6b178e5aad7f47b": "latin-cli-agy4",
+  "69b64d2018b87551bfc7b251": "latin-cli-agy4",
+  "6a4e377e806e65f390cf08e8": "latin-cli-agy4",
+  "6a50551278825bd7fdda7bba": "latin-cli-agy4",
+  "6a4a59a29050f0b4342fc27c": "latin-cli-agy4",
+  "6a4a597b9050f0b4342f964c": "latin-cli-agy4",
+  "6a504ace78825bd7fdd8af5d": "latin-cli-agy4",
+  "6a504d2c78825bd7fdd9aa7f": "latin-cli-agy4",
+  "6a26bf910e247ebad6ded67a": "latin-cli-agy4",
+  "6a4a598a9050f0b4342fa8a5": "latin-cli-agy4",
+  "6a504d6678825bd7fdd9bc59": "latin-cli-agy4+glossary",
+  "6a504a9278825bd7fdd87eb8": "latin-cli-agy4",
+  "6a4a596a9050f0b4342f83e9": "latin-cli-agy4",
+  "6a504b0a78825bd7fdd8d66c": "latin-cli-agy4",
+  "6a50481f78825bd7fdd82d81": "latin-cli-agy4+glossary",
+  "6a26bb1317b820d9cae8d52a": "latin-cli-agy4"
+ }
+}

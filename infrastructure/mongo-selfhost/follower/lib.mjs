@@ -41,7 +41,9 @@ export function ignoredCollection(c) {
  *  { type: 'alarm', reason }                    page, keep going (we cannot mirror it, but the data stays right)
  *  { type: 'stop', reason }                     page and stop the applier: going on could be wrong
  */
-export function ddlAction(e, db = 'bookstore') {
+// `db` is the watched (source) database; `targetDb` the one written (the same name in production; a
+// different scratch name in tests).
+export function ddlAction(e, db = 'bookstore', targetDb = db) {
   const od = e.od || {};
   switch (e.op) {
     case 'create': {
@@ -63,7 +65,7 @@ export function ddlAction(e, db = 'bookstore') {
       const to = od.to || e.to;
       if (!to?.coll) return { type: 'stop', reason: `rename of ${e.c} without a target` };
       if (to.db !== db) return { type: 'stop', reason: `rename of ${e.c} out of ${db} to ${to.db}.${to.coll}` };
-      return { type: 'command', admin: true, command: { renameCollection: `${db}.${e.c}`, to: `${db}.${to.coll}`, dropTarget: Boolean(od.dropTarget) }, ignore: [], retarget: { from: e.c, to: to.coll } };
+      return { type: 'command', admin: true, command: { renameCollection: `${targetDb}.${e.c}`, to: `${targetDb}.${to.coll}`, dropTarget: Boolean(od.dropTarget) }, ignore: [], retarget: { from: e.c, to: to.coll } };
     }
     case 'modify': {
       const { stateBeforeChange, ...change } = od;
@@ -73,7 +75,7 @@ export function ddlAction(e, db = 'bookstore') {
     case 'createSearchIndexes':
     case 'updateSearchIndex':
     case 'dropSearchIndex':
-      return { type: 'alarm', reason: `${e.op} on ${e.c} in Atlas: mirror it on mongot by hand (infrastructure/mongo-selfhost/README.md, Search)` };
+      return { type: 'alarm', reason: `${e.op} on ${e.c} at the source: mirror it on the other side's search by hand (infrastructure/mongo-selfhost/README.md, Search)` };
     case 'shardCollection':
     case 'reshardCollection':
     case 'refineCollectionShardKey':
@@ -97,7 +99,7 @@ export function stripIndexSpec(spec) {
  * `sync` step per collection (deduped by _id, tracking the latest cluster time); every DDL event is its
  * own step and a barrier, so a sync never crosses a drop, rename or index change.
  */
-export function planSteps(events) {
+export function planSteps(events, db = 'bookstore', targetDb = db) {
   const steps = [];
   let pending = new Map(); // coll -> { ids: Map(key -> id), maxT, maxI, n }
   const flushPending = () => {
@@ -115,7 +117,7 @@ export function planSteps(events) {
       p.times.push(e.t);
     } else {
       flushPending();
-      steps.push({ kind: 'ddl', event: e, action: ddlAction(e) });
+      steps.push({ kind: 'ddl', event: e, action: ddlAction(e, db, targetDb) });
     }
   }
   flushPending();
@@ -176,4 +178,27 @@ export function duplicateKeyFilter(errmsg, indexSpecs, doc) {
     filter[field] = v === undefined ? null : v;
   }
   return filter;
+}
+
+/**
+ * Loop guard. The forward follower (Atlas -> our set) and the reverse follower (our set -> Atlas) must never
+ * apply at the same time: each would read back the other's writes. Both appliers take the same lock file;
+ * `holder` is what the file says, `alive` whether that pid still runs. Returns null when the lock may be
+ * taken, or the reason it may not.
+ */
+export function lockRefusal(holder, alive, me) {
+  if (!holder) return null;
+  if (holder.pid === me.pid) return null;
+  if (!alive) return null; // stale: its process is gone
+  return `the ${holder.direction} follower (pid ${holder.pid}, since ${holder.since}) holds the apply lock; refusing to run the ${me.direction} one beside it`;
+}
+
+/**
+ * Source and target must be different replica sets: pointing both ends at one set would apply every
+ * write back onto itself. `a` and `b` are `hello` replies.
+ */
+export function sameSet(a, b) {
+  if (!a?.setName || !b?.setName || a.setName !== b.setName) return false;
+  const ha = new Set([...(a.hosts || []), ...(a.passives || [])]);
+  return [...(b.hosts || []), ...(b.passives || [])].some((h) => ha.has(h));
 }

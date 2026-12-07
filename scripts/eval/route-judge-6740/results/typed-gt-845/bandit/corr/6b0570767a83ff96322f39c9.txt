@@ -1,0 +1,12 @@
+<scan-quality>good</scan-quality>
+<language>Literary Chinese (hanmun)</language>
+<script>printed</script>
+<page-type>text</page-type>
+<warning>Characters cut off at the right edge (其, 如) belong to the facing leaf and are not transcribed.</warning>
+<gloss>勝也</gloss>
+象曰不勝而徃咎也
+<insert>傳</insert>人之行必度其事可爲然後决之則无過矣
+理不能勝而且徃其咎可知凡行而有咎者皆
+決之過也<gloss>中溪張氏曰隂居高位而初欲决之 徃必不勝徒取咎爾知其不勝而且</gloss>
+<gloss>徃焉能无咎乎○誠齋楊氏曰勝在徃先者勝 徃在勝先者負况不勝在徃先者乎故周公言</gloss>
+<vocab>象曰, 傳, 咎, 決, 中溪張氏, 誠齋楊氏, 周公, 夬卦</vocab>

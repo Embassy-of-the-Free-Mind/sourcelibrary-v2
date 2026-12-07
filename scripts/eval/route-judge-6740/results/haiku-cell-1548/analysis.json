@@ -1,0 +1,916 @@
+{
+ "generated_by": "scripts/eval/haiku-cell-1548/analyse.py (#1548)",
+ "rates": {
+  "hydrogen_share_per_1M_tokens": 0.0744,
+  "hydrogen_rate_source": "#1514 6 h interim, flat (final 24 h figure not posted at run time)",
+  "haiku_list_usd_per_point": {
+   "central": 8.19,
+   "low": 8.08,
+   "high": 9.76
+  },
+  "plan_fee_week_usd": 46.15
+ },
+ "cells": {
+  "latin-lite/print": {
+   "pages": 32,
+   "arms": {
+    "hydrogen": {
+     "accept": "27/32",
+     "accept_rate": 0.844,
+     "accept_wilson": [
+      0.682,
+      0.931
+     ],
+     "read": 32,
+     "judged": 32,
+     "wrong_text_pages": "5/32",
+     "wrong_text_per_1000": {
+      "rate": 0.708,
+      "ci95": [
+       0.15,
+       1.318
+      ],
+      "words": 15541
+     },
+     "misleads_or_worse_per_1000": {
+      "rate": 3.539,
+      "ci95": [
+       1.837,
+       5.28
+      ],
+      "words": 15541
+     },
+     "fidelity_mean": 4.22,
+     "classes": {
+      "O6": 12,
+      "O12": 3,
+      "O5": 2,
+      "O7": 2,
+      "O8": 1,
+      "O11": 1,
+      "O10": 1,
+      "O1": 1
+     }
+    },
+    "haiku": {
+     "accept": "11/32",
+     "accept_rate": 0.344,
+     "accept_wilson": [
+      0.204,
+      0.517
+     ],
+     "read": 32,
+     "judged": 32,
+     "wrong_text_pages": "19/32",
+     "wrong_text_per_1000": {
+      "rate": 2.475,
+      "ci95": [
+       1.668,
+       3.481
+      ],
+      "words": 16567
+     },
+     "misleads_or_worse_per_1000": {
+      "rate": 7.364,
+      "ci95": [
+       5.103,
+       10.297
+      ],
+      "words": 16567
+     },
+     "fidelity_mean": 3.53,
+     "classes": {
+      "O6": 23,
+      "O12": 6,
+      "O10": 6,
+      "O8": 4,
+      "O5": 4,
+      "O7": 3,
+      "O16": 3,
+      "O1": 2,
+      "T6": 1,
+      "O17": 1,
+      "O4": 1,
+      "O11": 1
+     }
+    }
+   },
+   "paired": {
+    "counts": {
+     "neither": 5,
+     "hyd_only": 16,
+     "both": 11
+    },
+    "sign_p": 0.0,
+    "posterior_1525": {
+     "p_within_5_or_better": 0.0,
+     "p_haiku_better": 0.0,
+     "d_median": -0.446,
+     "d_ci95": [
+      -0.616,
+      -0.263
+     ]
+    },
+    "wrong_text_only_haiku": 14,
+    "wrong_text_only_hydrogen": 0
+   },
+   "price": {
+    "hydrogen": {
+     "calls": 32,
+     "pages_read": 128,
+     "tokens_per_page": {
+      "input": 3168,
+      "cached": 2087,
+      "output": 1496,
+      "thinking": 323,
+      "total": 4664
+     },
+     "tokens_per_call": 18658,
+     "week_share_per_page": 3.4703124375e-06,
+     "fee_per_1000_pages": 0.16,
+     "pages_per_week": 288158
+    },
+    "haiku": {
+     "calls": 34,
+     "pages_read": 32,
+     "tokens_per_page": {
+      "input": 4,
+      "cached": 18508,
+      "cache_write": 4247,
+      "output": 3990
+     },
+     "thinking": "not reported by claude -p (in output if any)",
+     "list_usd_per_page": 0.00303,
+     "points_per_1000_pages": {
+      "central": 0.37,
+      "low": 0.375,
+      "high": 0.3105
+     },
+     "week_share_per_page": 3.6996489621489627e-06,
+     "fee_per_1000_pages": {
+      "central": 0.171,
+      "low": 0.173,
+      "high": 0.143
+     },
+     "pages_per_week": {
+      "central": 270296,
+      "low": 266666,
+      "high": 322111
+     }
+    }
+   },
+   "usable": {
+    "hydrogen": {
+     "fee_per_1000_usable": 0.19,
+     "usable_pages_per_week": 243205
+    },
+    "haiku": {
+     "fee_per_1000_usable": {
+      "central": 0.497,
+      "low": 0.503,
+      "high": 0.416
+     },
+     "usable_pages_per_week": {
+      "central": 92982,
+      "low": 91733,
+      "high": 110806
+     }
+    },
+    "haiku_to_hydrogen": {
+     "central": 2.62,
+     "low": 2.65,
+     "high": 2.19
+    }
+   },
+   "rule": {
+    "acceptance_within_5": false,
+    "p_within_5_or_better": 0.0,
+    "wrong_text_within_015": false,
+    "a_third_cheaper": false,
+    "passes": false
+   }
+  },
+  "latin-flash3/print": {
+   "pages": 28,
+   "arms": {
+    "hydrogen": {
+     "accept": "26/28",
+     "accept_rate": 0.929,
+     "accept_wilson": [
+      0.774,
+      0.98
+     ],
+     "read": 28,
+     "judged": 28,
+     "wrong_text_pages": "1/28",
+     "wrong_text_per_1000": {
+      "rate": 0.124,
+      "ci95": [
+       0.0,
+       0.377
+      ],
+      "words": 8070
+     },
+     "misleads_or_worse_per_1000": {
+      "rate": 0.743,
+      "ci95": [
+       0.254,
+       1.245
+      ],
+      "words": 8070
+     },
+     "fidelity_mean": 4.54,
+     "classes": {
+      "O6": 4,
+      "O5": 1,
+      "T6": 1
+     }
+    },
+    "haiku": {
+     "accept": "18/28",
+     "accept_rate": 0.643,
+     "accept_wilson": [
+      0.458,
+      0.793
+     ],
+     "read": 27,
+     "judged": 27,
+     "wrong_text_pages": "2/28",
+     "wrong_text_per_1000": {
+      "rate": 0.36,
+      "ci95": [
+       0.0,
+       0.932
+      ],
+      "words": 8344
+     },
+     "misleads_or_worse_per_1000": {
+      "rate": 4.674,
+      "ci95": [
+       2.449,
+       7.397
+      ],
+      "words": 8344
+     },
+     "fidelity_mean": 4.11,
+     "classes": {
+      "O6": 12,
+      "O7": 5,
+      "O10": 3,
+      "O8": 1,
+      "O5": 1
+     }
+    }
+   },
+   "paired": {
+    "counts": {
+     "both": 16,
+     "haiku_only": 2,
+     "hyd_only": 10
+    },
+    "sign_p": 0.0386,
+    "posterior_1525": {
+     "p_within_5_or_better": 0.032,
+     "p_haiku_better": 0.011,
+     "d_median": -0.251,
+     "d_ci95": [
+      -0.457,
+      -0.038
+     ]
+    },
+    "wrong_text_only_haiku": 2,
+    "wrong_text_only_hydrogen": 1
+   },
+   "price": {
+    "hydrogen": {
+     "calls": 28,
+     "pages_read": 112,
+     "tokens_per_page": {
+      "input": 3121,
+      "cached": 1847,
+      "output": 1061,
+      "thinking": 261,
+      "total": 4181
+     },
+     "tokens_per_call": 16725,
+     "week_share_per_page": 3.1108765714285715e-06,
+     "fee_per_1000_pages": 0.144,
+     "pages_per_week": 321453
+    },
+    "haiku": {
+     "calls": 30,
+     "pages_read": 28,
+     "tokens_per_page": {
+      "input": 4,
+      "cached": 18828,
+      "cache_write": 4771,
+      "output": 3064
+     },
+     "thinking": "not reported by claude -p (in output if any)",
+     "list_usd_per_page": 0.002675,
+     "points_per_1000_pages": {
+      "central": 0.3266,
+      "low": 0.331,
+      "high": 0.2741
+     },
+     "week_share_per_page": 3.265988138845282e-06,
+     "fee_per_1000_pages": {
+      "central": 0.151,
+      "low": 0.153,
+      "high": 0.126
+     },
+     "pages_per_week": {
+      "central": 306186,
+      "low": 302074,
+      "high": 364881
+     }
+    }
+   },
+   "usable": {
+    "hydrogen": {
+     "fee_per_1000_usable": 0.155,
+     "usable_pages_per_week": 298630
+    },
+    "haiku": {
+     "fee_per_1000_usable": {
+      "central": 0.235,
+      "low": 0.238,
+      "high": 0.196
+     },
+     "usable_pages_per_week": {
+      "central": 196878,
+      "low": 194234,
+      "high": 234618
+     }
+    },
+    "haiku_to_hydrogen": {
+     "central": 1.52,
+     "low": 1.54,
+     "high": 1.26
+    }
+   },
+   "rule": {
+    "acceptance_within_5": false,
+    "p_within_5_or_better": 0.032,
+    "wrong_text_within_015": false,
+    "a_third_cheaper": false,
+    "passes": false
+   }
+  },
+  "english-lite/print": {
+   "pages": 60,
+   "arms": {
+    "hydrogen": {
+     "accept": "53/60",
+     "accept_rate": 0.883,
+     "accept_wilson": [
+      0.778,
+      0.942
+     ],
+     "read": 60,
+     "judged": 60,
+     "wrong_text_pages": "4/60",
+     "wrong_text_per_1000": {
+      "rate": 0.177,
+      "ci95": [
+       0.037,
+       0.376
+      ],
+      "words": 22566
+     },
+     "misleads_or_worse_per_1000": {
+      "rate": 0.532,
+      "ci95": [
+       0.188,
+       1.029
+      ],
+      "words": 22566
+     },
+     "fidelity_mean": 4.7,
+     "classes": {
+      "O18": 3,
+      "O15": 2,
+      "O6": 2,
+      "O8": 1,
+      "O16": 1,
+      "O1": 1
+     }
+    },
+    "haiku": {
+     "accept": "50/60",
+     "accept_rate": 0.833,
+     "accept_wilson": [
+      0.72,
+      0.907
+     ],
+     "read": 59,
+     "judged": 59,
+     "wrong_text_pages": "5/60",
+     "wrong_text_per_1000": {
+      "rate": 0.469,
+      "ci95": [
+       0.085,
+       1.038
+      ],
+      "words": 23446
+     },
+     "misleads_or_worse_per_1000": {
+      "rate": 2.005,
+      "ci95": [
+       0.972,
+       3.305
+      ],
+      "words": 23446
+     },
+     "fidelity_mean": 4.54,
+     "classes": {
+      "O6": 10,
+      "O7": 3,
+      "O12": 3,
+      "O10": 3,
+      "O8": 2,
+      "O5": 2,
+      "O16": 2,
+      "O1": 1
+     }
+    }
+   },
+   "paired": {
+    "counts": {
+     "neither": 3,
+     "both": 46,
+     "haiku_only": 4,
+     "hyd_only": 7
+    },
+    "sign_p": 0.5488,
+    "posterior_1525": {
+     "p_within_5_or_better": 0.526,
+     "p_haiku_better": 0.192,
+     "d_median": -0.046,
+     "d_ci95": [
+      -0.16,
+      0.061
+     ]
+    },
+    "wrong_text_only_haiku": 5,
+    "wrong_text_only_hydrogen": 4
+   },
+   "price": {
+    "hydrogen": {
+     "calls": 67,
+     "pages_read": 240,
+     "tokens_per_page": {
+      "input": 3683,
+      "cached": 2758,
+      "output": 975,
+      "thinking": 242,
+      "total": 4658
+     },
+     "tokens_per_call": 16685,
+     "week_share_per_page": 3.4654993e-06,
+     "fee_per_1000_pages": 0.16,
+     "pages_per_week": 288559
+    },
+    "haiku": {
+     "calls": 62,
+     "pages_read": 60,
+     "tokens_per_page": {
+      "input": 4,
+      "cached": 17621,
+      "cache_write": 4125,
+      "output": 1989
+     },
+     "thinking": "not reported by claude -p (in output if any)",
+     "list_usd_per_page": 0.001996,
+     "points_per_1000_pages": {
+      "central": 0.2437,
+      "low": 0.247,
+      "high": 0.2045
+     },
+     "week_share_per_page": 2.4371212861212865e-06,
+     "fee_per_1000_pages": {
+      "central": 0.112,
+      "low": 0.114,
+      "high": 0.094
+     },
+     "pages_per_week": {
+      "central": 410320,
+      "low": 404809,
+      "high": 488977
+     }
+    }
+   },
+   "usable": {
+    "hydrogen": {
+     "fee_per_1000_usable": 0.181,
+     "usable_pages_per_week": 254798
+    },
+    "haiku": {
+     "fee_per_1000_usable": {
+      "central": 0.134,
+      "low": 0.137,
+      "high": 0.113
+     },
+     "usable_pages_per_week": {
+      "central": 341797,
+      "low": 337206,
+      "high": 407318
+     }
+    },
+    "haiku_to_hydrogen": {
+     "central": 0.74,
+     "low": 0.76,
+     "high": 0.62
+    }
+   },
+   "rule": {
+    "acceptance_within_5": true,
+    "p_within_5_or_better": 0.526,
+    "wrong_text_within_015": false,
+    "a_third_cheaper": false,
+    "passes": false
+   }
+  },
+  "latin/print (both Latin cells)": {
+   "pages": 60,
+   "arms": {
+    "hydrogen": {
+     "accept": "53/60",
+     "accept_rate": 0.883,
+     "accept_wilson": [
+      0.778,
+      0.942
+     ],
+     "read": 60,
+     "judged": 60,
+     "wrong_text_pages": "6/60",
+     "wrong_text_per_1000": {
+      "rate": 0.508,
+      "ci95": [
+       0.138,
+       0.952
+      ],
+      "words": 23611
+     },
+     "misleads_or_worse_per_1000": {
+      "rate": 2.584,
+      "ci95": [
+       1.307,
+       3.827
+      ],
+      "words": 23611
+     },
+     "fidelity_mean": 4.37,
+     "classes": {
+      "O6": 16,
+      "O5": 3,
+      "O12": 3,
+      "O7": 2,
+      "O8": 1,
+      "O11": 1,
+      "O10": 1,
+      "O1": 1,
+      "T6": 1
+     }
+    },
+    "haiku": {
+     "accept": "29/60",
+     "accept_rate": 0.483,
+     "accept_wilson": [
+      0.362,
+      0.607
+     ],
+     "read": 59,
+     "judged": 59,
+     "wrong_text_pages": "21/60",
+     "wrong_text_per_1000": {
+      "rate": 1.766,
+      "ci95": [
+       1.107,
+       2.517
+      ],
+      "words": 24911
+     },
+     "misleads_or_worse_per_1000": {
+      "rate": 6.463,
+      "ci95": [
+       4.858,
+       8.414
+      ],
+      "words": 24911
+     },
+     "fidelity_mean": 3.8,
+     "classes": {
+      "O6": 35,
+      "O10": 9,
+      "O7": 8,
+      "O12": 6,
+      "O8": 5,
+      "O5": 5,
+      "O16": 3,
+      "O1": 2,
+      "T6": 1,
+      "O17": 1,
+      "O4": 1,
+      "O11": 1
+     }
+    }
+   },
+   "paired": {
+    "counts": {
+     "neither": 5,
+     "hyd_only": 26,
+     "both": 27,
+     "haiku_only": 2
+    },
+    "sign_p": 0.0,
+    "posterior_1525": {
+     "p_within_5_or_better": 0.0,
+     "p_haiku_better": 0.0,
+     "d_median": -0.376,
+     "d_ci95": [
+      -0.512,
+      -0.234
+     ]
+    },
+    "wrong_text_only_haiku": 16,
+    "wrong_text_only_hydrogen": 1
+   },
+   "price": {
+    "hydrogen": {
+     "calls": 60,
+     "pages_read": 240,
+     "tokens_per_page": {
+      "input": 3146,
+      "cached": 1975,
+      "output": 1293,
+      "thinking": 294,
+      "total": 4439
+     },
+     "tokens_per_call": 17756,
+     "week_share_per_page": 3.3025757e-06,
+     "fee_per_1000_pages": 0.152,
+     "pages_per_week": 302794
+    },
+    "haiku": {
+     "calls": 64,
+     "pages_read": 60,
+     "tokens_per_page": {
+      "input": 4,
+      "cached": 18657,
+      "cache_write": 4492,
+      "output": 3558
+     },
+     "thinking": "not reported by claude -p (in output if any)",
+     "list_usd_per_page": 0.002864,
+     "points_per_1000_pages": {
+      "central": 0.3497,
+      "low": 0.3545,
+      "high": 0.2935
+     },
+     "week_share_per_page": 3.497273911273911e-06,
+     "fee_per_1000_pages": {
+      "central": 0.161,
+      "low": 0.164,
+      "high": 0.135
+     },
+     "pages_per_week": {
+      "central": 285937,
+      "low": 282097,
+      "high": 340750
+     }
+    }
+   },
+   "usable": {
+    "hydrogen": {
+     "fee_per_1000_usable": 0.172,
+     "usable_pages_per_week": 267367
+    },
+    "haiku": {
+     "fee_per_1000_usable": {
+      "central": 0.333,
+      "low": 0.34,
+      "high": 0.28
+     },
+     "usable_pages_per_week": {
+      "central": 138108,
+      "low": 136253,
+      "high": 164582
+     }
+    },
+    "haiku_to_hydrogen": {
+     "central": 1.94,
+     "low": 1.97,
+     "high": 1.62
+    }
+   },
+   "rule": {
+    "acceptance_within_5": false,
+    "p_within_5_or_better": 0.0,
+    "wrong_text_within_015": false,
+    "a_third_cheaper": false,
+    "passes": false
+   }
+  },
+  "all 120": {
+   "pages": 120,
+   "arms": {
+    "hydrogen": {
+     "accept": "106/120",
+     "accept_rate": 0.883,
+     "accept_wilson": [
+      0.814,
+      0.929
+     ],
+     "read": 120,
+     "judged": 120,
+     "wrong_text_pages": "10/120",
+     "wrong_text_per_1000": {
+      "rate": 0.346,
+      "ci95": [
+       0.125,
+       0.61
+      ],
+      "words": 46177
+     },
+     "misleads_or_worse_per_1000": {
+      "rate": 1.581,
+      "ci95": [
+       0.857,
+       2.451
+      ],
+      "words": 46177
+     },
+     "fidelity_mean": 4.53,
+     "classes": {
+      "O6": 18,
+      "O5": 3,
+      "O12": 3,
+      "O18": 3,
+      "O8": 2,
+      "O7": 2,
+      "O1": 2,
+      "O15": 2,
+      "O11": 1,
+      "O10": 1,
+      "T6": 1,
+      "O16": 1
+     }
+    },
+    "haiku": {
+     "accept": "79/120",
+     "accept_rate": 0.658,
+     "accept_wilson": [
+      0.57,
+      0.737
+     ],
+     "read": 118,
+     "judged": 118,
+     "wrong_text_pages": "26/120",
+     "wrong_text_per_1000": {
+      "rate": 1.137,
+      "ci95": [
+       0.716,
+       1.604
+      ],
+      "words": 48357
+     },
+     "misleads_or_worse_per_1000": {
+      "rate": 4.301,
+      "ci95": [
+       3.157,
+       5.497
+      ],
+      "words": 48357
+     },
+     "fidelity_mean": 4.17,
+     "classes": {
+      "O6": 45,
+      "O10": 12,
+      "O7": 11,
+      "O12": 9,
+      "O8": 7,
+      "O5": 7,
+      "O16": 5,
+      "O1": 3,
+      "T6": 1,
+      "O17": 1,
+      "O4": 1,
+      "O11": 1
+     }
+    }
+   },
+   "paired": {
+    "counts": {
+     "neither": 8,
+     "hyd_only": 33,
+     "both": 73,
+     "haiku_only": 6
+    },
+    "sign_p": 0.0,
+    "posterior_1525": {
+     "p_within_5_or_better": 0.0,
+     "p_haiku_better": 0.0,
+     "d_median": -0.218,
+     "d_ci95": [
+      -0.311,
+      -0.126
+     ]
+    },
+    "wrong_text_only_haiku": 21,
+    "wrong_text_only_hydrogen": 5
+   },
+   "price": {
+    "hydrogen": {
+     "calls": 127,
+     "pages_read": 480,
+     "tokens_per_page": {
+      "input": 3415,
+      "cached": 2367,
+      "output": 1134,
+      "thinking": 268,
+      "total": 4548
+     },
+     "tokens_per_call": 17191,
+     "week_share_per_page": 3.3840375e-06,
+     "fee_per_1000_pages": 0.156,
+     "pages_per_week": 295505
+    },
+    "haiku": {
+     "calls": 126,
+     "pages_read": 120,
+     "tokens_per_page": {
+      "input": 4,
+      "cached": 18139,
+      "cache_write": 4308,
+      "output": 2773
+     },
+     "thinking": "not reported by claude -p (in output if any)",
+     "list_usd_per_page": 0.00243,
+     "points_per_1000_pages": {
+      "central": 0.2967,
+      "low": 0.3008,
+      "high": 0.249
+     },
+     "week_share_per_page": 2.9671975986975987e-06,
+     "fee_per_1000_pages": {
+      "central": 0.137,
+      "low": 0.139,
+      "high": 0.115
+     },
+     "pages_per_week": {
+      "central": 337018,
+      "low": 332492,
+      "high": 401624
+     }
+    }
+   },
+   "usable": {
+    "hydrogen": {
+     "fee_per_1000_usable": 0.177,
+     "usable_pages_per_week": 260931
+    },
+    "haiku": {
+     "fee_per_1000_usable": {
+      "central": 0.208,
+      "low": 0.211,
+      "high": 0.175
+     },
+     "usable_pages_per_week": {
+      "central": 221758,
+      "low": 218780,
+      "high": 264269
+     }
+    },
+    "haiku_to_hydrogen": {
+     "central": 1.18,
+     "low": 1.2,
+     "high": 0.99
+    }
+   },
+   "rule": {
+    "acceptance_within_5": false,
+    "p_within_5_or_better": 0.0,
+    "wrong_text_within_015": false,
+    "a_third_cheaper": false,
+    "passes": false
+   }
+  }
+ },
+ "controls": {
+  "hydrogen": {
+   "wrong_page_rejected": 6,
+   "planted_caught": 6,
+   "repeat_same": 9
+  },
+  "haiku": {
+   "wrong_page_rejected": 6,
+   "planted_caught": 6,
+   "repeat_same": 9
+  }
+ },
+ "judge": {
+  "verdicts": 280,
+  "list_usd": 18.69
+ }
+}

@@ -56,6 +56,15 @@ describe('requestVerdict', () => {
     expect(requestVerdict({ ...base, book: { ...held, visible: false }, holdAllowed: true }).verdict).toBe('refuse');
   });
 
+  it('an already-translated page on a held book is done: answering writes nothing (#406)', () => {
+    const held = { ...book, pipeline_auto: { status: 'held', hold: { reason: 'wrong-leaf-contain-627' } } };
+    expect(requestVerdict({ ...base, book: held, page: { ...page, translation: { data: 'x'.repeat(40) } } }).verdict).toBe('done');
+    // A withheld page has no English left, so the hold still refuses it.
+    expect(requestVerdict({ ...base, book: held, page: { ...page, translation: { withheld: true } } }).verdict).toBe('refuse');
+    // A dark book is refused before anything else, English or not.
+    expect(requestVerdict({ ...base, book: { ...held, visible: false }, page: { ...page, translation: { data: 'x'.repeat(40) } } }).verdict).toBe('refuse');
+  });
+
   it('an already-translated page is done, not spent on', () => {
     expect(requestVerdict({ ...base, page: { ...page, translation: { data: 'x'.repeat(40) } } }).verdict).toBe('done');
   });

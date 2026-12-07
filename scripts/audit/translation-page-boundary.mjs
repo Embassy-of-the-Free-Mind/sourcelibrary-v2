@@ -54,7 +54,7 @@
  *   node scripts/audit/translation-page-boundary.mjs --calibrate
  *   node scripts/audit/translation-page-boundary.mjs --sample=1800 [--seed=3918]
  * Writes to --out (default scripts/output/translation-page-boundary/). Files no issues
- * (measurement-instruments.md): a work list and a rate, never a verdict on a page.
+ * (model-as-judge.md): a work list and a rate, never a verdict on a page.
  */
 import fs from 'fs';
 import path from 'path';

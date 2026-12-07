@@ -15,6 +15,8 @@ const state = vi.hoisted(() => ({
   book: null as Record<string, unknown> | null,
   results: [] as Record<string, unknown>[],
   total: 0,
+  /** Other fields of the search answer: `absent`, `text_state`. */
+  extra: {} as Record<string, unknown>,
 }));
 
 vi.mock('@/app/api/books/[id]/search/route', () => ({
@@ -22,7 +24,7 @@ vi.mock('@/app/api/books/[id]/search/route', () => ({
     state.urls.push(req.url);
     state.ids.push((await ctx.params).id);
     if (state.status !== 200) return NextResponse.json({ error: 'nope' }, { status: state.status });
-    return NextResponse.json({ total: state.total, returned: state.results.length, results: state.results });
+    return NextResponse.json({ total: state.total, returned: state.results.length, results: state.results, ...state.extra });
   },
 }));
 // No importOriginal: the real module loads next-auth, which vitest cannot resolve.
@@ -74,6 +76,7 @@ beforeEach(() => {
     { pageId: 'p12', pageNumber: 12, is_front_matter: true, matches: [{ field: 'ocr', snippet: 'Archeus' }] },
   ];
   state.total = 2;
+  state.extra = {};
 });
 
 describe('who reaches it', () => {
@@ -101,14 +104,14 @@ describe('who reaches it', () => {
 
   it('is allowed for assistant fetchers and disallowed for everything else in robots.txt', async () => {
     const groups = (await (robots() as Response).text()).split(/\n\n/);
-    const group = (ua: string) => groups.find((g) => g.startsWith(`User-agent: ${ua}\n`))!;
+    const group = (ua: string) => groups.find((g) => g.split('\n').includes(`User-agent: ${ua}`))!;
     for (const ua of ['Claude-User', 'ChatGPT-User', 'Perplexity-User']) {
-      expect(group(ua), ua).toContain('Allow: /book/*/search/text\n');
+      expect(group(ua).split('\n'), ua).toContain('Allow: /book/*/search/text');
       // No tie: an Allow and a Disallow on one path is read differently by parsers.
       expect(group(ua), ua).not.toMatch(/^Disallow: \/book\/\*\/search\/text$/m);
       expect(group(ua), ua).not.toMatch(/^Disallow: \/search\/text$/m);
     }
-    for (const ua of ['*', 'Claude-SearchBot', 'OAI-SearchBot', 'Sogou web spider']) {
+    for (const ua of ['*', 'Claude-SearchBot', 'OAI-SearchBot']) {
       expect(group(ua), ua).toMatch(/^Disallow: \/book\/\*\/search\/text$/m);
       expect(group(ua), ua).not.toContain('Allow: /book/*/search/text');
     }
@@ -200,6 +203,18 @@ describe('/book/<slug>/search/text', () => {
     state.results = [];
     state.total = 0;
     expect(await (await call('zzzz')).text()).toContain('try other words');
+  });
+
+  it('does not list drift pages as matches when the book does not print the words (#1034)', async () => {
+    // The production answer for a nonsense word: seven pages found by meaning alone, marked absent.
+    state.results = Array.from({ length: 7 }, (_, i) => ({ pageId: `p${i}`, pageNumber: i + 1, found_by: 'semantic', score: 0.52, matches: [{ field: 'translation', snippet: `drift ${i}` }] }));
+    state.total = 7;
+    state.extra = { absent: true, text_state: { rung: 'transcribing', english_original: false, ocr: 1008, whole: 1640, translated: 900, translatable: 1640, pages: 1640 } };
+    const html = await (await call('zzqxvwk')).text();
+    expect(html).not.toContain('<li>');
+    expect(html).not.toContain('matching pages');
+    expect(html).toContain('No passages matched.');
+    expect(html).toContain('1,008 of 1,640 pages are transcribed so far.');
   });
 
   it('explains itself when given no query', async () => {

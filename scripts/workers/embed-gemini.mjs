@@ -46,7 +46,7 @@
  *   --dry-run     Count pages without embedding
  *
  * Batch API (#5729) — same model, same 768 dims, same text and row, half the price:
- *   --batch       With --books-file: instead of calling batchEmbedContents, write
+ *   --batch       With --books-file, --pages-file or --incremental: instead of calling batchEmbedContents, write
  *                 the pages into Gemini Batch API embedding jobs
  *                 (asyncBatchEmbedContent, --job-pages N per job, default 20000)
  *                 and exit. Each job is recorded in Mongo `embed_batch_jobs` and
@@ -57,6 +57,16 @@
  *                 uncollected job are skipped, so a re-run resumes. Exit 3 = the
  *                 Batch API refused a job (quota) or --max-running was reached;
  *                 re-run later.
+ *                 With --incremental (#1845, the cron since 2026-12-04): pages are
+ *                 selected exactly as in realtime --incremental, pages already in an
+ *                 uncollected job are skipped, and each job records the watermark the
+ *                 run read from (`incremental_mark`). The mark advances at submit; if
+ *                 a job FAILS or some of its requests fail, --collect moves the mark
+ *                 back to that value (rollbackWatermark) so the next run re-reads
+ *                 those pages. A run stopped by the gate, quota or --max-running holds
+ *                 the mark. The cron runs --collect first, then this, under one lock,
+ *                 so a rollback and an advance never race. Vectors land one cron
+ *                 cycle later (about 4-8 h) instead of at once, for half the price.
  *   --max-running N  With --batch: submit only while fewer than N embedding jobs
  *                 are still running at Gemini. Measured 2026-10-07 (#5729): with
  *                 ~6–10 10K-page jobs in flight, the project's jobs all ended at
@@ -92,8 +102,9 @@ import crypto from 'node:crypto';
 import { workerEmbeddingInput, buildPageEmbeddingRow, pageEmbeddingRowTs, PAGE_EMBEDDING_COLUMNS } from '../lib/page-embedding-text.mjs';
 import { budgetAllowsDispatchScoped } from '../lib/spend-guard.mjs';
 import { isPaused } from '../lib/pause.mjs';
+import { newPgClient } from '../lib/pg-client.mjs';
 import { newEmbedUsage, addEmbedUsage, logEmbeddingUsage, estimateUsd, estimateTextTokens, usdForTokens, FLUSH_EVERY_TEXTS } from '../lib/embedding-usage.mjs';
-import { pageSourceTs, incrementalSourceFilter, nextWatermark, readWatermark, writeWatermark } from '../lib/embed-watermark.mjs';
+import { pageSourceTs, incrementalSourceFilter, nextWatermark, rollbackWatermark, readWatermark, writeWatermark } from '../lib/embed-watermark.mjs';
 import { createThenDeleteInput, uploadBatchInputFile, streamBatchResponses } from '../lib/gemini-batch-input-file.mjs';
 import { logUsage, completeBatchUsage, calculateUsageCost } from './lib/supabase-usage-logger.mjs';
 import { GEMINI_TEXT_MODEL, GEMINI_TEXT_MODELS } from '../lib/vector-truth.mjs';
@@ -157,10 +168,11 @@ const COLLECT_JOBS = (args.find((_, i, a) => a[i - 1] === '--collect-jobs') || '
 // rewrite is a non-HOT update and a new HNSW insertion on a table that takes 2–50 rows/s (#6175).
 const COLLECT_RESUME = args.includes('--collect-resume');
 const MAX_RUNNING = parseInt(args.find((_, i, a) => a[i - 1] === '--max-running') || '0') || 0;
-if (BATCH_MODE && !BOOKS_FILE && !PAGES_FILE) {
+if (BATCH_MODE && !BOOKS_FILE && !PAGES_FILE && (FULL_MODE || RESTALE || MISSING_ONLY || BOOK_ID)) {
   // A batch job is priced and attributed per book; an open-ended batch --full
-  // would enqueue the whole corpus' spend in one go. Name the books.
-  console.error('--batch needs --books-file or --pages-file');
+  // would enqueue the whole corpus' spend in one go. Name the books, or use
+  // --incremental, whose window is bounded by the watermark (#1845).
+  console.error('--batch needs --books-file, --pages-file or --incremental');
   process.exit(1);
 }
 
@@ -190,11 +202,9 @@ async function getPgClient() {
   if (!SUPABASE_DB_URL) return null;
 
   try {
-    const { default: pg } = await import('pg');
-    pgClient = new pg.Client({
-      connectionString: SUPABASE_DB_URL,
-      ssl: { rejectUnauthorized: false },
-    });
+    // newPgClient strips the URL's sslmode: a parsed sslmode overrides the ssl option, and on our
+    // Postgres (self-signed certificate) every run fell back to REST and hung (2026-11-28).
+    pgClient = newPgClient({ connectionString: SUPABASE_DB_URL });
     await pgClient.connect();
     await pgClient.query('SET statement_timeout = 30000'); // PgBouncer rejects startup params — must SET after connect
     console.log('Using direct PG for writes (bypasses REST API timeout)');
@@ -448,6 +458,8 @@ async function submitEmbedJob() {
     _id: jobId, status: 'creating', model: MODEL, dims: DIMS, books_file: BOOKS_FILE || null,
     book_ids: [...job.books.keys()], page_ids: job.pageIds, requests: job.lines.length, bytes: job.bytes,
     pages_file: PAGES_FILE || null, est_usd: +estUsd.toFixed(4), created_at: new Date(),
+    // The mark this --incremental run read from: --collect rolls back to it if pages are lost (#1845).
+    incremental_mark: INCREMENTAL ? incrementalMark : null,
   });
   let created;
   try {
@@ -503,8 +515,7 @@ async function upsertManyPg(client, rows) {
 }
 
 async function openPg() {
-  const { default: pg } = await import('pg');
-  const client = new pg.Client({ connectionString: SUPABASE_DB_URL, ssl: { rejectUnauthorized: false } });
+  const client = newPgClient({ connectionString: SUPABASE_DB_URL });
   await client.connect();
   await client.query('SET statement_timeout = 60000');
   return client;
@@ -532,6 +543,19 @@ async function collectEmbedJobs() {
   console.log(`[collect] ${JSON.stringify(report)} — ${stillOpen} job(s) still open`);
 }
 
+/**
+ * An --incremental job lost pages (job failed, or requests inside it failed): move the
+ * watermark back to the mark that run read from, so the next run selects them again (#1845).
+ */
+async function rollBackForLostPages(job, lostPages) {
+  if (!job.incremental_mark || !lostPages) return;
+  const current = await readWatermark(db);
+  const to = rollbackWatermark({ current, jobMark: job.incremental_mark, lostPages });
+  if (!to) return;
+  await writeWatermark(db, to, `embed-gemini --collect: ${job._id} lost ${lostPages} page(s); re-read from the mark it was submitted under (#1845)`);
+  console.log(`  ${job._id}: ${lostPages} page(s) lost — watermark rolled back ${current?.toISOString() ?? '(none)'} → ${to.toISOString()}`);
+}
+
 async function collectEmbedJob(job, report) {
   const jobs = db.collection(EMBED_JOBS);
   const r = await (await fetch(`${BATCH_API}/${job.gemini_name}?key=${GEMINI_KEY}`)).json();
@@ -543,6 +567,7 @@ async function collectEmbedJob(job, report) {
     }
     report.failed++;
     console.log(`  ${job._id}: ${state} — its pages go back to the pool`);
+    await rollBackForLostPages(job, job.requests || 1);
     return;
   }
   if (!/SUCCEEDED/.test(state)) {
@@ -631,6 +656,7 @@ async function collectEmbedJob(job, report) {
       page_count: b.pages, endpoint: BATCH_ENDPOINT,
     }, db);
   }
+  await rollBackForLostPages(job, counts.failedRequests);
   const actualUsd = calculateUsageCost(job.model, billedTokens, 0, true);
   await jobs.updateOne({ _id: job._id }, { $set: { status: 'collected', collected_at: new Date(), counts, billed_tokens: billedTokens, actual_usd: +actualUsd.toFixed(4) } });
   report.collected++;
@@ -662,6 +688,8 @@ console.log(`Mode: ${FULL_MODE ? 'full' : RESTALE ? 'restale' : MISSING_ONLY ? '
 let ENVELOPE_IDS = null;
 /** The worker-owned incremental watermark this run selected from (#5869). */
 let incrementalMark = null;
+/** --incremental --batch: page ids still in an uncollected Batch job (#1845). */
+const INFLIGHT_PAGE_IDS = new Set();
 const RUN_STARTED_AT = new Date();
 
 const mongoClient = new MongoClient(MONGODB_URI, { maxPoolSize: 3 });
@@ -923,6 +951,19 @@ if (BOOK_ID) {
   ];
   delete pageQuery.$or;
   console.log(`Incremental from worker watermark: ${incrementalMark.toISOString()}`);
+  if (BATCH_MODE) {
+    // Pages still in an uncollected job: skip them, or every 4-hourly run would pay for them
+    // again until the job is collected. Only jobs from the last 48 h: Gemini expires a batch
+    // job by then, and a job this box cannot collect (submitted under another key, i.e. another
+    // Google project: the laptop's and main's keys differ) must not hold its pages forever.
+    const inflight = db.collection(EMBED_JOBS).find(
+      { created_at: { $gt: new Date(Date.now() - 48 * 3600e3) },
+        $or: [{ status: { $in: ['submitted', 'collecting'] } }, { status: 'creating', created_at: { $gt: new Date(Date.now() - 3600e3) } }] },
+      { projection: { page_ids: 1 } },
+    ).batchSize(100);
+    for await (const j of inflight) for (const id of j.page_ids || []) INFLIGHT_PAGE_IDS.add(id);
+    console.log(`${INFLIGHT_PAGE_IDS.size.toLocaleString()} pages are in uncollected Batch jobs — skipping those.`);
+  }
 }
 
 // Narrow whatever the mode branch selected to the envelope's books (#4865).
@@ -993,6 +1034,13 @@ let alreadyCurrent = 0;
 const CURRENT_CHECK_SIZE = 500;
 let pendingCheck = [];
 async function dropAlreadyCurrent(pages) {
+  if (INFLIGHT_PAGE_IDS.size) {
+    pages = pages.filter((p) => {
+      if (!INFLIGHT_PAGE_IDS.has(p.id)) return true;
+      skipped++;
+      return false;
+    });
+  }
   const client = await getPgClient();
   if (!client || !pages.length) return pages;
   const { rows } = await client.query(
@@ -1087,7 +1135,8 @@ if (INCREMENTAL && !DRY_RUN) {
     startedAt: RUN_STARTED_AT,
     scoped: RUN_SCOPED,
     limited: hitLimit,
-    errors,
+    // A batch run the gate, quota or --max-running stopped did not submit everything it read.
+    errors: errors + (BATCH_MODE && batchStop ? 1 : 0),
   });
   if (next) {
     await writeWatermark(db, next, `embed-gemini --incremental: unscoped clean run, ${embedded} embedded (#5869)`);
@@ -1126,8 +1175,7 @@ async function rebuildHnswIndex() {
   }
 
   try {
-    const { default: pg } = await import('pg');
-    const client = new pg.Client({ connectionString: pgUrl, ssl: { rejectUnauthorized: false } });
+    const client = newPgClient({ connectionString: pgUrl });
     await client.connect();
 
     // Check if index already exists

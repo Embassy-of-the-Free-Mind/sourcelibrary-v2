@@ -77,7 +77,13 @@ const MIN_ANCHOR_WORDS = 3;
 // difference: a leading number counts as list numbering only when a `.` or `)` follows it. The reader's
 // `[\s*\->#\d.]*` also swallowed a number that is the book's word — "164 <term>folios</term> <note>…</note>"
 // lost "164 folios" from the text (#5942 storage pilot, 2026-10-28).
-const GLOSSARY_LINE = /^[\s*>#-]*(?:\d+[.)][\s*]*)?(?:<term>[^\n]*?<\/term>\s*<note>[^\n]*?<\/note>[\s.,;:]*)+[\s*]*$/i;
+//
+// Written as ONE pair, not `(?:pair[\s.,;:]*)+`. The two accept exactly the same lines: a pair's bodies
+// may hold any text, so a run of pairs is itself one pair whose <note> body runs from the first <note>
+// to the last </note>. The repeated form backtracked exponentially on a long line of inline pairs that
+// does not end in a </note> (198 pairs, 13,787 chars: hung the #5942 backfill for 9 days, 2026-11-12).
+// Pinned by tests/unit/glossary-line-backtrack.test.ts.
+const GLOSSARY_LINE = /^[\s*>#-]*(?:\d+[.)][\s*]*)?<term>[^\n]*?<\/term>\s*<note>[^\n]*<\/note>[\s.,;:]*[\s*]*$/i;
 
 const kindOf = (tag) => (COMMENTARY_TAGS.includes(tag) ? 'commentary' : MARK_TAGS.includes(tag) ? 'mark' : 'page');
 

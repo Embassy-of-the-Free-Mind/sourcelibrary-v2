@@ -575,6 +575,10 @@ export function isBlockedForModel(page, model) {
 export const FULL_TRANSLATION_MIN_OCR_COVERAGE = 0.9;
 
 /**
+ * LEGACY as a "finished" signal (v3#461): `is_fully_translated` and `over_90_translated` are still written here for the
+ * readers that have not moved, but no new surface reads them. A finished book is the reader state Complete
+ * (`readerState()` in scripts/lib/reader-state.mjs); a readable one is `isReadableInEnglish(translation_state)`.
+ *
  * The stored translation flags on a `books` document, from its page counters.
  * Single writer of the rule: `scripts/workers/sync-worker.mjs` calls this for
  * every book, every 2 h. Pinned by tests/unit/page-counts.test.ts.

@@ -1,0 +1,4 @@
+{
+  "_comment": "How many files under src/ and scripts/ build a pg client with inline `ssl:` instead of scripts/lib/pg-client.mjs (#508). A number to SHRINK; see the list with node scripts/audit/pg-client-tls.mjs --list.",
+  "count": 51
+}

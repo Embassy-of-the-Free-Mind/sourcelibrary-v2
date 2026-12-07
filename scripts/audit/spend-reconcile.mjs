@@ -292,7 +292,7 @@ const modelPhrase = m => normDesc(m).replace(/ preview$/, '');
  * silently resolved by picking the first match (Google splits some models by
  * long/short input and thinking/non-thinking, e.g. gemini-2.5-flash).
  */
-function resolvePrice(skus, model, { batch = false } = {}) {
+export function resolvePrice(skus, model, { batch = false } = {}) {
   const phrase = modelPhrase(model);
   const pick = dir => skus.filter(s => {
     const d = normDesc(s.description);
@@ -321,7 +321,7 @@ function resolvePrice(skus, model, { batch = false } = {}) {
   };
 }
 
-async function fetchSkus(token) {
+export async function fetchSkus(token) {
   const j = await gapi(token, `https://cloudbilling.googleapis.com/v1/${GEMINI_SERVICE}/skus?pageSize=2000&currencyCode=USD`);
   return j.skus || [];
 }

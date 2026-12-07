@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import {
-  getLatestPaidVsGot, getSpendReport, redactForViewer, requireSpendViewer,
+  getBookLedger, getLatestPaidVsGot, getRunwayReports, getSpendReport, redactForViewer, requireSpendViewer,
   type SpendData, type SpendNarrative, type Grade, type LanguageRow, type PaidVsGotDoc,
 } from '@/lib/spend-report';
 import { CompletionHistogram, DailyChart, MonthlyChart, SkuTable } from './SpendCharts';
 import { daysBefore, gcpWindow, type GcpWindow } from '@/lib/spend-windows';
+import { RunwaySection } from './RunwaySection';
 
 /**
  * /admin/spend — what Source Library costs, what it produced, what the backlog
@@ -102,7 +103,7 @@ function KpiGroup({ title, tiles }: { title: string; tiles: { v: string; l: stri
 }
 
 const NAV = [
-  ['paid-vs-got', 'Paid vs got'], ['charts', 'Charts'], ['output', 'Output'], ['languages', 'By language'], ['vendors', 'By vendor'], ['sku', 'By SKU'],
+  ['paid-vs-got', 'Paid vs got'], ['runway', 'Cost per book'], ['charts', 'Charts'], ['output', 'Output'], ['languages', 'By language'], ['vendors', 'By vendor'], ['sku', 'By SKU'],
   ['unit-costs', 'Unit costs'], ['roadmap', 'Roadmap'], ['notes', 'Notes'],
 ] as const;
 
@@ -117,7 +118,7 @@ function Findings({ items }: { items?: string[] }) {
 
 export default async function SpendPage() {
   const viewer = await requireSpendViewer();
-  const [doc, ledger] = await Promise.all([getSpendReport(), getLatestPaidVsGot()]);
+  const [doc, ledger, runway, bookLedger] = await Promise.all([getSpendReport(), getLatestPaidVsGot(), getRunwayReports(), getBookLedger()]);
 
   if (!doc) {
     return (
@@ -190,6 +191,8 @@ export default async function SpendPage() {
       </div>
 
       {ledger && <PaidVsGotSection doc={ledger} />}
+
+      <RunwaySection docs={runway} ledger={bookLedger} />
 
       <div id="charts" className="grid gap-6 lg:grid-cols-2 scroll-mt-4">
         <Section title="Monthly, all vendors">

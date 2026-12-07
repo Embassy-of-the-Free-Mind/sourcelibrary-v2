@@ -1,0 +1,442 @@
+{
+ "_about": "Router cells of the pages behind each /quality defects-map square (#1354): ten-page-check (paired-fifths-check) pages served at check time and judged by Opus, credited by route-evidence.mjs servedCell to the cell whose route wrote their text. Counts only: the square's rate stays the map's. Built by scripts/eval/error-zoo/heat-cells.mjs.",
+ "source": "route-evidence.mjs export --pending (the rows ingest would add, previewed 2026-11-29 before #1367 merged)",
+ "until": "2026-11-11",
+ "built": "2026-11-29",
+ "served_rows": 15497,
+ "in_period": 1771,
+ "squares": {
+  "Arabic|date unknown": [
+   {
+    "cell": "arabic-flash3/manuscript",
+    "pages": 20
+   },
+   {
+    "cell": "arabic-flash3/unknown",
+    "pages": 10
+   },
+   {
+    "cell": "arabic-flash3/print",
+    "pages": 9
+   },
+   {
+    "cell": "arabic-lite/print",
+    "pages": 8
+   }
+  ],
+  "Latin|before 1450": [
+   {
+    "cell": "latin-flash3/manuscript",
+    "pages": 167
+   },
+   {
+    "cell": "latin-flash3/unknown",
+    "pages": 73
+   },
+   {
+    "cell": "latin-lite/manuscript",
+    "pages": 25
+   },
+   {
+    "cell": "latin-flash3/print",
+    "pages": 1
+   }
+  ],
+  "German|1750–99": [
+   {
+    "cell": "german-flash3/print",
+    "pages": 49
+   },
+   {
+    "cell": "german-flash3/unknown",
+    "pages": 49
+   },
+   {
+    "cell": "german-lite/print",
+    "pages": 16
+   },
+   {
+    "cell": "german-flash3/manuscript",
+    "pages": 1
+   }
+  ],
+  "Latin|1550–99": [
+   {
+    "cell": "latin-flash3/unknown",
+    "pages": 66
+   },
+   {
+    "cell": "latin-flash3/print",
+    "pages": 61
+   },
+   {
+    "cell": "latin-lite/manuscript",
+    "pages": 10
+   },
+   {
+    "cell": "latin-lite/print",
+    "pages": 7
+   }
+  ],
+  "German|1650–99": [
+   {
+    "cell": "german-flash3/unknown",
+    "pages": 35
+   },
+   {
+    "cell": "german-flash3/print",
+    "pages": 1
+   }
+  ],
+  "Chinese|date unknown": [
+   {
+    "cell": "chinese-flash3/unknown",
+    "pages": 20
+   },
+   {
+    "cell": "chinese-flash3/manuscript",
+    "pages": 6
+   }
+  ],
+  "Greek|date unknown": [
+   {
+    "cell": "greek-flash3/manuscript",
+    "pages": 34
+   },
+   {
+    "cell": "greek-flash3/unknown",
+    "pages": 8
+   },
+   {
+    "cell": "greek-lite/manuscript",
+    "pages": 2
+   }
+  ],
+  "Latin|1450–99": [
+   {
+    "cell": "latin-flash3/unknown",
+    "pages": 70
+   },
+   {
+    "cell": "latin-flash3/manuscript",
+    "pages": 65
+   },
+   {
+    "cell": "latin-flash3/print",
+    "pages": 30
+   },
+   {
+    "cell": "latin-lite/print",
+    "pages": 11
+   },
+   {
+    "cell": "latin-lite/manuscript",
+    "pages": 10
+   }
+  ],
+  "Latin|1750–99": [
+   {
+    "cell": "latin-lite/manuscript",
+    "pages": 30
+   },
+   {
+    "cell": "latin-flash3/unknown",
+    "pages": 9
+   },
+   {
+    "cell": "latin-flash3/manuscript",
+    "pages": 3
+   },
+   {
+    "cell": "latin-lite/print",
+    "pages": 1
+   }
+  ],
+  "French|1750–99": [
+   {
+    "cell": "french-lite/print",
+    "pages": 7
+   }
+  ],
+  "Latin|1500–49": [
+   {
+    "cell": "latin-flash3/print",
+    "pages": 38
+   },
+   {
+    "cell": "latin-flash3/unknown",
+    "pages": 10
+   }
+  ],
+  "German|1600–49": [
+   {
+    "cell": "german-flash3/unknown",
+    "pages": 20
+   },
+   {
+    "cell": "german-lite/print",
+    "pages": 16
+   },
+   {
+    "cell": "german-flash3/print",
+    "pages": 5
+   }
+  ],
+  "German|1850 on": [
+   {
+    "cell": "german-flash3/unknown",
+    "pages": 19
+   },
+   {
+    "cell": "german-flash3/print",
+    "pages": 10
+   },
+   {
+    "cell": "german-lite/print",
+    "pages": 7
+   }
+  ],
+  "Hebrew|1550–99": [
+   {
+    "cell": "hebrew-flash3/unknown",
+    "pages": 10
+   }
+  ],
+  "Greek|1500–49": [
+   {
+    "cell": "greek-flash3/unknown",
+    "pages": 8
+   }
+  ],
+  "Italian|1700–49": [
+   {
+    "cell": "italian-lite/manuscript",
+    "pages": 8
+   }
+  ],
+  "Arabic|before 1450": [
+   {
+    "cell": "arabic-flash3/manuscript",
+    "pages": 30
+   },
+   {
+    "cell": "arabic-lite/manuscript",
+    "pages": 20
+   },
+   {
+    "cell": "arabic-lite/print",
+    "pages": 10
+   }
+  ],
+  "Latin|1600–49": [
+   {
+    "cell": "latin-flash3/print",
+    "pages": 76
+   },
+   {
+    "cell": "latin-flash3/unknown",
+    "pages": 55
+   },
+   {
+    "cell": "latin-lite/print",
+    "pages": 9
+   },
+   {
+    "cell": "latin-lite/manuscript",
+    "pages": 7
+   },
+   {
+    "cell": "latin-flash3/manuscript",
+    "pages": 1
+   }
+  ],
+  "French|1850 on": [
+   {
+    "cell": "french-lite/print",
+    "pages": 14
+   }
+  ],
+  "Latin|1650–99": [
+   {
+    "cell": "latin-flash3/print",
+    "pages": 61
+   },
+   {
+    "cell": "latin-flash3/unknown",
+    "pages": 29
+   },
+   {
+    "cell": "latin-flash3/manuscript",
+    "pages": 12
+   },
+   {
+    "cell": "latin-lite/print",
+    "pages": 10
+   },
+   {
+    "cell": "latin-lite/manuscript",
+    "pages": 8
+   }
+  ],
+  "Greek|1850 on": [
+   {
+    "cell": "greek-flash3/print",
+    "pages": 23
+   },
+   {
+    "cell": "greek-flash3/unknown",
+    "pages": 17
+   },
+   {
+    "cell": "greek-flash3/manuscript",
+    "pages": 10
+   },
+   {
+    "cell": "greek-lite/print",
+    "pages": 2
+   }
+  ],
+  "German|1550–99": [
+   {
+    "cell": "german-flash3/unknown",
+    "pages": 20
+   }
+  ],
+  "German|1700–49": [
+   {
+    "cell": "german-flash3/unknown",
+    "pages": 48
+   },
+   {
+    "cell": "german-flash3/print",
+    "pages": 11
+   }
+  ],
+  "Russian|1850 on": [
+   {
+    "cell": "russian-lite/print",
+    "pages": 2
+   }
+  ],
+  "Hebrew|1650–99": [
+   {
+    "cell": "hebrew-flash3/manuscript",
+    "pages": 10
+   }
+  ],
+  "Hebrew|before 1450": [
+   {
+    "cell": "hebrew-flash3/manuscript",
+    "pages": 40
+   }
+  ],
+  "Greek|before 1450": [
+   {
+    "cell": "greek-flash3/manuscript",
+    "pages": 20
+   },
+   {
+    "cell": "greek-lite/manuscript",
+    "pages": 20
+   },
+   {
+    "cell": "greek-flash3/unknown",
+    "pages": 10
+   }
+  ],
+  "Greek|1550–99": [
+   {
+    "cell": "greek-flash3/print",
+    "pages": 10
+   }
+  ],
+  "Arabic|1700–49": [
+   {
+    "cell": "arabic-flash3/manuscript",
+    "pages": 10
+   }
+  ],
+  "Latin|date unknown": [
+   {
+    "cell": "latin-flash3/manuscript",
+    "pages": 10
+   }
+  ],
+  "Arabic|1850 on": [
+   {
+    "cell": "arabic-flash3/manuscript",
+    "pages": 10
+   }
+  ],
+  "Arabic|1500–49": [
+   {
+    "cell": "arabic-flash3/print",
+    "pages": 10
+   }
+  ],
+  "German|1450–99": [
+   {
+    "cell": "german-flash3/manuscript",
+    "pages": 10
+   }
+  ],
+  "French|1800–49": [
+   {
+    "cell": "french-lite/print",
+    "pages": 8
+   }
+  ],
+  "Arabic|1450–99": [
+   {
+    "cell": "arabic-lite/manuscript",
+    "pages": 10
+   },
+   {
+    "cell": "arabic-flash3/unknown",
+    "pages": 9
+   },
+   {
+    "cell": "arabic-flash3/manuscript",
+    "pages": 1
+   }
+  ],
+  "Korean|1600–49": [
+   {
+    "cell": "korean-lite/manuscript",
+    "pages": 5
+   }
+  ],
+  "German|1800–49": [
+   {
+    "cell": "german-lite/print",
+    "pages": 8
+   }
+  ],
+  "Chinese|before 1450": [
+   {
+    "cell": "chinese-flash3/manuscript",
+    "pages": 10
+   }
+  ],
+  "German|1500–49": [
+   {
+    "cell": "german-flash3/unknown",
+    "pages": 9
+   },
+   {
+    "cell": "german-flash3/print",
+    "pages": 1
+   }
+  ],
+  "Latin|1700–49": [
+   {
+    "cell": "latin-flash3/print",
+    "pages": 6
+   },
+   {
+    "cell": "latin-lite/print",
+    "pages": 4
+   }
+  ]
+ }
+}

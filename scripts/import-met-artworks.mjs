@@ -18,6 +18,9 @@ import { MongoClient } from 'mongodb';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import sharp from 'sharp';
 import { makeBookDoc } from './lib/book-docs.mjs';
+import { artworkBirth, insertArtwork } from './lib/artwork-import.mjs';
+
+const SCRIPT = 'scripts/import-met-artworks.mjs';
 
 const MET_API = 'https://collectionapi.metmuseum.org/public/collection/v1';
 const UA = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
@@ -303,7 +306,7 @@ async function main() {
       }
     }
 
-    const doc = makeBookDoc({
+    const birth = await artworkBirth({ provider: 'met', identifier: String(id), record: { json: obj }, fetched_by: SCRIPT, fields: {
       id: generateId(),
       slug,
       title,
@@ -321,7 +324,6 @@ async function main() {
       pages_translated: 0,
       status: 'published',
       visible: true,
-      categories: [`Visual Art — ${resourceType.charAt(0).toUpperCase() + resourceType.slice(1)}`],
       created_at: new Date(),
       updated_at: new Date(),
       // Met-specific metadata
@@ -349,10 +351,11 @@ async function main() {
         access_date: new Date().toISOString(),
       },
       harvested_at: new Date(),
-    });
+    } });
+    const doc = makeBookDoc(birth.doc);
 
     try {
-      await books.insertOne(doc);
+      await insertArtwork(db, doc, birth.sourceDoc);
       console.log(`  ✓ ${slug} — ${artist} — ${title.substring(0, 50)} (${obj.objectDate || '?'})`);
       totalImported++;
     } catch (err) {

@@ -3,7 +3,7 @@
  * Quality audit of the Spanish editions (pages.translations.es vs pages.translation).
  *
  * Mechanical checks only — no model judge (a judge needs a positive control and
- * a budget; see .claude/docs/invariants/measurement-instruments.md). Per page:
+ * a budget; see .claude/docs/invariants/model-as-judge.md). Per page:
  *
  *   ratio      ES/EN body length (editorial wrappers stripped). Band 0.7–1.6 is
  *              normal for EN→ES; outside 0.5–2.0 should be impossible (worker guard).

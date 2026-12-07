@@ -9,7 +9,7 @@ import { describe, it, expect } from 'vitest';
 import {
   alarmKey, corpusRate, cronMaxGapMin, format, groupAlarms, jobClock, laneSummary, parseOpenDecisions, summarize,
 } from '../../scripts/maintenance/situation.mjs';
-import { heartbeatAt, mergeAlarmLog, summarizeDecisions } from '../../scripts/maintenance/work-board-push.mjs';
+import { heartbeatAt, mergeAlarmLog, summarizeDecisions, summarizeTaken } from '../../scripts/maintenance/work-board-push.mjs';
 import { untriagedDecisions } from '../../scripts/maintenance/ntfy-morning-digest.mjs';
 
 const NOW = Date.parse('2026-11-15T00:40:00Z');
@@ -93,23 +93,45 @@ describe('situation: lanes (#368 item 1)', () => {
   });
 
   it('counts a lane that wrote, and names one silent past its schedule', () => {
-    const s = laneSummary(pnGex45)!;
-    expect(s.on).toBe(4); // the disabled line is not on
+    const late = lane({ stage: 'qc', script: 'scripts/audit/bph-access-probes.mjs', mode: 'late', schedule: '17 6 * * *', log: '/var/log/sourcelibrary/late.log', log_at: iso(3 * 1440) });
+    const s = laneSummary({ ...pnGex45, lines: [...pnGex45.lines, late] })!;
+    expect(s.on).toBe(5); // the disabled line is not on
     expect(s.wrote_1h).toBe(2);
     expect(s.page_lanes_wrote_1h).toBe(2);
-    expect(s.silent.map((x) => x.script)).toEqual(['scripts/catalog-coverage/archive-lanes-revive.sh']);
+    expect(s.silent.map((x) => `${x.script} ${x.mode}`)).toEqual(['scripts/audit/bph-access-probes.mjs late']);
     const out = run();
-    expect(out).toMatch(/lanes \(report 10m ago\): 4 on · 2 wrote in the hour before \(2 OCR\/translate\) · 1 silent/);
-    expect(out).toMatch(/SILENT archive-lanes-revive\.sh .*'\*\/10 \* \* \* \*'.*last written 20d ago/);
+    expect(out).toMatch(/lanes \(report 10m ago\): 4 on · 2 wrote in the hour before \(2 OCR\/translate\) · 0 silent/);
     expect(out).not.toMatch(/SILENT cli-ocr-lane/);
     expect(out).not.toMatch(/SILENT bph-access-probes/); // daily, wrote 18 h ago: inside its gap
   });
 
+  it('follows the registry on who is not silent: quiet-ok lines, paused rows, a log never written (v3#604)', () => {
+    // archive-lanes-revive logs only when it acts (LOG_QUIET_OK): 20 days of quiet is its healthy state.
+    expect(laneSummary(pnGex45)!.silent).toEqual([]);
+    expect(run()).not.toMatch(/SILENT archive-lanes-revive/);
+    const quiet = [lane({ script: '/root/bin/gpu-queue.sh', mode: 'run', schedule: '*/5 * * * *', log: '/l/gpu.log', log_at: iso(300) }),
+      lane({ script: 'scripts/batch/siku-translate-lane.mjs', mode: null, schedule: '*/5 * * * *', log: '/l/siku.log', log_at: iso(3000), registry: { id: 'main-siku-translate', status: 'paused' } })];
+    expect(laneSummary({ generated_at: iso(10), lines: quiet })!.silent).toEqual([]);
+    // The weekly quality-sample line (installed 2026-11-19, first run Wed 11-25): no run yet, not SILENT ...
+    const weekly = lane({ stage: 'qc', script: 'scripts/audit/paired-fifths-daily.sh', mode: 'day', schedule: '30 8 * * 3', log: '/l/qs.log', log_at: null, registry: { id: 'l7a-quality-sample-weekly', status: 'current' } });
+    const before = laneSummary({ generated_at: '2026-11-20T12:00:00Z', lines: [weekly] })!;
+    expect(before.silent).toEqual([]);
+    expect(before.not_run.map((x) => x.since)).toEqual(['2026-11-19']);
+    // ... and SILENT once it is overdue counted from the day it was installed (a real failure no longer looks the same).
+    const after = laneSummary({ generated_at: '2026-12-01T12:00:00Z', lines: [weekly] })!;
+    expect(after.silent.map((x) => x.since)).toEqual(['2026-11-19']);
+    expect(after.not_run).toEqual([]);
+    // A never-written log on a line whose row has no install date is listed, never judged.
+    const unknown = laneSummary({ generated_at: iso(10), lines: [{ ...weekly, registry: null }] })!;
+    expect(unknown.silent).toEqual([]);
+    expect(unknown.not_run.length).toBe(1);
+  });
+
   it('leaves an other line (a script no stage rule names) out of the lanes, silent or not (v3#428)', () => {
-    const silentLine = pnGex45.lines.find((l: { script: string }) => l.script === 'scripts/catalog-coverage/archive-lanes-revive.sh')!;
-    const s = laneSummary({ ...pnGex45, lines: [...pnGex45.lines, { ...silentLine, stage: 'other', script: 'scripts/workers/disk-alarm.sh' }] })!;
-    expect(s.on).toBe(4);
-    expect(s.silent.map((x) => x.script)).toEqual(['scripts/catalog-coverage/archive-lanes-revive.sh']);
+    const late = lane({ stage: 'qc', script: 'scripts/audit/bph-access-probes.mjs', mode: 'late', schedule: '17 6 * * *', log: '/var/log/sourcelibrary/late.log', log_at: iso(3 * 1440) });
+    const s = laneSummary({ ...pnGex45, lines: [...pnGex45.lines, late, { ...late, stage: 'other', script: 'scripts/workers/disk-alarm.sh' }] })!;
+    expect(s.on).toBe(5);
+    expect(s.silent.map((x) => x.script)).toEqual(['scripts/audit/bph-access-probes.mjs']);
   });
 
   it('prints the fleet pages per day from complete days only', () => {
@@ -170,6 +192,18 @@ describe('situation: job DECISION lines (#368 item 4)', () => {
     expect(d.unmarked).toBe(untriagedDecisions(txt, '2026-11-15').total);
     expect(d).toMatchObject({ unmarked: 3, oldest: '2026-11-13', jobs: ['wrong-page-149', 'pr-sweep-361'] });
     expect(d.oldest_rows[0].text).toBe('withhold? — default: yes (#149)');
+  });
+  it('summarizeTaken keeps only the reviewed rows of the last two days (v3#1718)', () => {
+    const taken = [
+      '2026-11-10 | old | TAKEN after review: too old — undo: x (#1)',
+      '2026-11-14 | a | TAKEN: a small choice — why: y (#2)',
+      '2026-11-14 | b | TAKEN after review: readers see less — undo: restore (#3)',
+      '2026-11-15 | c | TAKEN after review: the bill drops — undo: turn it on (#4)',
+    ].join('\n');
+    expect(summarizeTaken(taken, new Date('2026-11-15T07:00:00Z'))).toEqual({ reviewed: 2, rows: [
+      { day: '2026-11-14', job: 'b', text: 'readers see less — undo: restore (#3)' },
+      { day: '2026-11-15', job: 'c', text: 'the bill drops — undo: turn it on (#4)' },
+    ] });
   });
   it('prints the count per box and the oldest rows; a box that has not pushed reads ?, not 0', () => {
     const out = run();

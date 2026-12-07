@@ -34,6 +34,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { MongoClient } from 'mongodb';
 import { getPageSource } from '../../lib/page-image-url.mjs';
 import { judgeReliability, reliabilityLine } from '../../eval/lib/agreement-stats.mjs';
+import { claudeEnv } from '../../lib/claude-cli-env.mjs';  // allowlist, not a strip (#636)
 
 const STEP = process.argv[2];
 const arg = (n, d) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3) ?? d;
@@ -129,7 +130,6 @@ function screenScore() {
 }
 
 // ── settle (sealed Opus) ───────────────────────────────────────────────────────────────────────────────────────────
-function claudeEnv() { const e = { ...process.env }; for (const k of Object.keys(e)) if (/^ANTHROPIC_|^CLAUDE_CODE_USE_|^OPENROUTER/.test(k)) delete e[k]; return e; }
 function runSealed(items, name, outDir, metaDir, briefFile) {
   const sealed = path.join(SCRATCH, 'sealed', `${SET}-${briefFile.replace(/\.md$/, '')}`, name);
   fs.rmSync(sealed, { recursive: true, force: true }); fs.mkdirSync(path.join(sealed, 'images'), { recursive: true });

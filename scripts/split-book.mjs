@@ -21,6 +21,9 @@
  *        its own <page-break/> (scripts/lib/split-stage.mjs leavesForFrame). A frame with no single break gives two
  *        leaves without text, for a fresh read; no model is called. --stage builds the leaves HIDDEN and leaves the
  *        spreads live (build, then swap: scripts/maintenance/split-swap.mjs makes them live once read and translated).
+ *   node scripts/split-book.mjs <id> --positions-file=F --text-sides=F --cut-at-column-break --by=NAME --stage
+ *        The Loeb cut (#1256): a frame read as one page in two columns is cut at its single <column-break/>
+ *        (split-stage.mjs cutAtColumnBreak); --text-sides from split-text-sides.mjs --column-break.
  */
 import { MongoClient, ObjectId } from 'mongodb';
 import sharp from 'sharp';
@@ -31,11 +34,12 @@ import { NOT_HELD } from './lib/pipeline-hold.mjs';
 import { recountBook } from './lib/page-counts.mjs';
 import { withdrawPageVectors } from './lib/withdraw-page-vectors.mjs';
 import { gatedImageCall } from './lib/agy-cli.mjs';
-import { leavesForFrame, cutSpreadText, stagedPageNumber, stagedLeavesQuery, frameOcrHash } from './lib/split-stage.mjs';
+import { leavesForFrame, cutFrameText, stagedPageNumber, stagedLeavesQuery, frameOcrHash } from './lib/split-stage.mjs';
 import { contentHash } from './lib/write-provenance.mjs';
 import { recordSweepAction } from './lib/sweep-log.mjs';
 import { voteSpreadOrder } from './lib/split-page-order.mjs';
 import { plateSpanVerdict } from './lib/plate-spread.mjs';
+import { AGY_BULK_MODEL } from './lib/agy-bulk-model.mjs';
 
 // --- Config ---
 // 3% overlap on each crop (#1491 lesson #6: 1% clipped tight gutters). `--overlap=<fraction>` overrides it for a book
@@ -81,6 +85,11 @@ const STAGE = args.includes('--stage');
 // to cut: the spread prompt's left-then-right order was broken on 1 of 3 frames checked on the gate book.
 const TEXT_SIDES_FILE = args.find(a => a.startsWith('--text-sides='))?.split('=').slice(1).join('=') || null;
 if (TEXT_SIDES_FILE && !TEXT_CUT) { console.log('--text-sides applies to --positions-file runs without --gutter-only'); process.exit(1); }
+// --cut-at-column-break (#1256, the Loeb cut): cut each frame's OCR at its single <column-break/> instead of a
+// <page-break/>, on the frames scripts/lib/split-stage.mjs cutAtColumnBreak accepts (two columns, page-num n, n+1, an
+// original side and an English side); every other frame's leaves are read fresh. Needs --text-sides.
+const CUT_AT = args.includes('--cut-at-column-break') ? 'column-break' : 'page-break';
+if (CUT_AT === 'column-break' && !(TEXT_CUT && TEXT_SIDES_FILE)) { console.log('--cut-at-column-break needs --positions-file and --text-sides (and not --gutter-only)'); process.exit(1); }
 const TEXT_SIDES = TEXT_SIDES_FILE ? JSON.parse((await import('node:fs')).readFileSync(TEXT_SIDES_FILE, 'utf8')) : null;
 if (STAGE && !POSITIONS_FILE) { console.log('--stage needs --positions-file (reviewed folds)'); process.exit(1); }
 if (STAGE && WITH_OCR) { console.log('--stage does not run OCR'); process.exit(1); }
@@ -90,7 +99,7 @@ let detectGutterPixel; // lazy-loaded in gutter-only mode (avoids sharp import c
 const targetSlug = args.find(a => !a.startsWith('--'));
 
 if (!targetSlug) {
-  console.log('Usage: node scripts/split-book.mjs <slug-or-id> [--dry-run] [--with-ocr] [--gutter-only] [--page-order=ltr|rtl] [--approve-center | --approve-split=N | --positions-file=F [--stage]] [--overlap=0.03] --by=<name>');
+  console.log('Usage: node scripts/split-book.mjs <slug-or-id> [--dry-run] [--with-ocr] [--gutter-only] [--page-order=ltr|rtl] [--approve-center | --approve-split=N | --positions-file=F [--text-sides=F] [--cut-at-column-break] [--stage]] [--overlap=0.03] --by=<name>');
   process.exit(1);
 }
 
@@ -273,7 +282,7 @@ async function runSpreadOCR(imageBuf) {
 // through the agy CLI on the subscription (#5771, measured 2026-10-28 on 33
 // reviewed spreads: 33/33 called two pages, median 3/1000 from the reviewed cut,
 // worst 24/1000, never inside text; ~16 s a call).
-const GUTTER_MODEL = 'gemini-3.8-flash-low';
+const GUTTER_MODEL = AGY_BULK_MODEL;
 const GUTTER_PROMPT = (f) => `This is a photo of an open book showing a left page and a right page: @./${f}
 Find the GUTTER — the vertical line where the two pages meet at the binding (often a shadow, or the innermost margins of the two pages). It may NOT be at the center; look carefully.
 
@@ -777,7 +786,7 @@ if (GUTTER_ONLY) {
   }
 } else if (TEXT_CUT) {
   // Reviewed folds, existing OCR: the fold comes from the review, the text from the spread's own <page-break/>.
-  console.log(`\n--- Step 3: Reviewed folds (${APPROVED_BY}), text cut at each frame's <page-break/> ---`);
+  console.log(`\n--- Step 3: Reviewed folds (${APPROVED_BY}), text cut at each frame's <${CUT_AT}/> ---`);
   if (withPageBreak.length && !TEXT_SIDES) { console.log(`ERROR: ${withPageBreak.length} frames carry <page-break/>: pass --text-sides=FILE (split-text-sides.mjs) so each half goes to the leaf it was read from`); process.exit(1); }
   for (const page of existingPages) {
     const key = String(page.page_number);
@@ -874,10 +883,10 @@ for (let idx = 0; idx < existingPages.length; idx++) {
   if (TEXT_CUT) {
     const fold = page._gutter === 'single' ? null : page._gutter;
     const key = String(page.page_number);
-    const cuttable = fold != null && cutSpreadText(page.ocr?.data).kind === 'cut';
-    if (cuttable && !(key in TEXT_SIDES)) { console.log(`ERROR: p.${page.page_number} has a <page-break/> to cut and no entry in ${TEXT_SIDES_FILE}`); process.exit(1); }
+    const cuttable = fold != null && cutFrameText(page.ocr?.data, CUT_AT).kind === 'cut';
+    if (cuttable && !(key in TEXT_SIDES)) { console.log(`ERROR: p.${page.page_number} has a <${CUT_AT}/> to cut and no entry in ${TEXT_SIDES_FILE}`); process.exit(1); }
     const sides = cuttable ? TEXT_SIDES[key] : 'lr';
-    for (const leaf of leavesForFrame({ fold, ocr: page.ocr?.data, sides }, SIDE_ORDER)) {
+    for (const leaf of leavesForFrame({ fold, ocr: page.ocr?.data, sides, cutAt: CUT_AT }, SIDE_ORDER)) {
       newPages.push({ side: leaf.side, ocr: leaf.ocr, textFrom: leaf.text_from, sourceIdx: idx, splitPosition: fold, splitMethod: page._splitMethod, pageType: leaf.ocr ? extractPageType(leaf.ocr) : undefined });
     }
     continue;
@@ -1087,7 +1096,7 @@ for (let i = 0; i < newPages.length; i++) {
     ...(STAGE ? {
       page_number: stagedPageNumber(pageNum),
       hidden: true,
-      staged_split: { run: RUN_ID, leaf: pageNum, frame_id: existingPages[p.sourceIdx].id, frame_ocr_hash: frameOcrHash(existingPages[p.sourceIdx]), side: p.side, at: new Date(), by: APPROVED_BY, mode: TEXT_CUT ? 'text-cut' : 'gutter-only', issue: 7605 },
+      staged_split: { run: RUN_ID, leaf: pageNum, frame_id: existingPages[p.sourceIdx].id, frame_ocr_hash: frameOcrHash(existingPages[p.sourceIdx]), side: p.side, at: new Date(), by: APPROVED_BY, mode: TEXT_CUT ? 'text-cut' : 'gutter-only', ...(TEXT_CUT ? { cut_at: CUT_AT } : {}), issue: 7605 },
     } : {}),
     split_from_spread: true,
     split_side: p.side === 'error' ? 'single' : p.side,

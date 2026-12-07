@@ -20,6 +20,7 @@
  *   node scripts/maintenance/upgrade-lowres-met-artworks.mjs --dry-run
  *   node scripts/maintenance/upgrade-lowres-met-artworks.mjs [--max-dim 1200]
  */
+import '../lib/master-freeze.mjs'; // R2 writes to a page master keep the old bytes in frozen/ first, or are refused (v2#4406)
 import { MongoClient } from 'mongodb';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import sharp from 'sharp';

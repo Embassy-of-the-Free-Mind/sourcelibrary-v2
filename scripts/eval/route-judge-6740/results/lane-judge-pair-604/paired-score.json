@@ -1,0 +1,191 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "prompt",
+  "issue": 604,
+  "stage": "ocr",
+  "languages": [
+   "la",
+   "it"
+  ],
+  "baseline": "single",
+  "arms": [
+   "single",
+   "pair-first",
+   "pair-second"
+  ],
+  "what_the_arms_are": "Three JUDGE CALL SHAPES reading the same stored transcription of the same page, not three routes. single: the nightly lane judge's call made again today (route-judge judgePrompt, one page, one scan). pair-first: the paired-fifths pair call (batchPrompt) on [page, next page]. pair-second: the same call on [previous page, page]. The pair call's verdict on the page is its own entry for that page, transcription layer.",
+  "batch": {
+   "pages_per_call": 2,
+   "tested": "scripts/eval/experiments/2026-11-09-callshape-results-8478.md"
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": null,
+   "note": "The repeat row of each page is the STORED nightly verdict (lane_judge_verdicts: same prompt template, same text by hash, an earlier night). It costs no call. The pages were chosen half from stored accepts and half from stored rejects, so the stored-vs-today flip rate is the single call's disagreement with itself on a balanced set, not the corpus rate."
+  },
+  "feeds": "judge",
+  "router_evidence": "none — no route is compared; three judge call shapes read the same stored text",
+  "design": {
+   "pages": "54, one a book: 27 the nightly judge accepted (random stratum) and 27 it rejected (15 random stratum, all there are with a usable neighbour on both sides; 12 check-flagged stratum), in the order of sha256('604pair|' + page_id), random stratum first. Each still holds the text the nightly judge read (hash checked at selection and again before each call).",
+   "sealed_panels": "Looked at first (scripts/eval/benchmark/*.json, sealed pages ranked ahead of all others in the draw): 0 of the 1,030 lane-judge verdict pages is a sealed page. The panels do not fit this question: it needs pages a live lane wrote and the nightly judge already judged.",
+   "calls": "54 x 3 arms + 12 wrong-page controls (6 single, 3 pair-first, 3 pair-second) = 174 Opus calls, claude -p on the subscription, cap 180 with retries. Arms interleaved in the order of sha256('order|' + id).",
+   "controls": "Another book's transcription (same language) shown as this page's, with this page's scan. Passed = every control of the arm rejected with fidelity <= 2.",
+   "writes": "none to Mongo"
+  },
+  "decision_rule": {
+   "stated": "before the first call",
+   "no_decision": "an arm whose wrong-page control failed does not count",
+   "SHIFTED": "one pair arm's accepts gained/lost against today's single call give a two-sided sign test p < 0.05 AND the other pair arm's net direction is the same. The pair call is a different page judge: its accepts do not pool with the single-page router evidence. Recommendation: keep the nightly line on single pages; a switch means starting pair evidence as its own stream.",
+   "SAME": "not SHIFTED, and each pair arm's discordance with today's single call (gained + lost over shared pages) is at most the single call's own stored-vs-today flip rate + 0.10. Recommendation: switch the nightly line to the pair shape (a DECISION for Derek, it changes a production lane).",
+   "NOISIER": "anything else. Recommendation: keep single pages.",
+   "reported_without_a_bar": "the same comparisons on the random stratum alone; accept rates reweighted to the random frame's mix (129 accepted, 37 rejected); how often the two pair positions disagree; material break defects named on the page; seconds and listed cost a call."
+  },
+  "waive": {}
+ },
+ "judges": {
+  "opus": {
+   "cells": {
+    "lane-judge": {
+     "routes": {
+      "single": {
+       "n": 54,
+       "books": 54,
+       "unjudged": 0,
+       "accept": "31/54",
+       "accept_wilson": [
+        0.442,
+        0.697
+       ],
+       "accept_by_book": [
+        0.444,
+        0.704
+       ],
+       "wrong_text_pages": "14/54",
+       "wrong_text_wilson": [
+        0.161,
+        0.389
+       ],
+       "fidelity_mean": 3.96,
+       "counts": true
+      },
+      "pair-first": {
+       "n": 54,
+       "books": 54,
+       "unjudged": 0,
+       "accept": "40/54",
+       "accept_wilson": [
+        0.611,
+        0.839
+       ],
+       "accept_by_book": [
+        0.611,
+        0.852
+       ],
+       "wrong_text_pages": "7/54",
+       "wrong_text_wilson": [
+        0.064,
+        0.244
+       ],
+       "fidelity_mean": 4.06,
+       "counts": true
+      },
+      "pair-second": {
+       "n": 54,
+       "books": 54,
+       "unjudged": 0,
+       "accept": "40/54",
+       "accept_wilson": [
+        0.611,
+        0.839
+       ],
+       "accept_by_book": [
+        0.611,
+        0.852
+       ],
+       "wrong_text_pages": "10/54",
+       "wrong_text_wilson": [
+        0.104,
+        0.308
+       ],
+       "fidelity_mean": 4.04,
+       "counts": true
+      }
+     },
+     "controls": {
+      "single": {
+       "n": 6,
+       "passed": true
+      },
+      "pair-first": {
+       "n": 3,
+       "passed": true
+      },
+      "pair-second": {
+       "n": 3,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 54,
+      "accept_flips": "4/54",
+      "flip_rate": 0.07,
+      "fidelity_abs_diff": 0.15
+     },
+     "against_baseline": {
+      "single -> pair-first": {
+       "shared_pages": 54,
+       "better": "7/54",
+       "worse": "2/54",
+       "accept_gained": 9,
+       "accept_lost": 0,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": 0.09
+      },
+      "single -> pair-second": {
+       "shared_pages": 54,
+       "better": "8/54",
+       "worse": "4/54",
+       "accept_gained": 9,
+       "accept_lost": 0,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": 0.07
+      }
+     }
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "3 arm(s), one page per book each",
+   "waived": false
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque (no packet.json kept; ids only)",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "controls for all 3 arm(s)",
+   "waived": false
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "54 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "2 pages a call; tested: scripts/eval/experiments/2026-11-09-callshape-results-8478.md",
+   "waived": false
+  }
+ ]
+}

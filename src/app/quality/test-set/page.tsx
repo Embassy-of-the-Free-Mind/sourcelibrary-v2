@@ -3,6 +3,7 @@ import Link from 'next/link';
 import ContentPageLayout from '@/components/layout/ContentPageLayout';
 import SiteHeader from '@/components/layout/SiteHeader';
 import RAW from '@/data/test-set-264.json';
+import { testSetAnchor } from '@/lib/error-zoo-heat';
 
 // The OCR test set drawn from the library itself (issue 264, stage 1). The reader: someone at a desk with a new
 // engine's score, asking "can I read this against a routing decision, and how much should I trust this cell?". So
@@ -37,7 +38,7 @@ const SRC = 'https://github.com/Embassy-of-the-Free-Mind/sourcelibrary-v2/blob/m
 const num = (n: number) => n.toLocaleString('en-US');
 const pct = (x: number) => `${(100 * x).toFixed(x < 0.01 ? 2 : 1)}%`;
 const day = (iso: string) => iso.slice(0, 10);
-const anchor = (id: string) => `cell-${id.replace(/[^a-z0-9]+/gi, '-')}`;
+const anchor = testSetAnchor;
 
 /** The first part of a router cell id, in words: the language, then the text the page holds now. */
 const HOLDS: Record<string, string> = {

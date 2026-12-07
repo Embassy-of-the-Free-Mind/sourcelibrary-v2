@@ -1,0 +1,10 @@
+{
+ "a": 0.2577,
+ "b": 4.7493,
+ "mean": 0.0515,
+ "routes": 421,
+ "loglik": -1452.46,
+ "jeffreys_loglik": -1870.15,
+ "pooled_rate": 0.0415,
+ "routes_with_zero": 277
+}

@@ -1,0 +1,3574 @@
+{
+ "bar": 0.1,
+ "decoy_max": 0.0248,
+ "decoys": 2878,
+ "pages_searched": 25896,
+ "books_searched": 183,
+ "pages_matched": 13134,
+ "books_matched": 166,
+ "by_library": {
+  "Chester Beatty Library": 2909,
+  "leiden": 2666,
+  "Harvard Library": 1679,
+  "Internet Archive": 1251,
+  "chester_beatty": 505,
+  "Bibliothèque nationale de France": 2418,
+  "John Rylands Library, University of Manchester": 816,
+  "internet_archive": 312,
+  "University of Pennsylvania Libraries (Schoenberg Collection)": 180,
+  "Bodleian Library, University of Oxford": 146,
+  "Qatar Digital Library / British Library": 55,
+  "Biblioteca Apostolica Vaticana": 45,
+  "manchester": 82,
+  "Cambridge University Library": 34,
+  "gallica": 32,
+  "Bibliotheca Philosophica Hermetica": 4
+ },
+ "by_century": {
+  "1000s": 2566,
+  "1500s": 1187,
+  "1800s": 2929,
+  "1400s": 1585,
+  "1100s": 817,
+  "1200s": 1510,
+  "1300s": 622,
+  "1700s": 1226,
+  "1900s": 263,
+  "900s": 167,
+  "600s": 61,
+  "not recorded": 145,
+  "700s": 33,
+  "1600s": 20,
+  "800s": 2,
+  "500s": 1
+ },
+ "books": [
+  {
+   "book_id": "69c1b7acfe4b8f25b9200ccf",
+   "title": "al-Shifa (The Cure): Philosophy and Medicine",
+   "library": "Chester Beatty Library",
+   "year": 1027,
+   "century": "1000s",
+   "pages_read": 980,
+   "pages_matched": 970,
+   "texts": [
+    {
+     "work": "0428IbnSina.ShifaTabiciyyat",
+     "pages": 477
+    },
+    {
+     "work": "0428IbnSina.ShifaIlahiyyat",
+     "pages": 196
+    },
+    {
+     "work": "0428IbnSina.ShifaNafs",
+     "pages": 126
+    }
+   ]
+  },
+  {
+   "book_id": "69c1b7a1fe4b8f25b9200659",
+   "title": "The Ruzbihan Qur'an (Shiraz, c. 1410)",
+   "library": "Chester Beatty Library",
+   "year": 1550,
+   "century": "1500s",
+   "pages_read": 894,
+   "pages_matched": 884,
+   "texts": [
+    {
+     "work": "0001Quran.Mushaf.QuranAnalysis001-ara1",
+     "pages": 472
+    },
+    {
+     "work": "0406IbnFurakIsbahani.Tafsir",
+     "pages": 109
+    },
+    {
+     "work": "0597IbnJawzi.WafaBiAhwalMustafa",
+     "pages": 34
+    }
+   ]
+  },
+  {
+   "book_id": "6a20333618654bf8e1904946",
+   "title": "Quran. On f3b-5b some notes on recitation in Malay and Achehnese Or. 2064",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 749,
+   "pages_matched": 711,
+   "texts": [
+    {
+     "work": "0001Quran.Mushaf.QuranAnalysis001-ara1",
+     "pages": 434
+    },
+    {
+     "work": "0406IbnFurakIsbahani.Tafsir",
+     "pages": 82
+    },
+    {
+     "work": "0597IbnJawzi.WafaBiAhwalMustafa",
+     "pages": 26
+    }
+   ]
+  },
+  {
+   "book_id": "69f33576876dd827cbc4e877",
+   "title": "Sharḥ al-Mawāqif",
+   "library": "Harvard Library",
+   "year": 1455,
+   "century": "1400s",
+   "pages_read": 678,
+   "pages_matched": 647,
+   "texts": [
+    {
+     "work": "0756CadudDinIji.Mawaqif",
+     "pages": 421
+    },
+    {
+     "work": "0816IbnMuhammadSharifJurjani.SharhMawaqif",
+     "pages": 214
+    },
+    {
+     "work": "1087MutawakkilIsmacil.BayanSarih",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "book_id": "69e80646fdad300064d9e91e",
+   "title": "القانون في الطب (al-Qānūn fī al-Ṭibb / Canon of Medicine)",
+   "library": "Internet Archive",
+   "year": 1076,
+   "century": "1000s",
+   "pages_read": 632,
+   "pages_matched": 593,
+   "texts": [
+    {
+     "work": "0428IbnSina.QanunFiTibb",
+     "pages": 592
+    },
+    {
+     "work": "0905IbnCabdAllahWaqqadAzhari.MuwassilTullab",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69c1b79ffe4b8f25b9200411",
+   "title": "The Ibn al-Bawwab Qur'an (Baghdad, c. 1000 CE)",
+   "library": "Chester Beatty Library",
+   "year": 1001,
+   "century": "1000s",
+   "pages_read": 582,
+   "pages_matched": 550,
+   "texts": [
+    {
+     "work": "0001Quran.Mushaf.QuranAnalysis001-ara1",
+     "pages": 376
+    },
+    {
+     "work": "0406IbnFurakIsbahani.Tafsir",
+     "pages": 53
+    },
+    {
+     "work": "0597IbnJawzi.WafaBiAhwalMustafa",
+     "pages": 22
+    }
+   ]
+  },
+  {
+   "book_id": "69c1b7bf8522835be84491a8",
+   "title": "Ihya Ulum al-Din vol. 1 (Revival of the Religious Sciences)",
+   "library": "chester_beatty",
+   "year": 1176,
+   "century": "1100s",
+   "pages_read": 472,
+   "pages_matched": 457,
+   "texts": [
+    {
+     "work": "0505Ghazali.IhyaCulumDin",
+     "pages": 362
+    },
+    {
+     "work": "0505Ghazali.QawacidCaqaid",
+     "pages": 75
+    },
+    {
+     "work": "0854IbnDiyaMakki.DiyaMacnawi",
+     "pages": 4
+    }
+   ]
+  },
+  {
+   "book_id": "69d5ac5f4dc55b8478ddd6b6",
+   "title": "Alf Layla wa-Layla",
+   "library": "Bibliothèque nationale de France",
+   "year": 1400,
+   "century": "1400s",
+   "pages_read": 482,
+   "pages_matched": 426,
+   "texts": [
+    {
+     "work": "0700Anonymous.AlfLaylaWaLayla",
+     "pages": 426
+    }
+   ]
+  },
+  {
+   "book_id": "69c1b7bd8522835be844902a",
+   "title": "Athar al-Bilad (Cosmography and Wonders of Creation)",
+   "library": "Chester Beatty Library",
+   "year": 1275,
+   "century": "1200s",
+   "pages_read": 380,
+   "pages_matched": 361,
+   "texts": [
+    {
+     "work": "0682ZakariyaQazwini.AtharBilad",
+     "pages": 361
+    }
+   ]
+  },
+  {
+   "book_id": "69f32832aeeee0fa38c63cc0",
+   "title": "Sharḥ Qānūn Āmulī",
+   "library": "Harvard Library",
+   "year": 1353,
+   "century": "1300s",
+   "pages_read": 1017,
+   "pages_matched": 339,
+   "texts": [
+    {
+     "work": "0428IbnSina.QanunFiTibb",
+     "pages": 258
+    },
+    {
+     "work": "0687IbnNafis.SharhTashrihQanun",
+     "pages": 35
+    },
+    {
+     "work": "0816HajjiBasha.ShifaAqsam",
+     "pages": 19
+    }
+   ]
+  },
+  {
+   "book_id": "69c1b88c8522835be844a9ed",
+   "title": "Iʿlām al-Nās bima waqaʿa li-l-Baramikat min banī al-ʿAbās",
+   "library": "John Rylands Library, University of Manchester",
+   "year": 1740,
+   "century": "1700s",
+   "pages_read": 340,
+   "pages_matched": 328,
+   "texts": [
+    {
+     "work": "1100MuhammadItlidi.IclamNas",
+     "pages": 309
+    },
+    {
+     "work": "1376IbrahimZaydan.NawadirKiram",
+     "pages": 6
+    },
+    {
+     "work": "1302IbrahimAhdab.DhaylThamaratAwraq",
+     "pages": 4
+    }
+   ]
+  },
+  {
+   "book_id": "69e41138f41cc469d6880160",
+   "title": "Kalila wa-Dimna (BnF Arabe 3465, c. 1220, 98 miniatures)",
+   "library": "Bibliothèque nationale de France",
+   "year": 1220,
+   "century": "1200s",
+   "pages_read": 343,
+   "pages_matched": 322,
+   "texts": [
+    {
+     "work": "0575AbuMacaliMonshi.KalilaUDimnah",
+     "pages": 321
+    },
+    {
+     "work": "0910WacizKashifi.AnwarSuhayli",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69d5ac52d0bd3547a5656002",
+   "title": "Maqamat al-Hariri",
+   "library": "Bibliothèque nationale de France",
+   "year": 1237,
+   "century": "1200s",
+   "pages_read": 355,
+   "pages_matched": 320,
+   "texts": [
+    {
+     "work": "0516IbnCaliHariri.Maqamat",
+     "pages": 281
+    },
+    {
+     "work": "0619AbuCabbasSharishi.SharhMaqamatHariri",
+     "pages": 31
+    },
+    {
+     "work": "1450MuhammadCatif.AdabiyyatLughaCarabiyya",
+     "pages": 6
+    }
+   ]
+  },
+  {
+   "book_id": "6a2198371994d1df1e5e0235",
+   "title": "Al-Athar al-Baqiyah 'an al-Qurun al-Khaliyah",
+   "library": "internet_archive",
+   "year": 1873,
+   "century": "1800s",
+   "pages_read": 354,
+   "pages_matched": 304,
+   "texts": [
+    {
+     "work": "0440AbuRayhanBiruni.AtharBaqiya",
+     "pages": 291
+    },
+    {
+     "work": "1402SayyidTabatabai.TafsirMizan",
+     "pages": 3
+    },
+    {
+     "work": "0845Maqrizi.KhabarCanBashar",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032aa18654bf8e1903416",
+   "title": "Belongs to Or. 5684, and has been added to that manuscript Or. 7040",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 292,
+   "pages_matched": 287,
+   "texts": [
+    {
+     "work": "0923AhmadQastallani.MawahibLaduniyya",
+     "pages": 161
+    },
+    {
+     "work": "1122MuhammadZurqani.SharhCalaMawahib",
+     "pages": 98
+    },
+    {
+     "work": "0751IbnQayyimJawziyya.TibbNabawi",
+     "pages": 6
+    }
+   ]
+  },
+  {
+   "book_id": "69d5abce4dc55b8478ddd014",
+   "title": "Al-Futuhat al-Makkiyya",
+   "library": "Bibliothèque nationale de France",
+   "year": 1231,
+   "century": "1200s",
+   "pages_read": 566,
+   "pages_matched": 254,
+   "texts": [
+    {
+     "work": "0638IbnCarabi.FutuhatMakkiyya",
+     "pages": 236
+    },
+    {
+     "work": "0494AbuNasrIbnWadcan.ArbacunaWadcaniyya",
+     "pages": 6
+    },
+    {
+     "work": "0375IkhwanSafa.Rasail.Hindawi095926405Vols-ara1",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "book_id": "69ea0f8f13a685002bb8e780",
+   "title": "Instructions Nautiques Arabes (incl. Ahmad ibn Majid)",
+   "library": "Internet Archive",
+   "year": 1921,
+   "century": "1900s",
+   "pages_read": 387,
+   "pages_matched": 242,
+   "texts": [
+    {
+     "work": "0906IbnMajid.FawaidFiUsulCilmBahr",
+     "pages": 176
+    },
+    {
+     "work": "0906IbnMajid.HawiyatIkhtisar",
+     "pages": 61
+    },
+    {
+     "work": "1264CaliNabhaniTanufi.Diwan",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "book_id": "69c1b8c88522835be844b371",
+   "title": "Collection of Qur'anic suras, prayers and passages",
+   "library": "John Rylands Library, University of Manchester",
+   "year": 1805,
+   "century": "1800s",
+   "pages_read": 336,
+   "pages_matched": 234,
+   "texts": [
+    {
+     "work": "0001Quran.Mushaf.QuranAnalysis001-ara1",
+     "pages": 53
+    },
+    {
+     "work": "0793IbrahimIbnMahdi.WasilaIlaRahman",
+     "pages": 14
+    },
+    {
+     "work": "0870Jazuli.DalailKhayrat",
+     "pages": 11
+    }
+   ]
+  },
+  {
+   "book_id": "69f33cf0876dd827cbc5b31c",
+   "title": "Hādhā kitāb al-Thaʻālibī al-musammá bi-Riyāḍ al-ṣāliḥīn wa-tuḥfat al-muttaqīn",
+   "library": "Harvard Library",
+   "year": 1742,
+   "century": "1700s",
+   "pages_read": 358,
+   "pages_matched": 229,
+   "texts": [
+    {
+     "work": "1302IbnSalimMajlisi.LawamicDurar",
+     "pages": 34
+    },
+    {
+     "work": "0671AbuCabdAllahQurtubi.TadhkiraFiAhwalMawta",
+     "pages": 30
+    },
+    {
+     "work": "0628IbnZayyat.Tashawwuf",
+     "pages": 28
+    }
+   ]
+  },
+  {
+   "book_id": "69d5abfd4dc55b8478ddd5c2",
+   "title": "Kitab al-Qanun fi al-Tibb",
+   "library": "Bibliothèque nationale de France",
+   "year": 1000,
+   "century": "1000s",
+   "pages_read": 240,
+   "pages_matched": 221,
+   "texts": [
+    {
+     "work": "0428IbnSina.QanunFiTibb",
+     "pages": 215
+    },
+    {
+     "work": "0733Nuwayri.NihayatArab.Shamela0010283-ara1",
+     "pages": 5
+    },
+    {
+     "work": "0550AbuSacidCalai.TaqwimAdwiya",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69c1b8898522835be844a8fb",
+   "title": "Al-ṭibb al-rūḥānī",
+   "library": "John Rylands Library, University of Manchester",
+   "year": 1750,
+   "century": "1700s",
+   "pages_read": 240,
+   "pages_matched": 219,
+   "texts": [
+    {
+     "work": "0313IbnZakariyyaRazi.TibbRuhani",
+     "pages": 218
+    },
+    {
+     "work": "1414ZakiNajibMahmud.TajdidFikrCarabi",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69d5abdcd0bd3547a5654368",
+   "title": "Al-Mansuri fi al-Tibb",
+   "library": "Bibliothèque nationale de France",
+   "year": 900,
+   "century": "900s",
+   "pages_read": 315,
+   "pages_matched": 163,
+   "texts": [
+    {
+     "work": "0313IbnZakariyyaRazi.MansuriFiTibb",
+     "pages": 163
+    }
+   ]
+  },
+  {
+   "book_id": "69ef2f4d55d5fee247f6cc53",
+   "title": "Kitab al-Qanun fi al-Tibb (Canon of Medicine, Arabic MS c.1100)",
+   "library": "Internet Archive",
+   "year": 1100,
+   "century": "1100s",
+   "pages_read": 188,
+   "pages_matched": 157,
+   "texts": [
+    {
+     "work": "0428IbnSina.QanunFiTibb",
+     "pages": 156
+    },
+    {
+     "work": "0428IbnSina.ShifaTabiciyyat",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032ec18654bf8e1903c24",
+   "title": "Taḥrīr Tanqīḥ al-Lubāb Or. 7198",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 292,
+   "pages_matched": 155,
+   "texts": [
+    {
+     "work": "0926ZakariyyaAnsari.FathWahhab",
+     "pages": 59
+    },
+    {
+     "work": "0864IbnAhmadJalalDinMahalli.KanzRaghibin",
+     "pages": 20
+    },
+    {
+     "work": "0926ZakariyyaAnsari.GhurarBahiyya",
+     "pages": 10
+    }
+   ]
+  },
+  {
+   "book_id": "69ae674a4b74f168e0c15926",
+   "title": "Sirr al-Asrar (Secret of Secrets)",
+   "library": "Internet Archive",
+   "year": 1420,
+   "century": "1400s",
+   "pages_read": 263,
+   "pages_matched": 154,
+   "texts": [
+    {
+     "work": "0200YahyaIbnBitriq.SirrAsrar",
+     "pages": 110
+    },
+    {
+     "work": "0375IkhwanSafa.Rasail.Hindawi095926405Vols-ara1",
+     "pages": 7
+    },
+    {
+     "work": "1450FirasSawwah.TariqIkhwanSafa",
+     "pages": 7
+    }
+   ]
+  },
+  {
+   "book_id": "69d665abdaca889caf927527",
+   "title": "al-Qanun fi al-Tibb, Book I",
+   "library": "University of Pennsylvania Libraries (Schoenberg Collection)",
+   "year": 1025,
+   "century": "1000s",
+   "pages_read": 186,
+   "pages_matched": 151,
+   "texts": [
+    {
+     "work": "0428IbnSina.QanunFiTibb",
+     "pages": 150
+    },
+    {
+     "work": "0428IbnSina.ShifaTabiciyyat",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032a718654bf8e190335f",
+   "title": "Minhāj al-ʿAbidīn Or. 7024",
+   "library": "leiden",
+   "year": 1804,
+   "century": "1800s",
+   "pages_read": 159,
+   "pages_matched": 149,
+   "texts": [
+    {
+     "work": "0505Ghazali.MinhajCabidin",
+     "pages": 145
+    },
+    {
+     "work": "0536IbnCarif.MahasinMajalis",
+     "pages": 3
+    },
+    {
+     "work": "1158IbnCaliFaruqiTahanawi.KashshafIstalahat",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69908ac1c0656c0b3bcc0813",
+   "title": "Kalila wa-Dimna",
+   "library": "Bibliothèque nationale de France",
+   "year": 1300,
+   "century": "1300s",
+   "pages_read": 261,
+   "pages_matched": 138,
+   "texts": [
+    {
+     "work": "0139IbnMuqaffac.KalilaWaDimna",
+     "pages": 132
+    },
+    {
+     "work": "1378CabdWahhabCazzam.FusulMinMathnawi",
+     "pages": 1
+    },
+    {
+     "work": "1300ButrusBustani.UdabaCarabFiAcsurCabbasiyya",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6958ea53d3a89283348157dc",
+   "title": "Parties du traite des plantes (12th c. illustrated)",
+   "library": "Bibliothèque nationale de France",
+   "year": 1150,
+   "century": "1100s",
+   "pages_read": 297,
+   "pages_matched": 131,
+   "texts": [
+    {
+     "work": "0646IbnBaytarAndalusi.JamicLiMufradat",
+     "pages": 98
+    },
+    {
+     "work": "0749IbnFadlAllahCumari.MasalikAbsar",
+     "pages": 8
+    },
+    {
+     "work": "0696AshrafIbnYusufTurkumani.Muctamid",
+     "pages": 7
+    }
+   ]
+  },
+  {
+   "book_id": "69908ad8285673ff8cb80bac",
+   "title": "Merveilles des pays",
+   "library": "Bibliothèque nationale de France",
+   "year": 1400,
+   "century": "1400s",
+   "pages_read": 140,
+   "pages_matched": 129,
+   "texts": [
+    {
+     "work": "0682ZakariyaQazwini.AtharBilad",
+     "pages": 129
+    }
+   ]
+  },
+  {
+   "book_id": "69d5abbf4dc55b8478ddcfa6",
+   "title": "Fusus al-Hikam",
+   "library": "Bibliothèque nationale de France",
+   "year": 1501,
+   "century": "1500s",
+   "pages_read": 139,
+   "pages_matched": 123,
+   "texts": [
+    {
+     "work": "0638IbnCarabi.FususHikam.Kraken21042913-ara1",
+     "pages": 117
+    },
+    {
+     "work": "0885BurhanDinBiqaci.MasracTasawwuf",
+     "pages": 5
+    },
+    {
+     "work": "1009MuhammadCamili.MadarikAhkam",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "695931c4b91a6184ea9432e3",
+   "title": "Shams al-Ma'arif (Sun of Knowledge) - Talismans & Magic Squares",
+   "library": "Bibliothèque nationale de France",
+   "year": 1225,
+   "century": "1200s",
+   "pages_read": 304,
+   "pages_matched": 106,
+   "texts": [
+    {
+     "work": "0733Nuwayri.NihayatArab.Shamela0010283-ara1",
+     "pages": 32
+    },
+    {
+     "work": "0606FakhrDinRazi.MafatihGhayb",
+     "pages": 8
+    },
+    {
+     "work": "0671AbuCabdAllahQurtubi.Asna",
+     "pages": 7
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032f518654bf8e1903e92",
+   "title": "Kitāb al-Shamā'il Or. 7207",
+   "library": "leiden",
+   "year": 1756,
+   "century": "1700s",
+   "pages_read": 114,
+   "pages_matched": 105,
+   "texts": [
+    {
+     "work": "0279Tirmidhi.ShamailMuhammadiyya",
+     "pages": 97
+    },
+    {
+     "work": "0279Tirmidhi.MukhtasarShamailMuhammadiyya",
+     "pages": 7
+    },
+    {
+     "work": "0728IbnTaymiyya.Tawba",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69f33d8b876dd827cbc5c068",
+   "title": "Sharḥ ʻalá Īsāghūjī",
+   "library": "Harvard Library",
+   "year": 1778,
+   "century": "1700s",
+   "pages_read": 293,
+   "pages_matched": 103,
+   "texts": [
+    {
+     "work": "1407MuhammadCaliMudarrisAfghani.MudarrisAfdal",
+     "pages": 15
+    },
+    {
+     "work": "1407CaliIbnMuhammadCujri.MiftahSacada",
+     "pages": 11
+    },
+    {
+     "work": "1200CabdNabiAhmadNagari.DusturCulama",
+     "pages": 10
+    }
+   ]
+  },
+  {
+   "book_id": "6a20331218654bf8e190411e",
+   "title": "Duʿāʾ, prayer Or. 8203",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 115,
+   "pages_matched": 101,
+   "texts": [
+    {
+     "work": "1359CabbasQummi.MafatihJinan",
+     "pages": 70
+    },
+    {
+     "work": "0905IbnCaliTaqiDinKafcami.Misbah",
+     "pages": 20
+    },
+    {
+     "work": "1300MullaHadiSabzawari.SharhAsmaHusna",
+     "pages": 3
+    }
+   ]
+  },
+  {
+   "book_id": "69f33450876dd827cbc4ca21",
+   "title": "Majmūʻah",
+   "library": "Harvard Library",
+   "year": 1469,
+   "century": "1400s",
+   "pages_read": 262,
+   "pages_matched": 85,
+   "texts": [
+    {
+     "work": "0864IbnAhmadJalalDinMahalli.SharhWaraqatFiUsulFiqh",
+     "pages": 25
+    },
+    {
+     "work": "0744IbnCabdHadi.MajmucRasail",
+     "pages": 8
+    },
+    {
+     "work": "0676Nawawi.Taqrib",
+     "pages": 7
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032c318654bf8e1903736",
+   "title": "Wird Or. 7097",
+   "library": "leiden",
+   "year": 1879,
+   "century": "1800s",
+   "pages_read": 97,
+   "pages_matched": 82,
+   "texts": [
+    {
+     "work": "0902Sakhawi.QawlBadic",
+     "pages": 7
+    },
+    {
+     "work": "0911Samhudi.WasailWusul",
+     "pages": 5
+    },
+    {
+     "work": "0911Suyuti.JamicSaghir",
+     "pages": 5
+    }
+   ]
+  },
+  {
+   "book_id": "6953b59b77f38f6761bd990c",
+   "title": "Book of Curiosities (Kitab Gharaib al-funun)",
+   "library": "Bodleian Library, University of Oxford",
+   "year": 1020,
+   "century": "1000s",
+   "pages_read": 99,
+   "pages_matched": 79,
+   "texts": [
+    {
+     "work": "0450Anonymous.GharaibFunun",
+     "pages": 79
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032bf18654bf8e19036c9",
+   "title": "[Juzʾ (part) of Qurʾān; from Java] Or. 7092",
+   "library": "leiden",
+   "year": 1750,
+   "century": "1700s",
+   "pages_read": 76,
+   "pages_matched": 73,
+   "texts": [
+    {
+     "work": "0001Quran.Mushaf.QuranAnalysis001-ara1",
+     "pages": 71
+    },
+    {
+     "work": "1255Shawkani.BadrTalic",
+     "pages": 1
+    },
+    {
+     "work": "0570AbuYacqubWarjalani.CadlWaInsaf",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69935b348e28d8f4c5d3cb86",
+   "title": "Three Theological Treatises (Manuscript, 4 years after Ghazālī)",
+   "library": "Internet Archive",
+   "year": 1115,
+   "century": "1100s",
+   "pages_read": 75,
+   "pages_matched": 71,
+   "texts": [
+    {
+     "work": "0505Ghazali.MajmucatRasail",
+     "pages": 42
+    },
+    {
+     "work": "0505Ghazali.Munqidh",
+     "pages": 24
+    },
+    {
+     "work": "1366MustafaCabdRazzaq.TamhidTarikhFalsafaIslamiyya",
+     "pages": 3
+    }
+   ]
+  },
+  {
+   "book_id": "69c1b7a6fe4b8f25b9200a17",
+   "title": "Hijazi Qur'an (possibly 7th century)",
+   "library": "Chester Beatty Library",
+   "year": 650,
+   "century": "600s",
+   "pages_read": 64,
+   "pages_matched": 61,
+   "texts": [
+    {
+     "work": "0001Quran.Mushaf.QuranAnalysis001-ara1",
+     "pages": 37
+    },
+    {
+     "work": "0597IbnJawzi.WafaBiAhwalMustafa",
+     "pages": 7
+    },
+    {
+     "work": "0406IbnFurakIsbahani.Tafsir",
+     "pages": 6
+    }
+   ]
+  },
+  {
+   "book_id": "69f328aaaeeee0fa38c64de1",
+   "title": "Ḥāshiyah ʻalá al-ilāhīyāt wa-al-samʻīyāt min Sharḥ al-Maqāṣid",
+   "library": "Harvard Library",
+   "year": null,
+   "century": "not recorded",
+   "pages_read": 455,
+   "pages_matched": 58,
+   "texts": [
+    {
+     "work": "1200CabdNabiAhmadNagari.DusturCulama",
+     "pages": 9
+    },
+    {
+     "work": "0816IbnMuhammadSharifJurjani.SharhMawaqif",
+     "pages": 8
+    },
+    {
+     "work": "0792IbnCumarTaftazani.SharhMaqasid",
+     "pages": 7
+    }
+   ]
+  },
+  {
+   "book_id": "69c1b7b48522835be8448cf5",
+   "title": "Fourteen Texts on Geometry, Cosmology, Philosophy and the Qur'an",
+   "library": "Chester Beatty Library",
+   "year": 1300,
+   "century": "1300s",
+   "pages_read": 196,
+   "pages_matched": 57,
+   "texts": [
+    {
+     "work": "0425MultipleAuthors.AsilaWaAjwiba",
+     "pages": 36
+    },
+    {
+     "work": "1050SadrDinShirazi.Tafsir",
+     "pages": 5
+    },
+    {
+     "work": "1107QadiSacidQummi.SharhTawhidSaduq",
+     "pages": 5
+    }
+   ]
+  },
+  {
+   "book_id": "6a20331318654bf8e1904192",
+   "title": "[A book of prayers and litanies; some parts with Malay interinear translation] Or. 8207",
+   "library": "leiden",
+   "year": 1875,
+   "century": "1800s",
+   "pages_read": 86,
+   "pages_matched": 53,
+   "texts": [
+    {
+     "work": "0001Quran.Mushaf.QuranAnalysis001-ara1",
+     "pages": 17
+    },
+    {
+     "work": "0406IbnFurakIsbahani.Tafsir",
+     "pages": 3
+    },
+    {
+     "work": "0779IbnBattuta.Rihla",
+     "pages": 3
+    }
+   ]
+  },
+  {
+   "book_id": "69a5efb5bfd8cafd91e44089",
+   "title": "'Umdat al-muhtajj fi hukm al-shatranj (On the Legal Ruling of Chess)",
+   "library": "Qatar Digital Library / British Library",
+   "year": 1450,
+   "century": "1400s",
+   "pages_read": 128,
+   "pages_matched": 51,
+   "texts": [
+    {
+     "work": "0974IbnHajarHaytami.KaffRicac",
+     "pages": 16
+    },
+    {
+     "work": "0500AbuNasrMaqdisi.LataifWaZaraif.Shamela0010509-ara1",
+     "pages": 4
+    },
+    {
+     "work": "0281IbnAbiDunya.DhammMalahi.Shamela0008230-ara1",
+     "pages": 3
+    }
+   ]
+  },
+  {
+   "book_id": "6a20331018654bf8e19040d0",
+   "title": "Duʿāʾ : prayer Or. 8202",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 77,
+   "pages_matched": 50,
+   "texts": [
+    {
+     "work": "0001Quran.Mushaf.QuranAnalysis001-ara1",
+     "pages": 7
+    },
+    {
+     "work": "0786ShahidAwwal.SahifaSajjadiyya",
+     "pages": 5
+    },
+    {
+     "work": "0884AbuIshaqIbnMuflih.MubdicFiSharhMuqnic",
+     "pages": 3
+    }
+   ]
+  },
+  {
+   "book_id": "69f33c41876dd827cbc5a088",
+   "title": "Ḥawāshin ʻalá fann al-umūr al-ʻāmmah min Sharḥ al-Mawāqif",
+   "library": "Harvard Library",
+   "year": 1700,
+   "century": "1700s",
+   "pages_read": 255,
+   "pages_matched": 46,
+   "texts": [
+    {
+     "work": "1158IbnCaliFaruqiTahanawi.KashshafIstalahat",
+     "pages": 16
+    },
+    {
+     "work": "0428IbnSina.ShifaIlahiyyat",
+     "pages": 10
+    },
+    {
+     "work": "0879CalaDinQushji.SharhTajridCaqaid",
+     "pages": 5
+    }
+   ]
+  },
+  {
+   "book_id": "69907c165f855ec553e71de7",
+   "title": "Qisas al-Anbiya (Legends of the Prophets)",
+   "library": "Biblioteca Apostolica Vaticana",
+   "year": 1500,
+   "century": "1500s",
+   "pages_read": 306,
+   "pages_matched": 45,
+   "texts": [
+    {
+     "work": "0139IbnMuqaffac.KalilaWaDimna",
+     "pages": 19
+    },
+    {
+     "work": "0850ShihabDinIbshihi.Mustatraf",
+     "pages": 3
+    },
+    {
+     "work": "0001Quran.Mushaf.QuranAnalysis001-ara1",
+     "pages": 3
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032e418654bf8e1903b68",
+   "title": "Kitāb al-muqaddīmah al-Ajurrūmiyah Or. 7190",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 45,
+   "pages_matched": 45,
+   "texts": [
+    {
+     "work": "0723IbnAjrum.Ajrumiyya",
+     "pages": 36
+    },
+    {
+     "work": "1304Dahlan.SharhAjrumiyya",
+     "pages": 4
+    },
+    {
+     "work": "0954HattabRucayniMaghribi.MutammimatAjrumiyya",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "book_id": "69f32897aeeee0fa38c64b0d",
+   "title": "Sharḥ Hidāyat al-ḥikmah",
+   "library": "Harvard Library",
+   "year": 1504,
+   "century": "1500s",
+   "pages_read": 159,
+   "pages_matched": 42,
+   "texts": [
+    {
+     "work": "0879CalaDinQushji.SharhTajridCaqaid",
+     "pages": 9
+    },
+    {
+     "work": "0756CadudDinIji.Mawaqif",
+     "pages": 8
+    },
+    {
+     "work": "1200CabdNabiAhmadNagari.DusturCulama",
+     "pages": 6
+    }
+   ]
+  },
+  {
+   "book_id": "6958ea069659a6529d577c98",
+   "title": "Traite des medicaments (Jami al-Mufradat)",
+   "library": "Bibliothèque nationale de France",
+   "year": 1245,
+   "century": "1200s",
+   "pages_read": 357,
+   "pages_matched": 41,
+   "texts": [
+    {
+     "work": "0646IbnBaytarAndalusi.JamicLiMufradat",
+     "pages": 40
+    },
+    {
+     "work": "0696AshrafIbnYusufTurkumani.Muctamid",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69f3288faeeee0fa38c64a0d",
+   "title": "Sharḥ Hayākil al-nūr / li-Jalāl al-Dīn Muḥammad al-Dawwānī",
+   "library": "Harvard Library",
+   "year": 1500,
+   "century": "1500s",
+   "pages_read": 254,
+   "pages_matched": 41,
+   "texts": [
+    {
+     "work": "1112NicmatAllahJazairi.NurBarahin",
+     "pages": 6
+    },
+    {
+     "work": "0910IbnAbiJumhurAhsai.MudihDiraya",
+     "pages": 6
+    },
+    {
+     "work": "1250IbnMuhammadCattarShafici.RahatAbdan",
+     "pages": 4
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032f418654bf8e1903e54",
+   "title": "Qaṭr al-Nada̓ wa-Ball al-Ṣaḍa̓ Or. 7206",
+   "library": "leiden",
+   "year": 1230,
+   "century": "1200s",
+   "pages_read": 58,
+   "pages_matched": 41,
+   "texts": [
+    {
+     "work": "0761JamalDinIbnHisham.MatnQatrNada",
+     "pages": 27
+    },
+    {
+     "work": "0761JamalDinIbnHisham.SharhQatrNada",
+     "pages": 8
+    },
+    {
+     "work": "0723IbnAjrum.Ajrumiyya",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032f718654bf8e1903f05",
+   "title": "al- Alfiyah Or. 7213",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 81,
+   "pages_matched": 41,
+   "texts": [
+    {
+     "work": "0686IbnNazim.SharhAlfiyya",
+     "pages": 9
+    },
+    {
+     "work": "0900IbnMuhammadNurDinAshmuni.SharhCalaAlfiyyatMalik",
+     "pages": 7
+    },
+    {
+     "work": "0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya",
+     "pages": 6
+    }
+   ]
+  },
+  {
+   "book_id": "69c1b8858522835be844a7b7",
+   "title": "Kalīlah wa-Dimnah",
+   "library": "manchester",
+   "year": 1824,
+   "century": "1800s",
+   "pages_read": 50,
+   "pages_matched": 41,
+   "texts": [
+    {
+     "work": "0139IbnMuqaffac.KalilaWaDimna",
+     "pages": 39
+    },
+    {
+     "work": "1184IsmacilMajduc.Fahrasa",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "book_id": "69593093a41e40e9146a500f",
+   "title": "Traité sur les talismans, invocations et formules magiques",
+   "library": "Bibliothèque nationale de France",
+   "year": 1800,
+   "century": "1800s",
+   "pages_read": 332,
+   "pages_matched": 40,
+   "texts": [
+    {
+     "work": "1008DawudAntaki.TadhkiratUliAlbab",
+     "pages": 9
+    },
+    {
+     "work": "0670Sayyad.MacarifMuhammadiyya",
+     "pages": 6
+    },
+    {
+     "work": "0940IbnKamalBasha.RujucShaykh",
+     "pages": 3
+    }
+   ]
+  },
+  {
+   "book_id": "69c1b7b98522835be8448e25",
+   "title": "Nasayih Iskandar (Counsels for Alexander) — Pseudo-Aristotle",
+   "library": "chester_beatty",
+   "year": 1425,
+   "century": "1400s",
+   "pages_read": 50,
+   "pages_matched": 40,
+   "texts": [
+    {
+     "work": "0200YahyaIbnBitriq.SirrAsrar",
+     "pages": 40
+    }
+   ]
+  },
+  {
+   "book_id": "69c1b8828522835be844a673",
+   "title": "al-Qurʾān",
+   "library": "manchester",
+   "year": null,
+   "century": "not recorded",
+   "pages_read": 47,
+   "pages_matched": 40,
+   "texts": [
+    {
+     "work": "0001Quran.Mushaf.QuranAnalysis001-ara1",
+     "pages": 37
+    },
+    {
+     "work": "0550AbuMacaliGhaznawi.TarajimAcajim",
+     "pages": 1
+    },
+    {
+     "work": "0905IbnCabdRahmanIjiShafici.Tafsir",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032d218654bf8e1903805",
+   "title": "[Copy of a book of prayers; Duʿāʾ; and litanies; some parts with Malay interlinear transl",
+   "library": "leiden",
+   "year": 1892,
+   "century": "1800s",
+   "pages_read": 73,
+   "pages_matched": 38,
+   "texts": [
+    {
+     "work": "0001Quran.Mushaf.QuranAnalysis001-ara1",
+     "pages": 11
+    },
+    {
+     "work": "0406IbnFurakIsbahani.Tafsir",
+     "pages": 3
+    },
+    {
+     "work": "0974IbnHajarHaytami.ManhajQawim",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "book_id": "69f325c852a77bb28fdb5cd7",
+   "title": "Kitāb al-Tabṣirah fī ʻilm al-hayʼah",
+   "library": "Harvard Library",
+   "year": 1200,
+   "century": "1200s",
+   "pages_read": 182,
+   "pages_matched": 37,
+   "texts": [
+    {
+     "work": "0736IbnDawadari.KanzDurar.Sham19Y0018147-ara1",
+     "pages": 6
+    },
+    {
+     "work": "0682ZakariyaQazwini.CajaibMakhluqat",
+     "pages": 4
+    },
+    {
+     "work": "0606FakhrDinRazi.MafatihGhayb",
+     "pages": 3
+    }
+   ]
+  },
+  {
+   "book_id": "6a20329d18654bf8e190328a",
+   "title": "al- Alfiyah Or. 6991",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 69,
+   "pages_matched": 36,
+   "texts": [
+    {
+     "work": "0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya",
+     "pages": 14
+    },
+    {
+     "work": "0686IbnNazim.SharhAlfiyya",
+     "pages": 11
+    },
+    {
+     "work": "0767BurhanDinIbnQayyim.IrshadSalik",
+     "pages": 4
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032ea18654bf8e1903bf9",
+   "title": "Kāfiyah Dhawī al-Adab fī ʿIlm Kalām al-ʿArab Or. 7196",
+   "library": "leiden",
+   "year": 1898,
+   "century": "1800s",
+   "pages_read": 42,
+   "pages_matched": 35,
+   "texts": [
+    {
+     "work": "0672IbnMalik.Alfiyya",
+     "pages": 34
+    },
+    {
+     "work": "0686IbnNazim.SharhAlfiyya",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032b418654bf8e19035b3",
+   "title": "Faṣl al-Wikālah, Kitāb al-Iqrār; only fragment of a commentary on Fiqh work Or. 7073",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 30,
+   "pages_matched": 31,
+   "texts": [
+    {
+     "work": "0926ZakariyyaAnsari.FathWahhab",
+     "pages": 31
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032d518654bf8e1903867",
+   "title": "[A similar booklet of a book of prayers; Duʿāʾ; and litanies; with Javanese titles. Proba",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 58,
+   "pages_matched": 31,
+   "texts": [
+    {
+     "work": "0001Quran.Mushaf.QuranAnalysis001-ara1",
+     "pages": 6
+    },
+    {
+     "work": "0793IbrahimIbnMahdi.WasilaIlaRahman",
+     "pages": 6
+    },
+    {
+     "work": "0370IbnRashiqMisri.Juz",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032e518654bf8e1903b96",
+   "title": "[Wird. A collection of Awrād for the seven days of 7 days of the week. With Malay titles]",
+   "library": "leiden",
+   "year": 1879,
+   "century": "1800s",
+   "pages_read": 35,
+   "pages_matched": 31,
+   "texts": [
+    {
+     "work": "0793IbrahimIbnMahdi.WasilaIlaRahman",
+     "pages": 11
+    },
+    {
+     "work": "0905IbnCaliTaqiDinKafcami.Misbah",
+     "pages": 6
+    },
+    {
+     "work": "0421AbuSacdAbi.NathrDurr",
+     "pages": 4
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032ef18654bf8e1903d7e",
+   "title": "Manẓūmah fil-Tawḥīd, the poetical compilation Or. 7202",
+   "library": "leiden",
+   "year": 1764,
+   "century": "1700s",
+   "pages_read": 103,
+   "pages_matched": 31,
+   "texts": [
+    {
+     "work": "1101ShihabDinKurani.IfadatCallam",
+     "pages": 5
+    },
+    {
+     "work": "1188ShamsDinSaffarini.LawamicAnwar",
+     "pages": 2
+    },
+    {
+     "work": "0571IbnCasakir.TabyinKadhib",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "book_id": "6953b56577f38f6761bd979d",
+   "title": "Kitab al-Bulhan Bodleian Library MS. Bodl. Or. 133",
+   "library": "Bodleian Library, University of Oxford",
+   "year": 1400,
+   "century": "1400s",
+   "pages_read": 366,
+   "pages_matched": 30,
+   "texts": [
+    {
+     "work": "0273AbuMacsharBalkhi.MukhtasarMudkhal",
+     "pages": 3
+    },
+    {
+     "work": "0711IbnManzurIfriqi.SururNafs",
+     "pages": 3
+    },
+    {
+     "work": "1320NuriTabarsi.NafsRahman",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "book_id": "6a20329e18654bf8e19032d0",
+   "title": "Al- Qurʾān; Sūrat Yāsīn Or. 6994",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 17,
+   "pages_matched": 30,
+   "texts": [
+    {
+     "work": "0406IbnFurakIsbahani.Tafsir",
+     "pages": 5
+    },
+    {
+     "work": "0634IbnNajmIbnHanbaliJazari.IstikhrajJidal",
+     "pages": 3
+    },
+    {
+     "work": "0001Quran.Mushaf.QuranAnalysis001-ara1",
+     "pages": 3
+    }
+   ]
+  },
+  {
+   "book_id": "69a5e66085fa13e734e42582",
+   "title": "Mingana-Lewis Palimpsest: Small Quranic Leaves",
+   "library": "Cambridge University Library",
+   "year": 700,
+   "century": "700s",
+   "pages_read": 96,
+   "pages_matched": 28,
+   "texts": [
+    {
+     "work": "0001Quran.Mushaf.QuranAnalysis001-ara1",
+     "pages": 9
+    },
+    {
+     "work": "1386SayyidQutb.FiZilalQuran",
+     "pages": 2
+    },
+    {
+     "work": "0458IbnSidaMursi.IcrabQuran",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "book_id": "69d66592daca889caf92725b",
+   "title": "Kitab al-Majisti",
+   "library": "University of Pennsylvania Libraries (Schoenberg Collection)",
+   "year": 1381,
+   "century": "1300s",
+   "pages_read": 343,
+   "pages_matched": 28,
+   "texts": [
+    {
+     "work": "0288ThabitIbnQurra.Majisti",
+     "pages": 19
+    },
+    {
+     "work": "0736IbnDawadari.KanzDurar.Sham19Y0018147-ara1",
+     "pages": 1
+    },
+    {
+     "work": "0732AbuFida.TaqwimBuldan",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a20328d18654bf8e19030d1",
+   "title": "Qur'ān with Javanese translation Or. 5697",
+   "library": "leiden",
+   "year": null,
+   "century": "not recorded",
+   "pages_read": 57,
+   "pages_matched": 28,
+   "texts": [
+    {
+     "work": "0001Quran.Mushaf.QuranAnalysis001-ara1",
+     "pages": 9
+    },
+    {
+     "work": "0606RuzbihanBaqli.CaraisBayan",
+     "pages": 2
+    },
+    {
+     "work": "1386SayyidQutb.FiZilalQuran",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032b918654bf8e19035f3",
+   "title": "[Taḥrīr al-ʾAsīr; Anonymous Indonesian collection of notes and abstracts on Fiqh] Or. 7",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 126,
+   "pages_matched": 28,
+   "texts": [
+    {
+     "work": "0676Nawawi.MinhajTalibin",
+     "pages": 8
+    },
+    {
+     "work": "0676Nawawi.RawdatTalibin",
+     "pages": 7
+    },
+    {
+     "work": "0880IbnAhmadShamsDinAsyuti.JawahirCuqud",
+     "pages": 4
+    }
+   ]
+  },
+  {
+   "book_id": "6a20331618654bf8e1904204",
+   "title": "Duʿāʾ, prayer Or. 8209",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 120,
+   "pages_matched": 28,
+   "texts": [
+    {
+     "work": "0786ShahidAwwal.SahifaSajjadiyya",
+     "pages": 2
+    },
+    {
+     "work": "0974IbnHajarHaytami.IfsahCanHadithNikah",
+     "pages": 2
+    },
+    {
+     "work": "1377MuhammadKhidrHusayn.AcmalKamila",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69f3283baeeee0fa38c640e4",
+   "title": "Kitāb Sharḥ al-Birjandī ʻalá al-Tadhkirah al-Ṭūsīyah fī al-hayʼah",
+   "library": "Harvard Library",
+   "year": 1525,
+   "century": "1500s",
+   "pages_read": 524,
+   "pages_matched": 27,
+   "texts": [
+    {
+     "work": "1158IbnCaliFaruqiTahanawi.KashshafIstalahat",
+     "pages": 19
+    },
+    {
+     "work": "0682ZakariyaQazwini.CajaibMakhluqat",
+     "pages": 2
+    },
+    {
+     "work": "1270ShihabDinAlusi.RuhMacani",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "book_id": "6a20331d18654bf8e19042cb",
+   "title": "Muqaddimah fi ʿilm al-ʿArabiyah (mutammimah) li masāʾil al-ajrrūmiyah Or. 8471",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 31,
+   "pages_matched": 27,
+   "texts": [
+    {
+     "work": "0954HattabRucayniMaghribi.MutammimatAjrumiyya",
+     "pages": 27
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032e118654bf8e1903954",
+   "title": "[A collection of Fatāwī from Indonesia, some passages in Javanese] Or. 7188",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 285,
+   "pages_matched": 25,
+   "texts": [
+    {
+     "work": "1316IbnCumarBantaniJawi.NihayatZayn",
+     "pages": 4
+    },
+    {
+     "work": "1147IbnSharafDinKhalili.FatawaKhalili",
+     "pages": 2
+    },
+    {
+     "work": "0926ZakariyyaAnsari.FathWahhab",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "book_id": "69907bd95f855ec553e7160b",
+   "title": "Kitab al-Bulhan (Book of Wonders)",
+   "library": "Bodleian Library, University of Oxford",
+   "year": 1390,
+   "century": "1300s",
+   "pages_read": 366,
+   "pages_matched": 22,
+   "texts": [
+    {
+     "work": "0711IbnManzurIfriqi.SururNafs",
+     "pages": 5
+    },
+    {
+     "work": "0682ZakariyaQazwini.CajaibMakhluqat",
+     "pages": 2
+    },
+    {
+     "work": "1331JurjiZaydan.TarikhTamaddunIslami",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032a518654bf8e190334a",
+   "title": "[Collection of Khuṭbah's in Arabic from Aceh] Or. 7020",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 38,
+   "pages_matched": 22,
+   "texts": [
+    {
+     "work": "0872CimadDinIdris.CuyunAkhbar",
+     "pages": 4
+    },
+    {
+     "work": "0238IbnHabibQurtubi.MukhtasarFiTibb",
+     "pages": 2
+    },
+    {
+     "work": "0684ShihabDinQarafi.Dhakhira",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "book_id": "69e80657fdad300064d9ece7",
+   "title": "شرح طبيعة الإنسان (Commentary on Anatomy)",
+   "library": "Internet Archive",
+   "year": 1269,
+   "century": "1200s",
+   "pages_read": 75,
+   "pages_matched": 20,
+   "texts": [
+    {
+     "work": "0259HunaynIbnIshaq.AbuqratFiTabicatInsan",
+     "pages": 20
+    }
+   ]
+  },
+  {
+   "book_id": "6a20329818654bf8e19031b7",
+   "title": "al- Alfiyah Or. 6978",
+   "library": "leiden",
+   "year": 1879,
+   "century": "1800s",
+   "pages_read": 138,
+   "pages_matched": 20,
+   "texts": [
+    {
+     "work": "0900IbnMuhammadNurDinAshmuni.SharhCalaAlfiyyatMalik",
+     "pages": 5
+    },
+    {
+     "work": "0905IbnCabdAllahWaqqadAzhari.SharhTasrih",
+     "pages": 4
+    },
+    {
+     "work": "0749BadrDinMisriMuradi.TawdihMaqasid",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032e218654bf8e1903a74",
+   "title": "[A collection of Fatāwī, with citations from works on Fiqh] Or. 7189",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 242,
+   "pages_matched": 19,
+   "texts": [
+    {
+     "work": "1316IbnCumarBantaniJawi.NihayatZayn",
+     "pages": 4
+    },
+    {
+     "work": "0987ZaynDinMalibari.FathMucin",
+     "pages": 3
+    },
+    {
+     "work": "0926ZakariyyaAnsari.FathWahhab",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032fa18654bf8e1903f74",
+   "title": "al- Alfiyah Or. 7589a",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 30,
+   "pages_matched": 19,
+   "texts": [
+    {
+     "work": "0900IbnMuhammadNurDinAshmuni.SharhCalaAlfiyyatMalik",
+     "pages": 5
+    },
+    {
+     "work": "0761JamalDinIbnHisham.AwdahMasalik",
+     "pages": 2
+    },
+    {
+     "work": "0911Suyuti.HamcHawamic",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032d818654bf8e19038c3",
+   "title": "[Juzʾ (part) of Qurʿān; from Java] Or. 7182",
+   "library": "leiden",
+   "year": 1750,
+   "century": "1700s",
+   "pages_read": 20,
+   "pages_matched": 18,
+   "texts": [
+    {
+     "work": "0001Quran.Mushaf.QuranAnalysis001-ara1",
+     "pages": 9
+    },
+    {
+     "work": "0623AbuQasimRafici.SharhMusnadShafici",
+     "pages": 1
+    },
+    {
+     "work": "0510AbuKhattabKalwadhani.Hidaya",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032af18654bf8e1903556",
+   "title": "Juzʾ (part) of Qurʾān; from Java. Or. 7064",
+   "library": "leiden",
+   "year": 1750,
+   "century": "1700s",
+   "pages_read": 26,
+   "pages_matched": 17,
+   "texts": [
+    {
+     "work": "0001Quran.Mushaf.QuranAnalysis001-ara1",
+     "pages": 9
+    },
+    {
+     "work": "1377MuhammadKhidrHusayn.AcmalKamila",
+     "pages": 1
+    },
+    {
+     "work": "0505Ghazali.JawahirQuran",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032da18654bf8e19038d9",
+   "title": "[Qurʾān, part of the text] Or. 7184",
+   "library": "leiden",
+   "year": 1750,
+   "century": "1700s",
+   "pages_read": 24,
+   "pages_matched": 17,
+   "texts": [
+    {
+     "work": "0406IbnFurakIsbahani.Tafsir",
+     "pages": 7
+    },
+    {
+     "work": "0001Quran.Mushaf.QuranAnalysis001-ara1",
+     "pages": 5
+    },
+    {
+     "work": "0987ZaynDinMalibari.IsticdadLiMawt",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69c1ba588522835be845849d",
+   "title": "Collectio 183 Epistolarum variis annis conscriptarum ad Viros toto Oriente celeberrimos Ap",
+   "library": "John Rylands Library, University of Manchester",
+   "year": 1550,
+   "century": "1500s",
+   "pages_read": 461,
+   "pages_matched": 17,
+   "texts": [
+    {
+     "work": "1363CumarTusun.JayshMisriFiHarbRusiyyaMacrufaBiHarbQirim",
+     "pages": 4
+    },
+    {
+     "work": "0821Qalqashandi.SubhAcsha.Shamela0009429-ara1",
+     "pages": 1
+    },
+    {
+     "work": "1407MuhammadCaliMudarrisAfghani.MudarrisAfdal",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a20330a18654bf8e190406e",
+   "title": "[Two Khuṭba's from Java. The first for ʿĪd al-Fiṭr, the second for ʿĪd al-Aḍḥá] Or.",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 38,
+   "pages_matched": 16,
+   "texts": [
+    {
+     "work": "1372KurdCali.KhitatSham",
+     "pages": 4
+    },
+    {
+     "work": "1206IbnCabdWahhab.KhutabMinbariyya",
+     "pages": 3
+    },
+    {
+     "work": "0421AbuSacdAbi.NathrDurr",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "book_id": "6a952a81d5f269de866d62aa",
+   "title": "Los aphorismos? Hippocrate, traduction de Ḥunayn ibn Isḥāq, attribuée à Abū al-Qāsim ʻAb",
+   "library": "gallica",
+   "year": 1776,
+   "century": "1700s",
+   "pages_read": 25,
+   "pages_matched": 16,
+   "texts": [
+    {
+     "work": "0259HunaynIbnIshaq.FusulAbuqrat",
+     "pages": 13
+    },
+    {
+     "work": "0949MuhammadIbnYusufHarawi.BahrJawahir",
+     "pages": 1
+    },
+    {
+     "work": "0687IbnNafis.SharhFusulAbuqrat",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a20331a18654bf8e19042ab",
+   "title": "Naẓm Ḍawī al-Arḥām Or. 8387",
+   "library": "leiden",
+   "year": 1893,
+   "century": "1800s",
+   "pages_read": 36,
+   "pages_matched": 15,
+   "texts": [
+    {
+     "work": "0895SibtMaridini.SharhFusul",
+     "pages": 5
+    },
+    {
+     "work": "0992IbnQasimCibadi.HashiyaCalaTuhfatMuhtaj",
+     "pages": 3
+    },
+    {
+     "work": "1118CabdHamidShirwani.HashiyaCalaTuhfatMuhtaj",
+     "pages": 3
+    }
+   ]
+  },
+  {
+   "book_id": "69c1b7bb8522835be8448e80",
+   "title": "Ijtima' al-Shaml fi Tariq al-Raml (Geomancy)",
+   "library": "Chester Beatty Library",
+   "year": 1477,
+   "century": "1400s",
+   "pages_read": 424,
+   "pages_matched": 14,
+   "texts": [
+    {
+     "work": "0880IbnAhmadShamsDinAsyuti.JawahirCuqud",
+     "pages": 2
+    },
+    {
+     "work": "0380Qabisi.MudkhalAhkamNujum",
+     "pages": 2
+    },
+    {
+     "work": "0697IbnWasil.MufarrijKurub.Sham19Y0016362-ara1",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032a118654bf8e19032fc",
+   "title": "Daqāʾiq al-Ḥaqāʾiq Or. 7008",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 51,
+   "pages_matched": 14,
+   "texts": [
+    {
+     "work": "0373AbuLaythSamarqandi.BustanCarifin",
+     "pages": 2
+    },
+    {
+     "work": "1070MuhammadKibrit.SirajMunir",
+     "pages": 1
+    },
+    {
+     "work": "1332QutbAtfayyish.HamayanZad",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032d018654bf8e19037f3",
+   "title": "Manāsik al-Ḥajj Or. 7177",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 32,
+   "pages_matched": 14,
+   "texts": [
+    {
+     "work": "0918BafadlHadrami.MuqaddimaHadramiyya",
+     "pages": 3
+    },
+    {
+     "work": "0769IbnLuluShihabDinIbnNaqibShafici.CumdatSalik",
+     "pages": 2
+    },
+    {
+     "work": "0593IbnHusaynShihabDinIsbahani.GhayaWaTaqrib",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032dd18654bf8e190390e",
+   "title": "[Duʾāʾ. A book of prayers and litanies with Javanese titles] Or. 7186",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 45,
+   "pages_matched": 14,
+   "texts": [
+    {
+     "work": "0793IbrahimIbnMahdi.WasilaIlaRahman",
+     "pages": 3
+    },
+    {
+     "work": "0496IbnNajahAndalusi.MukhtasarTabyin",
+     "pages": 2
+    },
+    {
+     "work": "1383MuhammadYusufMusa.AbuHanifaWaQIyamInsaniyya",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69b3e596c94a4ff7cce22d4f",
+   "title": "Collection of magical and other treatises ascribed to Hermes Trismegistus",
+   "library": "Bodleian Library, University of Oxford",
+   "year": 1325,
+   "century": "1300s",
+   "pages_read": 167,
+   "pages_matched": 13,
+   "texts": [
+    {
+     "work": "0375IkhwanSafa.Rasail.Hindawi095926405Vols-ara1",
+     "pages": 10
+    },
+    {
+     "work": "0646IbnBaytarAndalusi.JamicLiMufradat",
+     "pages": 3
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032ff18654bf8e1903fa3",
+   "title": "[Six flags from Western Java : Copies on paper of the Arabic inscriptions on four of the f",
+   "library": "leiden",
+   "year": 1887,
+   "century": "1800s",
+   "pages_read": 56,
+   "pages_matched": 13,
+   "texts": [
+    {
+     "work": "1420IbnBaz.MajmucFatawa",
+     "pages": 1
+    },
+    {
+     "work": "1420CaliTantawi.NurWaHidaya",
+     "pages": 1
+    },
+    {
+     "work": "0808MuhammadDamiri.HayatHayawanKubra",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032be18654bf8e190369d",
+   "title": "Masʾalat al-Qiblah fīl-Baṭāwī Or. 7091",
+   "library": "leiden",
+   "year": 1902,
+   "century": "1900s",
+   "pages_read": 43,
+   "pages_matched": 12,
+   "texts": [
+    {
+     "work": "0974IbnHajarHaytami.TuhfatMuhtaj",
+     "pages": 2
+    },
+    {
+     "work": "1310BakriDimyati.HashiyaIcanaTalibin",
+     "pages": 2
+    },
+    {
+     "work": "0880IbnCadilHanbali.LubabFiCulumKitab",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032f118654bf8e1903de6",
+   "title": "[Collection of prayers, Duʿāʾ in Arabic, with Qur'anic quotations, apparently all for rec",
+   "library": "leiden",
+   "year": 1308,
+   "century": "1300s",
+   "pages_read": 61,
+   "pages_matched": 12,
+   "texts": [
+    {
+     "work": "1271SalimHadrami.MatnSafinatNaja",
+     "pages": 2
+    },
+    {
+     "work": "0769IbnLuluShihabDinIbnNaqibShafici.CumdatSalik",
+     "pages": 1
+    },
+    {
+     "work": "0505Ghazali.JawahirQuran",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a9530dfdd238097cc3c816e",
+   "title": "Le Kάρπός de Ptolémée avec un commentaire par Nasir al-Din al-Tousi.",
+   "library": "gallica",
+   "year": null,
+   "century": "not recorded",
+   "pages_read": 113,
+   "pages_matched": 11,
+   "texts": [
+    {
+     "work": "0340IbnDaya.TafsirKitabThamara",
+     "pages": 9
+    },
+    {
+     "work": "0380Qabisi.MudkhalAhkamNujum",
+     "pages": 1
+    },
+    {
+     "work": "0711IbnManzurIfriqi.NitharAzhar",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032b718654bf8e19035d7",
+   "title": "al- Alfiyyah Or. 7078",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 27,
+   "pages_matched": 9,
+   "texts": [
+    {
+     "work": "0686IbnNazim.SharhAlfiyya",
+     "pages": 3
+    },
+    {
+     "work": "0900IbnMuhammadNurDinAshmuni.SharhCalaAlfiyyatMalik",
+     "pages": 2
+    },
+    {
+     "work": "1385AsadRustam.MustalahTarikh",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69c1b8c38522835be844b11b",
+   "title": "Kitāb shudhūr al-dhahab",
+   "library": "John Rylands Library, University of Manchester",
+   "year": 1350,
+   "century": "1300s",
+   "pages_read": 150,
+   "pages_matched": 8,
+   "texts": [
+    {
+     "work": "0764IbnShakirKutubi.FawatWafayat",
+     "pages": 4
+    },
+    {
+     "work": "0764Safadi.WafiBiWafayat.JK003609-ara1",
+     "pages": 2
+    },
+    {
+     "work": "1450MuhammadCatif.AdabiyyatLughaCarabiyya",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69d5ad494dc55b8478ddfbe8",
+   "title": "Kashf al-Ghummah",
+   "library": "Internet Archive",
+   "year": 1733,
+   "century": "1700s",
+   "pages_read": 96,
+   "pages_matched": 8,
+   "texts": [
+    {
+     "work": "1270ShihabDinAlusi.GharaibIghtirab",
+     "pages": 1
+    },
+    {
+     "work": "0899Rajraji.TanbihCatshan",
+     "pages": 1
+    },
+    {
+     "work": "0928AbuCabbasShammakhi.Siyar.ShamIbadiyya0000115-ara1",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032a818654bf8e19033ff",
+   "title": "al- Tuḥfah al-Mursalah ilá Rūḥ al-Nabī Or. 7028",
+   "library": "leiden",
+   "year": 1895,
+   "century": "1800s",
+   "pages_read": 22,
+   "pages_matched": 8,
+   "texts": [
+    {
+     "work": "1158IbnCaliFaruqiTahanawi.KashshafIstalahat",
+     "pages": 6
+    },
+    {
+     "work": "1022LacliBadakhshi.ThamaratQuds",
+     "pages": 1
+    },
+    {
+     "work": "1450QasimIbnAhmadHusayni.MansubatWaMandubat",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032dc18654bf8e19038f2",
+   "title": "[Duʿāʾ; prayer] Or. 7185",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 27,
+   "pages_matched": 8,
+   "texts": [
+    {
+     "work": "0905IbnCabdRahmanIjiShafici.FadailThaqalayn",
+     "pages": 2
+    },
+    {
+     "work": "1377MuhammadKhidrHusayn.AcmalKamila",
+     "pages": 1
+    },
+    {
+     "work": "0905IbnCabdRahmanIjiShafici.Tafsir",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a06cdd7c749b698e5b2c9a4",
+   "title": "الروض العاطر في نزهة الخاطر al-Rawḍ al-ʿāṭir fī nuzhat al-khāṭir: The Perfumed Garden (Ara",
+   "library": "internet_archive",
+   "year": 1883,
+   "century": "1800s",
+   "pages_read": 167,
+   "pages_matched": 8,
+   "texts": [
+    {
+     "work": "0384MuhassinTanukhi.FarajBacdaShidda",
+     "pages": 2
+    },
+    {
+     "work": "1450MahirBattuti.AlfLaylaWaLaylaFiAdab",
+     "pages": 1
+    },
+    {
+     "work": "1103IbnCabdRasulBarzanji.Ishaca",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69f32843aeeee0fa38c642f2",
+   "title": "Ḥāwāshī Sharḥ Qāḍīʻzādah al-Rūmī ʻalá al-Jaghmīnī / lil-ʻAllāmah al-Muḥarrir Faṣīḥ al-Dīn ",
+   "library": "Harvard Library",
+   "year": null,
+   "century": "not recorded",
+   "pages_read": 196,
+   "pages_matched": 7,
+   "texts": [
+    {
+     "work": "1250IbnMuhammadCattarShafici.RahatAbdan",
+     "pages": 2
+    },
+    {
+     "work": "0792IbnCumarTaftazani.SharhMaqasid",
+     "pages": 2
+    },
+    {
+     "work": "1263JacfarSharicatMadarAstarabadi.BarahinQatica",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032df18654bf8e190393c",
+   "title": "[Munawwir al-Qulūb fī Fatḥ al-Ghuyūb. Anonymous treatise on Dhikr and Tawḥīd] Or. 71",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 23,
+   "pages_matched": 7,
+   "texts": [
+    {
+     "work": "0578AhmadRifaci.BurhanMuayyid",
+     "pages": 2
+    },
+    {
+     "work": "0852IbnHajarCasqalani.MukhtasarZawaidMusnadBazzar",
+     "pages": 1
+    },
+    {
+     "work": "1072IbnAhmadMayyaraFasi.DurrThamin",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69c1b7cb8522835be8449d14",
+   "title": "48 Texts on Philosophy (Ibn Sina, Mir Damad, Davvani, Baba Afzal)",
+   "library": "chester_beatty",
+   "year": 1600,
+   "century": "1600s",
+   "pages_read": 50,
+   "pages_matched": 7,
+   "texts": [
+    {
+     "work": "1160MullaNacimaTaliqani.ManhajRashad",
+     "pages": 1
+    },
+    {
+     "work": "0879CalaDinQushji.SharhTajridCaqaid",
+     "pages": 1
+    },
+    {
+     "work": "0816IbnMuhammadSharifJurjani.Tacrifat",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69b87c580d6083c38e2e9db0",
+   "title": "أنموذج القتال في نقل العوال (Unmūdhaj al-Qitāl fī Naql al-Awāl)",
+   "library": "John Rylands Library, University of Manchester",
+   "year": 1446,
+   "century": "1400s",
+   "pages_read": 25,
+   "pages_matched": 6,
+   "texts": [
+    {
+     "work": "1339IsmacilBashaBaghdadi.IdahMaknun",
+     "pages": 2
+    },
+    {
+     "work": "0681IbnKhallikan.WafayatAcyan.Shamela0001000-ara1",
+     "pages": 1
+    },
+    {
+     "work": "0458Bayhaqi.MadkhalIlaCilmSunan",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69f33c6b876dd827cbc5a49d",
+   "title": "Hādhihi Natījat al-afkār fī aʻmāl al-layl wa-al-nahār / taʼlīf al-Imām al-mudaqqiq al-ḥāsi",
+   "library": "Harvard Library",
+   "year": 1702,
+   "century": "1700s",
+   "pages_read": 110,
+   "pages_matched": 6,
+   "texts": [
+    {
+     "work": "1324FuadAframBustani.QamusCarabiFarsi",
+     "pages": 2
+    },
+    {
+     "work": "0606IbnMamati.QawaninDawawin",
+     "pages": 1
+    },
+    {
+     "work": "0838CabdQadirMaraghai.MaqasidAlhan",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032ac18654bf8e190353b",
+   "title": "Qurān; part (Juzʾ) of the text Or. 7055",
+   "library": "leiden",
+   "year": 1750,
+   "century": "1700s",
+   "pages_read": 16,
+   "pages_matched": 6,
+   "texts": [
+    {
+     "work": "0001Quran.Mushaf.QuranAnalysis001-ara1",
+     "pages": 3
+    },
+    {
+     "work": "0938IbnCaliBalawi.Thabat.Shamela0010736BK1-ara1",
+     "pages": 1
+    },
+    {
+     "work": "1041MirDamad.IthnacasharRisala",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032b518654bf8e19035c4",
+   "title": "Kifāyat al-Mabādiʾ ʿalá ʿAqīdah al-Mubtadiʾ Or. 7074",
+   "library": "leiden",
+   "year": 1822,
+   "century": "1800s",
+   "pages_read": 34,
+   "pages_matched": 6,
+   "texts": [
+    {
+     "work": "1310BakriDimyati.HashiyaIcanaTalibin",
+     "pages": 3
+    },
+    {
+     "work": "0676Nawawi.TahrirAlfaz",
+     "pages": 1
+    },
+    {
+     "work": "0895AbuCabdAllahSanusi.MatnSanusiyya",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032d418654bf8e1903850",
+   "title": "[Treatise about Dhikr] Or. 7179",
+   "library": "leiden",
+   "year": 1889,
+   "century": "1800s",
+   "pages_read": 22,
+   "pages_matched": 6,
+   "texts": [
+    {
+     "work": "1140IbnMuhammadDimyatiShafici.JawahirGhawali",
+     "pages": 1
+    },
+    {
+     "work": "0873AbuZaydThacalibi.JawahirHisan",
+     "pages": 1
+    },
+    {
+     "work": "0709IbnCataAllahSikandari.MiftahFilah",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032d718654bf8e19038a2",
+   "title": "Duʿāʾ; prayer Or. 7181",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 32,
+   "pages_matched": 6,
+   "texts": [
+    {
+     "work": "0597IbnJawzi.LaftatKabad",
+     "pages": 1
+    },
+    {
+     "work": "1206IbnCabdWahhab.KhutabMinbariyya",
+     "pages": 1
+    },
+    {
+     "work": "0911Suyuti.Muhadarat",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032e818654bf8e1903be2",
+   "title": "al- Miftāḥ fī Sharḥ Maʿrifat al-Islām; Commentary on Bāb Maʿrifat al-Islām wal-Īma",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 22,
+   "pages_matched": 6,
+   "texts": [
+    {
+     "work": "0727MuzhiriZaydani.Mafatih",
+     "pages": 3
+    },
+    {
+     "work": "0723IbnAjrum.Ajrumiyya",
+     "pages": 1
+    },
+    {
+     "work": "0395IbnMandaMuhammad.Tawhid",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a20331818654bf8e190427d",
+   "title": "Fragment of Mawlid (or Mawlūd) Sharaf al-Anām Or. 8225",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 45,
+   "pages_matched": 6,
+   "texts": [
+    {
+     "work": "0597IbnJawzi.SifatSafwa.Shamela0012031-ara1",
+     "pages": 3
+    },
+    {
+     "work": "0651Bunasi.KanzKuttab",
+     "pages": 1
+    },
+    {
+     "work": "0597IbnJawzi.WafaBiAhwalMustafa",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69a5e660e751f06e74b89c25",
+   "title": "Mingana-Lewis Palimpsest: Large Quranic Leaves",
+   "library": "Cambridge University Library",
+   "year": 700,
+   "century": "700s",
+   "pages_read": 42,
+   "pages_matched": 5,
+   "texts": [
+    {
+     "work": "0001Quran.Mushaf.QuranAnalysis001-ara1",
+     "pages": 3
+    },
+    {
+     "work": "1079MuhammadIbnHasanIbnQasim.SabilRashad",
+     "pages": 1
+    },
+    {
+     "work": "1348MuhammadSulaymanMansurpuri.RahmatCalamin",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032ad18654bf8e1903546",
+   "title": "[Mystical verses in Persian and Arabic, with Malay interlinear translation] Or. 7056",
+   "library": "leiden",
+   "year": 1896,
+   "century": "1800s",
+   "pages_read": 28,
+   "pages_matched": 5,
+   "texts": [
+    {
+     "work": "1300MullaHadiSabzawari.SharhAsmaHusna",
+     "pages": 2
+    },
+    {
+     "work": "0688FakhrDinCiraqi.Diwan",
+     "pages": 1
+    },
+    {
+     "work": "0928KamalDinGazargahi.MajalisCushshaq",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032b218654bf8e190359d",
+   "title": "al- Alfiyyah Or. 7070",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 20,
+   "pages_matched": 5,
+   "texts": [
+    {
+     "work": "1206IbnCaliSabbanShafici.HashiyaCalaSharhAshmuni",
+     "pages": 2
+    },
+    {
+     "work": "0900IbnMuhammadNurDinAshmuni.SharhCalaAlfiyyatMalik",
+     "pages": 1
+    },
+    {
+     "work": "0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032fc18654bf8e1903f85",
+   "title": "[Notes on Muslim prayers, Duʿāʾ; in Arabic",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 15,
+   "pages_matched": 5,
+   "texts": [
+    {
+     "work": "0779IbnBattuta.Rihla",
+     "pages": 2
+    },
+    {
+     "work": "0600CabdGhaniMaqdisi.Tawakkul",
+     "pages": 1
+    },
+    {
+     "work": "0705IbnYusufHilli.CudadQawiyya",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a20331518654bf8e19041e9",
+   "title": "Duʿāʾ, prayer Or. 8208",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 26,
+   "pages_matched": 5,
+   "texts": [
+    {
+     "work": "0537NajmDinAbuHafsNasafi.Qand",
+     "pages": 4
+    },
+    {
+     "work": "0360IbnCaliQassab.NukatDalla",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a20331b18654bf8e19042bf",
+   "title": "Qādiriyah Silsilah Or. 8458",
+   "library": "leiden",
+   "year": 1866,
+   "century": "1800s",
+   "pages_read": 20,
+   "pages_matched": 5,
+   "texts": [
+    {
+     "work": "1450MurtadaCaskari.CabdAllahIbnSaba",
+     "pages": 1
+    },
+    {
+     "work": "1293CabdLatifAlShaykh.TuhfatTalib",
+     "pages": 1
+    },
+    {
+     "work": "0779IbnBazzazArdabili.SafwatSafa",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "695931d4b91a6184ea9433a8",
+   "title": "Amulette composée par Al-Buni",
+   "library": "Bibliothèque nationale de France",
+   "year": 1225,
+   "century": "1200s",
+   "pages_read": 10,
+   "pages_matched": 4,
+   "texts": [
+    {
+     "work": "0386AbuTalibMakki.QutQulub",
+     "pages": 1
+    },
+    {
+     "work": "1031BahaDinCamili.MiftahFalah",
+     "pages": 1
+    },
+    {
+     "work": "0246QasimRassi.DalilKabir",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69a5ea0d815633a563894d0e",
+   "title": "Kitāb fī al-shaṭranj wa-manṣūbātihi wa-mulaḥih",
+   "library": "Qatar Digital Library / British Library",
+   "year": 1257,
+   "century": "1200s",
+   "pages_read": 276,
+   "pages_matched": 4,
+   "texts": [
+    {
+     "work": "0427AbuNasrCutbi.Yamini",
+     "pages": 1
+    },
+    {
+     "work": "0413AbuIshaqHusri.JamcJawahir",
+     "pages": 1
+    },
+    {
+     "work": "0346Mascudi.MurujDhahab",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69c1b8928522835be844ad59",
+   "title": "Composite manuscript containing a treatise on music and an astrological work.",
+   "library": "John Rylands Library, University of Manchester",
+   "year": 1908,
+   "century": "1900s",
+   "pages_read": 46,
+   "pages_matched": 4,
+   "texts": [
+    {
+     "work": "1339IsmacilBashaBaghdadi.IdahMaknun",
+     "pages": 1
+    },
+    {
+     "work": "0902Sakhawi.MaqasidHasana",
+     "pages": 1
+    },
+    {
+     "work": "0896IbnCaliIbnAzraqGharnati.BadaicSilk",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69b4189ce9bfda40a8a6c7b9",
+   "title": "Paracelsus: Arabic Translation (PH254)",
+   "library": "Bibliotheca Philosophica Hermetica",
+   "year": 1650,
+   "century": "1600s",
+   "pages_read": 184,
+   "pages_matched": 4,
+   "texts": [
+    {
+     "work": "1450SairBasmaji.TarikhCilmHarara",
+     "pages": 3
+    },
+    {
+     "work": "1029BikZada.MihnatFikrTibbi",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69c1b7a3fe4b8f25b92009d9",
+   "title": "The Blue Qur'an (Gold on Indigo, 9th-10th c.)",
+   "library": "Chester Beatty Library",
+   "year": 900,
+   "century": "900s",
+   "pages_read": 60,
+   "pages_matched": 4,
+   "texts": [
+    {
+     "work": "0505Ghazali.JawahirQuran",
+     "pages": 1
+    },
+    {
+     "work": "0965SharafDinAstarabadiHusayni.TawilAyat",
+     "pages": 1
+    },
+    {
+     "work": "0458IbnSidaMursi.IcrabQuran",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69c1b7affe4b8f25b92010a5",
+   "title": "al-Fusul al-Hikmiyya (Philosophical Aphorisms)",
+   "library": "Chester Beatty Library",
+   "year": 1362,
+   "century": "1300s",
+   "pages_read": 72,
+   "pages_matched": 4,
+   "texts": [
+    {
+     "work": "0339AbuNasrFarabi.RisalaFalsafiyyaSughra",
+     "pages": 1
+    },
+    {
+     "work": "0896IbnCaliIbnAzraqGharnati.BadaicSilk",
+     "pages": 1
+    },
+    {
+     "work": "0339AbuNasrFarabi.FiCaql",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69c1b7b68522835be8448dbb",
+   "title": "al-Turuq al-Saniyya fi al-Alat al-Ruhaniyya (Spiritual Devices)",
+   "library": "Chester Beatty Library",
+   "year": 1559,
+   "century": "1500s",
+   "pages_read": 104,
+   "pages_matched": 4,
+   "texts": [
+    {
+     "work": "1450SairBasmaji.TarikhCilmHarara",
+     "pages": 4
+    }
+   ]
+  },
+  {
+   "book_id": "69f33b9e876dd827cbc59027",
+   "title": "ʻUmdat al-ṭullāb fī maʻrifat ʻilm al-ḥisāb",
+   "library": "Harvard Library",
+   "year": 1637,
+   "century": "1600s",
+   "pages_read": 156,
+   "pages_matched": 4,
+   "texts": [
+    {
+     "work": "1302IbnSalimMajlisi.LawamicDurar",
+     "pages": 1
+    },
+    {
+     "work": "0926ZakariyyaAnsari.FathWahhab",
+     "pages": 1
+    },
+    {
+     "work": "1402SayyidTabatabai.TafsirMizan",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a20330418654bf8e1904012",
+   "title": "Rātib Rifāʿī Or. 7614",
+   "library": "leiden",
+   "year": 1890,
+   "century": "1800s",
+   "pages_read": 34,
+   "pages_matched": 4,
+   "texts": [
+    {
+     "work": "0696SharafDinBusiri.Diwan",
+     "pages": 2
+    },
+    {
+     "work": "1364ImamShaficiAbuShanab.BunatIslam",
+     "pages": 1
+    },
+    {
+     "work": "1450Anonymous.Huquq",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a20330718654bf8e1904042",
+   "title": "Dhikr Rifāʿī :a copy entiteld Kitāb Pangdikiran Or. 7617",
+   "library": "leiden",
+   "year": 1887,
+   "century": "1800s",
+   "pages_read": 29,
+   "pages_matched": 4,
+   "texts": [
+    {
+     "work": "0774IbnKathir.QisasAnbiya",
+     "pages": 1
+    },
+    {
+     "work": "0696SharafDinBusiri.Diwan",
+     "pages": 1
+    },
+    {
+     "work": "0450IbnMuhammadCasimi.CasalMusaffa",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69f33cda876dd827cbc5afac",
+   "title": "Hādhā kitāb Tasṭīḥ al-aṣṭurlāb / min inshāʼ al-Mawlá al-Aʻẓam ʻAllāmah Muḥyī al-Millah wa-",
+   "library": "Harvard Library",
+   "year": 1739,
+   "century": "1700s",
+   "pages_read": 53,
+   "pages_matched": 3,
+   "texts": [
+    {
+     "work": "1424YacqubBaHusayn.QawacidFiqhiyya",
+     "pages": 1
+    },
+    {
+     "work": "1349IbrahimMarighani.DalilHayran",
+     "pages": 1
+    },
+    {
+     "work": "1031BahaDinCamili.Kashkul",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a20329b18654bf8e190326e",
+   "title": "Nubdhah fī ṛadd ahl al-Ṭarīqah fī singgapūrah sanat 1269 Or. 6982",
+   "library": "leiden",
+   "year": 1885,
+   "century": "1800s",
+   "pages_read": 27,
+   "pages_matched": 3,
+   "texts": [
+    {
+     "work": "0855HusaynIbnAbdRahmanAhdal.KashfGhita",
+     "pages": 1
+    },
+    {
+     "work": "0505Ghazali.IhyaCulumDin",
+     "pages": 1
+    },
+    {
+     "work": "0632AbuHafsSuhrawardi.CawarifMacarif",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032f218654bf8e1903e24",
+   "title": "Injāz al-Waʿd fī Iṭtāʿ al-Raʿd Or. 7205",
+   "library": "leiden",
+   "year": 1902,
+   "century": "1900s",
+   "pages_read": 47,
+   "pages_matched": 3,
+   "texts": [
+    {
+     "work": "0001Quran.Mushaf.QuranAnalysis001-ara1",
+     "pages": 2
+    },
+    {
+     "work": "0406IbnFurakIsbahani.Tafsir",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032f918654bf8e1903f58",
+   "title": "[A copy in which another short tract of the same kind and some abstracts follow the paradi",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 27,
+   "pages_matched": 3,
+   "texts": [
+    {
+     "work": "0926ZakariyyaAnsari.FathWahhab",
+     "pages": 1
+    },
+    {
+     "work": "1221IbnMuhammadBujayrimiMisri.TuhfatHabib",
+     "pages": 1
+    },
+    {
+     "work": "0987ZaynDinMalibari.FathMucin",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032fd18654bf8e1903f95",
+   "title": "[Qurʾān, part of the text, sūra 2:1-11] Or. 7589e",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 24,
+   "pages_matched": 3,
+   "texts": [
+    {
+     "work": "1377MuhammadKhidrHusayn.AcmalKamila",
+     "pages": 1
+    },
+    {
+     "work": "0885BurhanDinBiqaci.NazmDurar",
+     "pages": 1
+    },
+    {
+     "work": "0988FathAllahKashani.ZubdatTafasir",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a20330518654bf8e1904025",
+   "title": "Rātib Rifāʿī Or. 7616",
+   "library": "leiden",
+   "year": 1890,
+   "century": "1800s",
+   "pages_read": 28,
+   "pages_matched": 3,
+   "texts": [
+    {
+     "work": "0774IbnKathir.QisasAnbiya",
+     "pages": 1
+    },
+    {
+     "work": "1371ZakiMubarak.MadaihNabawiyya",
+     "pages": 1
+    },
+    {
+     "work": "1450QasimIbnAhmadHusayni.MansubatWaMandubat",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a20330b18654bf8e1904083",
+   "title": "Rātib Rifāʿī Or. 7624",
+   "library": "leiden",
+   "year": 1890,
+   "century": "1800s",
+   "pages_read": 27,
+   "pages_matched": 3,
+   "texts": [
+    {
+     "work": "0774IbnKathir.QisasAnbiya",
+     "pages": 1
+    },
+    {
+     "work": "0696SharafDinBusiri.Diwan",
+     "pages": 1
+    },
+    {
+     "work": "1450QasimIbnAhmadHusayni.MansubatWaMandubat",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6953619d9c494f9f9f042608",
+   "title": "Majmu nafis fi al-kimiya (Jabir ibn Hayyan)",
+   "library": "Internet Archive",
+   "year": 800,
+   "century": "800s",
+   "pages_read": 390,
+   "pages_matched": 2,
+   "texts": [
+    {
+     "work": "0975GhaffariQazwini.TarikhJahanAra",
+     "pages": 1
+    },
+    {
+     "work": "0436SharifMurtada.Amali",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69f33aad876dd827cbc581ed",
+   "title": "Ajwibat al-asʼilah al-ithnay ʻashar fī al-ʻulūm al-ithnay ʻashar : wa-hiya al-ṣarf wa-al-n",
+   "library": "Harvard Library",
+   "year": 1582,
+   "century": "1500s",
+   "pages_read": 20,
+   "pages_matched": 2,
+   "texts": [
+    {
+     "work": "0902Sakhawi.Istijlab",
+     "pages": 1
+    },
+    {
+     "work": "1383CabbasMahmudCaqqad.HayatMasih",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69ef2f6c72c1376fdf2af335",
+   "title": "Kitab-i Hashayish (Arabic/Persian Dioscorides, illustrated MS)",
+   "library": "Internet Archive",
+   "year": 1595,
+   "century": "1500s",
+   "pages_read": 345,
+   "pages_matched": 2,
+   "texts": [
+    {
+     "work": "0550Anonymous.MinhajBayan",
+     "pages": 1
+    },
+    {
+     "work": "0475NasirKhusraw.SafarNamah",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69f33b7d876dd827cbc58dbf",
+   "title": "Bulūgh al-arab bi-taḥrīr al-nisab / li-Mawlānā al-Imām al-ʻAllāmah al-Humām Sībawayh zamān",
+   "library": "Harvard Library",
+   "year": 1622,
+   "century": "1600s",
+   "pages_read": 24,
+   "pages_matched": 2,
+   "texts": [
+    {
+     "work": "1200CabdNabiAhmadNagari.DusturCulama",
+     "pages": 2
+    }
+   ]
+  },
+  {
+   "book_id": "6a20330018654bf8e1903fdc",
+   "title": "[A booklet on Dhikr, possibly Turunan, as the word turun is written several times in the m",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 25,
+   "pages_matched": 2,
+   "texts": [
+    {
+     "work": "0696SharafDinBusiri.Diwan",
+     "pages": 1
+    },
+    {
+     "work": "0610MuhammadIbnMashhadi.Mazar",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a20330218654bf8e1903ff6",
+   "title": "Rātib Rifāʿī Or. 7613",
+   "library": "leiden",
+   "year": 1890,
+   "century": "1800s",
+   "pages_read": 26,
+   "pages_matched": 2,
+   "texts": [
+    {
+     "work": "0774IbnKathir.QisasAnbiya",
+     "pages": 1
+    },
+    {
+     "work": "1371ZakiMubarak.MadaihNabawiyya",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a952a8ad5f269de866d62fd",
+   "title": "Muḥammad ibn Muḥammad Naṣīr al-Dīn al-Ṭūsī, Taḥrīr usūl al-handasa wa-al-ḥisāb. Commentair",
+   "library": "gallica",
+   "year": 1401,
+   "century": "1400s",
+   "pages_read": 50,
+   "pages_matched": 2,
+   "texts": [
+    {
+     "work": "0458AbuYaclaIbnFarra.Tacliqa",
+     "pages": 1
+    },
+    {
+     "work": "0672NasirDinTusi.TahrirMajisti",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69a5e659e751f06e74b899e7",
+   "title": "Mingana-Lewis Palimpsest (Syriac/Arabic/Quranic)",
+   "library": "Cambridge University Library",
+   "year": 500,
+   "century": "500s",
+   "pages_read": 188,
+   "pages_matched": 1,
+   "texts": [
+    {
+     "work": "1313CorneliusVanDyck.CahdQadimWaJadid.BibleCorpus001-ara1",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69b3e5ee304c1c6b3950a8f5",
+   "title": "Suwar al-kawakib (Book of the Fixed Stars)",
+   "library": "Bodleian Library, University of Oxford",
+   "year": 1009,
+   "century": "1000s",
+   "pages_read": 1,
+   "pages_matched": 1,
+   "texts": [
+    {
+     "work": "0421AbuSacdAbi.NathrDurr",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69b3e5db304c1c6b3950a6a1",
+   "title": "Sirr al-asrar (Secret of Secrets)",
+   "library": "Bodleian Library, University of Oxford",
+   "year": 1350,
+   "century": "1300s",
+   "pages_read": 1,
+   "pages_matched": 1,
+   "texts": [
+    {
+     "work": "0200YahyaIbnBitriq.SirrAsrar",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69d5abced0bd3547a5654189",
+   "title": "Al-Hawi fi al-Tibb",
+   "library": "Internet Archive",
+   "year": 1094,
+   "century": "1000s",
+   "pages_read": 476,
+   "pages_matched": 1,
+   "texts": [
+    {
+     "work": "0313IbnZakariyyaRazi.HawiFiTibb",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69d5ad384dc55b8478ddfbbd",
+   "title": "Munyat al-murid",
+   "library": "Internet Archive",
+   "year": 1780,
+   "century": "1700s",
+   "pages_read": 40,
+   "pages_matched": 1,
+   "texts": [
+    {
+     "work": "1331IbnAminShinqiti.WasitFiTarajim",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69d6659cdaca889caf9273c3",
+   "title": "Alchemical Compilation",
+   "library": "University of Pennsylvania Libraries (Schoenberg Collection)",
+   "year": 1496,
+   "century": "1400s",
+   "pages_read": 353,
+   "pages_matched": 1,
+   "texts": [
+    {
+     "work": "1368HasanAmin.MustadrakatAcyanShica",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a20329918654bf8e1903242",
+   "title": "Qaṣīdas Or. 6979",
+   "library": "leiden",
+   "year": 1906,
+   "century": "1900s",
+   "pages_read": 43,
+   "pages_matched": 1,
+   "texts": [
+    {
+     "work": "0240IbnKhayyatCusfuri.Tabaqat",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032b118654bf8e1903571",
+   "title": "Dhikr Or. 7065",
+   "library": "leiden",
+   "year": 1889,
+   "century": "1800s",
+   "pages_read": 43,
+   "pages_matched": 1,
+   "texts": [
+    {
+     "work": "1206IbnCabdWahhab.RasailShakhsiyya",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032c418654bf8e1903798",
+   "title": "Another copy of the same list of manuscripts in al-Madrasah al-Maḥmūdiyah in Medīnah Or",
+   "library": "leiden",
+   "year": 1906,
+   "century": "1900s",
+   "pages_read": 29,
+   "pages_matched": 1,
+   "texts": [
+    {
+     "work": "1450Milani.NafahatAzhar",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032cd18654bf8e19037d6",
+   "title": "Duʿāʾ Mawlid Or. 7167",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 1,
+   "pages_matched": 1,
+   "texts": [
+    {
+     "work": "0657SharafDinMawsili.NacimMuqim",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032cf18654bf8e19037d9",
+   "title": "Bāb Maʿrifat al-Islām wal-Īmān Or. 7176",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 25,
+   "pages_matched": 1,
+   "texts": [
+    {
+     "work": "0430AbuNucaymIsbahani.MusnadMustakhrajCalaSahihMuslim",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032e718654bf8e1903bba",
+   "title": "[Duʿāʾ. A book of prayers and litanies with Javanese titles] Or. 7192",
+   "library": "leiden",
+   "year": 1850,
+   "century": "1800s",
+   "pages_read": 39,
+   "pages_matched": 1,
+   "texts": [
+    {
+     "work": "0110IbnSirin.MuntakhabKalamFiTafsirAhlam",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69f33bdd876dd827cbc59626",
+   "title": "Risālah fī al-ʻamal bi-rubʻ al-dāyirah al-ālah al-maʻrūfah / taʼlīf al-Shaykh al-Imām al-ʻ",
+   "library": "Harvard Library",
+   "year": 1673,
+   "century": "1600s",
+   "pages_read": 10,
+   "pages_matched": 1,
+   "texts": [
+    {
+     "work": "0814IbnZayyat.KawakibSayyara",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a2032ed18654bf8e1903d4f",
+   "title": "[Jumlah min Taṣrīf al-Afʿāl. Anonymous grammatical tract much used in Indonesia] Or. 72",
+   "library": "leiden",
+   "year": 1872,
+   "century": "1800s",
+   "pages_read": 46,
+   "pages_matched": 1,
+   "texts": [
+    {
+     "work": "0816IbnMuhammadSharifJurjani.Nahw",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a20330818654bf8e1904060",
+   "title": "Dhikr Rifāʿī; the Javanese title Kitāb pangdikiran. Or. 7618",
+   "library": "leiden",
+   "year": 1887,
+   "century": "1800s",
+   "pages_read": 24,
+   "pages_matched": 1,
+   "texts": [
+    {
+     "work": "1450Anonymous.Huquq",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a20330d18654bf8e190409f",
+   "title": "Rātib Rifāʿī Or. 7626",
+   "library": "leiden",
+   "year": 1890,
+   "century": "1800s",
+   "pages_read": 22,
+   "pages_matched": 1,
+   "texts": [
+    {
+     "work": "1383CabbasMahmudCaqqad.FalsafaQuraniyya",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69c1b8bf8522835be844ae99",
+   "title": "Galen's on the Usefulness of the Parts of the Body",
+   "library": "manchester",
+   "year": 1680,
+   "century": "1600s",
+   "pages_read": 50,
+   "pages_matched": 1,
+   "texts": [
+    {
+     "work": "1300MullaHadiSabzawari.SharhAsmaHusna",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "69c1b7b1fe4b8f25b92010ef",
+   "title": "Astrology Texts Attributed to Ptolemy and Hermes",
+   "library": "chester_beatty",
+   "year": null,
+   "century": "not recorded",
+   "pages_read": 81,
+   "pages_matched": 1,
+   "texts": [
+    {
+     "work": "1008DawudAntaki.TadhkiratUliAlbab",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a952ac0d5f269de866d665b",
+   "title": "Traité sur les quatre saisons de l'année, attribué à Hippocrate.",
+   "library": "gallica",
+   "year": 1601,
+   "century": "1600s",
+   "pages_read": 37,
+   "pages_matched": 1,
+   "texts": [
+    {
+     "work": "1228MuhammadAmirKabirMaliki.NukhbaBahiyya",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a952a0bd5f269de866d5ab0",
+   "title": "Commentaire de Galien sur le كتاب الاسابيع « Le Livre des septenaires » d'Hippocrate, ouvr",
+   "library": "gallica",
+   "year": 1801,
+   "century": "1800s",
+   "pages_read": 10,
+   "pages_matched": 1,
+   "texts": [
+    {
+     "work": "1373AhmadAmin.DuhaIslam",
+     "pages": 1
+    }
+   ]
+  },
+  {
+   "book_id": "6a952a27d5f269de866d5b33",
+   "title": "Fragments du traité sur les plantes de Dioscoride.",
+   "library": "gallica",
+   "year": 1101,
+   "century": "1100s",
+   "pages_read": 25,
+   "pages_matched": 1,
+   "texts": [
+    {
+     "work": "0646IbnBaytarAndalusi.JamicLiMufradat",
+     "pages": 1
+    }
+   ]
+  }
+ ],
+ "by_library_books": {
+  "Chester Beatty Library": 10,
+  "leiden": 75,
+  "Harvard Library": 18,
+  "Internet Archive": 11,
+  "chester_beatty": 4,
+  "Bibliothèque nationale de France": 14,
+  "John Rylands Library, University of Manchester": 7,
+  "internet_archive": 2,
+  "University of Pennsylvania Libraries (Schoenberg Collection)": 3,
+  "Bodleian Library, University of Oxford": 6,
+  "Qatar Digital Library / British Library": 2,
+  "Biblioteca Apostolica Vaticana": 1,
+  "manchester": 3,
+  "Cambridge University Library": 3,
+  "gallica": 6,
+  "Bibliotheca Philosophica Hermetica": 1
+ },
+ "by_century_books": {
+  "1000s": 8,
+  "1500s": 10,
+  "1800s": 67,
+  "1400s": 12,
+  "1100s": 5,
+  "1200s": 11,
+  "1300s": 10,
+  "1700s": 17,
+  "1900s": 6,
+  "900s": 2,
+  "600s": 1,
+  "not recorded": 6,
+  "700s": 2,
+  "1600s": 7,
+  "800s": 1,
+  "500s": 1
+ },
+ "pages_drawn": 2858
+}

@@ -90,7 +90,6 @@ scripts/lib/cover-write.mjs	|| page.archived_photo
 scripts/lib/gallery-doc.mjs	page?.archived_photo ||
 scripts/maintenance/atisha-leaf-order-6142.mjs	photo_original: page.archived_photo || page.photo_original || page.photo,
 scripts/maintenance/backfill-covers-from-detected-images.mjs	const newUrl = bestPage.cropped_photo || bestPage.archived_photo || bestPage.photo || bestPage.photo_original;
-scripts/maintenance/backfill-missing-covers.mjs	const url = p?.display_photo || p?.image_thumb || p?.photo;
 scripts/maintenance/backfill-split-check.mjs	const imageUrl = samplePage.archived_photo || samplePage.photo_original || samplePage.photo;
 scripts/maintenance/backfill-split-page-thumbnails.mjs	previous_display_photo: page.display_photo ?? null,
 scripts/maintenance/backfill-split-page-thumbnails.mjs	return page.archived_photo || page.photo_original || page.photo || null;

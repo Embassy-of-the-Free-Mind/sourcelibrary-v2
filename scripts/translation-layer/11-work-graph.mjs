@@ -35,7 +35,10 @@
  *     early-modern titles (Javelli "Canapicii"), and at K=10 they merged distinct
  *     works (7/40 sampled multi-edition works wrong; 2-3/40 at K=6). An
  *     author-frequency epithet rule (WG_EPITHETS=1) was tried and shattered
- *     single-work authors (Consolatio 9 → 88 works) — off by default.
+ *     single-work authors (Consolatio 9 → 88 works); it now carries a work-name
+ *     gate and is still off by default (#1659). What is on: the author's own
+ *     name variants (given names, declined surnames) leave the title tokens
+ *     (STRIP_NAMES; WG_NAMES=0 for the October behaviour).
  * Works = the resulting components. External prior = the work holds an x node,
  * or (Latin) a phase-3 prior cluster; SL status = best member book status. The
  * external channel never takes SL evidence.
@@ -82,7 +85,21 @@ const LANG_NAME = LANG[0].toUpperCase() + LANG.slice(1); // ustc_editions.langua
 const SUFFIX = LANG === 'latin' ? '' : `-${LANG}`;
 const EDITIONS = path.join(OUT, `ustc-${LANG}-editions.jsonl`);
 const LANG_CODES = { latin: ['la'], german: ['de'], french: ['fr'], italian: ['it'], dutch: ['nl'], spanish: ['es'], greek: ['el', 'grc'], portuguese: ['pt'] };
-const EPI_MIN = process.env.WG_EPITHETS === "1" ? 10 : Infinity, EPI_SHARE = 0.3, EPI_OWN = 0.5; // epithet = in ≥30% of a ≥10-node author's titles AND ≥50% of the token's corpus occurrences
+// FREQUENCY EPITHETS (WG_EPITHETS=1, off by default). Candidate = in ≥30% of a ≥10-node author's
+// titles AND ≥EPI_OWN of the token's corpus occurrences; dropped only if it passes the work-name
+// gate below (#1659). Measured 2026-12-03 on top of the name rule: 83 SL links moved, and about
+// half of the 23 tokens it dropped were still work names (Lucan "pharsalia", Athenaeus
+// "deipnosophistarum"), so it stays off. The name rule (STRIP_NAMES) is the epithet fix.
+const EPI_MIN = process.env.WG_EPITHETS === '1' ? 10 : Infinity, EPI_SHARE = 0.3, EPI_OWN = Number(process.env.WG_EPI_OWN ?? 0.9);
+// NAME VARIANTS (#1659): a title token that is a form of the author's own name — a given
+// name or a declined surname the stem misses ("Athanasii" for Kircher, Athanasius;
+// "Leibnitii", "Theophrasti" for Paracelsus) — is dropped like the surname. Same first 5
+// letters as a ≥6-letter token of the author string. WG_NAMES=0 turns it off.
+const STRIP_NAMES = process.env.WG_NAMES !== '0';
+const EPI_RESID = 0.5, EPI_COMP = 0.5; // gate: ≥50% of its titles stay specific without it, and no other token rides with it in ≥50%
+// --reject <jsonl> (#1659): {book_id} rows an adjudicator judged NOT the work they joined; those
+// books are kept out of title clustering (an SL-only work of their own). Direct links are untouched.
+const REJECT = argOf('--reject');
 const EXTERNAL = argOf('--external') || path.join(OUT, 'external-translation-works-staging.jsonl');
 // sources written by `01 --staging` (#7769); everything else in the file is the pre-existing external side
 const STAGED_SOURCES = new Set(['loc_marc_041', 'openlibrary_translated_from', 'wikidata_p629']);
@@ -201,6 +218,7 @@ async function main() {
   // IDF over USTC edition titles only (the population whose works we count)
   const df = new Map();
   const U = eds.length;
+  let nameStripped = 0;
   for (const n of nodes) {
     n.stems = surnameStems(orth(n.k === 'u' ? (extractSurname(n.author) || n.author) : n.author));
     const toks = [...new Set(distinctiveTokens(orth(n.title)))]
@@ -208,37 +226,80 @@ async function main() {
     // an external title that is the author's own name ("Albrecht Dürer" — a
     // catalogue of his woodcuts) must not land through the given name
     if (n.k === 'x') { const own = new Set(normTitle(orth(n.author)).split(' ')); n.toks = toks.filter((t) => !own.has(t)); continue; }
-    n.toks = toks;
-    if (n.k === 'u') for (const t of toks) df.set(t, (df.get(t) || 0) + 1);
+    if (n.k === 'u') for (const t of toks) df.set(t, (df.get(t) || 0) + 1); // IDF counts the title as printed
+    if (STRIP_NAMES) {
+      const own = normTitle(orth(n.author)).split(' ').filter((o) => o.length >= 6).map((o) => o.slice(0, 5));
+      n.toks = own.length ? toks.filter((t) => !(t.length >= 5 && own.includes(t.slice(0, 5)))) : toks;
+      if (n.toks.length < toks.length) nameStripped++;
+    } else n.toks = toks;
   }
   const idf = (t) => Math.log((U + 1) / ((df.get(t) || 0) + 1));
+  console.log(`  titles with an author-name variant stripped: ${nameStripped}`);
   // EPITHETS: a token in most of a prolific author's titles that hardly occurs
   // elsewhere names the AUTHOR, not a work (Javelli's "Canapicii", "Abelii
   // Sammarthani Scaevolae filii") — it merged distinct works. Dropped from that
-  // author's comparisons. Authors with < EPI_MIN nodes are untouched, so
-  // single-work authors still merge.
-  const bucket = new Map(); // stem → { n, cnt: Map(token → nodes) }
+  // author's comparisons. Authors with < EPI_MIN nodes are untouched.
+  // The frequency rule alone also flags a single-work author's WORK NAME
+  // ("consolatione" for Boethius: Consolatio 9 → 88 works, #7751), so a candidate
+  // is dropped only if it behaves like an epithet across the titles that carry it
+  // (#1659): without the author's candidates, ≥EPI_RESID of those titles still
+  // name a work (≥1 STRONG or ≥2 MID tokens), and no single other token rides
+  // with it in ≥EPI_COMP of them (the companion of a work name: "philosophiae").
+  // Two rounds: tokens that fail the gate in round 1 are work names, and stop
+  // being stripped from the round-2 residuals. A node whose head would lose its
+  // last specific token keeps its head as it was.
+  const headK = (n) => n.toks.slice(0, K).filter((t) => idf(t) >= FLOOR_IDF);
+  const bucket = new Map(); // stem → { n, cnt: Map(token → nodes), nodes: [] }
   for (const n of nodes) if (n.k !== 'x') for (const s of n.stems) {
-    if (!bucket.has(s)) bucket.set(s, { n: 0, cnt: new Map() });
-    const b = bucket.get(s); b.n++;
+    if (!bucket.has(s)) bucket.set(s, { n: 0, cnt: new Map(), nodes: [] });
+    const b = bucket.get(s); b.n++; b.nodes.push(n);
     for (const t of n.toks.slice(0, K)) b.cnt.set(t, (b.cnt.get(t) || 0) + 1);
   }
-  let epithets = 0;
+  const specificSet = (toks) => { let nS = 0, nM = 0; for (const t of toks) { const v = idf(t); if (v >= STRONG_IDF) nS++; if (v >= MID_IDF) nM++; } return nS >= 1 || nM >= 2; };
+  let candidates = 0, epithets = 0;
   const epi = new Map(); // stem → Set(token)
+  const epiLog = [];
   for (const [s, b] of bucket) {
     if (b.n < EPI_MIN) continue;
-    for (const [t, c] of b.cnt) if (c / b.n >= EPI_SHARE && c / Math.max(1, df.get(t) || 0) >= EPI_OWN) {
-      if (!epi.has(s)) epi.set(s, new Set());
-      epi.get(s).add(t); epithets++;
+    let cand = new Set();
+    for (const [t, c] of b.cnt) if (c / b.n >= EPI_SHARE && c / Math.max(1, df.get(t) || 0) >= EPI_OWN && idf(t) >= FLOOR_IDF) cand.add(t);
+    if (!cand.size) continue;
+    candidates += cand.size;
+    for (let round = 0; round < 2; round++) {
+      const keep = new Set();
+      for (const t of cand) {
+        let T = 0, resid = 0; const comp = new Map();
+        for (const n of b.nodes) {
+          const h = headK(n); if (!h.includes(t)) continue;
+          T++;
+          const r = h.filter((u) => !cand.has(u));
+          if (specificSet(r)) resid++;
+          for (const u of r) comp.set(u, (comp.get(u) || 0) + 1);
+        }
+        const compMax = Math.max(0, ...comp.values());
+        if (T && resid / T >= EPI_RESID && compMax / T < EPI_COMP) keep.add(t);
+        else if (round === 1 && epiLog.length < 400) epiLog.push({ stem: s, token: t, titles: T, resid: +(resid / Math.max(1, T)).toFixed(2), comp: +(compMax / Math.max(1, T)).toFixed(2), kept_as_work_name: true });
+      }
+      cand = keep;
     }
+    if (cand.size) { epi.set(s, cand); epithets += cand.size; for (const t of cand) if (epiLog.length < 400) epiLog.push({ stem: s, token: t, epithet: true }); }
   }
+  let headKept = 0;
   for (const n of nodes) {
+    const full = headK(n);
     const drop = (t) => n.stems.some((s) => epi.get(s)?.has(t));
-    n.head = n.toks.slice(0, K).filter((t) => idf(t) >= FLOOR_IDF && !drop(t));
+    let head = full.filter((t) => !drop(t));
+    if (head.length < full.length && !specificSet(head)) { head = full; headKept++; }
+    n.head = head;
     n.w = n.head.reduce((s, t) => s + idf(t), 0);
     n.set = new Set(n.head);
   }
-  console.log(`  epithet tokens suppressed: ${epithets}`);
+  console.log(`  epithet candidates ${candidates} → suppressed ${epithets} (work-name gate); heads kept whole (would lose their last specific token): ${headKept}`);
+
+  // adjudicated rejections (#1659): these books stay out of the title passes
+  const rejected = new Set(REJECT ? readJsonl(REJECT).map((r) => String(r.book_id)) : []);
+  const isRejected = (n) => n.k === 's' && rejected.has(String(n.ref.id));
+  if (REJECT) console.log(`  rejected joins read: ${rejected.size} books (${path.basename(REJECT)})`);
 
   // --- union-find (direct links, anonymous keys, leader membership) ---
   const parent = new Int32Array(nodes.length).map((_, i) => i);
@@ -281,7 +342,7 @@ async function main() {
   const anonKey = new Map();
   let anon = 0;
   nodes.forEach((n, i) => {
-    if (n.stems.length || linked.has(i) || n.k === 'x' || n.news) return;
+    if (n.stems.length || linked.has(i) || n.k === 'x' || n.news || isRejected(n)) return;
     const key = normTitle(orth(n.title)).split(' ').slice(0, 6).join(' ');
     if (key.split(' ').length < 3) return;
     anon++;
@@ -295,7 +356,7 @@ async function main() {
   // chain can form: single-linkage union-find fused all 4,772 Aquinas editions,
   // and all of Cicero, through omnibus title pages — do not revert to it. An
   // omnibus edition joins ONE of its works (the best-scoring), never bridges two.
-  const order = nodes.map((n, i) => i).filter((i) => nodes[i].k !== 'x' && !nodes[i].news && nodes[i].w > 0 && nodes[i].stems.length && !linked.has(i));
+  const order = nodes.map((n, i) => i).filter((i) => nodes[i].k !== 'x' && !nodes[i].news && nodes[i].w > 0 && nodes[i].stems.length && !linked.has(i) && !isRejected(nodes[i]));
   order.sort((a, b) => nodes[a].w - nodes[b].w || nodes[b].k.localeCompare(nodes[a].k));
   const leaderIdx = new Map(); // "stem|token" → leader node ids
   let leaders = 0, joins = 0, scored = 0;
@@ -388,6 +449,40 @@ async function main() {
   }
   const ustcWorks = works.filter((w) => w.u > 0);
 
+  // --- per-book link (#1659): how each SL book reached its work, and how well its
+  // title fits the closest USTC edition there. score = IDF-weighted containment
+  // (shared / lighter title, 0-1) over the comparison heads, the join rule's own number;
+  // cover = shared / HEAVIER title, two-sided, which is what separates a full-title
+  // match from a short head contained in a long one (score is 1.0 for 85% of joins).
+  // The closest edition is the one with the highest cover. Direct links carry none.
+  // method: direct | title (a USTC work by title) | sl_only (no USTC edition in its
+  // work) | rejected (an adjudicator split it off) | no_author | no_title_tokens
+  const pairFit = (a, b) => {
+    let sw = 0, nS = 0, nM = 0;
+    for (const t of a.head) if (b.set.has(t)) { const v = idf(t); sw += v; if (v >= STRONG_IDF) nS++; if (v >= MID_IDF) nM++; }
+    return { score: a.w && b.w ? sw / Math.min(a.w, b.w) : 0, cover: a.w && b.w ? sw / Math.max(a.w, b.w) : 0, nS, nM };
+  };
+  const slLinks = [];
+  const linkCount = {};
+  for (const w of works) for (const i of w.mem) {
+    const n = nodes[i]; if (n.k !== 's') continue;
+    const us = w.mem.filter((j) => nodes[j].k === 'u');
+    let method, best = null, bestJ = -1;
+    if (linked.has(i)) method = 'direct';
+    else if (isRejected(n)) method = 'rejected';
+    else if (us.length) {
+      method = n.stems.length ? 'title' : 'anon_title'; // anonymous: identical first-6-token key
+      for (const j of us.slice(0, 2000)) { const f = pairFit(n, nodes[j]); if (!best || f.cover > best.cover || (f.cover === best.cover && f.score > best.score)) { best = f; bestJ = j; } }
+    } else method = !n.stems.length ? 'no_author' : !(n.w > 0) ? 'no_title_tokens' : 'sl_only';
+    linkCount[method] = (linkCount[method] || 0) + 1;
+    const fitJ = bestJ >= 0 ? bestJ : linked.has(i) ? us[0] : -1;
+    slLinks.push({ book_id: n.ref.id, work: w.r, method, work_editions: us.length,
+      score: best ? +best.score.toFixed(3) : null, cover: best ? +best.cover.toFixed(3) : null, strong: best ? best.nS : null, mid: best ? best.nM : null,
+      sn: fitJ >= 0 ? nodes[fitJ].ref.sn : null, ustc_title: fitJ >= 0 ? nodes[fitJ].title.slice(0, 200) : null, ustc_author: fitJ >= 0 ? nodes[fitJ].author : null,
+      ustc_year: fitJ >= 0 ? nodes[fitJ].ref.year : null, title: n.title.slice(0, 200), author: n.author });
+  }
+  console.log('SL book links:', linkCount);
+
   // --- external landing (#7769): per source, x works on a USTC work; USTC works with a prior ---
   const xLanding = {};
   const bump = (src, key) => { xLanding[src] ??= { x_works: 0, landed_on_ustc_work: 0, ustc_works_with_prior: 0, ustc_works_only_this_source: 0 }; xLanding[src][key]++; };
@@ -455,6 +550,7 @@ async function main() {
     params: { K, CONTAIN, STRONG_IDF, MID_IDF, FLOOR_IDF, X_FULL_IDF },
     nodes: { ustc_editions: eds.length, sl_books: books.length, external_works: extWorks.length },
     edges: { direct, leaders, joins, anon_nodes: anon },
+    sl_book_links: linkCount, epithets: { name_variants_stripped: nameStripped, epi_own: EPI_OWN, candidates, suppressed: epithets, heads_kept_whole: headKept, rejected: rejected.size, sample: epiLog.slice(0, 120) },
     works_with_ustc: ustcWorks.length, old_clusters: new Set(eds.map((e) => e.work_cluster_id)).size,
     sl_only_works: works.length - ustcWorks.length,
     // works_with_ustc counts each newspaper as ONE work; excluding_newspapers drops them (#7751)
@@ -469,6 +565,7 @@ async function main() {
     biggest_works: biggest, over_merge_sample: sample,
   };
   fs.writeFileSync(path.join(OUT, `work-graph-report${SUFFIX}.json`), JSON.stringify(report, null, 2));
+  fs.writeFileSync(path.join(OUT, `work-graph-sl-links${SUFFIX}.jsonl`), slLinks.map((r) => JSON.stringify(r)).join('\n') + '\n');
   const w1 = fs.createWriteStream(path.join(OUT, `work-graph${SUFFIX}.jsonl`));
   for (const w of works) w1.write(JSON.stringify({ work: w.r, ustc_sns: w.mem.filter((i) => nodes[i].k === 'u').map((i) => nodes[i].ref.sn), sl_books: w.mem.filter((i) => nodes[i].k === 's').map((i) => nodes[i].ref.id), ext_refs: w.x.flatMap((i) => nodes[i].ref.staged_refs || nodes[i].ref.sources || []).slice(0, 200), ext_before: w.extBefore, ext: w.ext, sl: w.sl, ...(w.newspaper ? { newspaper: true, ustc_ids: w.mem.filter((i) => nodes[i].k === 'u').map((i) => nodes[i].ref.id) } : {}), year_min: w.year_min, author: w.author, title: w.title }) + '\n');
   w1.end();
@@ -476,7 +573,7 @@ async function main() {
     console.log(`${k}: of ${g.works} works — SL ${g.sl} (${g.sl_pct}%), external ${g.external} (${g.external_pct}%), grid ${JSON.stringify(g.grid)}`);
   }
   console.log('editions/work:', sizes);
-  console.log(`wrote work-graph${SUFFIX}.jsonl + work-graph-report${SUFFIX}.json`);
+  console.log(`wrote work-graph${SUFFIX}.jsonl + work-graph-report${SUFFIX}.json + work-graph-sl-links${SUFFIX}.jsonl`);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

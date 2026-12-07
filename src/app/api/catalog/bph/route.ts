@@ -33,7 +33,7 @@ const FIELDS_NEW_CORE = [
   'author', 'variant_author', 'pseudonym',
   'editor', 'variant_editor',
   'place', 'printer', 'publisher', 'variant_printer', 'variant_publisher',
-  'year',
+  'year', 'year_raw',
   'shelf_mark', 'state_shelf_mark', 'present_location',
   'keywords', 'language',
   'series_title', 'volume_title',

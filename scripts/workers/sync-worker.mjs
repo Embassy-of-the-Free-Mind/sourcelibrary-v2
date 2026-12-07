@@ -13,6 +13,7 @@
  *   node scripts/workers/sync-worker.mjs --counts-only
  *   node scripts/workers/sync-worker.mjs --gallery-only
  *   node scripts/workers/sync-worker.mjs --usage-only --usage-from 2026-06-09
+ *   node scripts/workers/sync-worker.mjs --counts-only --full-recount   # recount pages now, whatever the hour
  *
  * This worker does NOT honor the pipeline pause — see the note in run(). Its
  * phases are bookkeeping, and gating them on a spend switch froze six derived
@@ -28,7 +29,10 @@ import {
   READABLE_IN_ENGLISH_FILTER, translationStateStampCoverage,
 } from '../lib/page-counts.mjs';
 import { recordSweepActions } from '../lib/sweep-log.mjs';
+import { claimWindow, releaseWindow } from '../lib/once-per-window.mjs';
 import { recoverLazyPages } from '../lib/lazy-pages.mjs';
+import { runScannerNoticeStep } from '../lib/scanner-notice.mjs';
+import { runCoverAfterReadStep } from '../lib/cover-after-read.mjs';
 import { NEXT_STEP_PROJECTION, PIPELINE_NEXT_VERSION, buildPipelineNext, pipelineNextChanged, resolveOpenJobs } from '../lib/pipeline-next-step.mjs';
 
 
@@ -51,6 +55,30 @@ const GALLERY_ONLY = args.includes('--gallery-only');
 // moved to Supabase (#567) — don't reach for it to fix a hole.
 const USAGE_ONLY = args.includes('--usage-only');
 const USAGE_FROM = args.includes('--usage-from') ? args[args.indexOf('--usage-from') + 1] : null;
+const FULL_RECOUNT = args.includes('--full-recount');
+
+// ── When the page recount runs (v3#1474) ──
+//
+// The recount aggregates all ~36M pages: about 12.5 min and a full read of `pages` through the
+// primary's cache, every 2 h. Its last runs before this change corrected no OCR, translated,
+// translatable or blank counter, only pages_archived (0-246 books a run, books mid-archive), because
+// every job-time writer and every live archiver now calls recountBook(). So it runs once a day, in
+// the 04:00 UTC cycle: the page-count audit (scripts/audit/page-count-audit.mjs) samples at 05:30 and
+// so still sees counters at most ~1.5 h past a full recount. If that cycle is missed (box down, run
+// failed), any cycle more than 26 h after the last one runs it. The other cycles run the LIGHT pass:
+// the same rung, flags and pipeline_next derived from the STORED counters, no read of `pages`.
+// The stamp is `once:sync-worker-page-recount` in ops_reports; --full-recount forces it.
+export const RECOUNT_KEY = 'sync-worker-page-recount';
+export const RECOUNT_HOUR_UTC = 4;
+/**
+ * Window for claimWindow(): 6 h in the recount hour (run unless it already ran this morning), else 26 h (only a
+ * missed day qualifies). The short window is what brings the schedule back to 04:00 after a fallback run at
+ * another hour: with a 20 h window, a fallback at 08:00 would block the next 04:00 run, and the recount would
+ * slide 2 h later every day.
+ */
+export function recountWindowHours(now = new Date()) {
+  return now.getUTCHours() === RECOUNT_HOUR_UTC ? 6 : 26;
+}
 
 // ── Sync Page Counts ──
 //
@@ -72,8 +100,13 @@ export function formatCounterTally(tally) {
   return PAGE_COUNTERS.map(c => `${COUNTER_LABELS[c]} ${tally[c] ?? 0}`).join(' · ');
 }
 
-export async function syncPageCounts(db, { dryRun = DRY_RUN } = {}) {
-  console.log('\n--- Sync Page Counts ---');
+/**
+ * `recount: true` (once a day, see RECOUNT_KEY): recount every book's pages and correct all six counters.
+ * `recount: false` (the light pass, every other cycle): take the stored counters as they are and restamp
+ * only what is derived from them (translation_pct and the legacy flags, translation_state, pipeline_next).
+ */
+export async function syncPageCounts(db, { dryRun = DRY_RUN, recount = true } = {}) {
+  console.log(`\n--- Sync Page Counts (${recount ? 'full recount of pages' : 'light: from the stored counters'}) ---`);
   const start = Date.now();
 
   // The aggregate takes minutes and `books` is read after it, so a book inserted with
@@ -81,10 +114,13 @@ export async function syncPageCounts(db, { dryRun = DRY_RUN } = {}) {
   // 100 #8053 pilot books were zeroed that way (#8070). Anything created or recounted
   // after this instant is skipped; the next cycle counts it.
   const snapshotAt = new Date();
-  const pageStats = await db.collection('pages')
-    .aggregate(buildCorpusPageCountPipeline(), { allowDiskUse: true })
-    .toArray();
-  const statsMap = new Map(pageStats.map(stat => [stat._id, stat]));
+  const statsMap = new Map();
+  if (recount) {
+    const pageStats = await db.collection('pages')
+      .aggregate(buildCorpusPageCountPipeline(), { allowDiskUse: true })
+      .toArray();
+    for (const stat of pageStats) statsMap.set(stat._id, stat);
+  }
 
   const counterProjection = Object.fromEntries(PAGE_COUNTERS.map(c => [c, 1]));
   const books = await db.collection('books')
@@ -107,6 +143,7 @@ export async function syncPageCounts(db, { dryRun = DRY_RUN } = {}) {
   const counterTally = Object.fromEntries(PAGE_COUNTERS.map(c => [c, 0]));
   let translatableMissing = 0;
   let skippedAfterSnapshot = 0;
+  let skippedUncounted = 0;
 
   for (const book of books) {
     const bookId = book.id || book._id?.toString();
@@ -116,7 +153,16 @@ export async function syncPageCounts(db, { dryRun = DRY_RUN } = {}) {
     }
     // A book with no visible pages recounts to zeros — its true count — unless it
     // is a manifest-only book (#7343), which keeps its declared count (diffPageCounters).
-    const { before, after: actual, changed } = diffPageCounters(book, statsMap.get(bookId));
+    // The light pass takes the stored counters as the truth; a book missing one waits for the recount.
+    let before, actual, changed;
+    if (recount) {
+      ({ before, after: actual, changed } = diffPageCounters(book, statsMap.get(bookId)));
+    } else {
+      before = Object.fromEntries(PAGE_COUNTERS.map(c => [c, book[c] ?? null]));
+      if (PAGE_COUNTERS.some(c => typeof before[c] !== 'number')) { skippedUncounted++; continue; }
+      actual = before;
+      changed = [];
+    }
     for (const c of changed) counterTally[c]++;
     if (before.pages_translatable === null) translatableMissing++;
 
@@ -196,7 +242,7 @@ export async function syncPageCounts(db, { dryRun = DRY_RUN } = {}) {
         // The other `$set` keys are literal so scripts/audit/new-field-writes.mjs sees them. An unchanged
         // translation_state / pipeline_next is written back as stored (a no-op for that field), so
         // neither stamp's computed_at moves unless its own value did.
-        const update = countersStale
+        const update = countersStale && recount
           ? {
             $set: {
               ...recountSet(actual, now),
@@ -209,12 +255,25 @@ export async function syncPageCounts(db, { dryRun = DRY_RUN } = {}) {
               updated_at: now,
             },
           }
-          : {
-            $set: {
-              translation_state: stateStale ? stamped : book.translation_state,
-              pipeline_next: nextStale ? pipeline_next : book.pipeline_next,
-            },
-          };
+          : countersStale
+            // Light pass, a flag behind the stored counters: the flags, never the counters
+            // (not recounted) or page_counts_at (which records a recount).
+            ? {
+              $set: {
+                translation_pct,
+                is_fully_translated,
+                over_90_translated,
+                translation_state: stamped,
+                pipeline_next: nextStale ? pipeline_next : book.pipeline_next,
+                updated_at: now,
+              },
+            }
+            : {
+              $set: {
+                translation_state: stateStale ? stamped : book.translation_state,
+                pipeline_next: nextStale ? pipeline_next : book.pipeline_next,
+              },
+            };
         // A recountBook() that lands between the books read and this write counted
         // pages the aggregate did not see: keep its counters (#8070).
         bulkOps.push({ updateOne: { filter: { _id: book._id, page_counts_at: { $not: { $gte: snapshotAt } } }, update } });
@@ -237,10 +296,12 @@ export async function syncPageCounts(db, { dryRun = DRY_RUN } = {}) {
 
   const elapsed = ((Date.now() - start) / 1000).toFixed(1);
   if (skippedAfterSnapshot > 0) console.log(`  Skipped ${skippedAfterSnapshot} book(s) created or recounted after the aggregate began (#8070)`);
+  if (skippedUncounted > 0) console.log(`  Skipped ${skippedUncounted} book(s) missing a stored counter: the daily recount fills them`);
   console.log(`  Books checked: ${books.length} | Mismatches: ${mismatchCount} (translation_state: ${stateMismatchCount}, pipeline_next: ${nextMismatchCount}) | Updated: ${updated} | ${elapsed}s`);
   console.log(`  Counters corrected: ${formatCounterTally(counterTally)} (pages_translatable missing before: ${translatableMissing})${dryRun ? ' — DRY RUN, nothing written' : ''}`);
 
   return {
+    page_recount: recount ? 'full' : 'light',
     books_checked: books.length,
     mismatches: mismatchCount,
     translation_state_mismatches: stateMismatchCount,
@@ -248,6 +309,7 @@ export async function syncPageCounts(db, { dryRun = DRY_RUN } = {}) {
     counter_mismatches: counterTally,
     translatable_missing: translatableMissing,
     skipped_after_snapshot: skippedAfterSnapshot,
+    skipped_uncounted: skippedUncounted,
     updated,
   };
 }
@@ -1034,12 +1096,38 @@ async function run() {
       phaseErrors.push({ phase: 'lazy_pages_recovery', error: err.message });
     }
 
+    // Scanner notices (v3#492): before the counts, so a page hidden here is counted as hidden in this run. No model call.
     try {
-      countsResult = await syncPageCounts(db);
+      const r = await runScannerNoticeStep(db, { dryRun: DRY_RUN });
+      console.log(`[sync-worker] Scanner notices: ${r.books} book(s) checked, ${r.marked} page(s) hidden, ${r.held} held book(s) left alone`);
+      phasesCompleted.push('scanner_notices');
+    } catch (err) {
+      console.error(`[sync-worker] Scanner notices phase FAILED: ${err.message}`);
+      phaseErrors.push({ phase: 'scanner_notices', error: err.message });
+    }
+
+    // Cover after first read (v3#601): after the scanner notices, so a notice hidden above is never picked. No model call.
+    try {
+      const r = await runCoverAfterReadStep(db, { dryRun: DRY_RUN });
+      console.log(`[sync-worker] Cover after read: ${r.read} book(s) read since the last run, ${r.books} with no cover stamp → ${r.cover} cover(s), ${r.skip} no page scored, ${r.not_archived} scans not on R2, ${r.unread} front unread, ${r.excluded} left out ${JSON.stringify(r.by_exclusion)}; covers on a scanner page: ${r.scanner_covers.books} → ${r.scanner_covers.cover} re-picked, ${r.scanner_covers.written} written`);
+      phasesCompleted.push('cover_after_read');
+    } catch (err) {
+      console.error(`[sync-worker] Cover after read phase FAILED: ${err.message}`);
+      phaseErrors.push({ phase: 'cover_after_read', error: err.message });
+    }
+
+    // Full recount once a day (RECOUNT_KEY above); a failed one gives its claim back so the next cycle retries.
+    let recountClaim = null;
+    try {
+      // A dry run recounts (it is how a tally is made by hand, page-counts.md) and takes no claim.
+      recountClaim = FULL_RECOUNT || DRY_RUN ? null : await claimWindow(db, RECOUNT_KEY, recountWindowHours());
+      const recount = FULL_RECOUNT || DRY_RUN || !!recountClaim?.claimed;
+      countsResult = await syncPageCounts(db, { recount });
       phasesCompleted.push('counts');
     } catch (err) {
       console.error(`[sync-worker] Page counts phase FAILED: ${err.message}`);
       phaseErrors.push({ phase: 'counts', error: err.message });
+      await releaseWindow(db, RECOUNT_KEY, recountClaim).catch(() => {});
     }
 
     try {

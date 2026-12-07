@@ -1,0 +1,22 @@
+<warning>Kunten and side readings are small and partly unclear. Some readings of okurigana and kaeriten are uncertain. The fold-strip title and leaf number at the right edge are only partly legible.</warning>
+<scan-quality>good</scan-quality>
+<language>Japanese (kana-mixed, katakana with kunten)</language>
+<script>printed</script>
+<page-type>text</page-type>
+<header>太平記</header>
+<page-num><unclear>十</unclear></page-num>
+
+タル九重ノ内ノ御住居モ不レ定。荒レノミ增ル浪ノ上ニ。船
+流シタル海士ノ心地シ寄ル方モナキ御思ノ上ニ打添テ。
+君ハ西ノ海ノ歸ラヌ波ニ浮沉ミ。泊メ無レ隙御袖ノ氣色レト承
+リミカハ。空ツ傾ケ二思ヲ於萬里之曉ノ月ニ。宮ハ又南山ノ道ナキ雲ニ
+ヲ蹈迷ハセ給テ。狂浮<gloss>アコガレ</gloss>タル御住居ト聞ユレト難レ記シ<gloss><unclear>ヅケ</unclear></gloss>書ニ於
+一三春ノ暮ノ鴈。ニ云レ彼ト云レ此ト一方ナラヌ御歎キニ青絲ノ髮<unclear>ゴ</unclear>跡
+ニメイツノ間ニ老ハ來リヌラント被レ怪ミ。紅玉ノ膚ヘ消ヘテ今日ヲ
+限リノ命共カナト思召ナル御悲ミノ遣方ナサニ。弃テ來ノ御祈リ
+ノ師トテ。御誦<gloss>ズ</gloss>經御撫<gloss>ナ</gloss>物ナント奉リケル。北野ノ社僧ノ
+坊ニ御坐シテ。一七日參籠ノ御志アル由ヲ被レ仰ケレハ
+此ノ折節武家ノ聞ヘモ無レ憚リニハ非子トモ。日來ノ御恩モ重
+ク。今程ノ御有様モ御痛シケレハ。無レ情ハ如何トモ思テ。拜
+
+<vocab>太平記, 九重, 西海, 南山, 三春, 青絲, 紅玉, 御祈, 御誦經, 御撫物, 北野, 社僧, 參籠, 武家, 御恩</vocab>

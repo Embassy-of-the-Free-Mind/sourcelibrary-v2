@@ -104,10 +104,16 @@ export default function GalleryPage({ searchParams }: GalleryPageProps) {
       <ConditionalSiteHeader variant="dark" />
       <div className="max-w-[var(--container-wide)] mx-auto px-4 sm:px-6 md:px-12 pt-6 md:pt-11 flex items-baseline justify-between gap-4">
         <h1 className="text-2xl md:text-4xl font-serif text-primary">The Gallery</h1>
-        {/* The curated image collections have their own page, as the book collections do. */}
-        <Link href="/gallery/collections" className="text-[13px] sm:text-sm text-secondary underline decoration-border-medium underline-offset-[3px] hover:text-primary whitespace-nowrap">
-          Image collections
-        </Link>
+        {/* The curated image collections have their own page, as the book collections do; the
+            Picture Map lays every picture out by likeness (#1574). */}
+        <div className="flex items-baseline gap-4 sm:gap-6">
+          <Suspense fallback={null}>
+            <PictureMapLink />
+          </Suspense>
+          <Link href="/gallery/collections" className="text-[13px] sm:text-sm text-secondary underline decoration-border-medium underline-offset-[3px] hover:text-primary whitespace-nowrap">
+            Image collections
+          </Link>
+        </div>
       </div>
       <Suspense fallback={<GalleryShell />}>
         <GalleryData searchParams={searchParams} />
@@ -115,6 +121,16 @@ export default function GalleryPage({ searchParams }: GalleryPageProps) {
       <SignUpCTA />
 
     </div>
+  );
+}
+
+/** The Picture Map is the whole library's pictures, so a partner's reading room does not link to it. */
+async function PictureMapLink() {
+  if ((await headers()).get('x-tenant-id')) return null;
+  return (
+    <Link href="/gallery/map" className="text-[13px] sm:text-sm text-secondary underline decoration-border-medium underline-offset-[3px] hover:text-primary whitespace-nowrap">
+      Picture Map
+    </Link>
   );
 }
 

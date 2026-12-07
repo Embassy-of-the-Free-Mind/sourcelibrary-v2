@@ -23,6 +23,7 @@ import fs from 'fs';
 import { buildPageTexts, attributeEntityPages, entityCounters } from '../lib/entity-page-match.mjs';
 import { isHeldSurname } from '../lib/shared-surname-hold.mjs';
 import { spreadAcrossBook } from '../lib/spread-across-book.mjs';
+import { loadLayerKeywords } from '../lib/layer-keywords.mjs';
 import { outputTokensFrom } from '../workers/lib/supabase-usage-logger.mjs';
 
 // ── Config ──────────────────────────────────────────────────────────
@@ -331,7 +332,7 @@ function extractTerms(text, tag) {
   return terms;
 }
 
-function buildConceptIndex(batches, pages) {
+function buildConceptIndex(batches, pages, layerKeywords = new Map()) {
   const peopleMap = new Map();
   const placesMap = new Map();
   const conceptsMap = new Map();
@@ -386,7 +387,9 @@ function buildConceptIndex(batches, pages) {
       }
     }
     if (page.translation?.data) {
-      for (const term of extractTerms(page.translation.data, 'keywords')) {
+      // A page translated with no inline apparatus (PLAIN, #1434) has no <keywords>: its terms are its notes' anchors.
+      const own = extractTerms(page.translation.data, 'keywords');
+      for (const term of own.length ? own : (layerKeywords.get(page.id) || [])) {
         if (!keywordMap.has(term)) keywordMap.set(term, []);
         keywordMap.get(term).push(page.page_number);
       }
@@ -474,7 +477,7 @@ async function processBook(db, book) {
   const pages = await db.collection('pages')
     .find({ book_id: book.id })
     .sort({ page_number: 1 })
-    .project({ page_number: 1, 'ocr.data': 1, 'translation.data': 1, 'summary.data': 1 })
+    .project({ id: 1, page_number: 1, 'ocr.data': 1, 'translation.data': 1, 'summary.data': 1 })
     .toArray();
 
   const translatedCount = pages.filter(p => p.translation?.data).length;
@@ -504,7 +507,7 @@ async function processBook(db, book) {
   }
 
   // Step 2: Build concept index
-  const conceptIndex = buildConceptIndex(batchResults, pages);
+  const conceptIndex = buildConceptIndex(batchResults, pages, await loadLayerKeywords(db, pages));
 
   // Step 3: Generate summary
   const summary = await generateBookSummary(batchResults, bookTitle, bookAuthor, bookLanguage, chapters);

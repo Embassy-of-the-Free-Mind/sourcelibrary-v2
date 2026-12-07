@@ -103,6 +103,35 @@ export function parseNavQuery(query: string): NavQuery | null {
   return { tokens, bare, types: specific.length > 0 ? [...new Set(specific)] : null };
 }
 
+/**
+ * The surname of a person's name, folded: the last word before a comma
+ * ("Alberti, Leon Battista"), else the last word ("Leon Battista Alberti").
+ * Null for a one-word name, which is a mononym or a bare forename, not a
+ * surname a query can be said to name.
+ */
+export function navSurname(name: string): string | null {
+  const plain = name.replace(/\([^)]*\)/g, ' ');
+  const head = plain.includes(',') ? plain.split(',')[0] : plain;
+  const headTokens: string[] = navTokens(head);
+  if (headTokens.length === 0) return null;
+  if (!plain.includes(',') && headTokens.length < 2) return null;
+  return headTokens[headTokens.length - 1];
+}
+
+/**
+ * The query is one word and it is this author's surname (#1755). A surname
+ * names its bearer the way a page's name names the page, however long the
+ * forenames: "alberti" covers a third of "Leon Battista Alberti" and fell below
+ * NAV_MIN_COVERAGE, while "Valentin Alberti" (half) passed, so a reader typing
+ * the name was offered three minor Albertis and not the one with the books.
+ * Scored as NAV_MIN_COVERAGE, the floor, so it never outranks a page the query
+ * names more fully, and equal bearers fall to the weight tie-break.
+ */
+function surnameCoverage(queryTokens: string[], names: string[]): number {
+  if (queryTokens.length !== 1) return 0;
+  return names.some((n) => navSurname(n) === queryTokens[0]) ? NAV_MIN_COVERAGE : 0;
+}
+
 function coverage(queryTokens: string[], nameTokens: string[]): number {
   if (nameTokens.length === 0 || !queryTokens.every((t) => nameTokens.includes(t))) return 0;
   return queryTokens.length / nameTokens.length;
@@ -123,6 +152,9 @@ export function rankNavMatches<T extends NavCandidate>(query: string, candidates
       const tokens: string[] = navTokens(name);
       best = Math.max(best, coverage(q.tokens, tokens), typeAllowed ? coverage(q.bare, tokens) : 0);
     }
+    if (candidate.page_type === 'author') {
+      best = Math.max(best, surnameCoverage(q.tokens, candidate.names), typeAllowed ? surnameCoverage(q.bare, candidate.names) : 0);
+    }
     if (best >= NAV_MIN_COVERAGE) matches.push({ candidate, coverage: best });
   }
   const depth = (url: string) => url.split('/').length;
@@ -135,4 +167,27 @@ export function rankNavMatches<T extends NavCandidate>(query: string, candidates
       || (b.candidate.weight || 0) - (a.candidate.weight || 0)
       || a.candidate.url.localeCompare(b.candidate.url))
     .slice(0, limit);
+}
+
+/**
+ * Re-order the author pages among matches by the books each author has in the
+ * library now (#1755), then cut to `limit`. `weight` is `authors.book_count`, a
+ * build snapshot that author-identity.md says never to trust as a count: it
+ * gave Valentin Alberti 13 books (1 live) and Leon Battista Alberti 5 (18 live),
+ * so with more bearers of a surname than slots, the snapshot chose who was
+ * shown. Only authors of equal coverage are compared; every other row keeps its
+ * place. An author missing from `liveBooks` keeps the stored order behind those
+ * that have a count. Pure: the caller supplies the counts.
+ */
+export function orderAuthorsByLiveBooks<T extends { url: string; page_type: NavPageType; coverage: number }>(
+  results: T[],
+  liveBooks: Map<string, number>,
+  limit = 3,
+): T[] {
+  const count = (r: T) => liveBooks.get(r.url) ?? -1;
+  const authors = results.filter((r) => r.page_type === 'author');
+  const sorted = [...authors].sort((a, b) => (b.coverage - a.coverage) || (count(b) - count(a)));
+  let i = 0;
+  // Authors go back into the slots authors held, so pages and tools keep theirs.
+  return results.map((r) => (r.page_type === 'author' ? sorted[i++] : r)).slice(0, limit);
 }

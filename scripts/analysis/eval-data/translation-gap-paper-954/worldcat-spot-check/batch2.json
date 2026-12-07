@@ -1,0 +1,464 @@
+[
+ {
+  "key": "IT143",
+  "lang": "italian",
+  "author": "",
+  "title": "Frottola dun padre che haveva due figliuoli, un buono chiamato Benedetto, & l'altro cattivo chiamato Antonio",
+  "print_year": 1589,
+  "author_variants": [],
+  "short_title": "Frottola d'un padre che haveva due figliuoli",
+  "english_titles": [
+   "Frottola of a Father Who Had Two Sons, One Good Named Benedetto and One Bad Named Antonio",
+   "The Father with Two Sons: A Frottola",
+   "Frottola of the Good Son and the Bad Son"
+  ],
+  "keywords": [
+   "frottola",
+   "father",
+   "sons"
+  ]
+ },
+ {
+  "key": "FR874",
+  "lang": "french",
+  "author": "Calvin, Jean",
+  "title": "Sermons sur le livre de Job",
+  "print_year": 1569,
+  "author_variants": [
+   "Calvin, Jean",
+   "Jean Calvin",
+   "Calvinus, Ioannes",
+   "Calvin, John"
+  ],
+  "short_title": "Sermons sur le livre de Job",
+  "english_titles": [
+   "Sermons on Job",
+   "Sermons from Job",
+   "Sermons of Master John Calvin upon the Book of Job"
+  ],
+  "keywords": [
+   "Job",
+   "sermons",
+   "suffering"
+  ]
+ },
+ {
+  "key": "G643",
+  "lang": "latin",
+  "author": "Dressler, Gallus",
+  "title": "Opus sacrarum cantionum, quatuor, quinque et plurium vocum, nunc denvo recognitum, et multo quam antea correctius in gratiam musicorum editum. (Tenor)",
+  "print_year": 1585,
+  "author_variants": [
+   "Dressler, Gallus",
+   "Gallus Dressler",
+   "Dreßler, Gallus",
+   "Tressler, Gallus"
+  ],
+  "short_title": "Opus sacrarum cantionum",
+  "english_titles": [
+   "Work of Sacred Songs for Four, Five and More Voices",
+   "Sacred Motets for Four, Five and More Voices",
+   "Opus of Sacred Cantiones"
+  ],
+  "keywords": [
+   "motets",
+   "sacred songs",
+   "polyphony"
+  ]
+ },
+ {
+  "key": "G353",
+  "lang": "latin",
+  "author": "unknown",
+  "title": "Super bono regimine, & recta administratione communitatum, & universitatum status ecclesiastici",
+  "print_year": 1592,
+  "author_variants": [],
+  "short_title": "Super bono regimine et recta administratione communitatum et universitatum status ecclesiastici",
+  "english_titles": [
+   "On the good government and proper administration of communities and universities of the Ecclesiastical State",
+   "On good governance of communes in the Papal States",
+   "Good government of ecclesiastical communities"
+  ],
+  "keywords": [
+   "good government",
+   "communities",
+   "Papal States"
+  ]
+ },
+ {
+  "key": "ZH0728",
+  "lang": "chinese",
+  "author": "戴德",
+  "title": "大戴禮記",
+  "print_year": null,
+  "author_variants": [
+   "Dai De",
+   "戴德",
+   "Tai Te",
+   "Elder Dai"
+  ],
+  "short_title": "大戴禮記",
+  "english_titles": [
+   "Records of Ritual of the Elder Dai",
+   "Record of Rites by Dai the Elder",
+   "Da Dai Li Ji"
+  ],
+  "keywords": [
+   "ritual",
+   "Confucian",
+   "Han"
+  ]
+ },
+ {
+  "key": "ZH0342",
+  "lang": "chinese",
+  "author": null,
+  "title": "陰符經注",
+  "print_year": null,
+  "author_variants": [
+   "Huangdi",
+   "Yellow Emperor",
+   "Li Quan",
+   "Yin fu jing"
+  ],
+  "short_title": "陰符經注",
+  "english_titles": [
+   "Commentary on the Scripture of the Hidden Talisman",
+   "Commentary on the Yinfu jing",
+   "Annotated Book of the Hidden Accord"
+  ],
+  "keywords": [
+   "Yinfu jing",
+   "Daoist commentary",
+   "talisman"
+  ]
+ },
+ {
+  "key": "ZH0770",
+  "lang": "chinese",
+  "author": "朱孟震",
+  "title": "朱秉器集",
+  "print_year": null,
+  "author_variants": [
+   "Zhu Mengzhen",
+   "朱孟震",
+   "Chu Meng-chen",
+   "Zhu Bingqi"
+  ],
+  "short_title": "朱秉器集",
+  "english_titles": [
+   "Collected Works of Zhu Bingqi",
+   "Zhu Bingqi's Collection",
+   "Writings of Zhu Mengzhen"
+  ],
+  "keywords": [
+   "collected works",
+   "Zhu Bingqi",
+   "Ming literature"
+  ]
+ },
+ {
+  "key": "G118",
+  "lang": "latin",
+  "author": "Hegius, Alexander",
+  "title": "Dialogus de arte et inertia",
+  "print_year": 1498,
+  "author_variants": [
+   "Hegius, Alexander",
+   "Alexander Hegius",
+   "Alexander von Heek",
+   "Heek, Alexander"
+  ],
+  "short_title": "Dialogus de arte et inertia",
+  "english_titles": [
+   "Dialogue on Art and Inertia",
+   "Dialogue on Skill and Idleness",
+   "Dialogue on Art and Sloth"
+  ],
+  "keywords": [
+   "dialogue",
+   "art",
+   "inertia"
+  ]
+ },
+ {
+  "key": "G579",
+  "lang": "latin",
+  "author": "Chesnecopherus, Nicolaus",
+  "title": "Oratio de matheseos laudibus, ejusque contra epicuros et aristippos defensione. Scripta et pronunciata publicè in philosophorum collegio Marpurgi cattorum, 32 decem. Anni 1593. à Nicolao chesnecophero",
+  "print_year": 1594,
+  "author_variants": [
+   "Chesnecopherus, Nicolaus",
+   "Nicolaus Chesnecopherus",
+   "Nils Chesnecopherus",
+   "Nicolaus Chesnecopherus Suecus"
+  ],
+  "short_title": "Oratio de matheseos laudibus",
+  "english_titles": [
+   "Oration on the Praises of Mathematics",
+   "Oration in Praise of Mathematics and Its Defence against the Epicureans and Aristippians",
+   "On the Merits of Mathematics"
+  ],
+  "keywords": [
+   "mathematics",
+   "oration",
+   "Epicureans"
+  ]
+ },
+ {
+  "key": "FR318",
+  "lang": "french",
+  "author": "",
+  "title": "Déclaration du Roy, Et Reglemens de Sa Majesté en conséquence, pour la Faculté du Droit Civil & Canonique de l’Université de Caen. Registrée en Parlement I’onzieme jour d’Avril mil six cens quatr",
+  "print_year": 1682,
+  "author_variants": [
+   "Louis XIV, King of France",
+   "Louis XIV",
+   "France. Roi (1643-1715: Louis XIV)"
+  ],
+  "short_title": "Déclaration du Roy pour la Faculté du Droit civil et canonique de l'Université de Caen",
+  "english_titles": [
+   "Royal Declaration on the Faculty of Civil and Canon Law of the University of Caen",
+   "Declaration of the King for the Law Faculty at Caen",
+   "Royal Regulations for the Law Faculty of Caen, 1682"
+  ],
+  "keywords": [
+   "Caen",
+   "law faculty",
+   "declaration"
+  ]
+ },
+ {
+  "key": "ZH0625",
+  "lang": "chinese",
+  "author": null,
+  "title": "燕丹子",
+  "print_year": null,
+  "author_variants": [
+   "Yan Dan Zi",
+   "Yen Tan Tzu",
+   "燕丹子",
+   "Prince Dan of Yan"
+  ],
+  "short_title": "燕丹子",
+  "english_titles": [
+   "Prince Dan of Yan",
+   "The Tale of Crown Prince Dan of Yan",
+   "Yan Dan zi"
+  ],
+  "keywords": [
+   "Jing Ke",
+   "assassination",
+   "Qin"
+  ]
+ },
+ {
+  "key": "GE193",
+  "lang": "german",
+  "author": "Osiander, Andreas",
+  "title": "Catechismus odder kinderpredigt, wie die inn meiner gnedigen Herrn Marggraven zu Brandenburg und eins erbarn Raths der stat Nuermberg Oberkeit und gepieten allenthalben gepredigt werden. || Catechismu",
+  "print_year": 1533,
+  "author_variants": [
+   "Osiander, Andreas",
+   "Andreas Osiander",
+   "Hosemann, Andreas",
+   "Osiandrus, Andreas"
+  ],
+  "short_title": "Catechismus oder Kinderpredigt",
+  "english_titles": [
+   "Nuremberg Children's Sermons (Catechism)",
+   "Catechism or Children's Sermon",
+   "Brandenburg-Nuremberg Catechism Sermons"
+  ],
+  "keywords": [
+   "catechism",
+   "children",
+   "Nuremberg"
+  ]
+ },
+ {
+  "key": "G396",
+  "lang": "latin",
+  "author": "Bourbon, Nicolas",
+  "title": "Nugae; Ferraria",
+  "print_year": 1533,
+  "author_variants": [
+   "Bourbon, Nicolas",
+   "Nicolas Bourbon",
+   "Nicolaus Borbonius",
+   "Borbonius, Nicolaus"
+  ],
+  "short_title": "Nugae; Ferraria",
+  "english_titles": [
+   "Trifles; The Forge",
+   "Nicolas Bourbon's Trifles",
+   "Ferraria (The Ironworks)"
+  ],
+  "keywords": [
+   "trifles",
+   "poems",
+   "ironworks"
+  ]
+ },
+ {
+  "key": "G385",
+  "lang": "latin",
+  "author": "Maximilianus Transylvanus",
+  "title": "Caesaris a secretis epistola, de admirabili & novissima Hispanorum in orientem navigatione, qua varie, & nulli prius accessae regiones inventae sunt, cum ipsis etiam Moluccis insulis beatissimis, opti",
+  "print_year": 1533,
+  "author_variants": [
+   "Maximilianus Transylvanus",
+   "Maximilian of Transylvania",
+   "Maximilianus Transylvanus, Cornelius",
+   "Maximilian Transylvanus"
+  ],
+  "short_title": "De Moluccis insulis",
+  "english_titles": [
+   "Letter of the Emperor's Secretary on the Spanish Voyage to the East",
+   "De Moluccis Insulis (Magellan Voyage Letter)",
+   "Maximilian of Transylvania's Account of Magellan's Voyage"
+  ],
+  "keywords": [
+   "Magellan",
+   "Moluccas",
+   "navigation"
+  ]
+ },
+ {
+  "key": "G477",
+  "lang": "latin",
+  "author": "unknown",
+  "title": "Index librorum prohibit. cum regulis confectis per patres, a Tridentina Synodo delectos: sanctissimi domini Pii IIII. pontificis maximi, authoritate comprobatus",
+  "print_year": 1581,
+  "author_variants": [
+   "Catholic Church. Congregation of the Index",
+   "Index librorum prohibitorum",
+   "Pius IV, Pope",
+   "Tridentine Index"
+  ],
+  "short_title": "Index librorum prohibitorum",
+  "english_titles": [
+   "Tridentine Index of Prohibited Books",
+   "Index of Prohibited Books with Rules of the Council of Trent",
+   "Index of Pius IV"
+  ],
+  "keywords": [
+   "index",
+   "prohibited books",
+   "Trent"
+  ]
+ },
+ {
+  "key": "G498",
+  "lang": "latin",
+  "author": "unknown",
+  "title": "Litterae de confirmatione et declaratione bullae ab eodem sancto domino nostro editae ad reformationem ordinis fratrum humiliatorum",
+  "print_year": 1567,
+  "author_variants": [
+   "Catholic Church. Pius V",
+   "Pius V, Pope",
+   "Pius PP. V",
+   "Humiliati"
+  ],
+  "short_title": "Litterae de confirmatione et declaratione bullae ad reformationem ordinis fratrum humiliatorum",
+  "english_titles": [
+   "Letters on the Confirmation and Declaration of the Bull for the Reform of the Order of the Humiliati",
+   "Papal Letters Confirming the Reform of the Humiliati",
+   "Bull on the Reformation of the Humiliati Friars"
+  ],
+  "keywords": [
+   "Humiliati",
+   "reform",
+   "papal bull"
+  ]
+ },
+ {
+  "key": "FR795",
+  "lang": "french",
+  "author": "",
+  "title": "[Acte de nomination d'un recteur et curé paroissial dans le diocèse de Lausanne par le vicaire général au nom de l'évêque Sébastien de Montfalcon]",
+  "print_year": 1520,
+  "author_variants": [
+   "Montfalcon, Sébastien de",
+   "Sebastian de Montfalcone",
+   "Sébastien de Montfaucon"
+  ],
+  "short_title": "Acte de nomination d'un recteur et curé paroissial, diocèse de Lausanne",
+  "english_titles": [
+   "Deed of Appointment of a Rector and Parish Priest in the Diocese of Lausanne",
+   "Act Nominating a Parish Rector, Diocese of Lausanne, under Bishop Sébastien de Montfalcon",
+   "Appointment of a Parish Priest by the Vicar General of Lausanne"
+  ],
+  "keywords": [
+   "Lausanne",
+   "parish priest",
+   "vicar general"
+  ]
+ },
+ {
+  "key": "G637",
+  "lang": "latin",
+  "author": "unknown",
+  "title": "Preces pro generalis concilii salubri continuatione et conclusione, extirpatione haeresum et Christianorum omnium unione, ex sacra scriptura et ecclesiae usu desumptae",
+  "print_year": 1551,
+  "author_variants": [],
+  "short_title": "Preces pro generalis concilii salubri continuatione",
+  "english_titles": [
+   "Prayers for the Salutary Continuation and Conclusion of the General Council",
+   "Prayers for the Council, the Extirpation of Heresies and the Union of All Christians",
+   "Prayers for the Council of Trent"
+  ],
+  "keywords": [
+   "prayers",
+   "council",
+   "heresy"
+  ]
+ },
+ {
+  "key": "G356",
+  "lang": "latin",
+  "author": "Bormans, Reynerus",
+  "title": "Quaestio theologica. Utrum per fidem, et qua ratione justificemur. 06.02.1588",
+  "print_year": 1588,
+  "author_variants": [
+   "Bormans, Reynerus",
+   "Bormans, Reiner",
+   "Reynerus Bormans",
+   "Bormans, Reinier"
+  ],
+  "short_title": "Quaestio theologica: utrum per fidem et qua ratione iustificemur",
+  "english_titles": [
+   "Theological question: whether and how we are justified by faith",
+   "Theological question on justification by faith",
+   "Whether we are justified by faith, and in what way"
+  ],
+  "keywords": [
+   "justification",
+   "faith",
+   "theological question"
+  ]
+ },
+ {
+  "key": "FR292",
+  "lang": "french",
+  "author": "",
+  "title": "Edict du Roy [Henri IV] pour la revnion a son domaine et rachapt des greffes, places de clercs & petits sceaux y annexez, des ressorts des Parlemens de Tolose ôc Aix. [Octobre 1607] || Edict du roy [H",
+  "print_year": 1608,
+  "author_variants": [
+   "Henri IV, King of France",
+   "Henry IV",
+   "Henri IV, roi de France"
+  ],
+  "short_title": "Edict du Roy pour la réunion à son domaine et rachapt des greffes",
+  "english_titles": [
+   "Edict of the King on the Reunion to the Domain and Redemption of Court Registries",
+   "Edict of Henry IV on the Sale of the Royal Domain, 1607",
+   "Edict of Henri IV on Clerkships and Seals"
+  ],
+  "keywords": [
+   "edict",
+   "domain",
+   "registries"
+  ]
+ }
+]

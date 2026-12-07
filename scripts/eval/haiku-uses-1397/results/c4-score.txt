@@ -1,0 +1,8 @@
+{
+  defective: { n: 30, answered: 30, flagged: 14 },
+  clean: { n: 30, answered: 30, flagged: 0 },
+  wrong_page: { n: 6, answered: 6, flagged: 6 },
+  planted: { n: 8, answered: 7, flagged: 4 },
+  haiku_list_usd: 0.138,
+  calls: 73
+}

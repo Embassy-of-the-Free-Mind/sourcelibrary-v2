@@ -62,3 +62,65 @@ export function resolvePostSignInRedirect(url: string, baseUrl: string): string 
 
   return baseUrl;
 }
+
+/**
+ * The return address of the sign-in this browser last started, or `baseUrl`
+ * when there is none worth returning to (#1722).
+ *
+ * Two callers. `/auth/error` uses it for a reader who arrives signed in: about
+ * half of all error-page visits are readers whose sign-in had just worked (the
+ * one-time callback URL was requested a second time: Back from `/welcome`, a
+ * restored tab, a second click on the emailed link), and they are sent on to
+ * where they were going instead of being shown an error. The auth route uses it
+ * to keep the return address when it sends a reader back to the sign-in form.
+ *
+ * `callbackCookie` is the value of Auth.js's callback-url cookie. It goes
+ * through the same allowlist as a real sign-in. An address back into the
+ * sign-in pages or the auth API would loop, so those fall back to `baseUrl`.
+ */
+export function returnAddressFromCookie(callbackCookie: string | null | undefined, baseUrl: string): string {
+  if (!callbackCookie) return baseUrl;
+  const resolved = resolvePostSignInRedirect(callbackCookie, baseUrl);
+  try {
+    // Compared decoded and lower-cased: `/%61uth/error` routes to the same page.
+    const path = decodeURIComponent(new URL(resolved).pathname).toLowerCase();
+    if (path === '/auth' || path.startsWith('/auth/') || path.startsWith('/api/auth/')) return baseUrl;
+  } catch {
+    return baseUrl;
+  }
+  return resolved;
+}
+
+export type OAuthCallbackReply =
+  /** The provider answered with an error and no code: the reader cancelled, or the provider refused. */
+  | { kind: 'provider_error'; error: string }
+  /** A reply with no `iss`. Auth.js will reject it; `names` (never values) says what did arrive. */
+  | { kind: 'missing_issuer'; names: string[] }
+  | { kind: 'ok' };
+
+/**
+ * Classify the query string of an OAuth callback before Auth.js sees it (#1722).
+ *
+ * Google's discovery document says it sends `iss` on every reply, so the OAuth
+ * library checks `iss` BEFORE it checks `error`. Google's error replies (a
+ * cancelled consent screen: `error=access_denied`) carry no `iss`, so the
+ * library throws on the missing issuer, Auth.js reports a server fault, and the
+ * reader lands on `/auth/error?error=Configuration` for having pressed Cancel.
+ * The route handler uses this to send that reader back to the sign-in form.
+ *
+ * Only names and the provider's error code are returned. `code` and `state`
+ * values are one-time secrets and never leave this function.
+ */
+export function classifyOAuthCallback(params: URLSearchParams): OAuthCallbackReply {
+  const error = params.get('error');
+  if (error && !params.get('code')) {
+    return { kind: 'provider_error', error: error.replace(/[^a-z0-9_.-]/gi, '').slice(0, 40) };
+  }
+  if (!params.get('iss')) {
+    return { kind: 'missing_issuer', names: [...new Set(params.keys())].map((k) => k.replace(/[^a-z0-9_.-]/gi, '').slice(0, 30)).sort() };
+  }
+  return { kind: 'ok' };
+}
+
+/** Auth.js's callback-url cookie: `__Secure-` prefixed over https, bare in local dev. */
+export const CALLBACK_URL_COOKIES = ['__Secure-authjs.callback-url', 'authjs.callback-url'] as const;

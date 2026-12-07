@@ -1,0 +1,146 @@
+{
+  "_prior_art": "PRIOR ART: scripts/eval/estimator/planner/planner_v0.py — ranks cells and names a challenger offline, assigns no pages; scripts/lib/paired-fifths.mjs — a seeded page draw for judging served text, not a second read; scripts/lib/candidate-reads.mjs — keeps every read, which this reuses for the challenger's. None assigns pages in a lane.",
+  "_doc": "Production pairs (v3 #1381). The lanes read this file from the checkout. When `enabled` is true, a new book's first read and first translation each give a few seeded pages to a second route (the challenger), whose read is kept in candidate-reads and never served unless the judge prefers it. scripts/lib/production-pairs.mjs reads and validates it; its header says what every key does. Switched on 2026-11-30 by its own small PR after a dry run on real new books (#1381 comment 7277650796); `enabled: false` turns every lane back to unpaired.",
+  "enabled": true,
+  "enabled_at": "2026-11-30T16:00:00Z",
+  "_enabled_at": "A little after the lanes picked up the switch (box checkouts pull main up to hourly), so a book read before a box saw it does not read as a missed hook. The weekly audit (scripts/audit/production-pairs-audit.mjs) starts its window here. Required while enabled.",
+  "experiment": "pp-1381-v1",
+  "share": 0.01,
+  "min_pages": 2,
+  "max_pages": 6,
+  "interior": [0.1, 0.9],
+  "_interior": "Fractions of the BOOK's whole page list (#1570, 2026-12-02): paired pages are drawn from the frame's pages inside it. Until then it was the frame's own interior, and a translation frame is often the book's first OCR'd chunk, so title pages and dedications were drawn, which the judge cannot pair. A drawn book whose frame holds no interior page waits for a later chunk.",
+  "weight": {
+    "_doc": "Value of information (#1525) sets the chance that a book is paired at all (seeded by the book): max x q, where q is the router table's open_vs_live for the challenger against the cell's live route, 1 - max(P(d > m), P(d < -m)) with d = acc_challenger - acc_live and m = rules.json switch.within (0.08), from the table's own posterior draws. q is near 1 while the two may be level or their order is unknown, near 0 once one is clearly ahead; a pair the table has no posterior for gets q = 1. `table` names the router table it reads (scripts/eval/estimator/router-table/<table>.json).",
+    "max": 0.05,
+    "_max": "The 0.05 ceiling. With the OCR challengers at 0 (max_by_function), the dry run on the assignments of 2026-12-01 11:23-16:49Z expects fewer paired pages a week than the old fixed weights (0.02 / 0.05) gave (#1527).",
+    "max_by_function": { "translation": 0.025 },
+    "_max_by_function": "Caps one function below weight.max. translation 0.025 since #1570 (2026-12-02, Derek): Latin translation reached its target in about 2 days and took most of the judge cap; at 0.025 it still does in about 4 (#1549 step 3). OCR is uncapped since #1381's lane fix (#1528, 2026-12-01): the first-read lane draws OCR pairs only from the pages it will read, so both arms read each paired page. From #1527 until then OCR was at 0, because none of the 48 paired OCR pages carried a live stamp (#1514, 16:37Z). Put \"ocr\": 0 back if the weekly audit (scripts/audit/production-pairs-audit.mjs) fails the OCR cells again.",
+    "by_cell": {
+      "latin-blank/print": 0.0025,
+      "german-blank/print": 0.002,
+      "french-blank/print": 0.005,
+      "latin-cli-agy4": 0.0016,
+      "german-cli-agy4": 0.005,
+      "french-cli-agy4": 0.025,
+      "italian-cli-agy4": 0.05
+    },
+    "_by_cell_1792": "#1792 (2026-12-03): new challengers (Hydrogen low one page a call, against the live four a call), so every cell starts again at 0 judged pages and the #1784 maintenance rates no longer apply. Same total as #1790, about 99 challenger reads a week (latin-blank 27, german-blank 12, french-blank 10, German translation 12, Latin 10, French 14, Italian 14; new books a day x 7 x weight x pages a drawn book, 1.7 for OCR), each cell at 60 judged in about 2 to 6 weeks; the largest waiting cell (latin-blank, 5.4M pages) gets the most. The everything row has no router cell and no challenger now. Undo: the previous values (git revert).",
+    "_by_cell": "(The #1784 values and reasons; replaced by #1792, see _by_cell_1792.) One cell's own max (still x q), in place of max_by_function and max (#1784, 2026-12-03). The rule: a cell short of its decision n (60 judged pages on 30 books) runs at weight.max, because new books, not the weight, limit it; a cell at or near it drops to a top-up rate. That is proportional only where the weight can bind: the largest waiting cells have no challenger or no pair hook and draw nothing (#1784). Latin and German translation (26 and 34 judged, plus about 34 and 20 judgeable pairs waiting) drop to about 16 pages a week each (492 and 250 new books a day, 1.8 and 1.4 pages a drawn book), enough to reach 60 within about two weeks even if half the waiting pairs cannot be judged. French, Italian and the everything row run at weight.max (about 28, 14 and 1 pages a week); lower each to a top-up rate when the weekly audit shows it at 60. French OCR stays at weight.max x q. All paired cells together: about 100 challenger reads a week, against about 259 at the values this replaced (translation 0.025 on every row). Undo: delete this key. Measured on #1784 (comment 7392106510).",
+    "table": "2026-12-01-evidence-1525"
+  },
+  "table_live": {
+    "_doc": "The live arm's route id in the router table, keyed by the lane's live id without its `<row>:` prefix (#1792; #1784 step 5 item 2). The export (route-evidence.mjs, pairedEvidence) writes a pair in the table's terms only when the cell, this and the challenger's table_route are all named; otherwise in the lane's terms, listed under `unmapped`. Translation rows run 4 pages a call (translation-routing-table.json per_call), so their live arm is the @4 shape.",
+    "gemini-4-hydrogen-low+agy-cli": "agy-h4-low@4",
+    "gemini-3.8-flash+agy-cli": "agy-flash-low@4",
+    "agy-h4-low@4-written": "agy-h4-low@4-written",
+    "agy-flash-low@4-written": "agy-flash-low@4-written"
+  },
+  "table_cells": {
+    "_doc": "Translation routing rows have no router cell id; the table cell each reads q from. OCR lanes already pass a table cell id. A row not named here gets q = 1.",
+    "pali-cli-opus": "pali-tr/unknown",
+    "latin-cli-agy4": "latin-tr-first/print",
+    "german-cli-agy4": "german-tr-first/print",
+    "french-cli-agy4": "french-tr-first/print",
+    "italian-cli-agy4": "italian-tr-first/print"
+  },
+  "claude_weekly_max": 85,
+  "claude_session_max": 90,
+  "judge": {
+    "_doc": "The challenger arm is judged inside the paired-fifths book check (scripts/eval/paired-fifths-check.mjs): same prompt, same images, the challenger's text in place of the served one. `prefer_in_draw` moves the check's draw onto the paired pages. Both on since the switch-on PR (2026-11-30).",
+    "enabled": true,
+    "prefer_in_draw": true,
+    "weekly_cap": 150,
+    "_weekly_cap": "Challenger rows the judge writes a week (one per page). 150 since #1570 (2026-12-02, Derek): 300 measured about 230 points a week on agy (#1549: 0.77 points a judged page, 1 point = 1% of one agy account's Claude week), more than half the four accounts' Claude allowance; 150 is about 115. The pairs-only round runs once a day, at most 50 calls (hetzner-crontab).",
+    "books_per_round": 8,
+    "_books_per_round": "Paired books each spare-lane paired-fifths round draws as its `pairs` stratum (scripts/audit/spare-paired-fifths.mjs), only while enabled or prefer_in_draw is on. 0 = none."
+  },
+  "challengers": [
+    {
+      "id": "haiku-read",
+      "function": "ocr",
+      "_why": "Screened by #1380 (2026-11-30, 57 shared pages): usable Latin 26/28 against agy 22/28, other print 13/14 against 12/14; Chinese 1/15 against 6/15, so no CJK cell admits it.",
+      "cells": [],
+      "withdrawn_from": {
+        "french-blank/print": { "on": "2026-12-03", "issue": 1792, "why": "Retired: Haiku is off the router menu (rules.json menu.off_menu_stages, #8283; #1525), so no verdict here could route a page to it. The cell takes agy-h4-low-read instead." },
+        "italian-lite/print": { "on": "2026-12-03", "issue": 1792, "why": "Retired, off the menu (as french-blank/print). Never drawn: the cell is read by the re-read lane, which has no pair hook (#1784)." },
+        "spanish-lite/print": { "on": "2026-12-03", "issue": 1792, "why": "Retired, off the menu (as french-blank/print). Never drawn: re-read lane, no pair hook (#1784)." },
+        "english-blank-pre1800/print": { "on": "2026-12-03", "issue": 1792, "why": "Retired, off the menu (as french-blank/print). Never drawn: the cell is held at scans-only." },
+        "latin-blank/print": { "on": "2026-12-02", "issue": 1570, "why": "Tested twice and worse both times. #1548 (blind Opus judge, Latin print, one page a book): accepted 29/60 against the live Hydrogen Low route's 53/60, wrong text on 21/60 pages against 6/60. #1549 (these production pairs, judged): accepted 3/9 against the live arm's 7/9." },
+        "german-blank/print": { "on": "2026-12-02", "issue": 1570, "why": "Withdrawn with Latin print on the same evidence: #1549's judged production pairs in this cell, 0/2 against the live arm's 2/2, and #1548's Latin print result (the same reader and page kind)." }
+      },
+      "_withdrawn_from": "Cells this challenger was admitted to and is not any more. Do not put one back into `cells` without a new screening result that beats these (the validator refuses a cell in both). It stays in the cells where it has not been tested and failed.",
+      "reader": "claude-ocr",
+      "model": "haiku",
+      "per_call": 1,
+      "route": "haiku-read",
+      "table_route": "haiku-read@1",
+      "_table_route": "The challenger's route id in the router table, where it differs from the lane's route id.",
+      "q_from": { "cell": "latin-lite/unknown", "pair": "haiku-read@1|agy-flash-low-read" },
+      "_q_from": "Haiku has no posterior in its own challenger cells; its only measured comparison is #1397 B2, paired against agy Flash low reads on 14 Latin print pages (agy 3 pages to 0). q comes from that pair (the table's open_paired) in every cell this challenger is admitted to, so q reflects what is known (Haiku likely worse) instead of 'never entered'. agy-flash-low-read stands in for each cell's live agy route.",
+      "admitted_by": { "issue": 1380, "file": "scripts/eval/experiments/2026-11-30-account-week-capacity-1380.md", "result": "page read usable 40/57 = agy 40/57; Latin 26/28 vs 22/28" }
+    },
+    {
+      "id": "sonnet-translate",
+      "function": "translation",
+      "_why": "Screened by #1380 (70 shared pages, Opus judge): Sonnet usable 49/70 against agy 49/70; German 12/15 vs 10/15, French 9/10 vs 9/10, Latin 7/15 vs 9/15, Italian 8/10 vs 10/10.",
+      "rows": [],
+      "withdrawn_from": {
+        "latin-cli-agy4": { "on": "2026-12-03", "issue": 1792, "why": "Retired, not failed: Sonnet ties the live route (#1784 replay: 23/1/0/2 on 26 pages) but is off the router menu (#8283) and costs about 3.4 times agy per usable page (#1380), so no verdict could route a page to it. The row takes agy-h4-low@1." },
+        "german-cli-agy4": { "on": "2026-12-03", "issue": 1792, "why": "Retired, not failed (as latin-cli-agy4): 27/2/2/1 on 32 pages." },
+        "french-cli-agy4": { "on": "2026-12-03", "issue": 1792, "why": "Retired, not failed (as latin-cli-agy4); no pair judged." },
+        "italian-cli-agy4": { "on": "2026-12-03", "issue": 1792, "why": "Retired, not failed (as latin-cli-agy4); 2 pages judged." },
+        "everything-cli-agy": { "on": "2026-12-03", "issue": 1792, "why": "Retired (as latin-cli-agy4). The row has no router cell, so no challenger here could be used; it gets none." }
+      },
+      "reader": "claude-translate",
+      "model": "sonnet",
+      "per_call": 1,
+      "route": "sonnet-translate@1",
+      "admitted_by": { "issue": 1380, "file": "scripts/eval/experiments/2026-11-30-account-week-capacity-1380.md", "result": "translation usable 49/70 = agy 49/70" }
+    },
+    {
+      "id": "agy-translate-pali",
+      "function": "translation",
+      "_why": "Screened by #1395 (59 Pali pages, 37 books): agy usable 42/59 against the live Opus 46/59, paired p = 0.45; misleads about twice Opus's.",
+      "rows": ["pali-cli-opus"],
+      "reader": "claude-translate",
+      "cli": "agy",
+      "model": "gemini-4-hydrogen-low",
+      "_model_why": "v3 #1472: 3.8 Flash low (what #1395 screened, route agy-translate@1) was withdrawn 2026-12-01; the challenger reads on the agy bulk model since, under its own route id so its verdicts are Hydrogen's. Its reads are kept, never served.",
+      "per_call": 1,
+      "route": "agy-h4-low-translate@1",
+      "table_route": "agy-h4-low@1",
+      "admitted_by": { "issue": 1395, "file": "scripts/eval/experiments/2026-11-30-pali-cell-1395.md", "result": "agy 42/59 vs Opus 46/59, no difference shown" }
+    },
+    {
+      "id": "agy-h4-low-read",
+      "function": "ocr",
+      "_why": "#1792: the on-menu route nearest the live first read (Hydrogen low, 4 pages a call) that no test has decided against it: the same model, one page a call (stage agy-read-h4low). Untested in these cells; on test pages 23/25 in latin-flash3/print (4 a call 26/28), 29/30 in german-lite/print, 21/22 in german-flash3/print. A win means the 4-a-call saving costs quality, at about 1.1 agy calls per accepted page against about 0.3; a tie or a loss keeps the cheaper live shape.",
+      "cells": ["latin-blank/print", "german-blank/print", "french-blank/print"],
+      "reader": "cli-ocr",
+      "cli": "agy",
+      "model": "gemini-4-hydrogen-low",
+      "per_call": 1,
+      "route": "agy-h4-low-read",
+      "table_route": "agy-h4-low-read",
+      "q_from": { "pair": "agy-h4-low-read|agy-h4-low@4-written" },
+      "_q_from": "The comparison the pairs measure, in each lane cell (no `cell`: the lane's own). No table has a posterior for it yet, so q = 1 until a build does; the cells' open_vs_live compares with flash routes these lanes no longer run.",
+      "admitted_by": { "issue": 218, "file": "scripts/eval/experiments/2026-11-14-hydrogen-paired-run-218.md", "result": "Hydrogen low reading fresh, one page a call, level with the live Opus correction (De-lite 29/30); router table 2026-12-03-hydrogen-1515: agy-h4-low-read 23/25 latin-flash3/print, 29/30 german-lite/print, 21/22 german-flash3/print" }
+    },
+    {
+      "id": "agy-h4-low-translate-1",
+      "function": "translation",
+      "_why": "#1792: the on-menu route nearest the live translation (Hydrogen low, 4 pages a call, translation-routing-table.json per_call 4) that no test has decided against it: the same model, one page a call (stage agy-text-h4low@1). The router table already decides Latin and German first translation for it, while the lanes run 4 a call; these pairs test that gap on the pages waiting. A win costs about 1.1 to 1.3 agy calls per accepted page against about 0.3 to 0.5.",
+      "rows": ["latin-cli-agy4", "german-cli-agy4", "french-cli-agy4", "italian-cli-agy4"],
+      "reader": "claude-translate",
+      "cli": "agy",
+      "model": "gemini-4-hydrogen-low",
+      "per_call": 1,
+      "route": "agy-h4-low-translate@1",
+      "table_route": "agy-h4-low@1",
+      "q_from": { "pair": "agy-h4-low@1|agy-h4-low@4" },
+      "_q_from": "As agy-h4-low-read: the lane row's table cell (table_cells), the pair the pairs measure; q = 1 until a build has its posterior. The cells' open_vs_live compares with flash-lite (q about 0.02 to 0.13), a route these lanes no longer run.",
+      "admitted_by": { "issue": 1476, "file": "scripts/eval/experiments/2026-12-01-gemini4-replaces-flash-low-1476.md", "result": "Hydrogen low translation 59/70 against flash-low 55/70; router table 2026-12-03-hydrogen-1515: agy-h4-low@1 Latin 12/15, German 11/11, Italian 8/8, French 7/8 (*-tr-first/print)" }
+    }
+  ]
+}

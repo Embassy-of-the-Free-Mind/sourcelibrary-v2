@@ -16,6 +16,9 @@ import { loadCurrentTable, boundRoute, routeReader, planBind, translationDisagre
 import { ocrRouteForBook, getOcrModelForBook, OCR_MODEL_AGY, OCR_MODEL_OPUS, OCR_ROUTING_TABLE, FIRST_READ_CELL } from '../../scripts/lib/ocr-routing.mjs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — plain-JS module
+import { AGY_ROUTE } from '../../scripts/lib/agy-bulk-model.mjs';
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore — plain-JS module
 import { translateLaneForBook } from '../../scripts/lib/translation-routing.mjs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — plain-JS module
@@ -88,8 +91,11 @@ describe('both routers follow the bound table', () => {
     const t = withCell(liveRows(), 'latin-tr-first/print', { decision: 'switch', route: 'opus-cli', bound_route: 'opus-cli' });
     expect(disagreements(t).join('\n')).toContain('translation latin-tr-first/print');
     const row = TRANSLATIONS.rows.find((r: any) => translateLaneForBook(TRANSLATIONS, { language: 'Latin' }).row?.id === r.id);
-    const same = withCell(liveRows(), 'latin-tr-first/print', { decision: 'switch', route: `agy-flash-low@${row.per_call}`, bound_route: `agy-flash-low@${row.per_call}` });
+    const same = withCell(liveRows(), 'latin-tr-first/print', { decision: 'switch', route: `${AGY_ROUTE}@${row.per_call}`, bound_route: `${AGY_ROUTE}@${row.per_call}` });
     expect(disagreements(same)).toEqual([]);
+    // v3 #1472: the agy translation lane runs Gemini 4 Hydrogen low, so a cell bound to the withdrawn flash-low route is not followed
+    const old = withCell(liveRows(), 'latin-tr-first/print', { decision: 'switch', route: `agy-flash-low@${row.per_call}`, bound_route: `agy-flash-low@${row.per_call}` });
+    expect(disagreements(old).join('\n')).toContain('translation latin-tr-first/print');
   });
 });
 

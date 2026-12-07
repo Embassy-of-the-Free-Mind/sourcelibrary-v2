@@ -88,6 +88,67 @@ export function readabilityTier(book: ReadabilitySource | null | undefined): num
   return TIER_IMAGES_ONLY;
 }
 
+/** The `books_catalog` columns that carry the rung (sync-books-catalog.mjs copies them off `translation_state`). */
+export interface CatalogReadabilityRow {
+  translation_rung?: string | null;
+  english_original?: boolean | null;
+  pages_count?: number | null;
+  pages_ocr?: number | null;
+  pages_translated?: number | null;
+}
+
+/**
+ * A `books_catalog` row read as a {@link ReadabilitySource}, so the unified
+ * lane's rows are tiered by the same {@link readabilityTier} as `/api/search`'s
+ * (#1755). The catalogue stores the rung flat; this only moves it back under
+ * `translation_state`, it never recomputes it.
+ */
+export function catalogReadabilitySource(row: CatalogReadabilityRow): ReadabilitySource {
+  return {
+    ...(row.translation_rung
+      ? { translation_state: { rung: row.translation_rung, english_original: row.english_original ?? undefined } }
+      : {}),
+    pages_count: row.pages_count,
+    pages_ocr: row.pages_ocr,
+    pages_translated: row.pages_translated,
+  } as ReadabilitySource;
+}
+
+/** What {@link readableTakesRow} reads off each of two rows. */
+export interface RepresentativeCandidate {
+  /** {@link readabilityTier} of the row. */
+  tier: number | undefined;
+  title?: string | null;
+  display_title?: string | null;
+}
+
+/**
+ * Within one work, does `candidate` take the row from `primary`? (#5975, #1755)
+ *
+ * Only when it is strictly more readable AND no worse on everything that says
+ * how well a row answers the query and how close it sits to the source
+ * (`sourceCompare` = the lane's own source rungs, candidate vs primary; <= 0
+ * means no worse), so a modern translation never displaces the original
+ * (#2395) and a weaker match never displaces a stronger one. One volume of a
+ * set shares the work's id (#3708) and is not the whole work: it may stand in
+ * for another volume, never for a row that names none.
+ *
+ * The one rule for every lane: `/api/search` and the unified lane pass their
+ * own source rungs and nothing else.
+ */
+export function readableTakesRow(
+  candidate: RepresentativeCandidate,
+  primary: RepresentativeCandidate,
+  sourceCompare: number,
+): boolean {
+  const c = candidate.tier;
+  const p = primary.tier;
+  if (c === undefined || p === undefined || c >= p) return false;
+  const oneVolume = (r: RepresentativeCandidate) => namesOneVolume(r.title) || namesOneVolume(r.display_title);
+  if (oneVolume(candidate) && !oneVolume(primary)) return false;
+  return sourceCompare <= 0;
+}
+
 /** The translated sibling a result row links to. */
 export interface TranslatedEdition {
   book_id: string;

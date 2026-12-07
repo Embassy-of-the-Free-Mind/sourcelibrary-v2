@@ -9,7 +9,7 @@
  *   SUPABASE_DB_URL=postgres://... node scripts/migration/create-supabase-pages-table.mjs
  */
 
-import pg from 'pg';
+import { newPgClient } from '../lib/pg-client.mjs';
 
 const DB_URL = process.env.SUPABASE_DB_URL;
 if (!DB_URL) { console.error('Missing SUPABASE_DB_URL'); process.exit(1); }
@@ -102,7 +102,7 @@ END $$;
 `;
 
 async function main() {
-  const client = new pg.Client({ connectionString: DB_URL });
+  const client = newPgClient({ connectionString: DB_URL });
   await client.connect();
   console.log('Connected to Supabase Postgres');
 

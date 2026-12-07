@@ -1,4 +1,5 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import { verifyCronAuth } from '@/lib/cron-auth';
 import { getDb } from '@/lib/mongodb';
 import { enrichEntity, type EnrichableEntity } from '@/lib/wikidata-enrichment';
 
@@ -21,7 +22,7 @@ export const dynamic = 'force-dynamic';
  *
  * Steady state is cheap — new entities arrive a few per day (and are also
  * enriched inline when an author is linked). The staleness sweep is what
- * slowly re-checks the long tail. Scheduled daily via vercel.json crons.
+ * slowly re-checks the long tail. Scheduled daily on main (scripts/workers/crontab.production, #1447).
  */
 
 const BATCH = 150;
@@ -30,7 +31,10 @@ const POLITE_DELAY_MS = 150;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const authError = verifyCronAuth(request);
+  if (authError) return authError;
+
   const db = await getDb();
   const staleCutoff = new Date(Date.now() - STALE_DAYS * 24 * 60 * 60 * 1000);
 

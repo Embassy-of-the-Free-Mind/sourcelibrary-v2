@@ -1,19 +1,26 @@
 import type { NextConfig } from "next";
-import { withPostHogConfig } from '@posthog/nextjs-config';
 import collectionRedirects from './src/lib/collection-redirects.json';
 import { CSP_IMG_SRC } from './src/lib/csp-img-hosts';
 import { pageStatusSources } from './src/lib/page-status';
-import { dropServerSourcemaps } from './src/lib/drop-server-sourcemaps';
-import { waitForTurbopackRelease } from './src/lib/wait-for-turbopack-release';
 import { MAP_THEMES, sourcesHref } from './src/lib/explore-maps';
-import { assetPrefixFromEnv, withAssetOrigin } from './src/lib/asset-prefix';
+import { assetPrefixFromEnv, boxBuildId, withAssetOrigin } from './src/lib/asset-prefix';
+import { HTML_LIMITED_BOTS } from './src/lib/html-limited-bots';
+
+// Partner hosts get their own robots.txt (src/app/robots-partner.txt). The same
+// hosts as TENANT_SUBDOMAINS in src/proxy.ts; tests/unit/single-page-crawlers.test.ts
+// holds the two equal.
+const PARTNER_ROBOTS_HOSTS = '(bph|bhutan)\\.sourcelibrary\\.org';
 
 // Unset on Vercel. Set only on the reader-origin box (#8384, trap 1).
 const ASSETS = assetPrefixFromEnv(process.env.SL_ASSET_PREFIX);
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
-  ...(ASSETS.assetPrefix ? { assetPrefix: ASSETS.assetPrefix } : {}),
+  // Crawlers get title, canonical, robots and hreflang in <head>, not streamed into <body> (#1314).
+  // The list replaces Next's own, which it contains (src/lib/html-limited-bots.ts).
+  htmlLimitedBots: HTML_LIMITED_BOTS,
+  // Box only: the prefix, and a build id both web boxes share (#904 item 6). Vercel: neither key.
+  ...(ASSETS.assetPrefix ? { assetPrefix: ASSETS.assetPrefix, generateBuildId: async () => boxBuildId() } : {}),
   staticPageGenerationTimeout: 180, // Allow 3min for build-time pages (Atlas can be slow under load)
   trailingSlash: false, // Normalize URLs to prevent duplicate content (no trailing slash)
   // The type check runs in CI, not in the Vercel build. `next build` type-checks after compiling, in the same 8 GB
@@ -157,7 +164,7 @@ const nextConfig: NextConfig = {
             value: [
               // Next.js requires 'unsafe-inline' for styles and 'unsafe-eval' for dev; in prod we need 'unsafe-inline' for React inline styles
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data: https://translate.google.com https://translate.googleapis.com https://www.googletagmanager.com https://analytics.ahrefs.com https://eu-assets.i.posthog.com https://www.youtube.com",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data: https://translate.google.com https://translate.googleapis.com https://www.youtube.com",
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://translate.googleapis.com",
               "font-src 'self' https://fonts.gstatic.com",
               // Images: self + all configured remote image sources + data URIs for base64 thumbnails.
@@ -168,7 +175,7 @@ const nextConfig: NextConfig = {
               // DOWNLOAD reads the bytes with fetch() — that is connect-src, and
               // its absence here silently killed both gallery download buttons
               // (with the R2 bucket's missing CORS header, #4630).
-              "connect-src 'self' https://images.sourcelibrary.org https://*.supabase.co https://generativelanguage.googleapis.com https://translate.googleapis.com wss://*.supabase.co https://api.elevenlabs.io wss://*.elevenlabs.io https://www.google-analytics.com https://region1.google-analytics.com https://eu.i.posthog.com https://eu-assets.i.posthog.com https://analytics.ahrefs.com",
+              "connect-src 'self' https://images.sourcelibrary.org https://*.supabase.co https://generativelanguage.googleapis.com https://translate.googleapis.com wss://*.supabase.co https://api.elevenlabs.io wss://*.elevenlabs.io",
               "media-src 'self' blob: https://api.elevenlabs.io https://images.sourcelibrary.org",
               // YouTube: the IFrame API script and its player, for the podcast read-along
               // (/articles/solve-et-coagula), which falls back to our own MP4 when they fail.
@@ -467,27 +474,45 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    return [
-      // robots.txt points to /sitemap.xml. Next.js 16's generateSitemaps()
-      // serves chunks at /sitemap/{id}.xml but doesn't auto-create the index
-      // at /sitemap.xml. We can't put a route at app/sitemap.xml/route.ts
-      // because that directory name collides with Next's internal
-      // /sitemap/[__metadata_id__] route and breaks the build, so the
-      // index lives at /sitemap-index and we rewrite from /sitemap.xml.
-      { source: '/sitemap.xml', destination: '/sitemap-index' },
-      // The strongest pages only (hubs, collections/works/authors, books), submitted
-      // to Search Console on its own so its processing is reported separately.
-      // Google spends ~150-250 HTML fetches a day here (crawl stats, Oct 2026). #3755
-      { source: '/sitemap-core.xml', destination: '/sitemap-core' },
-      // The Source Library beta launch talk (embedded video + audio-aligned
-      // transcript) lives in a standalone static deployment. Proxy it on-domain
-      // at /launch so the email and site link to sourcelibrary.org, not a
-      // *.vercel.app URL. The page sets
-      // <base href="https://sourcelib-launch-talk.vercel.app/">, so its relative
-      // assets (transcript.json, lecture.mp3, clips/) load from that deployment
-      // directly — only the HTML document needs proxying here.
-      { source: '/launch', destination: 'https://sourcelib-launch-talk.vercel.app/' },
-    ];
+    return {
+      // Before the app's own routes, or /robots.txt would match its route first.
+      beforeFiles: [
+        // Partner hosts keep the robots.txt they served before #1109: closing single
+        // pages to crawlers is for the main host only, as in the proxy (#620).
+        {
+          source: '/robots.txt',
+          has: [{ type: 'host' as const, value: PARTNER_ROBOTS_HOSTS }],
+          destination: '/robots-partner.txt',
+        },
+      ],
+      afterFiles: [
+        // robots.txt points to /sitemap.xml. Next.js 16's generateSitemaps()
+        // serves chunks at /sitemap/{id}.xml but doesn't auto-create the index
+        // at /sitemap.xml. We can't put a route at app/sitemap.xml/route.ts
+        // because that directory name collides with Next's internal
+        // /sitemap/[__metadata_id__] route and breaks the build, so the
+        // index lives at /sitemap-index and we rewrite from /sitemap.xml.
+        { source: '/sitemap.xml', destination: '/sitemap-index' },
+        // The strongest pages only (hubs, collections/works/authors, books), submitted
+        // to Search Console on its own so its processing is reported separately.
+        // Google spends ~150-250 HTML fetches a day here (crawl stats, Oct 2026). #3755
+        { source: '/sitemap-core.xml', destination: '/sitemap-core' },
+        // Each chunk at the site root, which is the URL the indexes list (#1092).
+        // generateSitemaps() serves chunks inside /sitemap/, and a sitemap there may
+        // only list URLs under /sitemap/ (Google's location rule), so Googlebot read
+        // the index for months and never fetched a chunk. /sitemap/N.xml still serves.
+        { source: '/sitemap-:id(\\d+).xml', destination: '/sitemap/:id.xml' },
+        // The Source Library beta launch talk (embedded video + audio-aligned
+        // transcript) lives in a standalone static deployment. Proxy it on-domain
+        // at /launch so the email and site link to sourcelibrary.org, not a
+        // *.vercel.app URL. The page sets
+        // <base href="https://sourcelib-launch-talk.vercel.app/">, so its relative
+        // assets (transcript.json, lecture.mp3, clips/) load from that deployment
+        // directly — only the HTML document needs proxying here.
+        { source: '/launch', destination: 'https://sourcelib-launch-talk.vercel.app/' },
+      ],
+      fallback: [],
+    };
   },
   async redirects() {
     return [
@@ -498,6 +523,10 @@ const nextConfig: NextConfig = {
       // note was replaced by the document itself (PR #4991), then given its
       // own name.
       { source: '/partners', destination: '/ai-partners', permanent: true },
+      // SKOS concept URIs (#794) are minted under /api/vocabulary/concepts/ because the edge 403s plain HTTP clients
+      // on HTML paths. This keeps the shorter /concept/<slug> a browser (or a hand-typed URI) lands on working.
+      // Path-relative, so a partner subdomain stays on its host.
+      { source: '/concept/:path+', destination: '/api/vocabulary/concepts/:path+', permanent: true },
       // The plural is not a route, and people and AI answers write it. Same
       // tail under /book, where an unknown slug still 404s on arrival.
       // Path-relative, so a partner subdomain stays on its host (#102).
@@ -760,33 +789,9 @@ const nextConfig: NextConfig = {
   },
 };
 
-// PostHog's config wrapper hard-requires projectId once sourcemaps are
-// enabled, and those env vars only exist on Vercel — with the wrapper applied
-// unconditionally, `next dev` throws "projectId is required when sourcemaps
-// are enabled" on every local checkout. Sourcemap upload is a build/deploy
-// concern, so only wrap when the PostHog credentials are actually present.
-const withAnalytics = (config: typeof nextConfig) =>
-  process.env.POSTHOG_API_KEY && process.env.POSTHOG_PROJECT_ID
-    ? withPostHogConfig({
-        ...config,
-        // Next and then the wrapper await this hook: the upload and page data start only once Turbopack has let go
-        // of its memory, and only the browser's maps go up (#7731).
-        compiler: { ...config.compiler, runAfterProductionCompile: async ({ distDir }) => {
-          const { released, waitedMs, rssBytes } = await waitForTurbopackRelease();
-          console.log(`Turbopack ${released ? 'released' : 'still holding'} memory after ${(waitedMs / 1000).toFixed(1)}s (next build RSS ${(rssBytes / 2 ** 30).toFixed(2)} GB)`);
-          console.log(`Dropped ${await dropServerSourcemaps(distDir)} server source maps before the PostHog upload`);
-        } },
-      }, {
-        personalApiKey: process.env.POSTHOG_API_KEY,
-        projectId: process.env.POSTHOG_PROJECT_ID,
-        host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
-        sourcemaps: {
-          enabled: true,
-          deleteAfterUpload: true,
-        },
-      })
-    : config;
-
+// No source maps are built or uploaded. Until 2026-11-24 a wrapper here built the
+// browser's maps and sent them to the error tracker we used then; with it went the
+// two build hooks that kept that upload inside the builder's memory (#7731, #800).
 // botid's withBotId wrapper was removed in #8374: it only added rewrites to
 // api.vercel.com/bot-protection, and nothing in src/ ever called checkBotId.
-export default withAnalytics(nextConfig);
+export default nextConfig;

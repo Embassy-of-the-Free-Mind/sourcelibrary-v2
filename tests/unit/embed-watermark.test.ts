@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'fs';
 import path from 'path';
-import { pageSourceTs, incrementalSourceFilter, nextWatermark, COMMIT_MARGIN_MS } from '../../scripts/lib/embed-watermark.mjs';
+import { pageSourceTs, incrementalSourceFilter, nextWatermark, rollbackWatermark, COMMIT_MARGIN_MS } from '../../scripts/lib/embed-watermark.mjs';
 
 // embed-gemini --incremental skipped pages forever (#5869): its mark was
 // max(updated_at) over every writer's rows in page_translations, so
@@ -87,5 +87,30 @@ describe('embed-gemini spend attribution for envelope-funded runs', () => {
     // --pages-file (the #6175 repair lane) names a known book set too, so it attributes per book.
     expect(src).toMatch(/ATTRIBUTE_PER_BOOK\s*=\s*Boolean\(BOOKS_FILE \|\| PAGES_FILE \|\| BOOK_ID\)/);
     expect(src).toMatch(/logEmbeddingUsage\(usage, \{ model: MODEL, bookId,/);
+  });
+});
+
+// --incremental --batch advances the mark at SUBMIT (#1845). A job Gemini fails, or one with
+// failed requests, would leave its pages behind the mark forever; --collect rolls back to the
+// mark that run read from.
+describe('rollbackWatermark — a batch job that lost pages sends the mark back', () => {
+  const jobMark = new Date('2026-12-04T00:00:00Z');
+  const current = new Date('2026-12-04T08:00:00Z');
+
+  it('rolls back to the mark the job was submitted under when pages were lost', () => {
+    expect(rollbackWatermark({ current, jobMark, lostPages: 3 })).toEqual(jobMark);
+  });
+
+  it('leaves the mark alone when nothing was lost', () => {
+    expect(rollbackWatermark({ current, jobMark, lostPages: 0 })).toBeNull();
+  });
+
+  it('never moves the mark forward (already at or behind the job mark)', () => {
+    expect(rollbackWatermark({ current: jobMark, jobMark, lostPages: 5 })).toBeNull();
+    expect(rollbackWatermark({ current: new Date('2026-12-03T00:00:00Z'), jobMark, lostPages: 5 })).toBeNull();
+  });
+
+  it('does nothing for a job that was not an --incremental run (no mark recorded)', () => {
+    expect(rollbackWatermark({ current, jobMark: null, lostPages: 5 })).toBeNull();
   });
 });

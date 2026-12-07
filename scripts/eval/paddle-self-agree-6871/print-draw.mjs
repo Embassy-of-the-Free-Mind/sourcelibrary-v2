@@ -14,14 +14,16 @@ import { makeRng } from '../lib/paired-stats.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
 const LANE = arg('lane', '/root/jobs/paddle-print-6101'), OUT = arg('out', '/root/jobs/paddle-self-agree-6871/print');
-const PER_BOOK = 3, SEED = 6872;
+const PER_BOOK = 3, SEED = Number(arg('seed', 6872));
+// --exclude <pages.json of an earlier draw>: never draw those pages again (the follow-up test needs fresh pages)
+const EXCLUDE = new Set(arg('exclude') ? JSON.parse(fs.readFileSync(arg('exclude'), 'utf8')).map((p) => p.pid) : []);
 fs.mkdirSync(OUT, { recursive: true });
 const zh = new Set(fs.readFileSync(path.join(LANE, 'frame-zh-ids.txt'), 'utf8').split('\n').map((s) => s.trim()).filter(Boolean));
 
 const byBook = new Map();
 for (const l of fs.readFileSync(path.join(LANE, 'applied.jsonl'), 'utf8').split('\n')) {
   if (!l) continue; const r = JSON.parse(l);
-  if (!zh.has(r.bid) || r.chars < 40) continue;
+  if (!zh.has(r.bid) || r.chars < 40 || EXCLUDE.has(r.pid)) continue;
   (byBook.get(r.bid) || byBook.set(r.bid, []).get(r.bid)).push(r);
 }
 const leaves = new Map();   // `${bid}/${pn}` → manifest rows, right leaf first

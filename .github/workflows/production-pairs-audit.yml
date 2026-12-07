@@ -1,0 +1,42 @@
+name: Production pairs audit
+
+# v3 #1381. Weekly: fails loudly when a router cell with an admitted challenger and new books got no production pairs in
+# 14 days (scripts/audit/production-pairs-audit.mjs). Read-only. With production-pairs.json `enabled: false` it reports
+# "off" and passes. A failure pages through scripts/lib/ntfy-send.mjs (alarm topic, logged to alarms.jsonl) and turns
+# this run red. Runs here, not in a crontab: no box crontab line for a weekly read (#1381 brief).
+# Daily (v3 #1549): the flow checks alone (--flow-only): paired pages drawn a day ago and read but not stamped by
+# both arms, and stamped pairs waiting over 48 h with no verdict written in 48 h. The pairs went two days unjudged
+# while the judge rounds were paused, and nothing said so.
+
+on:
+  schedule:
+    - cron: '20 6 * * 1'   # Mondays 06:20 UTC: the whole audit
+    - cron: '50 6 * * *'   # daily 06:50 UTC: the flow checks only
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Window in days'
+        required: false
+        default: '14'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: [self-hosted, sl]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --omit=dev --ignore-scripts
+      - name: Audit the pairs
+        env:
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          NTFY_URL: ${{ secrets.NTFY_URL }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+        run: node scripts/audit/production-pairs-audit.mjs --days=${{ inputs.days || '14' }} --alarm ${{ github.event.schedule == '50 6 * * *' && '--flow-only' || '' }}

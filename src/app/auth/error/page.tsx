@@ -1,39 +1,53 @@
 import Link from 'next/link';
-import { headers } from 'next/headers';
+import { cookies, headers } from 'next/headers';
+import { redirect } from 'next/navigation';
+import { auth } from '@/lib/auth';
+import { CALLBACK_URL_COOKIES, returnAddressFromCookie } from '@/lib/auth-redirect';
 import { isInAppBrowser as detectInApp, preferredBrowser } from '@/lib/in-app-browser';
 import AuthErrorCapture from './AuthErrorCapture';
+import SignInForm from '@/components/auth/SignInForm';
+import SignInProblemReport from '@/components/auth/SignInProblemReport';
 
 // NextAuth (Auth.js v5) redirects here with ?error=<code>. The codes we
-// actually see in production (PostHog, 60d): `Verification` (single-use
-// magic-link token already spent — usually an email client previewed/prefetched
-// the link, or it was clicked twice) and `Configuration` (the OAuth round-trip
-// failed — almost always because sign-in was attempted inside an in-app browser
-// webview, e.g. Instagram, which can't preserve the OAuth state cookie). The
-// old page ignored the code and showed one generic message; this one reads the
-// code + User-Agent and gives recovery-oriented guidance. In-app browser
-// detection is shared with the sign-in page via @/lib/in-app-browser.
+// actually see in production: `Verification` (single-use magic-link token
+// already spent or expired) and `Configuration` (the Google round-trip failed
+// on the way back).
+//
+// Measured over 14 days to 2026-12-03 (#1722): 51 of 96 visits here were
+// readers who had ALREADY signed in from the same browser. Their one-time
+// callback URL was requested a second time (Back from /welcome, a restored tab,
+// a second click on the emailed link), Auth.js rejected the replay, and a
+// signed-in reader was shown an error. So a visitor with a live session is sent
+// on to where they were going, and sees no error.
+//
+// Everyone else gets the sign-in form itself under one sentence, so the next
+// try is one step away instead of a page that links to a page: `Verification`
+// under the 24-hour single-use rule (#77; the address is prefilled from what
+// /auth/confirm stored for this tab), the handshake codes and a missing code
+// under "Sign-in did not finish" (#1722). Codes that are a decision and not a
+// failed attempt (`AccessDenied`, the account-creation limits, and any code
+// this page does not know) keep their own card, with the reader's report link
+// under it. The form carries its own report link and in-app-browser warning.
+
+/** A sign-in that failed on the way back from the provider, or carried no code at all. */
+const INTERRUPTED_CODES = new Set(['Configuration', 'OAuthCallback', 'Callback', 'OAuthCallbackError']);
 
 function describe(error: string | undefined, isInAppBrowser: boolean, browserName: 'Safari' | 'Chrome') {
   const openHint = `You appear to be in an in-app browser. Tap the ⋯ menu and choose “Open in ${browserName}”, then sign in there.`;
 
   switch (error) {
-    case 'Verification':
+    // Account-creation limits (src/lib/signup-guard.ts, #1470).
+    case 'InboxAlreadyUsed':
       return {
-        title: 'Your sign-in link expired',
-        body: isInAppBrowser
-          ? `That magic link was already used or has expired. This often happens when your email app previews the link. ${openHint} Then request a fresh link.`
-          : 'That magic link was already used or has expired. This can happen if your email app previewed the link, or if you opened an older one. Request a fresh link and use the newest email.',
-        cta: 'Send me a new link',
+        title: 'You already have an account',
+        body: 'An account already exists for this inbox under another spelling of the address (for example without the “+” part, or without dots in a Gmail address). Please sign in with that address.',
+        cta: 'Sign in',
       };
-    case 'Configuration':
-    case 'OAuthCallback':
-    case 'Callback':
+    case 'TooManyAccounts':
       return {
-        title: 'Sign-in couldn’t complete',
-        body: isInAppBrowser
-          ? `Sign-in can’t finish inside an in-app browser. ${openHint}`
-          : 'Something interrupted the sign-in handshake. This usually clears up on a second try. If it keeps happening, try a different browser or use the email sign-in option.',
-        cta: 'Try again',
+        title: 'Too many new accounts from this network',
+        body: 'Too many accounts were created from your network today. If you already have an account, sign in with it; otherwise try again tomorrow, or contact us.',
+        cta: 'Sign in',
       };
     case 'AccessDenied':
       return {
@@ -55,11 +69,56 @@ function describe(error: string | undefined, isInAppBrowser: boolean, browserNam
 export default async function AuthErrorPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string | string[] }>;
 }) {
-  // Next.js 16: searchParams arrives as a Promise and must be awaited.
-  const { error } = await searchParams;
-  const ua = (await headers()).get('user-agent') || '';
+  // Next.js 16: searchParams arrives as a Promise and must be awaited. A
+  // repeated `?error=` arrives as an array; the first one is the code.
+  const { error: rawError } = await searchParams;
+  const error = Array.isArray(rawError) ? rawError[0] : rawError;
+  const failedAttempt = !error || error === 'Verification' || INTERRUPTED_CODES.has(error);
+
+  const requestHeaders = await headers();
+  const host = (requestHeaders.get('x-forwarded-host') || requestHeaders.get('host') || 'sourcelibrary.org').split(',')[0].trim();
+  const proto = (requestHeaders.get('x-forwarded-proto') || 'https').split(',')[0].trim();
+  const origin = `${proto}://${host}`;
+  const jar = await cookies();
+  const started = CALLBACK_URL_COOKIES.map((name) => jar.get(name)?.value).find(Boolean);
+  const back = returnAddressFromCookie(started, origin);
+
+  if (failedAttempt) {
+    // A session check that itself fails must not hide the page: show the form.
+    let signedIn = false;
+    try {
+      signedIn = !!(await auth())?.user;
+    } catch (err) {
+      console.error('[auth] session check on /auth/error failed:', err);
+    }
+    if (signedIn) {
+      // Kept in the function log: these visits no longer write an error row.
+      console.info(`[auth] /auth/error (${error || 'no code'}) reached with a live session; sent on`);
+      redirect(back);
+    }
+  }
+
+  if (error === 'Verification') {
+    return (
+      <>
+        <AuthErrorCapture code={error} />
+        <SignInForm locale="en" variant="expiredLink" />
+      </>
+    );
+  }
+
+  if (failedAttempt) {
+    return (
+      <>
+        <AuthErrorCapture code={error} />
+        <SignInForm locale="en" variant="interrupted" defaultCallbackUrl={back === origin ? null : back} />
+      </>
+    );
+  }
+
+  const ua = requestHeaders.get('user-agent') || '';
   const isInAppBrowser = detectInApp(ua);
 
   const { title, body, cta } = describe(error, isInAppBrowser, preferredBrowser(ua));
@@ -103,6 +162,8 @@ export default async function AuthErrorPage({
             Return to library
           </Link>
         </div>
+        {/* The reader's own report that sign-in failed; pages us at once (#1722). */}
+        <SignInProblemReport context={error || 'unknown'} />
       </div>
     </div>
   );

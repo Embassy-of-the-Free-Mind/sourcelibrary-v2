@@ -1,0 +1,143 @@
+{
+ "built": "2026-12-03",
+ "issue": 1755,
+ "note": "One-word queries that are also surnames or forenames, for reading by eye: does the author rung crowd out the topic? (reader objection on PR #1758)",
+ "queries": [
+  {
+   "id": "word-law",
+   "query": "law"
+  },
+  {
+   "id": "word-rose",
+   "query": "rose"
+  },
+  {
+   "id": "word-pope",
+   "query": "pope"
+  },
+  {
+   "id": "word-king",
+   "query": "king"
+  },
+  {
+   "id": "word-church",
+   "query": "church"
+  },
+  {
+   "id": "word-john",
+   "query": "john"
+  },
+  {
+   "id": "word-thomas",
+   "query": "thomas"
+  },
+  {
+   "id": "word-more",
+   "query": "more"
+  },
+  {
+   "id": "word-de",
+   "query": "de"
+  },
+  {
+   "id": "word-magic",
+   "query": "magic"
+  },
+  {
+   "id": "word-alchemy",
+   "query": "alchemy"
+  },
+  {
+   "id": "word-music",
+   "query": "music"
+  },
+  {
+   "id": "word-light",
+   "query": "light"
+  },
+  {
+   "id": "word-gold",
+   "query": "gold"
+  },
+  {
+   "id": "word-salt",
+   "query": "salt"
+  },
+  {
+   "id": "word-fire",
+   "query": "fire"
+  },
+  {
+   "id": "word-stone",
+   "query": "stone"
+  },
+  {
+   "id": "word-white",
+   "query": "white"
+  },
+  {
+   "id": "word-black",
+   "query": "black"
+  },
+  {
+   "id": "word-young",
+   "query": "young"
+  },
+  {
+   "id": "word-hall",
+   "query": "hall"
+  },
+  {
+   "id": "word-wood",
+   "query": "wood"
+  },
+  {
+   "id": "word-love",
+   "query": "love"
+  },
+  {
+   "id": "word-bell",
+   "query": "bell"
+  },
+  {
+   "id": "word-cross",
+   "query": "cross"
+  },
+  {
+   "id": "word-moon",
+   "query": "moon"
+  },
+  {
+   "id": "word-grace",
+   "query": "grace"
+  },
+  {
+   "id": "word-hope",
+   "query": "hope"
+  },
+  {
+   "id": "word-newton",
+   "query": "newton"
+  },
+  {
+   "id": "word-paracelsus",
+   "query": "paracelsus"
+  },
+  {
+   "id": "word-hermes",
+   "query": "hermes"
+  },
+  {
+   "id": "word-moses",
+   "query": "moses"
+  },
+  {
+   "id": "word-marx",
+   "query": "marx"
+  },
+  {
+   "id": "word-luther",
+   "query": "luther"
+  }
+ ]
+}

@@ -4,11 +4,14 @@
 import { describe, it, expect } from 'vitest';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — plain-JS module
-import { routerBoard, cronLanes, routeEvidence, routeRows } from '../../scripts/maintenance/router-board-push.mjs';
+import { routerBoard, cronLanes, routeEvidence, routeRows, repoCrontabs } from '../../scripts/maintenance/router-board-push.mjs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — plain-JS module
 import { driftReport } from '../../scripts/maintenance/router-board-push.mjs';
 import { ageMin, daysLeft, splitCells, type RouterCell } from '@/lib/router-board';
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore — plain-JS module
+import { AGY_ROUTE } from '../../scripts/lib/agy-bulk-model.mjs';
 
 const row = (id: string, decision: string, route: string, pages = 0, extra: object = {}) => ({
   id, decision, route, pages_waiting: pages, title: id,
@@ -27,13 +30,13 @@ describe('router-board-push', () => {
   it('a lane gets its box, schedule and comment; served / mismatch from the binding check', () => {
     const lanes = cronLanes({ 'infrastructure/gex45-crontab': `# a comment line with cli-ocr-lane.mjs\n${CORRECT}` });
     expect(lanes.length).toBeGreaterThan(0);
-    expect(lanes[0]).toMatchObject({ lane: 'correct', route: 'lite>agy-flash-low', box: 'infrastructure/gex45-crontab', schedule: '50 */2 * * *', comment: '#7558 main pool' });
-    const b = board(table([row('german-lite/print', 'switch', 'lite>agy-flash-low', 100), row('french-lite/print', 'keep', 'lite>opus', 50)]), { 'infrastructure/gex45-crontab': CORRECT });
+    expect(lanes[0]).toMatchObject({ lane: 'correct', route: `lite>${AGY_ROUTE}`, box: 'infrastructure/gex45-crontab', schedule: '50 */2 * * *', comment: '#7558 main pool' });
+    const b = board(table([row('german-lite/print', 'switch', `lite>${AGY_ROUTE}`, 100), row('french-lite/print', 'keep', 'lite>opus', 50)]), { 'infrastructure/gex45-crontab': CORRECT });
     const by = Object.fromEntries(b.cells.map((c: RouterCell) => [c.cell, c]));
     expect(by['german-lite/print'].status).toBe('served');
     expect(by['german-lite/print'].lanes[0]).toMatchObject({ box: 'gex45-crontab', schedule: '50 */2 * * *', status: 'ok' });
     expect(by['french-lite/print'].status).toBe('mismatch');
-    expect(by['french-lite/print'].production).toEqual(['lite>agy-flash-low']);
+    expect(by['french-lite/print'].production).toEqual([`lite>${AGY_ROUTE}`]);
     expect(b.cells[0].cell).toBe('french-lite/print');   // worst first
   });
 
@@ -94,5 +97,16 @@ describe('src/lib/router-board', () => {
     expect(daysLeft('2026-11-01', '2026-11-02')).toBe(-1);
     const s = splitCells([{ status: 'served' }, { status: 'undecided' }, { status: 'idle' }] as RouterCell[]);
     expect([s.decided.length, s.undecided.length]).toEqual([2, 1]);
+  });
+});
+
+describe('the board reads the lane table too (#70)', () => {
+  it('a lane moved from a crontab snapshot into infrastructure/lanes.tsv stays on the board, under its box', () => {
+    const c = repoCrontabs();
+    expect(Object.keys(c)).toContain('infrastructure/gex45-crontab');
+    const l7a = cronLanes({ 'infrastructure/lanes.tsv:l7a': c['infrastructure/lanes.tsv:l7a'] ?? '' });
+    expect(l7a.length).toBeGreaterThan(0);
+    expect([...new Set(l7a.map((l: { schedule: string }) => l.schedule))].sort()).toEqual(['35 * * * *', '50 * * * *']);
+    expect(cronLanes(c).some((l: { box: string }) => l.box === 'infrastructure/lanes.tsv:gex45')).toBe(true);
   });
 });

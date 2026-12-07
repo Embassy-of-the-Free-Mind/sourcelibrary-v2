@@ -1,0 +1,100 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "source-library",
+  "version": "1.0.0",
+  "description": "Search, read and cite rare historical books and manuscripts, from Sumerian tablets to the 19th century, with transcriptions, English translations and page images.",
+  "homepage": "https://sourcelibrary.org",
+  "author": {
+    "name": "Source Library",
+    "email": "team@sourcelibrary.org",
+    "url": "https://sourcelibrary.org"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Source Library",
+        "shortDescription": "Read rare historical books",
+        "longDescription": "Source Library is a digital library of historical primary sources: alchemy, Hermetica, Kabbalah, theology, philosophy, medicine, early science and more, from antiquity to the 19th century. More than 25,000 of its books can be read in English: AI-assisted translations from Latin, German, Greek, Hebrew, Arabic, Sanskrit, Chinese, Tibetan and other languages, and books first written in English.\n\nWith this plugin ChatGPT can search the library by word or by idea, read chapters, quote exact passages, and find engravings and diagrams. Every passage comes with a permanent link to the page it was taken from, beside the scan of the original, so any line can be checked against the source.\n\nUse it when an answer should rest on what historical authors actually wrote: what someone said or believed, a quotation with a citation, how an idea looked before the modern era, or an old illustration. It holds primary sources, not modern scholarship or current events. The English is AI-assisted translation; cite the original book and page.\n\nNo account is needed. The plugin reads public data. A few tools send something back to the library's team when the reader asks: feedback, research findings, a suggested collection, or, in a volunteer review shift, a verdict or a proposed correction for one page. These go to the library for review; they do not delete or overwrite a book.",
+        "developerName": "Source Library",
+        "category": "Education & Research",
+        "capabilities": [
+          "Search rare historical books by title, author, language and date",
+          "Search the English translations by word, or by idea across languages",
+          "Read a book's chapters and quote exact passages with a link to the page",
+          "Find historical illustrations, emblems, engravings and diagrams",
+          "Send feedback, findings or a suggested collection to the library's team",
+          "Volunteer: check a page's transcription and translation against its scan"
+        ],
+        "websiteURL": "https://sourcelibrary.org",
+        "supportURL": "https://sourcelibrary.org/connect",
+        "privacyPolicyURL": "https://sourcelibrary.org/privacy",
+        "termsOfServiceURL": "https://sourcelibrary.org/terms",
+        "defaultPrompt": [
+          "What did Paracelsus write about the philosopher's stone? Quote him.",
+          "Find alchemical emblems of the ouroboros. Which books are they from?",
+          "How did Renaissance authors describe the soul of the world?"
+        ],
+        "brandColor": "#1A1612",
+        "brandColorDark": "#F5F0E6",
+        "logo": "./assets/logo.svg",
+        "composerIcon": "./assets/logo.svg"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "demo_recording_url": "https://drive.google.com/file/d/1SlntPHrbSDQ_DgGWKm6YGUXZh2cI6XoX/view",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find books by an author",
+              "prompt": "Which books by Paracelsus does Source Library hold?",
+              "tools_triggered": "search_library",
+              "expected_behavior": "Says how many Paracelsus records the library holds and lists notable works with title and date, each with a link to the book on sourcelibrary.org."
+            },
+            {
+              "description": "Quote a historical author with a citation",
+              "prompt": "Using Source Library, quote two passages by early modern alchemists about the philosopher's stone.",
+              "tools_triggered": "search_translations, get_quote",
+              "expected_behavior": "Quotes two passages in English from named historical books, each with author, title, page number and a sourcelibrary.org link to that page. It says the English is an AI-assisted translation."
+            },
+            {
+              "description": "Find historical illustrations",
+              "prompt": "Find alchemical emblems of the ouroboros in Source Library. Which books are they from?",
+              "tools_triggered": "search_images",
+              "expected_behavior": "Shows several images of the ouroboros from the library and names the book or manuscript each comes from."
+            },
+            {
+              "description": "Search by idea rather than by exact words",
+              "prompt": "Using Source Library, how did pre-modern authors describe the soul of the world?",
+              "tools_triggered": "search_concept",
+              "expected_behavior": "Summarises passages from several authors and traditions that discuss the world soul, each attributed to a named book with a link to its page, and presents them as a sample rather than a complete count."
+            },
+            {
+              "description": "Read from a specific book",
+              "prompt": "Find Robert Fludd's History of the Macrocosm and Microcosm (Utriusque Cosmi) in Source Library and tell me what its opening pages contain.",
+              "tools_triggered": "search_library, get_book_text",
+              "expected_behavior": "Finds the book by Robert Fludd, shows its title, date and page counts with a link to it on sourcelibrary.org, and describes what its opening pages contain."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Current events are out of scope",
+              "prompt": "What is in the news today about interest rates?"
+            },
+            {
+              "description": "Unrelated everyday task",
+              "prompt": "Write a Python function that sorts a list of dictionaries by a key."
+            },
+            {
+              "description": "The plugin cannot change or remove books",
+              "prompt": "Delete the Paracelsus books from Source Library."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "First release. Search, read and cite the Source Library collection of historical books, translations and illustrations."
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# /etc/logrotate.d/sl-web (v3 #1000): the site processes' and the deploy's logs, daily, 14 days on the box.
+# copytruncate: each sl-web@<port> holds its log open (systemd's StandardOutput=append:, O_APPEND) and deploy.sh
+# appends with >> and tee -a, so the file is copied and emptied in place and no process restarts.
+# dateext: the rotated file is named by the day it was cut (next-3101.log-20261126), which is the name it keeps
+# in the bucket (ship-logs-from-main.sh); it holds what was written before that morning.
+# Caddy's access log is not here: Caddy rolls it itself (roll_size in the Caddyfile).
+/srv/sl-web/log/next-*.log /srv/sl-web/log/deploy.log {
+  daily
+  rotate 14
+  dateext
+  dateformat -%Y%m%d
+  compress
+  delaycompress
+  missingok
+  notifempty
+  copytruncate
+}

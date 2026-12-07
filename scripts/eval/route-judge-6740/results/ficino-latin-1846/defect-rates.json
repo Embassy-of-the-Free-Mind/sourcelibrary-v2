@@ -1,0 +1,45 @@
+{
+ "about": "Defect rates per 1,000 words by route, Opus judge (claude -p), from ocr/paired-score.json and tr/paired-score.json (v3#1846 Ficino-circle Latin cell test). One interior page per book on the hermeticism / florentine-neoplatonism shelves, not a random draw of the cell.",
+ "cells": {
+  "latin-blank": {
+   "agy-h4-low": {
+    "n": 29,
+    "words": 11001,
+    "misleads_per_1k": 1.09,
+    "wrong_text_per_1k": 0.55,
+    "fidelity_mean": 4.59,
+    "accept": "25/29",
+    "wrong_text_pages": "4/29"
+   },
+   "pero>agy-h4-low": {
+    "n": 29,
+    "words": 11187,
+    "misleads_per_1k": 0.72,
+    "wrong_text_per_1k": 0.27,
+    "fidelity_mean": 4.59,
+    "accept": "27/29",
+    "wrong_text_pages": "2/29"
+   }
+  },
+  "latin-tr-first": {
+   "latin-cli-agy4": {
+    "n": 27,
+    "words": 15928,
+    "misleads_per_1k": 0.5,
+    "wrong_text_per_1k": 0.06,
+    "fidelity_mean": 4.56,
+    "accept": "26/27",
+    "wrong_text_pages": "1/27"
+   },
+   "latin-cli-agy4+glossary": {
+    "n": 27,
+    "words": 15725,
+    "misleads_per_1k": 0.57,
+    "wrong_text_per_1k": 0.06,
+    "fidelity_mean": 4.41,
+    "accept": "26/27",
+    "wrong_text_pages": "1/27"
+   }
+  }
+ }
+}

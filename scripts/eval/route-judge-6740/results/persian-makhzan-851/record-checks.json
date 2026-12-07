@@ -1,0 +1,27 @@
+{
+ "apply": true,
+ "makhzan": {
+  "verdicts": 60,
+  "rows": 60,
+  "inserted": 60,
+  "already": 0,
+  "n_failed": 0,
+  "failed": [],
+  "verdict_counts": {
+   "fix": 60
+  }
+ },
+ "makhzan>opus": {
+  "verdicts": 60,
+  "rows": 60,
+  "inserted": 60,
+  "already": 0,
+  "n_failed": 0,
+  "failed": [],
+  "verdict_counts": {
+   "show": 29,
+   "caveat": 22,
+   "fix": 9
+  }
+ }
+}

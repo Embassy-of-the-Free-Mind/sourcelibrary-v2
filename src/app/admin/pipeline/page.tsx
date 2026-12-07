@@ -5,6 +5,7 @@ import PipelineDashboard from './PipelineHealth';
 import { NextStepPanel } from './NextStepPanel';
 import { WholeLine } from './WholeLine';
 import { PriorityQueue, getPriorityQueueReport, type PriorityQueueReport } from './PriorityQueue';
+import { WorkLedger, getWorkLedger, type WorkLedgerDoc } from './WorkLedger';
 
 /**
  * /admin/pipeline — server wrapper (#5480). Reads the daily pipeline-next snapshot (one findOne on
@@ -44,11 +45,20 @@ export default async function PipelinePage() {
   } catch (e) {
     queueError = e instanceof Error ? e.message : String(e);
   }
+  // The work ledger (#1374): all the work left, per stage, from the enrichment snapshot. Its own failure.
+  let ledger: WorkLedgerDoc | null = null;
+  let ledgerError: string | null = null;
+  try {
+    ledger = await getWorkLedger();
+  } catch (e) {
+    ledgerError = e instanceof Error ? e.message : String(e);
+  }
   return (
     <PipelineDashboard
       nextStep={(
         <>
           <WholeLine line={line} error={lineError} />
+          <WorkLedger ledger={ledger} error={ledgerError} />
           <PriorityQueue report={queue} error={queueError} />
           <div id="work-left"><NextStepPanel report={report} error={error} laneJobs={laneJobs} /></div>
         </>

@@ -77,6 +77,24 @@ export function nextWatermark({ prior, maxReadTs, startedAt, scoped, limited, er
   return next;
 }
 
+/**
+ * Batch mode (#1845): an --incremental --batch run advances the mark when it SUBMITS, before the
+ * vectors exist. If Gemini then fails the job, or fails some of its requests, those pages sit
+ * behind the mark and nothing would select them again. So the collector moves the mark BACK to
+ * the mark that run read from. The next run re-reads that window; pages already embedded at
+ * their current text are skipped (dropAlreadyCurrent), so the re-read costs Mongo reads, not
+ * Gemini spend. This is the one place the mark may move backward.
+ * @returns {Date|null} the mark to write, or null to leave it alone
+ */
+export function rollbackWatermark({ current, jobMark, lostPages }) {
+  if (!lostPages) return null;
+  const j = toDate(jobMark);
+  const c = toDate(current);
+  if (!j) return null;
+  if (c && c <= j) return null;
+  return j;
+}
+
 export async function readWatermark(db) {
   const doc = await db.collection('system_config').findOne({ _id: WATERMARK_ID });
   return toDate(doc?.source_ts);

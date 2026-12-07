@@ -28,8 +28,11 @@
  */
 
 export const NS = {
-  base: 'https://sourcelibrary.org/concept/',
-  scheme: 'https://sourcelibrary.org/concept/scheme/concept-aliases',
+  // Under /api/ on purpose: harvesters are plain HTTP clients, and the edge answers those on /api/* but 403s HTML
+  // paths (#794), so a URI under /concept/ could not be dereferenced by the clients that follow it.
+  // /concept/<slug> 308-redirects here for browsers (next.config.ts).
+  base: 'https://sourcelibrary.org/api/vocabulary/concepts/',
+  scheme: 'https://sourcelibrary.org/api/vocabulary/concepts/scheme/concept-aliases',
   sl: 'https://sourcelibrary.org/ns/concept#',
   skos: 'http://www.w3.org/2004/02/skos/core#',
   prov: 'http://www.w3.org/ns/prov#',
@@ -64,7 +67,7 @@ const TIER_PREDICATE = { variant: 'skos:altLabel', equivalent: 'skos:closeMatch'
  * Build the graph as plain objects: { concepts, terms, assertions, activity } — the shape both
  * serialisers walk, and the shape `fromJsonLd` reconstructs, so the round trip is testable.
  */
-export function buildGraph(vocab, { minConfidence = 0 } = {}) {
+export function buildGraph(vocab, { minConfidence = 0, focus = null } = {}) {
   const meta = vocab._meta || {};
   const activity = {
     id: `${NS.base}prov/judge-run-${(meta.built || 'undated').replace(/[^0-9a-z-]/gi, '')}`,
@@ -101,7 +104,30 @@ export function buildGraph(vocab, { minConfidence = 0 } = {}) {
     }
     concepts.push(entry);
   }
-  return { activity, concepts, terms: [...terms.values()], assertions, meta };
+  const all = { activity, concepts, terms: [...terms.values()], assertions, meta };
+  return focus ? focusGraph(all, focus) : all;
+}
+
+/** True when `uri` names something in the graph: the scheme, a concept, a minted term, or an alias assertion. */
+export function hasNode(vocab, uri) {
+  if (uri === NS.scheme) return true;
+  const g = buildGraph(vocab);
+  return g.concepts.some((c) => c.id === uri) || g.terms.some((t) => t.id === uri) || g.assertions.some((a) => a.id === uri);
+}
+
+/**
+ * The part of the graph a dereferenced URI describes: a concept with its terms and the alias assertions made about it;
+ * a minted term alone; a single assertion. The scheme and the judge run are always kept, so the answer is self-describing.
+ */
+function focusGraph(g, uri) {
+  const concept = g.concepts.find((c) => c.id === uri);
+  if (concept) {
+    const linked = new Set([...concept.closeMatch, ...concept.related]);
+    return { ...g, concepts: [concept], terms: g.terms.filter((t) => linked.has(t.id)), assertions: g.assertions.filter((a) => a.concept === uri) };
+  }
+  const assertion = g.assertions.find((a) => a.id === uri);
+  if (assertion) return { ...g, concepts: [], terms: [], assertions: [assertion] };
+  return { ...g, concepts: [], terms: g.terms.filter((t) => t.id === uri), assertions: [] };
 }
 
 // ---------------------------------------------------------------- JSON-LD

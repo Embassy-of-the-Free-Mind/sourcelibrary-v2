@@ -14,7 +14,7 @@ CONCURRENCY=${3:-3}
 BUDGET=${BACKFILL_BUDGET_USD:-30}
 REPO=/root/sourcelibrary
 SCRIPT=scripts/maintenance/backfill-display-marks.mjs
-TOPIC=https://ntfy.sh/sourcelibrary-uptime
+TOPIC=""  # "" = the alarm topic, from scripts/lib/ntfy.sh (#444)
 STALE_MIN=30
 
 page() { # title, priority, message; at most one an hour per title

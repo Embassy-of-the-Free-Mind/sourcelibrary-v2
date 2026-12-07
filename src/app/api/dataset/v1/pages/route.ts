@@ -2,7 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getReadDb } from '@/lib/mongodb';
 import { resolveApiKey, checkKeyRequestRate } from '@/lib/dataset/api-keys';
 import { apiTermsRequiredBody } from '@/lib/api-terms-version';
-import { logAccess, getDailyPageCount } from '@/lib/dataset/access-logger';
+import { logAccess } from '@/lib/dataset/access-logger';
+import { apiKeyIdentity, keyCollections } from '@/lib/api-limits';
+import { checkPageBudget, bulkBudgetExceededBody } from '@/lib/api-budget';
 import { getClientIp } from '@/lib/rate-limit';
 import { DatasetPageRecord } from '@/lib/dataset/types';
 import { markForExport } from '@/lib/provenance';
@@ -77,15 +79,12 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  // Check daily page limit (explorer tier)
-  if (apiKey.rate_limit.pages_per_day > 0) {
-    const used = await getDailyPageCount(String(apiKey._id));
-    if (used >= apiKey.rate_limit.pages_per_day) {
-      return NextResponse.json(
-        { error: `Daily page limit reached (${apiKey.rate_limit.pages_per_day}). Upgrade at https://sourcelibrary.org/dataset` },
-        { status: 429, headers: { 'Retry-After': '86400' } }
-      );
-    }
+  // Daily page cap: the SAME pool and the same number as /text, /quote and the
+  // MCP text tools (#828). This door used to keep its own count against the
+  // stored per-key number, so a key had one allowance here and another there.
+  const budget = await checkPageBudget({ identity: apiKeyIdentity(apiKey), request });
+  if (!budget.allowed) {
+    return NextResponse.json(bulkBudgetExceededBody(budget), { status: 429, headers: { 'Retry-After': '3600' } });
   }
 
   const { searchParams } = new URL(request.url);
@@ -95,7 +94,11 @@ export async function GET(request: NextRequest) {
   const toYear = searchParams.get('to_year');
   const content = searchParams.get('content') || 'both';
   const offset = Math.max(0, parseInt(searchParams.get('offset') || '0'));
-  const limit = Math.min(10000, Math.max(1, parseInt(searchParams.get('limit') || '1000')));
+  const requestedLimit = Math.min(10000, Math.max(1, parseInt(searchParams.get('limit') || '1000')));
+  // A capped key is served no more rows than it has left today. Before #828 the
+  // check ran once, ahead of the read, so the first call of the day could take
+  // 10,000 rows on a 2,000-page key. `budget.limit` is -1 for an uncapped key.
+  const limit = budget.limit > 0 ? Math.min(requestedLimit, budget.remaining) : requestedLimit;
 
   // Check permissions
   if (language && apiKey.permissions.languages !== '*') {
@@ -121,6 +124,9 @@ export async function GET(request: NextRequest) {
   const bookFilter: any = { visible: true };
   if (language) bookFilter.language = language;
   if (cluster) bookFilter['taxonomy.cluster'] = cluster;
+  // A key limited to some collections walks only their books, whatever it asks for (#828).
+  const scope = keyCollections(apiKey);
+  if (scope) bookFilter.collections = { $in: scope };
   if (fromYear || toYear) {
     bookFilter.year = {};
     if (fromYear) bookFilter.year.$gte = parseInt(fromYear);
@@ -251,8 +257,8 @@ export async function GET(request: NextRequest) {
     lines.push(JSON.stringify(record));
   }
 
-  // Log access (fire-and-forget)
-  logAccess({
+  // Awaited: the daily cap is read from this log, so the next call has to see it.
+  await logAccess({
     api_key_id: apiKey._id,
     user_id: apiKey.user_id,
     timestamp: new Date(),
@@ -283,6 +289,7 @@ export async function GET(request: NextRequest) {
       'X-Provenance-Call-Log': callLog,
       'X-Offset': String(offset),
       'X-Limit': String(limit),
+      ...(budget.limit > 0 ? { 'X-Daily-Page-Limit': String(budget.limit), 'X-Daily-Pages-Left': String(Math.max(0, budget.remaining - lines.length)) } : {}),
     },
   });
 }

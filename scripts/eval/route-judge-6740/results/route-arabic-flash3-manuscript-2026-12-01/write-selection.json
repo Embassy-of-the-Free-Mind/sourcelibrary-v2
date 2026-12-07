@@ -1,0 +1,317 @@
+[
+ {
+  "page_id": "695361879c494f9f9f042508",
+  "book_id": "695361879c494f9f9f0424f4",
+  "route": "3flash>opus-correct",
+  "stored": [
+   false,
+   3,
+   false
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ]
+ },
+ {
+  "page_id": "695361ce9c494f9f9f042f23",
+  "book_id": "695361cd9c494f9f9f042f19",
+  "route": "3flash>opus-correct",
+  "stored": [
+   true,
+   4,
+   false
+  ],
+  "chosen": [
+   true,
+   5,
+   false
+  ]
+ },
+ {
+  "page_id": "69c1b7bb8522835be8448eb9",
+  "book_id": "69c1b7bb8522835be8448e80",
+  "route": "3flash>opus-correct",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   5,
+   false
+  ]
+ },
+ {
+  "page_id": "69c1b7a6fe4b8f25b9200a31",
+  "book_id": "69c1b7a6fe4b8f25b9200a17",
+  "route": "3flash>opus-correct",
+  "stored": [
+   true,
+   4,
+   false
+  ],
+  "chosen": [
+   true,
+   5,
+   false
+  ]
+ },
+ {
+  "page_id": "69d5abfd4dc55b8478ddd5c8",
+  "book_id": "69d5abfd4dc55b8478ddd5c2",
+  "route": "3flash>opus-correct",
+  "stored": [
+   false,
+   3,
+   false
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ]
+ },
+ {
+  "page_id": "69c1b7a1fe4b8f25b9200930",
+  "book_id": "69c1b7a1fe4b8f25b9200659",
+  "route": "3flash>opus-correct",
+  "stored": [
+   true,
+   4,
+   false
+  ],
+  "chosen": [
+   true,
+   5,
+   false
+  ]
+ },
+ {
+  "page_id": "6a06cdd7c749b698e5b2c9ce",
+  "book_id": "6a06cdd7c749b698e5b2c9a4",
+  "route": "3flash>opus-correct",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   5,
+   false
+  ]
+ },
+ {
+  "page_id": "69c1b79ffe4b8f25b9200442",
+  "book_id": "69c1b79ffe4b8f25b9200411",
+  "route": "3flash>opus-correct",
+  "stored": [
+   false,
+   4,
+   true
+  ],
+  "chosen": [
+   true,
+   5,
+   false
+  ]
+ },
+ {
+  "page_id": "69c1b7b48522835be8448da6",
+  "book_id": "69c1b7b48522835be8448cf5",
+  "route": "3flash>opus-correct",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   5,
+   false
+  ]
+ },
+ {
+  "page_id": "69c1b7bd8522835be8449059",
+  "book_id": "69c1b7bd8522835be844902a",
+  "route": "3flash>opus-correct",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ]
+ },
+ {
+  "page_id": "69f32832aeeee0fa38c63cfa",
+  "book_id": "69f32832aeeee0fa38c63cc0",
+  "route": "3flash>opus-correct",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ]
+ },
+ {
+  "page_id": "69c1b7b68522835be8448dfe",
+  "book_id": "69c1b7b68522835be8448dbb",
+  "route": "3flash>opus-correct",
+  "stored": [
+   true,
+   4,
+   false
+  ],
+  "chosen": [
+   true,
+   5,
+   false
+  ]
+ },
+ {
+  "page_id": "6a20331618654bf8e1904215",
+  "book_id": "6a20331618654bf8e1904204",
+  "route": "3flash>opus-correct",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ]
+ },
+ {
+  "page_id": "69935b348e28d8f4c5d3cb90",
+  "book_id": "69935b348e28d8f4c5d3cb86",
+  "route": "3flash>opus-correct",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ]
+ },
+ {
+  "page_id": "69907c1e5f855ec553e71ea1",
+  "book_id": "69907c165f855ec553e71de7",
+  "route": "3flash>opus-correct",
+  "stored": [
+   false,
+   3,
+   false
+  ],
+  "chosen": [
+   true,
+   5,
+   false
+  ]
+ },
+ {
+  "page_id": "69c1b88e8522835be844abb0",
+  "book_id": "69c1b88e8522835be844ab43",
+  "route": "3flash>opus-correct",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ]
+ },
+ {
+  "page_id": "69f3288faeeee0fa38c64a46",
+  "book_id": "69f3288faeeee0fa38c64a0d",
+  "route": "3flash>opus-correct",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ]
+ },
+ {
+  "page_id": "69c1b8878522835be844a890",
+  "book_id": "69c1b8878522835be844a889",
+  "route": "3flash>opus-correct",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ]
+ },
+ {
+  "page_id": "69d5ad384dc55b8478ddfbc2",
+  "book_id": "69d5ad384dc55b8478ddfbbd",
+  "route": "3flash>opus-correct",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   5,
+   false
+  ]
+ },
+ {
+  "page_id": "69c1b7affe4b8f25b92010ac",
+  "book_id": "69c1b7affe4b8f25b92010a5",
+  "route": "3flash>opus-correct",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ]
+ },
+ {
+  "page_id": "6a2032dd18654bf8e1903928",
+  "book_id": "6a2032dd18654bf8e190390e",
+  "route": "3flash>opus-correct",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ]
+ }
+]

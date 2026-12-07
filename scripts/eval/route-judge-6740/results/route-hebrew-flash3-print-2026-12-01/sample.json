@@ -1,0 +1,311 @@
+{
+ "drawn_at": "2026-12-01T14:27:07.944Z",
+ "n": 30,
+ "router_tests": true,
+ "cells": {
+  "hebrew-flash3": {
+   "task": "ocr",
+   "lang": "Hebrew",
+   "paired": true,
+   "kind": "router-test",
+   "draft_route": "3flash",
+   "routes": [
+    "3flash",
+    "3flash>opus-correct",
+    "3flash>hydrogen-low"
+   ],
+   "correctors": {
+    "3flash>opus-correct": {
+     "by": "opus"
+    },
+    "3flash>hydrogen-low": {
+     "by": "agy",
+     "model": "gemini-4-hydrogen-low"
+    }
+   },
+   "kanripo": false,
+   "served": {
+    "3flash": "served (the stored draft)",
+    "3flash>opus-correct": "this run's correction of the stored draft, not served (opus)",
+    "3flash>hydrogen-low": "this run's correction of the stored draft, not served (agy gemini-4-hydrogen-low)"
+   },
+   "pages": [
+    {
+     "page_id": "6985ce7e2d26b4d51e059559",
+     "book_id": "6985ca7194b042cd03912166",
+     "page_number": 11,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "2ad1e74d1f2cdb19",
+     "script": "print",
+     "queue_rank": 0
+    },
+    {
+     "page_id": "6988aca131474235169b9ce5",
+     "book_id": "6988a59fa4de5da34fd130e0",
+     "page_number": 16,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "37d9209772bcf3a4",
+     "script": "print",
+     "queue_rank": 1
+    },
+    {
+     "page_id": "6952e4bc77f38f6761bc7e89",
+     "book_id": "6952e4bc77f38f6761bc7db1",
+     "page_number": 216,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "1aa8d5fdb06937cd",
+     "script": "print",
+     "queue_rank": 2
+    },
+    {
+     "page_id": "6984f91b43f7dc63e24eb6e0",
+     "book_id": "6984e8507eb10d325a7aac61",
+     "page_number": 65,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "bd958ede79396c7f",
+     "script": "print",
+     "queue_rank": 3
+    },
+    {
+     "page_id": "69850e7a8ce471464f32bbdb",
+     "book_id": "6984e84e45b45b78e8d48ab4",
+     "page_number": 152,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "59bf70db157aa841",
+     "script": "print",
+     "queue_rank": 4
+    },
+    {
+     "page_id": "69b3e5b8304c1c6b39509cd7",
+     "book_id": "69b3e5b8304c1c6b39509cc0",
+     "page_number": 23,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "0f0178505b936f1c",
+     "script": "print",
+     "queue_rank": 5
+    },
+    {
+     "page_id": "69b3e5ba304c1c6b39509e22",
+     "book_id": "69b3e5ba304c1c6b39509ddb",
+     "page_number": 71,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "b456decde1d91cac",
+     "script": "print",
+     "queue_rank": 6
+    },
+    {
+     "page_id": "699f30252603e4c715f1d402",
+     "book_id": "699ef9f2c2bcb75dbdbaad92",
+     "page_number": 212,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "5f79505453728f99",
+     "script": "print",
+     "queue_rank": 7
+    },
+    {
+     "page_id": "699f7256ce8dbd2d550bd950",
+     "book_id": "699ef9fd15618a982bb1ebd9",
+     "page_number": 537,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "e17a7e73403bd2d3",
+     "script": "print",
+     "queue_rank": 8
+    },
+    {
+     "page_id": "6976ea4094eb7d465c667cc4",
+     "book_id": "6976db51097b3607ee4be2f9",
+     "page_number": 85,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "2b710117bcbad8d6",
+     "script": "print",
+     "queue_rank": 9
+    },
+    {
+     "page_id": "69c1bc068522835be846121d",
+     "book_id": "69c1bc068522835be8461209",
+     "page_number": 20,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "c2c70b00005640f2",
+     "script": "print",
+     "queue_rank": 10
+    },
+    {
+     "page_id": "69c1bb1e8522835be845d008",
+     "book_id": "69c1bb1e8522835be845cff1",
+     "page_number": 23,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "125a3258289a4fd6",
+     "script": "print",
+     "queue_rank": 11
+    },
+    {
+     "page_id": "69c1ba9b8522835be8459afa",
+     "book_id": "69c1ba9b8522835be8459ac5",
+     "page_number": 53,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "bc8bc300f51d7946",
+     "script": "print",
+     "queue_rank": 12
+    },
+    {
+     "page_id": "69c1bade8522835be845b1a5",
+     "book_id": "69c1bade8522835be845b016",
+     "page_number": 399,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "7d303302aeebedbf",
+     "script": "print",
+     "queue_rank": 13
+    },
+    {
+     "page_id": "69b525a729577f283b579f8e",
+     "book_id": "69b525a729577f283b579f0c",
+     "page_number": 130,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "a7dc66fa4c290767",
+     "script": "print",
+     "queue_rank": 14
+    },
+    {
+     "page_id": "69b3e675304c1c6b3950b217",
+     "book_id": "69b3e675304c1c6b3950b1fa",
+     "page_number": 29,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "2600caaf6511b373",
+     "script": "print",
+     "queue_rank": 15
+    },
+    {
+     "page_id": "69772a47b746cef3cc0f7759",
+     "book_id": "697711607e1d5a07ae945879",
+     "page_number": 91,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "c898078ffb879155",
+     "script": "print",
+     "queue_rank": 16
+    },
+    {
+     "page_id": "69c1ba908522835be845946d",
+     "book_id": "69c1ba908522835be845944d",
+     "page_number": 32,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "c868de686bb60a47",
+     "script": "print",
+     "queue_rank": 17
+    },
+    {
+     "page_id": "69b3e5fe304c1c6b3950ab38",
+     "book_id": "69b3e5fe304c1c6b3950aad6",
+     "page_number": 98,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "143e32ffdad27e81",
+     "script": "print",
+     "queue_rank": 18
+    },
+    {
+     "page_id": "69c1ba808522835be845912a",
+     "book_id": "69c1ba808522835be8459109",
+     "page_number": 33,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "fe441f5899cbb7c4",
+     "script": "print",
+     "queue_rank": 19
+    },
+    {
+     "page_id": "69c1bc268522835be84619b5",
+     "book_id": "69c1bc268522835be84618c7",
+     "page_number": 238,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "419d526333c981f2",
+     "script": "print",
+     "queue_rank": 20
+    },
+    {
+     "page_id": "69c1bbfe8522835be84610e6",
+     "book_id": "69c1bbfd8522835be84610bf",
+     "page_number": 39,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "79f308d32bca0167",
+     "script": "print",
+     "queue_rank": 21
+    },
+    {
+     "page_id": "69c1bb978522835be8460563",
+     "book_id": "69c1bb978522835be846051e",
+     "page_number": 69,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "9b74d46dd7846dd0",
+     "script": "print",
+     "queue_rank": 22
+    },
+    {
+     "page_id": "69b5259b2f891867c1ae3d43",
+     "book_id": "69b5259b2f891867c1ae3d2f",
+     "page_number": 20,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "c0970f5e57c84375",
+     "script": "print",
+     "queue_rank": 23
+    },
+    {
+     "page_id": "69c1bafc8522835be845c0df",
+     "book_id": "69c1bafc8522835be845bffa",
+     "page_number": 229,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "1707b7b8608e16fd",
+     "script": "print",
+     "queue_rank": 24
+    },
+    {
+     "page_id": "69b525932379d2fed6c2909f",
+     "book_id": "69b525932379d2fed6c29089",
+     "page_number": 22,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "5e651b062a88b1bf",
+     "script": "print",
+     "queue_rank": 25
+    },
+    {
+     "page_id": "69c1bb328522835be845d63d",
+     "book_id": "69c1bb328522835be845d5ff",
+     "page_number": 62,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "80e1c695ba3c7e9c",
+     "script": "print",
+     "queue_rank": 26
+    },
+    {
+     "page_id": "69b525af95677df8153c70af",
+     "book_id": "69b525af95677df8153c70aa",
+     "page_number": 5,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "fba0fdba5599bd1f",
+     "script": "print",
+     "queue_rank": 27
+    },
+    {
+     "page_id": "69b4cd3dd5b6c3815e1a505d",
+     "book_id": "69b4cd3dd5b6c3815e1a504b",
+     "page_number": 18,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "549b2b02c00a0246",
+     "script": "print",
+     "queue_rank": 28
+    },
+    {
+     "page_id": "69b4cd38d5b6c3815e1a4ed1",
+     "book_id": "69b4cd38d5b6c3815e1a4ec1",
+     "page_number": 16,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "a9f76ce5a9962769",
+     "script": "print",
+     "queue_rank": 29
+    }
+   ],
+   "frame": {
+    "rule": "repair-queue:no-route cell hebrew-flash3/print (queue built 2026-11-30T06:00Z, router table 2026-11-01-validated-7263), spare-route-test.mjs pages --n=120: one a book, most-read first; dropped: human-edited, OCR rewritten since the queue, not 3 Flash, < 300 chars",
+    "pages_from": "spare-route-test.mjs pages --cell=hebrew-flash3/print --n=120",
+    "dropped": []
+   }
+  }
+ }
+}

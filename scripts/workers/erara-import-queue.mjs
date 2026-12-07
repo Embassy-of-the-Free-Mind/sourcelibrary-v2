@@ -20,6 +20,7 @@ import * as path from 'path';
 import { fileURLToPath } from 'url';
 import { acquisitionGate, confirmClaims } from '../lib/acquire-book.mjs';
 import { initialPageCounters } from '../lib/page-counts.mjs';
+import { fetchMindingErara } from '../lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const QUEUE_FILE = path.join(__dirname, '..', 'erara-queue.txt');
@@ -71,14 +72,14 @@ function parseLine(line) {
 async function fetchMetadata(eraraId) {
   // OAI metadata
   const oaiUrl = `https://www.e-rara.ch/oai?verb=GetRecord&identifier=oai:www.e-rara.ch:${eraraId}&metadataPrefix=oai_dc`;
-  const oaiRes = await fetch(oaiUrl);
+  const oaiRes = await fetchMindingErara(oaiUrl);
   const oaiXml = oaiRes.ok ? await oaiRes.text() : '';
   const getTag = (tag) => oaiXml.match(new RegExp(`<dc:${tag}>([^<]+)<\\/dc:${tag}>`))?.[1];
   const doiMatch = oaiXml.match(/<dc:identifier>doi:([^<]+)<\/dc:identifier>/);
 
   // IIIF manifest
   const manifestUrl = `https://www.e-rara.ch/i3f/v21/${eraraId}/manifest`;
-  const manifestRes = await fetch(manifestUrl, {
+  const manifestRes = await fetchMindingErara(manifestUrl, {
     headers: {
       'User-Agent': 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)',
       'Accept': 'application/json, application/ld+json',

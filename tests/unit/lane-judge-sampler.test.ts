@@ -8,15 +8,56 @@ import fs from 'fs';
 import path from 'path';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — plain-JS module
-import { drawPages, weeklyBudget, exportScore, planPlanted, plantedBlock, PLANT_BAR, addEvidence, evidenceEntries, bookWeight, isoWeek, paceBlock, validRecord, scriptClass, rebuildInputs, PROMPT_TEMPLATE_SHA, EVIDENCE_PATH, BY_SCRIPT_PATH, LANES, FIRST_READ_CELLS, FIRST_READ_CORRECT_CELLS, FIRST_READ_ROUTE_AT4, judgeInput, promptTemplateSha, laneTask } from '../../scripts/eval/lane-judge-sampler.mjs';
+import { drawPages, flaggedCallCap, queueItems, weeklyBudget, exportScore, planPlanted, plantedBlock, PLANT_BAR, addEvidence, evidenceEntries, bookWeight, isoWeek, paceBlock, validRecord, scriptClass, rebuildInputs, PROMPT_TEMPLATE_SHA, EVIDENCE_PATH, BY_SCRIPT_PATH, LANES, FIRST_READ_CELLS, FIRST_READ_CORRECT_CELLS, FIRST_READ_ROUTE_AT4, judgeInput, promptTemplateSha, laneTask } from '../../scripts/eval/lane-judge-sampler.mjs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — plain-JS module
 import { REASON as SIKU_REASON, MODEL as SIKU_MODEL } from '../../scripts/batch/siku-translate-lane.mjs';
+import { AGY_BULK_HISTORY } from '../../scripts/lib/agy-bulk-model.mjs';
 
 type Cand = { page_id: string; book_id: string; cell: string; route: string; weight: number };
 const cands = (books: number, pagesPerBook: number, cell = 'german-lite', route = 'lite>agy-flash-low'): Cand[] =>
   Array.from({ length: books }, (_, b) => Array.from({ length: pagesPerBook }, (_, p) => ({ page_id: `${cell}-b${b}-p${p}`, book_id: `${cell}-b${b}`, cell, route, weight: 1 + (b % 5) }))).flat();
 const empty = () => ({ pagesJudged: new Set<string>(), bookPages: new Map<string, number>(), routeBooks: new Map<string, Set<string>>() });
+
+describe('the check-flag stratum under a share of the run (v3#604)', () => {
+  const seq = (xs: number[]) => { let i = 0; return () => xs[i++ % xs.length]; };
+  const rand = Array.from({ length: 6 }, (_, i) => ({ page_id: `r${i}`, route: 'x', stratum: 'random' }));
+  const flag = Array.from({ length: 50 }, (_, i) => ({ page_id: `f${i}`, route: 'x', stratum: 'flagged' }));
+
+  it('no share, or a share of 1, is no cap: the flagged stratum first and whole, as before', () => {
+    expect(flaggedCallCap(403, undefined)).toBe(Infinity);
+    expect(flaggedCallCap(403, 1)).toBe(Infinity);
+    const { items, flagged_left } = queueItems(rand, flag, { rnd: seq([0.5]) });
+    expect(items.map((x: { d: { page_id: string } }) => x.d.page_id)).toEqual([...flag, ...rand].map((d) => d.page_id));
+    expect(flagged_left).toBe(0);
+  });
+
+  it('a share caps its calls and leaves the rest of the run to the random draw', () => {
+    expect(flaggedCallCap(403, 0.1)).toBe(40);
+    expect(flaggedCallCap(403, 0)).toBe(0);
+    expect(flaggedCallCap(0, 0.1)).toBe(0);
+    expect(flaggedCallCap(Infinity, 0.1)).toBe(Infinity); // no call budget to share out: no cap, never a silent 0
+    const { items, flagged_left } = queueItems(rand, flag, { flaggedCap: 5, rnd: seq([0.5]), capRnd: seq([0.11, 0.73, 0.42, 0.9, 0.05]) });
+    const ids = items.map((x: { d: { page_id: string } }) => x.d.page_id);
+    expect(ids.filter((id: string) => id.startsWith('f'))).toHaveLength(5);
+    expect(ids.slice(5)).toEqual(rand.map((d) => d.page_id)); // every random page still queued, after the capped stratum
+    expect(flagged_left).toBe(45);
+    // The five judged are a seeded sample of the stratum, not its first five.
+    expect(ids.slice(0, 5)).not.toEqual(flag.slice(0, 5).map((d) => d.page_id));
+  });
+
+  it('counts a flagged page and its draft together against the cap', () => {
+    const withDraft = flag.slice(0, 10).map((d) => ({ ...d, draft_route: 'lite' }));
+    const { items, flagged_left } = queueItems([], withDraft, { flaggedCap: 5, draftShare: 1, rnd: seq([0]), capRnd: seq([0.3]) });
+    expect(items.map((x: { kind: string }) => x.kind)).toEqual(['item', 'draft', 'item', 'draft']);
+    expect(flagged_left).toBe(8);
+  });
+
+  it('book depth keeps the random draw first', () => {
+    const { items } = queueItems(rand, flag.slice(0, 2), { booksMode: true, rnd: seq([0.5]) });
+    expect(items[0].d.page_id).toBe('r0');
+  });
+});
 
 describe('drawPages', () => {
   it('draws at most one page per book in a run', () => {
@@ -222,6 +263,11 @@ describe('rebuildInputs', () => {
     expect(rebuildInputs({ ...rules, script_split: { on: false, waiting: 'w.json' } })).not.toContain('w.json');
   });
 
+  it('copies the typed-edition CER sources build.py opens (v3 #360: the nightly failed on typed-gt-845)', () => {
+    const rules = { inputs: {}, cells: [], typed_edition: { in_force: true, sources: [{ id: 's', score: 'scripts/eval/route-judge-6740/results/typed-gt-845/scores.json' }] } };
+    expect(rebuildInputs(rules)).toContain('scripts/eval/route-judge-6740/results/typed-gt-845/scores.json');
+  });
+
   it('reads every input the router table on disk names', () => {
     const rules = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../scripts/eval/estimator/router-table/rules.json'), 'utf8'));
     for (const p of rebuildInputs(rules)) expect(fs.existsSync(path.resolve(__dirname, '../..', p)), p).toBe(true);
@@ -333,7 +379,9 @@ describe('the first-read lane (#7701)', () => {
     const L = LANES.find((l: { lane: string }) => l.lane === 'agy-first-read-correct-7701');
     expect(L.enabled).toBe(true);
     expect(L.unread).toBeFalsy();
-    expect(L.draft_models).toEqual(['gemini-3.8-flash-low']);
+    // a first read by either bulk model: flash-low until 2026-12-01, Hydrogen low since (v3 #1472)
+    expect(L.draft_models).toEqual([...AGY_BULK_HISTORY]);
+    expect(L.draft_models).toEqual(expect.arrayContaining(['gemini-4-hydrogen-low', 'gemini-3.8-flash-low']));
     expect([L.cell('German'), L.route('German'), L.draft_route('German')]).toEqual(['german-blank', 'agy-flash-low@4>agy-flash-low-written', 'agy-flash-low@4-written']);
     expect(L.reason.test('#7701 first-read lane correction: the first read (agy-first-read-7701) corrected')).toBe(true);
     // the first-read lane's reason does not take the correction's revision rows

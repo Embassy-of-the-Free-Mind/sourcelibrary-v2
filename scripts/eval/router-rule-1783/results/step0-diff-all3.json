@@ -1,0 +1,1389 @@
+[
+ {
+  "commit": "148d35544",
+  "variant": "all3",
+  "cell": "german-tr-flash3/print",
+  "pages_waiting": 201915,
+  "base": {
+   "decision": "HOLD",
+   "route": "opus-cli",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route"
+  ],
+  "flags": [
+   "flash3: floor 2/39 (eff 2 of 39, P 0.915)",
+   "opus-cli: floor 1/46 (eff 1 of 46, P 0.6)"
+  ]
+ },
+ {
+  "commit": "148d35544",
+  "variant": "all3",
+  "cell": "italian-tr-first/unknown",
+  "pages_waiting": 2374,
+  "base": {
+   "decision": "HOLD",
+   "route": "flash-lite",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "flash-lite: floor 1/6 (eff 1 of 6, P 0.975)",
+   "agy-flash-low@4: floor 2/6 (eff 2 of 6, P 0.998)"
+  ]
+ },
+ {
+  "commit": "148d35544",
+  "variant": "all3",
+  "cell": "french-tr-first/print",
+  "pages_waiting": 12781,
+  "base": {
+   "decision": "HOLD",
+   "route": "agy-flash-low@4",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "bound"
+  ],
+  "flags": [
+   "flash-lite: floor 3/29 (eff 3 of 29, P 0.996)",
+   "agy-flash-low@4: floor 2/29 (eff 2 of 29, P 0.952)"
+  ]
+ },
+ {
+  "commit": "148d35544",
+  "variant": "all3",
+  "cell": "hebrew-flash3/manuscript",
+  "pages_waiting": 14620,
+  "base": {
+   "decision": "HOLD",
+   "route": "opus-read",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "HOLD",
+   "route": "3flash>opus",
+   "bound": "3flash>opus",
+   "hold": null
+  },
+  "changed": [
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "3flash: floor 41/48 (eff 41 of 48, P 1.0)",
+   "3flash>opus: floor 2/29 (eff 2 of 29, P 0.952)",
+   "3flash>agy-flash-low: floor 36/44 (eff 36 of 44, P 1.0)",
+   "opus-read: floor 2/44 (eff 2 of 44, P 0.878)"
+  ]
+ },
+ {
+  "commit": "1d3b4f22f",
+  "variant": "all3",
+  "cell": "latin-flash3/manuscript",
+  "pages_waiting": 76402,
+  "base": {
+   "decision": "HOLD",
+   "route": "3flash",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "HOLD",
+   "route": "3flash>opus",
+   "bound": "3flash>opus",
+   "hold": null
+  },
+  "changed": [
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "3flash: floor 5/30 (eff 5 of 30, P 1.0)",
+   "3flash: served 222/703 (P 1.0)",
+   "3flash>opus: floor 2/30 (eff 2 of 30, P 0.945)",
+   "3flash>agy-h4-low: floor 3/30 (eff 3 of 30, P 0.99)"
+  ]
+ },
+ {
+  "commit": "1d3b4f22f",
+  "variant": "all3",
+  "cell": "german-tr-flash3/print",
+  "pages_waiting": 201915,
+  "base": {
+   "decision": "HOLD",
+   "route": "opus-cli",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route"
+  ],
+  "flags": [
+   "flash3: floor 2/39 (eff 2 of 39, P 0.915)",
+   "opus-cli: floor 1/46 (eff 1 of 46, P 0.6)"
+  ]
+ },
+ {
+  "commit": "1d3b4f22f",
+  "variant": "all3",
+  "cell": "italian-tr-first/unknown",
+  "pages_waiting": 2374,
+  "base": {
+   "decision": "HOLD",
+   "route": "flash-lite",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-h4-low@1",
+   "bound": "agy-h4-low@1",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "flash-lite: floor 1/6 (eff 1 of 6, P 0.975)",
+   "agy-flash-low@4: floor 2/6 (eff 2 of 6, P 0.998)"
+  ]
+ },
+ {
+  "commit": "1d3b4f22f",
+  "variant": "all3",
+  "cell": "hebrew-flash3/manuscript",
+  "pages_waiting": 14620,
+  "base": {
+   "decision": "HOLD",
+   "route": "opus-read",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "HOLD",
+   "route": "3flash>opus",
+   "bound": "3flash>opus",
+   "hold": null
+  },
+  "changed": [
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "3flash: floor 41/48 (eff 41 of 48, P 1.0)",
+   "3flash: served 195/253 (P 1.0)",
+   "3flash>opus: floor 2/29 (eff 2 of 29, P 0.952)",
+   "3flash>agy-flash-low: floor 36/44 (eff 36 of 44, P 1.0)",
+   "opus-read: floor 2/44 (eff 2 of 44, P 0.878)"
+  ]
+ },
+ {
+  "commit": "1d3b4f22f",
+  "variant": "all3",
+  "cell": "arabic-flash3/manuscript",
+  "pages_waiting": 14395,
+  "base": {
+   "decision": "HOLD",
+   "route": "3flash",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "HOLD",
+   "route": "3flash>opus",
+   "bound": "3flash>opus",
+   "hold": null
+  },
+  "changed": [
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "3flash: floor 4/32 (eff 4 of 32, P 0.999)",
+   "3flash: served 161/590 (P 1.0)",
+   "3flash>opus: floor 2/30 (eff 2 of 30, P 0.948)",
+   "3flash>agy-h4-low: floor 4/30 (eff 4 of 30, P 0.999)"
+  ]
+ },
+ {
+  "commit": "1d3b4f22f",
+  "variant": "all3",
+  "cell": "spanish-lite/manuscript",
+  "pages_waiting": 451,
+  "base": {
+   "decision": "switch",
+   "route": "agy-flash-low-read",
+   "bound": "agy-flash-low-read",
+   "hold": "served-sample"
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low-read",
+   "bound": "agy-flash-low-read",
+   "hold": null
+  },
+  "changed": [
+   "hold"
+  ],
+  "flags": [
+   "lite: served 1/2 (P 0.98)"
+  ]
+ },
+ {
+  "commit": "2a6a08943",
+  "variant": "all3",
+  "cell": "german-tr-flash3/print",
+  "pages_waiting": 201915,
+  "base": {
+   "decision": "HOLD",
+   "route": "opus-cli",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route"
+  ],
+  "flags": [
+   "flash3: floor 2/39 (eff 2 of 39, P 0.915)",
+   "opus-cli: floor 1/46 (eff 1 of 46, P 0.6)"
+  ]
+ },
+ {
+  "commit": "2a6a08943",
+  "variant": "all3",
+  "cell": "italian-tr-first/unknown",
+  "pages_waiting": 2374,
+  "base": {
+   "decision": "HOLD",
+   "route": "flash-lite",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "flash-lite: floor 1/6 (eff 1 of 6, P 0.975)",
+   "agy-flash-low@4: floor 2/6 (eff 2 of 6, P 0.998)"
+  ]
+ },
+ {
+  "commit": "2a6a08943",
+  "variant": "all3",
+  "cell": "french-tr-first/print",
+  "pages_waiting": 12781,
+  "base": {
+   "decision": "HOLD",
+   "route": "agy-flash-low@4",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "bound"
+  ],
+  "flags": [
+   "flash-lite: floor 3/29 (eff 3 of 29, P 0.996)",
+   "agy-flash-low@4: floor 2/29 (eff 2 of 29, P 0.952)"
+  ]
+ },
+ {
+  "commit": "2a6a08943",
+  "variant": "all3",
+  "cell": "hebrew-flash3/manuscript",
+  "pages_waiting": 14620,
+  "base": {
+   "decision": "HOLD",
+   "route": "opus-read",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "HOLD",
+   "route": "3flash>opus",
+   "bound": "3flash>opus",
+   "hold": null
+  },
+  "changed": [
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "3flash: floor 41/48 (eff 41 of 48, P 1.0)",
+   "3flash>opus: floor 2/29 (eff 2 of 29, P 0.952)",
+   "3flash>agy-flash-low: floor 36/44 (eff 36 of 44, P 1.0)",
+   "opus-read: floor 2/44 (eff 2 of 44, P 0.878)"
+  ]
+ },
+ {
+  "commit": "2bd1ee25e",
+  "variant": "all3",
+  "cell": "german-tr-flash3/print",
+  "pages_waiting": 201915,
+  "base": {
+   "decision": "HOLD",
+   "route": "opus-cli",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route"
+  ],
+  "flags": [
+   "flash3: floor 2/39 (eff 2 of 39, P 0.915)",
+   "opus-cli: floor 1/46 (eff 1 of 46, P 0.6)"
+  ]
+ },
+ {
+  "commit": "2bd1ee25e",
+  "variant": "all3",
+  "cell": "italian-tr-first/unknown",
+  "pages_waiting": 2374,
+  "base": {
+   "decision": "HOLD",
+   "route": "flash-lite",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "flash-lite: floor 1/6 (eff 1 of 6, P 0.975)",
+   "agy-flash-low@4: floor 2/6 (eff 2 of 6, P 0.998)"
+  ]
+ },
+ {
+  "commit": "2bd1ee25e",
+  "variant": "all3",
+  "cell": "french-tr-first/print",
+  "pages_waiting": 12781,
+  "base": {
+   "decision": "HOLD",
+   "route": "agy-flash-low@4",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "bound"
+  ],
+  "flags": [
+   "flash-lite: floor 3/29 (eff 3 of 29, P 0.996)",
+   "agy-flash-low@4: floor 2/29 (eff 2 of 29, P 0.952)"
+  ]
+ },
+ {
+  "commit": "2bd1ee25e",
+  "variant": "all3",
+  "cell": "hebrew-flash3/manuscript",
+  "pages_waiting": 14620,
+  "base": {
+   "decision": "HOLD",
+   "route": "opus-read",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "HOLD",
+   "route": "3flash>opus",
+   "bound": "3flash>opus",
+   "hold": null
+  },
+  "changed": [
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "3flash: floor 41/48 (eff 41 of 48, P 1.0)",
+   "3flash>opus: floor 2/29 (eff 2 of 29, P 0.952)",
+   "3flash>agy-flash-low: floor 36/44 (eff 36 of 44, P 1.0)",
+   "opus-read: floor 2/44 (eff 2 of 44, P 0.878)"
+  ]
+ },
+ {
+  "commit": "31b51b4f5",
+  "variant": "all3",
+  "cell": "latin-flash3/manuscript",
+  "pages_waiting": 76402,
+  "base": {
+   "decision": "HOLD",
+   "route": "3flash",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "HOLD",
+   "route": "3flash>opus",
+   "bound": "3flash>opus",
+   "hold": null
+  },
+  "changed": [
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "3flash: floor 5/30 (eff 5 of 30, P 1.0)",
+   "3flash>opus: floor 2/30 (eff 2 of 30, P 0.945)",
+   "3flash>agy-h4-low: floor 3/30 (eff 3 of 30, P 0.99)"
+  ]
+ },
+ {
+  "commit": "31b51b4f5",
+  "variant": "all3",
+  "cell": "german-tr-flash3/print",
+  "pages_waiting": 201915,
+  "base": {
+   "decision": "HOLD",
+   "route": "opus-cli",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route"
+  ],
+  "flags": [
+   "flash3: floor 2/39 (eff 2 of 39, P 0.915)",
+   "opus-cli: floor 1/46 (eff 1 of 46, P 0.6)"
+  ]
+ },
+ {
+  "commit": "31b51b4f5",
+  "variant": "all3",
+  "cell": "italian-tr-first/unknown",
+  "pages_waiting": 2374,
+  "base": {
+   "decision": "HOLD",
+   "route": "flash-lite",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@1",
+   "bound": "agy-flash-low@1",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "flash-lite: floor 1/6 (eff 1 of 6, P 0.975)",
+   "agy-flash-low@4: floor 2/6 (eff 2 of 6, P 0.998)"
+  ]
+ },
+ {
+  "commit": "31b51b4f5",
+  "variant": "all3",
+  "cell": "hebrew-flash3/manuscript",
+  "pages_waiting": 14620,
+  "base": {
+   "decision": "HOLD",
+   "route": "opus-read",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "HOLD",
+   "route": "3flash>opus",
+   "bound": "3flash>opus",
+   "hold": null
+  },
+  "changed": [
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "3flash: floor 41/48 (eff 41 of 48, P 1.0)",
+   "3flash>opus: floor 2/29 (eff 2 of 29, P 0.952)",
+   "3flash>agy-flash-low: floor 36/44 (eff 36 of 44, P 1.0)",
+   "opus-read: floor 2/44 (eff 2 of 44, P 0.878)"
+  ]
+ },
+ {
+  "commit": "31b51b4f5",
+  "variant": "all3",
+  "cell": "arabic-flash3/manuscript",
+  "pages_waiting": 14395,
+  "base": {
+   "decision": "HOLD",
+   "route": "3flash",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "HOLD",
+   "route": "3flash>opus",
+   "bound": "3flash>opus",
+   "hold": null
+  },
+  "changed": [
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "3flash: floor 4/32 (eff 4 of 32, P 0.999)",
+   "3flash>opus: floor 2/30 (eff 2 of 30, P 0.948)",
+   "3flash>agy-h4-low: floor 4/30 (eff 4 of 30, P 0.999)"
+  ]
+ },
+ {
+  "commit": "3291e8d46",
+  "variant": "all3",
+  "cell": "german-tr-flash3/print",
+  "pages_waiting": 201915,
+  "base": {
+   "decision": "HOLD",
+   "route": "opus-cli",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route"
+  ],
+  "flags": [
+   "flash3: floor 2/39 (eff 2 of 39, P 0.915)",
+   "opus-cli: floor 1/46 (eff 1 of 46, P 0.6)"
+  ]
+ },
+ {
+  "commit": "3291e8d46",
+  "variant": "all3",
+  "cell": "italian-tr-first/unknown",
+  "pages_waiting": 2374,
+  "base": {
+   "decision": "HOLD",
+   "route": "flash-lite",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "flash-lite: floor 1/6 (eff 1 of 6, P 0.975)",
+   "agy-flash-low@4: floor 2/6 (eff 2 of 6, P 0.998)"
+  ]
+ },
+ {
+  "commit": "3291e8d46",
+  "variant": "all3",
+  "cell": "french-tr-first/print",
+  "pages_waiting": 12781,
+  "base": {
+   "decision": "HOLD",
+   "route": "agy-flash-low@4",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "bound"
+  ],
+  "flags": [
+   "flash-lite: floor 3/29 (eff 3 of 29, P 0.996)",
+   "agy-flash-low@4: floor 2/29 (eff 2 of 29, P 0.952)"
+  ]
+ },
+ {
+  "commit": "3291e8d46",
+  "variant": "all3",
+  "cell": "hebrew-flash3/manuscript",
+  "pages_waiting": 14620,
+  "base": {
+   "decision": "HOLD",
+   "route": "opus-read",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "HOLD",
+   "route": "3flash>opus",
+   "bound": "3flash>opus",
+   "hold": null
+  },
+  "changed": [
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "3flash: floor 41/48 (eff 41 of 48, P 1.0)",
+   "3flash>opus: floor 2/29 (eff 2 of 29, P 0.952)",
+   "3flash>agy-flash-low: floor 36/44 (eff 36 of 44, P 1.0)",
+   "opus-read: floor 2/44 (eff 2 of 44, P 0.878)"
+  ]
+ },
+ {
+  "commit": "3b1c4c7d9",
+  "variant": "all3",
+  "cell": "german-tr-flash3/print",
+  "pages_waiting": 201915,
+  "base": {
+   "decision": "HOLD",
+   "route": "opus-cli",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route"
+  ],
+  "flags": [
+   "flash3: floor 2/39 (eff 2 of 39, P 0.915)",
+   "opus-cli: floor 1/46 (eff 1 of 46, P 0.6)"
+  ]
+ },
+ {
+  "commit": "3b1c4c7d9",
+  "variant": "all3",
+  "cell": "italian-tr-first/unknown",
+  "pages_waiting": 2374,
+  "base": {
+   "decision": "HOLD",
+   "route": "flash-lite",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "flash-lite: floor 1/6 (eff 1 of 6, P 0.975)",
+   "agy-flash-low@4: floor 2/6 (eff 2 of 6, P 0.998)"
+  ]
+ },
+ {
+  "commit": "3b1c4c7d9",
+  "variant": "all3",
+  "cell": "french-tr-first/print",
+  "pages_waiting": 12781,
+  "base": {
+   "decision": "HOLD",
+   "route": "agy-flash-low@4",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "bound"
+  ],
+  "flags": [
+   "flash-lite: floor 3/29 (eff 3 of 29, P 0.996)",
+   "agy-flash-low@4: floor 2/29 (eff 2 of 29, P 0.952)"
+  ]
+ },
+ {
+  "commit": "3b1c4c7d9",
+  "variant": "all3",
+  "cell": "hebrew-flash3/manuscript",
+  "pages_waiting": 14620,
+  "base": {
+   "decision": "HOLD",
+   "route": "opus-read",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "HOLD",
+   "route": "3flash>opus",
+   "bound": "3flash>opus",
+   "hold": null
+  },
+  "changed": [
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "3flash: floor 41/48 (eff 41 of 48, P 1.0)",
+   "3flash>opus: floor 2/29 (eff 2 of 29, P 0.952)",
+   "3flash>agy-flash-low: floor 36/44 (eff 36 of 44, P 1.0)",
+   "opus-read: floor 2/44 (eff 2 of 44, P 0.878)"
+  ]
+ },
+ {
+  "commit": "4bf41ceeb",
+  "variant": "all3",
+  "cell": "german-tr-flash3/print",
+  "pages_waiting": 201915,
+  "base": {
+   "decision": "switch",
+   "route": "opus-cli",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "keep",
+   "route": "flash3",
+   "bound": null,
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route"
+  ],
+  "flags": [
+   "flash3: floor 2/39 (eff 2 of 39, P 0.915)",
+   "opus-cli: floor 1/46 (eff 1 of 46, P 0.6)"
+  ]
+ },
+ {
+  "commit": "4bf41ceeb",
+  "variant": "all3",
+  "cell": "french-tr-first/print",
+  "pages_waiting": 12781,
+  "base": {
+   "decision": "HOLD",
+   "route": "agy-flash-low@4",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": null,
+   "hold": null
+  },
+  "changed": [
+   "decision"
+  ],
+  "flags": [
+   "flash-lite: floor 3/29 (eff 3 of 29, P 0.996)",
+   "agy-flash-low@4: floor 2/29 (eff 2 of 29, P 0.952)"
+  ]
+ },
+ {
+  "commit": "54350363d",
+  "variant": "all3",
+  "cell": "german-tr-flash3/print",
+  "pages_waiting": 201915,
+  "base": {
+   "decision": "switch",
+   "route": "opus-cli",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "keep",
+   "route": "flash3",
+   "bound": null,
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route"
+  ],
+  "flags": [
+   "flash3: floor 2/39 (eff 2 of 39, P 0.915)",
+   "opus-cli: floor 1/46 (eff 1 of 46, P 0.6)"
+  ]
+ },
+ {
+  "commit": "54350363d",
+  "variant": "all3",
+  "cell": "french-tr-first/print",
+  "pages_waiting": 12781,
+  "base": {
+   "decision": "HOLD",
+   "route": "agy-flash-low@4",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": null,
+   "hold": null
+  },
+  "changed": [
+   "decision"
+  ],
+  "flags": [
+   "flash-lite: floor 3/29 (eff 3 of 29, P 0.996)",
+   "agy-flash-low@4: floor 2/29 (eff 2 of 29, P 0.952)"
+  ]
+ },
+ {
+  "commit": "73d02587d",
+  "variant": "all3",
+  "cell": "german-tr-flash3/print",
+  "pages_waiting": 201915,
+  "base": {
+   "decision": "HOLD",
+   "route": "opus-cli",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route"
+  ],
+  "flags": [
+   "flash3: floor 2/39 (eff 2 of 39, P 0.915)",
+   "opus-cli: floor 1/46 (eff 1 of 46, P 0.6)"
+  ]
+ },
+ {
+  "commit": "73d02587d",
+  "variant": "all3",
+  "cell": "italian-tr-first/unknown",
+  "pages_waiting": 2374,
+  "base": {
+   "decision": "HOLD",
+   "route": "flash-lite",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "flash-lite: floor 1/6 (eff 1 of 6, P 0.975)",
+   "agy-flash-low@4: floor 2/6 (eff 2 of 6, P 0.998)"
+  ]
+ },
+ {
+  "commit": "73d02587d",
+  "variant": "all3",
+  "cell": "french-tr-first/print",
+  "pages_waiting": 12781,
+  "base": {
+   "decision": "HOLD",
+   "route": "agy-flash-low@4",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "bound"
+  ],
+  "flags": [
+   "flash-lite: floor 3/29 (eff 3 of 29, P 0.996)",
+   "agy-flash-low@4: floor 2/29 (eff 2 of 29, P 0.952)"
+  ]
+ },
+ {
+  "commit": "73d02587d",
+  "variant": "all3",
+  "cell": "hebrew-flash3/manuscript",
+  "pages_waiting": 14620,
+  "base": {
+   "decision": "HOLD",
+   "route": "opus-read",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "HOLD",
+   "route": "3flash>opus",
+   "bound": "3flash>opus",
+   "hold": null
+  },
+  "changed": [
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "3flash: floor 41/48 (eff 41 of 48, P 1.0)",
+   "3flash>opus: floor 2/29 (eff 2 of 29, P 0.952)",
+   "3flash>agy-flash-low: floor 36/44 (eff 36 of 44, P 1.0)",
+   "opus-read: floor 2/44 (eff 2 of 44, P 0.878)"
+  ]
+ },
+ {
+  "commit": "986852b99",
+  "variant": "all3",
+  "cell": "german-tr-flash3/print",
+  "pages_waiting": 201915,
+  "base": {
+   "decision": "HOLD",
+   "route": "opus-cli",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route"
+  ],
+  "flags": [
+   "flash3: floor 2/39 (eff 2 of 39, P 0.915)",
+   "opus-cli: floor 1/46 (eff 1 of 46, P 0.6)"
+  ]
+ },
+ {
+  "commit": "986852b99",
+  "variant": "all3",
+  "cell": "italian-tr-first/unknown",
+  "pages_waiting": 2374,
+  "base": {
+   "decision": "HOLD",
+   "route": "flash-lite",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "flash-lite: floor 1/6 (eff 1 of 6, P 0.975)",
+   "agy-flash-low@4: floor 2/6 (eff 2 of 6, P 0.998)"
+  ]
+ },
+ {
+  "commit": "986852b99",
+  "variant": "all3",
+  "cell": "french-tr-first/print",
+  "pages_waiting": 12781,
+  "base": {
+   "decision": "HOLD",
+   "route": "agy-flash-low@4",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "bound"
+  ],
+  "flags": [
+   "flash-lite: floor 3/29 (eff 3 of 29, P 0.996)",
+   "agy-flash-low@4: floor 2/29 (eff 2 of 29, P 0.952)"
+  ]
+ },
+ {
+  "commit": "986852b99",
+  "variant": "all3",
+  "cell": "hebrew-flash3/manuscript",
+  "pages_waiting": 14620,
+  "base": {
+   "decision": "HOLD",
+   "route": "opus-read",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "HOLD",
+   "route": "3flash>opus",
+   "bound": "3flash>opus",
+   "hold": null
+  },
+  "changed": [
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "3flash: floor 41/48 (eff 41 of 48, P 1.0)",
+   "3flash>opus: floor 2/29 (eff 2 of 29, P 0.952)",
+   "3flash>agy-flash-low: floor 36/44 (eff 36 of 44, P 1.0)",
+   "opus-read: floor 2/44 (eff 2 of 44, P 0.878)"
+  ]
+ },
+ {
+  "commit": "a5a69150f",
+  "variant": "all3",
+  "cell": "german-tr-flash3/print",
+  "pages_waiting": 201915,
+  "base": {
+   "decision": "HOLD",
+   "route": "opus-cli",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": null,
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route"
+  ],
+  "flags": [
+   "flash3: floor 2/39 (eff 2 of 39, P 0.915)",
+   "opus-cli: floor 1/46 (eff 1 of 46, P 0.6)"
+  ]
+ },
+ {
+  "commit": "a5a69150f",
+  "variant": "all3",
+  "cell": "italian-tr-first/unknown",
+  "pages_waiting": 2374,
+  "base": {
+   "decision": "HOLD",
+   "route": "flash-lite",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": null,
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route"
+  ],
+  "flags": [
+   "flash-lite: floor 1/6 (eff 1 of 6, P 0.975)",
+   "agy-flash-low@4: floor 2/6 (eff 2 of 6, P 0.998)"
+  ]
+ },
+ {
+  "commit": "a5a69150f",
+  "variant": "all3",
+  "cell": "french-tr-first/print",
+  "pages_waiting": 12781,
+  "base": {
+   "decision": "HOLD",
+   "route": "agy-flash-low@4",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": null,
+   "hold": null
+  },
+  "changed": [
+   "decision"
+  ],
+  "flags": [
+   "flash-lite: floor 3/29 (eff 3 of 29, P 0.996)",
+   "agy-flash-low@4: floor 2/29 (eff 2 of 29, P 0.952)"
+  ]
+ },
+ {
+  "commit": "c6b9d6599",
+  "variant": "all3",
+  "cell": "latin-flash3/manuscript",
+  "pages_waiting": 76402,
+  "base": {
+   "decision": "HOLD",
+   "route": "3flash",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "HOLD",
+   "route": "3flash>opus",
+   "bound": "3flash>opus",
+   "hold": null
+  },
+  "changed": [
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "3flash: floor 5/30 (eff 5 of 30, P 1.0)",
+   "3flash: served 222/703 (P 1.0)",
+   "3flash>opus: floor 2/30 (eff 2 of 30, P 0.945)",
+   "3flash>agy-h4-low: floor 3/30 (eff 3 of 30, P 0.99)"
+  ]
+ },
+ {
+  "commit": "c6b9d6599",
+  "variant": "all3",
+  "cell": "german-tr-flash3/print",
+  "pages_waiting": 201915,
+  "base": {
+   "decision": "HOLD",
+   "route": "opus-cli",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low@4",
+   "bound": "agy-flash-low@4",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route"
+  ],
+  "flags": [
+   "flash3: floor 2/39 (eff 2 of 39, P 0.915)",
+   "opus-cli: floor 1/46 (eff 1 of 46, P 0.6)"
+  ]
+ },
+ {
+  "commit": "c6b9d6599",
+  "variant": "all3",
+  "cell": "italian-tr-first/unknown",
+  "pages_waiting": 2374,
+  "base": {
+   "decision": "HOLD",
+   "route": "flash-lite",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-h4-low@1",
+   "bound": "agy-h4-low@1",
+   "hold": null
+  },
+  "changed": [
+   "decision",
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "flash-lite: floor 1/6 (eff 1 of 6, P 0.975)",
+   "agy-flash-low@4: floor 2/6 (eff 2 of 6, P 0.998)"
+  ]
+ },
+ {
+  "commit": "c6b9d6599",
+  "variant": "all3",
+  "cell": "hebrew-flash3/manuscript",
+  "pages_waiting": 14620,
+  "base": {
+   "decision": "HOLD",
+   "route": "opus-read",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "HOLD",
+   "route": "3flash>opus",
+   "bound": "3flash>opus",
+   "hold": null
+  },
+  "changed": [
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "3flash: floor 41/48 (eff 41 of 48, P 1.0)",
+   "3flash: served 195/253 (P 1.0)",
+   "3flash>opus: floor 2/29 (eff 2 of 29, P 0.952)",
+   "3flash>agy-flash-low: floor 36/44 (eff 36 of 44, P 1.0)",
+   "opus-read: floor 2/44 (eff 2 of 44, P 0.878)"
+  ]
+ },
+ {
+  "commit": "c6b9d6599",
+  "variant": "all3",
+  "cell": "arabic-flash3/manuscript",
+  "pages_waiting": 14395,
+  "base": {
+   "decision": "HOLD",
+   "route": "3flash",
+   "bound": null,
+   "hold": null
+  },
+  "variant_view": {
+   "decision": "HOLD",
+   "route": "3flash>opus",
+   "bound": "3flash>opus",
+   "hold": null
+  },
+  "changed": [
+   "route",
+   "bound"
+  ],
+  "flags": [
+   "3flash: floor 4/32 (eff 4 of 32, P 0.999)",
+   "3flash: served 161/590 (P 1.0)",
+   "3flash>opus: floor 2/30 (eff 2 of 30, P 0.948)",
+   "3flash>agy-h4-low: floor 4/30 (eff 4 of 30, P 0.999)"
+  ]
+ },
+ {
+  "commit": "c6b9d6599",
+  "variant": "all3",
+  "cell": "spanish-lite/manuscript",
+  "pages_waiting": 451,
+  "base": {
+   "decision": "switch",
+   "route": "agy-flash-low-read",
+   "bound": "agy-flash-low-read",
+   "hold": "served-sample"
+  },
+  "variant_view": {
+   "decision": "switch",
+   "route": "agy-flash-low-read",
+   "bound": "agy-flash-low-read",
+   "hold": null
+  },
+  "changed": [
+   "hold"
+  ],
+  "flags": [
+   "lite: served 1/2 (P 0.98)"
+  ]
+ }
+]

@@ -11,6 +11,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 // @ts-expect-error — plain .mjs module without type declarations
 import { readerStatus, kindAgreement, seriousKinds, caughtControl, MIN_READ_SHARE } from '../../scripts/audit/convergent-audit-lib.mjs';
+import { AGY_BULK_DEFAULT } from '../../scripts/lib/agy-bulk-model.mjs';
 
 const uids = ['p000', 'p001', 'p002', 'p003'];
 
@@ -102,7 +103,7 @@ describe('convergent-audit-weekly.sh: a quota stop is retried, not scored as an 
   it('no quota trouble: one Gemini pass, then assemble and score', () => {
     const { calls } = run(0);
     // …and a review call never gets the OCR tool gate, whose denial tells the model to transcribe (#6571's default).
-    expect(calls.filter((c) => c.startsWith('cli '))).toEqual(['cli gemini-3.8-flash-low']);
+    expect(calls.filter((c) => c.startsWith('cli '))).toEqual([`cli ${AGY_BULK_DEFAULT}`]);
     expect(calls.at(-1)).toContain('convergent-audit-weekly.mjs score --run');
     expect(calls.at(-2)).toContain('cli-assemble');
   });
@@ -156,7 +157,7 @@ describe('convergent-audit-weekly.sh: a quota stop is retried, not scored as an 
     expect(after[at('repair-queue.mjs')]).toContain('--second-reads=');
     expect(after[at('second-read.mjs confirm')]).toContain('--ledger=');
     // the second read is a review (no OCR tool gate) on the second pool, not the box's default login
-    expect(after[at('cli gemini')]).toBe('cli gemini-3.8-flash-low home=/root/.agy-james');
+    expect(after[at('cli gemini')]).toBe(`cli ${AGY_BULK_DEFAULT} home=/root/.agy-james`);
     expect(after[at('loop-week.mjs')]).toContain('--post 8632');
     // reviewed pages are never scored as candidates; confirm names the second reader's family
     expect(after[at('error-zoo/pool.mjs')]).toContain('--exclude=');

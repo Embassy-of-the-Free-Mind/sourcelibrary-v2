@@ -1,0 +1,5 @@
+[
+ {"run": "spare-route-20261201-cloudlayer-ocr", "field": "ocr", "written": 14, "skipped": {}, "by": "scripts/batch/cli-ocr.mjs apply --only --by-eye (Opus correction reads, correct.mjs; by-eye rows = the blind Opus judge's acceptance, byeye-written.jsonl: 6 of the 14 needed it past the 40% shared-words floor)", "mark_stale": "spare-route-1409", "undo": "scripts/maintenance/revert-run.mjs --run-id spare-route-20261201-cloudlayer-ocr"},
+ {"run": "spare-route-20261201-cloudlayer", "field": "translation", "written": 14, "skipped": {}, "by": "scripts/batch/cli-translate.mjs read+apply, gemini-4-hydrogen-low through agy, the live row latin-cli-agy4 (14 books)", "undo": "scripts/maintenance/revert-run.mjs --run-id spare-route-20261201-cloudlayer"},
+ {"run": "contain", "field": "translation (withheld)", "written": 1, "by": "hold-pipeline-books.mjs --reason flash3-invented-1409 (1 book) + withhold-stale-translations.mjs --by-eye-pages=2", "undo": "restore-withheld-translation.mjs --book=6990689d249ce014347d6f65; hold-pipeline-books.mjs --release-held --reason flash3-invented-1409 --apply"}
+]

@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { readCardFraming } from '@/lib/collection-card-image';
-import { textRoleRank } from '@/lib/text-role';
 import { getDb } from '@/lib/mongodb';
 import { foldSimplifiedHan } from '@/lib/search/han-fold';
 
@@ -8,7 +7,8 @@ import { foldSimplifiedHan } from '@/lib/search/han-fold';
 const SEARCH_INDEX_PROJECTION = { _id: 0, book_id: 1, concepts: 1, people: 1, places: 1, keywords: 1 } as const;
 import type { BookSearchFilters } from '@/lib/atlas-search';
 import type { SearchResult } from '@/lib/api-client/types/search';
-import { searchBooksCatalog } from '@/lib/books-catalog';
+import { searchBooksCatalog, searchReadableBooksByAuthorName } from '@/lib/books-catalog';
+import { rankAndCollapseCatalogBooks } from '@/lib/search/unified-books';
 import { searchBookIds } from '@/lib/books-catalog';
 import { semanticBookSearch, semanticArtworkSearch, semanticSiteSearch, navSiteSearch, type SemanticSiteResult, type NavSiteResult } from '@/lib/semantic-search';
 import { filterVisibleArtworks } from '@/lib/artwork-visibility';
@@ -21,22 +21,47 @@ import { CLIP_URL, clipHeaders } from '@/lib/clip';
 import { getBookThumbnailUrl } from '@/lib/utils';
 import { logSearchEvent } from '@/lib/search-event-log';
 import { assessMatchQuality, coversEveryToken, namedAuthorGallery, termIsNamedPerson } from '@/lib/search/match-quality';
+import { catalogReadabilitySource, fetchTranslatedEditions, TIER_READABLE } from '@/lib/search/readable-edition';
+import { readsAs } from '@/lib/translation-completeness';
 import { collapseByWork, type WorkGroupable } from '@/lib/search/work-grouping';
 import { fetchWorkFanouts } from '@/lib/search/work-fanout';
 import { stemmedQueryRegex } from '@/lib/search/word-forms';
 import { findNameChoices, type NameChoices } from '@/lib/search/name-chooser';
-import { rankNavMatches } from '@/lib/search/site-nav';
+import { orderAuthorsByLiveBooks, rankNavMatches } from '@/lib/search/site-nav';
 import { searchCanonTexts } from '@/lib/search/canon-texts';
 import { FIRST_TRANSLATION_GATE } from '@/lib/first-translation/badge-gate';
 
 const ENTITIES_SEARCH_INDEX = 'entities_search';
 const GALLERY_SEARCH_INDEX = 'gallery_search';
 
-/** Parse year from published field — handles 3-digit years (e.g. "895") and 4-digit */
-function parsePublishedYear(published: string | undefined): number {
-  if (!published) return 9999;
-  const match = published.match(/\d{3,4}/);
-  return match ? parseInt(match[0]) : 9999;
+/** Name matches fetched before the author pages among them are re-ordered and cut to three (#1755). */
+const NAV_POOL = 20;
+
+/**
+ * Live books per author page among the name matches, keyed by the page's URL
+ * (#1755): `books.author_id` is indexed and the pool is at most NAV_POOL
+ * authors, so one small grouped count. Ordering only, never shown. Any failure
+ * leaves the map empty and the stored order stands.
+ */
+async function liveBooksByAuthorUrl(db: any, results: { url: string; page_type: string }[]): Promise<Map<string, number>> {
+  const urlById = new Map<string, string>();
+  for (const r of results) {
+    if (r.page_type !== 'author' || !r.url.startsWith('/author/')) continue;
+    try { urlById.set(decodeURIComponent(r.url.slice('/author/'.length)), r.url); } catch { /* malformed URL: no count */ }
+  }
+  const out = new Map<string, number>();
+  if (urlById.size < 2) return out;
+  try {
+    const rows = await db.collection('books').aggregate([
+      { $match: { author_id: { $in: [...urlById.keys()] }, visible: true, pages_count: { $gt: 0 } } },
+      { $group: { _id: '$author_id', n: { $sum: 1 } } },
+    ], { maxTimeMS: 800 }).toArray();
+    for (const row of rows) {
+      const url = urlById.get(row._id);
+      if (url) out.set(url, row.n);
+    }
+  } catch { /* the stored order stands */ }
+  return out;
 }
 
 export const preferredRegion = 'fra1';
@@ -222,8 +247,9 @@ export async function GET(request: NextRequest) {
 
     const emptyBooks = {
       results: [] as SearchResult[], total: 0, hasMore: false,
-      groups: [] as ReturnType<typeof collapseByWork<WorkGroupable>>['groups'],
+      groups: [] as Awaited<ReturnType<typeof searchBooks>>['groups'],
       workKeyByBookId: new Map<string, string>(),
+      unreadableIds: new Set<string>(),
     };
     const emptyIndex = { results: [] as IndexResult[], total: 0, hasMore: false };
     const emptyGallery = { results: [] as GalleryResult[], total: 0 };
@@ -274,7 +300,9 @@ export async function GET(request: NextRequest) {
     const navResultPromise = tenantId
       ? Promise.resolve(emptyNav)
       : withTimeout(
-          navSiteSearch(matchQuery, 3).then(results => ({ results })).catch((err) => {
+          navSiteSearch(matchQuery, NAV_POOL).then(async results => ({
+            results: orderAuthorsByLiveBooks(results, await liveBooksByAuthorUrl(db, results), 3),
+          })).catch((err) => {
             console.error('Site name match error:', err);
             return emptyNav;
           }),
@@ -290,7 +318,7 @@ export async function GET(request: NextRequest) {
       : withTimeout(findNameChoices(matchQuery).catch(() => null), null, 'name-chooser', 2000);
 
     const [booksResultRaw, indexResult, galleryResult, visualResult, semanticResultRaw, artworkResult, lexicalArtworkResult, collectionsResult] = await Promise.all([
-      withTimeout(searchBooks(query, limit, searchFilters, library), emptyBooks, 'books'),
+      withTimeout(searchBooks(query, limit, searchFilters, library, { tenantScoped: !!tenantId || !!tenantContext.slug || tenantContext.isEmbedded }), emptyBooks, 'books'),
       // Skip index/entity search for quoted phrases — autocomplete returns loose single-word noise
       isPhrase ? Promise.resolve(emptyIndex) : withTimeout(
         searchIndex(db, matchQuery, limit, tenantId || undefined, yearRange).catch((err) => {
@@ -427,7 +455,7 @@ export async function GET(request: NextRequest) {
 
     // `groups` / `workKeyByBookId` are internal plumbing for the collapse — they
     // carry raw catalogue rows and must never reach the wire.
-    const { groups: _bookGroups, workKeyByBookId: _bookWorkKeys, ...booksResultPublic } = booksResultRaw;
+    const { groups: _bookGroups, workKeyByBookId: _bookWorkKeys, unreadableIds: _unreadableIds, ...booksResultPublic } = booksResultRaw;
     const keywordBooks = booksResultRaw.results.map((book: any) => ({
       ...book,
       tenant_slug: tenantIdByBookId.get(book.id)
@@ -686,6 +714,29 @@ export async function GET(request: NextRequest) {
       };
     }
 
+    // "Translated edition: …" under a book row the reader cannot read, when we
+    // hold a translated edition of the same work that did not take the row (a
+    // sibling that did not match, or one the source rungs kept out). The same
+    // helper and exclusions as /api/search (#5975): one indexed query for the
+    // rows shown, none under a tenant. The card already renders it (#1755).
+    const unreadableRows = scopedBooks.results
+      .filter((r: any) => r.type === 'book' && booksResultRaw.unreadableIds.has(r.id))
+      .map((r: any) => ({ bookId: r.id as string, workId: r.work_id as string | undefined }));
+    const translatedEditions = unreadableRows.length > 0
+      ? await fetchTranslatedEditions(db, unreadableRows, {
+        tenantScoped: !!tenantId || !!tenantContext.slug || tenantContext.isEmbedded,
+      })
+      : new Map();
+    if (translatedEditions.size > 0) {
+      scopedBooks = {
+        ...scopedBooks,
+        results: scopedBooks.results.map((r: any) => {
+          const translated = translatedEditions.get(r.id);
+          return translated ? { ...r, translated_edition: translated } : r;
+        }),
+      };
+    }
+
     // Log search query (fire-and-forget) — see src/lib/search-event-log.ts
     logSearchEvent({
       request, db, query, source: 'unified',
@@ -788,10 +839,9 @@ async function searchBooks(
   limit: number,
   searchFilters: BookSearchFilters,
   library?: string,
+  opts?: { tenantScoped?: boolean },
 ) {
-  // Single Supabase query — no MongoDB round-trip
-  const books = await searchBooksCatalog(query, {
-    limit: (limit + 1) * 2,
+  const filters = {
     language: searchFilters.language,
     category: searchFilters.category,
     firstTranslation: searchFilters.isFirstTranslation,
@@ -799,40 +849,29 @@ async function searchBooks(
     library,
     yearMin: searchFilters.yearFrom,
     yearMax: searchFilters.yearTo,
-  });
+  };
+  // Single Supabase query — no MongoDB round-trip. Beside it, the readable books
+  // of the author the query names (#1755): the main query is an unordered OR
+  // capped at a few rows, so for a surname that a hundred titles also carry, the
+  // named author's readable books were often not among the rows it returned.
+  // Not under a tenant: this lane is library-wide and the tenant filter runs
+  // after the cut to `limit`, so its rows would push the reading room's own
+  // books off the page and then be dropped themselves.
+  const [matched, byAuthor] = await Promise.all([
+    searchBooksCatalog(query, { ...filters, limit: (limit + 1) * 2 }),
+    opts?.tenantScoped
+      ? Promise.resolve([])
+      : searchReadableBooksByAuthorName(query, { ...filters, limit: (limit + 1) * 2 }).catch((err: unknown) => {
+        console.warn('[unified-search] author-name lane failed:', err instanceof Error ? err.message : String(err));
+        return [];
+      }),
+  ]);
+  const seen = new Set(matched.map(b => b.id));
+  const books = [...matched, ...byAuthor.filter(b => !seen.has(b.id))];
 
-  // Canon-weighted reranking: older editions first, original language preferred
-  const stripped = /^".*"$/.test(query.trim()) ? query.trim().slice(1, -1) : query;
-  const queryLower = stripped.toLowerCase();
-  books.sort((a: any, b: any) => {
-    // 1. Title match (strongest signal)
-    const aTitle = (a.display_title || a.title || '').toLowerCase();
-    const bTitle = (b.display_title || b.title || '').toLowerCase();
-    const aTitleMatch = aTitle.includes(queryLower);
-    const bTitleMatch = bTitle.includes(queryLower);
-    if (aTitleMatch !== bTitleMatch) return aTitleMatch ? -1 : 1;
-
-    // 2. Closeness to the source (#2395): originals beat period translations
-    // beat modern translations; language is the fallback for unclassified rows.
-    const aRank = textRoleRank(a.text_role, a.language);
-    const bRank = textRoleRank(b.text_role, b.language);
-    if (aRank !== bRank) return aRank - bRank;
-
-    // 3. Older editions rank higher (earlier = closer to source)
-    const aYear = parsePublishedYear(a.published);
-    const bYear = parsePublishedYear(b.published);
-    if (aYear !== bYear) return aYear - bYear;
-
-    // 4. Quality score tie-breaker
-    return (b.quality_score || 0) - (a.quality_score || 0);
-  });
-
-  // Work-level collapse: one row per work, best-ranked edition representing it
-  // (#4300). The sort above IS the keeper choice, so this must run after it and
-  // must not reorder. `collapseByWork` also honours `duplicate_of` and folds
-  // retired work_ids into their survivor — see src/lib/search/work-grouping.ts
-  // for why `edition_key` is deliberately not a grouping key.
-  const collapsed = collapseByWork(books as WorkGroupable[]);
+  // Order, then one row per work with the readable edition representing it
+  // (#4300, #5975, #1755): src/lib/search/unified-books.ts.
+  const { collapsed, tierOf } = rankAndCollapseCatalogBooks(query, books, { tenantScoped: opts?.tenantScoped });
   const deduped = collapsed.results as any[];
 
   const hasMore = deduped.length > limit;
@@ -849,9 +888,16 @@ async function searchBooks(
     if (primaryId && shownIds.has(primaryId)) workKeyByBookId.set(primaryId as string, key);
   }
 
+  // Rows a reader cannot read yet, for the "Translated edition" link the route
+  // looks up after tenant scoping (fetchTranslatedEditions, #5975).
+  const unreadableIds = new Set<string>(
+    truncated.filter((b: any) => (tierOf.get(b.id) ?? TIER_READABLE) > TIER_READABLE).map((b: any) => b.id as string),
+  );
+
   return {
     groups: collapsed.groups,
     workKeyByBookId,
+    unreadableIds,
     results: truncated.map((b: any): SearchResult => {
       const summaryText = b.summary_text;
       return {
@@ -866,6 +912,8 @@ async function searchBooks(
         published: b.published || 'Unknown',
         page_count: b.pages_count,
         translated_count: b.pages_translated,
+        // What a reader will get (#1777): the catalogue's copy of the stored rung.
+        reads_as: readsAs(catalogReadabilitySource(b)) ?? undefined,
         has_doi: !!b.doi,
         doi: b.doi,
         categories: b.categories,

@@ -45,7 +45,32 @@ export function trackEvent(
     // (GivingSeasonBanner). Views are the denominator for its give_nav_click
     // (source=book_banner); dismissals say how many saw it and said no.
     | 'giving_banner_view'
-    | 'giving_banner_dismiss',
+    | 'giving_banner_dismiss'
+    // giving_banner_held: on a reader's book page, the banner was held
+    // back; `reason` is cookie_bar, pledged, closed_today
+    // (to 2026-12-01) or closed_recently.
+    | 'giving_banner_held'
+    // pledge_submit: a pledge was recorded from /pledge (PledgeForm), with the
+    // amount, the frequency and the banner `variant` that brought the reader.
+    // The pledge itself, with the person's name, is in the `pledges` collection;
+    // this event carries no name or email.
+    | 'pledge_submit'
+    // Page measures (#804), sent by PageMeasures: no ip or user agent is stored.
+    | 'web_vitals'
+    | 'scroll_depth'
+    // Reader clicks (#804 item 5); see analytics-event-allowlist.ts.
+    | 'read_book_click'
+    | 'pane_switch'
+    | 'contents_open'
+    | 'book_search_open'
+    // Engaged time (#850), sent by PageMeasures: `path` and `ms`; no ip or user agent is stored.
+    | 'engaged_time'
+    // Sign-in code (#1757), sent by SignInCodeEntry: the field was shown, a code
+    // was sent for checking, and it was right or not. See analytics-event-allowlist.ts.
+    | 'code_view'
+    | 'code_submit'
+    | 'code_ok'
+    | 'code_fail',
   props?: Record<string, string | number | boolean | undefined>,
 ): void {
   if (typeof window === 'undefined') return;

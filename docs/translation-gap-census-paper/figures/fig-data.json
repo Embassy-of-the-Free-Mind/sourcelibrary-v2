@@ -1,0 +1,256 @@
+{
+ "fig1_adjusted_flow_totals_1450_1700": {
+  "Latin->Greek": 112.6,
+  "Latin->French": 1030.3,
+  "Latin->Italian": 857.3,
+  "Latin->German": 1070.9,
+  "Latin->Spanish": 281.8,
+  "Latin->Dutch": 467.3,
+  "Latin->English": 669.7,
+  "Greek->Latin": 725.3,
+  "Greek->French": 195.3,
+  "Greek->Italian": 145.6,
+  "Greek->German": 55.5,
+  "Greek->Spanish": 21.7,
+  "Greek->Dutch": 27.5,
+  "Greek->English": 90.4,
+  "French->Latin": 469.3,
+  "French->Greek": 7.1,
+  "French->Italian": 575.8,
+  "French->German": 456.9,
+  "French->Spanish": 69.1,
+  "French->Dutch": 400.2,
+  "French->English": 839.0,
+  "Italian->Latin": 420.5,
+  "Italian->Greek": 4.4,
+  "Italian->French": 447.0,
+  "Italian->German": 203.9,
+  "Italian->Spanish": 177.7,
+  "Italian->Dutch": 59.1,
+  "Italian->English": 154.5,
+  "German->Latin": 455.5,
+  "German->Greek": 6.1,
+  "German->French": 109.8,
+  "German->Italian": 32.4,
+  "German->Spanish": 10.6,
+  "German->Dutch": 156.2,
+  "German->English": 36.5,
+  "Spanish->Latin": 182.9,
+  "Spanish->Greek": 0.0,
+  "Spanish->French": 247.0,
+  "Spanish->Italian": 404.5,
+  "Spanish->German": 65.7,
+  "Spanish->Dutch": 50.8,
+  "Spanish->English": 91.5,
+  "Dutch->Latin": 123.4,
+  "Dutch->Greek": 0.9,
+  "Dutch->French": 120.1,
+  "Dutch->Italian": 5.4,
+  "Dutch->German": 200.4,
+  "Dutch->Spanish": 5.4,
+  "Dutch->English": 152.7,
+  "English->Latin": 166.2,
+  "English->Greek": 0.9,
+  "English->French": 194.1,
+  "English->Italian": 19.6,
+  "English->German": 128.3,
+  "English->Spanish": 8.6,
+  "English->Dutch": 201.6
+ },
+ "fig2_share_vernacular_into_latin": {
+  "periods": [
+   "1475-1499",
+   "1500-1524",
+   "1525-1549",
+   "1550-1574",
+   "1575-1599",
+   "1600-1624",
+   "1625-1649",
+   "1650-1674",
+   "1675-1699"
+  ],
+  "raw": [
+   0.3542,
+   0.4928,
+   0.4269,
+   0.35,
+   0.2709,
+   0.2614,
+   0.2073,
+   0.2066,
+   0.1354
+  ],
+  "weighted": [
+   0.2934,
+   0.4277,
+   0.3683,
+   0.2981,
+   0.2273,
+   0.2194,
+   0.1713,
+   0.1692,
+   0.1097
+  ]
+ },
+ "fig3_pace": {
+  "Renaissance Latin, first estimate": {
+   "per_year": 22.6,
+   "ci": [
+    9.6,
+    39.5
+   ],
+   "years_to_finish": 4668
+  },
+  "Renaissance Latin, revised (n = 3,000)": {
+   "per_year": 14.9,
+   "ci": [
+    7.4,
+    24.2
+   ],
+   "years_to_finish": 7074
+  },
+  "Five vernaculars, first estimate": {
+   "per_year": 26.5,
+   "ci": [
+    11.2,
+    44.3
+   ],
+   "years_to_finish": 20414
+  },
+  "Five vernaculars, revised": {
+   "per_year": 31.9,
+   "ci": [
+    16.7,
+    49.8
+   ],
+   "years_to_finish": 16923
+  },
+  "Siku Zongmu (whole)": {
+   "per_year": 3.8,
+   "ci": [
+    2.3,
+    5.6
+   ],
+   "years_to_finish": 2592
+  }
+ },
+ "fig3_share_pct_point_lo_hi": {
+  "German": [
+   0.67,
+   0.18,
+   1.63
+  ],
+  "French": [
+   2.28,
+   1.38,
+   3.32
+  ],
+  "Italian": [
+   0.93,
+   0.42,
+   1.53
+  ],
+  "Spanish": [
+   0.56,
+   0.25,
+   0.99
+  ],
+  "Dutch": [
+   1.26,
+   0.53,
+   2.4
+  ],
+  "Latin, Renaissance-composed": [
+   1.59,
+   1.05,
+   2.18
+  ],
+  "Six European languages": [
+   1.32,
+   1.03,
+   1.68
+  ],
+  "Chinese, whole Zongmu": [
+   2.79,
+   1.82,
+   3.89
+  ],
+  "Chinese, written 1368–1700": [
+   0.0,
+   0.0,
+   0.68
+  ]
+ },
+ "fig2_periods": {
+  "vernacular_by_century_k_n": {
+   "German": {
+    "1500s": [
+     7,
+     141
+    ],
+    "1600s": [
+     1,
+     840
+    ]
+   },
+   "French": {
+    "1500s": [
+     7,
+     170
+    ],
+    "1600s": [
+     20,
+     806
+    ]
+   },
+   "Italian": {
+    "1500s": [
+     10,
+     349
+    ],
+    "1600s": [
+     6,
+     614
+    ]
+   },
+   "Spanish": {
+    "1500s": [
+     8,
+     107
+    ],
+    "1600s": [
+     8,
+     850
+    ]
+   },
+   "Dutch": {
+    "1500s": [
+     3,
+     120
+    ],
+    "1600s": [
+     7,
+     859
+    ]
+   }
+  },
+  "chinese_by_era_k_n": {
+   "pre-Song": [
+    19,
+    62
+   ],
+   "Song–Yuan": [
+    7,
+    239
+   ],
+   "Ming": [
+    0,
+    419
+   ],
+   "Qing": [
+    1,
+    273
+   ]
+  }
+ }
+}

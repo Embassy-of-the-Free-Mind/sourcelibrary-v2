@@ -2,6 +2,8 @@
  * GET /api/locus?ref=1094a8
  * GET /api/locus?work=Republic&ref=328b
  * GET /api/locus?system=bekker&ref=1447
+ * GET /api/locus?ref=Gittin 68a          (Talmud: tractate, folio, side; #745)
+ * GET /api/locus?work=Bava Metzia&ref=59
  *
  * Resolve a canonical reference — a Bekker number for Aristotle, a Stephanus
  * number for Plato — to every leaf in the library that carries it (#3661).
@@ -25,11 +27,18 @@
  * A Stephanus number without a work is genuinely ambiguous — it restarts in each
  * of the three 1578 volumes — so the response lists the candidate works rather
  * than picking one.
+ *
+ * A Talmud daf (`Gittin 68a`, Sefaria's tractate names) always needs its
+ * tractate, since the folio restarts in every one; a bare number never searches
+ * the Talmud. An amud is one side of a leaf, so only that side's leaf answers.
+ * Where one book holds two scans of the same leaf, one is returned as the
+ * witness and the other is listed under `duplicate_scans` (rule:
+ * `pickAmudWitness`).
  */
 import { NextRequest, NextResponse } from 'next/server';
 import { getReadDb } from '@/lib/mongodb';
 import { withApiAuth } from '@/lib/api-auth';
-import { parseLocusQuery, anchorsCarrying, type LocusSystem } from '@/lib/locus';
+import { parseLocusQuery, anchorsCarrying, pickAmudWitness, type LocusSystem } from '@/lib/locus';
 import { findWorkByName, findWorkByHead } from '@/lib/locus-works';
 
 interface AnchorDoc {
@@ -40,10 +49,12 @@ interface AnchorDoc {
   ref_section: string | null;
   ref_label: string;
   page_number: number;
-  basis: 'printed' | 'frame';
+  basis: 'printed' | 'frame' | 'verso-of-printed-recto';
   work_header: string | null;
   work_header_alt: string | null;
 }
+
+const SYSTEMS: LocusSystem[] = ['bekker', 'stephanus', 'talmud'];
 
 export const GET = withApiAuth(async (request: NextRequest) => {
   const { searchParams } = new URL(request.url);
@@ -61,13 +72,13 @@ export const GET = withApiAuth(async (request: NextRequest) => {
   const parsed = parseLocusQuery(workParam ? `${workParam} ${refParam}` : refParam);
   if (!parsed) {
     return NextResponse.json(
-      { error: `could not read "${refParam}" as a canonical reference. Expected forms: 1094a8, 1094a, Rep. 328b, Bekker 1447a.` },
+      { error: `could not read "${refParam}" as a canonical reference. Expected forms: 1094a8, 1094a, Rep. 328b, Bekker 1447a, Gittin 68a.` },
       { status: 400 },
     );
   }
 
   let system: LocusSystem | null =
-    systemParam === 'bekker' || systemParam === 'stephanus' ? systemParam : parsed.system;
+    (SYSTEMS as string[]).includes(systemParam) ? (systemParam as LocusSystem) : parsed.system;
 
   const workName = workParam || parsed.work;
   const work = workName ? findWorkByName(workName, system) : null;
@@ -82,6 +93,24 @@ export const GET = withApiAuth(async (request: NextRequest) => {
   }
   if (work) system = work.system;
 
+  // A daf restarts in every tractate, so a Talmud reference without one names
+  // nothing; and an amud is a or b.
+  if (system === 'talmud' && !work) {
+    return NextResponse.json(
+      { error: 'a Talmud reference needs its tractate, e.g. "Gittin 68a" or work=Bava Metzia&ref=59b' },
+      { status: 400 },
+    );
+  }
+  if (system === 'talmud' && parsed.ref.section && !'ab'.includes(parsed.ref.section)) {
+    return NextResponse.json(
+      { error: `"${parsed.ref.section}" is not a side of a folio: a Talmud amud is a or b` },
+      { status: 400 },
+    );
+  }
+  // With no system named, search the systems a bare number can belong to. A
+  // bare number is never a Talmud reference.
+  const systemFilter = system ?? { $ne: 'talmud' };
+
   const db = await getReadDb();
 
   // Which editions could answer at all. Reported on every response so an empty
@@ -89,11 +118,11 @@ export const GET = withApiAuth(async (request: NextRequest) => {
   // from "the reference does not exist", and only this list distinguishes them.
   const editions = await db
     .collection('locus_books')
-    .find(system ? { system } : {}, {
+    .find({ system: systemFilter }, {
       projection: {
         _id: 0, book_id: 1, book_slug: 1, title: 1, author: 1, year: 1, language: 1,
-        system: 1, label: 1, mechanism: 1, ref_min: 1, ref_max: 1,
-        anchors_printed: 1, anchors_frame: 1,
+        system: 1, label: 1, mechanism: 1, ref_min: 1, ref_max: 1, segments: 1,
+        anchors_printed: 1, anchors_frame: 1, anchors_verso: 1,
       },
     })
     .toArray();
@@ -109,7 +138,8 @@ export const GET = withApiAuth(async (request: NextRequest) => {
   const query: Record<string, unknown> = {
     ref_page: { $gte: parsed.ref.page - 1, $lte: parsed.ref.page + 3 },
   };
-  if (system) query.system = system;
+  query.system = systemFilter;
+  if (system === 'talmud' && work) query.work_header = work.label;
 
   const nearby = (await db
     .collection('locus_anchors')
@@ -119,7 +149,25 @@ export const GET = withApiAuth(async (request: NextRequest) => {
     .toArray()) as unknown as AnchorDoc[];
   const mechanismOf = new Map(editions.map((e) => [e.book_id as string, e.mechanism as string]));
   const carrying = new Set(anchorsCarrying(nearby, parsed.ref, (id) => mechanismOf.get(id)));
-  const anchors = nearby.filter((a) => carrying.has(a));
+  let anchors = nearby.filter((a) => carrying.has(a));
+
+  // Duplicate scans of one leaf in one book (Talmud): one witness, the rest
+  // listed. Other editions stay separate witnesses.
+  const duplicatesOf = new Map<AnchorDoc, AnchorDoc[]>();
+  if (system === 'talmud') {
+    const groups = new Map<string, AnchorDoc[]>();
+    for (const a of anchors) {
+      const g = `${a.book_id}\u0000${a.work_header}\u0000${a.ref_page}${a.ref_section ?? ''}`;
+      groups.set(g, [...(groups.get(g) ?? []), a]);
+    }
+    anchors = [];
+    for (const scans of groups.values()) {
+      const { chosen, duplicates } = pickAmudWitness(scans, nearby);
+      anchors.push(chosen);
+      if (duplicates.length) duplicatesOf.set(chosen, duplicates);
+    }
+    anchors.sort((a, b) => a.book_id.localeCompare(b.book_id) || a.page_number - b.page_number);
+  }
 
   const bookById = new Map(editions.map((e) => [e.book_id as string, e]));
 
@@ -146,6 +194,11 @@ export const GET = withApiAuth(async (request: NextRequest) => {
         running_head: a.work_header,
         url: `https://sourcelibrary.org/book/${a.book_slug || a.book_id}/page-number/${a.page_number}`,
         quote_api: `https://sourcelibrary.org/api/books/${a.book_id}/quote?page=${a.page_number}`,
+        duplicate_scans: duplicatesOf.get(a)?.map((d) => ({
+          page: d.page_number,
+          basis: d.basis,
+          url: `https://sourcelibrary.org/book/${d.book_slug || d.book_id}/page-number/${d.page_number}`,
+        })),
       };
     });
 
@@ -183,12 +236,13 @@ export const GET = withApiAuth(async (request: NextRequest) => {
 
   const distinctWorks = [...new Map(witnesses.map((w) => [w.work?.slug ?? w.running_head, w])).keys()];
   const ambiguous = !work && system === 'stephanus' && distinctWorks.length > 1;
+  const isTalmud = system === 'talmud';
   const systemsHit = [...new Set(witnesses.map((w) => w.system))];
 
   return NextResponse.json({
     query: {
       reference: parsed.ref,
-      reference_label: `${parsed.ref.page}${parsed.ref.section ?? ''}${parsed.ref.line ? `.${parsed.ref.line}` : ''}`,
+      reference_label: `${isTalmud && work ? `${work.label} ` : ''}${parsed.ref.page}${parsed.ref.section ?? ''}${parsed.ref.line ? `.${parsed.ref.line}` : ''}`,
       system: system ?? 'either',
       work: work ? { slug: work.slug, label: work.label } : null,
     },
@@ -202,16 +256,23 @@ export const GET = withApiAuth(async (request: NextRequest) => {
       sectionsFound: [...new Set(witnesses.map((w) => w.reference))],
       otherWorks: filteredOut.length,
       systemsHit,
+      talmud: isTalmud,
+      verso: witnesses.some((w) => w.basis === 'verso-of-printed-recto'),
+      duplicates: duplicatesOf.size > 0,
     }),
     // Only the editions that could answer at this reference, so an empty result
     // is readable: if this list is empty the number is outside everything we
     // hold, and if it is not, we hold the range and not the leaf.
     editions_searched: editions
-      .filter((e) => (e.ref_min as number) <= parsed.ref.page && parsed.ref.page <= (e.ref_max as number))
+      // A Talmud edition's daf range spans tractates, so for the Talmud the
+      // range says little; list the editions holding the asked tractate.
+      .filter((e) => isTalmud
+        ? (e.segments as Array<{ work_header: string }> | undefined)?.some((s) => s.work_header === work?.label)
+        : (e.ref_min as number) <= parsed.ref.page && parsed.ref.page <= (e.ref_max as number))
       .map((e) => ({
         book_id: e.book_id, edition: e.label, system: e.system, language: e.language,
         mechanism: e.mechanism, covers: [e.ref_min, e.ref_max],
-        anchors: (e.anchors_printed as number) + (e.anchors_frame as number),
+        anchors: (e.anchors_printed as number) + (e.anchors_frame as number) + ((e.anchors_verso as number) || 0),
       })),
     editions_registered: editions.length,
   });
@@ -227,6 +288,9 @@ function buildNote(o: {
   sectionsFound: string[];
   otherWorks: number;
   systemsHit: LocusSystem[];
+  talmud: boolean;
+  verso: boolean;
+  duplicates: boolean;
 }): string {
   const parts: string[] = [];
   if (o.systemsHit.length > 1) {
@@ -247,7 +311,7 @@ function buildNote(o: {
       `${o.otherWorks} leaf/leaves carry this number under a different work; see other_works_at_this_reference. At a work boundary the running head can lag by a leaf, so if the reference is near the start of the work you asked for, one of those is probably it.`,
     );
   }
-  if (o.sectionAsked && o.sectionsFound.some((r) => !r.endsWith(o.sectionAsked as string))) {
+  if (o.sectionAsked && !o.talmud && o.sectionsFound.some((r) => !r.endsWith(o.sectionAsked as string))) {
     parts.push(
       `You asked for ${o.sectionAsked} and the anchors on these leaves read ${o.sectionsFound.join(', ')}. A leaf is anchored by the reference printed at its head, the first it carries, and runs on to the next leaf's head, so a leaf anchored at an earlier section is the one your reference falls on. Read the section off it.`,
     );
@@ -262,7 +326,16 @@ function buildNote(o: {
       'Line numbers are not resolved: anchors are page- and column-level, so the witness is the right leaf and the line must be found by reading it. Use get_quote on the page.',
     );
   }
-  if (o.count) {
+  if (o.count && o.talmud) {
+    parts.push(
+      'A Talmud amud is one side of a leaf: each witness is the leaf showing that side. basis "printed" means the folio is printed on it; basis "verso-of-printed-recto" means the leaf is the unnumbered back of a recto on which the folio is printed (side b). Nothing is interpolated from page position.',
+    );
+    if (o.duplicates) {
+      parts.push(
+        'One book holds two scans of the same leaf; one is the witness, the others are under duplicate_scans. Rule: printed before verso-of-printed-recto, then the scan more of whose neighbouring pages carry the adjacent amud, then the lower page.',
+      );
+    }
+  } else if (o.count) {
     parts.push(
       'Every witness is a leaf on which this reference was printed, except where basis is "frame": those sit between two printed neighbours under a verified constant offset. Nothing is interpolated.',
     );

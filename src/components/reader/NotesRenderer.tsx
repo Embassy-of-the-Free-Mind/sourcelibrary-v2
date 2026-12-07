@@ -15,6 +15,7 @@ import { useLocale } from '@/lib/i18n';
 import { getReaderStrings } from '@/lib/reader-strings';
 import { applyNotesOff } from '@/lib/notes-off';
 import { separateTermDefinitions } from '@/lib/term-definitions';
+import { addMusicDescriptionCaveat } from '@/lib/music-description-caveat';
 import { repairLeakedMarkup } from '../../../scripts/lib/leaked-markup.mjs';
 import { BRACKETED_PARAGRAPH, INTERP_PATTERN, isLacunaMark, looksLikeImageDescription } from '../../../scripts/lib/legacy-note-syntax.mjs';
 import AiBadge from '@/components/ui/AiBadge';
@@ -548,7 +549,7 @@ function processNoteTags(text: string, showNotes: boolean): ReactNode[] {
       case 'note':
       case 'notes':
         parts.push(
-          <span key={key++} className="bg-accent-gold/15 text-accent-gold-dark px-1.5 py-0.5 rounded mx-0.5" title="Editorial note">
+          <span key={key++} data-editorial="" className="bg-accent-gold/15 text-accent-gold-dark px-1.5 py-0.5 rounded mx-0.5" title="Editorial note">
             {content}
           </span>
         );
@@ -864,7 +865,7 @@ function ColumnMarkdown({ text, showNotes, withNotes }: {
           }
           if (divClassName === 'image-description') {
             return (
-              <div className="my-4 p-4 bg-accent-gold/8 border border-accent-gold/20 rounded-lg text-stone-600 italic">
+              <div data-editorial="" className="my-4 p-4 bg-accent-gold/8 border border-accent-gold/20 rounded-lg text-stone-600 italic">
                 <span className="text-accent-rust font-medium not-italic">[Image: </span>
                 {children}
                 <span className="text-accent-rust font-medium not-italic">]</span>
@@ -877,8 +878,10 @@ function ColumnMarkdown({ text, showNotes, withNotes }: {
           <span className={spanClassName}>{children}</span>
         ),
         // XML annotation elements (TEI-aligned, new syntax)
+        // `data-editorial`: our words, not the page's. The reader's block
+        // pairing (#1283, useBlockPairing) leaves these out of the count.
         note: ({ children }: any) => showNotes ? (
-          <span className="bg-accent-gold/15 text-accent-gold-dark px-1.5 py-0.5 rounded mx-0.5" title="Editorial note">
+          <span data-editorial="" className="bg-accent-gold/15 text-accent-gold-dark px-1.5 py-0.5 rounded mx-0.5" title="Editorial note">
             {children}
           </span>
         ) : null,
@@ -947,7 +950,7 @@ function ColumnMarkdown({ text, showNotes, withNotes }: {
           </span>
         ),
         'image-desc': ({ children }: any) => showNotes ? (
-          <span className="bg-accent-gold/15 text-accent-gold-dark px-1.5 py-0.5 rounded mx-0.5 italic" title="Image description">
+          <span data-editorial="" className="bg-accent-gold/15 text-accent-gold-dark px-1.5 py-0.5 rounded mx-0.5 italic" title="Image description">
             {children}
           </span>
         ) : null,
@@ -1028,7 +1031,9 @@ export function prepareNotesMarkdown(
     !hasBodyTextOutsideNotes(withTermNotes));
   // Notes off: drop dangling vocabulary chips, keep transcribed page marks, drop
   // only the AI's commentary. One shared definition — see @/lib/notes-off.
-  const withPageMarks = showNotes ? withTermNotes : applyNotesOff(withNormalizedSpans);
+  // Notes on: an AI description of music notation carries a caveat — models cannot read
+  // notation yet and the descriptions invent pitches and melismas (music-description-caveat).
+  const withPageMarks = showNotes ? addMusicDescriptionCaveat(withTermNotes) : applyNotesOff(withNormalizedSpans);
   // On description-only pages, render the whole AI description uniformly (no half-highlighting).
   const withDescription = isDescriptionOnly && showNotes ? unwrapDescriptionNotes(withPageMarks) : withPageMarks;
   const withGreek = preprocessLatexGreek(withDescription);

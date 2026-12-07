@@ -1,0 +1,1 @@
+{"host":"gex45-1","gpu":"NVIDIA RTX PRO 4000 Blackwell SFF Edition","backend":"server","layout":0,"vllm":"0.10.2","paddle":"3.2.1","paddleocr":"3.7.0","paddlex":"3.7.2","weights_sha256":"85a479d506a11e724e7285d395c551be69f41dbc16b6342d3cacfb189aed71db","started_at":"2026-11-24T20:22:54Z"}

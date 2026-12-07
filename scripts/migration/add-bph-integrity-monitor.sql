@@ -81,8 +81,10 @@ CREATE INDEX IF NOT EXISTS idx_bph_integrity_events_unexplained
 -- which group owns it. Anything unlisted lands in 'biblio' by default, which
 -- fails LOUD (an unexplained change) rather than silent — the safe direction.
 CREATE OR REPLACE FUNCTION public.bph_row_hashes(r bph_works)
-RETURNS TABLE (biblio text, location text, notes text, identifiers text, automation text)
-LANGUAGE sql IMMUTABLE AS $$
+ RETURNS TABLE(biblio text, location text, notes text, identifiers text, automation text)
+ LANGUAGE sql
+ IMMUTABLE
+AS $function$
   SELECT
     md5(concat_ws('|',
       r.title, r.parallel_title, r.uniform_title, r.full_title,
@@ -109,7 +111,10 @@ LANGUAGE sql IMMUTABLE AS $$
     )),
     md5(concat_ws('|',
       r.ubn, r.ustc_sn::text, r.ia_identifier, r.ia_url, r.picturae_barcode,
-      r.icn_registration_number, r.uuid::text
+      r.icn_registration_number, r.uuid::text,
+      r.deleted_at::text, r.deleted_by, r.deleted_reason,
+      NULLIF(r.previous_ubns::text, '{}'),
+      r.digital_copy_url
     )),
     -- Columns owned by automation. Changes confined here are expected churn:
     -- the 6-hourly sl_book_id sync, IA matching, first-translation derivation,
@@ -131,7 +136,7 @@ LANGUAGE sql IMMUTABLE AS $$
       r.publish_scan, r.acquisition_date, r.acquisition_source, r.price,
       r.created_at::text
     ))
-$$;
+$function$;
 
 -- One pass: fingerprint every row, log what moved, update the baseline.
 -- Returns the events it just recorded so the caller can alert on them.

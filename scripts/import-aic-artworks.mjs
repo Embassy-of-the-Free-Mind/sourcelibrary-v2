@@ -17,6 +17,9 @@ import { MongoClient } from 'mongodb';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import sharp from 'sharp';
 import { makeBookDoc } from './lib/book-docs.mjs';
+import { artworkBirth, insertArtwork, ArtworkSourceError } from './lib/artwork-import.mjs';
+
+const SCRIPT = 'scripts/import-aic-artworks.mjs';
 
 const AIC_API = 'https://api.artic.edu/api/v1';
 const AIC_IIIF = 'https://www.artic.edu/iiif/2';
@@ -283,60 +286,69 @@ async function main() {
           }
         }
 
-        const doc = makeBookDoc({
-          id: generateId(),
-          slug,
-          title,
-          display_title: title,
-          author: artist,
-          language: 'Visual',
-          published: year ? String(year) : item.date_display?.match(/\d{4}/)?.[0] || '',
-          resource_type: resourceType,
-          medium: item.medium_display || '',
-          dimensions_display: item.dimensions || '',
-          thumbnail: thumbUrl,
-          thumbnail_blob: displayUrl,
-          pages_count: 1,
-          pages_ocr: 0,
-          pages_translated: 0,
-          status: 'published',
-          visible: true,
-          categories: [`Visual Art — ${resourceType.charAt(0).toUpperCase() + resourceType.slice(1)}`],
-          created_at: new Date(),
-          updated_at: new Date(),
-          commons_width: width,
-          commons_height: height,
-          commons_title: `AIC: ${title}`,
-          commons_url: `https://www.artic.edu/artworks/${item.id}`,
-          commons_full_url: iiifUrl,
-          commons_license: 'CC0 1.0',
-          commons_description: [
-            item.medium_display,
-            item.dimensions,
-            item.credit_line,
-            item.place_of_origin ? `Place of origin: ${item.place_of_origin}` : '',
-          ].filter(Boolean).join('\n'),
-          commons_categories: [
-            item.classification_title,
-            item.department_title,
-            item.style_title,
-            ...(item.subject_titles || []),
-          ].filter(Boolean),
-          image_source: {
-            provider: 'aic',
-            provider_name: 'Art Institute of Chicago',
-            source_url: `https://www.artic.edu/artworks/${item.id}`,
-            identifier: `aic-${item.id}`,
-            license: 'CC0 1.0',
-            attribution: item.credit_line || '',
-            contributing_library: 'Art Institute of Chicago',
-            access_date: new Date().toISOString(),
-          },
-          harvested_at: new Date(),
-        });
+        let birth;
+        try {
+          birth = await artworkBirth({ provider: 'aic', identifier: String(item.id), record: null, fetched_by: SCRIPT, fields: {
+            id: generateId(),
+            slug,
+            title,
+            display_title: title,
+            author: artist,
+            language: 'Visual',
+            published: year ? String(year) : item.date_display?.match(/\d{4}/)?.[0] || '',
+            resource_type: resourceType,
+            medium: item.medium_display || '',
+            dimensions_display: item.dimensions || '',
+            thumbnail: thumbUrl,
+            thumbnail_blob: displayUrl,
+            pages_count: 1,
+            pages_ocr: 0,
+            pages_translated: 0,
+            status: 'published',
+            visible: true,
+            created_at: new Date(),
+            updated_at: new Date(),
+            commons_width: width,
+            commons_height: height,
+            commons_title: `AIC: ${title}`,
+            commons_url: `https://www.artic.edu/artworks/${item.id}`,
+            commons_full_url: iiifUrl,
+            commons_license: 'CC0 1.0',
+            commons_description: [
+              item.medium_display,
+              item.dimensions,
+              item.credit_line,
+              item.place_of_origin ? `Place of origin: ${item.place_of_origin}` : '',
+            ].filter(Boolean).join('\n'),
+            commons_categories: [
+              item.classification_title,
+              item.department_title,
+              item.style_title,
+              ...(item.subject_titles || []),
+            ].filter(Boolean),
+            image_source: {
+              provider: 'aic',
+              provider_name: 'Art Institute of Chicago',
+              source_url: `https://www.artic.edu/artworks/${item.id}`,
+              identifier: `aic-${item.id}`,
+              license: 'CC0 1.0',
+              attribution: item.credit_line || '',
+              contributing_library: 'Art Institute of Chicago',
+              access_date: new Date().toISOString(),
+            },
+            harvested_at: new Date(),
+          } });
+        } catch (err) {
+          // No stored provider record, no row (#1362): skip this object, keep the run going.
+          if (!(err instanceof ArtworkSourceError)) throw err;
+          console.error(`  ✗ ${err.message}`);
+          totalErrors++;
+          continue;
+        }
+        const doc = makeBookDoc(birth.doc);
 
         try {
-          await books.insertOne(doc);
+          await insertArtwork(db, doc, birth.sourceDoc);
           console.log(`  ✓ ${slug} — ${artist} — ${title.substring(0, 50)} (${item.date_display || '?'})`);
           totalImported++;
         } catch (err) {

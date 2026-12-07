@@ -1,0 +1,21 @@
+[Unit]
+Description=Source Library reverse follower: journal -> Atlas bookstore (#346, after cutover)
+After=network-online.target
+Conflicts=sl-follower-record.service sl-follower-apply.service
+
+[Service]
+User=slfollow
+Group=slfollow
+WorkingDirectory=/opt/sl-follower
+# Source = our set, target = Atlas. LOCK_FILE is the forward applier's own default: one applier per box, either way
+Environment=SOURCE_URI_FILE=/etc/sl-mongo/self.uri TARGET_URI_FILE=/etc/sl-mongo/atlas.uri SOURCE_DB=bookstore TARGET_DB=bookstore DIRECTION=reverse APP_NAME=sl-reverse-apply JOURNAL_DIR=/var/lib/sl-reverse/journal STATE_DIR=/var/lib/sl-reverse LOCK_FILE=/var/lib/sl-follower/apply.lock
+ExecStart=/usr/bin/node --max-old-space-size=2048 /opt/sl-follower/apply.mjs
+Restart=always
+RestartSec=10
+# 2 = stopped on an event it must not guess at; 4 = refused (forward holds the lock, or source = target)
+RestartPreventExitStatus=2 4
+StandardOutput=append:/var/log/sl-follower/reverse-apply.log
+StandardError=append:/var/log/sl-follower/reverse-apply.log
+
+[Install]
+WantedBy=multi-user.target

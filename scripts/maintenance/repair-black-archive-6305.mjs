@@ -33,6 +33,7 @@ import { S3Client, GetObjectCommand, PutObjectCommand } from '@aws-sdk/client-s3
 import { generateDisplayVariants } from '../workers/lib/display-image.mjs';
 import { assertBookScopedKey } from '../lib/r2-key.mjs';
 import { preserveObjectVersion } from '../lib/r2-version.mjs';
+import { readMaster, loadStores, s3Store } from '../lib/master-read.mjs';
 
 /** The census of 2026-10-08 (#6305): black on all three sampled pages. */
 export const BOOKS = [
@@ -50,6 +51,17 @@ export async function meanOf(buffer) {
   return s.channels.reduce((n, c) => n + c.mean, 0) / s.channels.length;
 }
 
+/**
+ * The stores this script reads masters from (#1665 finding 6). R2 is the script's own client and
+ * bucket, the bucket it writes to, so R2 is never "not configured" when R2_BUCKET_NAME is unset
+ * (loadStores needs it; this script defaults it) and a read never asks a different bucket than the
+ * put writes. The Storage Box and e2 come from loadStores as on every other box.
+ */
+export function repairStores({ r2, bucket, env = process.env, load = loadStores } = {}) {
+  if (!r2 || !bucket) throw new Error('repairStores needs the R2 client and the bucket');
+  return { ...load({ env }), r2: s3Store('r2', r2, bucket) };
+}
+
 const arg = (k, d = null) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -61,7 +73,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const PUBLIC = process.env.R2_PUBLIC_URL || 'https://images.sourcelibrary.org';
   const BUCKET = process.env.R2_BUCKET_NAME || 'sourcelibrary';
   const r2 = new S3Client({ region: 'auto', endpoint: `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`, credentials: { accessKeyId: process.env.R2_ACCESS_KEY_ID, secretAccessKey: process.env.R2_SECRET_ACCESS_KEY } });
-  const get = async (key) => Buffer.from(await (await r2.send(new GetObjectCommand({ Bucket: BUCKET, Key: key }))).Body.transformToByteArray());
+  // R2, then the Storage Box, then e2 (#1637); a miss everywhere throws, naming the stores, and is noted archive_unreadable.
+  const stores = repairStores({ r2, bucket: BUCKET });
+  const get = async (key) => (await readMaster(key, { stores })).bytes;
   const put = (key, body) => r2.send(new PutObjectCommand({ Bucket: BUCKET, Key: key, Body: body, ContentType: 'image/jpeg', CacheControl: 'public, max-age=86400, s-maxage=86400' }));
   const toKey = (url) => (typeof url === 'string' && url.startsWith(`${PUBLIC}/`) ? url.slice(PUBLIC.length + 1) : null);
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

@@ -4,6 +4,9 @@ import sharp from 'sharp';
 import { storagePut } from '@/lib/storage';
 import { images } from '@/lib/api-client/images';
 import { getPageImageUrl } from '@/lib/utils';
+import { finalizeMarkedJpeg } from '@/lib/image-marks';
+import { HIRES_MAX_PX } from '@/lib/image-gate';
+import { auth } from '@/lib/auth';
 
 /**
  * GET /api/gallery/image/[id]/hires
@@ -19,7 +22,7 @@ import { getPageImageUrl } from '@/lib/utils';
  */
 
 const HIRES_WIDTH = 4000; // Max width for high-res IIIF fetch
-const HIRES_MAX_DIM = 5000; // Safety cap before cropping (memory protection)
+const HIRES_MAX_DIM = HIRES_MAX_PX; // Cap before cropping: memory, and the high-res policy (#1464)
 const HIRES_JPEG_QUALITY = 92;
 
 function upgradeIiifUrl(url: string, width: number): string {
@@ -29,7 +32,9 @@ function upgradeIiifUrl(url: string, width: number): string {
 }
 
 function hiresStorageKey(bookId: string, pageId: string, detectionIndex: number): string {
-  return `gallery/${bookId}/${pageId}-${detectionIndex}-hires.jpg`;
+  // `-marked`: before #1464 this wrote unmarked files under `-hires.jpg`; a new key makes every
+  // download regenerate through the marks instead of returning an old unmarked file.
+  return `gallery/${bookId}/${pageId}-${detectionIndex}-hires-marked.jpg`;
 }
 
 export async function GET(
@@ -67,11 +72,27 @@ export async function GET(
       return NextResponse.json({ error: 'Detection not found' }, { status: 404 });
     }
 
+    // A detection with no bbox is the whole page. A high-res whole page is a
+    // signed-in reader's (#1464 policy; red team round 2, v3 #1470): anyone
+    // could otherwise take every page of a book at 4000 px, marked. Checked
+    // before the cache, so a file someone else generated is not handed out
+    // either. Crops of an illustration stay open, like the rest of the gallery.
+    // The gallery page falls back to its standard download on a refusal.
+    if (!detection.bbox) {
+      const session = await auth().catch(() => null);
+      if (!session?.user?.id) {
+        return NextResponse.json(
+          { error: 'Sign in (free) to download a whole page in high resolution.', sign_in: 'https://sourcelibrary.org/auth/signin' },
+          { status: 401, headers: { 'Cache-Control': 'no-store' } },
+        );
+      }
+    }
+
     // Check if already cached in R2
     const storageKey = hiresStorageKey(page.book_id, pageId, detectionIndex);
     const existingUrl = detection.hires_url;
 
-    if (existingUrl) {
+    if (existingUrl && existingUrl.endsWith('-hires-marked.jpg')) {
       // Verify it's still accessible (quick HEAD check)
       try {
         const head = await fetch(existingUrl, { method: 'HEAD' });
@@ -132,9 +153,7 @@ export async function GET(
     const bbox = detection.bbox;
     if (!bbox) {
       // No bbox means the whole page is the image — just return the high-res source
-      const fullPageBuffer = await sharp(imageBuffer)
-        .jpeg({ quality: HIRES_JPEG_QUALITY, progressive: true })
-        .toBuffer();
+      const fullPageBuffer = await finalizeMarkedJpeg(imageBuffer, { quality: HIRES_JPEG_QUALITY, progressive: true });
 
       const uploaded = await storagePut(storageKey, fullPageBuffer, {
         contentType: 'image/jpeg',
@@ -177,9 +196,7 @@ export async function GET(
       pipeline = pipeline.rotate(detection.rotation);
     }
 
-    const hiresBuffer = await pipeline
-      .jpeg({ quality: HIRES_JPEG_QUALITY, progressive: true })
-      .toBuffer();
+    const hiresBuffer = await finalizeMarkedJpeg(await pipeline.toBuffer(), { quality: HIRES_JPEG_QUALITY, progressive: true });
 
     // Upload to R2
     const uploaded = await storagePut(storageKey, hiresBuffer, {

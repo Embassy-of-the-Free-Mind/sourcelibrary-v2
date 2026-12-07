@@ -1,0 +1,257 @@
+{
+ "issue": 954,
+ "date": "2026-11-26",
+ "source": "WorldCat Search API v2, brief records, English filter",
+ "works": 270,
+ "queries": 767,
+ "queries_not_200": 0,
+ "works_with_records": 218,
+ "works_with_screened_hits": 63,
+ "controls": {
+  "n": 45,
+  "found": 29,
+  "recall": 0.6444444444444445,
+  "recall_ci": [
+   0.4983581408125631,
+   0.7678091747787898
+  ],
+  "hidden_form": 3,
+  "by_language": {
+   "latin": {
+    "n": 20,
+    "found": 11
+   },
+   "italian": {
+    "n": 5,
+    "found": 5
+   },
+   "german": {
+    "n": 5,
+    "found": 5
+   },
+   "french": {
+    "n": 5,
+    "found": 4
+   },
+   "dutch": {
+    "n": 5,
+    "found": 2
+   },
+   "chinese": {
+    "n": 5,
+    "found": 2
+   }
+  }
+ },
+ "negatives": {
+  "n": 225,
+  "found": 3,
+  "uncertain": 5,
+  "rate_ci": [
+   0.004544710504418924,
+   0.03846086606114971
+  ],
+  "corrected_upper": 0.07717515359223394,
+  "by_language": {
+   "latin": {
+    "n": 100,
+    "found": 0,
+    "uncertain": 1
+   },
+   "italian": {
+    "n": 25,
+    "found": 0,
+    "uncertain": 0
+   },
+   "german": {
+    "n": 25,
+    "found": 0,
+    "uncertain": 0
+   },
+   "french": {
+    "n": 25,
+    "found": 1,
+    "uncertain": 2
+   },
+   "dutch": {
+    "n": 25,
+    "found": 2,
+    "uncertain": 0
+   },
+   "chinese": {
+    "n": 25,
+    "found": 0,
+    "uncertain": 2
+   }
+  },
+  "origin_of_found": {
+   "N": 1,
+   "V": 1,
+   "E": 1
+  },
+  "origin_N_rate": 0.0044444444444444444,
+  "origin_N_rate_ci": [
+   0.0007849848692755759,
+   0.02474124149657741
+  ],
+  "origin_N_corrected_point": 0.006896551724137931,
+  "origin_N_corrected_upper": 0.04964550484965953,
+  "finds": [
+   {
+    "key": "DU712",
+    "lang": "dutch",
+    "verdict": "translated",
+    "origin": "N",
+    "extent": "complete",
+    "form": "book",
+    "english": "Anonymous translator ('A. Marsh, typogr.', attributed to Aphra Behn), The Ten Pleasures of Marriage (London, 1682) with its second part The Confession of the New Married Couple (1683); reprinted privately for William Godwin, Inc. in 1933 and by the Navarre Society in 1922",
+    "source_url": "https://www.dbnl.org/tekst/_jaa008199601_01/_jaa008199601_01_0002.php"
+   },
+   {
+    "key": "G590",
+    "lang": "latin",
+    "verdict": "uncertain",
+    "origin": null,
+    "extent": null,
+    "form": null,
+    "english": "Anonymous (English version of a text attributed to Philips van Marnix van Sint-Aldegonde), 'The holy bull, and crusado of Rome', London: John Wolfe, 1588 (first printed at Middelburg by Richard Schilders), STC 12354",
+    "source_url": null
+   },
+   {
+    "key": "ZH0342",
+    "lang": "chinese",
+    "verdict": "uncertain",
+    "origin": null,
+    "extent": "complete",
+    "form": "book",
+    "english": "Peter Acker, Liu Chuxuan (1147-1203) and his Commentary on the Daoist Scripture Huangdi yinfu jing, Harrassowitz (Asien- und Afrika-Studien der Humboldt-Universität zu Berlin 23), 2006",
+    "source_url": "https://www.harrassowitz-verlag.de/title_3315.ahtml"
+   },
+   {
+    "key": "DU562",
+    "lang": "dutch",
+    "verdict": "translated",
+    "origin": "E",
+    "extent": "complete",
+    "form": "book",
+    "english": "George Fox (original author, not a translator), 'To all magistrates and people in Christendom, and elsewhere: to turn from the persecuting mind...', [London], 1676 (Wing; EEBO-TCP B23158). This is the English source text that the 1679 German (Amsterdam) version translates.",
+    "source_url": "https://distantreader.org/stacks/earlyprint/txt/B23158.txt"
+   },
+   {
+    "key": "FR839",
+    "lang": "french",
+    "verdict": "uncertain",
+    "origin": null,
+    "extent": null,
+    "form": null,
+    "english": "Guadalupe Translations, 'The regulations of the Abbey of Our Lady of La Trappe in the form of constitutions', 1999 (contents unverified)",
+    "source_url": "https://search.worldcat.org/oclc/297186666"
+   },
+   {
+    "key": "FR089",
+    "lang": "french",
+    "verdict": "uncertain",
+    "origin": null,
+    "extent": null,
+    "form": null,
+    "english": "If the work is Ames's Medulla: The marrow of sacred divinity, translated anonymously from the Latin, London: Edward Griffin for Henry Overton (1642) / for John Rothwell (1643). Not shown to be this work.",
+    "source_url": "https://www.grubstreetproject.net/publications/R38609"
+   },
+   {
+    "key": "FR458",
+    "lang": "french",
+    "verdict": "translated",
+    "origin": "V",
+    "extent": "excerpt",
+    "form": "other",
+    "english": "Roy J. Deferrari (tr.), The Sources of Catholic Dogma (English Denzinger), entry 'Errors (5) of Cornelius Jansen … condemned in the Constitution Cum occasione', Dz 1092–1096; Herder 1957, Loreto Publications reprint ©2002",
+    "source_url": "https://www.clerus.org/bibliaclerusonline/EN/dxe.htm"
+   },
+   {
+    "key": "ZH0872",
+    "lang": "chinese",
+    "verdict": "uncertain",
+    "origin": null,
+    "extent": null,
+    "form": null,
+    "english": "",
+    "source_url": ""
+   }
+  ]
+ },
+ "with_openalex_crossref": {
+  "controls_found_prior": 13,
+  "controls_found_either": 34,
+  "recall": 0.7555555555555555,
+  "recall_ci": [
+   0.6132661982256074,
+   0.8576452062821709
+  ],
+  "only_worldcat": [
+   "GE193",
+   "IT043",
+   "GE540",
+   "G370",
+   "IT625",
+   "FR724",
+   "G26",
+   "GE506",
+   "G683",
+   "IT161",
+   "G256",
+   "G614",
+   "FR548",
+   "GE983",
+   "DU399",
+   "FR823",
+   "G488",
+   "DU737",
+   "GE697",
+   "IT957",
+   "FR874"
+  ],
+  "only_prior": [
+   "DU523",
+   "FR666",
+   "ZH0974",
+   "ZH0323",
+   "G522"
+  ],
+  "negatives_found_either": 3,
+  "rate_ci": [
+   0.004544710504418924,
+   0.03846086606114971
+  ],
+  "corrected_upper": 0.06271479852049629,
+  "origin_N_corrected_point": 0.0058823529411764705,
+  "origin_N_corrected_upper": 0.040343396665530294
+ },
+ "headline_frame_strata": {
+  "languages": [
+   "latin",
+   "italian",
+   "german",
+   "french",
+   "dutch"
+  ],
+  "not_probed": [
+   "spanish"
+  ],
+  "controls": 40,
+  "controls_found_either": 30,
+  "recall": 0.75,
+  "recall_ci": [
+   0.5980603845146479,
+   0.8581288142561201
+  ],
+  "negatives": 200,
+  "origin_N_found": 1,
+  "origin_N_rate_ci": [
+   0.0008831687058453754,
+   0.02777370469642793
+  ],
+  "origin_N_corrected_point": 0.006666666666666667,
+  "origin_N_corrected_upper": 0.046439632879157346,
+  "assumes": "the probes find hidden translations as often as they found the known ones; uncertain verdicts count as not found; strata pooled without weights"
+ }
+}

@@ -1,0 +1,554 @@
+{
+ "about": "Sample recents (works whose first complete or substantial English translation is 1980–2025) from the three random samples, and whether the #787 enumeration E holds that same translation. in_E judged by hand against the enumeration's rows (author/title search, then the edition); E_row names the row. Latin: #2684 paper consensus rows with a year in gap-validation-translation-years.json, unit = 1/k (k = clusters holding the work, flash-lite cluster audit). Vernacular: #783 confirmed N positives. Chinese: #784 N positives over the whole Zongmu (none fall in the Ming–early Qing window).",
+ "strata": {
+  "latin": {
+   "frame": "USTC Latin clusters first printed 1480–1620, Renaissance-composed works",
+   "untranslated": 105616,
+   "untranslated_source": "gap-validation-counts.json paper/window works_ren − works_ren_translated",
+   "substrata": [
+    {
+     "name": "T",
+     "pool": 6744,
+     "n": 300,
+     "units": [
+      {
+       "key": "T89",
+       "year": 1985,
+       "unit": 0.16666666666666666,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "k": 6,
+       "author": null
+      },
+      {
+       "key": "T100",
+       "year": 2020,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "k": 1,
+       "author": null
+      },
+      {
+       "key": "T109",
+       "year": 1993,
+       "unit": 0.5,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "k": 2,
+       "author": null
+      },
+      {
+       "key": "T147",
+       "year": 2006,
+       "unit": 0.08333333333333333,
+       "in_E": true,
+       "E_row": "E0689",
+       "note": null,
+       "k": 12,
+       "author": null
+      },
+      {
+       "key": "T150",
+       "year": 2003,
+       "unit": 0.2,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "k": 5,
+       "author": null
+      },
+      {
+       "key": "T172",
+       "year": 2020,
+       "unit": 0.1,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "k": 10,
+       "author": null
+      },
+      {
+       "key": "T190",
+       "year": 2004,
+       "unit": 0.1,
+       "in_E": true,
+       "E_row": "E0494",
+       "note": null,
+       "k": 10,
+       "author": null
+      },
+      {
+       "key": "T192",
+       "year": 1997,
+       "unit": 0.08333333333333333,
+       "in_E": false,
+       "E_row": null,
+       "note": "E0483 (ITRL 2002, Copenhaver) has the work, but the 1997 first translation (Weiss & Pérez) is not in E",
+       "k": 12,
+       "author": null
+      },
+      {
+       "key": "T218",
+       "year": 2007,
+       "unit": 0.1111111111111111,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "k": 9,
+       "author": null
+      },
+      {
+       "key": "T268",
+       "year": 2002,
+       "unit": 0.14285714285714285,
+       "in_E": false,
+       "E_row": null,
+       "note": "E0713 is Renaissance Aesopic fables by other authors, not this edition",
+       "k": 7,
+       "author": null
+      },
+      {
+       "key": "T294",
+       "year": 2017,
+       "unit": 0.16666666666666666,
+       "in_E": true,
+       "E_row": "E0195",
+       "note": "sample year 2017 = CWE 30 Adagiorum collectanea",
+       "k": 6,
+       "author": null
+      }
+     ]
+    },
+    {
+     "name": "G",
+     "pool": 158737,
+     "n": 700,
+     "units": [
+      {
+       "key": "G118",
+       "year": 1988,
+       "unit": 0.5,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "k": 2,
+       "author": null
+      },
+      {
+       "key": "G231",
+       "year": 2002,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "k": 1,
+       "author": null
+      },
+      {
+       "key": "G281",
+       "year": 1990,
+       "unit": 0.5,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "k": 2,
+       "author": null
+      },
+      {
+       "key": "G501",
+       "year": 2021,
+       "unit": 0.5,
+       "in_E": false,
+       "E_row": null,
+       "note": "E0062 is Melanchthon orations, not Corpus disserendi",
+       "k": 2,
+       "author": null
+      },
+      {
+       "key": "G637",
+       "year": 2009,
+       "unit": 0.5,
+       "in_E": false,
+       "E_row": null,
+       "note": "E0052 Conciliarism and Papalism is a different text",
+       "k": 2,
+       "author": null
+      },
+      {
+       "key": "G640",
+       "year": 2007,
+       "unit": 0.5,
+       "in_E": false,
+       "E_row": null,
+       "note": "E0250 is Erasmus De contemptu mundi, a different work",
+       "k": 2,
+       "author": null
+      },
+      {
+       "key": "G643",
+       "year": 2023,
+       "unit": 0.5,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "k": 2,
+       "author": null
+      }
+     ]
+    }
+   ]
+  },
+  "vernacular": {
+   "frame": "#783 phase-11 works, de/fr/it/es/nl, first printed 1400–1700, composed in the language (N)",
+   "untranslated": 540271,
+   "untranslated_source": "frames 548,878 − capture-adjusted N 8,607 (#783); an upper bound",
+   "substrata": [
+    {
+     "name": "german",
+     "pool": 221931,
+     "n": 998,
+     "units": [
+      {
+       "key": "GE540",
+       "year": 2014,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "author": "Spangenberg, Johann",
+       "title": "Auslegunge der Episteln und Evangelien, auff alle sontag und fürnembsten Fest, d"
+      },
+      {
+       "key": "GE736",
+       "year": 2011,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": "E0122 is a different Karlstadt text",
+       "author": "Karlstadt, Andreas",
+       "title": "Wider die alte und newe papistische Messen. || Wider die alte und neüwe papistis"
+      }
+     ]
+    },
+    {
+     "name": "french",
+     "pool": 124168,
+     "n": 990,
+     "units": [
+      {
+       "key": "FR621",
+       "year": 2025,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "author": "Bar, Catherine de",
+       "title": "Le Véritable esprit des religieuses adoratrices perpétuelles du Très-Saint-Sacre"
+      },
+      {
+       "key": "FR628",
+       "year": 2017,
+       "unit": 1.0,
+       "in_E": true,
+       "E_row": "E0854",
+       "note": null,
+       "author": "Bourgeois, Louise",
+       "title": "Observations diverses sur la stérilité || Observations diverses... par L. Bourge"
+      },
+      {
+       "key": "FR807",
+       "year": 2006,
+       "unit": 1.0,
+       "in_E": true,
+       "E_row": "E0786",
+       "note": null,
+       "author": "",
+       "title": "Le levain du calvinisme ou commencement de l'heresie de Geneve. Composé par reve"
+      }
+     ]
+    },
+    {
+     "name": "italian",
+     "pool": 68819,
+     "n": 979,
+     "units": [
+      {
+       "key": "IT016",
+       "year": 1995,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "author": "Merici, Angela",
+       "title": "Regola della nova Compagnia di santa Orsola di Brescia"
+      },
+      {
+       "key": "IT024",
+       "year": 2013,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "author": "Lomazzo, Giovanni Paolo",
+       "title": "Idea del tempio della pittura di Giovanni Paolo Lomazzo pittore. Nella quale egl"
+      },
+      {
+       "key": "IT110",
+       "year": 2012,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": "E0696 is Alberto Alfieri, a different author",
+       "author": "Alfieri, Francesco Ferdinando",
+       "title": "Lo Spadone di Francesco Alfieri maestro d'arme dell'illustrissima Academia Delia"
+      },
+      {
+       "key": "IT427",
+       "year": 1987,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "author": "Carini Motta, Fabrizio",
+       "title": "Trattato sopra la struttura de theatri, e scene, che à nostri giorni si costuman"
+      },
+      {
+       "key": "IT595",
+       "year": 2017,
+       "unit": 1.0,
+       "in_E": true,
+       "E_row": "E0728",
+       "note": null,
+       "author": "Burchiello",
+       "title": "Sonetti del Burchiello"
+      },
+      {
+       "key": "IT625",
+       "year": 2011,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "author": "Gesualdo, Carlo",
+       "title": "Madrigali a cinque voci libro terzo novamente ristampato"
+      },
+      {
+       "key": "IT767",
+       "year": 2018,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "author": "Bovicelli, Giovanni Battista",
+       "title": "Regole, passaggi di musica, madriagali, e motetti passeggiati"
+      }
+     ]
+    },
+    {
+     "name": "spanish",
+     "pool": 59582,
+     "n": 994,
+     "units": []
+    },
+    {
+     "name": "dutch",
+     "pool": 74378,
+     "n": 995,
+     "units": [
+      {
+       "key": "DU895",
+       "year": 2004,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "author": "",
+       "title": "Beknopt verhael van de wonderlyke veranderingen voorgevallen in't koningryck van"
+      },
+      {
+       "key": "DU920",
+       "year": 2007,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "author": "Enden, Franciscus van den",
+       "title": "Vrye politĳke stellingen, en consideratien van staat. Het eerste deel"
+      }
+     ]
+    }
+   ]
+  },
+  "chinese": {
+   "frame": "Siku Quanshu Zongmu, 10,254 entries, any era (#784)",
+   "untranslated": 9968,
+   "untranslated_source": "10,254 − 286 capture-adjusted (#784)",
+   "substrata": [
+    {
+     "name": "zongmu",
+     "pool": 10254,
+     "n": 995,
+     "units": [
+      {
+       "key": "ZH0011",
+       "year": 2005,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "title": "畫鑒"
+      },
+      {
+       "key": "ZH0023",
+       "year": 2023,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "title": "史通"
+      },
+      {
+       "key": "ZH0085",
+       "year": 2019,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "title": "宣和畫譜"
+      },
+      {
+       "key": "ZH0148",
+       "year": 1991,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "title": "家禮"
+      },
+      {
+       "key": "ZH0207",
+       "year": 2022,
+       "unit": 1.0,
+       "in_E": true,
+       "E_row": "E0116",
+       "note": null,
+       "title": "莊子注"
+      },
+      {
+       "key": "ZH0210",
+       "year": 2024,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "title": "東京夢華錄"
+      },
+      {
+       "key": "ZH0357",
+       "year": 1996,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "title": "周髀算經"
+      },
+      {
+       "key": "ZH0443",
+       "year": 1982,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "title": "玉台新詠"
+      },
+      {
+       "key": "ZH0587",
+       "year": 2014,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "title": "教坊記"
+      },
+      {
+       "key": "ZH0605",
+       "year": 2010,
+       "unit": 1.0,
+       "in_E": true,
+       "E_row": "E0100",
+       "note": null,
+       "title": "淮南子"
+      },
+      {
+       "key": "ZH0609",
+       "year": 1989,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "title": "孔叢子"
+      },
+      {
+       "key": "ZH0728",
+       "year": 2025,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "title": "大戴禮記"
+      },
+      {
+       "key": "ZH0739",
+       "year": 1993,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "title": "太玄經"
+      },
+      {
+       "key": "ZH0799",
+       "year": 2025,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "title": "尚書大傳"
+      },
+      {
+       "key": "ZH0806",
+       "year": 1989,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "title": "宋朝名畫評"
+      },
+      {
+       "key": "ZH0903",
+       "year": 2021,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "title": "麟台故事"
+      },
+      {
+       "key": "ZH0963",
+       "year": 1996,
+       "unit": 1.0,
+       "in_E": false,
+       "E_row": null,
+       "note": null,
+       "title": "帝範"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

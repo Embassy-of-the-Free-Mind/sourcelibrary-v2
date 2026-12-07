@@ -27,6 +27,11 @@
  *            listed in qa-flagged.jsonl), revisions first, write with provenance, stamp
  *            `translation_stale`, recount, sweep_log + book_events. Dry unless --apply. Hold kept.
  *   status   what the files say: books, pages planned / read / written / skipped, QA flag rate.
+ *   resolve  re-pick the image URL of the next unread planned pages (priority.txt order, --limit-pages N, default
+ *            60000) with getPageSource(), so a page archived to R2 after it was planned is read from R2, not from
+ *            the source (2026-11-18: 1.64M zh-shi-ji-8053 pages were archived but planned on archive.org). The GPU
+ *            task runs it before each chunk's manifest; apply stamps `ocr.image` from the same plan URL. Reads
+ *            Mongo, rewrites plan files only.
  *
  * No Gemini call anywhere. Every Mongo walk `.toArray()`s before slow work.
  *
@@ -426,7 +431,45 @@ export function laneStatus(dir = DIR) {
 }
 function status() { console.log(JSON.stringify(laneStatus(), null, 1)); }
 
-const CMDS = { dedup, plan, apply, status };
+async function resolve() {
+  const cap = Number(arg('--limit-pages', 60000)) || 60000;
+  const priFile = path.join(DIR, 'priority.txt');
+  const pri = fs.existsSync(priFile) ? fs.readFileSync(priFile, 'utf8').split('\n').map((s) => s.trim()).filter(Boolean) : [];
+  const rank = new Map(pri.map((b, i) => [b, i]));
+  const files = fs.readdirSync(F.planDir).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5))
+    .sort((a, b) => (rank.get(a) ?? rank.size) - (rank.get(b) ?? rank.size) || (a < b ? -1 : a > b ? 1 : 0));
+  // the books the next chunks reach, in the order the task's manifest lists them
+  const want = []; let pages = 0;
+  for (const bid of files) {
+    if (pages >= cap) break;
+    const p = readJson(planFile(bid), null); if (!p) continue;
+    const left = p.pages.filter((r) => !fs.existsSync(outTxt(bid, r.pn)) && !fs.existsSync(outErr(bid, r.pn)));
+    if (!left.length) continue;
+    want.push(bid); pages += left.length;
+  }
+  const t = { books: want.length, pages, changed: 0, to_r2: 0, no_image: 0 };
+  await withMongo(async (db) => {
+    for (let i = 0; i < want.length; i += 50) {
+      const ids = want.slice(i, i + 50);
+      const docs = await db.collection('pages').find({ book_id: { $in: ids }, page_number: { $gt: 0 } }, { projection: {
+        id: 1, book_id: 1, photo: 1, archived_photo: 1, cropped_photo: 1, enhanced_photo: 1, photo_original: 1, split_from_spread: 1 } }).toArray();
+      const byId = new Map(docs.map((d) => [d.id, d]));
+      for (const bid of ids) {
+        const p = readJson(planFile(bid), null); let n = 0;
+        for (const r of p.pages) {
+          if (fs.existsSync(outTxt(bid, r.pn)) || fs.existsSync(outErr(bid, r.pn))) continue;   // read already: its URL is its provenance
+          const d = byId.get(r.pid); const src = d ? getPageSource(d) : null;
+          if (!src) { t.no_image++; continue; }
+          if (src !== r.src) { if (/images\.sourcelibrary\.org/.test(src)) t.to_r2++; r.src = src; n++; }
+        }
+        if (n) { const tmp = `${planFile(bid)}.tmp`; fs.writeFileSync(tmp, JSON.stringify(p)); fs.renameSync(tmp, planFile(bid)); t.changed += n; }
+      }
+    }
+  }, { timeoutMs: 900000 });
+  log(`RESOLVE ${JSON.stringify(t)}`);
+}
+
+const CMDS = { dedup, plan, apply, status, resolve };
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname;
 if (isMain) {
   if (!CMDS[CMD]) { console.error(`usage: paddle-zh-lane.mjs ${Object.keys(CMDS).join('|')} [options]`); process.exit(1); }

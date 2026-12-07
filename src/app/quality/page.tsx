@@ -9,8 +9,13 @@ import judgeCal from '../../../scripts/eval/judge-cal-7866bar-7263/results/score
 import threeWay from '../../../scripts/eval/judge-cal-7866bar-7263/results/three-way.json';
 import { LEAF, leafHref, PROSE_AS_OF, WAYS } from './content';
 import zoo from '../../../scripts/eval/error-zoo/site-2026-11-11.json';
+import countRules from '../../../scripts/eval/error-zoo/count-rules-2026-11-24.json';
+import heatCells from '../../../scripts/eval/error-zoo/heat-cells-2026-11-11.json';
+import testSet from '@/data/test-set-264.json';
+import pageErrors from '@/data/page-errors.json';
+import errorExamples from './error-examples.json';
 import ErrorHeatGrid from './ErrorHeatGrid';
-import { MIN_BOOKS, MIN_PAGES, DEFECT_STEP_BOUNDS } from '@/lib/error-zoo-heat';
+import { MIN_BOOKS, MIN_PAGES, DEFECT_STEP_BOUNDS, testSetAnchors } from '@/lib/error-zoo-heat';
 
 
 // The Quality Center (#5918): one question for a reader — how far can I trust the text on a page here,
@@ -51,6 +56,8 @@ const printPer1k = corpusPrint.per_1k;
 
 /** #7263's typed-edition rate, on the same un-normalised basis as the by-language rates: the reference line there. */
 const humanPer1k = judgeCal.human_arm.flagged_per_1k;
+// Heat-map squares -> their router cells (#1354): each cell links to the test-set group that lists it.
+const HEAT_CELL_LINKS = new Map([...testSetAnchors(testSet.cells)].map(([cell, a]) => [cell, `/quality/test-set#${a}`]));
 
 /**
  * Three readings of the same pages (#7941): the Internet Archive's OCR, ours, and a human-typed edition, each put
@@ -112,25 +119,50 @@ const SCRIPT_ROWS = [['print', 'Print'], ['manuscript', 'Manuscript']]
   .filter(([k]) => scripts[k])
   .map(([k, label]) => ({ key: k, label, ...scripts[k] }));
 
-/** Share of all tagged defects that are one word read as another. */
-const misread = servedGrades.defect_classes.find(c => c.class === 'O6');
-const misreadShare = misread ? misread.total / servedGrades.defect_totals.all : 0;
-
-/** Three defects, each confirmed by eye against the page image on 2 November 2026 (see /quality/record). */
-const EXAMPLE_PICKS: [string, string][] = [
-  ['O6', '故吉觀順'],
-  ['O7', 'two hundred .'],
-  ['O1', 'ACen Wad'],
-];
-const SEVERITY: Record<string, string> = {
-  wrong_text: 'Not what the page says',
-  misleads: 'Changes the sense',
-  cosmetic: 'Changes nothing',
+/* ── what goes wrong, by kind (#811) ──
+   The ten-page check since 21 November 2026 grades every difference it notes with the scan open (critical / major /
+   minor, sure or unsure; scripts/lib/severity-rubric.mjs). A difference is COUNTED as an error when it is critical and
+   sure. Tallies: `classes.v3` in count-rules-2026-11-24.json (scripts/eval/error-zoo/count-rules.py), the uniform
+   sample only. Kind names are the taxonomy's own (src/data/page-errors.json); the check files what fits no kind under
+   E1/E2 (scripts/lib/review-vocabulary.mjs: "other"). */
+type KindTally = { class: string | null; findings: number; sure_critical?: number; minor?: number };
+const KIND_NAME: Record<string, string> = Object.fromEntries(pageErrors.classes.map(c => [c.id, c.name]));
+const OTHER_KINDS = new Set(['E1', 'E2']);
+const KIND_MIN_FINDINGS = 100;
+const kindTotals = (() => {
+  const by = new Map<string, { found: number; counted: number; minor: number }>();
+  for (const c of countRules.classes.v3 as KindTally[]) {
+    const k = c.class && KIND_NAME[c.class] && !OTHER_KINDS.has(c.class) ? c.class : 'other';
+    const row = by.get(k) ?? { found: 0, counted: 0, minor: 0 };
+    row.found += c.findings; row.counted += c.sure_critical ?? 0; row.minor += c.minor ?? 0;
+    by.set(k, row);
+  }
+  return by;
+})();
+const kindAll = [...kindTotals.values()].reduce((a, r) => ({ found: a.found + r.found, counted: a.counted + r.counted, minor: a.minor + r.minor }), { found: 0, counted: 0, minor: 0 });
+const kindRows = [...kindTotals.entries()]
+  .filter(([k, r]) => k !== 'other' && r.found >= KIND_MIN_FINDINGS)
+  .sort((a, b) => b[1].found - a[1].found)
+  .map(([k, r]) => ({ key: k, name: KIND_NAME[k], ...r }));
+const kindRest = (() => {
+  const shown = kindRows.reduce((a, r) => ({ found: a.found + r.found, counted: a.counted + r.counted }), { found: 0, counted: 0 });
+  const other = kindTotals.get('other') ?? { found: 0, counted: 0, minor: 0 };
+  return {
+    other,
+    smaller: { kinds: [...kindTotals.keys()].filter(k => k !== 'other').length - kindRows.length, found: kindAll.found - shown.found - other.found, counted: kindAll.counted - shown.counted - other.counted },
+  };
+})();
+const kindSample = countRules.overall.v3;
+/** The same kind of book under the older label and the newer grades (count-rules.py `same_cell`, transcription):
+    `either` is critical or major, `now` is critical and sure, the counted error. */
+const sameCell = (cell: string) => {
+  const c = countRules.same_cell.find(x => x.cell === cell);
+  return c ? { old: c.v2.old.transcription, oldBooks: c.v2.books, either: c.v3.critical_major.transcription, now: c.v3.sure_critical.transcription, nowBooks: c.v3.books } : null;
 };
-const examples = EXAMPLE_PICKS.map(([k, prefix]) => {
-  const c = servedGrades.defect_classes.find(x => x.class === k);
-  return c?.examples.find(x => x.quote.startsWith(prefix)) ?? null;
-}).filter((e): e is NonNullable<typeof e> => e != null);
+const latinPrint = sameCell('Latin/print');
+const germanPrint = sameCell('German/print');
+const countedExamples = errorExamples.examples.filter(e => e.counted);
+const uncountedExamples = errorExamples.examples.filter(e => !e.counted);
 
 /** The blind re-read of the reviewer's `misleads` flags: how many were read again, and how many were not errors. */
 const misleadsRow = (servedGrades.reread.note as unknown as { misleads: Record<string, number> }).misleads;
@@ -252,6 +284,27 @@ function GradeLine({ c }: { c: GradeCell | undefined }) {
         {c.books} books · A or B {pct(goodShare(c))}
       </span>
     </>
+  );
+}
+
+type ErrorExampleData = (typeof errorExamples.examples)[number];
+/** One difference the check noted: what the page says, what we serve, and the kind (#811). Same card as before. */
+function ErrorExample({ e }: { e: ErrorExampleData }) {
+  return (
+    <div className="rounded-sm border border-stone-200 bg-white px-4 py-3">
+      <div className="text-xs uppercase tracking-wider text-stone-500 mb-1.5">
+        {e.language}{e.year ? `, ${e.year}` : ''} · {KIND_NAME[e.kind] ?? e.kind}
+      </div>
+      <p className="font-mono text-sm text-stone-900 mb-1 break-words">
+        The page: {e.page_says}
+        {e.we_serve && <><br />Our transcription: {e.we_serve}</>}
+        {e.english && <><br />Our English: {e.english}</>}
+      </p>
+      <p className="text-[0.95rem] text-stone-700">{e.what}</p>
+      <p className="text-xs text-stone-500 mt-1.5">
+        <A href={`/book/${e.book}?page=${e.page}`}>{e.title}, page {e.page}</A>
+      </p>
+    </div>
   );
 }
 
@@ -676,13 +729,23 @@ export default function QualityCenterPage() {
           <p className="mb-5">
             The charts above split the library one way at a time. This map crosses the two, in the measure the language
             chart above uses: errors that change the sense, per 1,000 words. Spelling, abbreviations and punctuation are not
-            counted. It draws on two more checks of pages chosen at random, each read by an AI reviewer beside the
-            photograph: {n(zoo.defects.n_pages)} pages from {n(zoo.defects.n_books)} books, read by {longDate(zoo.built)}.
+            counted. It draws on two more checks, each read by an AI reviewer beside the photograph: a weekly check of
+            single pages from books chosen at random, and a check of ten pages a book in which most of the books were
+            picked because they are much read or more likely to hold errors. Together they
+            are {n(zoo.defects.n_pages)} pages from {n(zoo.defects.n_books)} books, read by {longDate(zoo.built)}.
             Across the map the rate is {one(zoo.defects.per_1k_all)}; typed editions, checked the same way on easier
             pages, carry about {one(humanPer1k.per_1k)}. German and French printed after 1600 mostly come out under 4. Latin before
             1500 comes to about 11, and Greek, Arabic and Hebrew from before 1500 to between 20 and 34.
           </p>
-          <ErrorHeatGrid data={zoo.defects.heat} unit="per1k" bounds={DEFECT_STEP_BOUNDS} what="errors that change the sense per 1,000 words" />
+          <ErrorHeatGrid data={zoo.defects.heat} unit="per1k" bounds={DEFECT_STEP_BOUNDS} what="errors that change the sense per 1,000 words"
+            squareCells={heatCells.squares} cellLinks={HEAT_CELL_LINKS} closeHref="#language-and-period" />
+          <p className="text-sm text-stone-600 mt-3">
+            Click a square to see which router cells its pages come from. A router cell is one kind of page (a language,
+            print or manuscript, and the engine that read it) that the router sends to one transcription route; each
+            links to that cell in <A href="/quality/test-set">the test set</A>. Of the map&rsquo;s{' '}
+            {n(zoo.defects.n_pages)} pages, {n(heatCells.in_period)} can be placed so far: the weekly check is not yet
+            tied to router cells, and some languages have no cell.
+          </p>
           <p className="text-sm text-stone-600 mt-3">
             The two checks count errors on somewhat different scales, so each is brought to the scale of the chart above,
             language by language, before they are combined. Chinese is counted at one and a half characters a word and
@@ -701,24 +764,78 @@ export default function QualityCenterPage() {
 
         <Section id="what-goes-wrong" title="What goes wrong">
           <p className="mb-4">
-            {pct(misreadShare)} of the errors the reviewer found are one kind: a word or character read as another word
-            that exists, such as <i>seminis</i> (of seed), printed with a long s, read as <i>feminis</i> (of women). Typed editions make the same kind
-            of mistake. Much of the rest is the furniture of an old printed page, running heads, catchwords and note
-            numbers, put in the wrong place. Text that is not on the page at all is rarer, and concentrated in the scripts
-            with the highest rates. Three examples, each checked by eye against the scan:
+            Since 21 November 2026 the ten-page check grades every difference it notes between a page and our text, with
+            the scan open. On {n(kindSample.pages)} pages of {n(kindSample.books)} books chosen at random it noted{' '}
+            {n(kindAll.found)} differences. It counted {n(kindAll.counted)} of them ({pct(kindAll.counted / kindAll.found)}) as
+            errors: a reader quoting the page would quote something the book does not say, such as a changed word, name or
+            number, a passage left out, or text that is not on the page. {n(kindAll.minor)} ({pct(kindAll.minor / kindAll.found)})
+            leave the words a reader would quote right: a spelling brought to the usual form, an abbreviation written
+            out, a long s, a running head or catchword out of place. The rest mislead for a sentence, lose a note, or are
+            cases the check was not sure of. None of those are counted.
+          </p>
+          <div className="overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0">
+            <table className="min-w-[560px] w-full text-sm text-stone-700">
+              <caption className="sr-only">Differences the check noted, by kind, and how many it counted as errors</caption>
+              <thead>
+                <tr>
+                  <th className={th}>Kind of difference</th>
+                  <th className={`${th} text-right`}>Noted</th>
+                  <th className={`${th} text-right`}>Counted as an error</th>
+                </tr>
+              </thead>
+              <tbody>
+                {kindRows.map(r => (
+                  <tr key={r.key}>
+                    <td className={td}>{r.name}</td>
+                    <td className={`${td} text-right`}>{n(r.found)}</td>
+                    <td className={`${td} text-right`}>{n(r.counted)}</td>
+                  </tr>
+                ))}
+                <tr>
+                  <td className={td}>{kindRest.smaller.kinds} rarer kinds</td>
+                  <td className={`${td} text-right`}>{n(kindRest.smaller.found)}</td>
+                  <td className={`${td} text-right`}>{n(kindRest.smaller.counted)}</td>
+                </tr>
+                <tr>
+                  <td className={td}>Differences that fit no kind</td>
+                  <td className={`${td} text-right`}>{n(kindRest.other.found)}</td>
+                  <td className={`${td} text-right`}>{n(kindRest.other.counted)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <Source>
+            <code>classes.v3</code> in count-rules-2026-11-24.json: pages checked from 21 to 24 November 2026. The kinds are
+            described, with scans, in <A href="/research/page-errors">What goes wrong on a page</A>.
+          </Source>
+
+          <Sub>Counted as errors</Sub>
+          <p className="mb-3">
+            {countedExamples.length} of them, each opened against its scan on {longDate(errorExamples.checked)}. The last two
+            show how strict the count is.
           </p>
           <div className="space-y-3">
-            {examples.map(e => (
-              <div key={`${e.book}-${e.page}`} className="rounded-sm border border-stone-200 bg-white px-4 py-3">
-                <div className="text-xs uppercase tracking-wider text-stone-500 mb-1.5">{e.language} · {SEVERITY[e.severity] ?? e.severity}</div>
-                <p className="font-mono text-sm text-stone-900 mb-1 break-words">{e.quote}</p>
-                <p className="text-[0.95rem] text-stone-700">{e.what}</p>
-                <p className="text-xs text-stone-500 mt-1.5">
-                  <A href={`/book/${e.book}?page=${e.page}`}>{e.title ?? 'the page'}, page {e.page}</A>
-                </p>
-              </div>
-            ))}
+            {countedExamples.map(e => <ErrorExample key={`${e.book}-${e.page}-${e.kind}`} e={e} />)}
           </div>
+
+          <Sub>Noted, and not counted</Sub>
+          <div className="space-y-3">
+            {uncountedExamples.map(e => <ErrorExample key={`${e.book}-${e.page}-${e.kind}`} e={e} />)}
+          </div>
+
+          {latinPrint && germanPrint && (
+            <p className="mt-5">
+              The map and the grades above were made under an older label, &ldquo;changes the sense&rdquo;. It took in
+              both an error that would put something false in a reader&rsquo;s quotation and one that misleads for a
+              sentence. The check now grades the two apart and counts the first. In printed Latin the older label comes
+              to {one(latinPrint.old)} per 1,000 words ({latinPrint.oldBooks} books). Under the new grades{' '}
+              {one(latinPrint.either)} are of either sort and {one(latinPrint.now)} are counted ({latinPrint.nowBooks}{' '}
+              books). In printed German the older label comes to {one(germanPrint.old)} ({germanPrint.oldBooks} books),
+              and the new grades to {one(germanPrint.either)} and {one(germanPrint.now)} ({germanPrint.nowBooks} books).
+              The books are different; the kind of book is the same. Which languages and periods come out worst is the
+              same under either count.
+            </p>
+          )}
         </Section>
 
         <Section id="trust" title="How far to trust these figures">
@@ -782,6 +899,7 @@ export default function QualityCenterPage() {
             <li><A href={RECORD}>Every measurement</A>: the full grade table, which engine reads which kind of page and why, every experiment, and what readers have reported.</li>
             <li><A href="/quality/pareto">Cost and quality</A>: what it costs to read and translate a page with each engine, and how well.</li>
             <li><A href="/quality/fraktur">Reading Fraktur</A>: German blackletter, engine by engine.</li>
+            <li><A href="/quality/handwriting">Reading handwriting</A>: manuscripts by language and century, and what fails.</li>
             <li><A href="/research/quality">How page quality is measured</A>: methods and intervals.</li>
             <li><A href="/research/page-errors">What goes wrong on a page</A>: the 44 kinds of error we look for.</li>
           </ul>

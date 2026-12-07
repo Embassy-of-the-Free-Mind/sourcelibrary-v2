@@ -20,13 +20,17 @@
  *   - main's tip is ≥ BUILD_GAP_MIN minutes old: merges are serialised so
  *     each gets its own Vercel build (2026-09-25: the newest of two close
  *     merges got NO build while the older kept building)
- *   - the entities-sweep interlock is CLEAR (exit 0). A merge was a prod build,
- *     and a concurrent bulk `entities` writer fails the /explore prerender.
- *     Exit 2 (UNKNOWN) is not clear — see CLAUDE.md.
+ *   - only with --interlock: the entities-sweep interlock is CLEAR (exit 0; exit 2,
+ *     UNKNOWN, is not clear). A merge was a prod build, and a concurrent bulk
+ *     `entities` writer failed the /explore prerender.
  *   Since #7008 a merge builds nothing: production is the `release` branch,
  *   which release.yml fast-forwards twice a day and which runs the interlock
  *   itself. The gap was kept for one week as a rollback and set to 0 on 2026-11-13
- *   (nine green PRs were waiting ~2 h on it); pass --gap=8 to restore it. The interlock stays.
+ *   (nine green PRs were waiting ~2 h on it); pass --gap=8 to restore it. The interlock
+ *   followed on 2026-11-24 (#837): the enrichment lane's entity writes kept it closed
+ *   about 9 hours a day, so tier:auto PRs sat green for hours behind a check that
+ *   guards a build a merge no longer makes. release.yml still runs it before the
+ *   build; pass --interlock to restore it here.
  *
  * Merges oldest-first, one per run, with --squash --delete-branch (the repo's
  * merge style). Prints what it did and why it skipped the rest.
@@ -40,7 +44,7 @@
  * holds and never get one.
  *
  * USAGE  node scripts/maintenance/auto-merge.mjs [--dry-run] [--settle 10] [--gap 8] [--stall-hours 6]
- * Needs gh auth and MONGODB_URI (for the interlock).
+ * Needs gh auth; MONGODB_URI only with --interlock.
  */
 import { execSync, spawnSync } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
@@ -51,6 +55,7 @@ const has = (f) => argv.includes(f);
 const val = (f, d) => { const i = argv.indexOf(f); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };
 const DRY = has('--dry-run');
 const SETTLE_MIN = parseInt(val('--settle', '10'), 10);
+const INTERLOCK = has('--interlock'); // off since 2026-11-24 (#837); release.yml runs the interlock before the build
 const BUILD_GAP_MIN = parseInt(val('--gap', '0'), 10); // 0 since 2026-11-13: a merge builds nothing (#7008); --gap=8 restores the old spacing if Vercel ever builds main again
 const MAX_RETRY_MIN = 10;
 const STALL_HOURS = parseFloat(val('--stall-hours', '6'));
@@ -191,14 +196,16 @@ function main() {
 
   const gap = mainTipAgeMin();
   if (gap < BUILD_GAP_MIN) { console.log(`main tip is ${gap.toFixed(0)} min old (< ${BUILD_GAP_MIN}); a build is likely in flight — retrying once it is ${BUILD_GAP_MIN} min old`); return BUILD_GAP_MIN - gap + 1; }
-  const lock = interlockClear();
-  console.log(lock.note);
-  if (!lock.ok) { console.log('interlock NOT clear — no merge this run'); return MAX_RETRY_MIN; }
+  if (INTERLOCK) {
+    const lock = interlockClear();
+    console.log(lock.note);
+    if (!lock.ok) { console.log('interlock NOT clear — no merge this run'); return MAX_RETRY_MIN; }
+  }
 
   const { pr } = ready[0];
   console.log(`${DRY ? '[dry-run] would merge' : 'merging'} #${pr.number} ${pr.title}`);
   if (DRY) return null;
-  sh(`gh pr comment ${pr.number} --body "Auto-merged by auto-merge.yml: tier:auto, test+DCO green, interlock clear, main quiet ${gap.toFixed(0)} min. Rules: scripts/maintenance/pr-tier-rules.json"`);
+  sh(`gh pr comment ${pr.number} --body "Auto-merged by auto-merge.yml: tier:auto, test+DCO green, main quiet ${gap.toFixed(0)} min. Rules: scripts/maintenance/pr-tier-rules.json"`);
   sh(`gh pr merge ${pr.number} --squash --delete-branch`);
   console.log(`merged #${pr.number}; the rest wait ${BUILD_GAP_MIN} min for the build`);
   // The merge has landed; a failed close must not fail the run.

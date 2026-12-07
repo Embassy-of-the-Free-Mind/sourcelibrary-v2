@@ -77,6 +77,26 @@ export async function getRouterBoard(): Promise<RouterBoardDoc | null> {
   return (await db.collection('ops_reports').findOne({ _id: ROUTER_BOARD_ID as never })) as unknown as RouterBoardDoc | null;
 }
 
+/**
+ * One nightly bind (v3 #360): what the guard did with the rebuild's moves. Written by lane-judge-sampler.mjs rebuild
+ * (bindRecord), `_id` router-bind:<date>. outcome: applied (a tier:auto PR), held (over 3 cells or 200,000 pages: an
+ * issue and one page), hand-blocked (an open bind PR carries `blocked`), none (nothing to move).
+ */
+export interface RouterBindRecord {
+  _id: string; type: 'router-bind'; generated_at: Date | string; name: string; main_sha: string;
+  outcome: 'applied' | 'held' | 'hand-blocked' | 'none'; pr: number | null; issue: number | null; accepted: string | null;
+  cells: number; pages: number; limits: { maxCells: number; maxPages: number }; over: string[];
+  moved: { cell: string; from: string | null; to: string | null; kn_from: string | null; kn_to: string | null; pages_waiting: number; decision: string }[];
+  waived: { cell: string; until: string }[];
+  not_moved: { cell: string; why: string }[];
+}
+
+/** The last `limit` nightly binds, newest first. */
+export async function getRouterBinds(limit = 14): Promise<RouterBindRecord[]> {
+  const db = await getDb();
+  return (await db.collection('ops_reports').find({ type: 'router-bind' }).sort({ generated_at: -1 }).limit(limit).toArray()) as unknown as RouterBindRecord[];
+}
+
 /** Minutes since the push, or null without one. */
 export function ageMin(doc: Pick<RouterBoardDoc, 'generated_at'> | null, now: Date = new Date()): number | null {
   if (!doc?.generated_at) return null;

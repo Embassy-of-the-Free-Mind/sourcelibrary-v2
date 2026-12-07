@@ -34,9 +34,12 @@ interface ContentHeaderProps {
   /** With `feature`: where the back link above the title goes, and its words. */
   backHref?: string;
   backLabel?: string;
+  /** Darken the whole picture, not just its foot, so text set high on a busy or light
+   *  engraving still reads (WCAG AA). For heroes whose text runs tall on a phone (#1275). */
+  scrim?: boolean;
 }
 
-export function ContentHeader({ title, subtitle, children, actions, image, imageAlt, imageFit = 'cover', heightClass, maxWidth = 'standard', headerVariant = 'light', feature = false, backHref = '/articles', backLabel = 'All articles' }: ContentHeaderProps) {
+export function ContentHeader({ title, subtitle, children, actions, image, imageAlt, imageFit = 'cover', heightClass, maxWidth = 'standard', headerVariant = 'light', feature = false, backHref = '/articles', backLabel = 'All articles', scrim = false }: ContentHeaderProps) {
   if (feature) heightClass = 'min-h-[400px] md:min-h-[70vh]';
   const headerWidthClass =
     maxWidth === 'full'
@@ -75,6 +78,7 @@ export function ContentHeader({ title, subtitle, children, actions, image, image
                 className="absolute inset-0 w-full h-full object-cover"
               />
             )}
+            {scrim && <div className="absolute inset-0" style={{ background: 'rgba(26,22,18,0.72)' }} />}
             <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(26,22,18,0.94) 0%, rgba(26,22,18,0.75) 35%, rgba(26,22,18,0.35) 65%, rgba(26,22,18,0.15) 100%)' }} />
           </>
         ) : (

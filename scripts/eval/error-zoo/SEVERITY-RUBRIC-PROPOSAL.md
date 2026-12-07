@@ -1,11 +1,15 @@
-# Source Library severity rubric — PROPOSAL (not in use)
+# Source Library severity rubric — ADOPTED 2026-11-20 (#656)
 
 PRIOR ART: `scripts/lib/review-vocabulary.mjs` (KINDS: what the wrong text is; EXPOSURE), `.claude/docs/page-error-taxonomy.md`
 (44 classes: where an error starts), the #6338 reviewer brief used by the weekly audit (`serious / moderate / minor`, defined in
 prose per reader), `.claude/docs/quality-statements.md` (how a rate is stated). None of them defines severity by the
 consequence for the reader, the same way for every store, with a span that a second reader can check. This proposes that.
-Status: draft for Derek, 2026-11-12. Nothing reads it yet. To be tested on the calibration set (`CALIBRATION-SET-DESIGN.md`)
-before any brief adopts it.
+Status: drafted 2026-11-12; **adopted by Derek 2026-11-20 (#656)**. The file keeps its name because other docs link it.
+In use by: `paired-fifths-check` v3 (`scripts/eval/methods/paired-fifths-check.md`), which grades every defect
+critical / major / minor with `sure` and counts a page serious only for a sure critical; and the text-only back-score of
+every older book_checks defect (`severity-v2-backscore.mjs`, fields `severity_v2`, `severity_v2_sure`, `severity_v2_by`).
+The words a model is given are `scripts/lib/severity-rubric.mjs` `SEVERITY_RUBRIC_TEXT`: change them there, and a change
+is a method version bump. The step-3 page band and the step-1 `scan` field are not yet asked by the check.
 
 ## Why a rubric
 

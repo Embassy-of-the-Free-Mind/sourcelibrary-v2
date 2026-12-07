@@ -24,6 +24,8 @@
 // reaches the tokenizer as `sadi`, not two fragments. Then NFD + strip
 // combining marks so café/cafe and Rilke/Rílke compare equal. Applied
 // identically to query and haystack — a fold must normalize BOTH sides.
+import commonWordNames from './common-word-names.json';
+
 function fold(text: string): string {
   return text
     .normalize('NFKC')
@@ -63,6 +65,40 @@ export function coversEveryToken(query: string, text: string): boolean {
   if (tokens.length < 2 || !text) return false;
   const folded = fold(text);
   return tokens.every(t => folded.includes(t));
+}
+
+/**
+ * Does `author` bear every word of the query as a whole word (#1755)? The
+ * reader who types "alberti" means Leon Battista Alberti, not a title holding
+ * the genitive "Alberti", and "hus" means Jan Hus, not Barchusen. Whole words,
+ * not word starts: a surname is not inflected inside a byline the way a title
+ * word is, and "begins" would let "hus" claim every Husserl. Folded like every
+ * other test here, so "Bohme" finds "Böhme". One word is enough: a surname is
+ * the common case.
+ */
+export function authorBearsEveryWord(query: string, author: string | null | undefined): boolean {
+  if (!author || !mayNameAPerson(query)) return false;
+  const have = new Set(tokenize(author));
+  return [...new Set(tokenize(query))].every(w => have.has(w));
+}
+
+const COMMON_WORD_NAMES = new Set<string>(commonWordNames.words);
+
+/**
+ * Can this query be read as a person's name (#1755)? Not when it is only a
+ * particle ("de", "von": in every other byline), not in an unspaced script, and
+ * not when every word is an ordinary English word that some author also bears
+ * ("law", "church", "grace"): there the reader more likely means the subject,
+ * and on PR #1758's topical panel the author-first order turned "law" into
+ * William Law's sermons. The list is the corpus's own English
+ * (scripts/eval/search-recall/build-common-word-names.mjs). Abstaining keeps
+ * today's title-first order; it never hides a book.
+ */
+export function mayNameAPerson(query: string): boolean {
+  const words = [...new Set(tokenize(query))];
+  if (words.length === 0 || words.some(w => UNSPACED_SCRIPT.test(w))) return false;
+  if (!words.some(w => w.length >= 3)) return false;
+  return !words.every(w => COMMON_WORD_NAMES.has(w));
 }
 
 /** Scripts written without spaces between words: a token there is a run, not a word. */

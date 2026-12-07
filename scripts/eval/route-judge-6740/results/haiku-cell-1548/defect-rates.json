@@ -1,0 +1,113 @@
+{
+ "generated_by": "#1548 (job haiku-cell-1548, 2026-12-02): print pages, one per book, Haiku 1 a call vs Gemini 4 Hydrogen Low 4 a call, fresh reads, one blind Opus stream (claude -p). From scripts/eval/route-judge-6740/results/haiku-cell-1548/ by evidence/derive_haiku_cell_1548.py (misleads = misleads or worse; 95% intervals bootstrap over pages)",
+ "cells": {
+  "latin-lite/print": {
+   "haiku-read@1": {
+    "n": 32,
+    "accept": "11/32",
+    "wrong_text_pages": "19/32",
+    "fidelity_mean": 3.53,
+    "words": 16567,
+    "wrong_text_per_1k": 2.475,
+    "wrong_text_per_1k_ci95": [
+     1.668,
+     3.481
+    ],
+    "misleads_per_1k": 7.364,
+    "misleads_per_1k_ci95": [
+     5.103,
+     10.297
+    ]
+   },
+   "agy-h4-low@4-read": {
+    "n": 32,
+    "accept": "27/32",
+    "wrong_text_pages": "5/32",
+    "fidelity_mean": 4.22,
+    "words": 15541,
+    "wrong_text_per_1k": 0.708,
+    "wrong_text_per_1k_ci95": [
+     0.15,
+     1.318
+    ],
+    "misleads_per_1k": 3.539,
+    "misleads_per_1k_ci95": [
+     1.837,
+     5.28
+    ]
+   }
+  },
+  "latin-flash3/print": {
+   "haiku-read@1": {
+    "n": 28,
+    "accept": "18/28",
+    "wrong_text_pages": "2/28",
+    "fidelity_mean": 4.11,
+    "words": 8344,
+    "wrong_text_per_1k": 0.36,
+    "wrong_text_per_1k_ci95": [
+     0.0,
+     0.932
+    ],
+    "misleads_per_1k": 4.674,
+    "misleads_per_1k_ci95": [
+     2.449,
+     7.397
+    ]
+   },
+   "agy-h4-low@4-read": {
+    "n": 28,
+    "accept": "26/28",
+    "wrong_text_pages": "1/28",
+    "fidelity_mean": 4.54,
+    "words": 8070,
+    "wrong_text_per_1k": 0.124,
+    "wrong_text_per_1k_ci95": [
+     0.0,
+     0.377
+    ],
+    "misleads_per_1k": 0.743,
+    "misleads_per_1k_ci95": [
+     0.254,
+     1.245
+    ]
+   }
+  },
+  "english-lite/print": {
+   "haiku-read@1": {
+    "n": 60,
+    "accept": "50/60",
+    "wrong_text_pages": "5/60",
+    "fidelity_mean": 4.54,
+    "words": 23446,
+    "wrong_text_per_1k": 0.469,
+    "wrong_text_per_1k_ci95": [
+     0.085,
+     1.038
+    ],
+    "misleads_per_1k": 2.005,
+    "misleads_per_1k_ci95": [
+     0.972,
+     3.305
+    ]
+   },
+   "agy-h4-low@4-read": {
+    "n": 60,
+    "accept": "53/60",
+    "wrong_text_pages": "4/60",
+    "fidelity_mean": 4.7,
+    "words": 22566,
+    "wrong_text_per_1k": 0.177,
+    "wrong_text_per_1k_ci95": [
+     0.037,
+     0.376
+    ],
+    "misleads_per_1k": 0.532,
+    "misleads_per_1k_ci95": [
+     0.188,
+     1.029
+    ]
+   }
+  }
+ }
+}

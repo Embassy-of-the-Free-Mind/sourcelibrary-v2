@@ -4,6 +4,13 @@
 
 import { createHmac, createHash } from 'crypto';
 import { randomUUID } from 'crypto';
+import {
+  MCP_ACCOUNT_TOKEN_TTL_SECONDS,
+  mcpAccountSigninEnabled,
+  codeClaimsAccount,
+  mintMcpAccountToken,
+  openCodeAccount,
+} from '@/lib/oauth/mcp-account-token';
 
 const SECRET = process.env.OAUTH_SECRET || process.env.NEXTAUTH_SECRET || 'source-library-mcp-oauth-2026';
 
@@ -58,8 +65,40 @@ export async function POST(req: Request) {
     }
   }
 
-  // Issue a token — for now, a random UUID. The MCP endpoint doesn't validate it.
-  // Later: issue a JWT with user info, store in DB, etc.
+  // A code that carries an account (#1699, MCP_ACCOUNT_SIGNIN=1; minted only
+  // after the reader chose "Connect with my account") gets an account token,
+  // which /api/mcp maps to that account's own page pool. Above, PKCE and
+  // redirect_uri are checked only when sent, as they always were for anonymous
+  // codes. An account code must pass both, and its account fields must be
+  // signed over this whole code; anything less is an OAuth error, never a
+  // token of either kind.
+  if (mcpAccountSigninEnabled() && codeClaimsAccount(payload)) {
+    const refuse = (error_description: string) => Response.json(
+      { error: 'invalid_grant', error_description },
+      { status: 400, headers: { 'Cache-Control': 'no-store' } },
+    );
+    if (!payload.code_challenge || !code_verifier) return refuse('PKCE code_verifier is required');
+    if (createHash('sha256').update(code_verifier).digest('base64url') !== payload.code_challenge) {
+      return refuse('PKCE verification failed');
+    }
+    if (!redirect_uri || redirect_uri !== payload.redirect_uri) return refuse('redirect_uri is required and must match');
+    const userId = openCodeAccount(payload);
+    const accountToken = userId ? mintMcpAccountToken(userId) : null;
+    if (!accountToken) return refuse('Invalid or tampered code');
+    return Response.json({
+      access_token: accountToken,
+      token_type: 'Bearer',
+      expires_in: MCP_ACCOUNT_TOKEN_TTL_SECONDS,
+      scope: 'mcp',
+    }, {
+      headers: {
+        'Access-Control-Allow-Origin': '*',
+        'Cache-Control': 'no-store',
+      },
+    });
+  }
+
+  // Anonymous: a random UUID. The MCP endpoint doesn't validate it.
   const access_token = `sl_${randomUUID().replace(/-/g, '')}`;
 
   return Response.json({

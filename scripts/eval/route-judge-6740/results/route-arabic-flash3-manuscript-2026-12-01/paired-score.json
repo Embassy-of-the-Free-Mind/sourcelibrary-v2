@@ -1,0 +1,185 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "route",
+  "issue": 1409,
+  "stage": "ocr",
+  "languages": [
+   "Arabic"
+  ],
+  "about": "v3#1409 spare-route test of router cell arabic-flash3/manuscript (job spare-route-20261201-gex45). Pages: the Monday repair queue's no-route pages of the cell (flagged by the QA streams; queue built 2026-11-30), one a book, most-read books first, 30 books; held/contained books, title pages, human-edited pages and pages rewritten since the queue dropped. Replicates the cell's earlier test (router-tests-2026-10-28, arabic-flash3: the stored 3 Flash read and agy correcting it, one page a call, the fc template) and the latin-flash3/print spare-route test of the same day (route-latin-flash3-print-2026-12-01), now on manuscript pages, which the 2026-10-28 draw excluded. Arms: the stored 3 Flash read; agy correcting it (fc template copied from the latin run, since fc-prompt.mjs refuses on the moved live prompt); the Opus correction (correct.mjs, the live route's shape). The agy corrector is gemini-4-hydrogen-low, not 3.8 Flash low: flash-low was withdrawn from the agy lanes on 2026-12-01 (#1472), so the route this measures is 3flash>agy-h4-low, the form 3flash>agy-flash-low now runs. Judge: Opus through agy-opus, blind, one output a call, the image open.",
+  "baseline": "3flash",
+  "arms": [
+   "3flash",
+   "3flash>hydrogen-low",
+   "3flash>opus-correct"
+  ],
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": null
+  },
+  "feeds": "route",
+  "router_evidence": [
+   "arabic-flash3"
+  ],
+  "waive": {}
+ },
+ "judges": {
+  "opus": {
+   "cells": {
+    "arabic-flash3": {
+     "routes": {
+      "3flash": {
+       "n": 30,
+       "books": 30,
+       "unjudged": 0,
+       "accept": "6/30",
+       "accept_wilson": [
+        0.095,
+        0.373
+       ],
+       "accept_by_book": [
+        0.067,
+        0.333
+       ],
+       "wrong_text_pages": "20/30",
+       "wrong_text_wilson": [
+        0.488,
+        0.808
+       ],
+       "fidelity_mean": 3.23,
+       "counts": true,
+       "words": 8443,
+       "misleads_per_1k": 11.84,
+       "wrong_text_per_1k": 5.45
+      },
+      "3flash>opus-correct": {
+       "n": 30,
+       "books": 30,
+       "unjudged": 0,
+       "accept": "23/30",
+       "accept_wilson": [
+        0.591,
+        0.882
+       ],
+       "accept_by_book": [
+        0.6,
+        0.9
+       ],
+       "wrong_text_pages": "2/30",
+       "wrong_text_wilson": [
+        0.018,
+        0.213
+       ],
+       "fidelity_mean": 4.23,
+       "counts": true,
+       "words": 8932,
+       "misleads_per_1k": 2.24,
+       "wrong_text_per_1k": 0.56
+      },
+      "3flash>hydrogen-low": {
+       "n": 30,
+       "books": 30,
+       "unjudged": 0,
+       "accept": "9/30",
+       "accept_wilson": [
+        0.167,
+        0.479
+       ],
+       "accept_by_book": [
+        0.133,
+        0.467
+       ],
+       "wrong_text_pages": "12/30",
+       "wrong_text_wilson": [
+        0.246,
+        0.577
+       ],
+       "fidelity_mean": 3.67,
+       "counts": true,
+       "words": 8538,
+       "misleads_per_1k": 7.26,
+       "wrong_text_per_1k": 2.11
+      }
+     },
+     "controls": {
+      "3flash": {
+       "n": 2,
+       "passed": true
+      },
+      "3flash>opus-correct": {
+       "n": 2,
+       "passed": true
+      },
+      "3flash>hydrogen-low": {
+       "n": 2,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 6,
+      "accept_flips": "2/6",
+      "flip_rate": 0.33,
+      "fidelity_abs_diff": 0.33
+     },
+     "against_baseline": {
+      "3flash -> 3flash>opus-correct": {
+       "shared_pages": 30,
+       "better": "24/30",
+       "worse": "0/30",
+       "accept_gained": 17,
+       "accept_lost": 0,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": 1
+      },
+      "3flash -> 3flash>hydrogen-low": {
+       "shared_pages": 30,
+       "better": "12/30",
+       "worse": "0/30",
+       "accept_gained": 3,
+       "accept_lost": 0,
+       "accept_sign_test_p": 0.25,
+       "fidelity_diff": 0.43
+      }
+     }
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "3 arm(s), one page per book each",
+   "waived": false
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque, packet fields carry no arm name",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "controls for all 3 arm(s)",
+   "waived": false
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "6 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

@@ -3,6 +3,7 @@
 import { useWebMCPTools } from '@/hooks/useWebMCPTools';
 import { textResult, type WebMCPTool } from '@/lib/webmcp';
 import { stripEditorialWrappers } from '@/lib/strip-editorial-wrappers';
+import { emptySearchNotes, emptySearchNoteText, type BookTextState } from '@/lib/book-search-empty';
 import type { useReaderV2 } from './useReaderV2';
 
 type ReaderState = ReturnType<typeof useReaderV2>;
@@ -134,10 +135,17 @@ export default function ReaderWebMCP({ r }: { r: ReaderState }) {
               pageNumber?: number;
               matches?: Array<{ field?: string; snippet?: string }>;
             }>;
+            absent?: boolean;
+            text_state?: BookTextState;
           };
-          const results = data.results || [];
+          // `absent`: no page prints the words and the pages sent are only the nearest by
+          // meaning, under the drift line. They are not matches (#1034).
+          const results = data.absent ? [] : data.results || [];
           if (!results.length) {
-            return textResult(`No matches for "${query}" in ${bookLabel}.`);
+            // What the book's stored state says about its text, e.g. how much is transcribed (#990).
+            const notes = emptySearchNotes(query, data.text_state)
+              .flatMap((note) => (note.kind === 'page_number' ? [] : [emptySearchNoteText(note)]));
+            return textResult([`No matches for "${query}" in ${bookLabel}.`, ...notes].join(' '));
           }
           const lines = results.slice(0, 8).map((hit) => {
             const snippet = stripTags(hit.matches?.[0]?.snippet || '').trim();

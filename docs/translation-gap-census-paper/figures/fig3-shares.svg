@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="404" viewBox="0 0 780 404"><rect width="100%" height="100%" fill="#fcfcfb"/>
+<text x="16.0" y="26.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0b0b0b" text-anchor="start" font-weight="bold">Figure 3. Share of works written in each language that exist in English (95% interval)</text>
+<text x="16.0" y="46.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="start" font-weight="normal">Works printed 1400–1700 (Chinese: the 1782 imperial catalogue); any English translation, whole or substantial part</text>
+<line x1="230.0" x2="230.0" y1="64" y2="340" stroke="#d9d8d3" stroke-width="1"/>
+<text x="230.0" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">0%</text>
+<line x1="325.6" x2="325.6" y1="64" y2="340" stroke="#d9d8d3" stroke-width="1"/>
+<text x="325.6" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">1%</text>
+<line x1="421.1" x2="421.1" y1="64" y2="340" stroke="#d9d8d3" stroke-width="1"/>
+<text x="421.1" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">2%</text>
+<line x1="516.7" x2="516.7" y1="64" y2="340" stroke="#d9d8d3" stroke-width="1"/>
+<text x="516.7" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">3%</text>
+<line x1="612.2" x2="612.2" y1="64" y2="340" stroke="#d9d8d3" stroke-width="1"/>
+<text x="612.2" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">4%</text>
+<text x="220.0" y="89.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">German</text>
+<line x1="247.0" x2="385.7" y1="85" y2="85" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="294.2" cy="85" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>German: 0.67% [0.18–1.63]</title></circle>
+<text x="393.7" y="89.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#0b0b0b" text-anchor="start" font-weight="normal">0.67% [0.18–1.63]</text>
+<text x="220.0" y="119.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">French</text>
+<line x1="362.1" x2="547.3" y1="115" y2="115" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="448.3" cy="115" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>French: 2.28% [1.38–3.32]</title></circle>
+<text x="555.3" y="119.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#0b0b0b" text-anchor="start" font-weight="normal">2.28% [1.38–3.32]</text>
+<text x="220.0" y="149.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">Italian</text>
+<line x1="270.2" x2="376.2" y1="145" y2="145" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="318.9" cy="145" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Italian: 0.93% [0.42–1.53]</title></circle>
+<text x="384.2" y="149.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#0b0b0b" text-anchor="start" font-weight="normal">0.93% [0.42–1.53]</text>
+<text x="220.0" y="179.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">Spanish</text>
+<line x1="253.8" x2="324.6" y1="175" y2="175" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="283.6" cy="175" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Spanish: 0.56% [0.25–0.99]</title></circle>
+<text x="332.6" y="179.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#0b0b0b" text-anchor="start" font-weight="normal">0.56% [0.25–0.99]</text>
+<text x="220.0" y="209.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">Dutch</text>
+<line x1="280.6" x2="459.7" y1="205" y2="205" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="350.0" cy="205" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Dutch: 1.26% [0.53–2.40]</title></circle>
+<text x="467.7" y="209.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#0b0b0b" text-anchor="start" font-weight="normal">1.26% [0.53–2.40]</text>
+<text x="220.0" y="239.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">Latin, Renaissance-composed</text>
+<line x1="330.4" x2="438.6" y1="235" y2="235" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="382.3" cy="235" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Latin, Renaissance-composed: 1.59% [1.05–2.18]</title></circle>
+<text x="446.6" y="239.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#0b0b0b" text-anchor="start" font-weight="normal">1.59% [1.05–2.18]</text>
+<text x="220.0" y="269.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="bold">Six European languages</text>
+<line x1="328.9" x2="390.1" y1="265" y2="265" stroke="#0b0b0b" stroke-width="2" stroke-linecap="round"/>
+<circle cx="356.0" cy="265" r="5" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Six European languages: 1.32% [1.03–1.68]</title></circle>
+<text x="398.1" y="269.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#0b0b0b" text-anchor="start" font-weight="normal">1.32% [1.03–1.68]</text>
+<line x1="16" x2="764" y1="280" y2="280" stroke="#d9d8d3" stroke-width="1"/>
+<text x="220.0" y="299.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">Chinese, whole Zongmu</text>
+<line x1="403.9" x2="601.7" y1="295" y2="295" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="496.6" cy="295" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Chinese, whole Zongmu: 2.79% [1.82–3.89]</title></circle>
+<text x="609.7" y="299.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#0b0b0b" text-anchor="start" font-weight="normal">2.79% [1.82–3.89]</text>
+<text x="220.0" y="329.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">Chinese, written 1368–1700</text>
+<line x1="230.0" x2="295.0" y1="325" y2="325" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="230.0" cy="325" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Chinese, written 1368–1700: 0.00% [0.00–0.68]</title></circle>
+<text x="303.0" y="329.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#0b0b0b" text-anchor="start" font-weight="normal">0.00% [0.00–0.68]</text>
+<text x="16.0" y="378.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">European rows: capture-adjusted, corrected from records to works, newspaper issues out; Latin extrapolated from the 1480–1620 window.</text>
+<text x="16.0" y="392.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">Intervals do not include translations no online index lists, or model error (§7). Sources: combined-n.json; Chinese census record.</text>
+</svg>

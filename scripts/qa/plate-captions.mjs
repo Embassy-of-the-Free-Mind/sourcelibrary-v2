@@ -34,11 +34,12 @@ import { join } from 'path';
 import { gatedImageRead } from '../lib/agy-cli.mjs';
 import { getTranslationText } from '../lib/translation-text.mjs';
 import { normalizeCaptionFigure, illustrationQuery, spreadPageNumbers } from '../lib/scholarly-typst.mjs';
+import { AGY_BULK_MODEL } from '../lib/agy-bulk-model.mjs';
 
 const args = process.argv.slice(2);
 const opt = name => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : null; };
 const bookId = args.find((a, i) => !a.startsWith('--') && !args[i - 1]?.startsWith('--'));
-const MODEL = opt('model') || 'gemini-3.8-flash-low';
+const MODEL = opt('model') || AGY_BULK_MODEL;
 // Pages in flight at once; the shared account's quota, not the box, is the limit
 const CONCURRENCY = Number(opt('concurrency')) || 3;
 if (!bookId) { console.error('usage: plate-captions.mjs <bookId> [--limit N] [--pages a,b] [--refresh]'); process.exit(1); }

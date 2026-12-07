@@ -55,7 +55,8 @@ def call_cost(r, c):
     elif r['kind'] == 'gpu':
         v[0] = 0.0 if c['gpu_state'] == 'idle' else r['busy_usd_per_1k'] / 1000
     elif r['plan'] == 'agy':
-        v[1] = sh['agy_share_per_call'] * sh['unused_quota_value']
+        # a route metered on its own (Gemini 4 Hydrogen low, v3 #1472) carries its share; else the pool-wide figure
+        v[1] = r.get('agy_share_per_call', sh['agy_share_per_call']) * sh['unused_quota_value']
     else:   # Claude: points per PAGE, per model (a call may carry several pages); None = unmetered (#6740, 2026-10-26)
         pts = r.get('claude_points_per_page')
         v[2] = np.nan if pts is None else pts * sh['unused_quota_value']

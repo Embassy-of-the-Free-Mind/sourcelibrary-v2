@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getIndexCatalogStatus } from '@/lib/index-catalog-status';
+import { getIndexCatalogStatusOnce } from '@/lib/index-catalog-status';
 
 /**
  * "Banned by the Index" chip. Renders on the book page when this work — or its
@@ -13,8 +13,8 @@ import { getIndexCatalogStatus } from '@/lib/index-catalog-status';
  */
 export default async function IndexCatalogChip({
   bookIds, authorEntityId,
-}: { bookIds: (string | null | undefined)[]; authorEntityId: string | null | undefined }) {
-  const status = await getIndexCatalogStatus(bookIds, authorEntityId).catch(() => null);
+}: { bookIds: (string | { toString(): string } | null | undefined)[]; authorEntityId: string | null | undefined }) {
+  const status = await getIndexCatalogStatusOnce(bookIds, authorEntityId).catch(() => null);
   if (!status) return null;
 
   // Strongest scope drives the headline.

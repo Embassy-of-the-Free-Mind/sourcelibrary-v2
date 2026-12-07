@@ -9,6 +9,7 @@
 
 import sharp from 'sharp';
 import type { Db } from 'mongodb';
+import { withMasterFence } from '@/lib/master-fence';
 
 // KDP eBook cover dimensions (portrait, 1.6:1 height:width — Amazon spec)
 const COVER_WIDTH = 1600;
@@ -249,9 +250,10 @@ function buildFallbackSvg(
  * Throws on non-OK responses.
  */
 async function fetchImage(url: string): Promise<Buffer> {
-  const response = await fetch(url, {
+  // `archived_photo` masters are fed here (#1664 finding 10): send the key past the master fence.
+  const response = await fetch(url, withMasterFence(url, {
     signal: AbortSignal.timeout(15000),
-  });
+  }));
   if (!response.ok) {
     throw new Error(`Image fetch failed: ${response.status} ${response.statusText}`);
   }

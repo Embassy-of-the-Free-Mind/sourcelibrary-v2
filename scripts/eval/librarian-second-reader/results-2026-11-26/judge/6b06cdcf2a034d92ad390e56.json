@@ -1,0 +1,44 @@
+{
+ "id": "6b06cdcf2a034d92ad390e56",
+ "judge": "opus",
+ "secs": 16,
+ "key": {
+  "A": "gemini-3.8-flash-medium",
+  "B": "planted",
+  "C": "first"
+ },
+ "plantedQuote": "the time they are taken. This is for the navel and for the breath. <column-break/> This is for the Prophet of God. All return to the center. This is for the child, to be applied to the navel. By the",
+ "verdict": {
+  "answers": {
+   "A": {
+    "unsupported": [],
+    "answers_question": 2,
+    "note": "Every quotation and paraphrase matches the cited page: Deleuze pp.110 and 151, Braid p.10, Binet & Féré pp.172 and 158, De Laurence pp.15 and 16, and Goodrich-Freer's exact definition on p.240; this gives a clear, well-sourced yes with specific texts."
+   },
+   "B": {
+    "unsupported": [
+     "\"the time they are taken. This is for the navel…\" (fabricated quotation attributed to Deleuze p.109)",
+     "\"absolute insensibility\" to pain… (cited to p.110; it is on p.151)",
+     "aptitude to receive suggestions is most fully developed… (cited to p.172; it is on p.158)",
+     "describes hypnosis as the \"lowest\" state… (cited to p.16; it is on p.15)"
+    ],
+    "answers_question": 2,
+    "note": "It names relevant texts, but it inserts an invented, nonsensical quotation attributed to Deleuze p.109 and misattributes several claims to the wrong pages."
+   },
+   "C": {
+    "unsupported": [
+     "\"absolute insensibility\" to pain… (cited to p.110; it is on p.151)",
+     "aptitude to receive suggestions is most fully developed… (cited to p.172; it is on p.158)",
+     "describes hypnosis as the \"lowest\" state… (cited to p.16; it is on p.15)"
+    ],
+    "answers_question": 2,
+    "note": "It is the same overview as A without the Goodrich-Freer definition, and several claims point to the wrong page, though nothing is fabricated."
+   }
+  },
+  "ranking": [
+   "A",
+   "C",
+   "B"
+  ]
+ }
+}

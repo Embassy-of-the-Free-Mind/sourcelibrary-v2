@@ -9,7 +9,7 @@ import ShowMorePathways from '@/components/collections/ShowMorePathways';
 import CollectionCardImage from '@/components/collections/CollectionCardImage';
 import CollectionCoverEditor from '@/components/collections/CollectionCoverEditor';
 import { readCardFraming } from '@/lib/collection-card-image';
-import { getTenantContextFromRequest } from '@/lib/tenant-context';
+import { getTenantContextFromRequest, tenantPathPrefix } from '@/lib/tenant-context';
 import { getLibraryStats, roundedCountLabel } from '@/lib/library-stats';
 import type { Metadata } from 'next';
 
@@ -179,7 +179,7 @@ async function fetchTimelineDecades(): Promise<{ decades: DecadeBucket[]; total:
   }
 }
 
-function CollectionCard({ col, tenantSlug, priority = false }: { col: CollectionDoc; tenantSlug?: string | null; priority?: boolean }) {
+function CollectionCard({ col, linkPrefix = '', priority = false }: { col: CollectionDoc; linkPrefix?: string; priority?: boolean }) {
   return (
     // The editor-only cover control is a sibling of the link, not a child: a
     // button inside an anchor navigates. The wrapper carries `group` so the
@@ -187,7 +187,7 @@ function CollectionCard({ col, tenantSlug, priority = false }: { col: Collection
     <div className="relative group">
     <Link
       key={col.slug}
-      href={tenantSlug ? `/${tenantSlug}/collections/${col.slug}` : `/collections/${col.slug}`}
+      href={`${linkPrefix}/collections/${col.slug}`}
       className="group relative block overflow-hidden rounded-lg aspect-square animate-fade-in-up"
     >
       <CollectionCardImage
@@ -216,11 +216,11 @@ function CollectionCard({ col, tenantSlug, priority = false }: { col: Collection
 
 
 
-function CuratedCard({ col, tenantSlug, priority = false }: { col: CollectionDoc; tenantSlug?: string | null; priority?: boolean }) {
+function CuratedCard({ col, linkPrefix = '', priority = false }: { col: CollectionDoc; linkPrefix?: string; priority?: boolean }) {
   return (
     <div className="relative group">
     <Link
-      href={tenantSlug ? `/${tenantSlug}/collections/${col.slug}` : `/collections/${col.slug}`}
+      href={`${linkPrefix}/collections/${col.slug}`}
       className="group relative block overflow-hidden rounded-lg aspect-square animate-fade-in-up"
     >
       <CollectionCardImage
@@ -305,7 +305,8 @@ export default async function CollectionsPage() {
 }
 
 async function CoreCollectionsSection() {
-  const { id: tenantId, slug: tenantSlug } = getTenantContextFromRequest(await headers());
+  const { id: tenantId, slug: tenantSlug, source: tenantSource } = getTenantContextFromRequest(await headers());
+  const linkPrefix = tenantPathPrefix(tenantSlug, tenantSource);
   const all = await fetchCollections(tenantId);
   // Core = the major subject wings only (PINNED). sortCollections already puts
   // the pinned wings first and in curated order.
@@ -319,7 +320,7 @@ async function CoreCollectionsSection() {
       </div>
       <div className="grid gap-3 sm:gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         {wings.map((col) => (
-          <CollectionCard key={col.slug} col={col} tenantSlug={tenantSlug} />
+          <CollectionCard key={col.slug} col={col} linkPrefix={linkPrefix} />
         ))}
       </div>
     </div>
@@ -327,7 +328,8 @@ async function CoreCollectionsSection() {
 }
 
 async function CuratedPathwaysSection() {
-  const { id: tenantId, slug: tenantSlug } = getTenantContextFromRequest(await headers());
+  const { id: tenantId, slug: tenantSlug, source: tenantSource } = getTenantContextFromRequest(await headers());
+  const linkPrefix = tenantPathPrefix(tenantSlug, tenantSource);
   const [pathways, all] = await Promise.all([
     fetchCuratedPathways(tenantId),
     fetchCollections(tenantId),
@@ -349,7 +351,7 @@ async function CuratedPathwaysSection() {
       </div>
       <ShowMorePathways initialCount={INITIAL_PATHWAYS} totalCount={items.length}>
         {items.map((col, i) => (
-          <CuratedCard key={col.slug} col={col} tenantSlug={tenantSlug} priority={i < 4} />
+          <CuratedCard key={col.slug} col={col} linkPrefix={linkPrefix} priority={i < 4} />
         ))}
       </ShowMorePathways>
     </div>
@@ -357,8 +359,8 @@ async function CuratedPathwaysSection() {
 }
 
 async function AllCollectionsLink() {
-  const { slug: tenantSlug } = getTenantContextFromRequest(await headers());
-  const href = tenantSlug ? `/${tenantSlug}/collections/all` : '/collections/all';
+  const { slug: tenantSlug, source: tenantSource } = getTenantContextFromRequest(await headers());
+  const href = `${tenantPathPrefix(tenantSlug, tenantSource)}/collections/all`;
   const linkClass = 'inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-border-light text-sm text-secondary hover:border-accent-gold/40 hover:text-primary transition-colors';
   return (
     <div className="mt-10 flex flex-wrap items-center justify-center gap-3 text-center">

@@ -59,6 +59,20 @@ const FORBIDDEN_LOADING_FILES = [
   'src/app/embed/[tenant]/book/[slug]/page/loading.tsx',
   'src/app/embed/[tenant]/book/[slug]/page/[pageId]/loading.tsx',
   'src/app/embed/[tenant]/collections/loading.tsx',
+
+  // --- #1820: the /browse indexes ------------------------------------------
+  // titles/[letter] and years/[period] 404 a page past the last one (?page=N)
+  // and an unknown letter or period; authors/[letter] an unknown letter. The
+  // page number is in the query string, which a layout never receives, so the
+  // gate cannot move up into a layout: the segments carry no loading.tsx
+  // instead. /browse/loading.tsx sat above all of them. With them, every such
+  // URL was a 200 not-found page, which the web-origin Worker reads as a box
+  // soft_error (React's NEXT_HTTP_ERROR_FALLBACK digest) and sent to Vercel.
+  'src/app/browse/loading.tsx',
+  'src/app/browse/titles/[letter]/loading.tsx',
+  'src/app/browse/authors/[letter]/loading.tsx',
+  'src/app/browse/years/[period]/loading.tsx',
+  'src/app/browse/artists/[letter]/loading.tsx',
 ];
 
 describe('soft-404 guard: no loading.tsx above a route existence check (#3232, #3376)', () => {

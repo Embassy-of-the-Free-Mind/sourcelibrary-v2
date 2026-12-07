@@ -93,6 +93,7 @@ import { leafNumberOf } from '../lib/split-stage.mjs';
 import { planBlocks } from '../lib/translate-batch-seam.mjs';
 import { dropDriftedPages } from '../lib/block-drift.mjs';
 import { anchorRule, takeAnchors, lengthRatioK, blockPageRefusals } from '../lib/block-page-guard.mjs';
+import { translationStaleness } from '../lib/stale-translation.mjs';
 import { splitMarkedReply } from '../lib/folio-markers.mjs';
 import { sourceProse } from '../lib/block-drift.mjs';
 import { dominantScript } from '../lib/page-integrity.mjs';
@@ -105,6 +106,9 @@ import { laneForWrite } from '../lib/lanes.mjs';
 import { recordLaneBooks, laneJob } from '../lib/lane-book-list.mjs';
 import { keepRead, findRead, reuseInto, translationReuseKey, wantsFresh } from '../lib/candidate-reads.mjs';
 import { seamStage, SEAM_PASS_MODEL } from '../lib/seam-pass.mjs';
+import { claudeEnv } from '../lib/claude-cli-env.mjs';  // allowlist, not a strip (#636)
+import { loadPlainPrompt, translationPromptsFor, isPlainRef, plainSeed, plainWrapper } from '../lib/plain-translation.mjs';
+import { AGY_BULK_MODEL } from '../lib/agy-bulk-model.mjs';
 
 const READ_SITE = 'scripts/batch/claude-translate.mjs';
 const PROMPT_VARIANTS = { claude: 'claude-block-6559-unclear', agy: 'agy-block-7503' };
@@ -196,8 +200,7 @@ export function splitJsonReply(reply, pageNumbers) {
 
 const USAGE_LIMIT = /usage limit|limit reached|hit your (?:usage )?limit|out of extra usage|rate.?limit|\b429\b|resets? (?:at )?\d/i;
 
-// `claude -p` prefers an API key over the subscription login, and node --env-file loads one: strip it (#6553).
-function claudeEnv() { const e = { ...process.env }; for (const k of Object.keys(e)) if (/^ANTHROPIC_|^CLAUDE_CODE_USE_|^OPENROUTER/.test(k)) delete e[k]; return e; }
+// The child env is an allowlist (scripts/lib/claude-cli-env.mjs): no API key (#6553), no production setting (#636).
 
 /**
  * One block through agy, in the shape claudeCall resolves: a quota stop is reported as `usage_limit` so the run stops
@@ -260,7 +263,7 @@ async function main() {
   const PROMPT_VARIANT = PROMPT_VARIANTS[CLI] + (IMAGES ? '-image' : '') + (MARKED ? '-folio-8399' : REPLY === 'json' ? '-json' : '');
   /** A page's prepared images, in reading order, or [] (#6948). */
   const imagesOf = (p) => { const d = IMAGES && path.join(IMAGES, p.id); return d && fs.existsSync(d) ? fs.readdirSync(d).filter((f) => /^t\d+\.jpg$/.test(f)).sort((a, b) => Number(a.slice(1, -4)) - Number(b.slice(1, -4))) : []; };
-  const MODEL = arg('model') || (CLI === 'agy' ? 'gemini-3.8-flash-low' : 'opus');
+  const MODEL = arg('model') || (CLI === 'agy' ? AGY_BULK_MODEL : 'opus');
   const PER_CALL = Math.max(1, Math.min(CLI === 'agy' ? 4 : 10, Number(arg('per-call') || (CLI === 'agy' ? 2 : 10))));
   const JOB = arg('job') || 'claude-translate';
   const INSTRUCTIONS = arg('instructions-file') ? JSON.parse(fs.readFileSync(arg('instructions-file'), 'utf8')) : {};
@@ -286,6 +289,11 @@ async function main() {
   const PROJ = { id: 1, book_id: 1, page_number: 1, page_type: 1, ocr: 1, translation: 1, staged_split: 1 };
   const ids = readPageIdsFile(arg('page-ids-file'));
   const prompts = await loadTranslationPrompts(db);
+  // #1434: PLAIN (translation only) for the cells v2#7499 passed; its notes come from the notes step at apply.
+  const plain = await loadPlainPrompt(db);
+  if (!plain) console.log('PLAIN prompt row missing or altered: every page gets the default prompt');
+  // Image reads stay on the default: their suffix asks for bracketed leaf notes, which PLAIN forbids (#1434 review).
+  const promptsFor = (book) => translationPromptsFor({ prompts, plain: IMAGES ? null : plain, model: MODEL, book });
   const found = new Map((await db.collection('pages').find({ id: { $in: ids } }, { projection: PROJ }).toArray()).map((p) => [p.id, p]));
   // --ocr-file=F (eval only): JSON { page_id: text }, read IN PLACE OF the stored OCR of those pages, e.g. a correction
   // that was never written (#6560 translation router test). The meta's ocr_hash is then the override's, which no stored
@@ -324,7 +332,7 @@ async function main() {
   const FRESH = wantsFresh();
   const refOf = new Map();
   const reuseKeyOf = (p) => {
-    if (!refOf.has(p.book_id)) refOf.set(p.book_id, buildBlockTranslationPrompt({ prompts, book: books.get(p.book_id), pages: [p], pageBreak: PAGE_BREAK_SCOPED }).promptRef);
+    if (!refOf.has(p.book_id)) refOf.set(p.book_id, buildBlockTranslationPrompt({ prompts: promptsFor(books.get(p.book_id)), book: books.get(p.book_id), pages: [p], pageBreak: PAGE_BREAK_SCOPED }).promptRef);
     return translationReuseKey({ prompt_ref: refOf.get(p.book_id), ocr_hash: contentHash(p.ocr.data), prompt_variant: PROMPT_VARIANT, instruction: INSTRUCTIONS[p.id] || null });
   };
   let reused = 0;
@@ -356,7 +364,8 @@ async function main() {
   // The book's median log(EN/SRC) over its stored translations, for a call too short to measure its own (#5021).
   const kOf = new Map();
   const bookK = (bookId) => {
-    if (!kOf.has(bookId)) kOf.set(bookId, lengthRatioK([...byNum.entries()].filter(([key]) => key.startsWith(`${bookId}:`)).map(([, p]) => ({ src: p.ocr?.data, en: p.translation?.data, type: p.page_type })), { min: 5 }));
+    // Stale English (made from an OCR the page no longer holds) is left out of the median (translationStaleness).
+    if (!kOf.has(bookId)) kOf.set(bookId, lengthRatioK([...byNum.entries()].filter(([key, p]) => key.startsWith(`${bookId}:`) && !translationStaleness(p).stale).map(([, p]) => ({ src: p.ocr?.data, en: p.translation?.data, type: p.page_type })), { min: 5 }));
     return kOf.get(bookId);
   };
   /** Translate one group of consecutive pages in one sealed call. Returns the pages to read again alone, or null on a refused call. */
@@ -369,14 +378,17 @@ async function main() {
     const marked = MARKED && group.length > 1 && dominantScript(group.map((p) => sourceProse(p.ocr?.data || '')).join(' ')) === 'latin';
     const nums = group.map((p) => leafNumberOf(p));
     // A staged split leaf (#7605) is shown, and split back, by the number it will have once swapped in, not "-999983".
-    const built = buildBlockTranslationPrompt({ prompts, book, pages: group.map((p) => ({ ...p, page_number: leafNumberOf(p) })), previousTranslation, prevOcrText: prev?.ocr?.data || undefined, nextOcrText: next?.ocr?.data || undefined, pageBreak: PAGE_BREAK_SCOPED, folioMarkers: marked });
+    // A PLAIN read sees the page before's English as the benchmark sent it (plainSeed) and no ask for a summary.
+    const plainRead = isPlainRef(promptsFor(book).translation.ref);
+    const built = buildBlockTranslationPrompt({ prompts: promptsFor(book), book, pages: group.map((p) => ({ ...p, page_number: leafNumberOf(p) })), previousTranslation: plainRead && previousTranslation ? plainSeed(previousTranslation) : previousTranslation, prevOcrText: prev?.ocr?.data || undefined, nextOcrText: next?.ocr?.data || undefined, pageBreak: PAGE_BREAK_SCOPED, folioMarkers: marked });
     const instruction = [...new Set(group.map((p) => INSTRUCTIONS[p.id]).filter(Boolean))].join('\n\n') || null;
     const imgFiles = IMAGES ? group.map((p) => [p, imagesOf(p)]) : null;
     // #5021: a call of 2+ pages asks each page's section to open on an anchor copied from its own source.
     const anchored = group.length > 1 && !marked;
     const json = anchored && REPLY === 'json';
-    const sent = marked ? built.prompt + (instruction ? `\n\n${instruction}` : '') + MARKED_CALL_SUFFIX : json ? built.prompt + (instruction ? `\n\n${instruction}` : '') + jsonReplySuffix(group.map((p) => leafNumberOf(p)))
+    let sent = marked ? built.prompt + (instruction ? `\n\n${instruction}` : '') + MARKED_CALL_SUFFIX : json ? built.prompt + (instruction ? `\n\n${instruction}` : '') + jsonReplySuffix(group.map((p) => leafNumberOf(p)))
       : built.prompt + (instruction ? `\n\n${instruction}` : '') + (anchored ? anchorRule(group.map((p) => leafNumberOf(p))) : '') + (imgFiles ? imageCallSuffix(imgFiles.map(([p, fs_]) => [p.page_number, fs_.map((f) => `p${p.page_number}-${f}`)])) : CALL_SUFFIX);
+    if (isPlainRef(built.promptRef)) sent = plainWrapper(sent);
     const sentHash = contentHash(sent);
     const promptFile = path.join('prompts', `${sentHash}.txt`);
     if (!fs.existsSync(path.join(OUT, promptFile))) fs.writeFileSync(path.join(OUT, promptFile), sent);

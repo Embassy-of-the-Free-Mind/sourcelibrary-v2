@@ -8,6 +8,7 @@ import { isGlobalOnlyTenantPath } from '@/lib/tenant-global-paths';
 import { PREFIXED_LOCALES } from '@/lib/locale-path';
 import { retiredCollectionMessage } from '@/lib/retired-collections';
 import { tenantCatalogReferencesBook } from '@/lib/tenant-catalog-books';
+import { bphBookRedirectTarget, getBphBookKeys } from '@/lib/bph-book-redirect';
 import {
   shouldRedirectToCanonical,
   canonicalUrl,
@@ -17,13 +18,15 @@ import {
 } from '@/lib/alias-host-scope';
 import { isBlockedNetwork, BLOCKED_NETWORK_RESPONSE } from '@/lib/blocked-networks';
 import { verifiedAssistantFetcher } from '@/lib/assistant-fetchers';
-import { trustedClientIp } from '@/lib/client-ip';
+import { clientCountry, onReaderOriginBox, trustedClientIp } from '@/lib/client-ip';
 import { hasVerifiedCredential } from '@/lib/preview-credential';
 import { isForgedChrome, FORGED_CHROME_RESPONSE } from '@/lib/client-hint-gate';
 import { isProtectedSurface, surfaceRefusal, SURFACE_REFUSED_RESPONSE } from '@/lib/partner-access';
 import { classifyAgentRequest, recordAgentRequest } from '@/lib/agent-requests';
+import { recordBotAccess } from '@/lib/bot-access-log';
 import { logBotRead, bookSegmentFromPath } from '@/lib/bot-reads';
 import { isTrustedByUserAgent, namesUserFetchAgent } from '@/lib/bot-gate';
+import { closesSinglePagesTo, isHighlightPageAddress, singlePageCrawlerResponse, singlePageFrontPage } from '@/lib/single-page-crawlers';
 import { getToken } from 'next-auth/jwt';
 import { pageStatusFor } from '@/lib/page-status';
 import { pageStatusDecision } from '@/lib/page-status-gate';
@@ -81,7 +84,7 @@ const BLOCKED_BOT_RE = new RegExp(BLOCKED_BOT_PATTERNS.join('|'), 'i');
 
 // Paths every crawler may read regardless of the blocklist: the policy /
 // licensing docs that robots.txt grants to all reserved crawlers (DOCS_ONLY
-// in src/app/robots.txt/route.ts) — a bot must be able to fetch the terms it
+// in src/lib/robots-txt.ts) — a bot must be able to fetch the terms it
 // is being asked to honor. Dotted paths (/robots.txt, /llms.txt,
 // /.well-known/*) never reach the proxy: the matcher excludes them.
 const BOT_READABLE_PATHS = new Set(['/licensing', '/terms', '/developers']);
@@ -184,6 +187,33 @@ export function looksLikeBot(request: NextRequest): boolean {
   return false;
 }
 
+/**
+ * Every 403 and 429 the proxy writes goes through here, so none can be kept at
+ * the edge (#1112). next.config.ts sets `CDN-Cache-Control: public,
+ * max-age=86400` by PATH, whatever the status, and Cloudflare reads that before
+ * `Cache-Control`: a refusal written for one client was served from cache to
+ * the next readers of the address for up to a day. Cloudflare's order is
+ * Cloudflare-CDN-Cache-Control > CDN-Cache-Control > Cache-Control, so the
+ * first header holds even if next.config adds its own CDN-Cache-Control.
+ */
+const REFUSAL_NO_STORE_HEADERS = {
+  'Cache-Control': 'no-store',
+  'CDN-Cache-Control': 'no-store',
+  'Cloudflare-CDN-Cache-Control': 'no-store',
+  'X-Robots-Tag': 'noindex, nofollow',
+} as const;
+
+function refusal(
+  body: string,
+  status: 403 | 429,
+  headers: Record<string, string> = {},
+): NextResponse {
+  return new NextResponse(body, {
+    status,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', ...headers, ...REFUSAL_NO_STORE_HEADERS },
+  });
+}
+
 // --- Rate limiting ---
 const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
 
@@ -215,14 +245,15 @@ function checkLimit(key: string, limit: number, windowSeconds: number): boolean 
 }
 
 /**
- * Fire-and-forget bot access logging. Sends a POST to the internal
- * analytics endpoint — never awaited, never blocks the response.
+ * Fire-and-forget bot access logging, written in process (src/lib/bot-access-log.ts).
+ * Never awaited, never blocks the response. It used to POST to our own
+ * /api/analytics/bots: a second request and function call per logged hit (#1802).
+ * A web box still does (below).
  */
 function logBotAccess(request: NextRequest, action: string) {
   try {
     const ua = request.headers.get('user-agent') || '';
     const ip = getClientIp(request);
-    const origin = request.nextUrl.origin;
     // Don't log our own analytics/cron/health endpoints
     const path = request.nextUrl.pathname;
     if (path.startsWith('/api/analytics') || path.startsWith('/api/cron')) return;
@@ -230,15 +261,21 @@ function logBotAccess(request: NextRequest, action: string) {
     // Forward the edge-provided country so the unknown-bot sampler can cluster
     // opaque bots by origin (a coarse residential-vs-datacenter proxy until we
     // have real ASN enrichment).
-    const country = request.headers.get('cf-ipcountry')
-      || request.headers.get('x-vercel-ip-country')
-      || '';
+    const country = clientCountry(request.headers) || '';
 
-    fetch(`${origin}/api/analytics/bots`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userAgent: ua, path, action, ip, country }),
-    }).catch(() => {}); // swallow errors
+    const hit = { userAgent: ua, path, action, ip, country };
+    if (onReaderOriginBox()) {
+      // A web box's database login may not write these collections (slWebBox,
+      // infrastructure/web-box/README.md, trap 3), so a box still posts the hit to
+      // the route, as before.
+      fetch(`${request.nextUrl.origin}/api/analytics/bots`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(hit),
+      }).catch(() => {}); // swallow errors
+      return;
+    }
+    void recordBotAccess(hit).catch(() => {}); // swallow errors
   } catch {
     // never throw from logging
   }
@@ -261,6 +298,37 @@ const TENANT_SUBDOMAINS: Record<string, string> = {
 // (`revalidate = 86400`); reading headers() in them to detect the host would
 // force dynamic rendering and drop the cache — same reasoning as the book-page
 // redirects further down.
+
+// --- Proxy-stamped request headers ---
+// Tenant context and site mode reach routes only as headers this proxy sets.
+// A copy sent by the client is removed before the request is forwarded, so
+// what a route reads is what the proxy resolved (ops #17).
+//
+// One exception: `x-tenant-slug` on /api/*. The browser API client sends it
+// from an embed room on the apex (/embed/<tenant>/…, src/lib/api-client/client.ts),
+// where the proxy resolves no tenant for the API call, and search scoping
+// (src/lib/tenant-search-scope.ts) reads it to confine results to that room.
+// A slug only narrows what a read returns; role checks read `x-tenant-id`,
+// which is always removed. When the proxy resolves a tenant it overwrites the
+// slug with its own.
+export const PROXY_STAMPED_HEADERS = [
+  'x-tenant-id',
+  'x-tenant-slug',
+  'x-tenant-source',
+  'x-tenant-embedded',
+  'x-site-mode',
+] as const;
+
+/** A copy of the request headers without client-sent tenant or site-mode headers. */
+export function forwardableRequestHeaders(request: NextRequest): Headers {
+  const headers = new Headers(request.headers);
+  const keepClientSlug = request.nextUrl.pathname.startsWith('/api/');
+  for (const name of PROXY_STAMPED_HEADERS) {
+    if (name === 'x-tenant-slug' && keepClientSlug) continue;
+    headers.delete(name);
+  }
+  return headers;
+}
 
 // --- Tenant resolution helpers (module-level) ---
 // Pulled out of proxy() so they can be reused by resolveTenantFromRequest and
@@ -725,27 +793,14 @@ export async function proxy(request: NextRequest) {
   // outside it — which is exactly where the fleet was reading from.
   // See src/lib/blocked-networks.ts.
   if (isBlockedNetwork(getClientIp(request))) {
-    return new NextResponse(BLOCKED_NETWORK_RESPONSE, {
-      status: 403,
-      headers: {
-        'Content-Type': 'text/plain; charset=utf-8',
-        'X-Robots-Tag': 'noindex, nofollow',
-      },
-    });
+    return refusal(BLOCKED_NETWORK_RESPONSE, 403);
   }
 
   // Fake desktop Chrome (client hints missing or malformed) on reader paths.
   // Cloudflare rule cb7dfe4b blocks the same thing on sourcelibrary.org; this
   // covers every other hostname. See src/lib/client-hint-gate.ts (#4476).
   if (isForgedChrome(pathname, request.headers)) {
-    return new NextResponse(FORGED_CHROME_RESPONSE, {
-      status: 403,
-      headers: {
-        'Content-Type': 'text/html; charset=utf-8',
-        'X-Robots-Tag': 'noindex, nofollow',
-        'Cache-Control': 'no-store',
-      },
-    });
+    return refusal(FORGED_CHROME_RESPONSE, 403, { 'Content-Type': 'text/html; charset=utf-8' });
   }
 
   // The Embassy's reading surfaces take the apex's client-hint rule, and refuse
@@ -759,17 +814,12 @@ export async function proxy(request: NextRequest) {
     && !isBotReadablePath(pathname)
     && !(surfaceAlias && shouldRedirectToCanonical(pathname, surfaceAlias))
   ) {
-    const refusal = await surfaceRefusal(request.headers, getClientIp(request));
-    if (refusal && !(await hasVerifiedCredential(request))) {
-      logBotAccess(request, `refused-${refusal}`);
-      return new NextResponse(refusal === 'forged-browser' ? FORGED_CHROME_RESPONSE : SURFACE_REFUSED_RESPONSE, {
-        status: 403,
-        headers: {
-          'Content-Type': refusal === 'forged-browser' ? 'text/html; charset=utf-8' : 'text/plain; charset=utf-8',
-          'X-Robots-Tag': 'noindex, nofollow',
-          'Cache-Control': 'no-store',
-        },
-      });
+    const refused = await surfaceRefusal(request.headers, getClientIp(request));
+    if (refused && !(await hasVerifiedCredential(request))) {
+      logBotAccess(request, `refused-${refused}`);
+      return refused === 'forged-browser'
+        ? refusal(FORGED_CHROME_RESPONSE, 403, { 'Content-Type': 'text/html; charset=utf-8' })
+        : refusal(SURFACE_REFUSED_RESPONSE, 403);
     }
   }
 
@@ -787,14 +837,7 @@ export async function proxy(request: NextRequest) {
     isPreviewGatedPath(pathname)
   ) {
     if (!(await hasVerifiedCredential(request))) {
-      return new NextResponse(previewGateResponse(pathname), {
-        status: 403,
-        headers: {
-          'Content-Type': 'text/plain; charset=utf-8',
-          'X-Robots-Tag': 'noindex, nofollow',
-          'Cache-Control': 'no-store',
-        },
-      });
+      return refusal(previewGateResponse(pathname), 403);
     }
   }
 
@@ -805,7 +848,7 @@ export async function proxy(request: NextRequest) {
     const localePrefix = pathname === '/og-image-es.jpg' ? 'es-' : '';
     const url = request.nextUrl.clone();
     url.pathname = `/og-image-${localePrefix}${pickOgVariantForToday()}.jpg`;
-    return NextResponse.rewrite(url);
+    return NextResponse.rewrite(url, { request: { headers: forwardableRequestHeaders(request) } });
   }
 
   // --- Embed CORS: allow partner Webflow sites to call collection/book APIs ---
@@ -827,7 +870,7 @@ export async function proxy(request: NextRequest) {
       }
 
       // Pass through with CORS headers attached
-      const response = NextResponse.next();
+      const response = NextResponse.next({ request: { headers: forwardableRequestHeaders(request) } });
       const cors = getCorsHeaders(origin);
       for (const [key, value] of Object.entries(cors)) {
         response.headers.set(key, value);
@@ -840,7 +883,13 @@ export async function proxy(request: NextRequest) {
   const host = request.headers.get('host') || '';
   if (host.startsWith('www.sourcelibrary.org')) {
     const url = request.nextUrl.clone();
-    url.host = 'sourcelibrary.org';
+    // The public origin, whole. Setting only `host` keeps the URL's port, and under
+    // a plain `next start` that is the bind port: a reader box answered
+    // www.sourcelibrary.org/ with https://sourcelibrary.org:3101/ (#1603). On
+    // Vercel the URL has no port and is https already, so this changes nothing there.
+    url.protocol = 'https:';
+    url.hostname = 'sourcelibrary.org';
+    url.port = '';
     return NextResponse.redirect(url, 301);
   }
 
@@ -862,6 +911,26 @@ export async function proxy(request: NextRequest) {
   const aliasPolicy = aliasPolicyForHost(host);
   if (aliasPolicy && shouldRedirectToCanonical(pathname, aliasPolicy)) {
     return NextResponse.redirect(canonicalUrl(pathname, request.nextUrl.search), 308);
+  }
+
+  // --- BPH books answer on the BPH host, behind its challenge (Derek, 2026-11-26) ---
+  // Main host only. `/book/<bph slug-or-id>/…` and the locale forms 308 to the same
+  // path on bph.sourcelibrary.org (locale dropped: tenant hosts have no locale routes).
+  // The key set is cached per instance (src/lib/bph-book-redirect.ts), so a non-BPH book
+  // pays a Set lookup, not a query; a failed load fails open. RSC/prefetch fetches are
+  // redirected too: the cross-origin hop makes the client's fetch fail and Next falls back
+  // to a full-page navigation, whereas exempting them would hand the book's text to anyone
+  // who sends an RSC header. /api and metadata image routes never match.
+  if (host.toLowerCase().split(':')[0] === 'sourcelibrary.org' && pathname.includes('/book/')) {
+    const bph = await getBphBookKeys();
+    if (bph) {
+      const target = bphBookRedirectTarget(pathname, request.nextUrl.search, (seg) => bph.keys.has(seg));
+      if (target) {
+        const response = NextResponse.redirect(target, 308);
+        response.headers.set('Vary', 'RSC, Next-Router-Prefetch');
+        return response;
+      }
+    }
   }
 
   // --- Page states: internal / draft / archived (src/lib/page-status.ts) ---
@@ -1003,6 +1072,21 @@ export async function proxy(request: NextRequest) {
     }
   }
 
+  // The partner's own path prefix, on the partner's own host. `/bph/…` is the
+  // path-based form of the room, served on the main site; on bph.sourcelibrary.org
+  // nothing strips it, so `/bph/collections/magic` reached the [tenant] catch-all
+  // and 404'd. The collection page itself built those links until #102 (84 rows
+  // in 90 days of not_found_reports, the last from a reader inside the BPH room),
+  // and crawlers hold them. Strip it on-host (308): the redirected path then
+  // meets every tenant rule below like any other. Pathname-only, so the redirect
+  // never leaves the subdomain (tenant-lockdown.md, invariant 1). Only this
+  // host's own slug: another partner's prefix keeps its 404.
+  if (tenant && (pathname === `/${tenant}` || pathname.startsWith(`/${tenant}/`))) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathname.slice(tenant.length + 1) || '/';
+    return NextResponse.redirect(url, 308);
+  }
+
   // In Memoriam moved to /articles/in-memoriam on the main site (2026-10-18).
   // Partner reading rooms keep the page at /in-memoriam: /articles is global-only
   // there, and the BPH subdomain is Joost Ritman's own library.
@@ -1026,7 +1110,7 @@ export async function proxy(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = '/search/text';
     if (pathname === '/gallery') url.searchParams.set('pictures', '1');
-    return NextResponse.rewrite(url);
+    return NextResponse.rewrite(url, { request: { headers: forwardableRequestHeaders(request) } });
   }
 
   // Corpus-wide surfaces don't exist inside a partner reading room (#3364).
@@ -1117,7 +1201,7 @@ export async function proxy(request: NextRequest) {
 
     if (needsRewrite) {
       const subdomainTenant = await resolveTenantByExactSlug(tenant);
-      const subdomainHeaders = new Headers(request.headers);
+      const subdomainHeaders = forwardableRequestHeaders(request);
       subdomainHeaders.set('x-tenant-slug', tenant);
       subdomainHeaders.set('x-tenant-source', 'subdomain');
       subdomainHeaders.set('x-tenant-embedded', '1');
@@ -1167,10 +1251,34 @@ export async function proxy(request: NextRequest) {
   if (BLOCKED_BOT_RE.test(ua) && !isBotReadablePath(pathname)) {
     logBotAccess(request, 'blocked');
     countAgentRequest(request, 'refused');
-    return new NextResponse(BOT_RESPONSE, {
-      status: 403,
-      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow' },
-    });
+    return refusal(BOT_RESPONSE, 403);
+  }
+
+  // Crawlers get a book's front page and its highlight pages, not its other single
+  // pages (#1109, #1158): the page, page-number and /read addresses, and the same
+  // under /es /la /nl /zh, answer a crawler with a 301 to /book/<book>, unless the
+  // address is a highlight page (src/generated/highlight-pages.json, read at build,
+  // no database), or the crawler is one SEARCH_ENGINES_KEPT_ON_PAGES keeps on every
+  // page (none since 2026-12-03: Googlebot and bingbot get the same answer as the
+  // rest). Before the redirects below, so a crawler costs no database read.
+  // Partner hosts keep what they serve. Who stays open, and why a 301:
+  // src/lib/single-page-crawlers.ts. robots.txt and the page's metadata say the same.
+  if (!tenant) {
+    const frontPage = singlePageFrontPage(pathname, request.nextUrl.searchParams);
+    if (
+      frontPage
+      && closesSinglePagesTo(ua, getClientIp(request), { highlight: isHighlightPageAddress(pathname) })
+      // A key or a session costs a lookup, so it is checked only when one is sent.
+      && !((request.headers.has('authorization') || request.cookies.size > 0) && (await hasVerifiedCredential(request)))
+    ) {
+      // Counted, not logged: logBotAccess is a function call per request, the
+      // cost this answer exists to avoid.
+      countAgentRequest(request, 'refused');
+      const front = request.nextUrl.clone();
+      front.pathname = frontPage;
+      front.search = '';
+      return singlePageCrawlerResponse(front.toString());
+    }
   }
 
   // Book page redirects — handled here (not in page component) so the book
@@ -1186,7 +1294,7 @@ export async function proxy(request: NextRequest) {
         const url = request.nextUrl.clone();
         url.pathname = '/api/redirect/book-page';
         url.search = '';
-        const headers = new Headers(request.headers);
+        const headers = forwardableRequestHeaders(request);
         headers.set('x-redirect-book', segment);
         headers.set('x-redirect-page', String(pageNum));
         return NextResponse.rewrite(url, { request: { headers } });
@@ -1206,7 +1314,7 @@ export async function proxy(request: NextRequest) {
       // handler would hit its "no id → 302 /" branch and bounce every
       // /book/<id> link to the homepage. Headers survive the rewrite — this
       // mirrors the ?page=N redirect above.
-      const headers = new Headers(request.headers);
+      const headers = forwardableRequestHeaders(request);
       headers.set('x-redirect-book', segment);
       return NextResponse.rewrite(url, { request: { headers } });
     }
@@ -1226,7 +1334,7 @@ export async function proxy(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = '/api/redirect/book-page';
     url.search = '';
-    const headers = new Headers(request.headers);
+    const headers = forwardableRequestHeaders(request);
     headers.set('x-redirect-book', segment);
     headers.set('x-redirect-page', pageNum);
     return NextResponse.rewrite(url, { request: { headers } });
@@ -1248,7 +1356,7 @@ export async function proxy(request: NextRequest) {
       const url = request.nextUrl.clone();
       url.pathname = '/api/redirect/book-slug';
       url.search = '';
-      const headers = new Headers(request.headers);
+      const headers = forwardableRequestHeaders(request);
       headers.set('x-redirect-book', segment);
       headers.set('x-redirect-page-id', pageId);
       headers.set('x-redirect-search', request.nextUrl.search);
@@ -1290,13 +1398,14 @@ export async function proxy(request: NextRequest) {
     if (pathname === '/api/mcp' && !hasDatasetKey && looksLikeBot(request)) {
       if (!checkLimit(`${getClientIp(request)}:mcp`, MCP_LIMIT_PER_MINUTE, 60)) {
         logBotAccess(request, 'rate-limited');
-        return NextResponse.json(
-          {
+        return refusal(
+          JSON.stringify({
             jsonrpc: '2.0',
             id: null,
             error: { code: -32000, message: 'Source Library is getting a lot of requests from this address. Wait a minute and try again.' },
-          },
-          { status: 429, headers: { 'Retry-After': '60' } },
+          }),
+          429,
+          { 'Content-Type': 'application/json', 'Retry-After': '60' },
         );
       }
     } else if (
@@ -1311,14 +1420,7 @@ export async function proxy(request: NextRequest) {
       logBotAccess(request, 'api-bot');
       if (!checkLimit(`${ip}:bot`, 10, 60)) {
         logBotAccess(request, 'rate-limited');
-        return new NextResponse(BOT_RESPONSE, {
-          status: 429,
-          headers: {
-            'Content-Type': 'text/plain; charset=utf-8',
-            'Retry-After': '60',
-            'X-Robots-Tag': 'noindex, nofollow',
-          },
-        });
+        return refusal(BOT_RESPONSE, 429, { 'Retry-After': '60' });
       }
     }
   }
@@ -1333,7 +1435,7 @@ export async function proxy(request: NextRequest) {
     if (pathname === '/') {
       const url = request.nextUrl.clone();
       url.pathname = '/ficino-society';
-      return NextResponse.rewrite(url);
+      return NextResponse.rewrite(url, { request: { headers: forwardableRequestHeaders(request) } });
     }
 
     // Clean society paths: /discussions → /ficino-society/discussions, /members → /ficino-society/members
@@ -1342,7 +1444,7 @@ export async function proxy(request: NextRequest) {
       if (pathname === p || pathname.startsWith(p + '/')) {
         const url = request.nextUrl.clone();
         url.pathname = '/ficino-society' + pathname;
-        return NextResponse.rewrite(url);
+        return NextResponse.rewrite(url, { request: { headers: forwardableRequestHeaders(request) } });
       }
     }
 
@@ -1374,7 +1476,7 @@ export async function proxy(request: NextRequest) {
   const tenantSlug = resolved?.slug ?? null;
 
   // Clone the request headers and add our custom headers
-  const requestHeaders = new Headers(request.headers);
+  const requestHeaders = forwardableRequestHeaders(request);
   requestHeaders.set('x-site-mode', isSociety ? 'society' : 'library');
   if (tenantId) requestHeaders.set('x-tenant-id', tenantId);
   if (tenantSlug) requestHeaders.set('x-tenant-slug', tenantSlug);

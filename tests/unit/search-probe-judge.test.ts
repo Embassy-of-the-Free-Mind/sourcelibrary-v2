@@ -12,8 +12,9 @@ describe('search-probe judge (#2049)', () => {
     expect(judge(spike, history).search.slow).toBe(false);
   });
 
-  it('two slow runs in a row are SLOW (positive control)', () => {
-    expect(judge(spike, [...history, spike]).search.slow).toBe(true);
+  it('two slow runs in a row are not yet SLOW; three are (positive control)', () => {
+    expect(judge(spike, [...history, spike]).search.slow).toBe(false);
+    expect(judge(spike, [...history, spike, spike]).search.slow).toBe(true);
   });
 
   it('a quiet run after a slow one clears', () => {

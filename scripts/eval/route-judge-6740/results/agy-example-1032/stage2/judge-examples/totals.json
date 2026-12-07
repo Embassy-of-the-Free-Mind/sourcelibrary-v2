@@ -1,0 +1,44 @@
+{
+ "S": {
+  "inv": 13,
+  "num": 7,
+  "invPages": 2,
+  "numPages": 2,
+  "main": 1,
+  "comm": 2,
+  "loops": 0,
+  "n": 2,
+  "perPage": [
+   8,
+   12
+  ]
+ },
+ "O": {
+  "inv": 12,
+  "num": 0,
+  "invPages": 1,
+  "numPages": 0,
+  "main": 2,
+  "comm": 2,
+  "loops": 0,
+  "n": 2,
+  "perPage": [
+   0,
+   12
+  ]
+ },
+ "K": {
+  "inv": 11,
+  "num": 0,
+  "invPages": 1,
+  "numPages": 0,
+  "main": 2,
+  "comm": 2,
+  "loops": 0,
+  "n": 2,
+  "perPage": [
+   0,
+   11
+  ]
+ }
+}

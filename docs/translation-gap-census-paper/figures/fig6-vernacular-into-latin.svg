@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="100%" height="100%" fill="#fcfcfb"/>
+<text x="16.0" y="26.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0b0b0b" text-anchor="start" font-weight="bold">Figure 6. Of translations made from a vernacular, the share that went into Latin</text>
+<text x="16.0" y="46.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="start" font-weight="normal">USTC, by 25-year period of the translation; raw, and weighted by the flow's own precision (70.4%)</text>
+<line x1="60" x2="520" y1="300.0" y2="300.0" stroke="#d9d8d3" stroke-width="1"/>
+<text x="52.0" y="304.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="end" font-weight="normal">0%</text>
+<line x1="60" x2="520" y1="258.2" y2="258.2" stroke="#d9d8d3" stroke-width="1"/>
+<text x="52.0" y="262.2" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="end" font-weight="normal">10%</text>
+<line x1="60" x2="520" y1="216.4" y2="216.4" stroke="#d9d8d3" stroke-width="1"/>
+<text x="52.0" y="220.4" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="end" font-weight="normal">20%</text>
+<line x1="60" x2="520" y1="174.5" y2="174.5" stroke="#d9d8d3" stroke-width="1"/>
+<text x="52.0" y="178.5" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="end" font-weight="normal">30%</text>
+<line x1="60" x2="520" y1="132.7" y2="132.7" stroke="#d9d8d3" stroke-width="1"/>
+<text x="52.0" y="136.7" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="end" font-weight="normal">40%</text>
+<line x1="60" x2="520" y1="90.9" y2="90.9" stroke="#d9d8d3" stroke-width="1"/>
+<text x="52.0" y="94.9" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="end" font-weight="normal">50%</text>
+<text x="60.0" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">1475–1499</text>
+<text x="117.5" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">1500–1524</text>
+<text x="175.0" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">1525–1549</text>
+<text x="232.5" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">1550–1574</text>
+<text x="290.0" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">1575–1599</text>
+<text x="347.5" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">1600–1624</text>
+<text x="405.0" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">1625–1649</text>
+<text x="462.5" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">1650–1674</text>
+<text x="520.0" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">1675–1699</text>
+<polyline points="60.0,151.9 117.5,93.9 175.0,121.5 232.5,153.6 290.0,186.7 347.5,190.7 405.0,213.3 462.5,213.6 520.0,243.4" fill="none" stroke="#e8743b" stroke-width="2"/>
+<circle cx="60.0" cy="151.9" r="4" fill="#e8743b" stroke="#fcfcfb" stroke-width="2"><title>1475-1499 raw: 35.4%</title></circle>
+<circle cx="117.5" cy="93.9" r="4" fill="#e8743b" stroke="#fcfcfb" stroke-width="2"><title>1500-1524 raw: 49.3%</title></circle>
+<circle cx="175.0" cy="121.5" r="4" fill="#e8743b" stroke="#fcfcfb" stroke-width="2"><title>1525-1549 raw: 42.7%</title></circle>
+<circle cx="232.5" cy="153.6" r="4" fill="#e8743b" stroke="#fcfcfb" stroke-width="2"><title>1550-1574 raw: 35.0%</title></circle>
+<circle cx="290.0" cy="186.7" r="4" fill="#e8743b" stroke="#fcfcfb" stroke-width="2"><title>1575-1599 raw: 27.1%</title></circle>
+<circle cx="347.5" cy="190.7" r="4" fill="#e8743b" stroke="#fcfcfb" stroke-width="2"><title>1600-1624 raw: 26.1%</title></circle>
+<circle cx="405.0" cy="213.3" r="4" fill="#e8743b" stroke="#fcfcfb" stroke-width="2"><title>1625-1649 raw: 20.7%</title></circle>
+<circle cx="462.5" cy="213.6" r="4" fill="#e8743b" stroke="#fcfcfb" stroke-width="2"><title>1650-1674 raw: 20.7%</title></circle>
+<circle cx="520.0" cy="243.4" r="4" fill="#e8743b" stroke="#fcfcfb" stroke-width="2"><title>1675-1699 raw: 13.5%</title></circle>
+<text x="530.0" y="239.4" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="normal">raw 13.5%</text>
+<polyline points="60.0,177.3 117.5,121.1 175.0,146.0 232.5,175.3 290.0,204.9 347.5,208.3 405.0,228.4 462.5,229.2 520.0,254.1" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<circle cx="60.0" cy="177.3" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>1475-1499 weighted: 29.3%</title></circle>
+<circle cx="117.5" cy="121.1" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>1500-1524 weighted: 42.8%</title></circle>
+<circle cx="175.0" cy="146.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>1525-1549 weighted: 36.8%</title></circle>
+<circle cx="232.5" cy="175.3" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>1550-1574 weighted: 29.8%</title></circle>
+<circle cx="290.0" cy="204.9" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>1575-1599 weighted: 22.7%</title></circle>
+<circle cx="347.5" cy="208.3" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>1600-1624 weighted: 21.9%</title></circle>
+<circle cx="405.0" cy="228.4" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>1625-1649 weighted: 17.1%</title></circle>
+<circle cx="462.5" cy="229.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>1650-1674 weighted: 16.9%</title></circle>
+<circle cx="520.0" cy="254.1" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>1675-1699 weighted: 11.0%</title></circle>
+<text x="530.0" y="266.1" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="normal">weighted 11.0%</text>
+<text x="16.0" y="346.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">Weighting assumes precision does not vary by period. Source: translation-network-937/summary.json.</text>
+</svg>

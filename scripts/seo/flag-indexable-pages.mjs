@@ -41,11 +41,12 @@
  *   node scripts/seo/flag-indexable-pages.mjs --include-ft --ft-language=Latin
  *   node scripts/seo/flag-indexable-pages.mjs --include-quality --quality-cap=25 --exclude-books=<file> --no-reconcile
  *   node scripts/seo/flag-indexable-pages.mjs --clear          # revert
- *   node scripts/seo/flag-indexable-pages.mjs --cited-only     # only pages our articles/letters link to; never unsets
+ *   node scripts/seo/flag-indexable-pages.mjs --cited-only     # only cited pages (Arm 4) and evidenced highlight pages (Arm 5); never unsets
  */
 import { readFileSync } from 'node:fs';
 import { MongoClient, ObjectId } from 'mongodb';
 import { citedPageRefs } from '../lib/cited-pages.mjs';
+import { purgeUrls } from '../lib/cloudflare-purge.mjs';
 
 const args = process.argv.slice(2);
 const has = (f) => args.includes(f);
@@ -106,7 +107,7 @@ const books = db.collection('books');
 // query is served by the index (a single-field {seo_indexable:1} index makes
 // the planner full-scan in _id order to satisfy the sort → timeout → empty
 // page chunks). Idempotent; only indexes the ~tens-of-thousands flagged docs.
-await pages.createIndex(
+await ensureIndex(
   { seo_indexable: 1, _id: 1 },
   { partialFilterExpression: { seo_indexable: true }, name: 'seo_indexable_id_partial' }
 );
@@ -115,10 +116,35 @@ await pages.createIndex(
 // times out). Filter is constant at 3 (our default floor); --min-reads below 3
 // falls back to a scan, which is fine for an occasional manual run.
 if (!CLEAR) {
-  await pages.createIndex(
+  await ensureIndex(
     { read_count: 1 },
     { partialFilterExpression: { read_count: { $gte: 3 } }, name: 'read_count_ge3_partial' }
   );
+}
+
+// createIndex, tolerating a user that may not create indexes. On the self-hosted set the CI
+// user (`ci`) has no createIndex right, and MongoDB checks that right even when the index
+// already exists (measured 2026-11-22: Unauthorized, v3 #346). The indexes were copied from
+// Atlas with the data, so "not allowed to create" is fine as long as the index is there.
+// If it is missing, fail: the queries below would scan millions of pages and time out.
+async function ensureIndex(keys, options) {
+  try {
+    await pages.createIndex(keys, options);
+  } catch (err) {
+    if (err?.code !== 13) throw err; // 13 = Unauthorized
+    let exists;
+    try {
+      exists = await pages.indexExists(options.name);
+    } catch {
+      throw err; // cannot list indexes either: report the original refusal
+    }
+    if (!exists) {
+      throw new Error(
+        `index ${options.name} is missing on pages and this user may not create it; an admin must create it once`
+      );
+    }
+    console.log(`  index ${options.name}: present (this user may not create indexes; skipped)`);
+  }
 }
 
 if (CLEAR) {
@@ -276,6 +302,37 @@ for (const ref of refs) {
 }
 console.log(`Arm 4 — cited: ${refs.length} references, ${citedFound} pages found, ${citedMissing} unresolved, ${newlyCited.length / 2} not yet open`);
 
+// --- Arm 5 (always): evidenced highlight pages (book_highlights, #1187) ---
+// The book front page quotes a book's evidenced passages first, but only from pages a signed-out
+// reader may open, so it never links to a sign-in wall. 715 evidenced pages sat past the free sample
+// (Paracelsus's "the dose makes the poison", Labyrinthus p.192, among them). Derek, 27 Nov: open them.
+// Same rule as usableEvidence() in src/lib/book-highlights.ts: a known evidence type, and a Wikiquote
+// match only once someone has seen it on the page image. A model's pick is not evidence and never
+// opens a page (#1158). Runs in every mode, like Arm 4, so a full run's reconcile keeps these pages.
+// Pages inside the free sample are flagged too: an evidenced page names itself as canonical
+// (src/app/book/[id]/page/[pageId]/layout.tsx, when seo_indexable is set), so it belongs in the sitemap.
+const HIGHLIGHT_TYPES = new Set(['search_landing', 'article', 'shortlink', 'get_quote', 'wikiquote']);
+const usableHighlight = (e) => !!e && HIGHLIGHT_TYPES.has(e.type)
+  && (e.type !== 'wikiquote' || (e.confirmed?.method === 'by eye' && !!e.confirmed.by));
+let highlightFound = 0, highlightSkipped = 0, highlightNew = 0;
+for await (const h of db.collection('book_highlights').find({}, { projection: { _id: 0, book_id: 1, page_id: 1, evidence: 1 } }).batchSize(500)) {
+  if (!(h.evidence || []).some(usableHighlight)) { highlightSkipped++; continue; }
+  const slug = await slugFor(h.book_id);
+  if (!slug) { highlightSkipped++; continue; }
+  const page = await pages.findOne(
+    { id: h.page_id, book_id: h.book_id },
+    { projection: { _id: 0, id: 1, page_number: 1, seo_indexable: 1, 'ocr.unreadable': 1 } }
+  );
+  if (!page?.id || page.ocr?.unreadable === true) { highlightSkipped++; continue; }
+  highlightFound++;
+  if (already.has(page.id)) continue;
+  already.add(page.id);
+  const seo_url = `/book/${slug}/page/${page.id}`;
+  qualified.push({ id: page.id, seo_url });
+  if (page.seo_indexable !== true) { highlightNew++; newlyCited.push(seo_url, `/book/${slug}/page/${page.page_number}`); }
+}
+console.log(`Arm 5 — highlights: ${highlightFound} evidenced pages, ${highlightSkipped} skipped (no usable evidence, hidden/held book, or unreadable page), ${highlightNew} not yet open`);
+
 console.log(`\nScanned ${scanned} candidate pages:`);
 console.log(`  qualified      : ${qualified.length}`);
 console.log(`  skipped (thin) : ${skippedThin}`);
@@ -330,17 +387,10 @@ if (stale.length) console.log(`unset seo_indexable on ${unset} now-stale pages (
 // Signed-out renders of newly opened cited pages may sit in Cloudflare's cache
 // without their English for up to 24 h; purge them when we can.
 if (newlyCited.length && process.env.CLOUDFLARE_API_TOKEN && process.env.CLOUDFLARE_ZONE_ID) {
-  let purged = 0;
-  for (let i = 0; i < newlyCited.length; i += 30) {
-    const files = newlyCited.slice(i, i + 30).map((u) => `https://sourcelibrary.org${u}`);
-    const r = await fetch(`https://api.cloudflare.com/client/v4/zones/${process.env.CLOUDFLARE_ZONE_ID}/purge_cache`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ files }),
-    });
-    if ((await r.json()).success) purged += files.length;
-  }
-  console.log(`purged ${purged} of ${newlyCited.length} cited-page URLs from Cloudflare`);
+  // purgeUrls() also names the web-origin Worker's box copy of each /book URL (#904 item 8).
+  const r = await purgeUrls(newlyCited.map((u) => `https://sourcelibrary.org${u}`));
+  console.log(`purged ${r.purged} of ${r.requested} cited-page URLs (box copies included) from Cloudflare` +
+    (r.errors.length ? `; failed: ${r.errors.join('; ')}` : ''));
 } else if (newlyCited.length) {
   console.log(`not purged (no Cloudflare credentials): ${newlyCited.length} URLs open within 24 h as cached copies expire`);
 }

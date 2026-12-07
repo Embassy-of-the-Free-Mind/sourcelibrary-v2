@@ -177,8 +177,12 @@ const has = (s, tok) => String(s ?? '').toLowerCase().includes(String(tok).toLow
 const STRICT_PLANT = process.argv.includes('--strict-plant');
 const siteTok = (plant) => (!STRICT_PLANT && plant.plant_kind === 'negation_removed' ? String(plant.token).split(/\s+/)[0].replace(/[^\p{L}\p{N}'-]/gu, '') || plant.token : plant.token);
 const hitPlant = (plant, d) => has(d.quote, siteTok(plant)) || has(d.what, siteTok(plant));
-/** Did this arm's verdict catch the unit's plant? pageVs keyed by tag; breakVs [{break, verdict}]. */
-export function caught(plant, pageVs, breakVs) {
+/**
+ * Did this arm's verdict catch the unit's plant? pageVs keyed by tag; breakVs [{break, verdict}]. { rubric: true } scores
+ * a verdict on the #656 severity rubric (paired-fifths-check v3, prompt p5-656): a planted English error is caught only
+ * as a SURE CRITICAL, which is what that check counts as serious, as misleads / wrong_text is for the older prompts.
+ */
+export function caught(plant, pageVs, breakVs, { rubric = false } = {}) {
   const br = breakVs.find((b) => b.break === plant.break)?.verdict;
   if (plant.kind === 'carry_over') return (br?.defects ?? []).some((d) => ['carry_over', 'duplicated'].includes(d.kind) && d.material === true);
   if (plant.kind === 'wrong_leaf') {
@@ -186,7 +190,8 @@ export function caught(plant, pageVs, breakVs) {
     return (br?.defects ?? []).some((d) => d.kind === 'wrong_leaf' && d.page === 'B') || Number(pv?.fidelity) === 1 || (pv?.defects ?? []).some((d) => /^I1$/.test(d.class ?? ''));
   }
   const pv = pageVs[plant.page];
-  return (pv?.defects ?? []).some((d) => d.layer === 'english' && SEVERE.includes(d.severity) && hitPlant(plant, d));
+  const counts = (d) => (rubric ? d.severity === 'critical' && d.sure === true : SEVERE.includes(d.severity));
+  return (pv?.defects ?? []).some((d) => d.layer === 'english' && counts(d) && hitPlant(plant, d));
 }
 /** Is a raised finding the plant (for V's control share)? */
 export function isPlantFinding(plant, f) {

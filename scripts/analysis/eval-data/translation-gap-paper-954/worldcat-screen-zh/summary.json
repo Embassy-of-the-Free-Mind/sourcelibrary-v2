@@ -1,0 +1,479 @@
+{
+ "issue": 1304,
+ "draws": 200000,
+ "seed": 954,
+ "census": {
+  "k": 27,
+  "n": 995
+ },
+ "screen_calls": {
+  "ok": 961,
+  "failed_then_rerun": 5
+ },
+ "screened_works": 88,
+ "verified_works": 88,
+ "verdicts_negatives": {
+  "translated": 1,
+  "uncertain": 4,
+  "not_translated": 295
+ },
+ "recall_cells": {
+  "all": {
+   "found": 23,
+   "n": 25,
+   "recall": 0.92,
+   "jeffreys": [
+    0.7673081248031142,
+    0.9830006267668372
+   ]
+  },
+  "S": {
+   "found": 21,
+   "n": 22,
+   "recall": 0.9545454545454546,
+   "jeffreys": [
+    0.8065626353166813,
+    0.9950509064508137
+   ]
+  },
+  "C": {
+   "found": 1,
+   "n": 2,
+   "recall": 0.5,
+   "jeffreys": [
+    0.06083027592009728,
+    0.9391697240799026
+   ]
+  },
+  "catalogued": {
+   "found": 21,
+   "n": 23,
+   "recall": 0.9130434782608695,
+   "jeffreys": [
+    0.749212730482208,
+    0.9814853865476507
+   ]
+  },
+  "C_pooled_with_waves": {
+   "found": 17,
+   "n": 33,
+   "recall": 0.5151515151515151,
+   "jeffreys": [
+    0.34940280954267755,
+    0.6783686942665108
+   ]
+  }
+ },
+ "waves_cells": {
+  "S": [
+   64,
+   77
+  ],
+  "C": [
+   16,
+   31
+  ]
+ },
+ "raw_rate": {
+  "k": 1,
+  "n": 300,
+  "rate": 0.0033333333333333335,
+  "wilson": [
+   0.0005886577153496192,
+   0.018636693896650527
+  ]
+ },
+ "scenarios": {
+  "pooled_zh_recall": {
+   "finds": 1,
+   "finds_C": 1,
+   "finds_S": 0,
+   "point": 0.0036231884057971015,
+   "median": 0.004358519463242883,
+   "lo95": 0.0003959702602100903,
+   "hi95": 0.017298670340647544,
+   "share_point": 0.030660549122423712,
+   "share_median": 0.032345047439614444,
+   "share_lo95": 0.021497258209095996,
+   "share_hi95": 0.04801794897226352
+  },
+  "by_form_zh_cells": {
+   "finds": 1,
+   "finds_C": 1,
+   "finds_S": 0,
+   "point": 0.006666666666666667,
+   "median": 0.00752867492090871,
+   "lo95": 0.0006125999189360928,
+   "hi95": 0.07246500683122599,
+   "share_point": 0.0336214405360134,
+   "share_median": 0.0359063742993523,
+   "share_lo95": 0.022547035660520257,
+   "share_hi95": 0.09882744151570014
+  },
+  "by_form_C_pooled_with_waves": {
+   "finds": 1,
+   "finds_C": 1,
+   "finds_S": 0,
+   "point": 0.006470588235294118,
+   "median": 0.006741863210910647,
+   "lo95": 0.0006013977571817085,
+   "hi95": 0.02838523051018404,
+   "share_point": 0.033430682825894176,
+   "share_median": 0.03488815705437847,
+   "share_lo95": 0.022482891192064532,
+   "share_hi95": 0.05726079216600828
+  }
+ },
+ "sensitivities": {
+  "complete_or_substantial_only": {
+   "finds": 0,
+   "finds_C": 0,
+   "finds_S": 0,
+   "point": 0.0,
+   "median": 0.0011208326082899258,
+   "lo95": 2.3704193199608726e-06,
+   "hi95": 0.013149515236127495,
+   "share_point": 0.027135678391959798,
+   "share_median": 0.029444332637526036,
+   "share_lo95": 0.019547639805067248,
+   "share_hi95": 0.044157713144274545
+  },
+  "waves_recall_both_forms": {
+   "finds": 1,
+   "finds_C": 1,
+   "finds_S": 0,
+   "point": 0.006458333333333333,
+   "median": 0.006914453429035944,
+   "lo95": 0.0006221374541561702,
+   "hi95": 0.028835209103131722,
+   "share_point": 0.033418760469011724,
+   "share_median": 0.03507046876406354,
+   "share_lo95": 0.0225358357333428,
+   "share_hi95": 0.05772109347918722
+  },
+  "uncertain_counted_as_C_finds": {
+   "finds": 5,
+   "finds_C": 5,
+   "finds_S": 0,
+   "point": 0.032352941176470584,
+   "median": 0.03237772164299927,
+   "lo95": 0.011458562782079053,
+   "hi95": 0.07440966685844581,
+   "share_point": 0.05861070056163169,
+   "share_median": 0.05939888021796351,
+   "share_lo95": 0.03623593553769823,
+   "share_hi95": 0.101006300653318
+  }
+ },
+ "paper_uses": "by_form_C_pooled_with_waves",
+ "share_uses": "complete_or_substantial_only",
+ "controls": [
+  {
+   "key": "ZH0963",
+   "title": "帝範",
+   "verdict": "not_translated",
+   "note": "Control missed. Opus uncertain on the only candidate (OCLC 1352153498, 'Difan, Chengui, Court Motto', CNPeReading, dated 1901, no contents): no page shows English text. Twitchett's 'How to Be an Emperor' (Asia Major 1996) is not among the 232 records the queries returned: a search miss.",
+   "form": "C",
+   "tier": "complete"
+  },
+  {
+   "key": "ZH0587",
+   "title": "教坊記",
+   "verdict": "translated",
+   "note": "Control. The census's known translation is a blog. WorldCat found another English: Faye Chunfang Fei, Chinese Theories of Theater and Performance (1999), contents 'Conservatory Records / Cui Lingqin' (OCLC 40753746): an excerpt in an anthology (C). Counted as found.",
+   "form": "U",
+   "tier": "substantial"
+  },
+  {
+   "key": "ZH0640",
+   "title": "嶺外代答",
+   "verdict": "not_translated",
+   "note": "Control missed. Almonte's The Historical Value of the Work Lingwai Daida (Aracne 2020) is not among the 55 records returned (kw:Lingwaidaida 0 hits; the divided pinyin query 3,228 hits, first 50 off-topic). The screen saw only a Russian translation. A search miss.",
+   "form": "S",
+   "tier": "partial_book"
+  },
+  {
+   "key": "ZH0357",
+   "title": "周髀算經",
+   "verdict": "translated",
+   "note": null,
+   "form": "S",
+   "tier": "complete"
+  },
+  {
+   "key": "ZH0398",
+   "title": "浣花集",
+   "verdict": "translated",
+   "note": null,
+   "form": "S",
+   "tier": "partial_book"
+  },
+  {
+   "key": "ZH0011",
+   "title": "畫鑒",
+   "verdict": "translated",
+   "note": null,
+   "form": "S",
+   "tier": "complete"
+  },
+  {
+   "key": "ZH0979",
+   "title": "古列女傳",
+   "verdict": "translated",
+   "note": null,
+   "form": "S",
+   "tier": "complete"
+  },
+  {
+   "key": "ZH0739",
+   "title": "太玄經",
+   "verdict": "translated",
+   "note": null,
+   "form": "S",
+   "tier": "complete"
+  },
+  {
+   "key": "ZH0741",
+   "title": "諸蕃志",
+   "verdict": "translated",
+   "note": null,
+   "form": "S",
+   "tier": "complete"
+  },
+  {
+   "key": "ZH0476",
+   "title": "異域錄",
+   "verdict": "translated",
+   "note": null,
+   "form": "S",
+   "tier": "complete"
+  },
+  {
+   "key": "ZH0085",
+   "title": "宣和畫譜",
+   "verdict": "translated",
+   "note": null,
+   "form": "S",
+   "tier": "complete"
+  },
+  {
+   "key": "ZH0443",
+   "title": "玉台新詠",
+   "verdict": "translated",
+   "note": null,
+   "form": "S",
+   "tier": "complete"
+  },
+  {
+   "key": "ZH0207",
+   "title": "莊子注",
+   "verdict": "translated",
+   "note": null,
+   "form": "S",
+   "tier": "complete"
+  },
+  {
+   "key": "ZH0148",
+   "title": "家禮",
+   "verdict": "translated",
+   "note": null,
+   "form": "S",
+   "tier": "complete"
+  },
+  {
+   "key": "ZH0609",
+   "title": "孔叢子",
+   "verdict": "translated",
+   "note": null,
+   "form": "S",
+   "tier": "complete"
+  },
+  {
+   "key": "ZH0605",
+   "title": "淮南子",
+   "verdict": "translated",
+   "note": null,
+   "form": "S",
+   "tier": "complete"
+  },
+  {
+   "key": "ZH0023",
+   "title": "史通",
+   "verdict": "translated",
+   "note": null,
+   "form": "S",
+   "tier": "complete"
+  },
+  {
+   "key": "ZH0997",
+   "title": "明儒學案",
+   "verdict": "translated",
+   "note": null,
+   "form": "S",
+   "tier": "partial_book"
+  },
+  {
+   "key": "ZH0806",
+   "title": "宋朝名畫評",
+   "verdict": "translated",
+   "note": null,
+   "form": "S",
+   "tier": "complete"
+  },
+  {
+   "key": "ZH0290",
+   "title": "墨子",
+   "verdict": "translated",
+   "note": null,
+   "form": "S",
+   "tier": "complete"
+  },
+  {
+   "key": "ZH0525",
+   "title": "黃帝素問",
+   "verdict": "translated",
+   "note": null,
+   "form": "S",
+   "tier": "complete"
+  },
+  {
+   "key": "ZH0210",
+   "title": "東京夢華錄",
+   "verdict": "translated",
+   "note": "Control. The census cited a 2024 ebook; WorldCat returned Valentin Saric, Dreams of Splendor in the Eastern Capital (2026, OCLC 1569356314), which controls.json names as the other English. Counted as found.",
+   "form": "S",
+   "tier": "substantial"
+  },
+  {
+   "key": "ZH0903",
+   "title": "麟台故事",
+   "verdict": "translated",
+   "note": null,
+   "form": "S",
+   "tier": "complete"
+  },
+  {
+   "key": "ZH0860",
+   "title": "大唐西域記",
+   "verdict": "translated",
+   "note": null,
+   "form": "S",
+   "tier": "complete"
+  },
+  {
+   "key": "ZH0653",
+   "title": "胎息經",
+   "verdict": "translated",
+   "note": null,
+   "form": "C",
+   "tier": "complete"
+  }
+ ],
+ "finds": [
+  {
+   "key": "ZH0473",
+   "title": "述異記",
+   "author": "任昉",
+   "role": "negative",
+   "screened": true,
+   "opus": "translated",
+   "verdict": "translated",
+   "extent": "excerpt",
+   "form": "C",
+   "origin": "N",
+   "citation": "Robert Ford Campany, A Garden of Marvels: Tales of Wonder from Early Medieval China (University of Hawaiʻi Press, 2015), items 85-90",
+   "year": 2015,
+   "note": "Full record OCLC 903361580, contents: 'Shuyi ji / by Ren Fang (items 85-90)', beside Zu Chongzhi's Shuyi ji (items 47-84). Six items of a two-juan work: an excerpt in an anthology. Catalogued only under the English title; the census, which drew this work as not translated and with no partial find, did not see it."
+  },
+  {
+   "key": "ZH0174",
+   "title": "韻語陽秋",
+   "author": "葛立方",
+   "role": "negative",
+   "screened": true,
+   "opus": "uncertain",
+   "verdict": "uncertain",
+   "extent": null,
+   "form": "C",
+   "origin": null,
+   "citation": null,
+   "year": null,
+   "note": "Uncertain kept. Candidates: Sagaser's 1978 dissertation on Ge Lifang (contents unknown). Opus also named J. Chaves, 'Ko Li-fang's Subtle Critiques on Poetry', BSYS 14, which no WorldCat query returned; at most excerpts."
+  },
+  {
+   "key": "ZH0467",
+   "title": "鴻苞",
+   "author": "屠隆",
+   "role": "negative",
+   "screened": true,
+   "opus": "uncertain",
+   "verdict": "uncertain",
+   "extent": "excerpt",
+   "form": "C",
+   "origin": null,
+   "citation": null,
+   "year": null,
+   "note": "Uncertain kept. OCLC 421691834: Lin Yutang, The Travels of Mingliaotse (West Wind Monthly, 1929), a translation of Tu Long's 冥寥子遊. No page shows it is part of the 48-juan 鴻苞 rather than a separate work; if it is, an excerpt."
+  },
+  {
+   "key": "ZH0811",
+   "title": "明小史",
+   "author": "",
+   "role": "negative",
+   "screened": true,
+   "opus": "uncertain",
+   "verdict": "not_translated",
+   "extent": null,
+   "form": null,
+   "origin": null,
+   "citation": null,
+   "year": null,
+   "note": "Opus uncertain. The only candidate (OCLC 1087913013, uniform title 'Wen ming hsiao shih. English') translates Li Boyuan's novel 文明小史 (1903-05), which postdates the 1782 Zongmu; the Zongmu's 明小史 is a Ming-history notebook. Not this work."
+  },
+  {
+   "key": "ZH0450",
+   "title": "顏魯公集",
+   "author": "顏真卿",
+   "role": "negative",
+   "screened": true,
+   "opus": "uncertain",
+   "verdict": "uncertain",
+   "extent": null,
+   "form": "C",
+   "origin": null,
+   "citation": null,
+   "year": null,
+   "note": "Uncertain kept. Anthologies (Mair; the Richter volume) may each translate a single piece of Yan Zhenqing's collected works; not confirmed. At most an excerpt."
+  },
+  {
+   "key": "ZH0593",
+   "title": "南雷文定",
+   "author": "黃宗羲",
+   "role": "negative",
+   "screened": true,
+   "opus": "uncertain",
+   "verdict": "uncertain",
+   "extent": "excerpt",
+   "form": "C",
+   "origin": null,
+   "citation": null,
+   "year": null,
+   "note": "Uncertain kept. OCLC 16261541, Poetry and Prose of the Ming and Qing (Panda Books, 1986): contents list 'Selections by ... Huang Zongxi' without naming the piece; it may come from his prose collection 南雷文定. At most an excerpt."
+  },
+  {
+   "key": "ZH0513",
+   "title": "古周易",
+   "author": "呂祖謙",
+   "role": "negative",
+   "screened": true,
+   "opus": "uncertain",
+   "verdict": "not_translated",
+   "extent": null,
+   "form": null,
+   "origin": null,
+   "citation": null,
+   "year": null,
+   "note": "Opus uncertain. The candidate (OCLC 68810452, uniform title 'Yi jing. English & Chinese') translates the Zhou yi itself. Lü Zuqian's 古周易 is his edition of it in the ancient order; the census counts an edition or commentary by a named scholar as its own work, so a translation of the root text is not a translation of this work."
+  }
+ ]
+}

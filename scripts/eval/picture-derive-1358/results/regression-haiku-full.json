@@ -1,0 +1,165 @@
+{
+ "at": "2026-11-29T17:44:13.321Z",
+ "rows": [
+  {
+   "thing": "Paracelsus",
+   "text": 8,
+   "derived": 8,
+   "both": 8,
+   "derived_only": 0,
+   "text_only": 0,
+   "text_hits_uncached": 0,
+   "pass": true
+  },
+  {
+   "thing": "Hermes Trismegistus",
+   "text": 2,
+   "derived": 3,
+   "both": 2,
+   "derived_only": 1,
+   "text_only": 0,
+   "text_hits_uncached": 0,
+   "pass": true
+  },
+  {
+   "thing": "zodiac",
+   "text": 220,
+   "derived": 379,
+   "both": 217,
+   "derived_only": 162,
+   "text_only": 3,
+   "text_hits_uncached": 0,
+   "pass": true
+  },
+  {
+   "thing": "skull",
+   "text": 134,
+   "derived": 128,
+   "both": 124,
+   "derived_only": 4,
+   "text_only": 10,
+   "text_hits_uncached": 0,
+   "pass": false
+  },
+  {
+   "thing": "hexagram",
+   "text": 16,
+   "derived": 23,
+   "both": 16,
+   "derived_only": 7,
+   "text_only": 0,
+   "text_hits_uncached": 0,
+   "pass": true
+  },
+  {
+   "thing": "pentagram",
+   "text": 4,
+   "derived": 5,
+   "both": 4,
+   "derived_only": 1,
+   "text_only": 0,
+   "text_hits_uncached": 0,
+   "pass": true
+  },
+  {
+   "thing": "armillary sphere",
+   "text": 51,
+   "derived": 66,
+   "both": 51,
+   "derived_only": 15,
+   "text_only": 0,
+   "text_hits_uncached": 0,
+   "pass": true
+  },
+  {
+   "thing": "phoenix",
+   "text": 16,
+   "derived": 16,
+   "both": 16,
+   "derived_only": 0,
+   "text_only": 0,
+   "text_hits_uncached": 0,
+   "pass": true
+  },
+  {
+   "thing": "pelican",
+   "text": 39,
+   "derived": 40,
+   "both": 39,
+   "derived_only": 1,
+   "text_only": 0,
+   "text_hits_uncached": 0,
+   "pass": true
+  },
+  {
+   "thing": "rose cross",
+   "text": 0,
+   "derived": 0,
+   "both": 0,
+   "derived_only": 0,
+   "text_only": 0,
+   "text_hits_uncached": 0,
+   "pass": true
+  },
+  {
+   "thing": "ouroboros",
+   "text": 28,
+   "derived": 29,
+   "both": 28,
+   "derived_only": 1,
+   "text_only": 0,
+   "text_hits_uncached": 0,
+   "pass": true
+  },
+  {
+   "thing": "Mary Magdalene",
+   "text": 5,
+   "derived": 5,
+   "both": 5,
+   "derived_only": 0,
+   "text_only": 0,
+   "text_hits_uncached": 0,
+   "pass": true
+  },
+  {
+   "thing": "tree of life",
+   "text": 0,
+   "derived": 1,
+   "both": 0,
+   "derived_only": 1,
+   "text_only": 0,
+   "text_hits_uncached": 0,
+   "pass": true
+  },
+  {
+   "thing": "caduceus",
+   "text": 75,
+   "derived": 76,
+   "both": 75,
+   "derived_only": 1,
+   "text_only": 0,
+   "text_hits_uncached": 0,
+   "pass": true
+  },
+  {
+   "thing": "athanor",
+   "text": 11,
+   "derived": 11,
+   "both": 11,
+   "derived_only": 0,
+   "text_only": 0,
+   "text_hits_uncached": 0,
+   "pass": true
+  },
+  {
+   "thing": "Kharkiv",
+   "text": 0,
+   "derived": 0,
+   "both": 0,
+   "derived_only": 0,
+   "text_only": 0,
+   "text_hits_uncached": 0,
+   "pass": true
+  }
+ ]
+}

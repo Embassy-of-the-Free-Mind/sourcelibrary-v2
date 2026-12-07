@@ -58,7 +58,7 @@
  *
  * HOURLY: --collection-only runs sections 1 and 8 only (Gemini window: jobs created in the last
  * 72 h, plus the last run's findings that have left that window, asked about by name), writes
- * ops_reports `paid-vs-got-collection` (with --apply), pages ntfy sourcelibrary-uptime when the set of findings changes, and keeps ONE issue open
+ * ops_reports `paid-vs-got-collection` (with --apply), pages the ntfy alarm topic when the set of findings changes, and keeps ONE issue open
  * ("paid-vs-got: batch collection FAIL") while findings stand — closed by a passing run.
  *
  * FAIL (exit 1) when: a batch is open past 40 h; Gemini finished a job that nothing
@@ -66,7 +66,7 @@
  * unattributed paid usage > 5% of metered; a project's meter gap (9); or ≥ 500 repeat asks (10).
  * Exit 2 = could not measure (a store unreadable, a Gemini key that cannot be listed, a project
  * Cloud Monitoring will not read, a positive control that did not fire, the bill unreadable on
- * a bill day). 0 = ran, clean (WARNs included). Never branch on != 0 — measurement-instruments.md.
+ * a bill day). 0 = ran, clean (WARNs included). Never branch on != 0 — detectors-that-file-issues.md.
  *
  * CLOCKS. "Paid" is the collection clock; "got" is the page-write clock (the collector writes
  * both in one pass, so they agree to the minute); duplicates and repeats use the SUBMIT clock.
@@ -92,6 +92,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { MongoClient, ObjectId } from 'mongodb';
 import { estimateBatchCostUsd } from '../workers/lib/supabase-usage-logger.mjs';
+import { ntfyFetch, ntfyUrl } from '../lib/ntfy-send.mjs';
 import {
   listAllBatches, readLedgerRecords, classifyLedger, countFindings, ledgerPositiveControl,
   makeSupabaseUsageReader, settleFindings, carryForwardFindings, HOURLY_WINDOW_H, IN_FLIGHT_GRACE_H, LEDGER_CLASSES,
@@ -109,7 +110,7 @@ const ISSUE_TITLE = 'paid-vs-got: daily ledger FAIL';
 export const COLLECTION_ISSUE_TITLE = 'paid-vs-got: batch collection FAIL';
 export const REPORT_TYPE = 'paid_vs_got_daily';
 export const COLLECTION_REPORT_TYPE = 'paid_vs_got_collection';
-const NTFY_TOPIC = process.env.PAID_VS_GOT_NTFY || 'https://ntfy.sh/sourcelibrary-uptime';
+const NTFY_TOPIC = process.env.PAID_VS_GOT_NTFY || ntfyUrl();
 
 /**
  * batch_jobs statuses that are finished. Anything else — including a status this list has
@@ -843,7 +844,7 @@ export function renderGemini(G) {
 const findingKeys = (G) => (G?.findings || []).map((f) => `${f.class}:${f.name}`).sort();
 
 async function page(title, body, priority) {
-  const res = await fetch(NTFY_TOPIC, { method: 'POST', headers: { Title: title, Priority: priority, Tags: 'moneybag' }, body, signal: AbortSignal.timeout(15_000) });
+  const res = await ntfyFetch(NTFY_TOPIC, { method: 'POST', headers: { Title: title, Priority: priority, Tags: 'moneybag' }, body, signal: AbortSignal.timeout(15_000) });
   if (!res.ok) throw new Error(`ntfy HTTP ${res.status}`);
 }
 

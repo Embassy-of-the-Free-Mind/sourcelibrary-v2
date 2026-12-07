@@ -1,0 +1,224 @@
+{
+ "issue": [
+  954,
+  1217
+ ],
+ "draws": 200000,
+ "seed": 954,
+ "weights": {
+  "latin": 0.3923572994654806,
+  "german": 0.2151388344664826,
+  "french": 0.14001148603579217,
+  "italian": 0.09574538090865312,
+  "dutch": 0.06973878242038292,
+  "spanish": 0.08700821670320862
+ },
+ "recall_cells": {
+  "all|all": {
+   "found": 80,
+   "n": 110,
+   "recall": 0.7272727272727273,
+   "wilson": [
+    0.6374341505661604,
+    0.801773151337232
+   ]
+  },
+  "all|S": {
+   "found": 63,
+   "n": 77,
+   "recall": 0.8181818181818182,
+   "wilson": [
+    0.7176371703897426,
+    0.8884874676125158
+   ]
+  },
+  "all|C": {
+   "found": 15,
+   "n": 31,
+   "recall": 0.4838709677419355,
+   "wilson": [
+    0.31970251448435416,
+    0.651596046709453
+   ]
+  },
+  "latin|all": {
+   "found": 16,
+   "n": 29,
+   "recall": 0.5517241379310345,
+   "wilson": [
+    0.3754796308384869,
+    0.7158683208722871
+   ]
+  },
+  "latin|S": {
+   "found": 11,
+   "n": 15,
+   "recall": 0.7333333333333333,
+   "wilson": [
+    0.48049565748447975,
+    0.8910254675038264
+   ]
+  },
+  "latin|C": {
+   "found": 5,
+   "n": 14,
+   "recall": 0.35714285714285715,
+   "wilson": [
+    0.16344731650094954,
+    0.6123557707570447
+   ]
+  },
+  "other|all": {
+   "found": 64,
+   "n": 81,
+   "recall": 0.7901234567901234,
+   "wilson": [
+    0.6893461794439177,
+    0.864628264415646
+   ]
+  },
+  "other|S": {
+   "found": 52,
+   "n": 62,
+   "recall": 0.8387096774193549,
+   "wilson": [
+    0.727936638858786,
+    0.9099593117112157
+   ]
+  },
+  "other|C": {
+   "found": 10,
+   "n": 17,
+   "recall": 0.5882352941176471,
+   "wilson": [
+    0.3600544248492146,
+    0.7838894332600814
+   ]
+  }
+ },
+ "labelers": {
+  "agreement": 0.9636363636363636,
+  "kappa": 0.9144468209216411,
+  "n": 110,
+  "disagreements": {
+   "G369": {
+    "a": "C",
+    "b": "S",
+    "final": "C",
+    "note": "epitome inside Stapleton's Apologie of Staphylus",
+    "adjudicated": "Stapleton's 1565 book translates Staphylus's Apologia; the panel calls this epitome a part of it, so its English is inside a book with another title"
+   },
+   "G501": {
+    "a": "S",
+    "b": "U",
+    "final": "S",
+    "note": "",
+    "adjudicated": "B: the citation is for the Erotemata dialectices, not this title; the panel's two verdicts call it the same work, so kept as S; B's labels are run as a sensitivity"
+   },
+   "SP241": {
+    "a": "C",
+    "b": "S",
+    "final": "C",
+    "note": "seventh Partida inside the whole Siete Partidas",
+    "adjudicated": "the Setena partida is one part of the whole Siete Partidas that Scott translated"
+   },
+   "SP284": {
+    "a": "C",
+    "b": "S",
+    "final": "C",
+    "note": "inside the Memoriall of a Christian Life",
+    "adjudicated": "the citation is Hopkins's Memoriall of a Christian Life; this Doctrina's English is inside a book with another title"
+   }
+  }
+ },
+ "finds_forms": {
+  "DU712": "S",
+  "IT533": "C",
+  "FR096": "C",
+  "FR060": "C",
+  "SP019": "C"
+ },
+ "pooled_closed_form": {
+  "weighted_rate": 0.002662576760519145,
+  "n_eff": 828.3861756303428,
+  "point": 0.0036610430457138243,
+  "upper": 0.014346262286430106
+ },
+ "scenarios": {
+  "A_pooled": {
+   "finds": 5,
+   "finds_C": 4,
+   "finds_S": 1,
+   "point": 0.0036610430457138243,
+   "median": 0.006626645150208031,
+   "lo95": 0.002803513486122093,
+   "hi95": 0.014185322759870543
+  },
+  "B_by_language": {
+   "finds": 5,
+   "finds_C": 4,
+   "finds_S": 1,
+   "point": 0.003369823712532043,
+   "median": 0.006476040455285396,
+   "lo95": 0.0026867825216469214,
+   "hi95": 0.015502633370161324
+  },
+  "C_by_form": {
+   "finds": 5,
+   "finds_C": 4,
+   "finds_S": 1,
+   "point": 0.005208206001520171,
+   "median": 0.00900412498624267,
+   "lo95": 0.0036442126554688706,
+   "hi95": 0.020976720234235576
+  },
+  "D_by_form_and_language": {
+   "finds": 5,
+   "finds_C": 4,
+   "finds_S": 1,
+   "point": 0.004349351275969267,
+   "median": 0.008353546692835449,
+   "lo95": 0.0032630227409761402,
+   "hi95": 0.022314704507558077
+  }
+ },
+ "sensitivities": {
+  "D_complete_or_substantial_only": {
+   "finds": 3,
+   "finds_C": 2,
+   "finds_S": 1,
+   "point": 0.002345417906941482,
+   "median": 0.0060511097041760714,
+   "lo95": 0.0020356152652709417,
+   "hi95": 0.01851133969548241
+  },
+  "D_uncertain_counted_as_finds_all_contained": {
+   "finds": 17,
+   "finds_C": 16,
+   "finds_S": 1,
+   "point": 0.022598277451268904,
+   "median": 0.026910235221849127,
+   "lo95": 0.01413822384596672,
+   "hi95": 0.055236836381114915
+  },
+  "D_labeler_A_forms": {
+   "finds": 5,
+   "finds_C": 4,
+   "finds_S": 1,
+   "point": 0.004349351275969267,
+   "median": 0.008353546692835449,
+   "lo95": 0.0032630227409761402,
+   "hi95": 0.022314704507558077
+  },
+  "D_labeler_B_forms": {
+   "finds": 5,
+   "finds_C": 4,
+   "finds_S": 1,
+   "point": 0.004751797199569761,
+   "median": 0.00887908394557685,
+   "lo95": 0.003445154012738703,
+   "hi95": 0.023204922619480157
+  }
+ },
+ "paper_uses": "D_by_form_and_language"
+}

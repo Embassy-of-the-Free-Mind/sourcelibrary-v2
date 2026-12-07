@@ -24,6 +24,7 @@ import { MongoClient } from 'mongodb';
 import fs from 'node:fs';
 import path from 'node:path';
 import { labelNumber, ordinalLabels, slotOffsets, bookVerdict, offsetRuns } from '../lib/canvas-label-alignment.mjs';
+import { fetchMindingErara } from '../lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 const args = process.argv.slice(2);
 const flag = (n, d) => { const i = args.indexOf(`--${n}`); return i === -1 ? d : args[i + 1]; };
@@ -35,7 +36,7 @@ if (!BOOK && !PROVIDER) { console.error('usage: --book <id> | --provider <name> 
 async function manifestLabels(url) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const r = await fetch(url, { headers: { 'User-Agent': 'SourceLibrary-audit/1.0 (+https://sourcelibrary.org)' }, signal: AbortSignal.timeout(60000) });
+      const r = await fetchMindingErara(url, { headers: { 'User-Agent': 'SourceLibrary-audit/1.0 (+https://sourcelibrary.org)' }, signal: AbortSignal.timeout(60000) });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const j = await r.json();
       const canvases = j.sequences?.[0]?.canvases ?? j.items ?? [];

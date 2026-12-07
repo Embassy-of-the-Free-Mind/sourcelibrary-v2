@@ -1,12 +1,16 @@
 #!/usr/bin/env node
-// Follower, half 1: hold ONE change stream on Atlas's `bookstore` database and append each event to
-// the on-disk journal (ids and DDL only; never documents, never update descriptions).
+// Follower, half 1: hold ONE change stream on the source's `bookstore` database and append each event to
+// the on-disk journal (ids and DDL only; never documents, never update descriptions). The source is Atlas
+// for the forward follower (until cutover) and our own set for the reverse follower (after it, keeping
+// Atlas current as the way back; units sl-reverse-*.service).
 //
 // PRIOR ART: scripts/workers/mirror-changelog.mjs — same resume-token-after-write and gap rule; that
 // script covers two collections and records no DDL, so it cannot feed a full mirror.
 //
 // Env (systemd unit sl-follower-record.service):
-//   ATLAS_URI_FILE   file holding the Atlas connection string (mode 600)          default /etc/sl-mongo/atlas.uri
+//   SOURCE_URI_FILE  file holding the source's connection string (mode 600)       default $ATLAS_URI_FILE, then /etc/sl-mongo/atlas.uri
+//   WATCH_DB         database to watch                                            default bookstore (a scratch name in tests)
+//   APP_NAME         client name the source sees                                  default sl-follower-record
 //   JOURNAL_DIR      journal directory                                            default /var/lib/sl-follower/journal
 //   START_AT         ISO time to start a FRESH stream from (only when no state exists; must be inside the oplog window)
 // Exit 3 = history lost (the oplog rolled past our resume token). The unit does not restart on 3: a gap
@@ -23,10 +27,10 @@ const log = (...a) => console.log(`[${new Date().toISOString()}]`, ...a);
 const readState = () => (fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : null);
 const writeState = (s) => { fs.writeFileSync(STATE + '.tmp', JSON.stringify(s)); fs.renameSync(STATE + '.tmp', STATE); };
 
-const uri = fs.readFileSync(process.env.ATLAS_URI_FILE || '/etc/sl-mongo/atlas.uri', 'utf8').trim();
-const client = new MongoClient(uri, { appName: 'sl-follower-record', compressors: ['zlib'], readPreference: 'secondaryPreferred', maxPoolSize: 1 });
+const uri = fs.readFileSync(process.env.SOURCE_URI_FILE || process.env.ATLAS_URI_FILE || '/etc/sl-mongo/atlas.uri', 'utf8').trim();
+const client = new MongoClient(uri, { appName: process.env.APP_NAME || 'sl-follower-record', compressors: ['zlib'], readPreference: 'secondaryPreferred', maxPoolSize: 1 });
 await client.connect();
-const db = client.db('bookstore');
+const db = client.db(process.env.WATCH_DB || 'bookstore');
 const pipeline = [{ $project: { operationType: 1, ns: 1, to: 1, documentKey: 1, clusterTime: 1, operationDescription: 1 } }];
 
 let state = readState() || { events: 0, gaps: [] };

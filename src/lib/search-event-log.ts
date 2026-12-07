@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server';
 import type { Db } from 'mongodb';
 import { getDb } from '@/lib/mongodb';
-import { classifyRequest } from '@/lib/analytics-ingest';
+import { classifyRequest, verdictFields } from '@/lib/analytics-ingest';
 import { clientCountry } from '@/lib/client-ip';
 
 /**
@@ -104,8 +104,10 @@ async function writeSearchEvent(input: LogSearchEventInput): Promise<void> {
   const query = (input.query || '').trim();
   if (!query) return;
 
-  const { cls, userAgent, ip, host } = classifyRequest(input.request);
+  const classified = classifyRequest(input.request);
+  const { userAgent, ip, host } = classified;
   const db = input.db ?? (await getDb());
+  const verdict = await verdictFields(input.request.headers, classified);
 
   await db.collection('analytics_events').insertOne({
     event: 'search_query',
@@ -122,7 +124,7 @@ async function writeSearchEvent(input: LogSearchEventInput): Promise<void> {
     tenantId: input.tenantId ?? null,
     source: input.source,
     // Stored at write time — the only moment the evidence exists.
-    traffic_class: cls,
+    ...verdict,
     user_agent: userAgent,
     host,
     ip,

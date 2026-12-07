@@ -42,6 +42,7 @@
  *   … --json    machine-readable summary on stdout
  */
 import { MongoClient } from 'mongodb';
+import { newPgClient } from '../lib/pg-client.mjs';
 import {
   STALE_CANDIDATE_FILTER, WITHHOLD_REVISION_SOURCE, staleTranslationReason,
 } from '../lib/stale-translation.mjs';
@@ -147,8 +148,7 @@ if (!process.env.SUPABASE_DB_URL) {
   out.supabase = { status: 'UNKNOWN', note: 'SUPABASE_DB_URL not set — the embedding side was NOT checked' };
 } else if (withheldIds.length) {
   try {
-    const pg = (await import('pg')).default;
-    const c = new pg.Client({ connectionString: process.env.SUPABASE_DB_URL, ssl: { rejectUnauthorized: false } });
+    const c = newPgClient({ connectionString: process.env.SUPABASE_DB_URL });
     await c.connect();
     const r = await c.query(
       `select count(*)::int as n from page_translations

@@ -106,12 +106,12 @@ cannot serve.
 
 | Store | Holds | Why not one of the others |
 |---|---|---|
-| **MongoDB Atlas** (`bookstore`) | The truth: books, pages, OCR, translations, entities, users. 141 collections. | Documents of wildly varying shape, and the pipeline writes constantly. |
-| **Supabase Postgres** | Derived read models: browse/catalog listings, analytics, and every **vector** index for semantic search. | Postgres does relational filtering and `pgvector` similarity that Mongo would do badly. |
+| **MongoDB** (`bookstore`; self-hosted on three Hetzner boxes since 2026-11-24, Atlas before that) | The truth: books, pages, OCR, translations, entities, users. 141 collections. | Documents of wildly varying shape, and the pipeline writes constantly. |
+| **Postgres** (our own box since 2026-11-28; the code still calls it "Supabase" because it uses the supabase-js client and `SUPABASE_*` settings) | Derived read models: browse/catalog listings, analytics, and every **vector** index for semantic search. | Postgres does relational filtering and `pgvector` similarity that Mongo would do badly. |
 | **Cloudflare R2** | Page images and derivatives. | Object storage is the right shape and the cheap egress matters at 19M pages. |
 | **Cloudflare CDN** | Cached HTML and images at the edge. | Pages are cached for 24h, which is why deploys need a purge (§6). |
 
-**The rule worth internalising:** Mongo is authoritative; Supabase is derived. A
+**The rule worth internalising:** Mongo is authoritative; Postgres is derived. A
 derived store can be rebuilt and will silently fall behind, so when something is
 missing from search but present in the reader, suspect the sync, not the data.
 The inverse — a book readable but not listed — is usually the same thing from the
@@ -138,8 +138,8 @@ literally, at scale, and cannot see the page to notice something is off.
 
 | Where | Runs what |
 |---|---|
-| **Vercel** | The Next.js app and its scheduled jobs. Merging to `main` deploys production, and the cache purge afterwards is automatic. |
-| **Hetzner** (a rented box) | Pipeline orchestration, translation and embedding workers. It pulls `main` every few minutes, so script changes go live without a deploy. |
+| **Vercel** | The Next.js app. It runs no scheduled jobs. Merging to `main` does not deploy: production is the `release` branch, which a workflow moves up to `main` three times a day (07:00, 13:00, 19:00 UTC) and then warms the cache. |
+| **Hetzner** (rented boxes; the list is `infrastructure/machines.json`) | Both databases, every scheduled job (the main box's `scripts/workers/crontab.production`, the other boxes' `infrastructure/*-crontab`), pipeline orchestration, the OCR and translation lanes, a GPU box, and web boxes that answer a share of anonymous `/book` readers. The job boxes pull `main` hourly, so script changes go live without a deploy. |
 | **AWS Lambda + SQS** | Per-page AI work — OCR, translation, image processing — queued and run in parallel. |
 | **Gemini** | The model behind OCR, translation and enrichment. |
 

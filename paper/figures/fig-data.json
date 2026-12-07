@@ -1,0 +1,127 @@
+{
+  "note": "Counts drawn in the figures. Written by paper/make-figures.py from the committed per-item results.",
+  "fig1_bad_pages_caught": [
+    {
+      "label": "Planted: one error in an accepted page (Test 1)",
+      "caught": 143,
+      "n": 144,
+      "share": 0.993,
+      "interval95": [
+        0.96,
+        1.0
+      ]
+    },
+    {
+      "label": "Planted: human transcription with more than 1% error added (Test 3)",
+      "caught": 91,
+      "n": 91,
+      "share": 1.0,
+      "interval95": [
+        0.96,
+        1.0
+      ]
+    },
+    {
+      "label": "Real: model reads more than 1% off the human transcription (Test 3)",
+      "caught": 30,
+      "n": 73,
+      "share": 0.411,
+      "interval95": [
+        0.31,
+        0.53
+      ]
+    },
+    {
+      "label": "Real: our print pages more than 1% off a typed reference (Test 4)",
+      "caught": 8,
+      "n": 19,
+      "share": 0.421,
+      "interval95": [
+        0.23,
+        0.64
+      ]
+    },
+    {
+      "label": "Real: our Chinese manuscript pages more than 1% off (Test 4)",
+      "caught": 14,
+      "n": 31,
+      "share": 0.452,
+      "interval95": [
+        0.29,
+        0.62
+      ]
+    }
+  ],
+  "fig2_accepted_by_error": [
+    {
+      "band": "under 1%",
+      "planted_accepted": 77,
+      "planted_n": 119,
+      "real_accepted": 66,
+      "real_n": 67
+    },
+    {
+      "band": "1 to 3%",
+      "planted_accepted": 0,
+      "planted_n": 19,
+      "real_accepted": 16,
+      "real_n": 18
+    },
+    {
+      "band": "3 to 10%",
+      "planted_accepted": 0,
+      "planted_n": 72,
+      "real_accepted": 18,
+      "real_n": 28
+    },
+    {
+      "band": "10% or more",
+      "planted_accepted": 0,
+      "planted_n": 0,
+      "real_accepted": 9,
+      "real_n": 27
+    }
+  ],
+  "fig3_ladder": [
+    {
+      "rung": "Planted word, far from the printed word",
+      "caught": 62,
+      "n": 62,
+      "share": 1.0,
+      "interval95": [
+        0.94,
+        1.0
+      ]
+    },
+    {
+      "rung": "Planted word, one or two letters from the printed word",
+      "caught": 61,
+      "n": 61,
+      "share": 1.0,
+      "interval95": [
+        0.94,
+        1.0
+      ]
+    },
+    {
+      "rung": "Real misread, put back alone into clean text, items caught",
+      "caught": 16,
+      "n": 21,
+      "share": 0.762,
+      "interval95": [
+        0.55,
+        0.89
+      ]
+    },
+    {
+      "rung": "The model's own bad print page, pages caught (references cleaned)",
+      "caught": 10,
+      "n": 18,
+      "share": 0.556,
+      "interval95": [
+        0.34,
+        0.75
+      ]
+    }
+  ]
+}

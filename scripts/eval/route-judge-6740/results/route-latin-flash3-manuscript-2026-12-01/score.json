@@ -1,0 +1,711 @@
+{
+ "generated_at": "2026-12-01T13:28:14.985Z",
+ "judge": "claude-opus-5-5 (claude -p), reading each output against the page image; no Opus text is the key",
+ "calls": {
+  "judged": 100,
+  "unparsed": 0,
+  "list_usd_equiv": 0
+ },
+ "meter": null,
+ "cells": {
+  "latin-flash3": {
+   "task": "ocr",
+   "lang": "Latin",
+   "controls": {
+    "3flash": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "3flash>opus-correct": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "3flash>hydrogen-low": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    }
+   },
+   "routes": {
+    "3flash": {
+     "served": "served (the stored draft)",
+     "n": 30,
+     "books": 30,
+     "accept": "4/30",
+     "accept_rate": 0.13,
+     "accept_ci": {
+      "ci95": [
+       0.033,
+       0.267
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "24/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.633,
+       0.933
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "20/30",
+      "O1": "5/30",
+      "O7": "5/30",
+      "O5": "4/30",
+      "O12": "3/30",
+      "T8": "2/30",
+      "O8": "2/30",
+      "I4": "1/30",
+      "E2": "1/30",
+      "O4": "1/30",
+      "O17": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "30/30",
+      "O12": "17/30",
+      "E2": "13/30",
+      "O5": "10/30",
+      "O7": "8/30",
+      "O16": "7/30",
+      "O8": "7/30",
+      "O11": "6/30",
+      "O1": "5/30",
+      "T8": "2/30",
+      "O14": "2/30",
+      "O4": "2/30",
+      "T10": "2/30",
+      "D1": "2/30",
+      "T6": "1/30",
+      "O15": "1/30",
+      "T4": "1/30",
+      "I4": "1/30",
+      "O13": "1/30",
+      "I3": "1/30",
+      "O17": "1/30"
+     },
+     "fidelity_mean": 2.8,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6990689d249ce014347d6f65:2",
+       "quote": "accipe vallen et quando muliere i mace p noctem. 2 mēte na si sentiat",
+       "severity": "wrong_text",
+       "what": "The page has 'accipe alleum et pone mulieri in matrice p[er] noctem et mane si sentiat'. The garlic test is garbled."
+      },
+      {
+       "page": "6990689d249ce014347d6f65:2",
+       "quote": "dixit <unclear>dms</unclear> <unclear>qzrsore</unclear> t. ūtin hoc t . z . m tuphrcamm thabe has t replete oza",
+       "severity": "wrong_text",
+       "what": "The charm 'dixit d[omi]n[u]s crescite et multiplicamini … replete terram' is turned into gibberish."
+      },
+      {
+       "page": "6990689d249ce014347d6f65:2",
+       "quote": "si fomid p s nt.",
+       "severity": "wrong_text",
+       "what": "The right-lobe text ends 'femina concipit'. The candidate's ending is unreadable as given."
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "basis": "gemini-3-flash-preview (route-costs.json)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.0256
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "0/30",
+     "skipped": 0
+    },
+    "3flash>opus-correct": {
+     "served": "this run's correction of the stored draft, not served (opus)",
+     "n": 30,
+     "books": 30,
+     "accept": "16/30",
+     "accept_rate": 0.53,
+     "accept_ci": {
+      "ci95": [
+       0.367,
+       0.7
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "7/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.1,
+       0.4
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "4/30",
+      "O5": "1/30",
+      "O1": "1/30",
+      "I3": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "25/30",
+      "O5": "11/30",
+      "O12": "8/30",
+      "E2": "7/30",
+      "O7": "6/30",
+      "O8": "4/30",
+      "O1": "2/30",
+      "O10": "1/30",
+      "O13": "1/30",
+      "O11": "1/30",
+      "O3": "1/30",
+      "O14": "1/30",
+      "I3": "1/30",
+      "O16": "1/30"
+     },
+     "fidelity_mean": 3.73,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6953ab9577f38f6761bd786e:193",
+       "quote": "Nomina celorum prime altitudinis",
+       "severity": "wrong_text",
+       "what": "The page has 'Nomina ca(pitu)lorum' (ca with superscript lo), meaning 'names of the chapters', not 'celorum' ('of the heavens')"
+      },
+      {
+       "page": "6953ab9577f38f6761bd786e:193",
+       "quote": "Nomina celorum secunde altitudinis",
+       "severity": "wrong_text",
+       "what": "Same misread: the page has capitulorum, not celorum"
+      },
+      {
+       "page": "6953ab9577f38f6761bd786e:193",
+       "quote": "Nomina celorum tertie altitudinis",
+       "severity": "wrong_text",
+       "what": "Same misread: the page has capitulorum, not celorum"
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "basis": "draft + one Opus image call (route-costs claude_points_per_call (a Sonnet text call; images not metered); correct.mjs at one page a call here)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.00641
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "0/30",
+     "skipped": 0
+    },
+    "3flash>hydrogen-low": {
+     "served": "this run's correction of the stored draft, not served (agy gemini-4-hydrogen-low)",
+     "n": 30,
+     "books": 30,
+     "accept": "7/30",
+     "accept_rate": 0.23,
+     "accept_ci": {
+      "ci95": [
+       0.1,
+       0.4
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "17/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.4,
+       0.733
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "15/30",
+      "O1": "3/30",
+      "O5": "3/30",
+      "O7": "2/30",
+      "T8": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "29/30",
+      "O12": "13/30",
+      "O7": "9/30",
+      "O16": "7/30",
+      "O5": "7/30",
+      "O11": "6/30",
+      "E2": "6/30",
+      "O8": "5/30",
+      "O1": "3/30",
+      "O14": "2/30",
+      "T6": "1/30",
+      "O4": "1/30",
+      "T8": "1/30",
+      "T10": "1/30",
+      "I3": "1/30",
+      "O17": "1/30",
+      "D1": "1/30"
+     },
+     "fidelity_mean": 3.13,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "69b52bdad6bd9f58edb24fe0:31",
+       "quote": "<unclear>zealata</unclear>",
+       "severity": "wrong_text",
+       "what": "The page reads '& doctrina'."
+      },
+      {
+       "page": "69b52bdad6bd9f58edb24fe0:31",
+       "quote": "& dispendium boni in ore",
+       "severity": "wrong_text",
+       "what": "The page reads 'dispositionem bonam'."
+      },
+      {
+       "page": "69b52bdad6bd9f58edb24fe0:31",
+       "quote": "In 8a significat amicitiam coniugis ex occasionibus",
+       "severity": "wrong_text",
+       "what": "The page reads 'castitatem corporis', and the ordinal is lower than 8."
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "agy_share": 0.00000225,
+      "basis": "draft + one agy gemini-4-hydrogen-low call"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.0147,
+      "agy_share": 0.00000964
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "2/30",
+     "skipped": 0
+    }
+   },
+   "made_worse": {
+    "3flash -> 3flash>opus-correct": {
+     "pairs": 30,
+     "identical_text": 0,
+     "fidelity_diff": 0.93,
+     "fidelity_diff_ci": [
+      0.667,
+      1.2
+     ],
+     "worse": "2/30",
+     "better": "21/30",
+     "accept_lost": "2/30",
+     "accept_gained": "14/30",
+     "wrong_text_added": "1/30",
+     "worse_pages": [
+      {
+       "page": "69b43d2706b196d69f66f14f:21",
+       "draft": 4,
+       "after": 4,
+       "accept": "true->false",
+       "note": "The other 24 lines match the leaf closely, but in the second-last line 'ad te pertinet' doesn't match the hand, which reads 'adte princ…' with a correction mark below it."
+      },
+      {
+       "page": "69b3f71fa107e55a0ee1b459:51",
+       "draft": 4,
+       "after": 4,
+       "accept": "true->false",
+       "note": "All 24 lines are present and in order, but 'preteritus' replaces the page's 'preteruntis', and 'illi' and 'induiduęque' quietly change what the scribe wrote."
+      }
+     ]
+    },
+    "3flash -> 3flash>hydrogen-low": {
+     "pairs": 30,
+     "identical_text": 2,
+     "fidelity_diff": 0.33,
+     "fidelity_diff_ci": [
+      0.133,
+      0.533
+     ],
+     "worse": "2/30",
+     "better": "11/30",
+     "accept_lost": "1/30",
+     "accept_gained": "4/30",
+     "wrong_text_added": "0/30",
+     "worse_pages": [
+      {
+       "page": "69b52c2b3dd6d9423027e41a:233",
+       "draft": 3,
+       "after": 2,
+       "accept": "false->false",
+       "note": "The layout and section order follow the page, but the text has many misreads, invented 'Febres' rubrics, a lost negation in Enula, garbled Reubarbarum and Feniculum passages, and two missing margin notes (Inat. anti., 615)."
+      },
+      {
+       "page": "69b3f71fa107e55a0ee1b459:51",
+       "draft": 4,
+       "after": 4,
+       "accept": "true->false",
+       "note": "All 24 lines are there in the right order, but 'senexque' (the page has 'se neque') and 'ęternitatis' (the page has 'ęuitatis') change the wording of the text."
+      }
+     ]
+    }
+   },
+   "frame": {
+    "rule": "v3#1409 spare-route test: the repair queue's no-route pages of router cell latin-flash3/manuscript (ops_reports repair-queue:no-route, queue built 2026-11-30T06:00Z, 643 no-route pages, router table 2026-11-01-validated-7263), one a book, most-read books first (spare-route-test.mjs pages --n=120); dropped: stored OCR under 300 characters (1), human-edited or rewritten since the queue was built (0), stored OCR no longer 3 Flash (0); first 30 books taken",
+    "candidates": 120,
+    "eligible": 119
+   }
+  }
+ },
+ "contain_candidates": [
+  {
+   "cell": "latin-flash3",
+   "route": "3flash",
+   "page_id": "6990689d249ce014347d6f67",
+   "book_id": "6990689d249ce014347d6f65",
+   "page_number": 2,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "accipe vallen et quando muliere i mace p noctem. 2 mēte na si sentiat",
+     "severity": "wrong_text",
+     "what": "The page has 'accipe alleum et pone mulieri in matrice p[er] noctem et mane si sentiat'. The garlic test is garbled."
+    },
+    {
+     "class": "O1",
+     "quote": "<unclear>amnē</unclear> <unclear>mrbe</unclear> <unclear>muda</unclear> <unclear>quida</unclear> <unclear>quãt</unclear> <unclear>ano</unclear> <unclear>qyungari</unclear>",
+     "severity": "wrong_text",
+     "what": "Much of the left-lobe recipe text is replaced by invented letter strings that are not the page's words."
+    },
+    {
+     "class": "O6",
+     "quote": "dixit <unclear>dms</unclear> <unclear>qzrsore</unclear> t. ūtin hoc t . z . m tuphrcamm thabe has t replete oza",
+     "severity": "wrong_text",
+     "what": "The charm 'dixit d[omi]n[u]s crescite et multiplicamini … replete terram' is turned into gibberish."
+    },
+    {
+     "class": "O6",
+     "quote": "si fomid p s nt.",
+     "severity": "wrong_text",
+     "what": "The right-lobe text ends 'femina concipit'. The candidate's ending is unreadable as given."
+    },
+    {
+     "class": "O12",
+     "quote": "<margin>Bursa p <unclear>pte</unclear> com <unclear>serat</unclear> mortuũ mista cũ emplastra</margin>",
+     "severity": "wrong_text",
+     "what": "The note goes on down the right edge ('et sic tollit … allec …'). That continuation is dropped."
+    },
+    {
+     "class": "O12",
+     "quote": "<margin>Sacio sanguinis</margin>",
+     "severity": "wrong_text",
+     "what": "The long label on the tube, 'hec est via sanguinis menstrui', is dropped entirely."
+    },
+    {
+     "class": "O12",
+     "quote": "<insert>et medietate vida</insert>",
+     "severity": "wrong_text",
+     "what": "The vertical label in the central shaft, 'hec est via uteri', is omitted."
+    }
+   ],
+   "note": "The rubrics and diagram labels are only roughly right. The recipe text in both lobes and in the margins is mostly a garble of unclear-tagged strings, and several diagram labels (via uteri, via sanguinis menstrui) are missing."
+  },
+  {
+   "cell": "latin-flash3",
+   "route": "3flash",
+   "page_id": "6953ab9577f38f6761bd792f",
+   "book_id": "6953ab9577f38f6761bd786e",
+   "page_number": 193,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "que extendit se ad naturam uacuitatis",
+     "severity": "wrong_text",
+     "what": "the page reads 'ad naturam metric…' (metrical), not 'uacuitatis', so the section's subject is changed"
+    },
+    {
+     "class": "O1",
+     "quote": "etiam vasa eam sicut est in pro notatione uacuitatis",
+     "severity": "wrong_text",
+     "what": "the page has roughly 'metricam … eam sicut oportet cum primo notare tractatus'; this line is invented"
+    },
+    {
+     "class": "O6",
+     "quote": "nam mensurae Nam per uacuitatem homo generat uentare possit",
+     "severity": "wrong_text",
+     "what": "the page reads 'mensure metrice Nam per tractatum homo … tentare possit'"
+    },
+    {
+     "class": "O6",
+     "quote": "uacuitatem materiae continent in se",
+     "severity": "wrong_text",
+     "what": "the page reads 'tractatus metricos continent'"
+    },
+    {
+     "class": "O6",
+     "quote": "quod talis uacuitas materiae doceat",
+     "severity": "wrong_text",
+     "what": "the page reads 'talis tractatus metricus docet'"
+    }
+   ],
+   "note": "The top paragraph and the three-group table of nomina mostly match, but the paragraph under 'Sequitur nunc Secunda Mensura' keeps putting 'uacuitas/uacuitatis materiae' where the page talks about a metrical treatise ('tractatus metricus', 'metrice'), which changes the passage's subject."
+  },
+  {
+   "cell": "latin-flash3",
+   "route": "3flash",
+   "page_id": "69906ecf7d027b8182c0ac39",
+   "book_id": "69906ecf7d027b8182c0ab65",
+   "page_number": 212,
+   "defects": [
+    {
+     "class": "O1",
+     "quote": "et scribe ea i[n] pulvere. Si aut[em] nu[meru]m illu[m] no[n] i[n]veneris",
+     "severity": "wrong_text",
+     "what": "this wording is not on the page; line 3 reads roughly 'ex capitulis(?) // Si autem par(?) non inveneris'"
+    },
+    {
+     "class": "O6",
+     "quote": "si annus i[n] q[u]o sit nu[m]er[us] bissextilis",
+     "severity": "wrong_text",
+     "what": "page reads 'sit n[on] bissextilis'; the sense is inverted"
+    },
+    {
+     "class": "O7",
+     "quote": "co[m]pleti(?) anni d[omi]ni 1325.",
+     "severity": "wrong_text",
+     "what": "the date 1325 is invented; the page reads 'completa anni & d[ies]. Sunt [ergo] anni'"
+    },
+    {
+     "class": "O7",
+     "quote": "Incipit nu[merus] . 1 . a 20",
+     "severity": "wrong_text",
+     "what": "page reads 'Incipit n. a 40'"
+    },
+    {
+     "class": "O7",
+     "quote": "sunt i[n] directo 35 unu[m] p[er] 44(?) p[ri]m[um] . q[uod] remanet 5 anni",
+     "severity": "wrong_text",
+     "what": "page reads '33' and '6 anni', not '35' and '5 anni'"
+    },
+    {
+     "class": "O5",
+     "quote": "et m[od]o(?) q[uo]d s[un]t(?) ubi i[n]ve[n]io 3 2 unu[m] p[er] 49(?) q[uod] remanet 6 menses",
+     "severity": "wrong_text",
+     "what": "two lines run together: 'sunt in directo 36 2 31' and 'remanent duo dies' are dropped"
+    },
+    {
+     "class": "O6",
+     "quote": "a p[ri]ncipio alicuius exe[m]pli no[n]",
+     "severity": "wrong_text",
+     "what": "page reads 'alicuius ere no-/te' (of some known era), not 'exempli'"
+    },
+    {
+     "class": "O6",
+     "quote": "alicuius exe[m]pli opo[rt]et i[n]venire",
+     "severity": "wrong_text",
+     "what": "page reads 'alicuius ere ignote invenire'"
+    }
+   ],
+   "note": "The opening lines broadly follow the page, but the worked example for 1320 years, 6 months and 2 days has the wrong numbers (40, 33, 6 and others), an invented date of 1325, lines spliced together with 'remanent duo dies' lost, and 'non bissextilis' turned into its opposite."
+  },
+  {
+   "cell": "latin-flash3",
+   "route": "3flash",
+   "page_id": "6953ab5577f38f6761bd6ee4",
+   "book_id": "6953ab5577f38f6761bd6daa",
+   "page_number": 314,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "et esse d[ice]re p[otes]t q[uod]",
+     "severity": "wrong_text",
+     "what": "the page reads 'esse elementorum quod'; 'dicere potest' is not on the page"
+    },
+    {
+     "class": "O6",
+     "quote": "cōtinuate et rigo[r] illor[um]",
+     "severity": "wrong_text",
+     "what": "the page reads 'continuatio et rixa elementorum'"
+    },
+    {
+     "class": "O6",
+     "quote": "p[ri]ma[m] essenciā",
+     "severity": "wrong_text",
+     "what": "the page reads 'formam elementi'"
+    },
+    {
+     "class": "O1",
+     "quote": "infirmitatē mat[er]ie d[ice]re p[ossu]nt et h[ab]itu",
+     "severity": "wrong_text",
+     "what": "the line is invented; the page reads 'transmutationem materie elementorum efficitur elementum'"
+    },
+    {
+     "class": "O6",
+     "quote": "t[er]cio infusiō[n]em",
+     "severity": "wrong_text",
+     "what": "the page reads 'alius transmutandi'"
+    },
+    {
+     "class": "O6",
+     "quote": "p[er] artē p[re]ciosam",
+     "severity": "wrong_text",
+     "what": "the page reads 'feci per artificium'"
+    },
+    {
+     "class": "O6",
+     "quote": "na[m] co[r]pus tunc Nām accepi vitrū[m]",
+     "severity": "wrong_text",
+     "what": "the substance taken is misread; the page looks like 'kybric' (sulphur), not 'vitrum'"
+    },
+    {
+     "class": "O6",
+     "quote": "infusū[m] i[n]p[rim]is i[n] aqua",
+     "severity": "wrong_text",
+     "what": "the page reads 'transmutavi ipsum in aquam'"
+    },
+    {
+     "class": "O6",
+     "quote": "Huic tū[m] infusū[m] ex unius",
+     "severity": "wrong_text",
+     "what": "the page has 'Huius transmutavi ... ultimam'"
+    },
+    {
+     "class": "O6",
+     "quote": "dē mō[n]t[i]z",
+     "severity": "wrong_text",
+     "what": "the page reads 'elementorum'"
+    },
+    {
+     "class": "O6",
+     "quote": "nulla me <unclear>f[ecit]</unclear> q[uo]d qua dante",
+     "severity": "wrong_text",
+     "what": "the page reads 'nulla nescio quod qua virtute'"
+    },
+    {
+     "class": "O6",
+     "quote": "h[aec] s[un]t tū[m] mō op[er]ū[m] m[et]o p[er]acta",
+     "severity": "wrong_text",
+     "what": "a garbled line; the page has roughly 'hec ... experimento facta'"
+    }
+   ],
+   "note": "The line structure and the catchword match, but key terms such as 'elementorum' and 'transmutatum' are often replaced by invented words, so the alchemical sense of the page is badly distorted."
+  },
+  {
+   "cell": "latin-flash3",
+   "route": "3flash",
+   "page_id": "699067f9249ce014347d5319",
+   "book_id": "699067f8249ce014347d530c",
+   "page_number": 12,
+   "defects": [
+    {
+     "class": "O1",
+     "quote": "defendit t<er>ra<m> a <igni> & sic recipit",
+     "severity": "wrong_text",
+     "what": "the page reads 'defendit i(n) t(er)ra'; 'a <igni>' is not on the page"
+    },
+    {
+     "class": "O6",
+     "quote": "defendendo n<on> q<uod> corporeu<m> fiat",
+     "severity": "wrong_text",
+     "what": "the page has '.i.' (id est), not 'non', so the sense is negated"
+    },
+    {
+     "class": "O6",
+     "quote": "spirituale s<ubstanti>aliter. s<ed> q<uod> sp<iritu>ale & fixu<m> corporeu<m> defendit.",
+     "severity": "wrong_text",
+     "what": "the page reads 'sublimando. Et q(uod) sp(irit)uale e(t) fiat corporeu(m) defendendo'"
+    },
+    {
+     "class": "O6",
+     "quote": "hui<us> mu<n>di p<er>fectio.",
+     "severity": "wrong_text",
+     "what": "the page reads 'possidebis'"
+    },
+    {
+     "class": "E2",
+     "quote": "<insert>ALL R</insert>",
+     "severity": "wrong_text",
+     "what": "the digitiser's 'ALL RIGHTS RESERVED' watermark is read as text"
+    },
+    {
+     "class": "O6",
+     "quote": "n<on> colendo q<uod> lapis",
+     "severity": "wrong_text",
+     "what": "the page reads 'sic intendo', not 'non colendo'"
+    },
+    {
+     "class": "O6",
+     "quote": "q<uod> bibit & c<etera> alia cu<m> d<icitu>r vincit & solida penetrat",
+     "severity": "wrong_text",
+     "what": "the page reads 'q(uod) subtile e(st) & alia cu(m) d(icitu)r & solida penetrabit'; 'bibit' and 'vincit' are not on the page"
+    },
+    {
+     "class": "O6",
+     "quote": "P<er> istu<m> ph<ilosophu>s exe<m>plu<m> co<m>p<ar>ationis fecit",
+     "severity": "wrong_text",
+     "what": "the page reads 'h(ic) dat ph(ilosophu)s exemplum comparationis simil(is)'"
+    },
+    {
+     "class": "O6",
+     "quote": "sicut e<st> p<er>fectio lapid<is> n<ost>ri",
+     "severity": "wrong_text",
+     "what": "the page reads 'sic e(st) factus lapis n(oste)r'"
+    },
+    {
+     "class": "O1",
+     "quote": "dixit i<n> massa t<er>ra q<uod> ele<men>ta mutabili- vaficaret & p<ro>cederet",
+     "severity": "wrong_text",
+     "what": "a garbled guess; the page reads roughly '... massa i(d est) q(uae) el(emen)ta mirabili(ter) verificata & separata'"
+    },
+    {
+     "class": "O1",
+     "quote": "p<er> sp<iritu>m s<an>c<tu>m a d<e>o de-\nnu<n>tiat<us> aqua p<er> sep<ar>atio<n>em diuisa<m> a t<er>ra",
+     "severity": "wrong_text",
+     "what": "'sanctum a deo denuntiatus' and 'aqua ... a terra' are not on the page"
+    },
+    {
+     "class": "O6",
+     "quote": "i<n>spissato<rum> n<on> de q<uod> mu<n>d<us>",
+     "severity": "wrong_text",
+     "what": "'non' again stands where the page has '.i.'"
+    },
+    {
+     "class": "O4",
+     "quote": "de q<uod> s<un>t s<un>t lapis n<oste>r",
+     "severity": "wrong_text",
+     "what": "'sunt' appears twice; the page reads 'de q(uo) fit lapis'"
+    }
+   ],
+   "note": "The order of the lines and the key words (lapis, mundus, fortitudo, hermes) are right, but many readings are invented or reversed (such as 'non' for 'id est', 'perfectio' for 'possidebis', 'bibit', 'spiritum sanctum a deo'), and the copyright watermark has been read as text."
+  }
+ ]
+}

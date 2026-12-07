@@ -1,0 +1,135 @@
+{
+ "book_id": "6a504d6678825bd7fdd9bbc8",
+ "page_id": "6a504d6678825bd7fdd9bc59",
+ "title": "De beatissimae Annae monogamia, ac unico puerperio propositiones abbreviatae & Articulatae, iuxta disceptationem Iacobi Fabri Stapulensis in libro de tribus & una intitulato : Ejusdem Agrippae defensio propositionum praenarratarum ... Quaedam epistolae super eadem materia ...",
+ "author": "Agrippa von Nettesheim, Heinrich Cornelius",
+ "year": 1534,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 0,
+  "chars": 4374,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "fantasia",
+   "concept": "imagination"
+  },
+  {
+   "la": "prouerbium",
+   "concept": "proverb"
+  }
+ ],
+ "terms": [
+  {
+   "la": "peccatum originale",
+   "en": "original sin"
+  },
+  {
+   "la": "macula originalis",
+   "en": "original stain"
+  },
+  {
+   "la": "culpa originalis",
+   "en": "original guilt"
+  },
+  {
+   "la": "deipara",
+   "en": "Mother of God"
+  },
+  {
+   "la": "thomistica theologia",
+   "en": "Thomistic theology"
+  },
+  {
+   "la": "thomaster",
+   "en": "petty Thomist"
+  },
+  {
+   "la": "scholasticus",
+   "en": "scholastic"
+  },
+  {
+   "la": "sophista",
+   "en": "sophist"
+  },
+  {
+   "la": "theosophista",
+   "en": "theological sophist"
+  },
+  {
+   "la": "concupiscentia",
+   "en": "concupiscence"
+  },
+  {
+   "la": "desiderium",
+   "en": "desire"
+  },
+  {
+   "la": "simpliciter",
+   "en": "absolutely"
+  },
+  {
+   "la": "secundum quid",
+   "en": "in a qualified sense"
+  },
+  {
+   "la": "relative",
+   "en": "relatively"
+  },
+  {
+   "la": "distinctiuncula",
+   "en": "petty distinction"
+  },
+  {
+   "la": "blasphemia",
+   "en": "blasphemy"
+  },
+  {
+   "la": "miraculum",
+   "en": "miracle"
+  },
+  {
+   "la": "angelus",
+   "en": "angel"
+  },
+  {
+   "la": "fantasia",
+   "en": "imagination"
+  },
+  {
+   "la": "anacephaleosis",
+   "en": "recapitulation"
+  },
+  {
+   "la": "glossema",
+   "en": "gloss"
+  },
+  {
+   "la": "postilla",
+   "en": "postil"
+  },
+  {
+   "la": "doctor",
+   "en": "doctor"
+  },
+  {
+   "la": "evangelium",
+   "en": "gospel"
+  },
+  {
+   "la": "proverbium",
+   "en": "proverb"
+  },
+  {
+   "la": "praedicatorius ordo",
+   "en": "Order of Preachers"
+  },
+  {
+   "la": "pontifex Romanus",
+   "en": "Roman Pontiff"
+  }
+ ],
+ "at": "2026-12-04T02:06:39.156Z"
+}

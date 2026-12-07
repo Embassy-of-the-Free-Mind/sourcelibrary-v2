@@ -1,0 +1,692 @@
+{
+ "summary": {
+  "drawn_at": "2026-12-04T01:23:53.074Z",
+  "latin_visible": 32084,
+  "on_shelf": 1529,
+  "candidates": 248,
+  "one_per_work": 192,
+  "excluded": {
+   "manuscript (book_class handwritten, MS in title, or before 1450)": 109,
+   "year missing or >=1700": 215,
+   "work readable in English": 919,
+   "held:leaf-shift-5021": 7,
+   "held:wrong-leaf-auto": 3,
+   "held:same-edition-copy-unread": 4,
+   "held:ocr-flash-cli-7075": 8,
+   "held:text-shift-erara-5803": 4,
+   "held:broken-text-6056": 2,
+   "held:title-leaf-recitation-6297": 2,
+   "held:summary-placeholder-6117": 3,
+   "held:image-shift-erara-pdf-5803": 1,
+   "held:tca-wave2-contained-5274": 1,
+   "held:wrong-leaf-clef-audit-5803": 1,
+   "held:ocr-unsettled-6420": 2,
+   "another scan of the work": 56
+  },
+  "pre1500_found": 8,
+  "post1500_found": 15,
+  "fill1500_1550": 7,
+  "page_state": {
+   "unread": 30
+  }
+ },
+ "screen": {
+  "rule": "the page must carry printed Latin running text as its main text (checked by eye on the fetched image before any read)",
+  "dropped": [
+   {
+    "page_id": "6a504b4278825bd7fdd8fb05",
+    "title": "Bucoliche elegantissimamente",
+    "year": 1494,
+    "why": "main text Italian (vernacular Vergil), not Latin"
+   },
+   {
+    "page_id": "6a50459178825bd7fdd7aa1f",
+    "title": "H\u0113 tu Porphyriu eis tas Aristotelus kat\u0113gorias ex\u0113g\u0113sis",
+    "year": 1543,
+    "why": "main text Greek"
+   },
+   {
+    "page_id": "6a504af778825bd7fdd8c92f",
+    "title": "Furstlichs Furpildt :Componitur orbis Regis ad exemplum",
+    "year": 1521,
+    "why": "main text German blackletter (Latin only in margins)"
+   },
+   {
+    "page_id": "6a504c2e78825bd7fdd91298",
+    "title": "Compendiaria de motu disputatio : posteriores quinque Aristotelis de auscultatio",
+    "year": 1531,
+    "why": "main text Greek"
+   },
+   {
+    "page_id": "69568fa01479a63c1108cddf",
+    "title": "Mutus Liber",
+    "year": 1677,
+    "why": "no page image (archive failed: source-not-found)"
+   },
+   {
+    "page_id": "6a5045c478825bd7fdd7cb54",
+    "title": "Marsilii Ficini Florentini expositio de numero fatali in Platonis de republ. l. ",
+    "year": 1501,
+    "why": "handwritten, not print"
+   },
+   {
+    "page_id": "6a50475878825bd7fdd7fb4d",
+    "title": "Clavdii Ptolemaei Pelvsiensis Alexandrini Omnia, Qvae Extant, Opera, Geographia ",
+    "year": 1541,
+    "why": "numeric table, no running text"
+   },
+   {
+    "page_id": "6a504c5e78825bd7fdd92d1f",
+    "title": "Poi\u0113seis Hom\u0113ru Amph\u014d H\u0113 Te Ilias Kai H\u0113 Odysseia = Opvs Vtrvmqve Homeri Iliados",
+    "year": 1551,
+    "why": "main text Greek"
+   }
+  ],
+  "pre1500_qualifying": 7,
+  "filled_from_1500_1550": 8,
+  "image_set_gate": [
+   {
+    "book_id": "69b66a77b3f4fc0441578dd0",
+    "why": "cli-ocr image-set gate (v3#466): stored images one leaf off their page rows (e-rara PDF); not read, replaced by the next spare"
+   },
+   {
+    "book_id": "69b64ada18b87551bfc6a0bc",
+    "why": "cli-ocr image-set gate (v3#466): stored images one leaf off their page rows (e-rara PDF); not read, replaced by the next spare"
+   },
+   {
+    "book_id": "69b64ac918b87551bfc69b52",
+    "why": "cli-ocr image-set gate (v3#466): stored images one leaf off their page rows (e-rara PDF); not read, replaced by the next spare"
+   },
+   {
+    "book_id": "69b649ed18b87551bfc61737",
+    "page_id": "69b649ed18b87551bfc6179b",
+    "why": "image-set gate refused the book on the pero>agy-h4-low read (e-rara PDF, 5/5 sampled leaves shifted) after the agy-h4-low read had gone through as unverified; dropped from both arms, no 1500-1550 spare left"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "book_id": "6a504ab778825bd7fdd899cd",
+   "page_id": "6a504ab778825bd7fdd89b30",
+   "page_number": 355,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "[Libri Platonis]",
+   "author": "Plato",
+   "year": 1484,
+   "stratum": "pre1500",
+   "shelves": [
+    "florentine-neoplatonism"
+   ],
+   "work_id": "local:a:plato:works-ed-6a504ab778825bd7fdd899cd",
+   "human_read_count": 1,
+   "pages_count": 709
+  },
+  {
+   "book_id": "6a504b4278825bd7fdd8fa9e",
+   "page_id": "6a504b4278825bd7fdd8fb8d",
+   "page_number": 33,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Oraculum de novo saeculo :mit Widmungsvorrede des Autors an Johannes Franciscus Picus de Mirandula",
+   "author": "Nesius, Johannes",
+   "year": 1497,
+   "stratum": "pre1500",
+   "shelves": [
+    "florentine-neoplatonism"
+   ],
+   "work_id": "local:n:johannes-nesius:age-author-dedicatory-della-gianfrancesco-mirandola-oracle-pico-preface",
+   "human_read_count": 0,
+   "pages_count": 65
+  },
+  {
+   "book_id": "6a504a8b78825bd7fdd87910",
+   "page_id": "6a504a8b78825bd7fdd8794c",
+   "page_number": 60,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Apologia",
+   "author": "Pico della Mirandola, Giovanni",
+   "year": 1487,
+   "stratum": "pre1500",
+   "shelves": [
+    "florentine-neoplatonism"
+   ],
+   "work_id": "local:a:giovanni-pico-della-mirandola:apology",
+   "human_read_count": 0,
+   "pages_count": 119
+  },
+  {
+   "book_id": "6a5088f378825bd7fde8bed9",
+   "page_id": "6a5088f378825bd7fde8beec",
+   "page_number": 19,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Ars moralis in Magna moralia Aristotelis introductoria :mit Widmungsbrief des Autors an Germanus de Ganay",
+   "author": "Lef\u00e8vre d'\u00c9taples, Jacques",
+   "year": 1494,
+   "stratum": "pre1500",
+   "shelves": [
+    "hermeticism"
+   ],
+   "work_id": "local:a:jacques-lefevre-d-etaples:aristotle-art-author-dedicatory-epistle-ganay-germain-introductory-magna-moral-m",
+   "human_read_count": 0,
+   "pages_count": 37
+  },
+  {
+   "book_id": "6a942890794a02fa75ce0f53",
+   "page_id": "6a942890794a02fa75ce0f84",
+   "page_number": 49,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Epistolae et orationes. Olynthiaca prima",
+   "author": "Bessarion",
+   "year": 1471,
+   "stratum": "pre1500",
+   "shelves": [
+    "florentine-neoplatonism"
+   ],
+   "work_id": "local:a:basilios-bessarion:first-letters-olynthiac-orations",
+   "human_read_count": 0,
+   "pages_count": 97
+  },
+  {
+   "book_id": "6a504b2f78825bd7fdd8edd0",
+   "page_id": "6a504b2f78825bd7fdd8ee19",
+   "page_number": 73,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Candida :gewidmet Giovanni Francesco Pico",
+   "author": "Pittorio, Luigi Bigi",
+   "year": 1491,
+   "stratum": "pre1500",
+   "shelves": [
+    "florentine-neoplatonism"
+   ],
+   "work_id": "local:a:ludovico-bigi-pittorio:candida-dedicated-francesco-giovanni-pico",
+   "human_read_count": 0,
+   "pages_count": 145
+  },
+  {
+   "book_id": "6a425f45744db9e3105a58f6",
+   "page_id": "6a425f45744db9e3105a5956",
+   "page_number": 96,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Dialogus de veris et salutaribus animi gaudiis. Angelus Politianus: Epistola ad Laurentium Medicem. Timotheus Maphaeus Veronensis: Epistola ad Matthaeum Bossum",
+   "author": "Bosso, Matteo",
+   "year": 1491,
+   "stratum": "pre1500",
+   "shelves": [
+    "florentine-neoplatonism"
+   ],
+   "work_id": "local:a:matteo-bosso:dialogue-joys-mind-true-wholesome",
+   "human_read_count": 0,
+   "pages_count": 192
+  },
+  {
+   "book_id": "6a425fe6dfbbb4d07aa649fb",
+   "page_id": "6a425fe6dfbbb4d07aa64a44",
+   "page_number": 73,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Campus Elysius Galliae amoenitate refertus: in quo sunt medicinae compositae, herbae et plantae viventes; in quo quidquid apud Indos, Arabes et Poenos reperitur, apud Gallos reperiri posse demonstratur",
+   "author": "Champier, Symphorien",
+   "year": 1533,
+   "stratum": "fill1500-1550",
+   "shelves": [
+    "hermeticism"
+   ],
+   "work_id": "local:a:symphorien-champier:elysian-field-filled-gaul-pleasantness",
+   "human_read_count": 0,
+   "pages_count": 145
+  },
+  {
+   "book_id": "6a26b85161b3857ed05a59d0",
+   "page_id": "6a26b85161b3857ed05a5a90",
+   "page_number": 192,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Ioannis Francisci Pici Mirandvlae Domini Et Concordiae Comitis, De Rervm Praenotione Libri Novem. Pro Veritate Religionis, Contra Superstitiosas Vanitates Editi : De fide theoremata. De morte Christi, &amp; propria cogitanda: Libri tres. De studio diuinae, &amp; humanae philosophiae: Duo. De diuini amoris imaginatione: Vnus. Vita patrui, &amp; defensio de uno &amp; ente, &amp; alia qu\u00e6pi[n]a. Expositio tex. Decreti de con. dis. ij. Hilarij. Epistolarum libri Quattuor. Iustini tralatio. Staurostichon, de mysterijs Germani\u00e6 Heroico carmine",
+   "author": "Pico della Mirandola, Giovanni",
+   "year": 1507,
+   "stratum": "fill1500-1550",
+   "shelves": [
+    "florentine-neoplatonism"
+   ],
+   "work_id": "local:a:giovanni-pico-della-mirandola:comitis-concordiae-contra-domini-editi-et-francisci-ioannis-libri-mirandvlae-n-n",
+   "human_read_count": 0,
+   "pages_count": 384
+  },
+  {
+   "book_id": "6a5049e578825bd7fdd869f5",
+   "page_id": "6a5049e578825bd7fdd86a1e",
+   "page_number": 41,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Epistolae elegantes",
+   "author": "Pico della Mirandola, Giovanni",
+   "year": 1535,
+   "stratum": "fill1500-1550",
+   "shelves": [
+    "florentine-neoplatonism"
+   ],
+   "work_id": "local:a:giovanni-pico-della-mirandola:elegant-letters",
+   "human_read_count": 0,
+   "pages_count": 82
+  },
+  {
+   "book_id": "69b649ed18b87551bfc61737",
+   "page_id": "69b649ed18b87551bfc6179b",
+   "page_number": 100,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Ioannis Reuchlin Phorcensis ll. doctoris in septem psalmos poenitentiales hebraicos interpretatio de verbo ad verbum, &amp; super eisdem commentarioli sui, ad discendum linguam hebraicam ex rudimentis",
+   "author": "Reuchlin, Johannes",
+   "year": 1512,
+   "stratum": "fill1500-1550",
+   "shelves": [
+    "florentine-neoplatonism"
+   ],
+   "work_id": "local:a:johann-reuchlin:ad-commentarioli-discendum-doctoris-eisdem-ex-hebraicam-hebraicos-interpretatio-",
+   "human_read_count": 0,
+   "pages_count": 200
+  },
+  {
+   "book_id": "6a50459878825bd7fdd7acb7",
+   "page_id": "6a50459878825bd7fdd7ad7d",
+   "page_number": 198,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Aristotelis Stragyrite Dialectica : cu[m] qui[n]q[ue] vocibus Porphyrii Phenicis: Argyropilo traductore: a Joanne Eckio Theologo facili explanatione declarata: adnotationibus compendiarijs illustrata: ac scholastico exercitio explicata ...",
+   "author": "Aristoteles, v384-v322",
+   "year": 1517,
+   "stratum": "fill1500-1550",
+   "shelves": [
+    "florentine-neoplatonism"
+   ],
+   "work_id": "local:a:aristotle:7-absolutissimus-appellant-aristotelis-aritstotelis-continentur-index-logicam-om",
+   "human_read_count": 0,
+   "pages_count": 396
+  },
+  {
+   "book_id": "6a504aa078825bd7fdd887db",
+   "page_id": "6a504aa078825bd7fdd887fe",
+   "page_number": 35,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Ioannis Francisci Pici Mirandvlae Domini Et Concordiae Comitis, De Rervm Praenotione Libri Novem. Pro Veritate Religionis Contra Superstitiosas Vanitates Editi :De fide theoremata. De morte Christi, & propria cogitanda: Libri tres. De studio diuinae, & humanae philosophiae: Duo. De diuini amoris imaginatione: Vnus. Vita patrui, & defensio de uno & ente ... Expositio tex. Decreti de con. dis. ij. Hilarij. Epistolarum libri Quattuor. Iustini tralatio ...",
+   "author": "Pico della Mirandola, Giovanni Francesco",
+   "year": 1506,
+   "stratum": "fill1500-1550",
+   "shelves": [
+    "florentine-neoplatonism"
+   ],
+   "work_id": "local:n:della-francesco-giovanni:amoris-christi-cogitanda-comitis-con-concordiae-contra-decreti-defensio-dis-diui",
+   "human_read_count": 0,
+   "pages_count": 70
+  },
+  {
+   "book_id": "6a26bbded6b178e5aad7f3c4",
+   "page_id": "6a26bbded6b178e5aad7f47b",
+   "page_number": 183,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Compendium alchimiae",
+   "author": "Johannes",
+   "year": 1560,
+   "stratum": "post1500",
+   "shelves": [
+    "hermeticism"
+   ],
+   "work_id": "local:a:jan-hus:alchimiae-compendium-garlandia",
+   "human_read_count": 4,
+   "pages_count": 366
+  },
+  {
+   "book_id": "69b64d2018b87551bfc7b186",
+   "page_id": "69b64d2018b87551bfc7b251",
+   "page_number": 203,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "HENRICI CORNELII Agripp\u00e6 ab Nettesheym, De incertitudine &amp; uanitate scientiarum declamatio inuectiua",
+   "author": "Agrippa von Nettesheim, Heinrich Cornelius",
+   "year": 1544,
+   "stratum": "post1500",
+   "shelves": [
+    "hermeticism"
+   ],
+   "work_id": "local:a:heinrich-cornelius-agrippa:ab-agripp-cornelii-declamatio-henrici-incertitudine-inuectiua-nettesheym-scienti",
+   "human_read_count": 4,
+   "pages_count": 405
+  },
+  {
+   "book_id": "6a4e3773806e65f390cf07d7",
+   "page_id": "6a4e377e806e65f390cf08e8",
+   "page_number": 39,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Aureorum Pythagorae carminum, quibus ratio vitae bene ac sapienter instituendae continetur, brevis explanatio. Cum eorumdem carminum textu Graeco",
+   "author": "Strazeele, Jean de",
+   "year": 1562,
+   "stratum": "post1500",
+   "shelves": [
+    "florentine-neoplatonism"
+   ],
+   "work_id": "local:a:jean-de-strazeele:brief-explanation-golden-greek-pythagoras-verses",
+   "human_read_count": 3,
+   "pages_count": 68
+  },
+  {
+   "book_id": "6a50551278825bd7fdda7b6c",
+   "page_id": "6a50551278825bd7fdda7bba",
+   "page_number": 78,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Orationes X. : Ejusdem de duplici coronatione Caroli V. Caesaris apud Bononiam historiola. Ejusdem ac aliorum doctorum virorum epigrammata",
+   "author": "Agrippa von Nettesheim, Heinrich Cornelius",
+   "year": 1535,
+   "stratum": "post1500",
+   "shelves": [
+    "hermeticism"
+   ],
+   "work_id": "local:a:heinrich-cornelius-agrippa:account-at-bologna-charles-coronation-double-emperor-epigrams-orations-short-ten",
+   "human_read_count": 2,
+   "pages_count": 156
+  },
+  {
+   "book_id": "6a504a8b78825bd7fdd87988",
+   "page_id": "6a504a8b78825bd7fdd87a44",
+   "page_number": 188,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "\u0098Iamblichu Chalkide\u014ds ...\u009c peri myst\u0113ri\u014dn logos :praemittitur epistola Porphyrii ad Anebonem Aegyptium, eodem argumento = \u0098Iamblichi ...\u009c de mysteriis liber",
+   "author": "Iamblichus <Chalcidensis>",
+   "year": 1678,
+   "stratum": "post1500",
+   "shelves": [
+    "florentine-neoplatonism"
+   ],
+   "work_id": "local:a:iamblichus-chalcidensis-250-325:chalcis-mysteries",
+   "human_read_count": 2,
+   "pages_count": 376
+  },
+  {
+   "book_id": "6a4a59a29050f0b4342fc0c1",
+   "page_id": "6a4a59a29050f0b4342fc27c",
+   "page_number": 443,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Natvrae Sanctvarivm: Qvod Est, Physica Hermetica : In Stvdiosorvm Sincerioris Philosophiae gratiam, ad promovendam naturalium rerum veritatem, methodo perspicua & admirandorum Secretorum in Natvrae abysso latentium philosophica explicatione decenter in undecim libris tractata ; Svb Finem Dvae Appendices ...",
+   "author": "Nolle, Heinrich",
+   "year": 1619,
+   "stratum": "post1500",
+   "shelves": [
+    "hermeticism"
+   ],
+   "work_id": "local:a:heinrich-nolle:hermetic-is-nature-physics-sanctuary-that",
+   "human_read_count": 2,
+   "pages_count": 886
+  },
+  {
+   "book_id": "6a4a597b9050f0b4342f95ef",
+   "page_id": "6a4a597b9050f0b4342f964c",
+   "page_number": 93,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Divinvs Pymander Hermetis Mercvrii Trismegisti : Opvs Vere Avrevm Reconditaqve ..., 2. In quo agitur de Spiritu S. & Angelis",
+   "author": "Hermes, Trismegistus, ca. 2./4. Jh.",
+   "year": 1630,
+   "stratum": "post1500",
+   "shelves": [
+    "hermeticism"
+   ],
+   "work_id": "local:a:hermes-trismegistus:2-ad-angelis-bernardinum-calabri-commento-cracovi-cum-fratris-hannibalis-mercvri",
+   "human_read_count": 1,
+   "pages_count": 186
+  },
+  {
+   "book_id": "6a504ace78825bd7fdd8adbc",
+   "page_id": "6a504ace78825bd7fdd8af5d",
+   "page_number": 417,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Plotini Divini Illivs E Platonica Familia Philosophi, de rebus philosophicis libri LIIII in enneades sex distributi",
+   "author": "Plotinus",
+   "year": 1540,
+   "stratum": "post1500",
+   "shelves": [
+    "florentine-neoplatonism"
+   ],
+   "work_id": "local:a:plotinus:accessit-copiosus-distributi-divini-enneades-familia-huius-illivs-index-libri-li",
+   "human_read_count": 1,
+   "pages_count": 834
+  },
+  {
+   "book_id": "6a504d2c78825bd7fdd9aa62",
+   "page_id": "6a504d2c78825bd7fdd9aa7f",
+   "page_number": 29,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Oratio in funere divae Margaritae Austriacorum & Burgundionum principis aeterna memoria dignissimae habita",
+   "author": "Agrippa von Nettesheim, Heinrich Cornelius",
+   "year": 1531,
+   "stratum": "post1500",
+   "shelves": [
+    "hermeticism"
+   ],
+   "work_id": "local:a:heinrich-cornelius-agrippa:austria-divine-funeral-margaret-oration",
+   "human_read_count": 1,
+   "pages_count": 58
+  },
+  {
+   "book_id": "6a26bf910e247ebad6ded556",
+   "page_id": "6a26bf910e247ebad6ded67a",
+   "page_number": 292,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Magiae omnifariae theatrum",
+   "author": "Cicogna, Strozzi",
+   "year": 1607,
+   "stratum": "post1500",
+   "shelves": [
+    "florentine-neoplatonism"
+   ],
+   "work_id": "local:a:strozzi-cicogna:magiae-omnifariae-theatrum",
+   "human_read_count": 1,
+   "pages_count": 584
+  },
+  {
+   "book_id": "6a4a598a9050f0b4342fa85f",
+   "page_id": "6a4a598a9050f0b4342fa8a5",
+   "page_number": 70,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Mercvrij Trismegisti Pimandras :Vtraqve Lingva Restitvtvs, D. Francisci Flvssatis Candallae Indvstria [Holzschn.-Vign.]",
+   "author": "Hermes <Trismegistus>",
+   "year": 1574,
+   "stratum": "post1500",
+   "shelves": [
+    "hermeticism"
+   ],
+   "work_id": "local:a:hermes-trismegistus:both-languages-poimandres-restored",
+   "human_read_count": 1,
+   "pages_count": 140
+  },
+  {
+   "book_id": "6a504d6678825bd7fdd9bbc8",
+   "page_id": "6a504d6678825bd7fdd9bc59",
+   "page_number": 145,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "De beatissimae Annae monogamia, ac unico puerperio propositiones abbreviatae & Articulatae, iuxta disceptationem Iacobi Fabri Stapulensis in libro de tribus & una intitulato : Ejusdem Agrippae defensio propositionum praenarratarum ... Quaedam epistolae super eadem materia ...",
+   "author": "Agrippa von Nettesheim, Heinrich Cornelius",
+   "year": 1534,
+   "stratum": "post1500",
+   "shelves": [
+    "hermeticism"
+   ],
+   "work_id": "local:a:heinrich-cornelius-agrippa:abbreviatae-ac-agrippae-annae-articulatae-beatissimae-defensio-disceptationem-ea",
+   "human_read_count": 1,
+   "pages_count": 290
+  },
+  {
+   "book_id": "6a504a9178825bd7fdd87cab",
+   "page_id": "6a504a9278825bd7fdd87eb8",
+   "page_number": 525,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Marsilii Ficini ... opera :& quae hactenus extitere & quae in lucem nunc primum prodiere omnia ... ; in duos tomos digesta. 1",
+   "author": "Ficinus, Marsilius",
+   "year": 1576,
+   "stratum": "post1500",
+   "shelves": [
+    "florentine-neoplatonism"
+   ],
+   "work_id": "local:a:marsilio-ficino:1-ficino-marsilio-vol-works",
+   "human_read_count": 1,
+   "pages_count": 1050
+  },
+  {
+   "book_id": "6a4a596a9050f0b4342f83c7",
+   "page_id": "6a4a596a9050f0b4342f83e9",
+   "page_number": 34,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Orpheus antiquissimus et optimus poeta, Philosophus Trismegistus de Lapidibus",
+   "author": "Orpheus, Fiktive Gestalt, ca. 6.-5. Jh. v. Chr.",
+   "year": 1578,
+   "stratum": "post1500",
+   "shelves": [
+    "hermeticism"
+   ],
+   "work_id": "local:n:chr-fiktive-gestalt-orph:ancient-most-noble-philosopher-poet-stones-trismegistus",
+   "human_read_count": 1,
+   "pages_count": 68
+  },
+  {
+   "book_id": "6a504b0a78825bd7fdd8d659",
+   "page_id": "6a504b0a78825bd7fdd8d66c",
+   "page_number": 19,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "\u0098Ioannis Francisci Pici Mirandulae\u009c de studio divinae & humanae philosophiae; libri duo",
+   "author": "Pico della Mirandola, Giovanni Francesco",
+   "year": 1510,
+   "stratum": "fill1500-1550",
+   "shelves": [
+    "florentine-neoplatonism"
+   ],
+   "work_id": "local:n:della-francesco-giovanni:divinae-duo-et-francisci-humanae-jo-libri-mirandulae-philosophiae-pici-studio",
+   "human_read_count": 1,
+   "pages_count": 38
+  },
+  {
+   "book_id": "6a50481f78825bd7fdd82c0c",
+   "page_id": "6a50481f78825bd7fdd82d81",
+   "page_number": 373,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "De vita : libri tres ; recens iam a mendis situque vindicati",
+   "author": "Ficinus, Marsilius; Insulanus Menapius, Gulielmus, -1561; Winter von Andernach, Johann",
+   "year": 1549,
+   "stratum": "fill1500-1550",
+   "shelves": [
+    "florentine-neoplatonism"
+   ],
+   "work_id": "local:n:andernach-ficinus-guliel:books-life-three",
+   "human_read_count": 1,
+   "pages_count": 746
+  },
+  {
+   "book_id": "6a26bb1317b820d9cae8d4fa",
+   "page_id": "6a26bb1317b820d9cae8d52a",
+   "page_number": 48,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "De phantasia liber",
+   "author": "Pico della Mirandola, Giovanni Francesco",
+   "year": 1536,
+   "stratum": "post1500",
+   "shelves": [
+    "florentine-neoplatonism"
+   ],
+   "work_id": "local:a:giovanni-francesco-pico-della-mirandola:imagination-traite",
+   "human_read_count": 1,
+   "pages_count": 92
+  }
+ ],
+ "unused_spares": [
+  {
+   "book_id": "6a26bb1317b820d9cae8d4fa",
+   "page_id": "6a26bb1317b820d9cae8d52a",
+   "page_number": 48,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "De phantasia liber",
+   "author": "Pico della Mirandola, Giovanni Francesco",
+   "year": 1536,
+   "stratum": "post1500",
+   "shelves": [
+    "florentine-neoplatonism"
+   ],
+   "work_id": "local:a:giovanni-francesco-pico-della-mirandola:imagination-traite",
+   "human_read_count": 1,
+   "pages_count": 92
+  },
+  {
+   "book_id": "6a4a59789050f0b4342f93e5",
+   "page_id": "6a4a59789050f0b4342f946c",
+   "page_number": 135,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "Divinvs Pymander Hermetis Mercvrii Trismegisti : Opvs Vere Avrevm Reconditaqve ..., 5. In quo agitur de Elementis, & descriptione totius orbis",
+   "author": "Hermes, Trismegistus, ca. 2./4. Jh.",
+   "year": 1630,
+   "stratum": "post1500",
+   "shelves": [
+    "hermeticism"
+   ],
+   "work_id": "local:a:hermes-trismegistus:5-ad-bernardinum-calabri-commento-cracovi-cum-descriptione-elementis-fratris-han",
+   "human_read_count": 1,
+   "pages_count": 270
+  },
+  {
+   "book_id": "6a504b0a78825bd7fdd8d659",
+   "page_id": "6a504b0a78825bd7fdd8d66c",
+   "page_number": 19,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "\u0098Ioannis Francisci Pici Mirandulae\u009c de studio divinae & humanae philosophiae; libri duo",
+   "author": "Pico della Mirandola, Giovanni Francesco",
+   "year": 1510,
+   "stratum": "post1500",
+   "shelves": [
+    "florentine-neoplatonism"
+   ],
+   "work_id": "local:n:della-francesco-giovanni:divinae-duo-et-francisci-humanae-jo-libri-mirandulae-philosophiae-pici-studio",
+   "human_read_count": 1,
+   "pages_count": 38
+  },
+  {
+   "book_id": "6a50481f78825bd7fdd82c0c",
+   "page_id": "6a50481f78825bd7fdd82d81",
+   "page_number": 373,
+   "page_state": "unread",
+   "stored_model": null,
+   "title": "De vita : libri tres ; recens iam a mendis situque vindicati",
+   "author": "Ficinus, Marsilius; Insulanus Menapius, Gulielmus, -1561; Winter von Andernach, Johann",
+   "year": 1549,
+   "stratum": "post1500",
+   "shelves": [
+    "florentine-neoplatonism"
+   ],
+   "work_id": "local:n:andernach-ficinus-guliel:books-life-three",
+   "human_read_count": 1,
+   "pages_count": 746
+  }
+ ],
+ "dropped_after_read": [
+  "69b649ed18b87551bfc6179b"
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "book_id": "6a5088f378825bd7fde8bed9",
+ "page_id": "6a5088f378825bd7fde8beec",
+ "title": "Ars moralis in Magna moralia Aristotelis introductoria :mit Widmungsbrief des Autors an Germanus de Ganay",
+ "author": "Lefèvre d'Étaples, Jacques",
+ "year": 1494,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 0,
+  "chars": 7814,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "virtute",
+   "concept": "virtue"
+  },
+  {
+   "la": "uirtus",
+   "concept": "virtue"
+  },
+  {
+   "la": "virtutem",
+   "concept": "virtue"
+  },
+  {
+   "la": "mente",
+   "concept": "mind"
+  },
+  {
+   "la": "concordia",
+   "concept": "concord"
+  }
+ ],
+ "terms": [
+  {
+   "la": "virtus",
+   "en": "virtue"
+  },
+  {
+   "la": "felicitas",
+   "en": "happiness"
+  },
+  {
+   "la": "iustum",
+   "en": "the just"
+  },
+  {
+   "la": "ius",
+   "en": "right"
+  },
+  {
+   "la": "iniuria",
+   "en": "wrong"
+  },
+  {
+   "la": "aequitas",
+   "en": "equity"
+  },
+  {
+   "la": "bonitas",
+   "en": "goodness"
+  },
+  {
+   "la": "amicitia",
+   "en": "friendship"
+  },
+  {
+   "la": "benevolentia",
+   "en": "goodwill"
+  },
+  {
+   "la": "beneficentia",
+   "en": "beneficence"
+  },
+  {
+   "la": "concordia",
+   "en": "concord"
+  },
+  {
+   "la": "prudentia",
+   "en": "prudence"
+  },
+  {
+   "la": "electio",
+   "en": "choice"
+  },
+  {
+   "la": "habitus",
+   "en": "habit"
+  },
+  {
+   "la": "mens",
+   "en": "mind"
+  },
+  {
+   "la": "voluntas",
+   "en": "will"
+  },
+  {
+   "la": "sponte",
+   "en": "voluntarily"
+  },
+  {
+   "la": "ignorantia",
+   "en": "ignorance"
+  },
+  {
+   "la": "studiosus",
+   "en": "virtuous person"
+  },
+  {
+   "la": "pravus",
+   "en": "vicious"
+  },
+  {
+   "la": "respublica",
+   "en": "commonwealth"
+  },
+  {
+   "la": "timocratia",
+   "en": "timocracy"
+  },
+  {
+   "la": "democratia",
+   "en": "democracy"
+  },
+  {
+   "la": "aristocratia",
+   "en": "aristocracy"
+  },
+  {
+   "la": "oligarchia",
+   "en": "oligarchy"
+  },
+  {
+   "la": "tyrannis",
+   "en": "tyranny"
+  },
+  {
+   "la": "voluptas",
+   "en": "pleasure"
+  },
+  {
+   "la": "retributio",
+   "en": "requital"
+  },
+  {
+   "la": "fortuna",
+   "en": "fortune"
+  },
+  {
+   "la": "lex",
+   "en": "law"
+  }
+ ],
+ "at": "2026-12-04T02:03:16.726Z"
+}

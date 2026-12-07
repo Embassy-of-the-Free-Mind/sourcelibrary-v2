@@ -39,12 +39,15 @@ describe('robots.txt content signals', () => {
   it('keeps the search/training crawler split', async () => {
     const text = await body();
     // Search crawlers stay open on content
-    expect(text).toMatch(/User-agent: Claude-SearchBot\nContent-Signal: [^\n]+\nAllow: \/\n/);
-    expect(text).toMatch(/User-agent: OAI-SearchBot\nContent-Signal: [^\n]+\nAllow: \/\n/);
+    // (one group, several User-agent lines, since #1158)
+    // (Disallow lines first, then Allow, since #1158: the Allows run to thousands of lines)
+    const search = text.split(/\n\n/).find((b) => b.startsWith('User-agent: Claude-SearchBot\nUser-agent: OAI-SearchBot\nUser-agent: PerplexityBot\nContent-Signal: '));
+    expect(search).toBeTruthy();
+    expect(search!.split('\n')).toContain('Allow: /');
     // Training crawlers stay reserved (docs/API only, content disallowed) —
     // but every one of them can read the licensing terms.
     for (const ua of ['GPTBot', 'ClaudeBot', 'Google-Extended', 'CCBot', 'Applebot-Extended', 'Amazonbot', 'Bytespider']) {
-      const group = text.split(/\n\n/).find((b) => b.startsWith(`User-agent: ${ua}\n`));
+      const group = text.split(/\n\n/).find((b) => b.split('\n').includes(`User-agent: ${ua}`));
       expect(group, ua).toBeTruthy();
       expect(group).toContain('Disallow: /');
       expect(group).toContain('Allow: /licensing');
@@ -56,7 +59,7 @@ describe('robots.txt content signals', () => {
   it('gives the AI search crawlers the crawl-budget disallows, with the encyclopedia left open (#79)', async () => {
     const text = await body();
     for (const ua of ['Claude-SearchBot', 'OAI-SearchBot', 'PerplexityBot']) {
-      const group = text.split(/\n\n/).find((b) => b.startsWith(`User-agent: ${ua}\n`))!;
+      const group = text.split(/\n\n/).find((b) => b.split('\n').includes(`User-agent: ${ua}`))!;
       expect(group, ua).toContain('Allow: /\n');
       // A named group replaces '*', so each default has to be repeated here.
       for (const path of ['/api/', '/admin/', '/book/*/page-number/', '/book/*/read$', '/search/text']) {
@@ -74,7 +77,7 @@ describe('robots.txt content signals', () => {
     // Applebot (Siri, Spotlight, Safari) and Amzn-SearchBot read as search engines.
     // A named group with `Disallow: /` for either would take us out of those results.
     for (const ua of ['Applebot', 'Amzn-SearchBot', 'YandexBot']) {
-      expect(groups.find((g) => g.startsWith(`User-agent: ${ua}\n`)), ua).toBeUndefined();
+      expect(groups.find((g) => g.split('\n').includes(`User-agent: ${ua}`)), ua).toBeUndefined();
     }
   });
 
@@ -86,13 +89,14 @@ describe('robots.txt content signals', () => {
     }
   });
 
-  it('keeps Sogou on book landing pages, off the noindex reader pages', async () => {
+  it('keeps Sogou on book landing pages, off single pages but the highlight pages (#1158)', async () => {
     const text = await body();
-    const sogou = text.split(/\n\n/).find((b) => b.startsWith('User-agent: Sogou web spider\n'))!;
-    expect(sogou).toBeTruthy();
-    expect(sogou).toMatch(/^Disallow: \/book\/\*\/page\/$/m);
-    expect(sogou).toMatch(/^Disallow: \/api\/$/m);
-    expect(sogou).not.toMatch(/^Disallow: \/book\/$/m);
+    // No group of its own on the main host: it reads under '*'.
+    expect(text.split(/\n\n/).find((b) => b.split('\n').includes('User-agent: Sogou web spider'))).toBeUndefined();
+    const star = text.split(/\n\n/).find((b) => b.startsWith('User-agent: *\n'))!;
+    expect(star).toMatch(/^Disallow: \/book\/\*\/page\/$/m);
+    expect(star).toMatch(/^Disallow: \/api\/$/m);
+    expect(star).not.toMatch(/^Disallow: \/book\/$/m);
   });
 
   // /llms.txt tells a person's assistant to search and quote through these
@@ -101,7 +105,7 @@ describe('robots.txt content signals', () => {
   it('lets assistants fetching for a person search and quote, but not take whole books', async () => {
     const text = await body();
     for (const ua of ['Claude-User', 'ChatGPT-User', 'Perplexity-User']) {
-      const group = text.split(/\n\n/).find((b) => b.startsWith(`User-agent: ${ua}\n`));
+      const group = text.split(/\n\n/).find((b) => b.split('\n').includes(`User-agent: ${ua}`));
       expect(group, ua).toBeTruthy();
       for (const path of ['/api/search', '/api/books/*/quote', '/api/books/*/search']) {
         expect(group).toContain(`Allow: ${path}\n`);

@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { Fragment } from 'react';
+import Link from 'next/link';
 import QualityLoopLinks from '../QualityLoopLinks';
 import {
-  ageMin, daysLeft, getRouterBoard, splitCells, ROUTER_BOARD_STALE_MIN,
-  type CellStatus, type RouteRow, type RouterBoardDoc, type RouterCell,
+  ageMin, daysLeft, getRouterBoard, getRouterBinds, splitCells, ROUTER_BOARD_STALE_MIN,
+  type CellStatus, type RouteRow, type RouterBindRecord, type RouterBoardDoc, type RouterCell,
 } from '@/lib/router-board';
 import { RULE_LABEL, groupStale } from '../../../../scripts/lib/stale-routes.mjs';
 
@@ -26,6 +27,7 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 const REPO = 'https://github.com/Embassy-of-the-Free-Mind/sourcelibrary-v2';
+const REPO_V3 = 'https://github.com/Embassy-of-the-Free-Mind/sourcelibrary-v3';
 const LINK = 'text-accent-rust hover:underline';
 const STATUS_WORDS: Record<CellStatus, string> = {
   mismatch: 'another route, no waiver', unshipped: 'no lane runs it', waived: 'another route, waived',
@@ -182,6 +184,59 @@ function CellTable({ cells, today }: { cells: RouterCell[]; today: string }) {
   );
 }
 
+const BIND_WORDS: Record<RouterBindRecord['outcome'], string> = {
+  applied: 'applied', held: 'held for a session', 'hand-blocked': 'hand-blocked', none: 'nothing to move',
+};
+const BIND_TONE: Record<RouterBindRecord['outcome'], string> = {
+  applied: 'text-emerald-700', held: 'text-amber-700 font-medium', 'hand-blocked': 'text-red-700', none: 'text-stone-500',
+};
+
+/** The nightly binds (v3 #360): each run's guard verdict, and what moved or would have, with k/n and pages waiting. */
+function Binds({ binds }: { binds: RouterBindRecord[] }) {
+  return (
+    <section className="grid gap-2">
+      <h2 className="text-xs uppercase tracking-wider text-stone-500">Nightly binds ({binds.length})</h2>
+      <p className="text-xs text-stone-500">
+        The nightly rebuild moves <code>current.json</code> by itself when it moves at most 3 cells and 200,000 waiting pages;
+        a larger move is held, pages once and waits for a session. A cell with a live waiver is left to it (<a className={LINK} href={`${REPO_V3}/issues/360`}>#360</a>).
+      </p>
+      {binds.length === 0 && <p className="text-sm text-stone-500">No bind has run under the guard yet.</p>}
+      {binds.map((b) => (
+        <details key={b._id} className="rounded border border-stone-200 bg-white px-3 py-2 text-xs">
+          <summary className="cursor-pointer">
+            <span className="font-medium text-stone-900">{b.name}</span>{' '}
+            <span className={BIND_TONE[b.outcome]}>{BIND_WORDS[b.outcome]}</span>
+            {' '}· {b.cells} cell(s), {fmt(b.pages)} pages waiting
+            {b.pr ? <> · <a className={LINK} href={`${REPO_V3}/pull/${b.pr}`}>PR #{b.pr}</a></> : null}
+            {b.issue ? <> · <a className={LINK} href={`${REPO_V3}/issues/${b.issue}`}>issue #{b.issue}</a></> : null}
+          </summary>
+          {b.over.length > 0 && <p className="mt-1 text-amber-700">{b.over.join('; ')}.</p>}
+          {b.accepted && <p className="mt-1 text-stone-700">Past the guard by a session: {b.accepted}</p>}
+          {b.moved.length > 0 && (
+            <table className="mt-1 w-full">
+              <thead className="text-left text-stone-500">
+                <tr><th className="py-1 pr-3 font-medium">cell</th><th className="py-1 pr-3 font-medium">ran</th><th className="py-1 pr-3 font-medium">{b.outcome === 'applied' ? 'runs' : 'would run'}</th><th className="py-1 font-medium text-right">pages waiting</th></tr>
+              </thead>
+              <tbody>
+                {b.moved.map((m) => (
+                  <tr key={m.cell} className="border-t border-stone-100">
+                    <td className="py-1 pr-3"><a className={LINK} href={`#cell-${m.cell}`}>{m.cell}</a></td>
+                    <td className="py-1 pr-3">{m.from ?? 'nothing bound'} {m.kn_from && <span className="text-stone-500 tabular-nums">{m.kn_from}</span>}</td>
+                    <td className="py-1 pr-3">{m.to ?? 'nothing bound'} {m.kn_to && <span className="text-stone-500 tabular-nums">{m.kn_to}</span>}</td>
+                    <td className="py-1 text-right tabular-nums">{fmt(m.pages_waiting)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+          {b.waived.length > 0 && <p className="mt-1 text-stone-500">Left to their waivers: {b.waived.map((w) => `${w.cell} (until ${w.until})`).join(', ')}.</p>}
+          {b.not_moved.length > 0 && <p className="mt-1 text-stone-500">Not moved by the gates: {b.not_moved.length} cell(s).</p>}
+        </details>
+      ))}
+    </section>
+  );
+}
+
 /** Stale routes (v3#460), one block at the top: what the 07:00 mail lists, grouped by rule, biggest queue first. */
 function Stale({ doc }: { doc: RouterBoardDoc }) {
   if (!doc.stale) return <p className="text-sm text-stone-500">Stale routes: this push predates them (v3#460); the next hourly push adds them.</p>;
@@ -250,11 +305,17 @@ export default async function RouterPage() {
   const now = new Date();
   let doc: RouterBoardDoc | null = null;
   let error: string | null = null;
+  // The binds are read on their own: a failed read blanks their section, never the board.
+  const bindsRead = getRouterBinds().then(
+    (b): { binds: RouterBindRecord[]; error: null } => ({ binds: b, error: null }),
+    (e: unknown) => ({ binds: [] as RouterBindRecord[], error: e instanceof Error ? e.message : String(e) }),
+  );
   try {
     doc = await getRouterBoard();
   } catch (e) {
     error = e instanceof Error ? e.message : String(e);
   }
+  const { binds, error: bindsError } = await bindsRead;
   const age = ageMin(doc, now);
   const stale = age == null || age > ROUTER_BOARD_STALE_MIN;
   return (
@@ -262,12 +323,20 @@ export default async function RouterPage() {
       <header className="grid gap-1">
         <QualityLoopLinks current="/admin/router" />
         <h1 className="text-xl font-semibold text-stone-900">Router</h1>
+        <p className="text-xs text-stone-600">
+          How the router weighs price against error severity, on one real cell, with the prior work checked:{' '}
+          <Link href="/admin/router/method" className={LINK}>How the router decides</Link>.
+          {' '}Price and quality per model and kind of page: <Link href="/admin/router/models" className={LINK}>Models</Link>.
+        </p>
         <p className={`text-xs ${stale ? 'text-red-700 font-medium' : 'text-stone-500'}`}>
           {doc ? `pushed ${age} min ago${doc.commit ? ` from ${doc.commit}` : ''}` : 'no push yet'}
           {stale ? `. Older than ${ROUTER_BOARD_STALE_MIN} min: the pusher (router-board-push.mjs) is down, so this is out of date` : ''}
         </p>
       </header>
       {error && <p className="text-sm text-red-700">Could not read the router board: {error}</p>}
+      {bindsError
+        ? <p className="text-sm text-red-700">Could not read the nightly binds: {bindsError}</p>
+        : <Binds binds={binds} />}
       {doc && <Stale doc={doc} />}
       {doc && <Board doc={doc} now={now} />}
     </main>

@@ -46,10 +46,15 @@ import { GET as threadsGet } from '@/app/api/embassy/threads/route';
 import { GET as threadDetailGet } from '@/app/api/embassy/threads/[id]/route';
 import { GET as roomsGet, POST as roomsPost } from '@/app/api/embassy/rooms/route';
 
+// Each request comes from its own address (TEST-NET-3). The chat route's per-IP limit (5 an hour) falls back to an
+// in-memory counter that lives for the whole file when the shared Mongo counter takes over 1.5 s, which on a slow CI
+// runner turned the later anonymous tests into 429s (PR #688, #686, #687). These tests are not about the limit.
+let requestSeq = 0;
 function makeRequest(url: string, body?: object): Request {
+  requestSeq++;
   return new Request(`http://localhost:3000${url}`, {
     method: body ? 'POST' : 'GET',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'x-forwarded-for': `203.0.113.${requestSeq % 250 + 1}` },
     ...(body ? { body: JSON.stringify(body) } : {}),
   }) as any;
 }

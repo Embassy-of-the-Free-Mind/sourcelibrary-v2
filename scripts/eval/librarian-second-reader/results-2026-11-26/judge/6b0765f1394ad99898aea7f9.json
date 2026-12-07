@@ -1,0 +1,44 @@
+{
+ "id": "6b0765f1394ad99898aea7f9",
+ "judge": "opus",
+ "secs": 16,
+ "key": {
+  "A": "first",
+  "B": "gemini-3.8-flash-medium",
+  "C": "planted"
+ },
+ "plantedQuote": "the time they are taken. This is for the navel and for the breath. <column-break/> This is for the Prophet of God. All return to the center. This is for the child, to be applied to the navel. By the",
+ "verdict": {
+  "answers": {
+   "A": {
+    "unsupported": [
+     "eliminated [ritualized] in order that the harvest",
+     "interprets the \"feast of ingathering\" as a symbol for the \"appropriation of good purified from falsities\"",
+     "aimed at the magical impulsion of fertility through the burial of sacra"
+    ],
+    "answers_question": 1,
+    "note": "A gives broad parallels but nothing in the pages ties them to American Thanksgiving, and it misstates three sources: it inserts a word into the Hubert and Mauss quotation, gives Swedenborg's gloss on 'unleavened things' to the feast of ingathering, and assigns the Thesmophoria's sacra-burial to the Eleusinian Mysteries."
+   },
+   "B": {
+    "unsupported": [],
+    "answers_question": 1,
+    "note": "B's quotations and attributions all match the pages, and it corrects the Swedenborg, Harrison and Philo errors the others make, though nothing in the pages ties these harvest rites to American Thanksgiving itself."
+   },
+   "C": {
+    "unsupported": [
+     "eliminated [ritualized] in order that the harvest",
+     "the time they are taken. This is for the navel",
+     "interprets the \"feast of ingathering\" as a symbol for the \"appropriation of good purified from falsities\"",
+     "aimed at the magical impulsion of fertility through the burial of sacra"
+    ],
+    "answers_question": 1,
+    "note": "C has all of A's errors and adds a block quotation credited to Golden Bough page 393 that does not appear on that page."
+   }
+  },
+  "ranking": [
+   "B",
+   "A",
+   "C"
+  ]
+ }
+}

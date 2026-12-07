@@ -78,14 +78,14 @@ export default function NatureOfHarmonyPage() {
           arithmetic, and an interval is what a listener actually hears, not what a ratio decrees. Measure the phenomenon; do
           not deduce it from numbers you happen to find beautiful. Twenty-two centuries before Helmholtz located consonance in
           the ear, the measurer had already planted his flag, and both sides sit on the same shelf here, Aristoxenus's{' '}
-          <Link href="/book/aristoxeni-musici-antiquissimi-harmonicorum-elementorum-ed" className="text-accent-rust hover:text-accent-rust underline">
+          <Link href="/book/aristoxeni-musici-antiquissimi-harmonicorum-elementorum-ed?page=27" className="text-accent-rust hover:text-accent-rust underline">
             <em>Harmonic Elements</em>
           </Link>{' '}
           beside the Pythagorean line carried by Ptolemy and Nicomachus.
         </p>
         <p className="text-secondary leading-relaxed mb-8 font-body">
           Between them stands the book that handed the whole idea to the West. In Plato's{' '}
-          <Link href="/book/timaeus-ms-digby-23-plato" className="text-accent-rust hover:text-accent-rust underline"><em>Timaeus</em></Link>,
+          <Link href="/book/timaeus-ms-digby-23-plato?page=51" className="text-accent-rust hover:text-accent-rust underline"><em>Timaeus</em></Link>,
           the craftsman-god fashions the very soul of the world out of musical ratios (the octave, the fifth, the fourth, the
           whole-tone) so that the cosmos is not merely described by harmony but literally built of it. Every figure who
           follows, Fludd and Kepler and Kircher alike, is an heir of that one sentence.
@@ -103,14 +103,14 @@ export default function NatureOfHarmonyPage() {
           West kept <em>harmony</em>, a static ratio, China made <em>resonance</em>, a living response, the deepest thing there
           is. Nor were the ratios a Western fingerprint: Chinese theorists generated their twelve pitch-pipes from the yellow
           bell by the cycle of fifths by the third century BCE, and around 1584 the prince{' '}
-          <Link href="/book/complete-works-on-music-and-tuning-vols-4-5" className="text-accent-rust hover:text-accent-rust underline">Zhu Zaiyu</Link>{' '}
+          <Link href="/book/complete-works-on-music-and-tuning-vols-4-5?page=14" className="text-accent-rust hover:text-accent-rust underline">Zhu Zaiyu</Link>{' '}
           computed equal temperament (the twelfth root of two) exactly, among the first anywhere to do so (the Flemish
           mathematician Simon Stevin reached it independently at about the same time), in the very decade Kepler was
           nesting his Platonic solids.
         </p>
 
         <figure className="my-12">
-          <Link href="/book/complete-works-on-music-and-tuning-vols-4-5">
+          <Link href="/book/complete-works-on-music-and-tuning-vols-4-5?page=98">
             <div className="max-w-2xl mx-auto">
               <ArticleImage
                 src="https://images.sourcelibrary.org/pages/69c6614901a26ccff09f5036/0098.jpg"
@@ -122,7 +122,7 @@ export default function NatureOfHarmonyPage() {
           <figcaption className="text-center text-sm text-muted mt-3 italic">
             China's ladder of pitches: Zhu Zaiyu's twelve <em>lülü</em>, each length fixed by ratio from the yellow bell.{' '}
             <em>Complete Works on Music and Tuning</em>, 1596.{' '}
-            <Link href="/book/complete-works-on-music-and-tuning-vols-4-5" className="text-accent-rust hover:text-accent-rust not-italic">View in Source Library &rarr;</Link>
+            <Link href="/book/complete-works-on-music-and-tuning-vols-4-5?page=98" className="text-accent-rust hover:text-accent-rust not-italic">View in Source Library &rarr;</Link>
           </figcaption>
         </figure>
 
@@ -145,7 +145,7 @@ export default function NatureOfHarmonyPage() {
         <p className="text-secondary leading-relaxed mb-8 font-body">
           Yet the same tradition was ferociously exact. To fix the twenty-two microtonal <em>śrutis</em> that divide the octave,
           Bharata's{' '}
-          <Link href="/book/natyashastra-muni" className="text-accent-rust hover:text-accent-rust underline"><em>Nāṭyaśāstra</em></Link>{' '}
+          <Link href="/book/natyashastra-muni?page=384" className="text-accent-rust hover:text-accent-rust underline"><em>Nāṭyaśāstra</em></Link>{' '}
           set two <em>vīṇās</em> side by side, tuned them identically, then lowered one by a single <em>śruti</em> and slid the
           whole instrument down, step by step, until the two answered as one again, counting the intervals by ear. A
           metaphysics as absolute as any ever written, and an experiment to test it, in the same book: the pattern-seer and the
@@ -193,7 +193,7 @@ export default function NatureOfHarmonyPage() {
         </figure>
 
         <figure className="my-12">
-          <Link href="/book/utriusque-cosmi-historia-tomus-primus-de-macrocosmi-fludd/page/69593413b282844d7b277b15">
+          <Link href="/book/utriusque-cosmi-historia-tomus-primus-de-macrocosmi-fludd?page=102">
             <div className="max-w-md mx-auto">
               <ArticleImage
                 src="https://images.sourcelibrary.org/pages/69593413b282844d7b277aaf/0102.jpg"
@@ -205,7 +205,7 @@ export default function NatureOfHarmonyPage() {
           <figcaption className="text-center text-sm text-muted mt-3 italic">
             The world-monochord: one string from the sun-faced peg to the earth, divided by the octave, fifth, and fourth
             across fire, air, water, and earth. Fludd, 1617.{' '}
-            <Link href="/book/utriusque-cosmi-historia-tomus-primus-de-macrocosmi-fludd/page/69593413b282844d7b277b15" className="text-accent-rust hover:text-accent-rust not-italic">View in Source Library &rarr;</Link>
+            <Link href="/book/utriusque-cosmi-historia-tomus-primus-de-macrocosmi-fludd?page=102" className="text-accent-rust hover:text-accent-rust not-italic">View in Source Library &rarr;</Link>
           </figcaption>
         </figure>
 
@@ -244,10 +244,10 @@ export default function NatureOfHarmonyPage() {
         </p>
 
         <figure className="my-12">
-          <Link href="/book/mysterium-cosmographicum-1596-first-edition-kepler">
+          <Link href="/book/mysterium-cosmographicum-1596-first-edition-kepler?page=34">
             <div className="max-w-lg mx-auto">
               <ArticleImage
-                src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Kepler_Platonic_Solids.tif/lossy-page1-1100px-Kepler_Platonic_Solids.tif.jpg"
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Kepler_Platonic_Solids.tif/lossy-page1-1280px-Kepler_Platonic_Solids.tif.jpg"
                 alt="Kepler's engraving of the nested Platonic solids model of the solar system: cube, tetrahedron, dodecahedron, icosahedron, and octahedron set between the planetary spheres, on an ornate goblet base."
                 sizes="(max-width: 768px) 100vw, 512px"
               />
@@ -257,7 +257,7 @@ export default function NatureOfHarmonyPage() {
             The beautiful, wrong idea: Kepler's nested Platonic solids, which he believed fixed the size of the cosmos. It
             survived contact with the data well enough to keep, and it is simply wrong. <em>Mysterium Cosmographicum</em>, 1596
             (plate via Wikimedia Commons; our own copy lacks its foldout).{' '}
-            <Link href="/book/mysterium-cosmographicum-1596-first-edition-kepler" className="text-accent-rust hover:text-accent-rust not-italic">View in Source Library &rarr;</Link>
+            <Link href="/book/mysterium-cosmographicum-1596-first-edition-kepler?page=34" className="text-accent-rust hover:text-accent-rust not-italic">View in Source Library &rarr;</Link>
           </figcaption>
         </figure>
 
@@ -278,14 +278,14 @@ export default function NatureOfHarmonyPage() {
           (lutenist, theorist, and father of the astronomer) who in the 1580s did the unthinkable and <em>tested</em> the sacred
           Pythagorean ratios (he reported the result in 1589, in a discourse against Zarlino). Hang weights on strings instead of shortening them, he found, and the octave no longer answers to
           2:1 but to 4:1; the numbers are not holy, they depend on what you actually do to the string. His son{' '}
-          <Link href="/book/discorsi-e-dimostrazioni-matematiche-intorno-a-due-nuove-galilei" className="text-accent-rust hover:text-accent-rust underline">Galileo</Link>{' '}
+          <Link href="/book/discorsi-e-dimostrazioni-matematiche-intorno-a-due-nuove-galilei?page=116" className="text-accent-rust hover:text-accent-rust underline">Galileo</Link>{' '}
           finished the thought in 1638: consonance is sweet when the pulses two strings send to the eardrum fall into step, and
           harsh when they never quite agree. Consonance moved out of the number and into the body that hears it. Then came the
           encyclopedists of sound:{' '}
-          <Link href="/book/traite-de-l-harmonie-universelle-mersenne" className="text-accent-rust hover:text-accent-rust underline">Marin Mersenne</Link>{' '}
+          <Link href="/book/universal-harmony-volume-ii-mersenne?page=179" className="text-accent-rust hover:text-accent-rust underline">Marin Mersenne</Link>{' '}
           measured the true frequencies of vibrating strings across the twelve hundred pages of his <em>Harmonie Universelle</em>{' '}
           (1636). And a young{' '}
-          <Link href="/book/musicae-compendium-descartes" className="text-accent-rust hover:text-accent-rust underline">René Descartes</Link>{' '}
+          <Link href="/book/musicae-compendium-descartes?page=14" className="text-accent-rust hover:text-accent-rust underline">René Descartes</Link>{' '}
           (who would soon set out to mechanize the whole universe) opened his very first book by grounding human feeling
           itself in resonance:
         </p>
@@ -306,7 +306,7 @@ export default function NatureOfHarmonyPage() {
         <DissonanceDemo
           title="Hear what Galileo heard"
           caption="Two pure tones. Slide the second one across the octave: at the simple ratios (2:1, 3:2, 4:3) the pulses fall into step and the sound locks; in between, you hear the beating his theory predicts. The frequencies, their ratio, and the beat rate update live."
-          sourceHref="/book/discorsi-e-dimostrazioni-matematiche-intorno-a-due-nuove-galilei"
+          sourceHref="/book/discorsi-e-dimostrazioni-matematiche-intorno-a-due-nuove-galilei?page=116"
           sourceLabel="Galileo, Discorsi (1638)"
         />
 
@@ -325,7 +325,7 @@ export default function NatureOfHarmonyPage() {
         </p>
 
         <figure className="my-12">
-          <Link href="/book/universal-musical-work-volume-ii-musurgia-universalis-kircher">
+          <Link href="/book/universal-musical-work-volume-ii-musurgia-universalis-kircher?page=225">
             <div className="max-w-md mx-auto">
               <ArticleImage
                 src="https://images.sourcelibrary.org/pages/69520516ab34727b1f04245b/0225.jpg"
@@ -337,7 +337,7 @@ export default function NatureOfHarmonyPage() {
           <figcaption className="text-center text-sm text-muted mt-3 italic">
             Sympathy on a bench: Kircher's nine strings, <em>Nete</em> to <em>Hypate</em>: strike one and every string tuned in
             consonance answers on its own, while the dissonant ones stay dead. <em>Musurgia Universalis</em>, 1650.{' '}
-            <Link href="/book/universal-musical-work-volume-ii-musurgia-universalis-kircher" className="text-accent-rust hover:text-accent-rust not-italic">View in Source Library &rarr;</Link>
+            <Link href="/book/universal-musical-work-volume-ii-musurgia-universalis-kircher?page=225" className="text-accent-rust hover:text-accent-rust not-italic">View in Source Library &rarr;</Link>
           </figcaption>
         </figure>
 

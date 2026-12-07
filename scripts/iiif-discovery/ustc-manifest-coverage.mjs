@@ -36,7 +36,7 @@
  */
 
 import { MongoClient } from 'mongodb';
-import pg from 'pg';
+import { newPgClient } from '../lib/pg-client.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).filter(a => a.startsWith('--')).map(a => {
   const [k, v] = a.slice(2).split('=');
@@ -92,7 +92,7 @@ for await (const d of cursor) {
 console.log(`Indexed ${candIndexed.toLocaleString()} candidates → ${candKeys.size.toLocaleString()} distinct block keys (${candThin.toLocaleString()} too thin to key)`);
 
 // ── 2. Stream USTC works, probe the index ────────────────────────────────────
-const pgc = new pg.Client({ connectionString: process.env.SUPABASE_DB_URL });
+const pgc = newPgClient();
 await pgc.connect();
 await pgc.query('SET statement_timeout=0');
 

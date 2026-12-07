@@ -2,7 +2,7 @@
 // https://images.sourcelibrary.org/picture-map/v1/ (map.bin, labels/N.json, suggestions.json).
 (() => {
 
-const STATIC = true, DATA = 'https://images.sourcelibrary.org/picture-map/v1/';   // build_map_site.py sets this to true for the online copy (no server: ready-made searches, labels from files)
+const STATIC = true, DATA = 'https://images.sourcelibrary.org/picture-map/v2/';   // build_map_site.py sets this to true for the online copy (no server: ready-made searches, labels from files)
 const $ = id => document.getElementById(id);
 const canvas = $('c');
 if (!canvas || canvas.dataset.started) throw new Error('picture map already running');
@@ -168,7 +168,9 @@ async function tip(ev){
   Object.assign(t.style, {left: Math.min(iw() - 210, ev.clientX + 18) + 'px', top: Math.min(ih() - 260, ev.clientY + 18) + 'px'});
   if (tipFor === i) return; tipFor = i;
   const nf = await info(i); if (tipFor !== i) return;
-  t.querySelector('img').src = await thumbSrc(i); t.querySelector('div').textContent = nf.label; t.style.opacity = 1;
+  const src = await thumbSrc(i), im = t.querySelector('img');     // 670 pictures have no cropped thumbnail yet (#422): title only, no broken image
+  im.style.display = src ? '' : 'none'; if (src) im.src = src;
+  t.querySelector('div').textContent = nf.label; t.style.opacity = 1;
 }
 
 async function open(i){
@@ -199,16 +201,54 @@ $('q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeo
 $('q').addEventListener('keydown', ev => { if (ev.key === 'Enter') { clearTimeout(qTimer); search(); } if (ev.key === 'Escape') { $('q').value = ''; search(); } });
 async function search(){
   const q = $('q').value.trim();
+  if (!XY) { $('count').textContent = q ? 'still drawing the map…' : ''; clearTimeout(qTimer); qTimer = setTimeout(search, 500); return; }
   if (!q) { showHits([], ''); flyTo({x: mid[0], y: mid[1], w: wideW()}, 1.8); return; }
-  if (STATIC) {                                    // online: the closest ready-made search
-    const ql = q.toLowerCase(), words = Object.keys(sugg);
-    const w = words.find(x => x === ql) || words.find(x => x.startsWith(ql)) || words.find(x => x.includes(ql)) || words.find(x => ql.includes(x));
-    if (!w) { showHits([], ''); $('count').textContent = 'not in the ready-made searches yet: try one below'; return; }
-    if (w !== ql) $('q').value = w;
-    return showHits(sugg[w], `the 300 pictures that look most like “${w}”`);
+  if (STATIC) {
+    const ql = q.toLowerCase(), s = sugg[ql];
+    if (s) {                                       // a ready-made word: instant, from suggestions.json
+      const lbl = s.n <= s.mi.length ? `${s.n} pictures tagged “${ql}”`
+        : s.n ? `the ${s.mi.length} of ${s.n.toLocaleString('en')} pictures tagged “${ql}” that look most like it` : `the ${s.mi.length} pictures that look most like “${ql}”`;
+      return showHits(s.mi, lbl);
+    }
+    return typedSearch(q);                         // anything else: the gallery's own search
   }
   const r = await fetch(`/api/search?q=${encodeURIComponent(q)}&k=300`); if (!r.ok) { $('count').textContent = 'still waking up…'; return; }
   const j = await r.json(); showHits(j.mi, `the 300 pictures that look most like “${q}”`);
+}
+// ---- typed words: the gallery search (/api/gallery, text + CLIP lanes), placed on the map ----
+// The API names a picture by page id and crop; keys.json turns that into a map point. A picture
+// added after the map was built has no point yet: it is counted, not shown.
+let keysP = null, searchSeq = 0;
+const typedCache = new Map();
+const mapKey = it => {
+  const art = /\/artwork\/art-(.+?)-thumb\.jpg/.exec(it.thumbnailUrl || '');
+  if (art) return 'a:' + art[1];
+  if (!/^[0-9a-f]{24}$/.test(it.pageId || '')) return null;
+  return it.pageId.slice(-10) + (it.detectionIndex ? '-' + it.detectionIndex : '');
+};
+async function typedSearch(q){
+  const seq = ++searchSeq, key = q.toLowerCase();
+  $('count').textContent = 'searching…';
+  try {
+    if (!typedCache.has(key)) {                    // the pending request is cached too, so a repeat waits for it
+      keysP = keysP || fetch(DATA + 'keys.json').then(r => r.json()).catch(e => { keysP = null; throw e; });
+      const p = Promise.all([keysP,
+        fetch(`/api/gallery?q=${encodeURIComponent(q)}&limit=150&count=0`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })])
+        .then(([keys, j]) => {
+          const mi = [], seen = new Set(); let off = 0;
+          for (const it of j.items || []) { const i = keys[mapKey(it)]; if (i == null) { off++; continue; } if (!seen.has(i)) { seen.add(i); mi.push(i); } }
+          return {mi, off};
+        });
+      p.catch(() => typedCache.delete(key));       // a failure is not remembered
+      typedCache.set(key, p);
+    }
+    const {mi, off} = await typedCache.get(key);
+    if (seq !== searchSeq) return;                  // a newer search has started
+    if (!mi.length) { showHits([], ''); $('count').textContent = off ? `${off} found, all added since this map was drawn` : `no pictures found for “${q}”`; return; }
+    showHits(mi, `${mi.length} pictures for “${q}”` + (off ? ` · ${off} more, added since this map was drawn` : ''));
+  } catch {
+    if (seq === searchSeq) { showHits([], ''); $('count').textContent = 'search is not answering: try one of the words below'; }
+  }
 }
 async function similar(i){
   // neighbours on the map are already alike; light up the nearest 150 by distance
@@ -219,17 +259,54 @@ async function similar(i){
 }
 
 // ---- start ----
+// The map draws while map.bin downloads (#1574): its points are stored in mixed order, so the first few
+// hundred KB already show the whole shape, and the rest fills it in. Before, a phone on 4G looked at a
+// black screen for ~5 s. Search, hover and the picture grid wait for the full file. (This copy has moved
+// on from latent-walks/map.html; port the change there before regenerating.)
+function frameFrom(dv, n){                         // centre and extent from a sample of the points so far
+  const step = Math.max(1, Math.floor(n/5000)), xs = [], ys = [];
+  for (let i = 0; i < n; i += step) { xs.push(dv.getFloat32(i*12, true)); ys.push(dv.getFloat32(i*12 + 4, true)); }
+  xs.sort((a, b) => a - b); ys.sort((a, b) => a - b); mid = [xs[xs.length >> 1], ys[ys.length >> 1]];
+  const ds = []; for (let i = 0; i < n; i += step) ds.push(Math.hypot(dv.getFloat32(i*12, true) - mid[0], dv.getFloat32(i*12 + 4, true) - mid[1]));
+  ds.sort((a, b) => a - b); ext = ds[Math.floor(ds.length*0.98)];
+}
+async function streamPoints(url){
+  const res = await fetch(url);
+  if (!res.ok || !res.body) throw new Error('map.bin ' + res.status);
+  let bytes = new Uint8Array(2.5e6), got = 0, sent = 0, started = false, lastSend = 0;
+  gl.bindBuffer(gl.ARRAY_BUFFER, allBuf); gl.bufferData(gl.ARRAY_BUFFER, bytes.byteLength, gl.DYNAMIC_DRAW);
+  const send = () => {                             // hand the whole points received so far to the GPU
+    const upto = got - got % 12; if (upto <= sent) return;
+    gl.bindBuffer(gl.ARRAY_BUFFER, allBuf); gl.bufferSubData(gl.ARRAY_BUFFER, sent, bytes.subarray(sent, upto));
+    sent = upto; N = upto/12;
+    if (!started && N >= 12000) {                 // enough to frame the map: show it and start the fly-in
+      started = true; frameFrom(new DataView(bytes.buffer), N);
+      cam = {x: mid[0], y: mid[1], w: wideW()*1.6}; flyTo({x: mid[0], y: mid[1], w: wideW()}, 3);
+      $('msg').style.display = 'none'; requestAnimationFrame(frame);
+    }
+  };
+  for (const reader = res.body.getReader();;) {
+    const {done, value} = await reader.read(); if (done) break;
+    if (got + value.length > bytes.byteLength) { // bigger than expected: grow, and re-send everything
+      const b = new Uint8Array(Math.max(bytes.byteLength*1.5, got + value.length)); b.set(bytes.subarray(0, got)); bytes = b;
+      gl.bindBuffer(gl.ARRAY_BUFFER, allBuf); gl.bufferData(gl.ARRAY_BUFFER, bytes.byteLength, gl.DYNAMIC_DRAW); sent = 0;
+    }
+    bytes.set(value, got); got += value.length;
+    if (sent === 0 || performance.now() - lastSend > 120) { send(); lastSend = performance.now(); }
+  }
+  send();
+  return {buf: bytes.buffer.slice(0, got), started};
+}
+
 (async () => {
-  const [buf, idl] = await Promise.all([fetch(STATIC ? DATA + 'map.bin' : '/map.bin').then(r => r.arrayBuffer()),
-    STATIC ? fetch(DATA + 'suggestions.json').then(r => r.json()) : fetch('/ids.json').then(r => r.json())]);
-  if (STATIC) { sugg = idl; chips(); }
+  const sugP = STATIC ? fetch(DATA + 'suggestions.json').then(r => r.json()) : fetch('/ids.json').then(r => r.json());
+  const [{buf, started}, idl] = await Promise.all([streamPoints(STATIC ? DATA + 'map.bin' : '/map.bin'), sugP]);
   raw = buf; ids = idl; N = buf.byteLength/12; const dv = new DataView(buf); XY = new Float32Array(N*2);
   for (let i = 0; i < N; i++) { XY[i*2] = dv.getFloat32(i*12, true); XY[i*2 + 1] = dv.getFloat32(i*12 + 4, true); }
-  const xs = [], ys = []; for (let i = 0; i < N; i += 37) { xs.push(XY[i*2]); ys.push(XY[i*2 + 1]); }
-  xs.sort((a, b) => a - b); ys.sort((a, b) => a - b); mid = [xs[xs.length >> 1], ys[ys.length >> 1]];
-  const ds = []; for (let i = 0; i < N; i += 37) ds.push(Math.hypot(XY[i*2] - mid[0], XY[i*2 + 1] - mid[1]));
-  ds.sort((a, b) => a - b); ext = ds[Math.floor(ds.length*0.98)];
-  gl.bindBuffer(gl.ARRAY_BUFFER, allBuf); gl.bufferData(gl.ARRAY_BUFFER, buf, gl.STATIC_DRAW);
+  const early = [mid[0], mid[1], ext]; frameFrom(dv, N);
+  // Re-centre on the whole set, gently, unless the reader has already gone somewhere.
+  if (started && !hits.length && sel == null && !drag && Math.abs(Math.log(cam.w/wideW())) < 0.6
+      && (mid[0] !== early[0] || mid[1] !== early[1] || ext !== early[2])) flyTo({x: mid[0], y: mid[1], w: wideW()}, 1.2);
   const G = 220, cells = new Map(); let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (let i = 0; i < N; i++) { x0 = Math.min(x0, XY[i*2]); y0 = Math.min(y0, XY[i*2 + 1]); x1 = Math.max(x1, XY[i*2]); y1 = Math.max(y1, XY[i*2 + 1]); }
   const cs = Math.max(x1 - x0, y1 - y0)/G;
@@ -237,10 +314,12 @@ async function similar(i){
     let a = cells.get(k); if (!a) cells.set(k, a = []); a.push(i); }
   grid = {G, x0, y0, cs, cells};
   $('sub').textContent = `All ${N.toLocaleString('en')} pictures in Source Library, each one a point, placed near the pictures it resembles.`;
-  cam = {x: mid[0], y: mid[1], w: wideW()*1.6}; flyTo({x: mid[0], y: mid[1], w: wideW()}, 3);
-  $('msg').style.display = 'none';
+  if (STATIC) { sugg = idl; chips(); }           // searches need XY, so the ready-made ones appear now
+  if (!started) {                                 // a tiny file never reached the streaming threshold
+    cam = {x: mid[0], y: mid[1], w: wideW()*1.6}; flyTo({x: mid[0], y: mid[1], w: wideW()}, 3);
+    $('msg').style.display = 'none'; requestAnimationFrame(frame);
+  }
   const q = new URLSearchParams(location.search).get('q'); if (q) { $('q').value = q; setTimeout(search, 1200); }
-  requestAnimationFrame(frame);
 })();
 
 })();

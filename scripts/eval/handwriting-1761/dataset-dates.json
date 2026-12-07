@@ -1,0 +1,848 @@
+[
+ {
+  "dataset": "cremma-medii-aevi",
+  "work": "Egerton821",
+  "year_from": 1100,
+  "year_to": 1199,
+  "date_source_url": "https://raw.githubusercontent.com/HTR-United/CREMMA-Medieval-LAT/main/data-registry.csv",
+  "date_quote": "data-registry.csv, London. BL, Egerton MS 821: notBefore=1100, notAfter=1199",
+  "note": "Dataset's own per-manuscript notBefore/notAfter. Library catalogue link: http://access.bl.uk/item/viewer/ark:/81055/vdc_100064384124.0x000001"
+ },
+ {
+  "dataset": "cremma-medii-aevi",
+  "work": "H318",
+  "year_from": 1100,
+  "year_to": 1299,
+  "date_source_url": "https://raw.githubusercontent.com/HTR-United/CREMMA-Medieval-LAT/main/data-registry.csv",
+  "date_quote": "data-registry.csv, Montpellier, Bibliothèque interuniversitaire. Section Médecine, H 318: notBefore=1100, notAfter=1299",
+  "note": "Dataset's own per-manuscript notBefore/notAfter. Library catalogue link: https://bvmm.irht.cnrs.fr/consult/consult.php?REPRODUCTION_ID=17936"
+ },
+ {
+  "dataset": "cremma-medii-aevi",
+  "work": "CLM13027",
+  "year_from": 1250,
+  "year_to": 1299,
+  "date_source_url": "https://raw.githubusercontent.com/HTR-United/CREMMA-Medieval-LAT/main/data-registry.csv",
+  "date_quote": "data-registry.csv, Munich. Bayerische Staatsbibliothek, Clm 13027: notBefore=1250, notAfter=1299",
+  "note": "Dataset's own per-manuscript notBefore/notAfter. Library catalogue link: https://www.digitale-sammlungen.de/de/view/bsb00042773?page=78,79"
+ },
+ {
+  "dataset": "cremma-medii-aevi",
+  "work": "WettF0015",
+  "year_from": 1270,
+  "year_to": 1280,
+  "date_source_url": "https://raw.githubusercontent.com/HTR-United/CREMMA-Medieval-LAT/main/data-registry.csv",
+  "date_quote": "data-registry.csv, Aarau. Aargauer Kantonsbibliothek, MsWettF 15: notBefore=1270, notAfter=1280",
+  "note": "Dataset's own per-manuscript notBefore/notAfter. Library catalogue link: https://www.e-codices.ch/en/list/one/kba/WettF0015"
+ },
+ {
+  "dataset": "cremma-medii-aevi",
+  "work": "BIS-193",
+  "year_from": 1300,
+  "year_to": 1399,
+  "date_source_url": "https://raw.githubusercontent.com/HTR-United/CREMMA-Medieval-LAT/main/data-registry.csv",
+  "date_quote": "data-registry.csv, Paris. Bibliothèque interuniversitaire de la Sorbonne, MSVC 193: notBefore=1300, notAfter=1399",
+  "note": "Dataset's own per-manuscript notBefore/notAfter. Library catalogue link: https://nubis.univ-paris1.fr/ark:/15733/3n47"
+ },
+ {
+  "dataset": "cremma-medii-aevi",
+  "work": "Phi_10a135",
+  "year_from": 1300,
+  "year_to": 1399,
+  "date_source_url": "https://raw.githubusercontent.com/HTR-United/CREMMA-Medieval-LAT/main/data-registry.csv",
+  "date_quote": "data-registry.csv, Philadelphia, College of Physicians 10a. 135: notBefore=1300, notAfter=1399",
+  "note": "Dataset's own per-manuscript notBefore/notAfter. Library catalogue link: https://openn.library.upenn.edu/Data/0027/html/cpp_10a_135.html"
+ },
+ {
+  "dataset": "cremma-medii-aevi",
+  "work": "Mazarine915",
+  "year_from": 1300,
+  "year_to": 1399,
+  "date_source_url": "https://raw.githubusercontent.com/HTR-United/CREMMA-Medieval-LAT/main/data-registry.csv",
+  "date_quote": "data-registry.csv, Paris. Bibliothèque Mazarine, Ms 915: notBefore=1300, notAfter=1399",
+  "note": "Dataset's own per-manuscript notBefore/notAfter. Library catalogue link: https://bibnum.institutdefrance.fr/ark:/61562/mz2892"
+ },
+ {
+  "dataset": "cremma-medii-aevi",
+  "work": "UBL758",
+  "year_from": 1320,
+  "year_to": 1340,
+  "date_source_url": "https://raw.githubusercontent.com/HTR-United/CREMMA-Medieval-LAT/main/data-registry.csv",
+  "date_quote": "data-registry.csv, Leipzig, Universitätsbibliothek Leipzig, Ms 758: notBefore=1320, notAfter=1340",
+  "note": "Dataset's own per-manuscript notBefore/notAfter. Library catalogue link: https://katalog.ub.uni-leipzig.de/urn/urn:nbn:de:bsz:15-0012-227346"
+ },
+ {
+  "dataset": "cremma-medii-aevi",
+  "work": "PalLat373",
+  "year_from": 1400,
+  "year_to": 1499,
+  "date_source_url": "https://raw.githubusercontent.com/HTR-United/CREMMA-Medieval-LAT/main/data-registry.csv",
+  "date_quote": "data-registry.csv, Vatican. Biblioteca apostolica vaticana, Pal.lat.373: notBefore=1400, notAfter=1499",
+  "note": "Dataset's own per-manuscript notBefore/notAfter. Library catalogue link: https://digi.vatlib.it/view/MSS_Pal.lat.373"
+ },
+ {
+  "dataset": "cremma-medii-aevi",
+  "work": "LaurentianusPluteus53.08",
+  "year_from": 1459,
+  "year_to": 1459,
+  "date_source_url": "https://raw.githubusercontent.com/HTR-United/CREMMA-Medieval-LAT/main/data-registry.csv",
+  "date_quote": "data-registry.csv, Florence. Biblioteca Medicea Laurenziana, Plut., 53.08: notBefore=1459, notAfter=1459",
+  "note": "Dataset's own per-manuscript notBefore/notAfter. Library catalogue link: http://mss.bmlonline.it/s.aspx?Id=AWOIfbebI1A4r7GxMIYg"
+ },
+ {
+  "dataset": "cremma-medii-aevi",
+  "work": "CCCC-MSS-165",
+  "year_from": 1500,
+  "year_to": 1599,
+  "date_source_url": "https://raw.githubusercontent.com/HTR-United/CREMMA-Medieval-LAT/main/data-registry.csv",
+  "date_quote": "data-registry.csv, Cambridge. Corpus Christi College, Parker Library MS 165: notBefore=1500, notAfter=1599",
+  "note": "Dataset's own per-manuscript notBefore/notAfter. Library catalogue link: https://parker.stanford.edu/parker/catalog/rw051yd4696"
+ },
+ {
+  "dataset": "htromance-modern",
+  "work": "bnf-français-3816",
+  "year_from": 1501,
+  "year_to": 1600,
+  "date_source_url": "https://github.com/HTRomance-Project/modern-roman-languages/blob/main/README.md",
+  "date_quote": "README.md data table, Century column = 16 (converted: 16th century -> 1501-1600)",
+  "note": "Century only; the dataset records no finer date. Gallica/BnF catalogue records were not reachable (Cloudflare 403), so not refined."
+ },
+ {
+  "dataset": "htromance-modern",
+  "work": "bnf-français-2982",
+  "year_from": 1501,
+  "year_to": 1600,
+  "date_source_url": "https://github.com/HTRomance-Project/modern-roman-languages/blob/main/README.md",
+  "date_quote": "README.md data table, Century column = 16 (converted: 16th century -> 1501-1600)",
+  "note": "Century only; the dataset records no finer date. Gallica/BnF catalogue records were not reachable (Cloudflare 403), so not refined."
+ },
+ {
+  "dataset": "htromance-modern",
+  "work": "bnf-français-3640",
+  "year_from": 1501,
+  "year_to": 1600,
+  "date_source_url": "https://github.com/HTRomance-Project/modern-roman-languages/blob/main/README.md",
+  "date_quote": "README.md data table, Century column = 16 (converted: 16th century -> 1501-1600)",
+  "note": "Century only; the dataset records no finer date. Gallica/BnF catalogue records were not reachable (Cloudflare 403), so not refined."
+ },
+ {
+  "dataset": "htromance-modern",
+  "work": "bnf-naf-1992",
+  "year_from": 1501,
+  "year_to": 1600,
+  "date_source_url": "https://github.com/HTRomance-Project/modern-roman-languages/blob/main/README.md",
+  "date_quote": "README.md data table, Century column = 16 (converted: 16th century -> 1501-1600)",
+  "note": "Century only; the dataset records no finer date. Gallica/BnF catalogue records were not reachable (Cloudflare 403), so not refined."
+ },
+ {
+  "dataset": "htromance-modern",
+  "work": "bnf-ms-dupuy-63",
+  "year_from": 1501,
+  "year_to": 1600,
+  "date_source_url": "https://github.com/HTRomance-Project/modern-roman-languages/blob/main/README.md",
+  "date_quote": "README.md data table, Century column = 16 (converted: 16th century -> 1501-1600)",
+  "note": "Century only; the dataset records no finer date. Gallica/BnF catalogue records were not reachable (Cloudflare 403), so not refined."
+ },
+ {
+  "dataset": "htromance-modern",
+  "work": "bnf-ms-baluze-209",
+  "year_from": 1601,
+  "year_to": 1700,
+  "date_source_url": "https://github.com/HTRomance-Project/modern-roman-languages/blob/main/README.md",
+  "date_quote": "README.md data table, Century column = 17 (converted: 17th century -> 1601-1700)",
+  "note": "Century only; the dataset records no finer date. Gallica/BnF catalogue records were not reachable (Cloudflare 403), so not refined."
+ },
+ {
+  "dataset": "htromance-modern",
+  "work": "bnf-ms-picardie-13",
+  "year_from": 1601,
+  "year_to": 1700,
+  "date_source_url": "https://github.com/HTRomance-Project/modern-roman-languages/blob/main/README.md",
+  "date_quote": "README.md data table, Century column = 17 (converted: 17th century -> 1601-1700)",
+  "note": "Century only; the dataset records no finer date. Gallica/BnF catalogue records were not reachable (Cloudflare 403), so not refined."
+ },
+ {
+  "dataset": "htromance-modern",
+  "work": "bnf-bibliothèque-de-l'-arsenal.-ms-9314",
+  "year_from": 1601,
+  "year_to": 1700,
+  "date_source_url": "https://github.com/HTRomance-Project/modern-roman-languages/blob/main/README.md",
+  "date_quote": "README.md data table, Century column = 17 (converted: 17th century -> 1601-1700)",
+  "note": "Century only; the dataset records no finer date. Gallica/BnF catalogue records were not reachable (Cloudflare 403), so not refined."
+ },
+ {
+  "dataset": "htromance-modern",
+  "work": "bnf-français-17217",
+  "year_from": 1601,
+  "year_to": 1700,
+  "date_source_url": "https://github.com/HTRomance-Project/modern-roman-languages/blob/main/README.md",
+  "date_quote": "README.md data table, Century column = 17 (converted: 17th century -> 1601-1700)",
+  "note": "Century only; the dataset records no finer date. Gallica/BnF catalogue records were not reachable (Cloudflare 403), so not refined."
+ },
+ {
+  "dataset": "htromance-modern",
+  "work": "bnf-naf-12303-#-0",
+  "year_from": 1601,
+  "year_to": 1700,
+  "date_source_url": "https://github.com/HTRomance-Project/modern-roman-languages/blob/main/README.md",
+  "date_quote": "README.md data table, Century column = 17 (converted: 17th century -> 1601-1700)",
+  "note": "Century only; the dataset records no finer date. Gallica/BnF catalogue records were not reachable (Cloudflare 403), so not refined."
+ },
+ {
+  "dataset": "htromance-modern",
+  "work": "bnf-français-2394",
+  "year_from": 1601,
+  "year_to": 1700,
+  "date_source_url": "https://github.com/HTRomance-Project/modern-roman-languages/blob/main/README.md",
+  "date_quote": "README.md data table, Century column = 17 (converted: 17th century -> 1601-1700)",
+  "note": "Century only; the dataset records no finer date. Gallica/BnF catalogue records were not reachable (Cloudflare 403), so not refined."
+ },
+ {
+  "dataset": "htromance-modern",
+  "work": "bnf-français-4108",
+  "year_from": 1601,
+  "year_to": 1700,
+  "date_source_url": "https://github.com/HTRomance-Project/modern-roman-languages/blob/main/README.md",
+  "date_quote": "README.md data table, Century column = 17 (converted: 17th century -> 1601-1700)",
+  "note": "Century only; the dataset records no finer date. Gallica/BnF catalogue records were not reachable (Cloudflare 403), so not refined."
+ },
+ {
+  "dataset": "htromance-modern",
+  "work": "bnf-4-s-3789-(-2)",
+  "year_from": 1601,
+  "year_to": 1700,
+  "date_source_url": "https://github.com/HTRomance-Project/modern-roman-languages/blob/main/README.md",
+  "date_quote": "README.md data table, Century column = 17 (converted: 17th century -> 1601-1700)",
+  "note": "Century only; the dataset records no finer date. Gallica/BnF catalogue records were not reachable (Cloudflare 403), so not refined."
+ },
+ {
+  "dataset": "rasam",
+  "work": "MS.ARA.1944",
+  "year_from": null,
+  "year_to": null,
+  "date_source_url": "https://bina.bulac.fr/s/bina/ark:/73193/bj10cm",
+  "date_quote": "not recorded",
+  "note": "BULAC BiNA record linked from list-images.tsv of calfa-co/rasam-dataset. No Date field. Description gives only the author's dates (Zarkashi, 14..-1526) and acquisition in 2016; no copy date."
+ },
+ {
+  "dataset": "rasam",
+  "work": "MS.ARA.1946",
+  "year_from": null,
+  "year_to": null,
+  "date_source_url": "https://bina.bulac.fr/s/bina/ark:/73193/b8pkg9",
+  "date_quote": "not recorded",
+  "note": "BULAC BiNA record linked from list-images.tsv of calfa-co/rasam-dataset. No Date field in BiNA record; author Suyuti (1445-1505) is a text author, not a copy date."
+ },
+ {
+  "dataset": "rasam",
+  "work": "MS.ARA.1977",
+  "year_from": null,
+  "year_to": null,
+  "date_source_url": "https://bina.bulac.fr/s/bina/ark:/73193/bmpgv6",
+  "date_quote": "not recorded",
+  "note": "BULAC BiNA record linked from list-images.tsv of calfa-co/rasam-dataset. No Date field in BiNA record; copy completed by Muhammad ibn Mubarak al-Barashi, no date stated."
+ },
+ {
+  "dataset": "rasam",
+  "work": "MS.ARA.23",
+  "year_from": 1673,
+  "year_to": 1673,
+  "date_source_url": "https://bina.bulac.fr/s/bina/ark:/73193/bnvxrc",
+  "date_quote": "BiNA record, Date: 1673",
+  "note": "BULAC BiNA record linked from list-images.tsv of calfa-co/rasam-dataset. Date 1673; description adds 'Date incertaine' (date uncertain)."
+ },
+ {
+  "dataset": "rasam",
+  "work": "MS.ARA.24",
+  "year_from": null,
+  "year_to": null,
+  "date_source_url": "https://bina.bulac.fr/s/bina/ark:/73193/bsn0x6",
+  "date_quote": "not recorded",
+  "note": "BULAC BiNA record linked from list-images.tsv of calfa-co/rasam-dataset. No Date field in BiNA record; only the author's dates (1423-1520?)."
+ },
+ {
+  "dataset": "rasam",
+  "work": "MS.ARA.417",
+  "year_from": 1875,
+  "year_to": 1875,
+  "date_source_url": "https://bina.bulac.fr/s/bina/ark:/73193/b2bw1q",
+  "date_quote": "BiNA record, Date: 1875",
+  "note": "BULAC BiNA record linked from list-images.tsv of calfa-co/rasam-dataset. Date 1875; 'Couverture temporelle 1708/1831' is the period the text covers, not the copy date."
+ },
+ {
+  "dataset": "rasam",
+  "work": "MS.ARA.6",
+  "year_from": 1756,
+  "year_to": 1756,
+  "date_source_url": "https://bina.bulac.fr/s/bina/ark:/73193/b6q5p6",
+  "date_quote": "BiNA record, Date: 1756",
+  "note": "BULAC BiNA record linked from list-images.tsv of calfa-co/rasam-dataset. Date 1756. Composite volume (a note mentions a purchase in AH 1268 / 1851-1852); the catalogue Date is for the manuscript."
+ },
+ {
+  "dataset": "rasam",
+  "work": "MS.ARA.609",
+  "year_from": 1734,
+  "year_to": 1734,
+  "date_source_url": "https://bina.bulac.fr/s/bina/ark:/73193/b63z67",
+  "date_quote": "BiNA record, Date: 1734",
+  "note": "BULAC BiNA record linked from list-images.tsv of calfa-co/rasam-dataset. Date 1734."
+ },
+ {
+  "dataset": "rasam",
+  "work": "MS.ARA.9",
+  "year_from": 1661,
+  "year_to": 1661,
+  "date_source_url": "https://bina.bulac.fr/s/bina/ark:/73193/bqnm44",
+  "date_quote": "BiNA record, Date: 1661",
+  "note": "BULAC BiNA record linked from list-images.tsv of calfa-co/rasam-dataset. Date 1661. Composite volume (Recueil) with several copyists; catalogue gives one date for the whole."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "002_579",
+  "year_from": 1800,
+  "year_to": 1800,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=1318",
+  "date_quote": "UCL Bentham Papers database, Box 002 Folio 579, Estimated date: 1800",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "035_321",
+  "year_from": 1825,
+  "year_to": 1825,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=10913",
+  "date_quote": "UCL Bentham Papers database, Box 035 Folio 321, Estimated date: 1825",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "035_323",
+  "year_from": 1825,
+  "year_to": 1825,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=10915",
+  "date_quote": "UCL Bentham Papers database, Box 035 Folio 323, Estimated date: 1825",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "035_327",
+  "year_from": 1825,
+  "year_to": 1825,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=10919",
+  "date_quote": "UCL Bentham Papers database, Box 035 Folio 327, Estimated date: 1825",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "071_021",
+  "year_from": 1780,
+  "year_to": 1780,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=22520",
+  "date_quote": "UCL Bentham Papers database, Box 071 Folio 021, Estimated date: 1780",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "071_022",
+  "year_from": 1780,
+  "year_to": 1780,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=22521",
+  "date_quote": "UCL Bentham Papers database, Box 071 Folio 022, Estimated date: 1780",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "071_030",
+  "year_from": 1780,
+  "year_to": 1780,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=22529",
+  "date_quote": "UCL Bentham Papers database, Box 071 Folio 030, Estimated date: 1780",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "071_108",
+  "year_from": 1780,
+  "year_to": 1780,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=22607",
+  "date_quote": "UCL Bentham Papers database, Box 071 Folio 108, Estimated date: 1780",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "071_151",
+  "year_from": 1780,
+  "year_to": 1780,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=22650",
+  "date_quote": "UCL Bentham Papers database, Box 071 Folio 151, Estimated date: 1780",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "071_163",
+  "year_from": 1780,
+  "year_to": 1780,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=22662",
+  "date_quote": "UCL Bentham Papers database, Box 071 Folio 163, Estimated date: 1780",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "071_181",
+  "year_from": 1780,
+  "year_to": 1780,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=22680",
+  "date_quote": "UCL Bentham Papers database, Box 071 Folio 181, Estimated date: 1780",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "071_192",
+  "year_from": 1780,
+  "year_to": 1780,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=22691",
+  "date_quote": "UCL Bentham Papers database, Box 071 Folio 192, Estimated date: 1780",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "071_201",
+  "year_from": 1780,
+  "year_to": 1780,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=22700",
+  "date_quote": "UCL Bentham Papers database, Box 071 Folio 201, Estimated date: 1780",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "072_049",
+  "year_from": 1780,
+  "year_to": 1780,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=22762",
+  "date_quote": "UCL Bentham Papers database, Box 072 Folio 049, Estimated date: 1780",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "072_050",
+  "year_from": 1780,
+  "year_to": 1780,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=22763",
+  "date_quote": "UCL Bentham Papers database, Box 072 Folio 050, Estimated date: 1780",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "072_069",
+  "year_from": 1780,
+  "year_to": 1780,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=22782",
+  "date_quote": "UCL Bentham Papers database, Box 072 Folio 069, Estimated date: 1780",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "072_167",
+  "year_from": 1776,
+  "year_to": 1776,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=22880",
+  "date_quote": "UCL Bentham Papers database, Box 072 Folio 167, Estimated date: 1776",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "073_002",
+  "year_from": 1774,
+  "year_to": 1774,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=22938",
+  "date_quote": "UCL Bentham Papers database, Box 073 Folio 002, Estimated date: 1774",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "073_068",
+  "year_from": 1772,
+  "year_to": 1772,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=23004",
+  "date_quote": "UCL Bentham Papers database, Box 073 Folio 068, Estimated date: 1772",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "073_073",
+  "year_from": 1772,
+  "year_to": 1772,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=23009",
+  "date_quote": "UCL Bentham Papers database, Box 073 Folio 073, Estimated date: 1772",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "073_083",
+  "year_from": 1778,
+  "year_to": 1778,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=23019",
+  "date_quote": "UCL Bentham Papers database, Box 073 Folio 083, Estimated date: 1778",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "096_028",
+  "year_from": 1774,
+  "year_to": 1774,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=29994",
+  "date_quote": "UCL Bentham Papers database, Box 096 Folio 028, Estimated date: 1774",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "096_038",
+  "year_from": 1774,
+  "year_to": 1774,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=30004",
+  "date_quote": "UCL Bentham Papers database, Box 096 Folio 038, Estimated date: 1774",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "096_052",
+  "year_from": 1774,
+  "year_to": 1774,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=30018",
+  "date_quote": "UCL Bentham Papers database, Box 096 Folio 052, Estimated date: 1774",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "096_098",
+  "year_from": 1773,
+  "year_to": 1773,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=30064",
+  "date_quote": "UCL Bentham Papers database, Box 096 Folio 098, Estimated date: 1773",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "097_186",
+  "year_from": 1799,
+  "year_to": 1799,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=30532",
+  "date_quote": "UCL Bentham Papers database, Box 097 Folio 186, Dates appearing on page: 1799-05-20",
+  "note": "Date appearing on the page, per UCL catalogue. Second date on page: 1802-05-30. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "115_007",
+  "year_from": 1792,
+  "year_to": 1792,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36192",
+  "date_quote": "UCL Bentham Papers database, Box 115 Folio 007, Dates appearing on page: 1792-03-17",
+  "note": "Date appearing on the page, per UCL catalogue. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "115_008",
+  "year_from": 1792,
+  "year_to": 1792,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36193",
+  "date_quote": "UCL Bentham Papers database, Box 115 Folio 008, Dates appearing on page: 1792-03-17",
+  "note": "Date appearing on the page, per UCL catalogue. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "115_009",
+  "year_from": 1792,
+  "year_to": 1792,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36194",
+  "date_quote": "UCL Bentham Papers database, Box 115 Folio 009, Dates appearing on page: 1792-03-17",
+  "note": "Date appearing on the page, per UCL catalogue. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "115_010",
+  "year_from": 1792,
+  "year_to": 1792,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36195",
+  "date_quote": "UCL Bentham Papers database, Box 115 Folio 010, Estimated date: 1792-03-17",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "115_012",
+  "year_from": 1793,
+  "year_to": 1793,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36197",
+  "date_quote": "UCL Bentham Papers database, Box 115 Folio 012, Dates appearing on page: 1793",
+  "note": "Date appearing on the page, per UCL catalogue. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "115_067",
+  "year_from": 1795,
+  "year_to": 1795,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36252",
+  "date_quote": "UCL Bentham Papers database, Box 115 Folio 067, Estimated date: 1795",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "115_070",
+  "year_from": 1795,
+  "year_to": 1795,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36255",
+  "date_quote": "UCL Bentham Papers database, Box 115 Folio 070, Dates appearing on page: 1795",
+  "note": "Date appearing on the page, per UCL catalogue. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "115_072",
+  "year_from": 1795,
+  "year_to": 1795,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36257",
+  "date_quote": "UCL Bentham Papers database, Box 115 Folio 072, Estimated date: 1795",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "115_077",
+  "year_from": 1795,
+  "year_to": 1795,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36262",
+  "date_quote": "UCL Bentham Papers database, Box 115 Folio 077, Estimated date: 1795",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "115_078",
+  "year_from": 1795,
+  "year_to": 1795,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36263",
+  "date_quote": "UCL Bentham Papers database, Box 115 Folio 078, Estimated date: 1795",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "115_080",
+  "year_from": 1795,
+  "year_to": 1795,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36265",
+  "date_quote": "UCL Bentham Papers database, Box 115 Folio 080, Estimated date: 1795",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "115_084",
+  "year_from": 1795,
+  "year_to": 1795,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36269",
+  "date_quote": "UCL Bentham Papers database, Box 115 Folio 084, Estimated date: 1795",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "115_101",
+  "year_from": 1795,
+  "year_to": 1795,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36286",
+  "date_quote": "UCL Bentham Papers database, Box 115 Folio 101, Estimated date: 1795",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "115_107",
+  "year_from": 1795,
+  "year_to": 1795,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36292",
+  "date_quote": "UCL Bentham Papers database, Box 115 Folio 107, Dates appearing on page: 1795-06-29",
+  "note": "Date appearing on the page, per UCL catalogue. Second date on page: 1795-07-07. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "115_108",
+  "year_from": 1795,
+  "year_to": 1795,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36293",
+  "date_quote": "UCL Bentham Papers database, Box 115 Folio 108, Dates appearing on page: 1795-07-04",
+  "note": "Date appearing on the page, per UCL catalogue. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "115_111",
+  "year_from": 1795,
+  "year_to": 1795,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36296",
+  "date_quote": "UCL Bentham Papers database, Box 115 Folio 111, Estimated date: 1795",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "116_064",
+  "year_from": 1802,
+  "year_to": 1802,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36407",
+  "date_quote": "UCL Bentham Papers database, Box 116 Folio 064, Estimated date: 1802-10",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "116_072",
+  "year_from": 1802,
+  "year_to": 1802,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36415",
+  "date_quote": "UCL Bentham Papers database, Box 116 Folio 072, Estimated date: 1802",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "116_100",
+  "year_from": 1802,
+  "year_to": 1802,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36443",
+  "date_quote": "UCL Bentham Papers database, Box 116 Folio 100, Estimated date: 1802",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "116_286",
+  "year_from": 1802,
+  "year_to": 1802,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36629",
+  "date_quote": "UCL Bentham Papers database, Box 116 Folio 286, Estimated date: 1802",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "116_287",
+  "year_from": 1802,
+  "year_to": 1802,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36630",
+  "date_quote": "UCL Bentham Papers database, Box 116 Folio 287, Estimated date: 1802",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "116_387",
+  "year_from": 1799,
+  "year_to": 1799,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36730",
+  "date_quote": "UCL Bentham Papers database, Box 116 Folio 387, Dates appearing on page: 1799-10-14",
+  "note": "Date appearing on the page, per UCL catalogue. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "116_405",
+  "year_from": 1802,
+  "year_to": 1802,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36748",
+  "date_quote": "UCL Bentham Papers database, Box 116 Folio 405, Dates appearing on page: 1802-10-15",
+  "note": "Date appearing on the page, per UCL catalogue. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "116_406",
+  "year_from": 1802,
+  "year_to": 1802,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36749",
+  "date_quote": "UCL Bentham Papers database, Box 116 Folio 406, Dates appearing on page: 1802-12-25",
+  "note": "Date appearing on the page, per UCL catalogue. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "116_618",
+  "year_from": 1803,
+  "year_to": 1803,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36961",
+  "date_quote": "UCL Bentham Papers database, Box 116 Folio 618, Estimated date: 1803",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "116_627",
+  "year_from": 1803,
+  "year_to": 1803,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36970",
+  "date_quote": "UCL Bentham Papers database, Box 116 Folio 627, Estimated date: 1803",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "bentham-r0",
+  "work": "116_633",
+  "year_from": 1803,
+  "year_to": 1803,
+  "date_source_url": "https://benthampapers.ucl.ac.uk/details.php?id=36976",
+  "date_quote": "UCL Bentham Papers database, Box 116 Folio 633, Estimated date: 1803",
+  "note": "Estimated date by the UCL catalogue (editorial), not written on the page. Folio-level; pages of the same folio share it."
+ },
+ {
+  "dataset": "globalise-voc-validation",
+  "work": "1391_0699",
+  "year_from": 1684,
+  "year_to": 1684,
+  "date_source_url": "https://www.openarchieven.nl/transcripties/toon/NL-HaNA_1.04.02_1391_0699?lang=en",
+  "date_quote": "NA 1.04.02 inventory title (source citation on Open Archives): 1684 XXXX. Tiende boek: van Batavia betreffende de Molukken, Banda, Ambon, Timor, Malakka",
+  "note": "Date is the Nationaal Archief inventory-item title (year of the volume of letters), not the individual page."
+ },
+ {
+  "dataset": "globalise-voc-validation",
+  "work": "2630_1220",
+  "year_from": 1745,
+  "year_to": 1745,
+  "date_source_url": "https://www.openarchieven.nl/transcripties/toon/NL-HaNA_1.04.02_2630_1220?lang=en",
+  "date_quote": "NA 1.04.02 inventory title (source citation on Open Archives): 1745. LLLLLLL. Negentiende boek: Batavia's ingekomen brievenboek, deel IV: Palembang, Jambi, Siam, China, Japan, Malakka",
+  "note": "Date is the Nationaal Archief inventory-item title (year of the volume of letters), not the individual page."
+ },
+ {
+  "dataset": "globalise-voc-validation",
+  "work": "3283_0612",
+  "year_from": 1771,
+  "year_to": 1771,
+  "date_source_url": "https://www.openarchieven.nl/transcripties/toon/NL-HaNA_1.04.02_3283_0612?lang=en",
+  "date_quote": "NA 1.04.02 inventory title (source citation on Open Archives): 1771. Zesde boek: Bengalen, eerste deel",
+  "note": "Date is the Nationaal Archief inventory-item title (year of the volume of letters), not the individual page. The page text itself is dated 27 Maart 1770 (letter in the volume titled 1771), so the volume year is a near, not exact, bound for this page."
+ },
+ {
+  "dataset": "globalise-voc-validation",
+  "work": "3905_0580",
+  "year_from": 1791,
+  "year_to": 1791,
+  "date_source_url": "https://www.openarchieven.nl/transcripties/toon/NL-HaNA_1.04.02_3905_0580?lang=en",
+  "date_quote": "NA 1.04.02 inventory title (source citation on Open Archives): 1791. Eenenveertigste boek: Batavia's ingekomen brievenboek, deel V: Makassar",
+  "note": "Date is the Nationaal Archief inventory-item title (year of the volume of letters), not the individual page."
+ },
+ {
+  "dataset": "globalise-voc-validation",
+  "work": "8970_1652",
+  "year_from": 1736,
+  "year_to": 1736,
+  "date_source_url": "https://www.openarchieven.nl/transcripties/toon/NL-HaNA_1.04.02_8970_1652?lang=en",
+  "date_quote": "NA 1.04.02 inventory title (source citation on Open Archives): 1736 juni 30 - okt. 2",
+  "note": "Date is the Nationaal Archief inventory-item title (year of the volume of letters), not the individual page. Page text mentions 'den 11 9ber' and a dispatch dated 25 Dec; item span 30 Jun - 2 Oct 1736 per title."
+ },
+ {
+  "dataset": "globalise-voc-validation",
+  "work": "(other 15 of the 20 pages)",
+  "year_from": null,
+  "year_to": null,
+  "date_source_url": null,
+  "date_quote": "not recorded",
+  "note": "The #5648 results were not committed (run lived in a deleted scratchpad); only 5 page ids appear in the experiment note. The other 15 ids are not recoverable from the repo. Set range for context: VOC archive 1602-1795."
+ },
+ {
+  "dataset": "htr-winter-school-syriac",
+  "work": "jerusalem36 (MS Jerusalem, Saint Mark's Monastery 36 / SMMJ 00036)",
+  "year_from": 1101,
+  "year_to": 1400,
+  "date_source_url": "https://zenodo.org/records/18157525",
+  "date_quote": "\"Codex approximately 12th - 14th century\" (converted: 1101-1400)",
+  "note": "Approximate, from the dataset description. Scribe uncertain."
+ },
+ {
+  "dataset": "htr-winter-school-syriac",
+  "work": "onb-syr1 (Vienna, ÖNB Cod. Syr. 1)",
+  "year_from": 1545,
+  "year_to": 1545,
+  "date_source_url": "https://zenodo.org/records/14714089",
+  "date_quote": "\"Syriac, Serto, 16th century Codex dated 1545 AD, scribed by Moses of Mardin in Vienna\"",
+  "note": "Dated codex (colophon date as reported by dataset)."
+ }
+]

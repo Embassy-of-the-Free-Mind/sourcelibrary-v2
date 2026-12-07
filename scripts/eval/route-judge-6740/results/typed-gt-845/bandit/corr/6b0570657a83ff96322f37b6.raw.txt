@@ -1,0 +1,18 @@
+<<<BEGIN>>>
+<scan-quality>good</scan-quality>
+<language>Literary Chinese (hanmun)</language>
+<script>printed</script>
+<page-type>text</page-type>
+<warning>In column 1 the character after 阿 (printed twice) is a rare form: 口 with 尒 on the right. It is marked unclear. The fold strip at the left edge is cut off and cannot be read.</warning>
+厥以人祭纛常取阿<unclear>?</unclear>部落用之射摩即斬阿<unclear>?</unclear>
+至暮還海神女報射摩白尒手斬人血氣腥穢因
+縁絶矣
+突厥事祅神无祠廟刻氈爲形盛於皮袋行動之
+處以脂蘇塗之或繫之竿上四時祀之
+堅昆部落非狼種其先所生之窟在曲漫山北自
+謂上代有神与牸牛交於此窟其人髮黄目綠赤
+髭髯其髭髯俱黑者漢將李陵及其兵衆之胤也
+西屠俗染齒令黒
+獠在牂牁其婦人七月生子死則豎棺埋之
+<vocab>突厥, 射摩, 海神女, 祅神, 氈, 堅昆, 曲漫山, 牸牛, 李陵, 西屠, 染齒, 獠, 牂牁</vocab>
+<<<END>>>

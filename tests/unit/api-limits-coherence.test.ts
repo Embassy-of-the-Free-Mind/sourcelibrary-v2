@@ -80,7 +80,7 @@ describe('the docs pin — prose copies match the module', () => {
   });
 
   it('robots.txt declares the RSL license document', () => {
-    const robots = readFileSync(join(repo, 'src/app/robots.txt/route.ts'), 'utf8');
+    const robots = readFileSync(join(repo, 'src/lib/robots-txt.ts'), 'utf8');
     expect(robots).toContain('License: ${BASE_URL}/license.xml');
   });
 });

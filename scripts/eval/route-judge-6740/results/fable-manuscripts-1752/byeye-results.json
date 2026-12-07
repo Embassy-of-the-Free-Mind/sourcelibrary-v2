@@ -1,0 +1,4225 @@
+[
+ {
+  "page_id": "6955739df63a7571091720da",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1, col a",
+    "image_reads": "Frustra autem uario iudicio quisq(ua)m q(uo)d",
+    "text_has": "Frustra autem uario iudicio quisquam quod",
+    "match": true
+   },
+   {
+    "where": "last line, col b",
+    "image_reads": "ergo mallei qui xii & vi ponderibus",
+    "text_has": "ergo mallei qui xii & vi ponderibus",
+    "match": true
+   },
+   {
+    "where": "middle, col b top",
+    "image_reads": "estimans fidei. diuq(ue) estuans inquirebat",
+    "text_has": "estimans fidei. diuque estuans inquirebat",
+    "match": true
+   },
+   {
+    "where": "red rubric, col a",
+    "image_reads": "Quemadmodu(m) Pythagoras proportiones consonantiaru(m) inuestigauerit . C x",
+    "text_has": "Quemadmodum Pythagoras proportiones consonantiarum inuestigauerit · Capitulum x",
+    "match": true
+   },
+   {
+    "where": "numbers col b",
+    "image_reads": "xii. viiii. viii. vi. (red)",
+    "text_has": "xii. viiii. viii. vi.",
+    "match": true
+   }
+  ],
+  "note": "Clear Italian semi-gothic/rotunda book hand, two columns; all five places match and line order is right.",
+  "batch": "b00"
+ },
+ {
+  "page_id": "6990660aef12272ffdc94f12",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "Ab his que sunt in anima bonis processus in exhortatione(m)",
+    "text_has": "Ab his que sunt in anima bonis processus in exhortationem",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "ipsum ph(ilosoph)ari summatim, disponens inductione(m): nulla sectaru(m)",
+    "text_has": "ipsum philosophari summatim, disponens inductionem: nulla sectarum",
+    "match": true
+   },
+   {
+    "where": "middle",
+    "image_reads": "Neq(ue) enim absq(ue) exhortatione directioneq(ue) possibile est accedere",
+    "text_has": "Neque enim absque exhortatione directioneque possibile est accedere",
+    "match": true
+   },
+   {
+    "where": "red incipit / margin note",
+    "image_reads": "Iamblici calcidei uallis syrie Platonici pythagoreoru(m) commentarioru(m)...; margin: p(ro)mtitudo seu dispositio q(ue) i(n) homine directione exortatione p(re)parat(ur)",
+    "text_has": "Iamblici calcidei uallis syrie Platonici pythagoreorum commentariorum...; margin promptitudo seu dispositio que in homine directione exhortatione preparatur",
+    "match": true
+   },
+   {
+    "where": "suspicious: 'exhortationibus communibus' (ch. XX)",
+    "image_reads": "exhortationibus co(m)'ibz (abbreviation, plausibly communibus but not certain)",
+    "text_has": "exhortationibus communibus",
+    "match": "unreadable-by-me"
+   }
+  ],
+  "note": "Clear humanist cursive (Vatican MS, watermark), all checked places match.",
+  "batch": "b00"
+ },
+ {
+  "page_id": "699066482ec9f7db57179efd",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "aqua in aere qui h(oc) (con)iuncta sunt in ve(n)tre / h(oc) e(st) in radice domus clause",
+    "text_has": "aqua in aere qui hoc coniuncta sunt in ventre / hoc est in radice domus clause",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "multi doctrine filii errarunt (con)questi / Nam phi",
+    "text_has": "multi doctrine filii errarunt conquesti / Nam phi",
+    "match": true
+   },
+   {
+    "where": "middle",
+    "image_reads": "et ex te / h(oc) est q(uod) ambo sunt resplendentes",
+    "text_has": "et ex te / hoc est quod ambo sunt resplendentes",
+    "match": true
+   },
+   {
+    "where": "red rubric",
+    "image_reads": "c. ix. De stilo parabolica p(er) arismetica(m)",
+    "text_has": "c. ix. De stilo parabolico per arismetricam",
+    "match": true
+   },
+   {
+    "where": "suspicious: 'enucleare' (flagged unclear)",
+    "image_reads": "eni-|tiare (ending -tiare clearly, likely enuntiare)",
+    "text_has": "enucleare",
+    "match": false
+   }
+  ],
+  "note": "Gothic cursive/bastarda with Arithmetic miniature; one flagged-unclear verb is probably enuntiare not enucleare (near-synonym), otherwise matches.",
+  "batch": "b00"
+ },
+ {
+  "page_id": "6991bf5f734f402cad489b4a",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "Orem(us). Diac(onus). Flectam(us) genua. Deinde. Leuate",
+    "text_has": "Oremus. Diaconus. Flectamus genua. Deinde: Leuate.",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "eos (eum) eligere digneris. ut potestate(m) & impe-",
+    "text_has": "eos <gloss>eum</gloss> eligere digneris . ut potestatē & impe-",
+    "match": true
+   },
+   {
+    "where": "middle",
+    "image_reads": "Deum patre(m) omnipotentem fr(atr)es karissimi suppliciter dep(re)cemur",
+    "text_has": "Deum patrē omnipotentem fratres karissimi suppliciter deprecemur",
+    "match": true
+   },
+   {
+    "where": "rubric / folio number",
+    "image_reads": "ORDINAT(IO) EXORCYSTARV(M); folio 152 struck, 153 beside",
+    "text_has": "ORDINATIO EXORCYSTARVM; page-num 153 (152 struck)",
+    "match": true
+   },
+   {
+    "where": "suspicious: 'energuminos ... caticuminos'",
+    "image_reads": "energuminos sive baptizatos sive caticuminos",
+    "text_has": "energuminos . siue baptizatos . siue caticuminos",
+    "match": true
+   }
+  ],
+  "note": "Caroline minuscule pontifical with red rubrics and interlinear singular forms; all five places match.",
+  "batch": "b00"
+ },
+ {
+  "page_id": "6991bf73734f402cad48a1d0",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "multis compositionib(us) ei(us) melior et utilior erit. Post caniculares est(?) quecunq(ue)",
+    "text_has": "multis compositionibus eius melior et utilior erit. Post caniculares <unclear>dies</unclear> quecumque",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "et recepta eiusmodi compositione conficietur. citri ℥ vi. marrubii ℥ i. ysopi",
+    "text_has": "et recepta eiusmodi compositione conficietur. citri ℥. vi. marrubii ℥. i. ysopi",
+    "match": true
+   },
+   {
+    "where": "middle",
+    "image_reads": "Persicor(um) cib(us) neg(atur) a medicis me(m)bra nutrire. Galien(us) suadet nunq(uam) p(ost) cibu(m) omnino",
+    "text_has": "Persicorum cibus negatur a medicis membra nutrire. Galienus suadet numquam post cibum omnino",
+    "match": true
+   },
+   {
+    "where": "red heading",
+    "image_reads": "DE CITRO (with 'Nomina eadeq(ue) uirt(utem) in o(mn)ib(us) citri partib(us) continet')",
+    "text_has": "DE CITRO. Nomina eadem que uirtutem in omnibus citri partibus continet",
+    "match": true
+   },
+   {
+    "where": "suspicious: 'in medio constituta'",
+    "image_reads": "in metrio/meteo(?) constituta",
+    "text_has": "in <unclear>medio</unclear> constituta",
+    "match": "unreadable-by-me"
+   }
+  ],
+  "note": "Late Caroline/protogothic book hand, heavily abbreviated; line wraps of the rubric lines handled correctly; a few words flagged unclear by the transcriber remain uncertain (first-line 'dies' looks more like est'), but no block invented or dropped.",
+  "batch": "b00"
+ },
+ {
+  "page_id": "69a5e8faeddf1fffb1c3689f",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1 (after rubric)",
+    "image_reads": "Componit(ur) horologiu(m) cu(m) astrolabii parte quarta",
+    "text_has": "Componitur horologium cum astrolabii parte quarta",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "Embadu(m) et area id est. id est medietas planitiei",
+    "text_has": "Embadum et area id est. id est medietas planitiei",
+    "match": true
+   },
+   {
+    "where": "middle",
+    "image_reads": "Accipe astrolabii quarta(m). et in vi. hora p(er)fecta sole introeunte et exeunte per ei(us) foramina",
+    "text_has": "Accipe astrolabii quartam. et in vi. hora perfecta sole introeunte et exeunte per eius foramina",
+    "match": true
+   },
+   {
+    "where": "red rubric + diagram hours",
+    "image_reads": "Ad horas cu(m) q(ua)dra horologii inueniendas; Sexta Septima Quinta Octaua ... Prima Duodecima",
+    "text_has": "AD HORAS CVM quadra horologii inueniendas; Sexta · Septima · Quinta · Octaua ... Prima · Duodecima",
+    "match": true
+   },
+   {
+    "where": "suspicious: number 'xlviii'",
+    "image_reads": "uidelicet xlviii",
+    "text_has": "uidelicet xlviii",
+    "match": true
+   }
+  ],
+  "note": "Protogothic/late Caroline minuscule with red quadrant diagram; all five places match, including the displaced 'metiende erit' tail.",
+  "batch": "b00"
+ },
+ {
+  "page_id": "69b3f71ca107e55a0ee1b44c",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1, left page",
+    "image_reads": "suam diuinitas sic impertire dignata. Audi itaq(ue)",
+    "text_has": "suam <unclear>diuinitas</unclear> sic impertire dignata. Audi itaque",
+    "match": true
+   },
+   {
+    "where": "last line, right page",
+    "image_reads": "statuas o asclepi. Videsne q(ua)tenus tu ipse diffidas",
+    "text_has": "statuas o asclepi. Videsne quatenus tu ipse diffidas",
+    "match": true
+   },
+   {
+    "where": "middle, left page",
+    "image_reads": "Diis uero ut pote ex mundissima parte na|ture effectis. nullis indigentib(us). rationis",
+    "text_has": "Diis uero ut pote ex mundissima parte na-ture effectis. et nullis indigentibus. rationis",
+    "match": true
+   },
+   {
+    "where": "margin note left / folio",
+    "image_reads": "co(m)po(n)d(er)ans; folio 12",
+    "text_has": "componderans; page-num 12",
+    "match": true
+   },
+   {
+    "where": "suspicious: 'Genus omnium confessione manifestum'",
+    "image_reads": "deoru(m). Genus omniu(m) (con)fessione manifestu(m) e(st). de mun-",
+    "text_has": "deorum. Genus omnium confessione manifestum est. de mun-",
+    "match": true
+   }
+  ],
+  "note": "Low-resolution opening of an early Gothic/late Caroline Asclepius; the hand is readable enough at the checked places, all of which match; small marginalia not verified.",
+  "batch": "b00"
+ },
+ {
+  "page_id": "69b43d3c06b196d69f66f95e",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "uali bello per hellespontum die vna omnes aduersariorum naues ceperunt",
+    "text_has": "uali bello per hellespontum die vna omnes aduersariorum naues ceperunt",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "tutores iacere: opusq(ue) eoru(m) fore posthac ut alios subiugaret haec egeru(n)t.",
+    "text_has": "tutores iacere: opusq; eoru fore posthac vt alios subiugaret haec egerūt.",
+    "match": true
+   },
+   {
+    "where": "middle",
+    "image_reads": "In qua se ita gesserunt, ut si fatis decretum esset homines seditionib(us) agi-",
+    "text_has": "In qua se ita gesserunt, vt si fatis decretum esset homines seditionib; agi",
+    "match": true
+   },
+   {
+    "where": "page number",
+    "image_reads": "48 (pencil, lower right)",
+    "text_has": "48",
+    "match": true
+   },
+   {
+    "where": "suspicious: 'circa mitylene ... sexaginta naues'",
+    "image_reads": "se circa Mitylene essent, ipsi auxilium laturi sexaginta naues ingressi",
+    "text_has": "se circa mitylene essent, ipsi auxilium laturi sexaginta naues ingressi",
+    "match": true
+   }
+  ],
+  "note": "Clear Italian humanist minuscule (Latin Menexenus); all five places match line for line.",
+  "batch": "b00"
+ },
+ {
+  "page_id": "6953ab5777f38f6761bd6f45",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "Hoc tamen apparet, si limpha secunda Sophorum",
+    "text_has": "Hoc tamen apparet, si limpha secunda Sophorum",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "Humida radicis non minuenda putes,",
+    "text_has": "Humida radicis non minuenda putes.",
+    "match": true
+   },
+   {
+    "where": "line 7 (middle)",
+    "image_reads": "Tunc variâ ratione tuam dissoluere massam,",
+    "text_has": "Tunc variâ ratione tuam dissoluere massam,",
+    "match": true
+   },
+   {
+    "where": "signature mark at foot",
+    "image_reads": "c",
+    "text_has": "<sig>c</sig>",
+    "match": true
+   },
+   {
+    "where": "line 10 (name)",
+    "image_reads": "Vt, quæ Raimundus Menstrua dicit, aquas.",
+    "text_has": "Vt, quæ Raimundus Menstrua dicit, aquas.",
+    "match": true
+   }
+  ],
+  "note": "Italic calligraphic hand (elegiac verse, 12 lines); all lines present in order, transcription faithful.",
+  "batch": "b01"
+ },
+ {
+  "page_id": "696926374fa3b04c6de874fa",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "mus familiarissima iudicantur.",
+    "text_has": "mus familiarissima iudicantur.",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "mores: spiritus fumis humorum fuscis obtenebrat.",
+    "text_has": "spiritus fumis humorum fuscis obtenebrat.",
+    "match": true
+   },
+   {
+    "where": "middle (syrupus line)",
+    "image_reads": "culi. Qui certe syrupus in pituita dige-renda ante etiam pilulas",
+    "text_has": "Qui certe syrupus in pituita digerenda ante etiam pilulas",
+    "match": true
+   },
+   {
+    "where": "rubric",
+    "image_reads": "Medicine contra pituitam.",
+    "text_has": "Medicine contra pituitam.",
+    "match": true
+   },
+   {
+    "where": "suspicious: sine quibus",
+    "image_reads": "pilulis que sine quibus a posterioribus nuncupantur",
+    "text_has": "pilulis que sine quibus a posterioribus nuncupantur",
+    "match": true
+   }
+  ],
+  "note": "Italian humanist book hand; complete and faithful (turbet vs turbēt=turbent is a trivial expansion point).",
+  "batch": "b01"
+ },
+ {
+  "page_id": "699065b03dc2ed39a49f25f3",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "tyriaca ¶ Item contra emor. tumentes et non fluentes",
+    "text_has": "tyriaca ¶ Item contra emor. tumentes et non fluentes",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "ysopi et c[iminum] et ligetur cum fascia: plat. ¶ Item prima",
+    "text_has": "ysopi et cimini et ligetur cum fascia lata. ¶ Item primo",
+    "match": false
+   },
+   {
+    "where": "middle (cortex mali granati)",
+    "image_reads": "cortex mali granati et radix lapacii coquantur in vino dulci et tale",
+    "text_has": "cortex mali granati et radix lapatii coquantur in vino dulci et tale",
+    "match": true
+   },
+   {
+    "where": "heading / running head",
+    "image_reads": "Emoroid  Thenasmon; De Thenasmon",
+    "text_has": "Emoroid Thenasmon; De Thenasmon",
+    "match": true
+   },
+   {
+    "where": "suspicious: vitellum ovi / Viaticus",
+    "image_reads": "Item vitellum ovi assi cum oleo ro. compositum et suppositum dolorem emoroydarum tollit Viaticus",
+    "text_has": "Item vitellum ovi assi cum oleo ro. compositum et suppositum dolorem emoroydarum tollit Viaticus",
+    "match": true
+   }
+  ],
+  "note": "Late gothic cursive (textualis-cursiva) heavily abbreviated; leaf right and complete, but the last line turns the citation 'Plat.' (Platearius) into the adjective 'lata' and reads 'primo' for 'prima'.",
+  "batch": "b01"
+ },
+ {
+  "page_id": "69906f594b3bd4d1fffd0684",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "DVRITIAM. Herba marrubium tunsa cum axungia & imposita mire curat.",
+    "text_has": "DVRITIAM. Herba marrubium tunsa cum axungia & imposita mire curat.",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "ossa serpentis. eadem contra uenena efficax est.",
+    "text_has": "ossa serpentis. eadem contra uenena efficax est.",
+    "match": true
+   },
+   {
+    "where": "middle (Ad fistolas recipe)",
+    "image_reads": "aceti cyatos .II. (of) adipes bulbi unc. tres. & in panno linis & inponis.",
+    "text_has": "aceti cyatos .II. of adipes bulbi uncias tres. & in panno linis & inponis.",
+    "match": true
+   },
+   {
+    "where": "rubric",
+    "image_reads": "AD FISTOLAS",
+    "text_has": "AD FISTOLAS",
+    "match": true
+   },
+   {
+    "where": "suspicious: red numeral",
+    "image_reads": ".XIII.",
+    "text_has": ".XVIII. (marked unclear)",
+    "match": false
+   }
+  ],
+  "note": "Caroline minuscule with rustic-capital rubrics, text around an iris drawing; text faithful, only the small red chapter numeral (flagged unclear) differs.",
+  "batch": "b01"
+ },
+ {
+  "page_id": "69906f624b3bd4d1fffd096d",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "arietis et libre ubi sunt 2o equinoxia. Unde appellatur colurus",
+    "text_has": "arietis et libre ubi sunt 2o equinoxia. Unde appellatur colurus",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "elevacio poli super orizontem tanta est distancia",
+    "text_has": "elevacio poli super orizontem tanta est distancia",
+    "match": true
+   },
+   {
+    "where": "middle",
+    "image_reads": "obliquus sive declivis. Rectum orizontem habent illi. sive",
+    "text_has": "obliquus sive declivis. Rectum orizontem habent illi. sive",
+    "match": true
+   },
+   {
+    "where": "verse / folio 17",
+    "image_reads": "Hec 2o solsticia faciunt cancer capricornus; folio 17",
+    "text_has": "Hec 2o solsticia faciunt cancer capricornus; page-num 17",
+    "match": true
+   },
+   {
+    "where": "suspicious: Iterum",
+    "image_reads": "Item sunt alij 2o circuli maiores",
+    "text_has": "<unclear>Iterum</unclear> sunt alij 2o circuli maiores",
+    "match": false
+   }
+  ],
+  "note": "Late gothic cursive (Sacrobosco, De sphaera); faithful, only 'Iterum' (flagged unclear) where the ink looks like 'Item'.",
+  "batch": "b01"
+ },
+ {
+  "page_id": "6991bf6d734f402cad489d6b",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "ge stupore dignius est. in sicco per rostra suspense rediuiua plu",
+    "text_has": "ge stupore dignius est. in sicco per rostra suspense rediuiua plu",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "nos quod peius est quos nostros recognoscimus abdica-mus.",
+    "text_has": "nos quod peius est quos nostros recognoscimus abdica mus.",
+    "match": true
+   },
+   {
+    "where": "middle",
+    "image_reads": "uero nostros inimici crudelitate proicimus. Aquila enim si proi",
+    "text_has": "uero nostros inimici crudelitate proicimus. Aquila enim si proi",
+    "match": true
+   },
+   {
+    "where": "rubric",
+    "image_reads": "fullica.",
+    "text_has": "fullica.",
+    "match": true
+   },
+   {
+    "where": "suspicious: morum induunt",
+    "image_reads": "morum induunt in corruptionem seque sibique adiunctos bonorum",
+    "text_has": "morum induunt in corruptionem seque sibique adiunctos bonorum",
+    "match": true
+   }
+  ],
+  "note": "Gothic textualis (bestiary), John pen-trials in margin; all lines faithful.",
+  "batch": "b01"
+ },
+ {
+  "page_id": "69b43d3206b196d69f66f283",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "congreditur. Ingreditur ut iocunda. Atque ita trinitas idealis in",
+    "text_has": "congreditur. Ingreditur ut iocunda. Atque ita trinitas idealis in",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "cens. uel saltem ad ipsos intelligentie limites coarctatum uel intellectuali",
+    "text_has": "uel saltem ad ipsos intelligentie limites coarctatum uel intellectuali",
+    "match": true
+   },
+   {
+    "where": "middle",
+    "image_reads": "canes uirtute olfatus inueniunt: quod non dum uident oculis",
+    "text_has": "canes uirtute olfatus inueniunt: quod non dum uident oculis",
+    "match": true
+   },
+   {
+    "where": "red rubric",
+    "image_reads": "Quod finis animi sit ultra naturam intellectualem ad ipsum bonum. Cap. I(m)",
+    "text_has": "Quod finis animi sit ultra naturam intellectualem ad ipsum bonum. Cap. I.",
+    "match": true
+   },
+   {
+    "where": "suspicious: superioris sagacitate",
+    "image_reads": "nature. Intellectu superioris sagacitate bonum esse uaticinatur",
+    "text_has": "nature. Intellectu superioris sagacitate bonum esse uaticinatur",
+    "match": true
+   }
+  ],
+  "note": "Italian humanist cursive (Ficino); faithful throughout.",
+  "batch": "b01"
+ },
+ {
+  "page_id": "69b52beb3dd6d9423027cb6d",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "Galienus quidem corporum: Plato uero medicus",
+    "text_has": "Galienus quidem corporum: Plato uero medicus",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "esisque magister uitamque ille suam nobis non",
+    "text_has": "poesisque magister uitamque ille suam nobis non",
+    "match": true
+   },
+   {
+    "where": "middle",
+    "image_reads": "Adiunxi librum de uita tum ualida tum longa celitus comparanda",
+    "text_has": "Adiunxi librum de uita tum ualida tum longa celitus comparanda",
+    "match": true
+   },
+   {
+    "where": "folio number",
+    "image_reads": "5",
+    "text_has": "5",
+    "match": true
+   },
+   {
+    "where": "suspicious: patri meo medici",
+    "image_reads": "patri meo medici satisfaciens. Medico uero patri",
+    "text_has": "patri meo medici satisfaciens. Medico uero patri",
+    "match": true
+   }
+  ],
+  "note": "Italian humanist book hand (Ficino proem to Lorenzo); faithful, mirror show-through correctly ignored.",
+  "batch": "b01"
+ },
+ {
+  "page_id": "6953aba577f38f6761bd7ba9",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "Ope virgili9 imitatur vt diximus supra",
+    "text_has": "Ope virgilius imitatur vt diximus supra",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "Terencius Junonem lucina dixit. vt Juno",
+    "text_has": "Terencius Junonem lucinam dixit. vt Juno",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "Rursus eod motu. Qd si est id siderum mot9",
+    "text_has": "Rursus eodem motu. Quod si est idem siderum motus.",
+    "match": true
+   },
+   {
+    "where": "margin",
+    "image_reads": ". Sibila cumana .",
+    "text_has": "Sibila cumana",
+    "match": true
+   },
+   {
+    "where": "suspicious: ortu secula ... ducent",
+    "image_reads": "ortu9 secula immutabit, ducet(?) scilicet ferrea",
+    "text_has": "ortu secula immutabuntur, <unclear>ducent</unclear> scilicet ferrea",
+    "match": "unreadable-by-me"
+   }
+  ],
+  "note": "Gothic cursive (bastarda) Servius-type commentary on Ecloga IV; leaf, line order and marginalia (Sibila cumana, Erigone, Lucina/Diana, Juno) agree; only the abbreviated verb at 'ortu secula immut...' is uncertain.",
+  "batch": "b02"
+ },
+ {
+  "page_id": "69a5e3e7006a409842216b0c",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "SOLUSHICINFLEXITSENSUSANIMUMQUELABANTEM",
+    "text_has": "SOLUSHICINFLEXITSENSUSANIMUMQUELABANTEM",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "HINCDESERTASITIREGIOLATEQUEFURENTES",
+    "text_has": "HINCDESERTASITIREGIOLATEQUEFURENTES",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "NONLIBYAE·NONANTETYRO·DESPECTUSIARBAS",
+    "text_has": "NONLIBYAE·NONANTETYRO·DESPECTUSIARBAS",
+    "match": true
+   },
+   {
+    "where": "interlinear correction",
+    "image_reads": "CON written above QUORUM...SEDERIS",
+    "text_has": "QUORUM<gloss>CON</gloss>SEDERISARVIS",
+    "match": true
+   },
+   {
+    "where": "suspicious: struck word line 3",
+    "image_reads": "OPTEMDIMITTERE (struck through) PRIUSIMADEHISCAT",
+    "text_has": "OPTEM~~DIMITTERE~~PRIUSIMADEHISCAT",
+    "match": true
+   }
+  ],
+  "note": "Rustic capitals (Vergilius Vaticanus, Aen. IV), 21 lines on leaf and in text, same order; superscript corrections rendered as glosses.",
+  "batch": "b02"
+ },
+ {
+  "page_id": "69a5ee27bfd8cafd91e435e3",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "first row",
+    "image_reads": "D E VIII K Conuersio sci Pauli",
+    "text_has": "D | E | VIII | K | Conuersio sancti Pauli",
+    "match": true
+   },
+   {
+    "where": "last row",
+    "image_reads": "G I XII K ... Adam hic peccauit (red)",
+    "text_has": "G | I | XII | K | | Adam hic peccauit",
+    "match": true
+   },
+   {
+    "where": "middle row",
+    "image_reads": "E N IIII NON Purificat. s. MARIE",
+    "text_has": "Purificatio sanctae MARIE",
+    "match": true
+   },
+   {
+    "where": "rubric",
+    "image_reads": "Mense numae in medio sol distat sydus aquari",
+    "text_has": "Mense numae in medio sol distat sydus aquari.",
+    "match": true
+   },
+   {
+    "where": "suspicious: red note at XV K",
+    "image_reads": "Diabol(us) a dno (?) recessit : Sol in pisces",
+    "text_has": "Diabolus a domino recessit. Sol in pisces.",
+    "match": true
+   }
+  ],
+  "note": "Carolingian minuscule calendar (late Jan / Feb) with later necrological hands; rows, red notes and names (Adelbold, Werdmund, Erchanpreth, Herendus abb.) line up; a few names left unclear correctly.",
+  "batch": "b02"
+ },
+ {
+  "page_id": "69af0d172705dcc541045760",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "first text line",
+    "image_reads": "25. Occulta Sex Metalla Septimum expulerunt, a seque",
+    "text_has": "25. Occulta Sex Metalla Septimum expulerunt, a seque",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "28. Quicquid est combustibile naturaliter per ignem transmutari / catchword potest de vna",
+    "text_has": "28. Quicquid est combustibile naturaliter per ignem transmutari",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "venit qua ratione Mars Regis locum, et Sol et Luna cum",
+    "text_has": "Considerandum venit qua ratione Mars Regis locum, et Sol et Luna cum Saturno",
+    "match": true
+   },
+   {
+    "where": "heading",
+    "image_reads": "Canon 4. De venere et eius proprietatibus",
+    "text_has": "Canon 4. De venere et eius proprietatibus",
+    "match": true
+   },
+   {
+    "where": "suspicious: margin Nota",
+    "image_reads": "Nota (left margin by 26)",
+    "text_has": "<margin>Nota</margin> 26.",
+    "match": true
+   }
+  ],
+  "note": "Early modern Latin cursive (Liber vexationum Paracelsi, fol. 7); headings, numbered paragraphs 25-28 and running head all agree.",
+  "batch": "b02"
+ },
+ {
+  "page_id": "69b52bf33dd6d9423027ce3e",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "nō dū uere cōpositū illud se se agitat: Aliud nāq; pte aliud totū ēē uo-",
+    "text_has": "nō dū uere cōpositū illud se se agitat: Aliud nāq; pte aliud totū ēē uo-",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "tur. Ille qdē motoʳ intimus aīa ipā erit: quā p se oportet moueri: qñqdē",
+    "text_has": "tur. Ille qdē motōʳ intimus aīa ipā erit: quā p se oportet moueri: qñqdē",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "Si sūt pfecto qd se se mouet nō cōpus ē: sed indiuiduū qddā īcorporeū",
+    "text_has": "Si sūt pfecto qd se se mouet nō cōpus ē: sed indiuiduū qddā īcorporeū",
+    "match": true
+   },
+   {
+    "where": "another middle line",
+    "image_reads": "De pticulis simlr pscrutabimur: q̄ q̄a ī īfinitū distribuūtʳ nouos",
+    "text_has": "De pticulis simlr pscrutabimur: q̄ <unclear>qnia ī īfinitū</unclear> distribuūtʳ nouos",
+    "match": true
+   },
+   {
+    "where": "suspicious: Quobrē nūllam",
+    "image_reads": "Q̄obrē nūllam ī se hēt sui motus originē",
+    "text_has": "Quobrē nūllam ī se hēt sui motus originē",
+    "match": true
+   }
+  ],
+  "note": "Italian humanist hand, abbreviations kept diplomatically; 36 lines on leaf and in text, same order.",
+  "batch": "b02"
+ },
+ {
+  "page_id": "69b52c083dd6d9423027d723",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "et miserabilem hanc ferrei seculi sortem substinebim9",
+    "text_has": "et miserabilem hanc ferrei seculi sortem substinebimus",
+    "match": true
+   },
+   {
+    "where": "last text line",
+    "image_reads": "candum.",
+    "text_has": "candum.",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "sueuisti: cum pietatis officio copulare Marsilium fi",
+    "text_has": "sueuisti: cum pietatis officio copulare Marsilium fi",
+    "match": true
+   },
+   {
+    "where": "rubric",
+    "image_reads": "Capitolum primum. Religio maxime homi / ni propria est: & ueridica",
+    "text_has": "Capitolum primum. Religio maxime homi / ni propria est: & ueridica.",
+    "match": true
+   },
+   {
+    "where": "suspicious: marginal omnes",
+    "image_reads": "^ omnes (right margin, inserted after philosophos)",
+    "text_has": "philosophos <margin>omnes</margin>",
+    "match": true
+   }
+  ],
+  "note": "Italian humanist bookhand (Ficino, De christiana religione, dedication end); text and red rubric agree line for line.",
+  "batch": "b02"
+ },
+ {
+  "page_id": "69b52c9c3dd6d9423028164b",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "mutuati. Posteri uero elegantia subtilitateq; iudiciorū",
+    "text_has": "mutuati · Posteri uero elegantia subtilitateque iudiciorum",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "stribuit rationes. Eius autem capituli simetria, sic est",
+    "text_has": "distribuit rationes · Eius autem capituli simetria, sic est",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "gula texit. Is calathus fortuitu super achanti radicem fue",
+    "text_has": "tegula texit · Is calathus fortuitu super achanti radicem fuerat",
+    "match": true
+   },
+   {
+    "where": "folio number",
+    "image_reads": "43 (pencil, lower left)",
+    "text_has": "<page-num>43</page-num>",
+    "match": true
+   },
+   {
+    "where": "suspicious: catathecnos",
+    "image_reads": "ab athemensibus catatheenos fuerat nominatus",
+    "text_has": "ab athemensibus catathecnos fuerat nominatus",
+    "match": true
+   }
+  ],
+  "note": "Italian humanist bookhand (Vitruvius IV.1, Corinthian capital); continuous text matches; transcriber's 'teneritatem' near the end may be 'temeritatem' in ink, a letter-level variant.",
+  "batch": "b02"
+ },
+ {
+  "page_id": "6a4f0f39ce720e255f3bf8be",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "Ex Anti-Dorscheo",
+    "text_has": "Ex Anti-Dorscheo",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "tes Imperiales 36. fol. 412.",
+    "text_has": "tes Imperiales 36. folio 412.",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "Liberius pontifex exilij impatientia victus Arianorum",
+    "text_has": "Liberius pontifex exilii impatientia victus Arianorum",
+    "match": true
+   },
+   {
+    "where": "numbers",
+    "image_reads": "fol. 145. et 230 / fol. 229. 230 / 383 / fol. 400",
+    "text_has": "folio 145. et 230 / folio 229. 230 / 383 / folio 400",
+    "match": true
+   },
+   {
+    "where": "suspicious: S. August.",
+    "image_reads": "S. August. Haereticos puniendos pronuntiat si absit",
+    "text_has": "Sanctus Augustinus: Haereticos puniendos pronuntiat si absit",
+    "match": true
+   }
+  ],
+  "note": "17th-c. italic cursive excerpt notes; all five entries present in order, nothing added or dropped.",
+  "batch": "b02"
+ },
+ {
+  "page_id": "6991c55a3074a1745a410f50",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "pone in cruciolo Et pone in dicto cruciolo de pulue(re)",
+    "text_has": "pone in cruciolo ¶ Et pone in dicto cruciolo de puluere",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "disperdit ipsum tempore breui et longo ut argentu(m)",
+    "text_has": "disperdit ipsum tempore breui et longo ut argentum",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "et de colore ad colorem Et quando aggregatur cum eo",
+    "text_has": "et de colore ad colorem ¶ Et quando aggregatur cum eo",
+    "match": true
+   },
+   {
+    "where": "red initial S + margin note",
+    "image_reads": "Spiritus fugitivus Scias quod argentum viuum est | margin: ⁊ est",
+    "text_has": "Spiritus fugitivus ¶ Scias quod argentum viuum est; <margin>⁊ est</margin>",
+    "match": true
+   },
+   {
+    "where": "suspicious: repeated 'elementum eius ⁊ est aereum'",
+    "image_reads": "mineras Nam ipsum est elementum eius ⁊ est aereum / elementum eius ⁊ est aereum fugiens ab igne (dittography is in the ink)",
+    "text_has": "same dittography",
+    "match": true
+   }
+  ],
+  "note": "German late-medieval gothic cursiva with red rubrication; leaf, line order and wording agree, only a few abbreviations (e.g. 'op die') remain uncertain.",
+  "batch": "b03"
+ },
+ {
+  "page_id": "69b4c08586a5921d5bc44297",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "autem humane mentis meditatione gaudentes, singuli eo-",
+    "text_has": "autem humane mentis meditatione gaudentes, singuli eo-",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "monia superior extitit. in harmoniam uero lapsus seruus",
+    "text_has": "monia superior extitit: in harmoniam uero lapsus seruus",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "uelut in aqua amauit eam, secumque congredi concupiuit.",
+    "text_has": "uelut in aqua amauit eam, secumque congredi concupiuit.",
+    "match": true
+   },
+   {
+    "where": "red marginal notes",
+    "image_reads": "Ho. / Duplicis nature Homo.",
+    "text_has": "Ho. / Duplicis nature Homo.",
+    "match": true
+   },
+   {
+    "where": "suspicious: 'actiones'",
+    "image_reads": "preditam & actionesque (q; with superscript s)",
+    "text_has": "preditam & <unclear>actiones</unclear>",
+    "match": true
+   }
+  ],
+  "note": "Humanist minuscule (Ficino Pimander); text follows the leaf line by line, at most a dropped enclitic -que on 'actiones'.",
+  "batch": "b03"
+ },
+ {
+  "page_id": "69b52bfe3dd6d9423027d49a",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "Et tanquam aliorum Deorum facies subeuntes: sicque imprudentia",
+    "text_has": "Et tanquam aliorum Deorum facies subeuntes: sicque imprudentia",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "diuinum foret. Non ne igitur secernenda est hec potentia",
+    "text_has": "Alioquin nihil diuinum foret. Non ne igitur secernenda est hec potentia",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "Rursus nouis opinionibus nos induunt ex quibus seditiones",
+    "text_has": "Rursus nouis opinionibus nos inuoluunt ex quibus seditiones",
+    "match": false
+   },
+   {
+    "where": "name: Plato",
+    "image_reads": "Non enim caloris est ut inquit Plato frigefacere: sed oppositi",
+    "text_has": "Non enim caloris est ut inquit Plato frigefacere: sed oppositi",
+    "match": true
+   },
+   {
+    "where": "suspicious: 'philosophie et studiosis'",
+    "image_reads": "sed multis phie & studiosis",
+    "text_has": "sed multis philosophie et studiosis",
+    "match": true
+   }
+  ],
+  "note": "Humanist cursive; right leaf, complete, one verb ('induunt' read as 'inuoluunt') differs.",
+  "batch": "b03"
+ },
+ {
+  "page_id": "69e80536fdad300064d9cb9a",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "Tisanam & alicam Alicam uel sucum tisane sic facias tisana(m)",
+    "text_has": "Tisanam et alicam, alicam uel sucum tisane sic facias: tisanam",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "Faseoli & cicer faseoli uiridis & cicer ex sale. Cumino",
+    "text_has": "Faseoli & cicer faseoli uiridis & cicer ex sale. Cumino",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "pisam defricas tisanam. & cum liguminibus ellixas, ubi bene bullierit",
+    "text_has": "pisam defricas tisanam. & cum liguminibus ellixas, ubi bene bulierit",
+    "match": true
+   },
+   {
+    "where": "heading",
+    "image_reads": "FABATIAE VIRIDES & BAIANAE.",
+    "text_has": "# FABATIAE VIRIDES & BAIANAE.",
+    "match": true
+   },
+   {
+    "where": "suspicious: 'meti modicum'",
+    "image_reads": "olei satis & aneti modicum",
+    "text_has": "olei satis & meti modicum",
+    "match": false
+   }
+  ],
+  "note": "Italian humanist cursive (Apicius) with capital headings; right leaf and complete, 'aneti' miswritten as 'meti'.",
+  "batch": "b03"
+ },
+ {
+  "page_id": "69f32b97b6c06ca8a5e75c8a",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1 (col 1)",
+    "image_reads": "In illo tempore. Dicebat dominus ihesus",
+    "text_has": "In illo tempore. Dicebat dominus ihesus",
+    "match": true
+   },
+   {
+    "where": "last line (col 4)",
+    "image_reads": "optasset libertati seminis abrahe.",
+    "text_has": "optasset libertati seminis abrahe.",
+    "match": true
+   },
+   {
+    "where": "middle (col 3)",
+    "image_reads": "hoc in uerbo greco planius est. Nam in latina consuetudine ple-",
+    "text_has": "hoc in uerbo greco planius est. Nam in latina consuetudine ple",
+    "match": true
+   },
+   {
+    "where": "rubric/heading col 1",
+    "image_reads": "Quod lectione Omel(ia) s(an)c(t)i august(ini)",
+    "text_has": "Quod lectionem Omelia sancti augustini",
+    "match": true
+   },
+   {
+    "where": "suspicious: 'O pellis inflata'",
+    "image_reads": "O pellis inflata. non est ista magni-",
+    "text_has": "O pellis inflata. non est ista magni",
+    "match": true
+   }
+  ],
+  "note": "Carolingian minuscule, two-page spread in four columns; columns in correct order and wording agrees.",
+  "batch": "b03"
+ },
+ {
+  "page_id": "69f33034876dd827cbc46a0d",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "etc placitando in eadem Curia omnino dedixerunt propter quod loque-",
+    "text_has": "etc placitando in eadem Curia omnino dedixerunt propter quod loquela",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "recto patens et remanet penes petentem et non penes vic(ecomitem)",
+    "text_has": "recto patens et remanet penes petentem et non penes vicecomitem",
+    "match": true
+   },
+   {
+    "where": "middle (French rule)",
+    "image_reads": "Une brief de Droit patent feust remue ... par tiel cause Purce que le tenant mist avant un reles",
+    "text_has": "Une brief de Droit patent feust remue <unclear>a Greys</unclear> par tiel cause Purce que le tenant mist avant un reles",
+    "match": true
+   },
+   {
+    "where": "running head",
+    "image_reads": "Pone in brevi de recto",
+    "text_has": "<header>Pone in brevi de recto.</header>",
+    "match": true
+   },
+   {
+    "where": "suspicious: 'Rex vicecomiti Lincolnie'",
+    "image_reads": "Rex vic(ecomiti) Lincoln(ie) salutem Pone ad peticionem petentis coram",
+    "text_has": "Rex vicecomiti Lincolnie. salutem Pone ad peticionem petentis coram",
+    "match": true
+   }
+  ],
+  "note": "Anglicana legal hand with red 'Regula' marginalia and blue R; all five blocks and margins present in order.",
+  "batch": "b03"
+ },
+ {
+  "page_id": "69f33381876dd827cbc4b976",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "Domine labia mea aperi-",
+    "text_has": "Domine labia mea aperies",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "Deus in adiutorium",
+    "text_has": "Deus in adiutorium",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "es: et os meum annu(n)ciabit laudem tuam.",
+    "text_has": "et os meum annuntiabit laudem tuam.",
+    "match": true
+   },
+   {
+    "where": "red rubric",
+    "image_reads": "Incipiunt hore de sancta cruce.",
+    "text_has": "Incipiunt hore de sancta cruce.",
+    "match": true
+   },
+   {
+    "where": "suspicious: label/titulus",
+    "image_reads": "tab 'LAT.132 9r'; titulus INRI",
+    "text_has": "LAT.132 9r; INRI",
+    "match": true
+   }
+  ],
+  "note": "Gothic textualis formata, Book of Hours miniature page with four text lines; all match.",
+  "batch": "b03"
+ },
+ {
+  "page_id": "6a16cb110a44cfc867ce2320",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1 (col 1)",
+    "image_reads": "pedibus nascuntur. Nam postea pedes",
+    "text_has": "pedibus nascuntur. Nam postea pedes",
+    "match": true
+   },
+   {
+    "where": "last line (col 4)",
+    "image_reads": "insulam esse. applicantes navem",
+    "text_has": "insulam esse. applicantes navem",
+    "match": true
+   },
+   {
+    "where": "middle (col 2)",
+    "image_reads": "Draco maior cunctorum serpentium siue omnium animantium super terram. Hunc greci dracontem vocant",
+    "text_has": "Draco maior cunctorum serpentium sive omnium animantium super terram. Hunc greci dracontem vocant",
+    "match": true
+   },
+   {
+    "where": "rubric initial B (col 3)",
+    "image_reads": "Basiliscus grece latine interpretatur Regulus eo quod sit rex omnium serpentium",
+    "text_has": "Basiliscus grece latine interpretatur Regulus eo quod sit rex omnium serpentium",
+    "match": true
+   },
+   {
+    "where": "suspicious: 'Peredexion est arbor in India'",
+    "image_reads": "Peredexion est arbor in India fructus autem huius arboris dulcis est totus et valde suavis. Columbe",
+    "text_has": "Peredexion est arbor in India. Fructus autem huius arboris dulcis est totus et valde suavis. Columbe",
+    "match": true
+   }
+  ],
+  "note": "Gothic textualis bestiary, two-page spread in four columns with drawings; text sequence matches the columns.",
+  "batch": "b03"
+ },
+ {
+  "page_id": "69b4c07886a5921d5bc4403c",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "se querere: Quasi dicat nihil. Sed ea que fide creduntur: maiora sunt homine",
+    "text_has": "se querere? Quasi dicat nihil. Sed ea que fide creduntur: maiora sunt homine",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "opinione commune habet: quod est de rebus que non sunt intellectui po(ssibi)lia (superscript lia)",
+    "text_has": "opinione commune habet: quod est de rebus que non sunt intellectui possibilia",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "mus: cum n(atur)ale iudicato(rium) ad huius non se extenditur utpote r(ati)onem exce-",
+    "text_has": "cum naturale iudicatorium ad huius non se extenditur utpote rationem excedentia",
+    "match": true
+   },
+   {
+    "where": "page number",
+    "image_reads": "251",
+    "text_has": "251",
+    "match": true
+   },
+   {
+    "where": "suspicious: citation 'lx. xj' / 'ab hug de sancto me.'",
+    "image_reads": "Sed contra lx. xj. Sine fide est impossibile place(re) deo ... ab hug(one) de sancto me.",
+    "text_has": "Sed contra lx. xj. Sine fide est impossibile placere deo ... ab hugone de sancto me.",
+    "match": true
+   }
+  ],
+  "note": "Humanist minuscule/cursive book hand; full leaf transcribed line for line, only the 'aliqn' expansion flagged unclear by the transcriber is debatable.",
+  "batch": "b04"
+ },
+ {
+  "page_id": "69b51e02261c58d63664e197",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "1566 Hÿmni ecclesiastici ... 755.",
+    "text_has": "1566 Hÿmni ecclesiastici 755.",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "sium de duabus Naturis Christi, ejus=",
+    "text_has": "Declaratio Theologorum Wittembergensium de duabus Naturis Christi, ejus=",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "Protocollum Colloquii habiti inter Palatinos et Wittembergicos Theologos Maulbruni",
+    "text_has": "Protocollum Colloquii habiti inter Palatinos et Wittembergicos Theologos Maulbruni",
+    "match": true
+   },
+   {
+    "where": "page number / headings",
+    "image_reads": "49; Anno ... Numero",
+    "text_has": "49; Anno | Numero",
+    "match": true
+   },
+   {
+    "where": "suspicious: name 'Irenaei' and town",
+    "image_reads": "Christophori Irenei speculum Inferni et status Damnatorum. Ursele",
+    "text_has": "Christophori Irenaei speculum Inferni et status Damnatorum. Urselae.",
+    "match": true
+   }
+  ],
+  "note": "18th-century German-style cursive catalogue hand; entries and order match, year digits use a Y-shaped 7 which the transcriber read consistently (last item number looks like '7 4 9' to me but is plausibly 759).",
+  "batch": "b04"
+ },
+ {
+  "page_id": "69b51ed4cf111105c42a47ac",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1 (col. a)",
+    "image_reads": "Nichil p(ro)dest cogitare ut e(st) de castitate",
+    "text_has": "Nichil prodest cogitare ut est de castitate.",
+    "match": true
+   },
+   {
+    "where": "last line (col. b)",
+    "image_reads": "se deo obligat",
+    "text_has": "se deo obligat",
+    "match": true
+   },
+   {
+    "where": "middle line (col. b)",
+    "image_reads": "Votum e(st) firma mentis pollicitatio de hiis que ad religionem p(er)tinet",
+    "text_has": "Votum est firma mentis pollicitatio de hiis que ad religionem pertinet",
+    "match": true
+   },
+   {
+    "where": "marginal note top left",
+    "image_reads": "Cesari(us)",
+    "text_has": "Cesarius",
+    "match": true
+   },
+   {
+    "where": "suspicious: 'Vouentibus continentiam uel uiduitatem'",
+    "image_reads": "Vouentib(us) co(n)tine(n)tie? ul uiduitate(m) no(n) solu(m) nube(re)",
+    "text_has": "Vouentibus continentiam uel uiduitatem non solum nubere",
+    "match": true
+   }
+  ],
+  "note": "Gothic cursiva, heavily abbreviated florilegium in two columns; column order and entries match the leaf, some marginal sigla ('Idem'/'Jo') are only roughly checkable.",
+  "batch": "b04"
+ },
+ {
+  "page_id": "69f32d85876dd827cbc42ef6",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "Post longinqui iti-",
+    "text_has": "Post longinqui iti-",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "sta bea- tus theobald(us)",
+    "text_has": "sta beatus theobaldus",
+    "match": true
+   },
+   {
+    "where": "middle line (col. b)",
+    "image_reads": "omnib(us) n(ost)re affinitatis hominib(us) preminebit",
+    "text_has": "omnibus nostre affinitatis hominibus preminebit",
+    "match": true
+   },
+   {
+    "where": "rubrics",
+    "image_reads": "red iij. after aliquan; red R. after erit; red V. before Fructibus",
+    "text_has": "iij. / R. / V. Fructibus",
+    "match": true
+   },
+   {
+    "where": "suspicious: 'matre domine guille'",
+    "image_reads": "cum matre d(om)ne guil-le huius beati genitricis",
+    "text_has": "cum matre domine guil- le huius beati genitricis",
+    "match": true
+   }
+  ],
+  "note": "Gothic textualis liturgical hand with square notation on red staves; all text under the staves accounted for.",
+  "batch": "b04"
+ },
+ {
+  "page_id": "69f32de0876dd827cbc434d4",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "In laqueo suo humiliabit eum: in-",
+    "text_has": "In laqueo suo humiliabit eum: in",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "p(re)paracionem cordis eorum audiuit",
+    "text_has": "preparacionem cordis eorum audiuit",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "Tibi derelictus est paup(er): orphano tu eris adiutor",
+    "text_has": "Tibi derelictus est pauper: orphano tu eris adiutor.",
+    "match": true
+   },
+   {
+    "where": "folio number lower left",
+    "image_reads": "3",
+    "text_has": "3",
+    "match": true
+   },
+   {
+    "where": "suspicious: 'peribis gentes'",
+    "image_reads": "seculi: peribis gentes de t(er)ra illi(us)",
+    "text_has": "seculi: peribis gentes de terra illius.",
+    "match": true
+   }
+  ],
+  "note": "Gothic textualis (Psalter, Ps 9), large formal hand; every verse and initial on the leaf is present in order.",
+  "batch": "b04"
+ },
+ {
+  "page_id": "69f331a6876dd827cbc4928e",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "ama nesciri et pro nichilo reputari. Hec est altissima et",
+    "text_has": "ama nesciri et pro nichilo reputari. Hec est altissima et",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "dit(ur). Ex vno v(er)bo om(n)ia et vnu(m) loquu(n)tur om(n)ia",
+    "text_has": "Ex vno verbo omnia et vnum loquuntur omnia",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "Quid prodest magna cauillacio de occultis et obscuris rebus",
+    "text_has": "Quid prodest magna cauillacio de occultis et obscuris rebus",
+    "match": true
+   },
+   {
+    "where": "rubric",
+    "image_reads": "De doctrina veritatis. Cap(itulu)m. Tercium.",
+    "text_has": "De doctrina veritatis. Capitulum. Tercium.",
+    "match": true
+   },
+   {
+    "where": "suspicious: 'de generibus et speciebus'",
+    "image_reads": "et q(ui)d cure nobis de generibus et speciebus",
+    "text_has": "et quid cure nobis de generibus et speciebus",
+    "match": true
+   }
+  ],
+  "note": "Gothic hybrida/cursive book hand (Imitatio Christi I.2-3); full text block matches.",
+  "batch": "b04"
+ },
+ {
+  "page_id": "69f33225876dd827cbc49d15",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "p(ri)ma figura sic fit falla(cia). tu scis ho(m)i(n)em curre(re). et rex e(st) iste ho(mo) g(o) tu scis rege(m) curre(re)",
+    "text_has": "primam figuram sic fit fallacia. tu scis hominem currere. et rex est iste homo ergo tu scis regem currere",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "struccio(n)e antecede(n)tis. ad appo(siti)one(m) (con)seque(n)tis seu mo(do) (con)simili. v(erbi) gra(tia) q(uia) b(e)n(e) seq(ui)t(u)r ho(mo) curr(it)",
+    "text_has": "a destructione antecedentis. ad appositionem consequentis seu modo consimili. uerbi gratia. quia bene sequitur homo currit",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "Juxta 3(m) modu(m) sic. hoc e(st) bonu(m) uno mo(do) / non e(st) bonu(m) alio mo(do)",
+    "text_has": "Juxta tertium modum sic. hoc est bonum uno modo et non est bonum alio modo",
+    "match": true
+   },
+   {
+    "where": "marginal notes and catchword",
+    "image_reads": "2a fa / 3a fa / 4a fa / 5a fa in right margin; framed catchword g(o) a(nim)al c(urrit)",
+    "text_has": "2a fallacia / 3 fallacia / 4a fallacia / 5a fallacia; catchword ergo animal currit",
+    "match": true
+   },
+   {
+    "where": "suspicious: 'Et tu non es in oxonia'",
+    "image_reads": "Et tu no(n) es i(n) oxonia(?) g(o) tu no(n) es",
+    "text_has": "Et tu non es in oxonia. ergo tu non es",
+    "match": true
+   }
+  ],
+  "note": "Anglicana-type Gothic cursive, very dense and abbreviated; the five spots and paragraph order match, though several unclear-flagged expansions I could not verify word by word.",
+  "batch": "b04"
+ },
+ {
+  "page_id": "69f33a4e876dd827cbc57c9e",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "secius duo pauperis mulierculae minuta, in",
+    "text_has": "secius duo pauperis mulierculae minuta, in",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "fr(ater) Felix placius à Colurno lector, or(dinis) prae(dicatorum)",
+    "text_has": "frater Felix placius à Colurno lector, ordinis praedicatorum.",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "In foelicem perpetuitatem ualeant domi-nationes uestrae nobilissimae. Mediolani",
+    "text_has": "In foelicem perpetuitatem ualeant dominationes uestrae nobilissimae. Mediolani",
+    "match": true
+   },
+   {
+    "where": "folio number top right",
+    "image_reads": "3",
+    "text_has": "3",
+    "match": true
+   },
+   {
+    "where": "suspicious: date",
+    "image_reads": "millesimo quingentesimo sexagesimo secundo",
+    "text_has": "millesimo quingentesimo sexagesimo secundo",
+    "match": true
+   }
+  ],
+  "note": "Italian humanist cursive (italic); the whole dedication close and subscription match.",
+  "batch": "b04"
+ },
+ {
+  "page_id": "6953ab1077f38f6761bd686b",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1 col a",
+    "image_reads": "naturalia corpa principium uite sortiuntur",
+    "text_has": "naturalia corpora principium uite sortiuntur",
+    "match": true
+   },
+   {
+    "where": "last line col b",
+    "image_reads": "planta · operationes autem simul[ter]",
+    "text_has": "in planta · operationes autem similiter",
+    "match": true
+   },
+   {
+    "where": "chapter heading col b",
+    "image_reads": "C. [p/2] de oppositionibus eorum qui uitas et animas plantis inesse dixerunt",
+    "text_has": "C. 2. de oppositionibus eorum qui uitam et animam plantis inesse dixerunt",
+    "match": true
+   },
+   {
+    "where": "middle col a",
+    "image_reads": "Sed quod considerandum est in hiis est quod sicut in scientia de anima dictum est quod eadem est determinatio anime que figure",
+    "text_has": "Sed quod considerandum est in hiis · est quod sicut in scientia de anima dictum est quod eadem est determinatio anime que figure",
+    "match": true
+   },
+   {
+    "where": "suspicious, col a lower (unclear-tagged word)",
+    "image_reads": "tatis primo exeuntia minus inuoluuntur",
+    "text_has": "tatis primum <unclear>excitata</unclear> minus inuoluuntur",
+    "match": false
+   }
+  ],
+  "note": "Gothic cursive bookhand (hybrida), two columns; leaf and line order right; one unclear-tagged word misread (excitata for exeuntia), otherwise checked places agree.",
+  "batch": "b05"
+ },
+ {
+  "page_id": "69b43d3206b196d69f66f442",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "ad bonum videlicet commune perductum. Siquid uero incommodi interea partibus",
+    "text_has": "ad bonum uidelicet commune perductum. Siquid uero incommodi interea partibus",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "magnitudo potestas et motus uniuersi mirabilem diuinitatis potestatem",
+    "text_has": "magnitudo potestas et motus uniuersi mirabilem diuinitatis potestatem",
+    "match": true
+   },
+   {
+    "where": "red rubric",
+    "image_reads": "Faber mundi non mutatione sui: sed potestatis naturalis copia fecit mundum tanquam dei statuam",
+    "text_has": "Faber mundi non mutatione sui: sed potestatis naturalis copia fecit mundum tanquam dei statuam.",
+    "match": true
+   },
+   {
+    "where": "middle",
+    "image_reads": "Omnino uero contra religionem omnem atque philosophiam esse uidetur quod dicebant heretici",
+    "text_has": "Omnino uero contra religionem omnem atque philosophiam esse uidetur quod dicebant heretici",
+    "match": true
+   },
+   {
+    "where": "suspicious: quando scilicet opifex",
+    "image_reads": "quando scilicet opifex ille per lapsum a melioribus factus est impotentior",
+    "text_has": "quando scilicet opifex ille per lapsum a melioribus factus est impotentior",
+    "match": true
+   }
+  ],
+  "note": "Italian humanist cursive with red rubric and illuminated Q; transcription follows the leaf closely.",
+  "batch": "b05"
+ },
+ {
+  "page_id": "69d38c81b4368876d32ec823",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "first text line",
+    "image_reads": "Sol in se neque fortunatus est neque infortunatus, sed quod ab iis",
+    "text_has": "Sol in se neque fortunatus est neque infortunatus, sed quod ab iis",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "tutis omnium planetarum, stellarum et signorum, et",
+    "text_has": "virtutis omnium planetarum, Stellarum et signorum, et",
+    "match": true
+   },
+   {
+    "where": "heading + seal names",
+    "image_reads": "De Planeta Solis / Eiusque Caracteribus, Angelis et Virtutibus / Cap VII; seal: Adonai Samael Satael Amabiel Samax",
+    "text_has": "De Planeta Solis / Eiusque Caracteribus, Angelis et Virtutibus / Cap VII; Adonai Samael Satael Amabiel Samax",
+    "match": true
+   },
+   {
+    "where": "middle",
+    "image_reads": "negotia hominum. per illud curantur febres et multas alias",
+    "text_has": "negotia hominum. per illud curantur febres et multas alias",
+    "match": true
+   },
+   {
+    "where": "suspicious: Caduci",
+    "image_reads": "veluti sunt. Caduci phrenetici et similes",
+    "text_has": "veluti sunt. <unclear>Caduci</unclear> phrenetici et similes",
+    "match": true
+   }
+  ],
+  "note": "18th-century Latin cursive with a drawn seal; all checked places agree.",
+  "batch": "b05"
+ },
+ {
+  "page_id": "69d665f8bf5afe33937f8b1f",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "Potentia crescunt et animalia Terrena ejus",
+    "text_has": "Potentia crescunt et animalia Terrena ejus",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "Lumen et Candela universi",
+    "text_has": "Lumen et Candela universi.",
+    "match": true
+   },
+   {
+    "where": "page number / catchword",
+    "image_reads": "214 ; Qualiter",
+    "text_has": "214 ; Catchword: Qualiter",
+    "match": true
+   },
+   {
+    "where": "middle",
+    "image_reads": "Mercurius est autor facundiae Intellectus rationabilis et sensus",
+    "text_has": "Mercurius est autor fæcundiæ Intellectus rationabilis et sensus",
+    "match": true
+   },
+   {
+    "where": "suspicious: saturnus nihil est admittere",
+    "image_reads": "quia saturnus nihil est admittere,",
+    "text_has": "quia saturnus nihil est admittere,",
+    "match": true
+   }
+  ],
+  "note": "18th-century cursive Latin hand; transcription matches the leaf, including its odd phrasing.",
+  "batch": "b05"
+ },
+ {
+  "page_id": "69d66608bf5afe33937f8c49",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "vos comburet, et ad nihilum rediget, et in inferno",
+    "text_has": "vos comburet, et ad nihilum rediget, et in inferno",
+    "match": true
+   },
+   {
+    "where": "last line + catchword",
+    "image_reads": "nanter venire, cum suis Maioribus, et Principibus / Spiritus",
+    "text_has": "festinanter venire, cum suis Maioribus, et Principibus; Catchword Spiritus",
+    "match": true
+   },
+   {
+    "where": "margin number",
+    "image_reads": "41",
+    "text_has": "<margin>41</margin>",
+    "match": true
+   },
+   {
+    "where": "middle",
+    "image_reads": "Per hæc igitur, et alia Sanctissima nomina, quæ reverenter in pectoris nostri penetrabilibus",
+    "text_has": "Per hæc igitur, et alia Sanctissima nomina, quæ reverenter in pectoris nostri penetrabilibus",
+    "match": true
+   },
+   {
+    "where": "suspicious: divine names",
+    "image_reads": "Eheije, Asser, Eheije ... Iod, He, Vau, He ... EL",
+    "text_has": "Eheije, Asser, Eheije ... Iod, He, Vau, He ... EL",
+    "match": true
+   }
+  ],
+  "note": "18th-century Latin cursive; all checked places agree.",
+  "batch": "b05"
+ },
+ {
+  "page_id": "69e7517810ee9075bcdcda3e",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1 col a",
+    "image_reads": "ipsum dedisti in tantam mercedem quam",
+    "text_has": "ipsum dedisti in tantam mercedem quam",
+    "match": true
+   },
+   {
+    "where": "last line col b",
+    "image_reads": "cet quod idem filius meus est homo congre",
+    "text_has": "scilicet quod idem filius meus est homo. congre",
+    "match": true
+   },
+   {
+    "where": "margin numbers / red initials",
+    "image_reads": ".vi. at Istud, .vii. at Sicut",
+    "text_has": "<margin>.vi.</margin> Istud ... <margin>.vii.</margin> Sicut",
+    "match": true
+   },
+   {
+    "where": "middle col b",
+    "image_reads": "Istud est luteus limus quem uides in pectore pii patris. Quomodo. Filio dei qui de corde patris exiuit",
+    "text_has": "Istud est luteus limus. quem uides in pectore pii patris. Quomodo. filio dei qui de corde patris exiuit",
+    "match": true
+   },
+   {
+    "where": "suspicious: struck-through repeat col a",
+    "image_reads": "recusantes inspicere quod deberent facere [struck] uel quod deberent facere uel quod deberent dimittere",
+    "text_has": "recusantes inspicere ~~quod deberent facere uel~~ quod deberent facere uel. quod deberent dimittere",
+    "match": true
+   }
+  ],
+  "note": "Late Carolingian / early Gothic minuscule, two columns; transcription follows the leaf.",
+  "batch": "b05"
+ },
+ {
+  "page_id": "69f660ba02f2567af201635d",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "quo sit scriptum ascendens tuae nativitatis et dominus eius",
+    "text_has": "quo sit scriptum ascendens tuæ nativitatis et dominus eius,",
+    "match": true
+   },
+   {
+    "where": "last line + catchword",
+    "image_reads": "Deinde Sacerdos iterum lavet annulum in aqua benedicta / Christi",
+    "text_has": "Deinde Sacerdos iterum lavet annulum in aqua benedicta; Catchword Christi",
+    "match": true
+   },
+   {
+    "where": "rubric",
+    "image_reads": "Benedictio Annuli. Adiutorium nostrum in nomine domini",
+    "text_has": "Benedictio Annuli. Adiutorium nostrum in nomine domini",
+    "match": true
+   },
+   {
+    "where": "middle",
+    "image_reads": "Omnium rerum Deus initium principium et finis, a quo",
+    "text_has": "Omnium rerum Deus initium principium et finis, a quo",
+    "match": true
+   },
+   {
+    "where": "suspicious: hancque [struck] subiungat",
+    "image_reads": "hancq[ue] [struck word] subiungat Orationem",
+    "text_has": "hancque ~~quoque~~ subiungat Orationem",
+    "match": true
+   }
+  ],
+  "note": "17th-century secretary/italic cursive, heavily abbreviated; checked places agree (Moysi vs Moysen is a case-form detail only).",
+  "batch": "b05"
+ },
+ {
+  "page_id": "69f68c070d61320f5c7e3a22",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "Non opus est adeat veterum vastata Theatra",
+    "text_has": "Non opus est adeat ueterum uastata Theatra",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "Et fabulosis literis",
+    "text_has": "Et fabulosis literis",
+    "match": true
+   },
+   {
+    "where": "dedication note",
+    "image_reads": "Iohannes Seussius Electori Saxoniae Secretis Ecclesiasticis ... Id. Mart. Ann. 1604. Dresdae.",
+    "text_has": "Iohannes Seussius Electori Saxo-niae Secretis Ecclesiasticis ... Id. Mart. Ann. 1604. Dresdae.",
+    "match": true
+   },
+   {
+    "where": "middle",
+    "image_reads": "Dia ubi Smaragdi monstrat Sapientia Speclo / Quid Macrocosmus agit, quod Microsmus agat",
+    "text_has": "Dia ubi Smaragdi monstrat Sapientia Speclo / Quid Macrocosmus agit, quod Microsmus agat.",
+    "match": true
+   },
+   {
+    "where": "suspicious: Greek word under title",
+    "image_reads": "προσφώνεσις",
+    "text_has": "<unclear>προσφώνεσις</unclear>",
+    "match": true
+   }
+  ],
+  "note": "17th-century italic hand with capital titling; verse transcribed line for line.",
+  "batch": "b05"
+ },
+ {
+  "page_id": "69af0d172705dcc541045791",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "et Cupru[m] vitriolo permixtum est, nec vitriolo caret, verum",
+    "text_has": "et Cuprum vitriolo permixtum est, nec vitriolo caret, verum",
+    "match": true
+   },
+   {
+    "where": "last line (reference)",
+    "image_reads": "In tractatu de elemento aquae. tom. 8. pag. 97.",
+    "text_has": "In tractatu de elemento aquae. tom. 8°. pag. 97.",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "vim suam assumunt ex primis tribus salibus, subtilis-",
+    "text_has": "vim suam assumunt ex primis tribus salibus, subtilissimos",
+    "match": true
+   },
+   {
+    "where": "heading + margin",
+    "image_reads": "Ex Paracelso de vitriolo; margin 'mercurius cupreus'",
+    "text_has": "Ex Paracelso de vitriolo.; margin 'mercurius cupreus.'",
+    "match": true
+   },
+   {
+    "where": "suspicious: pyriticum/galenicum",
+    "image_reads": "pyriticu[m] quid et galenicu[m] refert",
+    "text_has": "pyriticum quid et galenicum refert",
+    "match": true
+   }
+  ],
+  "note": "Neat 17th/18th-c. italic cursive copy; all checked places and margins agree, blank lower half only shows show-through.",
+  "batch": "b06"
+ },
+ {
+  "page_id": "69b4c0506248be021e01eeae",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "Scias fili mi, quod haec aqua sit quinta Essentia vini,",
+    "text_has": "Scias fili mi, quod haec aqua sit quinta essentia vini,",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "ut dixi, medicinas appropiatas illi malo, quod vis curare. —",
+    "text_has": "sic ut dixi, medicinas appropriatas illi malo, quod vis curare. —",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "Haec igitur est illa pretiosa aqua, in qua mediante sua",
+    "text_has": "Haec igitur est illa pretiosa aqua, in qua mediante sua",
+    "match": true
+   },
+   {
+    "where": "heading",
+    "image_reads": "Caput II: (or VI; the numeral strokes are ambiguous to me)",
+    "text_has": "Caput VI.",
+    "match": "unreadable-by-me"
+   },
+   {
+    "where": "suspicious: name",
+    "image_reads": "Rainaldus in suo quaestionario",
+    "text_has": "Rainaldus in suo quaestionario",
+    "match": true
+   }
+  ],
+  "note": "Late copperplate-style Latin cursive; text matches line by line, only the chapter numeral is uncertain to me.",
+  "batch": "b06"
+ },
+ {
+  "page_id": "69b51e32ff09e4fe943a9d83",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "siue precedentium institutione. Quapropter debet",
+    "text_has": "siue precedentium institutione. Quapropter debet",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "sunt: ex hoc diuorum numero: qui nocturnis uel",
+    "text_has": "sunt: ex hoc diuorum numero: qui nocturnis uel",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "Quippe ut in finem comprehendam: demones sunt",
+    "text_has": "Quippe ut in finem comprehendam: demones sunt",
+    "match": true
+   },
+   {
+    "where": "margin",
+    "image_reads": "· demon quid ·",
+    "text_has": "· demon quid ·",
+    "match": true
+   },
+   {
+    "where": "suspicious: animo passiua",
+    "image_reads": "ingenio rationabilia. a[n]i[m]o pas-siua: corpore aeria: tempore eterna",
+    "text_has": "ingenio rationabilia. animo pas-siua: corpore aeria: tempore eterna",
+    "match": true
+   }
+  ],
+  "note": "Gothic cursiva/textualis hybrid with red paragraph marks (Apuleius, De deo Socratis); all places match.",
+  "batch": "b06"
+ },
+ {
+  "page_id": "69b52bf33dd6d9423027cfb2",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "Redyt Simonides. Ceteri naufragiu[m] fecerunt. Hec o[mn]ia docent",
+    "text_has": "Redyt Simonides. Ceteri naufragium fecerunt. Hæc omnia docent",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "suspiciat[ur]: Immo u[er]o quia descendendo a su[m]mo semp[er] ut platonici",
+    "text_has": "suspiciatur: Immo vero quia descendendo a summo semper ut platonici",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "celestium anime & propriu[m] circa intelligibilia itellectuale[m] h[abe]nt",
+    "text_has": "celestium animæ & proprium circa intelligibilia intellectualem habent",
+    "match": true
+   },
+   {
+    "where": "rubric",
+    "image_reads": "Ratio sexta ut mundus ornet[ur] colatur deus. Cap. VI",
+    "text_has": "Ratio sexta ut mundus ornetur colatur deus. Cap. VI",
+    "match": true
+   },
+   {
+    "where": "suspicious: Sic vero spherae minores",
+    "image_reads": "Sic u[er]o sphere minores perfecte imitantur maiores q[uod] rationales",
+    "text_has": "Sic vero spheræ minores perfectæ imitantur maiores, quod rationales",
+    "match": true
+   }
+  ],
+  "note": "Italian humanist cursive (Ficino), faded red rubric and blue initial; all places match.",
+  "batch": "b06"
+ },
+ {
+  "page_id": "69d5ad494dc55b8478ddfbeb",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "عليه وسلم اذا هممت بامر فاستخر ربك فيه سبع مرات ثم انظر الى الذي يسبق الى قلبك",
+    "text_has": "عليه وسلم اذا هممت بامر فاستخر ربك فيه سبع مرات ثم انظر الذي يسبق الى قلبك",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "والتيسير والنصيحة لمطالعه واعانته واغنائه عن مراجعة غيره في بيانه",
+    "text_has": "والتيسير والنصيحة لمطالعه واعانته واغناءه عن مراجعة غيره في بيانه",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "الفال من المصحف فاختلف فيه فجزم ابن العربي في سورة المائدة بتحريمه",
+    "text_has": "الفال من المصحف فاختلف فيه فجزم ابن العربي في سورة المائدة بتحريمه",
+    "match": true
+   },
+   {
+    "where": "rubric (red) + margin",
+    "image_reads": "red قال النووي; margin فصل",
+    "text_has": "قال **النووي**; margin فصل",
+    "match": true
+   },
+   {
+    "where": "suspicious: line 19 opening",
+    "image_reads": "... يستحيا (?) من تسميتها علما",
+    "text_has": "<unclear>الفقير مستعينا من تسميتها علما ونهيا</unclear>",
+    "match": false
+   }
+  ],
+  "note": "Maghribi/Sudani Arabic hand, low-resolution and faded at foot; 27 lines align with the leaf, several readings are tagged unclear and one (line 19) looks different to me.",
+  "batch": "b06"
+ },
+ {
+  "page_id": "6a2032a118654bf8e1903301",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1 (right page)",
+    "image_reads": "الاحمر يرى ظاهره من باطنه ثم خلق صورة محمد كصورته في الدنيا",
+    "text_has": "الاحمر يرى ظاهره من باطنه ثم خلق صورة محمد كصورته في الدنيا",
+    "match": true
+   },
+   {
+    "where": "last line (left page)",
+    "image_reads": "راكعا وسجودا ومنهم من رأى رجليه فصار صيادا ومنهم من رأى",
+    "text_has": "راكعا وسجودا ومنهم من رأى رجليه فصار صيادا ومنهم من رأى",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "من رأى حاجبيه فصار نقاشا ومنهم من رأى اذنيه فصار",
+    "text_has": "من رأى حاجبيه فصار نقاشا ومنهم من رأى اذنيه فصار",
+    "match": true
+   },
+   {
+    "where": "catchword",
+    "image_reads": "فصار",
+    "text_has": "catchword: فصار",
+    "match": true
+   },
+   {
+    "where": "suspicious: left p. line 5 end",
+    "image_reads": "فصار سخيا وكيّسا (no ر or م visible)",
+    "text_has": "فصار سخيا وكريما",
+    "match": false
+   }
+  ],
+  "note": "Vocalized naskh, two-page opening read right then left; all lines align, one word (وكريما) does not fit the ink.",
+  "batch": "b06"
+ },
+ {
+  "page_id": "6a2032e818654bf8e1903bea",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1 (right page)",
+    "image_reads": "التواضع والادب واتصال ركبة السائل بركبة",
+    "text_has": "التواضع والادب واتصال ركبة السائل بركبة",
+    "match": true
+   },
+   {
+    "where": "last line (left page)",
+    "image_reads": "منادى مفرد واخبرني فعل الامر من اخبر",
+    "text_has": "منادى مفرد واخبرني فعل الامر من اخبر",
+    "match": true
+   },
+   {
+    "where": "middle line (right p. last)",
+    "image_reads": "الكتاب في الكتاب المسمى بالكفاية واورد اسماعيل",
+    "text_has": "الكتاب في الكتاب المسمى بالكفاية واورد اسماعيل",
+    "match": true
+   },
+   {
+    "where": "red rubric",
+    "image_reads": "وواضعا يديه على فخذيه (red)",
+    "text_has": "**<unclear>وواضعا</unclear> يديه على فخذيه**",
+    "match": true
+   },
+   {
+    "where": "suspicious: هيئة الجلوس ...",
+    "image_reads": "هيئة الجلوس والمسول(?)",
+    "text_has": "هيئة الجلوس <unclear>والسؤال</unclear>",
+    "match": "unreadable-by-me"
+   }
+  ],
+  "note": "Naskh with red rubrics and small interlinear glosses (untranscribed by design); two-page opening, lines align.",
+  "batch": "b06"
+ },
+ {
+  "page_id": "6a20331d18654bf8e19042d4",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1 (right page)",
+    "image_reads": "نحو وله اخ وان له ابا وبنات الاخ وان تكون اضافتها",
+    "text_has": "نحو وله اخ وان له ابا وبنات الاخ وان تكون اضافتها",
+    "match": true
+   },
+   {
+    "where": "last line (left page)",
+    "image_reads": "اصول الضمة للرفع والفتحة للنصب والكسرة للجر",
+    "text_has": "اصول الضمة للرفع والفتحة للنصب والكسرة للجر",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "المؤنثة او ضمير المخاطبة (نحو above) تفعلين فانها ترفع بثبوت",
+    "text_has": "المؤنثة او ضمير المخاطبة نحو تفعلين فانها ترفع بثبوت",
+    "match": true
+   },
+   {
+    "where": "red rubrics + catchword",
+    "image_reads": "red واما, red تنبيه; catchword بهنك",
+    "text_has": "**واما**, **تنبيه**; catchword بهنك",
+    "match": true
+   },
+   {
+    "where": "suspicious: ولهذا لم يعده",
+    "image_reads": "بهنك ولهذا لم يعده صاحب الجرومية ولا غيره",
+    "text_has": "بهنك ولهذا لم يعده صاحب الجرومية ولا غيره",
+    "match": true
+   }
+  ],
+  "note": "Large West-African/naskh-style Arabic hand, red keywords, two-page opening; all places match.",
+  "batch": "b06"
+ },
+ {
+  "page_id": "69f33cf0876dd827cbc5b391",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "نحوهم لو انني اعطا الاماني يا خليلي احفظا عهدي الذي",
+    "text_has": "نحوهم لو انني اعطى الاماني يا خليلي احفظا عهدي الذي",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "الله تعالى لاح له بريقة البحر في مثل السفينة ... فيها ابا ملجي و",
+    "text_has": "الله تعالى لاح له بريقة البحر في مثل السفينة فحملت فيها ابا ملجى و",
+    "match": true
+   },
+   {
+    "where": "middle line (line 11)",
+    "image_reads": "ولا من العتاب اشفقت كانك ما امنت بالمعاد ولا صدقت يا مغرور",
+    "text_has": "ولا من العتاب اشفقت كانك ما امنت بالمعاد ولا صدقت يا مغرور",
+    "match": true
+   },
+   {
+    "where": "red rubrics",
+    "image_reads": "فصل ; شعر ; قال صاحب التشوف ; قال ابو بكر",
+    "text_has": "**فصل** ; **شعر** ; **قال صاحب التشوف** ; **قال ابو بكر**",
+    "match": true
+   },
+   {
+    "where": "suspicious name, line 17",
+    "image_reads": "ابا زكرياء يحيى ابن ابي موسى المليجي (correction above)",
+    "text_has": "زكرياء يحيى ابن ابي موسى المليجي",
+    "match": true
+   }
+  ],
+  "note": "Maghribi hand with red rubrics; text follows the leaf line by line; the margin note and two lines near the foot are hard and are flagged unclear by the transcriber, rightly.",
+  "batch": "b07"
+ },
+ {
+  "page_id": "6a2032b918654bf8e1903620",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "right page line 1",
+    "image_reads": "من التركة كما لو اقر احد المالكين بجناية العبد المشترك فان كان نصيبه من الميراث النصف",
+    "text_has": "من التركة كما لو اقر احد المالكين بجناية العبد المشترك فان كان نصيبه من الميراث النصف",
+    "match": true
+   },
+   {
+    "where": "left page last line",
+    "image_reads": "ولو غصب كلب صيد او حراسة لزمه رده ومؤنته ولا اجرة ولو اصطاد به الغاصب",
+    "text_has": "ولو غصب كلب صيد او حراسة لزمه رده ومؤنته ولا اجرة ولو اصطاد به الغاصب",
+    "match": true
+   },
+   {
+    "where": "left page middle",
+    "image_reads": "والحاوي انه لو وقع طائر في داره لم يلزمه حفظه ولا اعلام مالكه بخلاف الثوب",
+    "text_has": "والحاوي انه لو وقع طائر في داره لم يلزمه حفظه ولا اعلام مالكه بخلاف الثوب",
+    "match": true
+   },
+   {
+    "where": "red heading right page",
+    "image_reads": "كتاب الغصب هو الاستيلاء على حق الغير",
+    "text_has": "### كتاب الغصب / هو الاستيلاء على حق الغير",
+    "match": true
+   },
+   {
+    "where": "suspicious name, right page",
+    "image_reads": "وقال القفال في الفتاوى ولو اتت الجارية المشتركة بابن",
+    "text_has": "وقال القفال في الفتاوى ولو اتت الجارية المشتركة بابن",
+    "match": true
+   }
+  ],
+  "note": "Naskh with ta'liq elements, two-page opening 81-82, right then left; complete and in order; some marginal notes are placed slightly off their lines.",
+  "batch": "b07"
+ },
+ {
+  "page_id": "6a2032c318654bf8e1903786",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "right page line 1",
+    "image_reads": "الحلال الطيب المبارك ما تصون وجوهنا عن ا",
+    "text_has": "الحلال الطيب المبارك ما تصون وجوهنا عن ا",
+    "match": true
+   },
+   {
+    "where": "left page last line",
+    "image_reads": "وجهك ونور عظمتك (ان above) تصلي انت وملئكتك",
+    "text_has": "وجهك ونور عظمتك ان تصلي انت وملئكتك",
+    "match": true
+   },
+   {
+    "where": "right page line 3",
+    "image_reads": "طريقا سهلا من غير تعب ولا نصب ولا منة ولا",
+    "text_has": "طريقا سهلا من غير تعب ولا نصب ولا منة ولا",
+    "match": true
+   },
+   {
+    "where": "margin note left page",
+    "image_reads": "فنسئلك",
+    "text_has": "فنسئلك",
+    "match": true
+   },
+   {
+    "where": "suspicious, left page line 2",
+    "image_reads": "الله عليه وسلم واستنقذتنا به من الضلالة وامر",
+    "text_has": "الله عليه وسلم واستنقذتنا به من الضلالة وامر",
+    "match": true
+   }
+  ],
+  "note": "Vocalized Maghrebi-influenced naskh, two-page opening (76 on left); all 16 lines present in order.",
+  "batch": "b07"
+ },
+ {
+  "page_id": "6a2032dc18654bf8e19038f8",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "right page line 1",
+    "image_reads": "للمتقين وحمد الله رب و",
+    "text_has": "لِلْمُتَّقِينَ وَحَمْدُ اللَّهِ رَبِّ وَ",
+    "match": true
+   },
+   {
+    "where": "left page last line",
+    "image_reads": "الى يوم القيامة اللهم",
+    "text_has": "إِلَى يَوْمِ الْقِيَامَةِ اللَّهُمَّ",
+    "match": true
+   },
+   {
+    "where": "right page line 4",
+    "image_reads": "حبيبنا وصفينا ومولانا",
+    "text_has": "حَبِيبِنَا وَصَفِيِّنَا وَمَوْلَانَا",
+    "match": true
+   },
+   {
+    "where": "left page line 3",
+    "image_reads": "اللهم انزل علينا",
+    "text_has": "اللَّهُمَّ أَنْزِلْ عَلَيْنَا",
+    "match": true
+   },
+   {
+    "where": "suspicious, left page line 4",
+    "image_reads": "في قبر.. وقبر والدينا نورا (first noun after في unclear to me through worm damage)",
+    "text_has": "فِي قَبْرِهِ وَقَبْرِ وَالِدِينَا نُورًا",
+    "match": "unreadable-by-me"
+   }
+  ],
+  "note": "Large vocalized naskh on worm-damaged paper, six lines per page; content and order match, one word in a damaged line uncheckable.",
+  "batch": "b07"
+ },
+ {
+  "page_id": "6a2032df18654bf8e1903948",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "right page line 1",
+    "image_reads": "الفخذين ونفي كل خواطر من القلب بلا اله مع",
+    "text_has": "الفخذين ونفي كل خواطر من القلب بلا اله مع",
+    "match": true
+   },
+   {
+    "where": "left page last line",
+    "image_reads": "الله الله وذكر الغيب في شهادة نحو الله هو الله هو",
+    "text_has": "الله الله وذكر الغيب في شهادة نحو الله هو الله هو",
+    "match": true
+   },
+   {
+    "where": "right page line 4",
+    "image_reads": "مع ضرب الراس الي القلب الصنوبري التي تحت",
+    "text_has": "مع ضرب الراس الي القلب الصنوبري التي تحت",
+    "match": true
+   },
+   {
+    "where": "marginal addition",
+    "image_reads": "...الذكر والتخلص عن حظوظ البشرية ... فاذا عرفت هذا فاستعين بالله و ... اجتهد في الذكر لا تتركه وان تحضر ... قلبك مع الله لان الاعمال والاحوال لا يثبتان في القلب الا بوجود الذكر بالجوارح واللسان فان غفلتك في عدم ... اشد من غفلتك في وجود الذكر",
+    "text_has": "والتخلص عن حظوظ البشرية فاذ عرفت هذا فاستعين بالله و اجتهد في الذكر لا تتركه وان تحضر قلبك مع الله لان الاعمال والاحوال لا يثبتان في القلب الا بوجود الذكر بالجوارح واللسان فان غفلتك في عدم الذكر اشد من غفلتك في وجود الذكر",
+    "match": true
+   },
+   {
+    "where": "left page line 1 (suspicious placement)",
+    "image_reads": "عند السكوت ومن شروطه حسن النية قبل الذكر",
+    "text_has": "عند السكوت ومن شروطه حسن النية قبل الذكر",
+    "match": true
+   }
+  ],
+  "note": "Naskh, widely spaced, folio 9 opening; margin addition reconstructed plausibly and placed as a block, wording matches the ink.",
+  "batch": "b07"
+ },
+ {
+  "page_id": "6a20330d18654bf8e19040a3",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "right page line 1",
+    "image_reads": "في الدنيا والاخرة يا رب العالمين الفاتحة",
+    "text_has": "في الدنيا والآخرة يا رب العالمين الفاتحة",
+    "match": true
+   },
+   {
+    "where": "left page last line",
+    "image_reads": "وامددنا بمدادهم والحاضرين في الدنيا والاخرة يا رب",
+    "text_has": "وأمددنا بمدادهم والحاضرين في الدنيا والآخرة يا رب",
+    "match": true
+   },
+   {
+    "where": "left page line 3",
+    "image_reads": "محيي النفوس شمس الشموس سيدي شيخ ابو بكر",
+    "text_has": "محيي النفوس شمس الشموس سيدي شيخ أبو بكر",
+    "match": true
+   },
+   {
+    "where": "name, right page line 9",
+    "image_reads": "احمد ابن علوان قدس الله سره واصولهم و",
+    "text_has": "أحمد ابن علوان قدس الله سره وأصولهم و",
+    "match": true
+   },
+   {
+    "where": "suspicious, right page line 4",
+    "image_reads": "وتلاميذهم وخلفائه ومشايخه و?برانه و (last word not clearly محبيه to me)",
+    "text_has": "وتلاميذهم وخلفائه ومشايخه ومحبيه و",
+    "match": "unreadable-by-me"
+   }
+  ],
+  "note": "Naskh, two-page opening with catchword بمدادهم; all lines present in order; one word (ومحبيه / وجيرانه?) I cannot settle.",
+  "batch": "b07"
+ },
+ {
+  "page_id": "6a20331318654bf8e1904198",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "right page line 1",
+    "image_reads": "جميع البدن نويت رفع الحدث اتو (red)",
+    "text_has": "جميع البدن نويت رفع الحدث اتو",
+    "match": true
+   },
+   {
+    "where": "left page last line",
+    "image_reads": "(red) اين دعا لفظ قامة الله اكبر الله اكبر اشهد ان",
+    "text_has": "<insert>اين دعا لفظ قامة</insert> الله اكبر الله اكبر اشهد ان",
+    "match": true
+   },
+   {
+    "where": "right page line 4",
+    "image_reads": "ورسوله اللهم اجعلني من التوابين",
+    "text_has": "ورسوله اللهم اجعلني من التوابين",
+    "match": true
+   },
+   {
+    "where": "red rubrics left page",
+    "image_reads": "لفظ بغ ; بغ صبح",
+    "text_has": "لفظ بغ ; بغ صبح",
+    "match": true
+   },
+   {
+    "where": "Jawi gloss under right line 1",
+    "image_reads": "سكلين بدنكو اكو نويت اكن اڠكت حدث",
+    "text_has": "سكلين بدنكو اك نويت اكن اغكت حدث",
+    "match": true
+   }
+  ],
+  "note": "Naskh with red frames and interlinear Jawi Malay glosses; Arabic lines exact, glosses broadly right.",
+  "batch": "b07"
+ },
+ {
+  "page_id": "6a20331518654bf8e19041f2",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "right page line 1",
+    "image_reads": "قنديل اين ادفون دعا اين سبلم تردهلو",
+    "text_has": "قنديل اين ادفون دعا اين سبلم تردهلو",
+    "match": true
+   },
+   {
+    "where": "right page last line",
+    "image_reads": "فداكو دان اكن فهلا بهوا كفون كن درفداث",
+    "text_has": "فداكو دان اكن فهلا بهوا كفون كن درفداڽ",
+    "match": true
+   },
+   {
+    "where": "left page line 1",
+    "image_reads": "دان جكلو كلمور درفد لاغيتكو هياي",
+    "text_has": "دان جكلو كلمور درفد لاغتكو هياي",
+    "match": true
+   },
+   {
+    "where": "red rubric left line 3",
+    "image_reads": "دان علما مماج دعن اير ... برمول سكلين",
+    "text_has": "دان علما مماج دعن اير بعبهيڠ **برمول** سكلين",
+    "match": true
+   },
+   {
+    "where": "suspicious, left page last line",
+    "image_reads": "يغ بجم٢ ايت فون تمفر مك دبجا فد اورغ ساكة",
+    "text_has": "يغ بجم٢ ايت فون تمفر مك دبجا فد اورغ ساكة",
+    "match": true
+   }
+  ],
+  "note": "Jawi (Malay) naskh-style hand with red rubrics, two-page opening of 11+12 lines, all present in order.",
+  "batch": "b07"
+ },
+ {
+  "page_id": "69f3283baeeee0fa38c64137",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "الى خلاف التوالى لان توالى البروج من المغرب الى المشرق وبالحركة السريعة لانها اسرع الحركات وبحركة الكل",
+    "text_has": "الى خلاف التوالى لان توالى البروج من المغرب الى المشرق وبالحركة السريعة لانها اسرع الحركات وبحركة الكل",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "لم يكن بالنظر الى موضع واحد مثلا اذا كانت الشمس فى الاعتدال الربيعى وجبات عن راس بلد ما من البلاد التى",
+    "text_has": "لم يكن بالنظر الى موضع واحد مثلا اذا كانت الشمس فى الاعتدال الربيعى وجبات عن راس بلد ما من البلاد التى",
+    "match": true
+   },
+   {
+    "where": "middle line (line 16)",
+    "image_reads": "جزم اصحاب رسايل اخوان الصفا وشنعوا على من ذهب الى ان حركاتها من المغرب الى المشرق واستدلوا (above line)",
+    "text_has": "جزم اصحاب رسايل اخوان الصفا وشنعوا على من ذهب الى ان حركاتها من المغرب الى المشرق واستدلوا",
+    "match": true
+   },
+   {
+    "where": "red-overlined matn, line 13",
+    "image_reads": "وقد تسمى هذه شرقية ايضا نظرا الى الجهة التى يتحرك اليها كانها من المغرب الى المشرق",
+    "text_has": "وقد تسمى هذه شرقية ايضا نظرا الى الجهة التى يتحرك اليها كانها من المغرب الى المشرق",
+    "match": true
+   },
+   {
+    "where": "line 3 opening word (smudged)",
+    "image_reads": "smudged word before لانها الى جهة المغرب",
+    "text_has": "الغربية (marked unclear)",
+    "match": "unreadable-by-me"
+   }
+  ],
+  "note": "Unpointed scholar's naskh with red overlines on matn; right leaf, line order kept, no invented or dropped block found.",
+  "batch": "b08"
+ },
+ {
+  "page_id": "6a20329818654bf8e19031d1",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "right page line 1",
+    "image_reads": "على الاول حتى تتميز البا بها عن سائر الحروف لكن يعكر عليه",
+    "text_has": "على الاول حتى تتميز البا بها عن سائر الحروف لكن يعكر عليه",
+    "match": true
+   },
+   {
+    "where": "left page last line",
+    "image_reads": "وكان الاولى للمصنف تقديم البا الموحدة على الواو لاصالتها",
+    "text_has": "وكان الاولى للمصنف تقديم البا الموحدة على الواو لاصالتها",
+    "match": true
+   },
+   {
+    "where": "left page middle",
+    "image_reads": "الخبر مجموع الواو والبا والتا وشروط الواو ثلاثة احدها",
+    "text_has": "الخبر مجموع الواو والبا والتا وشروط الواو ثلاثة احدها",
+    "match": true
+   },
+   {
+    "where": "rubric قوله + margin note",
+    "image_reads": "red قوله التشبيه هو في اللغة مصدر شبه الشي بالشي; margin التصق به صح",
+    "text_has": "قوله التشبيه هو في اللغة مصدر شبه الشي بالشي; margin التصق به صح",
+    "match": true
+   },
+   {
+    "where": "suspicious: verse line",
+    "image_reads": "مع حذف فعل القسم ○ بالواو مع ترك سوال القسم",
+    "text_has": "مع حذف فعل القسم ○ بالواو مع ترك سوال القسم",
+    "match": true
+   }
+  ],
+  "note": "Maghribi-tinged naskh with red rubrics, two-page opening; both pages in order, catchword نحو present.",
+  "batch": "b08"
+ },
+ {
+  "page_id": "6a20329b18654bf8e1903276",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "right page line 1 (verse)",
+    "image_reads": "ففرضه علم صفات الفرد / مع علم ما يحتاجه المودي",
+    "text_has": "ففرضه علم صفات الفرد ⁂ مع علم ما يحتاجه المودي",
+    "match": true
+   },
+   {
+    "where": "left page last line",
+    "image_reads": "فانتهوا انتهي والامر الخامس انكم وقعتم في ثلاث مهلكات وهي",
+    "text_has": "فانتهوا انتهي والامر الخامس انكم وقعتم في ثلاث مهلكات وهي",
+    "match": true
+   },
+   {
+    "where": "left page middle",
+    "image_reads": "يحرم علي من لزمه قضاء صلاة فورا التطوع حتي يكمل ما عليه من",
+    "text_has": "يحرم علي من لزمه قضاء صلاة فورا التطوع حتي يكمل ما عليه من",
+    "match": true
+   },
+   {
+    "where": "red heading",
+    "image_reads": "والامر الرابع ارتكابكم لهذه الطريقة علي",
+    "text_has": "والامر الرابع ارتكابكم لهذه الطريقة علي",
+    "match": true
+   },
+   {
+    "where": "suspicious name",
+    "image_reads": "قال ابن زياد الوضاحي",
+    "text_has": "قال ابن زياد الوضاحي (unclear)",
+    "match": true
+   }
+  ],
+  "note": "Clear naskh with red rubrics, two-page opening; text and catchword فحينئذ agree with the leaf.",
+  "batch": "b08"
+ },
+ {
+  "page_id": "6a2032a318654bf8e1903338",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "right page line 1",
+    "image_reads": "تبسم لكل ذي وقار وهيبة / ولو طعنوا فيك افتراء ببهتان",
+    "text_has": "تبسم لكل ذي وقار وهيبة ولو طعنوا فيك افتراء ببهتان",
+    "match": true
+   },
+   {
+    "where": "left page last line",
+    "image_reads": "وحارب هوى النفس الخؤون فانه / يزجيك بالمغوى الى نحو كفران",
+    "text_has": "وحارب هوى النفس الخؤون فانه يزجيك بالمغوى الى نحو كفران",
+    "match": true
+   },
+   {
+    "where": "left page middle",
+    "image_reads": "فكم من عزيز ذل بالفقر خيبة / وكم من حقير نال مجدا بوجدان",
+    "text_has": "فكم من عزيز ذل بالفقر خيبة وكم من حقير نال مجدا بوجدان",
+    "match": true
+   },
+   {
+    "where": "marginal note left",
+    "image_reads": "ثر من ثار يثور اي يقوم",
+    "text_has": "ثر من ثار يثور اي يقوم",
+    "match": true
+   },
+   {
+    "where": "suspicious: right page line 4",
+    "image_reads": "وكن صائغا درا لمغا(?) بعقيان",
+    "text_has": "وكن صائغا درا مع اغنى بعقيان (unclear)",
+    "match": false
+   }
+  ],
+  "note": "Naskh verse in two hemistichs on a two-page opening; one flagged-unclear word reads differently, otherwise faithful.",
+  "batch": "b08"
+ },
+ {
+  "page_id": "6a2032af18654bf8e1903564",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "right page line 1",
+    "image_reads": "يغنى عنه ماله اذا تردى ان عـ",
+    "text_has": "يغني عنه ماله اذا تردى ان عـ",
+    "match": true
+   },
+   {
+    "where": "left page last line",
+    "image_reads": "جدك ضالا فهدى وو",
+    "text_has": "جدك ضالا فهدى وو",
+    "match": true
+   },
+   {
+    "where": "right page middle (line 5)",
+    "image_reads": "كذب وتولى وسيـ",
+    "text_has": "كذب وتولى وسيـ",
+    "match": true
+   },
+   {
+    "where": "sura heading line (left page line 2)",
+    "image_reads": "ضى followed by stylised undotted strokes I cannot resolve",
+    "text_has": "ضى سورة الضحى مكية",
+    "match": "unreadable-by-me"
+   },
+   {
+    "where": "suspicious: left page line 7",
+    "image_reads": "يعطيك ربك فترضى الم",
+    "text_has": "يعطيك ربك فترضى ألم",
+    "match": true
+   }
+  ],
+  "note": "Bold West African/Sudani Qur'anic hand (Q 92:11-93:7), line breaks kept; sura title line is stylised and not checkable by me.",
+  "batch": "b08"
+ },
+ {
+  "page_id": "6a2032be18654bf8e19036ac",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "page 15 line 1",
+    "image_reads": "اوليائه طوي عنك وجود بشريته واشهدك وجود",
+    "text_has": "اوليائه طوي عنك وجود بشريته واشهدك وجود",
+    "match": true
+   },
+   {
+    "where": "page 16 last line",
+    "image_reads": "المحبة الى الله والرسول والانبياء والاولياء وانما وجد",
+    "text_has": "المحبة الى الله والرسول والانبياء والاولياء وانما وجد",
+    "match": true
+   },
+   {
+    "where": "page 16 middle",
+    "image_reads": "يسمون رجالا لان حقيقة الرجل عندهم ذكر بالغ من",
+    "text_has": "يسمون رجالا لان حقيقة الرجل عندهم ذكر بالغ من",
+    "match": true
+   },
+   {
+    "where": "page numbers / catchword",
+    "image_reads": "15, 16; catchword عنده",
+    "text_has": "15, 16; catchword عنده",
+    "match": true
+   },
+   {
+    "where": "suspicious: page 16 line 1",
+    "image_reads": "عنده في حجال الانس لا يراهم احد في الدنيا ولا في الاخرة",
+    "text_has": "عنده في حجال الانس لا يراهم احد في الدنيا ولا في الاخرة",
+    "match": true
+   }
+  ],
+  "note": "Clear modern naskh, two-page opening; faithful line for line.",
+  "batch": "b08"
+ },
+ {
+  "page_id": "6a2032bf18654bf8e19036cf",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "right page line 1",
+    "image_reads": "حطة نغفر لكم خطاياكم وسنزيد المحسنين فبدل",
+    "text_has": "حطة نغفر لكم خطاياكم وسنزيد المحسنين ۝ فبدل",
+    "match": true
+   },
+   {
+    "where": "left page last line",
+    "image_reads": "واذ قتلتم نفسا فادارأتم فيها والله مخرج ما كنتم تكتمون",
+    "text_has": "وإذ قتلتم نفسا فادارأتم فيها والله مخرج ما كنتم تكتمون",
+    "match": true
+   },
+   {
+    "where": "right page middle (line 8)",
+    "image_reads": "وفومها وعدسها وبصلها قال اتستبدلون الذي هو ادنى",
+    "text_has": "وفومها وعدسها وبصلها قال أتستبدلون الذي هو أدنى",
+    "match": true
+   },
+   {
+    "where": "left page middle (line 10)",
+    "image_reads": "قالوا ادع لنا ربك يبين لنا ما لونها قال انه يقول انها",
+    "text_has": "قالوا ادع لنا ربك يبين لنا ما لونها قال إنه يقول إنها",
+    "match": true
+   },
+   {
+    "where": "suspicious: struck dittography line 7",
+    "image_reads": "قال [اتخذنا هزوا قال struck] ان اكون من الجاهلين",
+    "text_has": "قالوا ~~أتتخذنا هزوا قال~~ أن أكون من الجاهلين",
+    "match": true
+   }
+  ],
+  "note": "Bold West African/Sudani Qur'anic hand (Q 2:58-72), 15 lines per page, line breaks and the struck dittography kept.",
+  "batch": "b08"
+ },
+ {
+  "page_id": "6a2032f518654bf8e1903e98",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "right page line 1",
+    "image_reads": "بسم الله الرحمن الرحيم",
+    "text_has": "بسم الله الرحمن الرحيم",
+    "match": true
+   },
+   {
+    "where": "left page last line",
+    "image_reads": "عن البراء بن عازب قال ما رايت من ذي لمة",
+    "text_has": "عن البراء بن عازب قال ما رايت من ذي لمة",
+    "match": true
+   },
+   {
+    "where": "left page middle",
+    "image_reads": "الجسم وكان شعره ليس بجعد ولا سبط اسمر اللون",
+    "text_has": "الجسم وكان شعره ليس بجعد ولا سبط اسمر اللون",
+    "match": true
+   },
+   {
+    "where": "red rubric",
+    "image_reads": "الشيخ الحافظ ابو عيسى الترمذي باب ما جاء",
+    "text_has": "الشيخ الحافظ ابو عيسى الترمذي باب ما جاء",
+    "match": true
+   },
+   {
+    "where": "suspicious: left page line 8",
+    "image_reads": "حدثنا محمد ابن جعفر عليه حلة حمراء ما رايت",
+    "text_has": "حدثنا محمد ابن جعفر عليه حلة حمراء ما رايت",
+    "match": true
+   }
+  ],
+  "note": "Southeast Asian naskh with red rubrics and small interlinear glosses (Tirmidhi, Shama'il); faithful, keeping the scribe's own omission.",
+  "batch": "b08"
+ },
+ {
+  "page_id": "69f328aaaeeee0fa38c64e13",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "[red] قوله لا ينفي الحدوث فان الحدوث ماله اول فاذا لم يكن له اول لم يكن له حدوث",
+    "text_has": "قوله لا ينفي الحدوث فان الحدوث ماله اول فاذا لم يكن له اول لم يكن له حدوث",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "الباري تعالى موجبا لكان الحوادث اليومية المستندة اليه بلا واسطة اولها; catchword قديمة",
+    "text_has": "الباري تعالى موجبا لكان الحوادث اليومية المستندة اليه بلا واسطة اولها; catchword قديمة",
+    "match": true
+   },
+   {
+    "where": "middle line (line 11)",
+    "image_reads": "عدم الانتهاء في ضمن الدور [red] قوله ولهذا عدل الى الاجمال في التقرير الثاني",
+    "text_has": "عدم الانتهاء في ضمن الدور قوله ولهذا عدل الى الاجمال في التقرير الثاني",
+    "match": true
+   },
+   {
+    "where": "red lemma, line 9",
+    "image_reads": "[red] قوله مع ان التالي في كل من الاولين عين المقدم لا يقال ان الثالث كذلك",
+    "text_has": "قوله مع ان التالي في كل من الاولين عين المقدم لا يقال ان الثالث كذلك",
+    "match": true
+   },
+   {
+    "where": "suspicious: line 4 'يوجد حادثا'",
+    "image_reads": "قديم يوج? حادثا بلا واسطة دفعا للتسلسل — final letter's dot ambiguous (يوجد or يوجب)",
+    "text_has": "قديم يوجد حادثا بلا واسطة دفعا للتسلسل",
+    "match": "unreadable-by-me"
+   }
+  ],
+  "note": "Naskh commentary hand with red قوله lemmata; text matches line for line, only the dotting of يوجد/يوجب on line 4 is uncertain.",
+  "batch": "b09"
+ },
+ {
+  "page_id": "6a2032b218654bf8e19035a2",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "قوم من العرب يطرد اي يشمل كثيرا ونون",
+    "text_has": "قوم من العرب يطرد اي يشمل كثيرا ونون",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "مفرده او مذكرا معربا خلافا للاخفش",
+    "text_has": "مفرده او مذكرا معربا خلافا للاخفش",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "كما هو ظاهر عبارة المصنف وصرح به السيرا / السيرافي في قوله اعرف منها الجيد و",
+    "text_has": "كما هو ظاهر عبارة المصنف وصرح به السيرا / السيرافي في قوله اعرف منها الجيد و",
+    "match": true
+   },
+   {
+    "where": "coloured verse text line 2 and page number",
+    "image_reads": "[purple] مجموع وما به التحق فافتح لان الجمع ثقيل و; folio 24",
+    "text_has": "مجموع وما به التحق فافتح لان الجمع ثقيل و; page-num 24",
+    "match": true
+   },
+   {
+    "where": "suspicious: verse 'احوذيين استقلت عشية'",
+    "image_reads": "احوذيين استقلت عشية ومع الالف",
+    "text_has": "احوذيين استقلت عشية ومع الالف",
+    "match": true
+   }
+  ],
+  "note": "Naskh main text with purple/red Alfiyya verses; main text matches, the diagonal marginal glosses are only partly read and marked unclear (lower-margin block left untranscribed and declared).",
+  "batch": "b09"
+ },
+ {
+  "page_id": "6a2032da18654bf8e19038e5",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1 (right page)",
+    "image_reads": "مثل دأب قوم نوح وعاد وثمود والذين من بعدهم",
+    "text_has": "مِثْلَ دَأْبِ قَوْمِ نُوحٍ وَعَادٍ وَثَمُودَ وَالَّذِينَ مِنْ بَعْدِهِمْ",
+    "match": true
+   },
+   {
+    "where": "last line (left page)",
+    "image_reads": "الجنة يرزقون بغير حساب ويا قوم ما لي ادعوكم (no فيها)",
+    "text_has": "الْجَنَّةَ يُرْزَقُونَ بِغَيْرِ حِسَابٍ ۝ وَيَا قَوْمِ مَا لِي أَدْعُوكُمْ",
+    "match": true
+   },
+   {
+    "where": "middle line (right page line 5)",
+    "image_reads": "يوسف من قبل بالبينات فما زلتم في شك مما جاءكم",
+    "text_has": "يُوسُفُ مِنْ قَبْلُ بِالْبَيِّنَاتِ فَمَا زِلْتُمْ فِي شَكٍّ مِمَّا جَاءَكُمْ",
+    "match": true
+   },
+   {
+    "where": "margin notes",
+    "image_reads": "right margin: اني, مقراء; left margin: وصد, red note اثبت الياء وصلا لا وقفا وحذفها ..., يدخلون, نصف, مقراء",
+    "text_has": "إِنِّي, مقراء; وَصُدَّ, اثبت الياء وصلا لا وقفا وحذفها حفص والحلبين, يَدْخُلُونَ, وقف نصف, مقراء",
+    "match": true
+   },
+   {
+    "where": "suspicious: interlinear إنما, left page line 6",
+    "image_reads": "انما written above يا قوم هذه",
+    "text_has": "يَا قَوْمِ <gloss>إِنَّمَا</gloss> هَذِهِ",
+    "match": true
+   }
+  ],
+  "note": "Vocalised Qur'anic naskh (Ghafir 40:31-41) on a two-page opening; matches line for line, one small red marginal note at the right page's lower corner not transcribed.",
+  "batch": "b09"
+ },
+ {
+  "page_id": "695230c6ab34727b1f044797",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "first line",
+    "image_reads": "σπαρμένα κενά, ὥστε μηκέτι παρείσδυσιν ἔχουσι",
+    "text_has": "σπαρμένα κενά, ὥστε μηκέτι παρείσδυσιν ἔχουσιν,",
+    "match": true
+   },
+   {
+    "where": "line 4",
+    "image_reads": "ὥστε μὴ εὔθλαστος εἶναι, χωροῦσα ὅσον κοτύλας ὀκτώ",
+    "text_has": "ὥστε μὴ εὔθλαστος εἶναι, χωροῦσα ὅσον κοτύλας ὀκτώ.",
+    "match": true
+   },
+   {
+    "where": "middle, line 15",
+    "image_reads": "διεκπίπτειν. σκοπῶμεν δὴ τὰ συμβαίνοντα. ὑπαρ-",
+    "text_has": "διεκπίπτειν. σκοπῶμεν δὴ τὰ συμβαίνοντα. ὑπάρ-",
+    "match": true
+   },
+   {
+    "where": "line 17",
+    "image_reads": "ἀγγείοις πᾶσι τοῖς λεγομένοις κενοῖς, τοῦ δὲ ἀέρος",
+    "text_has": "ἀγγείοις πᾶσι τοῖς λεγομένοις κενοῖς, τοῦ δὲ ἀέρος",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "περιοχήν, καὶ μηδενὸς κενοῦ καθάπερ οἴονται τὸ παράπαν",
+    "text_has": "περιοχήν, καὶ μηδενὸς κενοῦ καθάπερ οἴονται τὸ παράπαν",
+    "match": true
+   }
+  ],
+  "note": "20 lines on page, 20 in text. Line 2 opening (text 'οἱ τὰς πιθανοῖς', marked unclear) looks more like 'οἱ τῇ πιθαν...' in the image; small residual slip.",
+  "batch": "b10"
+ },
+ {
+  "page_id": "6993895d74305116d72d16bc",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "first Greek line",
+    "image_reads": "ΜΑΡΤΥΡΙΑΝ· ΚΑΤΑ ΤΟΥ ΙΥ ΟΠΩΣ ΘΑΝΑΤΩΣΟΥΣΙΝ ΑΥΤΟΝ ΚΑΙ ΟΥΧ (gloss testimonium aduersus ihesum ...)",
+    "text_has": "ΜΑΡΤΥΡΙΑΝ· ΚΑΤΑ ΤΟΥ ΙΥ ΟΠΩΣ· ΘΑΝΑΤΩΣΟΥΣΙΝ· ΑΥΤΟΝ· ΚΑΙ· ΟΥΧ",
+    "match": true
+   },
+   {
+    "where": "line 7",
+    "image_reads": "ΑΠΟΚΡΙΝΗ ΤΙ ΟΥΤΟΙ ΣΟΥ ΚΑΤΑΜΑΡΤΥΡΟΥΣΙΝ Ο ΔΕ ΙΣ ΕΣΙ",
+    "text_has": "ΑΠΟΚΡΙΝΗ ΤΙ ΟΥΤΟΙ ΣΟΥ ΚΑΤΑΜΑΡΤΥΡΟΥΣΙΝ· Ο ΔΕ ΙΣ· ΕΣΙ",
+    "match": true
+   },
+   {
+    "where": "middle, line 9",
+    "image_reads": "ΕΞΟΡΚΙΖΩ ΣΕ ΚΑΤΑ ΤΟΥ ΘΥ ΤΟΥ ΖΩΝΤΟΣ ΙΝΑ ΗΜΙΝ ΕΙ (gloss adiuro te per deum uiuum)",
+    "text_has": "ΕΞΟΡΚΙΖΩ ΣΕ· ΚΑΤΑ ΤΟΥ ΘΥ· ΤΟΥ ΖΩΝΤΟΣ· ΙΝΑ ΗΜΙΝ· ΕΙ",
+    "match": true
+   },
+   {
+    "where": "line 15",
+    "image_reads": "ΔΙΕΡΡΗΞΕΝ ΤΑ ΙΜΑΤΙΑ ΑΥΤΟΥ ΛΕΓΩΝ ΟΤΙ ΕΒΛΑΣΦΗ (gloss scidit uestimenta sua dicens quia blasphemauit)",
+    "text_has": "ΔΙΕΡΡΗΞΕΝ· ΤΑ· ΙΜΑΤΙΑ· ΑΥΤΟΥ· ΛΕΓΩΝ· ΟΤΙ· ΕΒΛΑΣΦΗ",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "ΟΙ ΔΕ ΑΠΟΚΡΙΘΕΝΤΕΣ ΕΙΠΟΝ ΕΝΟΧΟΣ ΘΑΝΑΤΟΥ ΕΣΤΙΝ (gloss at illi respondentes dixerunt reus mortis est)",
+    "text_has": "ΟΙ ΔΕ ΑΠΟΚΡΙΘΕΝΤΕΣ· ΕΙΠΟΝ· ΕΝΟΧΟΣ· ΘΑΝΑΤΟΥ· ΕΣΤΙΝ",
+    "match": true
+   }
+  ],
+  "note": "Greek and interlinear Latin both match; header ΚΑΤΑ and folio 118 present. Eusebian marginal numbers only partly legible (marked unclear).",
+  "batch": "b10"
+ },
+ {
+  "page_id": "69938fa45d28b693146d1525",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "col 1 first line",
+    "image_reads": "ΠΟΙΗΣΑΤΕ ΚΑΙ Ο ΛΙΜΟΣ ΗΝ ΕΠΙ",
+    "text_has": "ΠΟΙΗϹΑΤΕ· ΚΑΙ Ο ΛΙΜΟϹ ΗΝ ΕΠΙ",
+    "match": true
+   },
+   {
+    "where": "col 1 middle",
+    "image_reads": "ΕΣΤΙΝ ΣΙΤΟΣ ΕΝ ΑΙΓΥΠΤΩ ΚΑ / ΤΑΒΗΤΕ ΕΚΕΙ ΚΑΙ ΠΡΙΑΣΘΕ Η",
+    "text_has": "ΕϹΤΙΝ ϹΙΤΟϹ ΕΝ ΑΙΓΥΠΤΩ· ΚΑ / ΤΑΒΗΤΕ ΕΚΕΙ ΚΑΙ ΠΡΙΑϹΘΕ Η",
+    "match": true
+   },
+   {
+    "where": "col 1 last line",
+    "image_reads": "ΗΚΑΤΕ; ΟΙ ΔΕ ΕΙΠΑΝ ΕΚ ΓΗΣ",
+    "text_has": "ΗΚΑΤΕ; ΟΙ ΔΕ ΕΙΠΑΝ· ΕΚ ΓΗϹ",
+    "match": true
+   },
+   {
+    "where": "col 2 first line",
+    "image_reads": "ΧΑΝΑΑΝ ΑΓΟΡΑΣΑΙ ΒΡΩΜΑΤΑ",
+    "text_has": "ΧΑΝΑΑΝ ΑΓΟΡΑϹΑΙ ΒΡΩΜΑΤΑ·",
+    "match": true
+   },
+   {
+    "where": "col 2 last line",
+    "image_reads": "ΡΑΣ ΤΡΕΙΣ ΕΙΠΕΝ ΔΕ ΑΥ",
+    "text_has": "ΡΑϹ ΤΡΕΙϹ· ΕΙΠΕΝ ΔΕ ΑΥ",
+    "match": true
+   }
+  ],
+  "note": "Genesis 41:55-42:18 both columns. Bodleian stamp is at top centre, not left as the image-desc box implies (description only).",
+  "batch": "b10"
+ },
+ {
+  "page_id": "69942f35b2f6748db4abfca6",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "first line",
+    "image_reads": "μνημονικοῦ φαντασίαις δηλουμένης. ἀλλ' ὡς",
+    "text_has": "μνημονικοῦ φαντασίαις δηλουμένης. ἀλλ' ὡς",
+    "match": true
+   },
+   {
+    "where": "right margin scholion (majuscule)",
+    "image_reads": "ΤΟΥΤΟ ΦΗΣΙΝ· ΟΤΙ ΤΟ ΛΕΓΟΜΕΝΟΝ ΕΝ ΠΡΟΦΗΤΑΙΣ· ΑΝΑΜΝΗΣΑΙ ΕΝΩΠΙΟΝ ΚΥ· ΟΥΧ ΟΥΤΩΣ ΔΕΙ ΝΟΕΙΝ ... ΑΝΕΠΙΛΗΣΤΟΥ ΠΕΡΙ ΑΥΤΩΝ ΓΝΩΣΕΩΣ",
+    "text_has": "τοῦτο φησὶν· ὅτι τὸ λεγόμενον ἐν προφήταις· ἀναμνῆσαι ἐνώπιον κυρίου· οὐχ οὕτως δεῖ νοεῖν ... ἀνεπιλήστου περὶ αὐτῶν γνώσεως",
+    "match": true
+   },
+   {
+    "where": "middle, initial Κ line",
+    "image_reads": "Καὶ τοῦτο δὲ ἱερῶς ἐννόησον· ὡς ἐπιτεθέντων",
+    "text_has": "Καὶ τοῦτο δὲ ἱερῶς ἐννόησον· ὡς ἐπιτεθέντων",
+    "match": true
+   },
+   {
+    "where": "margin rubric",
+    "image_reads": "ΠΕΡΙ ΤΟΥ ΝΙΨΑΣΘΑΙ ΤΑΣ ΧΕΙΡΑΣ ΚΑΙ ΠΟΤΕ",
+    "text_has": "περὶ τοῦ νίψασθαι τὰς χεῖρας καὶ πότε·",
+    "match": true
+   },
+   {
+    "where": "last body lines",
+    "image_reads": "... τὸ πλῆρες καὶ ὁλόκληρον· / Ὁ ... ἐν τῇ κατὰ νόμον",
+    "text_has": "ὡς τῆς θεοειδείας ἀποσώζων τὸ πλῆρες καὶ ὁλόκληρον· / Ὁ μὲν ἱερὸς λουτὴρ ... ἐν τῆ κατὰ νόμον",
+    "match": true
+   }
+  ],
+  "note": "27 body lines on page and in text. Last two lines are under a water stain; their openings are marked unclear in the text and I could not confirm them. Faded lower-margin scholion is marked illegible in the text (begins ...ἄσχετος καὶ ἀπόλυτος), not a dropped block.",
+  "batch": "b10"
+ },
+ {
+  "page_id": "69942f45b2f6748db4ac0265",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "first line",
+    "image_reads": "τε προσάπτεσθαι ἀνέγκλητον. ἀπὸ τοῦ ἐνδοιάζω τὸ ἀμφι-",
+    "text_has": "τε προσάπτεται ἀνέγκλητον. Ἀπὸ τοῦ ἐνδοιάζω τὸ ἀμφι-",
+    "match": true
+   },
+   {
+    "where": "margin lemma",
+    "image_reads": "ἐπιδοχή (red, left margin)",
+    "text_has": "<margin>ἐπιδοχή</margin>",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "θρόνου δέχεσθαι τοὺς ἐπινίκους· τίθεται δὲ τὸ μὲν ἐπι-",
+    "text_has": "θρόνου δέχεσθαι τοὺς ἐπινίκους· τίθεται δὲ τὸ μὲν ἐπι-",
+    "match": true
+   },
+   {
+    "where": "rubric/second section first line",
+    "image_reads": "ἀρχὴ τοῦ ζ (red); [Ζ]ῶμα καὶ ζώνη· οὐ ζῶσμα· σοφοκλῆς ἐν ἠλέκτρᾳ· καὶ ζῶμα",
+    "text_has": "ἀρχὴ τοῦ ζ; Ζῶμα καὶ ζώνη· οὐ ζῶσμα· σοφοκλῆς ἐν ἠλέκτρᾳ· καὶ ζῶμα",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "καὶ ζήλωσις· ἐκ μέντοι τοῦ ζηλῶ τὸ ζηλοτυπῶ, οὐ ζῆλος",
+    "text_has": "καὶ ζήλωσις· ἐκ μέντοι τοῦ ζηλῶ τὸ ζηλοτυπῶ, οὐ ζῆλος",
+    "match": true
+   }
+  ],
+  "note": "First word read προσάπτεσθαι vs text προσάπτεται (one-syllable slip). Rubricated initials Ζ are unfilled in the image; text supplies them.",
+  "batch": "b10"
+ },
+ {
+  "page_id": "69a5e3d8006a40984221672f",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "first line",
+    "image_reads": "χομαί σου τὴν ἄπληστον ἐπιθυμίαν· καὶ τοῦτόν σοι",
+    "text_has": "χομαί σου τὴν ἄπληστον ἐπιθυμίαν· καὶ τοῦτόν σοι",
+    "match": true
+   },
+   {
+    "where": "line 7",
+    "image_reads": "π(ατ)ρὶ ὁ κ(ύριο)ς ἰ(ησοῦ)ς χ(ριστό)ς· λέγει τοίνυν ὁ κ(ύριο)ς πρὸς τὸν μωσῆν",
+    "text_has": "πατρὶ ὁ κύριος ἰησοῦς χριστός· λέγει τοίνυν ὁ κύριος πρὸς τὸν μωσῆν·",
+    "match": true
+   },
+   {
+    "where": "middle, line 12",
+    "image_reads": "δίδαγμα· καὶ πάλιν ἐν τοῖς ἑξῆς αὐτολεξεί",
+    "text_has": "δίδαγμα· καὶ πάλιν ἐν τοῖς ἑξῆς αὐτολεξεί·",
+    "match": true
+   },
+   {
+    "where": "line 21",
+    "image_reads": "κ(υρίο)υ τοῦ καλοῦντος τὸν π(ατέ)ρα λέγει· συμπορεύθητι",
+    "text_has": "κυρίου τοῦ καλοῦντος τὸν πατέρα λέγει· συμπορεύθητι",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "λέγει· οὐ δούλῳ. ἀλλὰ κ(υρί)ῳ μὲν τῶν πάντων· υἱῷ δὲ",
+    "text_has": "λέγει· οὐ δούλῳ. ἀλλὰ κυρίῳ μὲν τῶν πάντων· υἱῷ δὲ",
+    "match": true
+   }
+  ],
+  "note": "25 lines on page and in text; diplai in left margin rendered as >. Line 4 opening is uncertain in the image (text marks it unclear).",
+  "batch": "b10"
+ },
+ {
+  "page_id": "69b43d48ee0300187dbd17bf",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "first line",
+    "image_reads": "δέον δύνασθαι ῥᾳδίως ἀποκαθαίρεσθαι. ἀλλὰ τὰ προσαγόμενα",
+    "text_has": "δέον δύνασθαι ῥᾳδίως ἀποκαθαίρεσθαι. ἀλλὰ τὰ προσαγόμενα",
+    "match": true
+   },
+   {
+    "where": "line 4",
+    "image_reads": "ἢ ὥσπερ εἰς ὑπηρεσίαν ὀργάνων ψιλῶς ὑποκειμέναις",
+    "text_has": "ἢ ὥσπερ εἰς ὑπηρεσίαν ὀργάνων ψιλῶς ὑποκειμέναις,",
+    "match": true
+   },
+   {
+    "where": "middle, line 11",
+    "image_reads": "οἱ θεοί, καὶ συνάπτονται. οὐκ ἄρα ὡς πρὸς αἰσθητικοὺς ἢ ψυ-",
+    "text_has": "οἱ θεοὶ, καὶ συνάπτονται. οὐκ ἄρα ὡς πρὸς αἰσθητικοὺς, ἢ ψυ-",
+    "match": true
+   },
+   {
+    "where": "right margin + line 14",
+    "image_reads": "28 # in margin; ταύτης τῆς διαιρέσεως ἀποχρώντως ἀντειρήκαμεν· ἔχε-",
+    "text_has": "<margin>28 #</margin> ταύτης τῆς διαιρέσεως ἀποχρώντως ἀντειρήκαμεν· ἔχε-",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "νόματα εἴτε κοινῶς, εἴτε καὶ κατὰ πλειόνων διαφερόν(των)",
+    "text_has": "νόματα εἴτε κοινῶς, εἴτε καὶ κατὰ πλειόνων διαφερόντων.",
+    "match": true
+   }
+  ],
+  "note": "23 lines on page and in text.",
+  "batch": "b10"
+ },
+ {
+  "page_id": "69b52c6d3dd6d94230280406",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "red lemma (first line)",
+    "image_reads": "ἐν δὲ τῇσιν ἡλικίῃσι τοιαῦτα συμβαίνει· τοῖσι μὲν μικροῖσι καὶ νε-",
+    "text_has": "ἐν δὲ τῇσιν ἡλικίῃσι τοιαῦτα συμβαίνει· τοῖσι μὲν μικροῖσι καὶ νε-",
+    "match": true
+   },
+   {
+    "where": "first body line",
+    "image_reads": "Ἐπιμελέστερον ἐξεργάζεται τὰ κατὰ τὰς ἡλικίας, τῶν κατὰ τὰς ὥρας",
+    "text_has": "Ἐπιμελέστερον ἐξεργάζεται τὰ κατὰ τὰς ἡλικίας, τῶν κατὰ τὰς ὥρας",
+    "match": true
+   },
+   {
+    "where": "middle",
+    "image_reads": "τὸ πλῆθος οὗ προσφέρονται γάλακτος· ἀγρυπνίαι δ' αὐτοῖς, οὐ-",
+    "text_has": "τὸ πλῆθος οὗ προσφέρονται γάλακτος· ἀγρυπνίαι δ’ αὐτοῖς, οὐ-",
+    "match": true
+   },
+   {
+    "where": "line near end",
+    "image_reads": "τιθέμενος· ὅτι κατὰ φύσιν μέν ἐστι διὰ τῶν ῥινῶν καὶ ὑπερῴας με-",
+    "text_has": "τιθέμενος· ὅτι κατὰ φύσιν μέν ἐστι διὰ τῶν ῥινῶν καὶ ὑπερῴας με-",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "τοῖς τελείοις ἤδη· παρὰ φύσιν δὲ διὰ τῶν ὤτων· ἀλλὰ τοῖς βρέφεσι",
+    "text_has": "τοῖς τελείοις ἤδη· παρὰ φύσιν δὲ διὰ τῶν ὤτων· ἀλλὰ τοῖς βρέφεσι",
+    "match": true
+   }
+  ],
+  "note": "Red lemma (3 lines) is wrapped in <insert> but is on the page; all body lines present.",
+  "batch": "b10"
+ },
+ {
+  "page_id": "69b52cc7b3537347e51e2fea",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "first line",
+    "image_reads": "ἀπόφασις· ἢ ἐκ μεταθέσεως κατάφασις· ἀλλ' ἡ ἁπλῆ ἀπόφα.",
+    "text_has": "ἀπόφασις· ἢ ἐκ μεταθέσεως κατάφασις· ἀλλ’ ἡ ἁπλῆ ἀπόφα.",
+    "match": true
+   },
+   {
+    "where": "line 5",
+    "image_reads": "ἐπὶ τῶν τοιούτων οὖν τῆς καταφάσεως ψευδοῦς οὔσης· οἷον ὅτι",
+    "text_has": "ἐπὶ τῶν τοιούτων οὖν τῆς καταφάσεως ψευδοῦς οὔσης· οἷον ὅτι",
+    "match": true
+   },
+   {
+    "where": "middle, line 12",
+    "image_reads": "ἐστιν τῆς ἔστιν πᾶς ἀνος λευκός ἡ ἔστιν πᾶς ἀνος οὐ λευκός",
+    "text_has": "ἐστιν τῆς ἔστιν πᾶς ἀνος λευκός ἡ ἔστιν πᾶς ἀνος οὐ λευκός.",
+    "match": true
+   },
+   {
+    "where": "line 20",
+    "image_reads": "ἐξηγητικὸν γὰρ τοῦ προτέρου τὸ δεύτερον ἐπήγαγεν. ὁμοίως δὲ",
+    "text_has": "ἐξηγητικὸν γὰρ τοῦ προτέρου τὸ δεύτερον ἐπήγαγεν. ὁμοίως δὲ",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "θέμενος γὰρ δεῖξαι ὅτι οὐκ εἰσὶ τῶν ἁπλῶν καταφάσεων ἀπο-",
+    "text_has": "θέμενος γὰρ δεῖξαι ὅτι οὐκ εἰσὶ τῶν ἁπλῶν καταφάσεων ἀπο-",
+    "match": true
+   }
+  ],
+  "note": "24 lines on page and in text; folio 132 and 131 at foot present.",
+  "batch": "b10"
+ },
+ {
+  "page_id": "69b52cceb3537347e51e3333",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "first line",
+    "image_reads": "ἰσοδυναμεῖ γὰρ τῷ μὲν ἀνάγκη παντί, τὸ οὐκ ἐνδέχεται οὐ παντί",
+    "text_has": "ἰσοδυναμεῖ γὰρ, τῶ μὲν ἀνάγκη παντὶ, τὸ οὐκ ἐνδέχεται οὐ παντί·",
+    "match": true
+   },
+   {
+    "where": "line 12",
+    "image_reads": "πᾶν ζῶον λογικὸν εἶναι, ἐνδέχεται οὐ πᾶν ζῶον λογικὸν εἶναι",
+    "text_has": "πᾶν ζῶον λογικὸν εἶναι, ἐνδέχεται οὐ πᾶν ζῶον λογικὸν εἶναι.",
+    "match": true
+   },
+   {
+    "where": "red heading",
+    "image_reads": "Κεφάλαιον ε· Τί τὸ οὐ παρὰ τοῦτο",
+    "text_has": "### Κεφάλαιον ε. Τί τὸ οὐ παρὰ τοῦτο.",
+    "match": true
+   },
+   {
+    "where": "middle, chapter 5 last line",
+    "image_reads": "καὶ ποιεῖν τὸ μὴ αἴτιον αἴτιον· τότε οὖν λέγεται τὸ οὐ παρὰ τοῦτο",
+    "text_has": "καὶ ποιεῖν τὸ μὴ αἴτιον αἴτιον· τότε οὖν λέγεται τὸ οὐ παρὰ τοῦτο.",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "δέον ἀποδεῖξαι, καθόλου τις αἰτήσῃ· οἷον ἐπιχειρῶν ὅτι τῶν",
+    "text_has": "δέον ἀποδεῖξαι, καθόλου τις αἰτήση· οἷον ἐπιχειρῶν ὅτι τῶν",
+    "match": true
+   }
+  ],
+  "note": "Both red chapter headings and red initials present; all lines accounted for.",
+  "batch": "b10"
+ },
+ {
+  "page_id": "69920bc6e0a548a13d8856d7",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "col 1 line 1",
+    "image_reads": "ΤΑΣΑΥΤΟΙΣΚΑΙΕΠΙ-",
+    "text_has": "τας αὐτοῖς καὶ ἐπέ-",
+    "match": true
+   },
+   {
+    "where": "col 1 last line",
+    "image_reads": "ΚΑΙΩΜΟΣΕΝΑΥΤΟΙΣ",
+    "text_has": "καὶ ὤμοσεν αὐτοῖς",
+    "match": true
+   },
+   {
+    "where": "col 2 middle",
+    "image_reads": "ΚΑΙΤΙΝΑΣΤΟΥΛΑΟΥ / ΕΘΥΣΕΝΑΥΤΟΥΣΕΙΣ / ΤΟΦΡΕΑΡΤΟΜΕΓΑ",
+    "text_has": "καὶ τινὰς τοῦ λαοῦ / ἔθυσεν αὐτοὺς εἰς / τὸ φρέαρ τὸ μέγα",
+    "match": true
+   },
+   {
+    "where": "col 3 line 6 (nomen sacrum)",
+    "image_reads": "ΕΝΙΣΛ ΚΑΙΕΙΔΕΝΙ-",
+    "text_has": "ἐν Ἰσραήλ· καὶ εἶδεν Ἰ-",
+    "match": true
+   },
+   {
+    "where": "col 4 first and last line",
+    "image_reads": "ΔΡΑΣΙΝΟΛΙΓΟΙΣΙΝΑ ... ΛΑΛΗΣΕΝΥΠΕΡΗΦΑ-",
+    "text_has": "δράσιν ὀλίγοις ἵνα ... λάλησεν ὑπερηφά-",
+    "match": true
+   }
+  ],
+  "note": "Four columns, 48 lines each, line breaks agree. Nomina sacra expanded. Small marginal mark beside col 2 lines 10-11 shown only as '>'.",
+  "batch": "b11"
+ },
+ {
+  "page_id": "6993831b84cf5845c644cdf6",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "[προῖ]κα δὲ οὐδὲν π[corrected, superscript]γίνεται. Ὅ-",
+    "text_has": "προῖκα δὲ οὐδὲν περιγίνεται. Ὅ-",
+    "match": true
+   },
+   {
+    "where": "rubric",
+    "image_reads": "Κεφ. ιη'",
+    "text_has": "Κεφ. ιη'",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "ἴσθι γὰρ, ὡς οὐ ῥᾴδιον καὶ τὴν προ-",
+    "text_has": "ἴσθι γὰρ, ὡς οὐ ῥᾴδιον καὶ τὴν προ-",
+    "match": true
+   },
+   {
+    "where": "margin",
+    "image_reads": "9. (red) and * beside line 5",
+    "text_has": "<margin>9.</margin>, <margin>*</margin>",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "ἁμαρτάνειν, μωρὸς εἶ. θέλεις",
+    "text_has": "ἁμαρτάνειν, μωρὸς εἶ. θέλεις",
+    "match": true
+   }
+  ],
+  "note": "Line 1 has a struck-through word with a superscript correction; the text gives the expected περιγίνεται, which is not what is written letter for letter. Otherwise exact.",
+  "batch": "b11"
+ },
+ {
+  "page_id": "699388e374305116d72d0578",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "καὶ αὗται τῶν πρός τι καθάπερ ἡ μὲν ὑγίεια θερμῶν καὶ ψυχρῶν συμμε-",
+    "text_has": "καὶ αὗται τῶν πρός τι καθάπερ ἡ μὲν ὑγίεια θερμῶν καὶ ψυχρῶν συμμε-",
+    "match": true
+   },
+   {
+    "where": "left margin note",
+    "image_reads": "ἀλλοιώσεως· φανερὸν ὡς οὐκ ἔστιν ὅλ(ως) ... τοῦ σώματος οὔτε δὴ περὶ τὰς",
+    "text_has": "ἀλλοιώσεως· φανερὸν ὡς οὐκ ἔστιν ὅλως / τοῦ σώματος οὔτε δὴ περὶ τὰς",
+    "match": true
+   },
+   {
+    "where": "middle",
+    "image_reads": "καὶ καθίστασθαι τὴν ψυχὴν ἐπιστήμων γίγνεται καὶ φρόνι-",
+    "text_has": "καὶ καθίστασθαι τὴν ψυχὴν ἐπιστήμων γίγνεται καὶ φρόνι-",
+    "match": true
+   },
+   {
+    "where": "third-last line",
+    "image_reads": "κατάστασις· οὐδὲ δὴ τὰ παιδία δύναται μαθεῖν οὐδὲ κρίνειν",
+    "text_has": "κατάστασις· οὐδὲ δὴ τὰ παιδία δύνανται μαθεῖν οὐδὲ κρίνειν",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "ραχὴ περὶ ταῦτα καὶ ἡ κίνησις καθίσταται δὲ καὶ παύεται τῆς",
+    "text_has": "ραχὴ περὶ ταῦτα καὶ ἡ κίνησις καθίσταται δὲ καὶ παύεται τῆς",
+    "match": true
+   }
+  ],
+  "note": "Aristotle, Physics VII.3. Small hand but legible; at most single-letter slips.",
+  "batch": "b11"
+ },
+ {
+  "page_id": "69942f72b2f6748db4ac0f57",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 2",
+    "image_reads": "Βύβλον· τὴν πάπυρ(ον). βρωμᾶσθαι· ὀγκᾶσθαι",
+    "text_has": "Βύβλον· τὴν πάπυρον. βρωμᾶσθαι· ὀγκᾶσθαι",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "Βοηθέοντες· βοηθοῦντ(ες). Βωμολόχοι· πανοῦργοι",
+    "text_has": "Βοηθέοντες· βοηθοῦντες. Βωμολόχοι· πανοῦργοι",
+    "match": true
+   },
+   {
+    "where": "heading",
+    "image_reads": "ἀρχὴ τοῦ Γάμμα (between flourishes)",
+    "text_has": "ἀρχὴ τοῦ Γάμμα",
+    "match": true
+   },
+   {
+    "where": "lower body",
+    "image_reads": "Γαλουχ(εῖ)· γαλακτοτροφ(εῖ)",
+    "text_has": "Γαλουχεῖ· γαλακτοτροφεῖ.",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "[torn] ... πίνω(ν)? · γνωτοί· ἀδελφοί",
+    "text_has": "… πίνω. γνωτοί· ἀδελφοί",
+    "match": true
+   }
+  ],
+  "note": "Heavily abbreviated lexicon hand; line starts lost at the torn edge are marked unclear. Several abbreviation expansions in the text are guesses (marked unclear), e.g. ὁ τὰ μέσα may be ὁ τὰ μέρη.",
+  "batch": "b11"
+ },
+ {
+  "page_id": "69b4c04d978ca9526eda3484",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "τῶν ἀμυήτων ἀφροσύνῃ καὶ ἐβούλοντο ἵνα μὴ",
+    "text_has": "τῶν ἀμυήτων ἀφροσύνῃ καὶ ἐβούλοντο ἵνα μὴ",
+    "match": true
+   },
+   {
+    "where": "middle",
+    "image_reads": "θυΐα τοῦ συνθέματος ἔργον· πόντον γὰρ ἐκάλεσαν",
+    "text_has": "θυΐα τοῦ συνθέματος ἔργον· πόντον γὰρ ἐκάλεσαν",
+    "match": true
+   },
+   {
+    "where": "line 9",
+    "image_reads": "φάτως ἄπον χρήσασθαι ὡς τὸ πέλαγος αὐτοῖς μη-",
+    "text_has": "φάτως ἄπον χρήσασθαι ὡς πελάγους αὐτοῖς μη-",
+    "match": true
+   },
+   {
+    "where": "lower body",
+    "image_reads": "νειαν· τοῦτο οὖν προτίμησαν τῷ τὸ πέλαγος ἐν",
+    "text_has": "νειαν· τοῦτο οὖν προτίμησαν τῷ τὸ πέλαγος ἐν",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "κότως αὐτοῖς τὸ πόντιον προετίμησαν ῥᾶ τὸ δ' οὐ",
+    "text_has": "κότως αὐτοῖς τὸ πόντιον προετίμησαν ῥᾶ τὸ δὲ οὐ",
+    "match": true
+   }
+  ],
+  "note": "Page number 66 matches. Line 9: image seems to read ὡς τὸ πέλαγος where the text has ὡς πελάγους (marked unclear): a small slip.",
+  "batch": "b11"
+ },
+ {
+  "page_id": "69b52c713dd6d942302805a7",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "ἀλθίσκ(ειν)· ὑγιάζ(ειν)· ἄλκαρ· βοήθ(ημα)· ἀλλογνο(ῶν)· ὅπ(ερ)",
+    "text_has": "ἀλθίσκειν· ὑγιάζειν· ἄλκαρ· βοήθημα· ἀλλογνοῶν· ὅπερ καὶ παρα-",
+    "match": true
+   },
+   {
+    "where": "line 5",
+    "image_reads": "ἀλαοί· τυφλοί ὅθεν ... ἀλαῶσαι τὸ τυφλῶσαι· ἁλυκ(όν)· ἁλμυρ(όν)",
+    "text_has": "ἀλαοί· τυφλοί ὅθεν καὶ ἀλαῶσαι τὸ τυφλῶσαι· ἁλυκόν· ἁλμυρόν·",
+    "match": true
+   },
+   {
+    "where": "middle (stained)",
+    "image_reads": "τὰ ἀπὸ τῶν κριθῶν οὕτως καλεῖ(ται)· ἐν γοῦν τῷ πρώτῳ τῶν γυναικ(είων) ἄλ-",
+    "text_has": "τὰ ἀπὸ τῶν κριθῶν οὕτως καλεῖται· ἐν γοῦν τῷ πρώτῳ τῶν γυναικείων ἄλ-",
+    "match": true
+   },
+   {
+    "where": "lower body",
+    "image_reads": "γένος τι μεσπίλων πλεῖστ(ον) ἐν Ἰταλίᾳ γιγν(όμενον) ὡς καὶ Διοσκορίδης λέγει",
+    "text_has": "γένος τι μεσπίλων πλείστων ἐν Ἰταλίᾳ γιγνόμενον ὡς καὶ Διοσκορίδης λέγει·",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "ἀμυδρ(όν)· ἀμέ(ρξαι)· ἀφαιρ(εῖν)? καὶ ἀμέλξαι· ἀμύν(ειν)? ...",
+    "text_has": "ἀμυδρόν· ἀμέρξαι· ἀφελεῖν καὶ ἀμέλξαι· ἀμύνειν· [illegible]",
+    "match": true
+   }
+  ],
+  "note": "Heavily abbreviated Hippocratic glossary under a stain. The stained centre (text lines 21-24) is mostly marked unclear or illegible in the text; I could not confirm those lines, but nothing there looked invented. The five places checked agree.",
+  "batch": "b11"
+ },
+ {
+  "page_id": "69bfcc908ab50eb88e8c545d",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "col 1 line 1",
+    "image_reads": "καὶ ὑμεῖς ζήσεσθαι",
+    "text_has": "και υμείς ζήσεσθαι",
+    "match": true
+   },
+   {
+    "where": "col 1 lines 10-11 (erasure)",
+    "image_reads": "με [erased] ἀγαπηθήσε- / ται ὑπὸ τοῦ πρς μου+",
+    "text_has": "με αγαπηθήσε / ται υπό του πατρός μου+",
+    "match": true
+   },
+   {
+    "where": "red initial section start",
+    "image_reads": "Τῷ καιρῷ ἐκείνῳ ἐπά-",
+    "text_has": "Τω καιρώ εκείνω επά",
+    "match": true
+   },
+   {
+    "where": "col 2 middle",
+    "image_reads": "ναι παρὰ σοί + ἐφανέ-",
+    "text_has": "ναι παρά σοί+ εφανέ",
+    "match": true
+   },
+   {
+    "where": "col 2 last line",
+    "image_reads": "τα ὅσα δέδωκάς μοι",
+    "text_has": "τα όσα δέδωκάς μοι",
+    "match": true
+   }
+  ],
+  "note": "John 14:19-21 / 17:1-7 lectionary. Text uses monotonic accents with breathings omitted; the words and line breaks match.",
+  "batch": "b11"
+ },
+ {
+  "page_id": "69bfcf133047130b1c3beca0",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 2",
+    "image_reads": "μέσην? τῆς ἡλικίας τοῦ χρόνου μακρὸς",
+    "text_has": "μέσην τῆς ἡλικίας τοῦ χρόνου μακρὸς·",
+    "match": true
+   },
+   {
+    "where": "line 6",
+    "image_reads": "ξενον τὸ ἦθος τὸ πρόσωπον του ἀμη-",
+    "text_has": "ξενον τὸ ἦθος τὸ πρόσωπον του ἀμη-",
+    "match": true
+   },
+   {
+    "where": "middle",
+    "image_reads": "ὀμάτια του ὁλόμαυρα χαμογελῶν",
+    "text_has": "ὀμάτια του ὁλόμαυρα χαμογελὸν",
+    "match": true
+   },
+   {
+    "where": "line 13",
+    "image_reads": "ματα καὶ ἤρξατο νὰ στρατεύη",
+    "text_has": "ματα καὶ ἤρξατο νὰ στρατεύη·",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "ξατο νὰ μαθένη πρὸς δὲ καὶ τὸ",
+    "text_has": "ξατο νὰ μαθένη πρὸς δὲ καὶ τὸ",
+    "match": true
+   }
+  ],
+  "note": "Vernacular Greek cursive. Many phrases are honestly marked unclear (e.g. line 1 τὰ εἴδη τοῦ, line 3); the places checked agree. The cross at the top matches.",
+  "batch": "b11"
+ },
+ {
+  "page_id": "69bfcf7f3047130b1c3bf778",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "rubric heading",
+    "image_reads": "+ περὶ παντὸς ῥήματος:-",
+    "text_has": "+ περὶ παντὸς ῥήματος :-",
+    "match": true
+   },
+   {
+    "where": "line 1",
+    "image_reads": "Πᾶν δὴ ῥῆμα, ἢ ἀπὸ φωνήεντος ἄρχεται, ἢ ἀπὸ διφθ(όγγου)",
+    "text_has": "Πᾶν δὴ ῥῆμα, ἢ ἀπὸ φωνήεντος ἄρχεται, ἢ ἀπὸ διφθόγγου",
+    "match": true
+   },
+   {
+    "where": "line 5",
+    "image_reads": "υ· ω, οὐδὲ μὴν τρέπ(εται) ἐν τοῖς παρῳχημ(ένοις)· οἷον",
+    "text_has": "υ· ω, οὐδὲ μὴν τρέπεται ἐν τοῖς παρωχημένοις: οἷον",
+    "match": true
+   },
+   {
+    "where": "table middle",
+    "image_reads": "ὑβρίζω ... ὕβριζον / ὕβρικα ... ὑβρίκειν",
+    "text_has": "ὑβρίζω | ὕβριζον; ὕβρικα | ὑβρίκειν",
+    "match": true
+   },
+   {
+    "where": "last row",
+    "image_reads": "ὠφέληκα  ὠφελήκειν  ὠφέλησα:-",
+    "text_has": "ὠφέληκα | ὠφελήκειν | ὠφέλησα :-",
+    "match": true
+   }
+  ],
+  "note": "The right-column forms and the '+' marks sit slightly offset from their rows in the image; that is only a layout difference.",
+  "batch": "b11"
+ },
+ {
+  "page_id": "69bfcfac3047130b1c3bfe25",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "τῆς ἑαυτοῦ δυνάμεως ἀρχὴ τῶν ὄντων ἐστὶν ὁ θ(εό)ς, οὕτως καὶ διὰ τῆς σο-",
+    "text_has": "τῆς ἑαυτοῦ δυνάμεως ἀρχὴ τῶν ὄντων ἐστὶν ὁ θεὸς, οὕτω καὶ διὰ τῆς σο-",
+    "match": true
+   },
+   {
+    "where": "line 9",
+    "image_reads": "ὁ Γρηγόριος ἐν τῇ τῶν ᾀσμάτων ᾀσμ(άτων) ἐξηγήσει· ὅτι ὁ θ(εὸ)ς ἐν πᾶ-",
+    "text_has": "ὁ Γρηγόριος ἐν τῇ τῶν ᾀσμάτων ᾀσμάτων ἐξηγήσει· ὅτι ὁ θεὸς ἐν πᾶ-",
+    "match": true
+   },
+   {
+    "where": "middle",
+    "image_reads": "ργείας ἀντικείμενον ἐν τῷ ἐνεργοῦντι· ὅπερ ἐστὶν ἴδιον τῶν τῆς λο-",
+    "text_has": "ργείας ἀντικείμενον ἐν τῷ ἐνεργοῦντι· ὅπερ ἐστὶν ἴδιον τῶν τῆς λο-",
+    "match": true
+   },
+   {
+    "where": "lower body",
+    "image_reads": "δειχθήσεται· χάριτι λέγ(εται) εἶναι ἐν τοῖς ἁγίοις· ἐν δὲ τοῖς ἄλλοις πράγ-",
+    "text_has": "δειχθήσεται, χάριτι λέγεται εἶναι ἐν τοῖς ἁγίοις· ἐν δὲ τοῖς ἄλλοις πράγ-",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "ἐνώπιον οὖσιν αὐτοῦ· ὥσπερ εἰ πάντα τὰ ἐν τῇ οἰκίᾳ λέγοιντο",
+    "text_has": "ἐνώπιον οὖσιν αὐτοῦ· ὥσπερ εἰ πάντα τὰ ἐν τῇ οἰκίᾳ λέγοιντο",
+    "match": true
+   }
+  ],
+  "note": "Abbreviated scholarly hand (Greek translation of Aquinas). 25 lines in both. Line 18 'ἀγαπᾷ· καὶ ἀγαπᾷ' may be 'ἀγαπᾷ· ἀγαπᾷ δὲ' in the image: a small slip.",
+  "batch": "b11"
+ },
+ {
+  "page_id": "699382ef84cf5845c644bde7",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "ἔπηξε καὶ γίν(εται) χάλαζα. συμβαί(νει) δὲ τοῦτο ὅτ(αν) ἐλάττων ᾖ ἡ πῆξις",
+    "text_has": "ἔπηξε καὶ γίνεται χάλαζα. συμβαίνει δὲ τοῦτο ὅταν ἐλάττων ᾖ ἡ πῆξις",
+    "match": true
+   },
+   {
+    "where": "line 12",
+    "image_reads": "τὴν ταχυτῆτα τῆς πήξεως, καὶ τὸ προτεθερμάνθαι τὸ ὕδωρ. θᾶττον γὰρ ψύχ(εται)",
+    "text_has": "τὴν ταχυτῆτα τῆς πήξεως, καὶ τὸ προτεθερμάνθαι τὸ ὕδωρ· θᾶττον γὰρ ψύχεται.",
+    "match": true
+   },
+   {
+    "where": "line 17 (middle)",
+    "image_reads": "χώρ(αις) καὶ ταῖς ὥρ(αις) ταῖς ἀλεειναῖς. γίν(εται) δὲ καὶ περὶ τὴν ἀραβίαν καὶ αἰθιο-",
+    "text_has": "χώραις καὶ ταῖς ὥραις ταῖς ἀλεειναῖς. γίνεται δὲ καὶ περὶ τὴν ἀραβίαν καὶ αἰθιο-",
+    "match": true
+   },
+   {
+    "where": "line 21",
+    "image_reads": "δρόσου καὶ νιφετοῦ. καὶ πάχνης καὶ χαλάζης. διὰ τίνα αἰτίαν γίνεται. καὶ τίς",
+    "text_has": "δρόσου καὶ νιφετοῦ. καὶ πάχνης καὶ χαλάζης. διὰ τίνα αἰτίαν γίνεται. καὶ τίς",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "τόπ(ους)· ὅθεν ἂν τυγχάν(ῃ) ῥέ(ων) ἑκάστοτε. παραπλησ(ίως) λέγοντες ὥσπερ ἂν εἴ τ(ις)",
+    "text_has": "τόπους· ὅθεν ἂν τυγχάνῃ ῥέων ἑκάστοτε· παραπλησίως λέγοντες ὥσπερ ἂν εἴ τις",
+    "match": true
+   }
+  ],
+  "note": "31 lines on page, 31 in text; heavy abbreviation expanded plausibly (Arist. Meteor. I.12-II.1). Facing-page margin text correctly excluded.",
+  "batch": "b12"
+ },
+ {
+  "page_id": "6993891e74305116d72d0f7f",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "col 1 line 1-2",
+    "image_reads": "ματικὸς ἐνιαυτὸς / τῆς ἀφέσεως· καὶ",
+    "text_has": "ματικὸς ἐνιαυτὸς / τῆς ἀφέσεως· καὶ",
+    "match": true
+   },
+   {
+    "where": "col 1 last line",
+    "image_reads": "το τὸ γένος· οὕτως",
+    "text_has": "το τὸ γένος· οὕτως",
+    "match": true
+   },
+   {
+    "where": "col 1 middle",
+    "image_reads": "δούλων ἐλευθερίαν· / καὶ κτήσεων ὠνη / τῶν ἀναχώρησιν",
+    "text_has": "δούλων ἐλευθερίαν· / καὶ κτήσεων ὠνη / τῶν ἀναχώρησιν·",
+    "match": true
+   },
+   {
+    "where": "col 2 line 1-3",
+    "image_reads": "ὁ ἑπτὰ τιμώμενος / ἀριθμὸς τὴν τι / μὴν τῆς πεντηκο",
+    "text_has": "ὁ ἑπτὰ τιμώμενος / ἀριθμὸς, τὴν τι / μὴν τῆς πεντηκο",
+    "match": true
+   },
+   {
+    "where": "col 2 last lines (with red initial T)",
+    "image_reads": "Τοῦ ἑπτὰ τιμῆς, πολ / λὰ μὲν τὰ μαρτύρια / ὀλίγα δὲ ἐκ πολλῶν / ἡμῖν ἀρκέσει· ὡς ἑ",
+    "text_has": "Τοῦ ἑπτὰ τιμῆς, πολ / λὰ μὲν τὰ μαρτύρια / ὀλίγα δὲ ἐκ πολλῶν / ἡμῖν ἀρκέσει· ὡς ἑ",
+    "match": true
+   }
+  ],
+  "note": "28 lines per column in both image and text; line breaks follow the leaf.",
+  "batch": "b12"
+ },
+ {
+  "page_id": "69938976ce15387065946ebc",
+  "verdict": "mismatch",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "scholion ζ, line 1",
+    "image_reads": "Οὐ μόνον ὑμῖν τοῖς Κορινθίοις φη(σί), χάρις καὶ εἰρήνη. ἀλλὰ σὺν πᾶ-",
+    "text_has": "Οὐ μόνον ὑμῖν τοῖς Κορινθίοις φησι, χάρις καὶ εἰρήνη. ἀλλὰ σὺν πᾶσι",
+    "match": true
+   },
+   {
+    "where": "main text col, middle",
+    "image_reads": "χάρις ὑμῖν καὶ εἰρήνη ἀπὸ θ(εο)ῦ π(ατ)ρ(ὸ)ς ἡμῶν καὶ κ(υρίο)υ ἰ(ησο)ῦ χ(ριστο)ῦ",
+    "text_has": "χάρις ὑμῖν καὶ εἰρήνη ἀπὸ θεοῦ πατρὸς ἡμῶν καὶ κυρίου ἰησοῦ χριστοῦ",
+    "match": true
+   },
+   {
+    "where": "scholion ιγ (left column)",
+    "image_reads": "Πάλιν τὸ ἐν αὐτῶι. Τουτέστι δι' αὐτοῦ· εἰ δὲ δι' αὐτοῦ ἐπλουτίσθητε. ἐν παντὶ πράγματι.",
+    "text_has": "Πάλιν τὸ ἐν αὐτῶι. Τουτέστι δι' αὐτοῦ· εἰ δὲ δι' αὐτοῦ ἐπλουτίσθητε. ἐν παντὶ πράγματι.",
+    "match": true
+   },
+   {
+    "where": "scholion ιδ, last line",
+    "image_reads": "ἀλλ' ὑμεῖς φη(σί), κατ' ἄμφω ἐπλουτίσθητε. καὶ λόγωι καὶ γνώσει :-",
+    "text_has": "ἀλλ' ὑμεῖς φησι, κατ' ἄμφω ἐπλουτίσθητε. καὶ λόγωι καὶ γνώσει: -",
+    "match": true
+   },
+   {
+    "where": "scholion ιε, third line",
+    "image_reads": "ὅπερ ὑμῖν ἐγένετο. οὐ δι' ἀξίας(?) οἰκείας ἢ τῆς ἔξωθεν σοφίας.",
+    "text_has": "ὅπερ ὑμῖν ἐγένετο. οὐ διὰ <unclear>φιλοσοφίας</unclear> ἢ τῆς ἔξωθεν σοφίας.",
+    "match": false
+   }
+  ],
+  "note": "Otherwise a close read. In scholion ιε the image clearly has a word 'οἰκείας' (οικ + ει-abbreviation + ας) before 'ἢ τῆς ἔξωθεν σοφίας' that the text omits, and the preceding word does not look like 'φιλοσοφίας' (more like δι' ἀξίας); the text flagged it unclear. One-to-two word error, not a block.",
+  "batch": "b12"
+ },
+ {
+  "page_id": "69a5e3d7006a40984221669d",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "left page line 1-2",
+    "image_reads": "ὡρακιάσας. οὐ γὰρ ἐξηνέσχετο / ἰδὼν πίθον καταγνύμενον οἴνου πλέων.",
+    "text_has": "ὡρακιάσας. οὐ γὰρ ἐξηνέσχετο / ἰδὼν πίθον καταγνύμενον οἴνου πλέων.",
+    "match": true
+   },
+   {
+    "where": "left page, τρυ. line",
+    "image_reads": "ὦ φιλτάτη δεῦρ' ἐλθὲ καὶ δός μοι κύσαι.",
+    "text_has": "ὦ φιλτάτη δεῦρ' ἐλθὲ καὶ δός μοι κύσαι.",
+    "match": true
+   },
+   {
+    "where": "left page last line + margin",
+    "image_reads": "[margin κομμάτ(ιον) στίχ(οι) ε'] ἀλλ' ἴθι χαίρων. ἡμεῖς δὲ τέως τάδε τὰ σκεύη παρα(δόντες)",
+    "text_has": "<margin>κομμάτιον στίχοι ε</margin> ἀλλ' ἴθι χαίρων. ἡμεῖς δὲ τέως τάδε τὰ σκεύη παραδόντες",
+    "match": true
+   },
+   {
+    "where": "right page line 1",
+    "image_reads": "τοῖς ἀκολούθοις δῶμεν σώζειν. ὡς εἰώθασι μάλιστα",
+    "text_has": "τοῖς ἀκολούθοις δῶμεν σώζειν. ὡς εἰώθασι μάλιστα",
+    "match": true
+   },
+   {
+    "where": "right page last line",
+    "image_reads": "περὶ τὴν κεφαλήν. φωνὴν δ' εἶχε χαράδρας ὄλεθρον τετοκυίας",
+    "text_has": "περὶ τὴν κεφαλήν. φωνὴν δ' εἶχε χαράδρας ὄλεθρον τετοκυίας",
+    "match": true
+   }
+  ],
+  "note": "Bifolium (Aristophanes, Peace); both pages transcribed as two 'columns'. Also checked 'καὶ πρῶτον μάχομαι πάντων αὐτῷ τῷ καρχαρόδοντι' and the παράβασις margin: match.",
+  "batch": "b12"
+ },
+ {
+  "page_id": "69b3e5b8304c1c6b39509d64",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "היא נכללת בזו ועליה ועל הבינה נאמר ביחד אזכיר",
+    "text_has": "היא נכללת בזו ועליה ועל הבינה נאמר ביחד אזכיר",
+    "match": true
+   },
+   {
+    "where": "line 5",
+    "image_reads": "אור מצוחצח כסא הנוגה צלם אור מזהיר אופן הגדולה",
+    "text_has": "אור מצוחצח כסא הנוגה צלם אור מזהיר אופן הגדולה",
+    "match": true
+   },
+   {
+    "where": "middle line",
+    "image_reads": "ומשכיל על דבר ימצא טוב ואשרי אדם מצא חכמה",
+    "text_has": "ומשכיל על דבר ימצא טוב ואשרי אדם מצא חכמה",
+    "match": true
+   },
+   {
+    "where": "line with enlarged heading תורה",
+    "image_reads": "תחיה בעליה :· תורה תמימה כי",
+    "text_has": "תחיה בעליה :· **תורה** תמימה כי",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "מעשה ויש קורין למדת החסד מעש(ה/ן): חב",
+    "text_has": "מעשה ויש קורין למדת החסד <unclear>מעשה</unclear>: <unclear>חב'</unclear>",
+    "match": true
+   }
+  ],
+  "note": "Residual uncertain readings (all flagged unclear): 'ויתרות' line (image looks more like 'והקרי…'), and 'מעשה ידי קדם' in the penultimate line is hard to confirm. Catchword and margin word present.",
+  "batch": "b12"
+ },
+ {
+  "page_id": "69b3e5fe304c1c6b3950ab74",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "תנועה סבובית שוה לתנועה ישרה או יותר גדולה ממנה או יותר קטנה הנה",
+    "text_has": "תנועה סבובית שוה לתנועה ישרה או יותר גדולה ממנה או יותר קטנה הנה",
+    "match": true
+   },
+   {
+    "where": "line 5",
+    "image_reads": "כלל ויותר מגונה מזה שיהיה העתק שוה להשתנות ויהיה איך שוה לכמה והשוה",
+    "text_has": "כלל ויותר מגונה מזה שיהיה העתק שוה להשתנות ויהיה איך שוה לכמה והשוה",
+    "match": true
+   },
+   {
+    "where": "line 7",
+    "image_reads": "וכאשר היה מבואר שאין כל תנועה תוקש לכל תנועה ולא תיוחס לה בפחות ויתר",
+    "text_has": "וכאשר היה מבואר שאין כל תנועה תוקש לכל תנועה ולא תיוחס לה בפחות ויתר",
+    "match": true
+   },
+   {
+    "where": "line 26",
+    "image_reads": "מים ואויר הנה לא תתחייב בם ההקשה מצד שהנושא מתחלף לא מצד",
+    "text_has": "מים ואויר הנה לא תתחייב בם ההקשה מצד שהנושא מתחלף לא מצד",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "שהכפל והרבוי נאמרים בשתוף ואמנם כאשר היו הדברים נושאיהם אחד",
+    "text_has": "שהכפל והרבוי נאמרים בשתוף ואמנם כאשר היו הדברים נושאיהם אחד",
+    "match": true
+   }
+  ],
+  "note": "27 lines both sides. Single-letter slip: line 23 image 'עם השמות', text '<unclear>עד</unclear> השמות'. Catchword והיו correct.",
+  "batch": "b12"
+ },
+ {
+  "page_id": "69b3e675304c1c6b3950b3d8",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "line 1",
+    "image_reads": "ונטי לן עד דיתב ההוא ברנש לגבי מאריה כדקא יאות וכל צלותא אחרא זכאה ההיא",
+    "text_has": "ונטי לן עד דיתב ההוא ברנש לגבי מאריה כדקא יאות וכל צלותא אחרא זכאה ההיא",
+    "match": true
+   },
+   {
+    "where": "enlarged heading line",
+    "image_reads": "לעילא מהאי פתחא אית פתחא אוחרא דקב\"ה אתיר לה ואתפתח תלת",
+    "text_has": "**לעילא מהאי פתחא** אית פתחא אוחרא דקב\"ה חתיר לה ואתפתח תלת",
+    "match": true
+   },
+   {
+    "where": "enlarged name ססטוהק line",
+    "image_reads": "ססטוהק והאי איהו חיזו ספירא דנציץ לכל",
+    "text_has": "ססטוהק והאי איהו חיזו ספירא דנציץ לכל",
+    "match": true
+   },
+   {
+    "where": "lower middle",
+    "image_reads": "היכלא שביעאה נקיט לן וכד נפקי אינון נשמתין קדישין מגו ההוא היכלא שביעאה",
+    "text_has": "היכלא שביעאה נקיט לן וכד נפקי אינון נשמתין קדישין מגו ההוא היכלא שביעאה",
+    "match": true
+   },
+   {
+    "where": "last line",
+    "image_reads": "כליל דא בדא והאי רוחא איקרי",
+    "text_has": "כליל דא בדא והאי רוחא איקרי",
+    "match": true
+   }
+  ],
+  "note": "Single-letter alef/het slip (אתיר vs חתיר). Line count and enlarged words agree.",
+  "batch": "b12"
+ },
+ {
+  "page_id": "69e7490485f786e884a4d18c",
+  "verdict": "read-matches-image",
+  "wrong_leaf": false,
+  "invented_block": false,
+  "dropped_block": false,
+  "places": [
+   {
+    "where": "right column line 1",
+    "image_reads": "דבירא דקיקין יתיר מן כסף מזקק",
+    "text_has": "דבירא דקיקין יתיר מן כסף מזקק",
+    "match": true
+   },
+   {
+    "where": "right column last line",
+    "image_reads": "ותב יי מרוגזיה ואשרי שכינתיה",
+    "text_has": "ותב יי מרוגזיה ואשרי שכינתיה",
+    "match": true
+   },
+   {
+    "where": "left column line 1",
+    "image_reads": "ביניהון כמלקדמין צרה אלמסך כלילי",
+    "text_has": "ביניהון כמלקדמין׃ צרה אלמסך כלילי",
+    "match": true
+   },
+   {
+    "where": "left column middle",
+    "image_reads": "קטול וסליק זמנא תנינא לרקיעא",
+    "text_has": "קטול וסליק זמנא תנינא לרקיעא",
+    "match": true
+   },
+   {
+    "where": "bottom masorah note",
+    "image_reads": "אשכל ה׳ חס׳ וסימנ׳ בלעדי רק אשר אכלו הנערים ויבא הפליט ויבאו עד נחל אשכול תנ׳ב דפסוקי׳ ויפנו ויעלו ההרה אשכל הכפר",
+    "text_has": "אשכל ה׳ חס׳ וסימנ׳ בלעדי רק אשר אכלו הנערים ויבא הפליט ויבאו עד נחל אשכול תנ׳ב דפסוקי׳ ויפנו ויעלו ההרה אשכל הכפר",
+    "match": true
+   }
+  ],
+  "note": "Left column ends 'לי פי כרום עין גדי׃ / הנך' as on the leaf. Vertical marginal note left as illegible.",
+  "batch": "b12"
+ }
+]

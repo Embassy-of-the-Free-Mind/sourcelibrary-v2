@@ -8,6 +8,7 @@
 // language — the corpus is overwhelmingly translated to English, so `/es` is an
 // honest Spanish gateway into the library, not a promise of Spanish content.
 
+import type { SignInCodeStrings } from '@/components/auth/SignInCodeEntry';
 import type { Locale } from './i18n';
 
 export type HomeLang = Locale;
@@ -25,6 +26,15 @@ export interface HomeStrings {
   sending: string;
   checkEmail: string;
   differentEmail: string;
+  // "Check your email" follow-ups (#77): resend, and the Google shortcut for gmail addresses
+  notThere: string;
+  sendAgain: string;
+  sendAgainIn: (seconds: number) => string;
+  sentAgain: string;
+  rateLimited: string;
+  gmailQuicker: string;
+  // The six-digit code field under "Check your email" (#1757; SignInCodeEntry).
+  signinCode: SignInCodeStrings;
   google: string;
   googleBlockedNote: string;
   emailError: string;
@@ -169,6 +179,22 @@ const en: HomeStrings = {
   sending: 'Sending…',
   checkEmail: 'Check your email. We sent a sign-in link to',
   differentEmail: 'Use a different email',
+  notThere: 'Not there? Look in your spam folder, or send it again.',
+  sendAgain: 'Send the link again',
+  sendAgainIn: (seconds) => `Send the link again (${seconds}s)`,
+  sentAgain: 'Sent again. Use the newest email.',
+  rateLimited: 'Too many sign-in requests from your network in the last hour. Wait a little and try again.',
+  gmailQuicker: 'You use Gmail, so signing in with Google is quicker: one tap, no email to wait for.',
+  signinCode: {
+    intro: 'Or type the 6-digit code from the email here:',
+    submit: 'Sign in',
+    checking: 'Checking…',
+    signingIn: 'Signing you in…',
+    failed: 'That code did not work. Check it, or ask for a new email.',
+    dead: 'That code no longer works. Ask for a new email.',
+    limited: 'Too many tries. Wait a little, or use the button in the email.',
+    error: 'Something went wrong. Try again, or use the button in the email.',
+  },
   google: 'Or continue with Google',
   googleBlockedNote: 'Google sign-in is usually blocked in in-app browsers. Use email above, or open this page in Safari/Chrome.',
   emailError: 'Could not send the sign-in link. Please try again.',
@@ -201,8 +227,8 @@ const en: HomeStrings = {
   collectionsWord: 'collections',
   curatedExhibitions: 'Browse curated exhibitions',
   allCollections: 'All collections',
-  showcaseEyebrow: 'Curated exhibitions',
-  showcaseSubtitle: 'One subject per shelf, a few dozen books each, with a short introduction to what you will find.',
+  showcaseEyebrow: 'By subject',
+  showcaseSubtitle: 'Books grouped by subject, each group with a short introduction.',
   allExhibitions: (n) => `All ${n} exhibitions`,
   featuredCollectionEyebrow: 'Featured Collection',
   exploreCollectionBooks: (n) => `Explore ${n} books`,
@@ -273,6 +299,22 @@ const es: HomeStrings = {
   sending: 'Enviando…',
   checkEmail: 'Revisa tu correo. Enviamos un enlace de acceso a',
   differentEmail: 'Usar otro correo',
+  notThere: '¿No está? Mira en la carpeta de spam, o envíalo de nuevo.',
+  sendAgain: 'Enviar el enlace de nuevo',
+  sendAgainIn: (seconds) => `Enviar el enlace de nuevo (${seconds} s)`,
+  sentAgain: 'Enviado de nuevo. Usa el correo más reciente.',
+  rateLimited: 'Demasiadas solicitudes de acceso desde tu red en la última hora. Espera un poco e inténtalo de nuevo.',
+  gmailQuicker: 'Usas Gmail, así que entrar con Google es más rápido: un toque, sin esperar ningún correo.',
+  signinCode: {
+    intro: 'O escribe aquí el código de 6 cifras del correo:',
+    submit: 'Entrar',
+    checking: 'Comprobando…',
+    signingIn: 'Entrando…',
+    failed: 'Ese código no funcionó. Revísalo o pide un correo nuevo.',
+    dead: 'Ese código ya no funciona. Pide un correo nuevo.',
+    limited: 'Demasiados intentos. Espera un poco o usa el botón del correo.',
+    error: 'Algo salió mal. Inténtalo de nuevo o usa el botón del correo.',
+  },
   google: 'O continúa con Google',
   googleBlockedNote: 'El acceso con Google suele estar bloqueado en navegadores internos. Usa el correo de arriba, o abre esta página en Safari/Chrome.',
   emailError: 'No se pudo enviar el enlace de acceso. Inténtalo de nuevo.',
@@ -305,8 +347,8 @@ const es: HomeStrings = {
   collectionsWord: 'colecciones',
   curatedExhibitions: 'Explorar exposiciones comisariadas',
   allCollections: 'Todas las colecciones',
-  showcaseEyebrow: 'Exposiciones comisariadas',
-  showcaseSubtitle: 'Un tema por estante, unas docenas de libros cada uno, con una breve introducción a lo que contiene.',
+  showcaseEyebrow: 'Por tema',
+  showcaseSubtitle: 'Libros agrupados por tema, cada grupo con una breve introducción.',
   allExhibitions: (n) => `Las ${n} exposiciones`,
   featuredCollectionEyebrow: 'Colección destacada',
   exploreCollectionBooks: (n) => `Explorar ${n} libros`,
@@ -384,6 +426,22 @@ const la: HomeStrings = {
   sending: 'Mittitur…',
   checkEmail: 'Epistulas tuas inspice: nexum ad intrandum misimus ad',
   differentEmail: 'Alia inscriptione utere',
+  notThere: 'Nondum advenit? Inspice capsam epistularum importunarum (spam), aut iterum mitte.',
+  sendAgain: 'Nexum iterum mitte',
+  sendAgainIn: (seconds) => `Nexum iterum mitte (${seconds} s)`,
+  sentAgain: 'Iterum missum. Epistula recentissima utere.',
+  rateLimited: 'Nimis multae petitiones ab hac conexione intra horam. Paulum exspecta et iterum tempta.',
+  gmailQuicker: 'Gmail uteris: aditus per Google celerior est, uno tactu, nulla epistula exspectanda.',
+  signinCode: {
+    intro: 'Aut numerum sex notarum ex epistula hic scribe:',
+    submit: 'Intra',
+    checking: 'Probatur…',
+    signingIn: 'Intras…',
+    failed: 'Hic numerus non valuit. Inspice eum, aut novam epistulam pete.',
+    dead: 'Hic numerus iam non valet. Novam epistulam pete.',
+    limited: 'Nimis multa temptata. Paulum exspecta, aut puga in epistula utere.',
+    error: 'Aliquid erravit. Iterum tempta, aut puga in epistula utere.',
+  },
   google: 'Vel per Google perge',
   googleBlockedNote: 'Aditus per Google in navigatris intra applicationes plerumque impeditur: inscriptione electronica supra utere, vel hanc paginam in Safari aut Chrome aperi.',
   emailError: 'Nexus mitti non potuit. Iterum tempta, quaeso.',
@@ -493,6 +551,22 @@ const nl: HomeStrings = {
   sending: 'Bezig met versturen…',
   checkEmail: 'Kijk in je mail. We hebben een inloglink gestuurd naar',
   differentEmail: 'Een ander e-mailadres gebruiken',
+  notThere: 'Niet ontvangen? Kijk in je spammap, of stuur de link opnieuw.',
+  sendAgain: 'Stuur de link opnieuw',
+  sendAgainIn: (seconds) => `Stuur de link opnieuw (${seconds} s)`,
+  sentAgain: 'Opnieuw verstuurd. Gebruik de nieuwste e-mail.',
+  rateLimited: 'Te veel inlogverzoeken vanaf je netwerk in het afgelopen uur. Wacht even en probeer het opnieuw.',
+  gmailQuicker: 'Je gebruikt Gmail, dus inloggen met Google gaat sneller: één tik, geen e-mail om op te wachten.',
+  signinCode: {
+    intro: 'Of typ hier de 6-cijferige code uit de e-mail:',
+    submit: 'Inloggen',
+    checking: 'Controleren…',
+    signingIn: 'Je wordt ingelogd…',
+    failed: 'Die code werkte niet. Controleer hem, of vraag een nieuwe e-mail aan.',
+    dead: 'Die code werkt niet meer. Vraag een nieuwe e-mail aan.',
+    limited: 'Te veel pogingen. Wacht even, of gebruik de knop in de e-mail.',
+    error: 'Er ging iets mis. Probeer het opnieuw, of gebruik de knop in de e-mail.',
+  },
   google: 'Of ga verder met Google',
   googleBlockedNote: 'Inloggen met Google werkt meestal niet in de browser binnen een app. Gebruik hierboven je e-mailadres, of open deze pagina in Safari/Chrome.',
   emailError: 'De inloglink kon niet worden verstuurd. Probeer het opnieuw.',
@@ -526,8 +600,8 @@ const nl: HomeStrings = {
   collectionsWord: 'collecties',
   curatedExhibitions: 'Bekijk de samengestelde tentoonstellingen',
   allCollections: 'Alle collecties',
-  showcaseEyebrow: 'Samengestelde tentoonstellingen',
-  showcaseSubtitle: 'Eén onderwerp per plank, elk enkele tientallen boeken, met een korte inleiding.',
+  showcaseEyebrow: 'Per onderwerp',
+  showcaseSubtitle: 'Boeken per onderwerp gegroepeerd, elke groep met een korte inleiding.',
   allExhibitions: (n) => `Alle ${n} tentoonstellingen`,
   featuredCollectionEyebrow: 'Uitgelichte collectie',
   exploreCollectionBooks: (n) => `Bekijk ${n} boeken`,
@@ -605,6 +679,22 @@ const zh: HomeStrings = {
   sending: '正在发送…',
   checkEmail: '请查收邮件。我们已将登录链接发送至',
   differentEmail: '使用其他邮箱',
+  notThere: '没收到？请查看垃圾邮件文件夹，或重新发送。',
+  sendAgain: '重新发送链接',
+  sendAgainIn: (seconds) => `重新发送链接（${seconds} 秒）`,
+  sentAgain: '已重新发送，请使用最新的一封邮件。',
+  rateLimited: '过去一小时内你所在网络的登录请求过多，请稍候再试。',
+  gmailQuicker: '你使用的是 Gmail，用 Google 登录更快：一键完成，无需等待邮件。',
+  signinCode: {
+    intro: '或在此输入邮件中的 6 位验证码：',
+    submit: '登录',
+    checking: '正在核对…',
+    signingIn: '正在登录…',
+    failed: '验证码不正确。请检查，或重新发送邮件。',
+    dead: '该验证码已失效。请重新发送邮件。',
+    limited: '尝试次数过多。请稍候，或使用邮件中的按钮。',
+    error: '出了点问题。请重试，或使用邮件中的按钮。',
+  },
   google: '或使用 Google 继续',
   googleBlockedNote: '应用内置浏览器通常会拦截 Google 登录。请使用上方的邮箱登录，或在 Safari/Chrome 中打开此页面。',
   emailError: '登录链接发送失败，请重试。',
@@ -779,7 +869,7 @@ export const LA_COLLECTION_NAMES: Record<string, string> = {
   'alchemists-studio': 'Officina alchemistae',
   'venetian-mystery': 'Mysterium Venetum',
   'art-of-altdorfer-baldung': 'Maleficae et res mirae',
-  'leonardo-drawings': 'Leonardi Vincii codices',
+  'leonardo-drawings': 'Leonardi Vincii delineationes',
 
   // Curated exhibitions (the showcase pool).
   manichaeism: 'Manichaeorum religio',
@@ -886,7 +976,7 @@ export const NL_COLLECTION_NAMES: Record<string, string> = {
   'alchemists-studio': 'De werkplaats van de alchemist',
   'venetian-mystery': 'Het Venetiaanse mysterie',
   'art-of-altdorfer-baldung': 'Hekserij en het onheilspellende',
-  'leonardo-drawings': 'De notitieboeken van Leonardo',
+  'leonardo-drawings': 'Tekeningen van Leonardo',
 
   // Curated exhibitions (the showcase pool).
   manichaeism: 'Manicheïsme',
@@ -1001,7 +1091,7 @@ export const ZH_COLLECTION_NAMES: Record<string, string> = {
   'alchemists-studio': '炼金术士的工作室',
   'venetian-mystery': '威尼斯之谜',
   'art-of-altdorfer-baldung': '巫术与怪异',
-  'leonardo-drawings': '达·芬奇笔记',
+  'leonardo-drawings': '达·芬奇素描',
 
   // Curated exhibitions (the showcase pool).
   manichaeism: '摩尼教',

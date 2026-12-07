@@ -1,0 +1,16 @@
+<scan-quality>good</scan-quality>
+<language>Literary Chinese (hanmun)</language>
+<script>printed</script>
+<page-type>text</page-type>
+<meta>Fold-strip (版心) characters at the left edge are cut off and only partly visible; they are not transcribed.</meta>
+家只在門庭迎待了去則又不離門庭以主送
+客如是雖日有迎送何害於家計不然東西南
+北客至紛然自家輙離出門庭遠迎近接奔走
+不息去而追送亦復如是自家屋舍却無人主
+管被冦賊縱橫打破蕪沒終身不肯回頭來豈
+不爲大哀也耶
+平居無事是涵養本原地頭外儼若思中心主
+一惺惺然時也一念之萌但遏其邪而存其理
+爾一切排遣不得盖無事時固當靜以存養然
+如有所當思而思能主一無走作是乃靜中之
+<vocab>門庭, 迎送, 家計, 冦賊, 平居無事, 涵養, 本原, 儼若思, 主一, 惺惺, 遏邪存理, 靜, 存養, 無走作</vocab>

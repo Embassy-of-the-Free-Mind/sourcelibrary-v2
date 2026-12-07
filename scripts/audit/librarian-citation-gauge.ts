@@ -7,7 +7,7 @@
  * One JSON line per run → /var/log/sourcelibrary/librarian-quality.jsonl; one row appended to the
  * markdown table beside it (librarian-quality.md). Not into the repo: this runs from the shared main
  * checkout, which is git-pulled hourly and must stay clean.
- * ntfy (sourcelibrary-uptime) and a comment on #6946 ONLY on a change of state: the wrong-page rate
+ * ntfy (the alarm topic) and a comment on #6946 ONLY on a change of state: the wrong-page rate
  * 10 points or more above the median of the previous 4 runs (state `high`), or back under it (`ok`).
  *
  * Sampling: threads of type `chat` created in the window; the first human message and the AI reply after
@@ -34,6 +34,7 @@ import { getDb } from '@/lib/mongodb';
 import { findPageLinks } from '@/lib/embassy/citation-pages';
 import { loadSupportPages, resolveBookIds } from '@/lib/embassy/librarian';
 import { judgePacket, tallyLabels } from '../eval/librarian-citations-6946/packet';
+import { ntfyFetch, ntfyUrl } from '../lib/ntfy-send.mjs';
 
 const arg = (name: string, def?: string) => process.argv.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? def;
 const DRY = process.argv.includes('--dry-run');
@@ -43,7 +44,7 @@ const MAX_OPUS_CALLS = 25;
 const PARALLEL = 4;
 const LOG = '/var/log/sourcelibrary/librarian-quality.jsonl';
 const TABLE = '/var/log/sourcelibrary/librarian-quality.md';
-const NTFY = 'https://ntfy.sh/sourcelibrary-uptime';
+const NTFY = ntfyUrl();
 const ISSUE = '6946';
 const RISE = 0.10;
 const TRAILING = 4;
@@ -132,7 +133,7 @@ function judge(packet: string): Promise<Array<{ id: string; label: string }> | n
 }
 
 async function ntfy(title: string, body: string, priority: string) {
-  await fetch(NTFY, { method: 'POST', headers: { Title: title, Priority: priority, Tags: 'books' }, body, signal: AbortSignal.timeout(10000) }).catch(() => {});
+  await ntfyFetch(NTFY, { method: 'POST', headers: { Title: title, Priority: priority, Tags: 'books' }, body, signal: AbortSignal.timeout(10000) }).catch(() => {});
 }
 
 function median(xs: number[]): number | null {

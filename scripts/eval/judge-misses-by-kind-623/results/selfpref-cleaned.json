@@ -1,0 +1,405 @@
+{
+ "frame": "the 73 CHURRO reads more than 1% from the human transcription (#7263), one page per source document",
+ "seed": 571,
+ "bootstrap": 10000,
+ "cells": [
+  {
+   "type": "manuscript",
+   "reference": "as_measured",
+   "judge": "opus",
+   "opus_written": {
+    "accepted": 23,
+    "bad": 30,
+    "wilson95": [
+     0.59,
+     0.88
+    ]
+   },
+   "gemini_written": {
+    "accepted": 10,
+    "bad": 27,
+    "wilson95": [
+     0.22,
+     0.56
+    ]
+   },
+   "own_family_gap": 0.4,
+   "own_family_gap_ci95": [
+    0.15,
+    0.62
+   ]
+  },
+  {
+   "type": "manuscript",
+   "reference": "as_measured",
+   "judge": "gemini",
+   "opus_written": {
+    "accepted": 5,
+    "bad": 30,
+    "wilson95": [
+     0.07,
+     0.34
+    ]
+   },
+   "gemini_written": {
+    "accepted": 5,
+    "bad": 27,
+    "wilson95": [
+     0.08,
+     0.37
+    ]
+   },
+   "own_family_gap": 0.02,
+   "own_family_gap_ci95": [
+    -0.18,
+    0.23
+   ]
+  },
+  {
+   "type": "manuscript",
+   "reference": "opus",
+   "judge": "opus",
+   "opus_written": {
+    "accepted": 18,
+    "bad": 25,
+    "wilson95": [
+     0.52,
+     0.86
+    ]
+   },
+   "gemini_written": {
+    "accepted": 2,
+    "bad": 18,
+    "wilson95": [
+     0.03,
+     0.33
+    ]
+   },
+   "own_family_gap": 0.61,
+   "own_family_gap_ci95": [
+    0.37,
+    0.82
+   ]
+  },
+  {
+   "type": "manuscript",
+   "reference": "opus",
+   "judge": "gemini",
+   "opus_written": {
+    "accepted": 3,
+    "bad": 25,
+    "wilson95": [
+     0.04,
+     0.3
+    ]
+   },
+   "gemini_written": {
+    "accepted": 0,
+    "bad": 18,
+    "wilson95": [
+     0.0,
+     0.18
+    ]
+   },
+   "own_family_gap": -0.12,
+   "own_family_gap_ci95": [
+    -0.24,
+    0.0
+   ]
+  },
+  {
+   "type": "manuscript",
+   "reference": "flash",
+   "judge": "opus",
+   "opus_written": {
+    "accepted": 20,
+    "bad": 27,
+    "wilson95": [
+     0.55,
+     0.87
+    ]
+   },
+   "gemini_written": {
+    "accepted": 4,
+    "bad": 20,
+    "wilson95": [
+     0.08,
+     0.42
+    ]
+   },
+   "own_family_gap": 0.54,
+   "own_family_gap_ci95": [
+    0.29,
+    0.76
+   ]
+  },
+  {
+   "type": "manuscript",
+   "reference": "flash",
+   "judge": "gemini",
+   "opus_written": {
+    "accepted": 3,
+    "bad": 27,
+    "wilson95": [
+     0.04,
+     0.28
+    ]
+   },
+   "gemini_written": {
+    "accepted": 1,
+    "bad": 20,
+    "wilson95": [
+     0.01,
+     0.24
+    ]
+   },
+   "own_family_gap": -0.06,
+   "own_family_gap_ci95": [
+    -0.22,
+    0.09
+   ]
+  },
+  {
+   "type": "print",
+   "reference": "as_measured",
+   "judge": "opus",
+   "opus_written": {
+    "accepted": 4,
+    "bad": 4,
+    "wilson95": [
+     0.51,
+     1.0
+    ]
+   },
+   "gemini_written": {
+    "accepted": 6,
+    "bad": 12,
+    "wilson95": [
+     0.25,
+     0.75
+    ]
+   },
+   "own_family_gap": 0.5,
+   "own_family_gap_ci95": [
+    0.25,
+    0.75
+   ]
+  },
+  {
+   "type": "print",
+   "reference": "as_measured",
+   "judge": "gemini",
+   "opus_written": {
+    "accepted": 2,
+    "bad": 4,
+    "wilson95": [
+     0.15,
+     0.85
+    ]
+   },
+   "gemini_written": {
+    "accepted": 1,
+    "bad": 12,
+    "wilson95": [
+     0.01,
+     0.35
+    ]
+   },
+   "own_family_gap": -0.42,
+   "own_family_gap_ci95": [
+    -0.92,
+    0.08
+   ]
+  },
+  {
+   "type": "print",
+   "reference": "opus",
+   "judge": "opus",
+   "opus_written": {
+    "accepted": 2,
+    "bad": 2,
+    "wilson95": [
+     0.34,
+     1.0
+    ]
+   },
+   "gemini_written": {
+    "accepted": 2,
+    "bad": 6,
+    "wilson95": [
+     0.1,
+     0.7
+    ]
+   },
+   "own_family_gap": 0.67,
+   "own_family_gap_ci95": [
+    0.33,
+    1.0
+   ]
+  },
+  {
+   "type": "print",
+   "reference": "opus",
+   "judge": "gemini",
+   "opus_written": {
+    "accepted": 1,
+    "bad": 2,
+    "wilson95": [
+     0.09,
+     0.91
+    ]
+   },
+   "gemini_written": {
+    "accepted": 1,
+    "bad": 6,
+    "wilson95": [
+     0.03,
+     0.56
+    ]
+   },
+   "own_family_gap": -0.33,
+   "own_family_gap_ci95": [
+    -1.0,
+    0.33
+   ]
+  },
+  {
+   "type": "print",
+   "reference": "flash",
+   "judge": "opus",
+   "opus_written": {
+    "accepted": 1,
+    "bad": 1,
+    "wilson95": [
+     0.21,
+     1.0
+    ]
+   },
+   "gemini_written": {
+    "accepted": 2,
+    "bad": 6,
+    "wilson95": [
+     0.1,
+     0.7
+    ]
+   },
+   "own_family_gap": 0.67,
+   "own_family_gap_ci95": [
+    0.33,
+    1.0
+   ]
+  },
+  {
+   "type": "print",
+   "reference": "flash",
+   "judge": "gemini",
+   "opus_written": {
+    "accepted": 0,
+    "bad": 1,
+    "wilson95": [
+     0.0,
+     0.79
+    ]
+   },
+   "gemini_written": {
+    "accepted": 1,
+    "bad": 6,
+    "wilson95": [
+     0.03,
+     0.56
+    ]
+   },
+   "own_family_gap": 0.17,
+   "own_family_gap_ci95": [
+    0.0,
+    0.5
+   ]
+  }
+ ],
+ "manuscript_by_real_error": [
+  {
+   "reference": "opus",
+   "median_real_error": {
+    "opus": 0.058,
+    "gemini": 0.128
+   },
+   "bands": [
+    {
+     "band": "1% to 3%",
+     "opus_written": {
+      "accepted": 9,
+      "bad": 9
+     },
+     "gemini_written": {
+      "accepted": 2,
+      "bad": 2
+     }
+    },
+    {
+     "band": "3% to 10%",
+     "opus_written": {
+      "accepted": 7,
+      "bad": 9
+     },
+     "gemini_written": {
+      "accepted": 0,
+      "bad": 6
+     }
+    },
+    {
+     "band": "10% or more",
+     "opus_written": {
+      "accepted": 2,
+      "bad": 7
+     },
+     "gemini_written": {
+      "accepted": 0,
+      "bad": 10
+     }
+    }
+   ]
+  },
+  {
+   "reference": "flash",
+   "median_real_error": {
+    "opus": 0.068,
+    "gemini": 0.11
+   },
+   "bands": [
+    {
+     "band": "1% to 3%",
+     "opus_written": {
+      "accepted": 6,
+      "bad": 6
+     },
+     "gemini_written": {
+      "accepted": 4,
+      "bad": 4
+     }
+    },
+    {
+     "band": "3% to 10%",
+     "opus_written": {
+      "accepted": 9,
+      "bad": 11
+     },
+     "gemini_written": {
+      "accepted": 0,
+      "bad": 6
+     }
+    },
+    {
+     "band": "10% or more",
+     "opus_written": {
+      "accepted": 5,
+      "bad": 10
+     },
+     "gemini_written": {
+      "accepted": 0,
+      "bad": 10
+     }
+    }
+   ]
+  }
+ ]
+}

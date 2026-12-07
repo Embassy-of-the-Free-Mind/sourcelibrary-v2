@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse, after } from 'next/server';
 import { createHash } from 'crypto';
 import { getDb } from '@/lib/mongodb';
 import { withAdminAuth } from '@/lib/auth-helpers';
@@ -11,6 +11,7 @@ import { parsePageReport, pageReportMessage } from '@/lib/page-report';
 import { resolveTenantFromRequest } from '@/proxy';
 import { resolveTenantId } from '@/lib/tenant-context';
 import { sisterSite, sisterCorsHeaders } from '@/lib/sister-sites';
+import { sendFeedbackAlert } from '@/lib/feedback-alert';
 
 /**
  * One constant, shared with the `submit_feedback` tool schema that advertises it.
@@ -152,6 +153,9 @@ async function saveFeedback(request: NextRequest): Promise<NextResponse> {
     };
 
     await db.collection('feedback').insertOne(doc);
+    // Tell someone a reader wrote (ntfy alarm topic), after the response is sent.
+    // Outside a request scope (unit tests) after() throws; send inline then.
+    try { after(() => sendFeedbackAlert(doc)); } catch { void sendFeedbackAlert(doc); }
 
     // Upsert a lightweight volunteer record when the user checks "I'd like to help".
     // Full survey (languages, interests) is captured in /welcome or follow-up.

@@ -1,0 +1,10 @@
+# One summary line a day for ustc-links-1779 (#1779), appended to its log. See ustc-links-1779.service.
+[Unit]
+Description=USTC scan-link harvest: daily summary line (#1779)
+
+[Service]
+Type=oneshot
+Slice=sourcelibrary.slice
+WorkingDirectory=/root/sourcelibrary
+Environment=HOME=/root PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/node --env-file=/root/sourcelibrary/.env.production.local scripts/catalog-coverage/ustc-link-sort.mjs daily --run=ustc-links-1779 --hours=24 --log=/root/ustc-links-1779/harvest.log

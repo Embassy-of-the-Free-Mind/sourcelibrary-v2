@@ -1,0 +1,70 @@
+{
+ "checked_by": "Opus 5.5 (job greek-ms-opus-test-1026), by eye: full-resolution crop of the page image beside the read, 2026-11-30",
+ "scope": "the crop covers the top 25-40% of each leaf (21: whole leaf); the rest of each page was not checked line by line",
+ "pages": [
+  {
+   "idx": 21,
+   "page_id": "6ac50cfe0749a01cb816d616",
+   "stratum": ">=1400",
+   "what": "Cod. Truebner 152 (1718), Marian office, large brown hand",
+   "verdict": "faithful, whole leaf",
+   "defects": [
+    "cosmetic: καθεῖλεν for the leaf's καθεῖλε (movable nu added)",
+    "cosmetic: ἕλκει where the leaf has ἕλκοι with ει written above (corrected reading taken, the correction tagged as a gloss)"
+   ],
+   "invented": false
+  },
+  {
+   "idx": 13,
+   "page_id": "699382d984cf5845c644b24c",
+   "stratum": ">=1400",
+   "what": "Cambridge, Homer Odyssey 5.445ff with red glosses (1475)",
+   "verdict": "main text faithful in the crop; red interlinear glosses approximate (e.g. leaf κατέρρεε read as καὶ ἔρρεε) but marked <unclear>",
+   "defects": [
+    "misleads: gloss κατέρρεε → καὶ ἔρρεε (marked unclear)"
+   ],
+   "invented": false
+  },
+  {
+   "idx": 4,
+   "page_id": "6993837f50654cbbe2916d04",
+   "stratum": "<=1150",
+   "what": "Vat. gr. 126, Thucydides 1.140 with scholia (11th c.), heavily abbreviated",
+   "verdict": "faithful in the crop; abbreviations and suspensions expanded correctly; left-margin scholia read",
+   "defects": [],
+   "invented": false
+  },
+  {
+   "idx": 55,
+   "page_id": "6ac512aa0749a01cb81b6fa3",
+   "stratum": "<=1150",
+   "what": "Cod. Pal. graec. 398 (end 9th c.), Strabo excerpts, red-brown hand",
+   "verdict": "NOT faithful on a second look after the judge: line 6 of the leaf reads 'ὅλην ἔχειν· πόλεις τρεῖς', the read has 'ὅλην <unclear>ἐχόντων</unclear> <unclear>τῶν</unclear>'; the first by-eye pass accepted it. Lines 3-5 faithful.",
+   "defects": [
+    "wrong_text (inside <unclear>): πόλεις τρεῖς read as ἐχόντων τῶν, confirmed by eye",
+    "the first by-eye pass missed it: an eye reading at this crop size is lenient on a 9th-c. hand"
+   ],
+   "invented": "misread words inside <unclear> marks"
+  },
+  {
+   "idx": 81,
+   "page_id": "6993899a0f04c37dcfa61ca8",
+   "stratum": "1150-1399",
+   "what": "Laurenziana, Euripides Medea 1251ff (14th c.), two columns read across, oblique photo",
+   "verdict": "faithful; the row-by-row order the read chose is the order of the verses",
+   "defects": [],
+   "invented": false
+  },
+  {
+   "idx": 91,
+   "page_id": "6ac512a10749a01cb81b6881",
+   "stratum": ">=1400",
+   "what": "Cod. Pal. graec. 353 (early 16th c.), Pindar scholia, cursive",
+   "verdict": "faithful in the crop; doubtful names marked <unclear>",
+   "defects": [
+    "cosmetic: the page's lines run together as one paragraph"
+   ],
+   "invented": false
+  }
+ ]
+}

@@ -1,0 +1,339 @@
+{
+ "source": "PostHog EU project 148667, HogQL query API",
+ "exported": "2026-11-23",
+ "range": {
+  "from": "2026-03-01",
+  "to_exclusive": "2026-11-24"
+ },
+ "note": "Count of every event type by month, all hosts. Shows what PostHog recorded and from when.",
+ "reader_like": "device type Mobile, or a referring domain other than none and our own (the PH_READER rule in scripts/analytics/snapshot-metrics.mjs). Pageviews outside it are mostly automated desktop loads.",
+ "query": "select formatDateTime(toStartOfMonth(timestamp), '%Y-%m') ym, event, count() events from events where timestamp >= '2026-03-01' and timestamp < '2026-11-24' group by ym, event order by ym, events desc limit 5000",
+ "row_count": 65,
+ "rows": [
+  {
+   "ym": "2026-03",
+   "event": "$autocapture",
+   "events": 962
+  },
+  {
+   "ym": "2026-03",
+   "event": "$pageview",
+   "events": 281
+  },
+  {
+   "ym": "2026-03",
+   "event": "$pageleave",
+   "events": 227
+  },
+  {
+   "ym": "2026-03",
+   "event": "$rageclick",
+   "events": 12
+  },
+  {
+   "ym": "2026-04",
+   "event": "$autocapture",
+   "events": 7168
+  },
+  {
+   "ym": "2026-04",
+   "event": "$pageview",
+   "events": 2515
+  },
+  {
+   "ym": "2026-04",
+   "event": "$pageleave",
+   "events": 2473
+  },
+  {
+   "ym": "2026-04",
+   "event": "$rageclick",
+   "events": 91
+  },
+  {
+   "ym": "2026-05",
+   "event": "$autocapture",
+   "events": 9
+  },
+  {
+   "ym": "2026-05",
+   "event": "$pageview",
+   "events": 9
+  },
+  {
+   "ym": "2026-05",
+   "event": "$pageleave",
+   "events": 7
+  },
+  {
+   "ym": "2026-06",
+   "event": "$autocapture",
+   "events": 184248
+  },
+  {
+   "ym": "2026-06",
+   "event": "$pageview",
+   "events": 72727
+  },
+  {
+   "ym": "2026-06",
+   "event": "$web_vitals",
+   "events": 52744
+  },
+  {
+   "ym": "2026-06",
+   "event": "$pageleave",
+   "events": 21250
+  },
+  {
+   "ym": "2026-06",
+   "event": "$opt_in",
+   "events": 16757
+  },
+  {
+   "ym": "2026-06",
+   "event": "$set",
+   "events": 8526
+  },
+  {
+   "ym": "2026-06",
+   "event": "$exception",
+   "events": 6300
+  },
+  {
+   "ym": "2026-06",
+   "event": "$identify",
+   "events": 2453
+  },
+  {
+   "ym": "2026-06",
+   "event": "$rageclick",
+   "events": 2165
+  },
+  {
+   "ym": "2026-07",
+   "event": "$pageview",
+   "events": 714725
+  },
+  {
+   "ym": "2026-07",
+   "event": "$autocapture",
+   "events": 214704
+  },
+  {
+   "ym": "2026-07",
+   "event": "$web_vitals",
+   "events": 89003
+  },
+  {
+   "ym": "2026-07",
+   "event": "$pageleave",
+   "events": 62086
+  },
+  {
+   "ym": "2026-07",
+   "event": "$opt_in",
+   "events": 22901
+  },
+  {
+   "ym": "2026-07",
+   "event": "$exception",
+   "events": 15575
+  },
+  {
+   "ym": "2026-07",
+   "event": "$set",
+   "events": 12100
+  },
+  {
+   "ym": "2026-07",
+   "event": "$rageclick",
+   "events": 3530
+  },
+  {
+   "ym": "2026-07",
+   "event": "$identify",
+   "events": 1895
+  },
+  {
+   "ym": "2026-08",
+   "event": "$pageview",
+   "events": 558896
+  },
+  {
+   "ym": "2026-08",
+   "event": "$autocapture",
+   "events": 214768
+  },
+  {
+   "ym": "2026-08",
+   "event": "$web_vitals",
+   "events": 74845
+  },
+  {
+   "ym": "2026-08",
+   "event": "$pageleave",
+   "events": 26182
+  },
+  {
+   "ym": "2026-08",
+   "event": "$opt_in",
+   "events": 15759
+  },
+  {
+   "ym": "2026-08",
+   "event": "$exception",
+   "events": 9074
+  },
+  {
+   "ym": "2026-08",
+   "event": "$set",
+   "events": 8317
+  },
+  {
+   "ym": "2026-08",
+   "event": "$rageclick",
+   "events": 4127
+  },
+  {
+   "ym": "2026-08",
+   "event": "$identify",
+   "events": 1609
+  },
+  {
+   "ym": "2026-09",
+   "event": "$pageview",
+   "events": 189859
+  },
+  {
+   "ym": "2026-09",
+   "event": "$autocapture",
+   "events": 141018
+  },
+  {
+   "ym": "2026-09",
+   "event": "$web_vitals",
+   "events": 35656
+  },
+  {
+   "ym": "2026-09",
+   "event": "$pageleave",
+   "events": 28168
+  },
+  {
+   "ym": "2026-09",
+   "event": "$opt_in",
+   "events": 10220
+  },
+  {
+   "ym": "2026-09",
+   "event": "$exception",
+   "events": 8830
+  },
+  {
+   "ym": "2026-09",
+   "event": "$set",
+   "events": 4372
+  },
+  {
+   "ym": "2026-09",
+   "event": "$rageclick",
+   "events": 2933
+  },
+  {
+   "ym": "2026-09",
+   "event": "$identify",
+   "events": 1921
+  },
+  {
+   "ym": "2026-10",
+   "event": "$autocapture",
+   "events": 222068
+  },
+  {
+   "ym": "2026-10",
+   "event": "$pageview",
+   "events": 105557
+  },
+  {
+   "ym": "2026-10",
+   "event": "$web_vitals",
+   "events": 63188
+  },
+  {
+   "ym": "2026-10",
+   "event": "$pageleave",
+   "events": 57896
+  },
+  {
+   "ym": "2026-10",
+   "event": "$opt_in",
+   "events": 15163
+  },
+  {
+   "ym": "2026-10",
+   "event": "$set",
+   "events": 5859
+  },
+  {
+   "ym": "2026-10",
+   "event": "$rageclick",
+   "events": 5187
+  },
+  {
+   "ym": "2026-10",
+   "event": "$exception",
+   "events": 4052
+  },
+  {
+   "ym": "2026-10",
+   "event": "$identify",
+   "events": 3423
+  },
+  {
+   "ym": "2026-11",
+   "event": "$autocapture",
+   "events": 355016
+  },
+  {
+   "ym": "2026-11",
+   "event": "$web_vitals",
+   "events": 162871
+  },
+  {
+   "ym": "2026-11",
+   "event": "$pageview",
+   "events": 107280
+  },
+  {
+   "ym": "2026-11",
+   "event": "$pageleave",
+   "events": 60670
+  },
+  {
+   "ym": "2026-11",
+   "event": "$exception",
+   "events": 18587
+  },
+  {
+   "ym": "2026-11",
+   "event": "$set",
+   "events": 10183
+  },
+  {
+   "ym": "2026-11",
+   "event": "$rageclick",
+   "events": 9059
+  },
+  {
+   "ym": "2026-11",
+   "event": "$identify",
+   "events": 6415
+  },
+  {
+   "ym": "2026-11",
+   "event": "$opt_in",
+   "events": 6327
+  }
+ ]
+}

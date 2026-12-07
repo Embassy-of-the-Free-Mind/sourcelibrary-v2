@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Camera, Upload, Loader2, ExternalLink, Check } from 'lucide-react';
 import SiteHeader from '@/components/layout/SiteHeader';
 import { bookUrl } from '@/lib/slugify';
+import { linkHost } from '@/lib/embassy/allowed-urls';
 
 interface Match {
   id: string;
@@ -844,17 +845,25 @@ export default function IdentifyPage() {
                 <div className="pt-3 border-t border-border-light">
                   <h3 className="text-xs uppercase tracking-wider text-muted mb-1 flex items-center gap-2">Sources <ProvenanceChip kind="web-check" /></h3>
                   <div className="space-y-1">
-                    {result.identification.web_sources.map((src, i) => (
-                      <a
-                        key={i}
-                        href={src.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block text-xs text-blue-700 hover:text-blue-900 hover:underline truncate"
-                      >
-                        {src.title || src.url}
-                      </a>
-                    ))}
+                    {result.identification.web_sources.map((src, i) => {
+                      // The host is always shown, and only an http(s) address
+                      // is a link (v3#636).
+                      const host = linkHost(src.url);
+                      const label = src.title && src.title !== src.url ? src.title : host ?? 'source';
+                      return /^https?:\/\//i.test(src.url || '') ? (
+                        <a
+                          key={i}
+                          href={src.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="block text-xs text-blue-700 hover:text-blue-900 hover:underline truncate"
+                        >
+                          {label}{host && label !== host && <span className="text-muted"> ({host})</span>}
+                        </a>
+                      ) : (
+                        <span key={i} className="block text-xs text-muted truncate">{label}</span>
+                      );
+                    })}
                   </div>
                 </div>
               )}

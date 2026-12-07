@@ -61,7 +61,7 @@ async function waitForReadCount(bookId: string, tenantId: string, expected: numb
   const db = getTestDb();
   // The counter update is fire-and-forget after the response. 1.5 s timed out on a loaded gex45 runner
   // (load ~40, PR #299 shard 3/3, 2026-11-13); polling returns as soon as it lands, so a passing run is no slower.
-  const timeoutMs = 15_000;
+  const timeoutMs = process.env.CI ? 90_000 : 15_000;
   const intervalMs = 50;
   const start = Date.now();
 

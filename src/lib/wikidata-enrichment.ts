@@ -31,6 +31,7 @@
  *    (cron-side) re-checks them later in case Wikidata gains the data.
  */
 
+import { outboundFetch } from '@/lib/outbound-fetch';
 import type { Db, ObjectId } from 'mongodb';
 
 export interface EnrichableEntity {
@@ -71,7 +72,7 @@ async function resolveCommonsPortrait(filename: string): Promise<string | null> 
     `&titles=${encodeURIComponent(`File:${filename}`)}` +
     `&prop=imageinfo&iiprop=url&iiurlwidth=300`;
   try {
-    const res = await fetch(url, { cache: 'no-store' });
+    const res = await outboundFetch(url, { cache: 'no-store' });
     if (!res.ok) return null;
     const data = await res.json();
     const pages = data?.query?.pages;
@@ -100,7 +101,7 @@ export async function enrichEntity(
 
   if (entity.wikidata_id) {
     try {
-      const res = await fetch(
+      const res = await outboundFetch(
         `https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${entity.wikidata_id}&props=claims&format=json`,
         { cache: 'no-store' },
       );

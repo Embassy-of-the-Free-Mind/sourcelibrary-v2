@@ -54,8 +54,18 @@ export const POST = withAdminAuth(async (request: NextRequest) => {
     // Send the broadcast
     await resend.broadcasts.send(broadcast.data.id);
 
-    // Get subscriber count for record
-    const subscriberCount = await db.collection('beta_subscribers').countDocuments();
+    // Recipients for the record: the audience's contacts that are not flagged
+    // unsubscribed, which is who Resend sends to. (Until #77 this stored the
+    // size of `beta_subscribers`, 17 rows, against an audience of thousands.)
+    // Null when the list cannot be read: an unknown count, not a zero.
+    let subscriberCount: number | null = null;
+    try {
+      const contacts = await resend.contacts.list({ audienceId: RESEND_AUDIENCE_ID });
+      const rows = contacts.data?.data;
+      if (Array.isArray(rows)) subscriberCount = rows.filter((c) => !c.unsubscribed).length;
+    } catch {
+      subscriberCount = null;
+    }
 
     // Mark as sent
     await db.collection('email_drafts').updateOne(

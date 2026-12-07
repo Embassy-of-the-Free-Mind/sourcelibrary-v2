@@ -21,8 +21,9 @@ import {
   // eslint-disable-next-line @typescript-eslint/ban-ts-comment
   // @ts-ignore — plain-JS module, no declarations
 } from '../../scripts/lib/translate-core.mjs';
-import { translateEngineFor, validateTranslationTable, prefixRegex, translateLaneForBook, tableRowFor, cliBookFilter, CLI_TRANSLATE_LANES } from '../../scripts/lib/translation-routing.mjs';
+import { translateEngineFor, validateTranslationTable, prefixRegex, translateLaneForBook, tableRowFor, cliBookFilter, CLI_TRANSLATE_LANES, AGY_TRANSLATE_ENGINE } from '../../scripts/lib/translation-routing.mjs';
 import { getTranslateModelForBook as getTranslateModelForBookTs } from '../../src/lib/types/ai-models';
+import { AGY_BULK_DEFAULT } from '../../scripts/lib/agy-bulk-model.mjs';
 
 type Row = { id: string };
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
@@ -138,7 +139,7 @@ describe('Translation: both routers read translation-routing-table.json', () => 
   it('the live table sends Greek to its own agy cli row; the rest of flash-measured reaches agy by the catch-all', () => {
     const t = TRANSLATION_ROUTING_TABLE;
     for (const language of ['Greek', 'Ancient Greek', 'Greek, Latin']) {
-      expect(translateLaneForBook(t, { language })).toMatchObject({ channel: 'cli', engine: 'gemini-3.8-flash+agy-cli', row: { id: 'greek-cli-gemini38' } });
+      expect(translateLaneForBook(t, { language })).toMatchObject({ channel: 'cli', engine: AGY_TRANSLATE_ENGINE, row: { id: 'greek-cli-gemini38' } });
       expect(translateEngineFor(t, { language })).toBe(MODEL_LITE);
     }
     for (const language of ['Hebrew', 'Arabic', 'Sanskrit']) expect(translateLaneForBook(t, { language })).toMatchObject({ channel: 'cli', row: { id: 'flash-measured-cli-agy', per_call: 4 } });
@@ -171,7 +172,7 @@ describe('Translation: both routers read translation-routing-table.json', () => 
   it('the live table sends Latin, German, Italian and French to agy@4, and leaves BPH and the Batch engine alone', () => {
     const t = TRANSLATION_ROUTING_TABLE;
     for (const [language, id] of [['Latin', 'latin-cli-agy4'], ['German, Latin', 'german-cli-agy4'], ['Italian', 'italian-cli-agy4'], ['French', 'french-cli-agy4'], ['Latin-German', 'latin-cli-agy4']]) {
-      expect(translateLaneForBook(t, { language })).toMatchObject({ channel: 'cli', engine: 'gemini-3.8-flash+agy-cli', row: { id, per_call: 4 } });
+      expect(translateLaneForBook(t, { language })).toMatchObject({ channel: 'cli', engine: AGY_TRANSLATE_ENGINE, row: { id, per_call: 4 } });
       expect(translateEngineFor(t, { language })).toBe(MODEL_LITE);
     }
     // #8399, v3#104: the seam pass (with edits to the page before the block) is on where it passed its test (Latin, German,
@@ -192,10 +193,12 @@ describe('Translation: both routers read translation-routing-table.json', () => 
 
   it('unless.providers and per_call are validated', () => {
     const v = (row: Record<string, unknown>) => () => validateTranslationTable(withCli(row), [MODEL_FLASH, MODEL_LITE]);
-    const agy = { engine: 'gemini-3.8-flash+agy-cli' };
+    const agy = { engine: AGY_TRANSLATE_ENGINE };
     expect(v(cliRow({ unless: { providers: [] } }))).toThrow(/providers/);
     expect(v(cliRow({ unless: { providers: ['bph'] } }))).not.toThrow();
     expect(v(cliRow({ ...agy, per_call: 4 }))).not.toThrow();
+    // v3 #1472: the 3.8 Flash engine id is retired with its model; a row naming it would run nothing
+    expect(v(cliRow({ engine: 'gemini-3.8-flash+agy-cli' }))).toThrow(/a cli lane runs only/);
     // #8399: seam_pass rides on a per_call row only, as true or 'edit-before'
     expect(v(cliRow({ ...agy, per_call: 4, seam_pass: true }))).not.toThrow();
     expect(v(cliRow({ ...agy, per_call: 4, seam_pass: 'edit-before' }))).not.toThrow();
@@ -217,7 +220,7 @@ describe('Translation: both routers read translation-routing-table.json', () => 
     const t = TRANSLATION_ROUTING_TABLE;
     const a = readerArgs(translateLaneForBook(t, { language: 'Latin' }), { ids: 'i.json', dir: 'd', job: 'j' }) as string[];
     expect(path.relative(ROOT, a[0])).toBe('scripts/batch/claude-translate.mjs');
-    expect(a).toEqual(expect.arrayContaining(['read', '--cli=agy', '--per-call=4', '--model=gemini-3.8-flash-low', '--job=j']));
+    expect(a).toEqual(expect.arrayContaining(['read', '--cli=agy', '--per-call=4', `--model=${AGY_BULK_DEFAULT}`, '--job=j']));
     const g = readerArgs(translateLaneForBook(t, { language: 'Greek' }), { ids: 'i.json', dir: 'd', job: 'j' }) as string[];
     expect(path.relative(ROOT, g[0])).toBe('scripts/batch/cli-translate.mjs');
     expect(g.some((x) => x.startsWith('--per-call'))).toBe(false);

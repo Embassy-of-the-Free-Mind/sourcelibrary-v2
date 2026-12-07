@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseNavQuery, rankNavMatches, sitePageSnippet, NAV_MIN_COVERAGE, type NavCandidate } from '@/lib/search/site-nav';
+import { navSurname, orderAuthorsByLiveBooks, parseNavQuery, rankNavMatches, sitePageSnippet, NAV_MIN_COVERAGE, type NavCandidate } from '@/lib/search/site-nav';
 
 describe('sitePageSnippet', () => {
   it('prints link text, not markdown', () => {
@@ -95,5 +95,69 @@ describe('rankNavMatches', () => {
 
   it('keeps a query that is only a type word', () => {
     expect(parseNavQuery('collections')).toEqual({ tokens: ['collection'], bare: [], types: null });
+  });
+});
+
+// #1755: a reader typed "alberti" and was offered Valentin, Michael and Salomon
+// Alberti, not Leon Battista Alberti, whose books she was looking for. "alberti"
+// covers a third of his three-word name and fell under NAV_MIN_COVERAGE; among
+// the bearers who passed, the order came from a stale book_count snapshot.
+describe('a surname names its bearer (#1755)', () => {
+  const ALBERTIS: NavCandidate[] = [
+    page('/author/leon-battista-alberti', ['Leon Battista Alberti', 'Alberti, Leon Battista'], 'author', 5),
+    page('/author/valentin-alberti', ['Valentin Alberti'], 'author', 13),
+    page('/author/alberti-michael', ['Alberti, Michael'], 'author', 4),
+    page('/author/alberti-salomon', ['Alberti, Salomon'], 'author', 1),
+  ];
+
+  it('offers an author whose name is longer than two words', () => {
+    const urls = rankNavMatches('alberti', ALBERTIS, 10).map(m => m.candidate.url);
+    expect(urls).toContain('/author/leon-battista-alberti');
+    expect(rankNavMatches('Alberti', ALBERTIS, 10).find(m => m.candidate.url === '/author/leon-battista-alberti')?.coverage)
+      .toBe(NAV_MIN_COVERAGE);
+  });
+
+  it('only the surname: a forename or a middle name is not one', () => {
+    expect(rankNavMatches('battista', ALBERTIS, 10)).toEqual([]);
+    expect(rankNavMatches('leon', ALBERTIS, 10)).toEqual([]);
+  });
+
+  it('only for author pages, and only for a one-word query', () => {
+    const essay = page('/articles/x', ['On Leon Battista Alberti and the Column'], 'blog');
+    expect(rankNavMatches('alberti', [essay], 10)).toEqual([]);
+    expect(rankNavMatches('valentin alberti', ALBERTIS, 10).map(m => m.candidate.url)).toEqual(['/author/valentin-alberti']);
+  });
+
+  it('never outranks a page the query names more fully', () => {
+    const exact = page('/collections/alberti', ['Alberti'], 'collection', 0);
+    expect(rankNavMatches('alberti', [...ALBERTIS, exact], 3).map(m => m.candidate.url)).toEqual(['/collections/alberti']);
+  });
+
+  it('navSurname reads both name orders and refuses a one-word name', () => {
+    expect(navSurname('Leon Battista Alberti')).toBe('alberti');
+    expect(navSurname('Alberti, Leon Battista')).toBe('alberti');
+    expect(navSurname('Aristotle')).toBeNull();
+  });
+
+  it('orders equal bearers by the books they have now, then cuts to the slots', () => {
+    const matches = rankNavMatches('alberti', ALBERTIS, 10).map(m => ({ ...m.candidate, coverage: m.coverage }));
+    // The snapshot order puts Valentin (13) first and Leon Battista (5) third.
+    expect(matches.map(m => m.url).indexOf('/author/leon-battista-alberti')).toBeGreaterThan(0);
+    const live = new Map([
+      ['/author/leon-battista-alberti', 18], ['/author/valentin-alberti', 1],
+      ['/author/alberti-michael', 7], ['/author/alberti-salomon', 2],
+    ]);
+    expect(orderAuthorsByLiveBooks(matches, live, 3).map(m => m.url))
+      .toEqual(['/author/leon-battista-alberti', '/author/alberti-michael', '/author/alberti-salomon']);
+  });
+
+  it('leaves pages and tools in their slots, and the stored order when counts are missing', () => {
+    const rows = [
+      { url: '/timeline', page_type: 'page' as const, coverage: 1 },
+      { url: '/author/a', page_type: 'author' as const, coverage: 0.5 },
+      { url: '/author/b', page_type: 'author' as const, coverage: 0.5 },
+    ];
+    expect(orderAuthorsByLiveBooks(rows, new Map([['/author/b', 3]])).map(r => r.url)).toEqual(['/timeline', '/author/b', '/author/a']);
+    expect(orderAuthorsByLiveBooks(rows, new Map()).map(r => r.url)).toEqual(['/timeline', '/author/a', '/author/b']);
   });
 });

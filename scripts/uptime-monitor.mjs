@@ -19,7 +19,7 @@
 import { MongoClient } from 'mongodb';
 import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { ntfyPost } from './lib/ntfy-send.mjs';
+import { ntfyPost, ntfyUrl } from './lib/ntfy-send.mjs';
 
 // ---------------------------------------------------------------------------
 // Config
@@ -52,10 +52,43 @@ const ENDPOINTS = [
     latencySloMs: 2500,
     checkBody: true,
   },
+
+  // thenaturelibrary.org (#1815): served by small-web-1 behind Cloudflare since 2026-12-03 (#774).
+  // Its zone is on Cloudflare's free plan, whose Bot Fight Mode challenges this box (403 `cf-mitigated:
+  // challenge`) and cannot be skipped by any custom rule; only an IP Access allow rule would exempt us.
+  // So the two pages are read through the staging name in our own zone, which Caddy sends to the SAME
+  // Next process (reverse_proxy localhost:3000), the way the probes above use *.vercel.app. The public
+  // name is probed on robots.txt, which the challenge spares: that leg covers DNS, the zone, the edge
+  // and Caddy on thenaturelibrary.org itself. A marker, not a 200: a challenge or an error page that
+  // answers 200 still counts as down. If the zone moves back to Vercel (the #774 undo), nature_public
+  // fails on its x-origin check by design; change or drop it with the move.
+  {
+    name: 'nature_home',
+    site: 'Nature Library',
+    url: 'https://nature-staging.sourcelibrary.org/',
+    bodyMarker: '<title>The Nature Library',
+    checkBody: true,
+  },
+  {
+    name: 'nature_taxon',
+    site: 'Nature Library',
+    url: 'https://nature-staging.sourcelibrary.org/taxon/6930',
+    bodyMarker: 'Anas platyrhynchos',
+    checkBody: true,
+  },
+  {
+    name: 'nature_public',
+    site: 'Nature Library',
+    // robots.txt is edge-cacheable for 4 h; a fresh query string each run makes the edge ask the box.
+    url: 'https://thenaturelibrary.org/robots.txt',
+    cacheBust: true,
+    bodyMarker: 'Sitemap: https://thenaturelibrary.org/sitemap.xml',
+    expectHeader: ['x-origin', 'small-web'],
+  },
 ];
 
 const TIMEOUT_MS = 30_000;
-const NTFY_TOPIC = 'https://ntfy.sh/sourcelibrary-uptime';
+const NTFY_TOPIC = ntfyUrl();
 // How long to suppress repeat alerts for the same endpoint (1 hour)
 const ALERT_COOLDOWN_MS = 60 * 60 * 1000;
 // Warm response threshold below which we send a recovery notification (headroom under 1000ms SLO)
@@ -104,6 +137,27 @@ export function detectStreamedRenderError(body) {
   return null;
 }
 
+/**
+ * Judge a single-shot answer for endpoints that declare what a working page looks like
+ * (bodyMarker / expectHeader / checkBody). Returns a reason string, or null when the page is right.
+ * `headers` is a Headers-like object with get(). A Cloudflare challenge is named as such, so a page
+ * reads "challenged", not a vague "marker missing", and nobody fixes the site for an edge rule.
+ */
+export function judgeSingleShot(endpoint, status, headers, body) {
+  if (headers.get('cf-mitigated')) return `challenged by Cloudflare (cf-mitigated: ${headers.get('cf-mitigated')}, HTTP ${status})`;
+  if (status < 200 || status >= 300) return `HTTP ${status}`;
+  if (endpoint.expectHeader) {
+    const [name, want] = endpoint.expectHeader;
+    const got = headers.get(name);
+    if (got !== want) return `header ${name} is ${got == null ? 'absent' : JSON.stringify(got)}, expected ${JSON.stringify(want)}`;
+  }
+  if (endpoint.bodyMarker && !body.includes(endpoint.bodyMarker)) {
+    return `body marker missing: ${JSON.stringify(endpoint.bodyMarker)}`;
+  }
+  if (endpoint.checkBody) return detectStreamedRenderError(body);
+  return null;
+}
+
 async function fetchWithTimeout(url) {
   const start = Date.now();
   const controller = new AbortController();
@@ -131,16 +185,27 @@ async function checkEndpoint(endpoint) {
   // ---- Standard single-shot probe ----
   const start = Date.now();
   try {
-    const { res, latency_ms } = await fetchWithTimeout(endpoint.url);
-    const ok = res.status >= 200 && res.status < 300;
+    const url = endpoint.cacheBust
+      ? `${endpoint.url}${endpoint.url.includes('?') ? '&' : '?'}uptime=${Date.now()}`
+      : endpoint.url;
+    const { res, latency_ms } = await fetchWithTimeout(url);
+    let reason;
+    if (endpoint.bodyMarker || endpoint.expectHeader || endpoint.checkBody) {
+      const body = await res.text().catch(() => '');
+      reason = judgeSingleShot(endpoint, res.status, res.headers, body);
+    } else {
+      await res.text().catch(() => {});
+      reason = res.status >= 200 && res.status < 300 ? null : `HTTP ${res.status}`;
+    }
+    const ok = reason === null;
     return {
       endpoint: endpoint.name,
       url: endpoint.url,
       status: res.status,
       ok,
       latency_ms,
-      error: ok ? null : `HTTP ${res.status}`,
-      reason: ok ? null : `HTTP ${res.status}`,
+      error: reason,
+      reason,
       checked_at: new Date(),
     };
   } catch (err) {
@@ -253,7 +318,12 @@ async function checkTwoShot(endpoint) {
 // Priority tiers (#6181): a hard outage (non-2xx, timeout) buzzes the phone; a latency-only SLO
 // breach and a recovery arrive silently (low) — embed_bph flapping on 1.1 s vs a 1.0 s SLO paged
 // six times a day without being an outage.
-async function sendAlert(message, title = 'Source Library DOWN', priority = 'high') {
+// The site an endpoint belongs to, for the alert title: a Nature Library page must not read "Source Library DOWN".
+function siteOf(endpointName) {
+  return ENDPOINTS.find(e => e.name === endpointName)?.site || 'Source Library';
+}
+
+export async function sendAlert(message, title = 'Source Library DOWN', priority = 'high') {
   try {
     await ntfyPost(NTFY_TOPIC, {
       method: 'POST',
@@ -398,7 +468,8 @@ async function main() {
 
         const msg = `${f.endpoint} is down: ${f.reason || f.error} (${f.url})`;
         console.log(`[uptime] ALERTING: ${msg}`);
-        await sendAlert(msg, isLatencyViolation ? 'Source Library slow' : 'Source Library DOWN', isLatencyViolation ? 'low' : 'high');
+        const site = siteOf(f.endpoint);
+        await sendAlert(msg, isLatencyViolation ? `${site} slow` : `${site} DOWN`, isLatencyViolation ? 'low' : 'high');
 
         // Mark this check as alerted
         await checksCol.updateOne(
@@ -445,7 +516,7 @@ async function main() {
           const latencyNote = r.warm_ms !== undefined ? `warm ${r.warm_ms}ms` : `${r.latency_ms}ms`;
           const msg = `${r.endpoint} recovered (${latencyNote})`;
           console.log(`[uptime] RECOVERY: ${msg}`);
-          await sendAlert(msg, 'Source Library Recovered', 'low');
+          await sendAlert(msg, `${siteOf(r.endpoint)} Recovered`, 'low');
           await checksCol.updateOne(
             { _id: r._id },
             { $set: { recovery_sent: true } }

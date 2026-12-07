@@ -37,6 +37,11 @@ const SHAPES = [
     label: 'give, monthly with amount',
     input: { surface: 'support', channel: 'naf_donorperfect', locale: 'en', amount: 10, frequency: 'monthly' as const },
   },
+  // A give click in a visit that was shown the year-end banner carries its message.
+  {
+    label: 'give, after a banner message',
+    input: { surface: 'give', channel: 'efm_stripe', locale: 'en', amount: 25, frequency: 'once' as const, variant: 'keep_free' },
+  },
 ];
 
 describe('outbound click payloads survive the analytics allowlist', () => {
@@ -96,6 +101,16 @@ describe('outbound click payloads survive the analytics allowlist', () => {
       expect(props.surface, 'surface missing').toBeTruthy();
       expect(props.channel, 'channel missing').toBeTruthy();
     }
+  });
+
+  // In the banner's first day a give click could not be tied to a message: /pledge
+  // recorded it and /give did not.
+  it('a give click carries the banner message; an inquiry or a visit with none does not', () => {
+    const give = { surface: 'give', channel: 'efm_stripe' };
+    expect(outboundClickPayload({ ...give, variant: 'renaissance' }).props.variant).toBe('renaissance');
+    expect('variant' in outboundClickPayload({ ...give, variant: null }).props).toBe(false);
+    expect('variant' in outboundClickPayload(give).props).toBe(false);
+    expect('variant' in outboundClickPayload({ ...give, intent: 'inquiry', variant: 'renaissance' }).props).toBe(false);
   });
 
   it('omits locale rather than sending an empty string', () => {

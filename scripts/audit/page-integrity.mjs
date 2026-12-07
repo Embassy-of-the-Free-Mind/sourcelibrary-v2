@@ -88,7 +88,8 @@ const FILLER_RUNS = /[ \t\u00a0]{3,}|-{4,}|(?:\. ?){4,}|(?:&nbsp;){2,}/g;
 
 /**
  * A stored translation that `isExcess` (translate-core, the write door's runaway rule: body over
- * 3x the source body, 16x on a Han source, or over 20,000 characters raw) would refuse if it were
+ * 3x the source body, 16x on a Han source, or over 20,000 characters raw AND padded, looping or
+ * without a source to measure against, #739) would refuse if it were
  * written today. One definition with the door, so the audit and the worker cannot drift. `shape`
  * says what the excess is made of, which decides nothing about the repair (all three are
  * re-translated from the OCR) but tells a reader of the list what they will see:

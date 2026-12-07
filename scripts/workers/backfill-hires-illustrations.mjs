@@ -27,6 +27,7 @@ import { MongoClient } from 'mongodb';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import { uploadPageVariants } from './lib/display-image.mjs';
 import { upgradeToFullRes, fetchPageMaster, dimensionFields } from '../lib/iiif-utils.mjs';
+import { fetchMindingErara } from '../lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 const DRY_RUN = process.argv.includes('--dry-run');
 const LIMIT = (() => { const i = process.argv.indexOf('--limit'); return i !== -1 ? parseInt(process.argv[i+1]) : 0; })();
@@ -83,7 +84,7 @@ async function downloadImage(url, retries = 2) {
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), 60_000);
     try {
-      const res = await fetch(url, { signal: ctrl.signal, headers: { 'User-Agent': 'SourceLibrary-Backfill/1.0' } });
+      const res = await fetchMindingErara(url, { signal: ctrl.signal, headers: { 'User-Agent': 'SourceLibrary-Backfill/1.0' } });
       if ((res.status === 429 || res.status === 503) && attempt < retries) {
         clearTimeout(t);
         await new Promise(r => setTimeout(r, (attempt + 1) * 3000));

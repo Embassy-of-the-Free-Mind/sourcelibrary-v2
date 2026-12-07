@@ -1,10 +1,39 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { canonicalPageLinks, ensureParagraphBreaks, linkifySourceUrls } from '@/lib/markdown-prep';
 import { toGalleryCardUrl, toGalleryFullUrl } from '@/lib/utils';
+import { isAllowedImageSrc, isAllowedLinkHref, linkHost } from '@/lib/embassy/allowed-urls';
+
+const PLACEHOLDER_CLASS =
+  'my-5 flex items-center gap-2 rounded-lg border border-dashed border-[#d8cfbe] bg-[#faf7f1] px-3 py-2 text-[13px] text-[#8a8276] no-underline';
+
+function Unavailable({ alt }: { alt?: string }) {
+  return (
+    <>
+      <span aria-hidden>🖼️</span>
+      <span>{alt ? `Image unavailable: ${alt}` : 'Image unavailable'}</span>
+    </>
+  );
+}
+
+// A link the renderer refuses: the words stay, the host is shown as text. A
+// bare address (autolinked, so its words ARE the address) shows the host alone.
+function OffsiteLinkText({ href, children }: { href?: string; children?: ReactNode }) {
+  const host = linkHost(href);
+  const words = Array.isArray(children) && children.length === 1 ? children[0] : children;
+  if (typeof words === 'string' && /^\s*(?:https?:\/\/|www\.)/i.test(words)) {
+    return <span>{host ?? 'link removed'}</span>;
+  }
+  return (
+    <span>
+      {children}
+      {host && <span className="text-[#8a8276]"> ({host})</span>}
+    </span>
+  );
+}
 
 // Image that degrades to a labelled placeholder instead of vanishing when the
 // source 404s — so the reader knows a figure was meant to appear here (and can
@@ -14,21 +43,28 @@ import { toGalleryCardUrl, toGalleryFullUrl } from '@/lib/utils';
 // It is shown at up to 400 px, so the 600 px `-card.jpg` sibling is tried
 // first and the thumb is the fallback (about a third of crops have a card
 // today; the thumb exists for all). A click opens the full-size crop.
-function MarkdownImage({ src, alt }: { src?: string; alt?: string }) {
+//
+// Only an address on our image host, or exactly one a tool returned this turn
+// (`allowed`), is ever requested (v3#636). Anything else renders nothing while
+// the answer streams and, once it has finished, the same placeholder without
+// a link.
+function MarkdownImage({ src, alt, allowed, streaming }: { src?: string; alt?: string; allowed?: ReadonlySet<string>; streaming?: boolean }) {
   const [cardFailed, setCardFailed] = useState(false);
   const [broken, setBroken] = useState(false);
   if (!src) return null;
+  if (!isAllowedImageSrc(src, allowed)) {
+    if (streaming) return null;
+    return (
+      <span className={PLACEHOLDER_CLASS}>
+        <Unavailable alt={alt} />
+      </span>
+    );
+  }
   const card = cardFailed ? null : toGalleryCardUrl(src);
   if (broken) {
     return (
-      <a
-        href={src}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="my-5 flex items-center gap-2 rounded-lg border border-dashed border-[#d8cfbe] bg-[#faf7f1] px-3 py-2 text-[13px] text-[#8a8276] no-underline"
-      >
-        <span aria-hidden>🖼️</span>
-        <span>{alt ? `Image unavailable: ${alt}` : 'Image unavailable'}</span>
+      <a href={src} target="_blank" rel="noopener noreferrer" className={PLACEHOLDER_CLASS}>
+        <Unavailable alt={alt} />
       </a>
     );
   }
@@ -65,9 +101,19 @@ export type MessageBodyVariant = 'chat-bubble' | 'thread';
 interface LibrarianMessageBodyProps {
   content: string;
   variant?: MessageBodyVariant;
+  /**
+   * Addresses the tools returned for this answer (the `allowed_urls` event, or
+   * the saved message's `allowedUrls`). Images and off-site links not on it,
+   * are not rendered as images or anchors, except images on our image host
+   * and links to pages of the site (v3#636). Absent means those only.
+   */
+  allowedUrls?: readonly string[];
+  /** True while the answer is still arriving: a refused image renders nothing. */
+  streaming?: boolean;
 }
 
-export default function LibrarianMessageBody({ content, variant = 'thread' }: LibrarianMessageBodyProps) {
+export default function LibrarianMessageBody({ content, variant = 'thread', allowedUrls, streaming = false }: LibrarianMessageBodyProps) {
+  const allowed = new Set(allowedUrls ?? []);
   const wrapperClass =
     variant === 'chat-bubble'
       ? 'bg-[#f5f0e8] text-[#1a1612] rounded-2xl rounded-bl-sm px-4 py-3'
@@ -91,7 +137,11 @@ export default function LibrarianMessageBody({ content, variant = 'thread' }: Li
             h4: ({ children }) => (
               <h4 className="font-serif text-[16px] mt-5 mb-2 text-[#1a1612] leading-snug" style={{ fontWeight: 500 }}>{children}</h4>
             ),
-            a: ({ href, children }) => (
+            a: ({ href, children }) => !isAllowedLinkHref(href, allowed) ? (
+              // An off-site address no tool returned: its words, and its host
+              // as text, never an anchor (v3#636).
+              <OffsiteLinkText href={href}>{children}</OffsiteLinkText>
+            ) : (
               <a
                 href={href}
                 target="_blank"
@@ -132,7 +182,7 @@ export default function LibrarianMessageBody({ content, variant = 'thread' }: Li
               <td className="border-b border-[#e8e4dc] px-3 py-2 align-top">{children}</td>
             ),
             img: ({ src, alt }) => (
-              <MarkdownImage src={src as string} alt={alt as string} />
+              <MarkdownImage src={src as string} alt={alt as string} allowed={allowed} streaming={streaming} />
             ),
           }}
         >{ensureParagraphBreaks(linkifySourceUrls(canonicalPageLinks(content)))}</ReactMarkdown>

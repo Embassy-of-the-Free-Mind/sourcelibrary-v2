@@ -28,6 +28,8 @@
  *   --limit=N          only process the first N books (smoke test)
  *   --book-id=ID       only this book: restamp one record after a catalogue correction
  *                      (the cluster report then covers that one book, not the corpus)
+ *   --ids-file=PATH    only the books whose `id` is listed in PATH, one per line
+ *                      (ustc-edition-link.mjs apply stamps the books it just linked)
  *   --collection=NAME  `books` (default) or `books_warehouse`. The import gate
  *                      reads keys from both, so a builder change re-stamps both.
  *   --out=PATH         where to write the cluster report (default scripts/output/)
@@ -48,6 +50,7 @@ const RESTORE = val('--restore');
 const LIMIT = val('--limit') ? parseInt(val('--limit')!, 10) : 0;
 const JSON_OUT = has('--json');
 const BOOK_ID = val('--book-id');
+const IDS_FILE = val('--ids-file');
 const COLLECTION = val('--collection') || 'books';
 if (!['books', 'books_warehouse'].includes(COLLECTION)) {
   console.error(`--collection must be books or books_warehouse, got "${COLLECTION}"`);
@@ -59,8 +62,14 @@ const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
 
 const log = (...a: unknown[]) => { if (!JSON_OUT) console.log(...a); };
 
-/** Fields this script owns. Backup and --clear must stay in sync with this list. */
-const OWNED_FIELDS = ['edition_key', 'edition_key_quality', 'edition_external_ids'] as const;
+/**
+ * Fields this script owns. Backup and --clear must stay in sync with this list.
+ * Of `edition_external_ids` it owns only the three USTC keys: the object also
+ * holds numbers other writers put there (vd16 / vd17 / vd18 on 36,000 books,
+ * alden, sabin, istc), and setting or unsetting the whole object erased them.
+ */
+const USTC_KEYS = ['ustc', 'ustc_scope', 'ustc_reason'] as const;
+const OWNED_FIELDS = ['edition_key', 'edition_key_quality', ...USTC_KEYS.map((k) => `edition_external_ids.${k}`)] as const;
 
 interface BookRow extends UstcInput {
   id?: string;
@@ -85,9 +94,15 @@ async function main() {
   // Artworks have their own sha1/CLIP identity lane — they are not editions.
   const scope: Document = { content_type: { $ne: 'artwork' } };
   if (BOOK_ID) scope.id = BOOK_ID;
+  if (IDS_FILE) {
+    if (BOOK_ID) { console.error('--ids-file and --book-id are exclusive'); process.exit(1); }
+    const ids = readFileSync(IDS_FILE, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean);
+    if (!ids.length) { console.error(`--ids-file ${IDS_FILE} lists no ids`); process.exit(1); }
+    scope.id = { $in: ids };
+  }
 
-  if (CLEAR && BOOK_ID) {
-    console.error('--clear ignores --book-id and would clear every book; run them separately');
+  if (CLEAR && (BOOK_ID || IDS_FILE)) {
+    console.error('--clear ignores --book-id and --ids-file and would clear every book; run them separately');
     process.exit(1);
   }
   if (CLEAR) {
@@ -107,7 +122,7 @@ async function main() {
   const cursor = books.find(scope, {
     projection: {
       id: 1, slug: 1, title: 1, display_title: 1, author: 1, year: 1, published: 1,
-      visible: 1, ustc_id: 1, 'ustc_match.ustc_year': 1, 'ustc_match.confidence': 1,
+      visible: 1, ustc_id: 1, 'ustc_match.ustc_year': 1, 'ustc_match.confidence': 1, 'ustc_match.imprint_check': 1,
       edition_key: 1, edition_key_quality: 1, edition_external_ids: 1,
     },
   }).batchSize(1000);
@@ -152,10 +167,11 @@ async function main() {
     // = computed-and-unkeyable, and the identity worker's queue query depends
     // on unkeyable books getting their explicit null stamped exactly once.
     const hasField = Object.prototype.hasOwnProperty.call(raw, 'edition_key');
-    const nextExternal = link ? { ustc: link.ustc, ustc_scope: link.scope, ustc_reason: link.reason } : null;
+    // Only the three USTC keys are compared and written; every other key in the object is another writer's.
+    const nextUstc: Record<string, string | null> = { ustc: link?.ustc ?? null, ustc_scope: link?.scope ?? null, ustc_reason: link?.reason ?? null };
     const sameKey = (b.edition_key ?? null) === built.key;
     const sameQuality = (b.edition_key_quality ?? null) === (built.quality ?? null);
-    const sameExternal = JSON.stringify(b.edition_external_ids ?? null) === JSON.stringify(nextExternal);
+    const sameExternal = USTC_KEYS.every((k) => ((b.edition_external_ids?.[k] as string | undefined) ?? null) === nextUstc[k]);
     if (hasField && sameKey && sameQuality && sameExternal) { unchanged++; continue; }
 
     if (APPLY) {
@@ -167,8 +183,15 @@ async function main() {
       }));
       const set: Document = { edition_key: built.key, edition_key_quality: built.quality };
       const unset: Document = {};
-      if (nextExternal) set.edition_external_ids = nextExternal;
-      else if (b.edition_external_ids != null) unset.edition_external_ids = '';
+      if (b.edition_external_ids === null && link) {
+        // Mongo cannot set a dotted key under a null parent; a null object holds nothing to lose.
+        set.edition_external_ids = { ustc: link.ustc, ustc_scope: link.scope, ustc_reason: link.reason };
+      } else {
+        for (const k of USTC_KEYS) {
+          if (nextUstc[k] != null) set[`edition_external_ids.${k}`] = nextUstc[k];
+          else if (b.edition_external_ids?.[k] != null) unset[`edition_external_ids.${k}`] = '';
+        }
+      }
       ops.push({
         updateOne: {
           filter: { _id: b._id as never },
@@ -270,9 +293,12 @@ async function restore(books: Collection<Document>, path: string) {
     const row = JSON.parse(line) as Record<string, unknown> & { id: string };
     const set: Document = {};
     const unset: Document = {};
+    // A backup row holds the whole `edition_external_ids` object as it was; only the USTC keys go back.
+    const ext = (row.edition_external_ids ?? null) as Record<string, unknown> | null;
+    const before = (f: string) => (f.startsWith('edition_external_ids.') ? ext?.[f.slice('edition_external_ids.'.length)] : row[f]);
     for (const f of OWNED_FIELDS) {
-      if (row[f] == null) unset[f] = '';
-      else set[f] = row[f];
+      if (before(f) == null) unset[f] = '';
+      else set[f] = before(f);
     }
     ops.push({
       updateOne: {
@@ -280,6 +306,12 @@ async function restore(books: Collection<Document>, path: string) {
         update: Object.keys(set).length ? { $set: set, $unset: unset } : { $unset: unset },
       },
     });
+  }
+  // Mongo cannot $set a dotted key under a null parent, and one such row would fail its whole batch.
+  // A null object holds nothing, so remove it first (0 books had one on 2026-12-03).
+  const ids = lines.map((l) => (JSON.parse(l) as { id: string }).id);
+  for (let i = 0; i < ids.length; i += 1000) {
+    await books.updateMany({ id: { $in: ids.slice(i, i + 1000) }, edition_external_ids: null }, { $unset: { edition_external_ids: '' } });
   }
   let restored = 0;
   for (let i = 0; i < ops.length; i += 1000) {

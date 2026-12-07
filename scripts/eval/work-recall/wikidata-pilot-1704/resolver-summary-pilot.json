@@ -1,0 +1,118 @@
+{
+ "frame": 1000,
+ "fetch_failed": 0,
+ "entity_batches_failed": 0,
+ "clusters_with_entity_gap": 0,
+ "author_status": {
+  "has_works": 296,
+  "zero_works": 39,
+  "zero_items": 665,
+  "fetch_failed": 0
+ },
+ "distinct_authors": 744,
+ "distinct_authors_zero_works": 538,
+ "arms": {
+  "en": {
+   "HIGH": 30,
+   "MEDIUM": 7,
+   "LOW": 39,
+   "ambiguous": 6,
+   "none": 924,
+   "would_merge": 10,
+   "would_merge_high": 8,
+   "frame_collisions": 2,
+   "split_refused": 0,
+   "negative": {
+    "HIGH": 1,
+    "MEDIUM": 2,
+    "scored": 1000
+   }
+  },
+  "en+la": {
+   "HIGH": 37,
+   "MEDIUM": 10,
+   "LOW": 39,
+   "ambiguous": 7,
+   "none": 914,
+   "would_merge": 11,
+   "would_merge_high": 9,
+   "frame_collisions": 2,
+   "split_refused": 0,
+   "negative": {
+    "HIGH": 3,
+    "MEDIUM": 1,
+    "scored": 1000
+   }
+  },
+  "en+la+alias": {
+   "HIGH": 47,
+   "MEDIUM": 10,
+   "LOW": 42,
+   "ambiguous": 8,
+   "none": 901,
+   "would_merge": 13,
+   "would_merge_high": 10,
+   "frame_collisions": 6,
+   "split_refused": 0,
+   "negative": {
+    "HIGH": 3,
+    "MEDIUM": 2,
+    "scored": 1000
+   }
+  },
+  "en+la+alias+p1476": {
+   "HIGH": 47,
+   "MEDIUM": 10,
+   "LOW": 49,
+   "ambiguous": 8,
+   "none": 894,
+   "would_merge": 13,
+   "would_merge_high": 10,
+   "frame_collisions": 6,
+   "split_refused": 0,
+   "negative": {
+    "HIGH": 3,
+    "MEDIUM": 2,
+    "scored": 1000
+   }
+  }
+ },
+ "positive": {
+  "clusters": 397,
+  "withheld_excluded": 19,
+  "arms": {
+   "en": {
+    "scorable": 392,
+    "known_in_candidates": 382,
+    "HIGH": 324,
+    "HIGH_correct": 314,
+    "HM_correct": 314,
+    "MEDIUM": 0
+   },
+   "en+la": {
+    "scorable": 392,
+    "known_in_candidates": 382,
+    "HIGH": 329,
+    "HIGH_correct": 317,
+    "HM_correct": 317,
+    "MEDIUM": 0
+   },
+   "en+la+alias": {
+    "scorable": 392,
+    "known_in_candidates": 382,
+    "HIGH": 325,
+    "HIGH_correct": 314,
+    "HM_correct": 314,
+    "MEDIUM": 0
+   },
+   "en+la+alias+p1476": {
+    "scorable": 392,
+    "known_in_candidates": 382,
+    "HIGH": 325,
+    "HIGH_correct": 314,
+    "HM_correct": 314,
+    "MEDIUM": 0
+   }
+  }
+ }
+}

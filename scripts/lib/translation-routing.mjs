@@ -11,7 +11,7 @@
  *
  * TWO CHANNELS (#7075). A row is `channel: "batch"` (the default when absent) or `channel: "cli"`. A batch row names
  * one of the two Batch models and is what every Batch submitter receives. A cli row names a subscription reader
- * (CLI_TRANSLATE_LANES: Opus through `claude -p`, Gemini 3.8 Flash through `agy -p`) and OVERLAYS the batch rows: the
+ * (CLI_TRANSLATE_LANES: Opus through `claude -p`, the agy bulk model through `agy -p`) and OVERLAYS the batch rows: the
  * Batch routers never see it, so no Batch job is ever built with a CLI engine name, and its languages keep the batch
  * engine underneath for the one path that cannot wait (a reader asking for a page on the site). The pipeline
  * orchestrator asks translateLaneForBook; a book whose lane is cli is HELD (CLI_TRANSLATE_HOLD) and waits for
@@ -24,7 +24,8 @@
  * caller must project `title`, `publisher` and `image_source.provider` for it to see them. `providers` exists because
  * a cli row overlays every batch row: the European cli rows (#7263) would otherwise take BPH's Latin books from the
  * `bph` row.
- * A cli row naming gemini-3.8-flash+agy-cli may carry `per_call` (1-4): its books are read in blocks of that many pages
+ * A cli row naming the agy engine (AGY_TRANSLATE_ENGINE: gemini-4-hydrogen-low+agy-cli since v3 #1472; it was
+ * gemini-3.8-flash+agy-cli until Google withdrew that model on 2026-12-01) may carry `per_call` (1-4): its books are read in blocks of that many pages
  * a call by scripts/batch/claude-translate.mjs --cli=agy, the configuration its adoption sample measured (#7263:
  * agy-flash-low@4), instead of cli-translate.mjs read (one page, or a folio-marked pair, a call).
  * A per_call row may also carry `seam_pass` (#8399): true runs claude-translate.mjs --seam-pass=1 after the reads (one
@@ -35,6 +36,8 @@
  * validateTranslationTable throws on a row the routers cannot run, so a bad edit fails the tests and the import
  * instead of routing somewhere nobody chose.
  */
+
+import { AGY_BULK_MODEL, AGY_BULK_DEFAULT, AGY_WITHDRAWN_BULK, agyTranslateEngine } from './agy-bulk-model.mjs';
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -50,12 +53,22 @@ export function prefixRegex(prefixes, optionalLead = []) {
 }
 
 /**
+ * The agy translation engine id (v3 #1472): the engine the routing table's agy rows name, and the model it runs. A row
+ * names the model in its engine id, so the id changed with the model: gemini-3.8-flash+agy-cli until 2026-12-01, when
+ * Google withdrew 3.8 Flash low. The old id is history (evidence and adoption notes), never a live engine.
+ */
+// Derived from the bulk model's pinned default (never the AGY_BULK_MODEL env override, which would make the table's
+// engine ids fail validation for one run), so the automatic swap (v3 #1599) moves it with agy-bulk-model.mjs.
+export const AGY_TRANSLATE_ENGINE = agyTranslateEngine(AGY_BULK_DEFAULT);
+export const RETIRED_AGY_TRANSLATE_ENGINES = Object.freeze(AGY_WITHDRAWN_BULK.map((m) => agyTranslateEngine(m)));
+
+/**
  * The subscription readers a `channel: "cli"` row may name, with the reader each one runs through. `apply` for both is
  * `scripts/batch/cli-translate.mjs apply`. Ids are the ones derive_routes.py proposes.
  */
 export const CLI_TRANSLATE_LANES = Object.freeze({
   'claude-opus-5-5': Object.freeze({ reader: 'scripts/batch/claude-translate.mjs', model: 'opus' }),
-  'gemini-3.8-flash+agy-cli': Object.freeze({ reader: 'scripts/batch/cli-translate.mjs', model: 'gemini-3.8-flash-low' }),
+  [AGY_TRANSLATE_ENGINE]: Object.freeze({ reader: 'scripts/batch/cli-translate.mjs', model: AGY_BULK_MODEL }),
 });
 
 /**
@@ -162,7 +175,7 @@ export function validateTranslationTable(table, engines) {
       // #7075: a cli row goes live only after a blind sample against the reader it replaces.
       if (!row.adoption?.sample || !row.adoption?.replaces) throw new Error(`translation-routing-table: cli row ${row.id} needs adoption.sample and adoption.replaces (the blind sample against the old reader)`);
     }
-    if (row.per_call != null && (channel !== 'cli' || row.engine !== 'gemini-3.8-flash+agy-cli' || !Number.isInteger(row.per_call) || row.per_call < 1 || row.per_call > 4)) throw new Error(`translation-routing-table: row ${row.id} has per_call ${row.per_call}; per_call is an integer 1-4 on a cli row naming gemini-3.8-flash+agy-cli (claude-translate.mjs --cli=agy caps a call at 4 pages)`);
+    if (row.per_call != null && (channel !== 'cli' || row.engine !== AGY_TRANSLATE_ENGINE || !Number.isInteger(row.per_call) || row.per_call < 1 || row.per_call > 4)) throw new Error(`translation-routing-table: row ${row.id} has per_call ${row.per_call}; per_call is an integer 1-4 on a cli row naming ${AGY_TRANSLATE_ENGINE} (claude-translate.mjs --cli=agy caps a call at 4 pages)`);
     // #8399: `seam_pass` (true, or 'edit-before') runs claude-translate.mjs --seam-pass=1 after a per_call row's reads.
     if (row.seam_pass != null && (row.per_call == null || ![true, 'edit-before'].includes(row.seam_pass))) throw new Error(`translation-routing-table: row ${row.id} has seam_pass ${JSON.stringify(row.seam_pass)}; seam_pass is true or 'edit-before', on a per_call row (the pass runs in claude-translate.mjs --cli=agy)`);
     const kinds = ['provider', 'language_prefix', 'any'].filter((k) => row.match?.[k] != null);

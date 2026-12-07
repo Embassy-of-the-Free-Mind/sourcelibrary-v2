@@ -20,7 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { gatedImageRead, agyUsage } from '../../lib/agy-cli.mjs';
-import { TRANSLATION_SENTINEL_INSTRUCTION } from '../../lib/cli-chatter.mjs';
+import { body, HEAD, TASK } from '../../lib/english-repair.mjs';  // arm D's words, shared with the lane (#342)
 import { agyBlocked } from '../../lib/model-limits.mjs';
 
 const arg = (n, d) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=').slice(1).join('=') ?? d;
@@ -30,8 +30,7 @@ if (!SET || !['C', 'D'].includes(ARM)) { console.error('usage: repair.mjs --set=
 const OUT = path.join(SET, `arm${ARM}`); fs.mkdirSync(OUT, { recursive: true });
 const h = (s) => createHash('sha256').update(`english-repair-342:${s}`).digest('hex');
 
-/** The English the reader is served, without the page's <summary>/<keywords> (an index field, not the page's text). */
-export const body = (t) => String(t || '').replace(/<summary>[\s\S]*?<\/summary>/g, '').replace(/<keywords>[\s\S]*?<\/keywords>/g, '').trim();
+export { body };
 
 /** The findings a guided pass is told: every English finding, transcription findings above minor, other serious. */
 export function reportsOf(r) {
@@ -80,22 +79,6 @@ export function decoyFor(r) {
   }
   return null;
 }
-
-const HEAD = (r) => `You are reviewing the English translation of one page of a historical ${r.language || 'non-English'} book, for a library that publishes it beside the page image. The page image is attached. The transcription below was made from the image and may contain recognition errors; the image is the authority for what the page says.
-
-TRANSCRIPTION:
-"""
-${body(r.ocr)}
-"""
-
-CURRENT ENGLISH TRANSLATION:
-"""
-${body(r.translation)}
-"""
-`;
-const TASK = `Check the English against the page, sentence by sentence. Correct what is wrong: a sense inverted or a qualifier dropped; a word, name or number mistranslated; a passage of the page left out; text added that the page does not say (invented notes or glosses included); text that belongs to another page. Where the transcription misreads the page, translate what the image shows. Leave everything that is right exactly as it is, including the markup tags (<header>, <note>, <term>, <gloss>, <page-num>, <column-break/> and the like) and the paragraphing: do not restyle, polish or modernise. If nothing needs correcting, return the English unchanged.
-
-Return the complete corrected English translation of the page and nothing else. ${TRANSLATION_SENTINEL_INSTRUCTION}`;
 
 export function promptFor(r, arm) {
   if (arm === 'D') return `${HEAD(r)}\n${TASK}`;

@@ -48,7 +48,7 @@ const COLLECTIONS = [
   },
   {
     slug: 'leonardo-drawings',
-    name: "Leonardo's Notebooks",
+    name: "Leonardo's Drawings",
     criteria: 'Works by Leonardo da Vinci — drawings, studies, anatomical sketches, engineering designs, paintings, codex pages.',
   },
   {
@@ -130,7 +130,7 @@ You will receive a batch of artworks with metadata. For each artwork, assign it 
 IMPORTANT RULES:
 - Only assign a collection if the artwork genuinely belongs. Quality over quantity.
 - An artwork by Botticelli is NOT automatically "Ficino's Florence" — it must be a mythological/philosophical work from that circle, not a random portrait commission.
-- Artist-based collections (Leonardo's Notebooks, Haarlem Mannerists) should include ALL works by those artists.
+- Artist-based collections (Leonardo's Drawings, Haarlem Mannerists) should include ALL works by those artists.
 - Thematic collections (Classical Mysteries, Memento Mori) should match by SUBJECT, not just because a keyword appears somewhere.
 - "Portraits of the Tradition" is for identified portraits of specific esoteric/philosophical figures — not generic portraits.
 - A landscape or city view with no esoteric content should get 0 collections.

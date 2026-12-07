@@ -15,7 +15,7 @@
  */
 import { describe, it, expect } from 'vitest';
 // @ts-expect-error — plain .mjs helper, no types
-import { classifyArchiveFailure, failureReasonKey, FAILURE_CLASS } from '../../scripts/lib/archive-failure-class.mjs';
+import { classifyArchiveFailure, failureReasonKey, FAILURE_CLASS, transientRetryClause, isTransientRetryDue, TRANSIENT_RETRY_DAYS } from '../../scripts/lib/archive-failure-class.mjs';
 
 describe('classifyArchiveFailure', () => {
   it('ignores values that are not markers', () => {
@@ -114,5 +114,47 @@ describe('classifyArchiveFailure', () => {
       .toBe(failureReasonKey('failed:HTTP 403 after 9 attempts on page 7'));
     expect(failureReasonKey('failed:HTTP 403 after 5 attempts on page 214'))
       .toContain('HTTP 403');
+  });
+});
+
+/**
+ * #1061: archive-ocr capped a page at failure_count 3 whatever the reason, so an outage's timeouts
+ * stranded 10,256 pages (the 125 Patrologia Graeca volumes among them). A transient-capped page is
+ * asked for again a week after its last failure; a 404, a 403 or an unknown reason stays capped.
+ */
+describe('transient retry of capped pages (#1061)', () => {
+  const now = new Date('2026-11-25T00:00:00Z');
+  const old = new Date(now.getTime() - (TRANSIENT_RETRY_DAYS + 1) * 86400_000);
+  const recent = new Date(now.getTime() - 86400_000);
+  const page = (reason: string, at = old, count = 3) => ({ archive_metadata: { failure_count: count, last_failure_at: at, last_failure_reason: reason } });
+  // The production string from the PG volumes, 2026-09-25.
+  const STALL = 'fetch aborted: stalled — no data for 60s (https://iiif.archive.org/image/iiif/3/patrologicursus27migngoog%2Fpatrologicursus27migngoog_jp2.zip%2Fpatrologicursus27m';
+
+  it('retries a stall-capped page after the wait, not before', () => {
+    expect(isTransientRetryDue(page(STALL), now)).toBe(true);
+    expect(isTransientRetryDue(page(STALL, recent), now)).toBe(false);
+    expect(isTransientRetryDue(page('HTTP 502'), now)).toBe(true);
+    expect(isTransientRetryDue(page('Timeout after 30000ms'), now)).toBe(true);
+  });
+
+  it('never retries a 404, a 403 or an unknown reason', () => {
+    for (const r of ['HTTP 404', 'HTTP 410', 'HTTP 403', 'HTTP 401', 'HTTP 403 timeout', 'something new']) {
+      expect(isTransientRetryDue(page(r), now)).toBe(false);
+    }
+  });
+
+  it('leaves uncapped pages to the ordinary selector', () => {
+    expect(isTransientRetryDue(page(STALL, old, 2), now)).toBe(false);
+  });
+
+  it('the Mongo clause agrees with the pure check on the reason strings', () => {
+    const c = transientRetryClause(now);
+    const [yes, no] = c.$and.map((x: any) => x['archive_metadata.last_failure_reason']);
+    const matches = (r: string) => yes.$regex.test(r) && !no.$not.test(r);
+    for (const r of [STALL, 'HTTP 502', 'HTTP 404', 'HTTP 403', 'HTTP 403 timeout', 'something new', 'FETCH FAILED']) {
+      expect(matches(r)).toBe(isTransientRetryDue(page(r), now));
+    }
+    expect(c['archive_metadata.failure_count']).toEqual({ $gte: 3 });
+    expect(c['archive_metadata.last_failure_at'].$lt.getTime()).toBe(now.getTime() - TRANSIENT_RETRY_DAYS * 86400_000);
   });
 });

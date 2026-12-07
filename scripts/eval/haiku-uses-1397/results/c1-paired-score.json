@@ -1,0 +1,145 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "route",
+  "issue": 1397,
+  "stage": "ocr-correct",
+  "languages": [
+   "la"
+  ],
+  "baseline": "agy",
+  "arms": [
+   "haiku",
+   "agy"
+  ],
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": null
+  },
+  "feeds": "route",
+  "router_evidence": null,
+  "waive": {},
+  "note": "C1: the stored read corrected against the image, correct.mjs, same prompt both arms; UNCHANGED judged as the stored text it keeps; CONTAIN/no answer not judged and counted not usable."
+ },
+ "judges": {
+  "opus": {
+   "cells": {
+    "latin-print-correct": {
+     "routes": {
+      "haiku": {
+       "n": 44,
+       "books": 44,
+       "unjudged": 0,
+       "accept": "32/44",
+       "accept_wilson": [
+        0.582,
+        0.837
+       ],
+       "accept_by_book": [
+        0.591,
+        0.841
+       ],
+       "wrong_text_pages": "8/44",
+       "wrong_text_wilson": [
+        0.095,
+        0.32
+       ],
+       "fidelity_mean": 4,
+       "counts": true,
+       "words": 15659,
+       "misleads_per_1k": 3.32,
+       "wrong_text_per_1k": 1.47
+      },
+      "agy": {
+       "n": 45,
+       "books": 45,
+       "unjudged": 0,
+       "accept": "35/45",
+       "accept_wilson": [
+        0.637,
+        0.875
+       ],
+       "accept_by_book": [
+        0.644,
+        0.889
+       ],
+       "wrong_text_pages": "7/45",
+       "wrong_text_wilson": [
+        0.077,
+        0.288
+       ],
+       "fidelity_mean": 4.11,
+       "counts": true,
+       "words": 16329,
+       "misleads_per_1k": 2.33,
+       "wrong_text_per_1k": 1.53
+      }
+     },
+     "controls": {
+      "haiku": {
+       "n": 2,
+       "passed": true
+      },
+      "agy": {
+       "n": 2,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 6,
+      "accept_flips": "1/6",
+      "flip_rate": 0.17,
+      "fidelity_abs_diff": 0
+     },
+     "against_baseline": {
+      "agy -> haiku": {
+       "shared_pages": 44,
+       "better": "5/44",
+       "worse": "9/44",
+       "accept_gained": 1,
+       "accept_lost": 4,
+       "accept_sign_test_p": 0.38,
+       "fidelity_diff": -0.16
+      }
+     }
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "2 arm(s), one page per book each",
+   "waived": false
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque, packet fields carry no arm name",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "controls for all 2 arm(s)",
+   "waived": false
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "6 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

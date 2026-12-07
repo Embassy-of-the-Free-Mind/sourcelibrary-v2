@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="722" height="434" viewBox="0 0 722 434"><rect width="100%" height="100%" fill="#fcfcfb"/>
+<text x="16.0" y="26.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0b0b0b" text-anchor="start" font-weight="bold">Figure 5. Translations printed 1450–1700, by source and target language</text>
+<text x="16.0" y="46.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="start" font-weight="normal">USTC editions; relations weighted by precision measured on a random draw (88.8%); n = 16,164 relations</text>
+<text x="406.0" y="66.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">target language →</text>
+<text x="147.0" y="88.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">Latin</text>
+<text x="221.0" y="88.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">Greek</text>
+<text x="295.0" y="88.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">French</text>
+<text x="369.0" y="88.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">Italian</text>
+<text x="443.0" y="88.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">German</text>
+<text x="517.0" y="88.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">Spanish</text>
+<text x="591.0" y="88.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">Dutch</text>
+<text x="665.0" y="88.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">English</text>
+<text x="102.0" y="113.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">Latin</text>
+<rect x="111" y="93" width="72" height="32" fill="#f0efec"/>
+<rect x="185" y="93" width="72" height="32" rx="2" fill="#a5b8d0"><title>Latin → Greek: 113</title></rect>
+<text x="221.0" y="113.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">113</text>
+<rect x="259" y="93" width="72" height="32" rx="2" fill="#113e76"><title>Latin → French: 1,030</title></rect>
+<text x="295.0" y="113.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="normal">1,030</text>
+<rect x="333" y="93" width="72" height="32" rx="2" fill="#254e81"><title>Latin → Italian: 857</title></rect>
+<text x="369.0" y="113.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="normal">857</text>
+<rect x="407" y="93" width="72" height="32" rx="2" fill="#0d3a73"><title>Latin → German: 1,071</title></rect>
+<text x="443.0" y="113.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="normal">1,071</text>
+<rect x="481" y="93" width="72" height="32" rx="2" fill="#7b95b6"><title>Latin → Spanish: 282</title></rect>
+<text x="517.0" y="113.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">282</text>
+<rect x="555" y="93" width="72" height="32" rx="2" fill="#5979a2"><title>Latin → Dutch: 467</title></rect>
+<text x="591.0" y="113.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="normal">467</text>
+<rect x="629" y="93" width="72" height="32" rx="2" fill="#3c6190"><title>Latin → English: 670</title></rect>
+<text x="665.0" y="113.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="normal">670</text>
+<text x="102.0" y="147.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">Greek</text>
+<rect x="111" y="127" width="72" height="32" rx="2" fill="#355b8b"><title>Greek → Latin: 725</title></rect>
+<text x="147.0" y="147.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="normal">725</text>
+<rect x="185" y="127" width="72" height="32" fill="#f0efec"/>
+<rect x="259" y="127" width="72" height="32" rx="2" fill="#8ea5c1"><title>Greek → French: 195</title></rect>
+<text x="295.0" y="147.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">195</text>
+<rect x="333" y="127" width="72" height="32" rx="2" fill="#9bafc9"><title>Greek → Italian: 146</title></rect>
+<text x="369.0" y="147.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">146</text>
+<rect x="407" y="127" width="72" height="32" rx="2" fill="#bbcadd"><title>Greek → German: 56</title></rect>
+<text x="443.0" y="147.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">56</text>
+<rect x="481" y="127" width="72" height="32" rx="2" fill="#cedae8"><title>Greek → Spanish: 22</title></rect>
+<text x="517.0" y="147.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">22</text>
+<rect x="555" y="127" width="72" height="32" rx="2" fill="#cad6e6"><title>Greek → Dutch: 28</title></rect>
+<text x="591.0" y="147.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">28</text>
+<rect x="629" y="127" width="72" height="32" rx="2" fill="#adbed4"><title>Greek → English: 90</title></rect>
+<text x="665.0" y="147.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">90</text>
+<text x="102.0" y="181.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">French</text>
+<rect x="111" y="161" width="72" height="32" rx="2" fill="#5979a1"><title>French → Latin: 469</title></rect>
+<text x="147.0" y="181.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="normal">469</text>
+<rect x="185" y="161" width="72" height="32" rx="2" fill="#dce5f1"><title>French → Greek: 7</title></rect>
+<text x="221.0" y="181.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">7</text>
+<rect x="259" y="161" width="72" height="32" fill="#f0efec"/>
+<rect x="333" y="161" width="72" height="32" rx="2" fill="#496c98"><title>French → Italian: 576</title></rect>
+<text x="369.0" y="181.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="normal">576</text>
+<rect x="407" y="161" width="72" height="32" rx="2" fill="#5b7ba3"><title>French → German: 457</title></rect>
+<text x="443.0" y="181.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="normal">457</text>
+<rect x="481" y="161" width="72" height="32" rx="2" fill="#b5c5d9"><title>French → Spanish: 69</title></rect>
+<text x="517.0" y="181.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">69</text>
+<rect x="555" y="161" width="72" height="32" rx="2" fill="#6482a8"><title>French → Dutch: 400</title></rect>
+<text x="591.0" y="181.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="normal">400</text>
+<rect x="629" y="161" width="72" height="32" rx="2" fill="#274f83"><title>French → English: 839</title></rect>
+<text x="665.0" y="181.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="normal">839</text>
+<text x="102.0" y="215.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">Italian</text>
+<rect x="111" y="195" width="72" height="32" rx="2" fill="#617fa6"><title>Italian → Latin: 421</title></rect>
+<text x="147.0" y="215.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="normal">421</text>
+<rect x="185" y="195" width="72" height="32" rx="2" fill="#e0e8f3"><title>Italian → Greek: 4</title></rect>
+<text x="221.0" y="215.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">4</text>
+<rect x="259" y="195" width="72" height="32" rx="2" fill="#5d7ca3"><title>Italian → French: 447</title></rect>
+<text x="295.0" y="215.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="normal">447</text>
+<rect x="333" y="195" width="72" height="32" fill="#f0efec"/>
+<rect x="407" y="195" width="72" height="32" rx="2" fill="#8ca3c0"><title>Italian → German: 204</title></rect>
+<text x="443.0" y="215.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">204</text>
+<rect x="481" y="195" width="72" height="32" rx="2" fill="#92a8c4"><title>Italian → Spanish: 178</title></rect>
+<text x="517.0" y="215.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">178</text>
+<rect x="555" y="195" width="72" height="32" rx="2" fill="#b9c8dc"><title>Italian → Dutch: 59</title></rect>
+<text x="591.0" y="215.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">59</text>
+<rect x="629" y="195" width="72" height="32" rx="2" fill="#99adc8"><title>Italian → English: 154</title></rect>
+<text x="665.0" y="215.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">154</text>
+<text x="102.0" y="249.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">German</text>
+<rect x="111" y="229" width="72" height="32" rx="2" fill="#5b7ba3"><title>German → Latin: 456</title></rect>
+<text x="147.0" y="249.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="normal">456</text>
+<rect x="185" y="229" width="72" height="32" rx="2" fill="#dde6f2"><title>German → Greek: 6</title></rect>
+<text x="221.0" y="249.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">6</text>
+<rect x="259" y="229" width="72" height="32" rx="2" fill="#a6b8d0"><title>German → French: 110</title></rect>
+<text x="295.0" y="249.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">110</text>
+<rect x="333" y="229" width="72" height="32" rx="2" fill="#c7d4e4"><title>German → Italian: 32</title></rect>
+<text x="369.0" y="249.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">32</text>
+<rect x="407" y="229" width="72" height="32" fill="#f0efec"/>
+<rect x="481" y="229" width="72" height="32" rx="2" fill="#d8e1ee"><title>German → Spanish: 11</title></rect>
+<text x="517.0" y="249.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">11</text>
+<rect x="555" y="229" width="72" height="32" rx="2" fill="#98adc8"><title>German → Dutch: 156</title></rect>
+<text x="591.0" y="249.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">156</text>
+<rect x="629" y="229" width="72" height="32" rx="2" fill="#c4d2e3"><title>German → English: 36</title></rect>
+<text x="665.0" y="249.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">36</text>
+<text x="102.0" y="283.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">Spanish</text>
+<rect x="111" y="263" width="72" height="32" rx="2" fill="#91a7c3"><title>Spanish → Latin: 183</title></rect>
+<text x="147.0" y="283.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">183</text>
+<rect x="185" y="263" width="72" height="32" rx="2" fill="#eef4fc"><title>Spanish → Greek: 0</title></rect>
+<rect x="259" y="263" width="72" height="32" rx="2" fill="#829bba"><title>Spanish → French: 247</title></rect>
+<text x="295.0" y="283.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">247</text>
+<rect x="333" y="263" width="72" height="32" rx="2" fill="#6482a8"><title>Spanish → Italian: 404</title></rect>
+<text x="369.0" y="283.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="normal">404</text>
+<rect x="407" y="263" width="72" height="32" rx="2" fill="#b6c6da"><title>Spanish → German: 66</title></rect>
+<text x="443.0" y="283.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">66</text>
+<rect x="481" y="263" width="72" height="32" fill="#f0efec"/>
+<rect x="555" y="263" width="72" height="32" rx="2" fill="#bdcbde"><title>Spanish → Dutch: 51</title></rect>
+<text x="591.0" y="283.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">51</text>
+<rect x="629" y="263" width="72" height="32" rx="2" fill="#acbed4"><title>Spanish → English: 92</title></rect>
+<text x="665.0" y="283.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">92</text>
+<text x="102.0" y="317.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">Dutch</text>
+<rect x="111" y="297" width="72" height="32" rx="2" fill="#a2b5cd"><title>Dutch → Latin: 123</title></rect>
+<text x="147.0" y="317.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">123</text>
+<rect x="185" y="297" width="72" height="32" rx="2" fill="#e7eff8"><title>Dutch → Greek: 1</title></rect>
+<text x="221.0" y="317.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">1</text>
+<rect x="259" y="297" width="72" height="32" rx="2" fill="#a3b6ce"><title>Dutch → French: 120</title></rect>
+<text x="295.0" y="317.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">120</text>
+<rect x="333" y="297" width="72" height="32" rx="2" fill="#dee7f2"><title>Dutch → Italian: 5</title></rect>
+<text x="369.0" y="317.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">5</text>
+<rect x="407" y="297" width="72" height="32" rx="2" fill="#8da4c1"><title>Dutch → German: 200</title></rect>
+<text x="443.0" y="317.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">200</text>
+<rect x="481" y="297" width="72" height="32" rx="2" fill="#dee7f2"><title>Dutch → Spanish: 5</title></rect>
+<text x="517.0" y="317.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">5</text>
+<rect x="555" y="297" width="72" height="32" fill="#f0efec"/>
+<rect x="629" y="297" width="72" height="32" rx="2" fill="#99aec8"><title>Dutch → English: 153</title></rect>
+<text x="665.0" y="317.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">153</text>
+<text x="102.0" y="351.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">English</text>
+<rect x="111" y="331" width="72" height="32" rx="2" fill="#95abc6"><title>English → Latin: 166</title></rect>
+<text x="147.0" y="351.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">166</text>
+<rect x="185" y="331" width="72" height="32" rx="2" fill="#e7eff8"><title>English → Greek: 1</title></rect>
+<text x="221.0" y="351.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">1</text>
+<rect x="259" y="331" width="72" height="32" rx="2" fill="#8ea5c2"><title>English → French: 194</title></rect>
+<text x="295.0" y="351.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">194</text>
+<rect x="333" y="331" width="72" height="32" rx="2" fill="#d0dbe9"><title>English → Italian: 20</title></rect>
+<text x="369.0" y="351.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">20</text>
+<rect x="407" y="331" width="72" height="32" rx="2" fill="#a0b4cd"><title>English → German: 128</title></rect>
+<text x="443.0" y="351.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">128</text>
+<rect x="481" y="331" width="72" height="32" rx="2" fill="#dae3f0"><title>English → Spanish: 9</title></rect>
+<text x="517.0" y="351.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">9</text>
+<rect x="555" y="331" width="72" height="32" rx="2" fill="#8ca3c1"><title>English → Dutch: 202</title></rect>
+<text x="591.0" y="351.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">202</text>
+<rect x="629" y="331" width="72" height="32" fill="#f0efec"/>
+<text x="16.0" y="388.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">Row = language of the original; column = language of the translation. Cells are weighted by precision for each kind of evidence;</text>
+<text x="16.0" y="402.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">the vernacular→Latin cells are less precise than that (70.4%, a separate draw), see Figure 6. Source: translation-network-937/flows.csv.</text>
+</svg>

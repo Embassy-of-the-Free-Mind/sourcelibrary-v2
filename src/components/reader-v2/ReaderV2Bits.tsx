@@ -24,6 +24,7 @@ import { useIsEmbedded } from '@/hooks/useEmbedContext';
 import { PaneEmptyState, GatedPane, NoTextPageLine } from './PaneEmptyState';
 import { noContentMarkerType, isUngroundedTranslation } from '../../../scripts/lib/model-only-translation.mjs';
 import { displayTranscription } from '@/lib/esukhia-apparatus';
+import { isBlankLeaf } from '@/lib/reader-panes';
 
 // Shared presentational pieces for the v2 reader design previews. All values
 // map to existing Source Library tokens (globals.css) — no new primitives.
@@ -480,6 +481,12 @@ export function ReaderProse({
   if (markerType) {
     return <NoTextPageLine pageType={markerType} />;
   }
+  // A blank leaf's OCR is usually only the metadata envelope (<language>None</…>,
+  // <scan-quality>), which the renderer hides, so the pane rendered as nothing
+  // at all and read as broken (#1056). Say it is a blank page.
+  if (kind === 'ocr' && isBlankLeaf(page)) {
+    return <NoTextPageLine pageType="blank" />;
+  }
   const ungrounded = kind === 'translation' && isUngroundedTranslation({ ocr: page.ocr, translation: { data: text } });
 
   const fontSize = Math.round(baseSize * settings.textScale * 10) / 10;
@@ -537,6 +544,72 @@ export const SCAN_ZOOM_MAX = 6;
 
 const LENS_SIZE = 220;
 
+const NO_INSET = { x: 0, y: 0 } as const;
+
+/**
+ * Wheel zoom (#1336). The wheel over the scan zooms at any zoom level, so
+ * one gesture always does one thing.
+ *  - RATE: zoom per pixel of scroll, in log units. A mouse notch (~100px)
+ *    is a 22% step; a slow trackpad stroke of ~300px is about 1.8x.
+ *  - NOTCH_PX / STREAM_PX: one event counts for at most this much. A lone
+ *    event (a mouse notch) may be a full step; an event in a fast stream (a
+ *    trackpad, every ~16 ms) counts for at most 5%, so a flick zooms briskly
+ *    but cannot leap.
+ *  - FRAME: the most the zoom moves in one animation frame.
+ *  - The momentum tail. After the fingers lift, a Mac keeps sending scroll
+ *    events whose size only ever falls. From the gesture's largest event on,
+ *    once TAIL_RUN events in a row have shrunk, every further event counts
+ *    for what is left of TAIL_CAP, and everything since that largest event
+ *    together adds at most TAIL_CAP (15%). Any event that grows again is
+ *    fingers on the pad, and starts over. (The 200 ms "keep zooming while
+ *    events arrive" rule of #1295 let the whole tail through: +52% measured
+ *    on one ordinary stroke.)
+ *  - GAP_MS: events further apart than this start a new gesture; STREAM_MS:
+ *    events closer than this are a stream, not a notch.
+ */
+const WHEEL_ZOOM_RATE = 0.002;
+const WHEEL_NOTCH_PX = 100;
+const WHEEL_STREAM_PX = 25;
+const WHEEL_STREAM_MS = 40;
+const WHEEL_FRAME_LOG = Math.log(1.25);
+const WHEEL_TAIL_RUN = 2;
+const WHEEL_TAIL_CAP = Math.log(1.15);
+const WHEEL_GAP_MS = 150;
+
+/**
+ * Where the page's leading edge goes on one axis after a zoom from z0 to z1
+ * that keeps the point at `a` (pixels from the scroller's edge) still. L is
+ * that edge relative to the scroller's visible edge (negative once scrolled
+ * past), C the scroller's size, S0/S1 the page's size before/after, G the
+ * bed the fitted page had on each side.
+ *
+ * The page may show at most G of bed beyond an edge, which is exactly what
+ * an anchored zoom-in from the fitted page needs, so the point under the
+ * pointer holds all the way. Zooming out, a page smaller than the pane is
+ * also drawn back toward the centre in step with the zoom, so it arrives
+ * centred at 100% instead of jumping there.
+ */
+function placeAfterZoom(L: number, a: number, C: number, S0: number, S1: number, z0: number, z1: number, G: number): number {
+  let L1 = a - (a - L) * (S1 / S0);
+  L1 = Math.min(Math.max(0, C - S1) + G, Math.max(Math.min(0, C - S1) - G, L1));
+  if (z1 < z0 && S1 < C) {
+    const c1 = (C - S1) / 2;
+    const bound = z0 > 1 ? Math.abs(L - (C - S0) / 2) * Math.max(0, z1 - 1) / (z0 - 1) : 0;
+    L1 = c1 + Math.max(-bound, Math.min(bound, L1 - c1));
+  }
+  return L1;
+}
+
+/** One axis of the scroller's content: the bed before the page, and the
+ *  whole extent. Centred when fitted (or not yet placed by a zoom). */
+function placeAxis(S: number, C: number, z: number, at?: { off: number; end: number }): { off: number; ext: number } {
+  if (z <= 1 || !at) {
+    const off = Math.max(0, (C - S) / 2);
+    return { off, ext: Math.max(C, S) };
+  }
+  return { off: at.off, ext: Math.max(C, at.off + S + at.end) };
+}
+
 /**
  * The scan's look during a page turn. While the previous page's picture is
  * still on screen it is blurred and dimmed, after a short delay so a cached or
@@ -575,6 +648,7 @@ const LENS_MAG_MAX = 6;
 export function ScanViewer({
   page, book, zoom, onZoomChange, lensOn = false, scrollRef, onScroll, fullRes = false,
   srcOverride, nativeSrcOverride, altOverride, onNaturalSize, onEdgePageTurn, wheelZooms = true, onMaxZoom,
+  fitInset = NO_INSET,
 }: {
   page: Page;
   book: Book;
@@ -610,10 +684,17 @@ export function ScanViewer({
    *  Judged at finger-lift from the leftover travel, so drifting back before
    *  release cancels it. */
   onEdgePageTurn?: (dir: 'next' | 'prev') => void;
-  /** A plain two-finger scroll / mouse wheel zooms at the cursor (the map
-   *  and image-viewer convention). Off where the scan sits inside a scrolling
-   *  column, so a wheel over it still scrolls the page; a pinch zooms either way. */
+  /** A plain two-finger scroll / mouse wheel zooms at the cursor, at any
+   *  zoom level (the map and image-viewer convention). Off where the scan
+   *  sits inside a scrolling column, or the reader switched the scan header
+   *  to Scroll: then the wheel pans a zoomed scan natively. A pinch zooms
+   *  either way (#1336). */
   wheelZooms?: boolean;
+  /** Bed left around the fitted page, per side, inside the scroller. Kept
+   *  inside rather than as the parent's padding so the scroller is the same
+   *  size at every zoom: a padding dropped on zoom re-fitted the page and
+   *  moved the point under the pointer on the first step. */
+  fitInset?: { x: number; y: number };
   /** Reports how far this page can usefully zoom (see maxZoom), so the
    *  parent's + button can stop there too. */
   onMaxZoom?: (max: number) => void;
@@ -645,14 +726,22 @@ export function ScanViewer({
 
   // Size the page takes at 100% (contained in the pane). Zoom multiplies it.
   // `natural` is the FRAMED size when a frame applies.
-  const [fit, setFit] = useState<{ w: number; h: number; frame: PageFrame | null } | null>(null);
+  // cw/ch: the scroller's own size, which the page is placed in.
+  const [fit, setFit] = useState<{ w: number; h: number; cw: number; ch: number; frame: PageFrame | null } | null>(null);
+  const fitRef = useRef(fit);
+  fitRef.current = fit;
+  const insetRef = useRef(fitInset);
+  insetRef.current = fitInset;
   const natural = useRef<{ w: number; h: number } | null>(null);
   const measure = () => {
     const c = containerRef.current;
     const n = natural.current;
     if (!c || !n || !n.w || !n.h) return;
-    const s = Math.min(c.clientWidth / n.w, c.clientHeight / n.h);
-    setFit({ w: Math.max(1, Math.round(n.w * s)), h: Math.max(1, Math.round(n.h * s)), frame: appliedFrame.current });
+    const { x: ix, y: iy } = insetRef.current;
+    const cw = c.clientWidth;
+    const ch = c.clientHeight;
+    const s = Math.min(Math.max(1, cw - 2 * ix) / n.w, Math.max(1, ch - 2 * iy) / n.h);
+    setFit({ w: Math.max(1, Math.round(n.w * s)), h: Math.max(1, Math.round(n.h * s)), cw, ch, frame: appliedFrame.current });
   };
   // Which page's scan is actually painted. The <img> is reused across page
   // turns, and a browser keeps showing the OLD picture until the new src has
@@ -750,29 +839,74 @@ export function ScanViewer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [zoom, maxZoom]);
 
+  // Where a zoomed page sits on an axis it does not fill (see placeAxis).
+  // Without it a page narrower than the pane stayed centred while it grew,
+  // so the point under the pointer slid away until the page filled the pane.
+  type Bed = { off: number; end: number };
+  const [drift, setDrift] = useState<{ x: Bed; y: Bed } | null>(null);
+  const axisX = fit ? placeAxis(fit.w * zoom, fit.cw, zoom, drift?.x) : null;
+  const axisY = fit ? placeAxis(fit.h * zoom, fit.ch, zoom, drift?.y) : null;
+  const placeX = axisX?.off ?? 0;
+  const placeY = axisY?.off ?? 0;
+  // The placement and scroll as of the last commit: a zoom from outside is
+  // planned from where the page WAS, and by the time its layout effect runs
+  // the browser may already have clamped scrollTop to the new extent.
+  const placed = useRef({ x: 0, y: 0 });
+  const lastScroll = useRef({ left: 0, top: 0 });
+
+  /** Page edges after a zoom z0 → z1 that holds the client point `anchor`
+   *  (default: the middle of the pane), from the page's last position. */
+  const planZoom = (z0: number, z1: number, from: { x: number; y: number; left: number; top: number }, anchor?: { x: number; y: number }) => {
+    const c = containerRef.current;
+    const f = fitRef.current;
+    if (!c || !f) return null;
+    const r = c.getBoundingClientRect();
+    const ax = anchor ? anchor.x - r.left : f.cw / 2;
+    const ay = anchor ? anchor.y - r.top : f.ch / 2;
+    const gx = Math.max(0, (f.cw - f.w) / 2);
+    const gy = Math.max(0, (f.ch - f.h) / 2);
+    return {
+      x: placeAfterZoom(from.x - from.left, ax, f.cw, f.w * z0, f.w * z1, z0, z1, gx),
+      y: placeAfterZoom(from.y - from.top, ay, f.ch, f.h * z0, f.h * z1, z0, z1, gy),
+      sx: f.w * z1, sy: f.h * z1, cw: f.cw, ch: f.ch,
+    };
+  };
+  // Edges → the bed before and after the page on each axis, plus the scroll.
+  const commitPlan = (p: { x: number; y: number; sx: number; sy: number; cw: number; ch: number }) => {
+    pendingScroll.current = { left: Math.max(0, -p.x), top: Math.max(0, -p.y) };
+    setDrift({
+      x: { off: Math.max(0, p.x), end: Math.max(0, p.cw - (p.x + p.sx)) },
+      y: { off: Math.max(0, p.y), end: Math.max(0, p.ch - (p.y + p.sy)) },
+    });
+  };
+
   // Scroll offsets computed alongside a zoom change, applied before paint so
   // the anchored point does not visibly move.
   const pendingScroll = useRef<{ left: number; top: number } | null>(null);
   const prevZoom = useRef(zoom);
   useLayoutEffect(() => {
     const c = containerRef.current;
-    const k = zoom / prevZoom.current;
+    const z0 = prevZoom.current;
+    const k = zoom / z0;
     prevZoom.current = zoom;
     if (!c || k === 1) return;
+    if (!pendingScroll.current) {
+      // Zoom arrived from outside (the header's +/- buttons own the state), so
+      // hold what is in the middle of the pane. Without this the page appears
+      // to leap on every press.
+      const edges = planZoom(z0, zoom, { ...placed.current, ...lastScroll.current });
+      if (edges) commitPlan(edges);
+    }
     const p = pendingScroll.current;
     if (p) {
-      // A gesture told us exactly which point to keep still.
       pendingScroll.current = null;
       c.scrollLeft = p.left;
       c.scrollTop = p.top;
-      return;
+      lastScroll.current = { left: c.scrollLeft, top: c.scrollTop };
     }
-    // Zoom arrived from outside (the header's +/- buttons own the state), so
-    // hold what is in the middle of the pane. Without this the page appears
-    // to leap on every press.
-    c.scrollTop = Math.max(0, (c.scrollTop + c.clientHeight / 2) * k - c.clientHeight / 2);
-    c.scrollLeft = Math.max(0, (c.scrollLeft + c.clientWidth / 2) * k - c.clientWidth / 2);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [zoom, containerRef]);
+  useLayoutEffect(() => { placed.current = { x: placeX, y: placeY }; });
 
   /**
    * Change zoom while pinning `anchor` (a client point) in place.
@@ -787,16 +921,9 @@ export function ScanViewer({
     const clamped = Math.min(maxZoomRef.current, Math.max(1, Math.round(next * 1000) / 1000));
     if (Math.abs(clamped - current) < 0.002) return;
     const c = containerRef.current;
-    const sp = spacerRef.current;
-    if (c && sp) {
-      const rect = sp.getBoundingClientRect();
-      const ax = anchor ? anchor.x : rect.left + Math.min(rect.width, c.clientWidth) / 2;
-      const ay = anchor ? anchor.y : rect.top + Math.min(rect.height, c.clientHeight) / 2;
-      const k = clamped / current;
-      pendingScroll.current = {
-        left: Math.max(0, c.scrollLeft + (ax - rect.left) * (k - 1)),
-        top: Math.max(0, c.scrollTop + (ay - rect.top) * (k - 1)),
-      };
+    if (c) {
+      const edges = planZoom(current, clamped, { ...placed.current, left: c.scrollLeft, top: c.scrollTop }, anchor);
+      if (edges) commitPlan(edges);
     }
     onZoomChange(clamped);
   };
@@ -818,6 +945,14 @@ export function ScanViewer({
     });
   };
   useEffect(() => () => { if (frame.current != null) cancelAnimationFrame(frame.current); }, []);
+  // A wheel step in log-zoom units, never more than WHEEL_FRAME_LOG away from
+  // the zoom on screen: events sharing a frame compound up to that and no
+  // further, so a flick cannot run the page to its limit in one frame.
+  const queueWheelZoom = (logStep: number, anchor: { x: number; y: number }) => {
+    const cur = prevZoom.current;
+    const z = Math.min(cur * Math.exp(WHEEL_FRAME_LOG), Math.max(cur * Math.exp(-WHEEL_FRAME_LOG), queueBase() * Math.exp(logStep)));
+    queueZoom(z, anchor);
+  };
 
   // Plain function: the ref it closes over can arrive as a prop, which the
   // React Compiler cannot memoize manually.
@@ -851,17 +986,20 @@ export function ScanViewer({
    * Wheel, depending on what is on:
    * lens up        → dial the lens's magnification (what a loupe's focus does)
    * ctrl/⌘         → zoom the scan, which is what a trackpad pinch sends
-   * zoomed         → nothing: the wheel or two-finger scroll PANS the enlarged
-   *                  page natively, the way it does in any document viewer.
-   *                  Zooming here left no way down a page short of dragging it
-   *                  (EFM, 2026-10-29: "you should be able to pan").
-   * vertical wheel → zoom the scan at the cursor, on a fitted page (when
-   *                  wheelZooms, and never inside a partner's iframe: there the
-   *                  wheel has to scroll the host page, or the part of the
-   *                  frame below the host's header stays out of reach)
-   * otherwise      → nothing, so a sideways or shift-scroll pans natively;
-   *                  a zoomed page also pans by dragging
+   * vertical wheel → zoom the scan around the pointer, in and out, at ANY zoom
+   *                  level (when wheelZooms, and never inside a partner's
+   *                  iframe: there the wheel has to scroll the host page).
+   *                  The same gesture used to zoom a fitted page and pan a
+   *                  zoomed one, which read as "all confused" (Derek,
+   *                  2026-11-29, #1336). Panning is the scan header's Scroll
+   *                  switch (wheelZooms off), and drag pans in both.
+   * otherwise      → nothing, so a sideways or shift-scroll pans natively,
+   *                  and with wheelZooms off the wheel pans a zoomed page
    */
+  // The gesture in flight: when its last event came and how big it was, how
+  // many events in a row have shrunk (the momentum signature), and the zoom
+  // (log units) spent since the gesture's largest event.
+  const wheelGesture = useRef({ at: -Infinity, prev: 0, run: 0, tail: 0 });
   const onWheel = (e: WheelEvent) => {
     if (lensOn && !zoomed) {
       e.preventDefault();
@@ -877,21 +1015,34 @@ export function ScanViewer({
       // instead of stepping by a fixed factor per event. The coefficient is
       // deliberately small: a pinch fires dozens of events per second, so
       // anything punchier runs the page to 600% in half a gesture.
-      queueZoom(queueBase() * Math.exp(-e.deltaY * 0.0025), { x: e.clientX, y: e.clientY });
+      queueWheelZoom(-e.deltaY * 0.0025, { x: e.clientX, y: e.clientY });
       return;
     }
-    if (zoomed) return;
     const framed = typeof window !== 'undefined' && window.self !== window.top;
-    if (wheelZooms && !framed && !e.shiftKey && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-      e.preventDefault();
-      // Scroll deltas run larger than pinch deltas (a mouse notch is ~100px,
-      // in line mode ~3 lines), so normalise to pixels and cap each event:
-      // one notch is a comfortable step and trackpad momentum cannot fling
-      // the page to the limit.
-      const px = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY;
-      const d = Math.max(-100, Math.min(100, px));
-      queueZoom(queueBase() * Math.exp(-d * 0.002), { x: e.clientX, y: e.clientY });
+    if (!wheelZooms || framed || e.shiftKey || e.deltaY === 0 || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    e.preventDefault();
+    // Scroll deltas run larger than pinch deltas (a mouse notch is ~100px,
+    // in line mode ~3 lines), so normalise to pixels and cap each event.
+    const px = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY;
+    const g = wheelGesture.current;
+    const now = e.timeStamp || performance.now();
+    const gap = now - g.at;
+    const mag = Math.abs(px);
+    const fresh = gap > WHEEL_GAP_MS || Math.sign(px) !== Math.sign(g.prev);
+    // Growing (or a new gesture): fingers on the pad, not a tail.
+    const grew = fresh || mag > Math.abs(g.prev);
+    if (grew) { g.run = 0; g.tail = 0; } else if (mag < Math.abs(g.prev)) g.run += 1;
+    g.at = now;
+    g.prev = px;
+    const cap = !fresh && gap < WHEEL_STREAM_MS ? WHEEL_STREAM_PX : WHEEL_NOTCH_PX;
+    let step = Math.max(-cap, Math.min(cap, px)) * WHEEL_ZOOM_RATE;
+    if (!grew) {
+      // After the largest event: the tail, once it has shown itself, only
+      // gets what is left of the cap, counting what it already spent.
+      if (g.run >= WHEEL_TAIL_RUN) step *= Math.max(0, 1 - g.tail / WHEEL_TAIL_CAP);
+      g.tail += Math.abs(step);
     }
+    if (step !== 0) queueWheelZoom(-step, { x: e.clientX, y: e.clientY });
   };
   // React attaches wheel listeners as passive, so preventDefault there is
   // ignored and the browser page-zooms or scrolls along with us. Bind it
@@ -1024,7 +1175,11 @@ export function ScanViewer({
   return (
     <div
       ref={containerRef}
-      onScroll={onScroll}
+      onScroll={() => {
+        const c = containerRef.current;
+        if (c) lastScroll.current = { left: c.scrollLeft, top: c.scrollTop };
+        onScroll?.();
+      }}
       className="relative h-full w-full select-none"
       style={{
         display: 'grid',
@@ -1049,6 +1204,9 @@ export function ScanViewer({
         // it up to the mobile column — and the scan is most of a phone screen,
         // so the page read as unscrollable until you found the text below it.
         overscrollBehavior: zoomed ? 'contain' : 'auto',
+        // A pan surface, like a map: and a classic scrollbar appearing on the
+        // first zoom step would shrink the scroller and re-fit the page.
+        scrollbarWidth: 'none',
       }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -1068,8 +1226,10 @@ export function ScanViewer({
         ref={spacerRef}
         className="relative"
         style={fit
-          ? { width: fit.w * zoom, height: fit.h * zoom }
-          : { width: '100%', height: '100%' }}
+          // At least the scroller's size, so the page can sit anywhere in it
+          // (placeX/placeY) while it is smaller than the pane.
+          ? { width: axisX?.ext, height: axisY?.ext }
+          : { width: '100%', height: '100%', padding: `${fitInset.y}px ${fitInset.x}px` }}
       >
         {fit?.frame ? (
           // Framed: a page-sized clip carries the zoom and the shadow; the
@@ -1080,7 +1240,7 @@ export function ScanViewer({
             style={{
               width: fit.w,
               height: fit.h,
-              transform: `scale(${zoom})`,
+              transform: `translate(${placeX}px, ${placeY}px) scale(${zoom})`,
               transformOrigin: '0 0',
               willChange: 'transform',
               boxShadow: '0 18px 40px -18px rgba(43, 34, 21, 0.55)',
@@ -1120,7 +1280,7 @@ export function ScanViewer({
             style={{
               width: fit ? fit.w : undefined,
               height: fit ? fit.h : undefined,
-              transform: fit ? `scale(${zoom})` : undefined,
+              transform: fit ? `translate(${placeX}px, ${placeY}px) scale(${zoom})` : undefined,
               transformOrigin: '0 0',
               // No transition: the scroll compensation that keeps the anchored
               // point still is applied instantly, so an eased transform would
@@ -1133,7 +1293,7 @@ export function ScanViewer({
         )}
       </div>
       {showThumb && thumbSrc && (
-        <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ opacity: thumbShown ? 1 : 0 }}>
+        <div aria-hidden="true" className="absolute pointer-events-none" style={{ inset: `${fitInset.y}px ${fitInset.x}px`, opacity: thumbShown ? 1 : 0 }}>
           <FramedImg
             key={thumbSrc}
             frame={pageImageFrame(page as unknown as Parameters<typeof pageImageFrame>[0], thumbSrc)}

@@ -48,7 +48,8 @@ describe('admin links', () => {
   it('the Quality group holds the loop in order, and the loop strip links only to pages in it (#244)', async () => {
     const { QUALITY_LOOP } = await import('@/lib/admin-links');
     const quality = ADMIN_SECTIONS.find((s) => s.label === 'Quality')!.links.map((l) => l.href);
-    expect(quality.slice(0, 4)).toEqual(['/admin/quality', '/quality', QUALITY_LOOP[1].href, '/admin/router']);
+    expect(quality.slice(0, 5)).toEqual(['/admin/quality', '/admin/quality/sample', '/quality', QUALITY_LOOP[2].href, '/admin/router']);
+    expect(QUALITY_LOOP[1].href).toBe('/admin/quality/sample');
     expect(QUALITY_LOOP.map((s) => s.href).filter((h) => !quality.includes(h))).toEqual([]);
     // the two super-admin quality pages nothing linked to are in the menu now
     expect(quality).toEqual(expect.arrayContaining(['/platform/admin/quality-methods', '/platform/admin/ocr-evidence/read-surface']));

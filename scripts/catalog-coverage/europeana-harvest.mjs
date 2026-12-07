@@ -9,7 +9,8 @@
  * absent). We already hold a EUROPEANA_API_KEY.
  *
  * This searches Europeana by subject, keeps TEXT records with a resolvable IIIF
- * manifest, dedupes against holdings, and writes entries in the exact input
+ * manifest, drops scans we hold (same manifest or BSB id only; the holdings
+ * screen, scripts/import/screen-candidates.ts, is the edition check), and writes entries in the exact input
  * format consumed by scripts/import/iiif-direct-import.mjs (which then imports
  * book+pages directly to Mongo, no API route — big volumes are fine).
  *
@@ -30,7 +31,8 @@
  *   --out=<file>                Required. Output JSON (direct-importer format).
  *   --max=N                     Cap harvested entries (default 1000).
  *   --collections=a,b           collections[] to tag imported books with.
- *   --lang=<label>              default language label for imports (default 'Latin').
+ *   --lang=<label>              fallback language label when a record has no dcLanguage (default 'Latin');
+ *                               the DONE summary counts how many records took it.
  *   --min-year=YYYY             only records issued on/after this year (Europeana YEAR facet).
  *   --max-year=YYYY             only records issued on/before this year — use ~1800 to keep
  *                               PRIMARY early-modern sources and exclude 19th-c. secondary studies.
@@ -39,6 +41,7 @@
 
 import { MongoClient } from 'mongodb';
 import fs from 'fs';
+import { languageCode, languageName } from '../lib/language-normalize.mjs';
 
 const KEY = process.env.EUROPEANA_API_KEY;
 if (!KEY) { console.error('EUROPEANA_API_KEY not set'); process.exit(1); }
@@ -54,6 +57,14 @@ const MIN_YEAR = arg('min-year');
 const MAX_YEAR = arg('max-year');
 const DEDUPE = !args.includes('--no-dedupe');
 if (!QUERY || !OUT) { console.error('--query and --out are required'); process.exit(1); }
+
+let langFallbacks = 0;
+function editionLanguage(it) {
+  const code = languageCode(first(it.dcLanguage));
+  if (code) return languageName(code);
+  langFallbacks++;
+  return LANG;
+}
 
 const clean = s => (s || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
 const bsbOf = it => (JSON.stringify([it.edmIsShownBy, it.edmIsShownAt, it.guid, it.id]).match(/(bsb\d{7,})/) || [])[1] || null;
@@ -90,7 +101,10 @@ async function main() {
       const manifest_url = `https://api.digitale-sammlungen.de/iiif/presentation/v2/${bsb}/manifest`;
       const title = first(it.title) || 'Unknown';
       // Europeana dcCreator is often a GND/VIAF URI, not a name — skip URIs so slugs/metadata stay clean.
-      const nameLike = v => { const s = String(v || ''); return (s && !/^https?:\/\//.test(s) && s.length < 120) ? s : null; };
+      // edmAgentLabel arrives as [{def: "Name"}]; String() of that object is "[object Object]",
+      // which the importer would store as the author verbatim. Unwrap the label first.
+      const unwrap = v => (v && typeof v === 'object') ? (first(v.def) ?? first(v.en) ?? first(Object.values(v)[0])) : v;
+      const nameLike = v => { v = unwrap(v); if (v && typeof v === 'object') return null; const s = String(v || ''); return (s && !/^https?:\/\//.test(s) && s.length < 120) ? s : null; };
       const author = nameLike(first(it.dcCreator)) || nameLike(first(it.edmAgentLabel)) || nameLike(first(it.dcContributor)) || 'Unknown';
       const year = (String(first(it.year) || '').match(/\d{4}/) || [])[0] || null;
       // holdings dedupe: same manifest, or same bsb id, or close title+author
@@ -103,7 +117,12 @@ async function main() {
         if (dup) { held++; continue; }
       }
       out.push({
-        manifest_url, title, author, year, language: LANG,
+        manifest_url, title, author, year,
+        // The edition's own language (dcLanguage, e.g. 'dut'); --lang only when the record has none.
+        // Not `it.language`: that is the providing library's language (German for every BSB record).
+        // Through the language registry, not normalizeLanguageToken: its short code map lacks
+        // e.g. `cat`, and returned "Cat" for four Catalan Llull codices (#1348).
+        language: editionLanguage(it),
         collections: COLLECTIONS,
         provider: 'bsb', provider_name: 'Bayerische Staatsbibliothek',
         source_url: `https://www.digitale-sammlungen.de/en/view/${bsb}`, source_id: bsb,
@@ -117,7 +136,11 @@ async function main() {
   }
 
   fs.writeFileSync(OUT, JSON.stringify(out, null, 1));
-  console.log(`\nDONE: scanned ${scanned} Europeana records | ${mdz} distinct MDZ | ${held} already held | ${out.length} new -> ${OUT}`);
+  if (langFallbacks) console.log(`\nLANGUAGE: ${langFallbacks} record(s) had no usable dcLanguage and are labelled "${LANG}" (--lang). Check their titles before import.`);
+  console.log(`\nDONE: scanned ${scanned} Europeana records | ${mdz} distinct MDZ | ${held} same scan already held | ${out.length} not held as this scan -> ${OUT}`);
+  // "Not held as this scan" is not "new": the same edition is often held from another scan,
+  // under a translated title (316 of these were 78 new on 2026-11-30, #1348).
+  console.log(`NEXT: npx tsx --env-file=.env.production.local scripts/import/screen-candidates.ts --data=${OUT}`);
   await mc.close();
 }
 main().catch(e => { console.error(e); process.exit(1); });

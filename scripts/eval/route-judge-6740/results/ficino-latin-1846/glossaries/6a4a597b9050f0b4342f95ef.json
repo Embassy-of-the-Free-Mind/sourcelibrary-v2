@@ -1,0 +1,167 @@
+{
+ "book_id": "6a4a597b9050f0b4342f95ef",
+ "page_id": "6a4a597b9050f0b4342f964c",
+ "title": "Divinvs Pymander Hermetis Mercvrii Trismegisti : Opvs Vere Avrevm Reconditaqve ..., 2. In quo agitur de Spiritu S. & Angelis",
+ "author": "Hermes, Trismegistus, ca. 2./4. Jh.",
+ "year": 1630,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 0,
+  "chars": 39168,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "doctrina",
+   "concept": "instruction"
+  },
+  {
+   "la": "imaginatio",
+   "concept": "imagination"
+  },
+  {
+   "la": "imaginatione",
+   "concept": "imagination"
+  },
+  {
+   "la": "virtute",
+   "concept": "virtue"
+  },
+  {
+   "la": "uirtus",
+   "concept": "virtue"
+  },
+  {
+   "la": "virtutem",
+   "concept": "virtue"
+  },
+  {
+   "la": "mentem",
+   "concept": "mind"
+  }
+ ],
+ "terms": [
+  {
+   "la": "creatio",
+   "en": "creation"
+  },
+  {
+   "la": "creare",
+   "en": "to create"
+  },
+  {
+   "la": "ens",
+   "en": "being"
+  },
+  {
+   "la": "esse",
+   "en": "existence"
+  },
+  {
+   "la": "causa effectiva",
+   "en": "efficient cause"
+  },
+  {
+   "la": "intelligentia",
+   "en": "intelligence"
+  },
+  {
+   "la": "angelus",
+   "en": "angel"
+  },
+  {
+   "la": "actus",
+   "en": "actuality"
+  },
+  {
+   "la": "potentia",
+   "en": "potentiality"
+  },
+  {
+   "la": "materia",
+   "en": "matter"
+  },
+  {
+   "la": "forma",
+   "en": "form"
+  },
+  {
+   "la": "substantia",
+   "en": "substance"
+  },
+  {
+   "la": "accidens",
+   "en": "accident"
+  },
+  {
+   "la": "subiectum",
+   "en": "subject"
+  },
+  {
+   "la": "emanatio",
+   "en": "emanation"
+  },
+  {
+   "la": "agens",
+   "en": "agent"
+  },
+  {
+   "la": "actio",
+   "en": "action"
+  },
+  {
+   "la": "passio",
+   "en": "passion"
+  },
+  {
+   "la": "motus",
+   "en": "motion"
+  },
+  {
+   "la": "mutatio",
+   "en": "change"
+  },
+  {
+   "la": "virtus",
+   "en": "power"
+  },
+  {
+   "la": "contingentia",
+   "en": "contingency"
+  },
+  {
+   "la": "necessitas",
+   "en": "necessity"
+  },
+  {
+   "la": "participatio",
+   "en": "participation"
+  },
+  {
+   "la": "intellectus",
+   "en": "intellect"
+  },
+  {
+   "la": "voluntas",
+   "en": "will"
+  },
+  {
+   "la": "mens",
+   "en": "mind"
+  },
+  {
+   "la": "imaginatio",
+   "en": "imagination"
+  },
+  {
+   "la": "gratia",
+   "en": "grace"
+  },
+  {
+   "la": "sacramentum",
+   "en": "sacrament"
+  }
+ ],
+ "at": "2026-12-04T02:05:48.640Z"
+}

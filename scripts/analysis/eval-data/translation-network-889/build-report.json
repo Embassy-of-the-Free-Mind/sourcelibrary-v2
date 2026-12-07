@@ -1,0 +1,34 @@
+{
+ "generated": "2026-11-24T18:51:38.509Z",
+ "frame": {
+  "from": 1450,
+  "to": 1700
+ },
+ "thresholds": {
+  "HI": 0.6,
+  "LO": 0.3,
+  "K": 8
+ },
+ "editions": {
+  "all": 1628578,
+  "in_years": 1597881,
+  "news": 235131,
+  "no_lang": 144,
+  "no_title": 4,
+  "anonymous": 485191,
+  "dissertations": 153279,
+  "latin_title_vernacular_label": 12260
+ },
+ "works": {
+  "total": 706276,
+  "anonymous": 297863,
+  "with_statement": 9028,
+  "with_named_source": 5604
+ },
+ "matching": {
+  "multi_language_author_groups": 22791,
+  "comparisons": 3019536,
+  "edges_hi": 10536,
+  "borderline": 23249
+ }
+}

@@ -1,0 +1,7559 @@
+{
+"seed": 578,
+"log": {
+"records": 1025,
+"no_text": 115,
+"not_the_language": 21,
+"short": 87,
+"no_second_read": 493,
+"by_lang": {
+"Latin": {
+"candidate_pages": 202,
+"books": 99,
+"vocab_words": 16568
+},
+"German": {
+"candidate_pages": 77,
+"books": 31,
+"vocab_words": 4564
+},
+"French": {
+"candidate_pages": 30,
+"books": 14,
+"vocab_words": 2446
+}
+}
+},
+"order": {
+"Latin": [
+{
+"book_id": "6a50a00bad1859a71f41bf9e",
+"pages": [
+"cv4aaeb9f30a3a06",
+"cvc5df6718adb1a2",
+"ljtfc004bfe46a3ee69"
+]
+},
+{
+"book_id": "6a08591649638a50931c6e36",
+"pages": [
+"ljta72cd75e948fedb2"
+]
+},
+{
+"book_id": "69b51e88768235dc659950db",
+"pages": [
+"lj4dc2cf1191697de2",
+"ljaf4d16ed0522d96d",
+"lj253d84f58d39c474"
+]
+},
+{
+"book_id": "6a26b9e061b3857ed05ac47d",
+"pages": [
+"ljt778620c860306945"
+]
+},
+{
+"book_id": "6a4b60092ca154843e1aee97",
+"pages": [
+"ljt2b66337c2138e372"
+]
+},
+{
+"book_id": "6a085aba49638a50931c9f7e",
+"pages": [
+"ljt2bee8ce0c03e7680"
+]
+},
+{
+"book_id": "69c4ec33a3a4a7c546ee6113",
+"pages": [
+"cv9afda9673cacb2",
+"cv2cc2478909e6c1",
+"cv2734db1e3c3963"
+]
+},
+{
+"book_id": "69aead2966bcc9447837c94a",
+"pages": [
+"ljt165355870b9f865c"
+]
+},
+{
+"book_id": "6a0abea9c66676dd37277ca9",
+"pages": [
+"ljt7bab0557f1ee81ea"
+]
+},
+{
+"book_id": "69a97a26f3f3d2fb7de26fec",
+"pages": [
+"ljte7945dbdc9fda28a"
+]
+},
+{
+"book_id": "69b6315b1c1c21a373806c60",
+"pages": [
+"cv675f9940fd7473",
+"cv6fc63fd840e7e6",
+"cvf7ec6ccbf72d11"
+]
+},
+{
+"book_id": "6a0ac2baccff0aaf8df94f9b",
+"pages": [
+"ljt6c885e33d4e74ea0"
+]
+},
+{
+"book_id": "69af43acbf0a35b9ea18ce0b",
+"pages": [
+"ljt54dc5ab331be605a"
+]
+},
+{
+"book_id": "6a0850df15c643eb1af48fe2",
+"pages": [
+"ljt11b2864ca82ec853"
+]
+},
+{
+"book_id": "6a0b255a620b66ad8f23378c",
+"pages": [
+"ljt47a7a4bea8960c50"
+]
+},
+{
+"book_id": "6a43af073c91e2a63d4da6de",
+"pages": [
+"ljt6a263f44a644f39b"
+]
+},
+{
+"book_id": "6a08522115c643eb1af4c3b3",
+"pages": [
+"ljtf066a7095a2b3dca"
+]
+},
+{
+"book_id": "699246a8bc722ec0ee80fa08",
+"pages": [
+"ljteece5ad58b1b3fd7"
+]
+},
+{
+"book_id": "6a084f5f15c643eb1af446c5",
+"pages": [
+"ljtfb1fa690ef0c2497"
+]
+},
+{
+"book_id": "6a0854b249638a50931c05f5",
+"pages": [
+"ljt076b62b95977d957"
+]
+},
+{
+"book_id": "6a4bdb49913003fb726acfd2",
+"pages": [
+"cvbf5a7fb534bd27",
+"cvd54451e3e25bb9"
+]
+},
+{
+"book_id": "6a08554749638a50931c1e16",
+"pages": [
+"ljt770ebd9f536c327f"
+]
+},
+{
+"book_id": "69904dd67d19f3f2aac1d49d",
+"pages": [
+"lj2fd0fe466ebddaf5",
+"lj875aa489fb40be9b",
+"lj1acb66a5f0295f5a"
+]
+},
+{
+"book_id": "69dbc7d71040d1d5e2094b24",
+"pages": [
+"cv65ab557db9bd57",
+"cvfcb41170a9998c"
+]
+},
+{
+"book_id": "6a084ecf15c643eb1af42b94",
+"pages": [
+"ljt19c258acaee16a84"
+]
+},
+{
+"book_id": "6a08533215c643eb1af4f14e",
+"pages": [
+"ljtd330b203ec029d3a"
+]
+},
+{
+"book_id": "6a4dcc78b076ce3e1164b6b0",
+"pages": [
+"ljt1592ae2d5e3cb24c"
+]
+},
+{
+"book_id": "6a4e3fe196ab5938408e4be8",
+"pages": [
+"ljte55fbda914bca182"
+]
+},
+{
+"book_id": "6a097496f14f992996681e40",
+"pages": [
+"ljta89725b11ea75246"
+]
+},
+{
+"book_id": "69af45385387900711b9c6ef",
+"pages": [
+"ljt2a56955dffcd8a6a"
+]
+},
+{
+"book_id": "6a36cef84525d204ce0a719a",
+"pages": [
+"ljt81c994e404ff19bd"
+]
+},
+{
+"book_id": "69af4749d6be7ec9cc323bd3",
+"pages": [
+"ljt852d623fd798dada"
+]
+},
+{
+"book_id": "69aeab3c67e6731bc1366363",
+"pages": [
+"ljt5f11648abb88b72f"
+]
+},
+{
+"book_id": "6a06d3159a48d51399962baa",
+"pages": [
+"ljt4ab04b8c05d41647"
+]
+},
+{
+"book_id": "6a085ce349638a50931ce22c",
+"pages": [
+"ljta49cdf301c9d5e4f"
+]
+},
+{
+"book_id": "6a0851ce15c643eb1af4b329",
+"pages": [
+"ljtcfb2d0eceffee84a"
+]
+},
+{
+"book_id": "6a4a6629d1c07a59a750f2e0",
+"pages": [
+"ljt234220bc9d614eba"
+]
+},
+{
+"book_id": "69c86df86c6f3cc53c856ded",
+"pages": [
+"ljd0bba1dbfea15001",
+"lj6249fa6b72468f32",
+"lj81f857e91235f28c"
+]
+},
+{
+"book_id": "6a10093ff7172929509684a4",
+"pages": [
+"ljta6176749d0785bf0"
+]
+},
+{
+"book_id": "6a08528e15c643eb1af4d283",
+"pages": [
+"ljt1a008af31143c478"
+]
+},
+{
+"book_id": "6a4cb63519ae103166961ce4",
+"pages": [
+"cve0393e5ed9344b",
+"cva9395957ae3beb",
+"cv2d3c6c04b15f8d"
+]
+},
+{
+"book_id": "6a08582f15c643eb1af5dbb1",
+"pages": [
+"ljt7baf926eaeb2f787"
+]
+},
+{
+"book_id": "6a4c8bf69c6f8cb186b84770",
+"pages": [
+"ljt8aef654686b8aa80"
+]
+},
+{
+"book_id": "6a493308187213d999f730a1",
+"pages": [
+"ljt379978826267e26b"
+]
+},
+{
+"book_id": "6a08548949638a50931bfebe",
+"pages": [
+"ljtc08cafdd7448853a"
+]
+},
+{
+"book_id": "6a42725728e9db2e39c135a7",
+"pages": [
+"ljt8ffbf7032dd9faef"
+]
+},
+{
+"book_id": "69bd9cd86120d54bd037157c",
+"pages": [
+"lj627ff4d9a6e22b98",
+"lj4a0617fa8b9a1d98",
+"ljba5edaddbb1818ad"
+]
+},
+{
+"book_id": "6a4ae0a29a3f4fa983d99ff6",
+"pages": [
+"cvc53be8d8f51041"
+]
+},
+{
+"book_id": "6a4b6cf066f4462393d6f8a6",
+"pages": [
+"cv89957c3409625f",
+"cvbc638126aadf0a"
+]
+},
+{
+"book_id": "6a96cc5a3ac6c47a6318a539",
+"pages": [
+"ljtb0b7a7357bd88332"
+]
+},
+{
+"book_id": "6a4926491bbf4176e1e87a9e",
+"pages": [
+"ljtc2238e3c11d86954"
+]
+},
+{
+"book_id": "6a06d4e89a48d513999643b4",
+"pages": [
+"ljt13ac84eddcacb1ef"
+]
+},
+{
+"book_id": "6a08536215c643eb1af4fa3c",
+"pages": [
+"ljt9006b6f7316e7a52"
+]
+},
+{
+"book_id": "69aea8241cbf28a363a4e1e4",
+"pages": [
+"ljt546a9b26d96fb911"
+]
+},
+{
+"book_id": "6a4eb04e9251fb3056f71cc0",
+"pages": [
+"cv385136e7f8f4d7",
+"cvc53504c403008f"
+]
+},
+{
+"book_id": "69b2ff09a1a4246ddb45ab68",
+"pages": [
+"cv7d00c83c9d2b76",
+"cvcb9e8703952989",
+"cvc7e06282a00162"
+]
+},
+{
+"book_id": "69aea4d90fefd7831dcda7c1",
+"pages": [
+"ljt1a1e596e9e8785df"
+]
+},
+{
+"book_id": "69dbc99f1040d1d5e20a4e4f",
+"pages": [
+"cvd3dbc9a90654fd",
+"cva27059ec1cf3f8"
+]
+},
+{
+"book_id": "6a085c4d49638a50931ccf0a",
+"pages": [
+"ljt91498ad7c82db801"
+]
+},
+{
+"book_id": "6a08535149638a50931bc8b3",
+"pages": [
+"ljt7ebb27d0e1d06075"
+]
+},
+{
+"book_id": "69af10fed5d111f99e41c937",
+"pages": [
+"ljtdfd7d970895e0d64"
+]
+},
+{
+"book_id": "6a4ba9dcdebad28d8e8df907",
+"pages": [
+"ljtda44450480ced7a3"
+]
+},
+{
+"book_id": "69ae6818b3b0e7bf712d6c63",
+"pages": [
+"ljt76efce6df921d58a"
+]
+},
+{
+"book_id": "6a09fb0ebd8d6455220a0f3e",
+"pages": [
+"ljt249239f84da7c7cc"
+]
+},
+{
+"book_id": "6a4aab5a14a573f467717547",
+"pages": [
+"ljta312129ee70bacd2"
+]
+},
+{
+"book_id": "6a4bfd684f392afd49e42cb6",
+"pages": [
+"ljt5f28fe40fb137f2d"
+]
+},
+{
+"book_id": "6a4bc4ec6a8b1dab563df4e5",
+"pages": [
+"ljtd2d8dda40242948d"
+]
+},
+{
+"book_id": "6a4c031a55f94b596d9b0b2b",
+"pages": [
+"ljtc663466de809ef86"
+]
+},
+{
+"book_id": "6a100970f71729295096a059",
+"pages": [
+"ljt2c7e621073b285cc"
+]
+},
+{
+"book_id": "6a4de8857f10a16d4eddb3ae",
+"pages": [
+"ljtd1c324a461b7a827"
+]
+},
+{
+"book_id": "6a08501915c643eb1af465a7",
+"pages": [
+"ljtaa838a9cbf44f1a4"
+]
+},
+{
+"book_id": "6a4bb99b241e69221d26ea15",
+"pages": [
+"ljt2f45504ae89ff7a2"
+]
+},
+{
+"book_id": "6a09715fbf2196cdca9063ff",
+"pages": [
+"ljtc56c0191f4aa2edf"
+]
+},
+{
+"book_id": "6a51e9d12d94f05f3e40978d",
+"pages": [
+"ljt88707ef509d0defe"
+]
+},
+{
+"book_id": "6a08520e49638a50931b94cf",
+"pages": [
+"ljtdc99023a488578d0"
+]
+},
+{
+"book_id": "6a4e41117eab4a625dd0601e",
+"pages": [
+"ljt53e6139d85a46bc3"
+]
+},
+{
+"book_id": "698fb9446b95eeda7d2d38b9",
+"pages": [
+"lj6ca10f9bf3ad5cf6",
+"lj84900aca472e4e50",
+"lj83d49b63e17aa81e"
+]
+},
+{
+"book_id": "6a08598b49638a50931c7dde",
+"pages": [
+"ljt4eafb7f9fe13fadd"
+]
+},
+{
+"book_id": "6a4aaa6914a573f467717452",
+"pages": [
+"cv9ae277700366ee",
+"cv869f32c5ec645e",
+"cv2cb416f9f303b6"
+]
+},
+{
+"book_id": "69af434690e0b4696e62cf15",
+"pages": [
+"ljtbfb94d74b6397304"
+]
+},
+{
+"book_id": "69b69ff8080b19f98fd128a3",
+"pages": [
+"lj5106efda399eaf1d",
+"lj496a3f3705f4cef1",
+"lj0f87b02fc2a3f7d6"
+]
+},
+{
+"book_id": "69af2331d510291a0ec78a9e",
+"pages": [
+"ljt6d2dbbb32b38c53a"
+]
+},
+{
+"book_id": "69b51e4bcf111105c429a045",
+"pages": [
+"lj8634f4d148a029f2",
+"ljb3c7141df6cb61cd"
+]
+},
+{
+"book_id": "69c880496c6f3cc53c859041",
+"pages": [
+"lj121c8958493dae2c",
+"ljbc3067a1e9e1da9e",
+"ljc4f6889aa861761c"
+]
+},
+{
+"book_id": "6a43988cc3ccb765a9840e3b",
+"pages": [
+"ljtf19758704b59505e"
+]
+},
+{
+"book_id": "6a0856cb49638a50931c2da1",
+"pages": [
+"ljtcefda2c3583297a9"
+]
+},
+{
+"book_id": "69af2221b5227118e60e46dd",
+"pages": [
+"ljt035761b21a799687"
+]
+},
+{
+"book_id": "6990527e8d19cbc90d9d6456",
+"pages": [
+"ljcee289560e5dadf3",
+"lj2cd8f368f20cc38a",
+"ljabb4f04d2d41b6ba"
+]
+},
+{
+"book_id": "6a4b9df26da3482ddd3de8f7",
+"pages": [
+"ljt6589c2ae3cf3615a"
+]
+},
+{
+"book_id": "6a06d5219a48d513999647fd",
+"pages": [
+"ljt64955722ea779640"
+]
+},
+{
+"book_id": "6a4cdd6959e2a5b6929d856a",
+"pages": [
+"cv3d068c04ba69ae",
+"cv81d8336e88969e",
+"cv9192490a81b869"
+]
+},
+{
+"book_id": "6a4275c028e9db2e39c1a408",
+"pages": [
+"ljtd81fa983f834d97b"
+]
+},
+{
+"book_id": "6a205634bf38605d952c54b1",
+"pages": [
+"ljt47ca9ecedd953ce3"
+]
+},
+{
+"book_id": "6a4b13117622bb5aba1291de",
+"pages": [
+"cv3886f7ce4ea204",
+"cv26b5a0acd8fd70",
+"cvc3ab8ec5537a6d"
+]
+},
+{
+"book_id": "6a0857a149638a50931c5334",
+"pages": [
+"ljte5e8d60544372558"
+]
+},
+{
+"book_id": "6a0852d949638a50931bb8eb",
+"pages": [
+"ljt3f13f1e8761fce46"
+]
+},
+{
+"book_id": "6a0853de15c643eb1af512bf",
+"pages": [
+"ljtcc371ef6a5e6c4d2"
+]
+},
+{
+"book_id": "69b00f96e485bbb15c6b3357",
+"pages": [
+"ljtf3d88bb5b26bf389"
+]
+},
+{
+"book_id": "6a43999ec3ccb765a984106b",
+"pages": [
+"cva7ee0ab068428e",
+"cvaefb34b9a5e3c3",
+"cvf2c3330b0001fe"
+]
+}
+],
+"German": [
+{
+"book_id": "6a2121edf88bd9944a5840a2",
+"pages": [
+"ljb721a95b6ba6e4bb"
+]
+},
+{
+"book_id": "6a26beb30e247ebad6de873c",
+"pages": [
+"cv90987577600336"
+]
+},
+{
+"book_id": "69b51e98cf111105c42a0dd1",
+"pages": [
+"lj1ef7873f957bd812"
+]
+},
+{
+"book_id": "6a8f61b8ddd2f57fe0f7f480",
+"pages": [
+"ljf3af4b98b6ff253f"
+]
+},
+{
+"book_id": "69b51e05768235dc6598b5c1",
+"pages": [
+"cvd8892f4580abba",
+"cv94817556cc11ce",
+"cvbf25b30c19a72b"
+]
+},
+{
+"book_id": "69b51e94cf111105c42a05d5",
+"pages": [
+"lje2f21ea729c2e0e7"
+]
+},
+{
+"book_id": "69593455b282844d7b277cc3",
+"pages": [
+"lj898dac82ee4100dd"
+]
+},
+{
+"book_id": "69c888a16c6f3cc53c85a348",
+"pages": [
+"lj386e8169b17b11ea"
+]
+},
+{
+"book_id": "69b51d48f23ccdcced3071e8",
+"pages": [
+"lj6570c635e35469e9"
+]
+},
+{
+"book_id": "69ef2b1085daccce30f2d945",
+"pages": [
+"lj5bef71f443ca8dcf"
+]
+},
+{
+"book_id": "6a49137aac0c339f55337966",
+"pages": [
+"cv5701b3003e4a19",
+"cvebf5cf793e054b"
+]
+},
+{
+"book_id": "69bd93a22d11455793b3fae6",
+"pages": [
+"ljd549ce119e1529ac"
+]
+},
+{
+"book_id": "6a8b76ef313cdd0126cb79af",
+"pages": [
+"cv18367ad8b49e05",
+"cvca78ca601752b9",
+"cv86ad059b0111ac"
+]
+},
+{
+"book_id": "69bd9fb2f6d63c9197481c0b",
+"pages": [
+"cvf25265196ff646",
+"cve727332390a93c"
+]
+},
+{
+"book_id": "69b51e63768235dc659928d8",
+"pages": [
+"lj033a99792a6c5b74"
+]
+},
+{
+"book_id": "6975158ca88d83c830d99e32",
+"pages": [
+"cvd4cfb90cbe8a6f",
+"cv8528d52326ceb4",
+"cv27b79ffe6a85a0"
+]
+},
+{
+"book_id": "6a243d6f0f0e4f405e630221",
+"pages": [
+"cv19429f8cf76e5c",
+"cv6f1fa3a3e77cfe",
+"cv50c07328955ab2"
+]
+},
+{
+"book_id": "6970e3729b09d309d780a29e",
+"pages": [
+"cvb36f149d8766c7",
+"cve8b9e61a526c25",
+"cvd43004f522d590"
+]
+},
+{
+"book_id": "69b51d7cf23ccdcced3081da",
+"pages": [
+"lj4ad022603c1c05af"
+]
+},
+{
+"book_id": "6a905a9c785d9b40577f5c91",
+"pages": [
+"cv32b627c59bd1f4",
+"cvf83e445ba221a4"
+]
+},
+{
+"book_id": "6909c8ebcf28baa1b4cafbb7",
+"pages": [
+"ljd6785a95f62d097c"
+]
+},
+{
+"book_id": "6a267ed26c1f37c9c4f3cc35",
+"pages": [
+"cv375ac1428f9576",
+"cv882806593fe9e7",
+"cv9207118c20cc64"
+]
+},
+{
+"book_id": "6a26d4dcf5273a8d907ae5b3",
+"pages": [
+"cv4e84e97077ae2d",
+"cv66ec0723eb215f",
+"cv5989038cde284f"
+]
+},
+{
+"book_id": "69b51e9aff09e4fe943b1c2c",
+"pages": [
+"lj724364bbd27aac15"
+]
+},
+{
+"book_id": "6a26bda553acc54a8c4d5117",
+"pages": [
+"cv940ffa69dbeb1a"
+]
+},
+{
+"book_id": "69b51dc4ff09e4fe943a88d7",
+"pages": [
+"lj8a94571a84c19c18"
+]
+},
+{
+"book_id": "69b51e639a81ef7feb3d4592",
+"pages": [
+"lj846295bda3e37ab7"
+]
+},
+{
+"book_id": "69bd9eedf6d63c919747d754",
+"pages": [
+"ljc940561f84c34c05"
+]
+},
+{
+"book_id": "69b51dd6cf111105c42917c0",
+"pages": [
+"cv584099ebe989c0",
+"cv89d788f21fb4d3",
+"cvf4b6ad29e18bc6"
+]
+},
+{
+"book_id": "69c795636a0f3d112fafa029",
+"pages": [
+"cv82ef88dd3dd170",
+"cv5828d7c1f8a3d5",
+"cvf65e4abd2e40b8"
+]
+},
+{
+"book_id": "69c63cd593cbf3c0fd742522",
+"pages": [
+"cv752a445b881c58",
+"cve0f7d299a315ff",
+"cvdd4ab082024f67"
+]
+}
+],
+"French": [
+{
+"book_id": "69e961652beefe2f6f72b4a8",
+"pages": [
+"cv5d265d61d156c6",
+"cv7a7f767f88b389",
+"cv67d4a299faa21f"
+]
+},
+{
+"book_id": "698255e93e158c7e3c9a4f6e",
+"pages": [
+"lj783b69b2cf0d7628"
+]
+},
+{
+"book_id": "6ad5489590dd8591ceb2eaba",
+"pages": [
+"lj55c9184c4b3212b7"
+]
+},
+{
+"book_id": "6a8f624fe408ab73f484cec0",
+"pages": [
+"lje3c8df1190827091"
+]
+},
+{
+"book_id": "6955770857e3b773024f2e57",
+"pages": [
+"lj30570b11f33d2bc8"
+]
+},
+{
+"book_id": "69924f495976b55115ffd9fa",
+"pages": [
+"lj2103cbb8b6af27cd"
+]
+},
+{
+"book_id": "69c8792d6c6f3cc53c858414",
+"pages": [
+"lj777704fde31b0f04"
+]
+},
+{
+"book_id": "6a8ee2e990f5a0e4155eba1b",
+"pages": [
+"lj3c875da108a451f2"
+]
+},
+{
+"book_id": "6a44359d0235c9147000dd12",
+"pages": [
+"lj70117385662f99e9"
+]
+},
+{
+"book_id": "69bd935f2d11455793b3f097",
+"pages": [
+"ljd3c6d876bfc036b2"
+]
+},
+{
+"book_id": "69c73f1a6a0f3d112faf7a97",
+"pages": [
+"cv35a8cb1de9e500",
+"cvae713cec0a22a8"
+]
+},
+{
+"book_id": "6a8ee2e090f5a0e4155eb868",
+"pages": [
+"ljce197b85e44f2e89"
+]
+},
+{
+"book_id": "6ad548d190dd8591ceb2eef3",
+"pages": [
+"lj2f2ee7bdd10dc25e"
+]
+},
+{
+"book_id": "6a08dd9fdb33045508580330",
+"pages": [
+"ljd8c42c48a0a71017"
+]
+}
+]
+},
+"cands": [
+{
+"verdict_id": "lj8a94571a84c19c18",
+"page_id": "69b51dc4ff09e4fe943a893e",
+"book_id": "69b51dc4ff09e4fe943a88d7",
+"page_number": 103,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "fb2bcdce51c28c87",
+"image_url": "https://images.sourcelibrary.org/archived/69b51dc4ff09e4fe943a88d7/103.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite",
+"rev": "0eed55f92144",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljc63df4be176da7ce",
+"page_id": "69b51dc4ff09e4fe943a893e",
+"book_id": "69b51dc4ff09e4fe943a88d7",
+"page_number": 103,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "c5bf9eb7faaeb6da",
+"image_url": "https://images.sourcelibrary.org/archived/69b51dc4ff09e4fe943a88d7/103.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "lj386e8169b17b11ea",
+"page_id": "69d37a91f510a016bc1c2bc1",
+"book_id": "69c888a16c6f3cc53c85a348",
+"page_number": 56,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "4d78b7c3ef42dce5",
+"image_url": "https://images.sourcelibrary.org/pages/69c888a16c6f3cc53c85a348/spzm30-0056.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "0c76046f7c56",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljae16984928b1267d",
+"page_id": "69d37a91f510a016bc1c2bc1",
+"book_id": "69c888a16c6f3cc53c85a348",
+"page_number": 56,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "64babd3376f26b84",
+"image_url": "https://images.sourcelibrary.org/pages/69c888a16c6f3cc53c85a348/spzm30-0056.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "lj6570c635e35469e9",
+"page_id": "69b51d48f23ccdcced307236",
+"book_id": "69b51d48f23ccdcced3071e8",
+"page_number": 78,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "f2d2e681c7568f15",
+"image_url": "https://images.sourcelibrary.org/archived/69b51d48f23ccdcced3071e8/78.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite",
+"rev": "a8e03dbb4ee9",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljc47fed92fc6e8335",
+"page_id": "69b51d48f23ccdcced307236",
+"book_id": "69b51d48f23ccdcced3071e8",
+"page_number": 78,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "dd8df925240ed5e8",
+"image_url": "https://images.sourcelibrary.org/archived/69b51d48f23ccdcced3071e8/78.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "lje802410d95ba603e",
+"page_id": "69bd935f2d11455793b3f121",
+"book_id": "69bd935f2d11455793b3f097",
+"page_number": 138,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "7fdf327dba4cf179",
+"image_url": "https://images.sourcelibrary.org/archived/69bd935f2d11455793b3f097/138.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite",
+"rev": "74b1675d7467",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljd3c6d876bfc036b2",
+"page_id": "69bd935f2d11455793b3f121",
+"book_id": "69bd935f2d11455793b3f097",
+"page_number": 138,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "8674ca7a883189db",
+"image_url": "https://images.sourcelibrary.org/archived/69bd935f2d11455793b3f097/138.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljd549ce119e1529ac",
+"page_id": "69bd93a22d11455793b3fb1c",
+"book_id": "69bd93a22d11455793b3fae6",
+"page_number": 54,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "7b04df3a5eec574e",
+"image_url": "https://images.sourcelibrary.org/archived/69bd93a22d11455793b3fae6/54.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "538a208e216f",
+"store": "batch_api"
+}
+},
+{
+"verdict_id": "lj9048c4a10d269206",
+"page_id": "69bd93a22d11455793b3fb1c",
+"book_id": "69bd93a22d11455793b3fae6",
+"page_number": 54,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "7b04df3a5eec574e",
+"image_url": "https://images.sourcelibrary.org/archived/69bd93a22d11455793b3fae6/54.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "538a208e216f",
+"store": "batch_api"
+}
+},
+{
+"verdict_id": "lj4ad022603c1c05af",
+"page_id": "69b51d7cf23ccdcced30821c",
+"book_id": "69b51d7cf23ccdcced3081da",
+"page_number": 66,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "08c69417c434f451",
+"image_url": "https://images.sourcelibrary.org/archived/69b51d7cf23ccdcced3081da-0066.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "7c17e80db574",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj706cea5b813e69ad",
+"page_id": "69b51d7cf23ccdcced30821c",
+"book_id": "69b51d7cf23ccdcced3081da",
+"page_number": 66,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "9e3a291039dc639e",
+"image_url": "https://images.sourcelibrary.org/archived/69b51d7cf23ccdcced3081da-0066.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljd6785a95f62d097c",
+"page_id": "69f4b43ca287a170209c83d5",
+"book_id": "6909c8ebcf28baa1b4cafbb7",
+"page_number": 32,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "76df3702d69d355f",
+"image_url": "https://images.sourcelibrary.org/pages/6909c8ebcf28baa1b4cafbb7/sp69f4b43ca287a170209c83d5.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "lj0ede3d4a32a7878a",
+"page_id": "6a8ee2e090f5a0e4155eb8db",
+"book_id": "6a8ee2e090f5a0e4155eb868",
+"page_number": 115,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "1990092c630ca3e5",
+"image_url": "https://images.sourcelibrary.org/archived/6a8ee2e090f5a0e4155eb868/115.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite",
+"rev": "2a5e946f7c77",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljce197b85e44f2e89",
+"page_id": "6a8ee2e090f5a0e4155eb8db",
+"book_id": "6a8ee2e090f5a0e4155eb868",
+"page_number": 115,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "6b59872cd6475ba7",
+"image_url": "https://images.sourcelibrary.org/archived/6a8ee2e090f5a0e4155eb868/115.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "lj783b69b2cf0d7628",
+"page_id": "6982cea7ce2bd49635b71272",
+"book_id": "698255e93e158c7e3c9a4f6e",
+"page_number": 615,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "bf6ab7cc6519a057",
+"image_url": "https://images.sourcelibrary.org/cropped/698255e93e158c7e3c9a4f6e/6982cea7ce2bd49635b71272.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "f8e1bc8c25be",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj4ea16e9890089c03",
+"page_id": "69593455b282844d7b277ed5",
+"book_id": "69593455b282844d7b277cc3",
+"page_number": 530,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "b670e784521c90f7",
+"image_url": "https://images.sourcelibrary.org/archived/69593455b282844d7b277cc3/530.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "a64a1b48b3be",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj898dac82ee4100dd",
+"page_id": "69593455b282844d7b277ed5",
+"book_id": "69593455b282844d7b277cc3",
+"page_number": 530,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "e483768fe804eda5",
+"image_url": "https://images.sourcelibrary.org/archived/69593455b282844d7b277cc3/530.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljb721a95b6ba6e4bb",
+"page_id": "6a2121edf88bd9944a5840b7",
+"book_id": "6a2121edf88bd9944a5840a2",
+"page_number": 21,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "e945cdeb0a814811",
+"image_url": "https://images.sourcelibrary.org/archived/6a2121edf88bd9944a5840a2/21.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite",
+"rev": "abfe050b72e6",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj1ef7873f957bd812",
+"page_id": "69b51e98cf111105c42a0eb7",
+"book_id": "69b51e98cf111105c42a0dd1",
+"page_number": 230,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "43cc8fa061d4caca",
+"image_url": "https://images.sourcelibrary.org/archived/69b51e98cf111105c42a0dd1/230.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite",
+"rev": "3ca7b1f29ca2",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljd3177efc3d5db0bd",
+"page_id": "6ad5489590dd8591ceb2ec64",
+"book_id": "6ad5489590dd8591ceb2eaba",
+"page_number": 426,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "0ce643bb708e7f7a",
+"image_url": "https://images.sourcelibrary.org/archived/6ad5489590dd8591ceb2eaba/426.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite",
+"rev": "aa017767af68",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj55c9184c4b3212b7",
+"page_id": "6ad5489590dd8591ceb2ec64",
+"book_id": "6ad5489590dd8591ceb2eaba",
+"page_number": 426,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "ec2a8ba04e7e8348",
+"image_url": "https://images.sourcelibrary.org/archived/6ad5489590dd8591ceb2eaba/426.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "lj215f336edc6e819f",
+"page_id": "69b51e9aff09e4fe943b1c96",
+"book_id": "69b51e9aff09e4fe943b1c2c",
+"page_number": 106,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "d9c25a8ba85244b8",
+"image_url": "https://images.sourcelibrary.org/archived/69b51e9aff09e4fe943b1c2c/106.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite",
+"rev": "812359fd0142",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj724364bbd27aac15",
+"page_id": "69b51e9aff09e4fe943b1c96",
+"book_id": "69b51e9aff09e4fe943b1c2c",
+"page_number": 106,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "237a2ff429977fd1",
+"image_url": "https://images.sourcelibrary.org/archived/69b51e9aff09e4fe943b1c2c/106.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "lja0e6765580d2e9a9",
+"page_id": "69b51e94cf111105c42a0630",
+"book_id": "69b51e94cf111105c42a05d5",
+"page_number": 91,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "60c4e2fb3db0e637",
+"image_url": "https://images.sourcelibrary.org/archived/69b51e94cf111105c42a05d5/91.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite",
+"rev": "83fca1d40e07",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lje2f21ea729c2e0e7",
+"page_id": "69b51e94cf111105c42a0630",
+"book_id": "69b51e94cf111105c42a05d5",
+"page_number": 91,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "4c2784a3889d0ad1",
+"image_url": "https://images.sourcelibrary.org/archived/69b51e94cf111105c42a05d5/91.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "lj16e3ac48201352ef",
+"page_id": "6a8f624fe408ab73f484cf04",
+"book_id": "6a8f624fe408ab73f484cec0",
+"page_number": 68,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "5a24db267cdbad71",
+"image_url": "https://images.sourcelibrary.org/archived/6a8f624fe408ab73f484cec0/68.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite",
+"rev": "1d992ff93009",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lje3c8df1190827091",
+"page_id": "6a8f624fe408ab73f484cf04",
+"book_id": "6a8f624fe408ab73f484cec0",
+"page_number": 68,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "4d62fc58bed9a6aa",
+"image_url": "https://images.sourcelibrary.org/archived/6a8f624fe408ab73f484cec0/68.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "lj846295bda3e37ab7",
+"page_id": "69b51e639a81ef7feb3d45df",
+"book_id": "69b51e639a81ef7feb3d4592",
+"page_number": 77,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "feac04333353c207",
+"image_url": "https://images.sourcelibrary.org/archived/69b51e639a81ef7feb3d4592/77.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "76c0e55fd667",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljec0d5c639e91cf5e",
+"page_id": "6a08dd9fdb330455085803ab",
+"book_id": "6a08dd9fdb33045508580330",
+"page_number": 123,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "559d344d17c8047b",
+"image_url": "https://images.sourcelibrary.org/archived/6a08dd9fdb33045508580330/123.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite",
+"rev": "cddc0f71389d",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljd8c42c48a0a71017",
+"page_id": "6a08dd9fdb330455085803ab",
+"book_id": "6a08dd9fdb33045508580330",
+"page_number": 123,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "79f05e6ed9893b4f",
+"image_url": "https://images.sourcelibrary.org/archived/6a08dd9fdb33045508580330/123.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "lje2375b852b3dfe52",
+"page_id": "6ad548d190dd8591ceb2f029",
+"book_id": "6ad548d190dd8591ceb2eef3",
+"page_number": 310,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "c3bf245f9bf7fcac",
+"image_url": "https://images.sourcelibrary.org/archived/6ad548d190dd8591ceb2eef3/310.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite",
+"rev": "2db7f4302c19",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj2f2ee7bdd10dc25e",
+"page_id": "6ad548d190dd8591ceb2f029",
+"book_id": "6ad548d190dd8591ceb2eef3",
+"page_number": 310,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "17842ffeaa8aae72",
+"image_url": "https://images.sourcelibrary.org/archived/6ad548d190dd8591ceb2eef3/310.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "lj777704fde31b0f04",
+"page_id": "69f6f9b05d5b68ca3e19d18c",
+"book_id": "69c8792d6c6f3cc53c858414",
+"page_number": 303,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "3eecb00076020ae4",
+"image_url": "https://images.sourcelibrary.org/pages/69c8792d6c6f3cc53c858414/sp69f6f9b05d5b68ca3e19d18c.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite",
+"rev": "0d1f64eee1b8",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj95aa704641d9dced",
+"page_id": "69f6f9b05d5b68ca3e19d18c",
+"book_id": "69c8792d6c6f3cc53c858414",
+"page_number": 303,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "5dd5bdbda3f185dd",
+"image_url": "https://images.sourcelibrary.org/pages/69c8792d6c6f3cc53c858414/sp69f6f9b05d5b68ca3e19d18c.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "lj033a99792a6c5b74",
+"page_id": "69b51e63768235dc659928fb",
+"book_id": "69b51e63768235dc659928d8",
+"page_number": 35,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "5626d6c75d9b10a4",
+"image_url": "https://images.sourcelibrary.org/archived/69b51e63768235dc659928d8-0035.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "1a070c96e249",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj73441c32a82e40f6",
+"page_id": "69b51e63768235dc659928fb",
+"book_id": "69b51e63768235dc659928d8",
+"page_number": 35,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "b3806c6d71f4808e",
+"image_url": "https://images.sourcelibrary.org/archived/69b51e63768235dc659928d8-0035.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "lj2103cbb8b6af27cd",
+"page_id": "69924f495976b55115ffdb8e",
+"book_id": "69924f495976b55115ffd9fa",
+"page_number": 404,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "b77f9fbdbc4c4a15",
+"image_url": "https://images.sourcelibrary.org/archived/69924f495976b55115ffd9fa/404.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "36a37309c34e",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljcebc2a3da0ccf327",
+"page_id": "69924f495976b55115ffdb8e",
+"book_id": "69924f495976b55115ffd9fa",
+"page_number": 404,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "572994a76626b308",
+"image_url": "https://images.sourcelibrary.org/archived/69924f495976b55115ffd9fa/404.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljd64a6df68330ce45",
+"page_id": "6a44359d0235c9147000dd72",
+"book_id": "6a44359d0235c9147000dd12",
+"page_number": 96,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "c7124ae236fe34a4",
+"image_url": "https://images.sourcelibrary.org/archived/6a44359d0235c9147000dd12/96.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite",
+"rev": "2640cb574846",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj70117385662f99e9",
+"page_id": "6a44359d0235c9147000dd72",
+"book_id": "6a44359d0235c9147000dd12",
+"page_number": 96,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "d0c80d9ddd9bcb70",
+"image_url": "https://images.sourcelibrary.org/archived/6a44359d0235c9147000dd12/96.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljf3af4b98b6ff253f",
+"page_id": "6a8f61b8ddd2f57fe0f7f5b1",
+"book_id": "6a8f61b8ddd2f57fe0f7f480",
+"page_number": 305,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "cf767f26815d4614",
+"image_url": "https://images.sourcelibrary.org/archived/6a8f61b8ddd2f57fe0f7f480/305.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite",
+"rev": "7802fa756300",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj6d2d82fc5cb3c202",
+"page_id": "6a8f61b8ddd2f57fe0f7f5b1",
+"book_id": "6a8f61b8ddd2f57fe0f7f480",
+"page_number": 305,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "f3e1fe7654993ef6",
+"image_url": "https://images.sourcelibrary.org/archived/6a8f61b8ddd2f57fe0f7f480/305.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "lj40a06b98433e6229",
+"page_id": "6a8ee2e990f5a0e4155ebaa7",
+"book_id": "6a8ee2e990f5a0e4155eba1b",
+"page_number": 140,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "3a30b3e8118b9d11",
+"image_url": "https://images.sourcelibrary.org/archived/6a8ee2e990f5a0e4155eba1b/140.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite",
+"rev": "a55a71623d88",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj3c875da108a451f2",
+"page_id": "6a8ee2e990f5a0e4155ebaa7",
+"book_id": "6a8ee2e990f5a0e4155eba1b",
+"page_number": 140,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "fd4e37c01ae59144",
+"image_url": "https://images.sourcelibrary.org/archived/6a8ee2e990f5a0e4155eba1b/140.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "lj5bef71f443ca8dcf",
+"page_id": "69ef2b1085daccce30f2d9b3",
+"book_id": "69ef2b1085daccce30f2d945",
+"page_number": 110,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "7f4dd4ac31b5f0b5",
+"image_url": "https://images.sourcelibrary.org/archived/69ef2b1085daccce30f2d945/110.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "04c39e95c31e",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj920a5532eb299d76",
+"page_id": "69ef2b1085daccce30f2d9b3",
+"book_id": "69ef2b1085daccce30f2d945",
+"page_number": 110,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "dcae51491e03c6ab",
+"image_url": "https://images.sourcelibrary.org/archived/69ef2b1085daccce30f2d945/110.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "lj0f8f3e3dd99ac3a4",
+"page_id": "6955770857e3b773024f314a",
+"book_id": "6955770857e3b773024f2e57",
+"page_number": 755,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "cf24a92339edca5b",
+"image_url": "https://images.sourcelibrary.org/archived/6955770857e3b773024f2e57/755.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "21900e79e2b0",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj30570b11f33d2bc8",
+"page_id": "6955770857e3b773024f314a",
+"book_id": "6955770857e3b773024f2e57",
+"page_number": 755,
+"lang": "French",
+"cell": "french-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "4fffc235f86930d3",
+"image_url": "https://images.sourcelibrary.org/archived/6955770857e3b773024f2e57/755.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljc940561f84c34c05",
+"page_id": "69bd9eedf6d63c919747d7db",
+"book_id": "69bd9eedf6d63c919747d754",
+"page_number": 135,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "023dd3b26890c38c",
+"image_url": "https://images.sourcelibrary.org/archived/69bd9eedf6d63c919747d754/135.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "2aa8a4174719",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljf0955be6c680e034",
+"page_id": "69bd9eedf6d63c919747d7db",
+"book_id": "69bd9eedf6d63c919747d754",
+"page_number": 135,
+"lang": "German",
+"cell": "german-lite",
+"route": "lite",
+"kind_judged": "draft",
+"origin": "live",
+"writer": "G0",
+"text_hash": "f8a11e4dcc4d891e",
+"image_url": "https://images.sourcelibrary.org/archived/69bd9eedf6d63c919747d754/135.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "lj6ca10f9bf3ad5cf6",
+"page_id": "698fb9446b95eeda7d2d3b8c",
+"book_id": "698fb9446b95eeda7d2d38b9",
+"page_number": 723,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "e62f057346f1ffc7",
+"image_url": "https://images.sourcelibrary.org/archived/698fb9446b95eeda7d2d38b9/723.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "1781cfd09c7e",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj83d49b63e17aa81e",
+"page_id": "698fb9446b95eeda7d2d3acf",
+"book_id": "698fb9446b95eeda7d2d38b9",
+"page_number": 534,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "7af100c22a826da4",
+"image_url": "https://images.sourcelibrary.org/archived/698fb9446b95eeda7d2d38b9/534.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "0ced9ad3b2ef",
+"store": "longs-pass-5924"
+}
+},
+{
+"verdict_id": "lj84900aca472e4e50",
+"page_id": "698fb9446b95eeda7d2d3b2d",
+"book_id": "698fb9446b95eeda7d2d38b9",
+"page_number": 628,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "c9f41ba077b549ef",
+"image_url": "https://images.sourcelibrary.org/archived/698fb9446b95eeda7d2d38b9/628.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "46423025772a",
+"store": "longs-pass-5924"
+}
+},
+{
+"verdict_id": "ljeedcdd8519627aa9",
+"page_id": "69904dd77d19f3f2aac1d530",
+"book_id": "69904dd67d19f3f2aac1d49d",
+"page_number": 147,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "128310548f42a8e9",
+"image_url": "https://images.sourcelibrary.org/archived/69904dd67d19f3f2aac1d49d/147.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "73d275731660",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj2fd0fe466ebddaf5",
+"page_id": "69904dd77d19f3f2aac1d50c",
+"book_id": "69904dd67d19f3f2aac1d49d",
+"page_number": 111,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "c20449807a448cee",
+"image_url": "https://images.sourcelibrary.org/archived/69904dd67d19f3f2aac1d49d/111.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "8f779e8cced7",
+"store": "longs-pass-5924"
+}
+},
+{
+"verdict_id": "lj875aa489fb40be9b",
+"page_id": "69904dd77d19f3f2aac1d56a",
+"book_id": "69904dd67d19f3f2aac1d49d",
+"page_number": 205,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "3126465109b18e43",
+"image_url": "https://images.sourcelibrary.org/archived/69904dd67d19f3f2aac1d49d/205.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "b97f69979f7d",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj1acb66a5f0295f5a",
+"page_id": "69904dd77d19f3f2aac1d546",
+"book_id": "69904dd67d19f3f2aac1d49d",
+"page_number": 169,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "188691f8d1ba44de",
+"image_url": "https://images.sourcelibrary.org/archived/69904dd67d19f3f2aac1d49d/169.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "7408e20cd312",
+"store": "longs-pass-5924"
+}
+},
+{
+"verdict_id": "lj2cd8f368f20cc38a",
+"page_id": "6990527f8d19cbc90d9d65f4",
+"book_id": "6990527e8d19cbc90d9d6456",
+"page_number": 414,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "b8d09e8d887b4a3a",
+"image_url": "https://images.sourcelibrary.org/archived/6990527e8d19cbc90d9d6456/414.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "4a9e896c4cb7",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljcee289560e5dadf3",
+"page_id": "6990527f8d19cbc90d9d6677",
+"book_id": "6990527e8d19cbc90d9d6456",
+"page_number": 545,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "68a63c228d9eba5c",
+"image_url": "https://images.sourcelibrary.org/archived/6990527e8d19cbc90d9d6456/545.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "89130be3de76",
+"store": "longs-pass-5924"
+}
+},
+{
+"verdict_id": "ljabb4f04d2d41b6ba",
+"page_id": "6990527f8d19cbc90d9d6698",
+"book_id": "6990527e8d19cbc90d9d6456",
+"page_number": 578,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "798678ea060d2fba",
+"image_url": "https://images.sourcelibrary.org/archived/6990527e8d19cbc90d9d6456/578.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "8fb3e9e29cc1",
+"store": "longs-pass-5924"
+}
+},
+{
+"verdict_id": "lj8634f4d148a029f2",
+"page_id": "69b51e4bcf111105c429a07d",
+"book_id": "69b51e4bcf111105c429a045",
+"page_number": 56,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "1bd97d9d815e74b6",
+"image_url": "https://images.sourcelibrary.org/archived/69b51e4bcf111105c429a045/56.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "a7449d135eeb",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljb3c7141df6cb61cd",
+"page_id": "69b51e4bcf111105c429a097",
+"book_id": "69b51e4bcf111105c429a045",
+"page_number": 82,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "db4e42ad894cea25",
+"image_url": "https://images.sourcelibrary.org/archived/69b51e4bcf111105c429a045/82.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "b50e5e197dc8",
+"store": "longs-pass-5924"
+}
+},
+{
+"verdict_id": "lj253d84f58d39c474",
+"page_id": "69b51e88768235dc65995177",
+"book_id": "69b51e88768235dc659950db",
+"page_number": 156,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "48312f03e37738dd",
+"image_url": "https://images.sourcelibrary.org/archived/69b51e88768235dc659950db/156.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite",
+"rev": "aa80056e1382",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj4dc2cf1191697de2",
+"page_id": "69b51e88768235dc659951a6",
+"book_id": "69b51e88768235dc659950db",
+"page_number": 203,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "31d06fa882547a19",
+"image_url": "https://images.sourcelibrary.org/archived/69b51e88768235dc659950db/203.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite",
+"rev": "6a9c81ea1e3a",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj4295952391808e5d",
+"page_id": "69b51e88768235dc65995160",
+"book_id": "69b51e88768235dc659950db",
+"page_number": 133,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "868238ea83d07e51",
+"image_url": "https://images.sourcelibrary.org/archived/69b51e88768235dc659950db/133.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite",
+"rev": "28f28a10052e",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljaf4d16ed0522d96d",
+"page_id": "69b51e88768235dc6599514c",
+"book_id": "69b51e88768235dc659950db",
+"page_number": 113,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "b3e5b6bbd0d2d4f0",
+"image_url": "https://images.sourcelibrary.org/archived/69b51e88768235dc659950db/113.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite",
+"rev": "d68c7fa8c20c",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj5106efda399eaf1d",
+"page_id": "69b69ff8080b19f98fd128da",
+"book_id": "69b69ff8080b19f98fd128a3",
+"page_number": 55,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "2a2618479bc63c13",
+"image_url": "https://images.sourcelibrary.org/archived/69b69ff8080b19f98fd128a3/55.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "7349258bcaf1",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj0f87b02fc2a3f7d6",
+"page_id": "69b69ff8080b19f98fd128ad",
+"book_id": "69b69ff8080b19f98fd128a3",
+"page_number": 10,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "013e57964b7c6505",
+"image_url": "https://images.sourcelibrary.org/archived/69b69ff8080b19f98fd128a3/10.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "6a91cbafafbb",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj496a3f3705f4cef1",
+"page_id": "69b69ff8080b19f98fd128c4",
+"book_id": "69b69ff8080b19f98fd128a3",
+"page_number": 33,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "a604653f00d8de01",
+"image_url": "https://images.sourcelibrary.org/archived/69b69ff8080b19f98fd128a3/33.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "b34e61f68be5",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljba5edaddbb1818ad",
+"page_id": "69bd9cd86120d54bd03715e8",
+"book_id": "69bd9cd86120d54bd037157c",
+"page_number": 108,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "4bde8011107e7261",
+"image_url": "https://images.sourcelibrary.org/archived/69bd9cd86120d54bd037157c/108.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "eca9c0493cfa",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj627ff4d9a6e22b98",
+"page_id": "69bd9cd86120d54bd03715b5",
+"book_id": "69bd9cd86120d54bd037157c",
+"page_number": 57,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "18d173e1b9de1883",
+"image_url": "https://images.sourcelibrary.org/archived/69bd9cd86120d54bd037157c/57.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "f205f97ee4b1",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj4a0617fa8b9a1d98",
+"page_id": "69bd9cd86120d54bd03715f2",
+"book_id": "69bd9cd86120d54bd037157c",
+"page_number": 118,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "f4580cdfc57ea368",
+"image_url": "https://images.sourcelibrary.org/archived/69bd9cd86120d54bd037157c/118.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "ae5d37537bf3",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljd0bba1dbfea15001",
+"page_id": "69d37046378e9d18b5fc2e27",
+"book_id": "69c86df86c6f3cc53c856ded",
+"page_number": 16,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "a9e1aeb379869507",
+"image_url": "https://images.sourcelibrary.org/pages/69c86df86c6f3cc53c856ded/spspzp-0016.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "7c4812a2e6f3",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj6249fa6b72468f32",
+"page_id": "69d37046378e9d18b5fc2e20",
+"book_id": "69c86df86c6f3cc53c856ded",
+"page_number": 9,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "0c9a6a35f2ecf66e",
+"image_url": "https://images.sourcelibrary.org/pages/69c86df86c6f3cc53c856ded/spspzp-0009.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "65e1a637359e",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj81f857e91235f28c",
+"page_id": "69d37046378e9d18b5fc2e1e",
+"book_id": "69c86df86c6f3cc53c856ded",
+"page_number": 7,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "6d92061f6eb7ca63",
+"image_url": "https://images.sourcelibrary.org/pages/69c86df86c6f3cc53c856ded/spspzp-0007.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "738662299d02",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljc4f6889aa861761c",
+"page_id": "69f6a6ffd003c47d22ea0ed7",
+"book_id": "69c880496c6f3cc53c859041",
+"page_number": 130,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "4e92cf666f4910da",
+"image_url": "https://images.sourcelibrary.org/pages/69c880496c6f3cc53c859041/sp69f6a6ffd003c47d22ea0ed7.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "846a4a1344d1",
+"store": "longs-pass-5924"
+}
+},
+{
+"verdict_id": "lj121c8958493dae2c",
+"page_id": "69f6a72cd003c47d22ea0f98",
+"book_id": "69c880496c6f3cc53c859041",
+"page_number": 323,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "8b4197c8e26695d5",
+"image_url": "https://images.sourcelibrary.org/pages/69c880496c6f3cc53c859041/sp69f6a72cd003c47d22ea0f98.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "fdb7dc949653",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljbc3067a1e9e1da9e",
+"page_id": "69f6a704d003c47d22ea0eed",
+"book_id": "69c880496c6f3cc53c859041",
+"page_number": 154,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "4811da5b4981b81e",
+"image_url": "https://images.sourcelibrary.org/pages/69c880496c6f3cc53c859041/sp69f6a704d003c47d22ea0eed.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "19e36187f9f1",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "lj33b1a655cb105f16",
+"page_id": "69f6a712d003c47d22ea0f29",
+"book_id": "69c880496c6f3cc53c859041",
+"page_number": 216,
+"lang": "Latin",
+"cell": "latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "d93af59a65fdf8f2",
+"image_url": "https://images.sourcelibrary.org/pages/69c880496c6f3cc53c859041/sp69f6a712d003c47d22ea0f29.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "8c375afc24d6",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "cvd3dbc9a90654fd",
+"page_id": "69dbc99f1040d1d5e20a4e60",
+"book_id": "69dbc99f1040d1d5e20a4e4f",
+"page_number": 17,
+"lang": "Latin",
+"cell": "study-7866/latin-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "c50b5c8a079ac712",
+"image_url": "https://images.sourcelibrary.org/archived/69dbc99f1040d1d5e20a4e4f/17.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv82ef88dd3dd170",
+"page_id": "69d394dd563bbee4667b9c52",
+"book_id": "69c795636a0f3d112fafa029",
+"page_number": 18,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "841619540a7ef610",
+"image_url": "https://images.sourcelibrary.org/pages/69c795636a0f3d112fafa029/spsibr-0018.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv940ffa69dbeb1a",
+"page_id": "6a26bda553acc54a8c4d5122",
+"book_id": "6a26bda553acc54a8c4d5117",
+"page_number": 11,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "b56a4b6b9758a7b8",
+"image_url": "https://images.sourcelibrary.org/archived/6a26bda553acc54a8c4d5117/11.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv94817556cc11ce",
+"page_id": "69b51e05768235dc6598b5ec",
+"book_id": "69b51e05768235dc6598b5c1",
+"page_number": 43,
+"lang": "German",
+"cell": "study-7866/german-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "3133ecb0d5fb5879",
+"image_url": "https://images.sourcelibrary.org/archived/69b51e05768235dc6598b5c1/43.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv3886f7ce4ea204",
+"page_id": "6a4b13117622bb5aba1291e6",
+"book_id": "6a4b13117622bb5aba1291de",
+"page_number": 8,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "4fbb48e463f4f055",
+"image_url": "https://images.sourcelibrary.org/archived/6a4b13117622bb5aba1291de/8.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvb3ed89b4e2ca58",
+"page_id": "69b51e05768235dc6598b5c9",
+"book_id": "69b51e05768235dc6598b5c1",
+"page_number": 8,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "ac6c4995d1f74b54",
+"image_url": "https://images.sourcelibrary.org/archived/69b51e05768235dc6598b5c1/8.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvc3ab8ec5537a6d",
+"page_id": "6a4b13117622bb5aba1291ea",
+"book_id": "6a4b13117622bb5aba1291de",
+"page_number": 12,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "ebb2b6bfadb4478b",
+"image_url": "https://images.sourcelibrary.org/archived/6a4b13117622bb5aba1291de/12.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvc349b3c0d14ac7",
+"page_id": "69767bcf765a606883551625",
+"book_id": "6975158ca88d83c830d99e32",
+"page_number": 271,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "8f74b2a3962f660b",
+"image_url": "https://images.sourcelibrary.org/pages/6975158ca88d83c830d99e32/0271-full.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv5d265d61d156c6",
+"page_id": "69e961652beefe2f6f72b5e3",
+"book_id": "69e961652beefe2f6f72b4a8",
+"page_number": 315,
+"lang": "French",
+"cell": "study-7866/french-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "b63ec517bfaabf38",
+"image_url": "https://images.sourcelibrary.org/archived/69e961652beefe2f6f72b4a8/315.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv584099ebe989c0",
+"page_id": "69b51dd6cf111105c42917c6",
+"book_id": "69b51dd6cf111105c42917c0",
+"page_number": 6,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "0c339973ebdc1e17",
+"image_url": "https://images.sourcelibrary.org/archived/69b51dd6cf111105c42917c0/6.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv3d068c04ba69ae",
+"page_id": "6a4cdd6959e2a5b6929d857c",
+"book_id": "6a4cdd6959e2a5b6929d856a",
+"page_number": 17,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "3dbb3e023159d54b",
+"image_url": "https://images.sourcelibrary.org/archived/6a4cdd6959e2a5b6929d856a/17.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cva18a2e8dbd40ec",
+"page_id": "6a26d4dcf5273a8d907ae5b7",
+"book_id": "6a26d4dcf5273a8d907ae5b3",
+"page_number": 4,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "856265f491155e2d",
+"image_url": "https://images.sourcelibrary.org/archived/6a26d4dcf5273a8d907ae5b3/4.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv8528d52326ceb4",
+"page_id": "697659d2acb7b05382d6d100",
+"book_id": "6975158ca88d83c830d99e32",
+"page_number": 36,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "4788bd8f561740d9",
+"image_url": "https://images.sourcelibrary.org/cropped/6975158ca88d83c830d99e32/697659d2acb7b05382d6d100.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvdd4ab082024f67",
+"page_id": "69d3760e65677979e34ed44f",
+"book_id": "69c63cd593cbf3c0fd742522",
+"page_number": 11,
+"lang": "German",
+"cell": "study-7866/german-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "bd0e1a3cff5f6a39",
+"image_url": "https://images.sourcelibrary.org/pages/69c63cd593cbf3c0fd742522/sp76by-0011.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvc5df6718adb1a2",
+"page_id": "6a50a00bad1859a71f41c1c7",
+"book_id": "6a50a00bad1859a71f41bf9e",
+"page_number": 553,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "3e4dde47914fd703",
+"image_url": "https://images.sourcelibrary.org/pages/6a50a00bad1859a71f41bf9e/0553-full.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv8884444f34dbd3",
+"page_id": "69b51dd6cf111105c4291812",
+"book_id": "69b51dd6cf111105c42917c0",
+"page_number": 82,
+"lang": "German",
+"cell": "study-7866/german-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "0113f037512a4dc5",
+"image_url": "https://images.sourcelibrary.org/archived/69b51dd6cf111105c42917c0/82.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv62699434dbbe50",
+"page_id": "6a8b76ef313cdd0126cb7a60",
+"book_id": "6a8b76ef313cdd0126cb79af",
+"page_number": 177,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "104e6bc8f4423bde",
+"image_url": "https://images.sourcelibrary.org/pages/6a8b76ef313cdd0126cb79af/0177-full.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvd43004f522d590",
+"page_id": "6974ca7e670d6eb36dde6ac2",
+"book_id": "6970e3729b09d309d780a29e",
+"page_number": 92,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "2b907943b6382d95",
+"image_url": "https://images.sourcelibrary.org/pages/6970e3729b09d309d780a29e/0093-full.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv752a445b881c58",
+"page_id": "69d3760e65677979e34ed474",
+"book_id": "69c63cd593cbf3c0fd742522",
+"page_number": 48,
+"lang": "German",
+"cell": "study-7866/german-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "da39928519297137",
+"image_url": "https://images.sourcelibrary.org/pages/69c63cd593cbf3c0fd742522/sp76by-0048.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv40e3f06e8eec9e",
+"page_id": "69b2ff09a1a4246ddb45ac29",
+"book_id": "69b2ff09a1a4246ddb45ab68",
+"page_number": 193,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "9bdabd55d1dfd332",
+"image_url": "https://images.sourcelibrary.org/archived/69b2ff09a1a4246ddb45ab68/193.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv9ae277700366ee",
+"page_id": "6a4aaa6914a573f467717462",
+"book_id": "6a4aaa6914a573f467717452",
+"page_number": 16,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "edd2f393d40e1a1b",
+"image_url": "https://images.sourcelibrary.org/pages/6a4aaa6914a573f467717452/0016.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvdea3e2051fa0db",
+"page_id": "69b2ff09a1a4246ddb45acc4",
+"book_id": "69b2ff09a1a4246ddb45ab68",
+"page_number": 348,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "cf3607bd214aa007",
+"image_url": "https://images.sourcelibrary.org/archived/69b2ff09a1a4246ddb45ab68/348.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv5828d7c1f8a3d5",
+"page_id": "69d394dd563bbee4667b9d0d",
+"book_id": "69c795636a0f3d112fafa029",
+"page_number": 205,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "775582496d911b54",
+"image_url": "https://images.sourcelibrary.org/pages/69c795636a0f3d112fafa029/spsibr-0205.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv35a8cb1de9e500",
+"page_id": "69f6e0a17f99c5b831b7fc7f",
+"book_id": "69c73f1a6a0f3d112faf7a97",
+"page_number": 31,
+"lang": "French",
+"cell": "study-7866/french-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "80400492a7fbbff7",
+"image_url": "https://images.sourcelibrary.org/pages/69c73f1a6a0f3d112faf7a97/sp69f6e0a17f99c5b831b7fc7f.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv86ad059b0111ac",
+"page_id": "6a8b76ef313cdd0126cb79d5",
+"book_id": "6a8b76ef313cdd0126cb79af",
+"page_number": 38,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "e5550dbc7d21b7fe",
+"image_url": "https://images.sourcelibrary.org/pages/6a8b76ef313cdd0126cb79af/0038-full.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv2cb416f9f303b6",
+"page_id": "6a4aaa6914a573f467717458",
+"book_id": "6a4aaa6914a573f467717452",
+"page_number": 6,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "e3dcc6942610f307",
+"image_url": "https://images.sourcelibrary.org/pages/6a4aaa6914a573f467717452/0006.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv67d4a299faa21f",
+"page_id": "69e961652beefe2f6f72b516",
+"book_id": "69e961652beefe2f6f72b4a8",
+"page_number": 110,
+"lang": "French",
+"cell": "study-7866/french-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "2109898bab086134",
+"image_url": "https://images.sourcelibrary.org/archived/69e961652beefe2f6f72b4a8/110.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv214925a3e4a6cc",
+"page_id": "697684e777004ea3a6a78b09",
+"book_id": "6975158ca88d83c830d99e32",
+"page_number": 336,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "a04429b73549fd17",
+"image_url": "https://images.sourcelibrary.org/cropped/6975158ca88d83c830d99e32/697684e777004ea3a6a78b09.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv19429f8cf76e5c",
+"page_id": "6a243d6f0f0e4f405e63022d",
+"book_id": "6a243d6f0f0e4f405e630221",
+"page_number": 12,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "d8bbfaa470eb4e27",
+"image_url": "https://images.sourcelibrary.org/archived/6a243d6f0f0e4f405e630221/12.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvcb9e8703952989",
+"page_id": "69b2ff09a1a4246ddb45ab77",
+"book_id": "69b2ff09a1a4246ddb45ab68",
+"page_number": 15,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "b4443548a5bb8651",
+"image_url": "https://images.sourcelibrary.org/archived/69b2ff09a1a4246ddb45ab68/15.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv6fc63fd840e7e6",
+"page_id": "69b6315b1c1c21a373806c64",
+"book_id": "69b6315b1c1c21a373806c60",
+"page_number": 4,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "36aaece3dbc31c64",
+"image_url": "https://images.sourcelibrary.org/archived/69b6315b1c1c21a373806c60/4.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvf83e445ba221a4",
+"page_id": "6a905a9c785d9b40577f5ca2",
+"book_id": "6a905a9c785d9b40577f5c91",
+"page_number": 16,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "ff043499a8d142f1",
+"image_url": "https://images.sourcelibrary.org/archived/6a905a9c785d9b40577f5c91/16.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv9192490a81b869",
+"page_id": "6a4cdd6959e2a5b6929d8577",
+"book_id": "6a4cdd6959e2a5b6929d856a",
+"page_number": 12,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "95358339c876af0f",
+"image_url": "https://images.sourcelibrary.org/archived/6a4cdd6959e2a5b6929d856a/12.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cva7ee0ab068428e",
+"page_id": "6a43999ec3ccb765a984107f",
+"book_id": "6a43999ec3ccb765a984106b",
+"page_number": 20,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "8a3c43eb494d77cb",
+"image_url": "https://images.sourcelibrary.org/archived/6a43999ec3ccb765a984106b/20.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv135fdc591cb92d",
+"page_id": "69b51e05768235dc6598b5e1",
+"book_id": "69b51e05768235dc6598b5c1",
+"page_number": 32,
+"lang": "German",
+"cell": "study-7866/german-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "b8e3ca5a86354c54",
+"image_url": "https://images.sourcelibrary.org/archived/69b51e05768235dc6598b5c1/32.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvaedc0d216f98bf",
+"page_id": "6a4aaa6914a573f46771745e",
+"book_id": "6a4aaa6914a573f467717452",
+"page_number": 12,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "466b99461c7db1ca",
+"image_url": "https://images.sourcelibrary.org/pages/6a4aaa6914a573f467717452/0012.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvbc638126aadf0a",
+"page_id": "6a4b6cf066f4462393d6f8b3",
+"book_id": "6a4b6cf066f4462393d6f8a6",
+"page_number": 13,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "2bbbef15eb6e9154",
+"image_url": "https://images.sourcelibrary.org/pages/6a4b6cf066f4462393d6f8a6/0013.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvf7ec6ccbf72d11",
+"page_id": "69b6315b1c1c21a373806c70",
+"book_id": "69b6315b1c1c21a373806c60",
+"page_number": 16,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "4b9b870272009da5",
+"image_url": "https://images.sourcelibrary.org/pages/69b6315b1c1c21a373806c60/0016.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv2cc2478909e6c1",
+"page_id": "69c561b4f63206938817f8cc",
+"book_id": "69c4ec33a3a4a7c546ee6113",
+"page_number": 108,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "7f7a1837d19ab8c5",
+"image_url": "https://images.sourcelibrary.org/archived/69c4ec33a3a4a7c546ee6113/108.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "0148e7b2dcec",
+"store": "batch_api"
+}
+},
+{
+"verdict_id": "cvd54451e3e25bb9",
+"page_id": "6a4bdb49913003fb726ad018",
+"book_id": "6a4bdb49913003fb726acfd2",
+"page_number": 18,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "1ab785a686311df7",
+"image_url": "https://images.sourcelibrary.org/pages/6a4bdb49913003fb726acfd2/0018.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvc53be8d8f51041",
+"page_id": "6a4ae0a29a3f4fa983d99ffa",
+"book_id": "6a4ae0a29a3f4fa983d99ff6",
+"page_number": 3,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "682a63865af97901",
+"image_url": "https://images.sourcelibrary.org/archived/6a4ae0a29a3f4fa983d99ff6/3.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv90987577600336",
+"page_id": "6a26beb30e247ebad6de874a",
+"book_id": "6a26beb30e247ebad6de873c",
+"page_number": 14,
+"lang": "German",
+"cell": "study-7866/german-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "d9f1fd7da51352d5",
+"image_url": "https://images.sourcelibrary.org/archived/6a26beb30e247ebad6de873c/14.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cve06fdf6b293fbe",
+"page_id": "6a4b13117622bb5aba1291e4",
+"book_id": "6a4b13117622bb5aba1291de",
+"page_number": 6,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "21bc0b624ae50ce7",
+"image_url": "https://images.sourcelibrary.org/archived/6a4b13117622bb5aba1291de/6.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv89957c3409625f",
+"page_id": "6a4b6cf066f4462393d6f8b4",
+"book_id": "6a4b6cf066f4462393d6f8a6",
+"page_number": 14,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "c3bde3001b93d410",
+"image_url": "https://images.sourcelibrary.org/archived/6a4b6cf066f4462393d6f8a6/14.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv4e84e97077ae2d",
+"page_id": "6a26d4dcf5273a8d907ae5bc",
+"book_id": "6a26d4dcf5273a8d907ae5b3",
+"page_number": 9,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "1c086205cc2ca3ff",
+"image_url": "https://images.sourcelibrary.org/archived/6a26d4dcf5273a8d907ae5b3/9.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv869f32c5ec645e",
+"page_id": "6a4aaa6914a573f467717455",
+"book_id": "6a4aaa6914a573f467717452",
+"page_number": 3,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "a11ebb082c99c46d",
+"image_url": "https://images.sourcelibrary.org/pages/6a4aaa6914a573f467717452/0003.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv6f1fa3a3e77cfe",
+"page_id": "6a243d6f0f0e4f405e63022e",
+"book_id": "6a243d6f0f0e4f405e630221",
+"page_number": 13,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "b162a1e4406a0305",
+"image_url": "https://images.sourcelibrary.org/archived/6a243d6f0f0e4f405e630221/13.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvc0668fbad2b76d",
+"page_id": "69d3760e65677979e34ed457",
+"book_id": "69c63cd593cbf3c0fd742522",
+"page_number": 19,
+"lang": "German",
+"cell": "study-7866/german-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "9c011829a8cfeb04",
+"image_url": "https://images.sourcelibrary.org/pages/69c63cd593cbf3c0fd742522/sp76by-0019.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv317955ef0af41f",
+"page_id": "69e961652beefe2f6f72b624",
+"book_id": "69e961652beefe2f6f72b4a8",
+"page_number": 380,
+"lang": "French",
+"cell": "study-7866/french-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "d0074cbc8f1c3066",
+"image_url": "https://images.sourcelibrary.org/archived/69e961652beefe2f6f72b4a8/380.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cve9edc9115a51d4",
+"page_id": "69b6315b1c1c21a373806c7d",
+"book_id": "69b6315b1c1c21a373806c60",
+"page_number": 29,
+"lang": "Latin",
+"cell": "study-7866/latin-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "4daacf984f9d3cc8",
+"image_url": "https://images.sourcelibrary.org/archived/69b6315b1c1c21a373806c60/29.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv675f9940fd7473",
+"page_id": "69b6315b1c1c21a373806c6c",
+"book_id": "69b6315b1c1c21a373806c60",
+"page_number": 12,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "4f2ff50d3e66dcdd",
+"image_url": "https://images.sourcelibrary.org/archived/69b6315b1c1c21a373806c60/12.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvd4cfb90cbe8a6f",
+"page_id": "69766cc3170023a169829c86",
+"book_id": "6975158ca88d83c830d99e32",
+"page_number": 171,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "73b2ecdd4190b1d4",
+"image_url": "https://images.sourcelibrary.org/cropped/6975158ca88d83c830d99e32/69766cc3170023a169829c86.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv5701b3003e4a19",
+"page_id": "6a49137aac0c339f55337982",
+"book_id": "6a49137aac0c339f55337966",
+"page_number": 26,
+"lang": "German",
+"cell": "study-7866/german-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "cdb704bb0efda21a",
+"image_url": "https://images.sourcelibrary.org/pages/6a49137aac0c339f55337966/0026.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv26b5a0acd8fd70",
+"page_id": "6a4b13117622bb5aba1291ec",
+"book_id": "6a4b13117622bb5aba1291de",
+"page_number": 14,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "64014eb6aaf7f416",
+"image_url": "https://images.sourcelibrary.org/archived/6a4b13117622bb5aba1291de/14.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cved8afed0cdb529",
+"page_id": "69d394dd563bbee4667b9cb0",
+"book_id": "69c795636a0f3d112fafa029",
+"page_number": 112,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "77d2ecff943e5152",
+"image_url": "https://images.sourcelibrary.org/pages/69c795636a0f3d112fafa029/spsibr-0112.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv18367ad8b49e05",
+"page_id": "6a8b76ef313cdd0126cb79fc",
+"book_id": "6a8b76ef313cdd0126cb79af",
+"page_number": 77,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "32c5a91f88ac79cc",
+"image_url": "https://images.sourcelibrary.org/pages/6a8b76ef313cdd0126cb79af/0077-full.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv9207118c20cc64",
+"page_id": "6a267ed26c1f37c9c4f3cc39",
+"book_id": "6a267ed26c1f37c9c4f3cc35",
+"page_number": 4,
+"lang": "German",
+"cell": "study-7866/german-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "671edac8d41f04e3",
+"image_url": "https://images.sourcelibrary.org/archived/6a267ed26c1f37c9c4f3cc35/4.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvaefb34b9a5e3c3",
+"page_id": "6a43999ec3ccb765a9841093",
+"book_id": "6a43999ec3ccb765a984106b",
+"page_number": 40,
+"lang": "Latin",
+"cell": "study-7866/latin-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "8e589193f0f59290",
+"image_url": "https://images.sourcelibrary.org/archived/6a43999ec3ccb765a984106b/40.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cve0f7d299a315ff",
+"page_id": "69d3760e65677979e34ed468",
+"book_id": "69c63cd593cbf3c0fd742522",
+"page_number": 36,
+"lang": "German",
+"cell": "study-7866/german-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "1aad6b3a80db652e",
+"image_url": "https://images.sourcelibrary.org/pages/69c63cd593cbf3c0fd742522/sp76by-0036.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cve0393e5ed9344b",
+"page_id": "6a4cb63519ae103166961cf8",
+"book_id": "6a4cb63519ae103166961ce4",
+"page_number": 16,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "9d4b9f579f59e1a3",
+"image_url": "https://images.sourcelibrary.org/archived/6a4cb63519ae103166961ce4/16.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cve8b9e61a526c25",
+"page_id": "6974c4172f6207f473f9a9a2",
+"book_id": "6970e3729b09d309d780a29e",
+"page_number": 46,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "a9e90a68ea5c4c0b",
+"image_url": "https://images.sourcelibrary.org/cropped/6970e3729b09d309d780a29e/6974c4172f6207f473f9a9a2.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv375ac1428f9576",
+"page_id": "6a267ed26c1f37c9c4f3cc45",
+"book_id": "6a267ed26c1f37c9c4f3cc35",
+"page_number": 16,
+"lang": "German",
+"cell": "study-7866/german-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "ff90c53512540179",
+"image_url": "https://images.sourcelibrary.org/archived/6a267ed26c1f37c9c4f3cc35/16.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv7d00c83c9d2b76",
+"page_id": "69b2ff09a1a4246ddb45acdc",
+"book_id": "69b2ff09a1a4246ddb45ab68",
+"page_number": 372,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "98ff2f1a57f2c187",
+"image_url": "https://images.sourcelibrary.org/archived/69b2ff09a1a4246ddb45ab68/372.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvf2c3330b0001fe",
+"page_id": "6a43999ec3ccb765a9841079",
+"book_id": "6a43999ec3ccb765a984106b",
+"page_number": 14,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "82ecba08d81d8614",
+"image_url": "https://images.sourcelibrary.org/archived/6a43999ec3ccb765a984106b/14.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cva27059ec1cf3f8",
+"page_id": "69dbc99f1040d1d5e20a4e65",
+"book_id": "69dbc99f1040d1d5e20a4e4f",
+"page_number": 22,
+"lang": "Latin",
+"cell": "study-7866/latin-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "17ec8ffaaa6c27d5",
+"image_url": "https://images.sourcelibrary.org/archived/69dbc99f1040d1d5e20a4e4f/22.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvf65e4abd2e40b8",
+"page_id": "69d394dd563bbee4667b9c99",
+"book_id": "69c795636a0f3d112fafa029",
+"page_number": 89,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "70f670f3a3005730",
+"image_url": "https://images.sourcelibrary.org/pages/69c795636a0f3d112fafa029/spsibr-0089.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvca78ca601752b9",
+"page_id": "6a8b76ef313cdd0126cb7a35",
+"book_id": "6a8b76ef313cdd0126cb79af",
+"page_number": 134,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "c7755ae1514774da",
+"image_url": "https://images.sourcelibrary.org/pages/6a8b76ef313cdd0126cb79af/0134-full.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvf25265196ff646",
+"page_id": "69bd9fb2f6d63c9197481c3e",
+"book_id": "69bd9fb2f6d63c9197481c0b",
+"page_number": 51,
+"lang": "German",
+"cell": "study-7866/german-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "9f34a06fa2a624d3",
+"image_url": "https://images.sourcelibrary.org/archived/69bd9fb2f6d63c9197481c0b/51.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv7a7f767f88b389",
+"page_id": "69e961652beefe2f6f72b54c",
+"book_id": "69e961652beefe2f6f72b4a8",
+"page_number": 164,
+"lang": "French",
+"cell": "study-7866/french-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "e12468b970c5e60e",
+"image_url": "https://images.sourcelibrary.org/archived/69e961652beefe2f6f72b4a8/164.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvc044b0d9e09073",
+"page_id": "69c55a1207f13b5a2f082929",
+"book_id": "69c4ec33a3a4a7c546ee6113",
+"page_number": 22,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "5f97ebbd301a6ec3",
+"image_url": "https://images.sourcelibrary.org/archived/69c4ec33a3a4a7c546ee6113/22.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "245264a1b633",
+"store": "batch_api"
+}
+},
+{
+"verdict_id": "cvc7e06282a00162",
+"page_id": "69b2ff09a1a4246ddb45ad90",
+"book_id": "69b2ff09a1a4246ddb45ab68",
+"page_number": 552,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "b6439e5204fd65ae",
+"image_url": "https://images.sourcelibrary.org/archived/69b2ff09a1a4246ddb45ab68/552.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "351b51748ee0",
+"store": "batch_api"
+}
+},
+{
+"verdict_id": "cv81d8336e88969e",
+"page_id": "6a4cdd6959e2a5b6929d8584",
+"book_id": "6a4cdd6959e2a5b6929d856a",
+"page_number": 25,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "4ef79067eac8ddfa",
+"image_url": "https://images.sourcelibrary.org/archived/6a4cdd6959e2a5b6929d856a/25.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvfcb41170a9998c",
+"page_id": "69dbc7d71040d1d5e2094b4b",
+"book_id": "69dbc7d71040d1d5e2094b24",
+"page_number": 39,
+"lang": "Latin",
+"cell": "study-7866/latin-lite",
+"route": "pero>agy-flash-low",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G2",
+"text_hash": "c2f32e7b953a02bf",
+"image_url": "https://images.sourcelibrary.org/archived/69dbc7d71040d1d5e2094b24-0039.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "d48c9d2ef553",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "cv385136e7f8f4d7",
+"page_id": "6a4eb04e9251fb3056f71cc3",
+"book_id": "6a4eb04e9251fb3056f71cc0",
+"page_number": 3,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "2cd2b40efc3e2448",
+"image_url": "https://images.sourcelibrary.org/archived/6a4eb04e9251fb3056f71cc0/3.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvbf25b30c19a72b",
+"page_id": "69b51e05768235dc6598b5f5",
+"book_id": "69b51e05768235dc6598b5c1",
+"page_number": 52,
+"lang": "German",
+"cell": "study-7866/german-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "4655c78d893cfcd4",
+"image_url": "https://images.sourcelibrary.org/archived/69b51e05768235dc6598b5c1/52.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv9afda9673cacb2",
+"page_id": "69c5610753b4fac40200fd3f",
+"book_id": "69c4ec33a3a4a7c546ee6113",
+"page_number": 100,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "2f256fc361bbb923",
+"image_url": "https://images.sourcelibrary.org/archived/69c4ec33a3a4a7c546ee6113/100.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "3e0df1283053",
+"store": "batch_api"
+}
+},
+{
+"verdict_id": "cvd8892f4580abba",
+"page_id": "69b51e05768235dc6598b5d1",
+"book_id": "69b51e05768235dc6598b5c1",
+"page_number": 16,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "27b715881e1d5984",
+"image_url": "https://images.sourcelibrary.org/archived/69b51e05768235dc6598b5c1/16.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvbf5a7fb534bd27",
+"page_id": "6a4bdb49913003fb726ad00b",
+"book_id": "6a4bdb49913003fb726acfd2",
+"page_number": 5,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "fb5aa423b267e593",
+"image_url": "https://images.sourcelibrary.org/pages/6a4bdb49913003fb726acfd2/0005.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv5989038cde284f",
+"page_id": "6a26d4dcf5273a8d907ae5c0",
+"book_id": "6a26d4dcf5273a8d907ae5b3",
+"page_number": 13,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "90a7a73ad54cc5ee",
+"image_url": "https://images.sourcelibrary.org/archived/6a26d4dcf5273a8d907ae5b3/13.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv89d788f21fb4d3",
+"page_id": "69b51dd6cf111105c42917e9",
+"book_id": "69b51dd6cf111105c42917c0",
+"page_number": 41,
+"lang": "German",
+"cell": "study-7866/german-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "77760e0e4df2f8b0",
+"image_url": "https://images.sourcelibrary.org/archived/69b51dd6cf111105c42917c0/41.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv2734db1e3c3963",
+"page_id": "69c55b2af072016abcbe7160",
+"book_id": "69c4ec33a3a4a7c546ee6113",
+"page_number": 36,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "ec21998e3f63ea37",
+"image_url": "https://images.sourcelibrary.org/archived/69c4ec33a3a4a7c546ee6113/36.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "2f791b5c57c6",
+"store": "batch_api"
+}
+},
+{
+"verdict_id": "cve727332390a93c",
+"page_id": "69bd9fb2f6d63c9197481d22",
+"book_id": "69bd9fb2f6d63c9197481c0b",
+"page_number": 279,
+"lang": "German",
+"cell": "study-7866/german-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "b3c72772138abde0",
+"image_url": "https://images.sourcelibrary.org/archived/69bd9fb2f6d63c9197481c0b/279.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cva94c3db31342ef",
+"page_id": "6a243d6f0f0e4f405e630224",
+"book_id": "6a243d6f0f0e4f405e630221",
+"page_number": 3,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "a36e810e33c4fac3",
+"image_url": "https://images.sourcelibrary.org/archived/6a243d6f0f0e4f405e630221/3.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv7627787e60abe4",
+"page_id": "69e961652beefe2f6f72b6a3",
+"book_id": "69e961652beefe2f6f72b4a8",
+"page_number": 507,
+"lang": "French",
+"cell": "study-7866/french-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "c7cbc662483ca56e",
+"image_url": "https://images.sourcelibrary.org/archived/69e961652beefe2f6f72b4a8/507.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvc53504c403008f",
+"page_id": "6a4eb04e9251fb3056f71ccd",
+"book_id": "6a4eb04e9251fb3056f71cc0",
+"page_number": 13,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "1f39c02dbd200be1",
+"image_url": "https://images.sourcelibrary.org/archived/6a4eb04e9251fb3056f71cc0/13.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv88d85ad1a9ea9a",
+"page_id": "69b6315b1c1c21a373806c75",
+"book_id": "69b6315b1c1c21a373806c60",
+"page_number": 21,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "a36cc0c2e102d509",
+"image_url": "https://images.sourcelibrary.org/archived/69b6315b1c1c21a373806c60/21.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv50c07328955ab2",
+"page_id": "6a243d6f0f0e4f405e630229",
+"book_id": "6a243d6f0f0e4f405e630221",
+"page_number": 8,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "1e85477750d2d3ea",
+"image_url": "https://images.sourcelibrary.org/archived/6a243d6f0f0e4f405e630221/8.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvf4b6ad29e18bc6",
+"page_id": "69b51dd6cf111105c4291836",
+"book_id": "69b51dd6cf111105c42917c0",
+"page_number": 118,
+"lang": "German",
+"cell": "study-7866/german-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "da18ce5e253f4c22",
+"image_url": "https://images.sourcelibrary.org/archived/69b51dd6cf111105c42917c0/118.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv4aaeb9f30a3a06",
+"page_id": "6a50a00bad1859a71f41c0e9",
+"book_id": "6a50a00bad1859a71f41bf9e",
+"page_number": 331,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "a744184282ba998a",
+"image_url": "https://images.sourcelibrary.org/pages/6a50a00bad1859a71f41bf9e/0331-full.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv32b627c59bd1f4",
+"page_id": "6a905a9c785d9b40577f5c9c",
+"book_id": "6a905a9c785d9b40577f5c91",
+"page_number": 10,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "54c799793a87a7a3",
+"image_url": "https://images.sourcelibrary.org/archived/6a905a9c785d9b40577f5c91/10.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv2d3c6c04b15f8d",
+"page_id": "6a4cb63519ae103166961cf0",
+"book_id": "6a4cb63519ae103166961ce4",
+"page_number": 8,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "cef9bbe5e97b2f14",
+"image_url": "https://images.sourcelibrary.org/pages/6a4cb63519ae103166961ce4/0008.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv27b79ffe6a85a0",
+"page_id": "697694c36d0122a51966296a",
+"book_id": "6975158ca88d83c830d99e32",
+"page_number": 436,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "743823487fe7ecd5",
+"image_url": "https://images.sourcelibrary.org/cropped/6975158ca88d83c830d99e32/697694c36d0122a51966296a.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv605e018dca4ef0",
+"page_id": "6a267ed26c1f37c9c4f3cc3d",
+"book_id": "6a267ed26c1f37c9c4f3cc35",
+"page_number": 8,
+"lang": "German",
+"cell": "study-7866/german-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "01ee3bd21d408600",
+"image_url": "https://images.sourcelibrary.org/archived/6a267ed26c1f37c9c4f3cc35/8.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv66ec0723eb215f",
+"page_id": "6a26d4dcf5273a8d907ae5b6",
+"book_id": "6a26d4dcf5273a8d907ae5b3",
+"page_number": 3,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "244786c99abc4ea9",
+"image_url": "https://images.sourcelibrary.org/archived/6a26d4dcf5273a8d907ae5b3/3.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cva9395957ae3beb",
+"page_id": "6a4cb63519ae103166961cfa",
+"book_id": "6a4cb63519ae103166961ce4",
+"page_number": 18,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "419c3e4fd1e8a463",
+"image_url": "https://images.sourcelibrary.org/archived/6a4cb63519ae103166961ce4/18.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvab3b33fcf395a9",
+"page_id": "6a50a00bad1859a71f41c234",
+"book_id": "6a50a00bad1859a71f41bf9e",
+"page_number": 662,
+"lang": "Latin",
+"cell": "study-7866/latin-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "b79bb207b68fc17f",
+"image_url": "https://images.sourcelibrary.org/pages/6a50a00bad1859a71f41bf9e/0662-full.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvebf5cf793e054b",
+"page_id": "6a49137aac0c339f55337987",
+"book_id": "6a49137aac0c339f55337966",
+"page_number": 31,
+"lang": "German",
+"cell": "study-7866/german-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "e185374bacf447ba",
+"image_url": "https://images.sourcelibrary.org/pages/6a49137aac0c339f55337966/0031.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cv65ab557db9bd57",
+"page_id": "69dbc7d71040d1d5e2094b43",
+"book_id": "69dbc7d71040d1d5e2094b24",
+"page_number": 31,
+"lang": "Latin",
+"cell": "study-7866/latin-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "0ed916f7ac974909",
+"image_url": "https://images.sourcelibrary.org/archived/69dbc7d71040d1d5e2094b24/31.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "cv882806593fe9e7",
+"page_id": "6a267ed26c1f37c9c4f3cc38",
+"book_id": "6a267ed26c1f37c9c4f3cc35",
+"page_number": 3,
+"lang": "German",
+"cell": "study-7866/german-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "ee8f18de6cdbd7e0",
+"image_url": "https://images.sourcelibrary.org/archived/6a267ed26c1f37c9c4f3cc35/3.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvae713cec0a22a8",
+"page_id": "69f6e0ad7f99c5b831b7fc96",
+"book_id": "69c73f1a6a0f3d112faf7a97",
+"page_number": 66,
+"lang": "French",
+"cell": "study-7866/french-lite",
+"route": "lite",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G0",
+"text_hash": "a6785c6301b2db92",
+"image_url": "https://images.sourcelibrary.org/pages/69c73f1a6a0f3d112faf7a97/sp69f6e0ad7f99c5b831b7fc96.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "cvb36f149d8766c7",
+"page_id": "6974f34f356c0be63b87e4d3",
+"book_id": "6970e3729b09d309d780a29e",
+"page_number": 352,
+"lang": "German",
+"cell": "study-7866/german-flash3",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "live",
+"writer": "G1",
+"text_hash": "47f0b117b7d75841",
+"image_url": "https://images.sourcelibrary.org/cropped/6970e3729b09d309d780a29e/6974f34f356c0be63b87e4d3.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "ljtc393f5580c43986d",
+"page_id": "69ae6818b3b0e7bf712d6f25",
+"book_id": "69ae6818b3b0e7bf712d6c63",
+"page_number": 706,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "26d2341d93482bc5",
+"image_url": "https://images.sourcelibrary.org/archived/69ae6818b3b0e7bf712d6c63/706.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "7b71f79e2744",
+"store": "batch_api"
+}
+},
+{
+"verdict_id": "ljtfacbadbadd501351",
+"page_id": "6a493308187213d999f730b8",
+"book_id": "6a493308187213d999f730a1",
+"page_number": 23,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "bc855b9cf11e98f9",
+"image_url": "https://images.sourcelibrary.org/pages/6a493308187213d999f730a1/0023.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "c0786882e64c",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt98c018a503c8d64f",
+"page_id": "6a4bfd684f392afd49e42cd3",
+"book_id": "6a4bfd684f392afd49e42cb6",
+"page_number": 11,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "8e3ab162f00f248c",
+"image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10968092_00011/full/full/0/default.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "e06a88520556",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljta312129ee70bacd2",
+"page_id": "6a4aab5a14a573f46771758c",
+"book_id": "6a4aab5a14a573f467717547",
+"page_number": 21,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "697b554a31fbe2b3",
+"image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10841798_00021/full/full/0/default.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "ed7c8a1fdb9b",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt6423727085d3396e",
+"page_id": "6a08533215c643eb1af4f306",
+"book_id": "6a08533215c643eb1af4f14e",
+"page_number": 440,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "2c863352ad87258b",
+"image_url": "https://images.sourcelibrary.org/archived/6a08533215c643eb1af4f14e/440.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "1d9542dd4feb",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljtc6ccb3b069725094",
+"page_id": "6a100970f71729295096a0e9",
+"book_id": "6a100970f71729295096a059",
+"page_number": 144,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "22934db3f71ce9a2",
+"image_url": "https://images.sourcelibrary.org/archived/6a100970f71729295096a059/144.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "569a7a0de534",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt8fe86c9a524c521e",
+"page_id": "6a08548949638a50931c0064",
+"book_id": "6a08548949638a50931bfebe",
+"page_number": 422,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "e332e23b404d0755",
+"image_url": "https://images.sourcelibrary.org/archived/6a08548949638a50931bfebe/422.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "bcdab76c9859",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljtf19758704b59505e",
+"page_id": "6a43988cc3ccb765a9840e45",
+"book_id": "6a43988cc3ccb765a9840e3b",
+"page_number": 10,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "dc937b15cafa290a",
+"image_url": "https://images.sourcelibrary.org/archived/6a43988cc3ccb765a9840e3b/10.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "853bffd6b22f",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljtdb7f478f696e5efd",
+"page_id": "6a084ecf15c643eb1af42c0c",
+"book_id": "6a084ecf15c643eb1af42b94",
+"page_number": 120,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "13dbaed392d5861f",
+"image_url": "https://images.sourcelibrary.org/archived/6a084ecf15c643eb1af42b94/120.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "0f46557e2faa",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljta6683e915a3057eb",
+"page_id": "6a42725728e9db2e39c135bf",
+"book_id": "6a42725728e9db2e39c135a7",
+"page_number": 24,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "f801cf139b19ba9e",
+"image_url": "https://images.sourcelibrary.org/archived/6a42725728e9db2e39c135a7/24.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "cf507b9be575",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljtbfc7ea0e2c148f82",
+"page_id": "6a4bb99b241e69221d26ea24",
+"book_id": "6a4bb99b241e69221d26ea15",
+"page_number": 15,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "c097d97af8c06356",
+"image_url": "https://images.sourcelibrary.org/pages/6a4bb99b241e69221d26ea15/0015.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "f74ccd5fe9fd",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt54dc5ab331be605a",
+"page_id": "69af43acbf0a35b9ea18cea2",
+"book_id": "69af43acbf0a35b9ea18ce0b",
+"page_number": 151,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "d9824d241e4a7a78",
+"image_url": "https://images.sourcelibrary.org/archived/69af43acbf0a35b9ea18ce0b/151.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "3cfaaec33d81",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt909d27cf8e1ef157",
+"page_id": "6a4a6629d1c07a59a750f2f3",
+"book_id": "6a4a6629d1c07a59a750f2e0",
+"page_number": 19,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "b4f5df2aba2672fe",
+"image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb11174473_00019/full/full/0/default.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "62e3edd74503",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljta1efee1d1d20a376",
+"page_id": "6a084f5f15c643eb1af44887",
+"book_id": "6a084f5f15c643eb1af446c5",
+"page_number": 450,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "6b040b0812d3dcf7",
+"image_url": "https://images.sourcelibrary.org/archived/6a084f5f15c643eb1af446c5/450.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "c6a520df78f7",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljtfc004bfe46a3ee69",
+"page_id": "6a50a00bad1859a71f41c01d",
+"book_id": "6a50a00bad1859a71f41bf9e",
+"page_number": 127,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "ddb87fccace69f83",
+"image_url": "https://images.sourcelibrary.org/pages/6a50a00bad1859a71f41bf9e/0127.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "3fbe51d80c5e",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt852d623fd798dada",
+"page_id": "69af4749d6be7ec9cc323cb6",
+"book_id": "69af4749d6be7ec9cc323bd3",
+"page_number": 227,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "0d84c0ad17a2b35f",
+"image_url": "https://images.sourcelibrary.org/archived/69af4749d6be7ec9cc323bd3/227.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "3ab033aa5666",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljtafe0ec8cd8318cf9",
+"page_id": "6a4c8bf69c6f8cb186b84780",
+"book_id": "6a4c8bf69c6f8cb186b84770",
+"page_number": 16,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "f04641d4da5b805c",
+"image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10972089_00016/full/full/0/default.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "f41280faf085",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt9006b6f7316e7a52",
+"page_id": "6a08536215c643eb1af4fbf0",
+"book_id": "6a08536215c643eb1af4fa3c",
+"page_number": 436,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "747439da8aeff0e3",
+"image_url": "https://images.sourcelibrary.org/archived/6a08536215c643eb1af4fa3c/436.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "7f17a88ec95b",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljtfaf4a79266bc9b7f",
+"page_id": "6a08554749638a50931c1ed9",
+"book_id": "6a08554749638a50931c1e16",
+"page_number": 195,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "9a2aa3bd79e6f00d",
+"image_url": "https://images.sourcelibrary.org/archived/6a08554749638a50931c1e16/195.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "da1ded454ac2",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljtda44450480ced7a3",
+"page_id": "6a4ba9dcdebad28d8e8df90e",
+"book_id": "6a4ba9dcdebad28d8e8df907",
+"page_number": 7,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "6fe9344f609579bb",
+"image_url": "https://images.sourcelibrary.org/archived/6a4ba9dcdebad28d8e8df907/7.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "e729ffac254b",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt47ca9ecedd953ce3",
+"page_id": "6a2711cbe778a740be6d61af",
+"book_id": "6a205634bf38605d952c54b1",
+"page_number": 370,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "4b0ad9f7a4659919",
+"image_url": "https://images.sourcelibrary.org/pages/6a205634bf38605d952c54b1/spxvwk-0370.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "1d52eac9a809",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt2b66337c2138e372",
+"page_id": "6a4b60092ca154843e1aee9f",
+"book_id": "6a4b60092ca154843e1aee97",
+"page_number": 8,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "6fd7c2d8a956ec7a",
+"image_url": "https://images.sourcelibrary.org/pages/6a4b60092ca154843e1aee97/0008.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "a409e10f1e30",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljtd1c324a461b7a827",
+"page_id": "6a4de8857f10a16d4eddb3fb",
+"book_id": "6a4de8857f10a16d4eddb3ae",
+"page_number": 15,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "6ad1528c02fc4e15",
+"image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10165451_00015/full/full/0/default.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "e296e22b3b35",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt304a2a8cec229d11",
+"page_id": "69a97a26f3f3d2fb7de27056",
+"book_id": "69a97a26f3f3d2fb7de26fec",
+"page_number": 106,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "0f79afa59ab0ae82",
+"image_url": "https://images.sourcelibrary.org/archived/69a97a26f3f3d2fb7de26fec/106.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "2b1083253131",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt4753c94478547a9a",
+"page_id": "6a4275c028e9db2e39c1a421",
+"book_id": "6a4275c028e9db2e39c1a408",
+"page_number": 25,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "768c5e8e6b5f727c",
+"image_url": "https://images.sourcelibrary.org/archived/6a4275c028e9db2e39c1a408/25.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "1bbb2c193893",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt076b62b95977d957",
+"page_id": "6a0854b249638a50931c07fa",
+"book_id": "6a0854b249638a50931c05f5",
+"page_number": 517,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "e19d53436e230207",
+"image_url": "https://images.sourcelibrary.org/archived/6a0854b249638a50931c05f5/517.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "fad6fcc8eef8",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt33a5bb1f53a8f38b",
+"page_id": "6a26b9e061b3857ed05ac48d",
+"book_id": "6a26b9e061b3857ed05ac47d",
+"page_number": 16,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "46c0c21eb73fe295",
+"image_url": "https://images.sourcelibrary.org/archived/6a26b9e061b3857ed05ac47d/16.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "c39cccfe8840",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljtc2238e3c11d86954",
+"page_id": "6a4926491bbf4176e1e87b03",
+"book_id": "6a4926491bbf4176e1e87a9e",
+"page_number": 11,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "1c46dc73ffe49166",
+"image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00033932_00011/full/full/0/default.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "9156056fae92",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljtebdeadc485c50a16",
+"page_id": "6a09715fbf2196cdca9064e3",
+"book_id": "6a09715fbf2196cdca9063ff",
+"page_number": 228,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "1ab822d37f3d1553",
+"image_url": "https://images.sourcelibrary.org/archived/6a09715fbf2196cdca9063ff/228.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "775dcfd8eecd",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljtcefda2c3583297a9",
+"page_id": "6a0856cb49638a50931c2e45",
+"book_id": "6a0856cb49638a50931c2da1",
+"page_number": 164,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "22f6060a33abe86b",
+"image_url": "https://images.sourcelibrary.org/archived/6a0856cb49638a50931c2da1/164.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "b79ea38af43d",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljtd2d8dda40242948d",
+"page_id": "6a4bc4ec6a8b1dab563df4f6",
+"book_id": "6a4bc4ec6a8b1dab563df4e5",
+"page_number": 17,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "40545284411bb1a7",
+"image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10650571_00017/full/full/0/default.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "c8f8fedbb105",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljtaa838a9cbf44f1a4",
+"page_id": "6a08501915c643eb1af4679b",
+"book_id": "6a08501915c643eb1af465a7",
+"page_number": 500,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "3a97fe4bf1bb5760",
+"image_url": "https://images.sourcelibrary.org/archived/6a08501915c643eb1af465a7/500.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "cd05af73c4f3",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt9059baea1044b1ce",
+"page_id": "6a06d3159a48d51399962da6",
+"book_id": "6a06d3159a48d51399962baa",
+"page_number": 508,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "0e22dd28a21f78f0",
+"image_url": "https://images.sourcelibrary.org/archived/6a06d3159a48d51399962baa/508.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "d6d29245d3b9",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt147e58c9fcff9db2",
+"page_id": "6a08528e15c643eb1af4d385",
+"book_id": "6a08528e15c643eb1af4d283",
+"page_number": 258,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "badadab09f782b79",
+"image_url": "https://images.sourcelibrary.org/archived/6a08528e15c643eb1af4d283/258.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "db5958a91661",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt88707ef509d0defe",
+"page_id": "6a51e9d12d94f05f3e4097c6",
+"book_id": "6a51e9d12d94f05f3e40978d",
+"page_number": 15,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "65bb630253d8d33f",
+"image_url": "https://images.sourcelibrary.org/pages/6a51e9d12d94f05f3e40978d/0015.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "8f33fd959104",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt035761b21a799687",
+"page_id": "69af2221b5227118e60e487f",
+"book_id": "69af2221b5227118e60e46dd",
+"page_number": 418,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "78cbc6b9487580b7",
+"image_url": "https://images.sourcelibrary.org/archived/69af2221b5227118e60e46dd/418.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "60d034762b27",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljtdc99023a488578d0",
+"page_id": "6a08520e49638a50931b9561",
+"book_id": "6a08520e49638a50931b94cf",
+"page_number": 146,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "2ab23caf56d480bc",
+"image_url": "https://images.sourcelibrary.org/archived/6a08520e49638a50931b94cf/146.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "8ce80e6f36a5",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljtf3d88bb5b26bf389",
+"page_id": "69b00f96e485bbb15c6b3578",
+"book_id": "69b00f96e485bbb15c6b3357",
+"page_number": 545,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "c69460eb227ac68d",
+"image_url": "https://images.sourcelibrary.org/archived/69b00f96e485bbb15c6b3357/545.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite",
+"rev": "ef48e9a0b2f2",
+"store": "batch_api"
+}
+},
+{
+"verdict_id": "ljt5f11648abb88b72f",
+"page_id": "69aeab3c67e6731bc13664e3",
+"book_id": "69aeab3c67e6731bc1366363",
+"page_number": 384,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "pero>agy-flash-low@4",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "33f4ac38e6baded4",
+"image_url": "https://images.sourcelibrary.org/archived/69aeab3c67e6731bc1366363/384.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "8b7255cd23f4",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljtf066a7095a2b3dca",
+"page_id": "6a08522115c643eb1af4c411",
+"book_id": "6a08522115c643eb1af4c3b3",
+"page_number": 94,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "pero>agy-flash-low@4",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "4179483df50cfbc4",
+"image_url": "https://images.sourcelibrary.org/archived/6a08522115c643eb1af4c3b3/94.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "60a590077b8b",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt2bee8ce0c03e7680",
+"page_id": "6a085aba49638a50931ca022",
+"book_id": "6a085aba49638a50931c9f7e",
+"page_number": 164,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "pero>agy-flash-low@4",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "cb99078ba253d1c3",
+"image_url": "https://images.sourcelibrary.org/archived/6a085aba49638a50931c9f7e/164.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "3fbe4d876ba9",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt247c108d7db6e836",
+"page_id": "6a0abf47c66676dd37277ee1",
+"book_id": "6a0abea9c66676dd37277ca9",
+"page_number": 568,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "pero>agy-flash-low@4",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "cb44e0ef1f4faf4b",
+"image_url": "https://images.sourcelibrary.org/books/6a0abea9c66676dd37277ca9/pages/0567.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "cfa22ab2a961",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljta6176749d0785bf0",
+"page_id": "6a10093ff717292950968838",
+"book_id": "6a10093ff7172929509684a4",
+"page_number": 916,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "pero>agy-flash-low@4",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "159d5d394a3f5df2",
+"image_url": "https://images.sourcelibrary.org/archived/6a10093ff7172929509684a4/916.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "15b8129b6572",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt3f13f1e8761fce46",
+"page_id": "6a0852d949638a50931bbb36",
+"book_id": "6a0852d949638a50931bb8eb",
+"page_number": 587,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "pero>agy-flash-low@4",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "988b128f8b453eef",
+"image_url": "https://images.sourcelibrary.org/archived/6a0852d949638a50931bb8eb/587.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "4062444ea396",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt6589c2ae3cf3615a",
+"page_id": "6a4b9df26da3482ddd3de90d",
+"book_id": "6a4b9df26da3482ddd3de8f7",
+"page_number": 22,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "pero>agy-flash-low@4",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "fbbcd1381e065833",
+"image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb11026316_00022/full/full/0/default.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "f1b50a75c712",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljta49cdf301c9d5e4f",
+"page_id": "6a085ce349638a50931ce336",
+"book_id": "6a085ce349638a50931ce22c",
+"page_number": 266,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "pero>agy-flash-low@4",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "6a0bc9106b11c001",
+"image_url": "https://images.sourcelibrary.org/archived/6a085ce349638a50931ce22c/266.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "7e1ca0842d68",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljteece5ad58b1b3fd7",
+"page_id": "699246a8bc722ec0ee80fd0a",
+"book_id": "699246a8bc722ec0ee80fa08",
+"page_number": 770,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "pero>agy-flash-low@4",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "64f003470425b191",
+"image_url": "https://images.sourcelibrary.org/archived/699246a8bc722ec0ee80fa08/770.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "27d1dd8d205a",
+"store": "batch_api"
+}
+},
+{
+"verdict_id": "ljtb0b7a7357bd88332",
+"page_id": "6a96cc5a3ac6c47a6318a77c",
+"book_id": "6a96cc5a3ac6c47a6318a539",
+"page_number": 579,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "pero>agy-flash-low@4",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "326ebebfd9618295",
+"image_url": "https://images.sourcelibrary.org/archived/6a96cc5a3ac6c47a6318a539/579.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "c96516850c68",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt13ac84eddcacb1ef",
+"page_id": "6a06d4e89a48d5139996451d",
+"book_id": "6a06d4e89a48d513999643b4",
+"page_number": 361,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "pero>agy-flash-low@4",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "288486b753950134",
+"image_url": "https://images.sourcelibrary.org/archived/6a06d4e89a48d513999643b4/361.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "32ee14abb071",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljta89725b11ea75246",
+"page_id": "6a097496f14f992996681edb",
+"book_id": "6a097496f14f992996681e40",
+"page_number": 155,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "pero>agy-flash-low@4",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "dc815b042ec7c718",
+"image_url": "https://images.sourcelibrary.org/archived/6a097496f14f992996681e40/155.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "8590b7262b23",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt7ebb27d0e1d06075",
+"page_id": "6a08535149638a50931bca8c",
+"book_id": "6a08535149638a50931bc8b3",
+"page_number": 473,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "pero>agy-flash-low@4",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "90ff9d6a064eb24d",
+"image_url": "https://images.sourcelibrary.org/archived/6a08535149638a50931bc8b3/473.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "ff8f553161eb",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt87e9b957d0b9fd5b",
+"page_id": "6a0857a149638a50931c5481",
+"book_id": "6a0857a149638a50931c5334",
+"page_number": 333,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash>agy-flash-low",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "f64e0410b5117dd3",
+"image_url": "https://images.sourcelibrary.org/archived/6a0857a149638a50931c5334/333.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "1012502bb4b8",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt249239f84da7c7cc",
+"page_id": "6a09fb0ebd8d6455220a10a6",
+"book_id": "6a09fb0ebd8d6455220a0f3e",
+"page_number": 360,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash>agy-flash-low",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "fcb3ab5773dfa34d",
+"image_url": "https://images.sourcelibrary.org/archived/6a09fb0ebd8d6455220a0f3e/360.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "d16127da8316",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt1a1e596e9e8785df",
+"page_id": "69aea4d90fefd7831dcda964",
+"book_id": "69aea4d90fefd7831dcda7c1",
+"page_number": 300,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash>agy-flash-low",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "4c36f9ab586defcc",
+"image_url": "https://images.sourcelibrary.org/archived/69aea4d90fefd7831dcda7c1/300.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "1bdd75bac3b9",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljte1ca14776b460015",
+"page_id": "69aea8241cbf28a363a4e2b0",
+"book_id": "69aea8241cbf28a363a4e1e4",
+"page_number": 204,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash>agy-flash-low",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "ec78d1b06d3bf0e7",
+"image_url": "https://images.sourcelibrary.org/archived/69aea8241cbf28a363a4e1e4/204.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "45c1928006c0",
+"store": "longs-pass-5924"
+}
+},
+{
+"verdict_id": "ljt386eafa078e49305",
+"page_id": "6a085c4d49638a50931ccfba",
+"book_id": "6a085c4d49638a50931ccf0a",
+"page_number": 176,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash>agy-flash-low",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "e0316bc3f8ef1cc0",
+"image_url": "https://images.sourcelibrary.org/archived/6a085c4d49638a50931ccf0a/176.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "dc1b43f057ee",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt6c885e33d4e74ea0",
+"page_id": "6a0ac33cccff0aaf8df9514a",
+"book_id": "6a0ac2baccff0aaf8df94f9b",
+"page_number": 431,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash>agy-flash-low",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "f0a125353d7188a8",
+"image_url": "https://images.sourcelibrary.org/books/6a0ac2baccff0aaf8df94f9b/pages/0430.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "a266e62e0382",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt7b54c58709a2c9fd",
+"page_id": "69af10ffd5d111f99e41c9e1",
+"book_id": "69af10fed5d111f99e41c937",
+"page_number": 170,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash>agy-flash-low",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "61fc55e233954d60",
+"image_url": "https://images.sourcelibrary.org/archived/69af10fed5d111f99e41c937/170.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "95bf23c917c6",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt53e6139d85a46bc3",
+"page_id": "6a4e41117eab4a625dd06025",
+"book_id": "6a4e41117eab4a625dd0601e",
+"page_number": 7,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash>agy-flash-low",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "18c6b89235c1f109",
+"image_url": "https://images.sourcelibrary.org/archived/6a4e41117eab4a625dd0601e/7.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "72ee64a1d2c7",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt4c3edf0bee9794e0",
+"page_id": "6a4c031a55f94b596d9b0b41",
+"book_id": "6a4c031a55f94b596d9b0b2b",
+"page_number": 22,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash>agy-flash-low",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "2a6a6edcc5703f5d",
+"image_url": "https://images.sourcelibrary.org/pages/6a4c031a55f94b596d9b0b2b/0022.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "84ec966dd36d",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt47a7a4bea8960c50",
+"page_id": "6a0b255a620b66ad8f2337a4",
+"book_id": "6a0b255a620b66ad8f23378c",
+"page_number": 24,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash>agy-flash-low",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "a15f814fc9a57435",
+"image_url": "https://images.sourcelibrary.org/archived/6a0b255a620b66ad8f23378c/24.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "669ffad69704",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt64955722ea779640",
+"page_id": "6a06d5219a48d51399964884",
+"book_id": "6a06d5219a48d513999647fd",
+"page_number": 135,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash>agy-flash-low",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "5fbd50eb952ea9b8",
+"image_url": "https://images.sourcelibrary.org/archived/6a06d5219a48d513999647fd/135.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "db855dd45f9d",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljta72cd75e948fedb2",
+"page_id": "6a08591649638a50931c6ed4",
+"book_id": "6a08591649638a50931c6e36",
+"page_number": 158,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash>agy-flash-low",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "b2af46923fc04980",
+"image_url": "https://images.sourcelibrary.org/archived/6a08591649638a50931c6e36/158.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "b10f88df05ca",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt81c994e404ff19bd",
+"page_id": "6a36cef84525d204ce0a71fb",
+"book_id": "6a36cef84525d204ce0a719a",
+"page_number": 97,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash>agy-flash-low",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "174056ac65947ccb",
+"image_url": "https://images.sourcelibrary.org/archived/6a36cef84525d204ce0a719a/97.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "3f9d658c4b78",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt1d41f1009886293e",
+"page_id": "69af45385387900711b9c7d7",
+"book_id": "69af45385387900711b9c6ef",
+"page_number": 232,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash>agy-flash-low",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "acaf6070d2da750f",
+"image_url": "https://images.sourcelibrary.org/archived/69af45385387900711b9c6ef/232.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "950fec79a2b3",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljta2c74bf4bdaebf18",
+"page_id": "6a08582f15c643eb1af5dc9c",
+"book_id": "6a08582f15c643eb1af5dbb1",
+"page_number": 235,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash>agy-flash-low",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "8cf3219ab9be9220",
+"image_url": "https://images.sourcelibrary.org/archived/6a08582f15c643eb1af5dbb1/235.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "dbe613c54e39",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt7abb8c62eda041c7",
+"page_id": "69af2331d510291a0ec78b00",
+"book_id": "69af2331d510291a0ec78a9e",
+"page_number": 98,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash>agy-flash-low",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "b67c387c13733831",
+"image_url": "https://images.sourcelibrary.org/archived/69af2331d510291a0ec78a9e/98.jpg",
+"second": {
+"source": "stored",
+"relation": "derived",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "babf3fa464f7",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt165355870b9f865c",
+"page_id": "69aead2966bcc9447837cabd",
+"book_id": "69aead2966bcc9447837c94a",
+"page_number": 371,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "5c245464a03dadae",
+"image_url": "https://images.sourcelibrary.org/archived/69aead2966bcc9447837c94a/371.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "ljt162ddafc1f2a0dc9",
+"page_id": "69aeab3c67e6731bc13664e3",
+"book_id": "69aeab3c67e6731bc1366363",
+"page_number": 384,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "5ea4e97cbfb9969b",
+"image_url": "https://images.sourcelibrary.org/archived/69aeab3c67e6731bc1366363/384.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt76efce6df921d58a",
+"page_id": "69ae6818b3b0e7bf712d6f25",
+"book_id": "69ae6818b3b0e7bf712d6c63",
+"page_number": 706,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "2e0636909954c970",
+"image_url": "https://images.sourcelibrary.org/archived/69ae6818b3b0e7bf712d6c63/706.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "7b71f79e2744",
+"store": "batch_api"
+}
+},
+{
+"verdict_id": "ljt379978826267e26b",
+"page_id": "6a493308187213d999f730b8",
+"book_id": "6a493308187213d999f730a1",
+"page_number": 23,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "fdbe2fa0aea9cbfb",
+"image_url": "https://images.sourcelibrary.org/pages/6a493308187213d999f730a1/0023.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt331ed36e17da4a38",
+"page_id": "6a085aba49638a50931ca022",
+"book_id": "6a085aba49638a50931c9f7e",
+"page_number": 164,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "8a2e0d6c76bed5a1",
+"image_url": "https://images.sourcelibrary.org/archived/6a085aba49638a50931c9f7e/164.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt7bab0557f1ee81ea",
+"page_id": "6a0abf47c66676dd37277ee1",
+"book_id": "6a0abea9c66676dd37277ca9",
+"page_number": 568,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "bfd0db9bc9118503",
+"image_url": "https://images.sourcelibrary.org/books/6a0abea9c66676dd37277ca9/pages/0567.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt5f28fe40fb137f2d",
+"page_id": "6a4bfd684f392afd49e42cd3",
+"book_id": "6a4bfd684f392afd49e42cb6",
+"page_number": 11,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "67cd08a124c7d52e",
+"image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10968092_00011/full/full/0/default.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt6d6ee1f3b4f4a4a1",
+"page_id": "6a4aab5a14a573f46771758c",
+"book_id": "6a4aab5a14a573f467717547",
+"page_number": 21,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "d9edc98c12d4babc",
+"image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10841798_00021/full/full/0/default.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt2333277033bbbd8f",
+"page_id": "6a08533215c643eb1af4f306",
+"book_id": "6a08533215c643eb1af4f14e",
+"page_number": 440,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "23305b99f04ca123",
+"image_url": "https://images.sourcelibrary.org/archived/6a08533215c643eb1af4f14e/440.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljtcfb2d0eceffee84a",
+"page_id": "6a0851ce15c643eb1af4b45a",
+"book_id": "6a0851ce15c643eb1af4b329",
+"page_number": 305,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "0ddc667a1ea2a046",
+"image_url": "https://images.sourcelibrary.org/archived/6a0851ce15c643eb1af4b329/305.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "ljt1592ae2d5e3cb24c",
+"page_id": "6a4dcc79b076ce3e1164b81b",
+"book_id": "6a4dcc78b076ce3e1164b6b0",
+"page_number": 24,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "da6110d207039881",
+"image_url": "https://images.sourcelibrary.org/archived/6a4dcc78b076ce3e1164b6b0/24.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "ljtcc371ef6a5e6c4d2",
+"page_id": "6a0853de15c643eb1af5145f",
+"book_id": "6a0853de15c643eb1af512bf",
+"page_number": 416,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "54edf8007efa6ebb",
+"image_url": "https://images.sourcelibrary.org/archived/6a0853de15c643eb1af512bf/416.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "ljt4eafb7f9fe13fadd",
+"page_id": "6a08598b49638a50931c7f0d",
+"book_id": "6a08598b49638a50931c7dde",
+"page_number": 303,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "50e4b78b76c513d4",
+"image_url": "https://images.sourcelibrary.org/archived/6a08598b49638a50931c7dde/303.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "ljte5e8d60544372558",
+"page_id": "6a0857a149638a50931c5481",
+"book_id": "6a0857a149638a50931c5334",
+"page_number": 333,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "057f32374b70f6c9",
+"image_url": "https://images.sourcelibrary.org/archived/6a0857a149638a50931c5334/333.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljte55fbda914bca182",
+"page_id": "6a4e3fe196ab5938408e4bf1",
+"book_id": "6a4e3fe196ab5938408e4be8",
+"page_number": 9,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "fd6c8380523a6768",
+"image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00015720_00009/full/full/0/default.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "ljt546a9b26d96fb911",
+"page_id": "69aea8241cbf28a363a4e2b0",
+"book_id": "69aea8241cbf28a363a4e1e4",
+"page_number": 204,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "a5d5c005dc3f681c",
+"image_url": "https://images.sourcelibrary.org/archived/69aea8241cbf28a363a4e1e4/204.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt6a263f44a644f39b",
+"page_id": "6a43af073c91e2a63d4da6ec",
+"book_id": "6a43af073c91e2a63d4da6de",
+"page_number": 14,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "22ac5a9ca420363b",
+"image_url": "https://images.sourcelibrary.org/archived/6a43af073c91e2a63d4da6de/14.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "ljt19c258acaee16a84",
+"page_id": "6a084ecf15c643eb1af42c0c",
+"book_id": "6a084ecf15c643eb1af42b94",
+"page_number": 120,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "cf6c3c897cad7d6a",
+"image_url": "https://images.sourcelibrary.org/archived/6a084ecf15c643eb1af42b94/120.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt66bb21628edb6b76",
+"page_id": "6a4b9df26da3482ddd3de90d",
+"book_id": "6a4b9df26da3482ddd3de8f7",
+"page_number": 22,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "c9df7dbbfb653d73",
+"image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb11026316_00022/full/full/0/default.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt8ffbf7032dd9faef",
+"page_id": "6a42725728e9db2e39c135bf",
+"book_id": "6a42725728e9db2e39c135a7",
+"page_number": 24,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "7995570313b802f4",
+"image_url": "https://images.sourcelibrary.org/archived/6a42725728e9db2e39c135a7/24.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt2f45504ae89ff7a2",
+"page_id": "6a4bb99b241e69221d26ea24",
+"book_id": "6a4bb99b241e69221d26ea15",
+"page_number": 15,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "d6f950e962bb8b2e",
+"image_url": "https://images.sourcelibrary.org/pages/6a4bb99b241e69221d26ea15/0015.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt976ff40aa46618fc",
+"page_id": "69af43acbf0a35b9ea18cea2",
+"book_id": "69af43acbf0a35b9ea18ce0b",
+"page_number": 151,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "23ea5f1329d53ee6",
+"image_url": "https://images.sourcelibrary.org/archived/69af43acbf0a35b9ea18ce0b/151.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt234220bc9d614eba",
+"page_id": "6a4a6629d1c07a59a750f2f3",
+"book_id": "6a4a6629d1c07a59a750f2e0",
+"page_number": 19,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "9104efca6c2a1fce",
+"image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb11174473_00019/full/full/0/default.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt91498ad7c82db801",
+"page_id": "6a085c4d49638a50931ccfba",
+"book_id": "6a085c4d49638a50931ccf0a",
+"page_number": 176,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "79e75cf7b74eb6e8",
+"image_url": "https://images.sourcelibrary.org/archived/6a085c4d49638a50931ccf0a/176.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljtfb1fa690ef0c2497",
+"page_id": "6a084f5f15c643eb1af44887",
+"book_id": "6a084f5f15c643eb1af446c5",
+"page_number": 450,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "1f49987fbd126852",
+"image_url": "https://images.sourcelibrary.org/archived/6a084f5f15c643eb1af446c5/450.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt8aef654686b8aa80",
+"page_id": "6a4c8bf69c6f8cb186b84780",
+"book_id": "6a4c8bf69c6f8cb186b84770",
+"page_number": 16,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "9a379b41d56b1e06",
+"image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10972089_00016/full/full/0/default.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt6bb2479351432d1c",
+"page_id": "6a0ac33cccff0aaf8df9514a",
+"book_id": "6a0ac2baccff0aaf8df94f9b",
+"page_number": 431,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "1b402c94679e8dd3",
+"image_url": "https://images.sourcelibrary.org/books/6a0ac2baccff0aaf8df94f9b/pages/0430.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljte978308231d2ca44",
+"page_id": "6a08536215c643eb1af4fbf0",
+"book_id": "6a08536215c643eb1af4fa3c",
+"page_number": 436,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "1d2dc257373d2af8",
+"image_url": "https://images.sourcelibrary.org/archived/6a08536215c643eb1af4fa3c/436.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt967761d48e25836e",
+"page_id": "6a097496f14f992996681edb",
+"book_id": "6a097496f14f992996681e40",
+"page_number": 155,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "85cbe6e58cd3960b",
+"image_url": "https://images.sourcelibrary.org/archived/6a097496f14f992996681e40/155.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt770ebd9f536c327f",
+"page_id": "6a08554749638a50931c1ed9",
+"book_id": "6a08554749638a50931c1e16",
+"page_number": 195,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "f673d36031295974",
+"image_url": "https://images.sourcelibrary.org/archived/6a08554749638a50931c1e16/195.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljtcf39e89ade0bdde7",
+"page_id": "6a4ba9dcdebad28d8e8df90e",
+"book_id": "6a4ba9dcdebad28d8e8df907",
+"page_number": 7,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "a704ca69c43163af",
+"image_url": "https://images.sourcelibrary.org/archived/6a4ba9dcdebad28d8e8df907/7.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljtdfd7d970895e0d64",
+"page_id": "69af10ffd5d111f99e41c9e1",
+"book_id": "69af10fed5d111f99e41c937",
+"page_number": 170,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "9623107a6b0dd622",
+"image_url": "https://images.sourcelibrary.org/archived/69af10fed5d111f99e41c937/170.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt11b2864ca82ec853",
+"page_id": "6a0850df15c643eb1af49117",
+"book_id": "6a0850df15c643eb1af48fe2",
+"page_number": 309,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "cc89fc280506c90b",
+"image_url": "https://images.sourcelibrary.org/archived/6a0850df15c643eb1af48fe2/309.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "ljtfd30a7d9f5d4928d",
+"page_id": "6a2711cbe778a740be6d61af",
+"book_id": "6a205634bf38605d952c54b1",
+"page_number": 370,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "e217081cee18664a",
+"image_url": "https://images.sourcelibrary.org/pages/6a205634bf38605d952c54b1/spxvwk-0370.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt1e25b7f9ca834572",
+"page_id": "6a4e41117eab4a625dd06025",
+"book_id": "6a4e41117eab4a625dd0601e",
+"page_number": 7,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "568c0cf6b889f48b",
+"image_url": "https://images.sourcelibrary.org/archived/6a4e41117eab4a625dd0601e/7.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljtc663466de809ef86",
+"page_id": "6a4c031a55f94b596d9b0b41",
+"book_id": "6a4c031a55f94b596d9b0b2b",
+"page_number": 22,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "16b67aadb48d1fa4",
+"image_url": "https://images.sourcelibrary.org/pages/6a4c031a55f94b596d9b0b2b/0022.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljtbfb94d74b6397304",
+"page_id": "69af434690e0b4696e62d01d",
+"book_id": "69af434690e0b4696e62cf15",
+"page_number": 264,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "3990d5d08ae0c994",
+"image_url": "https://images.sourcelibrary.org/archived/69af434690e0b4696e62cf15/264.jpg",
+"second": {
+"source": "agy",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low"
+}
+},
+{
+"verdict_id": "ljt78caaa022960caae",
+"page_id": "6a06d5219a48d51399964884",
+"book_id": "6a06d5219a48d513999647fd",
+"page_number": 135,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "81f211bc1716dad1",
+"image_url": "https://images.sourcelibrary.org/archived/6a06d5219a48d513999647fd/135.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljte7945dbdc9fda28a",
+"page_id": "69a97a26f3f3d2fb7de27056",
+"book_id": "69a97a26f3f3d2fb7de26fec",
+"page_number": 106,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "77e0b0348ff322f0",
+"image_url": "https://images.sourcelibrary.org/archived/69a97a26f3f3d2fb7de26fec/106.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "746a40350808",
+"store": "batch_api"
+}
+},
+{
+"verdict_id": "ljtc7355702b2a8ffd1",
+"page_id": "6a08591649638a50931c6ed4",
+"book_id": "6a08591649638a50931c6e36",
+"page_number": 158,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "1bc2ca2fa0acc260",
+"image_url": "https://images.sourcelibrary.org/archived/6a08591649638a50931c6e36/158.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt2a56955dffcd8a6a",
+"page_id": "69af45385387900711b9c7d7",
+"book_id": "69af45385387900711b9c6ef",
+"page_number": 232,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "a2a3f21a97d95538",
+"image_url": "https://images.sourcelibrary.org/archived/69af45385387900711b9c6ef/232.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljtd81fa983f834d97b",
+"page_id": "6a4275c028e9db2e39c1a421",
+"book_id": "6a4275c028e9db2e39c1a408",
+"page_number": 25,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "98cd7648304da1c6",
+"image_url": "https://images.sourcelibrary.org/archived/6a4275c028e9db2e39c1a408/25.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt94219047a8ec343c",
+"page_id": "6a0854b249638a50931c07fa",
+"book_id": "6a0854b249638a50931c05f5",
+"page_number": 517,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "bc04b1cd3179abea",
+"image_url": "https://images.sourcelibrary.org/archived/6a0854b249638a50931c05f5/517.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt778620c860306945",
+"page_id": "6a26b9e061b3857ed05ac48d",
+"book_id": "6a26b9e061b3857ed05ac47d",
+"page_number": 16,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "c908634768e4e3e0",
+"image_url": "https://images.sourcelibrary.org/archived/6a26b9e061b3857ed05ac47d/16.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt7baf926eaeb2f787",
+"page_id": "6a08582f15c643eb1af5dc9c",
+"book_id": "6a08582f15c643eb1af5dbb1",
+"page_number": 235,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "08c505f4cefb03c1",
+"image_url": "https://images.sourcelibrary.org/archived/6a08582f15c643eb1af5dbb1/235.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljtc56c0191f4aa2edf",
+"page_id": "6a09715fbf2196cdca9064e3",
+"book_id": "6a09715fbf2196cdca9063ff",
+"page_number": 228,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "59b56078409e2c4c",
+"image_url": "https://images.sourcelibrary.org/archived/6a09715fbf2196cdca9063ff/228.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt2219415ea26d47bd",
+"page_id": "6a0856cb49638a50931c2e45",
+"book_id": "6a0856cb49638a50931c2da1",
+"page_number": 164,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "c3b32dd7f23df2d1",
+"image_url": "https://images.sourcelibrary.org/archived/6a0856cb49638a50931c2da1/164.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljtbbde4d136b9b071f",
+"page_id": "6a08501915c643eb1af4679b",
+"book_id": "6a08501915c643eb1af465a7",
+"page_number": 500,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "b8bceb514a7e93a8",
+"image_url": "https://images.sourcelibrary.org/archived/6a08501915c643eb1af465a7/500.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt6d2dbbb32b38c53a",
+"page_id": "69af2331d510291a0ec78b00",
+"book_id": "69af2331d510291a0ec78a9e",
+"page_number": 98,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "376c93309f43e340",
+"image_url": "https://images.sourcelibrary.org/archived/69af2331d510291a0ec78a9e/98.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt4ab04b8c05d41647",
+"page_id": "6a06d3159a48d51399962da6",
+"book_id": "6a06d3159a48d51399962baa",
+"page_number": 508,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "5e1f53d8959d4eb5",
+"image_url": "https://images.sourcelibrary.org/archived/6a06d3159a48d51399962baa/508.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt1a008af31143c478",
+"page_id": "6a08528e15c643eb1af4d385",
+"book_id": "6a08528e15c643eb1af4d283",
+"page_number": 258,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "46eb65d444bcf8d4",
+"image_url": "https://images.sourcelibrary.org/archived/6a08528e15c643eb1af4d283/258.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt3d0791a0087fed60",
+"page_id": "69af2221b5227118e60e487f",
+"book_id": "69af2221b5227118e60e46dd",
+"page_number": 418,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "8db6e28133fa5742",
+"image_url": "https://images.sourcelibrary.org/archived/69af2221b5227118e60e46dd/418.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt8ba343f1a4823d99",
+"page_id": "6a08520e49638a50931b9561",
+"book_id": "6a08520e49638a50931b94cf",
+"page_number": 146,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "3flash",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G1",
+"text_hash": "5d150e033db356f7",
+"image_url": "https://images.sourcelibrary.org/archived/6a08520e49638a50931b94cf/146.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G2",
+"model": "gemini-3.8-flash-low",
+"rev": "pages.ocr",
+"store": "pages.ocr"
+}
+},
+{
+"verdict_id": "ljt94059571da6f5117",
+"page_id": "69ae6818b3b0e7bf712d6f25",
+"book_id": "69ae6818b3b0e7bf712d6c63",
+"page_number": 706,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "26d2341d93482bc5",
+"image_url": "https://images.sourcelibrary.org/archived/69ae6818b3b0e7bf712d6c63/706.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G0",
+"model": "gemini-3.1-flash-lite-preview",
+"rev": "7b71f79e2744",
+"store": "batch_api"
+}
+},
+{
+"verdict_id": "ljt2e6b4d94470a6994",
+"page_id": "6a493308187213d999f730b8",
+"book_id": "6a493308187213d999f730a1",
+"page_number": 23,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "bc855b9cf11e98f9",
+"image_url": "https://images.sourcelibrary.org/pages/6a493308187213d999f730a1/0023.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "c0786882e64c",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt00f712a877c46547",
+"page_id": "6a4bfd684f392afd49e42cd3",
+"book_id": "6a4bfd684f392afd49e42cb6",
+"page_number": 11,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "8e3ab162f00f248c",
+"image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10968092_00011/full/full/0/default.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "e06a88520556",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt09ea8706f0454235",
+"page_id": "6a4aab5a14a573f46771758c",
+"book_id": "6a4aab5a14a573f467717547",
+"page_number": 21,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "697b554a31fbe2b3",
+"image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10841798_00021/full/full/0/default.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "ed7c8a1fdb9b",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljtd330b203ec029d3a",
+"page_id": "6a08533215c643eb1af4f306",
+"book_id": "6a08533215c643eb1af4f14e",
+"page_number": 440,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "2c863352ad87258b",
+"image_url": "https://images.sourcelibrary.org/archived/6a08533215c643eb1af4f14e/440.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "1d9542dd4feb",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt2c7e621073b285cc",
+"page_id": "6a100970f71729295096a0e9",
+"book_id": "6a100970f71729295096a059",
+"page_number": 144,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "22934db3f71ce9a2",
+"image_url": "https://images.sourcelibrary.org/archived/6a100970f71729295096a059/144.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "569a7a0de534",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljtc08cafdd7448853a",
+"page_id": "6a08548949638a50931c0064",
+"book_id": "6a08548949638a50931bfebe",
+"page_number": 422,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "e332e23b404d0755",
+"image_url": "https://images.sourcelibrary.org/archived/6a08548949638a50931bfebe/422.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "bcdab76c9859",
+"store": "reocr_cli"
+}
+},
+{
+"verdict_id": "ljt7e705f87c9ed61df",
+"page_id": "6a43988cc3ccb765a9840e45",
+"book_id": "6a43988cc3ccb765a9840e3b",
+"page_number": 10,
+"lang": "Latin",
+"cell": "latin-flash3/print",
+"route": "agy-flash-low@4-read",
+"kind_judged": "item",
+"origin": "test",
+"writer": "G2",
+"text_hash": "dc937b15cafa290a",
+"image_url": "https://images.sourcelibrary.org/archived/6a43988cc3ccb765a9840e3b/10.jpg",
+"second": {
+"source": "stored",
+"relation": "independent",
+"engine": "G1",
+"model": "gemini-3-flash-preview",
+"rev": "853bffd6b22f",
+"store": "reocr_cli"
+}
+}
+]
+}

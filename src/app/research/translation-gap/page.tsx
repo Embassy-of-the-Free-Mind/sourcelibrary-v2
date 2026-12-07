@@ -2,44 +2,37 @@ import { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import ContentPageLayout, { ContentHeader } from '@/components/layout/ContentPageLayout';
+import { WORK_LEVEL, WL_WORKS, WL_CATALOGUED } from '@/lib/work-level-census';
 
 export const revalidate = false;
 
 export const metadata: Metadata = {
   title: 'The Translation Gap | Source Library Research',
   description:
-    'Of ~1.4 million early-modern works in the Universal Short Title Catalogue, how many have a known modern translation? A federated, authority-reconciled census. About one in a hundred.',
+    'Of about 855,000 works printed 1400–1700 in Latin and five European vernaculars, how many have an English translation in the catalogues? Per-language floors from a federated, authority-reconciled census.',
   alternates: { canonical: '/research/translation-gap' },
   openGraph: {
     images: [{ url: 'https://sourcelibrary.org/og-image.jpg', alt: 'Source Library: Digitizing and translating ancient texts' }],
     title: 'The Translation Gap',
     description:
-      'Of ~1.4 million early-modern works, roughly 1% have a known modern translation. A federated census against the Universal Short Title Catalogue.',
+      'Of about 855,000 works printed 1400–1700 in six European languages, the catalogues record an English translation for about 0.5%; for Latin, 1.4%.',
   },
 };
 
-// Snapshot from translation_census_by_language (Supabase), May 2026.
-// Static dated snapshot — refresh from the census view when sources are added.
-// Denominator: USTC (~1.4M distinct works); numerator: 30-source federated catalogue.
-const LANGS = [
-  { lang: 'Latin', works: 444120, tr: 8644, pct: 1.95 },
-  { lang: 'German', works: 295566, tr: 419, pct: 0.14 },
-  { lang: 'French', works: 194874, tr: 1615, pct: 0.83 },
-  { lang: 'English', works: 149462, tr: 553, pct: 0.37 },
-  { lang: 'Italian', works: 101335, tr: 576, pct: 0.57 },
-  { lang: 'Dutch', works: 82651, tr: 462, pct: 0.56 },
-  { lang: 'Spanish', works: 76472, tr: 340, pct: 0.44 },
-  { lang: 'Greek (anc.)', works: 8509, tr: 132, pct: 1.55 },
-  { lang: 'Czech', works: 5645, tr: 45, pct: 0.8 },
-  { lang: 'Polish', works: 4002, tr: 35, pct: 0.87 },
-];
-const MAXPCT = 1.95;
-const ROBUSTNESS = [
-  { method: 'Exact title overlap (naïve)', works: '667', rate: '~2.10%' },
-  { method: '+ Latin incipit / bigram', works: '1,286', rate: '~2.24%' },
-  { method: '+ VIAF author reconciliation', works: '1,513', rate: '~2.29%' },
-  { method: 'Absolute ceiling (every plausible link)', works: '≤16,967', rate: '≤3.8%' },
-];
+// Per-language table: the phase-11 work grouping (#7751), the same table /census
+// shows (src/lib/work-level-census.ts). Until December 2026 this page showed a
+// May 2026 table on ustc_editions.work_cluster_id (surname + first six title
+// words), which split much-printed works: Latin 444,120 "works", 1.95% (#1872).
+// tr = works with a catalogued English translation (a floor).
+const LANGS = WORK_LEVEL.languages.map((l) => ({
+  lang: l.language,
+  works: l.works,
+  tr: l.catalogued,
+  pct: (100 * l.catalogued) / l.works,
+}));
+const MAXPCT = Math.max(...LANGS.map((d) => d.pct));
+const LATIN = LANGS.find((d) => d.lang === 'Latin')!;
+const ALL_PCT = (100 * WL_CATALOGUED) / WL_WORKS;
 const fmt = (n: number) => n.toLocaleString('en-US');
 
 function Stat({ n, unit, label }: { n: string; unit?: string; label: string }) {
@@ -70,28 +63,32 @@ export default function TranslationGapPage() {
       header={
         <ContentHeader
           title="The Translation Gap"
-          subtitle="The Universal Short Title Catalogue records roughly 1.4 million distinct works printed in Europe before 1700. How many can a modern reader actually read in translation? We built a federated, authority-reconciled census to find out. The short answer is about one in a hundred."
+          subtitle="The Universal Short Title Catalogue records the books printed in Europe before 1700. In Latin and the five largest vernaculars we group its editions from 1400 to 1700 into about 855,000 works. How many can a modern reader find in English? We matched them against a federated, authority-reconciled catalogue of translations. The catalogues record one for about one work in two hundred."
         />
       }
     >
       <div className="max-w-3xl mx-auto font-body text-stone-700 text-lg leading-relaxed">
         {/* stat band */}
         <div className="grid grid-cols-2 md:grid-cols-4 border border-stone-200 rounded-sm bg-stone-50 my-8">
-          <Stat n="1.39" unit="M" label="distinct early-modern works in the USTC corpus" />
-          <Stat n="~0.9" unit="%" label="have a known modern translation, across all languages" />
-          <Stat n="~2" unit="%" label="of the Latin corpus (the largest) is translated" />
+          <Stat
+            n={`${Math.round(WL_WORKS / 1000)}`}
+            unit="K"
+            label={`works printed 1400 to 1700 in Latin and five vernaculars (${WORK_LEVEL.date})`}
+          />
+          <Stat n={ALL_PCT.toFixed(2)} unit="%" label={`have a catalogued English translation (${fmt(WL_CATALOGUED)} works)`} />
+          <Stat n={LATIN.pct.toFixed(2)} unit="%" label={`of ${fmt(LATIN.works)} Latin works, the largest language`} />
           <Stat n="30+" label="catalogues & publishers federated to count translations" />
         </div>
 
         <Section kicker="The map of the gap" title="What share of each language has been translated?">
           <p className="mb-6 text-stone-600">
-            Each bar is the share of distinct works in that original language for which our census records a modern
-            translation (predominantly into English). Bars are scaled to the highest rate; absolute work counts are shown
-            beside each language.
+            Each bar is the share of works in that language, printed 1400 to 1700, for which the catalogues record an
+            English translation. Bars are scaled to the highest rate; the number of works is shown under each language and
+            the number translated after each share. Works grouped {WORK_LEVEL.date}; {fmt(WL_WORKS)} works in all.
           </p>
           <div className="space-y-2.5">
             {LANGS.map((d) => (
-              <div key={d.lang} className="grid grid-cols-[7rem_1fr_5.5rem] items-center gap-3">
+              <div key={d.lang} className="grid grid-cols-[7rem_1fr_6.5rem] items-center gap-3">
                 <div className="text-right font-body text-sm text-stone-800">
                   {d.lang}
                   <span className="block text-[11px] text-stone-400">{fmt(d.works)} works</span>
@@ -110,26 +107,34 @@ export default function TranslationGapPage() {
           </div>
           <div className="mt-6 bg-stone-50 border-l-2 border-amber-600 rounded-r-sm px-5 py-4 text-base text-stone-700">
             <div className="font-body text-xs tracking-wider uppercase text-amber-700 font-semibold mb-1">Read this carefully</div>
-            These are <strong>floors, not ceilings</strong>: they count translations we could find and verify. The Latin
-            figure (~2%) has been stress-tested across four matching methods and is robust; the smaller-language figures
-            have had less validation and should be read as lower bounds.
+            These are <strong>floors, not ceilings</strong>: they count translations the catalogues list and we could
+            match to a work. Outside Latin the catalogues are too thin to read as a rate. Searching a random sample of
+            works one by one finds far more: about 1.3% of the works in these six languages were written in their language
+            and have been published in English, and 13.75% of Latin works printed 1480 to 1620, classics included (November
+            2026; see the <Link href="/census" className="text-amber-800 underline hover:text-amber-900">census</Link>).
+            Greek, Czech and Polish, in this page&rsquo;s earlier table, have no work grouping yet and are left out.
           </div>
         </Section>
 
         <Section kicker="How it was built" title="Method">
           <p className="mb-4">
             <strong>The denominator: USTC.</strong> The Universal Short Title Catalogue is the standard census of
-            early-modern European print. The dataset used here comprises 1,593,766 edition records in 181 languages.
-            This study grouped them into 1,391,970 &ldquo;works&rdquo; (444,120 in Latin) with a key built from the
-            author&rsquo;s surname and the first six words of the title. That key split much-printed works into many
-            pieces, so it overstated the number of works. The October 2026 work-level census, which groups editions by
-            matching the distinctive words of their titles within each author, finds about 306,000 Latin works and about
-            855,000 in Latin and the five largest vernaculars; see the <Link href="/census" className="text-amber-800 underline hover:text-amber-900">census</Link>.
+            early-modern European print. We take its editions printed 1400 to 1700 in Latin, German, French, Dutch,
+            Italian and Spanish and group them into works: within each author, an edition joins a work when the rare
+            words of its title match that work&rsquo;s own title ({WORK_LEVEL.date}). That gives {fmt(LATIN.works)} Latin
+            works and {fmt(WL_WORKS)} in the six languages, the same figures as the{' '}
+            <Link href="/census" className="text-amber-800 underline hover:text-amber-900">census</Link> table by language.
+            These counts keep each newspaper issue as its own work and do not merge works split across several records;
+            the census headline, which does both, counts about 678,000 works in the six languages. The first version
+            of this page (May 2026) grouped editions with a key built from the author&rsquo;s surname and the first six
+            words of the title. That key split much-printed works into many pieces (252 editions of the{' '}
+            <em>Imitation of Christ</em> became 69 &ldquo;works&rdquo;) and gave 1,391,970 works, 444,120 of them Latin,
+            with 1.95% of Latin translated.
           </p>
           <p className="mb-4">
             <strong>The numerator: a federated catalogue.</strong> Rather than trust any single source (each mislabels
             facsimiles, misses scholarly editions, or has coverage holes), we pooled <strong>26,855 translation records
-            from 30+ sources</strong>: UNESCO Index Translationum, Library of Congress MARC, OpenLibrary, HathiTrust, the
+            from 30+ sources</strong> (May 2026; the census counts them live): UNESCO Index Translationum, Library of Congress MARC, OpenLibrary, HathiTrust, the
             Loeb Classical Library, Harvard&rsquo;s I Tatti and DOML, Brill, OUP, CUP, Yale, Chicago, Penguin, and curated
             specialist series.
           </p>
@@ -143,49 +148,13 @@ export default function TranslationGapPage() {
           </p>
         </Section>
 
-        <Section kicker="Is the number real?" title="Why we believe ~2%">
-          <p className="mb-5 text-stone-600">
-            A low number could be an artifact of weak matching. So we stress-tested Latin with four matchers of increasing
-            sophistication. If recall were the problem, the figure would keep climbing. It doesn&rsquo;t:
-          </p>
-          <table className="w-full text-base border-collapse">
-            <thead>
-              <tr className="text-left font-body text-xs uppercase tracking-wider text-stone-500">
-                <th className="py-2.5 border-b border-stone-200 font-semibold">Matching method</th>
-                <th className="py-2.5 border-b border-stone-200 font-semibold text-right">Latin works linked</th>
-                <th className="py-2.5 border-b border-stone-200 font-semibold text-right">Implied rate</th>
-              </tr>
-            </thead>
-            <tbody>
-              {ROBUSTNESS.map((r) => (
-                <tr key={r.method}>
-                  <td className="py-2.5 border-b border-stone-200">{r.method}</td>
-                  <td className="py-2.5 border-b border-stone-200 text-right tabular-nums">{r.works}</td>
-                  <td className="py-2.5 border-b border-stone-200 text-right tabular-nums font-semibold text-amber-800">{r.rate}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="mt-5 text-stone-600">
-            Each improvement adds less than the last. The figure converges in the <strong>2–2.3%</strong> range and cannot
-            exceed ~3.8% even if every author-matched record linked perfectly. The gap is structural, not a search failure:
-            most untranslated works are minor (disputations, sermons, dissertations), never rendered into a living
-            language.
-          </p>
-        </Section>
-
         <Section kicker="What this is not" title="Caveats">
           <ul className="list-disc pl-5 space-y-2.5">
-            <li><strong>Lower bounds.</strong> Every figure counts only translations we could locate and verify; true rates are somewhat higher, especially for non-Latin languages.</li>
+            <li><strong>Lower bounds.</strong> Every figure counts only translations we could locate and verify; true rates are higher, by a wide margin where the catalogues are thin.</li>
             <li><strong>&ldquo;Translation&rdquo; is graded, not binary.</strong> A few captions in English is not a complete scholarly edition; the headline counts lean toward substantial translations.</li>
-            <li><strong>USTC scope.</strong> The denominator is printed European books, c.1450–1700; manuscripts, post-1700 editions, and non-European printing are out of frame.</li>
-            <li><strong>Residual name variants.</strong> Some pseudonymous and classical authors still resist reconciliation, nudging the true count up, but within the ~3.8% ceiling.</li>
+            <li><strong>USTC scope.</strong> The denominator is printed European books, 1400–1700, in six languages; manuscripts, post-1700 editions, other languages, and non-European printing are out of frame.</li>
+            <li><strong>Residual name variants.</strong> Some pseudonymous and classical authors still resist reconciliation, and translated classics hide under titles that share few words with the original, nudging the true count up.</li>
           </ul>
-          <div className="mt-6 bg-stone-50 border-l-2 border-amber-600 rounded-r-sm px-5 py-4 text-base text-stone-700">
-            <div className="font-body text-xs tracking-wider uppercase text-amber-700 font-semibold mb-1">The honest headline</div>
-            The ~2% is approximately real. The vast majority of the early-modern Latin corpus is{' '}
-            <strong>genuinely untranslated</strong>: not a measurement failure, but the size of the opportunity.
-          </div>
         </Section>
 
         <Section kicker="The other side of the count" title="What has been translated, and by whom">
@@ -214,7 +183,7 @@ export default function TranslationGapPage() {
               download
               className="font-body text-sm font-semibold bg-amber-800 hover:bg-amber-900 text-stone-50 px-6 py-3 rounded-sm transition-colors"
             >
-              Download the data (CSV, 181 languages)
+              Download the May 2026 data (CSV, 181 languages, earlier grouping)
             </a>
             <a
               href="mailto:team@sourcelibrary.org?subject=The%20Translation%20Gap%20%E2%80%94%20collaboration"
@@ -226,8 +195,9 @@ export default function TranslationGapPage() {
         </Section>
 
         <p className="py-8 font-body text-sm text-stone-500 leading-relaxed">
-          A data study by Source Library, May 2026. Denominator: the Universal Short Title Catalogue (University of St
-          Andrews); the 1.39M figure counts title-prefix clusters, not works (corrected October 2026). Translation census federated from 30+ catalogues and publishers; author reconciliation via
+          A data study by Source Library, first published May 2026; the language table restated in December 2026 on the
+          work grouping of {WORK_LEVEL.date}. Denominator: the Universal Short Title Catalogue (University of St
+          Andrews). Translation census federated from 30+ catalogues and publishers; author reconciliation via
           VIAF, Wikidata, GND, and CERL. Figures are conservative lower bounds and will be updated as sources are added.
           Contact: <a className="text-amber-800 underline" href="mailto:team@sourcelibrary.org">team@sourcelibrary.org</a>.
         </p>

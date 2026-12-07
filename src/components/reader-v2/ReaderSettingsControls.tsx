@@ -200,6 +200,18 @@ export default function ReaderSettingsControls({
         </div>
       )}
 
+      {/* Link scrolling: desktop only, where the panes sit side by side. On a
+          phone they stack in one column and there is nothing to link. */}
+      {!compact && (
+        <div className={`${row} border-t border-[var(--border-light)] max-lg:hidden`}>
+          <RowLabel>{t.linkScrolling}</RowLabel>
+          <SettingsSwitch
+            on={settings.linkScroll}
+            onToggle={() => onChange({ linkScroll: !settings.linkScroll })}
+            label={t.linkScrolling}
+          />
+        </div>
+      )}
     </div>
   );
 }

@@ -308,8 +308,10 @@ export function synthesizeHighlights(page: { translation?: { data?: string }; oc
  * A page gone since the last sync, renumbered to ≤ 0, retyped as non-content,
  * moved to another book, or hidden as a repeat capture is dropped — the read-side check the delta relies
  * on (sync-delta.mjs). Throws on a Mongo error, so the caller falls back.
+ * `keepRepeats`: keep a repeat capture, with its `repeat_of`, for a caller
+ * that answers it with the leaf the reader keeps (repeat-capture-hits.ts, #594).
  */
-export async function hydrateKeywordRows(db: Db, rows: KeywordServiceRow[], words: { query: string; variants?: string[] }, maxTimeMS = 5000): Promise<Document[]> {
+export async function hydrateKeywordRows(db: Db, rows: KeywordServiceRow[], words: { query: string; variants?: string[] }, maxTimeMS = 5000, opts: { keepRepeats?: boolean } = {}): Promise<Document[]> {
   if (rows.length === 0) return [];
   const docs = await db.collection('pages')
     .find({ id: { $in: rows.map((r) => r.page_id) } }, { projection: { _id: 0, id: 1, book_id: 1, page_number: 1, page_type: 1, repeat_of: 1, 'translation.data': 1, 'ocr.data': 1 } })
@@ -322,9 +324,9 @@ export async function hydrateKeywordRows(db: Db, rows: KeywordServiceRow[], word
     const d = byId.get(r.page_id);
     if (!d || d.book_id !== r.book_id || !(Number(d.page_number) > 0)) continue;
     if (nonContent.has(d.page_type as string)) continue;
-    if (isRepeatCapture(d)) continue; // its leaf is a hit already (#5056)
+    if (isRepeatCapture(d) && !opts.keepRepeats) continue; // its leaf is a hit already (#5056)
     const hl = synthesizeHighlights(d as { translation?: { data?: string }; ocr?: { data?: string } }, r.src === 'variant' ? [...(words.variants || []), words.query] : [words.query]);
-    out.push({ id: d.id, book_id: d.book_id, page_number: d.page_number, translation: d.translation, ocr: d.ocr, searchScore: r.score ?? 0, ...(hl ? { highlights: hl } : {}) });
+    out.push({ id: d.id, book_id: d.book_id, page_number: d.page_number, translation: d.translation, ocr: d.ocr, searchScore: r.score ?? 0, ...(hl ? { highlights: hl } : {}), ...(opts.keepRepeats && isRepeatCapture(d) ? { repeat_of: d.repeat_of } : {}) });
   }
   return out;
 }
@@ -347,6 +349,7 @@ export async function serveKeywordPages(
   params: KeywordLaneParams,
   words: { query: string; variants?: string[] },
   budgetMs = KEYWORD_SERVE_BUDGET_MS,
+  opts: { keepRepeats?: boolean } = {},
 ): Promise<{ r: KeywordLaneResult; docs: Document[]; rollupDegraded: boolean }> {
   const deadline = performance.now() + budgetMs;
   const r = await callKeywordLane(params, Math.min(KEYWORD_SEARCH_TIMEOUT_MS, budgetMs));
@@ -355,7 +358,7 @@ export async function serveKeywordPages(
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     const docs = await Promise.race([
-      hydrateKeywordRows(db, [...r.main, ...r.variants, ...r.extra], words, left),
+      hydrateKeywordRows(db, [...r.main, ...r.variants, ...r.extra], words, left, opts),
       new Promise<never>((_, reject) => {
         timer = setTimeout(() => reject(new KeywordServiceError(`hydration over budget (${budgetMs} ms with the service)`)), left);
       }),

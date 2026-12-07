@@ -511,6 +511,11 @@ export default function SocialAdminPage() {
 
   return (
     <div className="min-h-screen bg-stone-950 text-stone-100">
+      {/* The X poster was switched off on 2026-11-27 (#1224); the weekly numbers live on the social desk (#1225). */}
+      <div className="bg-stone-900 border-b border-stone-800 text-sm px-4 py-2 text-center">
+        This is the retired X poster. What social media sends the site each week, and the numbers a post may quote:{' '}
+        <Link href="/analytics/social" className="underline text-accent-gold">Social desk</Link>.
+      </div>
       {/* Header */}
       <header className="border-b border-stone-800 bg-stone-900">
         <div className="max-w-[1500px] mx-auto px-4 py-4">

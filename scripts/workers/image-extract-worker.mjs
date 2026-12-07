@@ -27,17 +27,21 @@
  * Env overrides for a long operator run: IMAGE_EXTRACT_BOOKS_PER_RUN, IMAGE_EXTRACT_DEADLINE_MIN.
  *
  * Subscription engine (#437, plan #425): `--engine agy` (explicit-list mode only) sends the same request
- * text through `agy -p` (gemini-3.8-flash-low, the page image resized to 1600 px) instead of the paid API.
+ * text through `agy -p` (the agy bulk model, gemini-4-hydrogen-low since v3 #1472, the page image resized to 1600 px) instead of the paid API.
  * No paid spend, so the dial / envelope gate does not apply; there is never an API fallback. A quota reply,
  * or the account's weekly Gemini pool under `--agy-floor` (default 0.12; set AGY_HOME to pick the account),
  * stops the run with exit 3. Pages are written as they come back, and a page already extracted (any engine)
- * is never sent again, so re-running the same command resumes; `--since` is not needed. No book's
+ * is never sent again, so re-running the same command resumes; `--since` is not needed. A book with nothing
+ * left to send is stamped finished (images_done_at, or images_skipped_reason no_candidates when no page of it
+ * was ever extracted) and its pipeline_next re-stamped, so the queue lane does not take it again (v3#601). No book's
  * `pipeline_auto.status` is written. Detections keep `detection_source: 'vision_model'` (the gallery, the
  * crops cron and the sync paths list that value by name) and carry the engine in `model: 'agy:…'`; no
  * gemini_usage cost row is written, the call count goes in the sweep_log row.
  *   --all-pages        also send the pages with no OCR text yet (the candidate filter reads OCR markup, so an
  *                      unread book has no candidates even when it is all plates). Read pages still need markup.
  *   --agy-concurrency  pages in flight (default 3).
+ *   --stamp-only       stamp the listed books with nothing left to send; a book that still has pages to send is
+ *                      left as it is, with no call and no sweep_log row (a backlog pass costs no quota).
  *
  * Batch routing (#4747): when IMAGE_EXTRACTION_USE_BATCH is anything but 'false' (set in
  * /root/sourcelibrary/.env.production.local on Hetzner), this worker stands down on the
@@ -70,6 +74,9 @@ import fs from 'fs';
 import { startWorkerBeacon } from './lib/worker-heartbeat.mjs';
 import { gatedImageRead, agyQuota, imageNeverOpened } from '../lib/agy-cli.mjs';
 import { AGY_IMAGE_EXTRACTION_SUFFIX, parseAgyImageExtractionReply } from '../lib/image-extraction-request.mjs';
+import { fetchMindingErara } from '../lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
+import { stampNextStep } from '../lib/pipeline-next-step.mjs';
+import { AGY_BULK_MODEL } from '../lib/agy-bulk-model.mjs';
 
 // Announce the code version this process loaded (#5442) — read by scripts/audit/worker-code-drift.mjs.
 startWorkerBeacon(import.meta.url);
@@ -85,10 +92,13 @@ if ((SINCE || SWEEP_TAG) && !BOOKS_FILE) { console.error('--since / --sweep-tag 
 const ENGINE = argVal('engine') || 'api';
 const AGY = ENGINE === 'agy';
 const ALL_PAGES = ARGV.includes('--all-pages');
+// --stamp-only (agy): stamp the listed books that have nothing left to send, and send nothing (v3#601).
+const STAMP_ONLY = ARGV.includes('--stamp-only');
 if (!['api', 'agy'].includes(ENGINE)) { console.error('--engine must be api or agy'); process.exit(2); }
 if ((AGY || ALL_PAGES) && !BOOKS_FILE) { console.error('--engine agy / --all-pages need --books-file'); process.exit(2); }
 if (ALL_PAGES && !AGY) { console.error('--all-pages is for --engine agy only'); process.exit(2); }
-const AGY_MODEL = 'gemini-3.8-flash-low';
+if (STAMP_ONLY && !AGY) { console.error('--stamp-only is for --engine agy only'); process.exit(2); }
+const AGY_MODEL = AGY_BULK_MODEL;
 const AGY_FLOOR = Number(argVal('agy-floor') ?? 0.12);
 const AGY_CONCURRENCY = Number(argVal('agy-concurrency')) || 3;
 // Routing (#4747, decided 2026-09-30): the orchestrator's Phase 8 reads the same flag and submits
@@ -175,7 +185,7 @@ function rotateKey() {
 
 async function fetchImage(url) {
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
+    const response = await fetchMindingErara(url, { signal: AbortSignal.timeout(30000) });
     if (!response.ok) return null;
     const arrayBuf = await response.arrayBuffer();
     const buffer = Buffer.from(arrayBuf);
@@ -569,13 +579,31 @@ async function processBook(db, book) {
   }
 
   if (candidatePages.length === 0) {
-    // agy: the candidates may all be pages already extracted; that is not "no candidates", so nothing is written.
-    if (AGY) return { title: book.title, pages: 0, images: 0, skipped: true, sent: 0, failures: {}, agy_calls: 0 };
+    // An unread book has no candidates because its markup is missing, not because it has no pictures: no stamp.
+    const readRung = ['transcribed', 'translating', 'readable', 'complete'].includes(book.translation_state?.rung);
+    if (AGY && !readRung) return { title: book.title, pages: 0, images: 0, skipped: true, sent: 0, failures: {}, agy_calls: 0, stamped: 'not-read' };
+    if (AGY) {
+      // agy: nothing left to send means the book is finished. Every page the selection would send is either
+      // extracted already (any engine) or ruled out by its markup; a page that failed is still a candidate, so a
+      // book with failures never lands here. Before v3#601 nothing was written in this case, and 372 of the
+      // queue lane's first 627 books came back every three days with nothing to send.
+      const extracted = await db.collection('pages').countDocuments({
+        book_id: book.id, $or: [{ image_extraction_updated_at: { $exists: true } }, { 'detected_images.0': { $exists: true } }],
+      });
+      const stamp = extracted > 0
+        ? { 'pipeline_auto.images_done_at': new Date() }
+        : { 'pipeline_auto.images_skipped_reason': 'no_candidates' };
+      const imgCount = await db.collection('pages').countDocuments({ book_id: book.id, 'detected_images.0': { $exists: true } });
+      await db.collection('books').updateOne({ id: book.id }, { $set: { ...stamp, detected_images_count: imgCount } });
+      await stampNextStep(db, { id: book.id }).catch((e) => console.error(`  pipeline_next stamp failed for ${book.id}: ${e.message}`));
+      return { title: book.title, pages: 0, images: 0, skipped: true, sent: 0, failures: {}, agy_calls: 0, stamped: extracted > 0 ? 'done' : 'no_candidates' };
+    }
     // The skip is a fact about the book, so it is recorded even when the status is preserved (#5477).
     if (!book._preserveStatus) await setPipelineStatus(db, book.id, 'images_complete', { images_skipped_reason: 'no_candidates' });
     else await db.collection('books').updateOne({ id: book.id }, { $set: { 'pipeline_auto.images_skipped_reason': 'no_candidates' } });
     return { title: book.title, pages: 0, images: 0, skipped: true };
   }
+  if (STAMP_ONLY) return { title: book.title, pages: 0, images: 0, skipped: true, sent: 0, failures: {}, agy_calls: 0, stampOnlyLeft: candidatePages.length };
 
   // Surrounding-text grounding (#2707): fetch the page window around each
   // illustration so the captioner can read the narrative the picture sits in.
@@ -704,6 +732,8 @@ async function processBook(db, book) {
   // normal selection would never have picked (parked/failed/mid-pipeline):
   // extraction is a side lane for it, not a stage it has reached.
   if (!book._preserveStatus) await setPipelineStatus(db, book.id, 'images_complete');
+  // agy: re-stamp pipeline_next now, so the queue lane does not pick a finished book again (v3#601).
+  if (AGY && !unfinished) await stampNextStep(db, { id: book.id }).catch((e) => console.error(`  pipeline_next stamp failed for ${book.id}: ${e.message}`));
   revalidateBookPage(book.id).catch(() => {});
 
   const agyCallsHere = agyCalls - callsBefore;
@@ -796,7 +826,7 @@ async function main() {
     }
     const found = await db.collection('books')
       .find({ id: { $in: runnable } })
-      .project({ ...PROJECTION, 'pipeline_auto.status': 1 })
+      .project({ ...PROJECTION, 'pipeline_auto.status': 1, 'translation_state.rung': 1 })
       .toArray();
     const byId = new Map(found.map(b => [b.id, b]));
     books = runnable.map(id => byId.get(id)).filter(Boolean).slice(0, BOOKS_PER_RUN);
@@ -863,6 +893,7 @@ async function main() {
   let totalPages = 0;
   let errors = 0;
   let quotaStop = null;
+  let stampOnlyLeft = 0;
   const deadline = startTime + RUN_DEADLINE_MS;
 
   // agy: one book at a time (its pages run AGY_CONCURRENCY at once), stopping at the first quota stop.
@@ -875,8 +906,9 @@ async function main() {
         totalImages += result.images;
         totalPages += result.pages;
         if (result.quotaStop) quotaStop = result.quotaStop;
+        if (result.stampOnlyLeft) { stampOnlyLeft++; continue; }
         if (result.skipped) {
-          console.log(`  [skip] ${result.title} — no candidates${AGY ? ' left' : ''}`);
+          console.log(`  [skip] ${result.title} — no candidates${AGY ? ` left (stamped ${result.stamped})` : ''}`);
         } else {
           const fails = Object.entries(result.failures || {}).map(([k, v]) => `${k} ${v}`).join(', ');
           console.log(`  [done] ${result.title} — ${result.pages}pp, ${result.images} images${AGY ? ` (sent ${result.sent}, agy calls ${result.agy_calls}${fails ? `, failed: ${fails}` : ''}${result.quotaStop ? ', STOPPED on quota' : ''})` : ''}`);
@@ -886,7 +918,7 @@ async function main() {
             sweep: SWEEP_TAG, book_id: book.id, action: 'image-extract-explicit',
             detail: {
               pages_sent: result.pages, images: result.images, no_candidates: !!result.skipped, prior_status: book._priorStatus, status_preserved: !!book._preserveStatus,
-              ...(AGY && { engine: 'agy', model: AGY_MODEL, candidates: result.sent, agy_calls: result.agy_calls, failures: result.failures, all_pages: ALL_PAGES, quota_stop: result.quotaStop || null }),
+              ...(AGY && { engine: 'agy', model: AGY_MODEL, candidates: result.sent, agy_calls: result.agy_calls, failures: result.failures, all_pages: ALL_PAGES, quota_stop: result.quotaStop || null, stamped: result.stamped || null }),
             },
           }).catch(e => console.error(`  sweep_log write failed for ${book.id}: ${e.message}`));
         }
@@ -903,11 +935,11 @@ async function main() {
   await Promise.all(workers);
 
   const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
-  console.log(`[IMAGE-EXTRACT] Done — ${processed} books, ${totalPages} pages, ${totalImages} images, ${errors} errors, ${elapsed}s${AGY ? `, agy calls ${agyCalls}` : ''}`);
+  console.log(`[IMAGE-EXTRACT] Done — ${processed} books, ${totalPages} pages, ${totalImages} images, ${errors} errors, ${elapsed}s${AGY ? `, agy calls ${agyCalls}` : ''}${STAMP_ONLY ? `, stamp-only: ${processed - stampOnlyLeft} stamped, ${stampOnlyLeft} still have pages to send` : ''}`);
   await writeCronRun(db, {
     cron: 'image-extract-worker', start: startTime, status: errors === 0 && !quotaStop ? 'success' : processed > 0 ? 'partial' : 'failed',
     actions: { books: processed, pages: totalPages, images: totalImages, errors, left_in_queue: queue.length, ...(AGY && { engine: 'agy', agy_calls: agyCalls }) },
-    summary: `${AGY ? 'agy: ' : ''}books ${processed}, pages ${totalPages}, pictures ${totalImages}, errors ${errors}${quotaStop ? `, stopped: ${quotaStop}` : ''}`,
+    summary: `${AGY ? 'agy: ' : ''}${STAMP_ONLY ? `stamp-only (${processed - stampOnlyLeft} stamped, ${stampOnlyLeft} left): ` : ''}books ${processed}, pages ${totalPages}, pictures ${totalImages}, errors ${errors}${quotaStop ? `, stopped: ${quotaStop}` : ''}`,
   });
 
   await client.close();

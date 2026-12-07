@@ -11,7 +11,7 @@
 # Spare lane (#6395): spend this box Claude account expiring allowance on small issues; inert until the script is on main.
 5,35 * * * * f=/data/scratch/sl/sourcelibrary/scripts/workers/spare-lane.py; [ -f $f ] && /usr/bin/python3 $f >> /data/scratch/sl/logs/spare-lane.log 2>&1  # #6395
 */10 * * * * flock -n /tmp/keyword-search-delta.lock /usr/bin/node --disable-warning=ExperimentalWarning --env-file=/root/sourcelibrary/.env.production.local /data/keyword-search/app/sync-delta.mjs >> /data/keyword-search/logs/delta.log 2>&1
-# Disk alarm on every mount (#6223, 2026-10-26; PR #7404): ntfy sourcelibrary-uptime at 85%/95%.
+# Disk alarm on every mount (#6223, 2026-10-26; PR #7404): the ntfy alarm topic at 85%/95%.
 */15 * * * * f=/data/scratch/sl/sourcelibrary/scripts/workers/disk-alarm.sh; [ -x $f ] && mkdir -p /var/log/sourcelibrary && $f >> /var/log/sourcelibrary/disk-alarm.log 2>&1
 # Disk steward, hourly (#6223): HF cache to 50 GB; idle /data/scratch/sl/jobs/* and /data/scratch/moved-from-*/* archived to R2
 # while their disk is above 75%. It never scans /root here (the box is a guest of a live service).
@@ -30,6 +30,12 @@
 1 * * * * f=/data/scratch/sl/sourcelibrary/scripts/workers/atlas-egress-meter.sh; [ -x $f ] || f=/root/bin/atlas-egress-meter.sh; [ -x $f ] && $f sample
 # Token use for /admin/tokens (#8201): reads local transcripts, calls no model.
 46 * * * * flock -n /tmp/sl-token-usage.lock nice -n 19 bash -c 'cd /data/scratch/sl/sourcelibrary && node --env-file=.env.production.local scripts/maintenance/token-usage-push.mjs --box cloudlayer' >> /data/scratch/sl/logs/token-usage-push.log 2>&1
+# Pipeline cost per book and runway (v3 #1577): this box's agy/Claude tokens per stage for the last 8 days -> ops_reports
+# spend-vs-output:<box>:<day>, read by main's Monday pipeline-runway line. Reads local logs, calls no model.
+35 2 * * 1 flock -n /tmp/sl-spend-vs-output.lock nice -n 19 bash -c 'cd /data/scratch/sl/sourcelibrary && timeout 30m node --env-file=.env.production.local scripts/analytics/spend-vs-output.mjs --box=cloudlayer --days=8 --apply' >> /data/scratch/sl/logs/spend-vs-output.log 2>&1
+# v3 #1585: the same rows daily (yesterday and today), with the calls each lane log ties to a book, for the
+# per-book cost ledger (book-cost-ledger.mjs on l7a, 06:10). Reads local logs, calls no model.
+#STAGED(#1585) 25 5 * * * flock -n /tmp/sl-spend-vs-output.lock nice -n 19 bash -c 'cd /data/scratch/sl/sourcelibrary && timeout 20m node --env-file=.env.production.local scripts/analytics/spend-vs-output.mjs --box=cloudlayer --days=2 --apply' >> /data/scratch/sl/logs/spend-vs-output.log 2>&1
 
 # Display-mark backfill watchdog (#4406), moved from gex45 2026-11-07 (gex45 was swapping during OCR). Idle without OUT/go.
 */10 * * * * export BACKFILL_BUDGET_USD=35 PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin; f=/root/sourcelibrary/scripts/workers/backfill-marks-watchdog.sh; [ -x $f ] && flock -n -o /tmp/sl-backfill-marks-watchdog.lock nice -n 19 $f /data/scratch/sl/jobs/trithemian-images-4406/backfill 14 2 >> /var/log/sourcelibrary/backfill-marks-watchdog.log 2>&1
@@ -40,3 +46,28 @@
 # the 85% weekly / 95% 5-hour pace guard. 17:20 resumes a round the 5-hour guard stopped. Monday: one pooled comment on v3#381.
 20 5,17 * * * export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin; f=/data/scratch/sl/sourcelibrary/scripts/audit/paired-fifths-daily.sh; [ -f $f ] && systemd-run --quiet --scope --slice=sourcelibrary.slice -- nice -n 10 bash $f day >> /data/scratch/sl/logs/paired-fifths-daily.log 2>&1  # v3#381
 50 6 * * 1 export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin; f=/data/scratch/sl/sourcelibrary/scripts/audit/paired-fifths-daily.sh; [ -f $f ] && bash $f week >> /data/scratch/sl/logs/paired-fifths-daily.log 2>&1  # v3#381
+# Production pairs judge round (v3 #1570, Derek 2026-12-02): once a day, the waiting paired pages only (--pairs-only,
+# PR #1555), at most 50 Opus calls, on this box's claude -p login (meter before and after in the log), inside
+# production-pairs.json judge.weekly_cap (150 challenger rows a week). Writes lane_judge_verdicts test rows only. 05:45 UTC:
+# clear of the spare lane (:05/:35), the images queue (:10) and the paused 05:20 QA round, and done before the 06:50
+# flow check (production-pairs-audit.yml) reads whether stamped pairs were judged. The spare-pf/STOP pause does not cover it.
+# Installed 2026-12-02 before PR #1573 merged: the grep keeps it inert until the checkout has #1573's code (pairWithdrawn).
+45 5 * * * export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin; cd /data/scratch/sl/sourcelibrary && grep -q pairWithdrawn scripts/lib/production-pairs.mjs && flock -n /tmp/sl-pp-round.lock timeout 3h systemd-run --quiet --scope --slice=sourcelibrary.slice -- nice -n 10 bash -c 'echo "== $(date -u +%FT%TZ) pp-round"; node --env-file=.env.production.local scripts/eval/paired-fifths-check.mjs --pairs-only --apply --max-calls=50 --evidence-dir=/data/scratch/sl/jobs/pp-round' >> /data/scratch/sl/logs/pp-round.log 2>&1  # v3#1570
+# Pictures queue on agy (#437, Derek 2026-11-18 "get the images done"): live books at pipeline_next images/not_extracted,
+# 40 a run, through image-extract-worker.mjs --engine agy (only pages not yet extracted are sent). Stops at 3,000 agy calls
+# a day (counted from its sweep_log rows), at the pool floor and at the first quota reply. Here, not gex45: gex45 sat at
+# load 35-50 on 20 threads with ~65 agy processes on 2026-11-18 and refused ssh (JOB-HOSTS: move a lane, don't add one).
+10 * * * * export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin; f=/data/scratch/sl/sourcelibrary/scripts/workers/images-agy-queue.mjs; [ -f $f ] && cd /data/scratch/sl/sourcelibrary && flock -n /tmp/images-agy-queue.lock timeout 58m systemd-run --quiet --scope --slice=sourcelibrary.slice -- nice -n 10 node --no-warnings --env-file=.env.production.local $f --books=40 --max-calls-day=3000 --deadline-min=50 >> /data/scratch/sl/logs/images-agy-queue.log 2>&1  # #437
+
+# Claude transcripts -> restic (Hetzner Object Storage), never pruned; sourcelibrary #7673 (2026-10-29). Tags snapshots
+# `transcripts` --host $(hostname), which disk-steward step 1i checks before it moves a finished job's transcripts to R2 (v3#367).
+45 2 * * * f=/data/scratch/sl/sourcelibrary/scripts/workers/restic-transcripts.sh; [ -x $f ] || f=/root/restic-transcripts.sh; $f  # v3#367: the repo copy once on main, else the hand copy
+
+# CI-runner alarm (v3#952): a runner offline at GitHub 30 min, or sourcelibrary.slice memory stall >50% for 15 min; pages once,
+# once on clear. Live after merge (the main checkout pulls hourly). gex45 runs the same script with --stall-only.
+*/5 * * * * f=/data/scratch/sl/sourcelibrary/scripts/workers/ci-runner-alarm.sh; [ -x $f ] && $f >> /var/log/sourcelibrary/ci-runner-alarm.log 2>&1
+
+# USTC scan-link daily import (#1868, part of #1779): what the standing harvest (ustc-links-1779 on gex45) found since the
+# last pass, as HIDDEN catalogue-only Latin books, one per work not held, through insertBookIfNew(); at most 500 works a
+# pass, 1 request/s per library host. Lock in the script; stop: touch /data/scratch/sl/ustc-import/STOP; a failed step pages.
+40 1 * * * export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin; f=/data/scratch/sl/sourcelibrary/scripts/catalog-coverage/ustc-link-import-daily.sh; [ -f $f ] && timeout 6h systemd-run --quiet --scope --slice=sourcelibrary.slice -- nice -n 10 bash $f >> /data/scratch/sl/logs/ustc-link-import-daily.log 2>&1  # #1868

@@ -267,17 +267,20 @@ export function applyLongS(text, model) {
 /**
  * Throws unless `next` is `prior` with zero or more lower-case f replaced by ſ and nothing else changed — the only edit
  * this path may write without stamping `ocr.updated_at`. Compared by code point, so a length change of any kind throws.
+ * `to: 'ſs'` (the English pass, #1188) also allows f → s: a page whose text writes no ſ keeps the house convention
+ * (long s stored as s, ocr-long-s-retry.mjs), and ſ and s are still one letter, so the translation is no less right.
  * Returns the number of f → ſ substitutions.
  */
-export function assertOrthographicOnly(prior, next) {
+export function assertOrthographicOnly(prior, next, { to = 'ſ' } = {}) {
   if (typeof prior !== 'string' || typeof next !== 'string') throw new TypeError('assertOrthographicOnly: both texts must be strings');
+  if (!['ſ', 'ſs'].includes(to)) throw new TypeError(`assertOrthographicOnly: to must be 'ſ' or 'ſs', not ${JSON.stringify(to)}`);
   const a = [...prior], b = [...next];
   if (a.length !== b.length) throw new Error(`orthographic-only edit changed the length (${a.length} → ${b.length} code points)`);
   let n = 0;
   for (let i = 0; i < a.length; i++) {
     if (a[i] === b[i]) continue;
-    if (a[i] === 'f' && b[i] === 'ſ') { n++; continue; }
-    throw new Error(`orthographic-only edit changed ${JSON.stringify(a[i])} → ${JSON.stringify(b[i])} at code point ${i}; only f → ſ is allowed`);
+    if (a[i] === 'f' && to.includes(b[i])) { n++; continue; }
+    throw new Error(`orthographic-only edit changed ${JSON.stringify(a[i])} → ${JSON.stringify(b[i])} at code point ${i}; only f → ${to === 'ſ' ? 'ſ' : 'ſ or s'} is allowed`);
   }
   return n;
 }
@@ -286,10 +289,10 @@ export function assertOrthographicOnly(prior, next) {
  * The new `ocr` object: the prior object, every key kept — `updated_at` included, deliberately — with `data` replaced
  * and `content_hash` recomputed for the new text. Throws on anything but an f → ſ edit or a human-edited field.
  */
-export function orthographicOcrValue(priorOcr, nextText) {
+export function orthographicOcrValue(priorOcr, nextText, { to = 'ſ' } = {}) {
   if (!priorOcr || typeof priorOcr !== 'object' || typeof priorOcr.data !== 'string') throw new TypeError('orthographicOcrValue: prior ocr must be an object with string data');
   if (isHumanEditedField(priorOcr)) throw new Error('orthographicOcrValue: refusing a human-edited transcription');
-  assertOrthographicOnly(priorOcr.data, nextText);
+  assertOrthographicOnly(priorOcr.data, nextText, { to });
   return { ...priorOcr, data: nextText, content_hash: contentHash(nextText) };
 }
 
@@ -302,10 +305,10 @@ export function orthographicOcrValue(priorOcr, nextText) {
  * by the writer itself. `concurrency` pages in flight at once.
  * Returns { written, conflict, prior_changed, refused_human_edit, not_found, revision_ids }.
  */
-export async function writeOrthographicOcr(db, items, { by, run_id, reason = LONGS_REASON, revision_source = LONGS_SWEEP, concurrency = 16, now } = {}) {
+export async function writeOrthographicOcr(db, items, { by, run_id, reason = LONGS_REASON, revision_source = LONGS_SWEEP, concurrency = 16, now, to = 'ſ' } = {}) {
   if (!by || !run_id) throw new Error('writeOrthographicOcr: by and run_id are required');
   const out = { written: 0, conflict: 0, prior_changed: 0, refused_human_edit: 0, not_found: 0, unchanged: 0, revision_ids: [] };
-  const values = items.map(({ page, next }) => ({ page, value: orthographicOcrValue(page.ocr, next) })); // throws before any write
+  const values = items.map(({ page, next }) => ({ page, value: orthographicOcrValue(page.ocr, next, { to }) })); // throws before any write
   let k = 0;
   const worker = async () => {
     while (k < values.length) {

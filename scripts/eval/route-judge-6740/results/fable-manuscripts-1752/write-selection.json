@@ -1,0 +1,2654 @@
+[
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "69b3f71ca107e55a0ee1b44c",
+  "book_id": "69b3f71ca107e55a0ee1b43a",
+  "page_number": 18,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j8c5b0f1c7b",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "0d1130eb1f4957ea4a4c4a29a7f392477b0d3bc6058b8ca96013a4a6cb213d8a",
+  "chars": 3869
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "699066482ec9f7db57179efd",
+  "book_id": "699066472ec9f7db57179ee2",
+  "page_number": 27,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "j16fb2ac211",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "b745f6e2348901e238577dff2f47234e21d94d0beac2f94229c09f7f7adce051",
+  "chars": 2564
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "69b43d3c06b196d69f66f95e",
+  "book_id": "69b43d3c06b196d69f66f8f7",
+  "page_number": 103,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "ja5428a505a",
+  "stored": [
+   false,
+   4,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "214c091285a52c95f26f0f762393c64c65d1ca93803f1256e873ec7b24a1557f",
+  "chars": 3303
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "69a5e8faeddf1fffb1c3689f",
+  "book_id": "69a5e8faeddf1fffb1c3688c",
+  "page_number": 19,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "ja8dd0d1605",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "338b398501b73a583dd23cd887738c3280f36b3be7d96a408e1f45abf6766fb7",
+  "chars": 5697
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "6955739df63a7571091720da",
+  "book_id": "6955739df63a7571091720cf",
+  "page_number": 11,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "j7e9230ec6b",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "6a3838388a572f0442457d98045f448e568d1c83312da4ea144a8d760b9f7376",
+  "chars": 4185
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "6991bf73734f402cad48a1d0",
+  "book_id": "6991bf73734f402cad48a0ae",
+  "page_number": 290,
+  "arm": "opus-correct",
+  "route": "3flash>opus-correct",
+  "item": "j2cc239f3bf",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "01694672d0c3850b5cb85d894f0ed962ab009643d27b57b23b2b74c7de8c08e4",
+  "chars": 4167
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "6990660aef12272ffdc94f12",
+  "book_id": "6990660aef12272ffdc94ef0",
+  "page_number": 34,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j60f4f12cd0",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "95013a7183637681702a3462b4856049614765b67cd0b10b2d1bfd76a0b77bb7",
+  "chars": 2526
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "6991bf5f734f402cad489b4a",
+  "book_id": "6991bf5f734f402cad489a10",
+  "page_number": 314,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j760502693c",
+  "stored": [
+   true,
+   4,
+   false
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "eabb9de511888a51910824fc5ed5ae39ba4b77e22dbdfe64aa2c7296385f973d",
+  "chars": 2071
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "696926374fa3b04c6de874fa",
+  "book_id": "696926374fa3b04c6de874c4",
+  "page_number": 54,
+  "arm": "opus-correct",
+  "route": "3flash>opus-correct",
+  "item": "je727c1f564",
+  "stored": [
+   true,
+   4,
+   false
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "0d57f35ccd13ff942c9d76979b36b179843aa4037b87081554fdd3a6f2257d45",
+  "chars": 1473
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "6991bf6d734f402cad489d6b",
+  "book_id": "6991bf6d734f402cad489d18",
+  "page_number": 83,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j27314245bb",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "fb18b2b173f048df0b14dede7a07546bb802c16dbc886a791265762324ca9207",
+  "chars": 2724
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "69906f594b3bd4d1fffd0684",
+  "book_id": "69906f584b3bd4d1fffd0672",
+  "page_number": 18,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j7a02d53c4d",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "c799eb090a17135176b129b96ce3f77cbd7497118b065ec9501e180b6a39e63d",
+  "chars": 1918
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "69906f624b3bd4d1fffd096d",
+  "book_id": "69906f624b3bd4d1fffd0949",
+  "page_number": 36,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "je31930f875",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "95e6094449b61e5086b85ae729c073195157c54bb8a15303ff34d3b2cd9de554",
+  "chars": 2491
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "69b52beb3dd6d9423027cb6d",
+  "book_id": "69b52beb3dd6d9423027cb60",
+  "page_number": 13,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "jc9e8f850c4",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "6b35e7ae334555fc489aff255ad029af6551582122ade8e30b1751103fba80b1",
+  "chars": 1579
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "699065b03dc2ed39a49f25f3",
+  "book_id": "699065b03dc2ed39a49f25b8",
+  "page_number": 59,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "jb51e998dde",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "cbd5bcfc39c45d661d26609fa666c0da26dfa93217b50694981f01de28e4d1ca",
+  "chars": 3137
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "69b43d3206b196d69f66f283",
+  "book_id": "69b43d3206b196d69f66f21d",
+  "page_number": 102,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j95917e5993",
+  "stored": [
+   false,
+   4,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "a72a64f6440fae1546beb217e036e286584eeee88d3a3829a98c0a682d4b2055",
+  "chars": 2573
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "6953ab5777f38f6761bd6f45",
+  "book_id": "6953ab5777f38f6761bd6f1d",
+  "page_number": 40,
+  "arm": "opus-correct",
+  "route": "3flash>opus-correct",
+  "item": "jed9657b1d0",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "41b66b4a3a23521503b2b08088ea670992bc198071e57b63ee0a940a8a7a2185",
+  "chars": 906
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "69a5e3e7006a409842216b0c",
+  "book_id": "69a5e3e7006a409842216ac8",
+  "page_number": 68,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "jde664a74e6",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "5d765559a605ae4972f0f89368d509b5fda30db9872cabd71a12dc4a3b29a5e7",
+  "chars": 1512
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "69a5ee27bfd8cafd91e435e3",
+  "book_id": "69a5ee27bfd8cafd91e435db",
+  "page_number": 8,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "j8023968cea",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "fbb01974a7da084698039d6122c6bc925682a08a9ce288a46d010160c28867cf",
+  "chars": 2649
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "6953aba577f38f6761bd7ba9",
+  "book_id": "6953aba577f38f6761bd7b7b",
+  "page_number": 46,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j9027a2b67f",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "20615f90073180dc29a2adcf1fafb0b341a1e3b16686ec1f938eb5c2a9948901",
+  "chars": 2735
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "69b52bf33dd6d9423027ce3e",
+  "book_id": "69b52bf33dd6d9423027cd90",
+  "page_number": 174,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j85ec0a0fdd",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "6edd87ad0f8ca2cea7e77f302bf4fabe39a18a90ba6e97a8a0dedb87e264de21",
+  "chars": 2676
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "69b52c9c3dd6d9423028164b",
+  "book_id": "69b52c9c3dd6d942302815f0",
+  "page_number": 91,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "j67a4f37767",
+  "stored": [
+   false,
+   4,
+   false
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "9a77af6363ae6aeb91d0aa5d30ea5d7117dffdf6b35ca989b316a1ded3630979",
+  "chars": 2023
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "69af0d172705dcc541045760",
+  "book_id": "69af0d172705dcc541045751",
+  "page_number": 15,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j2053318dc0",
+  "stored": [
+   false,
+   4,
+   false
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "e03920dd492c0b8217280f17a5597c205cfa96e7b839b206402bb4f2e87f3ac4",
+  "chars": 1799
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "69b52c083dd6d9423027d723",
+  "book_id": "69b52c083dd6d9423027d716",
+  "page_number": 13,
+  "arm": "opus-correct",
+  "route": "3flash>opus-correct",
+  "item": "j62cbed558a",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "440d82a80bfef51d9c0ddac7f3ccbbf4b016f304022b0b35ada27fc0be7973e6",
+  "chars": 1813
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "6a4f0f39ce720e255f3bf8be",
+  "book_id": "6a4f0f39ce720e255f3bf771",
+  "page_number": 21,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j8834d4944b",
+  "stored": [
+   false,
+   4,
+   false
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "9dde1814b0c676be96086bd11d13851b92f8eae2b14a68a59d435e31850ae83b",
+  "chars": 951
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "6991c55a3074a1745a410f50",
+  "book_id": "6991c55a3074a1745a410ec0",
+  "page_number": 144,
+  "arm": "opus-correct",
+  "route": "3flash>opus-correct",
+  "item": "j7b22e091a4",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "648cd95e05946c47bf13a7e48f1cee41578dd508255d1908b36d9d16330d5283",
+  "chars": 2544
+ },
+ {
+  "cell": "latin-flash3-ms-1752",
+  "page_id": "69b4c08586a5921d5bc44297",
+  "book_id": "69b4c08586a5921d5bc4427f",
+  "page_number": 24,
+  "arm": "opus-correct",
+  "route": "3flash>opus-correct",
+  "item": "jd937f5b200",
+  "stored": [
+   true,
+   4,
+   false
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "d4978a074bdc7c0bbd4ba4f9be9d36f509c8afe8ce6b1728e8ef4c869f35ca7c",
+  "chars": 2052
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69b52bfe3dd6d9423027d49a",
+  "book_id": "69b52bfe3dd6d9423027d1ba",
+  "page_number": 736,
+  "arm": "fable-correct",
+  "route": "lite>fable-correct",
+  "item": "jf9bf906598",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "726cec4f50fd0b576b10bd94932a69d030c8e39cbd65d933e5ab00695a2aa5cc",
+  "chars": 1841
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69e80536fdad300064d9cb9a",
+  "book_id": "69e80536fdad300064d9cb77",
+  "page_number": 35,
+  "arm": "fable-correct",
+  "route": "lite>fable-correct",
+  "item": "jfc87705c16",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "220982baaa96b91b9294ba3c1ae5f76e86d65db1a906ce1a2abf5b20a635f283",
+  "chars": 2152
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "6a16cb110a44cfc867ce2320",
+  "book_id": "6a16cb110a44cfc867ce230a",
+  "page_number": 22,
+  "arm": "opus-correct",
+  "route": "lite>opus-correct",
+  "item": "j57bbd18848",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "2cdc9642ba9fad1b2f38cbf5c1be816a2328165595948855c0e08a627e8835a9",
+  "chars": 5306
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69f33381876dd827cbc4b976",
+  "book_id": "69f33381876dd827cbc4b974",
+  "page_number": 2,
+  "arm": "opus-correct",
+  "route": "lite>opus-correct",
+  "item": "jf908e56231",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "c173a0b5bd37921ca2b188c4e7625ecf8304657a95689b5ddfa8df4886ad2cbf",
+  "chars": 1789
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69f32b97b6c06ca8a5e75c8a",
+  "book_id": "69f32b97b6c06ca8a5e75c7f",
+  "page_number": 11,
+  "arm": "fable-correct",
+  "route": "lite>fable-correct",
+  "item": "j8df391a403",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "6cd5e7e6e1b535eec43ad5392e4245da1f46b84fc0e06b96bd2457496fae953b",
+  "chars": 4543
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69f33034876dd827cbc46a0d",
+  "book_id": "69f33034876dd827cbc469f6",
+  "page_number": 23,
+  "arm": "fable-correct",
+  "route": "lite>fable-correct",
+  "item": "j672a33088c",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "95bc25bd4ffbec521101dc93727a4f4bffda7dcc7b885fb6d67b557f4d04c4ee",
+  "chars": 2919
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69b51e02261c58d63664e197",
+  "book_id": "69b51e02261c58d63664e132",
+  "page_number": 101,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "j4137b56646",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "d11ca9e291251f25cf964d83568cc29e4c429f088b30c382366f3a81c66fb23b",
+  "chars": 1769
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69b51ed4cf111105c42a47ac",
+  "book_id": "69b51ed4cf111105c42a46f7",
+  "page_number": 181,
+  "arm": "fable-correct",
+  "route": "lite>fable-correct",
+  "item": "j3410d71582",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "d00b7f5530bb8100c9f66183be8e96faaddb9144a38219b0f09d0604f8f5fd09",
+  "chars": 4280
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69b4c07886a5921d5bc4403c",
+  "book_id": "69b4c07886a5921d5bc43e41",
+  "page_number": 507,
+  "arm": "fable-correct",
+  "route": "lite>fable-correct",
+  "item": "j913f9bee3e",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "77c23ebe8e47b7fc1a62b406fca96dc20f00ccadf25eadba6356b45194faa4a8",
+  "chars": 3121
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69f32de0876dd827cbc434d4",
+  "book_id": "69f32de0876dd827cbc434c9",
+  "page_number": 11,
+  "arm": "fable-correct",
+  "route": "lite>fable-correct",
+  "item": "j0f06e7adfa",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "2f89abe0ca427207e848e170ed82d3da522895114e3ce91f7549dcb5d76a56b0",
+  "chars": 2219
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69f331a6876dd827cbc4928e",
+  "book_id": "69f331a6876dd827cbc4927d",
+  "page_number": 17,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "j329b66686f",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "b2de28e71196305639acce04000ac007faa947ccc9f1a37015d0c17d41bf83fa",
+  "chars": 1775
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69f33a4e876dd827cbc57c9e",
+  "book_id": "69f33a4e876dd827cbc57c95",
+  "page_number": 9,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "j4e6dc817ec",
+  "stored": [
+   true,
+   4,
+   false
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "7877ebadf3806b1049ca5bda850299f1d3b2fe2a1ba6d91eeda7d857e1127e66",
+  "chars": 1250
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69f33225876dd827cbc49d15",
+  "book_id": "69f33225876dd827cbc49d05",
+  "page_number": 16,
+  "arm": "fable-correct",
+  "route": "lite>fable-correct",
+  "item": "j6e631f38cb",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "0300bdff2b550d825ba483828489164bf5e2a93e52bbf1ddb7059798ee6302b9",
+  "chars": 6080
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69f32d85876dd827cbc42ef6",
+  "book_id": "69f32d85876dd827cbc42ef1",
+  "page_number": 5,
+  "arm": "fable-correct",
+  "route": "lite>fable-correct",
+  "item": "je31274d1f4",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "c821666f09d22f31e70a2f991505c5189b0dc2cb546dd3af317ff30348cfe0ec",
+  "chars": 1588
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69d38c81b4368876d32ec823",
+  "book_id": "69b418bc2b0edf3eaa2ddc19",
+  "page_number": 20,
+  "arm": "opus-correct",
+  "route": "lite>opus-correct",
+  "item": "j349b71fdee",
+  "stored": [
+   true,
+   4,
+   false
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "f14b4f7f1cfa60301acdf72333377164b35172ab1cd6b8fb470774437ce71dbc",
+  "chars": 1593
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69f68c070d61320f5c7e3a22",
+  "book_id": "69b4190a2b0edf3eaa2de972",
+  "page_number": 23,
+  "arm": "fable-correct",
+  "route": "lite>fable-correct",
+  "item": "j55de985f23",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "d9872eca3f0c52536bc1681aa993d5aa9fa91878aef21331c943821f07469ded",
+  "chars": 2001
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69f660ba02f2567af201635d",
+  "book_id": "69b419052b0edf3eaa2de888",
+  "page_number": 13,
+  "arm": "opus-correct",
+  "route": "lite>opus-correct",
+  "item": "j33cb6cf815",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "0fd7a47b31fc3c2bc3057e5fc2ae4a00768c50245f80d05e83cc98508200198c",
+  "chars": 2878
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69d66608bf5afe33937f8c49",
+  "book_id": "69d66608bf5afe33937f8c15",
+  "page_number": 52,
+  "arm": "opus-correct",
+  "route": "lite>opus-correct",
+  "item": "j3053f0d37b",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "11e1b2c9fe1b66569cc61e6e8f47ec03fce9e5cc71cd30e142278bddf762fa7c",
+  "chars": 1796
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69d665f8bf5afe33937f8b1f",
+  "book_id": "69d665f8bf5afe33937f8a3f",
+  "page_number": 224,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "j21cdb6b248",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "3dad6a1bbb06b2bcb670153735ab94b7b1f4bdc857a4319391729a3974db6198",
+  "chars": 1561
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69e7517810ee9075bcdcda3e",
+  "book_id": "69e7517810ee9075bcdcd959",
+  "page_number": 229,
+  "arm": "fable-correct",
+  "route": "lite>fable-correct",
+  "item": "jb9edbdfdc3",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "1a2dd6d8d43e9a1f8f4bec56b4cea21fc44fc80b1d1a4855ce772c0468415329",
+  "chars": 3478
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69b43d3206b196d69f66f442",
+  "book_id": "69b43d3206b196d69f66f21d",
+  "page_number": 549,
+  "arm": "opus-correct",
+  "route": "lite>opus-correct",
+  "item": "jf99c476bdb",
+  "stored": [
+   false,
+   3,
+   false
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "b1680884c858c745ba5834d65b1c01753eb74f7ce46dc88ae86681cc9c4af015",
+  "chars": 2389
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "6953ab1077f38f6761bd686b",
+  "book_id": "6953ab1077f38f6761bd67aa",
+  "page_number": 381,
+  "arm": "fable-correct",
+  "route": "lite>fable-correct",
+  "item": "jd069ff6301",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "3f0bd348fdc65eb1cd6517e0e68404e497b1e6bc53c4b256b614114c41b93b61",
+  "chars": 6049
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69b52bf33dd6d9423027cfb2",
+  "book_id": "69b52bf33dd6d9423027cd90",
+  "page_number": 546,
+  "arm": "opus-correct",
+  "route": "lite>opus-correct",
+  "item": "j929b26e555",
+  "stored": [
+   false,
+   3,
+   false
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "e026feee2915675031560173af8244b179a306bc07cef7acaa24dcc08b756766",
+  "chars": 2603
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69af0d172705dcc541045791",
+  "book_id": "69af0d172705dcc541045751",
+  "page_number": 64,
+  "arm": "fable-correct",
+  "route": "lite>fable-correct",
+  "item": "je783dea4a8",
+  "stored": [
+   false,
+   3,
+   false
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "75be00e5d6ab0c06ae5953179f0743e4bb68bcb75334838d1cd32913a1831011",
+  "chars": 1658
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69b51e32ff09e4fe943a9d83",
+  "book_id": "69b51e32ff09e4fe943a9d0b",
+  "page_number": 120,
+  "arm": "fable-correct",
+  "route": "lite>fable-correct",
+  "item": "j4aaf97b44f",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "09beb50315a8f5a983311a7192f89bc54e5f38f7d6ee7f4ac5324460fd107b7a",
+  "chars": 1910
+ },
+ {
+  "cell": "latin-lite-ms-1752",
+  "page_id": "69b4c0506248be021e01eeae",
+  "book_id": "69b4c0506248be021e01ee6b",
+  "page_number": 67,
+  "arm": "opus-correct",
+  "route": "lite>opus-correct",
+  "item": "j9f67f9699e",
+  "stored": [
+   false,
+   4,
+   false
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "f241ca753c88a88d4b92c2f173754b37329c7d54c0876f8cd529f7f8fff3be49",
+  "chars": 1895
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "6a2032e818654bf8e1903bea",
+  "book_id": "6a2032e818654bf8e1903be2",
+  "page_number": 8,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j27ed471c36",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "ed8d499e51cf228819529f40252818ba0eac0a2d2cdc0548c88df0c61220a0bd",
+  "chars": 1927
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "6a20331d18654bf8e19042d4",
+  "book_id": "6a20331d18654bf8e19042cb",
+  "page_number": 9,
+  "arm": "opus-correct",
+  "route": "3flash>opus-correct",
+  "item": "j89487ab574",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "3fa15344a0e41b8e189dc019eb74ae02cbb9a527367ae50429226440636ce388",
+  "chars": 1170
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "69d5ad494dc55b8478ddfbeb",
+  "book_id": "69d5ad494dc55b8478ddfbe8",
+  "page_number": 3,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "jc15124e526",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "f2355640861f1ebfd95c47ac9ddec23155b3b2f384d03e41807e489f63e3de31",
+  "chars": 2770
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "6a2032a118654bf8e1903301",
+  "book_id": "6a2032a118654bf8e19032fc",
+  "page_number": 5,
+  "arm": "opus-correct",
+  "route": "3flash>opus-correct",
+  "item": "jefc3a3f50e",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "1cf631c1bf24f5b5f71c935c2a48df29043a3497a1736e4095bb1892c0d62307",
+  "chars": 2071
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "6a2032b918654bf8e1903620",
+  "book_id": "6a2032b918654bf8e19035f3",
+  "page_number": 45,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j9ac956e95d",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "279ffa0ce60100cd89d42ba52e5732469df4b37e9a5c7630a0aa7ee94c5b5604",
+  "chars": 5640
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "6a20330d18654bf8e19040a3",
+  "book_id": "6a20330d18654bf8e190409f",
+  "page_number": 4,
+  "arm": "opus-correct",
+  "route": "3flash>opus-correct",
+  "item": "jf958f7a5a0",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "e35743ecc1b951a98eabe006c27e292c0292e652d9155eb98da877443a06ebf0",
+  "chars": 1695
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "6a2032dc18654bf8e19038f8",
+  "book_id": "6a2032dc18654bf8e19038f2",
+  "page_number": 6,
+  "arm": "opus-correct",
+  "route": "3flash>opus-correct",
+  "item": "j8dc0189719",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "c10db690fc2dff5c79e243430ba51b3262a1bdbda2c1b6edeb8d41c830e2c6e8",
+  "chars": 1364
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "69f33cf0876dd827cbc5b391",
+  "book_id": "69f33cf0876dd827cbc5b31c",
+  "page_number": 117,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j8e83be5ae8",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "6d445331e7107a90cc4a8681dbd847732de3103bce419f5925a00d5fe9b0e37c",
+  "chars": 2112
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "6a20331518654bf8e19041f2",
+  "book_id": "6a20331518654bf8e19041e9",
+  "page_number": 9,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "jfd5a315ae8",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "e5cb1c11c208b4dea4325673e7548a2318bdc11bce594ea0cc99f34931789c46",
+  "chars": 2006
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "6a2032c318654bf8e1903786",
+  "book_id": "6a2032c318654bf8e1903736",
+  "page_number": 80,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "j557829cc35",
+  "stored": [
+   true,
+   4,
+   false
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "89472231d07d098fece3157660049b60dc180d3e04cad991759a91234e601e7c",
+  "chars": 1408
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "6a2032df18654bf8e1903948",
+  "book_id": "6a2032df18654bf8e190393c",
+  "page_number": 12,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "j54c90cdf02",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "6383c0edabb5fa85f8901bca003486f3cf47282da7dca279eba681cc5e18d3f8",
+  "chars": 1437
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "6a20331318654bf8e1904198",
+  "book_id": "6a20331318654bf8e1904192",
+  "page_number": 6,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j7b96d4f2d6",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "6ac041c18f202c1f3e74ee7337cbe0f101f70adc2dec290f04b27603cceaeb07",
+  "chars": 2323
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "6a2032bf18654bf8e19036cf",
+  "book_id": "6a2032bf18654bf8e19036c9",
+  "page_number": 6,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "j9458515550",
+  "stored": [
+   true,
+   4,
+   false
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "e18d31ae11ee6c98bb17a05faa3d9da3309b7e87d17851f71f057fd5e882c543",
+  "chars": 3812
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "6a2032f518654bf8e1903e98",
+  "book_id": "6a2032f518654bf8e1903e92",
+  "page_number": 6,
+  "arm": "opus-correct",
+  "route": "3flash>opus-correct",
+  "item": "j592ab8903b",
+  "stored": [
+   true,
+   4,
+   false
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "514ba13ffa728970c7379aca0cfb1c42630bc8a9b8adc13089d40864b0ea587d",
+  "chars": 1533
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "6a20329b18654bf8e1903276",
+  "book_id": "6a20329b18654bf8e190326e",
+  "page_number": 8,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "j7dbde8c85a",
+  "stored": [
+   true,
+   4,
+   false
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "c7cafd88f415862f96dd6fed803bd10f1a32e6c0521ad4fccbc3101486b2148f",
+  "chars": 2937
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "6a20329818654bf8e19031d1",
+  "book_id": "6a20329818654bf8e19031b7",
+  "page_number": 26,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "j943634407b",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "5797ac48c3fec594e559a4287fd10e21ca554e476c5bf55444fad5d58124cdca",
+  "chars": 3157
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "69f3283baeeee0fa38c64137",
+  "book_id": "69f3283baeeee0fa38c640e4",
+  "page_number": 83,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "j0095615855",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "98a629e1cb9c4c7b60341c7ce38b9b209e1b9afaa9994e1adee28baabf816557",
+  "chars": 3614
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "6a2032af18654bf8e1903564",
+  "book_id": "6a2032af18654bf8e1903556",
+  "page_number": 14,
+  "arm": "opus-correct",
+  "route": "3flash>opus-correct",
+  "item": "j4437e1b646",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "697603bbd55ae7f14e36da500f0a8fba97b5f314758c38c3ea6f542e5c61bed0",
+  "chars": 1258
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "6a2032a318654bf8e1903338",
+  "book_id": "6a2032a318654bf8e1903330",
+  "page_number": 8,
+  "arm": "opus-correct",
+  "route": "3flash>opus-correct",
+  "item": "j1ef094d4b7",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "54daa899b6ee8213ffa7bf66eb5272c0d5b19a64ef0d96d5ae384b88936eb40a",
+  "chars": 2811
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "6a2032be18654bf8e19036ac",
+  "book_id": "6a2032be18654bf8e190369d",
+  "page_number": 15,
+  "arm": "opus-correct",
+  "route": "3flash>opus-correct",
+  "item": "j54657f6fa0",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "2c525fda633269e9f85009b64fcdb524566adb5cdc6a075ad8fc291a30993caf",
+  "chars": 2116
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "69f328aaaeeee0fa38c64e13",
+  "book_id": "69f328aaaeeee0fa38c64de1",
+  "page_number": 50,
+  "arm": "opus-correct",
+  "route": "3flash>opus-correct",
+  "item": "jfd6c56b622",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "4e5a11e4e1b9d6c7617308008a408144218338588167a17a4ac2d62545dcf926",
+  "chars": 1811
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "6a2032b218654bf8e19035a2",
+  "book_id": "6a2032b218654bf8e190359d",
+  "page_number": 5,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "j5c61a16167",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "f3554aa84e94918b29a23b394538f93a99a2ed1d79c26dbfe0da8caf3443eb27",
+  "chars": 2941
+ },
+ {
+  "cell": "arabic-flash3-ms-1752",
+  "page_id": "6a2032da18654bf8e19038e5",
+  "book_id": "6a2032da18654bf8e19038d9",
+  "page_number": 12,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "jf75e5c5b9d",
+  "stored": [
+   true,
+   4,
+   false
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "52c788ab964228725db2e90eb3b643d1c5bcc56ec8c3b570789cddec9e597560",
+  "chars": 2920
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "695230c6ab34727b1f044797",
+  "book_id": "695230c6ab34727b1f044784",
+  "page_number": 19,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j8f0b041447",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "01bc7ed45e903bb7e790ac9d977a994a178ecc16b5aa437459cf2bb967640acc",
+  "chars": 1725
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "69938fa45d28b693146d1525",
+  "book_id": "69938fa45d28b693146d14dd",
+  "page_number": 72,
+  "arm": "opus-correct",
+  "route": "3flash>opus-correct",
+  "item": "jd887cffd44",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "a9243bb9e6d96c7989930945fbdee686d617fd58d7d3521d6a211a414cf58cad",
+  "chars": 2851
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "6993895d74305116d72d16bc",
+  "book_id": "6993895d74305116d72d1644",
+  "page_number": 120,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "jaa7ce65b6a",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "cf5eb7c44318fac825fcaff56bb6c923df692f746e8135d7583fa68fa1df1d02",
+  "chars": 4052
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "69942f35b2f6748db4abfca6",
+  "book_id": "69942f35b2f6748db4abfc31",
+  "page_number": 117,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j7fcc2a124a",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "8e464eee2e0d504fb58d77b2e4932c95a1ca25d40de32d6381ec8361301072e5",
+  "chars": 2702
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "69b52cceb3537347e51e3333",
+  "book_id": "69b52cceb3537347e51e316d",
+  "page_number": 454,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "ja29d493cfc",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "763ee50719aca5f7126252008c341bd2983a99e0d5011bf7ea5665a48dfc510a",
+  "chars": 2776
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "69a5e3d8006a40984221672f",
+  "book_id": "69a5e3d8006a4098422166a7",
+  "page_number": 136,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j09f9af62ee",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "a36346246b331006a706829ee4c1ab944934f1a5365964aa5e3db014da153884",
+  "chars": 1931
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "69b43d48ee0300187dbd17bf",
+  "book_id": "69b43d48ee0300187dbd1792",
+  "page_number": 45,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "j3bf7710a88",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "fe9edc029ab4f31facc3b8bd259f583d6efe651176b18810b1011f30c5c8e896",
+  "chars": 2087
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "69b52cc7b3537347e51e2fea",
+  "book_id": "69b52cc7b3537347e51e2edd",
+  "page_number": 269,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "ja69b18252b",
+  "stored": [
+   true,
+   4,
+   false
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "4b4e6b7a7efbef93316df8aaadb3c08a9024a7191d0586c3f63cea0796124d92",
+  "chars": 1891
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "69942f45b2f6748db4ac0265",
+  "book_id": "69942f45b2f6748db4ac0121",
+  "page_number": 324,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j8a966853ad",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "99d4d21b16fa5ad3d01d74dcab941230eb5b7fb117086623f978438e90be18ec",
+  "chars": 2296
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "69b52c6d3dd6d94230280406",
+  "book_id": "69b52c6d3dd6d94230280370",
+  "page_number": 150,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j8115fe1576",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "792fc501da53c949bb54150f501b03021828898af1c6e9c4262bab8f5cd5155a",
+  "chars": 2656
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "6993831b84cf5845c644cdf6",
+  "book_id": "6993831b84cf5845c644cde3",
+  "page_number": 19,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "jdda7fa9758",
+  "stored": [
+   true,
+   4,
+   false
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "80545d4ae197b115ff3470f7feb453e663ed95da370faea4b4347481db9d3475",
+  "chars": 1541
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "69920bc6e0a548a13d8856d7",
+  "book_id": "69920bc6e0a548a13d885667",
+  "page_number": 112,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j7aee29bedd",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "3d40881b76ac334219fa19ee06f02cda33a748e87c61e516f0b06d97556cebf8",
+  "chars": 4471
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "69bfcf7f3047130b1c3bf778",
+  "book_id": "69bfcf7f3047130b1c3bf676",
+  "page_number": 258,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "jc9503f61e1",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "6a82ef1b267f7aeab5fd9605a6c2b8dc02ddc23dbde68971fdb1d726839608a8",
+  "chars": 1085
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "699388e374305116d72d0578",
+  "book_id": "699388e374305116d72d0502",
+  "page_number": 118,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "jaea59c34c0",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "936fd331301d2291412766af3f0a4f91e7aed1ead3d2fb23c561a158c5afe17a",
+  "chars": 3008
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "69bfcf133047130b1c3beca0",
+  "book_id": "69bfcf133047130b1c3bec98",
+  "page_number": 8,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j946abf8afd",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "cfd537f774f946a4d13d7b6bc71acdfcd857f345d034cb34ebe5f2f2101650b8",
+  "chars": 1308
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "69b4c04d978ca9526eda3484",
+  "book_id": "69b4c04d978ca9526eda33f7",
+  "page_number": 141,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j4e25d0171c",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "704019a6371c9c776a6f3c360dd86f9297bfecb77990dbc38a9064386020faac",
+  "chars": 1641
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "69b52c713dd6d942302805a7",
+  "book_id": "69b52c713dd6d94230280568",
+  "page_number": 63,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "j18b3a2eeae",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "1bccd9ec452036cf1a5182eec3a1211a4c90a28c49b164e6af2036ffc54cd757",
+  "chars": 3310
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "69bfcc908ab50eb88e8c545d",
+  "book_id": "69bfcc908ab50eb88e8c5411",
+  "page_number": 76,
+  "arm": "opus-correct",
+  "route": "3flash>opus-correct",
+  "item": "jdc4ae23422",
+  "stored": [
+   false,
+   4,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "6885d8b80402b6b6cda65b48b078c54ef36560954cedc554abe55f98912f1530",
+  "chars": 1772
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "69942f72b2f6748db4ac0f57",
+  "book_id": "69942f72b2f6748db4ac0f25",
+  "page_number": 50,
+  "arm": "opus-correct",
+  "route": "3flash>opus-correct",
+  "item": "j07d4c4bb68",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "fc45a804c2a0cc7d66d525629da26c77f0c449ad84bc95880ca544d3079dd3da",
+  "chars": 2646
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "69bfcfac3047130b1c3bfe25",
+  "book_id": "69bfcfac3047130b1c3bfda3",
+  "page_number": 130,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "jd85944294c",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "4d0281b99a88c7ad0ab6bbc5622da879c4e41b27133c90d4007dad242462f254",
+  "chars": 2207
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "6993891e74305116d72d0f7f",
+  "book_id": "6993891e74305116d72d0f3b",
+  "page_number": 68,
+  "arm": "fable-read",
+  "route": "fable-read",
+  "item": "j78cff26229",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "655f963a6a06800a8ffb0f5a6b6e9c550c8efcf5fd945d81d2b2a6413f6f5224",
+  "chars": 1643
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "69a5e3d7006a40984221669d",
+  "book_id": "69a5e3d7006a4098422165d4",
+  "page_number": 201,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "je37df86ab3",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "16d86c51fefe827eddd5b5e1d67dc1087cc2663d32dee56fd7ef6df926776727",
+  "chars": 3629
+ },
+ {
+  "cell": "greek-flash3-ms-1752",
+  "page_id": "699382ef84cf5845c644bde7",
+  "book_id": "699382ef84cf5845c644bd2b",
+  "page_number": 188,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "je3f162f114",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "2785219fa2f66eac6bac698b812468c62e60e77820a745b3cad111785310eac8",
+  "chars": 3199
+ },
+ {
+  "cell": "hebrew-flash3-ms-1752",
+  "page_id": "69e7490485f786e884a4d18c",
+  "book_id": "69e7490485f786e884a4d186",
+  "page_number": 6,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "jc68dc3fa68",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "2d4154c28309459381fb364c342187b40584ec00e5f08071f8aba4d78f828b97",
+  "chars": 2497
+ },
+ {
+  "cell": "hebrew-flash3-ms-1752",
+  "page_id": "69b3e675304c1c6b3950b3d8",
+  "book_id": "69b3e675304c1c6b3950b1fa",
+  "page_number": 478,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j7f11fb42da",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   5,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "f3df5be70d9a8d85c8d1760850d4ffb2ca57eb5f9ad59c100c852b1977caa5b2",
+  "chars": 2677
+ },
+ {
+  "cell": "hebrew-flash3-ms-1752",
+  "page_id": "69b3e5fe304c1c6b3950ab74",
+  "book_id": "69b3e5fe304c1c6b3950aad6",
+  "page_number": 158,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "jd9d73ef743",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   5,
+   false
+  ],
+  "read_sha256": "4341068dcd52b978e9b93f2e6102a91c28124622bebe949b726f0b51f1b484ed",
+  "chars": 2112
+ },
+ {
+  "cell": "hebrew-flash3-ms-1752",
+  "page_id": "69b3e5b8304c1c6b39509d64",
+  "book_id": "69b3e5b8304c1c6b39509cc0",
+  "page_number": 164,
+  "arm": "fable-correct",
+  "route": "3flash>fable-correct",
+  "item": "j5607305084",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen_opus_judge": [
+   true,
+   4,
+   false
+  ],
+  "chosen_fable_judge": [
+   true,
+   4,
+   false
+  ],
+  "read_sha256": "b38778059fdea4f6327e556806edcd229e671d35117ca56a376e73bcdfd546f1",
+  "chars": 2057
+ }
+]

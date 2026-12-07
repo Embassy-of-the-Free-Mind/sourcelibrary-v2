@@ -46,7 +46,7 @@ const COLLECTIONS = [
   },
   {
     slug: 'leonardo-drawings',
-    name: 'Leonardo\'s Notebooks',
+    name: 'Leonardo\'s Drawings',
     subtitle: 'Drawings, studies, and inventions',
     description: `Leonardo da Vinci's drawings are where his mind is most visible — anatomical studies, engineering designs, botanical observations, grotesque faces, and compositional sketches for paintings. His notebooks embody the Renaissance ideal of the universal mind, moving fluidly between art and science, observation and imagination.\n\nFicino's contemporary and fellow member of the Medici circle, Leonardo represents the Neoplatonic conviction that understanding nature's forms is itself a spiritual practice.`,
     color: '#6b6560',

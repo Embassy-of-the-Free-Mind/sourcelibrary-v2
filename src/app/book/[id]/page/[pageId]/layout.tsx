@@ -12,9 +12,11 @@ import { type Locale, localePath } from '@/lib/locale-path';
 import { READER_STRINGS } from '@/lib/book-i18n';
 import { localizedTitle, hasLocalizedEdition } from '@/lib/localized';
 import { bylineClaimsAuthorship } from '@/lib/corporate-bylines';
+import { headOfTitle } from '@/lib/book-seo';
 import { citationYear } from '@/lib/publication-date';
 import { getShortUrl } from '@/lib/shortlinks';
 import type { PrintedPage } from '@/lib/types';
+import { readerPageSeo } from '@/lib/single-page-crawlers';
 
 export const preferredRegion = 'fra1';
 
@@ -40,9 +42,12 @@ export async function generateMetadata({ params, lang = 'en' }: LayoutProps & { 
   }
 
   const bookTitle = localizedTitle(book as Parameters<typeof localizedTitle>[0], lang);
+  // The <title> and og:title carry a short head of the book title (cut at a word,
+  // never mid-word); the description keeps the full title.
+  const shortBookTitle = headOfTitle(bookTitle, 48);
   const pageNum = page.page_number;
   const publishedDate = displayPublished(book.published);
-  const ogBookTitle = publishedDate ? `${bookTitle} (${publishedDate})` : bookTitle;
+  const ogBookTitle = publishedDate ? `${shortBookTitle} (${publishedDate})` : shortBookTitle;
   const title = rs.metaTitle(ogBookTitle, pageNum);
 
   // Use translation excerpt if available, otherwise OCR excerpt. Strip editorial
@@ -76,13 +81,27 @@ export async function generateMetadata({ params, lang = 'en' }: LayoutProps & { 
   const bookPath = (book as unknown as { slug?: string }).slug || id;
   const pageUrl = `/book/${bookPath}/page/${pageId}`;
 
-  // A reader page names its book's front page as canonical (#3755): Google
-  // crawls ~150-250 HTML pages a day here, and ~380K reader URLs were splitting
-  // that between thin pages instead of the books. Crawling stays open, so links
-  // and text on the page still count toward the book. No noindex: combined with
-  // a canonical elsewhere it sends mixed signals. `seo_indexable` no longer
-  // affects metadata.
-  const bookUrl = `/book/${bookPath}`;
+  // Which reader pages a search engine may index, and what each names as canonical
+  // (#3755, #1109, #1158): src/lib/single-page-crawlers.ts readerPageSeo, which reads
+  // the same highlight list and the same SEARCH_ENGINES_KEPT_ON_PAGES as the proxy and
+  // robots.txt, so a crawler that reaches a page and the page itself agree. That
+  // constant is empty since 2026-12-03, so a highlight page (src/generated/highlight-pages.json)
+  // is `index, follow` and names itself, so the page with the famous or quoted line can
+  // rank on its own, and every other page is `noindex, follow` and names its book's
+  // front page. A localized twin is noindex and names its book in that language.
+  // (If the constant names an engine again: every page `index, follow`, as since
+  // #8536, and a localized twin its own canonical with hreflang, as since #4082.)
+  // A partner's reading room (any tenant context, even one whose id lookup failed)
+  // keeps what it had (#620). This decides only what is listed: who may READ a page
+  // signed out is `seo_indexable` and the free sample, unchanged.
+  const seo = readerPageSeo({
+    lang,
+    tenant: !!ctx,
+    bookPath,
+    ownId: (page as unknown as { id?: string }).id,
+    urlId: id,
+    urlPageId: pageId,
+  });
 
   // Reference managers read these to save a page with its book, author and page
   // (#8161). Same rules as the book page's scholarMeta: a holder or issuer is no
@@ -104,10 +123,11 @@ export async function generateMetadata({ params, lang = 'en' }: LayoutProps & { 
   return {
     title: `${title} - Source Library`,
     description,
-    robots: { index: true, follow: true },
+    robots: { index: seo.index, follow: true },
     other: scholarMeta,
     alternates: {
-      canonical: bookUrl,
+      canonical: seo.canonical,
+      ...(seo.languages ? { languages: seo.languages } : {}),
     },
     openGraph: {
       title,

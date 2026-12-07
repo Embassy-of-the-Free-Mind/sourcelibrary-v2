@@ -1,0 +1,95 @@
+{
+ "book_id": "6a4a596a9050f0b4342f83c7",
+ "page_id": "6a4a596a9050f0b4342f83e9",
+ "title": "Orpheus antiquissimus et optimus poeta, Philosophus Trismegistus de Lapidibus",
+ "author": "Orpheus, Fiktive Gestalt, ca. 6.-5. Jh. v. Chr.",
+ "year": 1578,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 0,
+  "chars": 5947,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "uirtus",
+   "concept": "virtue"
+  }
+ ],
+ "terms": [
+  {
+   "la": "virtus",
+   "en": "virtue"
+  },
+  {
+   "la": "vis",
+   "en": "power"
+  },
+  {
+   "la": "natura",
+   "en": "nature"
+  },
+  {
+   "la": "forma",
+   "en": "form"
+  },
+  {
+   "la": "figura",
+   "en": "figure"
+  },
+  {
+   "la": "imago",
+   "en": "image"
+  },
+  {
+   "la": "lapis",
+   "en": "stone"
+  },
+  {
+   "la": "saxum",
+   "en": "rock"
+  },
+  {
+   "la": "medicamen",
+   "en": "remedy"
+  },
+  {
+   "la": "facultas",
+   "en": "property"
+  },
+  {
+   "la": "ars",
+   "en": "art"
+  },
+  {
+   "la": "carmen",
+   "en": "incantation"
+  },
+  {
+   "la": "sors",
+   "en": "lot"
+  },
+  {
+   "la": "semen",
+   "en": "seed"
+  },
+  {
+   "la": "humor",
+   "en": "moisture"
+  },
+  {
+   "la": "morbus",
+   "en": "disease"
+  },
+  {
+   "la": "eloquium",
+   "en": "eloquence"
+  },
+  {
+   "la": "deus",
+   "en": "god"
+  }
+ ],
+ "at": "2026-12-04T02:07:00.067Z"
+}

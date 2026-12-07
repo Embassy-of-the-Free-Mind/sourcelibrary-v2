@@ -1,0 +1,584 @@
+{
+ "pages": 1979,
+ "dated": 1648,
+ "experiments": {
+  "2026-12-01-route-arabic-flash3-manuscript-1409": {
+   "issue": 1409,
+   "pages": 30,
+   "dated": 17,
+   "not_recorded": 13,
+   "library": 30,
+   "dataset": 0,
+   "centuries": {
+    "not recorded": 13,
+    "15th c.": 4,
+    "19th c.": 9,
+    "20th c.": 1,
+    "16th c.": 2,
+    "18th c.": 1
+   }
+  },
+  "2026-10-12-replicate-published-llm-transcription-6547": {
+   "issue": 6547,
+   "pages": 33,
+   "dated": 33,
+   "not_recorded": 0,
+   "library": 0,
+   "dataset": 33,
+   "centuries": {
+    "18th c.": 26,
+    "19th c.": 7
+   }
+  },
+  "2026-11-22-collate-734": {
+   "issue": 734,
+   "pages": 30,
+   "dated": 30,
+   "not_recorded": 0,
+   "library": 30,
+   "dataset": 0,
+   "centuries": {
+    "19th c.": 3,
+    "15th c.": 8,
+    "11th c.": 1,
+    "16th c.": 2,
+    "14th c.": 8,
+    "18th c.": 5,
+    "range over a century": 2,
+    "13th c.": 1
+   }
+  },
+  "2026-11-22-collate-write-744": {
+   "issue": 744,
+   "pages": 52,
+   "dated": 52,
+   "not_recorded": 0,
+   "library": 52,
+   "dataset": 0,
+   "centuries": {
+    "14th c.": 5,
+    "18th c.": 20,
+    "15th c.": 27
+   }
+  },
+  "2026-10-04-coptic-ocr-and-english-vs-scriptorium-5778": {
+   "issue": 5778,
+   "pages": 7,
+   "dated": 2,
+   "not_recorded": 5,
+   "library": 7,
+   "dataset": 0,
+   "centuries": {
+    "not recorded": 5,
+    "4th c.": 2
+   }
+  },
+  "2026-11-13-fable-manuscripts-92": {
+   "issue": 92,
+   "pages": 114,
+   "dated": 90,
+   "not_recorded": 24,
+   "library": 39,
+   "dataset": 75,
+   "centuries": {
+    "18th c.": 21,
+    "19th c.": 13,
+    "13th c.": 5,
+    "15th c.": 8,
+    "16th c.": 15,
+    "14th c.": 7,
+    "12th c.": 2,
+    "17th c.": 17,
+    "not recorded": 24,
+    "9th c.": 1,
+    "20th c.": 1
+   }
+  },
+  "2026-10-16-gemini-4-argon-low-reread-pilot-greek-ms-rashi-6769": {
+   "issue": 6769,
+   "pages": 30,
+   "dated": 30,
+   "not_recorded": 0,
+   "library": 30,
+   "dataset": 0,
+   "centuries": {
+    "14th c.": 30
+   }
+  },
+  "2026-10-15-gemini-4-argon-hard-hands-greek-ms-rashi-6731": {
+   "issue": 6731,
+   "pages": 64,
+   "dated": 64,
+   "not_recorded": 0,
+   "library": 64,
+   "dataset": 0,
+   "centuries": {
+    "14th c.": 30,
+    "range over a century": 15,
+    "15th c.": 15,
+    "16th c.": 4
+   }
+  },
+  "2026-11-30-greek-ms-opus-1026": {
+   "issue": 1026,
+   "pages": 30,
+   "dated": 27,
+   "not_recorded": 3,
+   "library": 30,
+   "dataset": 0,
+   "centuries": {
+    "range over a century": 10,
+    "9th c.": 2,
+    "15th c.": 3,
+    "16th c.": 4,
+    "18th c.": 1,
+    "12th c.": 1,
+    "not recorded": 3,
+    "10th c.": 2,
+    "13th c.": 2,
+    "14th c.": 1,
+    "11th c.": 1
+   }
+  },
+  "2026-11-13-hebrew-mss-cell-8632": {
+   "issue": 8632,
+   "pages": 44,
+   "dated": 43,
+   "not_recorded": 1,
+   "library": 44,
+   "dataset": 0,
+   "centuries": {
+    "19th c.": 11,
+    "17th c.": 10,
+    "14th c.": 7,
+    "18th c.": 6,
+    "16th c.": 3,
+    "15th c.": 4,
+    "20th c.": 1,
+    "13th c.": 1,
+    "not recorded": 1
+   }
+  },
+  "2026-10-04-hidden-flash-5795": {
+   "issue": 5795,
+   "pages": 71,
+   "dated": 42,
+   "not_recorded": 29,
+   "library": 71,
+   "dataset": 0,
+   "centuries": {
+    "17th c.": 5,
+    "19th c.": 19,
+    "range over a century": 2,
+    "not recorded": 29,
+    "18th c.": 7,
+    "15th c.": 8,
+    "14th c.": 1
+   }
+  },
+  "2026-10-25-arabic-manuscript-ocr-gate-jabir-7341": {
+   "issue": 7341,
+   "pages": 26,
+   "dated": 20,
+   "not_recorded": 6,
+   "library": 26,
+   "dataset": 0,
+   "centuries": {
+    "not recorded": 6,
+    "16th c.": 4,
+    "17th c.": 2,
+    "19th c.": 2,
+    "20th c.": 12
+   }
+  },
+  "2026-11-24-cjk-gpu-cell-845": {
+   "issue": 845,
+   "pages": 23,
+   "dated": 23,
+   "not_recorded": 0,
+   "library": 23,
+   "dataset": 0,
+   "centuries": {
+    "15th c.": 8,
+    "16th c.": 13,
+    "17th c.": 2
+   }
+  },
+  "2026-11-25-cjk-gpu-opus-845": {
+   "issue": 845,
+   "pages": 23,
+   "dated": 23,
+   "not_recorded": 0,
+   "library": 23,
+   "dataset": 0,
+   "centuries": {
+    "15th c.": 8,
+    "16th c.": 13,
+    "17th c.": 2
+   }
+  },
+  "2026-12-03-route-korean-lite-manuscript-1409": {
+   "issue": 1409,
+   "pages": 29,
+   "dated": 24,
+   "not_recorded": 5,
+   "library": 29,
+   "dataset": 0,
+   "centuries": {
+    "17th c.": 4,
+    "not recorded": 5,
+    "19th c.": 8,
+    "18th c.": 9,
+    "15th c.": 1,
+    "16th c.": 1,
+    "14th c.": 1
+   }
+  },
+  "2026-09-15-does-any-current-specialist-ocr-engine-beat-flash-lite-4743": {
+   "issue": 4743,
+   "pages": 45,
+   "dated": 45,
+   "not_recorded": 0,
+   "library": 45,
+   "dataset": 0,
+   "centuries": {
+    "17th c.": 12,
+    "19th c.": 26,
+    "16th c.": 2,
+    "18th c.": 5
+   }
+  },
+  "2026-11-03-latin-manuscript-reader-test-7947": {
+   "issue": 7947,
+   "pages": 78,
+   "dated": 69,
+   "not_recorded": 9,
+   "library": 78,
+   "dataset": 0,
+   "centuries": {
+    "17th c.": 12,
+    "18th c.": 18,
+    "not recorded": 9,
+    "19th c.": 6,
+    "12th c.": 3,
+    "13th c.": 6,
+    "14th c.": 3,
+    "15th c.": 3,
+    "16th c.": 18
+   }
+  },
+  "2026-11-02-latin-strata-why-latin-struggles-7947": {
+   "issue": 7947,
+   "pages": 168,
+   "dated": 159,
+   "not_recorded": 9,
+   "library": 168,
+   "dataset": 0,
+   "centuries": {
+    "13th c.": 15,
+    "15th c.": 33,
+    "12th c.": 9,
+    "14th c.": 12,
+    "16th c.": 42,
+    "not recorded": 9,
+    "17th c.": 21,
+    "18th c.": 18,
+    "19th c.": 6,
+    "10th c.": 3
+   }
+  },
+  "2026-12-01-route-latin-flash3-manuscript-1409": {
+   "issue": 1409,
+   "pages": 30,
+   "dated": 28,
+   "not_recorded": 2,
+   "library": 30,
+   "dataset": 0,
+   "centuries": {
+    "17th c.": 1,
+    "13th c.": 7,
+    "15th c.": 8,
+    "10th c.": 1,
+    "12th c.": 3,
+    "14th c.": 6,
+    "not recorded": 2,
+    "11th c.": 2
+   }
+  },
+  "2026-12-02-route-latin-lite-manuscript-1409": {
+   "issue": 1409,
+   "pages": 30,
+   "dated": 30,
+   "not_recorded": 0,
+   "library": 30,
+   "dataset": 0,
+   "centuries": {
+    "18th c.": 6,
+    "17th c.": 4,
+    "12th c.": 3,
+    "14th c.": 3,
+    "13th c.": 2,
+    "15th c.": 10,
+    "16th c.": 1,
+    "11th c.": 1
+   }
+  },
+  "2026-10-23-greek-ms-lora-score-5730": {
+   "issue": 5730,
+   "pages": 280,
+   "dated": 280,
+   "not_recorded": 0,
+   "library": 280,
+   "dataset": 0,
+   "centuries": {
+    "14th c.": 81,
+    "15th c.": 199
+   }
+  },
+  "2026-11-25-persian-makhzan-851": {
+   "issue": 851,
+   "pages": 30,
+   "dated": 4,
+   "not_recorded": 26,
+   "library": 30,
+   "dataset": 0,
+   "centuries": {
+    "not recorded": 26,
+    "18th c.": 3,
+    "range over a century": 1
+   }
+  },
+  "2026-10-12-manuscripts-thinking-gemini-6544": {
+   "issue": 6544,
+   "pages": 116,
+   "dated": 92,
+   "not_recorded": 24,
+   "library": 40,
+   "dataset": 76,
+   "centuries": {
+    "18th c.": 21,
+    "19th c.": 14,
+    "13th c.": 5,
+    "15th c.": 8,
+    "16th c.": 15,
+    "14th c.": 8,
+    "12th c.": 2,
+    "17th c.": 17,
+    "not recorded": 24,
+    "9th c.": 1,
+    "20th c.": 1
+   }
+  },
+  "2026-10-01-persian-ocr-vs-ganjoor-5525": {
+   "issue": 5525,
+   "pages": 20,
+   "dated": 19,
+   "not_recorded": 1,
+   "library": 20,
+   "dataset": 0,
+   "centuries": {
+    "15th c.": 4,
+    "18th c.": 5,
+    "17th c.": 4,
+    "not recorded": 1,
+    "range over a century": 1,
+    "16th c.": 3,
+    "19th c.": 1,
+    "13th c.": 1
+   }
+  },
+  "2026-10-01-persian-manuscript-ocr-flash-vs-kraken-5525": {
+   "issue": 5525,
+   "pages": 20,
+   "dated": 19,
+   "not_recorded": 1,
+   "library": 20,
+   "dataset": 0,
+   "centuries": {
+    "15th c.": 4,
+    "18th c.": 5,
+    "17th c.": 4,
+    "not recorded": 1,
+    "range over a century": 1,
+    "16th c.": 3,
+    "19th c.": 1,
+    "13th c.": 1
+   }
+  },
+  "2026-11-24-persian-cell-851": {
+   "issue": 851,
+   "pages": 30,
+   "dated": 4,
+   "not_recorded": 26,
+   "library": 30,
+   "dataset": 0,
+   "centuries": {
+    "not recorded": 26,
+    "18th c.": 3,
+    "range over a century": 1
+   }
+  },
+  "2026-11-24-persian-cell2-851": {
+   "issue": 851,
+   "pages": 30,
+   "dated": 4,
+   "not_recorded": 26,
+   "library": 30,
+   "dataset": 0,
+   "centuries": {
+    "not recorded": 26,
+    "18th c.": 3,
+    "range over a century": 1
+   }
+  },
+  "2026-10-24-sanskrit-gex45-vs-flash-7243": {
+   "issue": 7243,
+   "pages": 10,
+   "dated": 7,
+   "not_recorded": 3,
+   "library": 10,
+   "dataset": 0,
+   "centuries": {
+    "not recorded": 3,
+    "18th c.": 7
+   }
+  },
+  "2026-11-03-sanskrit-greek-served-quality-7991": {
+   "issue": 7991,
+   "pages": 35,
+   "dated": 27,
+   "not_recorded": 8,
+   "library": 35,
+   "dataset": 0,
+   "centuries": {
+    "14th c.": 3,
+    "9th c.": 1,
+    "15th c.": 5,
+    "19th c.": 1,
+    "18th c.": 5,
+    "not recorded": 8,
+    "10th c.": 2,
+    "11th c.": 1,
+    "17th c.": 4,
+    "16th c.": 3,
+    "12th c.": 1,
+    "13th c.": 1
+   }
+  },
+  "2026-11-03-zh-gemini-reocr-cell-7263": {
+   "issue": 7263,
+   "pages": 30,
+   "dated": 21,
+   "not_recorded": 9,
+   "library": 30,
+   "dataset": 0,
+   "centuries": {
+    "not recorded": 9,
+    "18th c.": 19,
+    "16th c.": 2
+   }
+  },
+  "2026-11-04-zh-siku-route-matrix-7263": {
+   "issue": 7263,
+   "pages": 60,
+   "dated": 40,
+   "not_recorded": 20,
+   "library": 60,
+   "dataset": 0,
+   "centuries": {
+    "not recorded": 20,
+    "18th c.": 37,
+    "16th c.": 2,
+    "17th c.": 1
+   }
+  },
+  "2026-09-16-syriac-retest-do-the-beth-mardutho-kraken-models-read-4746": {
+   "issue": 4746,
+   "pages": 40,
+   "dated": 40,
+   "not_recorded": 0,
+   "library": 0,
+   "dataset": 40,
+   "centuries": {
+    "range over a century": 20,
+    "16th c.": 20
+   }
+  },
+  "2026-11-12-tibetan-half-leaf-read-60": {
+   "issue": 60,
+   "pages": 176,
+   "dated": 176,
+   "not_recorded": 0,
+   "library": 176,
+   "dataset": 0,
+   "centuries": {
+    "18th c.": 60,
+    "17th c.": 38,
+    "range over a century": 78
+   }
+  },
+  "2026-11-26-typed-edition-decides-1028": {
+   "issue": 1028,
+   "pages": 69,
+   "dated": 29,
+   "not_recorded": 40,
+   "library": 69,
+   "dataset": 0,
+   "centuries": {
+    "not recorded": 40,
+    "18th c.": 9,
+    "17th c.": 20
+   }
+  },
+  "2026-11-25-typed-gt-845": {
+   "issue": 845,
+   "pages": 53,
+   "dated": 27,
+   "not_recorded": 26,
+   "library": 53,
+   "dataset": 0,
+   "centuries": {
+    "15th c.": 8,
+    "16th c.": 13,
+    "17th c.": 2,
+    "not recorded": 26,
+    "18th c.": 3,
+    "range over a century": 1
+   }
+  },
+  "2026-10-02-loghi-vs-gemini-on-voc-handwriting-5648": {
+   "issue": 5648,
+   "pages": 20,
+   "dated": 5,
+   "not_recorded": 15,
+   "library": 0,
+   "dataset": 20,
+   "centuries": {
+    "17th c.": 1,
+    "18th c.": 4,
+    "not recorded": 15
+   }
+  },
+  "2026-10-21-whish147-malayalam-palm-leaf-opus": {
+   "issue": 5935,
+   "pages": 3,
+   "dated": 3,
+   "not_recorded": 0,
+   "library": 3,
+   "dataset": 0,
+   "centuries": {
+    "19th c.": 3
+   }
+  }
+ },
+ "unique_pages_approx": {
+  "pages": 1579,
+  "dated": 1369
+ },
+ "library_page_tests_by_book_class": {
+  "printed": 278,
+  "handwritten": 1200,
+  "None": 251,
+  "mixed": 6
+ }
+}

@@ -15,7 +15,7 @@ const KEY_PREFIX = 'sl_data_';
  * silently matched NOTHING — self-serve revoke/rotate returned "not found"
  * for every real key (#4366 finding). Resolve to ObjectId when possible.
  */
-function keyIdFilter(keyId: string): { _id: ObjectId } {
+export function keyIdFilter(keyId: string): { _id: ObjectId } {
   // Non-hex ids can't exist in this collection (driver-generated ObjectIds);
   // map them to a well-formed id that matches nothing rather than widening
   // the filter type to string.
@@ -35,6 +35,14 @@ export async function generateApiKey(
     cleanImages?: boolean;
     /** The terms version the holder agreed to when asking for this key. */
     termsVersion?: string;
+    /** This key's own daily page cap; omitted = the tier's (0 = none on a paid tier). #828 */
+    pagesPerDay?: number;
+    /** When the key stops working; omitted or null = no expiry. */
+    expiresAt?: Date | null;
+    purpose?: string;
+    contact?: string;
+    /** Collection slugs the key is limited to; omitted = every live book. */
+    collections?: string[];
   }
 ): Promise<{ key: string; doc: ApiKeyDoc }> {
   const db = await getDb();
@@ -53,17 +61,20 @@ export async function generateApiKey(
       languages: options?.languages || (tier === 'language' ? [] : '*'),
       clusters: options?.clusters || (tier === 'domain' ? [] : '*'),
       ...(options?.cleanImages ? { clean_images: true } : {}),
+      ...(options?.collections ? { collections: options.collections } : {}),
     },
     rate_limit: {
       requests_per_minute: tierConfig.requestsPerMinute,
-      pages_per_day: tierConfig.pagesPerDay,
+      pages_per_day: options?.pagesPerDay && options.pagesPerDay > 0 ? Math.floor(options.pagesPerDay) : tierConfig.pagesPerDay,
     },
     status: 'active',
+    ...(options?.purpose ? { purpose: options.purpose } : {}),
+    ...(options?.contact ? { contact: options.contact } : {}),
     stripe_subscription_id: options?.stripeSubscriptionId,
     ...(options?.termsVersion ? { terms_version: options.termsVersion, terms_accepted_at: new Date() } : {}),
     created_at: new Date(),
     last_used_at: null,
-    expires_at: null,
+    expires_at: options?.expiresAt ?? null,
   };
 
   await db.collection(COLLECTION).insertOne(doc);
@@ -186,6 +197,12 @@ export async function rotateApiKey(
     stripeSubscriptionId: old.stripe_subscription_id,
     cleanImages: old.permissions.clean_images === true,
     termsVersion: old.terms_version,
+    // A new secret, the same grant: rotating must not lift a cap or an expiry.
+    pagesPerDay: old.rate_limit?.pages_per_day,
+    expiresAt: old.expires_at,
+    purpose: old.purpose,
+    contact: old.contact,
+    collections: old.permissions.collections,
   });
 }
 

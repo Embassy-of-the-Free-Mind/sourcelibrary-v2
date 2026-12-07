@@ -1,0 +1,114 @@
+[
+ {
+  "n": 1,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69dbc9ca1040d1d5e20a6d39.jpg",
+  "text": "/data/scratch/sl/jobs/agy-zoom-1039/s1/arm-Z1/69dbc9ca1040d1d5e20a6d39.txt",
+  "kind": "invented",
+  "printed": "q: plerūqȝ",
+  "written": "questione: plerumque"
+ },
+ {
+  "n": 2,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69dbc9ca1040d1d5e20a6cfa.jpg",
+  "text": "/data/scratch/sl/jobs/agy-zoom-1039/s1/arm-Z1/69dbc9ca1040d1d5e20a6cfa.txt",
+  "kind": "invented",
+  "printed": "Nã ⁊ minor pars",
+  "written": "Maior et minor pars"
+ },
+ {
+  "n": 3,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69dbc9ca1040d1d5e20a6d1a.jpg",
+  "text": "/data/scratch/sl/jobs/agy-zoom-1039/s1/arm-Z1/69dbc9ca1040d1d5e20a6d1a.txt",
+  "kind": "invented",
+  "printed": "quis (quamuis)",
+  "written": "cum vos"
+ },
+ {
+  "n": 4,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69dbc9ca1040d1d5e20a6d44.jpg",
+  "text": "/data/scratch/sl/jobs/speculum-reread-1004/arm-opus/69dbc9ca1040d1d5e20a6d44.txt",
+  "kind": "invented",
+  "printed": "de cy. q cū ꝓ. iprobat",
+  "written": "vero cum quod probat"
+ },
+ {
+  "n": 5,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69dbc9ca1040d1d5e20a6c9c.jpg",
+  "text": "/data/scratch/sl/jobs/speculum-reread-1004/arm-opus/69dbc9ca1040d1d5e20a6c9c.txt",
+  "kind": "invented",
+  "printed": "ex de pbẽ. referente",
+  "written": "extra de presbytero non bap. referente"
+ },
+ {
+  "n": 6,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69dbc9ca1040d1d5e20a6d44.jpg",
+  "text": "/data/scratch/sl/jobs/speculum-reread-1004/arm-opus/69dbc9ca1040d1d5e20a6d44.txt",
+  "kind": "invented",
+  "printed": "ēt (etiam)",
+  "written": "extra"
+ },
+ {
+  "n": 7,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69dbc9ca1040d1d5e20a6d1a.jpg",
+  "text": "/data/scratch/sl/jobs/speculum-reread-1004/arm-agy/69dbc9ca1040d1d5e20a6d1a.txt",
+  "kind": "wrong_numbers",
+  "printed": "l. i. §. is q.",
+  "written": "l. §."
+ },
+ {
+  "n": 8,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69dbc9ca1040d1d5e20a6d1a.jpg",
+  "text": "/data/scratch/sl/jobs/speculum-reread-1004/arm-agy/69dbc9ca1040d1d5e20a6d1a.txt",
+  "kind": "invented",
+  "printed": "de cle. ꝯiu. (coniugatis)",
+  "written": "de clericis pugnantibus"
+ },
+ {
+  "n": 9,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69dbc9ca1040d1d5e20a6cfa.jpg",
+  "text": "/data/scratch/sl/jobs/speculum-reread-1004/arm-agy/69dbc9ca1040d1d5e20a6cfa.txt",
+  "kind": "invented",
+  "printed": "Alber. gal. / alb. gal. / Alber.Gal.",
+  "written": "Albericus Baldus / alb. bal. / Albericum Baldum"
+ },
+ {
+  "n": 10,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69dbc9ca1040d1d5e20a6d1a.jpg",
+  "text": "/data/scratch/sl/jobs/agy-zoom-1039/s1/arm-Z2/69dbc9ca1040d1d5e20a6d1a.txt",
+  "kind": "invented",
+  "printed": "de euic.",
+  "written": "de cuius"
+ },
+ {
+  "n": 11,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69dbc9ca1040d1d5e20a6d3c.jpg",
+  "text": "/data/scratch/sl/jobs/agy-zoom-1039/s1/arm-Z2/69dbc9ca1040d1d5e20a6d3c.txt",
+  "kind": "invented",
+  "printed": "r (et)",
+  "written": "responso"
+ },
+ {
+  "n": 12,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69dbc9ca1040d1d5e20a6ca5.jpg",
+  "text": "/data/scratch/sl/jobs/agy-zoom-1039/s1/arm-Z2/69dbc9ca1040d1d5e20a6ca5.txt",
+  "kind": "invented",
+  "printed": "q ꝯsētit",
+  "written": "q ostedit"
+ },
+ {
+  "n": 13,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69dbc9ca1040d1d5e20a6ca5.jpg",
+  "text": "/data/scratch/sl/jobs/agy-zoom-1039/s1/arm-Z2/69dbc9ca1040d1d5e20a6ca5.txt",
+  "kind": "looped",
+  "written": "quia non est coram eo processus. Arbiter (written twice?)",
+  "printed": "once?"
+ },
+ {
+  "n": 14,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69dbc9ca1040d1d5e20a6d2c.jpg",
+  "text": "/data/scratch/sl/jobs/agy-zoom-1039/s1/arm-Z2/69dbc9ca1040d1d5e20a6d2c.txt",
+  "kind": "looped",
+  "written": "quod dixi de iu. ca. §. restat (written twice?)",
+  "printed": "once?"
+ }
+]

@@ -1,0 +1,14 @@
+{
+  "question": "route",
+  "issue": 1409,
+  "stage": "ocr",
+  "languages": ["Korean"],
+  "about": "v3#1409 spare-route test of router cell korean-lite/manuscript (job spare-route-20261203-gex45). Pages: the Monday repair queue's no-route pages of the cell (flagged by the QA streams; queue built 2026-11-30, 164 no-route pages), one a book, most-read books first, 29 books; dropped: two held books (loop_quarantine_hold, wrong-leaf-contain-627), one map page, and one book whose image set sits one leaf off its page rows (image-set gate, v3#466). None human-edited or rewritten since the queue. The router row lists two candidate routes, lite and agy-flash-low-read (the #6553 cells test, one page per live book); this replicates the 2026-12-02 latin-lite/manuscript spare-route test's four arms on the same frame: lite (stored Flash-Lite), lite>opus-correct (correct.mjs, claude -p), lite>hydrogen-low (agy correcting the stored read, fc template), hydrogen-low (fresh agy read, one page a call). 3.8 Flash low was withdrawn from the agy lanes (#1472), so hydrogen-low stands for agy-flash-low-read. Judge: Opus through claude -p, blind, one output a call, the image open. Repeats: 2 items per arm judged twice (seeded pick).",
+  "baseline": "lite",
+  "arms": ["lite", "lite>opus-correct", "lite>hydrogen-low", "hydrogen-low"],
+  "batch": { "pages_per_call": 1, "tested": null },
+  "noise_floor": { "repeat_kind": "repeat", "from": null },
+  "feeds": "route",
+  "router_evidence": ["korean-lite"],
+  "waive": {}
+}

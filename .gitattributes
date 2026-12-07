@@ -13,4 +13,9 @@ scripts/eval/experiments/_series-*.md   merge=union
 # Invariant docs that sessions append incidents to; flagged by
 # scripts/audit/append-only-ledgers.mjs on 2026-10-01 (88% and 82% insertion-only).
 .claude/docs/invariants/measurement-instruments.md  merge=union
+.claude/docs/invariants/alarms-and-probes.md  merge=union
+.claude/docs/invariants/detectors-that-file-issues.md  merge=union
+.claude/docs/invariants/model-as-judge.md  merge=union
+.claude/docs/invariants/ranked-lists-and-counts.md  merge=union
+.claude/docs/invariants/absence-of-a-marker.md  merge=union
 .claude/docs/invariants/language-fields.md          merge=union

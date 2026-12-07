@@ -1,0 +1,596 @@
+{
+ "source": "PostHog EU project 148667 (second round, #822)",
+ "exported": "2026-11-24",
+ "range": {
+  "from": "2026-09-01",
+  "to": "2026-11-24"
+ },
+ "note": "Viewport width (CSS pixels, with the median viewport height) and browser of loads with at least one click, 2026-09-01 to 2026-11-23, main site. \"Mobile\" rows 1440 px and wider are phones asking for the desktop site, or automation.",
+ "viewport": {
+  "query": "select dev, multiIf(w<340,'under 340',w<360,'340-359',w<375,'360-374',w<390,'375-389',w<400,'390-399',w<415,'400-414',w<431,'415-430',w<480,'431-479',w<768,'480-767',w<1024,'768-1023',w<1280,'1024-1279',w<1440,'1280-1439',w<1536,'1440-1535',w<1920,'1536-1919',w<2560,'1920-2559','2560 and over') width, min(w) lo, count() loads_with_click, round(quantile(0.5)(h)) median_height from ( select properties.$session_id sid, argMinIf(properties.$device_type, timestamp, event='$pageview') dev, argMinIf(toInt(properties.$viewport_width), timestamp, event='$pageview') w, argMinIf(toInt(properties.$viewport_height), timestamp, event='$pageview') h, countIf(event='$pageview') pv, countIf(event='$autocapture') clicks from events where properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp >= '2026-09-01' and timestamp < '2026-11-24' and event in ('$pageview','$autocapture') and properties.$session_id is not null group by sid having pv>0 and clicks>0 and w>0) group by dev, width order by dev, lo",
+  "rows": [
+   {
+    "dev": "Desktop",
+    "width": "under 340",
+    "lo": 307,
+    "loads_with_click": 15,
+    "median_height": 604
+   },
+   {
+    "dev": "Desktop",
+    "width": "360-374",
+    "lo": 372,
+    "loads_with_click": 1,
+    "median_height": 231
+   },
+   {
+    "dev": "Desktop",
+    "width": "375-389",
+    "lo": 375,
+    "loads_with_click": 9,
+    "median_height": 619
+   },
+   {
+    "dev": "Desktop",
+    "width": "390-399",
+    "lo": 390,
+    "loads_with_click": 24,
+    "median_height": 647
+   },
+   {
+    "dev": "Desktop",
+    "width": "400-414",
+    "lo": 402,
+    "loads_with_click": 19,
+    "median_height": 660
+   },
+   {
+    "dev": "Desktop",
+    "width": "415-430",
+    "lo": 424,
+    "loads_with_click": 12,
+    "median_height": 727
+   },
+   {
+    "dev": "Desktop",
+    "width": "431-479",
+    "lo": 440,
+    "loads_with_click": 21,
+    "median_height": 748
+   },
+   {
+    "dev": "Desktop",
+    "width": "480-767",
+    "lo": 482,
+    "loads_with_click": 421,
+    "median_height": 703
+   },
+   {
+    "dev": "Desktop",
+    "width": "768-1023",
+    "lo": 768,
+    "loads_with_click": 1013,
+    "median_height": 909
+   },
+   {
+    "dev": "Desktop",
+    "width": "1024-1279",
+    "lo": 1024,
+    "loads_with_click": 2292,
+    "median_height": 715
+   },
+   {
+    "dev": "Desktop",
+    "width": "1280-1439",
+    "lo": 1280,
+    "loads_with_click": 3745,
+    "median_height": 664
+   },
+   {
+    "dev": "Desktop",
+    "width": "1440-1535",
+    "lo": 1440,
+    "loads_with_click": 3207,
+    "median_height": 777
+   },
+   {
+    "dev": "Desktop",
+    "width": "1536-1919",
+    "lo": 1536,
+    "loads_with_click": 7229,
+    "median_height": 916
+   },
+   {
+    "dev": "Desktop",
+    "width": "1920-2559",
+    "lo": 1920,
+    "loads_with_click": 4418,
+    "median_height": 958
+   },
+   {
+    "dev": "Desktop",
+    "width": "2560 and over",
+    "lo": 2560,
+    "loads_with_click": 976,
+    "median_height": 1374
+   },
+   {
+    "dev": "Mobile",
+    "width": "under 340",
+    "lo": 120,
+    "loads_with_click": 465,
+    "median_height": 560
+   },
+   {
+    "dev": "Mobile",
+    "width": "340-359",
+    "lo": 340,
+    "loads_with_click": 143,
+    "median_height": 645
+   },
+   {
+    "dev": "Mobile",
+    "width": "360-374",
+    "lo": 360,
+    "loads_with_click": 2689,
+    "median_height": 668
+   },
+   {
+    "dev": "Mobile",
+    "width": "375-389",
+    "lo": 375,
+    "loads_with_click": 3304,
+    "median_height": 694
+   },
+   {
+    "dev": "Mobile",
+    "width": "390-399",
+    "lo": 390,
+    "loads_with_click": 4802,
+    "median_height": 691
+   },
+   {
+    "dev": "Mobile",
+    "width": "400-414",
+    "lo": 400,
+    "loads_with_click": 4213,
+    "median_height": 718
+   },
+   {
+    "dev": "Mobile",
+    "width": "415-430",
+    "lo": 415,
+    "loads_with_click": 1907,
+    "median_height": 743
+   },
+   {
+    "dev": "Mobile",
+    "width": "431-479",
+    "lo": 432,
+    "loads_with_click": 2056,
+    "median_height": 795
+   },
+   {
+    "dev": "Mobile",
+    "width": "480-767",
+    "lo": 480,
+    "loads_with_click": 241,
+    "median_height": 965
+   },
+   {
+    "dev": "Mobile",
+    "width": "768-1023",
+    "lo": 775,
+    "loads_with_click": 99,
+    "median_height": 1423
+   },
+   {
+    "dev": "Mobile",
+    "width": "1024-1279",
+    "lo": 1024,
+    "loads_with_click": 6,
+    "median_height": 939
+   },
+   {
+    "dev": "Mobile",
+    "width": "1280-1439",
+    "lo": 1280,
+    "loads_with_click": 4,
+    "median_height": 1587
+   },
+   {
+    "dev": "Mobile",
+    "width": "1440-1535",
+    "lo": 1440,
+    "loads_with_click": 39,
+    "median_height": 2536
+   },
+   {
+    "dev": "Mobile",
+    "width": "1536-1919",
+    "lo": 1536,
+    "loads_with_click": 278,
+    "median_height": 1200
+   },
+   {
+    "dev": "Tablet",
+    "width": "375-389",
+    "lo": 375,
+    "loads_with_click": 9,
+    "median_height": 544
+   },
+   {
+    "dev": "Tablet",
+    "width": "390-399",
+    "lo": 390,
+    "loads_with_click": 2,
+    "median_height": 678
+   },
+   {
+    "dev": "Tablet",
+    "width": "400-414",
+    "lo": 402,
+    "loads_with_click": 1,
+    "median_height": 498
+   },
+   {
+    "dev": "Tablet",
+    "width": "431-479",
+    "lo": 443,
+    "loads_with_click": 1,
+    "median_height": 794
+   },
+   {
+    "dev": "Tablet",
+    "width": "480-767",
+    "lo": 540,
+    "loads_with_click": 210,
+    "median_height": 945
+   },
+   {
+    "dev": "Tablet",
+    "width": "768-1023",
+    "lo": 768,
+    "loads_with_click": 154,
+    "median_height": 1062
+   },
+   {
+    "dev": "Tablet",
+    "width": "1024-1279",
+    "lo": 1024,
+    "loads_with_click": 123,
+    "median_height": 687
+   },
+   {
+    "dev": "Tablet",
+    "width": "1280-1439",
+    "lo": 1280,
+    "loads_with_click": 98,
+    "median_height": 836
+   },
+   {
+    "dev": "Tablet",
+    "width": "1440-1535",
+    "lo": 1440,
+    "loads_with_click": 1,
+    "median_height": 766
+   },
+   {
+    "dev": "Tablet",
+    "width": "1536-1919",
+    "lo": 1590,
+    "loads_with_click": 4,
+    "median_height": 1016
+   },
+   {
+    "dev": "Tablet",
+    "width": "1920-2559",
+    "lo": 1973,
+    "loads_with_click": 3,
+    "median_height": 1077
+   }
+  ]
+ },
+ "browser": {
+  "query": "select dev, os, br, count() loads_with_click from (select properties.$session_id sid, argMinIf(properties.$device_type, timestamp, event='$pageview') dev, argMinIf(properties.$os, timestamp, event='$pageview') os, argMinIf(properties.$browser, timestamp, event='$pageview') br, countIf(event='$pageview') pv, countIf(event='$autocapture') clicks from events where properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp >= '2026-09-01' and timestamp < '2026-11-24' and event in ('$pageview','$autocapture') and properties.$session_id is not null group by sid having pv>0 and clicks>0) group by dev, os, br order by loads_with_click desc limit 40",
+  "rows": [
+   {
+    "dev": "Desktop",
+    "os": "Windows",
+    "br": "Chrome",
+    "loads_with_click": 11559
+   },
+   {
+    "dev": "Mobile",
+    "os": "Android",
+    "br": "Chrome",
+    "loads_with_click": 9342
+   },
+   {
+    "dev": "Mobile",
+    "os": "iOS",
+    "br": "Mobile Safari",
+    "loads_with_click": 8152
+   },
+   {
+    "dev": "Desktop",
+    "os": "Mac OS X",
+    "br": "Chrome",
+    "loads_with_click": 3796
+   },
+   {
+    "dev": "Desktop",
+    "os": "Windows",
+    "br": "Microsoft Edge",
+    "loads_with_click": 2827
+   },
+   {
+    "dev": "Desktop",
+    "os": "Mac OS X",
+    "br": "Safari",
+    "loads_with_click": 2554
+   },
+   {
+    "dev": "Mobile",
+    "os": "iOS",
+    "br": "Chrome iOS",
+    "loads_with_click": 1397
+   },
+   {
+    "dev": "Desktop",
+    "os": "Windows",
+    "br": "Firefox",
+    "loads_with_click": 754
+   },
+   {
+    "dev": "Mobile",
+    "os": "Android",
+    "br": "Samsung Internet",
+    "loads_with_click": 727
+   },
+   {
+    "dev": "Desktop",
+    "os": "Linux",
+    "br": "Chrome",
+    "loads_with_click": 499
+   },
+   {
+    "dev": "Desktop",
+    "os": "Windows",
+    "br": "Yandex",
+    "loads_with_click": 415
+   },
+   {
+    "dev": "Tablet",
+    "os": "Android",
+    "br": "Chrome",
+    "loads_with_click": 286
+   },
+   {
+    "dev": "Desktop",
+    "os": "Mac OS X",
+    "br": "Firefox",
+    "loads_with_click": 239
+   },
+   {
+    "dev": "Mobile",
+    "os": "Android",
+    "br": "Firefox",
+    "loads_with_click": 190
+   },
+   {
+    "dev": "Desktop",
+    "os": "Linux",
+    "br": "Firefox",
+    "loads_with_click": 172
+   },
+   {
+    "dev": "Tablet",
+    "os": "iOS",
+    "br": "Chrome iOS",
+    "loads_with_click": 147
+   },
+   {
+    "dev": "Desktop",
+    "os": "Windows",
+    "br": "Opera",
+    "loads_with_click": 139
+   },
+   {
+    "dev": "Mobile",
+    "os": "Android",
+    "br": "Yandex",
+    "loads_with_click": 113
+   },
+   {
+    "dev": "Desktop",
+    "os": "Chrome OS",
+    "br": "Chrome",
+    "loads_with_click": 112
+   },
+   {
+    "dev": "Tablet",
+    "os": "iOS",
+    "br": "Mobile Safari",
+    "loads_with_click": 106
+   },
+   {
+    "dev": "Mobile",
+    "os": "iOS",
+    "br": "Yandex",
+    "loads_with_click": 86
+   },
+   {
+    "dev": "Mobile",
+    "os": "iOS",
+    "br": "Firefox iOS",
+    "loads_with_click": 82
+   },
+   {
+    "dev": "Mobile",
+    "os": "iOS",
+    "br": "Facebook Mobile",
+    "loads_with_click": 81
+   },
+   {
+    "dev": "Mobile",
+    "os": "Android",
+    "br": "Opera",
+    "loads_with_click": 70
+   },
+   {
+    "dev": "Tablet",
+    "os": "Android",
+    "br": "Samsung Internet",
+    "loads_with_click": 41
+   },
+   {
+    "dev": "Desktop",
+    "os": "Windows",
+    "br": "Claude",
+    "loads_with_click": 40
+   },
+   {
+    "dev": "Desktop",
+    "os": "Mac OS X",
+    "br": "Microsoft Edge",
+    "loads_with_click": 38
+   },
+   {
+    "dev": "Desktop",
+    "os": "Mac OS X",
+    "br": "Yandex",
+    "loads_with_click": 35
+   },
+   {
+    "dev": "Desktop",
+    "os": "Mac OS X",
+    "br": "Opera",
+    "loads_with_click": 33
+   },
+   {
+    "dev": "Desktop",
+    "os": null,
+    "br": "Firefox",
+    "loads_with_click": 32
+   },
+   {
+    "dev": "Desktop",
+    "os": "Windows",
+    "br": "Brave",
+    "loads_with_click": 30
+   },
+   {
+    "dev": "Desktop",
+    "os": "Mac OS X",
+    "br": "Claude",
+    "loads_with_click": 29
+   },
+   {
+    "dev": "Desktop",
+    "os": "Linux",
+    "br": "Samsung Internet",
+    "loads_with_click": 27
+   },
+   {
+    "dev": "Desktop",
+    "os": "Windows",
+    "br": "Whale",
+    "loads_with_click": 19
+   },
+   {
+    "dev": "Desktop",
+    "os": "Linux",
+    "br": "Microsoft Edge",
+    "loads_with_click": 15
+   },
+   {
+    "dev": "Desktop",
+    "os": "Mac OS X",
+    "br": "Brave",
+    "loads_with_click": 14
+   },
+   {
+    "dev": "Desktop",
+    "os": "Linux",
+    "br": "Opera",
+    "loads_with_click": 10
+   },
+   {
+    "dev": "Tablet",
+    "os": "Android",
+    "br": "Opera",
+    "loads_with_click": 8
+   },
+   {
+    "dev": "Desktop",
+    "os": "Mac OS X",
+    "br": "Chrome iOS",
+    "loads_with_click": 8
+   },
+   {
+    "dev": "Tablet",
+    "os": "iOS",
+    "br": "Facebook Mobile",
+    "loads_with_click": 6
+   }
+  ]
+ },
+ "device_all_loads": {
+  "query": "select dev, (dev='Mobile' or ref not in ('$direct','sourcelibrary.org','www.sourcelibrary.org') or utm!='') rl, count() loads, countIf(clicks>0) clicked, quantile(0.5)(secs) med_secs from (select properties.$session_id sid, argMinIf(lower(substring(coalesce(properties.$browser_language,''),1,2)), timestamp, event='$pageview') lang, argMinIf(properties.$device_type, timestamp, event='$pageview') dev, argMinIf(coalesce(properties.$geoip_country_code,''), timestamp, event='$pageview') cc, argMinIf(properties.$referring_domain, timestamp, event='$pageview') ref, argMinIf(extract(properties.$current_url, '[?&]utm_source=([A-Za-z0-9_.-]+)'), timestamp, event='$pageview') utm, argMinIf(properties.$pathname, timestamp, event='$pageview') path, countIf(event='$pageview') pv, countIf(event='$autocapture') clicks, least(dateDiff('second', min(timestamp), max(timestamp)), 1800) secs from events where properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp >= '2026-09-01' and timestamp < '2026-11-24' and event in ('$pageview','$autocapture','$pageleave','$rageclick') and properties.$session_id is not null group by sid having pv>0) group by dev, rl order by loads desc",
+  "rows": [
+   {
+    "dev": "Desktop",
+    "rl": 0,
+    "loads": 315528,
+    "clicked": 17027,
+    "med_secs": 0
+   },
+   {
+    "dev": "Mobile",
+    "rl": 1,
+    "loads": 44046,
+    "clicked": 20256,
+    "med_secs": 7
+   },
+   {
+    "dev": "Desktop",
+    "rl": 1,
+    "loads": 11560,
+    "clicked": 6380,
+    "med_secs": 25
+   },
+   {
+    "dev": "Tablet",
+    "rl": 0,
+    "loads": 682,
+    "clicked": 369,
+    "med_secs": 20
+   },
+   {
+    "dev": "Tablet",
+    "rl": 1,
+    "loads": 420,
+    "clicked": 237,
+    "med_secs": 14
+   }
+  ]
+ },
+ "mongo_cross_check": {
+  "note": "analytics_pageviews 2026-11-01 to 2026-11-23, phone or referred, referred desktop Linux left out (the rule from #808). Pageviews, which count page turns.",
+  "rows": [
+   {
+    "device": "tablet",
+    "pageviews": 2635
+   },
+   {
+    "device": "phone",
+    "pageviews": 186733
+   },
+   {
+    "device": "desktop",
+    "pageviews": 38547
+   }
+  ]
+ }
+}

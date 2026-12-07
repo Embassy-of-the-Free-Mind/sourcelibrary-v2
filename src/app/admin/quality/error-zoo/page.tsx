@@ -82,7 +82,7 @@ export default function ErrorZooPage() {
       </header>
 
       <section className="grid gap-2">
-        <h2 className="text-base font-semibold text-stone-900">Public map: severe defects per 1,000 words, two random draws pooled</h2>
+        <h2 className="text-base font-semibold text-stone-900">Public map: severe defects per 1,000 words, the weekly random audit and the book check pooled</h2>
         <p className="text-sm text-stone-600">
           The view on /quality. Weekly audit (findings rated serious; {fmt(zoo.defects.n_weekly)} pages) plus paired-fifths-check
           (defects rated misleads or wrong text; {fmt(zoo.defects.n_fifths)} pages), {fmt(zoo.defects.n_books)} books, {fmt(zoo.defects.words)} words.

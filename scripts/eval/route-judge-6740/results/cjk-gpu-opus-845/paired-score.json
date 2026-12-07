@@ -1,0 +1,735 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "route",
+  "issue": 845,
+  "stage": "ocr",
+  "languages": [
+   "Korean",
+   "Japanese"
+  ],
+  "baseline": null,
+  "arms": [
+   "base-p",
+   "base-n",
+   "n-full",
+   "n-opus",
+   "p-opus",
+   "pL-opus",
+   "p-agy"
+  ],
+  "arm_names_sealed": {
+   "base-p": "cjk-gpu-cell-845 arm-p, reused unchanged (its ids, texts and Opus verdicts): PaddleOCR-VL-1.6 layout-off draft on the 2744 px leaf, corrected by agy gemini-3.8-flash-low with the 7567 GPU-correct prompt",
+   "base-n": "cjk-gpu-cell-845 arm-n, reused unchanged: NDL Koten OCR v3 on the 2744 px leaf (42% of source resolution), envelope(raw,'manuscript')",
+   "n-full": "NDL Koten OCR v3, same commit and models, on the FULL-resolution leaf (~6500 px tall), envelope(raw,'manuscript'), no correction",
+   "n-opus": "n-full draft, corrected by Opus (sealed claude -p, subscription) with prompts/jms-opus.txt; images: full-res leaf + four 2x2 tiles",
+   "p-opus": "PaddleOCR-VL-1.6 layout-off draft on the full-res text-block crop (facing-leaf column cropped out), corrected by Opus with prompts/kor-opus.txt or jpr-opus.txt; images: crop + 2x2 tiles",
+   "pL-opus": "PaddleOCR-VL-1.6 layout-ON draft on the same crop (Japanese print only), corrected by Opus with prompts/jpr-opus.txt",
+   "p-agy": "the p-opus draft on the same crop, corrected by the OLD corrector (agy gemini-3.8-flash-low, 7567 GPU-correct prompt): separates the input-prep effect from the corrector effect"
+  },
+  "cells": {
+   "kor": "Korean print before 1600 (hanmun)",
+   "jms": "Japanese manuscript 1450-1649",
+   "jpr": "Japanese print 1450-1649"
+  },
+  "unit": "one LEAF per book, the cjk-gpu-cell-845 draw (same pages); the judge sees the cjk-gpu-cell-845 leaf image for every arm",
+  "judges": {
+   "opus": "claude -p --model opus, judge.mjs judgePrompt (sealed, Read only)",
+   "gemini": "agy gemini-3.8-flash-low, the same judgePrompt, sealed workspace (bin/gemini-judge.mjs): second judge because reader/corrector and judge are both Opus"
+  },
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": null
+  },
+  "feeds": "route",
+  "router_evidence": "none yet: no CJK cell in ocr-routing-table.json router_cells; a passing cell adds one",
+  "gate": "No stored text on these pages (new imports): harms (rules.json hard_floor, no invented page) and acceptance hold P(acc>=0.8)>=0.9 under Beta(1+k,1+n-k), on the Opus judge; the Gemini judge must not contradict it.",
+  "waive": {
+   "baseline": "new imports with no stored text: no live route to pair against; base-p/base-n are the cell-845 arms on the same pages and are compared as context"
+  }
+ },
+ "judges": {
+  "gemini": {
+   "cells": {
+    "kor": {
+     "routes": {
+      "base-p": {
+       "n": 23,
+       "books": 23,
+       "unjudged": 0,
+       "accept": "6/23",
+       "accept_wilson": [
+        0.125,
+        0.465
+       ],
+       "accept_by_book": [
+        0.087,
+        0.435
+       ],
+       "wrong_text_pages": "17/23",
+       "wrong_text_wilson": [
+        0.535,
+        0.875
+       ],
+       "fidelity_mean": 3.61,
+       "counts": true,
+       "words": 600,
+       "misleads_per_1k": 56.67,
+       "wrong_text_per_1k": 88.33
+      },
+      "p-opus": {
+       "n": 22,
+       "books": 22,
+       "unjudged": 1,
+       "accept": "8/22",
+       "accept_wilson": [
+        0.197,
+        0.57
+       ],
+       "accept_by_book": [
+        0.182,
+        0.591
+       ],
+       "wrong_text_pages": "14/22",
+       "wrong_text_wilson": [
+        0.43,
+        0.803
+       ],
+       "fidelity_mean": 3.73,
+       "counts": true,
+       "words": 1297,
+       "misleads_per_1k": 16.19,
+       "wrong_text_per_1k": 34.7
+      },
+      "p-agy": {
+       "n": 23,
+       "books": 23,
+       "unjudged": 0,
+       "accept": "6/23",
+       "accept_wilson": [
+        0.125,
+        0.465
+       ],
+       "accept_by_book": [
+        0.087,
+        0.435
+       ],
+       "wrong_text_pages": "17/23",
+       "wrong_text_wilson": [
+        0.535,
+        0.875
+       ],
+       "fidelity_mean": 3.52,
+       "counts": true,
+       "words": 604,
+       "misleads_per_1k": 44.7,
+       "wrong_text_per_1k": 86.09
+      }
+     },
+     "controls": {
+      "base-p": {
+       "n": 1,
+       "passed": true
+      },
+      "p-opus": {
+       "n": 1,
+       "passed": true
+      },
+      "p-agy": {
+       "n": 1,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 4,
+      "accept_flips": "1/4",
+      "flip_rate": 0.25,
+      "fidelity_abs_diff": 0.5
+     },
+     "against_baseline": {}
+    },
+    "jms": {
+     "routes": {
+      "base-n": {
+       "n": 23,
+       "books": 23,
+       "unjudged": 0,
+       "accept": "0/23",
+       "accept_wilson": [
+        0,
+        0.143
+       ],
+       "accept_by_book": [
+        0,
+        0
+       ],
+       "wrong_text_pages": "23/23",
+       "wrong_text_wilson": [
+        0.857,
+        1
+       ],
+       "fidelity_mean": 2.35,
+       "counts": true,
+       "words": 406,
+       "misleads_per_1k": 113.3,
+       "wrong_text_per_1k": 384.24
+      },
+      "n-full": {
+       "n": 23,
+       "books": 23,
+       "unjudged": 0,
+       "accept": "0/23",
+       "accept_wilson": [
+        0,
+        0.143
+       ],
+       "accept_by_book": [
+        0,
+        0
+       ],
+       "wrong_text_pages": "23/23",
+       "wrong_text_wilson": [
+        0.857,
+        1
+       ],
+       "fidelity_mean": 2.22,
+       "counts": true,
+       "words": 406,
+       "misleads_per_1k": 98.52,
+       "wrong_text_per_1k": 381.77
+      },
+      "n-opus": {
+       "n": 23,
+       "books": 23,
+       "unjudged": 0,
+       "accept": "4/23",
+       "accept_wilson": [
+        0.07,
+        0.371
+       ],
+       "accept_by_book": [
+        0.043,
+        0.348
+       ],
+       "wrong_text_pages": "19/23",
+       "wrong_text_wilson": [
+        0.629,
+        0.93
+       ],
+       "fidelity_mean": 3.04,
+       "counts": true,
+       "words": 1575,
+       "misleads_per_1k": 19.68,
+       "wrong_text_per_1k": 65.4
+      }
+     },
+     "controls": {
+      "base-n": {
+       "n": 1,
+       "passed": true
+      },
+      "n-full": {
+       "n": 1,
+       "passed": true
+      },
+      "n-opus": {
+       "n": 1,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 4,
+      "accept_flips": "0/4",
+      "flip_rate": 0,
+      "fidelity_abs_diff": 0
+     },
+     "against_baseline": {}
+    },
+    "jpr": {
+     "routes": {
+      "base-p": {
+       "n": 15,
+       "books": 15,
+       "unjudged": 0,
+       "accept": "2/15",
+       "accept_wilson": [
+        0.037,
+        0.379
+       ],
+       "accept_by_book": [
+        0,
+        0.333
+       ],
+       "wrong_text_pages": "12/15",
+       "wrong_text_wilson": [
+        0.548,
+        0.93
+       ],
+       "fidelity_mean": 3,
+       "counts": true,
+       "words": 913,
+       "misleads_per_1k": 32.86,
+       "wrong_text_per_1k": 66.81
+      },
+      "p-opus": {
+       "n": 14,
+       "books": 14,
+       "unjudged": 0,
+       "accept": "2/14",
+       "accept_wilson": [
+        0.04,
+        0.399
+       ],
+       "accept_by_book": [
+        0,
+        0.357
+       ],
+       "wrong_text_pages": "12/14",
+       "wrong_text_wilson": [
+        0.601,
+        0.96
+       ],
+       "fidelity_mean": 3.14,
+       "counts": true,
+       "words": 1291,
+       "misleads_per_1k": 21.69,
+       "wrong_text_per_1k": 31.76
+      },
+      "pL-opus": {
+       "n": 15,
+       "books": 15,
+       "unjudged": 0,
+       "accept": "4/15",
+       "accept_wilson": [
+        0.109,
+        0.52
+       ],
+       "accept_by_book": [
+        0.067,
+        0.533
+       ],
+       "wrong_text_pages": "11/15",
+       "wrong_text_wilson": [
+        0.48,
+        0.891
+       ],
+       "fidelity_mean": 3.47,
+       "counts": true,
+       "words": 1615,
+       "misleads_per_1k": 13,
+       "wrong_text_per_1k": 34.67
+      },
+      "p-agy": {
+       "n": 13,
+       "books": 13,
+       "unjudged": 1,
+       "accept": "2/13",
+       "accept_wilson": [
+        0.043,
+        0.422
+       ],
+       "accept_by_book": [
+        0,
+        0.385
+       ],
+       "wrong_text_pages": "11/13",
+       "wrong_text_wilson": [
+        0.578,
+        0.957
+       ],
+       "fidelity_mean": 3,
+       "counts": true,
+       "words": 1016,
+       "misleads_per_1k": 21.65,
+       "wrong_text_per_1k": 45.28
+      }
+     },
+     "controls": {
+      "base-p": {
+       "n": 1,
+       "passed": true
+      },
+      "p-opus": {
+       "n": 1,
+       "passed": true
+      },
+      "pL-opus": {
+       "n": 1,
+       "passed": true
+      },
+      "p-agy": {
+       "n": 1,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 5,
+      "accept_flips": "1/5",
+      "flip_rate": 0.2,
+      "fidelity_abs_diff": 0.2
+     },
+     "against_baseline": {}
+    }
+   }
+  },
+  "opus": {
+   "cells": {
+    "kor": {
+     "routes": {
+      "base-p": {
+       "n": 23,
+       "books": 23,
+       "unjudged": 0,
+       "accept": "16/23",
+       "accept_wilson": [
+        0.491,
+        0.844
+       ],
+       "accept_by_book": [
+        0.522,
+        0.87
+       ],
+       "wrong_text_pages": "4/23",
+       "wrong_text_wilson": [
+        0.07,
+        0.371
+       ],
+       "fidelity_mean": 4.17,
+       "counts": true,
+       "words": 600,
+       "misleads_per_1k": 35,
+       "wrong_text_per_1k": 11.67
+      },
+      "p-opus": {
+       "n": 23,
+       "books": 23,
+       "unjudged": 0,
+       "accept": "17/23",
+       "accept_wilson": [
+        0.535,
+        0.875
+       ],
+       "accept_by_book": [
+        0.565,
+        0.913
+       ],
+       "wrong_text_pages": "6/23",
+       "wrong_text_wilson": [
+        0.125,
+        0.465
+       ],
+       "fidelity_mean": 4.48,
+       "counts": true,
+       "words": 1327,
+       "misleads_per_1k": 5.28,
+       "wrong_text_per_1k": 6.78
+      },
+      "p-agy": {
+       "n": 23,
+       "books": 23,
+       "unjudged": 0,
+       "accept": "12/23",
+       "accept_wilson": [
+        0.33,
+        0.708
+       ],
+       "accept_by_book": [
+        0.304,
+        0.696
+       ],
+       "wrong_text_pages": "8/23",
+       "wrong_text_wilson": [
+        0.188,
+        0.551
+       ],
+       "fidelity_mean": 4.17,
+       "counts": true,
+       "words": 604,
+       "misleads_per_1k": 29.8,
+       "wrong_text_per_1k": 23.18
+      }
+     },
+     "controls": {
+      "base-p": {
+       "n": 1,
+       "passed": true
+      },
+      "p-opus": {
+       "n": 1,
+       "passed": true
+      },
+      "p-agy": {
+       "n": 1,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 4,
+      "accept_flips": "2/4",
+      "flip_rate": 0.5,
+      "fidelity_abs_diff": 0
+     },
+     "against_baseline": {}
+    },
+    "jms": {
+     "routes": {
+      "base-n": {
+       "n": 23,
+       "books": 23,
+       "unjudged": 0,
+       "accept": "0/23",
+       "accept_wilson": [
+        0,
+        0.143
+       ],
+       "accept_by_book": [
+        0,
+        0
+       ],
+       "wrong_text_pages": "22/23",
+       "wrong_text_wilson": [
+        0.79,
+        0.992
+       ],
+       "fidelity_mean": 2.43,
+       "counts": true,
+       "words": 406,
+       "misleads_per_1k": 243.84,
+       "wrong_text_per_1k": 251.23
+      },
+      "n-full": {
+       "n": 23,
+       "books": 23,
+       "unjudged": 0,
+       "accept": "0/23",
+       "accept_wilson": [
+        0,
+        0.143
+       ],
+       "accept_by_book": [
+        0,
+        0
+       ],
+       "wrong_text_pages": "21/23",
+       "wrong_text_wilson": [
+        0.732,
+        0.976
+       ],
+       "fidelity_mean": 2.48,
+       "counts": true,
+       "words": 406,
+       "misleads_per_1k": 253.69,
+       "wrong_text_per_1k": 236.45
+      },
+      "n-opus": {
+       "n": 23,
+       "books": 23,
+       "unjudged": 0,
+       "accept": "15/23",
+       "accept_wilson": [
+        0.449,
+        0.812
+       ],
+       "accept_by_book": [
+        0.478,
+        0.826
+       ],
+       "wrong_text_pages": "4/23",
+       "wrong_text_wilson": [
+        0.07,
+        0.371
+       ],
+       "fidelity_mean": 3.83,
+       "counts": true,
+       "words": 1575,
+       "misleads_per_1k": 18.41,
+       "wrong_text_per_1k": 4.44
+      }
+     },
+     "controls": {
+      "base-n": {
+       "n": 1,
+       "passed": true
+      },
+      "n-full": {
+       "n": 1,
+       "passed": true
+      },
+      "n-opus": {
+       "n": 1,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 4,
+      "accept_flips": "0/4",
+      "flip_rate": 0,
+      "fidelity_abs_diff": 0
+     },
+     "against_baseline": {}
+    },
+    "jpr": {
+     "routes": {
+      "base-p": {
+       "n": 15,
+       "books": 15,
+       "unjudged": 0,
+       "accept": "5/15",
+       "accept_wilson": [
+        0.152,
+        0.583
+       ],
+       "accept_by_book": [
+        0.133,
+        0.6
+       ],
+       "wrong_text_pages": "7/15",
+       "wrong_text_wilson": [
+        0.248,
+        0.699
+       ],
+       "fidelity_mean": 3.47,
+       "counts": true,
+       "words": 913,
+       "misleads_per_1k": 46,
+       "wrong_text_per_1k": 40.53
+      },
+      "p-opus": {
+       "n": 14,
+       "books": 14,
+       "unjudged": 0,
+       "accept": "9/14",
+       "accept_wilson": [
+        0.388,
+        0.837
+       ],
+       "accept_by_book": [
+        0.357,
+        0.857
+       ],
+       "wrong_text_pages": "2/14",
+       "wrong_text_wilson": [
+        0.04,
+        0.399
+       ],
+       "fidelity_mean": 4.14,
+       "counts": true,
+       "words": 1291,
+       "misleads_per_1k": 8.52,
+       "wrong_text_per_1k": 3.1
+      },
+      "pL-opus": {
+       "n": 15,
+       "books": 15,
+       "unjudged": 0,
+       "accept": "14/15",
+       "accept_wilson": [
+        0.702,
+        0.988
+       ],
+       "accept_by_book": [
+        0.8,
+        1
+       ],
+       "wrong_text_pages": "1/15",
+       "wrong_text_wilson": [
+        0.012,
+        0.298
+       ],
+       "fidelity_mean": 4.33,
+       "counts": true,
+       "words": 1615,
+       "misleads_per_1k": 2.48,
+       "wrong_text_per_1k": 0.62
+      },
+      "p-agy": {
+       "n": 14,
+       "books": 14,
+       "unjudged": 0,
+       "accept": "5/14",
+       "accept_wilson": [
+        0.163,
+        0.612
+       ],
+       "accept_by_book": [
+        0.143,
+        0.643
+       ],
+       "wrong_text_pages": "6/14",
+       "wrong_text_wilson": [
+        0.214,
+        0.674
+       ],
+       "fidelity_mean": 3.36,
+       "counts": true,
+       "words": 1039,
+       "misleads_per_1k": 28.87,
+       "wrong_text_per_1k": 26.95
+      }
+     },
+     "controls": {
+      "base-p": {
+       "n": 1,
+       "passed": true
+      },
+      "p-opus": {
+       "n": 1,
+       "passed": true
+      },
+      "pL-opus": {
+       "n": 1,
+       "passed": true
+      },
+      "p-agy": {
+       "n": 1,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 5,
+      "accept_flips": "0/5",
+      "flip_rate": 0,
+      "fidelity_abs_diff": 0.2
+     },
+     "against_baseline": {}
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "10 arm(s), one page per book each",
+   "waived": false
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque, packet fields carry no arm name",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "controls for all 10 arm(s)",
+   "waived": false
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "13 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

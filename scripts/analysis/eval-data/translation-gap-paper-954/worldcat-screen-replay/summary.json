@@ -1,0 +1,75 @@
+{
+ "issue": [
+  954,
+  1217
+ ],
+ "works": 1340,
+ "records": 50812,
+ "truncation": {
+  "cut_chars": 12000,
+  "works_cut": 406,
+  "records_never_shown": 12273,
+  "share_records_never_shown": 0.2415374321026529,
+  "works_cut_by_role": {
+   "control": 75,
+   "negative": 331
+  },
+  "rule_kept_records_past_cut": 7169,
+  "works_with_rule_kept_past_cut": 355,
+  "controls_missed_with_rule_kept_past_cut": [
+   "DU293",
+   "DU622",
+   "DU701",
+   "DU888",
+   "FR065",
+   "FR496",
+   "FR647",
+   "FR718",
+   "G195",
+   "G368",
+   "G369",
+   "G692",
+   "SP778"
+  ]
+ },
+ "rule_filter": {
+  "records_kept": 25421,
+  "share_kept": 0.5002952058568843,
+  "works_with_any_kept": 985,
+  "works_with_records": 1099,
+  "translated_verdicts": 90,
+  "translated_truth_kept": 85,
+  "lost": [
+   {
+    "key": "GE193",
+    "truth": "1064697945",
+    "title": "Cathechismvs that is to say, a shorte instruction into Christian religion for the synguler commoditie and profyte of childre[n] and yong people"
+   },
+   {
+    "key": "G614",
+    "truth": "837261121",
+    "title": "The art or crafte of rhetoryke"
+   },
+   {
+    "key": "FR458",
+    "truth": "173822091",
+    "title": "The sources of Catholic dogma"
+   },
+   {
+    "key": "FR683",
+    "truth": "1066547694",
+    "title": "The forme of prayers and ministration of the sacraments &c. vsed in the English church at Geneua : approued and receiued by the Churche of Scotland. Whereunto besydes that was in the former bokes, are also added sondrie other prayers, with the whole psalmes of Dauid in English meter"
+   },
+   {
+    "key": "G234",
+    "truth": "1090814007",
+    "title": "Pastoral poetry of the English Renaissance : an anthology"
+   }
+  ],
+  "screen_hits": 2165,
+  "screen_hits_kept": 1907,
+  "uncertain_works": 16,
+  "uncertain_with_a_hit_kept": 13,
+  "anonymous_works": 337
+ }
+}

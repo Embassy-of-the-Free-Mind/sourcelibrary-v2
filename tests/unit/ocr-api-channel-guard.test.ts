@@ -1,7 +1,7 @@
 /**
  * The channel rule for OCR (#7075), as of 2026-11-06: NO model is sent to the paid Gemini API for OCR.
  * Every book reads through the agy CLI lane on the subscription, a book the router labels flash-lite
- * included (cli-ocr-lane.mjs CLI_MODEL_FOR maps lite and Flash to gemini-3.8-flash-low), and a book whose
+ * included (cli-ocr-lane.mjs CLI_MODEL_FOR maps lite and Flash to the agy bulk model, gemini-4-hydrogen-low since v3 #1472), and a book whose
  * lane has no quota waits; it never falls through to the API.
  *
  * Derek, 2026-10-08 (only lite on the API), DECIDED 2026-10-10 ("Only via the CLI lane, no API"), then
@@ -26,6 +26,7 @@ import {
   CLI_FLASH_OCR_HOLD, FLASH_OCR_FROM, OCR_MODEL_LITE, OCR_MODEL_FLASH,
 } from '../../scripts/lib/ocr-routing.mjs';
 import { CLI_MODEL_FOR } from '../../scripts/batch/cli-ocr-lane.mjs';
+import { AGY_BULK_DEFAULT } from '../../scripts/lib/agy-bulk-model.mjs';
 
 const ROOT = path.resolve(__dirname, '../..');
 const read = (rel: string) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -72,7 +73,7 @@ describe('the router never answers the API channel, and the CLI lane can read ev
         const lane = ocrLaneForBook(book, { liteOnly });
         expect([book, lane.channel]).toEqual([book, 'cli']);
         expect(apiOcrModelForBook(book, { liteOnly })).toBeNull();
-        expect([book, lane.model, CLI_MODEL_FOR[lane.model]]).toEqual([book, lane.model, 'gemini-3.8-flash-low']);
+        expect([book, lane.model, CLI_MODEL_FOR[lane.model]]).toEqual([book, lane.model, AGY_BULK_DEFAULT]);
         if (lane.model === OCR_MODEL_LITE) lite++;
       }
       // The 2026-11-06 case: a hidden new Latin import is on the agy lane, not paid lite.

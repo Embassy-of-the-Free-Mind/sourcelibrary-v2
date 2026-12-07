@@ -64,6 +64,10 @@
  *                         opened the images and the English is not what is on the leaf (#6048);
  *                         needs --book, --evidence="…" and a pipeline hold on the book, see BY_EYE
  *   … --issue=N           with --by-eye-pages: the issue that carries the by-eye notes
+ *   … --by-check=<method_id>:<run_id>  with --by-eye-pages: the pages were named by a lane's check against the image
+ *                         (a recorded `wrong_page` finding, v3#627), not by a person. Reason `wrong_leaf_by_check`,
+ *                         sweep `withhold-by-check`; human-edited English is never taken. Called by
+ *                         scripts/lib/wrong-leaf-containment.mjs; see BY_CHECK
  *   … --limit=N           stop after N books (dry-run sizing)
  *   … --report=PATH
  *   … --skip-supabase-mirror   don't re-sync the Supabase `pages` mirror per book
@@ -83,6 +87,7 @@ import {
 import { isHeld } from '../lib/pipeline-hold.mjs';
 import { splitAnnotations } from '../lib/annotation-layer.mjs';
 import { recordSweepAction } from '../lib/sweep-log.mjs';
+import { isHumanEditedField } from '../lib/page-text-writer.mjs';
 
 const ARG = (n, d) => process.argv.find((a) => a.startsWith(`${n}=`))?.split('=').slice(1).join('=') ?? d;
 const APPLY = process.argv.includes('--apply');
@@ -140,6 +145,17 @@ const BY_EYE_ALL = BY_EYE_RAW === 'all';
 const BY_EYE = BY_EYE_RAW === null || BY_EYE_ALL ? null
   : new Set(BY_EYE_RAW.split(',').map((n) => n.trim()).filter(Boolean).map(Number));
 const EVIDENCE = ARG('--evidence', null);
+/**
+ * BY CHECK (v3#627): the same page-list path, but the verdict is a lane's recorded check, not a person's eye. A
+ * separate reason so a count of what PEOPLE contained stays one, and a restore can undo one cause alone
+ * (`restore-withheld-translation.mjs --reason=wrong_leaf_by_check`). The hold is still required.
+ */
+const BY_CHECK = ARG('--by-check', null);
+if (BY_CHECK !== null && (BY_EYE_RAW === null || BY_EYE_RAW === 'all' || !/^[a-z0-9-]+:\S+$/.test(BY_CHECK))) {
+  console.error('--by-check=<method_id>:<run_id> needs --by-eye-pages with a list of page numbers (never `all`).');
+  process.exit(2);
+}
+const NAMED_REASON = BY_CHECK ? WITHHOLD_REASONS.WRONG_LEAF_BY_CHECK : WITHHOLD_REASONS.INVENTED_BY_EYE;
 const ISSUE = Number(ARG('--issue', '0')) || null;
 if (BY_EYE_RAW !== null) {
   const bad = BY_EYE && (!BY_EYE.size || [...BY_EYE].some((n) => !Number.isInteger(n)));
@@ -150,7 +166,9 @@ if (BY_EYE_RAW !== null) {
   }
 }
 // A placeholder (`[Blank page]`) is not English anyone invented; `all` leaves it where it is.
-const byEyeNamed = (p) => (BY_EYE_ALL || (BY_EYE !== null && BY_EYE.has(p.page_number))) && !isPlaceholderTranslation(p.translation);
+const byEyeNamed = (p) => (BY_EYE_ALL || (BY_EYE !== null && BY_EYE.has(p.page_number))) && !isPlaceholderTranslation(p.translation)
+  // A check's finding never takes English a person wrote or corrected (containment-on-finding.md).
+  && !(BY_CHECK && isHumanEditedField(p.translation));
 if (COHORT_SCRIPT && !UNVERIFIED_SCRIPT_ARM) {
   console.error('--cohort-script only means something with --unverified-script-arm.');
   process.exit(2);
@@ -357,7 +375,7 @@ for (const bookId of bookIds) {
   const keptOther = [];
   for (const p of candidates) {
     if (p.translation_withheld?.reason) withheldPageNumbers.add(p.page_number);
-    const reason = (byEyeNamed(p) && translationText(p.translation) ? WITHHOLD_REASONS.INVENTED_BY_EYE : null)
+    const reason = (byEyeNamed(p) && translationText(p.translation) ? NAMED_REASON : null)
       ?? staleTranslationReason(p, { unverifiedScriptArm: UNVERIFIED_SCRIPT_ARM, cohortScript: COHORT_SCRIPT, illegibleArm: ILLEGIBLE_ARM, blankArm: BLANK_ARM });
     if (!reason) {
       // Arm 4 keeps the English on other-script pages of the same books (Latin,
@@ -486,11 +504,11 @@ for (const bookId of bookIds) {
   }
 
   if (BY_EYE_RAW !== null) {
-    const byEyePages = targets.filter((t) => t.reason === WITHHOLD_REASONS.INVENTED_BY_EYE).map((t) => t.page.page_number).sort((a, b) => a - b);
+    const byEyePages = targets.filter((t) => t.reason === NAMED_REASON).map((t) => t.page.page_number).sort((a, b) => a - b);
     if (byEyePages.length) {
       await recordSweepAction(db, {
-        sweep: 'withhold-by-eye', book_id: bookId, action: 'translation-withheld-by-eye',
-        detail: { pages: byEyePages, requested: BY_EYE_RAW, evidence: EVIDENCE, issue: ISSUE, revision_source: WITHHOLD_REVISION_SOURCE },
+        sweep: BY_CHECK ? 'withhold-by-check' : 'withhold-by-eye', book_id: bookId, action: BY_CHECK ? 'translation-withheld-by-check' : 'translation-withheld-by-eye',
+        detail: { pages: byEyePages, requested: BY_EYE_RAW, evidence: EVIDENCE, issue: ISSUE, revision_source: WITHHOLD_REVISION_SOURCE, ...(BY_CHECK ? { check: BY_CHECK } : {}) },
       });
     }
   }

@@ -1,0 +1,175 @@
+{
+ "about": "Defect rates per 1,000 words by route, Opus judge (claude -p), from paired-score.json (v3#1752, Fable manuscript cells). Pages are the cells' QA-flagged no-route pages, not a random draw: rates are of flagged pages.",
+ "cells": {
+  "latin-flash3-ms-1752": {
+   "3flash": {
+    "n": 30,
+    "words": 8962,
+    "misleads_per_1k": 14.17,
+    "wrong_text_per_1k": 10.04,
+    "fidelity_mean": 3,
+    "accept": "4/30"
+   },
+   "3flash>opus-correct": {
+    "n": 30,
+    "words": 10127,
+    "misleads_per_1k": 1.97,
+    "wrong_text_per_1k": 0.79,
+    "fidelity_mean": 4.13,
+    "accept": "25/30"
+   },
+   "3flash>fable-correct": {
+    "n": 30,
+    "words": 10347,
+    "misleads_per_1k": 1.06,
+    "wrong_text_per_1k": 0.19,
+    "fidelity_mean": 4.4,
+    "accept": "28/30"
+   },
+   "fable-read": {
+    "n": 30,
+    "words": 11271,
+    "misleads_per_1k": 1.42,
+    "wrong_text_per_1k": 0.35,
+    "fidelity_mean": 4.27,
+    "accept": "26/30"
+   }
+  },
+  "latin-lite-ms-1752": {
+   "lite": {
+    "n": 27,
+    "words": 8531,
+    "misleads_per_1k": 13.83,
+    "wrong_text_per_1k": 13.48,
+    "fidelity_mean": 2.78,
+    "accept": "2/27"
+   },
+   "lite>opus-correct": {
+    "n": 27,
+    "words": 9498,
+    "misleads_per_1k": 1.37,
+    "wrong_text_per_1k": 0.32,
+    "fidelity_mean": 4.37,
+    "accept": "25/27"
+   },
+   "lite>fable-correct": {
+    "n": 27,
+    "words": 9308,
+    "misleads_per_1k": 0.32,
+    "wrong_text_per_1k": 0,
+    "fidelity_mean": 4.59,
+    "accept": "27/27"
+   },
+   "fable-read": {
+    "n": 27,
+    "words": 10272,
+    "misleads_per_1k": 0.68,
+    "wrong_text_per_1k": 0,
+    "fidelity_mean": 4.59,
+    "accept": "27/27"
+   }
+  },
+  "arabic-flash3-ms-1752": {
+   "3flash": {
+    "n": 30,
+    "words": 9276,
+    "misleads_per_1k": 10.89,
+    "wrong_text_per_1k": 6.04,
+    "fidelity_mean": 3.33,
+    "accept": "10/30"
+   },
+   "3flash>opus-correct": {
+    "n": 30,
+    "words": 9852,
+    "misleads_per_1k": 2.74,
+    "wrong_text_per_1k": 0.3,
+    "fidelity_mean": 4.2,
+    "accept": "28/30"
+   },
+   "3flash>fable-correct": {
+    "n": 30,
+    "words": 9721,
+    "misleads_per_1k": 2.37,
+    "wrong_text_per_1k": 0.62,
+    "fidelity_mean": 3.9,
+    "accept": "26/30"
+   },
+   "fable-read": {
+    "n": 30,
+    "words": 11002,
+    "misleads_per_1k": 1.55,
+    "wrong_text_per_1k": 0,
+    "fidelity_mean": 4.2,
+    "accept": "26/30"
+   }
+  },
+  "greek-flash3-ms-1752": {
+   "3flash": {
+    "n": 30,
+    "words": 9753,
+    "misleads_per_1k": 10.56,
+    "wrong_text_per_1k": 17.02,
+    "fidelity_mean": 2.57,
+    "accept": "3/30"
+   },
+   "3flash>opus-correct": {
+    "n": 28,
+    "words": 9406,
+    "misleads_per_1k": 3.83,
+    "wrong_text_per_1k": 1.28,
+    "fidelity_mean": 3.86,
+    "accept": "20/28"
+   },
+   "3flash>fable-correct": {
+    "n": 28,
+    "words": 9556,
+    "misleads_per_1k": 1.57,
+    "wrong_text_per_1k": 0.52,
+    "fidelity_mean": 4.14,
+    "accept": "26/28"
+   },
+   "fable-read": {
+    "n": 30,
+    "words": 11636,
+    "misleads_per_1k": 2.49,
+    "wrong_text_per_1k": 0.26,
+    "fidelity_mean": 4.07,
+    "accept": "25/30"
+   }
+  },
+  "hebrew-flash3-ms-1752": {
+   "3flash": {
+    "n": 7,
+    "words": 2496,
+    "misleads_per_1k": 16.43,
+    "wrong_text_per_1k": 19.63,
+    "fidelity_mean": 2.29,
+    "accept": "0/7"
+   },
+   "3flash>opus-correct": {
+    "n": 6,
+    "words": 2357,
+    "misleads_per_1k": 4.24,
+    "wrong_text_per_1k": 0.42,
+    "fidelity_mean": 3.83,
+    "accept": "5/6"
+   },
+   "3flash>fable-correct": {
+    "n": 6,
+    "words": 2368,
+    "misleads_per_1k": 0.84,
+    "wrong_text_per_1k": 0.42,
+    "fidelity_mean": 4.33,
+    "accept": "5/6"
+   },
+   "fable-read": {
+    "n": 7,
+    "words": 3105,
+    "misleads_per_1k": 1.61,
+    "wrong_text_per_1k": 0.32,
+    "fidelity_mean": 3.86,
+    "accept": "6/7"
+   }
+  }
+ }
+}

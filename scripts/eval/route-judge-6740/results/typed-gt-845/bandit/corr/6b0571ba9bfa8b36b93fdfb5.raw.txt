@@ -1,0 +1,22 @@
+<<<BEGIN>>>
+<scan-quality>fair</scan-quality>
+<language>Literary Chinese (hanmun)</language>
+<script>printed</script>
+<page-type>text</page-type>
+<header><unclear>?</unclear>隱先生集</header>
+<page-num>二<unclear>?</unclear></page-num>
+<warning>Some characters are smudged by a diagonal stain, and the fold-strip title and leaf number at the left edge are only partly legible. The second character of the first column looks like 六 but may be a damaged 大.</warning>
+榮六和充塞天地中仰觀俯察敬授時八攸豈有先
+扵農可憐彼氓不在田南北徭役方連延鞭朴狼籍
+筆家口誰肯念及天之天歛怨乃欲迎天休術数異
+端吾懵然閶闔九門既契闊雖有管見難強聒閑居
+亦畏謗讒興屏跡閉口圖苟活漫憑盃酒唐虞時
+與児童詠風月詩成自笑技止此潤色須将待東里
+喜公筆端風雨快萬斛泉源深窮已驪江乞退果有
+成我亦頴川歸洗耳
+為門生設酌邀牧隐先生
+東風習習扇微和設酌南樓賞嵗華雜錯盤中無玉
+食婆娑帽上欠絲花光榮賴是髙軒過談笑從他北
+斗斜更喜氷輪十分滿免敎列炬散林鴉
+<vocab>牧隱先生, 閶闔, 九門, 唐虞, 驪江, 頴川, 洗耳, 東里, 南樓, 氷輪, 徭役</vocab>
+<<<END>>>

@@ -55,7 +55,15 @@
 import { normalizeHeader } from './contains-works';
 import { nameFormsFor } from './classical-name-forms';
 
-export type LocusSystem = 'bekker' | 'stephanus';
+/**
+ * `talmud` is the Babylonian Talmud by tractate, folio and side (`Gittin 68a`),
+ * mechanism A like Bekker: the folio printed on the leaf IS the citation (#745).
+ * Unlike Bekker and Stephanus its anchors are not parsed from OCR. They come
+ * from a reviewed leaf list (`talmudAnchorsFromLeaves`), because the folio is
+ * printed as a Hebrew numeral on the recto only, and the side has to be read off
+ * the leaf with the image open.
+ */
+export type LocusSystem = 'bekker' | 'stephanus' | 'talmud';
 
 /** One canonical reference. `section` is a Bekker column (a|b) or a Stephanus section (a–e). */
 export interface LocusRef {
@@ -71,8 +79,15 @@ export interface LocusRef {
  * or misread, and the leaf sits between two `printed` neighbours whose values
  * bracket it exactly under a constant, verified offset. Nothing else is emitted.
  * These are counted separately everywhere; see the guard in #3661.
+ *
+ * `verso-of-printed-recto` — Talmud only (#745). A printed Talmud prints the
+ * folio on the recto (`סח`) and nothing on the verso, which is side b of the
+ * same folio. The verso's locus is therefore read off the OTHER SIDE OF THE
+ * SAME PAPER, not off a neighbour in a run: the row is accepted only when the
+ * recto one scan step away is itself a `printed` anchor for side a of the same
+ * tractate and daf. Counted separately from `printed`, like `frame`.
  */
-export type AnchorBasis = 'printed' | 'frame';
+export type AnchorBasis = 'printed' | 'frame' | 'verso-of-printed-recto';
 
 export interface LocusAnchor {
   page_number: number;
@@ -164,7 +179,16 @@ export function parseRefCandidates(raw: string | null | undefined, system?: Locu
 const SECTIONS_PER_SYSTEM: Record<LocusSystem, string> = {
   bekker: 'ab',
   stephanus: 'abcde',
+  // Side a (recto) and side b (verso) of a folio, the amud.
+  talmud: 'ab',
 };
+
+/**
+ * Systems in which a section letter names a whole LEAF rather than a part of
+ * one. A Bekker page carries both columns, so `1094b` is on the 1094 leaf; a
+ * Talmud amud is one side of the paper, so the 68a leaf does NOT carry 68b.
+ */
+const SECTION_IS_LEAF: ReadonlySet<string> = new Set(['talmud']);
 
 /** Null out a section letter the system cannot have. Keeps the page. */
 export function plausibleSection(section: string | null, system?: LocusSystem | null): string | null {
@@ -187,6 +211,8 @@ export function formatRef(ref: LocusRef): string {
 /** The fields of a stored anchor that resolution needs. */
 export interface CarryAnchor {
   book_id: string;
+  /** Needed only to tell a Talmud amud (one side of a leaf) from a Bekker column. */
+  system?: string;
   work_header: string | null;
   ref_page: number;
   ref_section: string | null;
@@ -241,6 +267,18 @@ export function anchorsCarrying<T extends CarryAnchor>(
     const k = (a: T) => key(a.ref_page, a.ref_section);
     group.sort((a, b) => k(a) - k(b) || a.page_number - b.page_number);
     const picked: T[] = [];
+
+    // A Talmud amud is a side of a leaf: `68b` is never on the 68a leaf, so the
+    // carry rule below (a leaf runs on to the next anchor) does not apply. Only
+    // an exact side, or for a bare daf both sides, is a witness.
+    if (SECTION_IS_LEAF.has(group[0].system ?? '')) {
+      for (const a of group) {
+        if (a.ref_page !== ref.page) continue;
+        if (ref.section && a.ref_section !== ref.section) continue;
+        out.push(a);
+      }
+      continue;
+    }
 
     const before = group.filter((a) => k(a) <= start);
     if (before.length) {
@@ -312,9 +350,9 @@ export function parseLocusQuery(input: string): LocusQuery | null {
 
   let system: LocusSystem | null = null;
   let rest = s;
-  const sysMatch = rest.match(/^(bekker|stephanus|steph)\b[\s.:]*/i);
+  const sysMatch = rest.match(/^(bekker|stephanus|steph|talmud bavli|talmud|bavli|bt)\b[\s.:]*/i);
   if (sysMatch) {
-    system = /^steph/i.test(sysMatch[1]) ? 'stephanus' : 'bekker';
+    system = /^steph/i.test(sysMatch[1]) ? 'stephanus' : /^bekker/i.test(sysMatch[1]) ? 'bekker' : 'talmud';
     rest = rest.slice(sysMatch[0].length);
   }
 
@@ -806,4 +844,212 @@ export function extractAnchors(pages: LocusPageInput[], opts: ExtractOptions = {
       segments: [...segMap.values()].sort((a, b) => a.ref_min - b.ref_min),
     },
   };
+}
+
+// ── Talmud: a reviewed leaf list, not an OCR parse (#745) ──────────
+
+/**
+ * One row of a Talmud leaf list, the shape `daf.json` from the #736 pilot has
+ * (`scripts/eval/route-judge-6740/results/talmud-print-zoned-736/daf.json`) and
+ * the full-book lists from talmud-tractates-734 (v3#743) are to have.
+ *
+ * Every row was read off the leaf with the image open; `how_read` says what was
+ * seen (`folio סח printed`, `verso: no folio printed; back of p96`).
+ */
+export interface TalmudLeafRow {
+  book_id: string;
+  page_id?: string | null;
+  page_number: number;
+  tractate: string | null;
+  daf: string | number | null;
+  side: string | null;
+  basis: string;
+  how_read?: string;
+}
+
+export interface TalmudAnchor extends LocusAnchor {
+  page_id: string | null;
+  how_read: string | null;
+}
+
+export interface TalmudLeafResult {
+  anchors: TalmudAnchor[];
+  rejected: Array<{ page_number: number; reason: string }>;
+  report: { rows: number; printed: number; verso: number; rejected: number };
+}
+
+/**
+ * Anchors from a reviewed Talmud leaf list for one book.
+ *
+ * The rule is the one `.claude/docs/invariants/canonical-loci.md` states for
+ * every system: a published locus is printed on the leaf. Two bases are
+ * accepted and nothing else:
+ *
+ *   - `printed`: the folio (or, in the Vilna print, the Arabic page number,
+ *     118 = 59b) is on the leaf.
+ *   - `verso-of-printed-recto`: nothing is printed, and the leaf is the back of
+ *     a recto that IS in this list as `printed`, side a of the same tractate and
+ *     daf, exactly one scan step away in the book's scan direction (BSB scans
+ *     often run back to front, so the verso of p96 is p95). The row is side b.
+ *
+ * A row asserting any other basis — `frame`, an interpolation, a running head
+ * with no side (Ein Yaakov, see below) — is rejected with its reason, and no
+ * leaf that is not in the list is ever filled, however tightly its neighbours
+ * bracket it. There is no frame offset for the Talmud: a gap in the list is a
+ * gap in the locator.
+ *
+ * Ein Yaakov's running heads name a daf with no side, over several pages per
+ * daf, and the leaf numbers it prints are its own. Those rows say which daf an
+ * aggadah comes from; they do not address a side, so they are not loci and are
+ * rejected here, out of scope for #745.
+ */
+export function talmudAnchorsFromLeaves(
+  rows: TalmudLeafRow[],
+  opts: { book_id: string; scan_direction: 'forward' | 'reverse'; knownTractate: (name: string) => string | null },
+): TalmudLeafResult {
+  const mine = rows.filter((r) => r.book_id === opts.book_id);
+  const rejected: TalmudLeafResult['rejected'] = [];
+  const valid: Array<{ row: TalmudLeafRow; tractate: string; daf: number; side: 'a' | 'b' }> = [];
+
+  for (const r of mine) {
+    const reject = (reason: string) => rejected.push({ page_number: r.page_number, reason });
+    if (r.basis !== 'printed' && r.basis !== 'verso-of-printed-recto') {
+      reject(
+        r.basis === 'running-head-daf-no-side'
+          ? 'a running head naming a daf with no side (Ein Yaakov) is not a locus'
+          : `basis "${r.basis}" is not a reading of this leaf; only printed and verso-of-printed-recto are published`,
+      );
+      continue;
+    }
+    const tractate = r.tractate ? opts.knownTractate(r.tractate) : null;
+    if (!tractate) { reject(`unknown tractate "${r.tractate}"`); continue; }
+    const daf = Number(r.daf);
+    // The Bavli's first folio is 2: folio 1 is the title leaf.
+    if (!Number.isInteger(daf) || daf < 2 || daf > 200) { reject(`daf "${r.daf}" is not a folio number`); continue; }
+    if (r.side !== 'a' && r.side !== 'b') { reject(`side "${r.side}" is not a or b`); continue; }
+    if (!Number.isInteger(r.page_number) || r.page_number < 1) { reject('no scan page'); continue; }
+    valid.push({ row: r, tractate, daf, side: r.side });
+  }
+
+  // The same scan page cannot be two loci. Reject every row on a page claimed
+  // twice with different values, rather than pick one.
+  const byPage = new Map<number, Set<string>>();
+  for (const v of valid) {
+    const key = `${v.tractate} ${v.daf}${v.side}`;
+    byPage.set(v.row.page_number, (byPage.get(v.row.page_number) ?? new Set()).add(key));
+  }
+
+  const printedAt = new Map<number, { tractate: string; daf: number; side: string }>();
+  for (const v of valid) {
+    if (v.row.basis === 'printed' && byPage.get(v.row.page_number)!.size === 1) printedAt.set(v.row.page_number, v);
+  }
+  const step = opts.scan_direction === 'reverse' ? -1 : 1;
+
+  const anchors: TalmudAnchor[] = [];
+  const seen = new Set<number>();
+  for (const v of valid) {
+    const r = v.row;
+    if (byPage.get(r.page_number)!.size > 1) {
+      rejected.push({ page_number: r.page_number, reason: `page listed as ${[...byPage.get(r.page_number)!].join(' and ')}` });
+      continue;
+    }
+    if (seen.has(r.page_number)) continue; // an identical row listed twice
+    if (r.basis === 'verso-of-printed-recto') {
+      const rectoPage = r.page_number - step;
+      const recto = printedAt.get(rectoPage);
+      if (v.side !== 'b') {
+        rejected.push({ page_number: r.page_number, reason: 'a verso is side b; this row says side a' });
+        continue;
+      }
+      if (!recto || recto.side !== 'a' || recto.tractate !== v.tractate || recto.daf !== v.daf) {
+        rejected.push({
+          page_number: r.page_number,
+          reason: `verso of p${rectoPage} (scan ${opts.scan_direction}), which is not listed as printed ${v.tractate} ${v.daf}a`,
+        });
+        continue;
+      }
+    }
+    seen.add(r.page_number);
+    anchors.push({
+      page_number: r.page_number,
+      ref: { page: v.daf, section: v.side, line: null },
+      basis: r.basis as AnchorBasis,
+      work_header: v.tractate,
+      work_header_alt: null,
+      raw: r.how_read ?? null,
+      page_id: r.page_id ?? null,
+      how_read: r.how_read ?? null,
+    });
+  }
+  anchors.sort((a, b) => a.page_number - b.page_number);
+  return {
+    anchors,
+    rejected,
+    report: {
+      rows: mine.length,
+      printed: anchors.filter((a) => a.basis === 'printed').length,
+      verso: anchors.filter((a) => a.basis === 'verso-of-printed-recto').length,
+      rejected: rejected.length,
+    },
+  };
+}
+
+/** The fields `pickAmudWitness` reads. */
+export interface AmudAnchor {
+  book_id: string;
+  work_header: string | null;
+  ref_page: number;
+  ref_section: string | null;
+  page_number: number;
+  basis: string;
+}
+
+const BASIS_RANK: Record<string, number> = { printed: 0, 'verso-of-printed-recto': 1, frame: 2 };
+
+/**
+ * One scan of a leaf out of duplicate scans of it in the same book (#745).
+ *
+ * BSB's Basel Gittin scanned some leaves twice (p86 = p96, p87 = p97,
+ * p132 = p134), so one amud can sit on two pages of one book. A reader asking
+ * for `Gittin 68a` should land on one leaf, not be shown two as if they were
+ * two witnesses. The rule, in order:
+ *
+ *   1. the stronger basis: `printed`, then `verso-of-printed-recto`;
+ *   2. the scan in sequence: more of its two neighbouring scan pages in the
+ *      same book carry the adjacent amud of the same tractate. A rescan
+ *      inserted out of order has neighbours that do not follow on (a rescanned
+ *      run of two leaves keeps one; the leaves in their place keep two);
+ *   3. the lower scan page.
+ *
+ * `neighbours` is every anchor of the book near the reference. Returns the
+ * chosen anchor and the others, which the caller lists as `duplicate_scans`.
+ */
+export function pickAmudWitness<T extends AmudAnchor>(
+  scans: T[],
+  neighbours: AmudAnchor[],
+): { chosen: T; duplicates: T[] } {
+  const amud = (a: AmudAnchor) => a.ref_page * 2 + (a.ref_section === 'b' ? 1 : 0);
+  // How many of the two neighbouring scan pages carry the adjacent amud. A
+  // rescan of a run (p86–87 = p96–97) has one such neighbour inside the run;
+  // the leaf in its place has two.
+  const inSequence = (a: T) =>
+    new Set(neighbours.filter(
+      (n) =>
+        n.book_id === a.book_id &&
+        n.work_header === a.work_header &&
+        Math.abs(n.page_number - a.page_number) === 1 &&
+        Math.abs(amud(n) - amud(a)) === 1,
+    ).map((n) => n.page_number)).size;
+  const ranked = [...scans].sort(
+    (x, y) =>
+      (BASIS_RANK[x.basis] ?? 9) - (BASIS_RANK[y.basis] ?? 9) ||
+      inSequence(y) - inSequence(x) ||
+      x.page_number - y.page_number,
+  );
+  return { chosen: ranked[0], duplicates: ranked.slice(1) };
+}
+
+/** `Gittin 68a`, the form Sefaria and the field use. */
+export function formatTalmudRef(tractate: string, daf: number, side: string | null): string {
+  return `${tractate} ${daf}${side ?? ''}`;
 }

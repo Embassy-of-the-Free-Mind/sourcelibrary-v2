@@ -1,0 +1,40 @@
+{"key": "FA01", "iast": "Bhagavadgītā", "listed": false, "n_records": 0, "authors": []}
+{"key": "FA02", "iast": "Meghadūta", "listed": false, "n_records": 0, "authors": []}
+{"key": "FA03", "iast": "Arthaśāstra", "listed": false, "n_records": 0, "authors": []}
+{"key": "FA04", "iast": "Yogasūtra", "listed": true, "n_records": 1, "authors": ["Patanjali"], "matched_author": true, "english": ["131.1.1 Edited and translated, with extracts from Bhojadeva's Rajamartanda, by J.R.Ballantyne. Allahabad 1852; Bombay 1885; Delhi 1980, 1990", "131.1.4 Translated, with extracts from Bhojadeva's Rajamartanda, in continu-ation of 131.1.1 above, by Govindadeva Sastri. Pan 3, 1868-69 - 6 1971-72. Items 131", "131.1.6 Edited and translated, with Bhojadeva's Rajamartanda, by Rajendralal Mitra. BI 93, 1883", "131.1.11 Translated by M.N.Dvivedi. Bombay 1890, 1914; Adyar 1947; with edition, Delhi 1980", "131.1.21 Translated by Vivekananda in his Vedanta Philosophy (New York 1899)"], "n_english": 65, "partial": ["131.1.111 Edited, with Vyasa's Bhasya and Hariharananda Aranya's Samkhyatattvaloka, and translated by P.N.Mukerji. Calcutta 1963, 1981, 1983; Albany, N.Y. 1983.", "131.1.128 Selections translated in Joseph Head and S.L.Cranston, Reincarnation in World Thought. New York 1967", "131.1.156 Selections translated in HTR 78-81"], "other_languages": ["Dutch", "French", "German", "Japanese", "Russian", "Spanish"]}
+{"key": "FA05", "iast": "Kathāsaritsāgara", "listed": false, "n_records": 0, "authors": []}
+{"key": "FA06", "iast": "Abhijñānaśākuntala", "listed": false, "n_records": 0, "authors": []}
+{"key": "FA07", "iast": "Raghuvaṃśa", "listed": false, "n_records": 0, "authors": []}
+{"key": "FA08", "iast": "Gītagovinda", "listed": false, "n_records": 0, "authors": []}
+{"key": "FA09", "iast": "Hitopadeśa", "listed": false, "n_records": 0, "authors": []}
+{"key": "FA10", "iast": "Manusmṛti", "listed": false, "n_records": 0, "authors": []}
+{"key": "FA11", "iast": "Nyāyasūtra", "listed": true, "n_records": 1, "authors": ["Gautama"], "matched_author": true, "english": ["48.1.3 Edited and translated, with extracts from Visvanatha's Vrtti, by J.R. Ballantyne. Three volumes. Allahabad 1850-1854", "48.1.5 Book One translated by J.R.Ballantyne. Pan 1, 865-67: 98, 116", "48.1.15 Edited and translated by P.C.Sen. Konnagar 1896", "48.1.20 Edited and translated by Darsananda. Moradabad 1906", "48.1.23 Edited and translated by Satischandra Vidyabhusana. SBH 8, 1911, 1913. Revised 1930"], "n_english": 13, "partial": ["48.1.7 Partly translated, with Vatsyayana's Bhasya, by Kesava Sastri. Pan n.s. 2, 1877-78: 60, 109, 311, 363, 552", "48.1.45 Translated by Satischandra Vidyabhusana, SBH 8, 1930. Portions reprinted in Source Book 358-379", "48.1.51 Edited and translated, with Vatsyayana's Bhasya and Vacaspati Misra's Nyayasucinibandha, by Ganganatha Jha. PO 1-10, 1936-1945. Reprinted in 2 volumes: "], "other_languages": ["French", "German"]}
+{"key": "FA12", "iast": "Sāṃkhyakārikā", "listed": true, "n_records": 1, "authors": ["Isvarakrsna"], "matched_author": true, "english": ["163.1.17 Edited and translated, with Gaudapada's Bhasya, by Satis Chandra Banerji. Calcutta 1898", "163.1.37 Edited and translated by S.Suryanarayana Sastri. Madras 1930, 1935, 1948. Translation reprinted in Source Book 426-445", "163.1.41 Edited and translated, with Gaudapada's Bhasya, by Har Dutt Sharma. POS 9, 1933", "163.1.56 Edited and translated from an Assamese version by R. Phukan. Calcutta 1960", "163.1.58 Translated by C.Kunhan Raja. Hoshiarpur 1963"], "n_english": 9, "partial": ["163.1.16 Edited and translated, with Vacaspati Misra's Tattvakaumudi, by Ganganatha Jha. POS 10, 1896, 1934, 1957. Re-edited Patkar 1965. Selections from transl", "163.1.53 Selections translated in SIT", "163.1.87 Selections translated in HTR 56-64"], "other_languages": ["French", "German", "Italian"]}
+{"key": "FA13", "iast": "Vākyapadīya", "listed": true, "n_records": 1, "authors": ["Bhartrhari"], "matched_author": true, "english": ["221.1.54 Santi Bhiksu Sastri, \"Agamasamuccaya alias Vakyapadiya-brahmakanda of Bhartrhari, translated and annotated\", WZKM 12.1, 1963, 191-228", "221.1.61 Brahmakanda translated, with the Vrtti, by K.A.Subramania Iyer. DCBCSJS 26, Poona 1965", "221.1.78 Kalasamuddesa section of Book Three translated, with Helaraja's commentary, by P. Sarveswara Sharma.Delhi 1970", "221.1.80 Books I and II edited and translated by K. Raghavan Pillai. Delhi 1971", "221.1.83 Book III, Part l translated by K.A.Subramania Iyer. DCBCSJS 71, Poona 1971"], "n_english": 13, "partial": ["221.1.104 Selections translated in HTR 224-237"], "other_languages": ["French"]}
+{"key": "FA14", "iast": "Kāvyādarśa", "listed": false, "n_records": 0, "authors": []}
+{"key": "FA15", "iast": "Mṛcchakaṭika", "listed": false, "n_records": 0, "authors": []}
+{"key": "FA16", "iast": "Daśakumāracarita", "listed": false, "n_records": 0, "authors": []}
+{"key": "FA17", "iast": "Rājataraṅgiṇī", "listed": false, "n_records": 0, "authors": []}
+{"key": "FA18", "iast": "Vedāntasāra", "listed": true, "n_records": 2, "authors": ["Priyadasa", "Sadananda Yogindra"], "matched_author": true, "english": ["934.4.2 Translated by Ram Mohun Roy. Second edition, London 1832, 1903.", "934.4.4 Translated by E. Roer. JASBe 14, 1845, 100-134. Reprinted Calcutta 1845", "934.4.7 Edited and translated by J.R.Ballantyne. Allahabad 1850; London 1898", "934.4.10 Edited and translated, with Ramatirtha's Vidvanmanoranjini, by A.E.Gough and Govindadeva. Pan 6, 187l-72 - 8, 1873-74", "934.4.12 Translated as A Manual of Hindu Pantheism by G.Jacob. London 1881, 1888, 1891, 1900, 1904, 1982"], "n_english": 12, "partial": [], "other_languages": ["German", "Spanish"]}
+{"key": "FA19", "iast": "Kumārasambhava", "listed": false, "n_records": 0, "authors": []}
+{"key": "FA20", "iast": "Śiśupālavadha", "listed": false, "n_records": 0, "authors": []}
+{"key": "OB01", "iast": "Gāyatrīpuraścaraṇaprayoga", "listed": false, "n_records": 0, "authors": []}
+{"key": "OB02", "iast": "Veṅkaṭeśamaṅgala", "listed": false, "n_records": 0, "authors": []}
+{"key": "OB03", "iast": "Gāyatrīpañcāṅga", "listed": false, "n_records": 0, "authors": []}
+{"key": "OB04", "iast": "Sūktyādarśa", "listed": false, "n_records": 0, "authors": []}
+{"key": "OB05", "iast": "Nānāśāstra", "listed": false, "n_records": 0, "authors": []}
+{"key": "OB06", "iast": "Vaiśvadevaprayoga", "listed": false, "n_records": 0, "authors": []}
+{"key": "OB07", "iast": "Sundarīkavaca", "listed": false, "n_records": 0, "authors": []}
+{"key": "OB08", "iast": "Baladevāhnika", "listed": false, "n_records": 0, "authors": []}
+{"key": "OB09", "iast": "Rāmaikadaśī kārttikakṛṣṇā", "listed": false, "n_records": 0, "authors": []}
+{"key": "OB10", "iast": "Śabdānuśāsana", "listed": false, "n_records": 0, "authors": []}
+{"key": "OB11", "iast": "Yuddhajayotsava", "listed": false, "n_records": 0, "authors": []}
+{"key": "OB12", "iast": "Gayāprayoga", "listed": false, "n_records": 0, "authors": []}
+{"key": "OB13", "iast": "Mīmāṃsābālaprakāśa", "listed": true, "n_records": 1, "authors": ["Samkara Bhatta"], "english": [], "n_english": 0, "partial": [], "other_languages": []}
+{"key": "OB14", "iast": "Apāmārjanastotra", "listed": false, "n_records": 0, "authors": []}
+{"key": "OB15", "iast": "Garbhādhānādisaṃskārāḥ", "listed": false, "n_records": 0, "authors": []}
+{"key": "OB16", "iast": "Aikāhikacāturmāsyapaddhati", "listed": false, "n_records": 0, "authors": []}
+{"key": "OB17", "iast": "Bhāvadīpikā", "listed": true, "n_records": 6, "authors": ["", "(Acyuta) Krsnananda Sarasvati (Yati)", "(Sri)", "Padmanabha Tirtha", "Raghavendra Tirtha", "Vibhuticandra"], "english": [], "n_english": 0, "partial": [], "other_languages": []}
+{"key": "OB18", "iast": "Auṣadhakalpa", "listed": false, "n_records": 0, "authors": []}
+{"key": "OB19", "iast": "Ekoddiṣṭaśrāddhaprayoga", "listed": false, "n_records": 0, "authors": []}
+{"key": "OB20", "iast": "Vaiśvānarapathikṛtpūrvakadarśasthālīpākaprayoga", "listed": false, "n_records": 0, "authors": []}

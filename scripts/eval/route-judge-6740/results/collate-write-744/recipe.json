@@ -1,0 +1,26 @@
+{
+  "question": "route",
+  "issue": 744,
+  "stage": "ocr",
+  "languages": [
+    "he",
+    "arc"
+  ],
+  "baseline": null,
+  "arms": [
+    "hebrew-ms/collate"
+  ],
+  "batch": {
+    "pages_per_call": 1,
+    "tested": null
+  },
+  "noise_floor": {
+    "repeat_kind": "repeat",
+    "from": null
+  },
+  "feeds": "none",
+  "router_evidence": "none — no Hebrew OCR cell in the router table; collation is a reading method for manuscripts of known texts",
+  "waive": {
+    "R1": "whole-book write: the gate samples every 10th placed page of each of 4 books, so pages per book > 1; accept is reported with by-book intervals as well as Wilson"
+  }
+}

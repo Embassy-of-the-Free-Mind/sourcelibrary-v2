@@ -1,0 +1,30 @@
+{
+ "issue": 954,
+ "searched": 30,
+ "planned": 60,
+ "stopped": "a Cloudflare human check appeared twice; the check was stopped, not bypassed",
+ "controls": {
+  "n": 10,
+  "found_lenient": 6,
+  "found_strict": 5,
+  "recall_lenient": 0.6,
+  "recall_lenient_ci": [
+   0.313,
+   0.832
+  ],
+  "recall_strict": 0.5,
+  "recall_strict_ci": [
+   0.237,
+   0.763
+  ],
+  "strict_excludes": "G643: English texts of motets in a 2023 complete edition that includes the 1585 work"
+ },
+ "negatives": {
+  "n": 20,
+  "found": [
+   "FR458"
+  ],
+  "origin_N_found": 0,
+  "note": "FR458 is the French issue of the Latin bull Cum occasione (origin V); its English is in source readers and a 2019 appendix"
+ }
+}

@@ -4,5 +4,9 @@ Description=Source Library reader origin: deploy origin/release if it moved
 
 [Service]
 Type=oneshot
+# The private repository over ssh, with the box's read-only deploy key (/srv/sl-web/.ssh/id_ed25519, the slweb
+# user's default key) and GitHub's host key pinned in /srv/sl-web/.ssh/known_hosts: strict checking, no prompt (#886).
+Environment=SL_WEB_REPO=git@github.com:Embassy-of-the-Free-Mind/sourcelibrary-v3.git
+Environment="GIT_SSH_COMMAND=ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes -i /srv/sl-web/.ssh/id_ed25519 -o UserKnownHostsFile=/srv/sl-web/.ssh/known_hosts"
 ExecStart=/usr/local/bin/sl-web-deploy
 TimeoutStartSec=45min

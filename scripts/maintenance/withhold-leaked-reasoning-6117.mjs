@@ -35,6 +35,10 @@
  *   pages.updateMany({ 'translation_withheld.reason': REASON, 'translation.health_blocked': REASON },
  *                    { $unset: { translation: '' } })
  * `translation_withheld` stays as provenance; the reader shows the new English as soon as it exists.
+ * Clearing the stamp does NOT enrol the page in any lane: `cli-translate-lane.mjs` `finishPages` skips every
+ * page carrying `translation_withheld` unless its reason is stale-after-reocr. Translate the pages by id with
+ * `scripts/batch/cli-translate.mjs read --page-ids-file=… --out=DIR`, then `apply --out=DIR --apply` (done for
+ * the 536 public pages on 2026-11-19, job leak-retranslate-6117 on main).
  * TO PUT ONE BACK: scripts/maintenance/restore-withheld-translation.mjs --page=<id> --apply.
  *
  * Default is a DRY RUN.
@@ -220,8 +224,8 @@ await Promise.all(Array.from({ length: 4 }, async () => {
 if (APPLY && writtenIds.length) {
   if (!process.env.SUPABASE_DB_URL) console.log('SUPABASE_DB_URL not set: page_translations rows NOT parked. Run the withheld-translation drift audit.');
   else {
-    const { default: pg } = await import('pg');
-    const pgc = new pg.Client({ connectionString: process.env.SUPABASE_DB_URL, ssl: { rejectUnauthorized: false } });
+    const { newPgClient } = await import('../lib/pg-client.mjs');
+    const pgc = newPgClient();
     await pgc.connect();
     T.search_rows_parked = 0;
     for (let i = 0; i < writtenIds.length; i += 200) {

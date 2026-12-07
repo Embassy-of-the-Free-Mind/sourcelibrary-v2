@@ -23,6 +23,7 @@
  */
 
 import { isStagedLeaf } from './split-stage.mjs';
+import { hasPublishedFacingTranslation, leafRole } from './facing-translation.mjs';
 import { createHash, randomBytes } from 'crypto';
 import { existsSync } from 'fs';
 import { recountBook, VISIBLE_PAGE_MATCH } from './page-counts.mjs';
@@ -256,7 +257,23 @@ export function isEnglishBook(book) {
 export function sameLanguageReason({ book, page } = {}) {
   if (isEnglishBook(book)) return 'english-book';
   if (page && englishSource(page.ocr?.data).english) return 'english-page';
+  if (page && facingEditionLeaf(book, page)) return FACING_EDITION_REASON;
   return null;
+}
+
+/** sameLanguageReason's answer for a leaf of a facing-page edition (#1256). */
+export const FACING_EDITION_REASON = 'facing-edition';
+
+/**
+ * A leaf of a FACING-PAGE EDITION (#1256; `books.facing_translation`, #8321: a Loeb, the original on the left leaf,
+ * the published English on the right): an original leaf's English is the printed English on the leaf beside it, and an
+ * English leaf serves its own transcription, so no lane writes a stored English for either. The rule is the one the
+ * split swap already lets these books in by (split-stage.mjs swapTranslatable): the book carries the flag and the
+ * leaf has a role (facing-translation.mjs leafRole). A leaf too short to say (a colophon, a half-title) still gets
+ * English. Needs `book.facing_translation`: a caller whose book projection leaves it out gets the old answer.
+ */
+export function facingEditionLeaf(book, page) {
+  return hasPublishedFacingTranslation(book) && leafRole(page?.ocr?.data) !== null;
 }
 
 /**
@@ -843,16 +860,32 @@ export const isCollapsed = (ocr, tr) => {
  * p50 6.6×, p99 10.5×, max 12.75× the source, and 98.7% of pages exceeded 3×
  * — so the Batch lane, which refuses an unhealthy page at the door, wrote 2 of
  * 34 classical-Chinese pages and stamped the rest `runaway`. A Han-dominant
- * source (≥ HAN_DOMINANT of its body) gets CJK_EXCESS_RATIO instead; the
- * 20,000-character absolute cap still catches a looping page of any script.
+ * source (≥ HAN_DOMINANT of its body) gets CJK_EXCESS_RATIO instead.
+ *
+ * The 20,000-character cap (EXCESS_ABS_CAP) is a stand-in for "this English is a loop or
+ * padding", and length alone cannot tell those from a DENSE page (#739). It refused every
+ * page whose source ran past ~6,700 characters, where 3x first exceeds 20,000: on 2026-11-25,
+ * 446 of the 3,260 pages stamped `runaway` (144 books, ~15 scripts: Ge'ez, Latin, Greek,
+ * Georgian, Korean, Hebrew, Armenian, Pali, Sanskrit, ...) had such a source. Ein Yaakov p23,
+ * p32 and p53 (11-13K characters of Hebrew with commentaries, English at about 2x) were checked
+ * zone by zone by an Opus reader and are complete. So past the cap the page is refused only on
+ * what the characters ARE: no source to measure against, mostly filler (a table cell padded to
+ * the output cap, Plotinus p706), or a repeat in the English or in the source it was made from
+ * (loopVerdict, the OCR door's own rule, #4850). A dense page that is none of these goes on to
+ * the per-script ratio like any other.
  */
 export const EXCESS_RATIO = 3;
 export const CJK_EXCESS_RATIO = 16;
 export const HAN_DOMINANT = 0.5;
+export const EXCESS_ABS_CAP = 20000;
 const HAN_CHAR = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/gu;
 export const isExcess = (ocr, tr) => {
-  if ((tr || '').length > 20000) return true;
   const ob = bodyLen(ocr), tb = bodyLen(tr);
+  if ((tr || '').length > EXCESS_ABS_CAP) {
+    if (ob < 300) return true;                                  // nothing to measure a dense page against
+    if (tb < 0.5 * (tr || '').length) return true;              // mostly filler, not prose
+    if (loopVerdict(tr).refuse || loopVerdict(ocr).refuse) return true;
+  }
   if (ob < 300) return false;
   // Counted on the same body bodyLen measures: metadata blocks (<vocab>, <warning>, …) list Han
   // terms on Latin pages too, and must not tip a Latin page into the Han ratio.

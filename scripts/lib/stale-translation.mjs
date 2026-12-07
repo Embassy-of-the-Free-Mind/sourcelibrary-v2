@@ -192,12 +192,28 @@ export function translationStaleness(page, { marginMs = STALE_MARGIN_MS } = {}) 
   if (!translationText(tr)) return { stale: false };
   if (isPlaceholderTranslation(tr)) return { stale: false };
 
-  const ocrAt = toTime(page?.ocr?.updated_at);
-  if (ocrAt === null) return { stale: false };
-  const trAt = typeof tr === 'object' ? toTime(tr.updated_at ?? tr.edited_at) : null;
-  if (trAt === null) return { stale: true, reason: STALE_REASONS.UNDATED };
-  if (ocrAt - trAt > marginMs) return { stale: true, reason: STALE_REASONS.OCR_NEWER };
-  return { stale: false };
+  const reason = staleByClocks(page?.ocr?.updated_at, typeof tr === 'object' ? (tr.updated_at ?? tr.edited_at) : null, { marginMs });
+  return reason ? { stale: true, reason } : { stale: false };
+}
+
+/**
+ * The clock rule alone, for a caller that projects the two dates instead of loading the page: the OCR's
+ * `updated_at` and the translation's `updated_at ?? edited_at`. Returns the STALE_REASONS value, or null when
+ * the English was made from the OCR the page holds. It does not judge whether there IS a translation; the caller
+ * already selected pages that have one.
+ *
+ * Used by the book length ratio (neighbour-guard `bookLengthRatioK`, cli/claude-translate `bookK`): English made
+ * from a transcription the page no longer holds is measured against the new one and drags the median. On Ein
+ * Yaakov after its zoned re-read, 89 of 113 translated pages were stale and K read -0.15 against 0.61 over the
+ * 24 current pages, so complete new pages were refused as `absorbs-neighbour` (2026-11-26, #739 follow-up).
+ */
+export function staleByClocks(ocrUpdatedAt, trUpdatedAt, { marginMs = STALE_MARGIN_MS } = {}) {
+  const ocrAt = toTime(ocrUpdatedAt);
+  if (ocrAt === null) return null;
+  const trAt = toTime(trUpdatedAt);
+  if (trAt === null) return STALE_REASONS.UNDATED;
+  if (ocrAt - trAt > marginMs) return STALE_REASONS.OCR_NEWER;
+  return null;
 }
 
 /** The marker object written to `translation_stale`. */
@@ -230,6 +246,13 @@ export const WITHHOLD_REASONS = {
    * untranslated one and would pay to translate the same bad transcription again.
    */
   INVENTED_BY_EYE: 'invented_by_eye',
+  /**
+   * A lane's check of the page against its image recorded `wrong_page`: the English is another leaf's text (v3#627).
+   * Like INVENTED_BY_EYE a verdict, not a predicate, but a model's: the recorder contains it in the step that recorded
+   * it (scripts/lib/wrong-leaf-containment.mjs, through `withhold-stale-translations.mjs --by-check`), the book held
+   * `wrong-leaf-auto` until the repair lane re-reads, second-reads, translates and restores the page.
+   */
+  WRONG_LEAF_BY_CHECK: 'wrong_leaf_by_check',
   /**
    * Arm 6 (#5813): a re-read typed the leaf `blank` (show-through only), and the English still
    * served was made from the older read, before the blank verdict — so it translates bleed-through

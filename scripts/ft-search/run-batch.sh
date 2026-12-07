@@ -29,10 +29,11 @@ echo BATCHDONE >> progress.log
 
 [ -f STOP ] && exit 0   # stopped by the meter guard: no post-run until the batch is resumed and finished
 [ -f NO_POSTRUN ] || [ -f GATE ] && exit 0
-NTFY=${NTFY:-https://ntfy.sh/sourcelibrary-uptime}
+NTFY=${NTFY:-}
+for NTFY_LIB in "$(cd "$(dirname "$0")" 2>/dev/null && pwd)/../lib/ntfy.sh" /root/sourcelibrary/scripts/lib/ntfy.sh /data/scratch/sl/sourcelibrary/scripts/lib/ntfy.sh; do [ -f "$NTFY_LIB" ] && break; done  # alarm topic + token (#444)
 REPO=$(cd "$HERE/../.." && pwd)
 NAME=$(basename "$DIR")
-page() { curl -s -m 10 -H "Title: $1" -d "$2" "$NTFY" >/dev/null || true; }
+page() { bash "$NTFY_LIB" ${NTFY:+"--url=$NTFY"} -s -m 10 -H "Title: $1" -d "$2" >/dev/null || true; }
 # step <name> <command...>: output goes to postrun.txt; a failure pages and ends the whole chain.
 step() {
   name=$1; shift

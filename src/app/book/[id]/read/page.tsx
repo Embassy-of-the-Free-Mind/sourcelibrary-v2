@@ -57,7 +57,7 @@ import { isBot, isTrustedBot } from '@/lib/bot-gate';
 import { NextRequest } from 'next/server';
 import { logBotRead } from '@/lib/bot-reads';
 import { checkReadBudget, chargeRead } from '@/lib/read-budget';
-import { API_LIMITS } from '@/lib/api-limits';
+import { API_LIMITS, keyOutOfScope } from '@/lib/api-limits';
 import { isMeteredAnonRequest } from '@/lib/metered-gate';
 import { freeMaxPage } from '@/lib/free-preview';
 import { markForExport } from '@/lib/provenance';
@@ -116,7 +116,7 @@ interface PageDoc {
 }
 
 const BOOK_PROJECTION = {
-  _id: 0, id: 1, slug: 1, title: 1, display_title: 1, author: 1, published: 1,
+  _id: 0, id: 1, slug: 1, collections: 1, title: 1, display_title: 1, author: 1, published: 1,
   language: 1, pages_count: 1, chapters: 1, visible: 1, hidden_reason: 1,
   'translation_state.english_original': 1, facing_translation: 1,
 };
@@ -231,7 +231,9 @@ export default async function LinearReadPage({ params, searchParams }: Props) {
   const meter = exempt || untrustedBot
     ? null
     : await checkReadBudget(new NextRequest(request.url, { headers: h }));
-  const clampAt = untrustedBot || meteredAnon || meter?.overBudget ? freeMaxPage(pagesCount) : undefined;
+  // A key limited to some collections gets what anyone gets on a book outside them: the free sample (#828).
+  const outOfKeyScope = !!meter && keyOutOfScope(meter.identity, book as { collections?: unknown });
+  const clampAt = untrustedBot || meteredAnon || meter?.overBudget || outOfKeyScope ? freeMaxPage(pagesCount) : undefined;
 
   // The same page set the reader walks — no digitiser inserts, no unsplit spreads.
   // Listed WITHOUT text: the part count, the part ranges and the page links need

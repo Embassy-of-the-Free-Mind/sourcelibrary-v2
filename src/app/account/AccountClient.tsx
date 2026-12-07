@@ -16,6 +16,8 @@ interface AccountClientProps {
     email: string | null;
     image: string | null;
   };
+  /** users.email_prefs.digest as read on the server; null when it could not be read. */
+  emailDigest: boolean | null;
 }
 
 // The account page. Layout mirrors the site's content pages exactly —
@@ -44,7 +46,7 @@ function toRelative(url: string): string {
 interface LikedImageItem { croppedUrl?: string }
 interface LikedBookItem { thumbnail?: string }
 
-export default function AccountClient({ user }: AccountClientProps) {
+export default function AccountClient({ user, emailDigest }: AccountClientProps) {
   const { data: session, update } = useSession();
   const identity = useIdentity();
   const isMember = (session?.user as any)?.membership != null;
@@ -152,6 +154,34 @@ export default function AccountClient({ user }: AccountClientProps) {
       toast.error('Failed to save');
     } finally {
       setSavingReader(false);
+    }
+  };
+
+  // Email preference. Starts from the server-read value and saves on change;
+  // the box is reverted if the save fails, so it never shows a state that is
+  // not the stored one.
+  const [digest, setDigest] = useState<boolean>(emailDigest !== false);
+  const [savingDigest, setSavingDigest] = useState(false);
+  const saveDigest = async (next: boolean) => {
+    const prev = digest;
+    setDigest(next);
+    setSavingDigest(true);
+    try {
+      const res = await fetch('/api/me/email-prefs', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ digest: next }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        throw new Error(data?.error || 'Failed to save');
+      }
+      toast.success(next ? 'Emails turned on' : 'Emails turned off');
+    } catch (e) {
+      setDigest(prev);
+      toast.error(e instanceof Error ? e.message : 'Failed to save');
+    } finally {
+      setSavingDigest(false);
     }
   };
 
@@ -531,6 +561,30 @@ export default function AccountClient({ user }: AccountClientProps) {
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </span>
               </Link>
+            )}
+
+            {/* Email preference */}
+            {emailDigest !== null && (
+              <div id="email" className="scroll-mt-24 mt-8 pt-5" style={{ borderTop: '1px solid var(--border-light)' }}>
+                <h3 className="text-sm font-medium mb-2" style={{ color: 'var(--text-secondary)' }}>
+                  Email
+                </h3>
+                <label className="flex items-start gap-2 text-sm cursor-pointer" style={{ color: 'var(--text-secondary)' }}>
+                  <input
+                    type="checkbox"
+                    className="mt-1"
+                    checked={digest}
+                    disabled={savingDigest}
+                    onChange={e => saveDigest(e.target.checked)}
+                  />
+                  <span>
+                    Send me the newsletter and reading reminders
+                    <span className="block text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
+                      About one letter a month, and a note if you leave a book unfinished. Sign-in links are sent either way.
+                    </span>
+                  </span>
+                </label>
+              </div>
             )}
 
             {/* Sign out */}

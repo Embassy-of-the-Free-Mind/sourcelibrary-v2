@@ -35,6 +35,7 @@
 import { MongoClient } from 'mongodb';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { fetchMindingErara } from './lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 // ── CLI args ─────────────────────────────────────────────────────────────
 const args = Object.fromEntries(
@@ -125,7 +126,7 @@ async function harvestSet(setSpec) {
   let page = 0;
   while (url) {
     page++;
-    const res = await fetch(url, {
+    const res = await fetchMindingErara(url, {
       headers: { 'User-Agent': 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org) jung-library-crossref' },
       signal: AbortSignal.timeout(60000),
     });

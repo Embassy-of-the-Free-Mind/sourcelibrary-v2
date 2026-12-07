@@ -138,7 +138,8 @@ export function decide(res, stored = 'loop') {
   if (p2?.accept) return { action: 'SERVE', pass: 2 };
   if (!p1 || !p2) return { action: 'PENDING' };
   const reasons = [...p1.reasons, ...p2.reasons];
-  if (reasons.some(r => r === 'image-fetch-failed' || r.startsWith('job-'))) return { action: 'PENDING' };
+  // A CLI read that never came back (exit, quota, empty reply, #1013) says nothing about the page.
+  if (reasons.some(r => r === 'image-fetch-failed' || r.startsWith('job-') || r.startsWith('cli-failed'))) return { action: 'PENDING' };
   if ([p1, p2].some(p => p.reasons.length === 1 && p.reasons[0] === 'script-mismatch')) return { action: 'REVIEW' };
   if (stored === 'near-loop') return { action: 'REVIEW' };
   if (reasons.some(r => UNREADABLE_REASONS.has(r))) return { action: 'MARK', reasons: [...new Set(reasons)] };

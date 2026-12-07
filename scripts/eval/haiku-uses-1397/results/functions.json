@@ -1,0 +1,172 @@
+{
+ "issue": 1397,
+ "at": "2026-11-30",
+ "fee_week_usd": 46.15,
+ "haiku_usd_per_point": {
+  "mid": 8.19,
+  "lo": 8.08,
+  "hi": 9.76
+ },
+ "agy_share_of_week_per_request": {
+  "measured_1380": 4.979812850554796e-06,
+  "history_2026_10_27": 9.6e-06
+ },
+ "judge": "Opus 5.5 through claude -p, blind to arm, image or text open, wrong-page/book and planted controls, same-arm repeats; the judge is the same model family as the Haiku arm",
+ "rows": [
+  {
+   "function": "B2 read a Latin print page from the image (one page a book)",
+   "haiku": {
+    "usable": "11/15",
+    "list_usd": 0.0401,
+    "items": 15,
+    "usd_per_1k_usable": 0.205,
+    "usd_per_1k_usable_range": [
+     0.172,
+     0.208
+    ]
+   },
+   "live": {
+    "engine": "agy Flash low @1",
+    "usable": "13/14",
+    "requests": 14,
+    "items": 14,
+    "usd_per_1k_usable": 0.247,
+    "usd_per_1k_usable_range": [
+     0.247,
+     0.477
+    ],
+    "usd_per_1k_usable_at_live_batch": 0.062,
+    "usd_per_1k_usable_at_live_batch_range": [
+     0.062,
+     0.119
+    ],
+    "note": "quality judged at 1 page a call (arms kept alike); the live latin-lite route reads 4 pages a call, so its cost per page is a quarter of the @1 arm"
+   },
+   "paired": "0 gained, 3 lost of 14 shared; sign p=0.25; judge repeat flips 0/6",
+   "live_over_haiku_cost": 0.3,
+   "verdict": "not useful: at the live route's 4 pages a call agy costs about a third of Haiku per usable page; quality not shown different but Haiku lower (wrong text on 4/15 pages against 0/14)"
+  },
+  {
+   "function": "C1 correct the stored Latin print read against the image (correct.mjs)",
+   "haiku": {
+    "usable": "32/45",
+    "note": "44 judged + 1 contain counted not usable",
+    "list_usd": 0.145,
+    "items": 45,
+    "usd_per_1k_usable": 0.255,
+    "usd_per_1k_usable_range": [
+     0.214,
+     0.259
+    ]
+   },
+   "live": {
+    "engine": "agy Flash low",
+    "usable": "35/45",
+    "requests": 45,
+    "items": 45,
+    "usd_per_1k_usable": 0.295,
+    "usd_per_1k_usable_range": [
+     0.295,
+     0.57
+    ]
+   },
+   "paired": "1 gained, 4 lost of 44 shared; sign p=0.38; repeat flips 1/6",
+   "live_over_haiku_cost": 1.16,
+   "verdict": "useful under the rule, narrowly: not shown different and Haiku 1.16x cheaper at one page a call (below the 1.5x bar; agy's history rate or any batching reverses it); Haiku lower on accept (32/45 against 35/45)"
+  },
+  {
+   "function": "C2 chapters + section index from a book's English text",
+   "haiku": {
+    "usable": "36/40",
+    "list_usd": 0.2542,
+    "items": 40,
+    "usd_per_1k_usable": 0.398,
+    "usd_per_1k_usable_range": [
+     0.334,
+     0.403
+    ]
+   },
+   "live": {
+    "engine": "agy Flash low",
+    "usable": "38/40",
+    "requests": 42,
+    "items": 40,
+    "usd_per_1k_usable": 0.254,
+    "usd_per_1k_usable_range": [
+     0.254,
+     0.49
+    ]
+   },
+   "paired": "haiku only 1, agy only 3, both 35; sign p=0.62; repeats same 3/3 / 3/3",
+   "controls": {
+    "agy": {
+     "wrong_book_rejected": "2/2",
+     "planted_rejected": "3/3",
+     "repeats_same": "3/3"
+    },
+    "haiku": {
+     "wrong_book_rejected": "2/2",
+     "planted_rejected": "3/3",
+     "repeats_same": "3/3"
+    }
+   },
+   "live_over_haiku_cost": 0.64,
+   "verdict": "not useful: no difference shown, but Haiku costs more per usable item"
+  },
+  {
+   "function": "C3 catalogue details from the first 25 OCR pages",
+   "haiku": {
+    "usable": "34/45",
+    "list_usd": 0.3072,
+    "items": 45,
+    "usd_per_1k_usable": 0.509,
+    "usd_per_1k_usable_range": [
+     0.427,
+     0.516
+    ]
+   },
+   "live": {
+    "engine": "agy Flash low",
+    "usable": "40/45",
+    "requests": 45,
+    "items": 45,
+    "usd_per_1k_usable": 0.259,
+    "usd_per_1k_usable_range": [
+     0.259,
+     0.498
+    ]
+   },
+   "paired": "haiku only 2, agy only 8, both 32; sign p=0.11; repeats same 3/3 / 3/3",
+   "controls": {
+    "agy": {
+     "wrong_book_rejected": "2/2",
+     "planted_rejected": "3/3",
+     "repeats_same": "3/3"
+    },
+    "haiku": {
+     "wrong_book_rejected": "2/2",
+     "planted_rejected": "3/3",
+     "repeats_same": "3/3"
+    }
+   },
+   "live_over_haiku_cost": 0.51,
+   "verdict": "not useful: no difference shown, but Haiku costs more per usable item"
+  },
+  {
+   "function": "C4 screen before an Opus read: flag pages Opus judged defective (O-class, major/critical), pass clean ones",
+   "haiku": {
+    "defective_flagged": "14/30",
+    "clean_flagged": "0/30",
+    "wrong_page_flagged": "6/6",
+    "planted_flagged": "4/7 answered (8 drawn)",
+    "list_usd": 0.138,
+    "calls": 73
+   },
+   "live": {
+    "engine": "none (Opus reads every page)"
+   },
+   "rule": "catch >= 80% of defective and flag < 30% of clean",
+   "verdict": "not useful: catches 14/30 (47%)"
+  }
+ ]
+}

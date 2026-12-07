@@ -36,7 +36,7 @@ const VISUAL_ART_COLLECTIONS = [
   { slug: 'before-ficino', name: 'Before Ficino' },
   { slug: 'school-of-athens', name: 'The School of Athens' },
   { slug: 'haarlem-mannerists', name: 'Haarlem Mannerists' },
-  { slug: 'leonardo-drawings', name: "Leonardo's Notebooks" },
+  { slug: 'leonardo-drawings', name: "Leonardo's Drawings" },
   { slug: 'the-visionary', name: 'The Visionary' },
   { slug: 'hermetic-image', name: 'The Hermetic Image' },
   { slug: 'emblems-great-work', name: 'Emblems & the Great Work' },

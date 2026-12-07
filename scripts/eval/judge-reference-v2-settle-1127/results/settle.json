@@ -1,0 +1,27 @@
+{
+ "controls": {
+  "right": 20,
+  "n": 20,
+  "share": 1,
+  "bar": 0.9,
+  "passes": true,
+  "wrong": []
+ },
+ "tally": {
+  "asked": 897,
+  "unasked": 15,
+  "settled_ref": 236,
+  "settled_other": 432,
+  "still_unsettled": {
+   "same": 88,
+   "unclear": 23,
+   "other": 66
+  },
+  "conflict": 52
+ },
+ "calls": {
+  "made": 120,
+  "parsed": 120,
+  "planned": 122
+ }
+}

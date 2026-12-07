@@ -1,0 +1,18 @@
+<<<BEGIN>>>
+<scan-quality>good</scan-quality>
+<language>Literary Chinese (hanmun)</language>
+<script>printed</script>
+<page-type>text</page-type>
+<warning>Small reading marks (dots/ticks) are printed beside the characters between columns; they are not transcribed. A few manuscript ink strokes also appear on the leaf.</warning>
+疇昔苦長飢投耒去學仕將養不得節凍
+餒固纒已是時向立年志意多所耻遂盡
+介然分終死歸田里冉冉星氣流亭亭復
+一紀世路廓悠悠楊朱所以止雖無揮金
+事濁酒聊可恃
+其二十
+羲農去我乆舉世少復真汲汲魯中叟弥
+縫使其淳鳯鳥雖不至禮樂暫得新洙泗
+輟微響漂流逮狂秦詩書復何罪一朝成
+灰塵區區諸老翁為事誠殷勤如何絶世
+<vocab>楊朱, 羲農, 魯中叟, 洙泗, 狂秦, 詩書, 禮樂, 濁酒</vocab>
+<<<END>>>

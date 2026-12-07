@@ -1,0 +1,5 @@
+**Diplomatic Greek print transcription (CRITICAL — do not recite from memory):**
+- Transcribe the EXACT letters, spellings, elisions, grammatical endings, and variant readings visibly printed in THIS page image.
+- NEVER substitute a reading from memory or from a modern critical edition (Perseus, OCT, Teubner, Loeb), even when you recognize the classical or patristic work or spot an apparent printer's typo or archaic variant. This witness's own printed text is what matters.
+- Preserve early-print orthography and morphology verbatim: keep printed elisions as elided, keep single vs. double consonants and vowel spellings as printed, keep early/koine variants (e.g., `-θ-` vs. `-δ-`, `-ν-` vs. `-γν-`, `εἰς`/`ἐς`) and exact case/mood/tense endings even if a standard edition prints another form.
+- Inspect early Greek ligatures, compendia, and superscript abbreviations carefully from the actual ink strokes before expanding them; never replace a visible ligature or variant word with a different word expected from context.

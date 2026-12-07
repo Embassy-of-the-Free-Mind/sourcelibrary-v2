@@ -61,7 +61,7 @@ export default function WhatTheBathDoes() {
     >
       <PageEditMode />
       <article className="prose-content max-w-none">
-        <p className="font-sans text-sm text-muted leading-relaxed mb-10">Picture at the top: the sweating room, from Peter of Eboli&apos;s poem on the baths of Pozzuoli, <em>De balneis Puteolanis</em>. Biblioteca Angelica, Rome, Ms. 1474. Public domain · via <a href="https://commons.wikimedia.org/wiki/File:Petrus_de_Ebulo_-_Balneum_Sudatorium.jpg">Wikimedia Commons</a>.</p>
+        <p data-epub-skip="" className="font-sans text-sm text-muted leading-relaxed mb-10">Picture at the top: the sweating room, from Peter of Eboli&apos;s poem on the baths of Pozzuoli, <em>De balneis Puteolanis</em>. Biblioteca Angelica, Rome, Ms. 1474. Public domain · via <a href="https://commons.wikimedia.org/wiki/File:Petrus_de_Ebulo_-_Balneum_Sudatorium.jpg">Wikimedia Commons</a>.</p>
 
         <p className="text-xl text-secondary leading-relaxed mb-8">
           Writers from Pausanias to Descartes describe holy springs, cures at hot springs, baths shared with

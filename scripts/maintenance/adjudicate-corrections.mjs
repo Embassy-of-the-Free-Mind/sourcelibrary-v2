@@ -45,6 +45,7 @@ import { translationStaleness } from '../lib/stale-translation.mjs';
 import { applySpanEdits } from '../lib/span-edits.mjs';
 import { recoverArray } from '../eval/second-reader/lib.mjs';
 import { makeRng } from '../eval/lib/paired-stats.mjs';
+import { claudeEnv } from '../lib/claude-cli-env.mjs';  // allowlist, not a strip (#636)
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const args = Object.fromEntries(process.argv.slice(2).map((a) => {
@@ -219,9 +220,9 @@ function validReply(arr, packet) {
 const KEY_VARS = /^(ANTHROPIC_|CLAUDE_CODE_USE_|GEMINI_API_KEY|GOOGLE_API_KEY|GOOGLE_GENAI_|GOOGLE_APPLICATION_CREDENTIALS|OPENROUTER_|OPENAI_)/;
 const READER_ENV = Object.fromEntries(Object.entries(process.env).filter(([k]) => !KEY_VARS.test(k)));
 
-function run(cmd, argv, { cwd, input, timeoutMs }) {
+function run(cmd, argv, { cwd, input, timeoutMs, env = READER_ENV }) {
   return new Promise((resolve) => {
-    const ch = spawn(cmd, argv, { cwd, env: READER_ENV, stdio: [input == null ? 'ignore' : 'pipe', 'pipe', 'pipe'] });
+    const ch = spawn(cmd, argv, { cwd, env, stdio: [input == null ? 'ignore' : 'pipe', 'pipe', 'pipe'] });
     let out = '', err = '';
     ch.stdout.on('data', (d) => { out += d; });
     ch.stderr.on('data', (d) => { err += d; });
@@ -236,7 +237,9 @@ const QUOTA = /RESOURCE_EXHAUSTED|quota|exhausted your|\b429\b|Too Many Requests
 async function readOpus(dir, prompt, packet) {
   const calls = [];
   for (let attempt = 1; attempt <= 2; attempt++) {
-    const r = await run('claude', ['-p', '--model', OPUS_MODEL, '--allowedTools', 'Read', '--output-format', 'json'], { cwd: dir, input: prompt, timeoutMs: 900_000 });
+    // The packet carries a volunteer's text: the reader gets Read inside its own folder and nothing else (--restricted
+    // confines Read to cwd; without it Read reached /etc/hostname in a 2026-11-20 test), and only the allowlisted env (#636).
+    const r = await run('claude', ['-p', '--model', OPUS_MODEL, '--restricted', '--tools', 'Read', '--allowedTools', 'Read', '--strict-mcp-config', '--no-session-persistence', '--output-format', 'json'], { cwd: dir, input: prompt, timeoutMs: 900_000, env: claudeEnv() });
     let j = null; try { j = JSON.parse(r.out.trim()); } catch { /* not json */ }
     const text = j?.result ?? r.out;
     calls.push({ attempt, code: r.code, model: j?.modelUsage ? Object.keys(j.modelUsage) : null, cost_usd_equiv: j?.total_cost_usd ?? null, err: r.err.slice(-400), response: String(text).slice(-6000) });

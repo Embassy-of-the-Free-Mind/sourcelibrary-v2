@@ -1,0 +1,168 @@
+{
+ "judges": {
+  "fable": {
+   "n": 108,
+   "arms": {
+    "FABLECORR-d1": {
+     "n": 27,
+     "accept": 22,
+     "fidelity": 4.11,
+     "cer": 0.0976
+    },
+    "FABLEREAD-d1": {
+     "n": 27,
+     "accept": 20,
+     "fidelity": 3.93,
+     "cer": 0.0976
+    },
+    "OPUSCORR-d1": {
+     "n": 27,
+     "accept": 11,
+     "fidelity": 3.41,
+     "cer": 0.1313
+    },
+    "OPUSREAD-d1": {
+     "n": 27,
+     "accept": 9,
+     "fidelity": 3.26,
+     "cer": 0.142
+    }
+   },
+   "pairs": {
+    "CORR": {
+     "fidelity_fable_minus_opus": [
+      0.704,
+      0.36,
+      1.077,
+      27
+     ],
+     "cer_fable_minus_opus": [
+      -0.034,
+      -0.055,
+      -0.018,
+      27
+     ],
+     "side_agrees_with_cer": [
+      9,
+      9
+     ],
+     "spearman_dfid_vs_dcer": 0.348
+    },
+    "READ": {
+     "fidelity_fable_minus_opus": [
+      0.667,
+      0.423,
+      0.923,
+      27
+     ],
+     "cer_fable_minus_opus": [
+      -0.044,
+      -0.086,
+      -0.018,
+      27
+     ],
+     "side_agrees_with_cer": [
+      8,
+      8
+     ],
+     "spearman_dfid_vs_dcer": 0.078
+    }
+   },
+   "spearman_fidelity_vs_cer": 0.423
+  },
+  "opus": {
+   "n": 108,
+   "arms": {
+    "FABLECORR-d1": {
+     "n": 27,
+     "accept": 24,
+     "fidelity": 4.26,
+     "cer": 0.0976
+    },
+    "FABLEREAD-d1": {
+     "n": 27,
+     "accept": 23,
+     "fidelity": 4.15,
+     "cer": 0.0976
+    },
+    "OPUSCORR-d1": {
+     "n": 27,
+     "accept": 21,
+     "fidelity": 4.04,
+     "cer": 0.1313
+    },
+    "OPUSREAD-d1": {
+     "n": 27,
+     "accept": 17,
+     "fidelity": 3.67,
+     "cer": 0.142
+    }
+   },
+   "pairs": {
+    "CORR": {
+     "fidelity_fable_minus_opus": [
+      0.222,
+      0,
+      0.48,
+      27
+     ],
+     "cer_fable_minus_opus": [
+      -0.034,
+      -0.055,
+      -0.018,
+      27
+     ],
+     "side_agrees_with_cer": [
+      6,
+      6
+     ],
+     "spearman_dfid_vs_dcer": 0.521
+    },
+    "READ": {
+     "fidelity_fable_minus_opus": [
+      0.481,
+      0.25,
+      0.731,
+      27
+     ],
+     "cer_fable_minus_opus": [
+      -0.044,
+      -0.085,
+      -0.018,
+      27
+     ],
+     "side_agrees_with_cer": [
+      5,
+      5
+     ],
+     "spearman_dfid_vs_dcer": -0.13
+    }
+   },
+   "spearman_fidelity_vs_cer": 0.566
+  }
+ },
+ "family": {
+  "FABLE": [
+   -0.185,
+   -0.346,
+   -0.036,
+   54
+  ],
+  "OPUS": [
+   -0.519,
+   -0.69,
+   -0.365,
+   54
+  ],
+  "interaction_own_model_bonus": [
+   0.333,
+   0.161,
+   0.534,
+   27
+  ],
+  "accept_agree": [
+   79,
+   108
+  ]
+ }
+}

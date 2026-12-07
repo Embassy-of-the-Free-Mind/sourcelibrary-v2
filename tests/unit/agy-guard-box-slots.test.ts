@@ -21,22 +21,28 @@ const setup = (extra: NodeJS.ProcessEnv = {}) => {
   // Its own process name, so calls from other tests and the box's real agy calls are not counted (CI runs on a job box).
   const real = path.join(root, `agyt${process.pid % 100000}${Math.floor(Math.random() * 1e5)}`);
   const log = path.join(root, 'calls.log');
-  fs.writeFileSync(real, '#!/bin/sh\necho "$STUB_ID start" >> "$STUB_LOG"\nsleep "${STUB_SLEEP:-0}"\necho "$STUB_ID end" >> "$STUB_LOG"\n', { mode: 0o755 });
+  // A call that must outlast another call's wait is HELD until the test releases it (a file appears), never for a fixed
+  // number of seconds: a loaded runner stretches the other call's wait past any fixed sleep, and the call it was meant
+  // to outlast ended first (v3#893: ['A start','A end','B start',...] against ['A start','B start','B end']).
+  const hold = path.join(root, 'release');
+  fs.writeFileSync(real, '#!/bin/sh\necho "$STUB_ID start" >> "$STUB_LOG"\nif [ -n "$STUB_HOLD" ]; then while [ ! -e "$STUB_HOLD" ]; do sleep 0.05; done; else sleep "${STUB_SLEEP:-0}"; fi\necho "$STUB_ID end" >> "$STUB_LOG"\n', { mode: 0o755 });
   const env = { ...process.env, HOME: root, AGY_HOME: '', AGY_REAL: real, AGY_GUARD_DIR: path.join(root, 'heavy'), AGY_SLOT_DIR: path.join(root, 'slots'),
     AGY_BOX_SLOTS: '1', AGY_SLOT_POLL_S: '1', STUB_LOG: log, ...extra };
   const calls = () => (fs.existsSync(log) ? fs.readFileSync(log, 'utf8').trim().split('\n') : []);
   const waits = () => (fs.existsSync(env.AGY_SLOT_DIR) ? fs.readdirSync(env.AGY_SLOT_DIR).filter((f) => f.endsWith('.log')).map((f) => fs.readFileSync(path.join(env.AGY_SLOT_DIR, f), 'utf8')).join('') : '');
   const args = (prompt: string) => ['-p', prompt, '--model', 'gemini-3.8-flash-low'];
-  const start = async (id: string, sleepS: number) => {
-    const c = spawn('bash', [SCRIPT, ...args('hi')], { env: { ...env, STUB_ID: id, STUB_SLEEP: String(sleepS) }, stdio: 'ignore' });
+  // sleepS: seconds the stub runs for, or 'hold' to run until release() is called.
+  const start = async (id: string, sleepS: number | 'hold') => {
+    const c = spawn('bash', [SCRIPT, ...args('hi')], { env: { ...env, STUB_ID: id, ...(sleepS === 'hold' ? { STUB_HOLD: hold } : { STUB_SLEEP: String(sleepS) }) }, stdio: 'ignore' });
     live.push(c);
     const done = new Promise((res) => c.on('close', res));
-    for (let i = 0; i < 100 && !calls().includes(`${id} start`); i++) await new Promise((r) => setTimeout(r, 50));
+    for (let i = 0; i < 600 && !calls().includes(`${id} start`); i++) await new Promise((r) => setTimeout(r, 50));
     expect(calls()).toContain(`${id} start`);
     return { done };   // an object: an async function that returns a promise would make the caller wait for the close
   };
+  const release = () => fs.writeFileSync(hold, '');
   const run = (id: string, prompt = 'hi', more: NodeJS.ProcessEnv = {}) => spawnSync('bash', [SCRIPT, ...args(prompt)], { encoding: 'utf8', env: { ...env, STUB_ID: id, ...more } });
-  return { calls, waits, start, run, env };
+  return { calls, waits, start, release, run, env };
 };
 
 describe.skipIf(!canRun)('agy-guard box-wide cap', () => {
@@ -71,28 +77,31 @@ describe.skipIf(!canRun)('agy-guard box-wide cap', () => {
   }, 90e3);
 
   it('runs the call anyway after the wait limit, and says so', async () => {
-    const { calls, waits, start, run } = setup({ AGY_SLOT_WAIT_S: '2' });
-    const a = await start('A', 8);
+    const { calls, waits, start, release, run } = setup({ AGY_SLOT_WAIT_S: '2' });
+    const a = await start('A', 'hold');   // runs until released, however long B takes to give up waiting
     expect(run('B').status).toBe(0);
     expect(calls()).toEqual(['A start', 'B start', 'B end']);
     expect(waits()).toMatch(/ waited=2s running=1 slots=1 overflow=1 /);
+    release();
     await a.done;
   }, 30e3);
 
   it('never holds the free /quota read', async () => {
-    const { calls, waits, start, run } = setup();
-    const a = await start('A', 4);
+    const { calls, waits, start, release, run } = setup();
+    const a = await start('A', 'hold');
     expect(run('Q', '/quota').status).toBe(0);
     expect(calls()).toEqual(['A start', 'Q start', 'Q end']);
     expect(waits()).toBe('');
+    release();
     await a.done;
   }, 30e3);
 
   it('has no cap when the slot count is 0', async () => {
-    const { calls, start, run } = setup({ AGY_BOX_SLOTS: '0' });
-    const a = await start('A', 4);
+    const { calls, start, release, run } = setup({ AGY_BOX_SLOTS: '0' });
+    const a = await start('A', 'hold');
     expect(run('B').status).toBe(0);
     expect(calls()).toEqual(['A start', 'B start', 'B end']);
+    release();
     await a.done;
   }, 30e3);
 

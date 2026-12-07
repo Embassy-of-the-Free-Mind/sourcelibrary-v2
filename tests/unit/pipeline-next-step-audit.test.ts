@@ -5,7 +5,7 @@
  */
 import { describe, it, expect } from 'vitest';
 // @ts-expect-error — scripts-side module, no types
-import { buildReport, classify, remaining, stampDisagrees, verdict, DISAGREE_FAIL_PCT } from '../../scripts/audit/pipeline-next-step-audit.mjs';
+import { buildReport, classify, remaining, stampDisagrees, verdict, DISAGREE_FAIL_PCT, TRANSITIONAL_STATUSES, TRANSITIONAL_OVERDUE_DAYS } from '../../scripts/audit/pipeline-next-step-audit.mjs';
 // @ts-expect-error — scripts-side module, no types
 import { buildPipelineNext } from '../../scripts/lib/pipeline-next-step.mjs';
 // @ts-expect-error — scripts-side module, no types
@@ -21,7 +21,7 @@ function row(id: string, counts: Counts, extra: Record<string, unknown> = {}) {
     _id: id, id, visible: true, language: 'Latin', pages_count: counts.pages_count, pages_archived: counts.pages_count,
     pages_blank: counts.pages_blank ?? 0,
     translation_state: computeTranslationState(counts, { language: 'Latin' }),
-    _has_summary: true, _chapters_n: 2,
+    _has_summary: true, _chapters_n: 2, _catalogued: true,
     pipeline_auto: { status: 'complete', images_done_at: STAMPED },
     ...extra,
   };
@@ -129,5 +129,42 @@ describe('buildReport', () => {
   it('reports probe_broken when no book agrees, so the control cannot run', () => {
     const allWrong = rows.map((r) => ({ ...r, pipeline_next: null }));
     expect(buildReport(allWrong, { now: NOW, openJobs: new Map() }).verdict.status).toBe('probe_broken');
+  });
+});
+
+/**
+ * #1061: 125 Patrologia Graeca volumes sat at `archiving` from 2026-10-01 with nothing failing. A book in a
+ * transitional status past TRANSITIONAL_OVERDUE_DAYS is the shape; a live one fails the run.
+ */
+describe('transitional_overdue (#1061)', () => {
+  const daysAgo = (d: number) => new Date(NOW.getTime() - d * 86400e3);
+  const archiving = (id: string, since: Date, extra: Record<string, unknown> = {}) =>
+    row(id, { pages_count: 800, pages_ocr: 0 }, {
+      pages_archived: 781, image_source: { provider: 'internet_archive' },
+      pipeline_auto: { status: 'archiving', last_updated: since }, ...extra,
+    });
+
+  it('flags a book in a transitional status past the limit, not before, and never a waiting status', () => {
+    expect(classify(archiving('old', daysAgo(TRANSITIONAL_OVERDUE_DAYS + 1)), opts).shapes).toContain('transitional_overdue');
+    expect(classify(archiving('new', daysAgo(TRANSITIONAL_OVERDUE_DAYS - 1)), opts).shapes).not.toContain('transitional_overdue');
+    const waiting = archiving('ac', daysAgo(90), { pipeline_auto: { status: 'archive_complete', last_updated: daysAgo(90) } });
+    expect(classify(waiting, opts).shapes).not.toContain('transitional_overdue');
+    expect(TRANSITIONAL_STATUSES.has('archive_complete')).toBe(false);
+  });
+
+  it('a book with no status timestamp at all counts as overdue', () => {
+    const b = archiving('nots', daysAgo(1), { pipeline_auto: { status: 'queued' } });
+    expect(classify(b, opts).shapes).toContain('transitional_overdue');
+  });
+
+  it('reports by status and provider with pages; fails on a live one only', () => {
+    const hidden = archiving('pg27', daysAgo(55), { visible: false });
+    const ok = row('a', { pages_count: 100, pages_ocr: 100, pages_translated: 100 });
+    const rep = buildReport([ok, hidden], { now: NOW, openJobs: new Map() });
+    expect(rep.shapes.transitional_overdue).toMatchObject({ all: 1, live: 0, days: TRANSITIONAL_OVERDUE_DAYS });
+    expect(rep.shapes.transitional_overdue.by_status_provider[0]).toMatchObject({ status: 'archiving', provider: 'internet_archive', books: 1, pages: 800, archive_pages: 19 });
+    expect(rep.verdict.status).toBe('PASS');
+    const live = archiving('live', daysAgo(55));
+    expect(buildReport([ok, hidden, live], { now: NOW, openJobs: new Map() }).verdict.status).toBe('FAIL');
   });
 });

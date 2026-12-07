@@ -20,7 +20,8 @@
  * The lane is recomputed here from the table: a book whose row is gone or no longer cli is released at once, back to
  * the Batch lanes. Visible books first, then the oldest hold.
  *
- * WHICH PAGES. Untranslated only (no translation.data), translatable, not health-blocked, page_number > 0. Retranslating
+ * WHICH PAGES. Untranslated only (no translation.data), translatable, not health-blocked, page_number > 0, and not a
+ * leaf of a facing-page edition (#1256, dropFacingLeaves: in every mode, run, stale and finish). Retranslating
  * a page that has English is a separate decision (#7075).
  *
  * RELEASE. When a book has no untranslated page left, it is released to the status it was held at, and Phase 4 then
@@ -84,9 +85,11 @@ import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { MongoClient } from 'mongodb';
-import { translateLaneForBook, CLI_TRANSLATE_HOLD, SKIP_TRANSLATION_PAGE_TYPES } from '../lib/translate-core.mjs';
+import { translateLaneForBook, CLI_TRANSLATE_HOLD, SKIP_TRANSLATION_PAGE_TYPES, facingEditionLeaf } from '../lib/translate-core.mjs';
+import { pairChunk } from '../lib/production-pairs.mjs';
+import { hasPublishedFacingTranslation } from '../lib/facing-translation.mjs';
 import { releaseBook, HOLD_STATUS } from '../lib/pipeline-hold.mjs';
-import { CLI_TRANSLATE_LANES } from '../lib/translation-routing.mjs';
+import { CLI_TRANSLATE_LANES, AGY_TRANSLATE_ENGINE, RETIRED_AGY_TRANSLATE_ENGINES } from '../lib/translation-routing.mjs';
 import { laneQuota } from '../lib/lane-quota.mjs';
 import { agyEnv, readPools, choosePool, poolName, quotaBuckets, readQuotaStdout, writeFinishQueue, shareFinishQueue, pullFinishQueue, finishQueueNote } from '../lib/agy-pools.mjs';
 import { quotaFloor, parseAgyHome, byRereadPriority, byFinishFirst, isFinishBook, translatedShare, rungTracker, IDLE_STATUSES, FIRST_READ_HOLDS } from './cli-ocr-lane.mjs';
@@ -95,6 +98,7 @@ import { WITHHOLD_REASONS } from '../lib/stale-translation.mjs';
 import { claimBook, releaseAll as releaseClaims, holderId } from '../lib/book-claims.mjs';
 import { stampGateRefusals, releaseStaleGateStamps, GATE_PROJECTION } from '../lib/translate-gate-stamp.mjs';
 import { recountBook } from '../lib/page-counts.mjs';
+import { queueRankOrder, readQueueRanks } from '../lib/priority-queue.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
@@ -108,19 +112,33 @@ export const UNTRANSLATED = Object.freeze({
   $or: [{ 'translation.data': { $exists: false } }, { 'translation.data': null }, { 'translation.data': '' }],
 });
 
+/**
+ * A facing-page edition's leaves (#1256): `pages` without the ones no lane translates (translate-core
+ * facingEditionLeaf: a flagged Loeb's original and English leaves). The readers skip them too (sameLanguageReason), but
+ * a page the reader skips is ledgered and owed again a few days later, and a held book whose only untranslated pages
+ * are these would never be released. One extra query, and only for a flagged book (`book.facing_translation`).
+ */
+export async function dropFacingLeaves(db, book, pages) {
+  if (!hasPublishedFacingTranslation(book) || !pages.length) return pages;
+  const ocr = new Map((await db.collection('pages').find({ id: { $in: pages.map((p) => p.id) } }, { projection: { _id: 0, id: 1, 'ocr.data': 1 } }).toArray()).map((p) => [p.id, p]));
+  return pages.filter((p) => !facingEditionLeaf(book, ocr.get(p.id) ?? p));
+}
+
 /** The two commands for one book's read, by engine: the reader's argv (after node). */
-export function readerArgs(lane, { ids, dir, job, ocrChecked }) {
+export function readerArgs(lane, { ids, dir, job, ocrChecked, fresh = false }) {
   const reader = path.join(ROOT, lane.reader);
+  // `fresh`: call the model even when a kept read exists (a retry of a page whose kept read was refused, #406).
+  const f = fresh ? ['--fresh'] : [];
   if (lane.engine === 'claude-opus-5-5') {
-    return [reader, 'read', `--page-ids-file=${ids}`, `--out=${dir}`, `--model=${lane.model}`, `--job=${job}`, ...(ocrChecked ? [`--ocr-checked=${ocrChecked}`] : [])];
+    return [reader, 'read', `--page-ids-file=${ids}`, `--out=${dir}`, `--model=${lane.model}`, `--job=${job}`, ...(ocrChecked ? [`--ocr-checked=${ocrChecked}`] : []), ...f];
   }
   // A row's per_call (#7263): the block reader its adoption sample ran, Gemini through agy.
   if (lane.row?.per_call) {
     // A row's seam_pass (#8399): the seam pass after the reads; cli-translate.mjs apply writes its repairs under their own run id.
     const seam = lane.row.seam_pass ? ['--seam-pass=1', ...(lane.row.seam_pass === 'edit-before' ? ['--seam-edit-before=1'] : [])] : [];
-    return [path.join(ROOT, 'scripts/batch/claude-translate.mjs'), 'read', '--cli=agy', `--per-call=${lane.row.per_call}`, ...seam, `--page-ids-file=${ids}`, `--out=${dir}`, `--model=${lane.model}`, `--job=${job}`, ...(ocrChecked ? [`--ocr-checked=${ocrChecked}`] : [])];
+    return [path.join(ROOT, 'scripts/batch/claude-translate.mjs'), 'read', '--cli=agy', `--per-call=${lane.row.per_call}`, ...seam, `--page-ids-file=${ids}`, `--out=${dir}`, `--model=${lane.model}`, `--job=${job}`, ...(ocrChecked ? [`--ocr-checked=${ocrChecked}`] : []), ...f];
   }
-  return [reader, 'read', `--page-ids-file=${ids}`, `--out=${dir}`, `--model=${lane.model}`, ...(ocrChecked ? [`--ocr-checked=${ocrChecked}`] : [])];
+  return [reader, 'read', `--page-ids-file=${ids}`, `--out=${dir}`, `--model=${lane.model}`, ...(ocrChecked ? [`--ocr-checked=${ocrChecked}`] : []), ...f];
 }
 
 function run(args, base = process.env) {
@@ -190,7 +208,7 @@ async function heldBooks(db) {
     // The status first: it is indexed, and a held book carries both (pipeline-hold.mjs).
     { 'pipeline_auto.status': HOLD_STATUS, 'pipeline_auto.hold.reason': CLI_TRANSLATE_HOLD.reason },
     // title, publisher and image_source.provider: a row's `unless` reads them (translation-routing.mjs).
-    { projection: { id: 1, title: 1, publisher: 1, language: 1, visible: 1, image_source: 1, 'pipeline_auto.hold': 1 } },
+    { projection: { id: 1, title: 1, publisher: 1, language: 1, visible: 1, image_source: 1, facing_translation: 1, 'pipeline_auto.hold': 1 } },
   ).sort({ visible: -1, 'pipeline_auto.hold.held_at': 1 }).toArray();
 }
 
@@ -248,7 +266,7 @@ async function staleMain(arg) {
   const ids = await db.collection('pages').distinct('book_id', { 'translation_stale.reason': { $exists: true }, 'ocr.pipeline': LANE });
   const books = (await db.collection('books').find(
     { id: { $in: ids }, visible: true, 'pipeline_auto.held': { $ne: true } },
-    { projection: { id: 1, title: 1, publisher: 1, language: 1, year: 1, published: 1, image_source: 1, human_read_count: 1, pages_translated: 1 } },
+    { projection: { id: 1, title: 1, publisher: 1, language: 1, year: 1, published: 1, image_source: 1, facing_translation: 1, human_read_count: 1, pages_translated: 1 } },
   ).toArray()).map((b) => ({ ...b, lane: translateLaneForBook(b) })).filter((b) => b.lane.row?.id === ROW && (!arg('book') || arg('book').split(',').includes(b.id))).sort(byRereadPriority);
   console.log(`stale (${LANE} → row ${ROW}, ${PER_CALL} a call): pool ${POOL}; ${books.length} of ${ids.length} books with stale pages on this row; up to ${MAX} pages, ${CONCURRENCY} at a time${APPLY ? '' : ', DRY RUN'}`);
   let budget = MAX, bi = 0, stop = null;
@@ -267,7 +285,7 @@ async function staleMain(arg) {
       const q = quotaFloor(quotaBuckets(readQuotaStdout(home)) ?? quotaBuckets(readQuotaStdout(home)), { floor5h, yieldToFinish: true });
       if (!q.ok) { stop = `quota floor: ${q.why}`; break; }
       const book = books[bi++];
-      const open = (await db.collection('pages').find(staleLanePages(book.id, LANE), { projection: { id: 1, page_number: 1 } }).sort({ page_number: 1 }).toArray()).filter((p) => !ledger.has(p.id));
+      const open = await dropFacingLeaves(db, book, (await db.collection('pages').find(staleLanePages(book.id, LANE), { projection: { id: 1, page_number: 1 } }).sort({ page_number: 1 }).toArray()).filter((p) => !ledger.has(p.id)));
       if (!open.length) continue;
       const take = open.slice(0, Math.min(CHUNK, budget));
       budget -= take.length;
@@ -306,7 +324,7 @@ async function staleMain(arg) {
 export const FINISH_JOB = 'cli-translate-finish-8482';
 /** Hours a Flash-Lite page waits for a correction lane before the finish run translates it anyway (header: OCR-FIRST GATE). */
 export const GATE_RELEASE_HOURS = 72;
-export const FINISH_ENGINE = 'gemini-3.8-flash+agy-cli';
+export const FINISH_ENGINE = AGY_TRANSLATE_ENGINE;   // v3 #1472: Gemini 4 Hydrogen low since 2026-12-01
 /** The idle visible books finish reads (the header's rules a query can carry; the row and the share are checked after). */
 export const FINISH_BOOKS = Object.freeze({
   visible: true, pages_count: { $gt: 0 }, 'translation_state.english_original': { $ne: true },
@@ -320,18 +338,62 @@ export const FINISH_BOOKS = Object.freeze({
  * only unheld ones. The hold STAYS (nothing here releases a book), so Phase 2/4's paid lanes still never select it.
  * Only pages whose OCR is not an unchecked Flash-Lite draft (the OCR-first gate never releases in this frame): the
  * English is made from a checked or non-lite read (agy first reads, GPU>agy, the finish lane's own rule). It does not stamp the finish queue (it is not finishing work). Same readers,
- * writer, claims and quota floor as `finish`; its own --out, so its own ledger.
+ * writer, claims and quota floor as `finish`; its own --out, so its own ledger. Book order: the priority queue's (ORDER below, #1765).
  */
 export const FINISH_FRAMES = Object.freeze(['finish', 'first-read']);
+/**
+ * ORDER (#1765, Derek 2026-12-03 "prioritize renaissance latin first translations"). The first-read frame takes books in
+ * the priority queue's order (`priority-queue:ranks`, which puts the Latin-first lead books of #1684 ahead in tier 2),
+ * then the books the queue does not rank, closest to done first. With no ranks document, or one over QUEUE_MAX_AGE_H
+ * (6 h) old, it keeps byFinishFirst and the log says so: the read lane's rule (cli-ocr-lane.mjs, v3#461). The finish
+ * frame keeps byFinishFirst (it is finishing work, tier 1 by definition). Order only: which books and pages are taken
+ * is unchanged. Pure: returns { books (a new sorted array), note (the log line, or null for the finish frame) }.
+ */
+export function frameOrder(books, { firstRead, ranks = null, now = Date.now() } = {}) {
+  if (!firstRead) return { books: [...books].sort(byFinishFirst), note: null };
+  const q = queueRankOrder(ranks, byFinishFirst, { now });
+  if (!q.order) return { books: [...books].sort(byFinishFirst), note: `${q.note} (closest to done first)` };
+  const sorted = [...books].sort(q.order);
+  const ranked = sorted.filter((b) => q.rank.has(b.id)).length;
+  return { books: sorted, note: `${q.note}; ${ranked} of ${sorted.length} books ranked${ranked < sorted.length ? ', the rest after them closest to done first' : ''}` };
+}
 export const FIRST_READ_TRANSLATE_BOOKS = Object.freeze({
   visible: true, pages_count: { $gt: 0 }, 'translation_state.english_original': { $ne: true },
   'translation_state.rung': { $in: ['transcribing', 'transcribed', 'translating', 'readable'] },
   'pipeline_auto.status': HOLD_STATUS, 'pipeline_auto.hold.reason': { $in: FIRST_READ_HOLDS }, 'pipeline_auto.held': { $ne: true },
 });
-/** The pages `finish` translates in one book: UNTRANSLATED, a withheld page only when its OCR was replaced. */
+/**
+ * HEALED WITHHOLDS (#378). A page whose English was withheld because its TRANSCRIPTION was bad (`source_loop`: the OCR
+ * looped; `ocr_unreadable`) is repaired by a new read, and stale-translation.mjs calls these arms self-healing: "give
+ * the page a transcription we trust and arms 2, 3 and 4 stop holding". But nothing translated such a page again: the
+ * finish selector took a withheld page only for `stale_after_reocr`, so the re-read OCR sat there with no English and
+ * the book stayed one page short for good. Measured 2026-12-02 over tier 1 of the priority queue: 769 `source_loop`
+ * pages read again after the withhold (none of them loops now), among them the one owed page of Kabbala denudata,
+ * Offenbarung göttlicher Mayestat, Ornithologiae, Magia Naturalis, Aldrovandi, Frontinus and Vitruvius at the queue's
+ * head. Such a page is taken when its OCR was written after `translation_withheld.withheld_at`. If the new read loops
+ * too, the translator's own pre-flight refuses it and the gate stamps it (translate-gate-stamp.mjs), as for any page.
+ * The other reasons (invented_by_eye, wrong_leaf_by_check, leaked reasoning) judged the ENGLISH or the leaf, by eye or
+ * by a check; their repair runs through a held book (containment-on-finding.md), never through this lane.
+ */
+export const HEALED_BY_REREAD = Object.freeze([WITHHOLD_REASONS.SOURCE_LOOP, WITHHOLD_REASONS.OCR_UNREADABLE]);
+/** Pure twin of finishPages' withheld clause: may `finish` translate this page despite `translation_withheld`? */
+export function withheldTranslatable(page) {
+  const w = page?.translation_withheld;
+  if (!w) return true;
+  if (w.reason === WITHHOLD_REASONS.STALE_AFTER_REOCR) return true;
+  if (!HEALED_BY_REREAD.includes(w.reason) || page?.ocr?.unreadable === true) return false;
+  const ocrAt = page?.ocr?.updated_at instanceof Date ? page.ocr.updated_at.getTime() : NaN;
+  const heldAt = w.withheld_at instanceof Date ? w.withheld_at.getTime() : NaN;
+  return ocrAt > heldAt;
+}
+/** The pages `finish` translates in one book: UNTRANSLATED; a withheld page when its OCR was replaced (above). */
 export const finishPages = (bookId) => ({
   book_id: bookId, ...UNTRANSLATED,
-  $and: [{ $or: [{ translation_withheld: { $exists: false } }, { 'translation_withheld.reason': WITHHOLD_REASONS.STALE_AFTER_REOCR }] }],
+  $and: [{ $or: [
+    { translation_withheld: { $exists: false } },
+    { 'translation_withheld.reason': WITHHOLD_REASONS.STALE_AFTER_REOCR },
+    { 'translation_withheld.reason': { $in: HEALED_BY_REREAD }, 'ocr.unreadable': { $ne: true }, $expr: { $gt: ['$ocr.updated_at', '$translation_withheld.withheld_at'] } },
+  ] }],
 });
 /**
  * Split a chunk by the OCR-first gate (header: OCR-FIRST GATE): { now, wait, released } of page ids. `lite` is the set
@@ -378,22 +440,27 @@ async function finishMain(arg) {
   const ENV = agyEnv(home), POOL = poolName({ home });
   const LEDGER = path.join(path.dirname(OUT), 'finish-ledger.jsonl'), WAITS = path.join(path.dirname(OUT), 'finish-gate-waits.json');
   const EMPTY = path.join(path.dirname(OUT), 'finish-empty-books.json');
+  // A box that has never run this lane has no dirname(OUT) yet; the gate-waits write below crashed main's first run (#70).
+  if (APPLY) fs.mkdirSync(path.dirname(OUT), { recursive: true });
   const waits = fs.existsSync(WAITS) ? JSON.parse(fs.readFileSync(WAITS, 'utf8')) : {};
   const ledger = readFreshLedger(LEDGER);
   let empty = {};
   try { empty = fs.existsSync(EMPTY) ? JSON.parse(fs.readFileSync(EMPTY, 'utf8')) : {}; } catch { empty = {}; }
   const saveEmpty = () => { if (APPLY) { try { fs.writeFileSync(EMPTY, JSON.stringify(empty)); } catch { /* a cache never fails the run */ } } };
   const ONLY = arg('book') ? new Set(arg('book').split(',')) : null;
-  const all = (await db.collection('books').find(FIRST_READ ? FIRST_READ_TRANSLATE_BOOKS : FINISH_BOOKS,
-    { projection: { id: 1, title: 1, publisher: 1, language: 1, visible: 1, image_source: 1, translation_state: 1, updated_at: 1, 'pipeline_auto.status': 1, ...(FIRST_READ && { 'pipeline_auto.hold.reason': 1 }) } },
+  const order = frameOrder((await db.collection('books').find(FIRST_READ ? FIRST_READ_TRANSLATE_BOOKS : FINISH_BOOKS,
+    { projection: { id: 1, title: 1, publisher: 1, language: 1, visible: 1, image_source: 1, facing_translation: 1, translation_state: 1, updated_at: 1, 'pipeline_auto.status': 1, ...(FIRST_READ && { 'pipeline_auto.hold.reason': 1 }) } },
   ).toArray()).filter((b) => (!ONLY || ONLY.has(b.id)) && (!FINISH_ONLY || isFinishBook(b)))
     .map((b) => ({ ...b, lane: translateLaneForBook(b) }))
-    .filter((b) => b.lane.channel === 'cli' && b.lane.engine === FINISH_ENGINE)
-    .sort(byFinishFirst);
+    .filter((b) => b.lane.channel === 'cli' && b.lane.engine === FINISH_ENGINE),
+  // header: ORDER (#1765). Only the first-read frame reads the ranks.
+  { firstRead: FIRST_READ, ranks: FIRST_READ ? await readQueueRanks(db) : null });
+  const all = order.books;
   const tier1 = all.filter(isFinishBook).length;
   let books = all.filter((b) => ONLY || !emptySkip(b, empty[b.id]));
   if (FIRST_READ) console.log(`finish --frame=first-read (#380): books held ${FIRST_READ_HOLDS.join(', ')}; the hold stays; unchecked Flash-Lite pages are never translated here`);
-  console.log(`finish: pool ${POOL}; ${all.length} ${FIRST_READ ? 'held first-read' : 'idle'} visible books on an agy row (${tier1} >= 80% translated, first)${FINISH_ONLY ? ', --finish-only' : ''}; ${all.length - books.length} found empty by an earlier run and unchanged, skipped (#378); up to ${MAX} pages, ${CONCURRENCY} at a time, ${CHUNK} a chunk${APPLY ? '' : ', DRY RUN'}`);
+  if (order.note) console.log(order.note);
+  console.log(`finish: pool ${POOL}; ${all.length} ${FIRST_READ ? 'held first-read' : 'idle'} visible books on an agy row (${tier1} >= 80% translated${FIRST_READ ? '' : ', first'})${FINISH_ONLY ? ', --finish-only' : ''}; ${all.length - books.length} found empty by an earlier run and unchanged, skipped (#378); up to ${MAX} pages, ${CONCURRENCY} at a time, ${CHUNK} a chunk${APPLY ? '' : ', DRY RUN'}`);
   // The finish queue's stamp goes out at the START too (#378): a run the cron's timeout kills never reached the stamp
   // at its end, so from 2026-11-14 08:45 every quality lane read the queue as closed and kept no finish reserve.
   // (stamp() writes nothing in the first-read frame.)
@@ -428,7 +495,7 @@ async function finishMain(arg) {
       // The walk itself can take minutes: the deadline is checked per book, not only per chunk (#378).
       if (Date.now() >= DEADLINE) { stop ??= 'deadline'; return null; }
       const book = books[bi++];
-      const open = (await db.collection('pages').find(finishPages(book.id), { projection: { id: 1, page_number: 1 } }).sort({ page_number: 1 }).toArray()).filter((p) => !ledger.has(p.id));
+      const open = await dropFacingLeaves(db, book, (await db.collection('pages').find(finishPages(book.id), { projection: { id: 1, page_number: 1 } }).sort({ page_number: 1 }).toArray()).filter((p) => !ledger.has(p.id)));
       if (!open.length) { empty[book.id] = { u: String(book.updated_at ?? ''), at: Date.now() }; continue; }
       delete empty[book.id];
       const lite = new Set((await gatePages(db, open)).filter(uncheckedLite).map((p) => p.id));
@@ -489,10 +556,16 @@ async function finishMain(arg) {
       const read = await runAsync(readerArgs(book.lane, { ids: file, dir, job, ocrChecked: note ?? book.lane.row.adoption?.ocr_checked }), ENV, tag, FINISH_JOB);
       if (read === 3) { stop ??= 'usage limit'; break; }
       if (read !== 0) { console.log(`${tag}  reader exited ${read}: chunk skipped this run`); continue; }
+      // PRODUCTION PAIRS (v3 #1381, scripts/lib/production-pairs.mjs; off unless production-pairs.json enables it): in the
+      // first-read frame only (a new book's first English), the chunk's seeded paired pages are translated again by the
+      // row's admitted challenger, kept and never applied here; the live apply below stamps the same pages.
+      const pair = FIRST_READ
+        ? await pairChunk({ db, fn: 'translation', book, ctx: { cell: book.lane.row.id, live: `${book.lane.row.id}:${book.lane.engine}` }, chunkIds: take.map((p) => p.id), root: ROOT, dir, job, apply: APPLY, env: ENV, spawn: (argv, env) => runAsync(argv, env, tag, FINISH_JOB), log: (m) => console.log(`${tag}${m}`), ocrChecked: note ?? book.lane.row.adoption?.ocr_checked, pagesOf: async () => (await db.collection('pages').find(finishPages(book.id), { projection: { _id: 0, id: 1, page_number: 1 } }).toArray()) })
+        : { env: ENV };
       const reason = FIRST_READ
         ? `#380 first-read translation: row ${book.lane.row.id}, ${book.lane.engine} (adopted on ${book.lane.row.adoption?.sample ?? 'the row'}); visible book held ${book.pipeline_auto?.hold?.reason} (the hold stays); pages whose OCR is not an unchecked Flash-Lite draft`
         : `#8482 finish lane: row ${book.lane.row.id}, ${book.lane.engine} (adopted on ${book.lane.row.adoption?.sample ?? 'the row'}); idle visible book, closest to done first${note ? `; ${note}` : ''}`;
-      const applied = await runAsync([path.join(HERE, 'cli-translate.mjs'), 'apply', `--out=${dir}`, `--reason=${reason}`, ...(APPLY ? ['--apply'] : [])], ENV, tag, FINISH_JOB);
+      const applied = await runAsync([path.join(HERE, 'cli-translate.mjs'), 'apply', `--out=${dir}`, `--reason=${reason}`, ...(APPLY ? ['--apply'] : [])], pair.env, tag, FINISH_JOB);
       if (!APPLY || applied !== 0) continue;
       await rungs.after(book.id);
       const left = new Set((await db.collection('pages').find({ id: { $in: take.map((p) => p.id) }, ...UNTRANSLATED }, { projection: { id: 1 } }).toArray()).map((p) => p.id));
@@ -537,7 +610,13 @@ async function main() {
   if (mode === 'stale') return staleMain(arg);
   if (mode === 'finish') return finishMain(arg);
   if (!['count', 'run'].includes(mode)) { console.error('usage: cli-translate-lane.mjs stale --stale-lane=L --row=R --out=DIR ... | count | run --out=DIR [--max-pages=60] [--engine=E] [--max-weekly-pct=70] [--agy-home=auto|default|DIR] [--apply]'); process.exit(2); }
-  const ENGINE = arg('engine') || null;
+  // A crontab written before v3 #1472 names the retired agy engine id. The flag only SELECTS the agy rows (each row now
+  // names AGY_TRANSLATE_ENGINE, and the writer records the model that ran), so it selects them still, and says so.
+  let ENGINE = arg('engine') || null;
+  if (RETIRED_AGY_TRANSLATE_ENGINES.includes(ENGINE)) {
+    console.log(`--engine=${ENGINE} is retired (v3 #1472: 3.8 Flash low was withdrawn 2026-12-01); selecting the agy rows, ${AGY_TRANSLATE_ENGINE}. Update the crontab.`);
+    ENGINE = AGY_TRANSLATE_ENGINE;
+  }
   const APPLY = process.argv.includes('--apply');
   const OUT = arg('out') && path.resolve(arg('out'));
   const LEDGER = arg('ledger') || (OUT ? path.join(path.dirname(OUT), 'cli-translate-ledger.jsonl') : null);
@@ -547,7 +626,7 @@ async function main() {
     // share of the week (70% for Opus) and opens it in the last stretch, when the quota would otherwise be lost: Opus
     // to 95% in the last 24 h (its `endOfWeek`, #7448), agy at the shared 90% in the last 48 h.
     // --max-weekly-pct overrides the registered share.
-    const agy = ENGINE === 'gemini-3.8-flash+agy-cli';
+    const agy = ENGINE === AGY_TRANSLATE_ENGINE;
     const q = laneQuota(agy ? 'agy-flash-translate' : 'claude-opus-translate', { model: agy ? CLI_TRANSLATE_LANES[ENGINE].model : null, maxWeeklyPct: arg('max-weekly-pct') ?? null });
     if (!q.open) { console.log(`skip: lane ${q.lane} idles (${q.state}): ${q.why}`); return; }
     console.log(`quota: lane ${q.lane} ${q.state}: ${q.why}`);
@@ -578,7 +657,7 @@ async function main() {
   const plan = [];
   for (const book of books) {
     const lane = translateLaneForBook(book);
-    const pages = await db.collection('pages').find({ book_id: book.id, ...UNTRANSLATED }, { projection: { id: 1, page_number: 1 } }).sort({ page_number: 1 }).toArray();
+    const pages = await dropFacingLeaves(db, book, await db.collection('pages').find({ book_id: book.id, ...UNTRANSLATED }, { projection: { id: 1, page_number: 1 } }).sort({ page_number: 1 }).toArray());
     plan.push({ book, lane, pages, open: pages.filter((p) => !ledger.has(p.id)) });
   }
   const tally = {};

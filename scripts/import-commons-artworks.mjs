@@ -28,6 +28,10 @@ import { MongoClient } from 'mongodb';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import sharp from 'sharp';
 import { makeBookDoc } from './lib/book-docs.mjs';
+import { artworkBirth, insertArtwork, ArtworkSourceError } from './lib/artwork-import.mjs';
+import { commonsCreationDate } from './lib/artwork-date.mjs';
+
+const SCRIPT = 'scripts/import-commons-artworks.mjs';
 
 const UA = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
 const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
@@ -319,7 +323,8 @@ async function getFileInfo(titles) {
         title: cleanHtml(ext.ObjectName?.value) || page.title.replace('File:', '').replace(/\.[^.]+$/, ''),
         description: cleanHtml(ext.ImageDescription?.value) || '',
         artist: cleanHtml(ext.Artist?.value) || '',
-        dateCreated: cleanHtml(ext.DateTimeOriginal?.value) || ext.DateTime?.value || '',
+        // Never ext.DateTime (the file's own timestamp) and never a camera date (#1344).
+        dateCreated: commonsCreationDate(ext, (v) => cleanHtml(v) || '').published || '',
         medium: cleanHtml(ext.Medium?.value) || '',
         dimensions: cleanHtml(ext.Dimensions?.value) || '',
         // Licensing (complete)
@@ -556,82 +561,91 @@ async function main() {
       }
 
       // Build the book document
-      const doc = makeBookDoc({
-        id: generateId(),
-        slug: `art-${slug}`,
-        title: info.title || info.commonsTitle.replace('File:', '').replace(/\.[^.]+$/, ''),
-        display_title: info.title || undefined,
-        author: cat.artist,
-        ...(cat.attribution_note && { attribution_note: cat.attribution_note }),
-        language: 'Visual',
-        published: info.dateCreated?.match(/\d{4}/)?.[0] || '',
-        resource_type: cat.type,
-        medium: info.medium || (cat.type === 'print' ? 'Engraving' : 'Oil on panel'),
-        dimensions_display: info.dimensions || '',
-        thumbnail: gridThumbUrl,       // 600px grid thumbnail on R2
-        thumbnail_blob: displayUrl,     // 3840px display image on R2
-        pages_count: 1,
-        pages_ocr: 0,
-        pages_translated: 0,
-        status: 'published',
-        hidden: false,
-        visible: true,
-        content_type: 'artwork',
-        categories: [cat.type === 'painting' ? 'Visual Art — Painting' : 'Visual Art — Print'],
-        collections: [...(cat.collections || []), 'visual-art'].filter((v, i, a) => a.indexOf(v) === i),
-        created_at: new Date(),
-        updated_at: new Date(),
-        // Commons-specific metadata
-        // Harvest metadata
-        harvested_at: new Date(),
-        harvest_source: 'wikimedia_commons',
-        harvest_category: cat.category,
-
-        // Commons record (complete)
-        commons_title: info.commonsTitle,
-        commons_url: info.commonsPageUrl,
-        commons_full_url: info.fullUrl,
-        commons_width: info.width,
-        commons_height: info.height,
-        commons_sha1: info.sha1 || '',
-        commons_mediatype: info.mediatype || '',
-        commons_upload_date: info.uploadTimestamp || '',
-        commons_uploader: info.uploader || '',
-        commons_description: info.description?.slice(0, 2000) || '',
-        commons_categories: info.categories,
-
-        // Licensing (complete, matches book image_source pattern)
-        commons_license: info.license,
-        commons_license_id: info.licenseId || '',
-        commons_license_url: info.licenseUrl || '',
-        commons_usage_terms: info.usageTerms || '',
-        commons_copyrighted: info.copyrighted,
-        commons_attribution_required: info.attributionRequired,
-        commons_restrictions: info.restrictions || '',
-        commons_credit: info.credit || '',
-        commons_assessment: info.assessment || '',
-
-        // image_source — matches book pattern for interoperability
-        image_source: {
-          provider: 'wikimedia_commons',
-          provider_name: 'Wikimedia Commons',
-          source_url: info.commonsPageUrl,
-          identifier: info.commonsTitle.replace('File:', ''),
-          license: info.license === 'Public domain' ? 'CC0-1.0'
-            : info.licenseId === 'pd' ? 'CC0-1.0'
-            : info.license?.toLowerCase().includes('cc-by-sa') ? 'CC-BY-SA-4.0'
-            : info.license?.toLowerCase().includes('cc-by') ? 'CC-BY-4.0'
-            : info.license || 'unknown',
-          attribution: info.credit || info.artist || '',
-          access_date: new Date(),
-        },
-      });
+      let birth;
+      try {
+        birth = await artworkBirth({ provider: 'commons', identifier: info.commonsTitle, record: null, fetched_by: SCRIPT, fields: {
+          id: generateId(),
+          slug: `art-${slug}`,
+          title: info.title || info.commonsTitle.replace('File:', '').replace(/\.[^.]+$/, ''),
+          display_title: info.title || undefined,
+          author: cat.artist,
+          ...(cat.attribution_note && { attribution_note: cat.attribution_note }),
+          language: 'Visual',
+          published: info.dateCreated?.match(/\d{4}/)?.[0] || '',
+          resource_type: cat.type,
+          medium: info.medium || (cat.type === 'print' ? 'Engraving' : 'Oil on panel'),
+          dimensions_display: info.dimensions || '',
+          thumbnail: gridThumbUrl,       // 600px grid thumbnail on R2
+          thumbnail_blob: displayUrl,     // 3840px display image on R2
+          pages_count: 1,
+          pages_ocr: 0,
+          pages_translated: 0,
+          status: 'published',
+          hidden: false,
+          visible: true,
+          content_type: 'artwork',
+          collections: [...(cat.collections || []), 'visual-art'].filter((v, i, a) => a.indexOf(v) === i),
+          created_at: new Date(),
+          updated_at: new Date(),
+          // Commons-specific metadata
+          // Harvest metadata
+          harvested_at: new Date(),
+          harvest_source: 'wikimedia_commons',
+          harvest_category: cat.category,
+  
+          // Commons record (complete)
+          commons_title: info.commonsTitle,
+          commons_url: info.commonsPageUrl,
+          commons_full_url: info.fullUrl,
+          commons_width: info.width,
+          commons_height: info.height,
+          commons_sha1: info.sha1 || '',
+          commons_mediatype: info.mediatype || '',
+          commons_upload_date: info.uploadTimestamp || '',
+          commons_uploader: info.uploader || '',
+          commons_description: info.description?.slice(0, 2000) || '',
+          commons_categories: info.categories,
+  
+          // Licensing (complete, matches book image_source pattern)
+          commons_license: info.license,
+          commons_license_id: info.licenseId || '',
+          commons_license_url: info.licenseUrl || '',
+          commons_usage_terms: info.usageTerms || '',
+          commons_copyrighted: info.copyrighted,
+          commons_attribution_required: info.attributionRequired,
+          commons_restrictions: info.restrictions || '',
+          commons_credit: info.credit || '',
+          commons_assessment: info.assessment || '',
+  
+          // image_source — matches book pattern for interoperability
+          image_source: {
+            provider: 'wikimedia_commons',
+            provider_name: 'Wikimedia Commons',
+            source_url: info.commonsPageUrl,
+            identifier: info.commonsTitle.replace('File:', ''),
+            license: info.license === 'Public domain' ? 'CC0-1.0'
+              : info.licenseId === 'pd' ? 'CC0-1.0'
+              : info.license?.toLowerCase().includes('cc-by-sa') ? 'CC-BY-SA-4.0'
+              : info.license?.toLowerCase().includes('cc-by') ? 'CC-BY-4.0'
+              : info.license || 'unknown',
+            attribution: info.credit || info.artist || '',
+            access_date: new Date(),
+          },
+        } });
+      } catch (err) {
+        // No stored provider record, no row (#1362): skip this object, keep the run going.
+        if (!(err instanceof ArtworkSourceError)) throw err;
+        console.error(`  ✗ ${err.message}`);
+        totalErrors++;
+        continue;
+      }
+      const doc = makeBookDoc(birth.doc);
 
       if (dryRun) {
         console.log(`  [DRY] ${doc.slug} — ${doc.title} (${info.width}x${info.height})`);
       } else {
         try {
-          await books.insertOne(doc);
+          await insertArtwork(db, doc, birth.sourceDoc);
           existingSlugs.add(doc.slug);
           if (doc.commons_title) existingCommonsTitles.add(doc.commons_title);
           console.log(`  ✓ ${doc.slug} — ${doc.title}`);

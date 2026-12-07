@@ -39,7 +39,7 @@ describe('concept-aliases SKOS export', () => {
   });
 
   it('pins the concept URI scheme consumers depend on', () => {
-    expect(NS.base).toBe('https://sourcelibrary.org/concept/');
+    expect(NS.base).toBe('https://sourcelibrary.org/api/vocabulary/concepts/');
     expect(slug('dhikr')).toBe('dhikr');
     expect(slug('remembrance of God')).toBe('remembrance-of-god');
     expect(slug('坐忘')).toBe(encodeURIComponent('坐忘'));
@@ -72,7 +72,7 @@ describe('concept-aliases SKOS export', () => {
   it('emits Turtle whose subject count matches the graph, with prefixes declared', () => {
     const g = buildGraph(V);
     const ttl = toTurtle(V);
-    const subjects = ttl.split('\n').filter((l) => /^<https:\/\/sourcelibrary\.org\/concept\//.test(l)).length;
+    const subjects = ttl.split('\n').filter((l) => /^<https:\/\/sourcelibrary\.org\/api\/vocabulary\/concepts\//.test(l)).length;
     // scheme + activity + concepts + minted terms + assertions
     expect(subjects).toBe(2 + g.concepts.length + g.terms.length + g.assertions.length);
     expect(ttl).toMatch(/^@prefix skos: <http:\/\/www\.w3\.org\/2004\/02\/skos\/core#> \.$/m);

@@ -10,7 +10,7 @@ const navLinks = [
   { href: '/platform/admin/decisions', label: 'Decisions' },
   { href: '/platform/admin/reading-register', label: 'Reading Register' },
   { href: '/platform/admin/translation-failures', label: 'Translation Failures' },
-  { href: '/platform/admin/ocr-evidence', label: 'OCR Evidence' },
+  { href: '/platform/admin/database', label: 'Database' },
   { href: '/platform/tenants/new', label: 'New Library' },
 ];
 

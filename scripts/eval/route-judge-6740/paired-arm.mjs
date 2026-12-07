@@ -32,7 +32,8 @@
  * `score` reads every verdicts-*.jsonl[.gz] (one judge each) and writes DIR/paired-score.json: per judge, cell and arm,
  * accept and wrong_text k/n with Wilson and by-book intervals, mean fidelity, the controls, the noise floor (how often
  * the same arm's repeat flips accept), and each arm against recipe.baseline on shared pages (better / worse, accept
- * gained / lost, a sign test). With packet.json it adds misleads and wrong_text per 1,000 words (a simple ratio).
+ * gained / lost, a sign test, and the new-model test's stop line: difference in points, interval, P(within 5 points),
+ * stop-pass / stop-fail / extend). With packet.json it adds misleads and wrong_text per 1,000 words (a simple ratio).
  * `--compare=<judge.mjs score.json>` checks every arm's accept and wrong_text k/n against it, and exits 1 on a mismatch.
  *
  * `skeleton` writes DIR/writeup.md: the header (feeds, router_evidence, defect_rates) and the tables, ready to copy to
@@ -194,7 +195,8 @@ export function scoreRun({ key, packet, recipe, verdicts }) {
         const d = pp.map(([a, b]) => Number(vOf(b).fidelity) - Number(vOf(a).fidelity));
         const gained = pp.filter(([a, b]) => !vOf(a).accept && vOf(b).accept).length, lost = pp.filter(([a, b]) => vOf(a).accept && !vOf(b).accept).length;
         C.against_baseline[`${base} -> ${route}`] = { shared_pages: pp.length, better: pct(d.filter((x) => x > 0).length, pp.length), worse: pct(d.filter((x) => x < 0).length, pp.length),
-          accept_gained: gained, accept_lost: lost, accept_sign_test_p: gained + lost ? r2(binomTwoSided(gained, gained + lost)) : null, fidelity_diff: r2(mean(d)) };
+          accept_gained: gained, accept_lost: lost, accept_sign_test_p: gained + lost ? r2(binomTwoSided(gained, gained + lost)) : null, fidelity_diff: r2(mean(d)),
+          within_margin: withinMargin({ gained, lost, n: pp.length }) };
       }
     }
   }
@@ -209,6 +211,27 @@ export function compareScores(report, judgeScore, judge = 'opus') {
     for (const f of ['accept', 'wrong_text_pages']) rows.push({ cell, route, field: f, published: x[f], rescored: mine?.[f] ?? null, ok: mine?.[f] === x[f] });
   }
   return rows;
+}
+
+// Standard normal CDF (Abramowitz-Stegun 7.1.26, |error| < 1.5e-7): enough for a stop rule.
+const phi = (z) => { const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2); const e = 1 - t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429)))) * Math.exp(-z * z / 2); return z >= 0 ? (1 + e) / 2 : (1 - e) / 2; };
+
+/**
+ * The staged-sample stop rule of the new-model test (#1557 plan, skill new-model-test): on n shared pages, the
+ * candidate gained acceptance on `gained` and lost it on `lost`. Difference in points (candidate minus baseline), its
+ * 95% interval (paired, normal approximation), and P(the candidate is within `margin` points of the baseline, i.e.
+ * the true difference > -margin). Stop-pass at >= 0.80, stop-fail at <= 0.20, else extend 60 -> 120 -> 240; still
+ * undecided at 240 means the two are within about 5 points and the price decides. With no discordant page the
+ * variance is taken from one, so 0/0 on a small sample does not read as certainty.
+ */
+export function withinMargin({ gained, lost, n, margin = 5, stages = [60, 120, 240] }) {
+  if (!n) return null;
+  const d = (gained - lost) / n, disc = Math.max(gained + lost, 1) / n;
+  const se = Math.sqrt(Math.max(disc - d * d, 1e-12) / n);
+  const p = phi((d + margin / 100) / se);
+  const next = stages.find((s) => s > n);
+  const verdict = p >= 0.8 ? 'stop-pass' : p <= 0.2 ? 'stop-fail' : next ? `extend to ${next}` : `undecided at ${n}: within about ${margin} points, the price decides`;
+  return { diff_points: r2(100 * d), ci95_points: [r2(100 * (d - 1.96 * se)), r2(100 * (d + 1.96 * se))], p_within: r2(p), margin_points: margin, verdict };
 }
 
 /** The write-up skeleton: a valid header plus the tables. */
@@ -271,6 +294,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     fs.writeFileSync(path.join(dir, 'paired-score.json'), JSON.stringify(report, null, 1) + '\n');
     for (const [j, J] of Object.entries(report.judges)) for (const [cell, C] of Object.entries(J.cells)) for (const [route, x] of Object.entries(C.routes))
       console.log(`${j} ${cell}/${route}: accept ${x.accept} [${x.accept_by_book?.join(', ') ?? '—'}] wrong_text ${x.wrong_text_pages} fid ${x.fidelity_mean} control ${C.controls[route].passed ? 'pass' : 'FAIL'}`);
+    for (const [j, J] of Object.entries(report.judges)) for (const [cell, C] of Object.entries(J.cells)) for (const [p, m] of Object.entries(C.against_baseline)) if (m.within_margin) {
+      const w = m.within_margin;
+      console.log(`${j} ${cell} ${p}: difference ${w.diff_points} points [${w.ci95_points.join(', ')}] on ${m.shared_pages} pages, P(within ${w.margin_points} points) ${w.p_within}: ${w.verdict}`);
+    }
     console.log(`wrote ${path.relative(ROOT, path.join(dir, 'paired-score.json'))}${failed.length ? `; ${failed.length} recipe rule(s) failed, printed above: the skeleton will say so` : ''}`);
     const cmp = arg('compare');
     if (cmp) {

@@ -144,12 +144,17 @@ describe('resolveQuoteText', () => {
     const r = resolveQuoteText(page(DEE_P55), 'bk');
     expect(r?.source).toBe('ocr_original');
     expect(r?.text).toContain('To foreſee the alterations');
-    // The metadata envelope describes the scan and is never quotable text; the
-    // running head and signature ARE printed on the leaf and stay, per
+    // The metadata envelope describes the scan and is never quotable text. The
+    // running head and signature ARE printed on the leaf, so they are kept: beside
+    // the running text, labelled (v3#594), per
     // `.claude/docs/invariants/quote-and-snippet-integrity.md`.
     expect(r?.text).not.toContain('<language>');
     expect(r?.text).not.toContain('catchword');
-    expect(r?.text).toContain('Iohn Dee his Mathematicall Præface');
+    expect(r?.text).not.toContain('<header>');
+    expect(r?.pageMarks).toEqual([
+      { kind: 'header', text: 'Iohn Dee his Mathematicall Præface.', after: null },
+      { kind: 'signature', text: 'A.j.', after: null },
+    ]);
   });
 
   it('refuses to serve a foreign page with no translation', () => {

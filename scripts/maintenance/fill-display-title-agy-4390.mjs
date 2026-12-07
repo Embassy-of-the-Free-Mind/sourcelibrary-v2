@@ -46,6 +46,7 @@ import { MongoClient } from 'mongodb';
 import { gatedTextCall } from '../lib/agy-cli.mjs';
 import { provenanceUpdate } from '../lib/field-provenance.mjs';
 import { recordSweepActions } from '../lib/sweep-log.mjs';
+import { AGY_BULK_MODEL } from '../lib/agy-bulk-model.mjs';
 
 const args = process.argv.slice(2);
 const arg = (name) => args.find((a) => a.startsWith(`--${name}=`))?.split('=').slice(1).join('=');
@@ -55,7 +56,7 @@ const LANGUAGE = arg('language');
 const RECENT_DAYS = Number(arg('recent-days') || 0);
 const FROM_JSONL = arg('from-jsonl');
 const CONCURRENCY = Number(arg('concurrency') || 3);
-const MODEL = arg('model') || 'gemini-3.8-flash-low';
+const MODEL = arg('model') || AGY_BULK_MODEL;
 const NORMALIZE = args.includes('--normalize');
 const BACKFILL_SWEEP_LOG = args.includes('--backfill-sweep-log');
 const PER_CALL = 40;

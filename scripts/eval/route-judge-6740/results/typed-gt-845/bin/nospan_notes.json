@@ -1,0 +1,12 @@
+{"42c4b3":"page is the Masnavi (daftar 4, sections 8-9) on its top half and an Ottoman Turkish verse translation on the bottom half; the reads' Persian half aligns at 0.05, the Turkish half has no edition",
+ "2f3e43":"page interleaves the 增註 commentary, which the Kanripo 三體唐詩 does not carry (whole-read CER 0.67)",
+ "9f5c89":"新古今和歌集 巻六 on ja.wikisource is the right poems, but the manuscript's kana/kanji spelling (思やれ / おもひやれ) differs on most words; CER would measure orthography (0.59)",
+ "9f6381":"weak match (6 anchors, overlap 0.05): only stray phrases of 新古今 巻十四",
+ "c99882":"Bedil ghazal 458 matches only part of the page (first half 0.34, whole 0.55); the rest is not in Ganjoor's 458/459",
+ "81b6d2":"Mohtasham ghazal 376 matches only part of the page (first half 0.30, whole 0.54)",
+ "c96d54":"weak match (16 four-word anchors, overlap 0.08): quoted verses in a tazkira, not this work",
+ "cab561":"spurious match (1 anchor, overlap 0.01)",
+ "c9e27c":"spurious match (1 anchor, overlap 0.03); Anwar-i Suhaili is not on Ganjoor",
+ "c960fa":"spurious match (1 anchor); Khayaban is a Gulistan commentary",
+ "81a759":"weak match (7 anchors, overlap 0.06) to Attar's Pandnama: stray couplets",
+ "81d1c1":"spurious match (1 anchor)"}

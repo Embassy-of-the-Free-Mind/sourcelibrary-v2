@@ -1,0 +1,1185 @@
+{
+ "generated": "2026-12-01T13:52:42.191Z",
+ "fee_week": 46.15,
+ "flash_per_request": {
+  "lo": 0.000005,
+  "hi": 0.0000096
+ },
+ "tasks": {
+  "ocr": {
+   "n_items": 57,
+   "arms": {
+    "flash-low": {
+     "k": 40,
+     "n": 57,
+     "wilson": [
+      0.5733571979120613,
+      0.8046744999286146
+     ],
+     "share_per_item": {
+      "lo": 0.000005438596491228071,
+      "hi": 0.000010442105263157895
+     },
+     "usd_per_1000_usable": {
+      "lo": 0.3576625000000001,
+      "hi": 0.686712
+     },
+     "usable_per_week": {
+      "lo": 67204.30107526881,
+      "hi": 129032.2580645161
+     },
+     "median_cer": 0.0986
+    },
+    "gemini-4-neon-low": {
+     "k": 43,
+     "n": 57,
+     "wilson": [
+      0.6289770366095616,
+      0.8476716258852038
+     ],
+     "paired_vs_flash": {
+      "arm_only": 5,
+      "flash_only": 2,
+      "p": 0.453
+     },
+     "paired_vs_hydrogen": {
+      "arm_only": 2,
+      "flash_only": 2,
+      "p": 1
+     },
+     "pool_busy": false,
+     "meter_withheld": null,
+     "calls": 57,
+     "meter": {
+      "weekly": 0.002792179584503174,
+      "h5": 0.011169075965881348,
+      "from": "2026-12-01T09:04:20.272Z",
+      "to": "2026-12-01T09:23:51.094Z",
+      "start": "2026-12-01T09:06:24Z",
+      "end": "2026-12-01T09:23:43Z",
+      "rc": 0,
+      "settled_after": true,
+      "before_w": 0.9989957213401794,
+      "after_w": 0.9962035417556763
+     },
+     "share_per_call": 0.00004898560674566972,
+     "share_per_item": 0.00004898560674566972,
+     "h5_per_item": 0.0001959487011558131,
+     "usable_per_week": 15400.15557690255,
+     "usd_per_1000_usable": 2.996722972670267,
+     "tokens_per_call": {
+      "input": 9863,
+      "output": 2086,
+      "thinking": 1496
+     },
+     "median_cer": 0.0816,
+     "failed": 1
+    },
+    "gemini-4-neon-medium": {
+     "k": 40,
+     "n": 57,
+     "wilson": [
+      0.5733571979120613,
+      0.8046744999286146
+     ],
+     "paired_vs_flash": {
+      "arm_only": 4,
+      "flash_only": 4,
+      "p": 1
+     },
+     "paired_vs_hydrogen": {
+      "arm_only": 0,
+      "flash_only": 3,
+      "p": 0.25
+     },
+     "pool_busy": false,
+     "meter_withheld": null,
+     "calls": 57,
+     "meter": {
+      "weekly": 0.0022440552711486816,
+      "h5": 0.008976221084594727,
+      "from": "2026-12-01T09:23:51.094Z",
+      "to": "2026-12-01T09:46:58.535Z",
+      "start": "2026-12-01T09:24:54Z",
+      "end": "2026-12-01T09:43:53Z",
+      "rc": 0,
+      "settled_after": true,
+      "before_w": 0.9962035417556763,
+      "after_w": 0.9939594864845276
+     },
+     "share_per_call": 0.000039369390721906695,
+     "share_per_item": 0.000039369390721906695,
+     "h5_per_item": 0.00015747756288762678,
+     "usable_per_week": 17824.872904990836,
+     "usd_per_1000_usable": 2.589078769087791,
+     "tokens_per_call": {
+      "input": 9995,
+      "output": 4496,
+      "thinking": 3810
+     },
+     "median_cer": 0.0816,
+     "failed": 0
+    },
+    "gemini-4-carbon-low": {
+     "k": 40,
+     "n": 57,
+     "wilson": [
+      0.5733571979120613,
+      0.8046744999286146
+     ],
+     "paired_vs_flash": {
+      "arm_only": 4,
+      "flash_only": 4,
+      "p": 1
+     },
+     "paired_vs_hydrogen": {
+      "arm_only": 0,
+      "flash_only": 3,
+      "p": 0.25
+     },
+     "pool_busy": false,
+     "meter_withheld": null,
+     "calls": 57,
+     "meter": {
+      "weekly": 0.0020681023597717285,
+      "h5": 0.008271872997283936,
+      "from": "2026-12-01T09:46:58.535Z",
+      "to": "2026-12-01T10:03:11.791Z",
+      "start": "2026-12-01T09:49:02Z",
+      "end": "2026-12-01T10:01:08Z",
+      "rc": 0,
+      "settled_after": true,
+      "before_w": 0.9939594864845276,
+      "after_w": 0.9918913841247559
+     },
+     "share_per_call": 0.000036282497539854886,
+     "share_per_item": 0.000036282497539854886,
+     "h5_per_item": 0.00014512057889971817,
+     "usable_per_week": 19341.402426722772,
+     "usd_per_1000_usable": 2.3860730975866318,
+     "tokens_per_call": {
+      "input": 9653,
+      "output": 694,
+      "thinking": 0
+     },
+     "median_cer": 0.0816,
+     "failed": 0
+    },
+    "gemini-4-hydrogen-low": {
+     "k": 43,
+     "n": 57,
+     "wilson": [
+      0.6289770366095616,
+      0.8476716258852038
+     ],
+     "paired_vs_flash": {
+      "arm_only": 4,
+      "flash_only": 1,
+      "p": 0.375
+     },
+     "paired_vs_hydrogen": null,
+     "pool_busy": false,
+     "meter_withheld": null,
+     "calls": 57,
+     "meter": {
+      "weekly": 0.00029927492141723633,
+      "h5": 0.0011973381042480469,
+      "from": "2026-12-01T10:03:11.791Z",
+      "to": "2026-12-01T10:15:50.766Z",
+      "start": "2026-12-01T10:04:13Z",
+      "end": "2026-12-01T10:12:46Z",
+      "rc": 0,
+      "settled_after": true,
+      "before_w": 0.9918913841247559,
+      "after_w": 0.9915921092033386
+     },
+     "share_per_call": 0.0000052504372178462515,
+     "share_per_item": 0.0000052504372178462515,
+     "h5_per_item": 0.000021005931653474507,
+     "usable_per_week": 143680.59908384783,
+     "usd_per_1000_usable": 0.32119854938152226,
+     "tokens_per_call": {
+      "input": 10520,
+      "output": 1539,
+      "thinking": 827
+     },
+     "median_cer": 0.0821,
+     "failed": 0
+    }
+   },
+   "by_script": {
+    "Latin": {
+     "n": 28,
+     "flash-low": 22,
+     "gemini-4-neon-low": 24,
+     "gemini-4-neon-medium": 24,
+     "gemini-4-carbon-low": 25,
+     "gemini-4-hydrogen-low": 25
+    },
+    "other print": {
+     "n": 14,
+     "flash-low": 12,
+     "gemini-4-neon-low": 13,
+     "gemini-4-neon-medium": 13,
+     "gemini-4-carbon-low": 13,
+     "gemini-4-hydrogen-low": 13
+    },
+    "Chinese": {
+     "n": 15,
+     "flash-low": 6,
+     "gemini-4-neon-low": 6,
+     "gemini-4-neon-medium": 3,
+     "gemini-4-carbon-low": 2,
+     "gemini-4-hydrogen-low": 5
+    }
+   }
+  },
+  "translation": {
+   "n_items": 70,
+   "arms": {
+    "flash-low": {
+     "k": 55,
+     "n": 70,
+     "wilson": [
+      0.6760881364169021,
+      0.8656129703326555
+     ],
+     "share_per_item": {
+      "lo": 0.000005,
+      "hi": 0.0000096
+     },
+     "usd_per_1000_usable": {
+      "lo": 0.2936818181818182,
+      "hi": 0.5638690909090909
+     },
+     "usable_per_week": {
+      "lo": 81845.23809523809,
+      "hi": 157142.85714285713
+     },
+     "written": 70,
+     "mean_fidelity": 4.03,
+     "invent_pages": 18,
+     "invent_defects": 27,
+     "invent_by_class": {
+      "T7": 11,
+      "T10": 15,
+      "O1": 1
+     }
+    },
+    "gemini-4-neon-low": {
+     "k": 58,
+     "n": 70,
+     "wilson": [
+      0.7238335187426226,
+      0.8991227540193689
+     ],
+     "paired_vs_flash": {
+      "arm_only": 7,
+      "flash_only": 4,
+      "p": 0.549
+     },
+     "paired_vs_hydrogen": {
+      "arm_only": 3,
+      "flash_only": 4,
+      "p": 1
+     },
+     "pool_busy": false,
+     "meter_withheld": null,
+     "calls": 70,
+     "meter": {
+      "weekly": 0.0019016265869140625,
+      "h5": 0.007606983184814453,
+      "from": "2026-12-01T10:15:50.766Z",
+      "to": "2026-12-01T10:28:51.005Z",
+      "start": "2026-12-01T10:16:52Z",
+      "end": "2026-12-01T10:24:48Z",
+      "rc": 0,
+      "settled_after": true,
+      "before_w": 0.9915921092033386,
+      "after_w": 0.9896904826164246
+     },
+     "share_per_call": 0.00002716609409877232,
+     "share_per_item": 0.00002716609409877232,
+     "h5_per_item": 0.00010867118835449219,
+     "usable_per_week": 30500.204613841528,
+     "usd_per_1000_usable": 1.5131046032083444,
+     "tokens_per_call": {
+      "input": 6073,
+      "output": 2399,
+      "thinking": 1663
+     },
+     "written": 70,
+     "mean_fidelity": 4.23,
+     "invent_pages": 15,
+     "invent_defects": 23,
+     "invent_by_class": {
+      "T7": 4,
+      "T10": 17,
+      "O1": 2
+     }
+    },
+    "gemini-4-neon-medium": {
+     "k": 60,
+     "n": 70,
+     "wilson": [
+      0.7566158002412102,
+      0.9205105831957368
+     ],
+     "paired_vs_flash": {
+      "arm_only": 7,
+      "flash_only": 2,
+      "p": 0.18
+     },
+     "paired_vs_hydrogen": {
+      "arm_only": 4,
+      "flash_only": 3,
+      "p": 1
+     },
+     "pool_busy": false,
+     "meter_withheld": null,
+     "calls": 70,
+     "meter": {
+      "weekly": 0.003254234790802002,
+      "h5": 0.01301652193069458,
+      "from": "2026-12-01T10:28:51.005Z",
+      "to": "2026-12-01T10:49:01.503Z",
+      "start": "2026-12-01T10:30:54Z",
+      "end": "2026-12-01T10:44:59Z",
+      "rc": 0,
+      "settled_after": true,
+      "before_w": 0.9896904826164246,
+      "after_w": 0.9864362478256226
+     },
+     "share_per_call": 0.0000464890684400286,
+     "share_per_item": 0.0000464890684400286,
+     "h5_per_item": 0.00018595031329563685,
+     "usable_per_week": 18437.51414912907,
+     "usd_per_1000_usable": 2.5030489265918736,
+     "tokens_per_call": {
+      "input": 6072,
+      "output": 4055,
+      "thinking": 3386
+     },
+     "written": 70,
+     "mean_fidelity": 4.29,
+     "invent_pages": 16,
+     "invent_defects": 26,
+     "invent_by_class": {
+      "T7": 8,
+      "T10": 16,
+      "O1": 2
+     }
+    },
+    "gemini-4-carbon-low": {
+     "k": 55,
+     "n": 70,
+     "wilson": [
+      0.6760881364169021,
+      0.8656129703326555
+     ],
+     "paired_vs_flash": {
+      "arm_only": 7,
+      "flash_only": 7,
+      "p": 1
+     },
+     "paired_vs_hydrogen": {
+      "arm_only": 2,
+      "flash_only": 6,
+      "p": 0.289
+     },
+     "pool_busy": false,
+     "meter_withheld": null,
+     "calls": 70,
+     "meter": {
+      "weekly": 0.00043654441833496094,
+      "h5": 0.0017462372779846191,
+      "from": "2026-12-01T10:49:01.503Z",
+      "to": "2026-12-01T11:01:43.132Z",
+      "start": "2026-12-01T10:50:03Z",
+      "end": "2026-12-01T10:57:40Z",
+      "rc": 0,
+      "settled_after": true,
+      "before_w": 0.9864362478256226,
+      "after_w": 0.9859997034072876
+     },
+     "share_per_call": 0.000006236348833356585,
+     "share_per_item": 0.000006236348833356585,
+     "h5_per_item": 0.0000249462468283517,
+     "usable_per_week": 125989.47023484434,
+     "usd_per_1000_usable": 0.3663004528392445,
+     "tokens_per_call": {
+      "input": 6077,
+      "output": 839,
+      "thinking": 0
+     },
+     "written": 70,
+     "mean_fidelity": 4,
+     "invent_pages": 32,
+     "invent_defects": 53,
+     "invent_by_class": {
+      "T7": 5,
+      "T10": 46,
+      "O1": 2
+     }
+    },
+    "gemini-4-hydrogen-low": {
+     "k": 59,
+     "n": 70,
+     "wilson": [
+      0.7401175333019485,
+      0.9099237947975207
+     ],
+     "paired_vs_flash": {
+      "arm_only": 6,
+      "flash_only": 2,
+      "p": 0.289
+     },
+     "paired_vs_hydrogen": null,
+     "pool_busy": false,
+     "meter_withheld": null,
+     "calls": 70,
+     "meter": {
+      "weekly": 0.0009863972663879395,
+      "h5": 0.003945291042327881,
+      "from": "2026-12-01T11:01:43.132Z",
+      "to": "2026-12-01T11:11:50.982Z",
+      "start": "2026-12-01T11:02:45Z",
+      "end": "2026-12-01T11:06:46Z",
+      "rc": 0,
+      "settled_after": true,
+      "before_w": 0.9859997034072876,
+      "after_w": 0.9850133061408997
+     },
+     "share_per_call": 0.000014091389519827706,
+     "share_per_item": 0.000014091389519827706,
+     "h5_per_item": 0.00005636130060468401,
+     "usable_per_week": 59813.628859749835,
+     "usd_per_1000_usable": 0.7715632854881933,
+     "tokens_per_call": {
+      "input": 6588,
+      "output": 1536,
+      "thinking": 1036
+     },
+     "written": 70,
+     "mean_fidelity": 4.14,
+     "invent_pages": 11,
+     "invent_defects": 18,
+     "invent_by_class": {
+      "T7": 11,
+      "T10": 6,
+      "O1": 1
+     }
+    }
+   },
+   "by_language": {
+    "French": {
+     "n": 10,
+     "flash-low": 10,
+     "gemini-4-neon-low": 10,
+     "gemini-4-neon-medium": 10,
+     "gemini-4-carbon-low": 8,
+     "gemini-4-hydrogen-low": 9
+    },
+    "German": {
+     "n": 15,
+     "flash-low": 11,
+     "gemini-4-neon-low": 13,
+     "gemini-4-neon-medium": 14,
+     "gemini-4-carbon-low": 13,
+     "gemini-4-hydrogen-low": 14
+    },
+    "Greek": {
+     "n": 5,
+     "flash-low": 2,
+     "gemini-4-neon-low": 4,
+     "gemini-4-neon-medium": 2,
+     "gemini-4-carbon-low": 3,
+     "gemini-4-hydrogen-low": 3
+    },
+    "Italian": {
+     "n": 10,
+     "flash-low": 10,
+     "gemini-4-neon-low": 8,
+     "gemini-4-neon-medium": 9,
+     "gemini-4-carbon-low": 9,
+     "gemini-4-hydrogen-low": 10
+    },
+    "Latin": {
+     "n": 15,
+     "flash-low": 11,
+     "gemini-4-neon-low": 12,
+     "gemini-4-neon-medium": 14,
+     "gemini-4-carbon-low": 11,
+     "gemini-4-hydrogen-low": 12
+    },
+    "Pali": {
+     "n": 10,
+     "flash-low": 7,
+     "gemini-4-neon-low": 7,
+     "gemini-4-neon-medium": 7,
+     "gemini-4-carbon-low": 7,
+     "gemini-4-hydrogen-low": 7
+    },
+    "Spanish": {
+     "n": 5,
+     "flash-low": 4,
+     "gemini-4-neon-low": 4,
+     "gemini-4-neon-medium": 4,
+     "gemini-4-carbon-low": 4,
+     "gemini-4-hydrogen-low": 4
+    }
+   },
+   "controls": {
+    "wrong_page": {
+     "n": 15,
+     "caught": 15
+    },
+    "repeats": {
+     "n": 8,
+     "same": 8
+    },
+    "unjudged": 0,
+    "flash_rejudge_vs_1380": {
+     "n": 70,
+     "same": 60,
+     "old_k": 49,
+     "new_k": 55
+    }
+   }
+  },
+  "picture": {
+   "n_items": 80,
+   "arms": {
+    "flash-low": {
+     "k": 53,
+     "n": 80,
+     "wilson": [
+      0.553565233101727,
+      0.7565438745750751
+     ],
+     "share_per_item": {
+      "lo": 0.000005,
+      "hi": 0.0000096
+     },
+     "usd_per_1000_usable": {
+      "lo": 0.3483018867924529,
+      "hi": 0.6687396226415094
+     },
+     "usable_per_week": {
+      "lo": 69010.41666666667,
+      "hi": 132499.99999999997
+     },
+     "invented": 8
+    },
+    "gemini-4-neon-low": {
+     "k": 65,
+     "n": 80,
+     "wilson": [
+      0.7134167728383539,
+      0.8829468957708809
+     ],
+     "paired_vs_flash": {
+      "arm_only": 20,
+      "flash_only": 8,
+      "p": 0.036
+     },
+     "paired_vs_hydrogen": {
+      "arm_only": 18,
+      "flash_only": 3,
+      "p": 0.001
+     },
+     "pool_busy": false,
+     "meter_withheld": null,
+     "calls": 90,
+     "meter": {
+      "weekly": 0.0015595555305480957,
+      "h5": 0.006238400936126709,
+      "from": "2026-12-01T11:11:50.982Z",
+      "to": "2026-12-01T11:27:09.184Z",
+      "start": "2026-12-01T11:12:52Z",
+      "end": "2026-12-01T11:23:07Z",
+      "rc": 0,
+      "settled_after": true,
+      "before_w": 0.9850133061408997,
+      "after_w": 0.9834537506103516
+     },
+     "share_per_call": 0.00001732839478386773,
+     "share_per_item": 0.00001732839478386773,
+     "h5_per_item": 0.00006931556595696343,
+     "usable_per_week": 46888.3592585515,
+     "usd_per_1000_usable": 0.984252823723687,
+     "tokens_per_call": {
+      "input": 9002,
+      "output": 1702,
+      "thinking": 1152
+     },
+     "written": 80,
+     "with_meaning": 61,
+     "quotes": 153,
+     "quotes_failed": 2,
+     "invented": 6
+    },
+    "gemini-4-neon-medium": {
+     "k": 70,
+     "n": 80,
+     "wilson": [
+      0.7849719781709907,
+      0.930664424160091
+     ],
+     "paired_vs_flash": {
+      "arm_only": 22,
+      "flash_only": 5,
+      "p": 0.002
+     },
+     "paired_vs_hydrogen": {
+      "arm_only": 22,
+      "flash_only": 2,
+      "p": 0
+     },
+     "pool_busy": true,
+     "meter_withheld": {
+      "weekly": 0.006089687347412109,
+      "h5": 0.02435898780822754,
+      "from": "2026-12-01T11:27:09.184Z",
+      "to": "2026-12-01T11:56:02.905Z",
+      "start": "2026-12-01T11:28:12Z",
+      "end": "2026-12-01T11:42:44Z",
+      "rc": 0,
+      "settled_after": true,
+      "before_w": 0.9834537506103516,
+      "after_w": 0.9773640632629395
+     },
+     "calls": 90,
+     "meter": null,
+     "share_per_call": null,
+     "share_per_item": null,
+     "h5_per_item": null,
+     "usable_per_week": null,
+     "usd_per_1000_usable": null,
+     "tokens_per_call": {
+      "input": 9015,
+      "output": 3399,
+      "thinking": 2745
+     },
+     "written": 80,
+     "with_meaning": 59,
+     "quotes": 172,
+     "quotes_failed": 2,
+     "invented": 1
+    },
+    "gemini-4-carbon-low": {
+     "k": 59,
+     "n": 80,
+     "wilson": [
+      0.6318104024689473,
+      0.8214259856740713
+     ],
+     "paired_vs_flash": {
+      "arm_only": 15,
+      "flash_only": 9,
+      "p": 0.307
+     },
+     "paired_vs_hydrogen": {
+      "arm_only": 16,
+      "flash_only": 7,
+      "p": 0.093
+     },
+     "pool_busy": true,
+     "meter_withheld": {
+      "weekly": 0.008056342601776123,
+      "h5": 0.032225072383880615,
+      "from": "2026-12-01T11:56:02.905Z",
+      "to": "2026-12-01T12:13:35.773Z",
+      "start": "2026-12-01T11:57:04Z",
+      "end": "2026-12-01T12:07:30Z",
+      "rc": 0,
+      "settled_after": true,
+      "before_w": 0.9773640632629395,
+      "after_w": 0.9693077206611633
+     },
+     "calls": 90,
+     "meter": null,
+     "share_per_call": null,
+     "share_per_item": null,
+     "h5_per_item": null,
+     "usable_per_week": null,
+     "usd_per_1000_usable": null,
+     "tokens_per_call": {
+      "input": 8908,
+      "output": 559,
+      "thinking": 0
+     },
+     "written": 80,
+     "with_meaning": 62,
+     "quotes": 163,
+     "quotes_failed": 4,
+     "invented": 11
+    },
+    "gemini-4-hydrogen-low": {
+     "k": 50,
+     "n": 80,
+     "wilson": [
+      0.5154872537617013,
+      0.7230582136819926
+     ],
+     "paired_vs_flash": {
+      "arm_only": 11,
+      "flash_only": 14,
+      "p": 0.69
+     },
+     "paired_vs_hydrogen": null,
+     "pool_busy": true,
+     "meter_withheld": {
+      "weekly": 0.010807991027832031,
+      "h5": 0.04323220252990723,
+      "from": "2026-12-01T12:13:35.773Z",
+      "to": "2026-12-01T12:50:16.076Z",
+      "start": "2026-12-01T12:15:42Z",
+      "end": "2026-12-01T12:20:30Z",
+      "rc": 0,
+      "settled_after": true,
+      "before_w": 0.9693077206611633,
+      "after_w": 0.9584997296333313
+     },
+     "calls": 90,
+     "meter": null,
+     "share_per_call": null,
+     "share_per_item": null,
+     "h5_per_item": null,
+     "usable_per_week": null,
+     "usd_per_1000_usable": null,
+     "tokens_per_call": {
+      "input": 10214,
+      "output": 953,
+      "thinking": 563
+     },
+     "written": 80,
+     "with_meaning": 56,
+     "quotes": 106,
+     "quotes_failed": 8,
+     "invented": 9
+    }
+   },
+   "controls": {
+    "wrong_context": {
+     "n": 50,
+     "caught": 50
+    },
+    "repeats": {
+     "n": 6,
+     "same": 5
+    },
+    "unjudged": 0,
+    "flash_rejudge_vs_1380": {
+     "n": 80,
+     "same": 77,
+     "old_k": 50,
+     "new_k": 53
+    }
+   },
+   "invented": {
+    "flash-low": [
+     {
+      "picture": "6a42708428e9db2e39c0f1c2-0",
+      "invented": [
+       "firework casing",
+       "wooden cylinder"
+      ]
+     },
+     {
+      "picture": "69af0c21e6e955375191a426-0",
+      "invented": [
+       "Guillaume"
+      ]
+     },
+     {
+      "picture": "6ad16f364a6515f423cdf304-1",
+      "invented": [
+       "keel (ta'ele)"
+      ]
+     },
+     {
+      "picture": "6ac50a5b4ba7223afe00170e-0",
+      "invented": [
+       "Conrad II",
+       "Holy Roman Emperor"
+      ]
+     },
+     {
+      "picture": "69520c46ab34727b1f04415c-0",
+      "invented": [
+       "philosophical",
+       "seeking secret doctrines"
+      ]
+     },
+     {
+      "picture": "69520c46ab34727b1f0441b4-0",
+      "invented": [
+       "Apollo",
+       "Diana"
+      ]
+     },
+     {
+      "picture": "69520c46ab34727b1f0441fc-0",
+      "invented": [
+       "RVBEVS"
+      ]
+     },
+     {
+      "picture": "69520c46ab34727b1f044190-0",
+      "invented": [
+       "fixed and volatile principles",
+       "conjunction ... in nature"
+      ]
+     }
+    ],
+    "gemini-4-neon-medium": [
+     {
+      "picture": "69b6c3a18566c83814661746-0",
+      "invented": [
+       "Melani (plate reads 'Milani')"
+      ]
+     }
+    ],
+    "gemini-4-neon-low": [
+     {
+      "picture": "69b636e21c1c21a37382f8d8-3",
+      "invented": [
+       "Book III"
+      ]
+     },
+     {
+      "picture": "6ad16f364a6515f423cdf304-1",
+      "invented": [
+       "keel (as the meaning of ta'ele)"
+      ]
+     },
+     {
+      "picture": "69b651fb18b87551bfcae6d3-0",
+      "invented": [
+       "theologian"
+      ]
+     },
+     {
+      "picture": "69520c46ab34727b1f04415c-0",
+      "invented": [
+       "alchemical"
+      ]
+     },
+     {
+      "picture": "69520c46ab34727b1f0441b4-0",
+      "invented": [
+       "Apollo",
+       "Diana"
+      ]
+     },
+     {
+      "picture": "69520c46ab34727b1f044200-0",
+      "invented": [
+       "Osiris stands for sulfur",
+       "destructive force"
+      ]
+     }
+    ],
+    "gemini-4-carbon-low": [
+     {
+      "picture": "69af0bf3fc8ed2165ccefc9d-0",
+      "invented": [
+       "crane fly",
+       "lacewing",
+       "scorpionfly-like"
+      ]
+     },
+     {
+      "picture": "69aebe88a103e42dc9414881-4",
+      "invented": [
+       "Euclid's Elements",
+       "Book XI"
+      ]
+     },
+     {
+      "picture": "69b51ea1cf111105c42a1d3f-0",
+      "invented": [
+       "S obscured in the dark center",
+       "mnemonic"
+      ]
+     },
+     {
+      "picture": "69b6c3a18566c83814661746-0",
+      "invented": [
+       "Melani"
+      ]
+     },
+     {
+      "picture": "6a26c9ec5ac5aecc53ce4030-0",
+      "invented": [
+       "smoothly",
+       "Silber (the text gives only the ☽ sign, never the word)"
+      ]
+     },
+     {
+      "picture": "6a26d72d6be3d771538ba580-7",
+      "invented": [
+       "geomancy"
+      ]
+     },
+     {
+      "picture": "6a26bfcf0e247ebad6deeabf-0",
+      "invented": [
+       "fire",
+       "heat source"
+      ]
+     },
+     {
+      "picture": "6ac50a5b4ba7223afe00170e-0",
+      "invented": [
+       "Emperor Conrad II"
+      ]
+     },
+     {
+      "picture": "69520c46ab34727b1f04420c-0",
+      "invented": [
+       "red stone or choleric Eastern Sulphur",
+       "white stone or soft Western Mercury"
+      ]
+     },
+     {
+      "picture": "69520c46ab34727b1f044200-0",
+      "invented": [
+       "opposing force"
+      ]
+     },
+     {
+      "picture": "69520c46ab34727b1f0441a4-0",
+      "invented": [
+       "Geometria"
+      ]
+     }
+    ],
+    "gemini-4-hydrogen-low": [
+     {
+      "picture": "6a42708428e9db2e39c0f1c2-0",
+      "invented": [
+       "firework"
+      ]
+     },
+     {
+      "picture": "69b636e21c1c21a37382f8d8-3",
+      "invented": [
+       "Book III"
+      ]
+     },
+     {
+      "picture": "6ad16f364a6515f423cdf304-1",
+      "invented": [
+       "keel (ta'ele)"
+      ]
+     },
+     {
+      "picture": "69b6c3a18566c83814661746-0",
+      "invented": [
+       "Melani"
+      ]
+     },
+     {
+      "picture": "6a26d679f5273a8d907b44f0-5",
+      "invented": [
+       "Mercury"
+      ]
+     },
+     {
+      "picture": "6a26cc355ac5aecc53cee85f-6",
+      "invented": [
+       "silver",
+       "Luna"
+      ]
+     },
+     {
+      "picture": "69520c46ab34727b1f0441ac-0",
+      "invented": [
+       "alchemical production of gold"
+      ]
+     },
+     {
+      "picture": "69520c46ab34727b1f04415c-0",
+      "invented": [
+       "philosophical work"
+      ]
+     },
+     {
+      "picture": "69520c46ab34727b1f0441b4-0",
+      "invented": [
+       "Apollo",
+       "Diana"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "remeter": {
+  "ocr|gemini-4-neon-low": {
+   "weekly": 0.0055428147315979,
+   "h5": 0.022171318531036377,
+   "from": "2026-12-01T11:32:13.307Z",
+   "to": "2026-12-01T11:57:03.386Z",
+   "start": "2026-12-01T11:33:18Z",
+   "end": "2026-12-01T11:38:34Z",
+   "rc": 0,
+   "settled_after": true,
+   "before_w": 1,
+   "after_w": 0.9944571852684021,
+   "calls": 19,
+   "ok": 19,
+   "share_per_call": 0.0002917270911367316,
+   "chain_share_per_item": 0.00004898560674566972,
+   "discarded": "production lanes resumed on milo during the block (~11:40-11:55Z); remeter stopped 12:00Z, then dropped on Derek 13:29Z note (hydrogen-pf-1514 measures production cost per call)"
+  }
+ },
+ "meter_blocks": {
+  "ocr|gemini-4-neon-low": {
+   "weekly": 0.002792179584503174,
+   "h5": 0.011169075965881348,
+   "from": "2026-12-01T09:04:20.272Z",
+   "to": "2026-12-01T09:23:51.094Z",
+   "start": "2026-12-01T09:06:24Z",
+   "end": "2026-12-01T09:23:43Z",
+   "rc": 0,
+   "settled_after": true,
+   "before_w": 0.9989957213401794,
+   "after_w": 0.9962035417556763
+  },
+  "ocr|gemini-4-neon-medium": {
+   "weekly": 0.0022440552711486816,
+   "h5": 0.008976221084594727,
+   "from": "2026-12-01T09:23:51.094Z",
+   "to": "2026-12-01T09:46:58.535Z",
+   "start": "2026-12-01T09:24:54Z",
+   "end": "2026-12-01T09:43:53Z",
+   "rc": 0,
+   "settled_after": true,
+   "before_w": 0.9962035417556763,
+   "after_w": 0.9939594864845276
+  },
+  "ocr|gemini-4-carbon-low": {
+   "weekly": 0.0020681023597717285,
+   "h5": 0.008271872997283936,
+   "from": "2026-12-01T09:46:58.535Z",
+   "to": "2026-12-01T10:03:11.791Z",
+   "start": "2026-12-01T09:49:02Z",
+   "end": "2026-12-01T10:01:08Z",
+   "rc": 0,
+   "settled_after": true,
+   "before_w": 0.9939594864845276,
+   "after_w": 0.9918913841247559
+  },
+  "ocr|gemini-4-hydrogen-low": {
+   "weekly": 0.00029927492141723633,
+   "h5": 0.0011973381042480469,
+   "from": "2026-12-01T10:03:11.791Z",
+   "to": "2026-12-01T10:15:50.766Z",
+   "start": "2026-12-01T10:04:13Z",
+   "end": "2026-12-01T10:12:46Z",
+   "rc": 0,
+   "settled_after": true,
+   "before_w": 0.9918913841247559,
+   "after_w": 0.9915921092033386
+  },
+  "tr|gemini-4-neon-low": {
+   "weekly": 0.0019016265869140625,
+   "h5": 0.007606983184814453,
+   "from": "2026-12-01T10:15:50.766Z",
+   "to": "2026-12-01T10:28:51.005Z",
+   "start": "2026-12-01T10:16:52Z",
+   "end": "2026-12-01T10:24:48Z",
+   "rc": 0,
+   "settled_after": true,
+   "before_w": 0.9915921092033386,
+   "after_w": 0.9896904826164246
+  },
+  "tr|gemini-4-neon-medium": {
+   "weekly": 0.003254234790802002,
+   "h5": 0.01301652193069458,
+   "from": "2026-12-01T10:28:51.005Z",
+   "to": "2026-12-01T10:49:01.503Z",
+   "start": "2026-12-01T10:30:54Z",
+   "end": "2026-12-01T10:44:59Z",
+   "rc": 0,
+   "settled_after": true,
+   "before_w": 0.9896904826164246,
+   "after_w": 0.9864362478256226
+  },
+  "tr|gemini-4-carbon-low": {
+   "weekly": 0.00043654441833496094,
+   "h5": 0.0017462372779846191,
+   "from": "2026-12-01T10:49:01.503Z",
+   "to": "2026-12-01T11:01:43.132Z",
+   "start": "2026-12-01T10:50:03Z",
+   "end": "2026-12-01T10:57:40Z",
+   "rc": 0,
+   "settled_after": true,
+   "before_w": 0.9864362478256226,
+   "after_w": 0.9859997034072876
+  },
+  "tr|gemini-4-hydrogen-low": {
+   "weekly": 0.0009863972663879395,
+   "h5": 0.003945291042327881,
+   "from": "2026-12-01T11:01:43.132Z",
+   "to": "2026-12-01T11:11:50.982Z",
+   "start": "2026-12-01T11:02:45Z",
+   "end": "2026-12-01T11:06:46Z",
+   "rc": 0,
+   "settled_after": true,
+   "before_w": 0.9859997034072876,
+   "after_w": 0.9850133061408997
+  },
+  "pic|gemini-4-neon-low": {
+   "weekly": 0.0015595555305480957,
+   "h5": 0.006238400936126709,
+   "from": "2026-12-01T11:11:50.982Z",
+   "to": "2026-12-01T11:27:09.184Z",
+   "start": "2026-12-01T11:12:52Z",
+   "end": "2026-12-01T11:23:07Z",
+   "rc": 0,
+   "settled_after": true,
+   "before_w": 0.9850133061408997,
+   "after_w": 0.9834537506103516
+  },
+  "pic|gemini-4-neon-medium": {
+   "weekly": 0.006089687347412109,
+   "h5": 0.02435898780822754,
+   "from": "2026-12-01T11:27:09.184Z",
+   "to": "2026-12-01T11:56:02.905Z",
+   "start": "2026-12-01T11:28:12Z",
+   "end": "2026-12-01T11:42:44Z",
+   "rc": 0,
+   "settled_after": true,
+   "before_w": 0.9834537506103516,
+   "after_w": 0.9773640632629395
+  },
+  "pic|gemini-4-carbon-low": {
+   "weekly": 0.008056342601776123,
+   "h5": 0.032225072383880615,
+   "from": "2026-12-01T11:56:02.905Z",
+   "to": "2026-12-01T12:13:35.773Z",
+   "start": "2026-12-01T11:57:04Z",
+   "end": "2026-12-01T12:07:30Z",
+   "rc": 0,
+   "settled_after": true,
+   "before_w": 0.9773640632629395,
+   "after_w": 0.9693077206611633
+  },
+  "pic|gemini-4-hydrogen-low": {
+   "weekly": 0.010807991027832031,
+   "h5": 0.04323220252990723,
+   "from": "2026-12-01T12:13:35.773Z",
+   "to": "2026-12-01T12:50:16.076Z",
+   "start": "2026-12-01T12:15:42Z",
+   "end": "2026-12-01T12:20:30Z",
+   "rc": 0,
+   "settled_after": true,
+   "before_w": 0.9693077206611633,
+   "after_w": 0.9584997296333313
+  }
+ }
+}

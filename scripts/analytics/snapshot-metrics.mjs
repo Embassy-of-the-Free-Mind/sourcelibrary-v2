@@ -16,13 +16,15 @@
 //
 // Cron (Hetzner, daily): see scripts/workers/crontab.production.
 
+import { readFileSync } from 'node:fs';
 import { withMongo } from '../lib/mongo.mjs';
 import { computeReadingDepth, computeMemberReadingDepth } from '../lib/reading-depth.mjs';
 import { activePoolFingerprints, excludePoolFilter, poolWindowFilter } from '../lib/suspected-pool.mjs';
 import {
-  LIKELY_HUMAN_METHOD, OWN_TOOL_UA, fingerprintSignals, isLikely, likelyHumanDailyChunked, likelyHumanTotal, median, mergeDaily,
+  CRAWLER_UA, EXTERNAL_REF, LIKELY_HUMAN_METHOD, OWN_TOOL_UA, PHONE_UA, fingerprintSignals, isLikely, likelyHumanDailyChunked, likelyHumanTotal, median, mergeDaily,
 } from '../lib/likely-human.mjs';
 import { createSourceTally, UTM_SINCE } from '../lib/pageview-source.mjs';
+import { createStandardTally, bookResolver, KEY_EVENTS } from '../lib/standard-metrics.mjs';
 
 const DAYS = (() => { const i = process.argv.indexOf('--days'); return i > -1 ? Number(process.argv[i + 1]) : 30; })();
 // --dry-run computes everything and writes nothing: for testing a change to this
@@ -33,7 +35,7 @@ const DRY_RUN = process.argv.includes('--dry-run');
 // and again whenever the rule in scripts/lib/likely-human.mjs changes.
 const BACKFILL_LIKELY = process.argv.includes('--backfill-likely');
 const norm = (e) => (e || '').trim().toLowerCase();
-const BOT_RE = /(bot|crawler|spider|preview|monitor|uptime|wget|curl|python-requests|libwww|http-client|headless|chrome-lighthouse|MCP)/i;
+const BOT_RE = CRAWLER_UA;
 const isBot = (ua) => !ua || BOT_RE.test(ua);
 
 // Provider prefixes that PR #2025 now 308-redirects away. Before that they
@@ -66,40 +68,46 @@ function classifyPath(raw) {
   return { kind: 'other', slug: '' };
 }
 
-// ─── PostHog (#8541): reader geography from the browser's own address ──────
-// Mongo `country` was the Cloudflare edge's location until #8532 (#8531).
-// PostHog geolocates the browser itself, so it is right for past months too.
-// Readers = pageviews from a phone or referred from another site (automated
-// fleets are desktop and direct). Pageviews, not persons: PostHog runs
-// cookieless before consent, so every full page load is a new "person".
-// Each query is optional: no key or a failure omits the field, and the
-// snapshot's $set then keeps the previous value. Both start here so they run
-// alongside the Mongo work (the script has a 240 s budget; ~60 s without them).
-const PH_EXTERNAL = "properties.$referring_domain not in ('$direct', 'sourcelibrary.org', 'www.sourcelibrary.org')";
-const PH_READER = `(properties.$device_type = 'Mobile' or ${PH_EXTERNAL})`;
-async function posthog(query) {
-  const key = process.env.POSTHOG_PERSONAL_API_KEY;
-  if (!key) return null;
-  try {
-    const res = await fetch('https://eu.posthog.com/api/projects/148667/query/', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query: { kind: 'HogQLQuery', query } }),
-      signal: AbortSignal.timeout(90_000),
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const body = await res.json();
-    if (!Array.isArray(body.results)) throw new Error(String(body.error || 'no results').slice(0, 200));
-    return body.results;
-  } catch (e) {
-    console.error(`  [snapshot] posthog query failed, keeping the previous value: ${e.message}`);
-    return null;
+// ─── Reader geography from our own page counts (#804 item 8) ───────────────
+// Until 2026-11-24 these two figures came from PostHog. They now come from
+// `analytics_pageviews.country`, which has been the reader's own country since
+// #8532 (before that it was the Cloudflare edge's, #8531).
+//
+// A reader page is a page view from a phone, or one reached from another site
+// on a desktop that is not Linux. The Linux exception is measured, not assumed:
+// for 12 to 23 November 2026 the plain phone-or-referred rule put the United
+// States at 39.8% of reader pages where PostHog had 19.8%. The difference was
+// one fleet: desktop Chrome on Linux sending `google.com` as its referrer,
+// 51,217 page views from 3,563 addresses, about 168 different pages each.
+// PostHog did not count it. Without desktop
+// Linux the two sources agree: United States 19.3% against 19.8%, and the same
+// countries in the top ten bar one. The cost is the real readers on desktop
+// Linux who followed a link, a few percent of desktop readers.
+//
+// Page views, not people. Ours count page turns inside the reader, which
+// PostHog did not, so totals are about four times PostHog's; shares compare.
+const READER_PAGE = {
+  $or: [
+    { userAgent: { $regex: PHONE_UA } },
+    { $and: [{ referrer: { $regex: EXTERNAL_REF } }, { userAgent: { $not: /X11; Linux/ } }] },
+  ],
+};
+const READER_PAGES_METHOD = 'reader-pageviews-v2';
+// The monthly history PostHog held, June to 23 November 2026, kept in the repo.
+// Months from December 2026 on are counted from our own records.
+const OWN_MONTHS_FROM = '2026-12';
+function archivedReaderMonths() {
+  const file = new URL('./posthog-archive/country-month.json', import.meta.url);
+  const months = {};
+  for (const r of JSON.parse(readFileSync(file, 'utf8')).rows) {
+    if (!r.country || r.ym < '2026-06' || r.ym >= OWN_MONTHS_FROM || r.reader_like_pageviews < 5) continue;
+    (months[r.ym] ||= {})[r.country] = r.reader_like_pageviews;
   }
+  return months;
 }
-const phGeo30 = posthog(`select properties.$geoip_country_code c, count() pv, countIf(${PH_EXTERNAL}) ref from events where event = '$pageview' and timestamp > now() - interval 30 day and ${PH_READER} group by c having pv >= 3 order by pv desc limit 300`);
-const phMonthly = posthog(`select toString(toStartOfMonth(timestamp)) m, properties.$geoip_country_code c, count() pv from events where event = '$pageview' and timestamp >= toDateTime('2026-06-01') and ${PH_READER} group by m, c having pv >= 5 order by m, pv desc limit 5000`);
 
 await withMongo(async (db) => {
+  const { ObjectId } = await import('mongodb');
   const now = Date.now();
   const since = (d) => new Date(now - d * 864e5);
   const day = (d) => new Date(now - d * 864e5).toISOString().slice(0, 10);
@@ -305,22 +313,44 @@ await withMongo(async (db) => {
     interests: Object.fromEntries(Object.entries(INTRO_INTERESTS).map(([k, re]) => [k, intros.filter((t) => re.test(t)).length])),
   };
 
-  // PostHog results (queries started before the Mongo work, top of file).
-  const phGeoRows = await phGeo30;
-  const phMonthRows = await phMonthly;
-  const geoReaders = phGeoRows && {
-    windowDays: 30, source: 'posthog', method: 'reader-pageviews-v1',
-    countries: phGeoRows.filter(([c]) => c).map(([country, pv, ref]) => ({ country, all: pv, likely: pv, referred: ref })),
+  // ─── WHERE READERS ARE: reader pages by country (#804 item 8) ────────────
+  // The rule and the check against PostHog are at READER_PAGE, top of file.
+  const readerPagesByCountry = async (from, to, min) => (await pv.aggregate([
+    { $match: { timestamp: { $gte: from, $lt: to }, host: 'sourcelibrary.org', $and: [humanMatch, notPool, READER_PAGE] } },
+    { $group: {
+      _id: '$country',
+      pv: { $sum: 1 },
+      ref: { $sum: { $cond: [{ $regexMatch: { input: { $ifNull: ['$referrer', 'direct'] }, regex: EXTERNAL_REF } }, 1, 0] } },
+    } },
+    { $match: { _id: { $nin: [null, '', 'Unknown', 'unknown', 'XX'] }, pv: { $gte: min } } },
+    { $sort: { pv: -1 } },
+  ], { allowDiskUse: true }).toArray());
+  const geoReaders = {
+    windowDays: 30, since: geoFrom.toISOString(), source: 'analytics_pageviews', method: READER_PAGES_METHOD,
+    countries: (await readerPagesByCountry(geoFrom, new Date(now), 3)).map((r) => ({ country: r._id, all: r.pv, likely: r.pv, referred: r.ref })),
   };
-  const readersMonthly = phMonthRows && {
-    source: 'posthog', method: 'reader-pageviews-v1',
-    months: phMonthRows.reduce((acc, [m, c, n]) => {
-      if (!c) return acc;
-      (acc[String(m).slice(0, 7)] ||= {})[c] = n;
-      return acc;
-    }, {}),
+  // Monthly: the archive for June to November 2026, then our own months. Page
+  // views expire after 90 days, so each run counts this month and last month
+  // and keeps every older own month as the snapshot already holds it.
+  const monthStart = (offset) => new Date(Date.UTC(new Date(now).getUTCFullYear(), new Date(now).getUTCMonth() + offset, 1));
+  const ownMonths = {};
+  const storedMonthly = (await db.collection('system_config').findOne({ _id: 'metrics_snapshot' }, { projection: { readersMonthly: 1 } }))?.readersMonthly;
+  if (storedMonthly?.method === READER_PAGES_METHOD) {
+    for (const [ym, counts] of Object.entries(storedMonthly.months || {})) if (ym >= OWN_MONTHS_FROM) ownMonths[ym] = counts;
+  }
+  for (const offset of [-1, 0]) {
+    const ym = monthStart(offset).toISOString().slice(0, 7);
+    if (ym < OWN_MONTHS_FROM) continue;
+    // Last month stops changing once it is over: count it on the first two days
+    // of a month, then keep the stored figure (this script has a 240 s budget).
+    if (offset === -1 && ownMonths[ym] && new Date(now).getUTCDate() > 2) continue;
+    const rows = await readerPagesByCountry(monthStart(offset), monthStart(offset + 1), 5);
+    if (rows.length) ownMonths[ym] = Object.fromEntries(rows.map((r) => [r._id, r.pv]));
+  }
+  const readersMonthly = {
+    source: 'posthog-archive to 2026-11-23, analytics_pageviews from 2026-12', method: READER_PAGES_METHOD,
+    months: { ...archivedReaderMonths(), ...ownMonths },
   };
-
 
   // Dwell: per-session (ip+ua, 30-min idle gap) duration, last 7d, multi-hit only.
   const rows = await pv.find({ timestamp: { $gt: d7 }, ...notPool }, { projection: { ip: 1, userAgent: 1, timestamp: 1 } }).toArray();
@@ -383,8 +413,18 @@ await withMongo(async (db) => {
     missionActions = Object.fromEntries(rowsM.map((r) => [r._id, r.n]));
   } catch { /* noop */ }
 
+  // ─── STANDARD METRICS (#820) ──────────────────────────────────────────────
+  // Visitors, visits, bounce rate and COUNTER 5.1 book use over the last 30
+  // full UTC days, fed from the same page-view pass as the traffic figures
+  // below. Definitions: .claude/docs/metric-definitions.md.
+  const STD_DAYS = 30;
+  const stdTo = new Date(Math.floor(now / 864e5) * 864e5);
+  const stdFrom = new Date(+stdTo - STD_DAYS * 864e5);
+  const stdTally = createStandardTally({ from: stdFrom, to: stdTo, isCrawler: isBot });
+
   // ─── TRAFFIC SHAPE / TOP CONTENT / REFERRERS (last DAYS, human-filtered) ──
-  const pvCursor = pv.find({ timestamp: { $gte: SINCE }, ...notPool }, { projection: { path: 1, userAgent: 1, referrer: 1, utm: 1, ip: 1, country: 1, timestamp: 1 } }).batchSize(1000);
+  const scanFrom = new Date(Math.min(+SINCE, +stdFrom));
+  const pvCursor = pv.find({ timestamp: { $gte: scanFrom }, ...notPool }, { projection: { path: 1, userAgent: 1, referrer: 1, utm: 1, ip: 1, host: 1, country: 1, timestamp: 1 } }).batchSize(1000);
   let humanPvs = 0, botPvs = 0;
   const dailyHits = new Map(), bookHits = new Map(), collectionHits = new Map(), countries = new Map();
   // A row's source is its utm tag, else its referrer, else direct (scripts/lib/pageview-source.mjs).
@@ -392,6 +432,8 @@ await withMongo(async (db) => {
   const sources = createSourceTally();
   while (await pvCursor.hasNext()) {
     const d = await pvCursor.next();
+    stdTally.add(d);
+    if (+new Date(d.timestamp) < +SINCE) continue; // read only for the standard window
     if (isBot(d.userAgent)) { botPvs++; continue; }
     humanPvs++;
     const cls = classifyPath(d.path || '');
@@ -414,7 +456,6 @@ await withMongo(async (db) => {
   // rows that resolve to the same underlying book (one book viewed via both
   // its slug and an id otherwise appears twice with its hits split).
   const topBookKeys = topN(bookHits, 30);
-  const { ObjectId } = await import('mongodb');
   const slugLike = [], hexLike = [];
   for (const [s] of topBookKeys) { if (/^[a-f0-9]{24}$/i.test(s)) hexLike.push(s); else slugLike.push(s); }
   const oidLike = hexLike.map((s) => { try { return new ObjectId(s); } catch { return null; } }).filter(Boolean);
@@ -442,6 +483,38 @@ await withMongo(async (db) => {
   // so the window's earlier days hold only the assistants that send a referrer.
   const fromAssistants = { ...sources.assistants(), utmSince: UTM_SINCE };
   const topCountries = topN(countries, 12).map(([country, hits]) => ({ country, hits }));
+
+  let standard = null;
+  try {
+    const keyEvents = await ev.find(
+      { event: { $in: KEY_EVENTS }, timestamp: { $gte: stdFrom, $lt: stdTo } },
+      { projection: { event: 1, book_id: 1, bookId: 1, format: 1, ip: 1, user_agent: 1, host: 1, traffic_class: 1, timestamp: 1 } },
+    ).toArray();
+    for (const e of keyEvents) stdTally.addEvent(e);
+    const std = await stdTally.result({ resolveBooks: bookResolver(db) });
+    // Titles for the most-requested books (likely-human tier).
+    const top = std.books.likely.slice(0, 20);
+    const ids = top.map((b) => b.book);
+    const oids = ids.filter((k) => /^[a-f0-9]{24}$/i.test(k)).map((k) => { try { return new ObjectId(k); } catch { return null; } }).filter(Boolean);
+    const metas = await db.collection('books').find({ $or: [{ id: { $in: ids } }, { _id: { $in: oids } }] }, { projection: { id: 1, slug: 1, title: 1, author: 1 } }).toArray();
+    const metaOf = new Map();
+    for (const m of metas) { metaOf.set(String(m._id), m); if (m.id) metaOf.set(String(m.id), m); }
+    const { books: _books, ...rest } = std;
+    standard = {
+      ...rest,
+      // Only the headline tier keeps its day-by-day series; the others keep totals.
+      tiers: Object.fromEntries(Object.entries(std.tiers).map(([t, { daily, ...x }]) => [t, t === 'likely' || t === 'strict' ? { ...x, daily } : x])),
+      topBooks: top.map((b) => {
+        const m = metaOf.get(b.book);
+        return {
+          book: b.book, slug: m?.slug || null, title: (m?.title || b.book).slice(0, 70),
+          author: (Array.isArray(m?.author) ? m.author[0] : m?.author) || '',
+          totalItemRequests: b.tir, uniqueTitleRequests: b.uir, totalItemInvestigations: b.tii, uniqueTitleInvestigations: b.uii,
+        };
+      }),
+      booksRequested: std.books.likely.filter((b) => b.uir > 0).length,
+    };
+  } catch (e) { console.error(`  (standard metrics skipped: ${e.message})`); }
 
   // ─── SEARCH BEHAVIOR ──────────────────────────────────────────────────────
   let search = null;
@@ -551,9 +624,11 @@ await withMongo(async (db) => {
     readingMembers,
     missionActions,
     traffic: { humanPvs, botPvs, dailyPageviews, topBooks, topCollections, topReferrers, fromAssistants, topCountries },
+    // Audience numbers in standard definitions (#820): Plausible/GA4 web terms and COUNTER 5.1 book use.
+    standard,
     geo,
-    ...(geoReaders ? { geoReaders } : {}),
-    ...(readersMonthly ? { readersMonthly } : {}),
+    geoReaders,
+    readersMonthly,
     introductions,
     search,
     social,
@@ -563,6 +638,13 @@ await withMongo(async (db) => {
 
   if (DRY_RUN) {
     console.log('DRY RUN, nothing written.');
+    console.log(`geoReaders: ${geoReaders.countries.length} countries since ${geoReaders.since}; top ${geoReaders.countries.slice(0, 10).map((r) => `${r.country} ${r.all}`).join(', ')}`);
+    console.log(`readersMonthly: ${Object.entries(readersMonthly.months).map(([m, c]) => `${m} ${Object.keys(c).length} countries`).join('; ')}`);
+    if (standard) {
+      const L = standard.tiers.likely;
+      console.log(`standard (${standard.from.slice(0, 10)} to ${standard.to.slice(0, 10)}, likely human): visitors ${L.visitors} (${L.visitorsPerDayMedianLast14}/day), visits ${L.visits}, pageviews ${L.pageviews}, bounce ${L.bounceRate}%, Unique_Title_Requests ${L.counter.uniqueTitleRequests}, Total_Item_Requests ${L.counter.totalItemRequests}; ${standard.booksRequested} books requested; snapshot field ${JSON.stringify(standard).length} bytes`);
+      console.log(`  top: ${standard.topBooks.slice(0, 5).map((b) => `${b.title} ${b.uniqueTitleRequests}`).join('; ')}`);
+    }
     console.log(JSON.stringify({ likely, likelyDailyDays: likelyDaily.length, likelyDailyFirst: likelyDaily[0], likelyDailyLast: likelyDaily.at(-1), search: search && { total: search.total, human: search.human, ownTools: search.ownTools, topQueries: search.topQueries.slice(0, 5) } }, null, 1));
     return;
   }
@@ -586,6 +668,17 @@ await withMongo(async (db) => {
     humanPvs7: pvLast7,
     // The rolling 30-day likely-human total cannot be rebuilt cheaply later, so it is kept per day (#48).
     likelyMau: likely.mau, likelyMauStrict: likely.mauStrict, likelyDau: likely.dau, likelyDauStrict: likely.dauStrict,
+    // Standard names, likely-human tier, last 30 full UTC days (#820).
+    ...(standard ? {
+      stdMethod: standard.method,
+      stdVisitors30: standard.tiers.likely.visitors,
+      stdVisitorsPerDay: standard.tiers.likely.visitorsPerDayMedianLast14,
+      stdVisits30: standard.tiers.likely.visits,
+      stdPageviews30: standard.tiers.likely.pageviews,
+      stdBounceRate: standard.tiers.likely.bounceRate,
+      stdUniqueTitleRequests30: standard.tiers.likely.counter.uniqueTitleRequests,
+      stdTotalItemRequests30: standard.tiers.likely.counter.totalItemRequests,
+    } : {}),
     ...(geoLikely ? { geoLikely } : {}), // likely-human visitors per country, last 24h (#8522)
   };
   // The two headline corpus counts, copied from homepage_stats (recomputed 05:00

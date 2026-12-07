@@ -25,6 +25,7 @@
  *   node scripts/import/met-shunga-albums-direct.mjs --dry-run
  *   node scripts/import/met-shunga-albums-direct.mjs --commit
  */
+import '../lib/master-freeze.mjs'; // R2 writes to a page master keep the old bytes in frozen/ first, or are refused (v2#4406)
 import { MongoClient, ObjectId } from 'mongodb';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import sharp from 'sharp';

@@ -42,6 +42,7 @@ import { saveRevisionsBeforeOverwrite } from '../lib/page-revisions.mjs';
 import { withholdUpdate, withholdPin, WITHHOLD_REASONS, WITHHOLD_REVISION_SOURCE } from '../lib/stale-translation.mjs';
 import { recountBook } from '../lib/page-counts.mjs';
 import { recordSweepAction } from '../lib/sweep-log.mjs';
+import { AGY_BULK_MODEL } from '../lib/agy-bulk-model.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const MODE = process.argv[2];
@@ -51,7 +52,7 @@ const OUT = path.resolve(arg('out', '.'));
 fs.mkdirSync(OUT, { recursive: true });
 const F = (f) => path.join(OUT, f);
 const readJsonl = (f) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
-const MODEL = 'gemini-3.8-flash-low';
+const MODEL = AGY_BULK_MODEL;
 const SWEEP = 'offleaf-5309';
 const ENGLISH = /^(english|middle english|early modern english)$/i;
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);

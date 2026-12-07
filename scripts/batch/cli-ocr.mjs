@@ -11,7 +11,7 @@
  * per call, no API key and no API spend. It is for a handful to a few hundred pages a stronger model has to read
  * (flash-lite drops lines on dense early print, #4877); it is not a bulk lane.
  *
- *   read   node --env-file=.env.production.local scripts/batch/cli-ocr.mjs read --page-ids-file=F --out=DIR [--model=gemini-3.8-flash-low]
+ *   read   node --env-file=.env.production.local scripts/batch/cli-ocr.mjs read --page-ids-file=F --out=DIR [--model=<AGY_BULK_MODEL, gemini-4-hydrogen-low>]
  *          Downloads each page's archived image, asks the CLI to transcribe it on the live default OCR prompt, and
  *          saves DIR/<page_id>.txt + .meta.json. Writes no page or book: only the job's book list, for the lane
  *          registry (lane_job_books, #7301). Re-running skips pages already read.
@@ -133,7 +133,8 @@
  * images of the pages a shift-prone archiver wrote (Internet Archive bulk JP2, e-rara PDF) are compared with their own
  * source leaves (five sampled pages, dHash). A book whose images sit one leaf off their rows, or follow two mappings, is
  * not read and not written; the verdict is kept in DIR/image-set.json and recorded in `engine.input.image_set`. A book
- * whose source cannot be reached is read and recorded as `unverified`.
+ * whose source cannot be reached is read and recorded as `unverified`. A book whose check needs e-rara while e-rara's stop
+ * is latched (scripts/lib/erara-fetch.mjs: two 403/429 in a row) is neither read nor written this run: it waits.
  *
  * STRANDED BY THE IMAGE REPAIR (#5309): `apply --stranded=FILE` (JSONL {page_id, stored_hash}, the pages
  * scripts/audit/stranded-image-repair-text.mjs lists, as scripts/eval/offleaf-5309/diagnose.mjs writes them). Their
@@ -155,7 +156,10 @@ import { MongoClient } from 'mongodb';
 import { readPageIdsFile } from '../lib/ocr-targeting.mjs';
 import { writePageText, textHash } from '../lib/page-text-writer.mjs';
 import { geminiEngine, engineNameForCli, imageInput, ocrProvenance, notRecorded, contentHash, codeVersion, host } from '../lib/write-provenance.mjs';
+import { pairStampFor } from '../lib/production-pairs.mjs';
 import { liftOcrTags, parseDetectedImages } from '../lib/ocr-result-parse.mjs';
+import { picturesFromRead, writeReadPictures, PICTURE_PAGE_FIELDS } from '../lib/ocr-picture-boxes.mjs';
+import { writeCronRun } from '../lib/cron-run.mjs';
 import { loopVerdict } from '../lib/ocr-loop-guard.mjs';
 import { recountBook } from '../lib/page-counts.mjs';
 import { recordSweepAction } from '../lib/sweep-log.mjs';
@@ -174,20 +178,25 @@ import { keepRead, findRead, reuseInto, reuseHash, wantsFresh } from '../lib/can
 import { laneForWrite } from '../lib/lanes.mjs';
 import { recordLaneBooks, laneJob } from '../lib/lane-book-list.mjs';
 import { unsplitReadRefusal } from '../lib/pipeline-hold.mjs';
-import { bookImageSet, imageSetReadRefusal, imageSetRecord } from '../lib/image-set-gate.mjs';
+import { bookImageSet, imageSetReadRefusal, imageSetWaitReason, imageSetRecord } from '../lib/image-set-gate.mjs';
 import { changeShare, CHECK_FLAG_SHARE } from '../lib/draft-change-share.mjs';
 import { fitLongEdge, prepImage } from '../lib/image-long-edge.mjs';
 import { correctionDiffs, applyDiffVerdicts, longSPass, LANG_OF } from '../lib/correction-diff-guard.mjs';
 import { blankReadOverText } from '../lib/blank-page-guard.mjs';
+import { fetchPageImage } from '../lib/master-read.mjs';  // e-rara through its one door (v3#466); a master that left R2 from the Storage Box or e2 (#1637)
+import { applyEnglishLongS, isEnglishBook, inLongsEra } from '../lib/english-longs.mjs';
+import { AGY_BULK_MODEL } from '../lib/agy-bulk-model.mjs';
 
 const CALL_SITE = 'scripts/batch/cli-ocr.mjs';
 const STAGE = process.argv[2];
 const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=').slice(1).join('=');
 const OUT = arg('out') && path.resolve(arg('out'));
-const MODEL = arg('model') || 'gemini-3.8-flash-low';
+const MODEL = arg('model') || AGY_BULK_MODEL;
 const APPLY = process.argv.includes('--apply');
 // The image-set gate (v3#466) is on for read and apply. --no-image-set-gate is for an eval that reads a known-shifted book on purpose.
 const IMAGE_SET_GATE = !process.argv.includes('--no-image-set-gate');
+// The skip reason `apply` gives a page whose book waits on a latched source stop; cli-ocr-lane.mjs does not ledger it.
+const IMAGE_SET_WAIT_SKIP = 'image-set check waits: e-rara stop latched (v3#466)';
 const CORRECT_PROMPT = arg('correct-prompt');
 const LANE = arg('lane');
 const INSTRUCTION_FILE = arg('instruction-file');
@@ -198,6 +207,11 @@ if (STAGE === 'read' && INSTRUCTION_FILE && CORRECT_PROMPT) { console.error('--i
 const PROMPT_FILE = arg('prompt-file');
 if (STAGE === 'read' && PROMPT_FILE && CORRECT_PROMPT) { console.error('--prompt-file replaces the live prompt for a plain read; --correct-prompt sends its own file'); process.exit(2); }
 if (STAGE === 'read' && PROMPT_FILE && INSTRUCTION_FILE) { console.error('--prompt-file and --instruction-file: put the instruction in the prompt file'); process.exit(2); }
+// --example-image=F (eval only, #1032): with --prompt-file, a second image (a checked page of the same book, used as a
+// worked example) is copied into each page's workspace as example.jpg; the prompt file attaches it itself
+// (`@./example.jpg`). One page a call only; the meta records its sha256. Not a lane option: no lane passes it.
+const EXAMPLE_IMAGE = arg('example-image') && path.resolve(arg('example-image'));
+if (STAGE === 'read' && EXAMPLE_IMAGE && (!PROMPT_FILE || Number(arg('per-call') || 1) !== 1)) { console.error('--example-image needs --prompt-file and one page a call'); process.exit(2); }
 if (STAGE === 'apply' && LANE_GATE_FILE && !LANE) { console.error('--lane-gate needs --lane=<id>: the lane the gate was made for and the pages are stamped with'); process.exit(2); }
 const DRAFT_FILE = arg('draft-file');
 if (STAGE === 'read' && DRAFT_FILE && !CORRECT_PROMPT) { console.error('--draft-file is for --correct-prompt'); process.exit(2); }
@@ -321,11 +335,13 @@ if (STAGE === 'read') {
       const v = await bookImageSet(db, id, imageSets);
       const why = imageSetReadRefusal(v);
       if (why) console.log(`  ${id} not read: ${why} (${JSON.stringify(v.writers)})`);
+      const wait = imageSetWaitReason(v);
+      if (wait) console.log(`  ${id} not read this run: ${wait}`);
     }
     fs.writeFileSync(setFile, JSON.stringify(imageSets));
   }
   const imageSetOf = (p) => imageSetRecord(imageSets[p.book_id]);
-  const pages = split.filter((p) => !imageSetReadRefusal(imageSets[p.book_id]));
+  const pages = split.filter((p) => !imageSetReadRefusal(imageSets[p.book_id]) && !imageSetWaitReason(imageSets[p.book_id]));
   if (DRAFT_FILE) {
     const drafts = JSON.parse(fs.readFileSync(DRAFT_FILE, 'utf8'));
     for (const p of pages) p.ocr = drafts[p.id] ? { data: drafts[p.id], model: `file:${path.basename(DRAFT_FILE)}`, pipeline: null, content_hash: contentHash(drafts[p.id]), updated_at: null, source: 'file' } : null;
@@ -339,7 +355,7 @@ if (STAGE === 'read') {
       const d = drafts[p.id];
       if (OVER_STORED && !p.ocr?.data?.trim()) { console.log(`  ${p.page_number} has no stored OCR: --over-stored replaces a stored draft; skipped`); p.ocr = null; continue; }
       if (!OVER_STORED && p.ocr?.data?.trim()) { console.log(`  ${p.page_number} has OCR: the GPU-draft route is for unread pages; skipped`); p.ocr = null; continue; }
-      if (!d?.text || d.text.replace(/\W/g, '').length < 30) { console.log(`  ${p.page_number} GPU draft under 30 word characters; skipped`); p.ocr = null; continue; }
+      if (!d?.text || d.text.replace(/[^\p{L}\p{N}]/gu, '').length < 30) { console.log(`  ${p.page_number} GPU draft under 30 word characters; skipped`); p.ocr = null; continue; }
       const replaces = OVER_STORED ? { model: p.ocr.model ?? null, pipeline: p.ocr.pipeline ?? null, content_hash: p.ocr.content_hash ?? null, text_hash: contentHash(p.ocr.data), updated_at: p.ocr.updated_at ?? null } : null;
       p.ocr = { data: d.text, model: `${eng.name}/${eng.model}`, pipeline: null, content_hash: contentHash(d.text), updated_at: null, source: 'gpu', gpu: { engine: eng, image_sha256: d.image_sha256, regions: d.regions, lines: d.lines, ...(replaces && { replaces }) } };
     }
@@ -360,7 +376,7 @@ if (STAGE === 'read') {
     let buf;
     if (cached && fs.existsSync(cached)) buf = fs.readFileSync(cached);
     else {
-      const res = await fetch(src);
+      const res = await fetchPageImage(src);
       if (!res.ok) return { error: `image HTTP ${res.status}` };
       buf = Buffer.from(await res.arrayBuffer());
       if (cached) { fs.mkdirSync(IMAGE_CACHE, { recursive: true }); fs.writeFileSync(cached, buf); }
@@ -398,6 +414,7 @@ if (STAGE === 'read') {
     const img = workspaceImage(key);
     fs.mkdirSync(path.dirname(img), { recursive: true });
     fs.writeFileSync(img, buf);
+    if (EXAMPLE_IMAGE) fs.copyFileSync(EXAMPLE_IMAGE, path.join(path.dirname(img), 'example.jpg'));
     // Correct mode: the #6560 request exactly — template with the draft in its slot, then the attachment.
     const sent = CORRECT_PROMPT ? `${base.split('{draft}').join(p.ocr.data)} @./${path.basename(img)}` : base + extra + imageInstruction(img);
     if (CORRECT_PROMPT) fs.writeFileSync(path.join(OUT, `${key}.prompt.txt`), sent);
@@ -451,6 +468,7 @@ if (STAGE === 'read') {
       image_url: src, image_bytes: buf.length, image_sha256: imageSha, ...(fit && { image_fit: fit }), ...(imageSetOf(p) && { image_set: imageSetOf(p) }),
       prompt_sent_chars: sent.length, prompt_sent_hash: contentHash(sent), stderr_tail: r.err, ...(extra && { prompt_extra_hash: contentHash(extra) }),
       ...(from && { per_call: PER_CALL, block_fallback: from }),
+      ...(EXAMPLE_IMAGE && { example_image_sha256: createHash('sha256').update(fs.readFileSync(EXAMPLE_IMAGE)).digest('hex') }),
       ...(CORRECT_PROMPT && { mode: 'correct', lane: LANE, prompt_sent_file: `${key}.prompt.txt`, draft: draftMeta(p) }),
     };
     fs.writeFileSync(path.join(OUT, `${key}.meta.json`), JSON.stringify(meta, null, 1));
@@ -734,8 +752,11 @@ if (arg('by-eye')) for (const l of fs.readFileSync(arg('by-eye'), 'utf8').split(
 const EXTRA_PATH = path.join(OUT, 'prompt-extra.txt');
 const EXTRA = fs.existsSync(EXTRA_PATH) ? fs.readFileSync(EXTRA_PATH, 'utf8') : '';
 const bookCache = new Map();
-const applyImageSets = new Map();
-const bookOf = async (id) => { if (!bookCache.has(id)) bookCache.set(id, await db.collection('books').findOne({ id }, { projection: { id: 1, language: 1, original_language: 1, languages: 1, needs_splitting: 1, split_completed: 1 } })); return bookCache.get(id); };
+// Seeded from the verdicts `read` kept in this folder, so a book the read was gated on is not fetched from its source a
+// second time at the write (the Latin first-read lane read and applied every e-rara book twice a day folder, v3#466).
+// bookImageSet never trusts a kept `stopped`.
+const applyImageSets = new Map(Object.entries((() => { try { return JSON.parse(fs.readFileSync(path.join(OUT, 'image-set.json'), 'utf8')); } catch { return {}; } })()));
+const bookOf = async (id) => { if (!bookCache.has(id)) bookCache.set(id, await db.collection('books').findOne({ id }, { projection: { id: 1, language: 1, original_language: 1, languages: 1, needs_splitting: 1, split_completed: 1, published: 1, year: 1 } })); return bookCache.get(id); };
 const tally0 = { held_yatags: 0, yatags_hits: 0, yatags_kept: 0, yatags_reverted: 0 };
 const tally = { written: 0, skipped: {}, ...tally0, written_page_ids: [], write_guard_repaired: 0, write_guard_refused: [], skipped_pages: {}, contain_claims: [] };
 // skipped_pages: page id -> the reason, so a lane can ledger each page's outcome (cli-ocr-lane.mjs correct, #7558).
@@ -745,6 +766,9 @@ const skip = (m, why) => { tally.skipped[why] = (tally.skipped[why] || 0) + 1; t
 const failedReads = [];
 const failed = (m, why, kind) => { skip(m, why); const row = fromCliRead(m, kind, CALL_SITE); if (row) failedReads.push(row); };
 const books = {};
+const pictureBooks = new Map();
+const pictureTally = { pages: 0, written: 0, kept_existing: 0, read_another_image: 0, tag_without_box: 0, picture_page_without_tag: 0, images: 0, gallery_rows: 0 };
+const applyStart = new Date();
 
 for (const m of metas.sort((a, b) => a.page_number - b.page_number)) {
   let text = fs.readFileSync(path.join(OUT, `${m.key}.txt`), 'utf8').trim();
@@ -795,6 +819,7 @@ for (const m of metas.sort((a, b) => a.page_number - b.page_number)) {
   // carry no verdict, so it is taken here, once a book.
   const imageSet = IMAGE_SET_GATE ? await bookImageSet(db, page.book_id, applyImageSets) : null;
   if (imageSetReadRefusal(imageSet)) { skip(m, 'image set off its page rows (image-set gate, v3#466)'); continue; }
+  if (imageSetWaitReason(imageSet)) { skip(m, IMAGE_SET_WAIT_SKIP); continue; }
   if (page.ocr?.edited_by || page.ocr?.source === 'manual') { skip(m, 'human-edited page'); continue; }
   const fitted = fittedTextReason(page.ocr);
   if (fitted) { skip(m, fitted); continue; }
@@ -938,23 +963,33 @@ for (const m of metas.sort((a, b) => a.page_number - b.page_number)) {
   if (m.prompt_extra_hash && contentHash(EXTRA) !== m.prompt_extra_hash) { skip(m, 'prompt-extra.txt is not the instruction this read was sent'); continue; }
   const sent = m.prompt_sent_file ? fs.readFileSync(path.join(OUT, m.prompt_sent_file), 'utf8') : base != null ? base + (m.prompt_extra_hash ? EXTRA : '') + imageInstruction(workspaceImage(m.key), m.prompt_variant || 'legacy') : '';
   if (contentHash(sent) !== m.prompt_sent_hash) { skip(m, 'prompt sent cannot be reconstructed (hash mismatch)'); continue; }
+  // English long s (#1188): a read of an English book printed before 1830 still writes some long s as f ("reafon",
+  // "againft"), and the live prompt has no long-s line. The lexicon pass puts back only the f whose spelling is not
+  // a word and has exactly one s-reading that is (ſ, or s when the read writes no ſ); a read is otherwise untouched.
+  let englishLongs = null;
+  { const b = await bookOf(page.book_id);
+    if (isEnglishBook(b) && inLongsEra(b)) {
+      const r = applyEnglishLongS(text);
+      if (r.kept) { text = r.text; englishLongs = { issue: 1188, letters: r.kept, words: r.det.length, letter: r.letter }; tally.english_longs = (tally.english_longs || 0) + r.kept; }
+    } }
   const imageUrl = m.image_url || getPageSource(page);
   const engine = geminiEngine({
     // `cli: 'claude'` is Anthropic's model through the Claude CLI on the subscription (scripts/batch/claude-ocr.mjs).
     name: engineNameForCli(m.cli), call_site: CALL_SITE, api: 'cli', cli: { name: m.cli, version: m.cli_version }, model: m.model,
     prompt: { ...ref, text: sent },
     generationConfig: notRecorded(`${m.cli} -p exposes no temperature, output cap or thinking setting; the model id names the tier`),
-    run: { job_id: runId, code_version: CODE_VERSION, host: host(), at: new Date(m.finished_at), read_started_at: m.started_at, ...(m.agent && { agent: m.agent }), ...(m.read_site && { read_site: m.read_site, read_call: m.call_id }), ...(m.call_pages > 1 && { read_call: m.call_id, call_pages: m.call_pages, call_position: m.call_position }), reason: REASON },
+    run: { job_id: runId, code_version: CODE_VERSION, host: host(), at: new Date(m.finished_at), read_started_at: m.started_at, ...(pairStampFor(page.id) && { experiment: pairStampFor(page.id) }), ...(m.agent && { agent: m.agent }), ...(m.read_site && { read_site: m.read_site, read_call: m.call_id }), ...(m.call_pages > 1 && { read_call: m.call_id, call_pages: m.call_pages, call_position: m.call_position }), reason: REASON },
     input: { ...imageInput({ url: imageUrl, mime: 'image/jpeg', bytes: m.image_bytes }), image_sha256: m.image_sha256,
       ...(imageSetRecord(imageSet) && { image_set: imageSetRecord(imageSet) }),
       ...(correct && { draft: { ...m.draft, ...(yat && { yatags_guard: yat }), ...(change && change) } }),
       ...(LANE_GATE && { lane_gate: gateProvenance(LANE_GATE) }),
       ...(byEye && { by_eye: byEye }),
-      ...(stranded && { stranded }) },
+      ...(stranded && { stranded }),
+      ...(englishLongs && { english_longs: englishLongs }) },
   });
   const tags = liftOcrTags(text);
   const detectedImages = parseDetectedImages(text);
-  console.log(`  ${APPLY ? 'WRITE' : 'would write'} p.${page.page_number} (${page.ocr?.model ?? 'no OCR'} -> ${m.model}, ${text.length} chars)`);
+  console.log(`  ${APPLY ? 'WRITE' : 'would write'} p.${page.page_number} (${page.ocr?.model ?? 'no OCR'} -> ${m.model}, ${text.length} chars)${engine.run.experiment ? ` [pair ${engine.run.experiment.id} ${engine.run.experiment.arm}]` : ''}`);
   if (yat) { tally.yatags_hits += yat.hits; tally.yatags_kept += yat.kept; tally.yatags_reverted += yat.reverted; }
   if (EMIT_WRITTEN) fs.appendFileSync(EMIT_WRITTEN, JSON.stringify({ page_id: page.id, book_id: page.book_id, page_number: page.page_number, text, apply: APPLY }) + '\n');
   if (!APPLY) { tally.written++; continue; }
@@ -973,6 +1008,16 @@ for (const m of metas.sort((a, b) => a.page_number - b.page_number)) {
   // Page-level tags lifted from the read go in a second update, only while the page still holds the text just written.
   // revert-run restores `ocr` only, not these (a Tibetan correction lifts none: it carries no header).
   if (Object.keys(tags).length || detectedImages.length) await db.collection('pages').updateOne({ id: page.id, 'ocr.data': text }, { $set: { ...tags, ...(detectedImages.length > 0 && { detected_images: detectedImages }) } });
+  // Picture boxes from the read (v3#433, v3#601): a prompt that asks for box= on <image-desc> makes every read an image
+  // extraction. Never over another detector's rows; a tag without a box leaves the page to the agy extractor.
+  if (!detectedImages.length) {
+    const full = await db.collection('pages').findOne({ id: page.id }, { projection: PICTURE_PAGE_FIELDS });
+    const pics = full && picturesFromRead({ text, sent, imageUrl: m.image_url, pageSource: getPageSource(full), model: m.model });
+    if (pics?.write) {
+      const pw = await writeReadPictures(db, { page: full, text, images: pics.boxed, bookCache: pictureBooks });
+      const t = pictureTally; t.pages++; t[pw.status]++; t.images += pw.images; t.gallery_rows += pw.gallery_rows;
+    } else if (pics && pics.reason !== 'prompt_without_boxes') { pictureTally.pages++; pictureTally[pics.reason]++; }
+  }
   await recordSweepAction(db, { sweep: 'cli-ocr', book_id: page.book_id, action: 'ocr-reread-through-cli', detail: { page_id: page.id, page_number: page.page_number, from_model: page.ocr?.model ?? null, to_model: m.model, cli: `${m.cli} ${m.cli_version}`, run: runId, reason: REASON } });
   if (MARK_STALE) await markTranslationsStale(db, [{ id: page.id, text }], new Date(), MARK_STALE);
   (books[page.book_id] ??= { nums: [], models: new Set() }).nums.push(page.page_number);
@@ -993,6 +1038,12 @@ if (APPLY) {
     await recountBook(db, bookId, { reason: 'cli-ocr' });
     await db.collection('book_events').insertOne({ book_id: bookId, type: 'ocr_reread', at: new Date(), source: CALL_SITE, details: { run: runId, api: 'cli', models: [...models], pages: nums.length, page_numbers: nums.sort((a, b) => a - b), reason: REASON, ...(LANE && { lane: LANE }), ...(LANE_GATE && { lane_gate: gateProvenance(LANE_GATE) }) } });
   }
+}
+if (APPLY && pictureTally.pages) {
+  // Run record (v3#601): one cron_runs row per apply that wrote with a box prompt, under ocr-picture-boxes.
+  tally.pictures = pictureTally;
+  console.log(`picture boxes: ${JSON.stringify(pictureTally)}`);
+  await writeCronRun(db, { cron: 'ocr-picture-boxes', start: applyStart, status: 'success', summary: `${pictureTally.written} page(s) extracted from the read, ${pictureTally.images} picture(s), ${pictureTally.gallery_rows} gallery row(s); run ${runId}`, actions: { ...pictureTally } });
 }
 console.log(`\n${APPLY ? 'written' : 'would write'}: ${tally.written}   skipped: ${JSON.stringify(tally.skipped)}${APPLY ? `   run ${runId}` : '   (dry run; add --apply)'}`);
 if (metas.some((m) => m.mode === 'correct')) console.log(`ya-btags guard: ${tally.held_yatags} page(s) held (${tally.yatags_held_hits || 0} changes); checked ${tally.yatags_hits} changes, kept ${tally.yatags_kept}, put back ${tally.yatags_reverted}`);

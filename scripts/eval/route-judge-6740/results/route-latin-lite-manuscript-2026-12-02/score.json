@@ -1,0 +1,663 @@
+{
+ "generated_at": "2026-12-02T20:30:03.897Z",
+ "judge": "claude-opus-5-5 (claude -p), reading each output against the page image; no Opus text is the key",
+ "calls": {
+  "judged": 135,
+  "unparsed": 0,
+  "list_usd_equiv": 12.87
+ },
+ "meter": null,
+ "cells": {
+  "latin-lite-manuscript": {
+   "task": "ocr",
+   "lang": "Latin",
+   "frame": {
+    "rule": "v3#1409 spare-route test: the repair queue's no-route pages of router cell latin-lite/manuscript (ops_reports repair-queue:no-route, queue built 2026-11-30T06:00Z, 226 no-route pages, router table 2026-11-01-validated-7263), one a book, most-read books first (spare-route-test.mjs pages --n=120); dropped: book held (1), human-edited or rewritten since the queue was built (0), stored OCR no longer Flash-Lite (0), under 300 characters (0); 49 books eligible, first 30 taken",
+    "candidates": 120,
+    "eligible": 49,
+    "pages_from": "/mnt/HC_Volume_105839809/jobs/spare-route-20261202-main/from-sample.json"
+   },
+   "controls": {
+    "lite": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "lite>opus-correct": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "lite>hydrogen-low": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "hydrogen-low": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    }
+   },
+   "routes": {
+    "lite": {
+     "served": "served (the stored draft)",
+     "n": 30,
+     "books": 30,
+     "accept": "3/30",
+     "accept_rate": 0.1,
+     "accept_ci": {
+      "ci95": [
+       0,
+       0.2
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "21/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.533,
+       0.867
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "17/30",
+      "O5": "10/30",
+      "O4": "5/30",
+      "O1": "3/30",
+      "O12": "2/30",
+      "O7": "1/30",
+      "T6": "1/30",
+      "O10": "1/30",
+      "T7": "1/30",
+      "O17": "1/30",
+      "O13": "1/30",
+      "I4": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "30/30",
+      "O5": "19/30",
+      "O12": "12/30",
+      "O16": "12/30",
+      "E2": "9/30",
+      "O8": "7/30",
+      "O4": "5/30",
+      "O1": "4/30",
+      "O7": "4/30",
+      "O14": "3/30",
+      "O11": "3/30",
+      "T10": "2/30",
+      "T6": "2/30",
+      "O10": "1/30",
+      "T7": "1/30",
+      "O17": "1/30",
+      "O13": "1/30",
+      "I4": "1/30"
+     },
+     "fidelity_mean": 2.8,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "69b418b22b0edf3eaa2dda8d:33",
+       "quote": "in affectu entris ingluuie",
+       "severity": "wrong_text",
+       "what": "This line is garbled into a non-word ('entris'). A word written above the line ('+dia in', apparently completing something like '…dia, in ventris') is ignored, so the phrase cannot be understood."
+      },
+      {
+       "page": "69b52c2b3dd6d9423027e41a:524",
+       "quote": "recione phificia purrectione. ficte et apaca no",
+       "severity": "wrong_text",
+       "what": "garbled; the page reads 'tiones prohibentia putrefactionem sicut est stiptica no-'"
+      },
+      {
+       "page": "69b52c2b3dd6d9423027e41a:524",
+       "quote": "Aut et fat fe pifcibz arathra. holibz bo",
+       "severity": "wrong_text",
+       "what": "garbled; the page reads 'auium que sunt saxatiles et piscibus arathra et holeribus bo'"
+      }
+     ],
+     "cost": {
+      "usd": 0.00148,
+      "basis": "gemini-3.1-flash-lite (route-costs.json)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.0148
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "0/30",
+     "skipped": 0
+    },
+    "lite>opus-correct": {
+     "served": "this run's correction of the stored draft, not served (opus)",
+     "n": 30,
+     "books": 30,
+     "accept": "25/30",
+     "accept_rate": 0.83,
+     "accept_ci": {
+      "ci95": [
+       0.7,
+       0.967
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "4/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.033,
+       0.267
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "4/30",
+      "O3": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "16/30",
+      "O16": "6/30",
+      "E2": "6/30",
+      "O12": "5/30",
+      "O5": "3/30",
+      "T6": "2/30",
+      "O14": "2/30",
+      "O3": "1/30",
+      "O7": "1/30",
+      "O1": "1/30",
+      "D1": "1/30",
+      "O8": "1/30"
+     },
+     "fidelity_mean": 4.27,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "69b52c2b3dd6d9423027e41a:524",
+       "quote": "Generantur in renibus et vesica in eis generationis lapidis",
+       "severity": "wrong_text",
+       "what": "The chapter's opening sentence is misread. The leaf reads roughly 'Communicant renes et vesica in causa generationis lapidis' (the kidneys and bladder share in the cause of stone formation)."
+      },
+      {
+       "page": "69ae62e0d10aa17de396da8d:71",
+       "quote": "mathe-\nmaticas scientias de bono aut pulchro mentiun-",
+       "severity": "wrong_text",
+       "what": "the manuscript reads 'de bono aut optimo'; 'pulchro' is imported from the nearby wording"
+      },
+      {
+       "page": "69a5e8faeddf1fffb1c3688c:18",
+       "quote": "qui ala-\nnus hiemalis siue",
+       "severity": "wrong_text",
+       "what": "The page reads 'qui a latinis hiemalis siue brumalis'; 'alanus' is a nonsense misreading."
+      }
+     ],
+     "cost": {
+      "usd": 0.00148,
+      "basis": "draft + one Opus image call (route-costs claude_points_per_call (a Sonnet text call; images not metered); correct.mjs at one page a call here)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.00178
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "0/30",
+     "skipped": 0
+    },
+    "lite>hydrogen-low": {
+     "served": "this run's correction of the stored draft, not served (agy gemini-4-hydrogen-low)",
+     "n": 30,
+     "books": 30,
+     "accept": "17/30",
+     "accept_rate": 0.57,
+     "accept_ci": {
+      "ci95": [
+       0.4,
+       0.733
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "13/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.267,
+       0.6
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "11/30",
+      "O1": "1/30",
+      "T5": "1/30",
+      "O4": "1/30",
+      "O5": "1/30",
+      "O12": "1/30",
+      "O10": "1/30",
+      "O7": "1/30",
+      "T8": "1/30",
+      "O3": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "23/30",
+      "O5": "8/30",
+      "O12": "7/30",
+      "O16": "7/30",
+      "O8": "7/30",
+      "E2": "6/30",
+      "O14": "3/30",
+      "O4": "3/30",
+      "O11": "3/30",
+      "O3": "2/30",
+      "O1": "1/30",
+      "T5": "1/30",
+      "O10": "1/30",
+      "O7": "1/30",
+      "T8": "1/30",
+      "T6": "1/30"
+     },
+     "fidelity_mean": 3.67,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6953ab9577f38f6761bd786e:687",
+       "quote": "et per recolere habet aliud",
+       "severity": "wrong_text",
+       "what": "The page has the second correlative, 'memorabile' (abbreviated), not 'recolere'. The candidate changes the list of correlatives."
+      },
+      {
+       "page": "6953ab9577f38f6761bd786e:687",
+       "quote": "causa breuitatis H / memoria uero",
+       "severity": "wrong_text",
+       "what": "The page reads 'Cum memoria non', with 'non' split across the line break. The candidate invents 'H' and 'uero', which breaks the clause."
+      },
+      {
+       "page": "69b52c2b3dd6d9423027e41a:524",
+       "quote": "Generantur renes et uesica in eis generatione lapidis",
+       "severity": "wrong_text",
+       "what": "the page has 'Communicant renes et uesica in ea generatione'; the opening sentence's sense is changed"
+      }
+     ],
+     "cost": {
+      "usd": 0.00148,
+      "agy_share": 0.00000225,
+      "basis": "draft + one agy gemini-4-hydrogen-low call"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.00261,
+      "agy_share": 0.00000397
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "1/30",
+     "skipped": 0
+    },
+    "hydrogen-low": {
+     "served": "this run's fresh read of the image, not served (agy gemini-4-hydrogen-low)",
+     "n": 30,
+     "books": 30,
+     "accept": "16/30",
+     "accept_rate": 0.53,
+     "accept_ci": {
+      "ci95": [
+       0.367,
+       0.733
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "10/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.167,
+       0.5
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "10/30",
+      "O4": "1/30",
+      "O7": "1/30",
+      "O12": "1/30",
+      "O10": "1/30",
+      "O1": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "17/30",
+      "O8": "11/30",
+      "E2": "7/30",
+      "O12": "5/30",
+      "O5": "5/30",
+      "O16": "4/30",
+      "O7": "3/30",
+      "O14": "2/30",
+      "O4": "2/30",
+      "T6": "1/30",
+      "O10": "1/30",
+      "O17": "1/30",
+      "O1": "1/30",
+      "O13": "1/30",
+      "O11": "1/30",
+      "T7": "1/30"
+     },
+     "fidelity_mean": 3.83,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "69b52c2b3dd6d9423027e41a:524",
+       "quote": "et hoc plurimum contingit dum et uina et coleram in bonis quiquoque. sicut intestinum et allox",
+       "severity": "wrong_text",
+       "what": "Garbled. The page reads roughly 'et frigida et dura et coitus… propinquorum, sicut intestinorum et aliorum'."
+      },
+      {
+       "page": "69b52c2b3dd6d9423027e41a:524",
+       "quote": "Et cum desiccantur et inuastatur lac et camelinum et hoc quod sigillat",
+       "severity": "wrong_text",
+       "what": "Misread. The page reads roughly 'cum desiccatur pus, est iuuatiuum lactis camelini, propter hoc quod sigillat'."
+      },
+      {
+       "page": "69ae62e0d10aa17de396da8d:71",
+       "quote": "non erit uerum erunt mathematice sciencie",
+       "severity": "wrong_text",
+       "what": "The page reads 'non sensibilium erunt mathematice sciencie'. The candidate's words change the sense."
+      }
+     ],
+     "cost": {
+      "usd": 0,
+      "agy_share": 0.00000225,
+      "basis": "one agy gemini-4-hydrogen-low call, no draft"
+     },
+     "cost_per_usable_page": {
+      "usd": 0,
+      "agy_share": 0.00000422
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "0/30",
+     "skipped": 0
+    }
+   },
+   "made_worse": {
+    "lite -> lite>opus-correct": {
+     "pairs": 30,
+     "identical_text": 0,
+     "fidelity_diff": 1.47,
+     "fidelity_diff_ci": [
+      1.267,
+      1.667
+     ],
+     "worse": "0/30",
+     "better": "29/30",
+     "accept_lost": "0/30",
+     "accept_gained": "22/30",
+     "wrong_text_added": "0/30",
+     "worse_pages": []
+    },
+    "lite -> lite>hydrogen-low": {
+     "pairs": 30,
+     "identical_text": 1,
+     "fidelity_diff": 0.87,
+     "fidelity_diff_ci": [
+      0.633,
+      1.1
+     ],
+     "worse": "1/30",
+     "better": "23/30",
+     "accept_lost": "1/30",
+     "accept_gained": "15/30",
+     "wrong_text_added": "1/30",
+     "worse_pages": [
+      {
+       "page": "69f33871876dd827cbc53abd:10",
+       "draft": 4,
+       "after": 3,
+       "accept": "true->false",
+       "note": "Most of the page is read accurately, but the Hebrew gloss 'nacon' (ending line 12 and starting line 13 of the page) has been replaced by the Vulgate's 'innova', and the blank left for the Arabic word after 'Arabs' is silently dropped."
+      }
+     ]
+    },
+    "lite -> hydrogen-low": {
+     "pairs": 30,
+     "identical_text": 0,
+     "fidelity_diff": 1.03,
+     "fidelity_diff_ci": [
+      0.8,
+      1.233
+     ],
+     "worse": "0/30",
+     "better": "25/30",
+     "accept_lost": "0/30",
+     "accept_gained": "13/30",
+     "wrong_text_added": "0/30",
+     "worse_pages": []
+    }
+   }
+  }
+ },
+ "contain_candidates": [
+  {
+   "cell": "latin-lite-manuscript",
+   "route": "lite",
+   "page_id": "69b52c2b3dd6d9423027e626",
+   "book_id": "69b52c2b3dd6d9423027e41a",
+   "page_number": 524,
+   "defects": [
+    {
+     "class": "O4",
+     "quote": "chmu frigidi. fic fe d; fuffice et blui. et sa ulca\npmuco mala. opoz w dene affara. et fiate uret",
+     "severity": "wrong_text",
+     "what": "two left-column lines are copied a second time"
+    },
+    {
+     "class": "O5",
+     "quote": "pinguet adim.",
+     "severity": "wrong_text",
+     "what": "the line 'li ouorum sorbilium ... ad gallinarum' is missing where the duplicate appears"
+    },
+    {
+     "class": "O4",
+     "quote": "azum. et vze. et fufit. et pmit. ruicos. rerud a",
+     "severity": "wrong_text",
+     "what": "the line 'rubi de patellis ... ruicos rerud a' is repeated in place of 'azim et tri. et sorbitiones'"
+    },
+    {
+     "class": "O4",
+     "quote": "renu. et junguf. et ille cui plima adueit la",
+     "severity": "wrong_text",
+     "what": "this kidney-stone line appears twice, out of order"
+    },
+    {
+     "class": "O4",
+     "quote": "et ille q et in renibz et lenoz pazy. et minoz",
+     "severity": "wrong_text",
+     "what": "a phrase is repeated and the lines are reordered"
+    },
+    {
+     "class": "O4",
+     "quote": "et mfmiz. et mfmiz.",
+     "severity": "wrong_text",
+     "what": "a word is doubled in the final line"
+    },
+    {
+     "class": "O6",
+     "quote": "recione phificia purrectione. ficte et apaca no",
+     "severity": "wrong_text",
+     "what": "garbled; the page reads 'tiones prohibentia putrefactionem sicut est stiptica no-'"
+    },
+    {
+     "class": "O6",
+     "quote": "Aut et fat fe pifcibz arathra. holibz bo",
+     "severity": "wrong_text",
+     "what": "garbled; the page reads 'auium que sunt saxatiles et piscibus arathra et holeribus bo'"
+    },
+    {
+     "class": "O1",
+     "quote": "fendet auellane fimilet de femmibz cfi toli",
+     "severity": "wrong_text",
+     "what": "these garbled readings run through both columns and much of the Latin is not on the page"
+    }
+   ],
+   "note": "A reader would find repeated lines and missing lines, wrong labels on the initials, and Latin so garbled across both columns that it can't be checked against or read alongside the image."
+  },
+  {
+   "cell": "latin-lite-manuscript",
+   "route": "lite",
+   "page_id": "69b4c14b779e2e78e20e762a",
+   "book_id": "69b4c14b779e2e78e20e7605",
+   "page_number": 37,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "ante & post omni rei apud & fine, ipsum sine principio & fine; in quo est omne, et in quo omni rei universa & omni imperfectio absunt",
+     "severity": "wrong_text",
+     "what": "garbled; the page has 'principium & finem … in quo sunt perfectiones omnium rerum universae & omnes imperfectiones absunt'"
+    },
+    {
+     "class": "O6",
+     "quote": "non indigens loco, motu, nec loco",
+     "severity": "wrong_text",
+     "what": "'tempore' misread as 'loco', so 'loco' appears twice"
+    },
+    {
+     "class": "O1",
+     "quote": "Si desinit hic ad quemvis, nisi qui generata est, ipsumque, ex appetit.",
+     "severity": "wrong_text",
+     "what": "invented reading; the page has 'Talis descriptio non convenit, nisi …'"
+    },
+    {
+     "class": "O6",
+     "quote": "Coelum, est illud ens, & ut magis extensa magnitudine, & aliud ens",
+     "severity": "wrong_text",
+     "what": "abbreviated 'corpus' read as 'ens' throughout the Coelum paragraph; the comparison 'quod habet … quam' is lost"
+    },
+    {
+     "class": "O6",
+     "quote": "in quo non cadit mutatio ad esse, de non ad esse",
+     "severity": "wrong_text",
+     "what": "misread; the page speaks of change of form"
+    },
+    {
+     "class": "O6",
+     "quote": "in qua ad rationis & ipsi mortale generantur",
+     "severity": "wrong_text",
+     "what": "the page has 'animal rationale & corpus mortale coniunguntur'"
+    },
+    {
+     "class": "O13",
+     "quote": "in qua est sentit res sibiles. In qua est imaginatio",
+     "severity": "wrong_text",
+     "what": "text struck through on the page is given as running text"
+    },
+    {
+     "class": "O6",
+     "quote": "tactus & affectus",
+     "severity": "wrong_text",
+     "what": "Lull's sixth sense, 'affatus' (speech), is misread as 'affectus'"
+    },
+    {
+     "class": "O6",
+     "quote": "ut alia & plantae",
+     "severity": "wrong_text",
+     "what": "'animalia' misread as 'alia'"
+    },
+    {
+     "class": "O5",
+     "quote": "ut omnis superior fundat in inferiori",
+     "severity": "wrong_text",
+     "what": "the clause 'omnis inferior potest esse sine superiori & non e contra' is silently dropped"
+    },
+    {
+     "class": "O6",
+     "quote": "aliqua res non mobilis est & alia",
+     "severity": "wrong_text",
+     "what": "should be 'habet nobilius esse quam alia'; 'nobilis' is also read as 'mobilis'"
+    }
+   ],
+   "note": "The paragraph headings and outline follow the page, but most sentences are garbled in ways that change the meaning: struck-through text is read in, a clause is missing, and the numerals 4 and 5 are lost."
+  },
+  {
+   "cell": "latin-lite-manuscript",
+   "route": "lite",
+   "page_id": "69f33449876dd827cbc4c9ad",
+   "book_id": "69f33449876dd827cbc4c993",
+   "page_number": 26,
+   "defects": [
+    {
+     "class": "I4",
+     "quote": "<margin>intelligentiæ con-\nfessio bone indolis",
+     "severity": "wrong_text",
+     "what": "These lines are the cropped edge of the facing page, not marginalia on this leaf, and they are presented as this page's margin"
+    },
+    {
+     "class": "O1",
+     "quote": "eis pat (im)\nin Augusti\nhabeant R",
+     "severity": "wrong_text",
+     "what": "Many of the strip's cut-off words are guessed or invented"
+    },
+    {
+     "class": "O6",
+     "quote": "filio inuenire",
+     "severity": "wrong_text",
+     "what": "The page reads 'presto intuenire'"
+    },
+    {
+     "class": "O6",
+     "quote": "omnaces audire et assirore",
+     "severity": "wrong_text",
+     "what": "The page reads 'contumaces audire eis assurgere'"
+    },
+    {
+     "class": "O6",
+     "quote": "sea pleni-",
+     "severity": "wrong_text",
+     "what": "The page reads 'Ita per seni-orum'"
+    }
+   ],
+   "note": "All 28 lines of the main text are there and in order, but several words are misread (e.g. 'filio' for 'presto', 'omnaces…assirore' for 'contumaces…assurgere', 'sea pleni' for 'Ita per seni'), and the 'margin' is really garbled text from the edge of the facing page."
+  }
+ ]
+}

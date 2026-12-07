@@ -12,6 +12,7 @@ import { citationYear, citationYearOrNd } from '@/lib/publication-date';
 import { getShortUrl } from '@/lib/shortlinks';
 import { readerPageUrl } from '@/lib/slugify';
 import { citationTitle } from '@/lib/title-provenance';
+import { citableUstcId } from '@/lib/ustc-citation';
 import type { Book, PrintedPage, TranslationEdition } from '@/lib/types';
 
 export interface Citation {
@@ -129,7 +130,9 @@ export function generateCitations(
   // visible books citing no place while we held one.
   const imprintPlace = resolveImprintPlace(book)?.display;
   const pubImprint = [imprintPlace, book.publisher].filter(Boolean).join(': ');
-  const imprint = [pubImprint, book.format, book.ustc_id ? `USTC ${book.ustc_id}` : ''].filter(Boolean).join('. ');
+  // Only an edition-verified USTC number is printed (#1685); see ustc-citation.ts.
+  const ustcId = citableUstcId(book);
+  const imprint = [pubImprint, book.format, ustcId ? `USTC ${ustcId}` : ''].filter(Boolean).join('. ');
   const imprintStr = imprint ? `${imprint}. ` : '';
 
   /**
@@ -190,7 +193,9 @@ export function generateCitations(
     `  year = {${year}},`,
   ];
   if (imprintPlace) bibtexLines.push(`  address = {${imprintPlace}},`);
-  bibtexLines.push(`  publisher = {${book.publisher || 'Source Library'}},`);
+  // Only the original printer is a publisher. With none recorded, the field is
+  // left out: naming Source Library would claim we published a 1610 book (#8570).
+  if (book.publisher) bibtexLines.push(`  publisher = {${book.publisher}},`);
   if (renderingCredit) bibtexLines.push(`  translator = {Source Library},`);
   if (doi) {
     bibtexLines.push(`  doi = {${doi}},`);
@@ -200,7 +205,7 @@ export function generateCitations(
     ? [`Translation published ${translationYear}`]
     : ['Text transcribed from the printed page by Source Library'];
   if (book.format) bibtexNote.push(book.format);
-  if (book.ustc_id) bibtexNote.push(`USTC ${book.ustc_id}`);
+  if (ustcId) bibtexNote.push(`USTC ${ustcId}`);
   // BibTeX has no standard copy field, so the clause rides the note.
   if (copy) bibtexNote.push(copy.statement);
   bibtexLines.push(`  note = {${bibtexNote.join('; ')}}`);

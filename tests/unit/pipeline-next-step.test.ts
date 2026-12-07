@@ -28,6 +28,7 @@ function book(counts: Counts, extra: Record<string, unknown> = {}, opts: { langu
     translation_state: computeTranslationState(counts, { language }),
     summary: 'A summary.',
     chapters: [{ title: 'I' }],
+    ai_metadata: { enriched_at: NOW },
     pipeline_auto: { status: 'complete', images_done_at: NOW },
     ...extra,
   };
@@ -189,6 +190,24 @@ describe('nextStep — rule 9: enrich', () => {
     const b = { ...book(DONE), summary: undefined, chapters: undefined, _has_summary: true, _chapters_n: 0 };
     expect(step(b)).toMatchObject({ step: 'enrich', reason: 'chapters' });
     expect(step({ ...b, _chapters_n: 3 })).toMatchObject({ step: 'done' });
+  });
+});
+
+describe('nextStep — rule 8.5: catalogue details', () => {
+  it('a readable book with no catalogue record: enrich / catalogue, ahead of summary and images', () => {
+    const b = pa({ ...book(DONE), ai_metadata: undefined, summary: undefined }, { images_done_at: undefined });
+    expect(step(b)).toMatchObject({ step: 'enrich', reason: 'catalogue' });
+  });
+  it('a recorded catalogue_skipped_reason satisfies it', () => {
+    expect(step(pa({ ...book(DONE), ai_metadata: undefined }, { catalogue_skipped_reason: 'no_text' }))).toMatchObject({ step: 'done' });
+  });
+  it('reads the scan projection shape (_catalogued) the same way', () => {
+    const b = { ...book(DONE), ai_metadata: undefined };
+    expect(step({ ...b, _catalogued: false })).toMatchObject({ step: 'enrich', reason: 'catalogue' });
+    expect(step({ ...b, _catalogued: true })).toMatchObject({ step: 'done' });
+  });
+  it('a book still being read is not asked for it first', () => {
+    expect(step({ ...book({ pages_count: 100, pages_ocr: 10 }), ai_metadata: undefined })).toMatchObject({ step: 'ocr' });
   });
 });
 

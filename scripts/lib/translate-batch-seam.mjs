@@ -52,6 +52,7 @@ import {
   isTranslatablePage,
   translatablePageFilter,
   sameLanguageReason,
+  FACING_EDITION_REASON,
   writePageTranslation,
   syncBookTranslationCounters,
   getTranslateModelForBook,
@@ -426,11 +427,16 @@ export async function selectPages(db, bookId, { limit = MAX_PAGES_PER_RUN, pageI
     .sort({ page_number: 1 }).toArray();
   const pages = [];
   const excluded = {};
+  // #1256: a facing-page edition's leaves are never translated (translate-core facingEditionLeaf); only the flag is
+  // read, so an English book is still judged where it was (planRun), not here.
+  const facing = docs.length ? await db.collection('books').findOne({ id: bookId }, { projection: { _id: 0, facing_translation: 1 } }) : null;
   for (const p of docs) {
     const v = isTranslatablePage(p);
     if (!v.ok) { excluded[v.reason] = (excluded[v.reason] || 0) + 1; continue; }
     // #5154: an English page is never sent to be "translated" into English
-    if (sameLanguageReason({ page: p })) { excluded.same_language = (excluded.same_language || 0) + 1; continue; }
+    const same = sameLanguageReason({ book: facing, page: p });
+    if (same === FACING_EDITION_REASON) { excluded.facing_edition = (excluded.facing_edition || 0) + 1; continue; }
+    if (same) { excluded.same_language = (excluded.same_language || 0) + 1; continue; }
     pages.push(p);
     if (pages.length >= limit) break;
   }

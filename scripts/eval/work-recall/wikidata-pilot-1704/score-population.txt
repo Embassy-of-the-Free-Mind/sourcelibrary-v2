@@ -1,0 +1,55 @@
+frame 13406; evaluable 13406; author fetch failed 0; clusters whose author had an item we could not fetch 0
+author has ZERO works on Wikidata: 9045/13406 = 67.5% [66.7%–68.3%] of clusters (zero P50 items at all: 8537; only edition-class items: 508); distinct authors 3194 of 4070
+
+YIELD and NEGATIVE CONTROL per name arm (cumulative):
+  en                   HIGH 441/13406 = 3.3% [3.0%–3.6%] | HIGH+MED 542/13406 = 4.0% [3.7%–4.4%] | tied 109 | negative HIGH 10/13406, MED 2
+  en+la                HIGH 610/13406 = 4.6% [4.2%–4.9%] | HIGH+MED 748/13406 = 5.6% [5.2%–6.0%] | tied 146 | negative HIGH 15/13406, MED 5 | vs previous arm: +181 new/changed HIGH, -10 lost
+  en+la+alias          HIGH 712/13406 = 5.3% [4.9%–5.7%] | HIGH+MED 864/13406 = 6.4% [6.0%–6.9%] | tied 204 | negative HIGH 20/13406, MED 4 | vs previous arm: +122 new/changed HIGH, -16 lost
+  en+la+alias+p1476    HIGH 726/13406 = 5.4% [5.0%–5.8%] | HIGH+MED 894/13406 = 6.7% [6.3%–7.1%] | tied 209 | negative HIGH 20/13406, MED 4 | vs previous arm: +18 new/changed HIGH, -3 lost
+
+WOULD_MERGE (arm en+la+alias+p1476, HIGH+MEDIUM):
+  target QID already carried by another of our clusters: 188 (HIGH 160) {"work_id_live":188}; two pilot clusters on one target: 420; refused by work_id_splits: 3
+  Q1180701    De legibus                               carrier=work_id_live ← local:a:cicero:ciceronis-epistolarum-libri-marci-quatuor-tullii [MEDIUM], local:n:aldo-andreas-asula-manuz:1-cicero-marcus-orations-part-tullius [MEDIUM], local
+  Q842337     Parallel Lives                           carrier=work_id_live ← local:a:plutarch:1 [HIGH], local:a:plutarch:avrevm-cheronei-opvscvlvm-parallelia-plane-plvtarchi [HIGH], local:a:plutarch:2-illustrious-lives-men-parallel-vol [
+  Q500930     Organon                                  carrier=work_id_live ← local:a:aristotle:aristotle-books-is-logic-organon-pertaining-stagirite-that [HIGH], local:a:aristotle:1-aristotelis-aristotelus-autu-biblion-biblo-duo-eisagoge
+  Q651941     Moralia                                  carrier=work_id_live ← local:a:plutarch:moralia [HIGH], local:a:plutarch:chaeronensis-moralia-plutarchi-quae-usurpantur [HIGH], local:a:plutarch:1-moralia-vol [HIGH], local:a:plutarch
+  Q1180721    De Officiis                              carrier=work_id_live ← local:a:cicero:ciceronis-iii-libri-officiis-tullii [HIGH], local:a:cicero:ciceronis-iii-lib-officiis [HIGH], local:a:cicero:ciceronis-libri-officiis-tres [HIGH]
+  Q346677     Adagia                                   carrier=work_id_live ← local:a:erasmus:1533-adagiorum-chiliades [HIGH], local:a:erasmus:adagiorum-chiliades-communes-digestae-erasmi-juxta-locos-roterodami [HIGH], local:a:erasmus:ada
+  Q653871     Summa Theologica                         carrier=work_id_live ← local:a:thomas-aquinas:aristotle-entire-logic-summa [HIGH], local:n:aquinas-thomas:part-summa-theologica-third [HIGH], local:a:thomas-aquinas:ad-angelici-aquina
+  Q1155892    History of Rome                          carrier=frame-only ← local:a:livy:1-10-decade-history-rome [HIGH], local:a:livy:ab-condita-historiarum-libri-livii-omnes-patavini-qui-supersunt-urbe [HIGH], local:a:livy:et-exstant-
+  Q137810185  Joco-seriorum naturae et artis           carrier=frame-only ← local:a:gaspar-schott:1-ac-ad-aeri-angelis-animalibus-arcana-artis-carolum-circumferentur-comprehensa- [MEDIUM], local:a:gaspar-schott:artis-curiosa-et-gasparis
+  Q142230621  For Marcus Tullius                       carrier=frame-only ← local:a:cicero:all-orations [HIGH], local:a:cicero:4-manuzio-paolo-vol-works [HIGH], local:a:cicero:6-friends-letters-vol-works [HIGH], local:a:cicero:5-manuzio
+  Q1232238    De architectura                          carrier=work_id_live ← local:a:vitruvius:1513 [HIGH], local:a:vitruvius:annotationes-architectura-castilionii-civis-decem-galli-gulielmi-libros-philandr [HIGH], local:a:vitruvius:arch
+  Q17264499   Historia Plantarum                       carrier=work_id_live ← local:a:john-ray:ab-amicis-cibo-communicatas-complectens-cum-duorum-editas-est-et-evulgata-fere [HIGH], local:a:john-ray:historia-plantarum [HIGH], local:a:john
+  Q27146590   Testamentum Raymundi Lulli               carrier=frame-only ← local:a:ramon-llull:5-blessed-doctor-enlightened-martyr-vol-works [MEDIUM], local:a:ramon-llull:9-blessed-doctor-enlightened-martyr-vol-works [MEDIUM], local:a:
+  Q428132     Epistulae ad Familiares                  carrier=frame-only ← local:a:cicero:collected-familiar-letters-n-shorter-use-youth [HIGH], local:a:cicero:friends-letters [HIGH], local:n:aldo-andreas-asula-manuz:cicero-familiar-le
+  Q110814418  Progymnasmata                            carrier=work_id_live ← local:a:aphthonius:aphthonii-progymnasmata [HIGH], local:a:aphthonius:aphthoniou-kai-mythoi-progymnasmata-sophistou [HIGH], local:a:aphthonius:aphthonii-progymn
+  Q1135155    Hippocratic Corpus                       carrier=work_id_live ← local:a:hippocrates:coi-hippocratis-longe-medicorum-omnium-opera-principis [HIGH], local:a:hippocrates:aphorisms [HIGH], local:a:hippocrates:works-ed-6a22da7868
+  Q1246541    De re militari                           carrier=work_id_live ← local:a:vegetius:flavii-inl-libri-militari-quatuor-re-renat-vegetii-viri [HIGH], local:n:flavius-renatus-vegetius:fl-libri-militari-quatuor-re-renati-vegetii [H
+  Q127603730  Elegantiarum linguae latinae libri sex   carrier=work_id_live ← local:a:lorenzo-valla:language-latin-lucubrations-pertaining-restoration [MEDIUM], local:a:lorenzo-valla:elegantiae-terminorum [HIGH], local:a:lorenzo-valla:ann
+  Q134005762  Utriusque cosmi maioris scilicet et mino carrier=work_id_live ← local:a:robert-fludd:atque-cosmi-differentiam-divisa-duo-et-historia-maioris-metaphysica-minoris-phys [HIGH], local:a:robert-fludd:atque-cosmi-divisa-duo-et-his
+  Q136389046  Comoediae                                carrier=frame-only ← local:a:terence:accedit-afri-annotatione-bipontinae-comoediae-cum-et-index-interpretatione-latin [HIGH], local:a:terence:comoediae-elegantissimae-sex-terentii [
+
+POSITIVE CONTROL (QID clusters we already hold, withheld QIDs excluded; book titles only):
+  clusters 397; author has works 392; known QID among the author's P50 works 382
+  en                   recall 314/392 = 80.1% [75.9%–83.8%] (of findable 314/382 = 82.2% [78.0%–85.7%]) | precision 314/324 = 96.9% [94.4%–98.3%] | findable & first linked by the old P50 resolver 174/194, by other routes 140/188
+  en+la                recall 317/392 = 80.9% [76.7%–84.5%] (of findable 317/382 = 83.0% [78.9%–86.4%]) | precision 317/329 = 96.4% [93.7%–97.9%] | findable & first linked by the old P50 resolver 171/194, by other routes 146/188
+  en+la+alias          recall 314/392 = 80.1% [75.9%–83.8%] (of findable 314/382 = 82.2% [78.0%–85.7%]) | precision 314/325 = 96.6% [94.0%–98.1%] | findable & first linked by the old P50 resolver 169/194, by other routes 145/188
+  en+la+alias+p1476    recall 314/392 = 80.1% [75.9%–83.8%] (of findable 314/382 = 82.2% [78.0%–85.7%]) | precision 314/325 = 96.6% [94.0%–98.1%] | findable & first linked by the old P50 resolver 170/194, by other routes 144/188
+
+JUDGE: 260/260 packets answered; model claude-opus-5-5
+  high           n=150 same+translation 101/150 = 67.3% [59.5%–74.3%] exact lower 59.2% | {"same_work":90,"translation":11,"part":15,"volume":13,"different":11,"unsure":10}
+  medium         n=50 same+translation 18/50 = 36.0% [24.1%–49.9%] exact lower 22.9% | {"same_work":16,"translation":2,"part":4,"volume":0,"different":23,"unsure":5}
+  planted_wrong  n=40 same+translation 1/40 = 2.5% [0.4%–12.9%] exact lower 0.1% | {"same_work":0,"translation":1,"part":7,"volume":0,"different":31,"unsure":1}
+  known_right    n=20 same+translation 16/20 = 80.0% [58.4%–91.9%] exact lower 56.3% | {"same_work":15,"translation":1,"part":4,"volume":0,"different":0,"unsure":0}
+    HIGH under arm en                   57/85 = 67.1% [56.5%–76.1%]
+    HIGH under arm en+la                80/121 = 66.1% [57.3%–73.9%]
+    HIGH under arm en+la+alias          99/148 = 66.9% [59.0%–74.0%]
+    HIGH under arm en+la+alias+p1476    101/150 = 67.3% [59.5%–74.3%]
+  HIGH2 (>= 2 shared tokens) 70/101 = 69.3% [59.7%–77.5%] exact lower 59.3%; one-token HIGH 31/49 = 63.3% [49.3%–75.3%]
+  HIGH2 yield 504/13406 = 3.8% [3.5%–4.1%]; negative control HIGH2 1
+
+GATE (arm en+la+alias+p1476): HIGH precision lower bound Wilson 59.5%, exact 59.2% (need >= 95%); negative control HIGH 20/13406 = 0.1% (clean if <= 0.5%, i.e. 5 per 1,000) → FAIL: HIGH goes to review
+
+PROJECTION: Latin frame population 13406 clusters → HIGH 726 [676–779], of which correct ≈ 489 [402–579]; HIGH or MEDIUM 894 [839–952]
+  all 21535 anchored local works, IF the Latin rates held (untested outside Latin): HIGH 1166 [1086–1252], correct ≈ 785 [646–930]

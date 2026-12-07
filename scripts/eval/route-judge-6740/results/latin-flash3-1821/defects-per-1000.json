@@ -1,0 +1,35 @@
+{
+ "note": "v3#1821 look 2 (175 books): judge defects per 1,000 words of each arm's judged text (tags stripped), severity as the Opus judge tagged it",
+ "cells": {
+  "latin-flash3": {
+   "3flash": {
+    "misleads_per_1k": 3.26,
+    "wrong_text_per_1k": 1.07,
+    "cosmetic_per_1k": 9.28,
+    "words": 47869,
+    "fidelity_mean": 4.13
+   },
+   "agy-h4-low@4-read": {
+    "misleads_per_1k": 1.12,
+    "wrong_text_per_1k": 0.22,
+    "cosmetic_per_1k": 4.56,
+    "words": 46248,
+    "fidelity_mean": 4.57
+   },
+   "3flash>opus": {
+    "misleads_per_1k": 0.36,
+    "wrong_text_per_1k": 0.0,
+    "cosmetic_per_1k": 4.95,
+    "words": 47516,
+    "fidelity_mean": 4.69
+   },
+   "3flash>agy-h4-low": {
+    "misleads_per_1k": 2.18,
+    "wrong_text_per_1k": 0.53,
+    "cosmetic_per_1k": 8.8,
+    "words": 47599,
+    "fidelity_mean": 4.34
+   }
+  }
+ }
+}

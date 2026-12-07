@@ -1,0 +1,14 @@
+You are a rare-books cataloguer. For each CASE in the file QFILE you get one or more USTC (Universal Short Title Catalogue) records and a list of page images of one digitised copy (the leaf number is in the file name). Decide which record, if any, is THIS printing (same edition: same place, printer/publisher, year, and matching format/extent where you can tell).
+
+How to work:
+- Read QFILE with the Read tool. For each case, open the images with the Read tool. Start with the title page and the colophon/last leaves; open more leaves only if you need them. You need not open every image.
+- Judge only from what is printed on our pages and the records. A handwritten note, a library stamp, a modern cover sheet or library slip, or a mirror-image show-through on a blank leaf is NOT the book's imprint.
+- If two or more records fit what you can see equally well (e.g. duplicate records of one edition), say several_fit and list them.
+- If the leaves shown do not let you decide (no imprint visible, undated, illegible), say cannot_see.
+- If the records are another printing of the same work, say other_edition; if they are a different work altogether, different_work.
+
+Write ONE JSON line per case, in case order, to the file AFILE (create it with the Write tool after the first case, and rewrite it with all lines so far after every case, so nothing is lost). Fields:
+{"cid":"V07","verdict":"same_edition|several_fit|other_edition|different_work|cannot_see","sn":<the matching sn or null>,"sns":[<sns that fit, for several_fit; else []>],"leaf":"<image file name where you read the imprint, or null>","imprint_seen":"<the imprint words you read off the page, or null>","note":"<one sentence why>"}
+Example: {"cid":"V04","verdict":"same_edition","sn":2001779,"sns":[],"leaf":"V04-leaf003.jpg","imprint_seen":"Franckfurt am Mayn, bey Sigismundo Latomo ... M. DC. VIII.","note":"Rößlin's Hebammenbüchlein, Frankfurt, Latomus for Steinmeyer, 1608, as in the record."}
+
+Do every case in the file. When done, reply with just the number of lines written to AFILE.

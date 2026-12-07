@@ -1,0 +1,22 @@
+/* A still of a map's opening view, shown while the live map loads (#1574). Shared by the Picture Map
+   (/gallery/map) and the Book Map (/explore/book-map); kept out of their own style.css because the
+   Picture Map's is generated from latent-walks and a rebuild would drop it. public/maps/poster.js fades
+   it out when the engine hides #msg. */
+
+.map-poster { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: center / contain no-repeat;
+  transition: opacity .9s ease; animation: map-poster-breathe 3.2s ease-in-out infinite alternate; }
+.map-poster.gone { opacity: 0; animation: none; }
+@keyframes map-poster-breathe { from { filter: brightness(.82); transform: scale(1); } to { filter: brightness(1); transform: scale(1.015); } }
+@media (prefers-reduced-motion: reduce) { .map-poster { animation: none; } }
+
+/* With a still on screen, the wait message steps aside: small, under the picture, not over it. */
+.has-poster #msg { top: auto; bottom: 12%; font-size: 18px; opacity: .8; text-shadow: 0 0 10px #000; }
+
+/* On a phone the one-line hint ran off both edges. */
+@media (max-width: 640px) {
+  #pm #hint { white-space: normal; width: 88vw; text-align: center; bottom: 16px; font-size: 13px; }
+}
+
+/* The site footer sits under the full-screen map, unseen, yet Next.js prefetched every link in it: 38
+   requests competing with the map's own data on a phone (#1574). Hidden, its links are never prefetched. */
+body:has(#pm) footer, body:has(#bm) footer { display: none; }

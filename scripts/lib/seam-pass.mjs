@@ -29,8 +29,9 @@
  */
 import { sourceProse, translationProse } from './block-drift.mjs';
 import { sharedRun, leakNorm, checkNeighbours } from './neighbour-guard.mjs';
+import { AGY_BULK_MODEL } from './agy-bulk-model.mjs';
 
-export const SEAM_PASS_MODEL = 'gemini-3.8-flash-low';
+export const SEAM_PASS_MODEL = AGY_BULK_MODEL;
 export const SEAM_EDGE = 1500;
 export const SPAN_GROWTH = { share: 1.5, chars: 40 };
 export const OUTSIDE_SLACK = 64;

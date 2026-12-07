@@ -25,6 +25,9 @@ drawn / written, refusals not accepted; an entry without one is refused (over_dr
 VALIDATION (#7263; .claude/docs/router-optimization-paper.md). V1: the prior mean of every route is the partially pooled
 logit of #7878 (rules.json prior.pooled; pooled_prior.py writes the means). V2: in a stratum where the judge prefers its
 own family's text (rules.json judge_validity), an Opus-written route cannot win keep or switch on it alone (judge_gate).
+SERVED PAGES (#1354): defect-rates.json served_sample (route-evidence.mjs: book_checks verdicts on served pages, by cell and the
+route that wrote the text, in defects per 1,000 words) is shown beside the paired evidence by attach_served, after every decision: unpaired, it never
+decides; it fills an untested live route's rate and marks `hold: served-sample` where the live route fails the hard floor.
 BINDING (#8283): every row carries `bound_route`, what the cell runs, by bind(). --off v1,v2,hard-floor,menu turns a step off for attribution builds (decision_diff.py); --out-dir writes them outside the repo.
 
 A route's price: a subscription stage costs its Claude points (or agy calls) per page x the plan's dollars per point (or
@@ -32,7 +35,7 @@ call); a paid API stage its list dollars per page; a draft already made costs 0.
 file) when present, else every plan is rules.json fees.default_plan_month_usd. Dollars go to stdout only: the committed
 table keeps points, agy calls and quota shares.
 """
-import json, math, os, random, re, sys
+import gzip, json, math, os, random, re, sys
 D = 'scripts/eval/estimator/router-table/'
 q = lambda xs, p: sorted(xs)[int(p * (len(xs) - 1))]
 arg = lambda f: sys.argv[sys.argv.index(f) + 1] if f in sys.argv else None
@@ -238,6 +241,24 @@ def paired_draws(c, N, rng, scale=1.0):
     return out
 
 
+def open_vs_live(rs, live_id, m):
+    """Production pairs' value of information (#1525): for each route other than the live one, q = 1 - max(P(d > m), P(d < -m)),
+    d = acc_route - acc_live, from the paired draws when both were judged on the same pages, else the independent ones.
+    q is near 1 while the two may be within the margin or their order is unknown, near 0 once one is clearly ahead.
+    Reads the draws already made; draws nothing."""
+    live = next((r for r in rs if r['id'] == live_id), None)
+    if not live: return {}
+    out = {}
+    for r in rs:
+        if r is live: continue
+        d = r.get('_pd', {}).get(live_id) or [u - v for u, v in zip(r['_d'], live['_d'])]
+        out[r['id']] = open_q(d, m)
+    return out
+
+def open_q(d, m):
+    """1 - max(P(d > m), P(d < -m)) over posterior draws of a difference d (#1525)."""
+    return round(1 - max(sum(x > m for x in d), sum(x < -m for x in d)) / len(d), 4)
+
 def within_p(r, best, within):
     """P(acc_r >= acc_best - within): from the paired draws when r and best were judged on the same pages, else from
     their two independent posteriors (the rule before #7701)."""
@@ -303,17 +324,18 @@ def agy_default(cell, M, rs, P, failed=()):
     return min(cand, key=lambda r: (r not in M, r['id'].count('>') + r['id'].count('+'), -r['mean'])) if cand else None
 
 
-def bind(cell, fdec, fpk, live_id, M, rs, P, failed=()):
+def bind(cell, fdec, fpk, live_id, M, rs, P, failed=(), cer_failed=()):
     """What the cell runs (#8283; Derek took the default, 2026-11-07): (bound route, why). A keep or switch binds its route. A HOLD
     or UNTESTED cell keeps its live route only if that route is on the menu and clears the hard floor; otherwise it takes
     agy_default. menu.keep_live names a cell that keeps its live route whatever the rule says. A held cell or a plain `planned`
     binds nothing: a person owns it, and None makes the routers fall to their default. An Opus live route is kept only where
     Opus was measured in the cell (#360: "Opus only with evidence"; an untested cell gets agy, never the incumbent)."""
-    if cell.get('held') or (cell.get('planned') and not cell['planned'].get('decision')): return None, 'held or planned: a person owns it'
+    # a person's planned decision binds, over a cell-level hold too (#1359: greek-lite/manuscript under the #6694 Greek hold)
+    if (cell.get('held') or cell.get('planned')) and not (cell.get('planned') or {}).get('decision'): return None, 'held or planned: a person owns it'
     if cell['id'] in P.get('menu', {}).get('keep_live', {}): return live_id, 'menu.keep_live'
     if fdec.startswith(('keep', 'switch')) and 'UNTESTED' not in fdec: return fpk['id'], 'decided'
     live = next((r for r in rs if r['id'] == live_id), None)
-    if live and on_menu(live, P) and floor_ok(live, P) and (live.get('channel') != 'claude' or live in M): return live_id, 'undecided: the live route is on the menu and clears the floor'
+    if live and live_id not in cer_failed and on_menu(live, P) and floor_ok(live, P) and (live.get('channel') != 'claude' or live in M): return live_id, 'undecided: the live route is on the menu and clears the floor'
     d = agy_default(cell, M, rs, P, failed)
     return (d['id'], 'undecided: the live route is off the menu or blocked, the plainest agy route') if d else (None, 'undecided: no live route or agy route may run')
 
@@ -327,23 +349,198 @@ def judge_stratum(cell):
 def judge_gate(cell, dec, pk, P, S):
     """V2 (#7263, #7880): where the judge fails its self-preference check (rules.json judge_validity: the stratum's DBG
     interval excludes 0), a route whose text the judge's own model family wrote cannot win keep or switch on that judge
-    alone. It becomes HOLD unless a judge of another family agrees (judge_validity.second_judges: that judge's k/n on the
-    route clears the hold bar, P(acc >= hold.acc) >= hold.p). Returns (decision, info); info None where nothing applies."""
+    alone: HOLD. Opus is the one judge (#1015; Derek 2026-10-25): a judge of another family (judge_validity.second_judges,
+    the Gemini rows) is recorded beside the decision, never a gate in either direction. What clears a held Opus route is
+    measured error against a typed edition (typed_edition, decide_cer), which never reaches this gate. A person's planned
+    decision is not the judge's alone: it stands, and info.would_hold says what the gate would have done. Returns (decision,
+    info); info None where nothing applies."""
     JV = P.get('judge_validity')
     if not JV or not JV.get('in_force'): return dec, None
     key = judge_stratum(cell); st = JV['strata'].get(key) or {}
     valid = st.get('self_preference_valid')
     info = dict(stratum=key, self_preference_valid=valid, dbg=st.get('dbg'))
+    rec = [dict(judge=e['judge'], route=e['route'], accept=e['accept']) for e in JV.get('second_judges', []) if e['cell'] == cell['id']]
+    if rec: info['second_judges_recorded'] = rec
     won = dec.startswith(('keep', 'switch')) and 'UNTESTED' not in dec
     if not (won and valid is False and S[pk['stage']]['channel'] == JV['judge_family']): return dec, info
-    for e in JV.get('second_judges', []):
-        if e['cell'] == cell['id'] and e['route'] == pk['id'] and e['family'] != JV['judge_family']:
-            k, n = map(int, e['accept'].split('/')); rng = random.Random(f"{cell['id']}:{pk['id']}:{e['judge']}")
-            pa = sum(rng.betavariate(1 + k, 1 + n - k) >= P['hold']['acc'] for _ in range(4000)) / 4000
-            if pa >= P['hold']['p']:
-                return dec, dict(info, second_judge=dict(judge=e['judge'], accept=e['accept'], p_hold=round(pa, 3), agrees=True))
-            info = dict(info, second_judge=dict(judge=e['judge'], accept=e['accept'], p_hold=round(pa, 3), agrees=False))
-    return 'HOLD (judge not valid: self-preference)', dict(info, held=f"{dec.split(' (')[0]} {pk['id']}")
+    held = f"{dec.split(' (')[0]} {pk['id']}"
+    # a person's planned decision stands (#1359, Derek on #380): the row records that the judge alone would HOLD it
+    if (cell.get('planned') or {}).get('decision'): return dec, dict(info, would_hold=held)
+    return 'HOLD (judge not valid: self-preference)', dict(info, held=held)
+
+
+def cer_rows(P):
+    """typed_edition (#1015): measured character error against a typed edition, per (cell, route). Each source is a
+    per-page score file (a list, or .json.gz, of {page_id, cell, route, cer_fold, invented_lines[, book_id]}; cer_fold is
+    the source's folded error: CER, or 1 - syllable identity for Tibetan, named by the source's `metric`). A page's edition
+    floor is the lowest error any arm reached on it, and exists only where >= 2 arms read the page (an upper bound on the
+    edition's own variation: variants the fold does not map, the edition's omissions). A route's excess on a page is its
+    error minus that floor; `excess_up` is the TE.p bootstrap quantile of the mean excess, books resampled (a page is its
+    own book where the file has no book_id). invented_lines None on any page = not measured. Returns {(base cell, script):
+    {route id: stats}}."""
+    TE = P.get('typed_edition') or {}
+    if not TE.get('in_force'): return {}
+    out = {}
+    for src in TE.get('sources', []):
+        f = src['score']
+        S = json.load(gzip.open(f, 'rt') if f.endswith('.gz') else open(f))
+        pages = {}
+        for s in S: pages.setdefault((s['cell'], s['page_id']), {})[s['route']] = s
+        for row in TE.get('rows', []):
+            if row['source'] != src['id']: continue
+            cer, ex, fls, books, inv = [], {}, [], set(), 0
+            for (sc, pid), arms in sorted(pages.items()):
+                if sc != row['score_cell'] or row['score_route'] not in arms: continue
+                v = arms[row['score_route']]; b = v.get('book_id') or pid
+                cer.append(v['cer_fold']); books.add(b)
+                inv = None if inv is None or v.get('invented_lines') is None else inv + v['invented_lines']
+                if len(arms) >= 2:
+                    fl = min(a['cer_fold'] for a in arms.values()); fls.append(fl); ex.setdefault(b, []).append(v['cer_fold'] - fl)
+            if not cer: continue
+            st = dict(n=len(cer), books=len(books), floor_books=len(ex), median_cer=round(q(cer, .5), 4), mean_cer=round(sum(cer) / len(cer), 4), metric=src.get('metric', 'CER, folded'),
+                      floor_pages=sum(len(v) for v in ex.values()), floor_median=None, mean_excess=None, excess_up=None, invented_lines=inv,
+                      invented_lines_usable=inv is not None and row['score_cell'] not in src.get('invented_lines_unusable', []),
+                      pages_over_10pct=sum(c > 0.10 for c in cer), source=src['id'], editions=src['editions'], experiment=src['experiment'], score_route=row['score_route'],
+                      reference=reference_of(src, row))
+            if ex:
+                bl = sorted(ex.values()); flat = [e for v in bl for e in v]
+                rng = random.Random(f"{P['seed']}:{row['cell']}:{row['route']}:cer")
+                def draw():
+                    xs = [e for _ in bl for e in rng.choice(bl)]
+                    return sum(xs) / len(xs)
+                bs = sorted(draw() for _ in range(TE['draws']))
+                st.update(floor_median=round(q(fls, .5), 4), mean_excess=round(sum(flat) / len(flat), 4), excess_up=round(bs[int(TE['p'] * (len(bs) - 1))], 4))
+            out.setdefault((row['cell'], row.get('variant') or row['script']), {})[row['route']] = st
+    return out
+
+
+def reference_of(src, row):
+    """The source's reference check (#1126, rules.json typed_edition.sources[].reference_check) as it bears on one CER row:
+    checked (a block exists), valid (its planted controls cleared the bar), covered (the row's score cell is one the check
+    sampled), canonical, and the row's route's recitation {n, k, rate, upper} or None."""
+    rc = src.get('reference_check')
+    if not rc: return dict(checked=False, valid=False, covered=False, canonical=None, recitation=None)
+    return dict(checked=True, valid=bool(rc.get('valid')), covered=row['score_cell'] in rc.get('cells', []), canonical=bool(rc.get('canonical')),
+                recitation=(rc.get('recitation') or {}).get(row['score_route']), fault_rate=rc.get('fault_rate'), experiment=rc.get('experiment'))
+
+
+def reference_ok(st):
+    """#1126: a CER row decides only on a checked reference: a check exists, is valid and covers the row's score cell, and on
+    a canonical source (a text a model may have memorised, eval-design 4.1) the row's route has a recitation rate. A row
+    built before the check (no `reference` key, e.g. a test fixture) is not gated here; cer_rows always sets it."""
+    ref = st.get('reference')
+    if ref is None: return True
+    return ref['checked'] and ref['valid'] and ref['covered'] and (not ref['canonical'] or ref['recitation'] is not None)
+
+
+def ref_cell(st):
+    """The reference-check column of the CER table."""
+    ref = st.get('reference') or {}
+    if not ref.get('checked'): return 'none'
+    if not ref['valid']: return 'not valid (controls)'
+    if not ref['covered']: return 'cell not covered'
+    rc = ref['recitation']
+    if rc is None: return 'no recitation rate' + (' (canonical)' if ref['canonical'] else '')
+    return f"recitation {rc['k']}/{rc['n']}, upper {rc['upper']:.3f}"
+
+
+def recites(st, TE):
+    """#1126: the route agrees with the reference where the page prints something else at a rate whose upper bound is over
+    the recitation line: it cannot pass a cell on that source."""
+    rc = (st.get('reference') or {}).get('recitation')
+    return rc is not None and rc['upper'] > TE.get('recitation_line', 1)
+
+
+def cer_decides(st, TE):
+    """A CER row decides when it has >= min_pages pages from >= min_books books with an edition floor (>= 2 arms a page),
+    an invented-line count that works against its edition, and a checked reference (reference_ok, #1126)."""
+    # floor_books (#1043): the books of the FLOORED pages. A stored read scored on many books but floored on few (one arm
+    # on most pages) has no more evidence than its floored pages; counting every book let it decide a cell on 7.
+    return st['floor_pages'] >= TE['min_pages'] and st.get('floor_books', st['books']) >= TE.get('min_books', 0) and st['invented_lines_usable'] and reference_ok(st)
+
+
+def cer_pass(st, TE, margin=None):
+    """A route passes on measured error when it has >= min_pages edition-matched pages, its mean excess over the edition
+    floor sits within the margin at the TE.p upper bound, it has no invented line (where the count is usable), and its
+    recitation upper bound is within the line (#1126)."""
+    m = TE['margin'] if margin is None else margin
+    return cer_decides(st, TE) and st['excess_up'] <= m and st['invented_lines'] == 0 and not recites(st, TE)
+
+
+def decide_cer(cell, rs, cur, P):
+    """Where a cell has a route on the menu whose CER row decides (cer_decides), CER decides the cell (#1015): judge
+    verdicts decide only where there is no reference. A stored read's CER (an off-menu route) is a record beside it.
+    Candidates: the routes that pass cer_pass, on the menu and clear of the hard floor (a judge's invented-text finding on
+    pages the edition does not cover still blocks). `failed`: routes whose CER row decides and that did not pass. Pick: a route off the Claude
+    channel before an Opus one (Opus only where no agy or GPU route passes, #8283), then the lowest price per raw page,
+    then the lower mean CER. None where CER does not decide; else (decision, route, info)."""
+    TE = P.get('typed_edition') or {}
+    withc = [r for r in rs if r.get('cer')]
+    # only a route that may run (on the menu) can make CER decide: a stored read's CER beside it is a record
+    if not TE.get('in_force') or not any(cer_decides(r['cer'], TE) and on_menu(r, P) for r in withc): return None
+    ok = [r for r in withc if cer_pass(r['cer'], TE) and on_menu(r, P) and floor_ok(r, P)]
+    key = lambda r: (r.get('channel') == 'claude', r['_usd_raw'], r['cer']['mean_cer'])
+    sens = {str(m): (min((r for r in withc if cer_pass(r['cer'], TE, m) and on_menu(r, P) and floor_ok(r, P)), key=key, default=None) or {}).get('id') for m in TE.get('margin_sensitivity', [])}
+    info = dict(rule='typed_edition', margin=TE['margin'], min_pages=TE['min_pages'], passing=[r['id'] for r in ok],
+                failed=[r['id'] for r in withc if r not in ok and cer_decides(r['cer'], TE)], not_measured=[r['id'] for r in rs if not r.get('cer')], picks_by_margin=sens,
+                recitation_over=[r['id'] for r in withc if cer_decides(r['cer'], TE) and recites(r['cer'], TE)],
+                reference_unchecked=[r['id'] for r in withc if not reference_ok(r['cer'])],
+                why='CER against a typed edition decides: ' + ', '.join(f"{r['id']} {r['cer']['n']}p excess<= {r['cer']['excess_up']}" for r in withc))
+    if not ok: return f"HOLD (CER: no route within {TE['margin']:g} of the edition floor" + (f" and under the recitation line {TE['recitation_line']:g}" if info['recitation_over'] else '') + ')', min(withc, key=lambda r: r['cer']['mean_cer']), info
+    pk = min(ok, key=key)
+    return f"{'keep' if pk is cur else 'switch'} (CER: {pk['cer']['n']} edition-matched pages, excess <= {pk['cer']['excess_up']:.3f})", pk, info
+
+
+def served_floor(s, H, seed):
+    """P(invented-or-wrong-leaf rate > hard_floor.rate) on served pages, book-scaled as pool_sources scales a source
+    (pages x min(1, books / pages)), under the hard floor's own prior; blocked as hard_floor_block blocks."""
+    n, k, b = s['pages'], s['inv'], s['books']
+    sc = min(1, b / n) if n else 0
+    rng = random.Random(seed)
+    pr = sum(rng.betavariate(H['prior'][0] + k * sc, H['prior'][1] + max(n - k, 0) * sc) > H['rate'] for _ in range(H['draws'])) / H['draws']
+    return k >= H['min_pages'] and pr >= H['p'], round(pr, 3)
+
+
+def served_view(d, H, R, cal, seed):
+    """One route's defect-rates.json served_sample entry as build.py shows it: severity-weighted defects per 1,000 words
+    (the decision rule's weights and re-check deflation, as decide_defects prices them) and the hard floor on served
+    pages (a page with two floor classes counts twice, capped at n: pool_sources' upper bound)."""
+    m, w = d['misleads_per_1k_posterior'][1], d['wrong_text_per_1k_posterior'][1]
+    n = d['pages']
+    inv = min(n, sum(int(v.split('/')[0]) for c, v in d.get('classes_k_of_n', {}).items() if c in H.get('classes', [])))
+    v = dict(pages=n, books=d['books'], words=d['words'], misleads_per_1k=round(m, 3), wrong_text_per_1k=round(w, 3),
+             weighted_per_1k=round(cal['misleads'] * m + R['wrong_text_weight'] * cal['wrong_text'] * w, 3),
+             accept=d['accept'], inv=inv, thin=d.get('thin', False), listed=d.get('listed', True))
+    fail, pr = served_floor(v, H, seed) if H else (False, None)
+    return dict(v, p_inv_over_floor=pr, floor_fail=fail)
+
+
+def attach_served(rows, SS, P, cal):
+    """Source `served-sample` (#1354): defect-rates.json `served_sample`, route-evidence.mjs's book_checks verdicts (Opus
+    against the image) on served pages, by (cell, the route that wrote the text). Runs AFTER every decision and binding
+    and writes only its own keys, so it can never decide: the pages are unpaired (eval-design.md §7), one route a page,
+    books chosen by the check queue. Per route: `served_sample` (served_view). Per row: `served_sample_fills`, a live
+    route no paired test measured that served pages did (its measured rate, shown; the posterior is untouched); `hold` =
+    'served-sample' with `served_sample_hold`, where the live or bound route fails the hard floor on served pages (a
+    paired test is owed; the decision and bound_route stand); `served_sample_other`, served routes the cell does not list."""
+    H, R = P.get('hard_floor') or {}, P['decision_rule']
+    cells = (SS or {}).get('cells', {})
+    for row in rows:
+        got = cells.get(row['id'], {})
+        if not got: continue
+        view = {k: served_view(d, H, R, cal, f"{P['seed']}:{row['id']}:{k}:served") for k, d in got.items()}
+        ids = {r['id'] for r in row['routes']}
+        for r in row['routes']:
+            if r['id'] in view: r['served_sample'] = view[r['id']]
+        other = {k: v for k, v in view.items() if k not in ids}
+        if other: row['served_sample_other'] = {k: f"{v['weighted_per_1k']:.2f} weighted defects per 1K ({v['misleads_per_1k']:.2f} misleads, {v['wrong_text_per_1k']:.2f} wrong text), {v['inv']} of {v['pages']} pages invented / wrong leaf ({v['books']} books)" for k, v in other.items()}
+        live = next((r for r in row['routes'] if r['id'] == row['live']), None)
+        if live and live.get('served_sample') and not live['tested']: row['served_sample_fills'] = live['id']
+        bad = [r for r in row['routes'] if (r.get('served_sample') or {}).get('floor_fail') and r['id'] in (row['live'], row['bound_route'])]
+        if bad:
+            row['hold'] = 'served-sample'
+            row['served_sample_hold'] = '; '.join(f"{r['id']} ({'live' if r['id'] == row['live'] else 'bound'}): invented or wrong-leaf text on {r['served_sample']['inv']} of {r['served_sample']['pages']} served pages, P(rate > {H['rate']:g}) {r['served_sample']['p_inv_over_floor']}: a paired test is owed" for r in bad)
+    return rows
 
 
 def p_rate_le(g, x, seed, n=4000):
@@ -413,6 +610,8 @@ def decide(cell, rs, M, cur, live_id, P, cal):
         # planned.decision (#7263): a person's decision that binds like a rule's; plain `planned` only names the route
         return cell['planned'].get('decision', 'planned'), next(r for r in rs if r['id'] == cell['planned']['route']), info
     if cell.get('held'): return 'held', cur, None
+    c = decide_cer(cell, rs, cur, P)
+    if c: return c
     if not M:
         # Derek 11:54Z: too little manuscript or unknown-script evidence says so, never inherits print numbers
         if cell.get('script') in ('manuscript', 'unknown'):
@@ -507,9 +706,28 @@ def main():
             x['written_of_drawn'] = '/'.join(str(sum(int(v.split('/')[i]) for v in wds)) for i in (0, 1))
         return x
 
+    # typed-edition CER rows (#1015), keyed to the variant they land on: <base>/<script>, or the row's own `variant`
+    # (the #845 / #851 cells, whose judge evidence is unsplit and sits in <base>/unknown)
+    ids = {c['id'] for c in P['cells']}
+    CERV = {}
+    for (b, s0), v in cer_rows(P).items():
+        t = f"{b}/{s0}"
+        if t in ids: CERV.setdefault(t, {}).update(v)
+        else: print(f"WARNING: typed_edition rows for {t} name no cell variant: not used")
+    def gate_all(cell, rs, M, cur, live_id):
+        """decide, then the judge gate (not on a CER decision: measured error is no judge's verdict), then the menu default."""
+        dec, pk, dinfo = decide(cell, rs, M, cur, live_id, P, CAL)
+        by_cer = bool(dinfo and dinfo.get('rule') == 'typed_edition')
+        fdec, jinfo = (dec, None) if by_cer else judge_gate(cell, dec, pk, P, S)
+        failed = [i for i, g in (dinfo or {}).get('gates', {}).items() if not all(v for k, v in g.items() if k in ('wrong_text', 'accept'))]
+        failed += (dinfo or {}).get('failed', []) if by_cer else []
+        md = None if by_cer else menu_default(cell, fdec, M, rs, P, failed)
+        fdec, fpk = md or (fdec, pk)
+        return fdec, fpk, dinfo, jinfo, failed, by_cer
+
     rows = []
     for cell in P['cells']:
-        rs = []
+        rs, opp = [], {}
         for r in cell['routes']:
             st0 = S[r['stage']]; sp = size_points(st0, sizes[cell['id']], Z, K) if st0.get('size') and cell['id'] in sizes else None
             st = dict(st0, points=sp['central'], draw=sp['central'] / 100) if sp else st0
@@ -538,6 +756,7 @@ def main():
             # the hard floor's count (rules.json hard_floor): its own random stream, so the draws above do not move
             rr = rs[-1]; rr['inv'], rr['inv_eff'] = (x['inv'], round(x['inv_eff'], 4)) if x else (None, None)
             rr['hard_floor_block'], rr['p_inv_over_floor'] = hard_floor_block(rr, P, f"{P['seed']}:{cell['id']}:{r['id']}:floor")
+            rr['cer'] = CERV.get(cell['id'], {}).get(r['id'])
         # Derek 11:54Z: in a manuscript or unknown-script cell a route with too few judged pages of that type is not
         # measured (it would decide on print's prior); the cell says UNTESTED / HOLD below
         few = lambda r: cell.get('script') in ('manuscript', 'unknown') and r['n'] < P['script_split']['min_manuscript_pages']
@@ -551,19 +770,21 @@ def main():
             pd = paired_draws(c, N, random.Random(f"{P['seed']}:{cell['id']}:{ra['id']}|{rb['id']}"), sc)
             ra.setdefault('_pd', {})[rb['id']] = pd; rb.setdefault('_pd', {})[ra['id']] = [-d for d in pd]
             ra.setdefault('paired', {})[rb['id']] = rb.setdefault('paired', {})[ra['id']] = f"{c['a_only']} vs {c['b_only']} of {c['n']} paired"
+            # q for the pair itself (#1525: production pairs read it where a challenger was measured against another route than the live one)
+            opp[f"{ra['id']}|{rb['id']}"] = open_q(pd, P['switch']['within'])
         cur = next(r for r in rs if r['id'] == cell['current']); M = [r for r in rs if r['tested'] and not few(r) and on_menu(r, P)]
         live_id = LIVE.get(cell['id'], cur['id'])
-        dec, pk, dinfo = decide(cell, rs, M, cur, live_id, P, CAL)
-        fdec, jinfo = judge_gate(cell, dec, pk, P, S)
-        failed = [i for i, g in (dinfo or {}).get('gates', {}).items() if not all(v for k, v in g.items() if k in ('wrong_text', 'accept'))]
-        md = menu_default(cell, fdec, M, rs, P, failed)
-        fdec, fpk = md or (fdec, pk)
-        bound, bound_why = bind(cell, fdec, fpk, live_id, M, rs, P, failed)
+        fdec, fpk, dinfo, jinfo, failed, by_cer = gate_all(cell, rs, M, cur, live_id)
+        bound, bound_why = bind(cell, fdec, fpk, live_id, M, rs, P, failed, cer_failed=failed if by_cer else ())
         pages = cell.get('pages_waiting', v2.get(cell.get('v2'), {}).get('pages_waiting', 0))
         alone = decide_defects(cell, rs, M, cur, live_id, P, CAL) if (cell.get('planned') or {}).get('decision') else None
+        if cell.get('held') and not alone:   # a held cell binds nothing, but the table says what the rule alone would decide (#1015 re-gate)
+            hd, hpk, hinfo, _, _, _ = gate_all({k: v for k, v in cell.items() if k != 'held'}, rs, M, cur, live_id)
+            alone = (hd, hpk, hinfo or {})
         rows.append(dict(id=cell['id'], base=cell.get('base'), script=cell.get('script'), title=cell['title'], pages_waiting=pages, current=cur['id'], decision=fdec, route=fpk['id'], rule='defects', live=live_id, bound_route=bound, bound_why=bound_why,
                          # what the rule alone picks under a person's planned decision, so the table shows both
                          **({'rule_alone': f"{alone[0]} {alone[1]['id']}" if alone[0] else f"undecided: {alone[2]['why']}"} if alone else {}),
+                         open_vs_live=open_vs_live(rs, live_id, P['switch']['within']), **({'open_paired': opp} if opp else {}),
                          hard_floor_blocked=[r['id'] for r in rs if r.get('hard_floor_block') and in_force(P, 'hard_floor')], defects_rule=dinfo, judge_validity=jinfo,
                          weeks_to_clear=pages * fpk['share'], v2_weeks=v2.get(cell.get('v2'), {}).get('weeks_to_drain'),
                          test_score=max([pages * r['share'] * r['var'] for r in rs if r['share'] and r['channel'] != 'claude'] or [0]),  # no new Opus arm (switch.bar; brief: never a new Opus read)
@@ -578,6 +799,13 @@ def main():
         agy = T['pages_per_test'] * sum(S[r['stage']]['draw'] for r in rs if S[r['stage']]['channel'] == 'agy')
         tests.append(dict(rank=row['test_next'], cell=row['id'], routes=[r['id'] for r in rs], pages=T['pages_per_test'], claude_points=pts, agy_calls=agy,
                           account_week_share=pts / 100 / free['claude'], agy_week_share=agy / free['agy']))
+    # served-sample (#1354): after every decision, binding and test pick, so it can only be shown beside them
+    SS = DRF.get('served_sample') if in_force(P, 'served_sample') else None
+    if in_force(P, 'served_sample') and not SS: print(f"WARNING: {P['inputs']['defect_rates']} has no served_sample (route-evidence.mjs export before #1354): no served-sample column")
+    attach_served(rows, SS, P, CAL)
+    if SS:
+        lost = sorted(set(SS.get('cells', {})) - {r['id'] for r in rows})
+        if lost: print('WARNING: served-sample cell variants with no table row (not shown):', ', '.join(f"{c} ({sum(x['pages'] for x in SS['cells'][c].values())} pages)" for c in lost))
 
     NAME = arg('--name') or P['as_of']
     OUT = arg('--out-dir') or D   # --out-dir: an attribution build (V1-V3 on / off) written outside the repo
@@ -627,10 +855,12 @@ def main():
                    else f"UNTESTED: prior {r['mean']:.2f} [{r['ci90'][0]:.2f}, {r['ci90'][1]:.2f}]")
             if r.get('written_of_drawn'): acc += f"; over the drawn pages: it wrote {r['written_of_drawn']}"
             if r.get('judge_planted'): acc += f"; judge caught {r['judge_planted']['caught']} planted" + (' (judge-unvalidated)' if r['judge_planted'].get('validated') is False else '')
+            if r.get('served_sample'): acc += f"; served pages: {r['served_sample']['weighted_per_1k']:.2f} weighted defects per 1K over {r['served_sample']['pages']} pages ({r['served_sample']['books']} books, unpaired)"
             d = r.get('defects')
             dcol = f"{d['misleads_per_1k_posterior'][1]:.2f} / {d['wrong_text_per_1k_posterior'][1]:.2f} ({d['books']})" if d else '—'
             dec = (fmt(row['decision'], row['route']) + (f"; **test next #{row['test_next']}**" if row.get('test_next') else '')
-                   + (f"; before: {row['before']}" if row['before'] and row['before'] != fmt(row['decision'], row['route']) else '')) if j == 0 else ''
+                   + (f"; before: {row['before']}" if row['before'] and row['before'] != fmt(row['decision'], row['route']) else '')
+                   + (f"; rule alone: {row['rule_alone']}" if row['decision'] == 'held' and row.get('rule_alone') else '')) if j == 0 else ''
             out.append(f"| {row['title'] if j == 0 else ''} | {f'{row['pages_waiting']:,}' if j == 0 else ''} | {'●' if r['id'] == row['current'] else ''} | {r['id']} | {r['lane'] or '—'} | {acc} | "
                        f"{f'{r['wrong']}/{r['n']}' if r['tested'] else '—'}{f'; invented / wrong leaf {r['inv']}' + (' **(hard floor)**' if r.get('hard_floor_block') and in_force(P, 'hard_floor') else '') if r.get('inv') and r['inv'][0] != '0' else ''} | {dcol} | {cost(r)} | "
                        f"{f'{row['pages_waiting'] * r['share']:.1f}' if r['share'] else '—'} | {dec} |")
@@ -649,7 +879,43 @@ def main():
             out.append(f"| {k} | {f3(st.get('sensitivity'))} | {f3(st.get('specificity'))} | {f3(st.get('kappa'))} | {f3(st.get('dbg'))} | {v} | {len(cs)} |")
         held = [r for r in rows if (r.get('judge_validity') or {}).get('held')]
         out += ['', f"Cells held by the judge gate: {len(held)}" + (': ' + '; '.join(f"{r['id']} (was {r['judge_validity']['held']})" for r in held) if held else '') + '.']
+        over = [r for r in rows if (r.get('judge_validity') or {}).get('would_hold')]
+        if over: out += ['', f"Bound over the judge gate by a person's planned decision (#1359): {len(over)}: " + '; '.join(f"{r['id']} (the gate alone: HOLD {r['judge_validity']['would_hold']})" for r in over) + '.']
     out += ['', f"Blocked by the hard floor: {sum(len(r['hard_floor_blocked']) for r in hf)} routes in {len(hf)} cells" + (': ' + '; '.join(f"{r['id']} ({', '.join(r['hard_floor_blocked'])})" for r in hf) if hf else '') + '.']
+    TE = P.get('typed_edition') or {}
+    cr = [(row, r) for row in rows for r in row['routes'] if r.get('cer')]
+    if TE.get('in_force'):
+        out += ['', f"**Measured error against a typed edition** (#1015; rules.json `typed_edition`). Where a cell has a route on the menu with >= {TE['min_pages']} edition-matched pages from >= {TE.get('min_books', 0)} books and a usable invented-line count, CER decides and judge verdicts do not: "
+                f"a route passes when the {TE['p']:g} bootstrap upper bound of its mean excess over the page's edition floor (the lowest CER any arm reached on that page) is <= {TE['margin']:g}, with no invented line. "
+                f"Off the Claude channel first, then price, then mean CER. Opus is the one judge where there is no reference; the Gemini rows (judge_validity.second_judges) are recorded, not a gate.", '',
+                f"A row decides only on a checked reference (#1126, `reference_check`): a valid check that covers its score cell, and on a canonical source a recitation rate for its route; a route whose recitation upper bound is over {TE.get('recitation_line', 1):g} cannot pass.", '',
+                '| cell | route | pages | error | median | mean | edition floor (median) | mean excess [upper] | invented lines | reference check | decides | passes | source |', '|' + '---|' * 13]
+        for row, r in cr:
+            c = r['cer']; dec = cer_decides(c, TE) and on_menu(r, P); f3 = lambda v: '—' if v is None else f"{v:.3f}"
+            inv = 'not measured' if c['invented_lines'] is None else c['invented_lines'] if c['invented_lines_usable'] else f"{c['invented_lines']} (not usable)"
+            out.append(f"| {row['id']} | {r['id']} ({c['score_route']}) | {c['n']} ({c['books']} books) | {c['metric']} | {f3(c['median_cer'])} | {f3(c['mean_cer'])} | {f3(c['floor_median'])} | {f3(c['mean_excess'])} [{f3(c['excess_up'])}] | "
+                       f"{inv} | {ref_cell(c)} | {'yes' if dec else 'no'} | {('**yes**' if cer_pass(c, TE) else 'no') if dec else '—'} | {c['experiment']} |")
+    if SS:
+        sv = [(row, r) for row in rows for r in row['routes'] if r.get('served_sample')]
+        R = P['decision_rule']
+        out += ['', f"**Served pages** (source `served-sample`, #1354; defect-rates.json `served_sample`, {SS.get('pages', 0):,} pages). Book_checks verdicts, Opus against the image, on pages served at check time, "
+                "credited to the route that wrote the text the check read (route-evidence.mjs servedCell). The unit is the decision's: defects per 1,000 words, posterior means, "
+                f"weighted = misleads x {CAL['misleads']} + {R['wrong_text_weight']} x wrong text x {CAL['wrong_text']}. "
+                "Unpaired (one route a page, books chosen by the check queue), so it never decides and never enters a posterior (eval-design.md §7): "
+                "it gives a live route no paired test measured its served rate, and holds a cell whose live or bound route fails the hard floor on served pages for a paired test. "
+                "Unmapped served pages are counted by reason in defect-rates.json coverage.served.", '',
+                '| cell | route | live / bound | served: weighted per 1K | misleads / wrong text per 1K | invented / wrong leaf | P(rate > floor) | pages (books) | paired: weighted per 1K | paired: accept k/n | note |', '|' + '---|' * 11]
+        for row, r in sorted(sv, key=lambda t: -t[1]['served_sample']['pages']):
+            s = r['served_sample']
+            role = '/'.join(x for x, i in (('live', row['live']), ('bound', row['bound_route'])) if i == r['id']) or '—'
+            note = ('**hold: served-sample**' if s['floor_fail'] and role != '—' else 'fails the floor (not live)' if s['floor_fail'] else '') + ('; fills an untested live route' if row.get('served_sample_fills') == r['id'] else '') + ('; thin' if s['thin'] else '')
+            d = r.get('defects')
+            pw = f"{CAL['misleads'] * d['misleads_per_1k_posterior'][1] + R['wrong_text_weight'] * CAL['wrong_text'] * d['wrong_text_per_1k_posterior'][1]:.2f}" if d else '—'
+            out.append(f"| {row['id']} | {r['id']} | {role} | {s['weighted_per_1k']:.2f} | {s['misleads_per_1k']:.2f} / {s['wrong_text_per_1k']:.2f} | {s['inv']} | {s['p_inv_over_floor']} | {s['pages']} ({s['books']}) | {pw} | {f'{r['k']}/{r['n']}' if r['tested'] else 'UNTESTED'} | {note} |")
+        oth = [(row['id'], k, v) for row in rows for k, v in (row.get('served_sample_other') or {}).items()]
+        if oth: out += ['', 'Served routes the cell does not list: ' + '; '.join(f"{c} {k}: {v}" for c, k, v in oth) + '.']
+        hs = [r for r in rows if r.get('hold') == 'served-sample']
+        out += ['', f"Held for a paired test by served pages: {len(hs)} cells" + (': ' + '; '.join(f"{r['id']} ({r['served_sample_hold']})" for r in hs) if hs else '') + '.']
     undec = [r for r in rows if r['bound_route'] != r['route']]
     out += ['', f"**What runs where the decision does not bind** (#8283, `bound_route`): {len(undec)} cells" + (': ' + '; '.join(f"{r['id']} runs {r['bound_route'] or 'its router default'} ({r['bound_why']})" for r in undec) if undec else '') + '.']
     out += ['', '**The rule, cell by cell**', '', '| cell | bar | words / page | passing | weighted defects a page | pick at ' + ' / '.join(f'${w:g}' for w in wms) + ' | decision |', '|' + '---|' * 7]

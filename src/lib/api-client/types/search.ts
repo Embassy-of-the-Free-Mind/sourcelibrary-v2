@@ -3,6 +3,8 @@
  * Shared between API client and route handlers
  */
 
+import type { ReadsAs } from '@/lib/translation-completeness';
+
 export interface SearchResult {
   id: string;
   page_id?: string;
@@ -20,6 +22,12 @@ export interface SearchResult {
   page_count?: number;
   translated_count?: number;
   translation_percent?: number;
+  /**
+   * What a reader will get from this book, from the stored rung via
+   * `readsAs()` (#1777): English, the original text, or page images only.
+   * Absent when the book is unstamped; the row then keeps its page counts only.
+   */
+  reads_as?: ReadsAs;
   has_doi: boolean;
   is_first_translation?: boolean;
   doi?: string;

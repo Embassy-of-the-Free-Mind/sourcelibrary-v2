@@ -1,0 +1,130 @@
+{
+ "book_id": "6a50481f78825bd7fdd82c0c",
+ "page_id": "6a50481f78825bd7fdd82d81",
+ "title": "De vita : libri tres ; recens iam a mendis situque vindicati",
+ "author": "Ficinus, Marsilius; Insulanus Menapius, Gulielmus, -1561; Winter von Andernach, Johann",
+ "year": 1549,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 0,
+  "chars": 5970,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [],
+ "terms": [
+  {
+   "la": "apostema",
+   "en": "aposteme"
+  },
+  {
+   "la": "emunctorium",
+   "en": "emunctory"
+  },
+  {
+   "la": "venenum",
+   "en": "poison"
+  },
+  {
+   "la": "bulla",
+   "en": "blister"
+  },
+  {
+   "la": "humor",
+   "en": "humor"
+  },
+  {
+   "la": "virtus",
+   "en": "vital force"
+  },
+  {
+   "la": "febris",
+   "en": "fever"
+  },
+  {
+   "la": "spasmus",
+   "en": "spasm"
+  },
+  {
+   "la": "maturativum",
+   "en": "maturative"
+  },
+  {
+   "la": "macerativum",
+   "en": "macerative"
+  },
+  {
+   "la": "mundificativum",
+   "en": "mundificative"
+  },
+  {
+   "la": "regenerativum",
+   "en": "regenerative"
+  },
+  {
+   "la": "ventosa",
+   "en": "cupping glass"
+  },
+  {
+   "la": "sanguisuga",
+   "en": "leech"
+  },
+  {
+   "la": "scarifico",
+   "en": "scarify"
+  },
+  {
+   "la": "lanceola",
+   "en": "lancet"
+  },
+  {
+   "la": "rasorium",
+   "en": "razor"
+  },
+  {
+   "la": "decoctio",
+   "en": "decoction"
+  },
+  {
+   "la": "emplastrum",
+   "en": "plaster"
+  },
+  {
+   "la": "doccia",
+   "en": "douche"
+  },
+  {
+   "la": "cordiale",
+   "en": "cordial"
+  },
+  {
+   "la": "inguen",
+   "en": "groin"
+  },
+  {
+   "la": "spondylus",
+   "en": "vertebra"
+  },
+  {
+   "la": "intervenium",
+   "en": "interstice"
+  },
+  {
+   "la": "smaragdus",
+   "en": "emerald"
+  },
+  {
+   "la": "hyacinthus",
+   "en": "jacinth"
+  },
+  {
+   "la": "topazius",
+   "en": "topaz"
+  },
+  {
+   "la": "axungia",
+   "en": "lard"
+  }
+ ],
+ "at": "2026-12-04T02:07:22.246Z"
+}

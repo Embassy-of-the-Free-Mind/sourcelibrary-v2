@@ -1,0 +1,324 @@
+{
+ "generated_at": "2026-11-19T00:02:31.042Z",
+ "funnel": {
+  "paired_fifths_labels": 4149,
+  "not_served": 270,
+  "stale": 613,
+  "no_stored_text": 48,
+  "text_changed": 1,
+  "also_weekly": 0,
+  "kept": 3217
+ },
+ "groups": {
+  "pos": 347,
+  "clean": 1217,
+  "other": 1653,
+  "skipped_o7_in_another_label": 0
+ },
+ "primary_body_vs_clean": {
+  "pos": 347,
+  "neg": 1217,
+  "books": 350,
+  "recall": 0.329,
+  "recall_ci": [
+   0.281,
+   0.38
+  ],
+  "false_flag": 0.201,
+  "false_flag_ci": [
+   0.18,
+   0.225
+  ],
+  "precision_at_o7_rate": 0.051,
+  "auc": 0.583,
+  "within_language_auc": 0.522,
+  "auc_ci": [
+   0.534,
+   0.629
+  ],
+  "within_language_auc_ci": [
+   0.48,
+   0.57
+  ]
+ },
+ "body_vs_other_serious": {
+  "pos": 347,
+  "neg": 1653,
+  "books": 364,
+  "recall": 0.329,
+  "recall_ci": [
+   0.281,
+   0.38
+  ],
+  "false_flag": 0.158,
+  "false_flag_ci": [
+   0.142,
+   0.177
+  ],
+  "precision_at_o7_rate": 0.064,
+  "auc": 0.597,
+  "within_language_auc": 0.55,
+  "auc_ci": [
+   0.557,
+   0.64
+  ],
+  "within_language_auc_ci": [
+   0.508,
+   0.593
+  ]
+ },
+ "notes_included_vs_clean": {
+  "pos": 347,
+  "neg": 1217,
+  "books": 350,
+  "recall": 0.424,
+  "recall_ci": [
+   0.373,
+   0.476
+  ],
+  "false_flag": 0.345,
+  "false_flag_ci": [
+   0.319,
+   0.372
+  ],
+  "precision_at_o7_rate": 0.039,
+  "auc": 0.567,
+  "within_language_auc": 0.515,
+  "auc_ci": [
+   0.512,
+   0.624
+  ],
+  "within_language_auc_ci": [
+   0.455,
+   0.576
+  ]
+ },
+ "by_stage_vs_clean": {
+  "ocr": {
+   "pos": 175,
+   "neg": 1217,
+   "books": 331,
+   "recall": 0.269,
+   "recall_ci": [
+    0.208,
+    0.339
+   ],
+   "false_flag": 0.201,
+   "false_flag_ci": [
+    0.18,
+    0.225
+   ],
+   "precision_at_o7_rate": 0.042,
+   "auc": 0.552,
+   "within_language_auc": 0.492
+  },
+  "translation": {
+   "pos": 88,
+   "neg": 1217,
+   "books": 297,
+   "recall": 0.455,
+   "recall_ci": [
+    0.355,
+    0.558
+   ],
+   "false_flag": 0.201,
+   "false_flag_ci": [
+    0.18,
+    0.225
+   ],
+   "precision_at_o7_rate": 0.069,
+   "auc": 0.647,
+   "within_language_auc": 0.597
+  },
+  "ocr+translation": {
+   "pos": 84,
+   "neg": 1217,
+   "books": 312,
+   "recall": 0.321,
+   "recall_ci": [
+    0.231,
+    0.427
+   ],
+   "false_flag": 0.201,
+   "false_flag_ci": [
+    0.18,
+    0.225
+   ],
+   "precision_at_o7_rate": 0.05,
+   "auc": 0.58,
+   "within_language_auc": 0.507
+  }
+ },
+ "halves_vs_clean": {
+  "A": {
+   "pos": 134,
+   "neg": 623,
+   "books": 173,
+   "recall": 0.231,
+   "recall_ci": [
+    0.168,
+    0.31
+   ],
+   "false_flag": 0.167,
+   "false_flag_ci": [
+    0.14,
+    0.198
+   ],
+   "precision_at_o7_rate": 0.044,
+   "auc": 0.544,
+   "within_language_auc": 0.472
+  },
+  "B": {
+   "pos": 213,
+   "neg": 594,
+   "books": 177,
+   "recall": 0.39,
+   "recall_ci": [
+    0.327,
+    0.457
+   ],
+   "false_flag": 0.237,
+   "false_flag_ci": [
+    0.205,
+    0.273
+   ],
+   "precision_at_o7_rate": 0.051,
+   "auc": 0.602,
+   "within_language_auc": 0.557
+  }
+ },
+ "judged_after_suite_vs_clean": {
+  "pos": 113,
+  "neg": 265,
+  "books": 95,
+  "recall": 0.363,
+  "recall_ci": [
+   0.28,
+   0.455
+  ],
+  "false_flag": 0.147,
+  "false_flag_ci": [
+   0.11,
+   0.195
+  ],
+  "precision_at_o7_rate": 0.075,
+  "auc": 0.623,
+  "within_language_auc": 0.517
+ },
+ "by_language_vs_clean": {
+  "la": {
+   "pos": 118,
+   "neg": 337,
+   "books": 115,
+   "recall": 0.186,
+   "recall_ci": [
+    0.126,
+    0.266
+   ],
+   "false_flag": 0.169,
+   "false_flag_ci": [
+    0.133,
+    0.213
+   ],
+   "precision_at_o7_rate": 0.035,
+   "auc": 0.517,
+   "within_language_auc": 0.517
+  },
+  "cjk": {
+   "pos": 21,
+   "neg": 16,
+   "books": 10,
+   "recall": 0.238,
+   "recall_ci": [
+    0.106,
+    0.451
+   ],
+   "false_flag": 0,
+   "false_flag_ci": [
+    0,
+    0.194
+   ],
+   "precision_at_o7_rate": 1,
+   "auc": 0.619,
+   "within_language_auc": 0.619
+  },
+  "el": {
+   "pos": 28,
+   "neg": 34,
+   "books": 22,
+   "recall": 0.679,
+   "recall_ci": [
+    0.493,
+    0.821
+   ],
+   "false_flag": 0.265,
+   "false_flag_ci": [
+    0.146,
+    0.431
+   ],
+   "precision_at_o7_rate": 0.078,
+   "auc": 0.756,
+   "within_language_auc": 0.756
+  },
+  "de": {
+   "pos": 23,
+   "neg": 234,
+   "books": 51,
+   "recall": 0.13,
+   "recall_ci": [
+    0.045,
+    0.321
+   ],
+   "false_flag": 0.184,
+   "false_flag_ci": [
+    0.139,
+    0.238
+   ],
+   "precision_at_o7_rate": 0.023,
+   "auc": 0.475,
+   "within_language_auc": 0.475
+  },
+  "Sanskrit": {
+   "pos": 31,
+   "neg": 22,
+   "books": 11,
+   "recall": 0.968,
+   "recall_ci": [
+    0.838,
+    0.994
+   ],
+   "false_flag": 0.636,
+   "false_flag_ci": [
+    0.43,
+    0.803
+   ],
+   "precision_at_o7_rate": 0.048,
+   "auc": 0.726,
+   "within_language_auc": 0.726
+  },
+  "Arabic": {
+   "pos": 24,
+   "neg": 40,
+   "books": 14,
+   "recall": 0.208,
+   "recall_ci": [
+    0.092,
+    0.405
+   ],
+   "false_flag": 0.4,
+   "false_flag_ci": [
+    0.263,
+    0.554
+   ],
+   "precision_at_o7_rate": 0.017,
+   "auc": 0.433,
+   "within_language_auc": 0.433
+  }
+ },
+ "bars": {
+  "predictor_feature": false,
+  "guard": false,
+  "replicates_recall": true,
+  "replicates_false_flags": false
+ }
+}

@@ -22,22 +22,26 @@ import type { Db } from 'mongodb';
 
 export const PRESENCE_COLLECTION = 'presence';
 
-/** Client heartbeat cadence. Exported so the component and the windows agree. */
-export const HEARTBEAT_MS = 50_000;
+/**
+ * Client heartbeat cadence. Exported so the component and the windows agree.
+ * Was 50 s; at 2 min the heartbeat and the count poll together drop from about 9% of every
+ * request reaching Vercel to about 3% (#1095), and "reading now" still means the last few minutes.
+ */
+export const HEARTBEAT_MS = 120_000;
 
 /**
  * A visitor counts as "reading now" if we've heard from them within this
- * window — ~2.5 missed heartbeats of tolerance so a brief network blip or a
+ * window — ~2.5 heartbeats of tolerance so a brief network blip or a
  * backgrounded tab doesn't drop them.
  */
-export const ACTIVE_WINDOW_MS = 130_000;
+export const ACTIVE_WINDOW_MS = 300_000;
 
 /**
  * TTL horizon written to each doc's `expireAt`. Strictly LONGER than
  * ACTIVE_WINDOW_MS (plus Mongo's ~60s TTL sweep lag) so a doc that's still
  * inside the active window is never pruned out from under the count.
  */
-export const TTL_MS = 180_000;
+export const TTL_MS = 360_000;
 
 /**
  * Below this many concurrent readers we don't surface any book titles — a
@@ -142,4 +146,27 @@ export async function getPresenceSnapshot(db: Db): Promise<PresenceSnapshot> {
   }
 
   return { count, titles };
+}
+
+/**
+ * A full page load within RECENT_BEAT_MS of this browser's last beat for the same book
+ * skips its beat (#1802). The doc is already fresh (it counts for ACTIVE_WINDOW_MS), so
+ * the count and the titles do not change. Beats a minute or more apart (the 2-min interval)
+ * and a beat for a different book always go.
+ */
+export const RECENT_BEAT_MS = 60_000;
+
+/** True when this browser beat for `book` less than RECENT_BEAT_MS ago. Any doubt: false (beat). */
+export function beatIsRecent(stored: string | null, book: string | null, now: number): boolean {
+  if (!stored) return false;
+  try {
+    const last = JSON.parse(stored) as { t?: unknown; book?: unknown };
+    if (typeof last?.t !== 'number' || !Number.isFinite(last.t)) return false;
+    const lastBook = typeof last.book === 'string' ? last.book : null;
+    if (lastBook !== book) return false;
+    const age = now - last.t;
+    return age >= 0 && age < RECENT_BEAT_MS;
+  } catch {
+    return false;
+  }
 }

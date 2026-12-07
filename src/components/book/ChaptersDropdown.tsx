@@ -37,6 +37,8 @@ export default function ChaptersDropdown({ chapters, bookSlug }: { chapters: Cha
             {chapters.map((ch) => (
               <Link
                 key={`${ch.pageNumber}-${ch.title}`}
+                // One link per chapter: no viewport prefetch of the whole list (#1258).
+                prefetch={false}
                 href={localePath(embedHref(`/book/${bookSlug}/page-number/${ch.pageNumber}`))}
                 className="flex items-baseline gap-2 py-1.5 px-2 -mx-2 rounded hover:bg-stone-100 dark:hover:bg-stone-800/50 transition-colors group"
                 style={{ paddingLeft: `${(ch.level - 1) * 1.25 + 0.5}rem` }}

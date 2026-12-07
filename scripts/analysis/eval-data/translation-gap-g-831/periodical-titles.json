@@ -1,0 +1,797 @@
+{
+ "german": {
+  "frame": 221931,
+  "issues": 69646,
+  "titles_k4": 2411,
+  "titles_k3": 1714,
+  "titles_k4_singletons": 1118,
+  "top": [
+   {
+    "key": "",
+    "issues": 4240,
+    "years": "1612-1674",
+    "example": "No. 14."
+   },
+   {
+    "key": "wochentliche zeitung",
+    "issues": 2481,
+    "years": "1619-1664",
+    "example": "Wochentliche Zeitung/ Ao 1633 No. 28."
+   },
+   {
+    "key": "woche stuck einkommende ordinari",
+    "issues": 2148,
+    "years": "1665-1676",
+    "example": "Anno 1665. XV. Woche. Stück 3. No. LIX. B. Einkommende Ordinari Postzeitungen."
+   },
+   {
+    "key": "relations courier vom date",
+    "issues": 1778,
+    "years": "1676-1690",
+    "example": "1690 No 1 Relations-Courier Vom [DATE]."
+   },
+   {
+    "key": "konigsb donnerstags ordinari post",
+    "issues": 1614,
+    "years": "1663-1699",
+    "example": "ANNO 1690. Num. 2. Königsb. Donnerstags ORDINARI Post-Zeitung"
+   },
+   {
+    "key": "einkommende wochentliche zeitungen",
+    "issues": 1504,
+    "years": "1636-1643",
+    "example": "136. Einkommende Wochentliche Zeitungen/ 1639."
+   },
+   {
+    "key": "rigische novellen vom date",
+    "issues": 1496,
+    "years": "1681-1700",
+    "example": "Anno 1681. N. 1. Rigische NOVELLEN. Vom [Date]. [Day]."
+   },
+   {
+    "key": "extraordinari europaeische zeitung",
+    "issues": 1406,
+    "years": "1684-1700",
+    "example": "Extraordinari Europaeische Zeitung. Num. 1."
+   },
+   {
+    "key": "ordentliche wochentliche postzeitungen",
+    "issues": 1054,
+    "years": "1628-1657",
+    "example": "Num. XXXI. Anno 1630. Ordentliche Wochentliche PostZeitungen."
+   },
+   {
+    "key": "relations courier woche tes",
+    "issues": 1032,
+    "years": "1690-1696",
+    "example": "1690 No 108 Relations-Courier 27 Woche 4tes Stück. (Freytagischer) 11 Julii."
+   },
+   {
+    "key": "ordinari wochenzeitung",
+    "issues": 934,
+    "years": "1655-1672",
+    "example": "No. I. Ordinari Wochenzeitung. 1655"
+   },
+   {
+    "key": "konigsb sontags ordinari post",
+    "issues": 909,
+    "years": "1663-1681",
+    "example": "ANNO 1681. Num: 2. Königsb. Sontags ORDINARI Post-Zeitung."
+   },
+   {
+    "key": "date journal",
+    "issues": 863,
+    "years": "1680-1695",
+    "example": "Anno 1695. Num. 1. [Date]. JOURNAL."
+   },
+   {
+    "key": "eingelauffene ordinari post zeitung",
+    "issues": 863,
+    "years": "1680-1700",
+    "example": "(Ao. 1700. Num. 1.) Eingelauffene Ordinari Post-Zeitung/ Von dem was wöchentlich in- und ausserhalb des Heil. Röm. Reich"
+   },
+   {
+    "key": "wochentliche zeitungen",
+    "issues": 802,
+    "years": "1623-1677",
+    "example": "72. Wöchentliche Zeitungen"
+   },
+   {
+    "key": "konigsb sonntags ordinari post",
+    "issues": 714,
+    "years": "1682-1699",
+    "example": "ANNO 1690. Num. 1. Königsb. Sonntags ORDINARI Post-Zeitung"
+   },
+   {
+    "key": "numero wochentliche ordinari post",
+    "issues": 711,
+    "years": "1644-1697",
+    "example": "Numero. 33. Anno 1646. Wochentliche Ordinari-Post-Zeitungen"
+   },
+   {
+    "key": "hamburger relations courier woche",
+    "issues": 689,
+    "years": "1697-1700",
+    "example": "1697 No 1 Hamburger Relations-Courier 1 Woche 1tes Stück (Freytagis.) [Date]."
+   },
+   {
+    "key": "extraordinarj post zeitungen",
+    "issues": 625,
+    "years": "1664-1677",
+    "example": "1664. Extraordinarj Post-Zeitungen. No. 1."
+   },
+   {
+    "key": "wochentliche ordinarj zeitungen",
+    "issues": 611,
+    "years": "1664-1676",
+    "example": "Num. I. Wochentliche Ordinarj Zeitungen. 1664"
+   },
+   {
+    "key": "relations courier day vom",
+    "issues": 609,
+    "years": "1697-1700",
+    "example": "No. 2. 1697 Relations-Courier [Day]. vom vom [Date]."
+   },
+   {
+    "key": "saltzburgische ordinari zeitungen wienn",
+    "issues": 572,
+    "years": "1688-1700",
+    "example": "Num. 1. Anno 1700. Saltzburgische Ordinari-Zeitungen Auß Wienn."
+   },
+   {
+    "key": "ordentliche zeittungen",
+    "issues": 530,
+    "years": "1625-1636",
+    "example": "X 8. Ordentliche Zeittungen"
+   },
+   {
+    "key": "ordinari freytags zeitung",
+    "issues": 515,
+    "years": "1675-1690",
+    "example": "Num: 1. 1675. Ordinari Freytags-Zeitung."
+   },
+   {
+    "key": "ordinari dienstags zeitung",
+    "issues": 505,
+    "years": "1675-1690",
+    "example": "Num: 1. 1675. Ordinari Dienstags-Zeitung."
+   },
+   {
+    "key": "woche einkommende ordinar und",
+    "issues": 494,
+    "years": "1655-1659",
+    "example": "Anno 1655. I. Woche. No. I. B. Einkommende Ordinar- und Postzeitungen."
+   },
+   {
+    "key": "freytags ordinari post zeitungen",
+    "issues": 490,
+    "years": "1690-1699",
+    "example": "No. 1. 1699. Freytags Ordinari Post-Zeitungen."
+   },
+   {
+    "key": "ordinari reichs zeittungen",
+    "issues": 469,
+    "years": "1648-1674",
+    "example": "1565. Ordinari Reichs Zeittungen"
+   },
+   {
+    "key": "extract schreiben",
+    "issues": 469,
+    "years": "1686-1696",
+    "example": "Extract Schreiben/"
+   },
+   {
+    "key": "wochentliche ordinari postzeitung",
+    "issues": 440,
+    "years": "1656-1675",
+    "example": "Num. I. Wochentliche Ordinari Postzeitung/ 1661."
+   },
+   {
+    "key": "dienstags ordinari post zeitungen",
+    "issues": 434,
+    "years": "1691-1700",
+    "example": "No. 15. 1700. Dienstags Ordinari Post-Zeitungen."
+   },
+   {
+    "key": "ordinaire post zeitung",
+    "issues": 413,
+    "years": "1667-1676",
+    "example": "AN. 1667. Num. 1. ORDINAIRE Post-Zeitung."
+   },
+   {
+    "key": "appendix",
+    "issues": 378,
+    "years": "1627-1678",
+    "example": "Appendix Num. V."
+   },
+   {
+    "key": "numero ordinari zeitungs courir",
+    "issues": 367,
+    "years": "1691-1697",
+    "example": "Anno 1691. Numero 1. ORDINARI ZEITUNGS COURIR."
+   },
+   {
+    "key": "von der sten woche",
+    "issues": 340,
+    "years": "1677-1698",
+    "example": "Von der 1sten Woche 1677. Eingekommener Zeitungen Mittwochische FAMA."
+   },
+   {
+    "key": "post hamburger und reichs",
+    "issues": 325,
+    "years": "1643-1650",
+    "example": "Num: 1. Anno 1648. Post/ Hamburger und Reichs-Zeitung."
+   },
+   {
+    "key": "danziger ordinari freytags zeitung",
+    "issues": 317,
+    "years": "1666-1673",
+    "example": "Num: 1. 1666. Danziger Ordinari Freytags Zeitung."
+   },
+   {
+    "key": "danziger ordinari dienstags zeitung",
+    "issues": 316,
+    "years": "1666-1673",
+    "example": "Num: 1. 1666. Danziger Ordinari Dienstags Zeitung."
+   },
+   {
+    "key": "historische erzehlung derer churfl",
+    "issues": 313,
+    "years": "1694-1694",
+    "example": "(1) Historische Erzehlung Derer im Churfl. Sächs. Ober-Post-Amte zu Leipzig einlauffenden Welt-Begebenheiten und anderer"
+   },
+   {
+    "key": "woche neu einlauffende nachricht",
+    "issues": 312,
+    "years": "1665-1665",
+    "example": "Anno 1665. I. Woche. Num. I. Neu einlauffende Nachricht von Kriegs- und Welt-Händeln."
+   }
+  ]
+ },
+ "french": {
+  "frame": 124168,
+  "issues": 17599,
+  "titles_k4": 2271,
+  "titles_k3": 1658,
+  "titles_k4_singletons": 1953,
+  "top": [
+   {
+    "key": "gazette londres",
+    "issues": 3183,
+    "years": "1666-1696",
+    "example": "Gazette de Londres. No. 2"
+   },
+   {
+    "key": "nouvelles ordinaires",
+    "issues": 942,
+    "years": "1633-1666",
+    "example": "Nouvelles Ordinaires, 1649"
+   },
+   {
+    "key": "nouvelles ordinaires londres",
+    "issues": 530,
+    "years": "1650-1660",
+    "example": "Nouvelles ordinaires de Londres. Num. 1"
+   },
+   {
+    "key": "gazette",
+    "issues": 520,
+    "years": "1631-1683",
+    "example": "No 2. Gazette"
+   },
+   {
+    "key": "gazette paris bordeaux",
+    "issues": 365,
+    "years": "1639-1651",
+    "example": "[Gazette de Paris (Bordeaux), 07.01.1651]"
+   },
+   {
+    "key": "gazette paris lyon",
+    "issues": 365,
+    "years": "1635-1676",
+    "example": "[Gazette de Paris (Lyon), 07.01.1651]"
+   },
+   {
+    "key": "gazette paris troyes",
+    "issues": 365,
+    "years": "1686-1698",
+    "example": "[Gazette de Paris (Troyes), 03.01.1688]"
+   },
+   {
+    "key": "gazette paris toulouse",
+    "issues": 365,
+    "years": "1673-1688",
+    "example": "[Gazette de Paris (Toulouse), 01.01.1673]"
+   },
+   {
+    "key": "gazette paris rouen",
+    "issues": 365,
+    "years": "1646-1676",
+    "example": "[Gazette de Paris (Rouen), 06.01.1646]"
+   },
+   {
+    "key": "gazette paris aix",
+    "issues": 360,
+    "years": "1689-1699",
+    "example": "[Gazette de Paris (Aix), 29.10.1689]"
+   },
+   {
+    "key": "gazette paris reims",
+    "issues": 321,
+    "years": "1691-1698",
+    "example": "[Gazette de Paris (Reims), 06.01.1691]"
+   },
+   {
+    "key": "gazette paris soissons",
+    "issues": 312,
+    "years": "1693-1698",
+    "example": "[Gazette de Paris (Soissons), 03.01.1693]"
+   },
+   {
+    "key": "gazette paris avignon",
+    "issues": 310,
+    "years": "1664-1700",
+    "example": "[Gazette de Paris (Avignon), 27.12.1664]"
+   },
+   {
+    "key": "gazette paris beauvais",
+    "issues": 220,
+    "years": "1696-1700",
+    "example": "[Gazette de Paris (Beauvais), 13.10.1696]"
+   },
+   {
+    "key": "relations veritables octobre bruxelles",
+    "issues": 218,
+    "years": "1650-1683",
+    "example": "Num. 40. Relations Veritables. Du 8. Octobre 1650. à Bruxelles."
+   },
+   {
+    "key": "gazette paris besancon",
+    "issues": 217,
+    "years": "1664-1672",
+    "example": "[Gazette de Paris (Besançon), 03.01.1664]"
+   },
+   {
+    "key": "relations veritables aoust bruxelles",
+    "issues": 216,
+    "years": "1650-1683",
+    "example": "Relations Veritables. Du 10. Aoust 1650. à Bruxelles."
+   },
+   {
+    "key": "relations veritables decembre bruxelles",
+    "issues": 215,
+    "years": "1650-1683",
+    "example": "Num. 50. Relations Veritables. Du 17. Decembre 1650. à Bruxelles."
+   },
+   {
+    "key": "relations veritables novembre bruxelles",
+    "issues": 210,
+    "years": "1650-1683",
+    "example": "Num. 44. Relations Veritables. Du 5. Novembre 1650. à Bruxelles."
+   },
+   {
+    "key": "relations veritables septembre bruxelles",
+    "issues": 202,
+    "years": "1650-1683",
+    "example": "Relations Veritables. Du 14. Septembre 1650. à Bruxelles."
+   },
+   {
+    "key": "relations veritables juillet bruxelles",
+    "issues": 200,
+    "years": "1652-1683",
+    "example": "Relations veritables. Du 3. Juillet 1652. a Bruxelles"
+   },
+   {
+    "key": "relations veritables juin bruxelles",
+    "issues": 176,
+    "years": "1652-1683",
+    "example": "Num. 22. Relations veritables. Du 1. Juin 1652. a Bruxelles"
+   },
+   {
+    "key": "relations veritables mars bruxelles",
+    "issues": 175,
+    "years": "1652-1683",
+    "example": "Num. 9. Relations veritables. Du 2. Mars 1652. a Bruxelles"
+   },
+   {
+    "key": "relations veritables avril bruxelles",
+    "issues": 171,
+    "years": "1652-1683",
+    "example": "Relations veritables. Du 3. Avril 1652. a Bruxelles"
+   },
+   {
+    "key": "relations veritables janvier bruxelles",
+    "issues": 170,
+    "years": "1652-1683",
+    "example": "Num. 1. Relations veritables. Du. 6 Janvier 1652. a Bruxelles"
+   },
+   {
+    "key": "relations veritables may bruxelles",
+    "issues": 166,
+    "years": "1650-1683",
+    "example": "Num. 21. Relations Veritables. Du 28. May 1650. à Bruxelles."
+   },
+   {
+    "key": "quintessence des nouvelles",
+    "issues": 166,
+    "years": "1689-1693",
+    "example": "No. 1 La Quintessence des Nouvelles"
+   },
+   {
+    "key": "relations veritables fevrier bruxelles",
+    "issues": 161,
+    "years": "1652-1683",
+    "example": "Num. 5. Relations veritables. Du 3. Fevrier 1652. a Bruxelles"
+   },
+   {
+    "key": "gazette amsterdam",
+    "issues": 126,
+    "years": "1665-1700",
+    "example": "No. 27 La Gazette d'Amsterdam"
+   },
+   {
+    "key": "nouvelles ordinaires decembre",
+    "issues": 123,
+    "years": "1651-1682",
+    "example": "N. 160. Nouvelles ordinaires du 2me Décembre 1651"
+   },
+   {
+    "key": "avec privilege nos seigneurs",
+    "issues": 122,
+    "years": "1693-1699",
+    "example": "XXI. Avec Privilege de Nos-Seigneurs. Les Etats de Hollande & de West-Frise. Du Lundi 15. Mars. 1694.]"
+   },
+   {
+    "key": "nouvelles ordinaires octobre",
+    "issues": 121,
+    "years": "1651-1682",
+    "example": "N. 132. Nouvelles ordinaires du 7me Octobre 1651"
+   },
+   {
+    "key": "nouvelles ordinaires septembre",
+    "issues": 120,
+    "years": "1651-1682",
+    "example": "N. 113. Nouvelles ordinaires du 2me Septembre 1651"
+   },
+   {
+    "key": "nouvelles ordinaires juillet",
+    "issues": 115,
+    "years": "1651-1682",
+    "example": "N. 85. Nouvelles ordinaires du 8me Juillet 1651"
+   },
+   {
+    "key": "avec privilege nosseigneurs les",
+    "issues": 113,
+    "years": "1691-1697",
+    "example": "III. Avec Privilege de Nosseigneurs Les Etats de Hollande & de West-Frise. Du Lundi 3. Septembre 1691."
+   },
+   {
+    "key": "nouvelles ordinaires novembre",
+    "issues": 111,
+    "years": "1651-1682",
+    "example": "N. 145. Nouvelles ordinaires du 4me Novembre 1651"
+   },
+   {
+    "key": "nouvelles ordinaires mars",
+    "issues": 110,
+    "years": "1651-1682",
+    "example": "N. 29. Nouvelles ordinaires du 4me Mars 1651"
+   },
+   {
+    "key": "nouvelles ordinaires may",
+    "issues": 108,
+    "years": "1651-1682",
+    "example": "N. 61. Nouvelles ordinaires du 13me May 1651"
+   },
+   {
+    "key": "nouvelles ordinaires juin",
+    "issues": 108,
+    "years": "1651-1682",
+    "example": "N. 70. Nouvelles ordinaires du 3me Juin 1651"
+   },
+   {
+    "key": "nouvelles ordinaires aoust",
+    "issues": 106,
+    "years": "1651-1682",
+    "example": "N. 97. Nouvelles ordinaires du 5me Aoust 1651"
+   }
+  ]
+ },
+ "italian": {
+  "frame": 68819,
+  "issues": 1,
+  "titles_k4": 1,
+  "titles_k3": 1,
+  "titles_k4_singletons": 1,
+  "top": [
+   {
+    "key": "ritus mag reg curiae",
+    "issues": 1,
+    "years": "1618-1618",
+    "example": "In ritus Mag. Reg. Curiae, ac totius regni Siciliae curiarum commentaria. Praxisque super eiusdem Magnae regiae Curiae r"
+   }
+  ]
+ },
+ "spanish": {
+  "frame": 59582,
+  "issues": 5,
+  "titles_k4": 4,
+  "titles_k3": 4,
+  "titles_k4_singletons": 3,
+  "top": [
+   {
+    "key": "obras don francisco quevedo",
+    "issues": 2,
+    "years": "1670-1670",
+    "example": "Obras de Don Francisco de Quevedo Villegas, Cavallero de la Orden de Santiago, Señor de la Villa de la Torre de Juan-Aba"
+   },
+   {
+    "key": "obras tomo segundo",
+    "issues": 1,
+    "years": "1674-1674",
+    "example": "Obras, tomo segundo"
+   },
+   {
+    "key": "rimas sacras tomo tercero",
+    "issues": 1,
+    "years": "1661-1661",
+    "example": "Rimas sacras, tomo tercero de las obras poeticas"
+   },
+   {
+    "key": "selva militar politica tomo",
+    "issues": 1,
+    "years": "1661-1661",
+    "example": "Selva militar y politica, tomo segundo de las obras poeticas"
+   }
+  ]
+ },
+ "dutch": {
+  "frame": 74378,
+  "issues": 20958,
+  "titles_k4": 1768,
+  "titles_k3": 1281,
+  "titles_k4_singletons": 1294,
+  "top": [
+   {
+    "key": "",
+    "issues": 13304,
+    "years": "1622-1700",
+    "example": "No. 11"
+   },
+   {
+    "key": "amsterdamse donderdaegse courant",
+    "issues": 420,
+    "years": "1687-1700",
+    "example": "Ao. 1691. No. 62 Amsterdamse Donderdaegse Courant."
+   },
+   {
+    "key": "amsterdamse saturdaegse courant",
+    "issues": 413,
+    "years": "1687-1700",
+    "example": "Ao. 1691 No. 12 Amsterdamse Saturdaegse Courant."
+   },
+   {
+    "key": "amsterdamse dingsdaegse courant",
+    "issues": 409,
+    "years": "1687-1700",
+    "example": "Ao. 1691. No. 37 Amsterdamse Dingsdaegse Courant."
+   },
+   {
+    "key": "vvekelijcke tijdinghe",
+    "issues": 227,
+    "years": "1629-1631",
+    "example": "Anno 1629. VVekelijcke Tijdinghe Num 34"
+   },
+   {
+    "key": "amsterdamse dingsdaagse courant",
+    "issues": 164,
+    "years": "1693-1696",
+    "example": "Ao. 1693 No. 114 Amsterdamse Dingsdaagse Courant."
+   },
+   {
+    "key": "amsterdamse donderdaagse courant",
+    "issues": 162,
+    "years": "1693-1696",
+    "example": "Ao. 1694. No. 33 Amsterdamse Donderdaagse Courant."
+   },
+   {
+    "key": "amsterdamse saturdaagse courant",
+    "issues": 162,
+    "years": "1693-1696",
+    "example": "Ao. 1693 No. 98 Amsterdamse Saturdaagse Courant."
+   },
+   {
+    "key": "opregte leydse maandagse courant",
+    "issues": 128,
+    "years": "1690-1700",
+    "example": "XXXIX. Opregte Leydse Maandagse Courant."
+   },
+   {
+    "key": "ordinaris dingsdaegsche courante",
+    "issues": 108,
+    "years": "1638-1660",
+    "example": "Ordinaris Dingsdaegsche Courante, 1638-1671"
+   },
+   {
+    "key": "utrechtse maen daegse courant",
+    "issues": 101,
+    "years": "1677-1696",
+    "example": "1678. No. 67 Utrechtse Maen-daegse Courant."
+   },
+   {
+    "key": "utrechtse vry daegse courant",
+    "issues": 94,
+    "years": "1676-1698",
+    "example": "1676. No. 61. Utrechtse Vry-daegse Courant."
+   },
+   {
+    "key": "amsterdamse donderdaeghse courant",
+    "issues": 86,
+    "years": "1686-1687",
+    "example": "No. 4 Amsterdamse Donderdaeghse Courant."
+   },
+   {
+    "key": "amsterdamse saturdaghse courant",
+    "issues": 70,
+    "years": "1670-1687",
+    "example": "Amsterdamse Saturdaghse Courant, 1670 Nr. 6."
+   },
+   {
+    "key": "amsterdamse dingsdaeghse courant",
+    "issues": 65,
+    "years": "1686-1687",
+    "example": "No. 8 Amsterdamse Dingsdaeghse Courant."
+   },
+   {
+    "key": "amsterdamsche satur daghse courant",
+    "issues": 61,
+    "years": "1683-1685",
+    "example": "1684. No 38 Amsterdamsche Satur-daghse Courant"
+   },
+   {
+    "key": "oprechte haerlemse saterdaegse courant",
+    "issues": 54,
+    "years": "1662-1673",
+    "example": "No: 40 Oprechte Haerlemse Saterdaegse Courant."
+   },
+   {
+    "key": "ghendtsche post tydinghen donderdagh",
+    "issues": 54,
+    "years": "1667-1673",
+    "example": "Ghendtsche Post-Tydinghen. Donderdagh den 17. Meert 1667. N. 22."
+   },
+   {
+    "key": "oprechte haerlemse dingsdaegse courant",
+    "issues": 53,
+    "years": "1662-1669",
+    "example": "No: 44 Oprechte Haerlemse Dingsdaegse Courant."
+   },
+   {
+    "key": "extraordinaire haerlemse donderdaeghse courant",
+    "issues": 53,
+    "years": "1667-1671",
+    "example": "No. 1 Extraordinaire Haerlemse Donderdaeghse Courant."
+   },
+   {
+    "key": "oprechte haerlemse saturdaegse courant",
+    "issues": 53,
+    "years": "1677-1678",
+    "example": "No. 48 Oprechte Haerlemse Saturdaegse Courant."
+   },
+   {
+    "key": "amsterdamse saterdaeghse courant",
+    "issues": 53,
+    "years": "1686-1687",
+    "example": "No. 6 Amsterdamse Saterdaeghse Courant."
+   },
+   {
+    "key": "extraordinaire haerlemse donderdaegse courant",
+    "issues": 53,
+    "years": "1673-1689",
+    "example": "No. 11 Extraordinaire Haerlemse Donderdaegse Courant."
+   },
+   {
+    "key": "wekelycke nieus uyt vranckryck",
+    "issues": 52,
+    "years": "1652-1653",
+    "example": "No 12. Wekelycke Nieus uyt Vranckryck, Engelant ende andere Plaetsen."
+   },
+   {
+    "key": "ghendtsche post tydinghen maendagh",
+    "issues": 51,
+    "years": "1667-1673",
+    "example": "Ghendtsche Post-Tydinghen. Maendagh den 21. Februarij 1667. N. 15."
+   },
+   {
+    "key": "ordinarise middel weeckse courante",
+    "issues": 49,
+    "years": "1638-1667",
+    "example": "Ordinarise Middel-weeckse Courante, Anno. 1645. No. 43."
+   },
+   {
+    "key": "donderdaeghsche post tydingen uyt",
+    "issues": 49,
+    "years": "1658-1660",
+    "example": "Num. 13. Donderdaeghsche Post-tydingen Uyt 'sGravenhage, vanden 11. tot den 14. Februarij 1658."
+   },
+   {
+    "key": "amsterdamsche donderdaghse courant",
+    "issues": 48,
+    "years": "1681-1685",
+    "example": "1684. No 38 Amsterdamsche Donderdaghse Courant"
+   },
+   {
+    "key": "maendaeghsche post tydingen uyt",
+    "issues": 47,
+    "years": "1658-1659",
+    "example": "Num. 2 Maendaeghsche Post-tydingen Uyt 'sGravenhage van den 2. tot den 6. Ianuary 1659."
+   },
+   {
+    "key": "ordinaris dingsdaeghsche courante",
+    "issues": 45,
+    "years": "1648-1662",
+    "example": "Ordinaris Dingsdaeghsche Courante No. 39, 1648."
+   },
+   {
+    "key": "haegse vrydaegse post tydingen",
+    "issues": 43,
+    "years": "1666-1668",
+    "example": "Haegse Vrydaegse Post-Tydingen No. 97"
+   },
+   {
+    "key": "numero maendaeghsche mercurius den",
+    "issues": 42,
+    "years": "1660-1667",
+    "example": "Numero LXII. Maendaeghsche Mercurius Den 26. July 1660. Nieuwen Stijl."
+   },
+   {
+    "key": "amsterdamsche dings daghse courant",
+    "issues": 40,
+    "years": "1683-1685",
+    "example": "1685. No 4 Amsterdamsche Dings-daghse Courant"
+   },
+   {
+    "key": "amsterdamse saturdaeghse courant",
+    "issues": 40,
+    "years": "1686-1687",
+    "example": "No. 2 Amsterdamse Saturdaeghse Courant."
+   },
+   {
+    "key": "europische saterdaegs courant",
+    "issues": 38,
+    "years": "1645-1646",
+    "example": "Europische Saterdaegs Courant No. 45."
+   },
+   {
+    "key": "ordinaire leydse saturdaagse courant",
+    "issues": 38,
+    "years": "1686-1686",
+    "example": "1686 No. 7 Ordinaire Leydse Saturdaagse Courant."
+   },
+   {
+    "key": "numero donderdaechsche mercurius den",
+    "issues": 37,
+    "years": "1665-1667",
+    "example": "Numero X. Donderdaechsche Mercurius Den 3. Februarij 1667. Nieuwen Stijl."
+   },
+   {
+    "key": "ordinaire leydse donderdaagse courant",
+    "issues": 37,
+    "years": "1686-1686",
+    "example": "1686 No. 9 Ordinaire Leydse Donderdaagse Courant."
+   },
+   {
+    "key": "europische dingsdaegs courant",
+    "issues": 36,
+    "years": "1645-1646",
+    "example": "Europische Dingsdaegs Courant No. 1."
+   },
+   {
+    "key": "haegse donderdaegse post tydinge",
+    "issues": 36,
+    "years": "1671-1677",
+    "example": "Haegse Donderdaegse Post-tydinge. N. 42"
+   }
+  ]
+ }
+}

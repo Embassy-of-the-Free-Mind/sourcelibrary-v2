@@ -19,11 +19,13 @@ import { auth } from '@/lib/auth';
 import { getDb } from '@/lib/mongodb';
 import { getClientIp } from '@/lib/rate-limit';
 import { anonymizeIp } from '@/lib/anonymize-ip';
+import { classifyHeaders, verdictFields } from '@/lib/analytics-ingest';
 import { hasCronAuth } from '@/lib/book-access';
 import { isTrustedBot } from '@/lib/bot-gate';
 import { meteredReaderEnabled, isPageFree, stripGatedPage, type GateInfo } from '@/lib/free-preview';
 import { clientCountry } from '@/lib/client-ip';
 import { shadowWall } from '@/lib/wall-shadow';
+import { recordReaderPages } from '@/lib/reader-activity';
 
 /**
  * One row per walled request in analytics_events (same shape as
@@ -34,12 +36,17 @@ function logGateHit(request: Request, pagesGated: number): void {
   try {
     const country = clientCountry(request.headers) || 'Unknown';
     const ip = anonymizeIp(getClientIp(request) || 'unknown');
+    // rateCapped: false, so a wall hit is not also counted against the event cap.
+    const classified = classifyHeaders(request.headers, { rateCapped: false });
     Promise.race([
       (async () => {
         const db = await getDb();
         await db.collection('analytics_events').insertOne({
           event: 'gate_hit', feature: 'metered-reader', pages_gated: pagesGated,
-          country, ip, timestamp: new Date(), created_at: new Date(),
+          country, ip,
+          // Class, signals and visit key, as on every analytics row (#850).
+          ...(await verdictFields(request.headers, classified)),
+          timestamp: new Date(), created_at: new Date(),
         });
       })(),
       new Promise((resolve) => setTimeout(resolve, 2000)),
@@ -87,7 +94,11 @@ export async function gatePagesForRequest<T extends PageDoc>(
   pages: T[],
   { exempt = false }: { exempt?: boolean } = {},
 ): Promise<T[]> {
-  if (exempt || pages.length === 0) return pages;
+  if (pages.length === 0) return pages;
+  // Every page-content door passes through here, so this is where a signed-in
+  // account's reading is counted (v3#1467) — tenant rooms included.
+  recordReaderPages(db, request, pages);
+  if (exempt) return pages;
   if (!meteredReaderEnabled()) {
     shadowWall(db, request, pages);
     return pages;

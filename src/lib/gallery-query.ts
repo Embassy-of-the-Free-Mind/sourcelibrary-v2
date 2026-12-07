@@ -8,6 +8,7 @@
  */
 
 import { subjectStringsForTopic } from '@/lib/image-subject-map';
+import { termIdsForTopic } from '@/lib/image-subjects';
 import { getPartnerByProvider, getProviderKeys } from '@/lib/library-partners';
 import { termVariants, isNoSpaceTerm, EVIDENCE_WEIGHTS } from '@/lib/search-grounding';
 import { galleryMemo } from '@/lib/gallery-merge';
@@ -18,6 +19,8 @@ export interface GalleryNarrowing {
   imageType: string | null;
   /** `topic` is a browse-vocabulary id (#4856) and expands to every raw subject string mapped to it; `subject` is one raw string, matched exactly. */
   subjectFilter: string | { $in: string[] } | null;
+  /** With `topic`: its term ids, matched on the derived layer (`derived.topics`, #1358) beside the mapped raw strings. */
+  topicTerms: string[] | null;
   figureFilter: string | null;
   symbolFilter: string | null;
   iconclassFilter: string | null;
@@ -30,6 +33,7 @@ export function parseGalleryNarrowing(sp: URLSearchParams): GalleryNarrowing {
   return {
     imageType: sp.get('type'),
     subjectFilter: topicParam ? { $in: subjectStringsForTopic(topicParam) } : sp.get('subject'),
+    topicTerms: topicParam ? termIdsForTopic(topicParam) : null,
     figureFilter: sp.get('figure'),
     symbolFilter: sp.get('symbol'),
     iconclassFilter: sp.get('iconclass'),
@@ -39,13 +43,30 @@ export function parseGalleryNarrowing(sp: URLSearchParams): GalleryNarrowing {
 }
 
 /**
+ * The subject half of the narrowing. A `topic` matches a picture whose tags map to it (`metadata.subjects`) OR whose
+ * derived layer names one of its terms (`derived.topics`, written from the picture's stored text, #1358). The two
+ * branches are each served by their own index (`gallery_images_subjects_idx`, `gallery_images_derived_topics_idx`), so the $or stays an index
+ * union. It is the only `$or` the narrowing emits; the callers' filters (galleryFilter without descriptionMatch,
+ * gallerySearchMatch, the CLIP lane's re-filter) carry none, so spreading it cannot clobber one.
+ */
+export function subjectMatch(n: Pick<GalleryNarrowing, 'subjectFilter' | 'topicTerms'>): Record<string, unknown> {
+  if (n.topicTerms) {
+    return { $or: [
+      { 'metadata.subjects': n.subjectFilter ?? { $in: [] } },
+      { 'derived.topics': { $in: n.topicTerms } },
+    ] };
+  }
+  return n.subjectFilter ? { 'metadata.subjects': n.subjectFilter } : {};
+}
+
+/**
  * The narrowing as Mongo conditions on gallery_images. The Atlas lane's $match
  * never applied iconclass, so it asks for it to be left out.
  */
 export function narrowingMatch(n: GalleryNarrowing, opts: { iconclass: boolean }): Record<string, unknown> {
   const m: Record<string, unknown> = {};
   if (n.imageType) m.type = n.imageType;
-  if (n.subjectFilter) m['metadata.subjects'] = n.subjectFilter;
+  Object.assign(m, subjectMatch(n));
   if (n.figureFilter) m['metadata.figures'] = n.figureFilter;
   if (n.symbolFilter) m['metadata.symbols'] = n.symbolFilter;
   if (opts.iconclass && n.iconclassFilter) {

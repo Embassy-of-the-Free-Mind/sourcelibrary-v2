@@ -1,0 +1,1742 @@
+{
+  "judge": "agy",
+  "date": "2026-11-23T16:20:52.585Z",
+  "langs": {
+    "french": {
+      "pool": {
+        "all": 124168,
+        "notIssue": 105667
+      },
+      "n": 1000,
+      "k_distribution": {
+        "1": 586,
+        "2": 172,
+        "3": 39,
+        "4-5": 29,
+        "6-10": 14,
+        "11+": 11
+      },
+      "k_max": 21,
+      "positives": [
+        {
+          "key": "FR044",
+          "tag": "N",
+          "k": 2,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "FR045",
+          "tag": "V",
+          "k": 20,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "FR065",
+          "tag": "N",
+          "k": 2,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "FR074",
+          "tag": "E",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "FR083",
+          "tag": "E",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "FR087",
+          "tag": "V",
+          "k": 3,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "FR108",
+          "tag": "V",
+          "k": 4,
+          "m": 3,
+          "wd": "Q48922"
+        },
+        {
+          "key": "FR126",
+          "tag": "N",
+          "k": 1,
+          "m": 2,
+          "wd": null
+        },
+        {
+          "key": "FR131",
+          "tag": "E",
+          "k": 2,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "FR161",
+          "tag": "E",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "FR184",
+          "tag": "E",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "FR215",
+          "tag": "V",
+          "k": 5,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "FR221",
+          "tag": "E",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "FR238",
+          "tag": "E",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "FR239",
+          "tag": "E",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "FR241",
+          "tag": "V",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "FR253",
+          "tag": "V",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "FR257",
+          "tag": "E",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "FR264",
+          "tag": "V",
+          "k": 1,
+          "m": 1,
+          "wd": "Q18813"
+        },
+        {
+          "key": "FR281",
+          "tag": "E",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "FR288",
+          "tag": "N",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        }
+      ],
+      "stats": {
+        "n_judged": {
+          "point": 1000,
+          "lo": 1000,
+          "hi": 1000
+        },
+        "n_not_issue": {
+          "point": 851,
+          "lo": 828,
+          "hi": 874
+        },
+        "split_rate": {
+          "point": 0.3114,
+          "lo": 0.2794,
+          "hi": 0.3432
+        },
+        "over_merge_rate": {
+          "point": 0.0458,
+          "lo": 0.0319,
+          "hi": 0.0596
+        },
+        "mean_k": {
+          "point": 1.7227,
+          "lo": 1.5866,
+          "hi": 1.8654
+        },
+        "variant_split_rate": {
+          "point": 0.0012,
+          "lo": 0,
+          "hi": 0.0036
+        },
+        "wikidata_rate": {
+          "point": 0.0212,
+          "lo": 0.0121,
+          "hi": 0.0312
+        },
+        "works_factor": {
+          "point": 0.9136,
+          "lo": 0.8729,
+          "hi": 0.9639
+        },
+        "works_factor_no_merge": {
+          "point": 0.8434,
+          "lo": 0.8261,
+          "hi": 0.8605
+        },
+        "works_factor_not_issue": {
+          "point": 0.8985,
+          "lo": 0.8514,
+          "hi": 0.9572
+        },
+        "works_corrected": {
+          "point": 113444.1756,
+          "lo": 108383.3894,
+          "hi": 119683.5799
+        },
+        "works_corrected_no_merge": {
+          "point": 104723.443,
+          "lo": 102572.9338,
+          "hi": 106841.4702
+        },
+        "works_corrected_not_issue": {
+          "point": 94943.1723,
+          "lo": 89964.2313,
+          "hi": 101147.9071
+        },
+        "n_verdict": {
+          "point": 299,
+          "lo": 272,
+          "hi": 326
+        },
+        "any_positives": {
+          "point": 21,
+          "lo": 12,
+          "hi": 30
+        },
+        "any_share_raw": {
+          "point": 0.0702,
+          "lo": 0.0423,
+          "hi": 0.1019
+        },
+        "any_count_raw": {
+          "point": 8720.8294,
+          "lo": 5257.9283,
+          "hi": 12651.0792
+        },
+        "any_count_corrected": {
+          "point": 6782.8673,
+          "lo": 3880.25,
+          "hi": 10208.9075
+        },
+        "any_share_corrected": {
+          "point": 0.0612,
+          "lo": 0.0348,
+          "hi": 0.0924
+        },
+        "any_count_corrected_not_issue": {
+          "point": 3426.297,
+          "lo": 1503.7227,
+          "hi": 5654.1114
+        },
+        "any_mean_k_positive": {
+          "point": 2.4762,
+          "lo": 1.2632,
+          "hi": 4.6471
+        },
+        "N_positives": {
+          "point": 4,
+          "lo": 1,
+          "hi": 8
+        },
+        "N_share_raw": {
+          "point": 0.0134,
+          "lo": 0.0032,
+          "hi": 0.0275
+        },
+        "N_count_raw": {
+          "point": 1661.1104,
+          "lo": 399.254,
+          "hi": 3413.5533
+        },
+        "N_count_corrected": {
+          "point": 1245.8328,
+          "lo": 203.5541,
+          "hi": 2663.67
+        },
+        "N_share_corrected": {
+          "point": 0.0112,
+          "lo": 0.0018,
+          "hi": 0.0239
+        },
+        "N_count_corrected_not_issue": {
+          "point": 1233.4669,
+          "lo": 201.6546,
+          "hi": 2651.8745
+        },
+        "N_mean_k_positive": {
+          "point": 1.5,
+          "lo": 1,
+          "hi": 2
+        },
+        "NV_positives": {
+          "point": 11,
+          "lo": 5,
+          "hi": 18
+        },
+        "NV_share_raw": {
+          "point": 0.0368,
+          "lo": 0.0171,
+          "hi": 0.0601
+        },
+        "NV_count_raw": {
+          "point": 4568.0535,
+          "lo": 2126.1644,
+          "hi": 7465.7975
+        },
+        "NV_count_corrected": {
+          "point": 2837.7302,
+          "lo": 1096.3632,
+          "hi": 4854.742
+        },
+        "NV_share_corrected": {
+          "point": 0.0256,
+          "lo": 0.0099,
+          "hi": 0.0439
+        },
+        "NV_count_corrected_not_issue": {
+          "point": 2809.5636,
+          "lo": 1091.8923,
+          "hi": 4788.2318
+        },
+        "NV_mean_k_positive": {
+          "point": 3.7273,
+          "lo": 1.5,
+          "hi": 7.5714
+        },
+        "mean_k_untranslated_not_issue": {
+          "point": 1.623,
+          "lo": 1.4274,
+          "hi": 1.8485
+        }
+      }
+    },
+    "italian": {
+      "pool": {
+        "all": 68819,
+        "notIssue": 68819
+      },
+      "n": 1000,
+      "k_distribution": {
+        "1": 749,
+        "2": 145,
+        "3": 40,
+        "4-5": 42,
+        "6-10": 17,
+        "11+": 7
+      },
+      "k_max": 19,
+      "positives": [
+        {
+          "key": "IT016",
+          "tag": "N",
+          "k": 3,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "IT080",
+          "tag": "N",
+          "k": 18,
+          "m": 1,
+          "wd": "Q3714547"
+        },
+        {
+          "key": "IT084",
+          "tag": "V",
+          "k": 2,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "IT093",
+          "tag": "V",
+          "k": 2,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "IT095",
+          "tag": "V",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "IT104",
+          "tag": "V",
+          "k": 7,
+          "m": 1,
+          "wd": "Q113712381"
+        },
+        {
+          "key": "IT129",
+          "tag": "V",
+          "k": 2,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "IT202",
+          "tag": "N",
+          "k": 4,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "IT204",
+          "tag": "V",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "IT231",
+          "tag": "N",
+          "k": 5,
+          "m": 1,
+          "wd": "Q131406269"
+        },
+        {
+          "key": "IT284",
+          "tag": "N",
+          "k": 5,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "IT298",
+          "tag": "V",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        }
+      ],
+      "stats": {
+        "n_judged": {
+          "point": 1000,
+          "lo": 1000,
+          "hi": 1000
+        },
+        "n_not_issue": {
+          "point": 1000,
+          "lo": 1000,
+          "hi": 1000
+        },
+        "split_rate": {
+          "point": 0.251,
+          "lo": 0.227,
+          "hi": 0.278
+        },
+        "over_merge_rate": {
+          "point": 0.041,
+          "lo": 0.029,
+          "hi": 0.053
+        },
+        "mean_k": {
+          "point": 1.569,
+          "lo": 1.474,
+          "hi": 1.67
+        },
+        "variant_split_rate": {
+          "point": 0.004,
+          "lo": 0.001,
+          "hi": 0.008
+        },
+        "wikidata_rate": {
+          "point": 0.016,
+          "lo": 0.009,
+          "hi": 0.024
+        },
+        "works_factor": {
+          "point": 0.9391,
+          "lo": 0.8959,
+          "hi": 0.9922
+        },
+        "works_factor_no_merge": {
+          "point": 0.8477,
+          "lo": 0.8312,
+          "hi": 0.8634
+        },
+        "works_factor_not_issue": {
+          "point": 0.9391,
+          "lo": 0.8959,
+          "hi": 0.9922
+        },
+        "works_corrected": {
+          "point": 64628.751,
+          "lo": 61654.6207,
+          "hi": 68285.6128
+        },
+        "works_corrected_no_merge": {
+          "point": 58337.5474,
+          "lo": 57200.0819,
+          "hi": 59418.6082
+        },
+        "works_corrected_not_issue": {
+          "point": 64628.751,
+          "lo": 61654.6207,
+          "hi": 68285.6128
+        },
+        "n_verdict": {
+          "point": 295,
+          "lo": 268,
+          "hi": 323
+        },
+        "any_positives": {
+          "point": 12,
+          "lo": 6,
+          "hi": 19
+        },
+        "any_share_raw": {
+          "point": 0.0407,
+          "lo": 0.0189,
+          "hi": 0.0651
+        },
+        "any_count_raw": {
+          "point": 2799.4169,
+          "lo": 1302.5678,
+          "hi": 4483.3225
+        },
+        "any_count_corrected": {
+          "point": 1325.4647,
+          "lo": 504.6727,
+          "hi": 2253.2707
+        },
+        "any_share_corrected": {
+          "point": 0.0198,
+          "lo": 0.0075,
+          "hi": 0.0339
+        },
+        "any_count_corrected_not_issue": {
+          "point": 1325.4647,
+          "lo": 504.6727,
+          "hi": 2253.2707
+        },
+        "any_mean_k_positive": {
+          "point": 4.25,
+          "lo": 2.125,
+          "hi": 7.5833
+        },
+        "N_positives": {
+          "point": 5,
+          "lo": 1,
+          "hi": 10
+        },
+        "N_share_raw": {
+          "point": 0.0169,
+          "lo": 0.0034,
+          "hi": 0.0341
+        },
+        "N_count_raw": {
+          "point": 1166.4237,
+          "lo": 236.4914,
+          "hi": 2343.6811
+        },
+        "N_count_corrected": {
+          "point": 242.3569,
+          "lo": 45.2757,
+          "hi": 507.4782
+        },
+        "N_share_corrected": {
+          "point": 0.0036,
+          "lo": 0.0007,
+          "hi": 0.0077
+        },
+        "N_count_corrected_not_issue": {
+          "point": 242.3569,
+          "lo": 45.2757,
+          "hi": 507.4782
+        },
+        "N_mean_k_positive": {
+          "point": 7,
+          "lo": 3.5,
+          "hi": 13.6667
+        },
+        "NV_positives": {
+          "point": 12,
+          "lo": 6,
+          "hi": 19
+        },
+        "NV_share_raw": {
+          "point": 0.0407,
+          "lo": 0.0189,
+          "hi": 0.0651
+        },
+        "NV_count_raw": {
+          "point": 2799.4169,
+          "lo": 1302.5678,
+          "hi": 4483.3225
+        },
+        "NV_count_corrected": {
+          "point": 1325.4647,
+          "lo": 504.6727,
+          "hi": 2253.2707
+        },
+        "NV_share_corrected": {
+          "point": 0.0198,
+          "lo": 0.0075,
+          "hi": 0.0339
+        },
+        "NV_count_corrected_not_issue": {
+          "point": 1325.4647,
+          "lo": 504.6727,
+          "hi": 2253.2707
+        },
+        "NV_mean_k_positive": {
+          "point": 4.25,
+          "lo": 2.125,
+          "hi": 7.5833
+        },
+        "mean_k_untranslated_not_issue": {
+          "point": 1.4064,
+          "lo": 1.2789,
+          "hi": 1.5791
+        }
+      }
+    },
+    "spanish": {
+      "pool": {
+        "all": 59582,
+        "notIssue": 59582
+      },
+      "n": 1000,
+      "k_distribution": {
+        "1": 786,
+        "2": 151,
+        "3": 31,
+        "4-5": 19,
+        "6-10": 8,
+        "11+": 5
+      },
+      "k_max": 20,
+      "positives": [
+        {
+          "key": "SP014",
+          "tag": "V",
+          "k": 2,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "SP015",
+          "tag": "E",
+          "k": 2,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "SP038",
+          "tag": "N",
+          "k": 4,
+          "m": 1,
+          "wd": "Q4141106"
+        },
+        {
+          "key": "SP058",
+          "tag": "V",
+          "k": 2,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "SP072",
+          "tag": "N",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "SP097",
+          "tag": "E",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "SP101",
+          "tag": "V",
+          "k": 2,
+          "m": 1,
+          "wd": "Q3704131"
+        },
+        {
+          "key": "SP150",
+          "tag": "V",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "SP166",
+          "tag": "V",
+          "k": 5,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "SP221",
+          "tag": "N",
+          "k": 4,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "SP241",
+          "tag": "N",
+          "k": 4,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "SP248",
+          "tag": "V",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "SP258",
+          "tag": "V",
+          "k": 2,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "SP273",
+          "tag": "N",
+          "k": 17,
+          "m": 1,
+          "wd": null
+        }
+      ],
+      "stats": {
+        "n_judged": {
+          "point": 1000,
+          "lo": 1000,
+          "hi": 1000
+        },
+        "n_not_issue": {
+          "point": 1000,
+          "lo": 1000,
+          "hi": 1000
+        },
+        "split_rate": {
+          "point": 0.214,
+          "lo": 0.19,
+          "hi": 0.238
+        },
+        "over_merge_rate": {
+          "point": 0.053,
+          "lo": 0.039,
+          "hi": 0.067
+        },
+        "mean_k": {
+          "point": 1.403,
+          "lo": 1.324,
+          "hi": 1.488
+        },
+        "variant_split_rate": {
+          "point": 0.002,
+          "lo": 0,
+          "hi": 0.005
+        },
+        "wikidata_rate": {
+          "point": 0.016,
+          "lo": 0.009,
+          "hi": 0.024
+        },
+        "works_factor": {
+          "point": 0.9817,
+          "lo": 0.939,
+          "hi": 1.0294
+        },
+        "works_factor_no_merge": {
+          "point": 0.8777,
+          "lo": 0.8631,
+          "hi": 0.8921
+        },
+        "works_factor_not_issue": {
+          "point": 0.9817,
+          "lo": 0.939,
+          "hi": 1.0294
+        },
+        "works_corrected": {
+          "point": 58489.2551,
+          "lo": 55947.7984,
+          "hi": 61336.3763
+        },
+        "works_corrected_no_merge": {
+          "point": 52292.7271,
+          "lo": 51427.3041,
+          "hi": 53150.6078
+        },
+        "works_corrected_not_issue": {
+          "point": 58489.2551,
+          "lo": 55947.7984,
+          "hi": 61336.3763
+        },
+        "n_verdict": {
+          "point": 299,
+          "lo": 272,
+          "hi": 326
+        },
+        "any_positives": {
+          "point": 14,
+          "lo": 7,
+          "hi": 22
+        },
+        "any_share_raw": {
+          "point": 0.0468,
+          "lo": 0.0247,
+          "hi": 0.0722
+        },
+        "any_count_raw": {
+          "point": 2789.7926,
+          "lo": 1473.7597,
+          "hi": 4299.732
+        },
+        "any_count_corrected": {
+          "point": 1496.29,
+          "lo": 661.0429,
+          "hi": 2469.3613
+        },
+        "any_share_corrected": {
+          "point": 0.0261,
+          "lo": 0.0118,
+          "hi": 0.0438
+        },
+        "any_count_corrected_not_issue": {
+          "point": 1496.29,
+          "lo": 661.0429,
+          "hi": 2469.3613
+        },
+        "any_mean_k_positive": {
+          "point": 3.4286,
+          "lo": 1.8667,
+          "hi": 5.9167
+        },
+        "N_positives": {
+          "point": 5,
+          "lo": 1,
+          "hi": 10
+        },
+        "N_share_raw": {
+          "point": 0.0167,
+          "lo": 0.0034,
+          "hi": 0.0326
+        },
+        "N_count_raw": {
+          "point": 996.3545,
+          "lo": 199.9396,
+          "hi": 1940.7818
+        },
+        "N_count_corrected": {
+          "point": 360.4459,
+          "lo": 48.6781,
+          "hi": 870.5162
+        },
+        "N_share_corrected": {
+          "point": 0.0063,
+          "lo": 0.0008,
+          "hi": 0.0153
+        },
+        "N_count_corrected_not_issue": {
+          "point": 360.4459,
+          "lo": 48.6781,
+          "hi": 870.5162
+        },
+        "N_mean_k_positive": {
+          "point": 6,
+          "lo": 2,
+          "hi": 12.6667
+        },
+        "NV_positives": {
+          "point": 12,
+          "lo": 6,
+          "hi": 19
+        },
+        "NV_share_raw": {
+          "point": 0.0401,
+          "lo": 0.0198,
+          "hi": 0.0633
+        },
+        "NV_count_raw": {
+          "point": 2391.2508,
+          "lo": 1179.8416,
+          "hi": 3773.5267
+        },
+        "NV_count_corrected": {
+          "point": 1197.3837,
+          "lo": 478.951,
+          "hi": 2095.1977
+        },
+        "NV_share_corrected": {
+          "point": 0.0209,
+          "lo": 0.0083,
+          "hi": 0.0368
+        },
+        "NV_count_corrected_not_issue": {
+          "point": 1197.3837,
+          "lo": 478.951,
+          "hi": 2095.1977
+        },
+        "NV_mean_k_positive": {
+          "point": 3.75,
+          "lo": 1.9286,
+          "hi": 6.5833
+        },
+        "mean_k_untranslated_not_issue": {
+          "point": 1.3754,
+          "lo": 1.2325,
+          "hi": 1.5485
+        }
+      }
+    },
+    "dutch": {
+      "pool": {
+        "all": 74378,
+        "notIssue": 53701
+      },
+      "n": 1000,
+      "k_distribution": {
+        "1": 511,
+        "2": 121,
+        "3": 38,
+        "4-5": 35,
+        "6-10": 14,
+        "11+": 3
+      },
+      "k_max": 17,
+      "positives": [
+        {
+          "key": "DU018",
+          "tag": "E",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "DU028",
+          "tag": "E",
+          "k": 2,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "DU051",
+          "tag": "V",
+          "k": 6,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "DU133",
+          "tag": "V",
+          "k": 6,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "DU158",
+          "tag": "E",
+          "k": 2,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "DU163",
+          "tag": "E",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "DU187",
+          "tag": "V",
+          "k": 2,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "DU188",
+          "tag": "V",
+          "k": 13,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "DU202",
+          "tag": "E",
+          "k": 4,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "DU213",
+          "tag": "E",
+          "k": 12,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "DU219",
+          "tag": "E",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "DU230",
+          "tag": "E",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "DU234",
+          "tag": "E",
+          "k": 2,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "DU243",
+          "tag": "E",
+          "k": 2,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "DU259",
+          "tag": "V",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "DU287",
+          "tag": "N",
+          "k": 4,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "DU293",
+          "tag": "N",
+          "k": 2,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "DU300",
+          "tag": "V",
+          "k": 1,
+          "m": 1,
+          "wd": "Q65523440"
+        }
+      ],
+      "stats": {
+        "n_judged": {
+          "point": 1000,
+          "lo": 1000,
+          "hi": 1000
+        },
+        "n_not_issue": {
+          "point": 722,
+          "lo": 695,
+          "hi": 749
+        },
+        "split_rate": {
+          "point": 0.2922,
+          "lo": 0.2601,
+          "hi": 0.3239
+        },
+        "over_merge_rate": {
+          "point": 0.0429,
+          "lo": 0.029,
+          "hi": 0.0577
+        },
+        "mean_k": {
+          "point": 1.6094,
+          "lo": 1.5049,
+          "hi": 1.7141
+        },
+        "variant_split_rate": {
+          "point": 0.0042,
+          "lo": 0,
+          "hi": 0.0096
+        },
+        "wikidata_rate": {
+          "point": 0.0111,
+          "lo": 0.0041,
+          "hi": 0.0192
+        },
+        "works_factor": {
+          "point": 0.9166,
+          "lo": 0.8929,
+          "hi": 0.9418
+        },
+        "works_factor_no_merge": {
+          "point": 0.8726,
+          "lo": 0.8573,
+          "hi": 0.8877
+        },
+        "works_factor_not_issue": {
+          "point": 0.8844,
+          "lo": 0.8518,
+          "hi": 0.9191
+        },
+        "works_corrected": {
+          "point": 68171.601,
+          "lo": 66412.3161,
+          "hi": 70049.791
+        },
+        "works_corrected_no_merge": {
+          "point": 64898.969,
+          "lo": 63761.712,
+          "hi": 66024.6446
+        },
+        "works_corrected_not_issue": {
+          "point": 47494.5913,
+          "lo": 45740.7682,
+          "hi": 49354.3043
+        },
+        "n_verdict": {
+          "point": 299,
+          "lo": 272,
+          "hi": 326
+        },
+        "any_positives": {
+          "point": 18,
+          "lo": 10,
+          "hi": 27
+        },
+        "any_share_raw": {
+          "point": 0.0602,
+          "lo": 0.0347,
+          "hi": 0.0877
+        },
+        "any_count_raw": {
+          "point": 4477.6054,
+          "lo": 2582.5694,
+          "hi": 6524.386
+        },
+        "any_count_corrected": {
+          "point": 2485.9639,
+          "lo": 1294.8225,
+          "hi": 3894.2877
+        },
+        "any_share_corrected": {
+          "point": 0.0351,
+          "lo": 0.0182,
+          "hi": 0.055
+        },
+        "any_count_corrected_not_issue": {
+          "point": 2531.4423,
+          "lo": 1342.525,
+          "hi": 3967.9632
+        },
+        "any_mean_k_positive": {
+          "point": 3.5,
+          "lo": 1.963,
+          "hi": 5.2778
+        },
+        "N_positives": {
+          "point": 2,
+          "lo": 0,
+          "hi": 5
+        },
+        "N_share_raw": {
+          "point": 0.0067,
+          "lo": 0,
+          "hi": 0.0178
+        },
+        "N_count_raw": {
+          "point": 497.5117,
+          "lo": 0,
+          "hi": 1323.452
+        },
+        "N_count_corrected": {
+          "point": 186.5669,
+          "lo": 0,
+          "hi": 531.2714
+        },
+        "N_share_corrected": {
+          "point": 0.0026,
+          "lo": 0,
+          "hi": 0.0075
+        },
+        "N_count_corrected_not_issue": {
+          "point": 189.98,
+          "lo": 0,
+          "hi": 539.4074
+        },
+        "N_mean_k_positive": {
+          "point": 3,
+          "lo": 2,
+          "hi": 4
+        },
+        "NV_positives": {
+          "point": 8,
+          "lo": 3,
+          "hi": 14
+        },
+        "NV_share_raw": {
+          "point": 0.0268,
+          "lo": 0.0101,
+          "hi": 0.0471
+        },
+        "NV_count_raw": {
+          "point": 1990.0468,
+          "lo": 753.8311,
+          "hi": 3506.0337
+        },
+        "NV_count_corrected": {
+          "point": 910.5102,
+          "lo": 276.2048,
+          "hi": 1834.0327
+        },
+        "NV_share_corrected": {
+          "point": 0.0129,
+          "lo": 0.0038,
+          "hi": 0.0259
+        },
+        "NV_count_corrected_not_issue": {
+          "point": 927.1671,
+          "lo": 265.8465,
+          "hi": 1838.2615
+        },
+        "NV_mean_k_positive": {
+          "point": 4.375,
+          "lo": 1.8333,
+          "hi": 7.25
+        },
+        "mean_k_untranslated_not_issue": {
+          "point": 1.4485,
+          "lo": 1.3048,
+          "hi": 1.6077
+        }
+      }
+    },
+    "german": {
+      "pool": {
+        "all": 221931,
+        "notIssue": 152245
+      },
+      "n": 1000,
+      "k_distribution": {
+        "1": 543,
+        "2": 75,
+        "3": 33,
+        "4-5": 27,
+        "6-10": 8,
+        "11+": 0
+      },
+      "k_max": 10,
+      "positives": [
+        {
+          "key": "GE097",
+          "tag": "V",
+          "k": 5,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "GE157",
+          "tag": "E",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "GE171",
+          "tag": "V",
+          "k": 2,
+          "m": 1,
+          "wd": "Q1053313"
+        },
+        {
+          "key": "GE179",
+          "tag": "V",
+          "k": 3,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "GE193",
+          "tag": "N",
+          "k": 10,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "GE230",
+          "tag": "V",
+          "k": 5,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "GE338",
+          "tag": "V",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "GE370",
+          "tag": "V",
+          "k": 2,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "GE409",
+          "tag": "E",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "GE440",
+          "tag": "V",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "GE502",
+          "tag": "N",
+          "k": 3,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "GE506",
+          "tag": "N",
+          "k": 6,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "GE509",
+          "tag": "V",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "GE532",
+          "tag": "V",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "GE540",
+          "tag": "N",
+          "k": 2,
+          "m": 3,
+          "wd": null
+        },
+        {
+          "key": "GE591",
+          "tag": "N",
+          "k": 1,
+          "m": 3,
+          "wd": "Q528092"
+        },
+        {
+          "key": "GE646",
+          "tag": "V",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "GE656",
+          "tag": "V",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "GE690",
+          "tag": "E",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "GE736",
+          "tag": "N",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "GE770",
+          "tag": "V",
+          "k": 3,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "GE785",
+          "tag": "V",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "GE826",
+          "tag": "V",
+          "k": 1,
+          "m": 1,
+          "wd": null
+        },
+        {
+          "key": "GE858",
+          "tag": "V",
+          "k": 2,
+          "m": 1,
+          "wd": null
+        }
+      ],
+      "stats": {
+        "n_judged": {
+          "point": 1000,
+          "lo": 1000,
+          "hi": 1000
+        },
+        "n_not_issue": {
+          "point": 686,
+          "lo": 658,
+          "hi": 714
+        },
+        "split_rate": {
+          "point": 0.2085,
+          "lo": 0.176,
+          "hi": 0.2399
+        },
+        "over_merge_rate": {
+          "point": 0.0262,
+          "lo": 0.0147,
+          "hi": 0.039
+        },
+        "mean_k": {
+          "point": 1.4111,
+          "lo": 1.3368,
+          "hi": 1.4902
+        },
+        "variant_split_rate": {
+          "point": 0.0073,
+          "lo": 0.0015,
+          "hi": 0.0144
+        },
+        "wikidata_rate": {
+          "point": 0.0029,
+          "lo": 0,
+          "hi": 0.0074
+        },
+        "works_factor": {
+          "point": 0.9664,
+          "lo": 0.9282,
+          "hi": 1.0142
+        },
+        "works_factor_no_merge": {
+          "point": 0.9129,
+          "lo": 0.8992,
+          "hi": 0.9263
+        },
+        "works_factor_not_issue": {
+          "point": 0.9511,
+          "lo": 0.8951,
+          "hi": 1.0208
+        },
+        "works_corrected": {
+          "point": 214478.9621,
+          "lo": 205986.3145,
+          "hi": 225078.0168
+        },
+        "works_corrected_no_merge": {
+          "point": 202605.6536,
+          "lo": 199565.287,
+          "hi": 205569.9296
+        },
+        "works_corrected_not_issue": {
+          "point": 144792.9458,
+          "lo": 136279.7297,
+          "hi": 155415.2626
+        },
+        "n_verdict": {
+          "point": 999,
+          "lo": 997,
+          "hi": 1000
+        },
+        "any_positives": {
+          "point": 24,
+          "lo": 15,
+          "hi": 34
+        },
+        "any_share_raw": {
+          "point": 0.024,
+          "lo": 0.015,
+          "hi": 0.0341
+        },
+        "any_count_raw": {
+          "point": 5331.6757,
+          "lo": 3332.2973,
+          "hi": 7560.7756
+        },
+        "any_count_corrected": {
+          "point": 3702.5526,
+          "lo": 2181.4682,
+          "hi": 5516.8033
+        },
+        "any_share_corrected": {
+          "point": 0.0173,
+          "lo": 0.0101,
+          "hi": 0.0259
+        },
+        "any_count_corrected_not_issue": {
+          "point": 3704.2579,
+          "lo": 2199.5737,
+          "hi": 5523.6774
+        },
+        "any_mean_k_positive": {
+          "point": 2.3333,
+          "lo": 1.5652,
+          "hi": 3.3
+        },
+        "N_positives": {
+          "point": 6,
+          "lo": 2,
+          "hi": 11
+        },
+        "N_share_raw": {
+          "point": 0.006,
+          "lo": 0.002,
+          "hi": 0.011
+        },
+        "N_count_raw": {
+          "point": 1332.9189,
+          "lo": 443.862,
+          "hi": 2443.6847
+        },
+        "N_count_corrected": {
+          "point": 688.6748,
+          "lo": 118.6004,
+          "hi": 1451.4006
+        },
+        "N_share_corrected": {
+          "point": 0.0032,
+          "lo": 0.0006,
+          "hi": 0.0067
+        },
+        "N_count_corrected_not_issue": {
+          "point": 688.992,
+          "lo": 121.0094,
+          "hi": 1443.4406
+        },
+        "N_mean_k_positive": {
+          "point": 3.8333,
+          "lo": 1.4286,
+          "hi": 7
+        },
+        "NV_positives": {
+          "point": 21,
+          "lo": 13,
+          "hi": 31
+        },
+        "NV_share_raw": {
+          "point": 0.021,
+          "lo": 0.013,
+          "hi": 0.031
+        },
+        "NV_count_raw": {
+          "point": 4665.2162,
+          "lo": 2885.103,
+          "hi": 6886.7477
+        },
+        "NV_count_corrected": {
+          "point": 3036.0931,
+          "lo": 1660.4056,
+          "hi": 4638.3579
+        },
+        "NV_share_corrected": {
+          "point": 0.0141,
+          "lo": 0.0078,
+          "hi": 0.0216
+        },
+        "NV_count_corrected_not_issue": {
+          "point": 3037.4915,
+          "lo": 1664.1256,
+          "hi": 4626.8379
+        },
+        "NV_mean_k_positive": {
+          "point": 2.5238,
+          "lo": 1.6667,
+          "hi": 3.5333
+        },
+        "mean_k_untranslated_not_issue": {
+          "point": 1.3767,
+          "lo": 1.3066,
+          "hi": 1.4539
+        }
+      }
+    }
+  },
+  "issue_check": {
+    "french": {
+      "n": 50,
+      "split": 0,
+      "over_merge": 0,
+      "mean_k": 1,
+      "works_factor": 1,
+      "split_keys": []
+    },
+    "dutch": {
+      "n": 50,
+      "split": 0,
+      "over_merge": 0,
+      "mean_k": 1,
+      "works_factor": 1,
+      "split_keys": []
+    },
+    "german": {
+      "n": 50,
+      "split": 0,
+      "over_merge": 0,
+      "mean_k": 1,
+      "works_factor": 1,
+      "split_keys": []
+    }
+  },
+  "agreement": {
+    "french": {
+      "n": 200,
+      "split_agree": 0.915,
+      "kappa": 0.817,
+      "split_agy": 70,
+      "split_sonnet": 77,
+      "jaccard_same_work_sets": 0.754,
+      "over_merge_agy": 10,
+      "over_merge_sonnet": 9,
+      "wikidata_agree": 1,
+      "wikidata_agy": 3,
+      "wikidata_sonnet": 3,
+      "mean_k_agy": 1.62,
+      "mean_k_sonnet": 1.82,
+      "works_factor_agy": 0.849,
+      "works_factor_sonnet": 0.8227
+    },
+    "italian": {
+      "n": 200,
+      "split_agree": 0.95,
+      "kappa": 0.876,
+      "split_agy": 52,
+      "split_sonnet": 60,
+      "jaccard_same_work_sets": 0.789,
+      "over_merge_agy": 5,
+      "over_merge_sonnet": 7,
+      "wikidata_agree": 1,
+      "wikidata_agy": 1,
+      "wikidata_sonnet": 1,
+      "mean_k_agy": 1.53,
+      "mean_k_sonnet": 1.635,
+      "works_factor_agy": 0.8733,
+      "works_factor_sonnet": 0.8609
+    },
+    "spanish": {
+      "n": 200,
+      "split_agree": 0.96,
+      "kappa": 0.885,
+      "split_agy": 44,
+      "split_sonnet": 46,
+      "jaccard_same_work_sets": 0.79,
+      "over_merge_agy": 8,
+      "over_merge_sonnet": 7,
+      "wikidata_agree": 1,
+      "wikidata_agy": 0,
+      "wikidata_sonnet": 0,
+      "mean_k_agy": 1.32,
+      "mean_k_sonnet": 1.355,
+      "works_factor_agy": 0.9564,
+      "works_factor_sonnet": 0.9461
+    },
+    "dutch": {
+      "n": 200,
+      "split_agree": 0.935,
+      "kappa": 0.849,
+      "split_agy": 59,
+      "split_sonnet": 66,
+      "jaccard_same_work_sets": 0.751,
+      "over_merge_agy": 6,
+      "over_merge_sonnet": 6,
+      "wikidata_agree": 1,
+      "wikidata_agy": 1,
+      "wikidata_sonnet": 1,
+      "mean_k_agy": 1.565,
+      "mean_k_sonnet": 1.67,
+      "works_factor_agy": 0.8626,
+      "works_factor_sonnet": 0.83
+    },
+    "german": {
+      "n": 200,
+      "split_agree": 0.955,
+      "kappa": 0.861,
+      "split_agy": 37,
+      "split_sonnet": 44,
+      "jaccard_same_work_sets": 0.754,
+      "over_merge_agy": 8,
+      "over_merge_sonnet": 9,
+      "wikidata_agree": 1,
+      "wikidata_agy": 2,
+      "wikidata_sonnet": 2,
+      "mean_k_agy": 1.405,
+      "mean_k_sonnet": 1.51,
+      "works_factor_agy": 1.031,
+      "works_factor_sonnet": 1.0058
+    }
+  }
+}

@@ -1,0 +1,555 @@
+{
+ "generated_at": "2026-11-24T20:30:05.044Z",
+ "judge": "claude-opus-5-5 (claude -p), reading each output against the page image; no Opus text is the key",
+ "calls": {
+  "judged": 204,
+  "unparsed": 0,
+  "list_usd_equiv": 19.62
+ },
+ "meter": null,
+ "cells": {
+  "print": {
+   "task": "ocr",
+   "lang": "Persian",
+   "controls": {
+    "opus-read": {
+     "n": 1,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "strips": {
+     "n": 1,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "two-read": {
+     "n": 1,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    }
+   },
+   "routes": {
+    "opus-read": {
+     "served": null,
+     "n": 30,
+     "books": 30,
+     "accept": "18/30",
+     "accept_rate": 0.6,
+     "accept_ci": {
+      "ci95": [
+       0.433,
+       0.767
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "10/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.167,
+       0.5
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "6/30",
+      "O14": "3/30",
+      "O7": "2/30",
+      "O8": "2/30"
+     },
+     "classes_k_of_n": {
+      "O6": "21/30",
+      "O16": "19/30",
+      "O12": "14/30",
+      "O8": "6/30",
+      "E2": "6/30",
+      "O5": "5/30",
+      "O14": "5/30",
+      "O7": "2/30",
+      "O17": "1/30",
+      "O15": "1/30",
+      "T9": "1/30",
+      "O11": "1/30"
+     },
+     "fidelity_mean": 3.93,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6af7317ab8763c82dfcab82f:187",
+       "quote": "\u0645\u0631 \u0627\u0648 \u0631\u0627 \u0633\u0646\u0648\u0631\u0647 \u0628\u0686\u0647 \u0628\u0648\u062f \u06a9\u0647 \u0647\u0631 \u062c\u0627 \u06a9\u0647 \u0631\u0641\u062a\u06cc",
+       "severity": "wrong_text",
+       "what": "the leaf has '\u0635\u063a\u06cc\u0631\u0647 \u06af\u0631\u0628\u0647 \u06a9\u0647' (a small cat); '\u0633\u0646\u0648\u0631\u0647 \u0628\u0686\u0647 \u0628\u0648\u062f' is not on the page"
+      },
+      {
+       "page": "6af72e61b8763c82dfc97fed:194",
+       "quote": "\u0645\u0627\u0647\u06cc\u0627\u0646 <unclear>\u0628\u0637\u0645\u0639</unclear> \u062c\u0645\u0639\u06cc\u062a \u0646\u0645\u0627\u06cc\u0634\u0627\u0646 \u0631\u0627 \u0645\u0627\u0647\u06cc\u0647\u0627 \u0641\u0631\u0648 \u0645\u06cc \u0628\u0633\u062a\u0646\u062f",
+       "severity": "wrong_text",
+       "what": "The leaf reads roughly '\u0645\u0627\u0647\u06cc\u0627\u0646 \u0628\u0637\u0645\u0639 \u062c\u0645\u0639 \u0645\u06cc\u0634\u062f\u0646\u062f \u0627\u06cc\u0634\u0627\u0646 \u0631\u0627\u0647\u0647\u0627 \u0641\u0631\u0648 \u0645\u06cc \u0628\u0633\u062a\u0646\u062f'; the candidate's version is garbled and changes the sense."
+      },
+      {
+       "page": "6af73160b8763c82dfcab52e:49",
+       "quote": "\u0645\u0633\u0627\u0648\u0627\u062a \u0648 \u0644\u0627\u0641 \u0645\u0633\u0627\u0648\u0627\u062a \u0645\u06cc\u0632\u0646\u0646\u062f",
+       "severity": "wrong_text",
+       "what": "the first word on the page is '\u0645\u0633\u0627\u0647\u0645\u062a'; the candidate turns the pair into a repeated word"
+      }
+     ],
+     "cost": null,
+     "cost_per_usable_page": null,
+     "counts": true
+    },
+    "strips": {
+     "served": null,
+     "n": 30,
+     "books": 30,
+     "accept": "24/30",
+     "accept_rate": 0.8,
+     "accept_ci": {
+      "ci95": [
+       0.667,
+       0.933
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "5/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.033,
+       0.3
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O12": "3/30",
+      "O14": "1/30",
+      "O6": "1/30"
+     },
+     "classes_k_of_n": {
+      "O16": "19/30",
+      "O6": "16/30",
+      "O12": "14/30",
+      "E2": "5/30",
+      "O8": "3/30",
+      "O11": "3/30",
+      "O5": "2/30",
+      "O14": "2/30"
+     },
+     "fidelity_mean": 4.17,
+     "commonest": "O12",
+     "examples": [
+      {
+       "page": "6af73029b8763c82dfca4581:67",
+       "quote": "<unclear>[top margin: diagonal commentary, about 10 slanted lines]</unclear> \u2026 \u0641\u0627\u0639\u0644\u0627\u062a \u2026 \u0645\u06cc\u0632\u0627\u0646 \u0627\u0644\u0627\u0641\u06a9\u0627\u0631 \u2026 \u0645\u0633\u062a\u0641\u0639\u0644\u0646",
+       "severity": "wrong_text",
+       "what": "The large signed marginal commentary (top, right and bottom) is reduced to scattered keywords and 'illegible' placeholders, though much of it can be read on the leaf"
+      },
+      {
+       "page": "6af72d37b8763c82dfc8dff8:101",
+       "quote": "<unclear>[illegible \u2014 several words]</unclear> \u0642\u0627\u0636\u06cc <unclear>[illegible \u2014 several words]</unclear>",
+       "severity": "wrong_text",
+       "what": "Most of the numbered marginal glosses on all sides are left as illegible placeholders. A large share of the page's apparatus is missing, though the gaps are flagged."
+      },
+      {
+       "page": "6af75cb52464ad3ddc86eb20:155",
+       "quote": "[illegible \u2014 about 30 lines of diagonal commentary in the left margin, with several entries marked by the \u0641\u0648\u0644\u0647 sign]",
+       "severity": "wrong_text",
+       "what": "The dense margin commentary is most of the leaf, and much of it can be read in the image. It is all replaced by placeholders, so most of the page's text is missing."
+      }
+     ],
+     "cost": null,
+     "cost_per_usable_page": null,
+     "counts": true
+    },
+    "two-read": {
+     "served": null,
+     "n": 30,
+     "books": 30,
+     "accept": "25/30",
+     "accept_rate": 0.83,
+     "accept_ci": {
+      "ci95": [
+       0.7,
+       0.967
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "2/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0.167
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O12": "1/30",
+      "O14": "1/30"
+     },
+     "classes_k_of_n": {
+      "O16": "20/30",
+      "O6": "16/30",
+      "O12": "13/30",
+      "E2": "9/30",
+      "O11": "3/30",
+      "D1": "3/30",
+      "O14": "2/30",
+      "O5": "1/30",
+      "O17": "1/30",
+      "T6": "1/30"
+     },
+     "fidelity_mean": 4.23,
+     "commonest": "O12",
+     "examples": [
+      {
+       "page": "6af72ea3b8763c82dfc9982e:82",
+       "quote": "<margin><unclear>diagonal marginal commentary, about 25 short lines in a small cursive hand, with a triangular cartouche containing a number and a few words; la",
+       "severity": "wrong_text",
+       "what": "The whole left-margin commentary (about 25 lines, many of them legible) is replaced by a description, so none of its text is given"
+      },
+      {
+       "page": "6af7317ab8763c82dfcab82f:187",
+       "quote": "marginal and interlinear additions along the left edge of the frame, about 20 short entries, mostly illegible",
+       "severity": "cosmetic",
+       "what": "the cramped glosses in the left margin are only described, not transcribed; some, such as the death-year notes, are partly legible"
+      },
+      {
+       "page": "6af72f94b8763c82dfc9fc5d:84",
+       "quote": "<margin>\u0665 \u0642\u0648\u0644\u0647 \u0646\u0633\u0628\u062a \u0641\u0631\u0632\u0646\u062f \u0646\u0632\u062f\u06cc \u062b\u0627\u0628\u062a <unclear>[illegible \u2014 1 word]</unclear> \u0642\u0635\u0648\u0631",
+       "severity": "cosmetic",
+       "what": "the margin glosses are partial and placed between main-text lines, but they are tagged and the gaps are marked"
+      }
+     ],
+     "cost": null,
+     "cost_per_usable_page": null,
+     "counts": true
+    }
+   },
+   "paired": {
+    "opus-read|strips": {
+     "n": 30,
+     "books": 30,
+     "both": 15,
+     "a_only": 3,
+     "b_only": 9,
+     "neither": 3
+    },
+    "opus-read|two-read": {
+     "n": 30,
+     "books": 30,
+     "both": 16,
+     "a_only": 2,
+     "b_only": 9,
+     "neither": 3
+    }
+   }
+  },
+  "manuscript": {
+   "task": "ocr",
+   "lang": "Persian",
+   "controls": {
+    "opus-read": {
+     "n": 1,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "strips": {
+     "n": 1,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "two-read": {
+     "n": 1,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    }
+   },
+   "routes": {
+    "opus-read": {
+     "served": null,
+     "n": 30,
+     "books": 30,
+     "accept": "17/30",
+     "accept_rate": 0.57,
+     "accept_ci": {
+      "ci95": [
+       0.4,
+       0.733
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "8/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.133,
+       0.433
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "4/30",
+      "O5": "2/30",
+      "O8": "1/30",
+      "O1": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "22/30",
+      "E2": "11/30",
+      "O12": "6/30",
+      "O16": "6/30",
+      "O8": "5/30",
+      "O5": "4/30",
+      "D1": "1/30",
+      "O17": "1/30",
+      "O1": "1/30"
+     },
+     "fidelity_mean": 4,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "69c1b9728522835be8450f33:421",
+       "quote": "\u06a9\u0645\u0627\u0644 \u0627\u0632 \u062e\u0648\u062f \u062f\u0627\u0646 \u06a9\u0645\u062a\u0631",
+       "severity": "wrong_text",
+       "what": "The manuscript reads \u00ab\u0627\u0632\u062e\u0648\u062f \u0645\u062f\u0627\u0646\u00bb, a negative imperative, but the candidate drops the \u0645. That turns \u00abdon't count yourself lesser\u00bb into \u00abcount yourself lesser\u00bb and reverses the verse's meaning."
+      },
+      {
+       "page": "6af74b5f2464ad3ddc81ce4b:124",
+       "quote": "\u0648 \u06a9\u0644\u0627\u0647 \u062f\u0631 \u0634\u06cc\u0634\u0647 \u0645\u06cc\u062f\u0627\u0631\u0646\u062f",
+       "severity": "wrong_text",
+       "what": "the leaf has \u06a9\u0644\u0627\u0628/\u06af\u0644\u0627\u0628 (rosewater) kept in glass, not \u06a9\u0644\u0627\u0647 (cap)"
+      },
+      {
+       "page": "6af74b4a2464ad3ddc81c739:18",
+       "quote": "\u0648 \u0627\u06cc\u0646 \u062d\u0635\u0647 \u0631\u0627 \u0627\u0632 \u062e\u0632\u0627\u0646 \u0631\u0627\u062c\u0647",
+       "severity": "wrong_text",
+       "what": "The leaf reads '\u0631\u0627 \u062f\u062e\u062a\u0631\u0627\u0646 \u0631\u0627\u062c\u0647' (the r\u0101ja's daughters); '\u0627\u0632 \u062e\u0632\u0627\u0646' makes no sense and loses the point that the lunar mansions are the r\u0101ja's daughters, married to the moon."
+      }
+     ],
+     "cost": null,
+     "cost_per_usable_page": null,
+     "counts": true
+    },
+    "strips": {
+     "served": null,
+     "n": 30,
+     "books": 30,
+     "accept": "23/30",
+     "accept_rate": 0.77,
+     "accept_ci": {
+      "ci95": [
+       0.6,
+       0.9
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "5/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.033,
+       0.3
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "5/30"
+     },
+     "classes_k_of_n": {
+      "O6": "20/30",
+      "E2": "15/30",
+      "O1": "4/30",
+      "O5": "4/30",
+      "O12": "4/30",
+      "O8": "2/30",
+      "O16": "1/30",
+      "D1": "1/30"
+     },
+     "fidelity_mean": 4.07,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6ac5091f6d65b81ede1cfe42:146",
+       "quote": "\u0628\u0633\u062a\u0647 <unclear>\u0686\u0631\u062e</unclear> \u0639\u0631\u0636 \u0627\u0646\u0634 \u062a\u06cc\u063a \u062f\u0631 \u062f\u0633\u062a",
+       "severity": "wrong_text",
+       "what": "The leaf reads roughly '\u0645\u0631\u06cc\u062e \u063a\u0645\u0632\u0647\u200c\u0627\u0634 \u062a\u06cc\u063a \u062f\u0631 \u062f\u0633\u062a' (Mars paired with \u0645\u0634\u062a\u0631\u06cc in the line above). '\u0639\u0631\u0636 \u0627\u0646\u0634' is a misread and is not marked unclear."
+      },
+      {
+       "page": "6af74b522464ad3ddc81ca29:26",
+       "quote": "\u0632\u0646\u062f\u0647 \u0648 \u0631\u0627\u0646 \u063a\u0631\u0641\u0647 \u0622\u0633\u0645\u0627\u0646 \u0645\u0644\u0627\u06cc\u06a9 \u0648 \u0628\u06cc\u062f\u0627\u0631 \u0648 \u0631\u0627\u0646 \u0634\u0628\u0633\u062a\u0627\u0646 \u0627\u0631\u0636",
+       "severity": "wrong_text",
+       "what": "The leaf reads \u0632\u0646\u062f\u0647 \u062f\u0627\u0631\u0627\u0646 and \u0628\u06cc\u062f\u0627\u0631\u062f\u0644\u0627\u0646. The candidate splits them into the meaningless '\u0648 \u0631\u0627\u0646' without marking the reading as uncertain."
+      },
+      {
+       "page": "6af74b5f2464ad3ddc81ce4b:124",
+       "quote": "\u0686\u0648 \u0634\u0628 \u0628\u0633\u062a \u0639\u0642\u062f \u062e\u0648\u0631\u0634\u06cc\u062f \u062f\u0631 \u0647\u0645 \u0634\u06a9\u0633\u062a",
+       "severity": "wrong_text",
+       "what": "the leaf seems to read \u00ab\u0686\u0648 \u0634\u0628 \u0639\u0642\u062f \u062e\u0648\u0631\u0634\u06cc\u062f\u00bb; \u0628\u0633\u062a looks added, and line 16 of the commentary repeats it as \u00ab\u0686\u0648\u0646 \u0634\u0628 \u0639\u0642\u062f \u062e\u0648\u0631\u0634\u06cc\u062f\u00bb"
+      }
+     ],
+     "cost": null,
+     "cost_per_usable_page": null,
+     "counts": true
+    },
+    "two-read": {
+     "served": null,
+     "n": 30,
+     "books": 30,
+     "accept": "25/30",
+     "accept_rate": 0.83,
+     "accept_ci": {
+      "ci95": [
+       0.7,
+       0.967
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "1/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0.1
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "20/30",
+      "E2": "11/30",
+      "O16": "8/30",
+      "D1": "8/30",
+      "T6": "4/30",
+      "O8": "2/30",
+      "O11": "2/30",
+      "O5": "1/30",
+      "O1": "1/30",
+      "O12": "1/30",
+      "T10": "1/30"
+     },
+     "fidelity_mean": 4.07,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "69c1b95b8522835be8450425:112",
+       "quote": "\u0635\u0627\u062d\u0628 \u06a9\u0631\u0645\u06cc \u06a9\u0647 <unclear>\u0647\u0633\u062a</unclear> \u0646\u0627\u0646\u0634",
+       "severity": "wrong_text",
+       "what": "The leaf reads \u00ab\u06a9\u0647 \u0646\u06cc\u0633\u062a \u0646\u0627\u0646\u0634\u00bb (who has no bread); \u00ab\u0647\u0633\u062a\u00bb (who has bread) reverses the meaning of the hemistich"
+      },
+      {
+       "page": "6af74a192464ad3ddc816cdf:114",
+       "quote": "\u06cc\u0627\u0641\u062a\u0647 \u0634\u0648\u062f \u062d\u0631\u0648\u0641 \u0627\u0648\u0644 \u062a\u0647\u062c\u06cc \u0627\u0633\u062a",
+       "severity": "misleads",
+       "what": "The leaf seems to read \u0646\u0634\u0648\u062f (\"is not found\"), and the rule needs it: a letter found only in the first verse counts as 1, which is alef. The candidate's \u0634\u0648\u062f (\"is found\") drops the negation and reverses the example."
+      },
+      {
+       "page": "6af74b332464ad3ddc81c0a8:63",
+       "quote": "\u0632 \u0627\u0634\u06a9 \u0686\u0647\u0631\u0647\u0654 \u0632\u0631\u062f\u0645",
+       "severity": "misleads",
+       "what": "The first word shows no teeth for \u0634. It reads more like \u0632\u0631\u0646\u06af/\u0632\u0627\u0646\u06a9 ('from the colour of my yellow face') than \u0632 \u0627\u0634\u06a9."
+      }
+     ],
+     "cost": null,
+     "cost_per_usable_page": null,
+     "counts": true
+    }
+   },
+   "paired": {
+    "opus-read|strips": {
+     "n": 30,
+     "books": 30,
+     "both": 15,
+     "a_only": 2,
+     "b_only": 8,
+     "neither": 5
+    },
+    "opus-read|two-read": {
+     "n": 30,
+     "books": 30,
+     "both": 14,
+     "a_only": 3,
+     "b_only": 11,
+     "neither": 2
+    }
+   }
+  }
+ },
+ "contain_candidates": [],
+ "paired_gemini": {
+  "_about": "the same pairs under the Gemini 3.8 Flash-low second judge (not read by build.py)",
+  "print": {
+   "opus-read|strips": {
+    "n": 30,
+    "books": 30,
+    "both": 6,
+    "a_only": 1,
+    "b_only": 6,
+    "neither": 17
+   },
+   "opus-read|two-read": {
+    "n": 30,
+    "books": 30,
+    "both": 6,
+    "a_only": 1,
+    "b_only": 6,
+    "neither": 17
+   }
+  },
+  "manuscript": {
+   "opus-read|strips": {
+    "n": 30,
+    "books": 30,
+    "both": 4,
+    "a_only": 4,
+    "b_only": 2,
+    "neither": 20
+   },
+   "opus-read|two-read": {
+    "n": 30,
+    "books": 30,
+    "both": 1,
+    "a_only": 7,
+    "b_only": 1,
+    "neither": 21
+   }
+  }
+ }
+}

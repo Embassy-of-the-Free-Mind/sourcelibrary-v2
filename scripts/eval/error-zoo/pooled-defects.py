@@ -3,7 +3,10 @@
 # /quality publishes, from a 160-book severity-graded draw: too thin to cut by language AND period on its own).
 """The /quality heat map (#244): defects that change the sense, per 1,000 words, by language × half-century.
 
-Pools the two whole-page random draws of served pages, each judged against the page image:
+Pools two whole-page checks of served pages, each judged against the page image. Only the first is a random draw of
+books. In the second the PAGES are a seeded draw inside each book (frame.selection `random`), but 231 of the 256 books
+of 2026-11-10 came from book-check-priority.mjs (reads x measured risk; v2#8518). Rows written since v3#197 carry
+frame.stratum (labels.mjs `book_stratum`): read a library rate from `uniform` rows only once enough exist.
   - the weekly audit: findings rated `serious` ("a reader would be misled about what the source says"); `moderate`
     ("wrong but recoverable from context") and `minor` are not counted, per the severe-defects standard
     (.claude/docs/quality-statements.md; Derek 2026-11-01);

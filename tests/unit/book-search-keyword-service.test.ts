@@ -16,6 +16,8 @@ const state = vi.hoisted(() => ({
   aggregateCalls: 0,
   serveCalls: [] as Array<Record<string, unknown>>,
   logged: [] as Array<Record<string, unknown>>,
+  /** The pages the service hands back; null = the two default pages. */
+  served: null as Array<Record<string, unknown>> | null,
 }));
 
 const page = (n: number, text: string, score: number) => ({
@@ -41,9 +43,10 @@ vi.mock('@/lib/keyword-search', () => ({
   serveKeywordPages: async (_db: unknown, params: Record<string, unknown>) => {
     state.serveCalls.push(params);
     if (state.serveFails) throw new Error('timeout after 1500 ms');
+    const docs = state.served ?? SERVED;
     return {
-      r: { main: SERVED.map((p) => ({ page_id: p.id, book_id: 'bk', page_number: p.page_number, score: p.searchScore, src: 'main' })), variants: [], counts: null, extra: [], ms: {} },
-      docs: SERVED,
+      r: { main: docs.map((p) => ({ page_id: p.id, book_id: 'bk', page_number: p.page_number, score: p.searchScore, src: 'main' })), variants: [], counts: null, extra: [], ms: {} },
+      docs,
       rollupDegraded: false,
     };
   },
@@ -59,11 +62,11 @@ const LIVE = { id: 'bk', visible: true, pages_count: 40, pages_translated: 40 };
 async function search(q = 'mercury') {
   const { GET } = await import('@/app/api/books/[id]/search/route');
   const res = await GET(new NextRequest(`https://sourcelibrary.org/api/books/bk/search?q=${encodeURIComponent(q)}`), { params: Promise.resolve({ id: 'bk' }) });
-  return res.json() as Promise<{ results: Array<{ pageNumber: number }>; total: number }>;
+  return res.json() as Promise<{ results: Array<{ pageNumber: number; matches: Array<{ field: string; snippet: string }> }>; total: number; absent?: boolean }>;
 }
 
 beforeEach(() => {
-  Object.assign(state, { book: LIVE, mode: 'serve', serveFails: false, aggregateCalls: 0, serveCalls: [], logged: [] });
+  Object.assign(state, { book: LIVE, mode: 'serve', serveFails: false, aggregateCalls: 0, serveCalls: [], logged: [], served: null });
 });
 
 describe('within-book keyword leg: the service for a live book, Atlas otherwise (#2049)', () => {
@@ -111,5 +114,56 @@ describe('within-book keyword leg: the service for a live book, Atlas otherwise 
     expect(state.serveCalls).toHaveLength(0);
     expect(state.aggregateCalls).toBe(2);
     expect(state.logged.every((e) => !('keyword_lane' in (e.filters as Record<string, unknown>)))).toBe(true);
+  });
+});
+
+// An English book's stored "translation" is a model's rewording of the English page and is
+// never served (#7100). The service's pages carry one highlight, the translation's whenever
+// the word is there, so every hit in an English book named withheld text and the page was
+// dropped: on production, 26 November 2026, "atlantis" in New Atlantis listed nothing while
+// 111 pages print it. Fails if a page whose TRANSCRIPTION prints the word is not listed, if
+// it is quoted from the rewording, or if a hit only in the rewording comes back.
+describe('an English book: the page is found in its transcription, not lost with the withheld rewording (#1117)', () => {
+  const ENGLISH = { ...LIVE, language: 'English', translation_state: { english_original: true } };
+  const leaf = (n: number, ocr: string, rewording: string, hit: string) => ({
+    id: `p${n}`, book_id: 'bk', page_number: n, searchScore: 5,
+    ocr: { data: `<language>english</language>\n${ocr}` },
+    translation: { data: rewording },
+    // What synthesizeHighlights makes for this page: the translation first.
+    highlights: [{ path: 'translation.data', texts: [{ type: 'hit', value: hit }] }],
+  });
+
+  it('lists the page, quoting the transcription', async () => {
+    state.book = ENGLISH;
+    state.served = [leaf(9, 'We sailed from Peru, and came at length to the island of Atlantis, as we call it.', 'We set out from Peru and finally reached the island of Atlantis.', 'Atlantis')];
+    const body = await search('atlantis');
+    expect(body.results.map((r) => r.pageNumber)).toEqual([9]);
+    expect(body.results[0].matches.every((m) => m.field === 'ocr')).toBe(true);
+    expect(body.results[0].matches[0].snippet).toContain('came at length to the island of Atlantis');
+    expect(body.absent).toBeUndefined();
+  });
+
+  it('a word only in the rewording is still not on the page', async () => {
+    state.book = ENGLISH;
+    state.served = [leaf(9, 'We sailed from Peru, and came at length to a great island.', 'We set out from Peru and finally reached Atlantis.', 'Atlantis')];
+    const body = await search('atlantis');
+    expect(body.results).toEqual([]);
+  });
+
+  it('a page found by another spelling of a name is quoted where the transcription prints that spelling', async () => {
+    state.book = ENGLISH;
+    state.served = [leaf(9, 'The furnace of Drebelius kept an even heat.', 'The furnace of Drebelius maintained a steady heat.', 'Drebelius')];
+    const body = await search('Drebbel');
+    expect(body.results.map((r) => r.pageNumber)).toEqual([9]);
+    expect(body.results[0].matches[0].field).toBe('ocr');
+    expect(body.results[0].matches[0].snippet).toContain('furnace of Drebelius kept');
+  });
+
+  it('a book in another language keeps its translation hit', async () => {
+    state.book = { ...LIVE, language: 'Latin', translation_state: { english_original: false } };
+    state.served = [{ ...leaf(9, 'Navigavimus e Peruvia ad insulam.', 'We sailed from Peru to the island of Atlantis.', 'Atlantis'), ocr: { data: '<language>latin</language>\nNavigavimus e Peruvia ad insulam.' } }];
+    const body = await search('atlantis');
+    expect(body.results.map((r) => r.pageNumber)).toEqual([9]);
+    expect(body.results[0].matches[0].field).toBe('translation');
   });
 });

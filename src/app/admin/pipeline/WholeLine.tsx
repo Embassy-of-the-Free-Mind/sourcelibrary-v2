@@ -40,6 +40,19 @@ function Cell({ name, children }: { name: string; children: ReactNode }) {
   );
 }
 
+/** Out of date (v3#600), under the stock: a figure, or why there is none. */
+function Stale({ r }: { r: LineRow }) {
+  const st = r.stale;
+  if (!st) return null;
+  if (st.n == null) return <div className="text-[11px]" style={faint}>out of date: not known ({st.why ?? 'no figure'})</div>;
+  return (
+    <div className="text-[11px] leading-snug" title={st.means}>
+      <span className={`font-medium tabular-nums ${st.n > 0 ? 'text-amber-700' : ''}`}>{short(st.n)}</span> out of date ({pct(st.n, st.of)})
+      {st.also?.length ? <span style={faint}> · {st.also.map(a => `${short(a.n)} ${a.label}`).join(' · ')}</span> : null}
+    </div>
+  );
+}
+
 function Done({ r }: { r: LineRow }) {
   if (!r.done) {
     // A flag under the stage name that already gives the reason is not repeated here.
@@ -71,6 +84,7 @@ function Done({ r }: { r: LineRow }) {
       </div>
       <div className="text-[11px]" style={faint}>of {of}</div>
       {alsoLine}
+      <Stale r={r} />
     </div>
   );
 }
@@ -146,7 +160,7 @@ function Runs({ r, now, read }: { r: LineRow; now: Date; read: boolean }) {
         </div>
       ))}
       {r.idle.map(t => <div key={t} className="text-xs leading-snug" style={faint}>{t}</div>)}
-      {none ? <span style={faint}>{r.key === 'done' ? '–' : read ? 'nothing scheduled' : 'not read: a box has not reported'}</span> : null}
+      {none ? <span style={faint}>{r.key === 'complete' ? '–' : read ? 'nothing scheduled' : 'not read: a box has not reported'}</span> : null}
       {r.runners.length ? (
         <details className="text-xs">
           <summary className="cursor-pointer" style={muted}>show {r.runners.length} {r.runners.length === 1 ? 'line' : 'lines'}{off ? ` (${off} off)` : ''}</summary>
@@ -175,6 +189,13 @@ function Headline({ items }: { items: HeadlineItem[] }) {
           </dd>
         </div>
       ))}
+      <div className="contents">
+        <dt className="font-medium" style={primary}>Partly done</dt>
+        <dd className="leading-snug mb-1 md:mb-0" style={secondary}>
+          Every part of every book (text, English, catalogue, summary, chapters, cover, subjects), not just its next step:{' '}
+          <Link className="text-accent-rust hover:underline" href="/admin/pipeline/completeness">book completeness</Link>.
+        </dd>
+      </div>
     </dl>
   );
 }
@@ -257,7 +278,7 @@ export function WholeLine({ line, error }: { line: Line | null; error: string | 
             </details>
           ) : null}
           <p className="text-[11px] mt-3 max-w-4xl leading-snug" style={faint}>
-            Done is counted from the data each night; waiting is the visible books whose next step is that stage, counted daily, so a book waits in one row only.
+            Done is counted from the data each night; out of date, under it, is the books whose output was written before a material share of the English it was written from changed (<code>scripts/lib/enrichment-staleness.mjs</code>; seam edits do not count). Waiting is the visible books whose next step is that stage, counted daily, so a book waits in one row only.
             A box reports a cron line only when its script name matches a stage rule (<code>scripts/maintenance/pipeline-now-push.mjs</code>), and the scheduler&apos;s workers are not cron lines: a stage can be served by something this table cannot see.
             A step that runs inside another job says which; the orchestrator&apos;s run log beside it shows the orchestrator ran, not that the phase had work.
             Stage list: <code>src/lib/pipeline-line.ts</code>.

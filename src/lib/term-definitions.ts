@@ -15,4 +15,5 @@ export {
   splitInlineTermDefinitions,
   readsAsGloss,
   separateTermDefinitions,
+  APPARATUS_HEAD,
 } from '../../scripts/lib/term-definitions.mjs';

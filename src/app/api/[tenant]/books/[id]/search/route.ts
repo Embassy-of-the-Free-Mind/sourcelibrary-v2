@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { NOT_REPEAT_CAPTURE } from '@/lib/page-counts';
 import { getDb } from '@/lib/mongodb';
-import { stripEditorialWrappers } from '@/lib/strip-editorial-wrappers';
+import { pageWordsForSnippet } from '@/lib/strip-editorial-wrappers';
 import { resolveTenantId } from '@/lib/tenant-context';
 import { isBookReadable } from '@/lib/book-access';
 import { logSearchEvent } from '@/lib/search-event-log';
+import { loadRepeatKeepers, foldRepeatHits, mongoFindPagesByIds } from '@/lib/search/repeat-capture-hits';
 
 interface SearchMatch {
   field: 'ocr' | 'translation';
@@ -24,10 +24,11 @@ function escapeRegex(str: string): string {
 
 function generateSnippet(text: string, query: string, contextChars: number = 80): SearchMatch[] {
   const matches: SearchMatch[] = [];
-  // Strip editorial wrappers (<meta>/<summary>/<keywords>/<vocab>) AND remaining
-  // XML tags before searching/slicing — this route previously sliced raw text,
-  // so snippets carried both AI page-descriptions and markup.
-  const cleaned = stripEditorialWrappers(text).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  // Strip editorial wrappers (<meta>/<summary>/<keywords>/<vocab>), the model's own
+  // <note>/<image-desc> commentary (#594) AND remaining XML tags before
+  // searching/slicing — this route previously sliced raw text, so snippets carried
+  // AI page-descriptions, translator glosses and markup.
+  const cleaned = pageWordsForSnippet(text).replace(/\s+/g, ' ').trim();
   const lowerText = cleaned.toLowerCase();
   const lowerQuery = query.toLowerCase();
   const words = lowerQuery.split(/\s+/).filter(w => w.length > 0);
@@ -116,11 +117,12 @@ export async function GET(
     // prefix, so $text + book_id filter scans the entire 420k+ page index.
     const regex = new RegExp(escapeRegex(trimmedQuery), 'i');
 
-    const pages = await db.collection('pages')
+    let pages = await db.collection('pages')
       .find({
         book_id: bookId,
         tenantId,
-        ...NOT_REPEAT_CAPTURE, // a repeat capture's leaf is already a hit (#5056)
+        // Repeat captures (#5056) stay in: below, each answers as the leaf the
+        // reader keeps, which may not print the words itself (#594).
         $or: [
           { 'ocr.data': { $regex: regex } },
           { 'translation.data': { $regex: regex } }
@@ -128,7 +130,9 @@ export async function GET(
       }, {
         projection: {
           id: 1,
+          book_id: 1,
           page_number: 1,
+          repeat_of: 1,
           'ocr.data': 1,
           'translation.data': 1
         }
@@ -136,6 +140,22 @@ export async function GET(
       .sort({ page_number: 1 })
       .limit(50)
       .toArray();
+
+    // A hidden repeat capture is never a hit of its own: it answers as the
+    // leaf the reader keeps, once, with that leaf's own text (#594). Nothing
+    // is read unless a page carries `repeat_of`; if the keeper cannot be
+    // read, the repeat is dropped rather than served.
+    const viaRepeat = new Set<string>();
+    try {
+      const keepers = await loadRepeatKeepers(mongoFindPagesByIds(db), pages);
+      pages = foldRepeatHits(pages, keepers, (p) => p.id as string, (p) => String(p.page_number), (p, k) => {
+        viaRepeat.add(k.id);
+        return { ...p, id: k.id, page_number: k.page_number, repeat_of: undefined, ocr: { data: k.ocr }, translation: { data: k.translation } };
+      }).sort((a, b) => (a.page_number as number) - (b.page_number as number));
+    } catch (err) {
+      console.warn('[tenant-book-search] repeat-capture keeper lookup failed:', err instanceof Error ? err.message : String(err));
+      pages = pages.filter((p) => typeof p.repeat_of !== 'string');
+    }
 
     // Generate results with snippets
     const results: SearchResult[] = [];
@@ -153,6 +173,13 @@ export async function GET(
       if (page.translation?.data) {
         const translationMatches = generateSnippet(page.translation.data, trimmedQuery);
         matches.push(...translationMatches.map(m => ({ ...m, field: 'translation' as const })));
+      }
+
+      // The words were on the hidden capture only: the kept leaf's opening stands in.
+      if (matches.length === 0 && viaRepeat.has(page.id)) {
+        const field = page.translation?.data ? 'translation' as const : 'ocr' as const;
+        const lead = pageWordsForSnippet(page[field]?.data || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+        if (lead) matches.push({ field, snippet: lead, position: 0 });
       }
 
       if (matches.length > 0) {

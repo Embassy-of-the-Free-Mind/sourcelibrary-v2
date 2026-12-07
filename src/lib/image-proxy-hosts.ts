@@ -46,6 +46,10 @@ export const ALLOWED_IMAGE_HOSTS = [
   'uvaerfgoed.nl',                   // UVA heritage collections
   'rijksmuseum.nl',                  // Rijksmuseum
   'dl.ndl.go.jp',                    // National Diet Library Japan
+  'kokusho.nijl.ac.jp',              // NIJL Kokusho Database (#867)
+  'rmda.kulib.kyoto-u.ac.jp',        // Kyoto University RMDA (#867)
+  'kyudb.snu.ac.kr',                 // Kyujanggak, SNU (#867): no Content-Type on its JPEGs, so
+                                     // proxy-only (not in CSP_IMG_HOSTS); sharp decodes by bytes
   'e-rara.ch',                       // Swiss libraries
   'stacks.stanford.edu',             // Parker Library on the Web (CCCC, Cambridge)
   'bl.digirati.io',                  // British Library IIIF (post-2023 host; api.bl.uk is gone)

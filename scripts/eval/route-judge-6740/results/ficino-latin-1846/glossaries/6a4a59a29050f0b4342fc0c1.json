@@ -1,0 +1,99 @@
+{
+ "book_id": "6a4a59a29050f0b4342fc0c1",
+ "page_id": "6a4a59a29050f0b4342fc27c",
+ "title": "Natvrae Sanctvarivm: Qvod Est, Physica Hermetica : In Stvdiosorvm Sincerioris Philosophiae gratiam, ad promovendam naturalium rerum veritatem, methodo perspicua & admirandorum Secretorum in Natvrae abysso latentium philosophica explicatione decenter in undecim libris tractata ; Svb Finem Dvae Appendices ...",
+ "author": "Nolle, Heinrich",
+ "year": 1619,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 0,
+  "chars": 5969,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "virtutem",
+   "concept": "virtue"
+  }
+ ],
+ "terms": [
+  {
+   "la": "balsamus nativus",
+   "en": "innate balsam"
+  },
+  {
+   "la": "alimentum",
+   "en": "food"
+  },
+  {
+   "la": "medicamentum",
+   "en": "medicament"
+  },
+  {
+   "la": "nutrimentum",
+   "en": "nutriment"
+  },
+  {
+   "la": "assimilatio",
+   "en": "assimilation"
+  },
+  {
+   "la": "alteratio",
+   "en": "alteration"
+  },
+  {
+   "la": "virtus",
+   "en": "virtue"
+  },
+  {
+   "la": "diaeta",
+   "en": "regimen"
+  },
+  {
+   "la": "vis",
+   "en": "power"
+  },
+  {
+   "la": "facultas",
+   "en": "faculty"
+  },
+  {
+   "la": "potestas",
+   "en": "capacity"
+  },
+  {
+   "la": "subiectum",
+   "en": "subject"
+  },
+  {
+   "la": "morbus",
+   "en": "disease"
+  },
+  {
+   "la": "alimentaria herba",
+   "en": "alimentary herb"
+  },
+  {
+   "la": "olus",
+   "en": "potherb"
+  },
+  {
+   "la": "fruges",
+   "en": "field crop"
+  },
+  {
+   "la": "frumentum",
+   "en": "grain"
+  },
+  {
+   "la": "legumen",
+   "en": "legume"
+  },
+  {
+   "la": "medicamentaria",
+   "en": "medicinal herb"
+  }
+ ],
+ "at": "2026-12-04T02:05:37.518Z"
+}

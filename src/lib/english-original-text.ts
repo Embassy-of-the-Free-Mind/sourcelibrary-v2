@@ -100,6 +100,38 @@ export function servesTranscriptionInsteadOfTranslation(
   return isEnglishOriginalPage(ocr);
 }
 
+/**
+ * Export formats that print the original and the translation side by side. On an
+ * English leaf the transcription already fills the original column, so the stored
+ * English is simply withheld there; any other format would print the leaf blank.
+ */
+export const BOTH_LANE_EXPORT_FORMATS: ReadonlySet<string> = new Set([
+  'both', 'epub-both', 'epub-bilingual', 'epub-parallel', 'epub-parallel-fxl',
+]);
+
+/**
+ * Apply #7100 to one page of an export, in place. When the stored English must not
+ * be served, a single-lane format (the TXT, EPUB and PDF "English Translation", the
+ * facsimile editions) carries the transcription as the page's English, because it
+ * is the author's English: deleting it left an English book exporting as page
+ * markers only (v3#1021: Mead's Pistis Sophia, 390 of 406 pages blank, 119 words).
+ * A both-lane format drops it, as before, since the original column holds the same text.
+ * Returns true when the page was changed.
+ */
+export function withholdRewordedEnglishForExport(
+  pageDoc: { ocr?: TextField; translation?: (TextField & Record<string, unknown>) | null } & Record<string, unknown>,
+  book: BookLike,
+  format: string,
+): boolean {
+  if (!servesTranscriptionInsteadOfTranslation(pageDoc, book)) return false;
+  if (BOTH_LANE_EXPORT_FORMATS.has(format)) {
+    delete pageDoc.translation;
+  } else {
+    pageDoc.translation = { data: pageDoc.ocr?.data, source: 'transcription', english_original: true };
+  }
+  return true;
+}
+
 /** Overlap at or above which the stored text is a light (spelling) edit — #7100's bins. */
 export const MODERNIZED_SPELLING_MIN_OVERLAP = 0.6;
 

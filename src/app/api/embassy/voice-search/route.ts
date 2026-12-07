@@ -1,10 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { hybridSearch } from '@/lib/search/librarian-search';
 import { getDb } from '@/lib/mongodb';
-import { ObjectId } from 'mongodb';
-import { GLOBAL_SCOPE, matchClip } from '@/lib/tenant-search-scope';
-import { CLIP_URL, clipHeaders } from '@/lib/clip';
-import { stripAnnotations } from '@/lib/semantic-alignment';
+import { executeSearchImages } from '@/lib/embassy/image-search';
+import { stripAnnotationsForSnippet } from '@/lib/semantic-alignment';
 import { logAiUsage } from '@/lib/log-ai-usage';
 import { clientCountry } from '@/lib/client-ip';
 
@@ -36,77 +34,37 @@ type GalleryImage = {
   type?: string;
 };
 
-// Mirrors executeSearchImages() in src/lib/embassy/librarian.ts: CLIP
-// text-to-image first, keyword fallback on gallery_images.
+// Pictures are an extra on this surface: the passages are the answer the agent
+// speaks. The voice client aborts a tool call at 13 s, so a slow picture search
+// must never hold the passages back — past this limit the route answers
+// without pictures (v3#511: it used to hang for 60 s+ and return nothing).
+const IMAGE_DEADLINE_MS = 6000;
+
+// The text Librarian's gallery search (CLIP text-to-image merged with the
+// indexed $text keyword arm), reshaped for the voice UI.
 async function searchImages(query: string): Promise<GalleryImage[]> {
-  const db = await getDb();
-  const clipIds = new Map<string, number>();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const deadline = new Promise<null>((resolve) => { timer = setTimeout(() => resolve(null), IMAGE_DEADLINE_MS); });
   try {
-    const resp = await fetch(`${CLIP_URL}/embed-text`, {
-      method: 'POST',
-      headers: clipHeaders(),
-      body: JSON.stringify({ text: query }),
-      signal: AbortSignal.timeout(5000),
-    });
-    if (resp.ok) {
-      const { embedding } = await resp.json();
-      if (embedding) {
-        // GLOBAL_SCOPE: the Librarian answers for the main site only (see
-        // tenantVisibilityFilter in src/lib/embassy/librarian.ts).
-        const { rows: data } = await matchClip(embedding, { scope: GLOBAL_SCOPE, threshold: 0.2, count: 8 });
-        if (data.length > 0) {
-          for (const match of data) {
-            if (match.source_type === 'gallery_image' && match.id) clipIds.set(match.id, match.similarity);
-          }
-        }
-      }
+    const found = await Promise.race([executeSearchImages(query), deadline]);
+    if (!found) {
+      console.warn(`[voice-search] image search passed ${IMAGE_DEADLINE_MS} ms; answering without pictures`);
+      return [];
     }
-  } catch {
-    // CLIP unavailable — fall through to keyword search.
+    return found.images.map((img) => ({
+      id: img.id,
+      // This UI shows the page the picture is on, as it always has.
+      imageUrl: img.pageImageUrl || img.imageUrl,
+      description: img.description.slice(0, 200),
+      bookTitle: img.bookTitle,
+      bookAuthor: img.bookAuthor,
+      bookSlug: img.bookSlug,
+      pageNumber: img.pageNumber,
+      type: img.type,
+    }));
+  } finally {
+    clearTimeout(timer);
   }
-
-  const projection = {
-    image_url: 1, description: 1, museum_description: 1,
-    book_id: 1, book_title: 1, book_author: 1, book_slug: 1, page_number: 1, type: 1,
-  };
-
-  let images: Record<string, unknown>[] = [];
-  if (clipIds.size > 0) {
-    const ids = [...clipIds.keys()].filter((id) => /^[a-f0-9]{24}$/.test(id)).map((id) => new ObjectId(id));
-    if (ids.length) {
-      images = await db.collection('gallery_images').find({ _id: { $in: ids } }).project(projection).toArray();
-    }
-  }
-  // Keyword fallback whenever CLIP gave us nothing usable (down, or returned
-  // ids that no longer resolve to gallery_images). The original librarian
-  // logic returned [] in that case — this surfaces images far more reliably.
-  if (images.length === 0) {
-    const regex = query.split(/\s+/).map((w) => `(?=.*${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`).join('');
-    images = await db.collection('gallery_images')
-      .find({
-        gallery_quality: { $gte: 0.7 },
-        $or: [
-          { description: { $regex: regex, $options: 'i' } },
-          { museum_description: { $regex: regex, $options: 'i' } },
-          { 'metadata.subjects': { $regex: regex, $options: 'i' } },
-        ],
-      })
-      .sort({ gallery_quality: -1 })
-      .limit(6)
-      .project(projection)
-      .toArray();
-  }
-
-  return images.slice(0, 6).map((img) => ({
-    id: String(img._id),
-    imageUrl: img.image_url as string,
-    description: String(img.museum_description || img.description || '').slice(0, 200),
-    bookTitle: (img.book_title as string) || 'Unknown',
-    bookAuthor: (img.book_author as string) || 'Unknown',
-    bookSlug: img.book_slug as string | undefined,
-    pageNumber: img.page_number as number | undefined,
-    type: img.type as string | undefined,
-  }));
 }
 
 export async function GET(req: NextRequest) {
@@ -137,7 +95,7 @@ export async function GET(req: NextRequest) {
     author: p.bookAuthor,
     slug: p.bookSlug,
     pageNumber: p.page_number,
-    snippet: stripAnnotations(p.text).slice(0, 240),
+    snippet: stripAnnotationsForSnippet(p.text).slice(0, 240),
     thumbnail: coverById.get(p.book_id) || null,
   }));
 

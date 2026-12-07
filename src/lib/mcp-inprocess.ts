@@ -134,6 +134,8 @@ const CACHE_MAX_BODY = 512 * 1024;
 
 const cache = new Map<string, { body: string; expires: number }>();
 const inFlight = new Map<string, Promise<{ body: string; cacheable: boolean }>>();
+/** The routes whose body checks a key's collection scope (keyOutOfScope). */
+const SCOPE_CHECKED_PATH = /^\/books\/[^/?#]+\/(text|quote)$/;
 
 function cacheGet(key: string): string | null {
   const hit = cache.get(key);
@@ -198,7 +200,19 @@ export async function mcpApiGet(path: string, params: URLSearchParams | undefine
 /** The same call, returning the body as text (get_book_text's `format=plain`). */
 export async function mcpApiGetText(path: string, params: URLSearchParams | undefined, caller: McpCaller | undefined): Promise<string> {
   const url = params ? `${API_BASE}${path}?${params}` : `${API_BASE}${path}`;
-  if (!caller || !inProcessEnabled(path)) return overHttp(url);
+  // A key limited to collections (#828) is checked by the route body, as that
+  // caller. Over HTTP the call arrives with no key, so the check cannot run:
+  // refuse the text routes there rather than serve the book unchecked.
+  const scoped = Array.isArray(caller?.identity.apiKeyCollections);
+  if (!caller || !inProcessEnabled(path)) {
+    if (scoped && SCOPE_CHECKED_PATH.test(path)) {
+      throw new Error(`API 403: ${JSON.stringify({ error: 'out_of_scope', message: 'This key is limited to named collections, and that cannot be checked on this path right now. Call /api/books/<id>/text or /quote with the key instead.' })}`);
+    }
+    return overHttp(url);
+  }
+  // And its run is its own: sharing by URL would hand it another caller's
+  // answer for a book outside its scope, or hand that caller its refusal.
+  if (scoped) return (await runInProcess(path, url, caller)).body;
 
   const cached = cacheGet(url);
   if (cached !== null) return cached;

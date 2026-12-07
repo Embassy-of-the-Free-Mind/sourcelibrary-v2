@@ -1,0 +1,2132 @@
+{
+ "_prior_art": "scripts/eval/gemini4-1476 (the #1476 page-read run: its 57 pages and per-page CER per arm, copied here so the set outlives that job's scratch; run1380/ocr-set.json lived only in /root/jobs/gemini4-1476) and scripts/eval/benchmark/*.json (the wave-2 sealed panels: 661+ pages, but their stored reads and runner live off-repo under /root/engine-wave2-6011, so an unattended swap cannot rerun them).",
+ "_doc": "The sealed page-read panel of the automatic model swap (v3 #1599): the 57 test-set-264 pages every #1380/#1476 arm read, with typed references (ref, repo path), the image hash the read must match, and each model's stored read (CER against the reference, usable at the quality-bars floor: 0.15 print, 0.25 manuscript). A candidate is paired page by page against the WITHDRAWN model's stored row. A swap that moves the lanes adds the winner's reads under `stored`, so the next withdrawal has its baseline. flash-low's rows are #1380's (flash_cer in #1476 ocr-scores.jsonl).",
+ "source": "scripts/eval/gemini4-1476/results/ocr-scores.jsonl (2026-12-01) and /root/jobs/gemini4-1476/run1380/ocr-set.json on gex45",
+ "floor": {
+  "print": 0.15,
+  "manuscript": 0.25
+ },
+ "pages": [
+  {
+   "row": "ts264-00c9cdfd8a75",
+   "page_id": "6a3ceebf8642f0445b15e96a",
+   "book_id": "6a3ceebf8642f0445b15e88e",
+   "page_number": 25,
+   "language": "Chinese",
+   "kind": "manuscript",
+   "script": "cjk",
+   "cell": "chinese-flash3/print",
+   "image_sha256": "d349ebd35b4968efdaf53308a6155f00b0c5afb3f06412c5f88d4fe8569e9636",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-00c9cdfd8a75.txt"
+  },
+  {
+   "row": "ts264-00e5693d9aae",
+   "page_id": "6a4e46a4dc886f1f5abb5e05",
+   "book_id": "6a4e46a4dc886f1f5abb5d80",
+   "page_number": 9,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-flash3/print",
+   "image_sha256": "81dbcde5f333641baf6c8105557350d5a7ab5340d4ebeefa70b37e3ea750a421",
+   "ref": "scripts/eval/benchmark/refs/ed-6a4e46a4dc886f1f5abb5d80-p9.txt"
+  },
+  {
+   "row": "ts264-01c5ba8190f4",
+   "page_id": "69920befebe5b0fa6be5d727",
+   "book_id": "69920befebe5b0fa6be5d569",
+   "page_number": 446,
+   "language": "Hebrew",
+   "kind": "print",
+   "script": "hebrew",
+   "cell": "hebrew-flash3/unknown",
+   "image_sha256": "0a1e26e7a11aedfbd32db827028b2d76892512016b584ca4a40993d93c126816",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-01c5ba8190f4.txt"
+  },
+  {
+   "row": "ts264-0449d32ade16",
+   "page_id": "6a42a33fdec0f9e2ecca5a43",
+   "book_id": "6a42a33fdec0f9e2ecca5a38",
+   "page_number": 11,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-flash3/print",
+   "image_sha256": "86b314b5542a4adfaad4e69a1b119ff3f8642a1471d3a101b0a55be847dee179",
+   "ref": "scripts/eval/benchmark/refs/ed-6a42a33fdec0f9e2ecca5a38-p11.txt"
+  },
+  {
+   "row": "ts264-06c88bf78774",
+   "page_id": "6a4a5d1f9050f0b434324a05",
+   "book_id": "6a4a5d1f9050f0b434324995",
+   "page_number": 112,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-blank/print",
+   "image_sha256": "3f6b63434bb46453f38b65bad8c58294def423fe9a744f465a7363e43e1bc718",
+   "ref": "scripts/eval/benchmark/refs/r4l-6a4a5d1f9050f0b434324995-p112.txt"
+  },
+  {
+   "row": "ts264-087432e03277",
+   "page_id": "6a48279d2dd0016448f130bb",
+   "book_id": "6a48279d2dd0016448f12f0f",
+   "page_number": 27,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-lite/print",
+   "image_sha256": "648384d2d7d5d0b2d8245b3dbab4f7cb8621ca63cf6e4930b8a9b9fc83fa3f8e",
+   "ref": "scripts/eval/benchmark/refs/ed-6a48279d2dd0016448f12f0f-p27.txt"
+  },
+  {
+   "row": "ts264-10cf03eb73b0",
+   "page_id": "69ef3d9272c1376fdf2b078a",
+   "book_id": "69ef3d9272c1376fdf2b0629",
+   "page_number": 353,
+   "language": "German",
+   "kind": "print",
+   "script": "latin",
+   "cell": "german-lite/print",
+   "image_sha256": "c0df9fb2627e207fdf58e42db464ae1ecdc80c307459898011a5557c0dd32729",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-10cf03eb73b0.txt"
+  },
+  {
+   "row": "ts264-12b74df6f861",
+   "page_id": "6a3c62e5879008ba7e163f27",
+   "book_id": "6a3c62e5879008ba7e163f0e",
+   "page_number": 25,
+   "language": "Chinese",
+   "kind": "manuscript",
+   "script": "cjk",
+   "cell": "chinese-flash3/print",
+   "image_sha256": "ae8a88520fa8576b603935dfce79742066731931797ee94f322a16a92235b108",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-12b74df6f861.txt"
+  },
+  {
+   "row": "ts264-176e4685f43d",
+   "page_id": "6a48e2591e36bf8015227d17",
+   "book_id": "6a48e2591e36bf8015227d14",
+   "page_number": 3,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-flash3/print",
+   "image_sha256": "aed86b80ea9b3ff212e27547faee03a1c018150d97c3b82f10b9b6a27783aaf8",
+   "ref": "scripts/eval/benchmark/refs/r4l-6a48e2591e36bf8015227d14-p3.txt"
+  },
+  {
+   "row": "ts264-177b30c0a67d",
+   "page_id": "6a3c6ef301fe4f593c1c7ac0",
+   "book_id": "6a3c6ef301fe4f593c1c7aa2",
+   "page_number": 30,
+   "language": "Chinese",
+   "kind": "manuscript",
+   "script": "cjk",
+   "cell": "zh-paddle-dice-lt090/manuscript",
+   "image_sha256": "ba05eb95eb88d4eea0c1f77c64af584299d5412aad7adadf7f1b1942bf7b6955",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-177b30c0a67d.txt"
+  },
+  {
+   "row": "ts264-18e28afaf5ad",
+   "page_id": "6a3c742701fe4f593c1eeba7",
+   "book_id": "6a3c742701fe4f593c1eeb93",
+   "page_number": 20,
+   "language": "Chinese",
+   "kind": "manuscript",
+   "script": "cjk",
+   "cell": "chinese-flash3/print",
+   "image_sha256": "7cdbf6f731709b2f2e1f8d0724a0b91e1b91c24f804a4266700bd40492caecfe",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-18e28afaf5ad.txt"
+  },
+  {
+   "row": "ts264-1ef33bfec16d",
+   "page_id": "6a3c613940c88a541d8eefe8",
+   "book_id": "6a3c613940c88a541d8eef98",
+   "page_number": 80,
+   "language": "Chinese",
+   "kind": "manuscript",
+   "script": "cjk",
+   "cell": "zh-paddle-dice-lt090/manuscript",
+   "image_sha256": "c9414e3d6ca565a6eefaa91d8d1d9c2d0d7ea19ebf5b163e97810d7e4a84ec69",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-1ef33bfec16d.txt"
+  },
+  {
+   "row": "ts264-1ef901619bee",
+   "page_id": "69738b042e123634b98d797f",
+   "book_id": "6970e3599b09d309d780a252",
+   "page_number": 226,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-flash3/unknown",
+   "image_sha256": "a0bfdd14b8711298cc345c5513d4ec2667c03ebb2f4d31cf7e0e365f456d483d",
+   "ref": "scripts/eval/benchmark/refs/r4l-6970e3599b09d309d780a252-p226.txt"
+  },
+  {
+   "row": "ts264-2004112c8607",
+   "page_id": "6a90991fb7feee6e9c427c02",
+   "book_id": "6a90991fb7feee6e9c427bf0",
+   "page_number": 18,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-flash3/print",
+   "image_sha256": "ed6242daf92d7c6fb73a9fc43ab9b625dc3382b078ffe81de04ab32324fcf3d2",
+   "ref": "scripts/eval/benchmark/refs/ed-6a90991fb7feee6e9c427bf0-p18.txt"
+  },
+  {
+   "row": "ts264-20ab2b74db13",
+   "page_id": "6a42777528e9db2e39c1ed04",
+   "book_id": "6a42777528e9db2e39c1ece8",
+   "page_number": 28,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-blank/print",
+   "image_sha256": "4556daa78b2e65b059723e78cf707617cfd37d44052c6205c5309e4d9f0d42c1",
+   "ref": "scripts/eval/benchmark/refs/r4l-6a42777528e9db2e39c1ece8-p28.txt"
+  },
+  {
+   "row": "ts264-21e6c998e393",
+   "page_id": "69aea8301cbf28a363a4eb86",
+   "book_id": "69aea8301cbf28a363a4ea24",
+   "page_number": 146,
+   "language": "French",
+   "kind": "print",
+   "script": "latin",
+   "cell": "french-lite/print",
+   "image_sha256": "957bcf72e9eef7dfc9d698202cd0bc32aa4fb238eb628045a21c83cb8ac6e939",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-21e6c998e393.txt"
+  },
+  {
+   "row": "ts264-22190b9a0b0d",
+   "page_id": "69f758769ec3372579666b58",
+   "book_id": "69c821446c6f3cc53c84aa06",
+   "page_number": 433,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-lite/print",
+   "image_sha256": "ea8e04515a9ccb55b6f80cd512c2222368a4d46fcdcb467bb6a5b50b52ef1fb5",
+   "ref": "scripts/eval/benchmark/refs/ed-69c821446c6f3cc53c84aa06-p433.txt"
+  },
+  {
+   "row": "ts264-2453dda984ac",
+   "page_id": "6a3cf00d8642f0445b162132",
+   "book_id": "6a3cf00d8642f0445b1620c8",
+   "page_number": 106,
+   "language": "Chinese",
+   "kind": "manuscript",
+   "script": "cjk",
+   "cell": "zh-frame-6871/manuscript",
+   "image_sha256": "6a66e2a1ce5e2f809ff976842418adcf39036e711fea9ab06ab3f9fdb39d9787",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-2453dda984ac.txt"
+  },
+  {
+   "row": "ts264-277db0e3d80e",
+   "page_id": "6a3cb72a3dce6cfad7486980",
+   "book_id": "6a3cb72a3dce6cfad7486849",
+   "page_number": 16,
+   "language": "Chinese",
+   "kind": "manuscript",
+   "script": "cjk",
+   "cell": "chinese-flash3/print",
+   "image_sha256": "3804550fe21cdabde5acb1aad92221feba80ad0fd2d17710d948f124d1d0b16b",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-277db0e3d80e.txt"
+  },
+  {
+   "row": "ts264-2df8514f70bb",
+   "page_id": "69aff350c83500af1dbf71d0",
+   "book_id": "69aff350c83500af1dbf7002",
+   "page_number": 462,
+   "language": "Greek",
+   "kind": "print",
+   "script": "greek",
+   "cell": "greek-flash3/print",
+   "image_sha256": "3f0d9afb8d05c9b2ff71f65f92a6e86bb280f02d047df029704422c88790cd78",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-2df8514f70bb.txt"
+  },
+  {
+   "row": "ts264-324c18bdccba",
+   "page_id": "6a503c772f6539fb38937da1",
+   "book_id": "6a503c772f6539fb38937d92",
+   "page_number": 15,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-flash3/print",
+   "image_sha256": "4e729688ca3ce2f23b64fb5b0c65396bee06c999a067c9496635a00ec2470d66",
+   "ref": "scripts/eval/benchmark/refs/ed-6a503c772f6539fb38937d92-p15.txt"
+  },
+  {
+   "row": "ts264-338bd31905be",
+   "page_id": "6a90b8fdfea824c806828336",
+   "book_id": "6a90b8fdfea824c8068281d6",
+   "page_number": 328,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-lite/print",
+   "image_sha256": "880562b2f92512587ac972278a26dc4c795a24c842dfd8ec48986f1412e11bd3",
+   "ref": "scripts/eval/benchmark/refs/r4l-6a90b8fdfea824c8068281d6-p328.txt"
+  },
+  {
+   "row": "ts264-355ab6faa02d",
+   "page_id": "6a3c6bcf39b4508b04e4645d",
+   "book_id": "6a3c6bcf39b4508b04e4640e",
+   "page_number": 79,
+   "language": "Chinese",
+   "kind": "manuscript",
+   "script": "cjk",
+   "cell": "zh-paddle-dice-lt090/manuscript",
+   "image_sha256": "f7118875d03afa65d29cbcf278f3be258795bf32e8c85958e64ab091f97c8229",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-355ab6faa02d.txt"
+  },
+  {
+   "row": "ts264-3e7321e0f3e4",
+   "page_id": "69b64f1818b87551bfc90863",
+   "book_id": "69b64f1818b87551bfc907fb",
+   "page_number": 104,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-blank/print",
+   "image_sha256": "6eebc427cae8878c07621138fec960d8e8340979b9d73af410e2c9dd398f72df",
+   "ref": "scripts/eval/benchmark/refs/r4l-69b64f1818b87551bfc907fb-p104.txt"
+  },
+  {
+   "row": "ts264-43c8659d296d",
+   "page_id": "69b009c6c42435fcd0cf97e1",
+   "book_id": "69b009c5c42435fcd0cf96c8",
+   "page_number": 281,
+   "language": "Greek",
+   "kind": "print",
+   "script": "greek",
+   "cell": "greek-flash3/print",
+   "image_sha256": "f88fc5d1b6675297fc2bd611948afd404cf654d191b0642c48b22de0fe1180a0",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-43c8659d296d.txt"
+  },
+  {
+   "row": "ts264-4542129000ae",
+   "page_id": "6a50ed6fc39423579e0cd760",
+   "book_id": "6a50ed6dc39423579e0cd6c6",
+   "page_number": 135,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-blank/print",
+   "image_sha256": "5d28c5ffbc341520aa5e7dc8c109847a48bfa7b7616feba8577184dcfe0ba172",
+   "ref": "scripts/eval/benchmark/refs/r4l-6a50ed6dc39423579e0cd6c6-p135.txt"
+  },
+  {
+   "row": "ts264-474603a6edbe",
+   "page_id": "6a437b6257a09c2c0fcb48e1",
+   "book_id": "6a437b6257a09c2c0fcb48d7",
+   "page_number": 10,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-flash3/print",
+   "image_sha256": "57aaf4de9e434693f0ab75a2c9f97e29de36ee45841eb361d3562105f27296b1",
+   "ref": "scripts/eval/benchmark/refs/ed-6a437b6257a09c2c0fcb48d7-p10.txt"
+  },
+  {
+   "row": "ts264-4dda0e212330",
+   "page_id": "6a089ba1cb70c5c62b7a9aa9",
+   "book_id": "6a089ba1cb70c5c62b7a9a48",
+   "page_number": 97,
+   "language": "Greek",
+   "kind": "print",
+   "script": "greek",
+   "cell": "greek-lite/print",
+   "image_sha256": "001765f80754502d0de3c9c4704680458a504c27bce737b2dadbf75bb78f31cf",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-4dda0e212330.txt"
+  },
+  {
+   "row": "ts264-50d837a9e81a",
+   "page_id": "6a90658feb8fb726ee3b44a5",
+   "book_id": "6a90658feb8fb726ee3b3f2a",
+   "page_number": 207,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-blank/print",
+   "image_sha256": "aac8b66c6ff24f684070271e21bf2e1f1883ede19899be719d5d2838b09496a1",
+   "ref": "scripts/eval/benchmark/refs/r4l-6a90658feb8fb726ee3b3f2a-p207.txt"
+  },
+  {
+   "row": "ts264-54be039ae146",
+   "page_id": "6a3c5f8e879008ba7e155f50",
+   "book_id": "6a3c5f8e879008ba7e155f3b",
+   "page_number": 21,
+   "language": "Chinese",
+   "kind": "manuscript",
+   "script": "cjk",
+   "cell": "chinese-flash3/print",
+   "image_sha256": "cf3a45192885698537cd12cf65ddbad9882d46ab156a5396466a7edbf51e4988",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-54be039ae146.txt"
+  },
+  {
+   "row": "ts264-5909f128ea40",
+   "page_id": "6a50496478825bd7fdd85341",
+   "book_id": "6a50496478825bd7fdd8515a",
+   "page_number": 487,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-blank/print",
+   "image_sha256": "eb9e0c27e07c0a431ad94de72a86913dc5835da954640fbbad1d720409fc4bf5",
+   "ref": "scripts/eval/benchmark/refs/r4l-6a50496478825bd7fdd8515a-p487.txt"
+  },
+  {
+   "row": "ts264-5b49766963c5",
+   "page_id": "6a3c630d879008ba7e16576e",
+   "book_id": "6a3c630d879008ba7e165757",
+   "page_number": 23,
+   "language": "Chinese",
+   "kind": "manuscript",
+   "script": "cjk",
+   "cell": "chinese-flash3/print",
+   "image_sha256": "73c3c742ad5f64028476c8eb75bec19af4842c1ad558b924bb90625b91a4494d",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-5b49766963c5.txt"
+  },
+  {
+   "row": "ts264-5dcd52e713bc",
+   "page_id": "6a42aecb5207af7c42f53407",
+   "book_id": "6a42aecb5207af7c42f5333c",
+   "page_number": 20,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-blank/print",
+   "image_sha256": "465f2f4606271af84a0f6f9fabc5c48403e3d6c53b147312d6d1912072121600",
+   "ref": "scripts/eval/benchmark/refs/r4l-6a42aecb5207af7c42f5333c-p20.txt"
+  },
+  {
+   "row": "ts264-617bfa34aad5",
+   "page_id": "6a48d783df05f7ea342b73ac",
+   "book_id": "6a48d782df05f7ea342b7309",
+   "page_number": 161,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-blank/print",
+   "image_sha256": "930b09ea2568e29f3d54b19f783251bf23dd101740fec25bc32b0df730874aed",
+   "ref": "scripts/eval/benchmark/refs/r4l-6a48d782df05f7ea342b7309-p161.txt"
+  },
+  {
+   "row": "ts264-66562c79255f",
+   "page_id": "6953e4fa77f38f6761bef211",
+   "book_id": "6953e4fa77f38f6761bef1dc",
+   "page_number": 53,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-flash3/print",
+   "image_sha256": "af6ee7c2560eb64abaa6d672fe9ff37d9ce77714b4d7778c2b3a286f39021321",
+   "ref": "scripts/eval/benchmark/refs/ed-6953e4fa77f38f6761bef1dc-p53.txt"
+  },
+  {
+   "row": "ts264-7459191d9468",
+   "page_id": "6a3ced3e4701a906f10de9f8",
+   "book_id": "6a3ced3e4701a906f10de9c9",
+   "page_number": 47,
+   "language": "Chinese",
+   "kind": "manuscript",
+   "script": "cjk",
+   "cell": "zh-paddle-dice-lt090/manuscript",
+   "image_sha256": "bd257e4c255076bff18053fcfda351a165f7c417883e584985f7d81a7a2e0d2c",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-7459191d9468.txt"
+  },
+  {
+   "row": "ts264-7773ef22bf87",
+   "page_id": "69de1c81d10d4b0d3f6f2bcb",
+   "book_id": "69de1c81d10d4b0d3f6f2b2e",
+   "page_number": 157,
+   "language": "French",
+   "kind": "print",
+   "script": "latin",
+   "cell": "french-lite/print",
+   "image_sha256": "64710ee5ca0fe670d86ee7fae9a10ae14335f0551ca11408afb4aa21759c83c4",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-7773ef22bf87.txt"
+  },
+  {
+   "row": "ts264-7ed07867a6cf",
+   "page_id": "6a425634dfbbb4d07aa5383d",
+   "book_id": "6a425634dfbbb4d07aa5382e",
+   "page_number": 15,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-flash3/print",
+   "image_sha256": "a54850e77c223b37013069345f83a7c5dfe760248a04815d2edfe35957be307d",
+   "ref": "scripts/eval/benchmark/refs/ed-6a425634dfbbb4d07aa5382e-p15.txt"
+  },
+  {
+   "row": "ts264-7fbd7bc30055",
+   "page_id": "6a43001a4e06bc233ecf5f06",
+   "book_id": "6a43001a4e06bc233ecf5ef6",
+   "page_number": 16,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-flash3/print",
+   "image_sha256": "93c8b56b9a7164eb1a49c1882eade915258b6b3cccdfb57b62ae808b6472c3ab",
+   "ref": "scripts/eval/benchmark/refs/ed-6a43001a4e06bc233ecf5ef6-p16.txt"
+  },
+  {
+   "row": "ts264-8632d7942556",
+   "page_id": "69afe1c02aed98f61157f7f9",
+   "book_id": "69afe1b02aed98f61157f6f6",
+   "page_number": 258,
+   "language": "German",
+   "kind": "print",
+   "script": "latin",
+   "cell": "german-flash3/unknown",
+   "image_sha256": "3017e27120b510928775ab6eeb1485fd2e6576782431bf89f4c12a3ecfabd5b4",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-8632d7942556.txt"
+  },
+  {
+   "row": "ts264-8bd030ef2ff9",
+   "page_id": "69b21ee5a66227125eb064a4",
+   "book_id": "69b21ee5a66227125eb0647e",
+   "page_number": 38,
+   "language": "Greek",
+   "kind": "print",
+   "script": "greek",
+   "cell": "greek-flash3/unknown",
+   "image_sha256": "544c23b30003bc73644656621afea0434edc66da10ab737b246f1a4b69df1867",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-8bd030ef2ff9.txt"
+  },
+  {
+   "row": "ts264-8c65f3615c6d",
+   "page_id": "6a3cec1f8642f0445b159bee",
+   "book_id": "6a3cec1f8642f0445b159ada",
+   "page_number": 104,
+   "language": "Chinese",
+   "kind": "manuscript",
+   "script": "cjk",
+   "cell": "chinese-flash3/print",
+   "image_sha256": "ce9de12f8094a1718b2a1b0a3a7b966ac5f9aa824d14d66f5f9daa2c2875cea0",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-8c65f3615c6d.txt"
+  },
+  {
+   "row": "ts264-929f8b1c438a",
+   "page_id": "697a870d315c18b00451f1b0",
+   "book_id": "697a8014e680cef7cedae395",
+   "page_number": 31,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-flash3/print",
+   "image_sha256": "915c2b894f7e28a45edfbcc070063d704dbb6421bdf483d2a1ff7b362d374837",
+   "ref": "scripts/eval/benchmark/refs/ed-697a8014e680cef7cedae395-p31.txt"
+  },
+  {
+   "row": "ts264-9540aa150009",
+   "page_id": "69b6766cb3f4fc04415c2f86",
+   "book_id": "69b6766cb3f4fc04415c2bba",
+   "page_number": 972,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-blank/print",
+   "image_sha256": null,
+   "ref": "scripts/eval/benchmark/refs/r4l-69b6766cb3f4fc04415c2bba-p972.txt"
+  },
+  {
+   "row": "ts264-9632a5b79dc6",
+   "page_id": "6a432b2ae797132cc665b26a",
+   "book_id": "6a432b29e797132cc665b266",
+   "page_number": 4,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-flash3/print",
+   "image_sha256": "68e9f5ae45f6a779386b7be802b194aeff0d8ed524f7effc81a6c7f8f005ff58",
+   "ref": "scripts/eval/benchmark/refs/r4l-6a432b29e797132cc665b266-p4.txt"
+  },
+  {
+   "row": "ts264-a24d98711bfd",
+   "page_id": "6a3cbffaf9474f825c16cf33",
+   "book_id": "6a3cbffaf9474f825c16cf0f",
+   "page_number": 36,
+   "language": "Chinese",
+   "kind": "manuscript",
+   "script": "cjk",
+   "cell": "zh-paddle-dice-lt090/manuscript",
+   "image_sha256": "bd76d80af072a5fd8b00c5ad44d1a936fad8b67e27e542df48ac40b15a23b672",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-a24d98711bfd.txt"
+  },
+  {
+   "row": "ts264-b33def15b95d",
+   "page_id": "69b637a31c1c21a3738330d2",
+   "book_id": "69b637a31c1c21a3738330ae",
+   "page_number": 36,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-blank/print",
+   "image_sha256": "db2610b274bac3822e70f83fdaa4c4bce533ff11c59fa748a7eb1cb026f7689b",
+   "ref": "scripts/eval/benchmark/refs/r4l-69b637a31c1c21a3738330ae-p36.txt"
+  },
+  {
+   "row": "ts264-bb141fdd73e3",
+   "page_id": "6a3c75f401fe4f593c1f7ddc",
+   "book_id": "6a3c75f401fe4f593c1f7d2d",
+   "page_number": 175,
+   "language": "Chinese",
+   "kind": "manuscript",
+   "script": "cjk",
+   "cell": "zh-frame-6871/manuscript",
+   "image_sha256": "07b6e66e8b466e2470c1330808efcdc8beacd301d4fd4f13bf336919c97ef6df",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-bb141fdd73e3.txt"
+  },
+  {
+   "row": "ts264-d6d26aa5f3fd",
+   "page_id": "69e41f03d0364cb0bcf79f84",
+   "book_id": "69e41f03d0364cb0bcf79e41",
+   "page_number": 323,
+   "language": "French",
+   "kind": "print",
+   "script": "latin",
+   "cell": "french-lite/print",
+   "image_sha256": "6a2cbb1e70d50e977dd9e3fe9f88de7149a26c856823b85c7dac54302d523ca4",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-d6d26aa5f3fd.txt"
+  },
+  {
+   "row": "ts264-da58d3b8cd0e",
+   "page_id": "6a463e29b000203b37d3e83f",
+   "book_id": "6a463e29b000203b37d3e7b5",
+   "page_number": 138,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-blank/print",
+   "image_sha256": "52ce7db444082b6c76495b9e15daa0ff923f36e3057ad4bd61855292ea72fdfb",
+   "ref": "scripts/eval/benchmark/refs/r4l-6a463e29b000203b37d3e7b5-p138.txt"
+  },
+  {
+   "row": "ts264-dcc75d48d60f",
+   "page_id": "6a8ee24a90f5a0e4155eb5e5",
+   "book_id": "6a8ee24a90f5a0e4155eb4af",
+   "page_number": 310,
+   "language": "English",
+   "kind": "print",
+   "script": "latin",
+   "cell": "english-blank-pre1800/unknown",
+   "image_sha256": "e13a464acd993916f670a58cc5280681295b20e0695b9c2561b995fc673e765b",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-dcc75d48d60f.txt"
+  },
+  {
+   "row": "ts264-dccf701fcf8e",
+   "page_id": "6a26beae0e247ebad6de8624",
+   "book_id": "6a26beae0e247ebad6de8612",
+   "page_number": 18,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-flash3/print",
+   "image_sha256": "fd7d2afd9ad1f846ab3176fd413340c660655a11c799a58ab3a7c4ed4a529dae",
+   "ref": "scripts/eval/benchmark/refs/ed-6a26beae0e247ebad6de8612-p18.txt"
+  },
+  {
+   "row": "ts264-dd509682573f",
+   "page_id": "69942e44d607f8e57e4b8034",
+   "book_id": "69942e44d607f8e57e4b7fb3",
+   "page_number": 129,
+   "language": "Greek",
+   "kind": "print",
+   "script": "greek",
+   "cell": "greek-flash3/print",
+   "image_sha256": "7c78c9380e13546e296f8d8aa891ebd1ffe330cd57d0d1c3d3062cdf5cf132c7",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-dd509682573f.txt"
+  },
+  {
+   "row": "ts264-ec9ea4c601a9",
+   "page_id": "69de11fa86e6d59321ba217b",
+   "book_id": "69de11fa86e6d59321ba213d",
+   "page_number": 62,
+   "language": "Italian",
+   "kind": "print",
+   "script": "latin",
+   "cell": "italian-lite/print",
+   "image_sha256": "0530ec48fcfb5f8d343b31b9ad6c554224486a1738f58958e49708622a35edeb",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-ec9ea4c601a9.txt"
+  },
+  {
+   "row": "ts264-ecbb1b15d4a2",
+   "page_id": "6a3c669339b4508b04e3657c",
+   "book_id": "6a3c669339b4508b04e36542",
+   "page_number": 58,
+   "language": "Chinese",
+   "kind": "manuscript",
+   "script": "cjk",
+   "cell": "zh-paddle-dice-lt090/manuscript",
+   "image_sha256": "63ca39c261ba7317c44aac2f8bfada6ecbcbae5de09b662cbf1d6523e2695170",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-ecbb1b15d4a2.txt"
+  },
+  {
+   "row": "ts264-ed0133d74d19",
+   "page_id": "69ac83ddf37088db51918509",
+   "book_id": "69ac83ddf37088db519184d5",
+   "page_number": 52,
+   "language": "Latin",
+   "kind": "print",
+   "script": "latin",
+   "cell": "latin-flash3/unknown",
+   "image_sha256": "4b0c98deed81d4b5972a85c51c434b5cf578c70d8c940a424cb370a14bf57b63",
+   "ref": "scripts/eval/benchmark/refs/r4l-69ac83ddf37088db519184d5-p52.txt"
+  },
+  {
+   "row": "ts264-fbea89e8ed0c",
+   "page_id": "69d13d761c2a66dc094b17cd",
+   "book_id": "69d13d751c2a66dc094b168d",
+   "page_number": 320,
+   "language": "Greek",
+   "kind": "print",
+   "script": "greek",
+   "cell": "greek-flash3/print",
+   "image_sha256": "4664f3ef7c0056e234d36979b6f34c9f678753b59a75717f6d8437c0586efa5c",
+   "ref": "scripts/eval/dataset/test-set-264/refs/ts264-fbea89e8ed0c.txt"
+  }
+ ],
+ "stored": {
+  "gemini-4-neon-low": {
+   "69ef3d9272c1376fdf2b078a": {
+    "cer": 0.0415,
+    "usable": true,
+    "read": true
+   },
+   "6a089ba1cb70c5c62b7a9aa9": {
+    "cer": 0.0156,
+    "usable": true,
+    "read": true
+   },
+   "69d13d761c2a66dc094b17cd": {
+    "cer": 0.1503,
+    "usable": false,
+    "read": true
+   },
+   "69de1c81d10d4b0d3f6f2bcb": {
+    "cer": 0.0138,
+    "usable": true,
+    "read": true
+   },
+   "69b21ee5a66227125eb064a4": {
+    "cer": 0.0047,
+    "usable": true,
+    "read": true
+   },
+   "69942e44d607f8e57e4b8034": {
+    "cer": 0.0031,
+    "usable": true,
+    "read": true
+   },
+   "69920befebe5b0fa6be5d727": {
+    "cer": 0.0118,
+    "usable": true,
+    "read": true
+   },
+   "69aea8301cbf28a363a4eb86": {
+    "cer": 0.0284,
+    "usable": true,
+    "read": true
+   },
+   "69afe1c02aed98f61157f7f9": {
+    "cer": 0.0322,
+    "usable": true,
+    "read": true
+   },
+   "69aff350c83500af1dbf71d0": {
+    "cer": 0.0816,
+    "usable": true,
+    "read": true
+   },
+   "69b009c6c42435fcd0cf97e1": {
+    "cer": 0.04,
+    "usable": true,
+    "read": true
+   },
+   "69de11fa86e6d59321ba217b": {
+    "cer": 0.0211,
+    "usable": true,
+    "read": true
+   },
+   "6a8ee24a90f5a0e4155eb5e5": {
+    "cer": 0.0262,
+    "usable": true,
+    "read": true
+   },
+   "69e41f03d0364cb0bcf79f84": {
+    "cer": 0.0117,
+    "usable": true,
+    "read": true
+   },
+   "6a3c5f8e879008ba7e155f50": {
+    "cer": 0.2375,
+    "usable": true,
+    "read": true
+   },
+   "6a3c6ef301fe4f593c1c7ac0": {
+    "cer": 0.4409,
+    "usable": false,
+    "read": true
+   },
+   "6a3c75f401fe4f593c1f7ddc": {
+    "cer": 0.1698,
+    "usable": true,
+    "read": true
+   },
+   "6a3cec1f8642f0445b159bee": {
+    "cer": 0.3245,
+    "usable": false,
+    "read": true
+   },
+   "6a3c62e5879008ba7e163f27": {
+    "cer": 0.2454,
+    "usable": true,
+    "read": true
+   },
+   "6a3c630d879008ba7e16576e": {
+    "cer": 0.3187,
+    "usable": false,
+    "read": true
+   },
+   "6a3cf00d8642f0445b162132": {
+    "cer": 0.6554,
+    "usable": false,
+    "read": true
+   },
+   "6a3c669339b4508b04e3657c": {
+    "cer": 0.2857,
+    "usable": false,
+    "read": true
+   },
+   "6a3c742701fe4f593c1eeba7": {
+    "cer": 0.2222,
+    "usable": true,
+    "read": true
+   },
+   "6a3ced3e4701a906f10de9f8": {
+    "cer": 0.3478,
+    "usable": false,
+    "read": true
+   },
+   "6a3c613940c88a541d8eefe8": {
+    "cer": 0.3109,
+    "usable": false,
+    "read": true
+   },
+   "6a3cb72a3dce6cfad7486980": {
+    "cer": 0.2199,
+    "usable": true,
+    "read": true
+   },
+   "6a3c6bcf39b4508b04e4645d": {
+    "cer": 0.5949,
+    "usable": false,
+    "read": true
+   },
+   "6a3cbffaf9474f825c16cf33": {
+    "cer": 0.3609,
+    "usable": false,
+    "read": true
+   },
+   "6a3ceebf8642f0445b15e96a": {
+    "cer": 0.161,
+    "usable": true,
+    "read": true
+   },
+   "6a437b6257a09c2c0fcb48e1": {
+    "cer": 0.1935,
+    "usable": false,
+    "read": true
+   },
+   "69b64f1818b87551bfc90863": {
+    "cer": 0.0626,
+    "usable": true,
+    "read": true
+   },
+   "6a48d783df05f7ea342b73ac": {
+    "cer": 0.0756,
+    "usable": true,
+    "read": true
+   },
+   "69b637a31c1c21a3738330d2": {
+    "cer": 0.1104,
+    "usable": true,
+    "read": true
+   },
+   "6a48e2591e36bf8015227d17": {
+    "cer": 0.0348,
+    "usable": true,
+    "read": true
+   },
+   "6a50ed6fc39423579e0cd760": {
+    "cer": 0.0701,
+    "usable": true,
+    "read": true
+   },
+   "6a42a33fdec0f9e2ecca5a43": {
+    "cer": 0.0473,
+    "usable": true,
+    "read": true
+   },
+   "697a870d315c18b00451f1b0": {
+    "cer": 0.0703,
+    "usable": true,
+    "read": true
+   },
+   "6a90658feb8fb726ee3b44a5": {
+    "cer": 0.0726,
+    "usable": true,
+    "read": true
+   },
+   "6a48279d2dd0016448f130bb": {
+    "cer": 0.032,
+    "usable": true,
+    "read": true
+   },
+   "6a90b8fdfea824c806828336": {
+    "cer": 0.0462,
+    "usable": true,
+    "read": true
+   },
+   "6a42777528e9db2e39c1ed04": {
+    "cer": 0.0799,
+    "usable": true,
+    "read": true
+   },
+   "6a432b2ae797132cc665b26a": {
+    "cer": 0.0943,
+    "usable": true,
+    "read": true
+   },
+   "69f758769ec3372579666b58": {
+    "cer": 0.089,
+    "usable": true,
+    "read": true
+   },
+   "6a4a5d1f9050f0b434324a05": {
+    "cer": 0.0371,
+    "usable": true,
+    "read": true
+   },
+   "6a463e29b000203b37d3e83f": {
+    "cer": 0.0595,
+    "usable": true,
+    "read": true
+   },
+   "6a425634dfbbb4d07aa5383d": {
+    "cer": 0.108,
+    "usable": true,
+    "read": true
+   },
+   "6953e4fa77f38f6761bef211": {
+    "cer": 0.0286,
+    "usable": true,
+    "read": true
+   },
+   "69b6766cb3f4fc04415c2f86": {
+    "cer": 0.1211,
+    "usable": true,
+    "read": true
+   },
+   "6a4e46a4dc886f1f5abb5e05": {
+    "cer": 1,
+    "usable": false,
+    "read": false
+   },
+   "6a26beae0e247ebad6de8624": {
+    "cer": 0.0952,
+    "usable": true,
+    "read": true
+   },
+   "6a90991fb7feee6e9c427c02": {
+    "cer": 0.067,
+    "usable": true,
+    "read": true
+   },
+   "69738b042e123634b98d797f": {
+    "cer": 0.08,
+    "usable": true,
+    "read": true
+   },
+   "69ac83ddf37088db51918509": {
+    "cer": 0.0362,
+    "usable": true,
+    "read": true
+   },
+   "6a503c772f6539fb38937da1": {
+    "cer": 0.2285,
+    "usable": false,
+    "read": true
+   },
+   "6a42aecb5207af7c42f53407": {
+    "cer": 0.1566,
+    "usable": false,
+    "read": true
+   },
+   "6a50496478825bd7fdd85341": {
+    "cer": 0.1126,
+    "usable": true,
+    "read": true
+   },
+   "6a43001a4e06bc233ecf5f06": {
+    "cer": 0.0981,
+    "usable": true,
+    "read": true
+   }
+  },
+  "gemini-4-neon-medium": {
+   "69ef3d9272c1376fdf2b078a": {
+    "cer": 0.0415,
+    "usable": true,
+    "read": true
+   },
+   "6a089ba1cb70c5c62b7a9aa9": {
+    "cer": 0.0119,
+    "usable": true,
+    "read": true
+   },
+   "69d13d761c2a66dc094b17cd": {
+    "cer": 0.1596,
+    "usable": false,
+    "read": true
+   },
+   "69de1c81d10d4b0d3f6f2bcb": {
+    "cer": 0.0161,
+    "usable": true,
+    "read": true
+   },
+   "69b21ee5a66227125eb064a4": {
+    "cer": 0.0057,
+    "usable": true,
+    "read": true
+   },
+   "69942e44d607f8e57e4b8034": {
+    "cer": 0.0031,
+    "usable": true,
+    "read": true
+   },
+   "69920befebe5b0fa6be5d727": {
+    "cer": 0.0135,
+    "usable": true,
+    "read": true
+   },
+   "69aea8301cbf28a363a4eb86": {
+    "cer": 0.0284,
+    "usable": true,
+    "read": true
+   },
+   "69afe1c02aed98f61157f7f9": {
+    "cer": 0.0322,
+    "usable": true,
+    "read": true
+   },
+   "69aff350c83500af1dbf71d0": {
+    "cer": 0.0816,
+    "usable": true,
+    "read": true
+   },
+   "69b009c6c42435fcd0cf97e1": {
+    "cer": 0.04,
+    "usable": true,
+    "read": true
+   },
+   "69de11fa86e6d59321ba217b": {
+    "cer": 0.0211,
+    "usable": true,
+    "read": true
+   },
+   "6a8ee24a90f5a0e4155eb5e5": {
+    "cer": 0.0292,
+    "usable": true,
+    "read": true
+   },
+   "69e41f03d0364cb0bcf79f84": {
+    "cer": 0.0117,
+    "usable": true,
+    "read": true
+   },
+   "6a3c5f8e879008ba7e155f50": {
+    "cer": 0.3125,
+    "usable": false,
+    "read": true
+   },
+   "6a3c6ef301fe4f593c1c7ac0": {
+    "cer": 0.4624,
+    "usable": false,
+    "read": true
+   },
+   "6a3c75f401fe4f593c1f7ddc": {
+    "cer": 0.1887,
+    "usable": true,
+    "read": true
+   },
+   "6a3cec1f8642f0445b159bee": {
+    "cer": 0.3907,
+    "usable": false,
+    "read": true
+   },
+   "6a3c62e5879008ba7e163f27": {
+    "cer": 0.3298,
+    "usable": false,
+    "read": true
+   },
+   "6a3c630d879008ba7e16576e": {
+    "cer": 0.3187,
+    "usable": false,
+    "read": true
+   },
+   "6a3cf00d8642f0445b162132": {
+    "cer": 0.7027,
+    "usable": false,
+    "read": true
+   },
+   "6a3c669339b4508b04e3657c": {
+    "cer": 0.2727,
+    "usable": false,
+    "read": true
+   },
+   "6a3c742701fe4f593c1eeba7": {
+    "cer": 0.2745,
+    "usable": false,
+    "read": true
+   },
+   "6a3ced3e4701a906f10de9f8": {
+    "cer": 0.3665,
+    "usable": false,
+    "read": true
+   },
+   "6a3c613940c88a541d8eefe8": {
+    "cer": 0.3184,
+    "usable": false,
+    "read": true
+   },
+   "6a3cb72a3dce6cfad7486980": {
+    "cer": 0.2482,
+    "usable": true,
+    "read": true
+   },
+   "6a3c6bcf39b4508b04e4645d": {
+    "cer": 0.5823,
+    "usable": false,
+    "read": true
+   },
+   "6a3cbffaf9474f825c16cf33": {
+    "cer": 0.3609,
+    "usable": false,
+    "read": true
+   },
+   "6a3ceebf8642f0445b15e96a": {
+    "cer": 0.2172,
+    "usable": true,
+    "read": true
+   },
+   "6a437b6257a09c2c0fcb48e1": {
+    "cer": 0.1935,
+    "usable": false,
+    "read": true
+   },
+   "69b64f1818b87551bfc90863": {
+    "cer": 0.0626,
+    "usable": true,
+    "read": true
+   },
+   "6a48d783df05f7ea342b73ac": {
+    "cer": 0.0756,
+    "usable": true,
+    "read": true
+   },
+   "69b637a31c1c21a3738330d2": {
+    "cer": 0.1104,
+    "usable": true,
+    "read": true
+   },
+   "6a48e2591e36bf8015227d17": {
+    "cer": 0.0348,
+    "usable": true,
+    "read": true
+   },
+   "6a50ed6fc39423579e0cd760": {
+    "cer": 0.0762,
+    "usable": true,
+    "read": true
+   },
+   "6a42a33fdec0f9e2ecca5a43": {
+    "cer": 0.0473,
+    "usable": true,
+    "read": true
+   },
+   "697a870d315c18b00451f1b0": {
+    "cer": 0.9978,
+    "usable": false,
+    "read": true
+   },
+   "6a90658feb8fb726ee3b44a5": {
+    "cer": 0.0726,
+    "usable": true,
+    "read": true
+   },
+   "6a48279d2dd0016448f130bb": {
+    "cer": 0.032,
+    "usable": true,
+    "read": true
+   },
+   "6a90b8fdfea824c806828336": {
+    "cer": 0.0456,
+    "usable": true,
+    "read": true
+   },
+   "6a42777528e9db2e39c1ed04": {
+    "cer": 0.0799,
+    "usable": true,
+    "read": true
+   },
+   "6a432b2ae797132cc665b26a": {
+    "cer": 0.0943,
+    "usable": true,
+    "read": true
+   },
+   "69f758769ec3372579666b58": {
+    "cer": 0.0783,
+    "usable": true,
+    "read": true
+   },
+   "6a4a5d1f9050f0b434324a05": {
+    "cer": 0.0366,
+    "usable": true,
+    "read": true
+   },
+   "6a463e29b000203b37d3e83f": {
+    "cer": 0.0595,
+    "usable": true,
+    "read": true
+   },
+   "6a425634dfbbb4d07aa5383d": {
+    "cer": 0.108,
+    "usable": true,
+    "read": true
+   },
+   "6953e4fa77f38f6761bef211": {
+    "cer": 0.0286,
+    "usable": true,
+    "read": true
+   },
+   "69b6766cb3f4fc04415c2f86": {
+    "cer": 0.1321,
+    "usable": true,
+    "read": true
+   },
+   "6a4e46a4dc886f1f5abb5e05": {
+    "cer": 0.0921,
+    "usable": true,
+    "read": true
+   },
+   "6a26beae0e247ebad6de8624": {
+    "cer": 0.0955,
+    "usable": true,
+    "read": true
+   },
+   "6a90991fb7feee6e9c427c02": {
+    "cer": 0.0748,
+    "usable": true,
+    "read": true
+   },
+   "69738b042e123634b98d797f": {
+    "cer": 0.08,
+    "usable": true,
+    "read": true
+   },
+   "69ac83ddf37088db51918509": {
+    "cer": 0.0362,
+    "usable": true,
+    "read": true
+   },
+   "6a503c772f6539fb38937da1": {
+    "cer": 0.2285,
+    "usable": false,
+    "read": true
+   },
+   "6a42aecb5207af7c42f53407": {
+    "cer": 0.1566,
+    "usable": false,
+    "read": true
+   },
+   "6a50496478825bd7fdd85341": {
+    "cer": 0.1126,
+    "usable": true,
+    "read": true
+   },
+   "6a43001a4e06bc233ecf5f06": {
+    "cer": 0.0981,
+    "usable": true,
+    "read": true
+   }
+  },
+  "gemini-4-carbon-low": {
+   "69ef3d9272c1376fdf2b078a": {
+    "cer": 0.0629,
+    "usable": true,
+    "read": true
+   },
+   "6a089ba1cb70c5c62b7a9aa9": {
+    "cer": 0.0129,
+    "usable": true,
+    "read": true
+   },
+   "69d13d761c2a66dc094b17cd": {
+    "cer": 0.1609,
+    "usable": false,
+    "read": true
+   },
+   "69de1c81d10d4b0d3f6f2bcb": {
+    "cer": 0.0161,
+    "usable": true,
+    "read": true
+   },
+   "69b21ee5a66227125eb064a4": {
+    "cer": 0.0057,
+    "usable": true,
+    "read": true
+   },
+   "69942e44d607f8e57e4b8034": {
+    "cer": 0.0031,
+    "usable": true,
+    "read": true
+   },
+   "69920befebe5b0fa6be5d727": {
+    "cer": 0.0135,
+    "usable": true,
+    "read": true
+   },
+   "69aea8301cbf28a363a4eb86": {
+    "cer": 0.0284,
+    "usable": true,
+    "read": true
+   },
+   "69afe1c02aed98f61157f7f9": {
+    "cer": 0.0322,
+    "usable": true,
+    "read": true
+   },
+   "69aff350c83500af1dbf71d0": {
+    "cer": 0.0816,
+    "usable": true,
+    "read": true
+   },
+   "69b009c6c42435fcd0cf97e1": {
+    "cer": 0.0387,
+    "usable": true,
+    "read": true
+   },
+   "69de11fa86e6d59321ba217b": {
+    "cer": 0.0232,
+    "usable": true,
+    "read": true
+   },
+   "6a8ee24a90f5a0e4155eb5e5": {
+    "cer": 0.0292,
+    "usable": true,
+    "read": true
+   },
+   "69e41f03d0364cb0bcf79f84": {
+    "cer": 0.0117,
+    "usable": true,
+    "read": true
+   },
+   "6a3c5f8e879008ba7e155f50": {
+    "cer": 0.3,
+    "usable": false,
+    "read": true
+   },
+   "6a3c6ef301fe4f593c1c7ac0": {
+    "cer": 0.5,
+    "usable": false,
+    "read": true
+   },
+   "6a3c75f401fe4f593c1f7ddc": {
+    "cer": 0.1792,
+    "usable": true,
+    "read": true
+   },
+   "6a3cec1f8642f0445b159bee": {
+    "cer": 0.4437,
+    "usable": false,
+    "read": true
+   },
+   "6a3c62e5879008ba7e163f27": {
+    "cer": 0.3852,
+    "usable": false,
+    "read": true
+   },
+   "6a3c630d879008ba7e16576e": {
+    "cer": 0.3489,
+    "usable": false,
+    "read": true
+   },
+   "6a3cf00d8642f0445b162132": {
+    "cer": 0.7905,
+    "usable": false,
+    "read": true
+   },
+   "6a3c669339b4508b04e3657c": {
+    "cer": 0.2532,
+    "usable": false,
+    "read": true
+   },
+   "6a3c742701fe4f593c1eeba7": {
+    "cer": 0.3464,
+    "usable": false,
+    "read": true
+   },
+   "6a3ced3e4701a906f10de9f8": {
+    "cer": 0.3975,
+    "usable": false,
+    "read": true
+   },
+   "6a3c613940c88a541d8eefe8": {
+    "cer": 0.3221,
+    "usable": false,
+    "read": true
+   },
+   "6a3cb72a3dce6cfad7486980": {
+    "cer": 0.3191,
+    "usable": false,
+    "read": true
+   },
+   "6a3c6bcf39b4508b04e4645d": {
+    "cer": 0.9114,
+    "usable": false,
+    "read": true
+   },
+   "6a3cbffaf9474f825c16cf33": {
+    "cer": 0.3609,
+    "usable": false,
+    "read": true
+   },
+   "6a3ceebf8642f0445b15e96a": {
+    "cer": 0.176,
+    "usable": true,
+    "read": true
+   },
+   "6a437b6257a09c2c0fcb48e1": {
+    "cer": 0.2065,
+    "usable": false,
+    "read": true
+   },
+   "69b64f1818b87551bfc90863": {
+    "cer": 0.0505,
+    "usable": true,
+    "read": true
+   },
+   "6a48d783df05f7ea342b73ac": {
+    "cer": 0.0756,
+    "usable": true,
+    "read": true
+   },
+   "69b637a31c1c21a3738330d2": {
+    "cer": 0.1172,
+    "usable": true,
+    "read": true
+   },
+   "6a48e2591e36bf8015227d17": {
+    "cer": 0.0456,
+    "usable": true,
+    "read": true
+   },
+   "6a50ed6fc39423579e0cd760": {
+    "cer": 0.0796,
+    "usable": true,
+    "read": true
+   },
+   "6a42a33fdec0f9e2ecca5a43": {
+    "cer": 0.0548,
+    "usable": true,
+    "read": true
+   },
+   "697a870d315c18b00451f1b0": {
+    "cer": 0.0689,
+    "usable": true,
+    "read": true
+   },
+   "6a90658feb8fb726ee3b44a5": {
+    "cer": 0.0726,
+    "usable": true,
+    "read": true
+   },
+   "6a48279d2dd0016448f130bb": {
+    "cer": 0.034,
+    "usable": true,
+    "read": true
+   },
+   "6a90b8fdfea824c806828336": {
+    "cer": 0.0456,
+    "usable": true,
+    "read": true
+   },
+   "6a42777528e9db2e39c1ed04": {
+    "cer": 0.0865,
+    "usable": true,
+    "read": true
+   },
+   "6a432b2ae797132cc665b26a": {
+    "cer": 0.0943,
+    "usable": true,
+    "read": true
+   },
+   "69f758769ec3372579666b58": {
+    "cer": 0.0762,
+    "usable": true,
+    "read": true
+   },
+   "6a4a5d1f9050f0b434324a05": {
+    "cer": 0.027,
+    "usable": true,
+    "read": true
+   },
+   "6a463e29b000203b37d3e83f": {
+    "cer": 0.0603,
+    "usable": true,
+    "read": true
+   },
+   "6a425634dfbbb4d07aa5383d": {
+    "cer": 0.1204,
+    "usable": true,
+    "read": true
+   },
+   "6953e4fa77f38f6761bef211": {
+    "cer": 0.0455,
+    "usable": true,
+    "read": true
+   },
+   "69b6766cb3f4fc04415c2f86": {
+    "cer": 0.1116,
+    "usable": true,
+    "read": true
+   },
+   "6a4e46a4dc886f1f5abb5e05": {
+    "cer": 0.0943,
+    "usable": true,
+    "read": true
+   },
+   "6a26beae0e247ebad6de8624": {
+    "cer": 0.0981,
+    "usable": true,
+    "read": true
+   },
+   "6a90991fb7feee6e9c427c02": {
+    "cer": 0.0704,
+    "usable": true,
+    "read": true
+   },
+   "69738b042e123634b98d797f": {
+    "cer": 0.08,
+    "usable": true,
+    "read": true
+   },
+   "69ac83ddf37088db51918509": {
+    "cer": 0.0589,
+    "usable": true,
+    "read": true
+   },
+   "6a503c772f6539fb38937da1": {
+    "cer": 0.2376,
+    "usable": false,
+    "read": true
+   },
+   "6a42aecb5207af7c42f53407": {
+    "cer": 0.158,
+    "usable": false,
+    "read": true
+   },
+   "6a50496478825bd7fdd85341": {
+    "cer": 0.112,
+    "usable": true,
+    "read": true
+   },
+   "6a43001a4e06bc233ecf5f06": {
+    "cer": 0.0981,
+    "usable": true,
+    "read": true
+   }
+  },
+  "gemini-4-hydrogen-low": {
+   "69ef3d9272c1376fdf2b078a": {
+    "cer": 0.0421,
+    "usable": true,
+    "read": true
+   },
+   "6a089ba1cb70c5c62b7a9aa9": {
+    "cer": 0.0129,
+    "usable": true,
+    "read": true
+   },
+   "69d13d761c2a66dc094b17cd": {
+    "cer": 0.1503,
+    "usable": false,
+    "read": true
+   },
+   "69de1c81d10d4b0d3f6f2bcb": {
+    "cer": 0.0127,
+    "usable": true,
+    "read": true
+   },
+   "69b21ee5a66227125eb064a4": {
+    "cer": 0.0085,
+    "usable": true,
+    "read": true
+   },
+   "69942e44d607f8e57e4b8034": {
+    "cer": 0.0031,
+    "usable": true,
+    "read": true
+   },
+   "69920befebe5b0fa6be5d727": {
+    "cer": 0.0118,
+    "usable": true,
+    "read": true
+   },
+   "69aea8301cbf28a363a4eb86": {
+    "cer": 0.0284,
+    "usable": true,
+    "read": true
+   },
+   "69afe1c02aed98f61157f7f9": {
+    "cer": 0.0322,
+    "usable": true,
+    "read": true
+   },
+   "69aff350c83500af1dbf71d0": {
+    "cer": 0.0884,
+    "usable": true,
+    "read": true
+   },
+   "69b009c6c42435fcd0cf97e1": {
+    "cer": 0.0427,
+    "usable": true,
+    "read": true
+   },
+   "69de11fa86e6d59321ba217b": {
+    "cer": 0.0232,
+    "usable": true,
+    "read": true
+   },
+   "6a8ee24a90f5a0e4155eb5e5": {
+    "cer": 0.0262,
+    "usable": true,
+    "read": true
+   },
+   "69e41f03d0364cb0bcf79f84": {
+    "cer": 0.0117,
+    "usable": true,
+    "read": true
+   },
+   "6a3c5f8e879008ba7e155f50": {
+    "cer": 0.2,
+    "usable": true,
+    "read": true
+   },
+   "6a3c6ef301fe4f593c1c7ac0": {
+    "cer": 0.5161,
+    "usable": false,
+    "read": true
+   },
+   "6a3c75f401fe4f593c1f7ddc": {
+    "cer": 0.1934,
+    "usable": true,
+    "read": true
+   },
+   "6a3cec1f8642f0445b159bee": {
+    "cer": 0.3245,
+    "usable": false,
+    "read": true
+   },
+   "6a3c62e5879008ba7e163f27": {
+    "cer": 0.3799,
+    "usable": false,
+    "read": true
+   },
+   "6a3c630d879008ba7e16576e": {
+    "cer": 0.3324,
+    "usable": false,
+    "read": true
+   },
+   "6a3cf00d8642f0445b162132": {
+    "cer": 0.6892,
+    "usable": false,
+    "read": true
+   },
+   "6a3c669339b4508b04e3657c": {
+    "cer": 0.2338,
+    "usable": true,
+    "read": true
+   },
+   "6a3c742701fe4f593c1eeba7": {
+    "cer": 0.2614,
+    "usable": false,
+    "read": true
+   },
+   "6a3ced3e4701a906f10de9f8": {
+    "cer": 0.3292,
+    "usable": false,
+    "read": true
+   },
+   "6a3c613940c88a541d8eefe8": {
+    "cer": 0.2584,
+    "usable": false,
+    "read": true
+   },
+   "6a3cb72a3dce6cfad7486980": {
+    "cer": 0.1348,
+    "usable": true,
+    "read": true
+   },
+   "6a3c6bcf39b4508b04e4645d": {
+    "cer": 0.5949,
+    "usable": false,
+    "read": true
+   },
+   "6a3cbffaf9474f825c16cf33": {
+    "cer": 0.3652,
+    "usable": false,
+    "read": true
+   },
+   "6a3ceebf8642f0445b15e96a": {
+    "cer": 0.1648,
+    "usable": true,
+    "read": true
+   },
+   "6a437b6257a09c2c0fcb48e1": {
+    "cer": 0.2,
+    "usable": false,
+    "read": true
+   },
+   "69b64f1818b87551bfc90863": {
+    "cer": 0.0633,
+    "usable": true,
+    "read": true
+   },
+   "6a48d783df05f7ea342b73ac": {
+    "cer": 0.0756,
+    "usable": true,
+    "read": true
+   },
+   "69b637a31c1c21a3738330d2": {
+    "cer": 0.1131,
+    "usable": true,
+    "read": true
+   },
+   "6a48e2591e36bf8015227d17": {
+    "cer": 0.018,
+    "usable": true,
+    "read": true
+   },
+   "6a50ed6fc39423579e0cd760": {
+    "cer": 0.0722,
+    "usable": true,
+    "read": true
+   },
+   "6a42a33fdec0f9e2ecca5a43": {
+    "cer": 0.0473,
+    "usable": true,
+    "read": true
+   },
+   "697a870d315c18b00451f1b0": {
+    "cer": 0.0694,
+    "usable": true,
+    "read": true
+   },
+   "6a90658feb8fb726ee3b44a5": {
+    "cer": 0.0726,
+    "usable": true,
+    "read": true
+   },
+   "6a48279d2dd0016448f130bb": {
+    "cer": 0.0333,
+    "usable": true,
+    "read": true
+   },
+   "6a90b8fdfea824c806828336": {
+    "cer": 0.045,
+    "usable": true,
+    "read": true
+   },
+   "6a42777528e9db2e39c1ed04": {
+    "cer": 0.0799,
+    "usable": true,
+    "read": true
+   },
+   "6a432b2ae797132cc665b26a": {
+    "cer": 0.0943,
+    "usable": true,
+    "read": true
+   },
+   "69f758769ec3372579666b58": {
+    "cer": 0.0821,
+    "usable": true,
+    "read": true
+   },
+   "6a4a5d1f9050f0b434324a05": {
+    "cer": 0.0376,
+    "usable": true,
+    "read": true
+   },
+   "6a463e29b000203b37d3e83f": {
+    "cer": 0.0603,
+    "usable": true,
+    "read": true
+   },
+   "6a425634dfbbb4d07aa5383d": {
+    "cer": 0.1069,
+    "usable": true,
+    "read": true
+   },
+   "6953e4fa77f38f6761bef211": {
+    "cer": 0.0292,
+    "usable": true,
+    "read": true
+   },
+   "69b6766cb3f4fc04415c2f86": {
+    "cer": 0.1219,
+    "usable": true,
+    "read": true
+   },
+   "6a4e46a4dc886f1f5abb5e05": {
+    "cer": 0.0921,
+    "usable": true,
+    "read": true
+   },
+   "6a26beae0e247ebad6de8624": {
+    "cer": 0.0963,
+    "usable": true,
+    "read": true
+   },
+   "6a90991fb7feee6e9c427c02": {
+    "cer": 0.0687,
+    "usable": true,
+    "read": true
+   },
+   "69738b042e123634b98d797f": {
+    "cer": 0.0795,
+    "usable": true,
+    "read": true
+   },
+   "69ac83ddf37088db51918509": {
+    "cer": 0.0362,
+    "usable": true,
+    "read": true
+   },
+   "6a503c772f6539fb38937da1": {
+    "cer": 0.2285,
+    "usable": false,
+    "read": true
+   },
+   "6a42aecb5207af7c42f53407": {
+    "cer": 0.158,
+    "usable": false,
+    "read": true
+   },
+   "6a50496478825bd7fdd85341": {
+    "cer": 0.0877,
+    "usable": true,
+    "read": true
+   },
+   "6a43001a4e06bc233ecf5f06": {
+    "cer": 0.0981,
+    "usable": true,
+    "read": true
+   }
+  },
+  "gemini-3.8-flash-low": {
+   "69ef3d9272c1376fdf2b078a": {
+    "cer": 0.044,
+    "usable": true,
+    "read": true
+   },
+   "6a089ba1cb70c5c62b7a9aa9": {
+    "cer": 0.0092,
+    "usable": true,
+    "read": true
+   },
+   "69d13d761c2a66dc094b17cd": {
+    "cer": 0.1516,
+    "usable": false,
+    "read": true
+   },
+   "69de1c81d10d4b0d3f6f2bcb": {
+    "cer": 0.0115,
+    "usable": true,
+    "read": true
+   },
+   "69b21ee5a66227125eb064a4": {
+    "cer": 0.0047,
+    "usable": true,
+    "read": true
+   },
+   "69942e44d607f8e57e4b8034": {
+    "cer": 0.0036,
+    "usable": true,
+    "read": true
+   },
+   "69920befebe5b0fa6be5d727": {
+    "cer": 0.0135,
+    "usable": true,
+    "read": true
+   },
+   "69aea8301cbf28a363a4eb86": {
+    "cer": 1,
+    "usable": false,
+    "read": true
+   },
+   "69afe1c02aed98f61157f7f9": {
+    "cer": 0.0367,
+    "usable": true,
+    "read": true
+   },
+   "69aff350c83500af1dbf71d0": {
+    "cer": 0.0986,
+    "usable": true,
+    "read": true
+   },
+   "69b009c6c42435fcd0cf97e1": {
+    "cer": 0.04,
+    "usable": true,
+    "read": true
+   },
+   "69de11fa86e6d59321ba217b": {
+    "cer": 0.0253,
+    "usable": true,
+    "read": true
+   },
+   "6a8ee24a90f5a0e4155eb5e5": {
+    "cer": 0.0292,
+    "usable": true,
+    "read": true
+   },
+   "69e41f03d0364cb0bcf79f84": {
+    "cer": 0.0117,
+    "usable": true,
+    "read": true
+   },
+   "6a3c5f8e879008ba7e155f50": {
+    "cer": 0.175,
+    "usable": true,
+    "read": true
+   },
+   "6a3c6ef301fe4f593c1c7ac0": {
+    "cer": 0.586,
+    "usable": false,
+    "read": true
+   },
+   "6a3c75f401fe4f593c1f7ddc": {
+    "cer": 0.1462,
+    "usable": true,
+    "read": true
+   },
+   "6a3cec1f8642f0445b159bee": {
+    "cer": 0.3377,
+    "usable": false,
+    "read": true
+   },
+   "6a3c62e5879008ba7e163f27": {
+    "cer": 1,
+    "usable": false,
+    "read": true
+   },
+   "6a3c630d879008ba7e16576e": {
+    "cer": 0.4588,
+    "usable": false,
+    "read": true
+   },
+   "6a3cf00d8642f0445b162132": {
+    "cer": 0.6824,
+    "usable": false,
+    "read": true
+   },
+   "6a3c669339b4508b04e3657c": {
+    "cer": 0.1948,
+    "usable": true,
+    "read": true
+   },
+   "6a3c742701fe4f593c1eeba7": {
+    "cer": 0.183,
+    "usable": true,
+    "read": true
+   },
+   "6a3ced3e4701a906f10de9f8": {
+    "cer": 1,
+    "usable": false,
+    "read": true
+   },
+   "6a3c613940c88a541d8eefe8": {
+    "cer": 0.3221,
+    "usable": false,
+    "read": true
+   },
+   "6a3cb72a3dce6cfad7486980": {
+    "cer": 0.1277,
+    "usable": true,
+    "read": true
+   },
+   "6a3c6bcf39b4508b04e4645d": {
+    "cer": 0.5063,
+    "usable": false,
+    "read": true
+   },
+   "6a3cbffaf9474f825c16cf33": {
+    "cer": 0.3696,
+    "usable": false,
+    "read": true
+   },
+   "6a3ceebf8642f0445b15e96a": {
+    "cer": 0.1985,
+    "usable": true,
+    "read": true
+   },
+   "6a437b6257a09c2c0fcb48e1": {
+    "cer": 0.2065,
+    "usable": false,
+    "read": true
+   },
+   "69b64f1818b87551bfc90863": {
+    "cer": 0.0645,
+    "usable": true,
+    "read": true
+   },
+   "6a48d783df05f7ea342b73ac": {
+    "cer": 0.0735,
+    "usable": true,
+    "read": true
+   },
+   "69b637a31c1c21a3738330d2": {
+    "cer": 0.1131,
+    "usable": true,
+    "read": true
+   },
+   "6a48e2591e36bf8015227d17": {
+    "cer": 0.0815,
+    "usable": true,
+    "read": true
+   },
+   "6a50ed6fc39423579e0cd760": {
+    "cer": 0.0796,
+    "usable": true,
+    "read": true
+   },
+   "6a42a33fdec0f9e2ecca5a43": {
+    "cer": 0.0548,
+    "usable": true,
+    "read": true
+   },
+   "697a870d315c18b00451f1b0": {
+    "cer": 0.11,
+    "usable": true,
+    "read": true
+   },
+   "6a90658feb8fb726ee3b44a5": {
+    "cer": 0.0901,
+    "usable": true,
+    "read": true
+   },
+   "6a48279d2dd0016448f130bb": {
+    "cer": 1,
+    "usable": false,
+    "read": true
+   },
+   "6a90b8fdfea824c806828336": {
+    "cer": 0.0462,
+    "usable": true,
+    "read": true
+   },
+   "6a42777528e9db2e39c1ed04": {
+    "cer": 1,
+    "usable": false,
+    "read": true
+   },
+   "6a432b2ae797132cc665b26a": {
+    "cer": 0.103,
+    "usable": true,
+    "read": true
+   },
+   "69f758769ec3372579666b58": {
+    "cer": 0.0878,
+    "usable": true,
+    "read": true
+   },
+   "6a4a5d1f9050f0b434324a05": {
+    "cer": 0.0361,
+    "usable": true,
+    "read": true
+   },
+   "6a463e29b000203b37d3e83f": {
+    "cer": 0.0641,
+    "usable": true,
+    "read": true
+   },
+   "6a425634dfbbb4d07aa5383d": {
+    "cer": 0.1012,
+    "usable": true,
+    "read": true
+   },
+   "6953e4fa77f38f6761bef211": {
+    "cer": 0.0292,
+    "usable": true,
+    "read": true
+   },
+   "69b6766cb3f4fc04415c2f86": {
+    "cer": 0.1509,
+    "usable": false,
+    "read": true
+   },
+   "6a4e46a4dc886f1f5abb5e05": {
+    "cer": 0.0921,
+    "usable": true,
+    "read": true
+   },
+   "6a26beae0e247ebad6de8624": {
+    "cer": 0.108,
+    "usable": true,
+    "read": true
+   },
+   "6a90991fb7feee6e9c427c02": {
+    "cer": 0.0722,
+    "usable": true,
+    "read": true
+   },
+   "69738b042e123634b98d797f": {
+    "cer": 0.0819,
+    "usable": true,
+    "read": true
+   },
+   "69ac83ddf37088db51918509": {
+    "cer": 0.0368,
+    "usable": true,
+    "read": true
+   },
+   "6a503c772f6539fb38937da1": {
+    "cer": 0.2389,
+    "usable": false,
+    "read": true
+   },
+   "6a42aecb5207af7c42f53407": {
+    "cer": 0.1594,
+    "usable": false,
+    "read": true
+   },
+   "6a50496478825bd7fdd85341": {
+    "cer": 0.0977,
+    "usable": true,
+    "read": true
+   },
+   "6a43001a4e06bc233ecf5f06": {
+    "cer": 0.0981,
+    "usable": true,
+    "read": true
+   }
+  }
+ }
+}

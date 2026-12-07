@@ -9,7 +9,7 @@
  * Retrieves text content for a passage. Returns OCR text by default;
  * use &edition=translation for the English translation.
  *
- * Bot page gating applies: untrusted bots can only access the first 20% of pages.
+ * Bot page gating applies: untrusted bots can only access the free sample (20%, at most 10 pages).
  */
 
 import { NextRequest, NextResponse } from 'next/server';

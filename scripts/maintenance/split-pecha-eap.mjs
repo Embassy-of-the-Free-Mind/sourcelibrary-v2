@@ -51,6 +51,7 @@ import { withdrawPageVectors } from '../lib/withdraw-page-vectors.mjs';
 import { recordSweepAction } from '../lib/sweep-log.mjs';
 import { recountBook } from '../lib/page-counts.mjs';
 import { markDisplay } from '../workers/lib/display-image.mjs';
+import { AGY_BULK_MODEL } from '../lib/agy-bulk-model.mjs';
 
 const SWEEP = 'split-pecha-eap-304';
 const ISSUE = 304;
@@ -60,7 +61,7 @@ const arg = (n) => args.find((a) => a.startsWith(`--${n}=`))?.split('=').slice(1
 const EXECUTE = args.includes('--execute');
 const OUT = arg('out') || path.join(process.env.JOB_SCRATCH || 'scripts/output', 'split-pecha-eap');
 const CONC = +(arg('conc') || 4);
-const BBOX_MODEL = 'gemini-3.8-flash-low';
+const BBOX_MODEL = AGY_BULK_MODEL;
 const AGY_CONC = +(arg('agy-conc') || 3);
 export const INK_OUTSIDE_MAX = 0.02; // text outside a leaf's box (inkOutside): above this the box dropped part of a leaf
 // A leaf box reaching more than this share of the frame height past its own paper run (above or below) holds something

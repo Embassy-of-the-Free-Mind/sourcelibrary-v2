@@ -17,7 +17,7 @@
  * on this lane: broken joins 35.5 → 16.4 per 100, majors 10 → 3 (scripts/eval/experiments/2026-10-29-seam-prevent-markers-7118.md).
  * A reply that does not split cleanly, or splits far out of balance, is dropped and the two pages are read one by one.
  *
- *   read   node --env-file=.env.production.local scripts/batch/cli-translate.mjs read --page-ids-file=F --out=DIR [--model=gemini-3.8-flash-low] [--ocr-checked="..."]
+ *   read   node --env-file=.env.production.local scripts/batch/cli-translate.mjs read --page-ids-file=F --out=DIR [--model=<AGY_BULK_MODEL, gemini-4-hydrogen-low>] [--ocr-checked="..."]
  *          Builds translate-core's single-page prompt from the stored OCR, asks the CLI, saves DIR/<page_id>.txt + .meta.json.
  *          Writes no page or book (only the job's book list, lane_job_books, #7301). Skips pages already read, pages
  *          with no translatable OCR, and blank pages.
@@ -72,11 +72,13 @@ import { readPageIdsFile } from '../lib/ocr-targeting.mjs';
 import { ocrFirstGate } from '../lib/ocr-first-gate.mjs';
 import { cliFolioMarkersEnabled, splitMarkedReply } from '../lib/folio-markers.mjs';
 import { blockPageRefusals, lengthRatioK } from '../lib/block-page-guard.mjs';
+import { staleByClocks } from '../lib/stale-translation.mjs';
 import { sourceProse } from '../lib/block-drift.mjs';
 import { PAGE_BREAK_SCOPED, pageBreakVariant, buildTranslationPrompt, buildBlockTranslationPrompt, loadTranslationPrompts, isTranslatablePage, sameLanguageReason, sanitizeTranslationTags, writePageTranslation, syncBookTranslationCounters, contentHash, translationHashAtRead, bodyLen } from '../lib/translate-core.mjs';
 import { cliChatterReason } from '../lib/cli-chatter.mjs';
 import { CLI, gatedTextCall, TRANSLATE_SUFFIX, agyUsage, cliExitCode } from '../lib/agy-cli.mjs';
 import { geminiEngine, engineNameForCli, translationInput, notRecorded, codeVersion, host } from '../lib/write-provenance.mjs';
+import { pairStampFor } from '../lib/production-pairs.mjs';
 import { recordSweepAction } from '../lib/sweep-log.mjs';
 import { checkWrittenText } from '../lib/write-text-guard.mjs';
 import { copiesPrintedEnglish, dominantScript } from '../lib/page-integrity.mjs';
@@ -86,6 +88,8 @@ import { recordLaneBooks, laneJob } from '../lib/lane-book-list.mjs';
 import { buildTextRevision } from '../lib/page-text-writer.mjs';
 import { unsplitReadRefusal } from '../lib/pipeline-hold.mjs';
 import { leafNumberOf } from '../lib/split-stage.mjs';
+import { loadPlainPrompt, translationPromptsFor, isPlainRef, plainSeed, plainWrapper } from '../lib/plain-translation.mjs';
+import { AGY_BULK_MODEL } from '../lib/agy-bulk-model.mjs';
 
 const CALL_SITE = 'scripts/batch/cli-translate.mjs';
 const JOB = process.env.CLI_JOB_NAME || 'xunzi-translate-6307';
@@ -93,7 +97,7 @@ const CALL_LOG = '/var/log/sourcelibrary/agy-calls.jsonl';
 const STAGE = process.argv[2];
 const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=').slice(1).join('=');
 const OUT = arg('out') && path.resolve(arg('out'));
-const MODEL = arg('model') || 'gemini-3.8-flash-low';
+const MODEL = arg('model') || AGY_BULK_MODEL;
 const APPLY = process.argv.includes('--apply');
 if (!['read', 'apply'].includes(STAGE) || !OUT) { console.error('usage: cli-translate.mjs read|apply --out=DIR ... (see the header)'); process.exit(2); }
 
@@ -136,6 +140,13 @@ if (STAGE === 'read') {
   const version = spawnSync(CLI, ['--version'], { encoding: 'utf8' }).stdout?.trim() || (REUSE_ONLY ? 'not needed (reuse-only)' : '');
   if (!version) { console.error(`${CLI} is not installed or not on PATH`); process.exit(1); }
   const prompts = await loadTranslationPrompts(db);
+  // #1434: PLAIN (translation only) for the cells v2#7499 passed; its notes come from the notes step at apply.
+  const plain = await loadPlainPrompt(db);
+  if (!plain) console.log('PLAIN prompt row missing or altered: every page gets the default prompt');
+  const promptsFor = (book) => translationPromptsFor({ prompts, plain, model: MODEL, book });
+  // A PLAIN read sees the page before's English as the benchmark sent it (plainSeed) and no ask for a summary.
+  const seedFor = (book, en) => (en && isPlainRef(promptsFor(book).translation.ref) ? plainSeed(en) : en);
+  const wrap = (built, sent) => (isPlainRef(built.promptRef) ? plainWrapper(sent) : sent);
   fs.mkdirSync(OUT, { recursive: true });
   const found = new Map((await db.collection('pages').find({ id: { $in: ids } }, { projection: PAGE_PROJECTION }).toArray()).map((p) => [p.id, p]));
   console.log(`${found.size} of ${ids.length} page ids found; model ${MODEL}; ${CLI} ${version}`);
@@ -155,8 +166,9 @@ if (STAGE === 'read') {
   const kOf = new Map();
   const bookK = async (bookId) => {
     if (!kOf.has(bookId)) {
-      const rows = await db.collection('pages').aggregate([{ $match: { book_id: bookId, 'translation.data': { $type: 'string' } } }, { $project: { _id: 0, page_type: 1, s: { $strLenCP: { $ifNull: ['$ocr.data', ''] } }, e: { $strLenCP: '$translation.data' } } }]).toArray();
-      kOf.set(bookId, lengthRatioK(rows.map((r) => ({ src: r.s, en: r.e, type: r.page_type })), { min: 5 }));
+      const rows = await db.collection('pages').aggregate([{ $match: { book_id: bookId, 'translation.data': { $type: 'string' } } }, { $project: { _id: 0, page_type: 1, s: { $strLenCP: { $ifNull: ['$ocr.data', ''] } }, e: { $strLenCP: '$translation.data' }, ocrAt: '$ocr.updated_at', trAt: { $ifNull: ['$translation.updated_at', '$translation.edited_at'] } } }]).toArray();
+      // Stale English (made from an OCR the page no longer holds) is left out of the median (staleByClocks).
+      kOf.set(bookId, lengthRatioK(rows.filter((r) => !staleByClocks(r.ocrAt, r.trAt)).map((r) => ({ src: r.s, en: r.e, type: r.page_type })), { min: 5 }));
     }
     return kOf.get(bookId);
   };
@@ -169,14 +181,14 @@ if (STAGE === 'read') {
     // A staged split leaf (#7605) sits at a hidden negative number; the prompt's "--- Page N ---" and the <pb n/> markers
     // use the number it will have once swapped in (leafNumberOf), never "-999998".
     const [pn, qn] = [leafNumberOf(p), leafNumberOf(q)];
-    const built = buildBlockTranslationPrompt({ prompts, book, pages: [{ page_number: pn, ocr: p.ocr.data }, { page_number: qn, ocr: q.ocr.data }],
-      previousTranslation: previousTranslation || undefined, prevOcrText: prev?.ocr?.data || undefined, nextOcrText: after?.ocr?.data || undefined, pageBreak: PAGE_BREAK_SCOPED, folioMarkers: true });
+    const built = buildBlockTranslationPrompt({ prompts: promptsFor(book), book, pages: [{ page_number: pn, ocr: p.ocr.data }, { page_number: qn, ocr: q.ocr.data }],
+      previousTranslation: seedFor(book, previousTranslation) || undefined, prevOcrText: prev?.ocr?.data || undefined, nextOcrText: after?.ocr?.data || undefined, pageBreak: PAGE_BREAK_SCOPED, folioMarkers: true });
     // A kept one-page read of the second page is used as before (it is picked up on its own turn): no pair then.
     if (!FRESH) {
       const key = translationReuseKey({ prompt_ref: built.promptRef, ocr_hash: contentHash(q.ocr.data), prompt_variant: PROMPT_VARIANT, instruction: null });
       if (await findRead({ page_id: nextId, book_id: q.book_id, field: 'translation', model: MODEL, prompt_hash: key, derive: (m) => (m.cli === CLI ? translationReuseKey(m) : null) })) return null;
     }
-    const sent = built.prompt + CLI_SUFFIX;
+    const sent = wrap(built, built.prompt + CLI_SUFFIX);
     const t0 = new Date();
     const r = await gatedTextCall(sent, { model: MODEL, task: 'translate', onCall: (c) => logCall({ kind: 'translate-pair', seconds: Math.round(c.secs), ok: !c.cls, error_class: c.cls, usage: c.usage }) });
     if (r.cls === 'quota') { console.error(`QUOTA reached at p.${p.page_number}: stopping. ${r.err}`); await client.close(); process.exit(3); }
@@ -242,11 +254,11 @@ if (STAGE === 'read') {
     const prevRead = prev ? readOf(prev.id) : '';
     const previousTranslation = OWN_LEAF || NO_PREV_EN ? null : prevRead && !cliChatterReason(prevRead) ? sanitizeTranslationTags(prevRead) : prev?.translation?.data || null;
     const built = OWN_LEAF
-      ? buildTranslationPrompt({ prompts, book, ocrText: p.ocr.data, previousTranslation: null })
-      : buildTranslationPrompt({ prompts, book, ocrText: p.ocr.data, previousTranslation, prevOcrText: prev?.ocr?.data || undefined, nextOcrText: next?.ocr?.data || undefined, pageBreak: PAGE_BREAK_SCOPED });
+      ? buildTranslationPrompt({ prompts: promptsFor(book), book, ocrText: p.ocr.data, previousTranslation: null })
+      : buildTranslationPrompt({ prompts: promptsFor(book), book, ocrText: p.ocr.data, previousTranslation: seedFor(book, previousTranslation), prevOcrText: prev?.ocr?.data || undefined, nextOcrText: next?.ocr?.data || undefined, pageBreak: PAGE_BREAK_SCOPED });
     const variant = OWN_LEAF ? PROMPT_VARIANT_OWN : PROMPT_VARIANT;
     const instruction = INSTRUCTIONS[id] || null;
-    const sent = built.prompt + (instruction ? `\n\n${instruction}` : '') + CLI_SUFFIX;
+    const sent = wrap(built, built.prompt + (instruction ? `\n\n${instruction}` : '') + CLI_SUFFIX);
     const reuseKey = translationReuseKey({ prompt_ref: built.promptRef, ocr_hash: contentHash(p.ocr.data), prompt_variant: variant, instruction });
     if (!FRESH) {
       const hit = await findRead({ page_id: id, book_id: p.book_id, field: 'translation', model: MODEL, prompt_hash: reuseKey, derive: (m) => (m.cli === CLI ? translationReuseKey(m) : null) });
@@ -341,7 +353,7 @@ for (const m of metas) {
   const sentHash = m.prompt_sent_hash;
   // A claude-translate.mjs read names the file holding the exact prompt its call sent: hash that, not the meta's word.
   if (m.prompt_sent_file && contentHash(fs.readFileSync(path.join(OUT, m.prompt_sent_file), 'utf8')) !== sentHash) { skip(m, 'prompt sent does not match its recorded hash'); continue; }
-  console.log(`  ${APPLY ? 'WRITE' : 'would write'} p.${page.page_number} (${page.translation?.model ?? 'no translation'} -> ${m.model}, ${text.length} chars)`);
+  console.log(`  ${APPLY ? 'WRITE' : 'would write'} p.${page.page_number} (${page.translation?.model ?? 'no translation'} -> ${m.model}, ${text.length} chars)${pairStampFor(page.id) ? ` [pair ${pairStampFor(page.id).id} ${pairStampFor(page.id).arm}]` : ''}`);
   if (!APPLY) { tally.written++; continue; }
   // The door builds an engine block from `call`, which has no CLI field; build it here so the CLI's name and version are recorded.
   const engine = geminiEngine({
@@ -350,7 +362,7 @@ for (const m of metas) {
     prompt: { id: m.prompt_ref?.id, name: m.prompt_ref?.name, version: m.prompt_ref?.version, hash: m.prompt_ref?.content_hash, sent_hash: sentHash, sent_chars: m.prompt_sent_chars },
     generationConfig: notRecorded(`${m.cli} -p exposes no temperature, output cap or thinking setting; the model id names the tier`),
     // A two-pass read (#6865: a Gemini draft reviewed by Opus against the image) lists both passes in its meta.
-    run: { job_id: runId, code_version: await codeVersion(), host: host(), at: new Date(m.finished_at), read_started_at: m.started_at, ...(m.agent && { agent: m.agent }), ...(m.read_site && { read_site: m.read_site, read_call: m.call_id }), ...(m.passes && { passes: m.passes }), reason: REASON },
+    run: { job_id: runId, code_version: await codeVersion(), host: host(), at: new Date(m.finished_at), read_started_at: m.started_at, ...(pairStampFor(page.id) && { experiment: pairStampFor(page.id) }), ...(m.agent && { agent: m.agent }), ...(m.read_site && { read_site: m.read_site, read_call: m.call_id }), ...(m.passes && { passes: m.passes }), reason: REASON },
     // The lane's suffix (#7499): a read made before the context carried it still names it in its meta.
     input: translationInput({ ocrText: page.ocr?.data ?? '', ocrUpdatedAt: page.ocr?.updated_at, context: m.prompt_variant && m.context ? { prompt_variant: m.prompt_variant, ...m.context } : m.context }),
   });
@@ -380,5 +392,31 @@ console.log(`\n${APPLY ? 'written' : 'would write'}: ${tally.written}   skipped:
 if (fs.existsSync(path.join(OUT, 'seam-pass.jsonl'))) {
   const { applySeamPass } = await import('../lib/seam-pass.mjs');
   await applySeamPass(db, OUT, { apply: APPLY });
+}
+// #1434: the notes step (scripts/lib/notes-step.mjs), AFTER the seam pass, which may rewrite a page's English and so its
+// hash. A page this run wrote, or the page before each book's first (the seam pass may edit it), whose prompt writes no
+// notes (PLAIN) gets its notes now, so it is never served without them. Pages under a prompt with inline notes are not
+// selected. NOTES_STEP=off skips it (the pages are picked up by `scripts/batch/notes-step.mjs --book=ID`).
+if (APPLY && Object.keys(books).length && process.env.NOTES_STEP !== 'off') {
+  const { runNotesStep, NOTES_FREE_PROMPT_NAMES, readOwed, writeOwed } = await import('../lib/notes-step.mjs');
+  const ids = [];
+  try {
+    const owed = readOwed(); // pages an earlier run could not note (quota, a failed reply): noted first
+    ids.push(...owed);
+    for (const [bookId, { nums }] of Object.entries(books)) {
+      const range = { $gte: Math.min(...nums) - 1, $lte: Math.max(...nums) };
+      ids.push(...(await db.collection('pages').find({ book_id: bookId, page_number: range, 'translation.prompt_name': { $in: [...NOTES_FREE_PROMPT_NAMES] } }, { projection: { _id: 0, id: 1 } }).toArray()).map((p) => p.id));
+    }
+    if (ids.length) {
+      const t = await runNotesStep(db, ids, { runId: `${runId}-notes`, apply: true });
+      // Re-read before writing: another run on this box may have changed the list while this one ran.
+      const tried = new Set(ids);
+      writeOwed([...readOwed().filter((id) => !tried.has(id)), ...t.left]);
+      console.log(`notes step: ${JSON.stringify({ ...t, left: t.left.length, owed_before: owed.length })}`);
+    }
+  } catch (e) {
+    writeOwed([...readOwed(), ...ids]);
+    console.error(`notes step failed (the translations are written; the pages are owed to the next run): ${e?.stack || e}`);
+  }
 }
 await client.close();

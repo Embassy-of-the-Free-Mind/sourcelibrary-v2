@@ -47,9 +47,9 @@ export const ERROR_ZOO_URL = '/admin/quality/error-zoo';
  */
 export const QUALITY_LOOP: { href: string; label: string; question: string; gate?: AdminGate }[] = [
   { href: '/admin/quality', label: 'Quality', question: 'is the served text good, and improving?' },
+  { href: '/admin/quality/sample', label: 'Sample', question: 'what share of readable books has a page to fix, by language, hand and era, week on week?' },
   { href: ERROR_ZOO_URL, label: 'Error zoo', question: 'where is it worst, by language and period?' },
   { href: '/admin/router', label: 'Router', question: 'which route each kind of page gets, and how every tested route scored' },
-  { href: '/platform/admin/ocr-evidence', label: 'OCR evidence', question: 'how each engine reads the reference panels', gate: 'superadmin' },
   { href: '/quality/record#experiments', label: 'Experiments', question: 'every test and what it concluded' },
 ];
 
@@ -71,10 +71,14 @@ export const ADMIN_SECTIONS: AdminSection[] = [
     links: [
       { href: '/admin/introductions', label: 'Introductions', menu: true },
       { href: '/feedback', label: 'Feedback', menu: true },
+      // Promises made on /pledge, each waiting for a letter. Superadmin: the list is donors' names.
+      { href: '/admin/pledges', label: 'Pledges', gate: 'superadmin' },
       { href: '/admin/api-keys', label: 'API keys', menu: true },
       { href: '/admin/shared-findings', label: 'Shared findings' },
       { href: '/admin/users', label: 'Users' },
       { href: '/admin/members', label: 'Members' },
+      // Signed-in accounts by pages read, with automated-looking ones flagged (v3#1467).
+      { href: '/admin/readers', label: 'Readers', menu: true },
       { href: '/admin/laura', label: "Laura's work" },
     ],
   },
@@ -113,10 +117,12 @@ export const ADMIN_SECTIONS: AdminSection[] = [
     label: 'Quality',
     links: [
       { href: '/admin/quality', label: 'Quality' },
+      { href: '/admin/quality/sample', label: 'Quality sample' },
       { href: '/quality', label: 'Quality Center (public)' },
       { href: ERROR_ZOO_URL, label: 'Error zoo' },
       { href: '/admin/router', label: 'Router' },
-      { href: '/platform/admin/ocr-evidence', label: 'OCR evidence', gate: 'superadmin' },
+      { href: '/admin/router/method', label: 'How the router decides' },
+      { href: '/admin/router/models', label: 'Models: price and quality' },
       { href: '/quality/record#experiments', label: 'Experiments' },
       { href: '/platform/admin/quality-methods', label: 'Quality methods (2026-10-11)', gate: 'superadmin' },
       { href: '/platform/admin/ocr-evidence/read-surface', label: 'Read settings surface (#6740)', gate: 'superadmin' },
@@ -126,10 +132,14 @@ export const ADMIN_SECTIONS: AdminSection[] = [
     label: 'Readers & reach',
     links: [
       { href: '/admin/traffic', label: 'Traffic', menu: true },
+      { href: '/admin/book-use', label: 'Book use (COUNTER)' },
       { href: '/analytics', label: 'Analytics', menu: true },
       { href: '/about/progress', label: 'Progress' },
       { href: '/admin/outreach', label: 'Outreach' },
-      { href: '/admin/social', label: 'Social' },
+      // What social media sent us each week, and the numbers a caption may quote (#1225).
+      // Under /analytics so inner-circle members (the social team) can open it, not only admins.
+      { href: '/analytics/social', label: 'Social desk', menu: true },
+      { href: '/admin/social', label: 'X poster (retired)' },
       { href: '/admin/marketing', label: 'Marketing' },
       { href: '/admin/email', label: 'Email' },
       { href: '/admin/kdp', label: 'Publishing' },

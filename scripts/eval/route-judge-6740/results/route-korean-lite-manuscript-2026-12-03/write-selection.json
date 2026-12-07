@@ -1,0 +1,520 @@
+[
+ {
+  "page_id": "69f33b96876dd827cbc58f7d",
+  "book_id": "69f33b96876dd827cbc58f61",
+  "page_number": 28,
+  "route": "lite>opus-correct",
+  "item": "jc9acb9f88d",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ],
+  "alternates": []
+ },
+ {
+  "page_id": "69e0afd131946cabe6014f2a",
+  "book_id": "69e0afd031946cabe6014ed6",
+  "page_number": 84,
+  "route": "lite>opus-correct",
+  "item": "j837171b4f0",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   5,
+   false
+  ],
+  "alternates": [
+   "hydrogen-low",
+   "lite>hydrogen-low"
+  ]
+ },
+ {
+  "page_id": "69f3252a52a77bb28fdb3f96",
+  "book_id": "69f3252a52a77bb28fdb3f93",
+  "page_number": 3,
+  "route": "lite>opus-correct",
+  "item": "jb6e3f8ccfe",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen": [
+   true,
+   5,
+   false
+  ],
+  "alternates": []
+ },
+ {
+  "page_id": "69f32915aeeee0fa38c65335",
+  "book_id": "69f32915aeeee0fa38c6532c",
+  "page_number": 9,
+  "route": "lite>opus-correct",
+  "item": "jb9d20358ff",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ],
+  "alternates": [
+   "hydrogen-low"
+  ]
+ },
+ {
+  "page_id": "69f33ddb876dd827cbc5cade",
+  "book_id": "69f33ddb876dd827cbc5cad4",
+  "page_number": 10,
+  "route": "lite>opus-correct",
+  "item": "jab73883e06",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen": [
+   true,
+   5,
+   false
+  ],
+  "alternates": [
+   "hydrogen-low"
+  ]
+ },
+ {
+  "page_id": "69f33b35876dd827cbc5899c",
+  "book_id": "69f33b35876dd827cbc58994",
+  "page_number": 8,
+  "route": "lite>opus-correct",
+  "item": "j4c9bd5912a",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ],
+  "alternates": [
+   "lite>hydrogen-low"
+  ]
+ },
+ {
+  "page_id": "69f33565876dd827cbc4e6f9",
+  "book_id": "69f33565876dd827cbc4e6e7",
+  "page_number": 18,
+  "route": "lite>opus-correct",
+  "item": "j1c5f0adb86",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ],
+  "alternates": [
+   "lite>hydrogen-low"
+  ]
+ },
+ {
+  "page_id": "69f3273552a77bb28fdb6f98",
+  "book_id": "69f3273552a77bb28fdb6f93",
+  "page_number": 5,
+  "route": "hydrogen-low",
+  "item": "je4eff49f06",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   5,
+   false
+  ],
+  "alternates": [
+   "lite>hydrogen-low"
+  ]
+ },
+ {
+  "page_id": "69f33eee876dd827cbc60bf9",
+  "book_id": "69f33eee876dd827cbc60b78",
+  "page_number": 129,
+  "route": "hydrogen-low",
+  "item": "j4d103224ef",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ],
+  "alternates": [
+   "lite>hydrogen-low"
+  ]
+ },
+ {
+  "page_id": "69f329e5e174846a67c4d09a",
+  "book_id": "69f329e5e174846a67c4d093",
+  "page_number": 7,
+  "route": "hydrogen-low",
+  "item": "j0ceace493d",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ],
+  "alternates": []
+ },
+ {
+  "page_id": "69f3263852a77bb28fdb673b",
+  "book_id": "69f3263852a77bb28fdb6738",
+  "page_number": 3,
+  "route": "lite>opus-correct",
+  "item": "j112529c936",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen": [
+   true,
+   5,
+   false
+  ],
+  "alternates": []
+ },
+ {
+  "page_id": "69f3270e52a77bb28fdb6e8f",
+  "book_id": "69f3270e52a77bb28fdb6e63",
+  "page_number": 44,
+  "route": "lite>opus-correct",
+  "item": "j6e73ef48e3",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ],
+  "alternates": [
+   "hydrogen-low"
+  ]
+ },
+ {
+  "page_id": "69f339d4876dd827cbc56de6",
+  "book_id": "69f339d4876dd827cbc56d9a",
+  "page_number": 76,
+  "route": "lite>opus-correct",
+  "item": "j46ef199c23",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   5,
+   false
+  ],
+  "alternates": [
+   "hydrogen-low"
+  ]
+ },
+ {
+  "page_id": "69f324b252a77bb28fdb3703",
+  "book_id": "69f324b252a77bb28fdb36bf",
+  "page_number": 68,
+  "route": "lite>opus-correct",
+  "item": "ja13eeaf4b7",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ],
+  "alternates": [
+   "hydrogen-low"
+  ]
+ },
+ {
+  "page_id": "69f33ef4876dd827cbc60c50",
+  "book_id": "69f33ef4876dd827cbc60c49",
+  "page_number": 7,
+  "route": "lite>opus-correct",
+  "item": "j7c66b348d4",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   5,
+   false
+  ],
+  "alternates": [
+   "hydrogen-low",
+   "lite>hydrogen-low"
+  ]
+ },
+ {
+  "page_id": "69f3244f52a77bb28fdb2f1c",
+  "book_id": "69f3244f52a77bb28fdb2f14",
+  "page_number": 8,
+  "route": "lite>opus-correct",
+  "item": "jf4101f767c",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ],
+  "alternates": []
+ },
+ {
+  "page_id": "69f32a72e174846a67c4dcd5",
+  "book_id": "69f32a72e174846a67c4dc9f",
+  "page_number": 54,
+  "route": "lite>opus-correct",
+  "item": "j3881a9a445",
+  "stored": [
+   false,
+   4,
+   false
+  ],
+  "chosen": [
+   true,
+   5,
+   false
+  ],
+  "alternates": [
+   "lite>hydrogen-low"
+  ]
+ },
+ {
+  "page_id": "69f3300c876dd827cbc4630e",
+  "book_id": "69f3300c876dd827cbc4630a",
+  "page_number": 4,
+  "route": "lite>opus-correct",
+  "item": "j0c752e7652",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ],
+  "alternates": [
+   "hydrogen-low"
+  ]
+ },
+ {
+  "page_id": "69f3273c52a77bb28fdb6fee",
+  "book_id": "69f3273c52a77bb28fdb6fd5",
+  "page_number": 25,
+  "route": "lite>opus-correct",
+  "item": "j9e0a6fdf75",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ],
+  "alternates": []
+ },
+ {
+  "page_id": "69f326c952a77bb28fdb6aa3",
+  "book_id": "69f326c952a77bb28fdb6a80",
+  "page_number": 35,
+  "route": "lite>opus-correct",
+  "item": "jf16f101463",
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ],
+  "alternates": []
+ },
+ {
+  "page_id": "69f33db5876dd827cbc5c5f6",
+  "book_id": "69f33db5876dd827cbc5c5e9",
+  "page_number": 13,
+  "route": "lite>opus-correct",
+  "item": "j6020de60d4",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   5,
+   false
+  ],
+  "alternates": []
+ },
+ {
+  "page_id": "69f33d6a876dd827cbc5bf46",
+  "book_id": "69f33d6a876dd827cbc5bf3b",
+  "page_number": 11,
+  "route": "lite>opus-correct",
+  "item": "j094d81bf51",
+  "stored": [
+   false,
+   4,
+   true
+  ],
+  "chosen": [
+   true,
+   5,
+   false
+  ],
+  "alternates": []
+ },
+ {
+  "page_id": "69f329f8e174846a67c4d107",
+  "book_id": "69f329f8e174846a67c4d103",
+  "page_number": 4,
+  "route": "lite>opus-correct",
+  "item": "j40ac97fc06",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   5,
+   false
+  ],
+  "alternates": []
+ },
+ {
+  "page_id": "69f32a0ee174846a67c4d3c1",
+  "book_id": "69f32a0ee174846a67c4d3ad",
+  "page_number": 20,
+  "route": "hydrogen-low",
+  "item": "j8a4549d665",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ],
+  "alternates": [
+   "lite>hydrogen-low"
+  ]
+ },
+ {
+  "page_id": "69f3295eaeeee0fa38c65807",
+  "book_id": "69f3295eaeeee0fa38c657fe",
+  "page_number": 9,
+  "route": "hydrogen-low",
+  "item": "je5897fbf65",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ],
+  "alternates": []
+ },
+ {
+  "page_id": "69f33e1a876dd827cbc5db42",
+  "book_id": "69f33e1a876dd827cbc5db0d",
+  "page_number": 53,
+  "route": "hydrogen-low",
+  "item": "j2d39661564",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   5,
+   false
+  ],
+  "alternates": [
+   "lite>hydrogen-low"
+  ]
+ },
+ {
+  "page_id": "69f3278d52a77bb28fdb7341",
+  "book_id": "69f3278d52a77bb28fdb732f",
+  "page_number": 18,
+  "route": "lite>opus-correct",
+  "item": "j66ee5736b1",
+  "stored": [
+   false,
+   3,
+   true
+  ],
+  "chosen": [
+   true,
+   4,
+   false
+  ],
+  "alternates": []
+ }
+]

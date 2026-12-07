@@ -15,6 +15,7 @@
  *   node scripts/maintenance/archive-ia-bulk.mjs --book-id=abc123    # single book
  *   node scripts/maintenance/archive-ia-bulk.mjs --skip-thumbnails   # skip 150px thumbs
  *   node scripts/maintenance/archive-ia-bulk.mjs --dry-run           # count only
+ *   node scripts/maintenance/archive-ia-bulk.mjs --book-id=X --member-first  # IA leaves IIIF will not render (#1061)
  */
 
 import { MongoClient, ObjectId } from 'mongodb';
@@ -30,6 +31,8 @@ import { pipeline } from 'stream/promises';
 import { createWriteStream } from 'fs';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import { assertBookScopedKey } from '../lib/r2-key.mjs';
+import { iaMemberDownloadUrl, fetchIaMemberJpeg } from '../lib/ia-zip-ledger.mjs';
+import { recountBook } from '../lib/page-counts.mjs';
 
 // CLI args
 const args = process.argv.slice(2);
@@ -42,6 +45,7 @@ const BOOK_LIMIT = parseInt(getArg('limit') || '0', 10);
 const BOOK_ID = getArg('book-id');
 const SKIP_THUMBNAILS = hasFlag('skip-thumbnails');
 const DRY_RUN = hasFlag('dry-run');
+const MEMBER_FIRST = hasFlag('member-first'); // IA zip-path pages: fetch the JP2 member before IIIF (#1061)
 const JPEG_QUALITY = parseInt(getArg('quality') || '85', 10);
 // Archive at source fidelity by default: no resolution cap. Storage is cheap
 // ($0.015/GB/mo); source resolution is the product (#3897). Pass --max-dim=N only
@@ -220,6 +224,11 @@ async function jp2ToJpeg(jp2Path) {
  * Handles full-res IIIF URLs by requesting a capped size.
  */
 async function fetchPageImage(photoUrl, iaId) {
+  // --member-first: a leaf IA's IIIF renderer refuses costs a 60 s timeout before the fallback
+  // below; a named re-run of such pages (#1061) asks for the JP2 itself, then IIIF if that fails.
+  if (MEMBER_FIRST && iaMemberDownloadUrl(photoUrl)) {
+    try { return await memberJpeg(photoUrl); } catch (e) { console.log(`    [member] ${e.message.slice(0, 100)}; trying IIIF`); }
+  }
   // Fetch source fidelity by default: leave the IIIF size segment alone unless
   // --max-dim was passed. Note IA's IIIF v3 zip-path endpoint accepts ONLY
   // `full/max` — a `!W,H` rewrite there is an HTTP 400, so capping happens
@@ -253,8 +262,21 @@ async function fetchPageImage(photoUrl, iaId) {
     return await sharpInst.jpeg({ quality: JPEG_QUALITY }).toBuffer();
   } catch (err) {
     clearTimeout(timeoutId);
-    throw err;
+    // IA's IIIF renderer refuses some leaves on every request (500/504 at full/max) while the
+    // JP2 it renders downloads fine (#1061): fetch that member and decode it here.
+    if (!iaMemberDownloadUrl(url) || MEMBER_FIRST) throw err;
+    try { return await memberJpeg(url); } catch (e2) { throw new Error(`${err.message}; JP2 member fallback: ${e2.message}`); }
   }
+}
+
+/** The JP2 an IA zip-path IIIF URL renders, decoded at its own resolution (capped only by --max-dim). */
+async function memberJpeg(url) {
+  const member = await fetchIaMemberJpeg(url);
+  stats.jp2Members = (stats.jp2Members || 0) + 1;
+  if (MAX_DIMENSION > 0 && (member.width > MAX_DIMENSION || member.height > MAX_DIMENSION)) {
+    return await sharp(member.buffer).resize(MAX_DIMENSION, MAX_DIMENSION, { fit: 'inside', withoutEnlargement: true }).jpeg({ quality: JPEG_QUALITY }).toBuffer();
+  }
+  return member.buffer;
 }
 
 /**
@@ -284,7 +306,13 @@ async function processBook(book, db) {
     .sort({ page_number: 1 })
     .toArray();
 
-  if (pages.length === 0) { stats.booksSkipped++; return; }
+  if (pages.length === 0) {
+    // Nothing left to archive, but an earlier run of this script never recounted (#1061), so the
+    // counter can still read short. Recount only then: a full run sees ~573K books.
+    if ((book.pages_archived ?? 0) < (book.pages_count ?? 0)) await recountQuietly(db, book.id);
+    stats.booksSkipped++;
+    return;
+  }
 
   const totalPages = book.pages_count || pages.length;
   console.log(`  [IIIF] ${book.title?.slice(0, 50)} — ${pages.length}/${totalPages} pages to archive`);
@@ -370,6 +398,21 @@ async function processBook(book, db) {
   stats.booksProcessed++;
 
   console.log(`    ${archived} archived, ${failed} failed (${numWorkers} workers)`);
+
+  // Every archiver recounts the books it touches (archive-progress.mjs, archive-ocr.mjs). Without it
+  // `pages_archived` stays where it was, the orchestrator's archive check never nominates the book as
+  // complete by counter, and a fully archived book sits at `archiving` (#1061: 29 PG volumes fully archived,
+  // e.g. 906/906 pages, with the counter at 855). The page counts written here are the single writer's, not ours.
+  if (archived > 0) await recountQuietly(db, book.id);
+}
+
+/** recountBook (the single writer for the page counters); a failed recount warns, never fails the archive. */
+async function recountQuietly(db, bookId) {
+  try {
+    await recountBook(db, bookId, { reason: 'archive-ia-bulk' });
+  } catch (err) {
+    console.log(`    [WARN] recount failed for ${bookId}: ${err.message?.slice(0, 120)}`);
+  }
 }
 
 async function main() {
@@ -394,7 +437,7 @@ async function main() {
   if (BOOK_ID) bookQuery._id = /^[a-f0-9]{24}$/i.test(BOOK_ID) ? ObjectId.createFromHexString(BOOK_ID) : BOOK_ID;
 
   const iaBooks = await db.collection('books')
-    .find(bookQuery, { projection: { _id: 1, id: 1, title: 1, ia_identifier: 1, image_source: 1, pages_count: 1 } })
+    .find(bookQuery, { projection: { _id: 1, id: 1, title: 1, ia_identifier: 1, image_source: 1, pages_count: 1, pages_archived: 1 } })
     .sort({ created_at: -1 }) // newest books first (likely unarchived)
     .limit(BOOK_LIMIT || 0)
     .toArray();
@@ -430,7 +473,7 @@ async function main() {
   console.log(`\n============================================================`);
   console.log(`Done in ${Math.round(elapsed)}s`);
   console.log(`Books: ${stats.booksProcessed} processed, ${stats.booksFailed} failed, ${stats.booksSkipped} skipped`);
-  console.log(`Pages: ${stats.pagesArchived} archived, ${stats.pagesFailed} failed`);
+  console.log(`Pages: ${stats.pagesArchived} archived, ${stats.pagesFailed} failed${stats.jp2Members ? `, ${stats.jp2Members} from the JP2 member` : ''}`);
   console.log(`Data: ${(stats.bytesDownloaded / (1024 * 1024 * 1024)).toFixed(1)}GB downloaded, ${(stats.bytesUploaded / (1024 * 1024 * 1024)).toFixed(1)}GB uploaded`);
 
   await client.close();

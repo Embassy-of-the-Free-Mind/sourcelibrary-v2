@@ -2,7 +2,7 @@
 # PRIOR ART: scripts/workers/disk-alarm.sh — same state-file and repeat pattern, but it reads df, not GitHub; nothing in
 # scripts/workers, scripts/maintenance or the box crontabs watched the Actions queue (searched "queued", "runs?status").
 #
-# CI-queue alarm (#239). Pages ntfy sourcelibrary-uptime (High) when the oldest QUEUED work in this repo's Actions is older
+# CI-queue alarm (#239). Pages the ntfy alarm topic (High) when the oldest QUEUED work in this repo's Actions is older
 # than CI_QUEUE_MAX_MIN (60): a queued run, or a queued job inside a run already in progress (a matrix shard or a second
 # job waiting for a runner). Repeats at most every CI_QUEUE_REPEAT_SEC (3 h) while it stays so; one low page when it clears.
 #
@@ -23,7 +23,7 @@ REPO=${CI_QUEUE_REPO:-Embassy-of-the-Free-Mind/sourcelibrary-v3}
 MAX_MIN=${CI_QUEUE_MAX_MIN:-60}
 REPEAT_SEC=${CI_QUEUE_REPEAT_SEC:-10800}
 STATE=${CI_QUEUE_STATE:-/var/lib/sourcelibrary/ci-queue-alarm.state}
-TOPIC=${CI_QUEUE_TOPIC:-https://ntfy.sh/sourcelibrary-uptime}
+TOPIC=${CI_QUEUE_TOPIC:-}  # "" = the alarm topic, from scripts/lib/ntfy.sh (#444)
 now=$(date -u +%FT%TZ); epoch=$(date +%s)
 
 # One line per queued item: "<epoch queued since>\t<workflow name>\t<branch>\t<what>".

@@ -40,6 +40,11 @@ RUNNER=$CODE_DIR/scripts/gpu/paddle-zh-run.py
 [ -f "$RUNNER" ] || { echo "no runner at $RUNNER"; exit 1; }
 mkdir -p "$J/runs" "$J/gpu/$NAME" "$J/out"
 
+# the image URL of the pages this chunk can reach, re-picked now: a page archived to R2 since it was planned is read
+# from R2 (`paddle-zh-lane.mjs resolve`, 2026-11-18). Not fatal: on failure the stored plan URLs are read.
+( cd "$CODE_DIR" && timeout 1200 node --env-file="$ENV_FILE" scripts/workers/paddle-zh-lane.mjs resolve --limit-pages "${RESOLVE_PAGES:-60000}" 2>&1 | tail -2 ) \
+  || echo "$(date -u +%FT%TZ) resolve failed; reading the stored plan URLs"
+
 # the manifest: every planned page with no reading back yet (out/<bid>/<pn>.txt is the checkpoint; .err is retried
 # by the next chunk only after it is moved aside by hand)
 python3 - "$J" > "$J/gpu/$NAME/manifest.tsv" <<'PY'

@@ -1,0 +1,278 @@
+{
+ "source": "PostHog EU project 148667, HogQL query API",
+ "exported": "2026-11-23",
+ "range": {
+  "from": "2026-03-01",
+  "to_exclusive": "2026-11-24"
+ },
+ "note": "Pageviews by host and month, every production host that sent events (partner subdomains included). Preview deployments, localhost and hosts under 20 pageviews are folded into \"(other)\".",
+ "reader_like": "device type Mobile, or a referring domain other than none and our own (the PH_READER rule in scripts/analytics/snapshot-metrics.mjs). Pageviews outside it are mostly automated desktop loads.",
+ "query": "select formatDateTime(toStartOfMonth(timestamp), '%Y-%m') ym, if(properties.$host in (select properties.$host from events where event = '$pageview' and timestamp >= '2026-03-01' and timestamp < '2026-11-24' group by 1 having count() >= 20), coalesce(properties.$host, ''), '(other)') host, count() pageviews, countIf((properties.$device_type = 'Mobile' or properties.$referring_domain not in ('$direct', 'sourcelibrary.org', 'www.sourcelibrary.org'))) reader_like_pageviews from events where event = '$pageview' and timestamp >= '2026-03-01' and timestamp < '2026-11-24' group by ym, host order by ym, pageviews desc limit 5000",
+ "row_count": 44,
+ "rows": [
+  {
+   "ym": "2026-03",
+   "host": "sourcelibrary.org",
+   "pageviews": 280,
+   "reader_like_pageviews": 99
+  },
+  {
+   "ym": "2026-03",
+   "host": "www.ficinosociety.org",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-04",
+   "host": "sourcelibrary.org",
+   "pageviews": 2449,
+   "reader_like_pageviews": 454
+  },
+  {
+   "ym": "2026-04",
+   "host": "www.ficinosociety.org",
+   "pageviews": 46,
+   "reader_like_pageviews": 45
+  },
+  {
+   "ym": "2026-04",
+   "host": "(other)",
+   "pageviews": 14,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-04",
+   "host": "bph.sourcelibrary.org",
+   "pageviews": 6,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-05",
+   "host": "sourcelibrary.org",
+   "pageviews": 8,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-05",
+   "host": "(other)",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "host": "sourcelibrary.org",
+   "pageviews": 66906,
+   "reader_like_pageviews": 28982
+  },
+  {
+   "ym": "2026-06",
+   "host": "www.ficinosociety.org",
+   "pageviews": 5468,
+   "reader_like_pageviews": 137
+  },
+  {
+   "ym": "2026-06",
+   "host": "bph.sourcelibrary.org",
+   "pageviews": 98,
+   "reader_like_pageviews": 83
+  },
+  {
+   "ym": "2026-06",
+   "host": "(other)",
+   "pageviews": 254,
+   "reader_like_pageviews": 142
+  },
+  {
+   "ym": "2026-06",
+   "host": "bhutan.sourcelibrary.org",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "host": "sourcelibrary.org",
+   "pageviews": 438423,
+   "reader_like_pageviews": 24094
+  },
+  {
+   "ym": "2026-07",
+   "host": "www.ficinosociety.org",
+   "pageviews": 269966,
+   "reader_like_pageviews": 960
+  },
+  {
+   "ym": "2026-07",
+   "host": "(other)",
+   "pageviews": 6168,
+   "reader_like_pageviews": 200
+  },
+  {
+   "ym": "2026-07",
+   "host": "bph.sourcelibrary.org",
+   "pageviews": 163,
+   "reader_like_pageviews": 42
+  },
+  {
+   "ym": "2026-07",
+   "host": "bhutan.sourcelibrary.org",
+   "pageviews": 5,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-08",
+   "host": "sourcelibrary.org",
+   "pageviews": 527210,
+   "reader_like_pageviews": 20564
+  },
+  {
+   "ym": "2026-08",
+   "host": "bph.sourcelibrary.org",
+   "pageviews": 31213,
+   "reader_like_pageviews": 19
+  },
+  {
+   "ym": "2026-08",
+   "host": "(other)",
+   "pageviews": 386,
+   "reader_like_pageviews": 129
+  },
+  {
+   "ym": "2026-08",
+   "host": "www.ficinosociety.org",
+   "pageviews": 86,
+   "reader_like_pageviews": 15
+  },
+  {
+   "ym": "2026-08",
+   "host": "kloss.sourcelibrary.org",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "host": "sourcelibrary.org",
+   "pageviews": 189078,
+   "reader_like_pageviews": 13254
+  },
+  {
+   "ym": "2026-09",
+   "host": "www.sourcelibrary.org",
+   "pageviews": 261,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "host": "bph.sourcelibrary.org",
+   "pageviews": 121,
+   "reader_like_pageviews": 65
+  },
+  {
+   "ym": "2026-09",
+   "host": "bhutan.sourcelibrary.org",
+   "pageviews": 95,
+   "reader_like_pageviews": 57
+  },
+  {
+   "ym": "2026-09",
+   "host": "(other)",
+   "pageviews": 212,
+   "reader_like_pageviews": 94
+  },
+  {
+   "ym": "2026-09",
+   "host": "www.ficinosociety.org",
+   "pageviews": 62,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-09",
+   "host": "kloss.sourcelibrary.org",
+   "pageviews": 30,
+   "reader_like_pageviews": 15
+  },
+  {
+   "ym": "2026-10",
+   "host": "sourcelibrary.org",
+   "pageviews": 103427,
+   "reader_like_pageviews": 20071
+  },
+  {
+   "ym": "2026-10",
+   "host": "www.ficinosociety.org",
+   "pageviews": 373,
+   "reader_like_pageviews": 38
+  },
+  {
+   "ym": "2026-10",
+   "host": "(other)",
+   "pageviews": 1023,
+   "reader_like_pageviews": 340
+  },
+  {
+   "ym": "2026-10",
+   "host": "bph.sourcelibrary.org",
+   "pageviews": 304,
+   "reader_like_pageviews": 161
+  },
+  {
+   "ym": "2026-10",
+   "host": "kloss.sourcelibrary.org",
+   "pageviews": 236,
+   "reader_like_pageviews": 95
+  },
+  {
+   "ym": "2026-10",
+   "host": "bhutan.sourcelibrary.org",
+   "pageviews": 187,
+   "reader_like_pageviews": 58
+  },
+  {
+   "ym": "2026-10",
+   "host": "www.sourcelibrary.org",
+   "pageviews": 7,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "host": "sourcelibrary.org",
+   "pageviews": 105557,
+   "reader_like_pageviews": 34642
+  },
+  {
+   "ym": "2026-11",
+   "host": "kloss.sourcelibrary.org",
+   "pageviews": 966,
+   "reader_like_pageviews": 664
+  },
+  {
+   "ym": "2026-11",
+   "host": "bph.sourcelibrary.org",
+   "pageviews": 229,
+   "reader_like_pageviews": 130
+  },
+  {
+   "ym": "2026-11",
+   "host": "(other)",
+   "pageviews": 434,
+   "reader_like_pageviews": 238
+  },
+  {
+   "ym": "2026-11",
+   "host": "www.ficinosociety.org",
+   "pageviews": 54,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-11",
+   "host": "bhutan.sourcelibrary.org",
+   "pageviews": 39,
+   "reader_like_pageviews": 15
+  },
+  {
+   "ym": "2026-11",
+   "host": "www.sourcelibrary.org",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  }
+ ]
+}

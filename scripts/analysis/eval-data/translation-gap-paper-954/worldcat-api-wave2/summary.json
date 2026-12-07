@@ -1,0 +1,629 @@
+{
+ "issue": [
+  954,
+  1217
+ ],
+ "source": "WorldCat Search API v2, brief records, English filter; WorldCat alone for recall and rate",
+ "wave2_fetch": {
+  "works": 1070,
+  "queries_200": 2911,
+  "works_no_query": [
+   "FR372"
+  ],
+  "works_with_records": 881,
+  "records": 40321,
+  "works_with_screened_hits": 97
+ },
+ "per_language": {
+  "wave1": {
+   "latin": {
+    "controls": 20,
+    "controls_found": 11,
+    "negatives": 100,
+    "found": 0,
+    "N": 0,
+    "V": 0,
+    "E": 0,
+    "X": 0,
+    "uncertain": 1
+   },
+   "german": {
+    "controls": 5,
+    "controls_found": 5,
+    "negatives": 25,
+    "found": 0,
+    "N": 0,
+    "V": 0,
+    "E": 0,
+    "X": 0,
+    "uncertain": 0
+   },
+   "french": {
+    "controls": 5,
+    "controls_found": 4,
+    "negatives": 25,
+    "found": 1,
+    "N": 0,
+    "V": 1,
+    "E": 0,
+    "X": 0,
+    "uncertain": 2
+   },
+   "italian": {
+    "controls": 5,
+    "controls_found": 5,
+    "negatives": 25,
+    "found": 0,
+    "N": 0,
+    "V": 0,
+    "E": 0,
+    "X": 0,
+    "uncertain": 0
+   },
+   "dutch": {
+    "controls": 5,
+    "controls_found": 2,
+    "negatives": 25,
+    "found": 2,
+    "N": 1,
+    "V": 0,
+    "E": 1,
+    "X": 0,
+    "uncertain": 0
+   },
+   "chinese": {
+    "controls": 5,
+    "controls_found": 2,
+    "negatives": 25,
+    "found": 0,
+    "N": 0,
+    "V": 0,
+    "E": 0,
+    "X": 0,
+    "uncertain": 2
+   }
+  },
+  "wave2": {
+   "latin": {
+    "controls": 9,
+    "controls_found": 5,
+    "negatives": 100,
+    "found": 1,
+    "N": 0,
+    "V": 1,
+    "E": 0,
+    "X": 0,
+    "uncertain": 0
+   },
+   "german": {
+    "controls": 3,
+    "controls_found": 3,
+    "negatives": 175,
+    "found": 0,
+    "N": 0,
+    "V": 0,
+    "E": 0,
+    "X": 0,
+    "uncertain": 3
+   },
+   "french": {
+    "controls": 24,
+    "controls_found": 18,
+    "negatives": 175,
+    "found": 2,
+    "N": 2,
+    "V": 0,
+    "E": 0,
+    "X": 0,
+    "uncertain": 1
+   },
+   "italian": {
+    "controls": 13,
+    "controls_found": 12,
+    "negatives": 175,
+    "found": 1,
+    "N": 1,
+    "V": 0,
+    "E": 0,
+    "X": 0,
+    "uncertain": 2
+   },
+   "dutch": {
+    "controls": 5,
+    "controls_found": 2,
+    "negatives": 175,
+    "found": 0,
+    "N": 0,
+    "V": 0,
+    "E": 0,
+    "X": 0,
+    "uncertain": 1
+   },
+   "spanish": {
+    "controls": 16,
+    "controls_found": 13,
+    "negatives": 200,
+    "found": 1,
+    "N": 1,
+    "V": 0,
+    "E": 0,
+    "X": 0,
+    "uncertain": 2
+   }
+  }
+ },
+ "frame_languages": [
+  "latin",
+  "german",
+  "french",
+  "italian",
+  "dutch",
+  "spanish"
+ ],
+ "chinese": "wave 1 only; outside the frame; in no pooled denominator",
+ "pooled": {
+  "controls": 110,
+  "controls_found": 80,
+  "recall": 0.7272727272727273,
+  "recall_ci": [
+   0.6374341505661604,
+   0.801773151337232
+  ],
+  "negatives": 1200,
+  "negatives_found": 8,
+  "uncertain": 12,
+  "origin_N": 5,
+  "origin_N_rate": 0.004166666666666667,
+  "origin_N_rate_ci": [
+   0.00178102441275491,
+   0.0097167179013855
+  ],
+  "corrected_point": 0.005729166666666666,
+  "corrected_upper": 0.015243484982339342
+ },
+ "wave1_frame": {
+  "controls": 40,
+  "controls_found": 27,
+  "recall": 0.675,
+  "recall_ci": [
+   0.5201774606620777,
+   0.7991549784774601
+  ],
+  "negatives": 200,
+  "negatives_found": 3,
+  "uncertain": 3,
+  "origin_N": 1,
+  "origin_N_rate": 0.005,
+  "origin_N_rate_ci": [
+   0.0008831687058453754,
+   0.02777370469642793
+  ],
+  "corrected_point": 0.007407407407407407,
+  "corrected_upper": 0.053392749199624646
+ },
+ "wave2_frame": {
+  "controls": 70,
+  "controls_found": 53,
+  "recall": 0.7571428571428571,
+  "recall_ci": [
+   0.6450496067518611,
+   0.8424813893227409
+  ],
+  "negatives": 1000,
+  "negatives_found": 5,
+  "uncertain": 9,
+  "origin_N": 4,
+  "origin_N_rate": 0.004,
+  "origin_N_rate_ci": [
+   0.0015565881296028053,
+   0.01023955634772571
+  ],
+  "corrected_point": 0.005283018867924529,
+  "corrected_upper": 0.015874060290164135
+ },
+ "weighted": {
+  "by_language": {
+   "latin": {
+    "weight": 0.3923572994654806,
+    "n": 200,
+    "origin_N": 0
+   },
+   "german": {
+    "weight": 0.2151388344664826,
+    "n": 200,
+    "origin_N": 0
+   },
+   "french": {
+    "weight": 0.14001148603579217,
+    "n": 200,
+    "origin_N": 2
+   },
+   "italian": {
+    "weight": 0.09574538090865312,
+    "n": 200,
+    "origin_N": 1
+   },
+   "dutch": {
+    "weight": 0.06973878242038292,
+    "n": 200,
+    "origin_N": 1
+   },
+   "spanish": {
+    "weight": 0.08700821670320862,
+    "n": 200,
+    "origin_N": 1
+   }
+  },
+  "rate": 0.0026625767605191453,
+  "n_eff": 828.3861756303428,
+  "rate_ci": [
+   0.0007716509415778578,
+   0.009144797514349916
+  ],
+  "corrected_point": 0.0036610430457138248,
+  "corrected_upper": 0.014346262286430106,
+  "untranslated_by_language": {
+   "latin": 262345,
+   "german": 143850,
+   "french": 93617,
+   "italian": 64019,
+   "dutch": 46630,
+   "spanish": 58177
+  },
+  "recall_used": "pooled, unweighted (controls are every remaining known translation, too few per language to weight)"
+ },
+ "complete_or_substantial_only": {
+  "pooled": {
+   "controls": 110,
+   "controls_found": 80,
+   "recall": 0.7272727272727273,
+   "recall_ci": [
+    0.6374341505661604,
+    0.801773151337232
+   ],
+   "negatives": 1200,
+   "negatives_found": 8,
+   "uncertain": 12,
+   "origin_N": 3,
+   "origin_N_rate": 0.0025,
+   "origin_N_rate_ci": [
+    0.0008505818927803375,
+    0.007324463756869791
+   ],
+   "corrected_point": 0.0034375,
+   "corrected_upper": 0.011490541807909573
+  },
+  "weighted": {
+   "by_language": {
+    "latin": {
+     "weight": 0.3923572994654806,
+     "n": 200,
+     "origin_N": 0
+    },
+    "german": {
+     "weight": 0.2151388344664826,
+     "n": 200,
+     "origin_N": 0
+    },
+    "french": {
+     "weight": 0.14001148603579217,
+     "n": 200,
+     "origin_N": 1
+    },
+    "italian": {
+     "weight": 0.09574538090865312,
+     "n": 200,
+     "origin_N": 0
+    },
+    "dutch": {
+     "weight": 0.06973878242038292,
+     "n": 200,
+     "origin_N": 1
+    },
+    "spanish": {
+     "weight": 0.08700821670320862,
+     "n": 200,
+     "origin_N": 1
+    }
+   },
+   "rate": 0.0014837924257969184,
+   "n_eff": 828.3861756303428,
+   "rate_ci": [
+    0.0003015138466028319,
+    0.007268248182584213
+   ],
+   "corrected_point": 0.002040214585470763,
+   "corrected_upper": 0.0114023514054411
+  }
+ },
+ "uncertain_counted_as_N": {
+  "weighted": {
+   "by_language": {
+    "latin": {
+     "weight": 0.3923572994654806,
+     "n": 200,
+     "origin_N": 1
+    },
+    "german": {
+     "weight": 0.2151388344664826,
+     "n": 200,
+     "origin_N": 3
+    },
+    "french": {
+     "weight": 0.14001148603579217,
+     "n": 200,
+     "origin_N": 5
+    },
+    "italian": {
+     "weight": 0.09574538090865312,
+     "n": 200,
+     "origin_N": 3
+    },
+    "dutch": {
+     "weight": 0.06973878242038292,
+     "n": 200,
+     "origin_N": 2
+    },
+    "spanish": {
+     "weight": 0.08700821670320862,
+     "n": 200,
+     "origin_N": 3
+    }
+   },
+   "rate": 0.0121278479536012,
+   "n_eff": 828.3861756303428,
+   "rate_ci": [
+    0.006609797325033827,
+    0.022149812496335578
+   ],
+   "corrected_point": 0.01667579093620165,
+   "corrected_upper": 0.034748393189574824
+  }
+ },
+ "paper_uses": "weighted",
+ "assumes": "WorldCat finds hidden translations as often as it found the known ones; an uncertain verdict counts as not found",
+ "finds": [
+  {
+   "key": "DU712",
+   "wave": 1,
+   "lang": "dutch",
+   "verdict": "translated",
+   "origin": "N",
+   "extent": "complete",
+   "form": "book",
+   "english": "Anonymous translator ('A. Marsh, typogr.', attributed to Aphra Behn), The Ten Pleasures of Marriage (London, 1682) with its second part The Confession of the New Married Couple (1683); reprinted privately for William Godwin, Inc. in 1933 and by the Navarre Society in 1922",
+   "source_url": "https://www.dbnl.org/tekst/_jaa008199601_01/_jaa008199601_01_0002.php"
+  },
+  {
+   "key": "G590",
+   "wave": 1,
+   "lang": "latin",
+   "verdict": "uncertain",
+   "origin": null,
+   "extent": null,
+   "form": null,
+   "english": "Anonymous (English version of a text attributed to Philips van Marnix van Sint-Aldegonde), 'The holy bull, and crusado of Rome', London: John Wolfe, 1588 (first printed at Middelburg by Richard Schilders), STC 12354",
+   "source_url": null
+  },
+  {
+   "key": "ZH0342",
+   "wave": 1,
+   "lang": "chinese",
+   "verdict": "uncertain",
+   "origin": null,
+   "extent": "complete",
+   "form": "book",
+   "english": "Peter Acker, Liu Chuxuan (1147-1203) and his Commentary on the Daoist Scripture Huangdi yinfu jing, Harrassowitz (Asien- und Afrika-Studien der Humboldt-Universität zu Berlin 23), 2006",
+   "source_url": "https://www.harrassowitz-verlag.de/title_3315.ahtml"
+  },
+  {
+   "key": "DU562",
+   "wave": 1,
+   "lang": "dutch",
+   "verdict": "translated",
+   "origin": "E",
+   "extent": "complete",
+   "form": "book",
+   "english": "George Fox (original author, not a translator), 'To all magistrates and people in Christendom, and elsewhere: to turn from the persecuting mind...', [London], 1676 (Wing; EEBO-TCP B23158). This is the English source text that the 1679 German (Amsterdam) version translates.",
+   "source_url": "https://distantreader.org/stacks/earlyprint/txt/B23158.txt"
+  },
+  {
+   "key": "FR839",
+   "wave": 1,
+   "lang": "french",
+   "verdict": "uncertain",
+   "origin": null,
+   "extent": null,
+   "form": null,
+   "english": "Guadalupe Translations, 'The regulations of the Abbey of Our Lady of La Trappe in the form of constitutions', 1999 (contents unverified)",
+   "source_url": "https://search.worldcat.org/oclc/297186666"
+  },
+  {
+   "key": "FR089",
+   "wave": 1,
+   "lang": "french",
+   "verdict": "uncertain",
+   "origin": null,
+   "extent": null,
+   "form": null,
+   "english": "If the work is Ames's Medulla: The marrow of sacred divinity, translated anonymously from the Latin, London: Edward Griffin for Henry Overton (1642) / for John Rothwell (1643). Not shown to be this work.",
+   "source_url": "https://www.grubstreetproject.net/publications/R38609"
+  },
+  {
+   "key": "FR458",
+   "wave": 1,
+   "lang": "french",
+   "verdict": "translated",
+   "origin": "V",
+   "extent": "excerpt",
+   "form": "other",
+   "english": "Roy J. Deferrari (tr.), The Sources of Catholic Dogma (English Denzinger), entry 'Errors (5) of Cornelius Jansen … condemned in the Constitution Cum occasione', Dz 1092–1096; Herder 1957, Loreto Publications reprint ©2002",
+   "source_url": "https://www.clerus.org/bibliaclerusonline/EN/dxe.htm"
+  },
+  {
+   "key": "ZH0872",
+   "wave": 1,
+   "lang": "chinese",
+   "verdict": "uncertain",
+   "origin": null,
+   "extent": null,
+   "form": null,
+   "english": "",
+   "source_url": ""
+  },
+  {
+   "key": "IT554",
+   "wave": 2,
+   "lang": "italian",
+   "verdict": "uncertain",
+   "origin": null,
+   "extent": null,
+   "form": null,
+   "english": "T.S. (identified as Thomas Sydserf or Thomas Salusbury), Arnaldo, or, The injur'd lover. An excellent new romance, London: printed for Thomas Dring, 1660 (Wing B5241); its Italian source was not identified",
+   "source_url": "https://www.treccani.it/enciclopedia/girolamo-brusoni_(Dizionario-Biografico)/"
+  },
+  {
+   "key": "IT533",
+   "wave": 2,
+   "lang": "italian",
+   "verdict": "translated",
+   "origin": "N",
+   "extent": "excerpt",
+   "form": "article",
+   "english": "Anne Borelli and Maria Pastore Passaro (trans.), 'Ruth and Micheas, Sermon XXVIII, \"The Art of Dying Well\": All Souls' Day, 2 November 1496', pp. 33-56 in Selected Writings of Girolamo Savonarola: Religion and Politics, 1490-1498, ed. Donald Beebe (Yale University Press, 2006)",
+   "source_url": "https://archive.org/stream/SelectedWritingsOfGirolamoSavonarola--ReligionAndPolitics149014982006/Selected%20Writings%20of%20Girolamo%20Savonarola%E2%80%94Religion%20and%20Politics,%201490-1498%20(2006)_djvu.txt"
+  },
+  {
+   "key": "FR915",
+   "wave": 2,
+   "lang": "french",
+   "verdict": "uncertain",
+   "origin": null,
+   "extent": null,
+   "form": null,
+   "english": "Anonymous translator, 'A remonstrance of the princes, to the French King. Dated the fourth of February' (signed Caesar de Vendosme, Henry de Lorraine Duke of Mayenne, Henry de la Tour Duke of Bouillon), printed in a London compilation for William Barret that opens with 'The French King's Declaration against the Dukes of Vendosme and Mayenne', 1617",
+   "source_url": "https://distantreader.org/stacks/earlyprint/txt/A06365.txt"
+  },
+  {
+   "key": "FR096",
+   "wave": 2,
+   "lang": "french",
+   "verdict": "translated",
+   "origin": "N",
+   "extent": "excerpt",
+   "form": "article",
+   "english": "Norman R. Shapiro (trans.), a Deshoulières selection in French Women Poets of Nine Centuries: The Distaff and the Pen, Johns Hopkins University Press, 2008 (bilingual anthology)",
+   "source_url": "https://sanmin.com.tw/product/index/002014034"
+  },
+  {
+   "key": "G199",
+   "wave": 2,
+   "lang": "latin",
+   "verdict": "translated",
+   "origin": "V",
+   "extent": "complete",
+   "form": "book",
+   "english": "Swift Edgar (ed., with Angela M. Kinney), The Vulgate Bible: Douay-Rheims Translation (Challoner revision), Dumbarton Oaks Medieval Library, Harvard University Press, 2010-2013, 6 vols., Latin and English on facing pages",
+   "source_url": "https://openlibrary.org/books/OL25022862M"
+  },
+  {
+   "key": "FR060",
+   "wave": 2,
+   "lang": "french",
+   "verdict": "translated",
+   "origin": "N",
+   "extent": "complete",
+   "form": "book",
+   "english": "Anonymous translator, 'Tarif, or A Bill of Rates, containing the Distribution of the Classes, and the Regulation of the Assessments of the General Poll-Tax', printed inside 'The French King's declaration for settling the general poll-tax: together with his edict ordering all communities...', London: Printed for Richard Baldwin, 1695 (Wing L3107 / ESTC R5373)",
+   "source_url": "https://dn720404.ca.archive.org/0/items/bim_early-english-books-1641-1700_the-french-kings-declar_louis-xiv-king-of-franc_1695/bim_early-english-books-1641-1700_the-french-kings-declar_louis-xiv-king-of-franc_1695_djvu.txt"
+  },
+  {
+   "key": "DU931",
+   "wave": 2,
+   "lang": "dutch",
+   "verdict": "uncertain",
+   "origin": null,
+   "extent": "excerpt",
+   "form": "book",
+   "english": "Ruben Buys (ed.; translator not named on the publisher page), 'Visions of Virtue: Prose, Poetry, and Printmaking by Dirck Volckertsz Coornhert (1522-1590)', Songs & Poems section p. 223 (Songs 14, 18, 22, 23, 30), Verloren (Bibliotheca Dissidentium Neerlandicorum), 2025",
+   "source_url": "https://verloren.nl/Webshop/Detail/eid/94064"
+  },
+  {
+   "key": "GE438",
+   "wave": 2,
+   "lang": "german",
+   "verdict": "uncertain",
+   "origin": null,
+   "extent": null,
+   "form": null,
+   "english": "Possible only: V. Bušek, essay \"Comenius' 'Sorrowful'\", in Comenius, ed. Vratislav Bušek, translated from Czech by Káča Poláčková-Henley (New York: Czechoslovak Society of Arts and Sciences in America, 1972), 184 pp. Not shown to contain translated text.",
+   "source_url": "https://openlibrary.org/books/OL5310850M"
+  },
+  {
+   "key": "IT688",
+   "wave": 2,
+   "lang": "italian",
+   "verdict": "uncertain",
+   "origin": null,
+   "extent": null,
+   "form": null,
+   "english": "",
+   "source_url": ""
+  },
+  {
+   "key": "GE298",
+   "wave": 2,
+   "lang": "german",
+   "verdict": "uncertain",
+   "origin": null,
+   "extent": null,
+   "form": null,
+   "english": "Anonymous, 'A brief rehearsal & description of the coronation of Prince Maximilian' (1565), Scolar Press facsimile, 1971: whether it translates this German work was not verified",
+   "source_url": null
+  },
+  {
+   "key": "SP073",
+   "wave": 2,
+   "lang": "spanish",
+   "verdict": "uncertain",
+   "origin": null,
+   "extent": null,
+   "form": null,
+   "english": "Anonymous translator, 'Rule and Testament of our Seraphic Father St. Francis: with the constitutions of the Capuchin Friars Minor', Palmer, 1875 (not opened; the catalogue record returned 403)",
+   "source_url": "https://www.capdox.capuchin.org.au/?p=4961"
+  },
+  {
+   "key": "SP019",
+   "wave": 2,
+   "lang": "spanish",
+   "verdict": "translated",
+   "origin": "N",
+   "extent": "complete",
+   "form": "book",
+   "english": "Anonymous translator, 'The theater of Iaponia's constancy... Also, a briefe relation of the many, and wonderfull miracles... by the merits and intercession of S. Ignatius... at Munebrega a towne in Spayne, in the moneths of Aprill and May, of the yeare 1623. Both faithfully translated out of Spanish originalls, lately printed at Madrid' (Saint-Omer, 1624; 47 pp.). Facsimile reprint in English Recusant Literature 1558-1640 vol. 118, Scolar Press, Menston, 1972, bound with works by Broughton and Pendryck.",
+   "source_url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000003101070"
+  },
+  {
+   "key": "GE842",
+   "wave": 2,
+   "lang": "german",
+   "verdict": "uncertain",
+   "origin": null,
+   "extent": null,
+   "form": null,
+   "english": "Anonymous English version: 'An almanacke and prognosticatyon, for the yeare of our Lorde, M.D.LI. Practised by Simon Heuringius and Ludowike Bogard', Worcester: John Oswen, [1551], 32 pp., STC 464.3 (EEBO/UMI 1999 reproduction)",
+   "source_url": "https://wellcomecollection.org/works/h4key6ef"
+  },
+  {
+   "key": "SP897",
+   "wave": 2,
+   "lang": "spanish",
+   "verdict": "uncertain",
+   "origin": null,
+   "extent": null,
+   "form": null,
+   "english": "Louis of Granada, tr. Edmond Ceslas McEniry, O.P., 'God Cares for You', College Book Company, Columbus, Ohio, 1944 (later facsimile reprints by Kessinger). None of the pages I could open names the Spanish work it was translated from.",
+   "source_url": null
+  }
+ ]
+}

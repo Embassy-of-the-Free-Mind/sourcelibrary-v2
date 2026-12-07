@@ -28,6 +28,16 @@ interface ApiKey {
   status: string;
   created_at: string;
   last_used_at: string | null;
+  expires_at?: string | null;
+  purpose?: string;
+  rate_limit?: { pages_per_day?: number };
+}
+
+/** "2,000/day" for a key's own cap, or what its tier gives when it has none. */
+function capLabel(k: ApiKey): string {
+  const own = k.rate_limit?.pages_per_day || 0;
+  if (k.tier === 'explorer' || !k.tier) return `${Math.max(own, 2000).toLocaleString('en-US')}/day`;
+  return own > 0 ? `${own.toLocaleString('en-US')}/day` : 'no cap';
 }
 
 const TIERS = ['explorer', 'language', 'domain', 'full', 'enterprise'] as const;
@@ -44,6 +54,9 @@ export default function ApiKeysAdminPage() {
   const [genName, setGenName] = useState('');
   const [genEmail, setGenEmail] = useState('');
   const [genTier, setGenTier] = useState<string>('explorer');
+  const [genPagesPerDay, setGenPagesPerDay] = useState('');
+  const [genExpiryDays, setGenExpiryDays] = useState('90');
+  const [genPurpose, setGenPurpose] = useState('');
   const [generating, setGenerating] = useState(false);
 
   // Inline rename
@@ -136,7 +149,14 @@ export default function ApiKeysAdminPage() {
       const res = await fetch('/api/admin/api-keys', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: genName, user_id: genEmail, tier: genTier }),
+        body: JSON.stringify({
+          name: genName,
+          user_id: genEmail,
+          tier: genTier,
+          ...(genPagesPerDay.trim() ? { pages_per_day: Number(genPagesPerDay) } : {}),
+          expires_in_days: Number(genExpiryDays || 0),
+          ...(genPurpose.trim() ? { purpose: genPurpose.trim() } : {}),
+        }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -149,6 +169,9 @@ export default function ApiKeysAdminPage() {
         setGenName('');
         setGenEmail('');
         setGenTier('explorer');
+        setGenPagesPerDay('');
+        setGenExpiryDays('90');
+        setGenPurpose('');
         setShowGenerate(false);
         fetchData();
       }
@@ -247,6 +270,29 @@ export default function ApiKeysAdminPage() {
                 <option key={t} value={t}>{t}</option>
               ))}
             </select>
+            <input
+              type="number"
+              min={0}
+              placeholder="Pages per day (blank = tier default)"
+              value={genPagesPerDay}
+              onChange={e => setGenPagesPerDay(e.target.value)}
+              className="px-3 py-2 text-sm rounded-lg border border-stone-200 outline-none focus:border-stone-400"
+            />
+            <input
+              type="number"
+              min={0}
+              placeholder="Expires in days (0 = never)"
+              value={genExpiryDays}
+              onChange={e => setGenExpiryDays(e.target.value)}
+              className="px-3 py-2 text-sm rounded-lg border border-stone-200 outline-none focus:border-stone-400"
+            />
+            <input
+              type="text"
+              placeholder="What is it for?"
+              value={genPurpose}
+              onChange={e => setGenPurpose(e.target.value)}
+              className="px-3 py-2 text-sm rounded-lg border border-stone-200 outline-none focus:border-stone-400"
+            />
           </div>
           <button
             type="submit"
@@ -293,13 +339,15 @@ export default function ApiKeysAdminPage() {
                 <th className="text-left px-4 py-3 font-medium text-stone-600">Prefix</th>
                 <th className="text-left px-4 py-3 font-medium text-stone-600">Tier</th>
                 <th className="text-left px-4 py-3 font-medium text-stone-600">Status</th>
+                <th className="text-left px-4 py-3 font-medium text-stone-600">Cap</th>
+                <th className="text-left px-4 py-3 font-medium text-stone-600">Expires</th>
                 <th className="text-left px-4 py-3 font-medium text-stone-600">Last Used</th>
                 <th className="px-4 py-3"></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-stone-100">
               {keys.length === 0 ? (
-                <tr><td colSpan={7} className="px-4 py-8 text-center text-stone-400">No keys yet</td></tr>
+                <tr><td colSpan={9} className="px-4 py-8 text-center text-stone-400">No keys yet</td></tr>
               ) : keys.map(k => (
                 <tr key={k._id}>
                   <td className="px-4 py-3 text-stone-900">
@@ -338,6 +386,10 @@ export default function ApiKeysAdminPage() {
                     <span className={`px-2 py-0.5 text-xs rounded ${
                       k.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
                     }`}>{k.status}</span>
+                  </td>
+                  <td className="px-4 py-3 text-stone-500 text-xs" title={k.purpose || undefined}>{capLabel(k)}</td>
+                  <td className="px-4 py-3 text-stone-500 text-xs">
+                    {k.expires_at ? new Date(k.expires_at).toLocaleDateString() : 'Never'}
                   </td>
                   <td className="px-4 py-3 text-stone-500 text-xs">
                     {k.last_used_at ? new Date(k.last_used_at).toLocaleDateString() : 'Never'}

@@ -1,0 +1,13 @@
+{
+  "question": "prompt",
+  "issue": 1846,
+  "stage": "translation",
+  "languages": ["la"],
+  "baseline": "latin-cli-agy4",
+  "arms": ["latin-cli-agy4", "latin-cli-agy4+glossary"],
+  "batch": {"pages_per_call": 1, "tested": null},
+  "noise_floor": {"repeat_kind": "repeat", "from": null},
+  "feeds": "route",
+  "router_evidence": "none — the translation row latin-cli-agy4 is hand-set (translation-routing-table.json); a glossary is a prompt addition, not a route",
+  "waive": {}
+}

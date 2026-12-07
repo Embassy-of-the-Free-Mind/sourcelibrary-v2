@@ -40,7 +40,7 @@
  *     `count()`, which returns null — never 0 — when the response carries no
  *     count, and a null anywhere makes the run report UNKNOWN and exit 2. An
  *     audit that cannot tell "broken" from "nothing there" is not measuring
- *     anything (see measurement-instruments.md).
+ *     anything (see detectors-that-file-issues.md).
  *
  *  2. `page_translations.updated_at` IS NOT A WRITE TIMESTAMP. It mirrors the
  *     Mongo source's `updated_at` (that is what `--restale` compares), so a

@@ -30,6 +30,8 @@
 
 import { createWriteStream } from 'node:fs';
 import { pipeline as streamPipeline } from 'node:stream/promises';
+// An e-rara URL goes through the one door (v3#466): paced box-wide, named, and refused while its stop is latched.
+import { fetchMindingErara } from './erara-fetch.mjs';
 
 /**
  * @param {string} url
@@ -67,7 +69,7 @@ export async function fetchWithStallTimeout(url, opts = {}) {
 
   armStall();
   try {
-    const res = await fetch(url, { signal: controller.signal, headers });
+    const res = await fetchMindingErara(url, { signal: controller.signal, headers });
 
     // Caller inspects status (429 handling, etc). Only drain the body on 2xx —
     // reading a large error page would be pointless work.
@@ -143,7 +145,7 @@ export async function fetchToFileWithStallTimeout(url, destPath, opts = {}) {
 
   armStall();
   try {
-    const res = await fetch(url, { signal: controller.signal, headers });
+    const res = await fetchMindingErara(url, { signal: controller.signal, headers });
     if (!res.ok || !res.body) {
       cleanup();
       return { res, bytes: 0 };

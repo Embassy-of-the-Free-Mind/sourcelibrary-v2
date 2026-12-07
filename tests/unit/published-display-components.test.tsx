@@ -31,6 +31,26 @@ describe('BookBiblioPanel published row', () => {
   });
 });
 
+describe('BookBiblioPanel license row', () => {
+  const withSource = (image_source: Record<string, unknown>) =>
+    ({ ...book('1808'), image_source: { provider_name: 'Internet Archive', ...image_source } } as unknown as Book);
+
+  // Works and Days showed "License publicdomain": the importer's code, not a name.
+  it('names a stored licence code', () => {
+    const html = renderToStaticMarkup(<BookBiblioPanel book={withSource({ license: 'publicdomain' })} pagesCount={0} lang="en" />);
+    expect(html).toContain('>License<');
+    expect(html).not.toContain('publicdomain');
+  });
+
+  it("prefers the holding library's own statement", () => {
+    const html = renderToStaticMarkup(<BookBiblioPanel book={withSource({
+      license: 'publicdomain',
+      rights_normalized: { class: 'noc-nc', status: 'stated', statement_uri: 'http://rightsstatements.org/vocab/noc-nc/1.0/' },
+    })} pagesCount={0} lang="en" />);
+    expect(html).toContain('No Copyright – Non-Commercial Use Only');
+  });
+});
+
 describe('AuthorCrossReference book line', () => {
   const render = (published: string) =>
     renderToStaticMarkup(

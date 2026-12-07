@@ -1,0 +1,333 @@
+# R2's own domain (images.sourcelibrary.org, no Worker), master archived/69dc272039623978967d8df4/4.jpg.
+# Section 1: copied verbatim from issue #1664 "Record of today's answers" (measured from outside, 2026-12-03 09:11Z).
+# Section 2: measured by job worker-fix-1664 on gex45, 2026-12-03 09:19Z (the %2E row at ~09:30Z with --path-as-is) (date/cf-ray/server/alt-svc/nel/report-to/age dropped).
+# The Worker test table (tests/unit/archived-fallback-worker.test.ts) serves these answers as the origin and
+# requires the Worker's answer to equal them. Do not edit an answer to make a test pass: re-measure instead.
+2026-12-03T09:11:02Z
+### body
+65d3479f909e7149d6cbcb25bf05a292
+  148455
+### GET
+HTTP/2 200 
+content-type: image/jpeg
+content-length: 148455
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+accept-ranges: bytes
+cache-control: public, max-age=604800
+cf-cache-status: HIT
+
+### HEAD
+HTTP/2 200 
+content-type: image/jpeg
+content-length: 148455
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+accept-ranges: bytes
+cache-control: public, max-age=86400
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+cf-cache-status: DYNAMIC
+
+### range 0-99
+HTTP/2 206 
+content-type: image/jpeg
+content-length: 100
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+cache-control: public, max-age=604800
+content-range: bytes 0-99/148455
+cf-cache-status: HIT
+
+### range -500
+HTTP/2 206 
+content-type: image/jpeg
+content-length: 500
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+cache-control: public, max-age=604800
+content-range: bytes 147955-148454/148455
+cf-cache-status: HIT
+
+### range 100000-
+HTTP/2 206 
+content-type: image/jpeg
+content-length: 48455
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+cache-control: public, max-age=604800
+content-range: bytes 100000-148454/148455
+cf-cache-status: HIT
+
+### range 0-
+HTTP/2 206 
+content-type: image/jpeg
+content-length: 148455
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+cache-control: public, max-age=604800
+content-range: bytes 0-148454/148455
+cf-cache-status: HIT
+
+### range 0-99999999
+HTTP/2 206 
+content-type: image/jpeg
+content-length: 148455
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+cache-control: public, max-age=604800
+content-range: bytes 0-148454/148455
+cf-cache-status: HIT
+
+### range -999999
+HTTP/2 206 
+content-type: image/jpeg
+content-length: 148455
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+cache-control: public, max-age=604800
+content-range: bytes 0-148454/148455
+cf-cache-status: HIT
+
+### range 200000- (past end)
+HTTP/2 416 
+content-length: 0
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+cache-control: public, max-age=604800
+content-range: bytes */148455
+cf-cache-status: HIT
+
+### range multi
+HTTP/2 206 
+content-type: multipart/byteranges; boundary=ab4b41cf9b68cead
+content-length: 194
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+cache-control: public, max-age=604800
+cf-cache-status: HIT
+
+### if-none-match GET
+HTTP/2 304 
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+cache-control: public, max-age=604800
+cf-cache-status: HIT
+
+### if-none-match HEAD
+HTTP/2 304 
+content-type: image/jpeg
+content-length: 148455
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+accept-ranges: bytes
+cache-control: public, max-age=86400
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+cf-cache-status: DYNAMIC
+
+### if-modified-since 2100
+HTTP/2 304 
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+cache-control: public, max-age=604800
+cf-cache-status: HIT
+
+### if-match nope
+HTTP/2 200 
+content-type: image/jpeg
+content-length: 148455
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+accept-ranges: bytes
+cache-control: public, max-age=604800
+cf-cache-status: HIT
+
+### query ?x=1
+HTTP/2 200 
+content-type: image/jpeg
+content-length: 148455
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+accept-ranges: bytes
+cache-control: public, max-age=604800
+cf-cache-status: MISS
+
+### origin
+HTTP/2 200 
+content-type: image/jpeg
+content-length: 148455
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+access-control-expose-headers: Content-Length,Content-Type,ETag
+accept-ranges: bytes
+access-control-allow-origin: https://sourcelibrary.org
+cache-control: public, max-age=604800
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+cf-cache-status: MISS
+
+### options preflight
+HTTP/2 204 
+access-control-allow-methods: GET, HEAD
+access-control-max-age: 86400
+access-control-allow-origin: https://sourcelibrary.org
+vary: Origin
+access-control-allow-headers: range
+cf-cache-status: DYNAMIC
+
+### absent key
+HTTP/2 404 
+content-type: text/html
+vary: Origin, accept-encoding
+cache-control: max-age=604800
+cf-cache-status: MISS
+
+### PUT
+HTTP/2 401 
+content-type: text/html
+vary: Origin, accept-encoding
+cf-cache-status: DYNAMIC
+
+### cache 1st
+HTTP/2 200 
+content-type: image/jpeg
+content-length: 148455
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+accept-ranges: bytes
+cache-control: public, max-age=86400
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+cf-cache-status: DYNAMIC
+
+### cache 2nd
+HTTP/2 200 
+content-type: image/jpeg
+content-length: 148455
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+accept-ranges: bytes
+cache-control: public, max-age=86400
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+cf-cache-status: DYNAMIC
+
+### encoded slash
+HTTP/2 200 
+content-type: image/jpeg
+content-length: 148455
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+accept-ranges: bytes
+cache-control: public, max-age=604800
+cf-cache-status: MISS
+
+### pages display key (not routed)
+HTTP/2 200 
+content-type: image/jpeg
+content-length: 135546
+last-modified: Mon, 13 Apr 2026 00:47:48 GMT
+vary: Origin, accept-encoding
+accept-ranges: bytes
+cache-control: public, max-age=86400
+etag: "125df17006cfa0d59300ae2a990a6d37"
+cf-cache-status: DYNAMIC
+
+## section 2
+2026-12-03T09:18:42Z
+### encoded a (%61rchived)
+HTTP/2 200 
+content-type: image/jpeg
+content-length: 148455
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+accept-ranges: bytes
+cache-control: public, max-age=604800
+cf-cache-status: HIT
+
+### encoded dot segment (%2E, curl --path-as-is)
+HTTP/2 200 
+content-type: image/jpeg
+content-length: 148455
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+accept-ranges: bytes
+cache-control: public, max-age=604800
+cf-cache-status: HIT
+
+### double slash
+HTTP/2 404 
+content-type: text/html
+vary: Origin, accept-encoding
+cache-control: max-age=604800
+cf-cache-status: HIT
+
+### options no origin
+HTTP/2 400 
+content-type: text/html
+vary: Origin
+cf-cache-status: DYNAMIC
+
+### origin not allowed
+HTTP/2 200 
+content-type: image/jpeg
+content-length: 148455
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+accept-ranges: bytes
+cache-control: public, max-age=604800
+cf-cache-status: HIT
+
+### range malformed
+HTTP/2 200 
+content-type: image/jpeg
+content-length: 148455
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+accept-ranges: bytes
+cache-control: public, max-age=604800
+cf-cache-status: HIT
+
+### range at end (148455-)
+HTTP/2 416 
+content-length: 0
+etag: "65d3479f909e7149d6cbcb25bf05a292"
+last-modified: Sat, 10 Oct 2026 16:36:15 GMT
+vary: Origin, accept-encoding
+cache-control: public, max-age=604800
+content-range: bytes */148455
+cf-cache-status: HIT
+
+### POST
+HTTP/2 401 
+content-type: text/html
+vary: Origin
+cf-cache-status: DYNAMIC
+
+### DELETE
+HTTP/2 401 
+content-type: text/html
+vary: Origin
+cf-cache-status: DYNAMIC
+
+### e2-only control (absent from R2)
+HTTP/2 404 
+content-type: text/html
+vary: Origin, accept-encoding
+cache-control: max-age=604800
+cf-cache-status: HIT
+

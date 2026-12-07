@@ -1,6 +1,7 @@
-import Link from 'next/link';
 import { headers } from 'next/headers';
 import { ConfirmTracker } from './ConfirmTracker';
+import SignInForm from '@/components/auth/SignInForm';
+import { readMagicLinkCallback } from '@/lib/magic-link-recovery';
 
 /**
  * Prefetch-safe magic-link interstitial.
@@ -49,6 +50,25 @@ export default async function ConfirmSignInPage({
   const { next } = await searchParams;
   const requestHost = (await headers()).get('host');
   const safe = isSafeNext(next, requestHost);
+  // Address and return path, for a prefill only; never forwarded anywhere.
+  const link = readMagicLinkCallback(next);
+
+  // A link that can't be confirmed gets the sign-in form itself (#77), headed by
+  // one sentence on the 24-hour single-use rule, with the address prefilled
+  // when the link carried one.
+  if (!safe) {
+    return (
+      <>
+        <ConfirmTracker safe={false} />
+        <SignInForm
+          locale="en"
+          variant="expiredLink"
+          defaultEmail={link.email}
+          defaultCallbackUrl={link.callbackUrl}
+        />
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen relative flex items-center justify-center">
@@ -57,53 +77,33 @@ export default async function ConfirmSignInPage({
       <div className="absolute inset-0 bg-black/50" />
 
       <div className="relative z-10 w-full max-w-md p-8 rounded-2xl text-center bg-white/95 backdrop-blur-sm border border-white/20 mx-4">
-        <ConfirmTracker safe={safe} />
+        <ConfirmTracker safe link={link} />
         <svg className="w-12 h-12 mx-auto mb-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <circle cx="12" cy="12" r="10" stroke="var(--text-primary)" strokeWidth="1" />
           <circle cx="12" cy="12" r="7" stroke="var(--text-primary)" strokeWidth="1" />
           <circle cx="12" cy="12" r="4" stroke="var(--text-primary)" strokeWidth="1" />
         </svg>
 
-        {safe ? (
-          <>
-            <h1 className="text-2xl font-medium mb-2" style={{ color: 'var(--text-primary)' }}>
-              You&rsquo;re one tap away
-            </h1>
-            <p className="text-base mb-6" style={{ color: 'var(--text-muted)' }}>
-              Confirm to finish signing in to Source Library.
-            </p>
-            {/* Plain <a> (not next/link) to the absolute callback URL so Next.js
-                never prefetches it — only a human click consumes the token. */}
-            <a
-              id="confirm-signin"
-              href={next}
-              rel="nofollow"
-              className="inline-block w-full px-4 py-3 rounded-lg text-base font-medium transition-all hover:brightness-110"
-              style={{ background: 'var(--accent-rust)', color: '#ffffff' }}
-            >
-              Sign in
-            </a>
-            <p className="mt-6 text-xs" style={{ color: 'var(--text-faint)' }}>
-              For your security this link can only be used once and expires in 24 hours.
-            </p>
-          </>
-        ) : (
-          <>
-            <h1 className="text-2xl font-medium mb-2" style={{ color: 'var(--text-primary)' }}>
-              This link can&rsquo;t be confirmed
-            </h1>
-            <p className="text-base mb-6" style={{ color: 'var(--text-muted)' }}>
-              It may have expired or already been used. Request a fresh sign-in link to continue.
-            </p>
-            <Link
-              href="/auth/signin"
-              className="inline-block w-full px-4 py-3 rounded-lg text-base font-medium transition-all hover:brightness-110"
-              style={{ background: 'var(--accent-rust)', color: '#ffffff' }}
-            >
-              Request a fresh link
-            </Link>
-          </>
-        )}
+        <h1 className="text-2xl font-medium mb-2" style={{ color: 'var(--text-primary)' }}>
+          You&rsquo;re one tap away
+        </h1>
+        <p className="text-base mb-6" style={{ color: 'var(--text-muted)' }}>
+          Confirm to finish signing in to Source Library.
+        </p>
+        {/* Plain <a> (not next/link) to the absolute callback URL so Next.js
+            never prefetches it — only a human click consumes the token. */}
+        <a
+          id="confirm-signin"
+          href={next}
+          rel="nofollow"
+          className="inline-block w-full px-4 py-3 rounded-lg text-base font-medium transition-all hover:brightness-110"
+          style={{ background: 'var(--accent-rust)', color: '#ffffff' }}
+        >
+          Sign in
+        </a>
+        <p className="mt-6 text-xs" style={{ color: 'var(--text-faint)' }}>
+          For your security this link can only be used once and expires in 24 hours.
+        </p>
       </div>
     </div>
   );

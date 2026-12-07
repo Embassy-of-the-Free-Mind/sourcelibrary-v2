@@ -1,0 +1,18 @@
+{
+  "question": "route",
+  "issue": 1548,
+  "stage": "ocr",
+  "languages": ["la", "en"],
+  "baseline": "hydrogen",
+  "arms": ["hydrogen", "haiku"],
+  "_arms": "hydrogen = Gemini 4 Hydrogen Low, fresh read from the image, the page inside its block of 4 consecutive scans, 4 pages a call (cli-ocr.mjs read --per-call=4, the live re-read lane's read), through agy-guard on l7a's derek pool. haiku = claude-ocr.mjs --model=haiku, 1 page a call, the production-pairs challenger reader, on l7a's Claude login (team@). Both --fresh, no apply.",
+  "cells": {"latin-lite/print": 32, "latin-flash3/print": 28, "english-lite/print": 60},
+  "batch": { "pages_per_call": 4, "tested": "scripts/eval/experiments/2026-10-27-agy-ocr-pages-per-call-6740.md", "_note": "the hydrogen arm reads 4 a call as its lane does (V4, PR #8000); the haiku arm 1 a call, as production pairs runs it" },
+  "noise_floor": { "repeat_kind": "repeat", "from": null },
+  "judge": "Opus 5.5 through claude -p (judge.mjs judge --judge=claude-p), MAX_THINKING_TOKENS=0, one output a call, page image open, arm names blind; a page whose two reads are identical after whitespace folding is judged once and the verdict counted for both arms",
+  "rule": "#1548, stated before the run: Haiku passes in a cell when its acceptance is not more than 5 points below Hydrogen's and its wrong text is not above the bar's by more than 0.15 per 1,000 words (router-optimization-paper.md), AND it costs at least a third less per usable page",
+  "feeds": "route",
+  "router_evidence": "latin-lite/print, latin-flash3/print, english-lite/print (new row): haiku-read@1 and agy-h4-low@4-read, both off-menu stages",
+  "seed": "1548",
+  "waive": {}
+}

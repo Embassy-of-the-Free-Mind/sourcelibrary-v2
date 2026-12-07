@@ -1,0 +1,29 @@
+{
+ "apply": true,
+ "agy": {
+  "verdicts": 58,
+  "rows": 58,
+  "inserted": 58,
+  "already": 0,
+  "n_failed": 0,
+  "failed": [],
+  "verdict_counts": {
+   "caveat": 6,
+   "show": 2,
+   "fix": 50
+  }
+ },
+ "opus-read": {
+  "verdicts": 60,
+  "rows": 60,
+  "inserted": 60,
+  "already": 0,
+  "n_failed": 0,
+  "failed": [],
+  "verdict_counts": {
+   "show": 19,
+   "fix": 18,
+   "caveat": 23
+  }
+ }
+}

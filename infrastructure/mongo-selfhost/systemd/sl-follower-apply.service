@@ -2,6 +2,7 @@
 Description=Source Library follower: journal -> local bookstore (#346)
 After=network-online.target mongod.service
 Wants=mongod.service
+Conflicts=sl-reverse-record.service sl-reverse-apply.service
 
 [Service]
 User=slfollow
@@ -11,8 +12,8 @@ Environment=ATLAS_URI_FILE=/etc/sl-mongo/atlas.uri LOCAL_PW_FILE=/etc/sl-mongo/f
 ExecStart=/usr/bin/node --max-old-space-size=2048 /opt/sl-follower/apply.mjs
 Restart=always
 RestartSec=10
-# 2 = stopped on an event it must not guess at: stay down and let the alarm page
-RestartPreventExitStatus=2
+# 2 = stopped on an event it must not guess at; 4 = refused (reverse holds the lock): stay down and let the alarm page
+RestartPreventExitStatus=2 4
 StandardOutput=append:/var/log/sl-follower/apply.log
 StandardError=append:/var/log/sl-follower/apply.log
 

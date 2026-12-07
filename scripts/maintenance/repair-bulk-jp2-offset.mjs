@@ -52,6 +52,7 @@ import { preserveObjectVersion } from '../lib/r2-version.mjs';
 import { checkAlignment, halfRepairWitness, hashBuffer, readerVisibleShift } from '../lib/page-alignment.mjs';
 import { assertPurgeCredentials, purgeUrls } from '../lib/cloudflare-purge.mjs';
 import { unreadRecutRefusal } from '../lib/erara-recut-plan.mjs';
+import { isEraraUrl, eraraFetch, isEraraStopped, eraraStop } from '../lib/erara-fetch.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../..');
@@ -125,18 +126,22 @@ const { re: IA_LEAF_RE, thumb: thumbnail, full: fullRes } = SOURCES[SOURCE];
  * of a book still holding its neighbour's scan, which is the exact defect we
  * are repairing and is invisible afterwards. Retry rather than skip.
  */
+// An e-rara leaf goes through scripts/lib/erara-fetch.mjs (v3#466): two starts a second box-wide, a named user agent, a
+// 403 or 429 never retried, and a latched stop that refuses every request (the run stops at the next book, below).
 async function fetchBuf(url, attempts = 4) {
   let last;
+  const erara = isEraraUrl(url);
   for (let i = 0; i < attempts; i++) {
     try {
-      const r = await fetch(url, { signal: AbortSignal.timeout(90_000) });
+      const r = erara ? await eraraFetch(url, { signal: AbortSignal.timeout(90_000) }, { caller: 'repair-bulk-jp2-offset' }) : await fetch(url, { signal: AbortSignal.timeout(90_000) });
       if (r.ok) return Buffer.from(await r.arrayBuffer());
       last = new Error(`http ${r.status}`);
-      // Back off hard on rate limiting; 4xx other than 429 will not improve with retries.
-      if (r.status !== 429 && r.status < 500) throw last;
+      // Back off hard on rate limiting; 4xx other than 429 will not improve with retries. e-rara: no 429 is retried.
+      if ((r.status !== 429 || erara) && r.status < 500) throw last;
     } catch (err) {
       last = err;
-      if (err.message?.startsWith('http 4') && !err.message.includes('429')) throw err;
+      if (isEraraStopped(err)) throw err;
+      if (err.message?.startsWith('http 4') && (erara || !err.message.includes('429'))) throw err;
     }
     await new Promise(r => setTimeout(r, 1500 * 2 ** i));
   }
@@ -277,8 +282,9 @@ async function repairBook(db, bookId) {
 
   let done = 0, failed = 0, idx = 0;
   const written = new Set(); // every URL readers may hold for a page we overwrote
+  let sourceStopped = null;
   async function worker() {
-    while (idx < targets.length) {
+    while (idx < targets.length && !sourceStopped) {
       const p = targets[idx++];
       try {
         const buf = await fetchBuf(fullRes(p.photo_original || p.photo));
@@ -304,12 +310,14 @@ async function repairBook(db, bookId) {
         if (done % 25 === 0) console.log(`    … ${done}/${targets.length}`);
       } catch (err) {
         failed++;
+        if (isEraraStopped(err)) { sourceStopped ??= err; continue; }   // no worker asks e-rara again
         if (failed <= 3) console.log(`    [FAIL] page ${p.page_number}: ${err.message?.slice(0, 70)}`);
       }
     }
   }
   await Promise.all(Array.from({ length: CONCURRENCY }, worker));
   console.log(`  re-archived ${done}, failed ${failed}`);
+  if (sourceStopped) console.log(`  [STOP] ${sourceStopped.message}: ${targets.length - done} page(s) of this book left as they were; it is half repaired and must be finished once the stop lifts`);
   if (written.size && !NO_PURGE) {
     // Purged whatever the post-check says: R2 now holds the new images either way.
     const r = await purgeUrls([...written]);
@@ -397,6 +405,9 @@ if (APPLY && !VERIFY_ONLY && !NO_PURGE) {
 console.log(APPLY ? `*** APPLY MODE — writing to R2 *** (${queue.length} books, page concurrency ${CONCURRENCY})` : '--- dry run ---');
 let n = 0;
 for (const b of queue) {
+  // e-rara's stop latched (two 403/429 in a row, scripts/lib/erara-fetch.mjs): no further book is started.
+  const stop = SOURCE === 'erara_pdf' ? eraraStop() : null;
+  if (stop) { console.log(`\n[STOP] e-rara stop latched at ${stop.at} (until ${stop.until}): ${queue.length - n} book(s) not started; clear: ${stop.clear ?? `rm ${stop.file}`}`); process.exitCode = 4; break; }
   n++;
   console.log(`\n[book ${n}/${queue.length}]`);
   try { await repairBook(db, b); }

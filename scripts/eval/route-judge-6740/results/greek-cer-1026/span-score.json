@@ -1,0 +1,168 @@
+{
+ "sources": {
+  "4925-refs": {
+   "pages": 114,
+   "books": 114,
+   "edition_letters": 133591,
+   "spans": 1828,
+   "spans_per_1k": 13.68,
+   "best_route_cer": 0.0834,
+   "judged": 80,
+   "a": 21,
+   "b_variant": 30,
+   "b_error": 25,
+   "neither": 4,
+   "unclear": 0,
+   "b_edit_share": 0.809,
+   "b_error_edit_share": 0.559,
+   "edition_diff_rate": 0.0675,
+   "edition_error_rate": 0.0466,
+   "edition_diff_rate_ci90": [
+    0.0505,
+    0.0951
+   ],
+   "kinds": {
+    "orthography": 9,
+    "reading": 18,
+    "order": 3,
+    "typo": 5,
+    "dropped": 16,
+    "added": 4
+   }
+  },
+  "First1KGreek": {
+   "pages": 4,
+   "books": 4,
+   "edition_letters": 7008,
+   "spans": 70,
+   "spans_per_1k": 9.99,
+   "best_route_cer": 0.0805,
+   "judged": 10,
+   "a": 2,
+   "b_variant": 0,
+   "b_error": 7,
+   "neither": 1,
+   "unclear": 0,
+   "b_edit_share": 0.827,
+   "b_error_edit_share": 0.827,
+   "edition_diff_rate": 0.0666,
+   "edition_error_rate": 0.0666,
+   "edition_diff_rate_ci90": [
+    0.0235,
+    0.0811
+   ],
+   "kinds": {
+    "orthography": 0,
+    "reading": 0,
+    "order": 0,
+    "typo": 3,
+    "dropped": 2,
+    "added": 2
+   }
+  },
+  "Perseus canonical-greekLit": {
+   "pages": 11,
+   "books": 11,
+   "edition_letters": 13674,
+   "spans": 165,
+   "spans_per_1k": 12.07,
+   "best_route_cer": 0.0634,
+   "judged": 32,
+   "a": 4,
+   "b_variant": 14,
+   "b_error": 13,
+   "neither": 1,
+   "unclear": 0,
+   "b_edit_share": 0.978,
+   "b_error_edit_share": 0.882,
+   "edition_diff_rate": 0.062,
+   "edition_error_rate": 0.0559,
+   "edition_diff_rate_ci90": [
+    0.0354,
+    0.0901
+   ],
+   "kinds": {
+    "orthography": 5,
+    "reading": 9,
+    "order": 0,
+    "typo": 1,
+    "dropped": 5,
+    "added": 7
+   }
+  }
+ },
+ "controls": {
+  "n": 28,
+  "caught": 28,
+  "error_kind": 15
+ },
+ "repeats": {
+  "n": 24,
+  "same_class": 17,
+  "same_side": 19,
+  "spans": [
+   [
+    "b-error",
+    "b-error",
+    "b-error",
+    "b-error"
+   ],
+   [
+    "b-error",
+    "b-error",
+    "n",
+    "n"
+   ],
+   [
+    "b-variant",
+    "b-variant",
+    "b-error",
+    "b-error"
+   ],
+   [
+    "a",
+    "a",
+    "a",
+    "a"
+   ],
+   [
+    "b-error",
+    "b-error",
+    "b-error",
+    "b-error"
+   ],
+   [
+    "a",
+    "a",
+    "a",
+    "a"
+   ],
+   [
+    "b-variant",
+    "b-variant",
+    "b-variant",
+    "b-variant"
+   ],
+   [
+    "a",
+    "n",
+    "b-variant",
+    "n"
+   ]
+  ]
+ },
+ "controls_read_side": {
+  "n": 14,
+  "right": 14
+ },
+ "controls_by_kind": {
+  "glyph": {
+   "n": 14,
+   "caught": 14
+  },
+  "word": {
+   "n": 14,
+   "caught": 14
+  }
+ }
+}

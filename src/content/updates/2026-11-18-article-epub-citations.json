@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-18",
+  "kind": "improved",
+  "topic": "collections",
+  "highlight": false,
+  "title": "Offline books: check a quotation where it stands",
+  "text": "In an article's EPUB, a citation now lands on the quoted words in the source page, and each source page links back to the place in the essay that cites it.",
+  "pr": 75
+}

@@ -1,0 +1,2223 @@
+{
+ "paper": "docs/translation-gap-census-paper/paper-draft.md",
+ "records_dir": ".",
+ "note": "Every number in paper-draft.md v1.7 paired with the committed record it comes from (verbatim quote), with the sample size (n) and date of that record. Check: node paper/verify-ledger.mjs docs/translation-gap-census-paper/ledger.json [--ref origin/main].",
+ "claims": [
+  {
+   "id": "latin-N-works",
+   "in_paper": "4,248 [2,802–5,821]",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "\"N_works_1400_1700_extrapolated\": 4248",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "zh-window-paper",
+   "in_paper": "none is in English: 0% [0–0.68]",
+   "record": "scripts/eval/experiments/2026-11-23-chinese-siku-translation-census-784.md",
+   "quote": "**0 · 0% [0–0.68]**",
+   "n": 1000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "zh-window-564",
+   "in_paper": "Of the 564 sampled works composed 1368–1700",
+   "record": "scripts/eval/experiments/2026-11-23-chinese-siku-translation-census-784.md",
+   "quote": "**1368–1700 window** (composition year; dynasty where none) | **564**",
+   "n": 1000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "lat-clusters",
+   "in_paper": "366,205 clusters; 266,593 works",
+   "record": ".claude/docs/translation-gap-paper.md",
+   "quote": "| **Distinct Latin work-clusters (1400–1700)** | **366,205** |",
+   "n": 1000,
+   "date": "2026-10-30"
+  },
+  {
+   "id": "lat-works",
+   "in_paper": "266,593 works after",
+   "record": ".claude/docs/translation-gap-paper.md",
+   "quote": "**266,593 [256,193–277,699]**",
+   "n": 1000,
+   "date": "2026-10-30"
+  },
+  {
+   "id": "lat-window",
+   "in_paper": "| 165,481 clusters |",
+   "record": ".claude/docs/translation-gap-paper.md",
+   "quote": "| Validation window: Latin clusters with print year_min ∈ [1480, 1620] | 165,481 |",
+   "n": 1000,
+   "date": "2026-10-30"
+  },
+  {
+   "id": "vern-frames",
+   "in_paper": "221,931 · 124,168 · 68,819 · 59,582 · 74,378",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "| German | 221,931 | 69,646 | 314 |",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "zh-frame",
+   "in_paper": "10,254 entries",
+   "record": "scripts/eval/experiments/2026-11-23-chinese-siku-translation-census-784.md",
+   "quote": "**10,254 entries**",
+   "n": 1000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "zh-copied",
+   "in_paper": "(3,489 entries) or list (6,765, 存目)",
+   "record": "scripts/eval/experiments/2026-11-23-chinese-siku-translation-census-784.md",
+   "quote": "Of these, 3,489 were copied into the Siku and 6,765 are 存目 (listed only).",
+   "n": 1000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "lat-strata",
+   "in_paper": "300 of the 6,744 with a catalogue title match, 700 of the 158,737",
+   "record": "scripts/eval/experiments/2026-11-24-catalogue-instrument-785.md",
+   "quote": "300 of the 6,744 works with a `translation_catalogs` title match, and 700 of the 158,737 without one",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "h-draw",
+   "in_paper": "2,000 more by simple random sampling",
+   "record": "scripts/eval/experiments/2026-11-25-pace-supplement-832.md",
+   "quote": "Latin: 2,000 USTC edition clusters drawn at random from the 1480–1620 window",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "issues",
+   "in_paper": "issues are 69,646 of the German frame, 17,599 of the French and 20,958 of the Dutch",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "| Dutch | 74,378 | 20,958 | 278 |",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "periodical-N",
+   "in_paper": "German N moves from 0.95% to 1.39%, Dutch from 1.10% to 1.53%",
+   "record": "scripts/eval/experiments/2026-11-24-translation-gap-robustness-831.md",
+   "quote": "German 0.95% to 1.39%, Dutch 1.10% to 1.53%",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "periodical-titles",
+   "in_paper": "German 2,411 / 1,714 from 69,646 issues",
+   "record": "scripts/analysis/eval-data/translation-gap-g-831/tables.md",
+   "quote": "german 2,411 / 1,714 from 69,646 issues",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "lat-split",
+   "in_paper": "43.6% [39.8–47.4] of clusters share",
+   "record": ".claude/docs/translation-gap-paper.md",
+   "quote": "**Splitting is common:** 43.6% [39.8–47.4]",
+   "n": 1000,
+   "date": "2026-10-30"
+  },
+  {
+   "id": "lat-k",
+   "in_paper": "spans 5.8 clusters on average, an untranslated one's 2.1",
+   "record": ".claude/docs/translation-gap-paper.md",
+   "quote": "A translated cluster's work spans 5.8 [4.8–7.0] clusters on average, an untranslated cluster's 2.1 [1.9–2.4]",
+   "n": 1000,
+   "date": "2026-10-30"
+  },
+  {
+   "id": "vern-split",
+   "in_paper": "20.8% (German) to 31.1% (French) of works split, and over-merge is 2.6–5.3%",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-work-split-audit-786.md",
+   "quote": "20.8% (German) to 31.1% (French) of sampled works share their work",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "vern-wf",
+   "in_paper": "works factor 0.91–0.98",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-work-split-audit-786.md",
+   "quote": "the works factor is 0.91–0.98",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "sf-de",
+   "in_paper": "For N it is 0.46 (German)",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/split-factor-783.json",
+   "quote": "\"translated_factor\": 0.46,",
+   "n": 5000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "sf-fr",
+   "in_paper": "0.617 (French)",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/split-factor-783.json",
+   "quote": "\"translated_factor\": 0.617,",
+   "n": 5000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "sf-it",
+   "in_paper": "0.503 (Italian)",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/split-factor-783.json",
+   "quote": "\"translated_factor\": 0.503,",
+   "n": 5000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "sf-es",
+   "in_paper": "0.353 (Spanish)",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/split-factor-783.json",
+   "quote": "\"translated_factor\": 0.353,",
+   "n": 5000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "sf-nl",
+   "in_paper": "0.723 (Dutch)",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/split-factor-783.json",
+   "quote": "\"translated_factor\": 0.723,",
+   "n": 5000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "sf-de-ci",
+   "in_paper": "(German [0.225–0.722])",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/split-factor-783.json",
+   "quote": "0.225,",
+   "n": 5000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "split-agree",
+   "in_paper": "split agreement 0.915–0.960",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-work-split-audit-786.md",
+   "quote": "| French | 0.915 | 0.817 |",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "hathi",
+   "in_paper": "4,983,574 English records",
+   "record": "scripts/eval/experiments/2026-11-24-catalogue-instrument-785.md",
+   "quote": "filtered to 4,983,574 English bib records",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "cat-prec",
+   "in_paper": "precision on a seeded 40 captures was 38 of 40",
+   "record": "scripts/eval/experiments/2026-11-24-catalogue-instrument-785.md",
+   "quote": "**38 of 40**",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "sens",
+   "in_paper": "pooled sensitivity for N was 0.90 for Sonnet and 0.59 for Gemini",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "Sonnet's N sensitivity is 0.90 and Gemini's 0.59",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "zh-agree",
+   "in_paper": "Gemini and Sonnet agreed on 979 of 995",
+   "record": "scripts/eval/experiments/2026-11-23-chinese-siku-translation-census-784.md",
+   "quote": "agy and Sonnet agreed on 979 of 995",
+   "n": 1000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "zh-chapman",
+   "in_paper": "the Chapman estimate of the total is 27.75",
+   "record": "scripts/eval/experiments/2026-11-23-chinese-siku-translation-census-784.md",
+   "quote": "The Chapman estimate is 27.75",
+   "n": 1000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "spot8",
+   "in_paper": "spot check of 8 of its vernacular verdicts found all correct",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "The dispatching session spot-checked 8 Opus rows (all correct).",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "de-adj",
+   "in_paper": "| German | 2,115 [668–4,453] |",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "| German | 221,931 | 2,115 [668–4,453] | 6,251 [3,933–9,029] |",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "fr-adj",
+   "in_paper": "| French | 3,548 [2,281–4,815] |",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "| French | 124,168 | 3,548 [2,281–4,815] |",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "it-adj",
+   "in_paper": "| Italian | 1,195 [633–1,757] |",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "| Italian | 68,819 | 1,195 [633–1,757] |",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "es-adj",
+   "in_paper": "| Spanish | 929 [479–1,444] |",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "| Spanish | 59,582 | 929 [479–1,444] |",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "nl-adj",
+   "in_paper": "| Dutch | 820 [373–1,458] |",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "| Dutch | 74,378 | 820 [373–1,458] |",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "five-adj",
+   "in_paper": "**8,607 [6,505–11,446]**",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "**8,607 [6,505–11,446]** (1.6%)",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "century",
+   "in_paper": "N shares are 2.5–7.5% of works first printed in the 1500s and 0.1–2.5% in the 1600s",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "N shares are 2.5–7.5% in the 1500s and 0.1–2.5% in the 1600s",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "pre1800",
+   "in_paper": "(54 of 79) were made before 1800",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "| All five | 275 | 151 (55%) | 109 (40%) | 8 (3%) | 7 (3%) | 79 | 54 (68%) |",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "de-late",
+   "in_paper": "German is the exception: 5 of its 8 reached English only after 1800",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "German is the exception: 5 of its 8 reached English only after 1800",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "nv",
+   "in_paper": "22,364 [19,083–26,060] graph works",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "**22,364 [19,083–26,060]** (4.1%)",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "s5",
+   "in_paper": "**6.7% of clusters**",
+   "record": "scripts/analysis/eval-data/gap-validation-counts.json",
+   "quote": "\"point\": 0.0672,",
+   "n": 1000,
+   "date": "2026-10-30"
+  },
+  {
+   "id": "h-new",
+   "in_paper": "reads **2.9% [2.1–3.8]** for origin N (3.6% for any origin)",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "\"clusters\": 0.0291,",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "r-paper",
+   "in_paper": "| 6.72% [4.89–8.78] |",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "0.0489,",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "r-any",
+   "in_paper": "| 5.27% [3.64–7.02] |",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "\"clusters\": 0.0527,",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "r-N",
+   "in_paper": "| 4.68% [3.17–6.30] |",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "\"clusters\": 0.0468,",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "r-Nera",
+   "in_paper": "**4.51% [3.00–6.07]**",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "\"clusters\": 0.0451,",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "r-new",
+   "in_paper": "**2.91% [2.13–3.77]**",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "0.0213,",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "r-20",
+   "in_paper": "confirmed 20 as English translations",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "\"translated/N/renaissance_early_modern\": 20,",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "r-7",
+   "in_paper": "It found 7 untranslated",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "\"untranslated/X/renaissance_early_modern\": 7,",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "lat-s5-works",
+   "in_paper": "against the earlier study's 4.0%",
+   "record": "scripts/eval/experiments/2026-11-25-pace-supplement-832.md",
+   "quote": "| §5 (June 1,000, T/G weighted) | 6.7% | 4.0% | |",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "lat-all-works",
+   "in_paper": "1.59% [1.05–2.18]",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "\"share_of_all_works\": 0.0159,",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "lat-old",
+   "in_paper": "9,348 [6,197–12,941], is withdrawn",
+   "record": ".claude/docs/translation-gap-paper.md",
+   "quote": "**9,348 [6,197–12,941] (3.8% [2.5–5.3])**",
+   "n": 1000,
+   "date": "2026-10-30"
+  },
+  {
+   "id": "zh-278",
+   "in_paper": "about 278 works",
+   "record": "scripts/eval/experiments/2026-11-23-chinese-siku-translation-census-784.md",
+   "quote": "**278 [192–402]**",
+   "n": 1000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "zh-adj",
+   "in_paper": "Corrected for the two searches' measured sensitivity, 2.79% [1.82–3.89]",
+   "record": "scripts/eval/experiments/2026-11-23-chinese-siku-translation-census-784.md",
+   "quote": "| capture-recapture adjusted | 2.79% [1.82–3.89] | 286 [187–399] |",
+   "n": 1000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "zh-partial",
+   "in_paper": "Another 32 (3.22%) exist in English only as excerpts",
+   "record": "scripts/eval/experiments/2026-11-23-chinese-siku-translation-census-784.md",
+   "quote": "Another 32 (3.22%) exist in English only as excerpts",
+   "n": 1000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "zh-21",
+   "in_paper": "21 of the 27 have a complete modern scholarly translation",
+   "record": "scripts/eval/experiments/2026-11-23-chinese-siku-translation-census-784.md",
+   "quote": "21 of the 27 have a complete modern scholarly translation",
+   "n": 1000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "zh-eras",
+   "in_paper": "pre-Song works 19 of 62 (30.6%), Song–Yuan 7 of 239, Ming 0 of 419, Qing 1 of 273",
+   "record": "scripts/eval/experiments/2026-11-23-chinese-siku-translation-census-784.md",
+   "quote": "Song–Yuan 7/239, Ming 0/419, Qing 1/273",
+   "n": 1000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "zh-40",
+   "in_paper": "at most about 40 of the roughly 5,800",
+   "record": "scripts/eval/experiments/2026-11-23-chinese-siku-translation-census-784.md",
+   "quote": "about 5,800 works in the frame, so at most about 40 of them are in English",
+   "n": 1000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "zh-copied-tr",
+   "in_paper": "(25/351, 7.1%) than those only listed (2/644, 0.31%)",
+   "record": "scripts/eval/experiments/2026-11-23-chinese-siku-translation-census-784.md",
+   "quote": "Copied works 25/351 (7.1%) vs 存目 2/644 (0.3%)",
+   "n": 1000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "t-de",
+   "in_paper": "| 0.78% [0.20–1.55] |",
+   "record": "scripts/analysis/eval-data/translation-gap-g-831/tables.md",
+   "quote": "| german | 221,931 | 0.95% [0.30–1.92] | 0.78% [0.20–1.54] | 0.78% [0.20–1.55] |",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "t-fr",
+   "in_paper": "| 0.71% [0.20–1.22] |",
+   "record": "scripts/analysis/eval-data/translation-gap-g-831/tables.md",
+   "quote": "0.71% [0.20–1.22]",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "t-it",
+   "in_paper": "| 0.82% [0.31–1.43] |",
+   "record": "scripts/analysis/eval-data/translation-gap-g-831/tables.md",
+   "quote": "0.82% [0.31–1.43]",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "t-es",
+   "in_paper": "| 0.72% [0.20–1.33] |",
+   "record": "scripts/analysis/eval-data/translation-gap-g-831/tables.md",
+   "quote": "0.72% [0.20–1.33]",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "t-nl",
+   "in_paper": "| 0.20% [0.00–0.50] |",
+   "record": "scripts/analysis/eval-data/translation-gap-g-831/tables.md",
+   "quote": "0.20% [0.00–0.50]",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "t-la",
+   "in_paper": "| 1.90% [1.12–2.81] |",
+   "record": "scripts/analysis/eval-data/translation-gap-g-831/tables.md",
+   "quote": "1.90% [1.12–2.81] (2.69%)",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "t-zh",
+   "in_paper": "| 2.34% [1.57–3.49] |",
+   "record": "scripts/analysis/eval-data/translation-gap-g-831/tables.md",
+   "quote": "2.34% [1.57–3.49]",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "old18k",
+   "in_paper": "about 18,000 [14,200–22,500] of 815,471, 2.2%",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "**17,955 [14,167–22,534]** (2.2%)",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "e903",
+   "in_paper": "a list of 903 titles",
+   "record": "scripts/eval/experiments/2026-11-24-pace-enumeration-capture-recapture-787.md",
+   "quote": "903 are in the seven languages studied here",
+   "n": 903,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "pzh",
+   "in_paper": "| first | 3.8 [2.3–5.6] | 2,592 [1,768–4,377] |",
+   "record": "scripts/eval/experiments/2026-11-25-pace-supplement-832.md",
+   "quote": "| Chinese | #787 = #832 | 12 | 3.8 [2.3–5.6] | 3.4 | 2,592 [1,768–4,377] | 148 | 100 |",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "cov787",
+   "in_paper": "the series list held 0.8% [0.0–3.0] of the recent translations",
+   "record": "scripts/eval/experiments/2026-11-24-pace-enumeration-capture-recapture-787.md",
+   "quote": "| Latin 1480–1620 | 82 | 18 (3) | 0.8% [0.0–3.0] |",
+   "n": 903,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "cov832",
+   "in_paper": "with the November finds added, 13.2%",
+   "record": "scripts/analysis/eval-data/pace-supplement-832/results-832.json",
+   "quote": "\"coverage\": 0.13168755404283392",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "4recents",
+   "in_paper": "Only 4 new recent translations turned up among 993 decidable works",
+   "record": "scripts/eval/experiments/2026-11-25-pace-supplement-832.md",
+   "quote": "Only 4 new recents came in across 993 well-posed works",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "zh-16",
+   "in_paper": "16 of the 27 sampled translations first appeared in 1989 or later, six since 2020",
+   "record": "scripts/eval/experiments/2026-11-23-chinese-siku-translation-census-784.md",
+   "quote": "16 of the 27 first appeared in 1989 or later, and six since 2020",
+   "n": 1000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "vp1",
+   "in_paper": "16.6 [11.9–21.9] a year before 1700",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "before 1700: 16.6 [11.9–21.9]",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "vp2",
+   "in_paper": "5.0 [1.8–8.9] in 1700–1899",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "1700–1899: 5.0 [1.8–8.9]",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "vp3",
+   "in_paper": "8.6 [1.5–17.6] in 1900–1979",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "1900–1979: 8.6 [1.5–17.6]",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "vp4",
+   "in_paper": "31.8 [14.5–52.4] since 1980",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "1980–2025: 31.8 [14.5–52.4]",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "net-rel",
+   "in_paper": "16,164 source→target relations",
+   "record": "scripts/eval/experiments/2026-11-24-translation-network-937.md",
+   "quote": "| relations | 17,008 | 16,164 |",
+   "n": 16164,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "net-kind",
+   "in_paper": "11,977 matched across editions of one work and 4,187 from title-page statements alone",
+   "record": "scripts/eval/experiments/2026-11-24-translation-network-937.md",
+   "quote": "| matched / statement-only | 12,869 / 4,139 | 11,977 / 4,187 |",
+   "n": 16164,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "net-4688",
+   "in_paper": "4,688 editions moved to another version of their work",
+   "record": "scripts/eval/experiments/2026-11-24-translation-network-937.md",
+   "quote": "4,688 editions moved to another version of their work",
+   "n": 16164,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "net-prec",
+   "in_paper": "79 of 89 decidable relations, 88.8% [80.5–93.8]",
+   "record": "scripts/eval/experiments/2026-11-24-translation-network-937.md",
+   "quote": "Both right 79/89 (88.8% [80.5–93.8])",
+   "n": 16164,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "net-v2l-prec",
+   "in_paper": "57 of 81, 70.4% [59.7–79.2]",
+   "record": "scripts/eval/experiments/2026-11-24-translation-network-937.md",
+   "quote": "Both right 57/81 (70.4% [59.7–79.2])",
+   "n": 16164,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "net-recall",
+   "in_paper": "found 36 of 49 known vernacular→Latin translations, with the right direction",
+   "record": "scripts/eval/experiments/2026-11-24-translation-network-937.md",
+   "quote": "36 of 49 hand-listed vernacular→Latin found with direction",
+   "n": 16164,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "net-v2l",
+   "in_paper": "2,123 (13.1%) run from a vernacular into Latin",
+   "record": "scripts/eval/experiments/2026-11-24-translation-network-937.md",
+   "quote": "| vernacular→Latin, share of all | 2,427 (14.3%) | 2,123 (13.1%) raw; 10.6% precision-weighted |",
+   "n": 16164,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "net-v2l-w",
+   "in_paper": "weighted by that flow's own precision, 10.6%",
+   "record": "scripts/analysis/eval-data/translation-network-937/summary.json",
+   "quote": "\"share_of_all\": 0.10629517126602844",
+   "n": 16164,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "net-period",
+   "in_paper": "fall from 49.3% in 1500–24 to 13.5% in 1675–99 (raw), or 42.8% to 11.0% weighted",
+   "record": "scripts/eval/experiments/2026-11-24-translation-network-937.md",
+   "quote": "falls from 49.3% raw (1500–24) to 13.5% raw (1675–99); precision-weighted 42.8% to 11.0%",
+   "n": 16164,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "net-lag",
+   "in_paper": "The median gap from an original's first edition to its translation's is 9 years (p25 2, p75 28; 10,019 matched relations",
+   "record": "scripts/analysis/eval-data/translation-network-937/summary.json",
+   "quote": "\"median\": 9",
+   "n": 16164,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "drebbel",
+   "in_paper": "The USTC holds no 1604 Haarlem edition. Its earliest Dutch is 1621, its German 1608 (Leiden) and its Latin 1621 (Hamburg)",
+   "record": "scripts/eval/experiments/2026-11-24-translation-network-889.md",
+   "quote": "USTC has no 1604 Haarlem edition; its earliest Dutch is 1621, German 1608 (Leiden), Latin 1621 (Hamburg)",
+   "n": 17008,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "probe0",
+   "in_paper": "**0 confirmed hidden translations**",
+   "record": "scripts/eval/experiments/2026-11-24-translation-gap-robustness-831.md",
+   "quote": "**0 confirmed hidden translations in 225.**",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "probe-rec",
+   "in_paper": "**13 (28.9% [17.7–43.4])**",
+   "record": "scripts/analysis/eval-data/translation-gap-g-831/tables.md",
+   "quote": "Probe recall on known translations: 28.89% [17.7–43.4].",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "probe-947",
+   "in_paper": "could be as high as 9.47% at the 95% bound",
+   "record": "scripts/analysis/eval-data/translation-gap-g-831/tables.md",
+   "quote": "Hidden rate corrected for recall (confirmed upper bound / recall lower bound): 9.47%.",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "probe-64",
+   "in_paper": "that bound would allow the hidden translations to be 64% of the found count in Latin",
+   "record": "scripts/eval/experiments/2026-11-24-translation-gap-robustness-831.md",
+   "quote": "that bound allows a blind spot of 64% of the found count in Latin",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "probe-ratio",
+   "in_paper": "each language holds 7 to 36 jointly-negative works for every one found",
+   "record": "scripts/eval/experiments/2026-11-24-translation-gap-robustness-831.md",
+   "quote": "Each language holds 7 to 36 jointly-negative works for every found one",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "register",
+   "in_paper": "991,408 copy-level records",
+   "record": "scripts/eval/experiments/2026-11-23-chinese-siku-translation-census-784.md",
+   "quote": "991,408 copy-level records",
+   "n": 1000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "cat13",
+   "in_paper": "added 13 translations both web searches missed, out of roughly 540 positives",
+   "record": "scripts/eval/experiments/2026-11-24-catalogue-instrument-785.md",
+   "quote": "The catalogues found 13 translations both web reads missed, out of roughly 540 positives",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "cat-de",
+   "in_paper": "(German 4.14% → 4.62%, Latin 16.76% → 16.48%)",
+   "record": "scripts/eval/experiments/2026-11-24-catalogue-instrument-785.md",
+   "quote": "German 4.14% → 4.62% [2.49–8.04]",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "recall500",
+   "in_paper": "found 0 missed N translations in 500 both-negative works [0–0.76%]",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "0/500 N [0–0.76]",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "it538",
+   "in_paper": "holds only 53.8% of the Latin works with a 1979–2009 English edition",
+   "record": "scripts/eval/experiments/2026-11-24-catalogue-instrument-785.md",
+   "quote": "- weighted: 53.8%",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "opus7",
+   "in_paper": "on Latin it rejected 7 of 32 Renaissance positives in the unmatched stratum and assigned 3",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "\"untranslated/X/renaissance_early_modern\": 7,",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "six-total",
+   "in_paper": "**8,900 [7,000–11,400] of 678,000 works",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/combined-n.json",
+   "quote": "\"display\": \"8,932 [7,011–11,351] of 677,570 = 1.32%\"",
+   "n": 8000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "six-row",
+   "in_paper": "**677,570** | **8,932 [7,011–11,351]** | **1.32%**",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/combined-n.json",
+   "quote": "\"display\": \"8,932 [7,011–11,351] of 677,570 = 1.32%\"",
+   "n": 8000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "latin-N-works",
+   "in_paper": "4,248 [2,802–5,821]",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "1400-1700 4,248 [2,802–5,821]",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "vern-N-works",
+   "in_paper": "**4,684 [3,394–6,498]** | 410,977 | **1.14%**",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/combined-n.json",
+   "quote": "\"display\": \"4,684 [3,394–6,498] of 410,977 = 1.14%\"",
+   "n": 8000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "de-w",
+   "in_paper": "973 [258–2,360] | 144,823 | 0.67%",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/combined-n.json",
+   "quote": "\"display\": \"973 [258–2,360] of 144,823 = 0.67%\"",
+   "n": 8000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "fr-w",
+   "in_paper": "2,189 [1,324–3,181] | 95,806 | 2.28%",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/combined-n.json",
+   "quote": "\"display\": \"2,189 [1,324–3,181] of 95,806 = 2.28%\"",
+   "n": 8000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "it-w",
+   "in_paper": "601 [272–989] | 64,620 | 0.93%",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/combined-n.json",
+   "quote": "\"display\": \"601 [272–989] of 64,620 = 0.93%\"",
+   "n": 8000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "es-w",
+   "in_paper": "328 [146–579] | 58,505 | 0.56%",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/combined-n.json",
+   "quote": "\"display\": \"328 [146–579] of 58,505 = 0.56%\"",
+   "n": 8000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "nl-w",
+   "in_paper": "593 [250–1,135] | 47,223 | 1.26%",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/combined-n.json",
+   "quote": "\"display\": \"593 [250–1,135] of 47,223 = 1.26%\"",
+   "n": 8000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "wf-de",
+   "in_paper": "0.951 (German), 0.899 (French), 0.939 (Italian), 0.982 (Spanish), 0.884 (Dutch)",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/split-factor-783.json",
+   "quote": "\"works_factor_m_over_k_nonissue\": 0.951,",
+   "n": 5000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "wf-nl",
+   "in_paper": "0.884 (Dutch)",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/split-factor-783.json",
+   "quote": "\"works_factor_m_over_k_nonissue\": 0.884,",
+   "n": 5000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "zh-share",
+   "in_paper": "In the Chinese frame 2.8% of works are in English",
+   "record": "scripts/eval/experiments/2026-11-23-chinese-siku-translation-census-784.md",
+   "quote": "| capture-recapture adjusted | 2.79% [1.82–3.89] | 286 [187–399] |",
+   "n": 1000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "lat-pace",
+   "in_paper": "**14.9 [7.4–24.2]** | **7,506 [4,637–15,080]**",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/pace-restated.json",
+   "quote": "\"years_to_finish\": 7506",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "lat-pace-abs",
+   "in_paper": "about 15 works a year [7.4–24.2]",
+   "record": "scripts/eval/experiments/2026-11-25-pace-supplement-832.md",
+   "quote": "| Latin | #832 | 82 | 14.9 [7.4–24.2] | 16.7 | 7,074 [4,370–14,211] | 181 | 120 |",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "lat-stock",
+   "in_paper": "on the Opus-checked verdicts (112,077)",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/pace-restated.json",
+   "quote": "\"stock_opus_chain\": 112077",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "ver-stock",
+   "in_paper": "less the N translations of §4.1 (432,062)",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/pace-restated.json",
+   "quote": "\"stock_nonissue_graph_works\": 432062",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "ver-years",
+   "in_paper": "| 31.9 [16.7–49.8] | 13,534 [8,684–25,922] |",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/pace-restated.json",
+   "quote": "\"years_to_finish\": 13534",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "ver-540",
+   "in_paper": "The revised estimate divided by 540,271",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/pace-restated.json",
+   "quote": "\"stock_used_by_832\": 540271",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "p787l",
+   "in_paper": "| first (June 1,000) | 22.6 [9.6–39.5] |",
+   "record": "scripts/eval/experiments/2026-11-25-pace-supplement-832.md",
+   "quote": "| Latin | #787 | 82 | 22.6 [9.6–39.5] | 29.9 | 4,668 [2,673–10,971] | 167 | 112 |",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "p787v",
+   "in_paper": "| first | 26.5 [11.2–44.3] |",
+   "record": "scripts/eval/experiments/2026-11-25-pace-supplement-832.md",
+   "quote": "| vernacular | #787 | 76 | 26.5 [11.2–44.3] | 33.1 | 20,414 [12,196–48,378] | 217 | 142 |",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "width",
+   "in_paper": "(29.9 → 16.7 a year)",
+   "record": "scripts/eval/experiments/2026-11-25-pace-supplement-832.md",
+   "quote": "Interval width 29.9 → 16.7 (new) / 14.5 (composite)",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "comp",
+   "in_paper": "(16.9 [10.1–24.6]); we do not use it",
+   "record": "scripts/eval/experiments/2026-11-25-pace-supplement-832.md",
+   "quote": "| Latin | composite | 82 | 16.9 [10.1–24.6] | 14.5 | 6,240 [4,291–10,461] | 177 | 118 |",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "sc",
+   "in_paper": "finish in about 183 years; at 5%, about 122",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/pace-restated.json",
+   "quote": "\"scenario_g3_years\": 183",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "weak-lat",
+   "in_paper": "lowers the Latin rate to 10.5 a year",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/pace-restated.json",
+   "quote": "\"per_year_without\": 10.5",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "weak-82",
+   "in_paper": "stands for 82 window clusters",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/pace-restated.json",
+   "quote": "\"weight\": 82.24",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "weak-ver",
+   "in_paper": "lowers 31.9 to 30.6",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/pace-restated.json",
+   "quote": "\"per_year_without\": 30.6",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "since2000",
+   "in_paper": "it rests on 13 positives since 2000",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "| 2000– | 13 | 1,382 |",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "lat-kappa",
+   "in_paper": "κ = 0.82 on the 294-work overlap (0.88 on the dual-read n=250 core)",
+   "record": ".claude/docs/translation-gap-paper.md",
+   "quote": "**0.88** on the fully-dual n=250 core",
+   "n": 1000,
+   "date": "2026-10-30"
+  },
+  {
+   "id": "lat-419",
+   "in_paper": "Claude a 419-work subset (294 decidable)",
+   "record": ".claude/docs/translation-gap-paper.md",
+   "quote": "Claude covers a **419-work** subset (294 well-posed)",
+   "n": 1000,
+   "date": "2026-10-30"
+  },
+  {
+   "id": "h-agy",
+   "in_paper": "Sonnet read Gemini's 255 positives and a probe of 189 of its 1,745 negatives",
+   "record": "scripts/analysis/eval-data/pace-supplement-832/results-832.json",
+   "quote": "\"agy_negatives\": 1745,",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "h-255",
+   "in_paper": "Gemini's 255 positives",
+   "record": "scripts/analysis/eval-data/pace-supplement-832/results-832.json",
+   "quote": "\"agy_flagged\": 255,",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "opus74",
+   "in_paper": "It rejected 74 of Gemini's 255 November Latin positives",
+   "record": "scripts/analysis/eval-data/pace-supplement-832/results-832.json",
+   "quote": "\"opus_rejected_X\": 74,",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "r-strict",
+   "in_paper": "| 4.65% [3.16–6.28] (printed there as 4.62%) |",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "\"section5_strict_from_counts_json\": 0.0462",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "r-strict-ci",
+   "in_paper": "4.65% [3.16–6.28]",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "0.0316,",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "r-3V",
+   "in_paper": "3 Latin versions of works composed in a third language (V)",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "\"translated/V/renaissance_early_modern\": 3,",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "r-32",
+   "in_paper": "called 32 of 553 Renaissance works translated",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "\"renaissance\": 553,",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "r-32b",
+   "in_paper": "called 32 of 553",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "\"renaissance_translated\": 32",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "r-6fail",
+   "in_paper": "in 6 the Claude read had failed, in 1 it disagreed",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "\"claude\": \"FAIL/None\"",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "probe-sens",
+   "in_paper": "about 8 missed clusters [1.5–45.7 at the Wilson 95% bounds], against 48 found",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "\"display\": \"8.2 [1.5–45.7] missed clusters; 4,977 [4,377–8,291] works\"",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "probe-48",
+   "in_paper": "against 48 found",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "\"N_renaissance_translated\": 48,",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "probe-1556",
+   "in_paper": "scaled to the 1,556 unprobed negatives",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "\"unprobed_negatives\": 1556,",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "scaled",
+   "in_paper": "With the November probe scaled up (§4.2.1) the figure is 4,977 [4,377–8,291]",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "4,977 [4,377–8,291] works",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "wp-june",
+   "in_paper": "84 of 300 title-match and 70 of 700 unmatched clusters",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "\"well_posed\": 216,",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "wp-june-g",
+   "in_paper": "70 of 700",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "\"well_posed\": 630,",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "wp-nov",
+   "in_paper": "than of the November draw (82 of 2,000)",
+   "record": "scripts/analysis/eval-data/pace-supplement-832/results-832.json",
+   "quote": "\"well_posed\": 1918,",
+   "n": 3000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "lat-ren-works",
+   "in_paper": "1.7% [1.1–2.4] of Renaissance works",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "\"works\": 0.0174,",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "lat-ren-works-ci",
+   "in_paper": "1.7% [1.1–2.4]",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "\"works_ci\": [",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "lat-ren-cl",
+   "in_paper": "In clusters, 2.9% [2.1–3.8]",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "\"clusters\": 0.0291,",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "lat-all-works2",
+   "in_paper": "1.59% [1.05–2.18]",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/latin-share-reconcile.json",
+   "quote": "works 1.59% [1.05–2.18]",
+   "n": 1000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "lat-allorig",
+   "in_paper": "13.75% [11.45–16.13] of clusters, against 4.03% [2.75–5.40]",
+   "record": "scripts/analysis/eval-data/translation-gap-g-831/tables.md",
+   "quote": "N: 4.03% [2.75–5.40]; NA: 9.45% [7.59–11.43]; all: 13.75% [11.45–16.13]",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "carry-allorig",
+   "in_paper": "(13.75% of window clusters for all origins against 4.03%",
+   "record": "scripts/analysis/eval-data/translation-gap-g-831/tables.md",
+   "quote": "all: 13.75% [11.45–16.13]",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "era-rule",
+   "in_paper": "a work written by a contemporary 15th–17th-century author is renaissance_early_modern",
+   "record": "scripts/analysis/gap-validation-cli-adjudicate.mjs",
+   "quote": "a work written by a contemporary 15th–17th-century author is \"renaissance_early_modern\"",
+   "n": null,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "era-5",
+   "in_paper": "(5 era disagreements in 211)",
+   "record": "scripts/eval/experiments/2026-11-24-translation-gap-robustness-831.md",
+   "quote": "disagrees with the era rule on 5 of the 211",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "partials",
+   "in_paper": "of the 275 confirmed positives, 7 are partials",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "| All five | 275 | 151 (55%) | 109 (40%) | 8 (3%) | 7 (3%) |",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "es-raw",
+   "in_paper": "Spanish N: 959 raw, 929 adjusted",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "16/994, 1.61% [0.99–2.60] → 959; **adj 929",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "union",
+   "in_paper": "(48 by Gemini, 73 by Sonnet, 43 by both: 78)",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "For N pooled: Gemini 48, Sonnet 73, both 43 of 79 observed",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "net-unsure",
+   "in_paper": "11 and 19 of the 100 drawn were unsure",
+   "record": "scripts/eval/experiments/2026-11-24-translation-network-937.md",
+   "quote": "100 drawn, 400 earlier reads excluded; 11 unsure",
+   "n": 16164,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "net-unsure19",
+   "in_paper": "19 of the 100",
+   "record": "scripts/eval/experiments/2026-11-24-translation-network-937.md",
+   "quote": "all 500 earlier reads excluded; 19 unsure",
+   "n": 16164,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "recall-30",
+   "in_paper": "roughly 3,900 both-negative works",
+   "record": "scripts/eval/experiments/2026-11-23-vernacular-translation-share-n1000-783.md",
+   "quote": "(German 654, French 771, Italian 932, Spanish 950, Dutch 638 such works)",
+   "n": 5000,
+   "date": "2026-11-23"
+  },
+  {
+   "id": "half",
+   "in_paper": "(8,607 graph works to 4,684 works)",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/combined-n.json",
+   "quote": "\"N_works\": 4684",
+   "n": 8000,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "t-fr-any",
+   "in_paper": "| 2.86% [1.84–3.98] | 2.55% [1.63–3.57] | 0.71% [0.20–1.22] |",
+   "record": "scripts/analysis/eval-data/translation-gap-g-831/tables.md",
+   "quote": "| french | 124,168 | 2.86% [1.84–3.98] | 2.55% [1.63–3.57] | 0.71% [0.20–1.22] |",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "t-it-any",
+   "in_paper": "| 1.74% [0.92–2.55] | 1.63% [0.92–2.45] | 0.82% [0.31–1.43] |",
+   "record": "scripts/analysis/eval-data/translation-gap-g-831/tables.md",
+   "quote": "| italian | 68,819 | 1.74% [0.92–2.55] | 1.63% [0.92–2.45] | 0.82% [0.31–1.43] |",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "t-es-any",
+   "in_paper": "| 1.56% [0.80–2.43] | 1.34% [0.70–2.08] | 0.72% [0.20–1.33] |",
+   "record": "scripts/analysis/eval-data/translation-gap-g-831/tables.md",
+   "quote": "| spanish | 59,582 | 1.56% [0.80–2.43] | 1.34% [0.70–2.08] | 0.72% [0.20–1.33] |",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "t-nl-any",
+   "in_paper": "| 1.10% [0.43–1.95] | 1.10% [0.50–1.92] | 0.20% [0.00–0.50] |",
+   "record": "scripts/analysis/eval-data/translation-gap-g-831/tables.md",
+   "quote": "| dutch | 74,378 | 1.10% [0.43–1.95] | 1.10% [0.50–1.92] | 0.20% [0.00–0.50] |",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "t-la-any",
+   "in_paper": "| 5.26% [3.72–6.92] | 2.96% [1.92–4.16] | 1.90% [1.12–2.81] |",
+   "record": "scripts/analysis/eval-data/translation-gap-g-831/tables.md",
+   "quote": "5.26% [3.72–6.92] (9.29%) | 2.96% [1.92–4.16] (4.70%) | 1.90% [1.12–2.81] (2.69%)",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "t-zh-any",
+   "in_paper": "| 2.79% [1.92–4.03] | 2.55% [1.73–3.74] | 2.34% [1.57–3.49] |",
+   "record": "scripts/analysis/eval-data/translation-gap-g-831/tables.md",
+   "quote": "| 2.79% [1.92–4.03] | 2.55% [1.73–3.74] | 2.34% [1.57–3.49] |",
+   "n": 6997,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "shuger",
+   "in_paper": "where it is attributed to Debora Shuger",
+   "record": ".claude/docs/translation-gap-paper.md",
+   "quote": "Debora Shuger's standing \"roughly 90%\" estimate",
+   "n": 1000,
+   "date": "2026-10-30"
+  },
+  {
+   "id": "sc-latin",
+   "in_paper": "| up | 9,661 | 1.43% |",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/headline-scenarios.json",
+   "quote": "\"works\": 9661,",
+   "n": 677570,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "sc-ver",
+   "in_paper": "| up | 10,711 | 1.58% |",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/headline-scenarios.json",
+   "quote": "\"works\": 10711,",
+   "n": 677570,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "sc-both",
+   "in_paper": "| up | 11,440 | 1.69% |",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/headline-scenarios.json",
+   "quote": "\"works\": 11440,",
+   "n": 677570,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "sc-opus",
+   "in_paper": "| down | 8,039 | 1.19% |",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/headline-scenarios.json",
+   "quote": "\"works\": 8039,",
+   "n": 677570,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "sc-hidden-point",
+   "in_paper": "| up | 13,175 | 1.94% |",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/headline-scenarios.json",
+   "quote": "\"works\": 13175",
+   "n": 1200,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "sc-hidden-bound",
+   "in_paper": "| up | 24,690 | 3.64% |",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/headline-scenarios.json",
+   "quote": "\"works\": 24690",
+   "n": 1200,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "sc-hidden-pct",
+   "in_paper": "which would have put the share near 11%",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/headline-scenarios.json",
+   "quote": "\"share_pct\": 10.66,",
+   "n": 677570,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "sc-hidden-point-pct",
+   "in_paper": "puts the share at 1.94%",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/headline-scenarios.json",
+   "quote": "\"share_pct\": 1.94",
+   "n": 1200,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "sc-hidden-bound-pct",
+   "in_paper": "puts the share at 3.64%",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/headline-scenarios.json",
+   "quote": "\"share_pct\": 3.64",
+   "n": 1200,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "abs-hidden",
+   "in_paper": "the share is near 1.9% and at most 3.6% at the 95% bound",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/headline-scenarios.json",
+   "quote": "\"share_pct\": 3.64",
+   "n": 1200,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "abs-hidden-point",
+   "in_paper": "the share is near 1.9% and at most 3.6% at the 95% bound",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/headline-scenarios.json",
+   "quote": "\"share_pct\": 1.94",
+   "n": 1200,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "abs-probe0",
+   "in_paper": "a probe of journal indexes found none in 225 works",
+   "record": "scripts/eval/experiments/2026-11-24-translation-gap-robustness-831.md",
+   "quote": "**0 confirmed hidden translations in 225.**",
+   "n": 225,
+   "date": "2026-11-24"
+  },
+  {
+   "id": "wc-30",
+   "in_paper": "We stopped it after 30 of a planned 60 works",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-spot-check/summary.json",
+   "quote": "\"searched\": 30,",
+   "n": 30,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "wc-recall",
+   "in_paper": "it found the English for 5 (6 if",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-spot-check/summary.json",
+   "quote": "\"found_strict\": 5,",
+   "n": 10,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "wc-ci",
+   "in_paper": "its recall, 50% [24–76]",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-spot-check/summary.json",
+   "quote": "\"recall_strict_ci\": [\n   0.237,\n   0.763",
+   "n": 10,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "wc-neg",
+   "in_paper": "Of 20 works every instrument had called untranslated, it found English for none composed in their language",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-spot-check/summary.json",
+   "quote": "\"origin_N_found\": 0,",
+   "n": 20,
+   "date": "2026-11-25"
+  },
+  {
+   "id": "wcapi-queries",
+   "in_paper": "767 queries by author, original title and English title",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api/tables.md",
+   "quote": "767 queries for 270 works, 0 not HTTP 200",
+   "n": 270,
+   "date": "2026-11-26"
+  },
+  {
+   "id": "wcapi-recall",
+   "in_paper": "**29 of the 45 (64.4% [49.8–76.8])**",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api/tables.md",
+   "quote": "WorldCat recall on known translations: 29 of 45, 64.4% [49.8–76.8].",
+   "n": 45,
+   "date": "2026-11-26"
+  },
+  {
+   "id": "wcapi-both",
+   "in_paper": "**34 of 45 (75.6% [61.3–85.8])**",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api/tables.md",
+   "quote": "34 of 45, 75.6% [61.3–85.8]",
+   "n": 45,
+   "date": "2026-11-26"
+  },
+  {
+   "id": "wcapi-three",
+   "in_paper": "Among the 225 it found English for three",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api/tables.md",
+   "quote": "Hidden translations confirmed among the 225 works every instrument called untranslated: 3 (5 uncertain)",
+   "n": 225,
+   "date": "2026-11-26"
+  },
+  {
+   "id": "wcapi-origin",
+   "in_paper": "One is a translation, missed by every instrument, of a work written in its own language",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api/tables.md",
+   "quote": "N (written in the frame's language) 1, V (the frame's edition is itself a translation from a third language) 1, E (the frame's edition is a translation from English) 1.",
+   "n": 225,
+   "date": "2026-11-26"
+  },
+  {
+   "id": "wcapi-latin",
+   "in_paper": "None of the 100 Latin works had a confirmed translation, and five works in all stayed uncertain",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api/tables.md",
+   "quote": "| latin | 20 | 11 | 100 | 0 | 1 |",
+   "n": 100,
+   "date": "2026-11-26"
+  },
+  {
+   "id": "wcapi-n",
+   "in_paper": "**1 of 225 (0.44% [0.1–2.5])**",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api/tables.md",
+   "quote": "Origin-N hidden rate: 1 of 225, 0.44% [0.1–2.5].",
+   "n": 225,
+   "date": "2026-11-26"
+  },
+  {
+   "id": "wcapi-point",
+   "in_paper": "a point estimate of 0.59% of the works every instrument called untranslated, and 4.03% at the 95% bound",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api/tables.md",
+   "quote": "Origin-N hidden rate corrected for the combined recall: point 0.59%, upper bound 4.03%.",
+   "n": 225,
+   "date": "2026-11-26"
+  },
+  {
+   "id": "wcapi-point-s45",
+   "in_paper": "The point estimate is then 0.63%",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form-union/tables.md",
+   "quote": "| D. by form and language group (paper uses) | 0.63% | 1.03% | 0.45%–2.36% |",
+   "n": 1200,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wcapi-29-s45",
+   "in_paper": "WorldCat found 82 of the 110, and among the 1,200 it found seven hidden",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form-union/tables.md",
+   "quote": "| all | 82 of 110 |",
+   "n": 110,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wcapi-all-origins",
+   "in_paper": "If all three finds are counted, whatever their origin, the bound is 6.27%",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api/tables.md",
+   "quote": "Hidden rate corrected for the combined recall (rate upper bound / recall lower bound): 6.27%.",
+   "n": 225,
+   "date": "2026-11-26"
+  },
+  {
+   "id": "wcapi-frame",
+   "in_paper": "**80 of 110 known translations (72.7% [63.7–80.2])**",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api-wave2/tables.md",
+   "quote": "**Pooled.** WorldCat recall on known translations: 80 of 110, 72.7% [63.7–80.2]. Origin-N hidden rate: 5 of 1,200, 0.42% [0.18–0.97]. Corrected for recall: point 0.57%, upper bound 1.52%.",
+   "n": 110,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "wcapi-frame-bound",
+   "in_paper": "The point estimate is **0.43%** and the 95% bound **2.23%**",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form/tables.md",
+   "quote": "| D. by form and language group (paper uses) | 0.43% | 0.84% | 0.33%–2.23% |",
+   "n": 1200,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wcapi-frame-s45",
+   "in_paper": "The 95% bound is 2.36%",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form-union/tables.md",
+   "quote": "| D. by form and language group (paper uses) | 0.63% | 1.03% | 0.45%–2.36% |",
+   "n": 1200,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wcapi-concl",
+   "in_paper": "WorldCat, which found 82 of 110 known translations, found seven such",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form-union/tables.md",
+   "quote": "| all | 82 of 110 |",
+   "n": 110,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wcapi2-recall",
+   "in_paper": "**53 of the 70 (75.7% [64.5–84.2])**",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api-wave2/tables.md",
+   "quote": "**Wave 2.** WorldCat recall on known translations: 53 of 70, 75.7% [64.5–84.2].",
+   "n": 70,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "wcapi2-queries",
+   "in_paper": "2,911 queries, judged blind in the same way",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api-wave2/tables.md",
+   "quote": "2,911 WorldCat queries answered with HTTP 200",
+   "n": 1070,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "wcapi2-noquery",
+   "in_paper": "One French work has a blank title and no author, so nothing could be searched for it",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api-wave2/tables.md",
+   "quote": "One work, FR372 (French), has a blank title and no author, so nothing could be searched",
+   "n": 1,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "wcapi2-finds",
+   "in_paper": "Among the 1,000 it found five: four translations of works written in their own language, and the Latin Vulgate",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api-wave2/tables.md",
+   "quote": "| **all** | 70 | 53 | 1000 | 5 | 4 / 1 / 0 / 0 | 9 |",
+   "n": 1000,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "wcapi2-uncertain",
+   "in_paper": "Nine stayed uncertain",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api-wave2/tables.md",
+   "quote": "| **all** | 70 | 53 | 1000 | 5 | 4 / 1 / 0 / 0 | 9 |",
+   "n": 1000,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "wcapi-pooled-rate",
+   "in_paper": "the origin-N rate is **5 of 1,200 (0.42% [0.18–0.97])**",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api-wave2/tables.md",
+   "quote": "**Pooled.** WorldCat recall on known translations: 80 of 110, 72.7% [63.7–80.2]. Origin-N hidden rate: 5 of 1,200, 0.42% [0.18–0.97]. Corrected for recall: point 0.57%, upper bound 1.52%.",
+   "n": 1200,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "wcapi-wave1-wc",
+   "in_paper": "the first gives 1 of 200 with 27 of 40 known translations found",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api-wave2/tables.md",
+   "quote": "**Wave 1.** WorldCat recall on known translations: 27 of 40, 67.5% [52.0–79.9]. Origin-N hidden rate: 1 of 200, 0.50% [0.09–2.78].",
+   "n": 200,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "wcapi-wave2-agree",
+   "in_paper": "the second 4 of 1,000 with 53 of 70",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api-wave2/tables.md",
+   "quote": "Origin-N hidden rate: 4 of 1,000, 0.40% [0.16–1.02].",
+   "n": 1000,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "wcapi-shares",
+   "in_paper": "Latin is 39% of the frame's untranslated works and Spanish 9%",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api-wave2/tables.md",
+   "quote": "latin 39.2%, german 21.5%, french 14.0%, italian 9.6%, dutch 7.0%, spanish 8.7%",
+   "n": 668638,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "wcapi-weighted",
+   "in_paper": "Weighted by those shares the rate is **0.27% [0.08–0.91]**",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api-wave2/tables.md",
+   "quote": "Weighted by those shares the origin-N hidden rate is 0.27% [0.08–0.91] (Wilson on Kish's effective n = 828). Corrected for the pooled recall: point 0.37%, upper bound 1.43%.",
+   "n": 1200,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "wcapi-neff",
+   "in_paper": "Wilson's interval on the weighted sample's effective size of 828",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api-wave2/tables.md",
+   "quote": "(Wilson on Kish's effective n = 828)",
+   "n": 1200,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "wcapi-uncertain-as-N",
+   "in_paper": "Counting all 15 as finds, each printed inside another work, the bound would be 5.79%",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form-union/tables.md",
+   "quote": "| every uncertain verdict a find, all taken as C | 2.69% | 3.12% | 1.76%–5.79% |",
+   "n": 1200,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "sc-hidden-uncertain-share",
+   "in_paper": "the bound would be 5.79% and the share 7.03%",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/headline-scenarios.json",
+   "quote": "\"share_pct\": 7.03",
+   "n": 1200,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wcapi-unweighted",
+   "in_paper": "unweighted they are 0.57% and 1.52%",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api-wave2/tables.md",
+   "quote": "**Pooled.** WorldCat recall on known translations: 80 of 110, 72.7% [63.7–80.2]. Origin-N hidden rate: 5 of 1,200, 0.42% [0.18–0.97]. Corrected for recall: point 0.57%, upper bound 1.52%.",
+   "n": 1200,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "sc-unweighted",
+   "in_paper": "With one screen, as in the previous draft, the figures were 0.43% and 2.23%",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form/tables.md",
+   "quote": "| D. by form and language group (paper uses) | 0.43% | 0.84% | 0.33%–2.23% |",
+   "n": 1200,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "sc-weighted-rate",
+   "in_paper": "that is 0.38% of the works every instrument called untranslated",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form-union/tables.md",
+   "quote": "weighted by the frame's language shares is 0.38%",
+   "n": 1200,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wcapi-substantial",
+   "in_paper": "counting only complete or substantial translations, the bound is 1.88%",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form-union/tables.md",
+   "quote": "| complete or substantial finds only | 0.35% | 0.72% | 0.27%–1.88% |",
+   "n": 1200,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wcapi-uncertain-frame",
+   "in_paper": "three in the first sample's frame languages, nine in the second",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api-wave2/tables.md",
+   "quote": "| **all** | 70 | 53 | 1000 | 5 | 4 / 1 / 0 / 0 | 9 |",
+   "n": 1000,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "wcapi-uncertain-frame1",
+   "in_paper": "three in the first sample's frame languages",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api-wave2/tables.md",
+   "quote": "| french | 5 | 4 | 25 | 1 | 0 / 1 / 0 / 0 | 2 |",
+   "n": 200,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "wcapi-uncertain-frame1-latin",
+   "in_paper": "three in the first sample's frame languages",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api-wave2/tables.md",
+   "quote": "| latin | 20 | 11 | 100 | 0 | 0 / 0 / 0 / 0 | 1 |",
+   "n": 200,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "sc-hidden-added",
+   "in_paper": "which adds about 4,200 works",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/headline-scenarios.json",
+   "quote": "\"works\": 13175",
+   "n": 1200,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "closing-blindspot",
+   "in_paper": "WorldCat recall 74.5% (82 of 110), 51.6% on translations inside other works",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form-union/tables.md",
+   "quote": "| all | 82 of 110 | 74.5% [65.7–81.8] |",
+   "n": 110,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wcapi-pooled-0.37",
+   "in_paper": "Corrected for WorldCat's recall pooled over all 110, the point estimate is 0.37% and the 95% bound 1.43%",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-api-wave2/tables.md",
+   "quote": "Weighted by those shares the origin-N hidden rate is 0.27% [0.08–0.91] (Wilson on Kish's effective n = 828). Corrected for the pooled recall: point 0.37%, upper bound 1.43%.",
+   "n": 1200,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "rf-S",
+   "in_paper": "**63 of 77 (81.8% [71.8–88.8])**",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form/tables.md",
+   "quote": "| own publication (S) | 63 of 77 | 81.8% [71.8–88.8] |",
+   "n": 1200,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "rf-C",
+   "in_paper": "**15 of 31 (48.4% [32.0–65.2])**",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form/tables.md",
+   "quote": "| inside another work (C) | 15 of 31 | 48.4% [32.0–65.2] |",
+   "n": 1200,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "rf-C-s45",
+   "in_paper": "WorldCat found only 16 of the 31 known translations printed that way",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form-union/tables.md",
+   "quote": "| inside another work (C) | 16 of 31 |",
+   "n": 31,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "rf-latin-C",
+   "in_paper": "in Latin, 5 of 14 of the latter",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form/tables.md",
+   "quote": "| Latin, C | 5 of 14 | 35.7% [16.3–61.2] |",
+   "n": 1200,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "rf-kappa",
+   "in_paper": "agreed on 106 of 110 (kappa 0.91)",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form/tables.md",
+   "quote": "They agreed on 106 of 110 (kappa 0.91)",
+   "n": 1200,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "rf-finds",
+   "in_paper": "Four of the five hidden finds are of the second kind",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form/tables.md",
+   "quote": "Of the 5 origin-N finds, 4 are C",
+   "n": 1200,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "rf-finds-s45",
+   "in_paper": "Six of the seven are printed inside another book",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form-union/tables.md",
+   "quote": "Of the 7 origin-N finds, 6 are C",
+   "n": 7,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "rf-blind",
+   "in_paper": "With the blind reader's labels the bound is 2.32%",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form/tables.md",
+   "quote": "| labeler B's forms (blind) | 0.48% | 0.89% | 0.34%–2.32% |",
+   "n": 1200,
+   "date": "2026-11-27"
+  },
+  {
+   "id": "abs-less-half",
+   "in_paper": "where WorldCat finds known translations about half the time",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form-union/tables.md",
+   "quote": "| inside another work (C) | 16 of 31 | 51.6%",
+   "n": 31,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "abs-four",
+   "in_paper": "Six of the seven are printed inside other books",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form-union/tables.md",
+   "quote": "Of the 7 origin-N finds, 6 are C",
+   "n": 7,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "closing-2.2",
+   "in_paper": "at most about 2.4%, once",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form-union/tables.md",
+   "quote": "| D. by form and language group (paper uses) | 0.63% | 1.03% | 0.45%–2.36% |",
+   "n": 1200,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wc2-S-s45",
+   "in_paper": "against 64 of 77 published on their own",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form-union/tables.md",
+   "quote": "| own publication (S) | 64 of 77 |",
+   "n": 77,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wc2-recall",
+   "in_paper": "**82 of 110 (74.5% [65.7–81.8])**",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form-union/tables.md",
+   "quote": "| all | 82 of 110 | 74.5% [65.7–81.8] |",
+   "n": 110,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wc2-S",
+   "in_paper": "**64 of 77 (83.1% [73.2–89.9])**",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form-union/tables.md",
+   "quote": "| own publication (S) | 64 of 77 | 83.1% [73.2–89.9] |",
+   "n": 77,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wc2-C",
+   "in_paper": "**16 of 31 (51.6% [34.8–68.0])**",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form-union/tables.md",
+   "quote": "| inside another work (C) | 16 of 31 | 51.6% [34.8–68.0] |",
+   "n": 31,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wc2-latin-C",
+   "in_paper": "in Latin, 6 of 14 of the latter",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form-union/tables.md",
+   "quote": "| Latin, C | 6 of 14 |",
+   "n": 14,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wc2-point",
+   "in_paper": "The point estimate is **0.63%** and the 95% bound **2.36%**",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form-union/tables.md",
+   "quote": "| D. by form and language group (paper uses) | 0.63% | 1.03% | 0.45%–2.36% |",
+   "n": 1200,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wc2-blind",
+   "in_paper": "With the blind reader's labels the bound is 2.53%",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form-union/tables.md",
+   "quote": "| labeler B's forms (blind) | 0.70% | 1.10% | 0.48%–2.53% |",
+   "n": 1200,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wc2-seven",
+   "in_paper": "among the 1,200 it found seven hidden translations",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form-union/tables.md",
+   "quote": "Of the 7 origin-N finds",
+   "n": 1200,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wc2-uncertain",
+   "in_paper": "15 after both",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-recall-by-form-union/tables.md",
+   "quote": "Uncertain verdicts among the 1,200: 15",
+   "n": 1200,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wc2-cut",
+   "in_paper": "24% of the records returned were never shown to it",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-screen-replay/summary.json",
+   "quote": "\"share_records_never_shown\": 0.2415",
+   "n": 50812,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wc2-fetched",
+   "in_paper": "the full catalogue record of all 45,279 records",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-full-records/fetch.log",
+   "quote": "45279 OCLC numbers",
+   "n": 45279,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wc2-kept",
+   "in_paper": "The second screen kept 86 of the 90 records Opus had confirmed",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-screen-v2/summary.json",
+   "quote": "\"kept_by_v2\": 86",
+   "n": 90,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wc2-verify-records",
+   "in_paper": "380 records on 104 works",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-screen-v2/summary.json",
+   "quote": "\"records_sent_to_verify_v2\": 380",
+   "n": 104,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wc2-verify-works",
+   "in_paper": "380 records on 104 works",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-screen-v2/summary.json",
+   "quote": "\"works_sent_to_verify_v2\": 104",
+   "n": 104,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "wc2-quota",
+   "in_paper": "about 1% of a week",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-screen-v2/screen.log",
+   "quote": "agy weekly Gemini remaining at start: 8%",
+   "n": 2405,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "denom-german-restricted-shares",
+   "in_paper": "| German | 0.67% | 0.71% [0.18–1.71] | 1.65% [0.26–4.76] |",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/denominator-composition/table.md",
+   "quote": "0.71% [0.18–1.71] | 1.65% [0.26–4.76]",
+   "n": 686,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "denom-french-restricted-shares",
+   "in_paper": "| French | 2.28% | 2.52% [1.54–3.63] | 4.59% [2.68–6.90] |",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/denominator-composition/table.md",
+   "quote": "2.52% [1.54–3.63] | 4.59% [2.68–6.90]",
+   "n": 851,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "denom-italian-restricted-shares",
+   "in_paper": "| Italian | 0.93% | 0.99% [0.45–1.64] | 1.94% [0.87–3.26] |",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/denominator-composition/table.md",
+   "quote": "0.99% [0.45–1.64] | 1.94% [0.87–3.26]",
+   "n": 1000,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "denom-spanish-restricted-shares",
+   "in_paper": "| Spanish | 0.56% | 0.58% [0.25–1.04] | 0.88% [0.33–1.74] |",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/denominator-composition/table.md",
+   "quote": "0.58% [0.25–1.04] | 0.88% [0.33–1.74]",
+   "n": 1000,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "denom-dutch-restricted-shares",
+   "in_paper": "| Dutch | 1.26% | 1.48% [0.63–2.88] | 3.27% [1.19–6.82] |",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/denominator-composition/table.md",
+   "quote": "1.48% [0.63–2.88] | 3.27% [1.19–6.82]",
+   "n": 722,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "denom-latin-restricted-shares",
+   "in_paper": "| Latin | 1.59% | 1.64% [1.09–2.27] | 3.04% [1.98–4.20] |",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/denominator-composition/table.md",
+   "quote": "1.64% [1.09–2.27] | 3.04% [1.98–4.20]",
+   "n": 1918,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "denom-fr-de-factor",
+   "in_paper": "by a factor of 2.8 rather than 3.4",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/denominator-composition/summary.json",
+   "quote": "\"original_non_ephemeral\": 2.78",
+   "n": 1537,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "denom-n-positives-ephemeral",
+   "in_paper": "Twelve of the 127 N positives",
+   "record": "scripts/eval/experiments/2026-11-28-denominator-composition-1303.md",
+   "quote": "Twelve of the 127 are",
+   "n": 127,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "denom-opus-check-translation",
+   "in_paper": "0–6% of works for translation",
+   "record": "scripts/eval/experiments/2026-11-28-denominator-composition-1303.md",
+   "quote": "1/50 Latin (0–6%)",
+   "n": 300,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "denom-opus-check-ephemeral",
+   "in_paper": "2–10% for ephemera",
+   "record": "scripts/eval/experiments/2026-11-28-denominator-composition-1303.md",
+   "quote": "2/50, 5/50, 2/50 (2–10%)",
+   "n": 300,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "denom-dutch-translations",
+   "in_paper": "18% of the Dutch",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/denominator-composition/table.md",
+   "quote": "| dutch | 722 | 17.9% [15.2–20.8]",
+   "n": 722,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "denom-german-ephemera",
+   "in_paper": "64% in German",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/denominator-composition/table.md",
+   "quote": "63.8% [60.2–67.4]",
+   "n": 686,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "zh-wc-recall-all",
+   "in_paper": "23 of the 25 known translations (92.0% [76.7–98.3])",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-screen-zh/tables.md",
+   "quote": "| all 25 | 23 of 25 | 92.0% [76.7–98.3] |",
+   "n": 25,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "zh-wc-recall-own",
+   "in_paper": "21 of 22 published on their own",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-screen-zh/tables.md",
+   "quote": "| own publication (S) | 21 of 22 | 95.5% [80.7–99.5] |",
+   "n": 22,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "zh-wc-recall-inside",
+   "in_paper": "1 of 2 printed inside another work",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-screen-zh/tables.md",
+   "quote": "| inside another work (C) | 1 of 2 | 50.0% [6.1–93.9] |",
+   "n": 2,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "zh-wc-negatives",
+   "in_paper": "for 300 works the census called untranslated and 25 it found in English",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-screen-zh/tables.md",
+   "quote": "Origin-N finds: **1 of 300",
+   "n": 325,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "zh-wc-find-shuyi",
+   "in_paper": "six tales of Ren Fang's *Shuyi ji* in Campany's anthology *A Garden of Marvels* (2015)",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-screen-zh/tables.md",
+   "quote": "'Shuyi ji / by Ren Fang (items 85-90)'",
+   "n": 300,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "zh-wc-uncertain",
+   "in_paper": "Four more works stayed uncertain",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-screen-zh/tables.md",
+   "quote": "1 translated, 4 uncertain",
+   "n": 300,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "zh-wc-corrected",
+   "in_paper": "the hidden rate at any extent is 0.65% [0.06–2.84]",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-screen-zh/tables.md",
+   "quote": "| by form, C cell pooled with the waves (paper uses) | 1 (1 C) | 0.65% | 0.06%–2.84% |",
+   "n": 300,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "zh-wc-share-adjusted",
+   "in_paper": "2.71% [1.95–4.42] after the correction",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-screen-zh/tables.md",
+   "quote": "| 0 (0 C) | 0.00% | 0.00%–1.31% | 2.71% [1.95%–4.42%] |",
+   "n": 300,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "zh-wc-share-margin",
+   "in_paper": "not one of up to about 1.7 points",
+   "record": "scripts/analysis/eval-data/translation-gap-paper-954/worldcat-screen-zh/tables.md",
+   "quote": "| 0 (0 C) | 0.00% | 0.00%–1.31% | 2.71% [1.95%–4.42%] |",
+   "n": 300,
+   "date": "2026-11-28"
+  },
+  {
+   "id": "ja-details",
+   "in_paper": "a stratified sample of 8,900 of its detail records",
+   "record": "scripts/eval/experiments/2026-12-03-japanese-census-1326.md",
+   "quote": "8,900 detail records were drawn at random within strata",
+   "n": 8900,
+   "date": "2026-12-03"
+  },
+  {
+   "id": "ja-frame",
+   "in_paper": "7,929 works [7,630–8,229]",
+   "record": "scripts/analysis/eval-data/japanese-census-1326/tables.md",
+   "quote": "Frame: 7,929 works [7,630–8,229]",
+   "n": 8900,
+   "date": "2026-12-03"
+  },
+  {
+   "id": "ja-disagree",
+   "in_paper": "two Sonnet reads disagreed on 1.01%",
+   "record": "scripts/analysis/eval-data/japanese-census-1326/tables.md",
+   "quote": "binary 10 of 994 (1.01%)",
+   "n": 997,
+   "date": "2026-12-03"
+  },
+  {
+   "id": "ja-share",
+   "in_paper": "4.30% [3.08–5.56] of the frame",
+   "record": "scripts/analysis/eval-data/japanese-census-1326/tables.md",
+   "quote": "| all | 997 | 7,929 |",
+   "n": 997,
+   "date": "2026-12-03"
+  },
+  {
+   "id": "ja-share-cell",
+   "in_paper": "4.30% [3.08–5.56] of the frame",
+   "record": "scripts/analysis/eval-data/japanese-census-1326/tables.md",
+   "quote": "43: 4.30% [3.08–5.56], 341",
+   "n": 997,
+   "date": "2026-12-03"
+  },
+  {
+   "id": "ja-works",
+   "in_paper": "about 341 works",
+   "record": "scripts/analysis/eval-data/japanese-census-1326/tables.md",
+   "quote": "43: 4.30% [3.08–5.56], 341",
+   "n": 997,
+   "date": "2026-12-03"
+  },
+  {
+   "id": "ja-japanese",
+   "in_paper": "The share is 8.24% for works in Japanese",
+   "record": "scripts/analysis/eval-data/japanese-census-1326/tables.md",
+   "quote": "38: 8.24% [5.83–10.80], 301",
+   "n": 467,
+   "date": "2026-12-03"
+  },
+  {
+   "id": "ja-kanbun",
+   "in_paper": "1.59% for kanbun",
+   "record": "scripts/analysis/eval-data/japanese-census-1326/tables.md",
+   "quote": "4: 1.59% [0.37–3.40], 33",
+   "n": 246,
+   "date": "2026-12-03"
+  },
+  {
+   "id": "ja-ephemera",
+   "in_paper": "ephemera are almost absent (9 of 997)",
+   "record": "scripts/analysis/eval-data/japanese-census-1326/tables.md",
+   "quote": "| ephemeral | 9 | 71 |",
+   "n": 997,
+   "date": "2026-12-03"
+  }
+ ]
+}

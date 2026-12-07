@@ -13,14 +13,18 @@
  * words) and the reviewed map in `src/data/image-subject-map.json` (raw extractor
  * string → term ids). For every category and term, the index records:
  *   - `count`: DISTINCT visible images whose `metadata.subjects` contains any raw
- *     string mapped to it. This is a count of pictures, not of subject tags, so an
+ *     string mapped to it, OR whose derived layer (`derived.topics`, written from the
+ *     picture's stored text by scripts/maintenance/derive-picture-topics.mjs, #1358)
+ *     names one of its term ids — the same rule as /gallery?topic= (gallery-query.ts
+ *     subjectMatch), so a tile's number is the grid's number. This is a count of pictures, not of subject tags, so an
  *     image tagged "botany" and "herbalism" counts once under Plants.
  *   - `book_count`: distinct books those images come from.
  *   - `thumbnail`: the best-scoring picture, not reused by an earlier tile.
  * `covered_images` is the number of visible images that land in at least one
  * category, so the page can say honestly how much of the collection the browse reaches.
  *
- * Every query is `metadata.subjects: {$in: …}`, which the `metadata.subjects` index serves.
+ * Every query is `$or: [metadata.subjects ∈ raws, derived.topics ∈ term ids]`; each branch has
+ * its own index (`gallery_images_subjects_idx`, `gallery_images_derived_topics_idx`).
  * NEVER writes to `books`, `pages` or `gallery_images`; one `system_config` document.
  *
  * Runs nightly on Hetzner (infrastructure/hetzner-crontab) so new extractions appear.
@@ -45,6 +49,9 @@ for (const [raw, ids] of Object.entries(subjectMap)) {
   for (const id of ids) rawByTerm.set(id, [...(rawByTerm.get(id) ?? []), raw]);
 }
 const rawFor = (termIds) => [...new Set(termIds.flatMap((id) => rawByTerm.get(id) ?? []))];
+/** The topic match, as gallery-query.ts subjectMatch builds it: mapped tags OR derived term ids. */
+const topicMatch = (termIds) => ({ $or: [{ 'metadata.subjects': { $in: rawFor(termIds) } }, { 'derived.topics': { $in: termIds } }] });
+const topicPrimary = (termIds) => ({ $or: [{ 'metadata.subjects.0': { $in: rawFor(termIds) } }, { 'derived.topics.0': { $in: termIds } }] });
 
 async function main() {
   if (!process.env.MONGODB_URI) { console.error('MONGODB_URI not set'); process.exit(1); }
@@ -54,13 +61,13 @@ async function main() {
   const base = { book_visible: true, extracted_url: { $ne: null } };
   const usedThumbs = new Set();
 
-  async function stats(raws) {
-    if (raws.length === 0) return { count: 0, book_count: 0, thumbnail: null };
-    const match = { ...base, 'metadata.subjects': { $in: raws } };
+  async function stats(termIds) {
+    if (termIds.length === 0) return { count: 0, book_count: 0, thumbnail: null };
+    const match = { ...base, ...topicMatch(termIds) };
     // Thumbnail: prefer pictures whose FIRST subject is in this topic. Ranking on
     // gallery_quality alone picked allegorical frontispieces that mention everything
     // (a world map for Emblems, a title-page allegory for Plants).
-    const primary = { ...match, 'metadata.subjects.0': { $in: raws } };
+    const primary = { ...base, ...topicPrimary(termIds) };
     const [count, books, primaryTop, anyTop] = await Promise.all([
       gallery.countDocuments(match, { maxTimeMS: 300000 }),
       gallery.aggregate([{ $match: match }, { $group: { _id: '$book_id' } }, { $count: 'n' }], { maxTimeMS: 300000 }).toArray(),
@@ -77,7 +84,10 @@ async function main() {
   }
 
   const visible = await gallery.countDocuments(base);
-  const covered = await gallery.countDocuments({ ...base, 'metadata.subjects': { $in: Object.keys(subjectMap).filter((k) => subjectMap[k].length) } });
+  const covered = await gallery.countDocuments({ ...base, $or: [
+    { 'metadata.subjects': { $in: Object.keys(subjectMap).filter((k) => subjectMap[k].length) } },
+    { 'derived.topics': { $in: vocab.categories.flatMap((c) => c.terms.map((t) => t.id)) } },
+  ] });
   console.log(`visible images: ${visible}; in at least one category: ${covered} (${(100 * covered / visible).toFixed(1)}%)`);
 
   // A hand-picked tile picture (`featured_image`, a gallery_images id) wins over the
@@ -95,11 +105,11 @@ async function main() {
 
   const categories = [];
   for (const cat of vocab.categories) {
-    const catStats = await stats(rawFor(cat.terms.map((t) => t.id)));
+    const catStats = await stats(cat.terms.map((t) => t.id));
     if (featured.has(cat.id)) catStats.thumbnail = featured.get(cat.id);
     const terms = [];
     for (const t of cat.terms) {
-      const s = await stats(rawFor([t.id]));
+      const s = await stats([t.id]);
       if (s.count > 0) terms.push({ id: t.id, label: t.label, ...s });
     }
     terms.sort((a, b) => b.count - a.count);

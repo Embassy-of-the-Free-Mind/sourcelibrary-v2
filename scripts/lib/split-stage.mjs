@@ -17,6 +17,8 @@
  */
 
 import { contentHash } from './write-provenance.mjs';
+import { MIN_LEAF_BODY_CHARS, leafRole } from './facing-translation.mjs';
+import { englishFraction } from './english-source-detect.mjs';
 
 /** Staged leaf n is stored at page_number n - STAGE_BASE. Archived spreads use -(n+1), far above this range. */
 export const STAGE_BASE = 1_000_000;
@@ -59,27 +61,128 @@ export function cutSpreadText(ocr) {
   return { kind: 'cut', left, right };
 }
 
+const COLUMN_BREAK = '<column-break/>';
+/** The tags a page read opens with: they describe the frame, so each leaf of a cut frame gets its own copy. */
+const LEAD_TAG = /^\s*<(scan-quality|language|script|page-type|columns|page-num|header)>([^<]*)<\/\1>[ \t]*\n?/;
+const ENGLISH_PART = /^(?:english|eng|en|modern english)$/i;
+/** The tags the right column of a per-column Loeb frame opens with (its own running head and page number). */
+const COLUMN_TAG = /^\s*<(page-num|header)>([^<]*)<\/\1>[ \t]*\n?/;
+
+/**
+ * THE LOEB CUT (#1256, opt-in: split-book.mjs --cut-at-column-break). 49 two-page Loebs were read as ONE page with two
+ * columns: `<columns>2</columns>`, no <page-break/>, one <column-break/>, `<page-num>70, 71</page-num>`; on 79% of their
+ * frames the column-break is the fold (original before it, English after). This cuts such a frame there, and only such
+ * a frame. Returns { kind: 'cut', left, right } (left = the text before the break), { kind: 'none' } (no text), or
+ * { kind: 'shape', why } for any other frame, whose leaves are then read fresh. A frame is cut only when:
+ *  - it says two columns, has no <page-break/> and exactly one <column-break/>, with text on both sides;
+ *  - its <page-num> holds two numbers in sequence (n, n+1): two printed pages, read left to right;
+ *  - the text before the break reads as the original and the text after it as English (sideRole, on the text alone,
+ *    tags left out). The other order is NOT cut: on the 20 unheld Loebs every such frame (Friends III pp. 41, 178,
+ *    189, 216) was a misread of the sides, not the English of one opening beside the original of the next.
+ * Each leaf gets the frame's opening tags: <columns> becomes 1, <page-num> its own number, <language> the English parts
+ * on the English side and the rest on the other, and a <header> of two parts ("A / B", "A | B") its own part.
+ * A right column that opens with its own <page-num> and/or <header> (the per-column shape: `<page-num>24</page-num>` at
+ * the head, `<column-break/>`, `<page-num>25</page-num><header>…</header>`) gives them to the right leaf, and the
+ * frame's own go to the left leaf; the two numbers must still run n, n+1.
+ */
+export function cutAtColumnBreak(ocr) {
+  if (typeof ocr !== 'string' || !ocr.trim()) return { kind: 'none' };
+  const text = ocr.replace(SPLIT_POS, '').trim();
+  if (text.includes(PAGE_BREAK)) return { kind: 'shape', why: 'has a <page-break/>' };
+  const parts = text.split(COLUMN_BREAK);
+  if (parts.length !== 2) return { kind: 'shape', why: `${parts.length - 1} column-breaks` };
+  let head = parts[0];
+  const tags = [];
+  for (let m = head.match(LEAD_TAG); m; m = head.match(LEAD_TAG)) { tags.push([m[1], m[2].trim()]); head = head.slice(m[0].length); }
+  const tag = (name) => tags.find(([n]) => n === name)?.[1];
+  if (!/^2$/.test(tag('columns') ?? '')) return { kind: 'shape', why: 'not <columns>2</columns>' };
+  // The per-column shape (Moralia 2, Lives 4): the right column opens with its own <page-num> and/or <header>. Those
+  // are the right leaf's; the frame's opening ones are then the left leaf's alone.
+  let tail = parts[1];
+  const own = [];
+  // One of each: a second <header> after the first is body text of the leaf, not dropped.
+  for (let m = tail.match(COLUMN_TAG); m && !own.some(([n]) => n === m[1]); m = tail.match(COLUMN_TAG)) { own.push([m[1], m[2].trim()]); tail = tail.slice(m[0].length); }
+  const ownTag = (name) => own.find(([n]) => n === name)?.[1];
+  const bodies = [head.trim(), tail.trim()];
+  if (!bodies[0] || !bodies[1]) return { kind: 'shape', why: 'one side of the break is empty' };
+  const pageNum = ownTag('page-num') == null ? tag('page-num') ?? '' : `${tag('page-num') ?? ''}, ${ownTag('page-num')}`;
+  const nums = pageNum.split(/\s*[,;|/–-]\s*/).filter(Boolean);
+  if (nums.length !== 2 || !nums.every((n) => /^\d+$/.test(n)) || Number(nums[1]) !== Number(nums[0]) + 1) return { kind: 'shape', why: `page-num "${pageNum}" is not two numbers in sequence` };
+  const roles = bodies.map(sideRole);
+  if (roles[0] !== 'original' || roles[1] !== 'translation') return { kind: 'shape', why: `sides read ${roles.join(' + ')}, not original then English` };
+  // The original leaf must say what it is: without a <language> tag the leaf-role test falls back to counting English
+  // words, and a Latin page scores 0.15–0.3 there, so it would pass for English in the census and the reader.
+  const original = (tag('language') ?? '').split(/\s*[,;/]\s*|\s+and\s+/).filter((p) => p && !ENGLISH_PART.test(p));
+  if (!original.length) return { kind: 'shape', why: `<language> "${tag('language') ?? ''}" names no original language` };
+  const langOf = (i) => (i === 0 ? original.join(', ') : 'English');
+  const headers = (tag('header') ?? '').split(/\s+[/|]\s+/);
+  const leaf = (i) => {
+    const lead = tags.map(([n, v]) => {
+      if (n === 'columns') return `<columns>1</columns>`;
+      if (n === 'page-num') return `<page-num>${nums[i]}</page-num>`;
+      if (n === 'language') return `<language>${langOf(i)}</language>`;
+      if (n === 'header') {
+        // A two-part head ("A / B") is split as before. A one-part head on a frame whose right column has its own
+        // tags is the left page's: it goes on the left leaf only.
+        if (headers.length === 2 && ownTag('header') == null) return `<header>${headers[i]}</header>`;
+        if (i === 1) return own.length ? null : `<header>${v}</header>`;
+        return `<header>${headers.length === 2 ? headers[0] : v}</header>`;
+      }
+      return `<${n}>${v}</${n}>`;
+    }).filter(Boolean);
+    // A tag the right column carried and the frame did not open with goes on the right leaf too.
+    if (i === 1 && ownTag('header') != null) lead.push(`<header>${ownTag('header')}</header>`);
+    return `${lead.join('\n')}\n\n${bodies[i]}`;
+  };
+  return { kind: 'cut', left: leaf(0), right: leaf(1), roles };
+}
+
+/**
+ * What one side of a Loeb frame is: 'original', 'translation' (English), 'unclear' or 'short'. Measured on the 20
+ * unheld Loebs (2026-11-27), tags left out: English sides score ≥ 0.4 on englishFraction, Latin sides < 0.3 (Latin's
+ * "in", "a", "is" put many at 0.15–0.3, so leafRole's 0.15 line called 281 Latin sides English). A Greek page carries
+ * English footnotes and the word test counts only Latin-script words (Josephus II: 122 Greek sides read as English),
+ * so a side whose letters are mostly Greek is the original whatever its notes say.
+ */
+function sideRole(body) {
+  // Real tags only: a centred line is written ->text<-, and a bare /<[^>]*>/ ate whole English paragraphs from its <-.
+  const text = body.replace(/<\/?[a-zA-Z][^<>]*>/g, ' ');
+  if (text.replace(/\s+/g, ' ').trim().length < MIN_LEAF_BODY_CHARS) return 'short';
+  const letters = text.match(/\p{L}/gu) || [];
+  const greek = letters.filter((ch) => /[\u0370-\u03FF\u1F00-\u1FFF]/.test(ch)).length;
+  if (greek / letters.length >= 0.3) return 'original';
+  const f = englishFraction(text);
+  if (f == null) return 'short';
+  return f >= 0.4 ? 'translation' : f < 0.3 ? 'original' : 'unclear';
+}
+
+/** The cut a stage makes on a frame: at its <page-break/> (the default), or at its column-break (the Loeb cut). */
+export const cutFrameText = (ocr, cutAt) => (cutAt === 'column-break' ? cutAtColumnBreak(ocr) : cutSpreadText(ocr));
+
 /**
  * The leaves one frame becomes under a REVIEWED fold, with the text the spread's OCR gives each.
  * `fold`: a number (cut there) or null (keep the frame whole). `sideOrder`: ['left','right'] or ['right','left'].
  * `sides`: which leaf the text BEFORE the break is on, as checked against the leaf images (split-text-sides.mjs):
  * 'lr' (the left leaf, what the spread prompt asks for), 'rl' (the right leaf), or null (unsure: both read fresh).
  * The prompt's order is not to be trusted: on the #7605 gate book (Arabic script) frame 7 put the right page first.
- * Each leaf: { side, ocr: string|null, text_from: 'page-break'|'whole-frame'|null }. A null ocr means a fresh read.
+ * `cutAt`: 'page-break' (the default) or 'column-break' (the Loeb cut, cutAtColumnBreak; split-book.mjs --cut-at-column-break).
+ * Each leaf: { side, ocr: string|null, text_from: 'page-break'|'column-break'|'whole-frame'|null }. A null ocr means a fresh read.
  *  - A whole frame keeps all of its text (a pasted slip or plate across the fold is one page, whatever the OCR said).
  *  - A cut frame takes the two sides of a single <page-break/>; with none, or with several, both leaves are read fresh:
  *    a reviewed fold must not be paired with text cut somewhere else.
  */
-export function leavesForFrame({ fold, ocr, sides = 'lr' }, sideOrder = ['left', 'right']) {
-  const t = cutSpreadText(ocr);
+export function leavesForFrame({ fold, ocr, sides = 'lr', cutAt = 'page-break' }, sideOrder = ['left', 'right']) {
   if (fold == null) {
+    // A frame kept whole keeps its text as stored, whichever cut the run makes elsewhere.
+    const t = cutSpreadText(ocr);
     const whole = t.kind === 'cut' ? [t.left, t.right].filter(Boolean).join('\n\n') : t.text ?? null;
     return [{ side: 'single', ocr: whole || null, text_from: whole ? 'whole-frame' : null }];
   }
+  const t = cutFrameText(ocr, cutAt);
   const bySide = t.kind !== 'cut' || !sides ? {} : sides === 'rl' ? { right: t.left, left: t.right } : { left: t.left, right: t.right };
   return sideOrder.map((side) => {
     const ocrText = bySide[side] ?? null;
-    return { side, ocr: ocrText, text_from: ocrText ? 'page-break' : null };
+    return { side, ocr: ocrText, text_from: ocrText ? cutAt : null };
   });
 }
 
@@ -117,11 +220,17 @@ export function swapStamps(leaf, now) {
  * (#5154: an English book, whose reading text is its transcription, or an English page) needs no English. Without
  * the second rule an English book's swap waited for English the lanes will never write (#7605, 6a1b91a0…).
  */
-export function swapTranslatable({ book, isTranslatablePage, sameLanguageReason }) {
+export function swapTranslatable({ book, isTranslatablePage, sameLanguageReason, facing = false }) {
   return (leaf) => {
     const page = { ...leaf, page_number: leafNumberOf(leaf) };
     const same = sameLanguageReason({ book, page });
-    return same ? { ok: false, reason: same } : isTranslatablePage(page);
+    if (same) return { ok: false, reason: same };
+    // A FACING EDITION (#1256; books.facing_translation, #8321): an original leaf's English is the printed English on
+    // the leaf beside it, and an English leaf serves its own transcription (servesTranscriptionInsteadOfTranslation),
+    // so neither waits for a stored English. Only when the caller says the book is one (split-swap.mjs: flagged, or
+    // --facing-edition with the census passing on the staged leaves); a leaf too short to say still needs English.
+    if (facing && leafRole(page.ocr?.data)) return { ok: false, reason: 'facing-edition' };
+    return isTranslatablePage(page);
   };
 }
 

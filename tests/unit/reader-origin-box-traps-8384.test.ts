@@ -8,10 +8,8 @@
  *   returned before this change, for every header combination below.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { assetPrefixFromEnv, withAssetOrigin } from '@/lib/asset-prefix';
+import { assetPrefixFromEnv, boxBuildId, withAssetOrigin } from '@/lib/asset-prefix';
 import { clientCountry, isCloudflareEdge, onReaderOriginBox, trustedClientIp } from '@/lib/client-ip';
-
-vi.mock('@posthog/nextjs-config', () => ({ withPostHogConfig: (c: unknown) => c }));
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -154,5 +152,35 @@ describe('trap 1: asset prefix', () => {
     expect(abs.assetPrefix).toBe('https://box1.sourcelibrary.org');
     expect(abs.csp).toContain("font-src 'self' https://fonts.gstatic.com https://box1.sourcelibrary.org");
     expect(abs.csp?.replaceAll(' https://box1.sourcelibrary.org', '')).toBe(vercel.csp);
+  });
+});
+
+// #904 item 6. Both fail on the code as merged (no generateBuildId, no boxBuildId).
+describe('box build id: both web boxes building one commit get one id (#904 item 6)', () => {
+  const SHA = 'c211aaa3b98af2eb5ff6d642870eeb583bce62f9';
+
+  it('is the commit sha, SL_BUILD_ID overrides, and no git means Next\'s default, not a failed build', () => {
+    expect(boxBuildId({}, () => `${SHA}\n`)).toBe(SHA);
+    expect(boxBuildId({ SL_BUILD_ID: 'rel-1' }, () => SHA)).toBe('rel-1');
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    expect(boxBuildId({}, () => { throw new Error('not a git repository'); })).toBeNull();
+    expect(boxBuildId({}, () => 'garbage')).toBeNull();
+    expect(warn).toHaveBeenCalledTimes(2);
+    warn.mockRestore();
+  });
+
+  it('next.config: generateBuildId exists only on the box, and two box builds agree', async () => {
+    vi.resetModules();
+    const vercel = (await import('../../next.config')).default as { generateBuildId?: () => Promise<string | null> };
+    expect('generateBuildId' in vercel).toBe(false); // Vercel keeps its own build id
+
+    vi.stubEnv('SL_ASSET_PREFIX', '/_box');
+    vi.stubEnv('SL_BUILD_ID', SHA); // what `git rev-parse HEAD` gives in deploy.sh's release worktree
+    vi.resetModules();
+    const box1 = (await import('../../next.config')).default as { generateBuildId: () => Promise<string | null> };
+    vi.resetModules();
+    const box2 = (await import('../../next.config')).default as { generateBuildId: () => Promise<string | null> };
+    expect(await box1.generateBuildId()).toBe(SHA);
+    expect(await box2.generateBuildId()).toBe(await box1.generateBuildId());
   });
 });

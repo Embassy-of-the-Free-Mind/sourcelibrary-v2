@@ -1,0 +1,130 @@
+{
+ "about": "By-eye adjudication of the Chinese WorldCat probe (#1304, step C), 2026-11-28, done after unblinding. Every Opus verdict other than not_translated, and every control miss, was read against the full WorldCat record (/root/data/worldcat-954/full-records-zh.jsonl.gz on gex45, not committed) and the work's search records. 'verdict' here overrides Opus where set; 'form' is S (a publication of its own) or C (printed inside another work); 'origin' N = written in Chinese. Control forms are those of the census's known English citation (controls.json); U = the known translation is not a catalogued publication (a blog).",
+ "works": {
+  "ZH0473": {
+   "verdict": "translated",
+   "extent": "excerpt",
+   "form": "C",
+   "origin": "N",
+   "year": 2015,
+   "citation": "Robert Ford Campany, A Garden of Marvels: Tales of Wonder from Early Medieval China (University of Hawaiʻi Press, 2015), items 85-90",
+   "note": "Full record OCLC 903361580, contents: 'Shuyi ji / by Ren Fang (items 85-90)', beside Zu Chongzhi's Shuyi ji (items 47-84). Six items of a two-juan work: an excerpt in an anthology. Catalogued only under the English title; the census, which drew this work as not translated and with no partial find, did not see it."
+  },
+  "ZH0811": {
+   "verdict": "not_translated",
+   "note": "Opus uncertain. The only candidate (OCLC 1087913013, uniform title 'Wen ming hsiao shih. English') translates Li Boyuan's novel 文明小史 (1903-05), which postdates the 1782 Zongmu; the Zongmu's 明小史 is a Ming-history notebook. Not this work."
+  },
+  "ZH0513": {
+   "verdict": "not_translated",
+   "note": "Opus uncertain. The candidate (OCLC 68810452, uniform title 'Yi jing. English & Chinese') translates the Zhou yi itself. Lü Zuqian's 古周易 is his edition of it in the ancient order; the census counts an edition or commentary by a named scholar as its own work, so a translation of the root text is not a translation of this work."
+  },
+  "ZH0174": {
+   "note": "Uncertain kept. Candidates: Sagaser's 1978 dissertation on Ge Lifang (contents unknown). Opus also named J. Chaves, 'Ko Li-fang's Subtle Critiques on Poetry', BSYS 14, which no WorldCat query returned; at most excerpts."
+  },
+  "ZH0467": {
+   "note": "Uncertain kept. OCLC 421691834: Lin Yutang, The Travels of Mingliaotse (West Wind Monthly, 1929), a translation of Tu Long's 冥寥子遊. No page shows it is part of the 48-juan 鴻苞 rather than a separate work; if it is, an excerpt."
+  },
+  "ZH0450": {
+   "note": "Uncertain kept. Anthologies (Mair; the Richter volume) may each translate a single piece of Yan Zhenqing's collected works; not confirmed. At most an excerpt."
+  },
+  "ZH0593": {
+   "note": "Uncertain kept. OCLC 16261541, Poetry and Prose of the Ming and Qing (Panda Books, 1986): contents list 'Selections by ... Huang Zongxi' without naming the piece; it may come from his prose collection 南雷文定. At most an excerpt."
+  },
+  "ZH0587": {
+   "note": "Control. The census's known translation is a blog. WorldCat found another English: Faye Chunfang Fei, Chinese Theories of Theater and Performance (1999), contents 'Conservatory Records / Cui Lingqin' (OCLC 40753746): an excerpt in an anthology (C). Counted as found."
+  },
+  "ZH0963": {
+   "verdict": "not_translated",
+   "note": "Control missed. Opus uncertain on the only candidate (OCLC 1352153498, 'Difan, Chengui, Court Motto', CNPeReading, dated 1901, no contents): no page shows English text. Twitchett's 'How to Be an Emperor' (Asia Major 1996) is not among the 232 records the queries returned: a search miss."
+  },
+  "ZH0640": {
+   "note": "Control missed. Almonte's The Historical Value of the Work Lingwai Daida (Aracne 2020) is not among the 55 records returned (kw:Lingwaidaida 0 hits; the divided pinyin query 3,228 hits, first 50 off-topic). The screen saw only a Russian translation. A search miss."
+  },
+  "ZH0210": {
+   "note": "Control. The census cited a 2024 ebook; WorldCat returned Valentin Saric, Dreams of Splendor in the Eastern Capital (2026, OCLC 1569356314), which controls.json names as the other English. Counted as found."
+  }
+ },
+ "control_forms": {
+  "ZH0011": {
+   "form": "S"
+  },
+  "ZH0023": {
+   "form": "S"
+  },
+  "ZH0085": {
+   "form": "S"
+  },
+  "ZH0148": {
+   "form": "S"
+  },
+  "ZH0207": {
+   "form": "S"
+  },
+  "ZH0290": {
+   "form": "S"
+  },
+  "ZH0357": {
+   "form": "S"
+  },
+  "ZH0443": {
+   "form": "S"
+  },
+  "ZH0476": {
+   "form": "S"
+  },
+  "ZH0525": {
+   "form": "S"
+  },
+  "ZH0605": {
+   "form": "S"
+  },
+  "ZH0609": {
+   "form": "S"
+  },
+  "ZH0653": {
+   "form": "C",
+   "why": "Balfour, Taoist Texts (1884), one text among ten"
+  },
+  "ZH0739": {
+   "form": "S"
+  },
+  "ZH0741": {
+   "form": "S"
+  },
+  "ZH0806": {
+   "form": "S"
+  },
+  "ZH0860": {
+   "form": "S"
+  },
+  "ZH0903": {
+   "form": "S"
+  },
+  "ZH0963": {
+   "form": "C",
+   "why": "Twitchett, an article in Asia Major 9 (1996)"
+  },
+  "ZH0979": {
+   "form": "S"
+  },
+  "ZH0210": {
+   "form": "S",
+   "not_catalogued": true,
+   "why": "the cited translation is a 2024 ebook, not expected in a catalogue (README)"
+  },
+  "ZH0587": {
+   "form": "U",
+   "not_catalogued": true,
+   "why": "the cited translation is a blog"
+  },
+  "ZH0398": {
+   "form": "S"
+  },
+  "ZH0640": {
+   "form": "S"
+  },
+  "ZH0997": {
+   "form": "S"
+  }
+ }
+}

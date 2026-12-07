@@ -1,0 +1,156 @@
+{
+ "source": "scripts/eval/route-judge-6740/results/router-tests-diffqa-2026-10-28/router-frame/score.json",
+ "generated_by": "scripts/eval/router-next-7263/split_unsplit_12.mjs (per-page script-type.mjs classification, reconciled against source score.json)",
+ "cells": {
+  "latin|print": {
+   "routes": {
+    "lite": {
+     "n": 30,
+     "books": 9,
+     "accept": "17/30",
+     "wrong_text_pages": "12/30",
+     "classes_k_of_n": {
+      "D1": "2/30",
+      "E2": "11/30",
+      "O10": "2/30",
+      "O11": "2/30",
+      "O12": "9/30",
+      "O14": "1/30",
+      "O16": "8/30",
+      "O17": "1/30",
+      "O4": "2/30",
+      "O5": "12/30",
+      "O6": "21/30",
+      "O8": "9/30",
+      "T6": "5/30"
+     },
+     "script_basis": {
+      "page": 30
+     }
+    },
+    "lite>opus-correct": {
+     "n": 30,
+     "books": 9,
+     "accept": "30/30",
+     "wrong_text_pages": "0/30",
+     "classes_k_of_n": {
+      "D1": "4/30",
+      "E2": "7/30",
+      "O11": "1/30",
+      "O12": "4/30",
+      "O16": "3/30",
+      "O5": "1/30",
+      "O6": "3/30",
+      "O8": "5/30",
+      "T6": "2/30"
+     },
+     "script_basis": {
+      "page": 30
+     }
+    },
+    "lite>agy-flash-low": {
+     "n": 30,
+     "books": 9,
+     "accept": "24/30",
+     "wrong_text_pages": "4/30",
+     "classes_k_of_n": {
+      "D1": "1/30",
+      "E2": "10/30",
+      "O1": "1/30",
+      "O10": "3/30",
+      "O11": "5/30",
+      "O12": "5/30",
+      "O17": "1/30",
+      "O5": "5/30",
+      "O6": "16/30",
+      "O7": "1/30",
+      "O8": "9/30",
+      "T6": "3/30"
+     },
+     "script_basis": {
+      "page": 30
+     }
+    },
+    "agy-flash-low": {
+     "n": 30,
+     "books": 9,
+     "accept": "23/30",
+     "wrong_text_pages": "4/30",
+     "classes_k_of_n": {
+      "D1": "1/30",
+      "E2": "11/30",
+      "O1": "2/30",
+      "O10": "3/30",
+      "O11": "7/30",
+      "O12": "8/30",
+      "O15": "2/30",
+      "O16": "4/30",
+      "O18": "2/30",
+      "O3": "1/30",
+      "O5": "4/30",
+      "O6": "12/30",
+      "O7": "5/30",
+      "O8": "7/30",
+      "T6": "1/30"
+     },
+     "script_basis": {
+      "page": 30
+     }
+    },
+    "lite>agy-flash-low+diffqa-r1": {
+     "n": 30,
+     "books": 9,
+     "accept": "20/30",
+     "wrong_text_pages": "10/30",
+     "classes_k_of_n": {
+      "D1": "3/30",
+      "E2": "9/30",
+      "O1": "2/30",
+      "O10": "3/30",
+      "O11": "5/30",
+      "O12": "8/30",
+      "O16": "3/30",
+      "O17": "1/30",
+      "O4": "1/30",
+      "O5": "9/30",
+      "O6": "18/30",
+      "O7": "1/30",
+      "O8": "7/30",
+      "O9": "1/30",
+      "T6": "3/30"
+     },
+     "script_basis": {
+      "page": 30
+     }
+    },
+    "lite>agy-flash-low+diffqa": {
+     "n": 30,
+     "books": 9,
+     "accept": "20/30",
+     "wrong_text_pages": "7/30",
+     "classes_k_of_n": {
+      "D1": "4/30",
+      "E2": "8/30",
+      "I4": "1/30",
+      "O1": "1/30",
+      "O10": "3/30",
+      "O11": "5/30",
+      "O12": "9/30",
+      "O16": "2/30",
+      "O17": "1/30",
+      "O4": "2/30",
+      "O5": "8/30",
+      "O6": "17/30",
+      "O7": "1/30",
+      "O8": "7/30",
+      "O9": "1/30",
+      "T6": "3/30"
+     },
+     "script_basis": {
+      "page": 30
+     }
+    }
+   }
+  }
+ }
+}

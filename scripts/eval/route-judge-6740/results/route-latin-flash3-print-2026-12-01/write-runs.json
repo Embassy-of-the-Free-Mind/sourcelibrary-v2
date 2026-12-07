@@ -1,0 +1,5 @@
+[
+ {"run": "spare-route-20261201-main-ocr", "field": "ocr", "written": 24, "skipped": {}, "by": "scripts/batch/cli-ocr.mjs apply --only (Opus correction reads, correct.mjs)", "mark_stale": "spare-route-1409", "undo": "scripts/maintenance/revert-run.mjs --run-id spare-route-20261201-main-ocr"},
+ {"run": "spare-route-20261201-main-ocr", "field": "ocr", "written": 0, "skipped": {"more transcription headers than the draft: restarted or refused read": 1}, "by": "scripts/batch/cli-ocr.mjs apply --only (the one Hydrogen read chosen, page 6959afa11dfc1806c080bd3a)"},
+ {"run": "spare-route-20261201-main", "field": "translation", "written": 24, "skipped": {}, "by": "scripts/batch/cli-translate.mjs read+apply, gemini-4-hydrogen-low through agy (.agy-james), the live rows latin-cli-agy4 (16 books) and bph-cli-agy (8)", "undo": "scripts/maintenance/revert-run.mjs --run-id spare-route-20261201-main"}
+]

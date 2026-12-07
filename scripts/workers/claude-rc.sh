@@ -37,7 +37,19 @@ sess()     { echo "claude-rc-$1"; }
 # unless told it is in a dedicated sandbox. Without it the server shows "Ready" but every session
 # started from the phone dies at birth (the skip-permissions flag "cannot be used with root/sudo
 # privileges"); found 2026-11-11, every session on both boxes since 2026-11-09 had failed this way.
-env_for()  { [ "$1" = "-" ] && echo "IS_SANDBOX=1 " || echo "IS_SANDBOX=1 CLAUDE_CONFIG_DIR=$1 "; }
+#
+# Context cap and subagent model (v3#628): a phone session had neither, and the long ones were the largest Opus line
+# on gex45 in the week to 2026-11-20 ($126-eq of $499, three quarters of it on turns above 150K context). Same
+# backstop as claude-job.sh (#7869): auto-compact at RC_COMPACT_PCT% of the 1M window (30 = about 300K; 0 = off), and
+# subagents on Sonnet unless the Agent call names a model. A server's env is inherited by every session it spawns,
+# so a change here reaches a box at that server's next `stop` + `start`, not before.
+RC_COMPACT_PCT=${RC_COMPACT_PCT:-30}
+cost_env() {
+  local e="CLAUDE_CODE_SUBAGENT_MODEL=${RC_SUBAGENT_MODEL:-sonnet} "
+  [ "$RC_COMPACT_PCT" -gt 0 ] 2>/dev/null && e="${e}CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=$RC_COMPACT_PCT "
+  echo "$e"
+}
+env_for()  { [ "$1" = "-" ] && echo "IS_SANDBOX=1 $(cost_env)" || echo "IS_SANDBOX=1 $(cost_env)CLAUDE_CONFIG_DIR=$1 "; }
 # Up = the pane's child process is claude (after an exit the pane holds `sleep`, so the session alone proves nothing).
 alive() {
   local p; p=$(tmux list-panes -t "$(sess "$1")" -F '#{pane_pid}' 2>/dev/null | head -1)

@@ -1,0 +1,2012 @@
+{
+ "built_by": "scripts/eval/handwriting-1761/holdings.mjs",
+ "at": "2026-12-03T19:41:58.824Z",
+ "frame": "visible: true && pages_count > 0 && book_class.class: 'handwritten'",
+ "live_books": 71741,
+ "live_books_without_book_class": 9566,
+ "totals": {
+  "books": 15841,
+  "pages": 2849456,
+  "pages_read": 2459447,
+  "pages_translated": 883015
+ },
+ "ah_or_ce_unclear": {
+  "Persian": 6,
+  "Arabic": 53,
+  "Turkish": 0
+ },
+ "cells": [
+  {
+   "language": "Chinese",
+   "century": "not recorded",
+   "books": 10336,
+   "pages": 1567888,
+   "pages_read": 1510202,
+   "pages_translated": 227267
+  },
+  {
+   "language": "Chinese",
+   "century": "1700s",
+   "books": 1611,
+   "pages": 243460,
+   "pages_read": 101776,
+   "pages_translated": 42680
+  },
+  {
+   "language": "Tibetan",
+   "century": "1700s",
+   "books": 568,
+   "pages": 101634,
+   "pages_read": 93514,
+   "pages_translated": 69070
+  },
+  {
+   "language": "Tibetan",
+   "century": "1600s",
+   "books": 510,
+   "pages": 242980,
+   "pages_read": 200588,
+   "pages_translated": 102634
+  },
+  {
+   "language": "Tibetan",
+   "century": "1500s",
+   "books": 259,
+   "pages": 102915,
+   "pages_read": 82291,
+   "pages_translated": 57764
+  },
+  {
+   "language": "Latin",
+   "century": "1400s",
+   "books": 224,
+   "pages": 53098,
+   "pages_read": 47074,
+   "pages_translated": 44174
+  },
+  {
+   "language": "Greek",
+   "century": "before 1200",
+   "books": 95,
+   "pages": 34790,
+   "pages_read": 31157,
+   "pages_translated": 28439
+  },
+  {
+   "language": "Egyptian hieroglyphs",
+   "century": "before 1200",
+   "books": 93,
+   "pages": 337,
+   "pages_read": 203,
+   "pages_translated": 188
+  },
+  {
+   "language": "Latin",
+   "century": "1500s",
+   "books": 88,
+   "pages": 13256,
+   "pages_read": 11632,
+   "pages_translated": 10917
+  },
+  {
+   "language": "Greek",
+   "century": "1400s",
+   "books": 81,
+   "pages": 33151,
+   "pages_read": 32240,
+   "pages_translated": 30357
+  },
+  {
+   "language": "Latin",
+   "century": "1300s",
+   "books": 80,
+   "pages": 19085,
+   "pages_read": 18624,
+   "pages_translated": 17247
+  },
+  {
+   "language": "Arabic",
+   "century": "1800s",
+   "books": 73,
+   "pages": 6081,
+   "pages_read": 5760,
+   "pages_translated": 5158
+  },
+  {
+   "language": "Latin",
+   "century": "before 1200",
+   "books": 71,
+   "pages": 11824,
+   "pages_read": 11452,
+   "pages_translated": 10939
+  },
+  {
+   "language": "Latin",
+   "century": "1200s",
+   "books": 63,
+   "pages": 11691,
+   "pages_read": 11367,
+   "pages_translated": 10798
+  },
+  {
+   "language": "Chinese",
+   "century": "1500s",
+   "books": 60,
+   "pages": 9728,
+   "pages_read": 9657,
+   "pages_translated": 6540
+  },
+  {
+   "language": "Greek",
+   "century": "1300s",
+   "books": 57,
+   "pages": 22300,
+   "pages_read": 21654,
+   "pages_translated": 19956
+  },
+  {
+   "language": "Arabic",
+   "century": "AH or CE unclear",
+   "books": 53,
+   "pages": 14259,
+   "pages_read": 10852,
+   "pages_translated": 10223
+  },
+  {
+   "language": "Greek",
+   "century": "1500s",
+   "books": 44,
+   "pages": 19941,
+   "pages_read": 19851,
+   "pages_translated": 18812
+  },
+  {
+   "language": "Latin",
+   "century": "1600s",
+   "books": 43,
+   "pages": 7831,
+   "pages_read": 5127,
+   "pages_translated": 4526
+  },
+  {
+   "language": "Korean",
+   "century": "1800s",
+   "books": 43,
+   "pages": 9032,
+   "pages_read": 8902,
+   "pages_translated": 8343
+  },
+  {
+   "language": "Chinese",
+   "century": "before 1200",
+   "books": 41,
+   "pages": 4027,
+   "pages_read": 3841,
+   "pages_translated": 3159
+  },
+  {
+   "language": "Sanskrit",
+   "century": "1800s",
+   "books": 39,
+   "pages": 1801,
+   "pages_read": 1696,
+   "pages_translated": 1687
+  },
+  {
+   "language": "Persian",
+   "century": "1700s",
+   "books": 38,
+   "pages": 12768,
+   "pages_read": 3738,
+   "pages_translated": 1349
+  },
+  {
+   "language": "Hebrew",
+   "century": "1700s",
+   "books": 32,
+   "pages": 4103,
+   "pages_read": 3930,
+   "pages_translated": 304
+  },
+  {
+   "language": "Chinese",
+   "century": "1600s",
+   "books": 31,
+   "pages": 4385,
+   "pages_read": 3350,
+   "pages_translated": 2380
+  },
+  {
+   "language": "Hebrew",
+   "century": "1800s",
+   "books": 30,
+   "pages": 10310,
+   "pages_read": 8302,
+   "pages_translated": 1648
+  },
+  {
+   "language": "Persian",
+   "century": "1600s",
+   "books": 29,
+   "pages": 16174,
+   "pages_read": 1634,
+   "pages_translated": 340
+  },
+  {
+   "language": "Latin",
+   "century": "1700s",
+   "books": 25,
+   "pages": 5498,
+   "pages_read": 3443,
+   "pages_translated": 3083
+  },
+  {
+   "language": "German",
+   "century": "1500s",
+   "books": 25,
+   "pages": 7419,
+   "pages_read": 6610,
+   "pages_translated": 6026
+  },
+  {
+   "language": "Korean",
+   "century": "1700s",
+   "books": 25,
+   "pages": 3978,
+   "pages_read": 3973,
+   "pages_translated": 3731
+  },
+  {
+   "language": "French",
+   "century": "1700s",
+   "books": 24,
+   "pages": 5203,
+   "pages_read": 4915,
+   "pages_translated": 4532
+  },
+  {
+   "language": "French",
+   "century": "1400s",
+   "books": 24,
+   "pages": 6828,
+   "pages_read": 6417,
+   "pages_translated": 6233
+  },
+  {
+   "language": "Italian",
+   "century": "1400s",
+   "books": 24,
+   "pages": 4919,
+   "pages_read": 4864,
+   "pages_translated": 4536
+  },
+  {
+   "language": "German",
+   "century": "1600s",
+   "books": 24,
+   "pages": 8202,
+   "pages_read": 7090,
+   "pages_translated": 6314
+  },
+  {
+   "language": "Persian",
+   "century": "1500s",
+   "books": 23,
+   "pages": 12851,
+   "pages_read": 3950,
+   "pages_translated": 1558
+  },
+  {
+   "language": "German",
+   "century": "1400s",
+   "books": 22,
+   "pages": 5007,
+   "pages_read": 2059,
+   "pages_translated": 1349
+  },
+  {
+   "language": "English",
+   "century": "1700s",
+   "books": 22,
+   "pages": 7204,
+   "pages_read": 6691,
+   "pages_translated": 2323
+  },
+  {
+   "language": "Persian",
+   "century": "1800s",
+   "books": 22,
+   "pages": 6371,
+   "pages_read": 2226,
+   "pages_translated": 888
+  },
+  {
+   "language": "Hebrew",
+   "century": "1600s",
+   "books": 21,
+   "pages": 4350,
+   "pages_read": 3663,
+   "pages_translated": 487
+  },
+  {
+   "language": "French",
+   "century": "1500s",
+   "books": 21,
+   "pages": 3765,
+   "pages_read": 3543,
+   "pages_translated": 3130
+  },
+  {
+   "language": "Greek",
+   "century": "1200s",
+   "books": 20,
+   "pages": 10127,
+   "pages_read": 9871,
+   "pages_translated": 9167
+  },
+  {
+   "language": "Hebrew",
+   "century": "1500s",
+   "books": 20,
+   "pages": 5857,
+   "pages_read": 5338,
+   "pages_translated": 850
+  },
+  {
+   "language": "Arabic",
+   "century": "1700s",
+   "books": 19,
+   "pages": 2345,
+   "pages_read": 2203,
+   "pages_translated": 2122
+  },
+  {
+   "language": "Malay",
+   "century": "1800s",
+   "books": 19,
+   "pages": 1396,
+   "pages_read": 1215,
+   "pages_translated": 1118
+  },
+  {
+   "language": "German",
+   "century": "1700s",
+   "books": 19,
+   "pages": 4694,
+   "pages_read": 2193,
+   "pages_translated": 2034
+  },
+  {
+   "language": "Middle English",
+   "century": "1400s",
+   "books": 18,
+   "pages": 4433,
+   "pages_read": 4424,
+   "pages_translated": 3904
+  },
+  {
+   "language": "Greek",
+   "century": "not recorded",
+   "books": 18,
+   "pages": 2985,
+   "pages_read": 525,
+   "pages_translated": 478
+  },
+  {
+   "language": "Javanese",
+   "century": "1800s",
+   "books": 18,
+   "pages": 874,
+   "pages_read": 406,
+   "pages_translated": 243
+  },
+  {
+   "language": "Arabic",
+   "century": "1400s",
+   "books": 16,
+   "pages": 4211,
+   "pages_read": 3222,
+   "pages_translated": 2986
+  },
+  {
+   "language": "Syriac",
+   "century": "before 1200",
+   "books": 16,
+   "pages": 4934,
+   "pages_read": 4642,
+   "pages_translated": 115
+  },
+  {
+   "language": "Demotic",
+   "century": "before 1200",
+   "books": 15,
+   "pages": 51,
+   "pages_read": 27,
+   "pages_translated": 16
+  },
+  {
+   "language": "Latin",
+   "century": "not recorded",
+   "books": 13,
+   "pages": 3693,
+   "pages_read": 2742,
+   "pages_translated": 2553
+  },
+  {
+   "language": "Italian",
+   "century": "1500s",
+   "books": 13,
+   "pages": 2172,
+   "pages_read": 2029,
+   "pages_translated": 1934
+  },
+  {
+   "language": "Korean",
+   "century": "1600s",
+   "books": 13,
+   "pages": 2171,
+   "pages_read": 2171,
+   "pages_translated": 2060
+  },
+  {
+   "language": "German",
+   "century": "1800s",
+   "books": 12,
+   "pages": 2522,
+   "pages_read": 1381,
+   "pages_translated": 1308
+  },
+  {
+   "language": "Unknown",
+   "century": "1700s",
+   "books": 12,
+   "pages": 2688,
+   "pages_read": 19,
+   "pages_translated": 17
+  },
+  {
+   "language": "Sanskrit",
+   "century": "before 1200",
+   "books": 12,
+   "pages": 2220,
+   "pages_read": 2216,
+   "pages_translated": 1588
+  },
+  {
+   "language": "Persian",
+   "century": "not recorded",
+   "books": 12,
+   "pages": 5306,
+   "pages_read": 1316,
+   "pages_translated": 207
+  },
+  {
+   "language": "Unknown",
+   "century": "1800s",
+   "books": 12,
+   "pages": 3744,
+   "pages_read": 0,
+   "pages_translated": 0
+  },
+  {
+   "language": "English",
+   "century": "1600s",
+   "books": 12,
+   "pages": 2330,
+   "pages_read": 2330,
+   "pages_translated": 1716
+  },
+  {
+   "language": "English",
+   "century": "1500s",
+   "books": 11,
+   "pages": 2354,
+   "pages_read": 1818,
+   "pages_translated": 1330
+  },
+  {
+   "language": "Pali",
+   "century": "1800s",
+   "books": 11,
+   "pages": 2903,
+   "pages_read": 2088,
+   "pages_translated": 0
+  },
+  {
+   "language": "Javanese",
+   "century": "1900s",
+   "books": 10,
+   "pages": 428,
+   "pages_read": 419,
+   "pages_translated": 305
+  },
+  {
+   "language": "Sanskrit",
+   "century": "1700s",
+   "books": 10,
+   "pages": 212,
+   "pages_read": 212,
+   "pages_translated": 211
+  },
+  {
+   "language": "Arabic",
+   "century": "1500s",
+   "books": 10,
+   "pages": 3235,
+   "pages_read": 3206,
+   "pages_translated": 2977
+  },
+  {
+   "language": "Arabic",
+   "century": "1900s",
+   "books": 10,
+   "pages": 771,
+   "pages_read": 733,
+   "pages_translated": 653
+  },
+  {
+   "language": "English",
+   "century": "1800s",
+   "books": 10,
+   "pages": 2292,
+   "pages_read": 2249,
+   "pages_translated": 326
+  },
+  {
+   "language": "French",
+   "century": "1600s",
+   "books": 10,
+   "pages": 2072,
+   "pages_read": 813,
+   "pages_translated": 721
+  },
+  {
+   "language": "Arabic",
+   "century": "1600s",
+   "books": 9,
+   "pages": 1788,
+   "pages_read": 513,
+   "pages_translated": 365
+  },
+  {
+   "language": "Unknown",
+   "century": "not recorded",
+   "books": 9,
+   "pages": 922,
+   "pages_read": 83,
+   "pages_translated": 36
+  },
+  {
+   "language": "French",
+   "century": "1300s",
+   "books": 9,
+   "pages": 1894,
+   "pages_read": 1529,
+   "pages_translated": 1412
+  },
+  {
+   "language": "Hebrew",
+   "century": "1300s",
+   "books": 9,
+   "pages": 3713,
+   "pages_read": 3669,
+   "pages_translated": 2421
+  },
+  {
+   "language": "Hebrew",
+   "century": "before 1200",
+   "books": 8,
+   "pages": 2020,
+   "pages_read": 1021,
+   "pages_translated": 557
+  },
+  {
+   "language": "Japanese",
+   "century": "1800s",
+   "books": 8,
+   "pages": 218,
+   "pages_read": 207,
+   "pages_translated": 176
+  },
+  {
+   "language": "Sanskrit",
+   "century": "1500s",
+   "books": 8,
+   "pages": 487,
+   "pages_read": 487,
+   "pages_translated": 475
+  },
+  {
+   "language": "Korean",
+   "century": "not recorded",
+   "books": 8,
+   "pages": 1234,
+   "pages_read": 1234,
+   "pages_translated": 1096
+  },
+  {
+   "language": "Italian",
+   "century": "1700s",
+   "books": 8,
+   "pages": 1488,
+   "pages_read": 1079,
+   "pages_translated": 931
+  },
+  {
+   "language": "Korean",
+   "century": "1900s",
+   "books": 8,
+   "pages": 850,
+   "pages_read": 850,
+   "pages_translated": 707
+  },
+  {
+   "language": "Armenian",
+   "century": "1600s",
+   "books": 7,
+   "pages": 1886,
+   "pages_read": 1874,
+   "pages_translated": 1658
+  },
+  {
+   "language": "French",
+   "century": "1800s",
+   "books": 7,
+   "pages": 1160,
+   "pages_read": 117,
+   "pages_translated": 100
+  },
+  {
+   "language": "Hebrew",
+   "century": "not recorded",
+   "books": 7,
+   "pages": 1241,
+   "pages_read": 525,
+   "pages_translated": 10
+  },
+  {
+   "language": "Japanese",
+   "century": "1600s",
+   "books": 7,
+   "pages": 648,
+   "pages_read": 594,
+   "pages_translated": 500
+  },
+  {
+   "language": "Sanskrit",
+   "century": "1900s",
+   "books": 7,
+   "pages": 436,
+   "pages_read": 336,
+   "pages_translated": 253
+  },
+  {
+   "language": "Greek",
+   "century": "1600s",
+   "books": 7,
+   "pages": 1158,
+   "pages_read": 1154,
+   "pages_translated": 1094
+  },
+  {
+   "language": "Hebrew",
+   "century": "1400s",
+   "books": 7,
+   "pages": 1948,
+   "pages_read": 1902,
+   "pages_translated": 294
+  },
+  {
+   "language": "English",
+   "century": "1400s",
+   "books": 6,
+   "pages": 863,
+   "pages_read": 862,
+   "pages_translated": 731
+  },
+  {
+   "language": "Italian",
+   "century": "1600s",
+   "books": 6,
+   "pages": 993,
+   "pages_read": 567,
+   "pages_translated": 543
+  },
+  {
+   "language": "Persian",
+   "century": "AH or CE unclear",
+   "books": 6,
+   "pages": 2580,
+   "pages_read": 1318,
+   "pages_translated": 1119
+  },
+  {
+   "language": "Middle High German",
+   "century": "1400s",
+   "books": 6,
+   "pages": 1621,
+   "pages_read": 773,
+   "pages_translated": 670
+  },
+  {
+   "language": "Arabic",
+   "century": "not recorded",
+   "books": 5,
+   "pages": 1034,
+   "pages_read": 755,
+   "pages_translated": 665
+  },
+  {
+   "language": "Sanskrit",
+   "century": "1400s",
+   "books": 5,
+   "pages": 166,
+   "pages_read": 166,
+   "pages_translated": 165
+  },
+  {
+   "language": "Japanese",
+   "century": "before 1200",
+   "books": 5,
+   "pages": 183,
+   "pages_read": 183,
+   "pages_translated": 160
+  },
+  {
+   "language": "Armenian",
+   "century": "1300s",
+   "books": 5,
+   "pages": 2925,
+   "pages_read": 2589,
+   "pages_translated": 2342
+  },
+  {
+   "language": "Italian",
+   "century": "1300s",
+   "books": 5,
+   "pages": 1028,
+   "pages_read": 1023,
+   "pages_translated": 975
+  },
+  {
+   "language": "Persian",
+   "century": "1400s",
+   "books": 5,
+   "pages": 1866,
+   "pages_read": 691,
+   "pages_translated": 19
+  },
+  {
+   "language": "Chinese",
+   "century": "1400s",
+   "books": 5,
+   "pages": 783,
+   "pages_read": 781,
+   "pages_translated": 310
+  },
+  {
+   "language": "Turkish",
+   "century": "1500s",
+   "books": 5,
+   "pages": 1447,
+   "pages_read": 1253,
+   "pages_translated": 1227
+  },
+  {
+   "language": "English",
+   "century": "1900s",
+   "books": 4,
+   "pages": 158,
+   "pages_read": 148,
+   "pages_translated": 94
+  },
+  {
+   "language": "Spanish",
+   "century": "1500s",
+   "books": 4,
+   "pages": 245,
+   "pages_read": 245,
+   "pages_translated": 226
+  },
+  {
+   "language": "Sanskrit",
+   "century": "1600s",
+   "books": 4,
+   "pages": 65,
+   "pages_read": 65,
+   "pages_translated": 65
+  },
+  {
+   "language": "Javanese",
+   "century": "1700s",
+   "books": 4,
+   "pages": 261,
+   "pages_read": 227,
+   "pages_translated": 171
+  },
+  {
+   "language": "Nahuatl",
+   "century": "1500s",
+   "books": 4,
+   "pages": 452,
+   "pages_read": 415,
+   "pages_translated": 352
+  },
+  {
+   "language": "Japanese",
+   "century": "1700s",
+   "books": 4,
+   "pages": 236,
+   "pages_read": 221,
+   "pages_translated": 139
+  },
+  {
+   "language": "Pali",
+   "century": "not recorded",
+   "books": 4,
+   "pages": 1777,
+   "pages_read": 218,
+   "pages_translated": 0
+  },
+  {
+   "language": "Old French",
+   "century": "1300s",
+   "books": 4,
+   "pages": 878,
+   "pages_read": 874,
+   "pages_translated": 836
+  },
+  {
+   "language": "Middle English; Latin",
+   "century": "not recorded",
+   "books": 4,
+   "pages": 1050,
+   "pages_read": 100,
+   "pages_translated": 0
+  },
+  {
+   "language": "Syriac",
+   "century": "1200s",
+   "books": 4,
+   "pages": 2236,
+   "pages_read": 2236,
+   "pages_translated": 18
+  },
+  {
+   "language": "Middle Dutch",
+   "century": "1400s",
+   "books": 4,
+   "pages": 1498,
+   "pages_read": 1498,
+   "pages_translated": 1451
+  },
+  {
+   "language": "Ge'ez",
+   "century": "1700s",
+   "books": 4,
+   "pages": 1355,
+   "pages_read": 1354,
+   "pages_translated": 1064
+  },
+  {
+   "language": "Demotic",
+   "century": "not recorded",
+   "books": 3,
+   "pages": 5,
+   "pages_read": 0,
+   "pages_translated": 0
+  },
+  {
+   "language": "German",
+   "century": "1300s",
+   "books": 3,
+   "pages": 552,
+   "pages_read": 408,
+   "pages_translated": 326
+  },
+  {
+   "language": "Middle High German",
+   "century": "1300s",
+   "books": 3,
+   "pages": 304,
+   "pages_read": 129,
+   "pages_translated": 36
+  },
+  {
+   "language": "Dutch",
+   "century": "1700s",
+   "books": 3,
+   "pages": 689,
+   "pages_read": 476,
+   "pages_translated": 445
+  },
+  {
+   "language": "Dutch",
+   "century": "1500s",
+   "books": 3,
+   "pages": 168,
+   "pages_read": 160,
+   "pages_translated": 149
+  },
+  {
+   "language": "Korean",
+   "century": "1400s",
+   "books": 3,
+   "pages": 105,
+   "pages_read": 105,
+   "pages_translated": 98
+  },
+  {
+   "language": "Georgian",
+   "century": "before 1200",
+   "books": 3,
+   "pages": 970,
+   "pages_read": 907,
+   "pages_translated": 466
+  },
+  {
+   "language": "Tibetan",
+   "century": "1200s",
+   "books": 3,
+   "pages": 950,
+   "pages_read": 825,
+   "pages_translated": 795
+  },
+  {
+   "language": "Syriac",
+   "century": "1400s",
+   "books": 3,
+   "pages": 920,
+   "pages_read": 405,
+   "pages_translated": 37
+  },
+  {
+   "language": "unknown",
+   "century": "not recorded",
+   "books": 3,
+   "pages": 824,
+   "pages_read": 0,
+   "pages_translated": 0
+  },
+  {
+   "language": "Ge'ez",
+   "century": "1800s",
+   "books": 3,
+   "pages": 733,
+   "pages_read": 667,
+   "pages_translated": 499
+  },
+  {
+   "language": "Chinese",
+   "century": "1200s",
+   "books": 3,
+   "pages": 434,
+   "pages_read": 164,
+   "pages_translated": 143
+  },
+  {
+   "language": "German",
+   "century": "1900s",
+   "books": 3,
+   "pages": 597,
+   "pages_read": 410,
+   "pages_translated": 408
+  },
+  {
+   "language": "Greek",
+   "century": "1900s",
+   "books": 3,
+   "pages": 1044,
+   "pages_read": 1033,
+   "pages_translated": 1011
+  },
+  {
+   "language": "Armenian",
+   "century": "before 1200",
+   "books": 3,
+   "pages": 1047,
+   "pages_read": 1044,
+   "pages_translated": 973
+  },
+  {
+   "language": "Dutch",
+   "century": "1400s",
+   "books": 3,
+   "pages": 1513,
+   "pages_read": 1512,
+   "pages_translated": 1068
+  },
+  {
+   "language": "Ge'ez",
+   "century": "1500s",
+   "books": 3,
+   "pages": 1234,
+   "pages_read": 1232,
+   "pages_translated": 673
+  },
+  {
+   "language": "Ge'ez",
+   "century": "1600s",
+   "books": 3,
+   "pages": 1466,
+   "pages_read": 1426,
+   "pages_translated": 1394
+  },
+  {
+   "language": "Old French",
+   "century": "1400s",
+   "books": 3,
+   "pages": 1696,
+   "pages_read": 1695,
+   "pages_translated": 1636
+  },
+  {
+   "language": "Nahuatl-Spanish",
+   "century": "1500s",
+   "books": 3,
+   "pages": 2506,
+   "pages_read": 2506,
+   "pages_translated": 2438
+  },
+  {
+   "language": "Javanese",
+   "century": "not recorded",
+   "books": 2,
+   "pages": 38,
+   "pages_read": 38,
+   "pages_translated": 26
+  },
+  {
+   "language": "Dutch",
+   "century": "1800s",
+   "books": 2,
+   "pages": 27,
+   "pages_read": 27,
+   "pages_translated": 23
+  },
+  {
+   "language": "Middle French",
+   "century": "1300s",
+   "books": 2,
+   "pages": 200,
+   "pages_read": 200,
+   "pages_translated": 184
+  },
+  {
+   "language": "Sanskrit",
+   "century": "not recorded",
+   "books": 2,
+   "pages": 82,
+   "pages_read": 82,
+   "pages_translated": 82
+  },
+  {
+   "language": "Multiple",
+   "century": "not recorded",
+   "books": 2,
+   "pages": 15,
+   "pages_read": 15,
+   "pages_translated": 13
+  },
+  {
+   "language": "Javanese",
+   "century": "before 1200",
+   "books": 2,
+   "pages": 17,
+   "pages_read": 12,
+   "pages_translated": 7
+  },
+  {
+   "language": "Javanese",
+   "century": "1500s",
+   "books": 2,
+   "pages": 27,
+   "pages_read": 21,
+   "pages_translated": 14
+  },
+  {
+   "language": "Turkish",
+   "century": "1700s",
+   "books": 2,
+   "pages": 35,
+   "pages_read": 35,
+   "pages_translated": 33
+  },
+  {
+   "language": "Middle French",
+   "century": "1400s",
+   "books": 2,
+   "pages": 521,
+   "pages_read": 49,
+   "pages_translated": 43
+  },
+  {
+   "language": "Mixtec",
+   "century": "1500s",
+   "books": 2,
+   "pages": 70,
+   "pages_read": 69,
+   "pages_translated": 64
+  },
+  {
+   "language": "Unknown",
+   "century": "1600s",
+   "books": 2,
+   "pages": 648,
+   "pages_read": 0,
+   "pages_translated": 0
+  },
+  {
+   "language": "Japanese",
+   "century": "1900s",
+   "books": 2,
+   "pages": 135,
+   "pages_read": 135,
+   "pages_translated": 124
+  },
+  {
+   "language": "Malay",
+   "century": "not recorded",
+   "books": 2,
+   "pages": 87,
+   "pages_read": 87,
+   "pages_translated": 77
+  },
+  {
+   "language": "Korean",
+   "century": "1500s",
+   "books": 2,
+   "pages": 150,
+   "pages_read": 150,
+   "pages_translated": 141
+  },
+  {
+   "language": "English",
+   "century": "not recorded",
+   "books": 2,
+   "pages": 220,
+   "pages_read": 75,
+   "pages_translated": 0
+  },
+  {
+   "language": "Ne",
+   "century": "not recorded",
+   "books": 2,
+   "pages": 118,
+   "pages_read": 118,
+   "pages_translated": 117
+  },
+  {
+   "language": "Czech",
+   "century": "1500s",
+   "books": 2,
+   "pages": 693,
+   "pages_read": 691,
+   "pages_translated": 591
+  },
+  {
+   "language": "Yucatec Maya",
+   "century": "1700s",
+   "books": 2,
+   "pages": 352,
+   "pages_read": 352,
+   "pages_translated": 347
+  },
+  {
+   "language": "Nahuatl",
+   "century": "1400s",
+   "books": 2,
+   "pages": 189,
+   "pages_read": 189,
+   "pages_translated": 182
+  },
+  {
+   "language": "Samaritan Hebrew",
+   "century": "not recorded",
+   "books": 2,
+   "pages": 174,
+   "pages_read": 50,
+   "pages_translated": 35
+  },
+  {
+   "language": "Italian",
+   "century": "1800s",
+   "books": 2,
+   "pages": 280,
+   "pages_read": 86,
+   "pages_translated": 86
+  },
+  {
+   "language": "Latin",
+   "century": "1800s",
+   "books": 2,
+   "pages": 568,
+   "pages_read": 566,
+   "pages_translated": 518
+  },
+  {
+   "language": "French",
+   "century": "1900s",
+   "books": 2,
+   "pages": 260,
+   "pages_read": 259,
+   "pages_translated": 203
+  },
+  {
+   "language": "Chinese",
+   "century": "1300s",
+   "books": 2,
+   "pages": 286,
+   "pages_read": 286,
+   "pages_translated": 285
+  },
+  {
+   "language": "Spanish",
+   "century": "1700s",
+   "books": 2,
+   "pages": 386,
+   "pages_read": 369,
+   "pages_translated": 336
+  },
+  {
+   "language": "roa",
+   "century": "1400s",
+   "books": 2,
+   "pages": 1008,
+   "pages_read": 995,
+   "pages_translated": 872
+  },
+  {
+   "language": "English",
+   "century": "before 1200",
+   "books": 2,
+   "pages": 622,
+   "pages_read": 591,
+   "pages_translated": 466
+  },
+  {
+   "language": "Persian",
+   "century": "1300s",
+   "books": 2,
+   "pages": 954,
+   "pages_read": 100,
+   "pages_translated": 0
+  },
+  {
+   "language": "Armenian",
+   "century": "1500s",
+   "books": 2,
+   "pages": 1028,
+   "pages_read": 1028,
+   "pages_translated": 1003
+  },
+  {
+   "language": "Greek",
+   "century": "1800s",
+   "books": 2,
+   "pages": 2177,
+   "pages_read": 2177,
+   "pages_translated": 2147
+  },
+  {
+   "language": "Tibetan",
+   "century": "1400s",
+   "books": 2,
+   "pages": 1782,
+   "pages_read": 1529,
+   "pages_translated": 1512
+  },
+  {
+   "language": "Coptic",
+   "century": "before 1200",
+   "books": 1,
+   "pages": 1,
+   "pages_read": 0,
+   "pages_translated": 0
+  },
+  {
+   "language": "Egyptian hieroglyphs",
+   "century": "1500s",
+   "books": 1,
+   "pages": 2,
+   "pages_read": 2,
+   "pages_translated": 2
+  },
+  {
+   "language": "Multiple",
+   "century": "1700s",
+   "books": 1,
+   "pages": 3,
+   "pages_read": 3,
+   "pages_translated": 3
+  },
+  {
+   "language": "Dutch",
+   "century": "1600s",
+   "books": 1,
+   "pages": 3,
+   "pages_read": 3,
+   "pages_translated": 2
+  },
+  {
+   "language": "zxx",
+   "century": "1500s",
+   "books": 1,
+   "pages": 6,
+   "pages_read": 6,
+   "pages_translated": 5
+  },
+  {
+   "language": "Javanese",
+   "century": "1200s",
+   "books": 1,
+   "pages": 6,
+   "pages_read": 5,
+   "pages_translated": 3
+  },
+  {
+   "language": "Javanese",
+   "century": "1400s",
+   "books": 1,
+   "pages": 8,
+   "pages_read": 3,
+   "pages_translated": 1
+  },
+  {
+   "language": "Multiple",
+   "century": "before 1200",
+   "books": 1,
+   "pages": 9,
+   "pages_read": 9,
+   "pages_translated": 9
+  },
+  {
+   "language": "Portuguese",
+   "century": "1200s",
+   "books": 1,
+   "pages": 11,
+   "pages_read": 11,
+   "pages_translated": 6
+  },
+  {
+   "language": "Balinese",
+   "century": "1500s",
+   "books": 1,
+   "pages": 12,
+   "pages_read": 10,
+   "pages_translated": 7
+  },
+  {
+   "language": "Maya hieroglyphs",
+   "century": "1400s",
+   "books": 1,
+   "pages": 16,
+   "pages_read": 16,
+   "pages_translated": 16
+  },
+  {
+   "language": "Turkish",
+   "century": "1400s",
+   "books": 1,
+   "pages": 16,
+   "pages_read": 16,
+   "pages_translated": 16
+  },
+  {
+   "language": "Yucatec Maya",
+   "century": "1500s",
+   "books": 1,
+   "pages": 26,
+   "pages_read": 26,
+   "pages_translated": 26
+  },
+  {
+   "language": "Yiddish and German",
+   "century": "not recorded",
+   "books": 1,
+   "pages": 26,
+   "pages_read": 25,
+   "pages_translated": 1
+  },
+  {
+   "language": "Judeo-Arabic and Hebrew",
+   "century": "1800s",
+   "books": 1,
+   "pages": 28,
+   "pages_read": 28,
+   "pages_translated": 0
+  },
+  {
+   "language": "Armenian",
+   "century": "1700s",
+   "books": 1,
+   "pages": 30,
+   "pages_read": 30,
+   "pages_translated": 18
+  },
+  {
+   "language": "Church Slavonic, Greek",
+   "century": "1400s",
+   "books": 1,
+   "pages": 38,
+   "pages_read": 38,
+   "pages_translated": 38
+  },
+  {
+   "language": "Sundanese",
+   "century": "1800s",
+   "books": 1,
+   "pages": 38,
+   "pages_read": 38,
+   "pages_translated": 35
+  },
+  {
+   "language": "Yucatec Maya",
+   "century": "1600s",
+   "books": 1,
+   "pages": 44,
+   "pages_read": 44,
+   "pages_translated": 42
+  },
+  {
+   "language": "Malay",
+   "century": "1200s",
+   "books": 1,
+   "pages": 49,
+   "pages_read": 49,
+   "pages_translated": 36
+  },
+  {
+   "language": "Akkadian",
+   "century": "1900s",
+   "books": 1,
+   "pages": 54,
+   "pages_read": 54,
+   "pages_translated": 47
+  },
+  {
+   "language": "Malay",
+   "century": "1600s",
+   "books": 1,
+   "pages": 55,
+   "pages_read": 51,
+   "pages_translated": 51
+  },
+  {
+   "language": "Balinese",
+   "century": "not recorded",
+   "books": 1,
+   "pages": 58,
+   "pages_read": 58,
+   "pages_translated": 33
+  },
+  {
+   "language": "Yucatec Maya",
+   "century": "1800s",
+   "books": 1,
+   "pages": 59,
+   "pages_read": 59,
+   "pages_translated": 39
+  },
+  {
+   "language": "Bugis",
+   "century": "1800s",
+   "books": 1,
+   "pages": 60,
+   "pages_read": 60,
+   "pages_translated": 35
+  },
+  {
+   "language": "Samaritan Hebrew",
+   "century": "1900s",
+   "books": 1,
+   "pages": 70,
+   "pages_read": 25,
+   "pages_translated": 14
+  },
+  {
+   "language": "Maya Hieroglyphic Script",
+   "century": "1200s",
+   "books": 1,
+   "pages": 74,
+   "pages_read": 74,
+   "pages_translated": 74
+  },
+  {
+   "language": "Maya hieroglyphs",
+   "century": "1200s",
+   "books": 1,
+   "pages": 74,
+   "pages_read": 74,
+   "pages_translated": 74
+  },
+  {
+   "language": "French",
+   "century": "1200s",
+   "books": 1,
+   "pages": 75,
+   "pages_read": 75,
+   "pages_translated": 68
+  },
+  {
+   "language": "Yiddish, French, and English",
+   "century": "not recorded",
+   "books": 1,
+   "pages": 78,
+   "pages_read": 25,
+   "pages_translated": 0
+  },
+  {
+   "language": "Unknown",
+   "century": "1900s",
+   "books": 1,
+   "pages": 83,
+   "pages_read": 0,
+   "pages_translated": 0
+  },
+  {
+   "language": "Law French",
+   "century": "1500s",
+   "books": 1,
+   "pages": 84,
+   "pages_read": 81,
+   "pages_translated": 73
+  },
+  {
+   "language": "Korean",
+   "century": "1300s",
+   "books": 1,
+   "pages": 94,
+   "pages_read": 94,
+   "pages_translated": 82
+  },
+  {
+   "language": "Japanese",
+   "century": "1300s",
+   "books": 1,
+   "pages": 99,
+   "pages_read": 99,
+   "pages_translated": 91
+  },
+  {
+   "language": "Malay",
+   "century": "1700s",
+   "books": 1,
+   "pages": 106,
+   "pages_read": 106,
+   "pages_translated": 104
+  },
+  {
+   "language": "Korean",
+   "century": "before 1200",
+   "books": 1,
+   "pages": 110,
+   "pages_read": 110,
+   "pages_translated": 92
+  },
+  {
+   "language": "Maya hieroglyphs / French",
+   "century": "1800s",
+   "books": 1,
+   "pages": 112,
+   "pages_read": 112,
+   "pages_translated": 111
+  },
+  {
+   "language": "Avestan",
+   "century": "1800s",
+   "books": 1,
+   "pages": 116,
+   "pages_read": 116,
+   "pages_translated": 65
+  },
+  {
+   "language": "Chinese",
+   "century": "1800s",
+   "books": 1,
+   "pages": 120,
+   "pages_read": 120,
+   "pages_translated": 25
+  },
+  {
+   "language": "Yiddish, with some Hebrew and German",
+   "century": "not recorded",
+   "books": 1,
+   "pages": 128,
+   "pages_read": 50,
+   "pages_translated": 0
+  },
+  {
+   "language": "K'iche' Maya-Spanish",
+   "century": "1700s",
+   "books": 1,
+   "pages": 132,
+   "pages_read": 132,
+   "pages_translated": 131
+  },
+  {
+   "language": "Yiddish, with some Hebrew, Latin and German",
+   "century": "not recorded",
+   "books": 1,
+   "pages": 132,
+   "pages_read": 25,
+   "pages_translated": 0
+  },
+  {
+   "language": "Italian",
+   "century": "not recorded",
+   "books": 1,
+   "pages": 140,
+   "pages_read": 140,
+   "pages_translated": 119
+  },
+  {
+   "language": "Ardhamagadhi Prakrit",
+   "century": "1500s",
+   "books": 1,
+   "pages": 157,
+   "pages_read": 157,
+   "pages_translated": 0
+  },
+  {
+   "language": "Hebrew",
+   "century": "1200s",
+   "books": 1,
+   "pages": 160,
+   "pages_read": 158,
+   "pages_translated": 0
+  },
+  {
+   "language": "Tibetan",
+   "century": "before 1200",
+   "books": 1,
+   "pages": 170,
+   "pages_read": 166,
+   "pages_translated": 160
+  },
+  {
+   "language": "Judeo-Arabic and Hebrew",
+   "century": "1300s",
+   "books": 1,
+   "pages": 172,
+   "pages_read": 172,
+   "pages_translated": 0
+  },
+  {
+   "language": "Law French",
+   "century": "1400s",
+   "books": 1,
+   "pages": 184,
+   "pages_read": 170,
+   "pages_translated": 152
+  },
+  {
+   "language": "French",
+   "century": "before 1200",
+   "books": 1,
+   "pages": 193,
+   "pages_read": 193,
+   "pages_translated": 183
+  },
+  {
+   "language": "Latin",
+   "century": "1900s",
+   "books": 1,
+   "pages": 196,
+   "pages_read": 192,
+   "pages_translated": 187
+  },
+  {
+   "language": "Spanish",
+   "century": "1200s",
+   "books": 1,
+   "pages": 219,
+   "pages_read": 218,
+   "pages_translated": 189
+  },
+  {
+   "language": "Catalan",
+   "century": "1300s",
+   "books": 1,
+   "pages": 220,
+   "pages_read": 220,
+   "pages_translated": 215
+  },
+  {
+   "language": "Middle English",
+   "century": "not recorded",
+   "books": 1,
+   "pages": 220,
+   "pages_read": 25,
+   "pages_translated": 0
+  },
+  {
+   "language": "Sanskrit",
+   "century": "1300s",
+   "books": 1,
+   "pages": 233,
+   "pages_read": 232,
+   "pages_translated": 231
+  },
+  {
+   "language": "Middle English",
+   "century": "1600s",
+   "books": 1,
+   "pages": 239,
+   "pages_read": 239,
+   "pages_translated": 223
+  },
+  {
+   "language": "Russian",
+   "century": "1800s",
+   "books": 1,
+   "pages": 288,
+   "pages_read": 0,
+   "pages_translated": 0
+  },
+  {
+   "language": "Persian",
+   "century": "1900s",
+   "books": 1,
+   "pages": 292,
+   "pages_read": 292,
+   "pages_translated": 282
+  },
+  {
+   "language": "Judeo-Arabic and Hebrew",
+   "century": "1700s",
+   "books": 1,
+   "pages": 312,
+   "pages_read": 301,
+   "pages_translated": 0
+  },
+  {
+   "language": "Avestan",
+   "century": "1300s",
+   "books": 1,
+   "pages": 320,
+   "pages_read": 315,
+   "pages_translated": 11
+  },
+  {
+   "language": "Burmese",
+   "century": "1800s",
+   "books": 1,
+   "pages": 327,
+   "pages_read": 327,
+   "pages_translated": 258
+  },
+  {
+   "language": "Samaritan Hebrew and Arabic",
+   "century": "1700s",
+   "books": 1,
+   "pages": 336,
+   "pages_read": 25,
+   "pages_translated": 0
+  },
+  {
+   "language": "Unknown",
+   "century": "1500s",
+   "books": 1,
+   "pages": 342,
+   "pages_read": 0,
+   "pages_translated": 0
+  },
+  {
+   "language": "Urdu",
+   "century": "1800s",
+   "books": 1,
+   "pages": 366,
+   "pages_read": 10,
+   "pages_translated": 0
+  },
+  {
+   "language": "unknown",
+   "century": "1600s",
+   "books": 1,
+   "pages": 370,
+   "pages_read": 0,
+   "pages_translated": 0
+  },
+  {
+   "language": "Spanish",
+   "century": "1400s",
+   "books": 1,
+   "pages": 370,
+   "pages_read": 370,
+   "pages_translated": 351
+  },
+  {
+   "language": "Syriac",
+   "century": "1300s",
+   "books": 1,
+   "pages": 382,
+   "pages_read": 382,
+   "pages_translated": 200
+  },
+  {
+   "language": "Geez",
+   "century": "1700s",
+   "books": 1,
+   "pages": 383,
+   "pages_read": 383,
+   "pages_translated": 267
+  },
+  {
+   "language": "Church Slavonic",
+   "century": "1300s",
+   "books": 1,
+   "pages": 386,
+   "pages_read": 386,
+   "pages_translated": 380
+  },
+  {
+   "language": "Portuguese",
+   "century": "1400s",
+   "books": 1,
+   "pages": 394,
+   "pages_read": 394,
+   "pages_translated": 378
+  },
+  {
+   "language": "Syriac",
+   "century": "1700s",
+   "books": 1,
+   "pages": 412,
+   "pages_read": 0,
+   "pages_translated": 0
+  },
+  {
+   "language": "Armenian",
+   "century": "1400s",
+   "books": 1,
+   "pages": 418,
+   "pages_read": 418,
+   "pages_translated": 414
+  },
+  {
+   "language": "Syriac",
+   "century": "1900s",
+   "books": 1,
+   "pages": 418,
+   "pages_read": 418,
+   "pages_translated": 218
+  },
+  {
+   "language": "Old English",
+   "century": "before 1200",
+   "books": 1,
+   "pages": 439,
+   "pages_read": 439,
+   "pages_translated": 427
+  },
+  {
+   "language": "Samaritan Hebrew",
+   "century": "before 1200",
+   "books": 1,
+   "pages": 467,
+   "pages_read": 50,
+   "pages_translated": 0
+  },
+  {
+   "language": "German",
+   "century": "not recorded",
+   "books": 1,
+   "pages": 508,
+   "pages_read": 0,
+   "pages_translated": 0
+  },
+  {
+   "language": "Georgian",
+   "century": "1200s",
+   "books": 1,
+   "pages": 511,
+   "pages_read": 425,
+   "pages_translated": 285
+  },
+  {
+   "language": "Ge'ez",
+   "century": "1400s",
+   "books": 1,
+   "pages": 516,
+   "pages_read": 515,
+   "pages_translated": 432
+  },
+  {
+   "language": "Aromanian (in Greek alphabet), Greek",
+   "century": "1700s",
+   "books": 1,
+   "pages": 622,
+   "pages_read": 620,
+   "pages_translated": 595
+  },
+  {
+   "language": "Pali",
+   "century": "1600s",
+   "books": 1,
+   "pages": 622,
+   "pages_read": 591,
+   "pages_translated": 357
+  },
+  {
+   "language": "Persian",
+   "century": "1200s",
+   "books": 1,
+   "pages": 632,
+   "pages_read": 50,
+   "pages_translated": 0
+  },
+  {
+   "language": "Punjabi",
+   "century": "1600s",
+   "books": 1,
+   "pages": 634,
+   "pages_read": 634,
+   "pages_translated": 599
+  },
+  {
+   "language": "Aramaic",
+   "century": "1300s",
+   "books": 1,
+   "pages": 655,
+   "pages_read": 655,
+   "pages_translated": 628
+  },
+  {
+   "language": "Armenian",
+   "century": "1200s",
+   "books": 1,
+   "pages": 714,
+   "pages_read": 549,
+   "pages_translated": 542
+  },
+  {
+   "language": "Chinese",
+   "century": "1900s",
+   "books": 1,
+   "pages": 870,
+   "pages_read": 870,
+   "pages_translated": 764
+  },
+  {
+   "language": "unknown",
+   "century": "1700s",
+   "books": 1,
+   "pages": 899,
+   "pages_read": 0,
+   "pages_translated": 0
+  },
+  {
+   "language": "Italian",
+   "century": "1200s",
+   "books": 1,
+   "pages": 1118,
+   "pages_read": 1118,
+   "pages_translated": 1095
+  },
+  {
+   "language": "Greek",
+   "century": "1700s",
+   "books": 1,
+   "pages": 1180,
+   "pages_read": 0,
+   "pages_translated": 0
+  },
+  {
+   "language": "Spanish",
+   "century": "1600s",
+   "books": 1,
+   "pages": 1190,
+   "pages_read": 25,
+   "pages_translated": 25
+  },
+  {
+   "language": "Ge'ez",
+   "century": "1300s",
+   "books": 1,
+   "pages": 3754,
+   "pages_read": 3754,
+   "pages_translated": 1792
+  }
+ ]
+}

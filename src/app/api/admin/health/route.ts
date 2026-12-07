@@ -4,6 +4,7 @@ import { withAdminAuth } from '@/lib/auth-helpers';
 import { QUEUE_URLS, getQueueDepth } from '@/lib/sqs-client';
 import { getSupabaseSyncHealth } from '@/lib/supabase-health';
 import { supabaseAdmin } from '@/lib/supabase';
+import { failingTools } from '@/lib/embassy/tool-health';
 
 export const maxDuration = 30;
 
@@ -98,6 +99,7 @@ export const GET = withAdminAuth(async () => {
     notFound404s,
     librarianErrors,
     librarianTurns,
+    librarianToolCalls,
   ] = await Promise.all([
     // Active Lambda jobs
     db.collection('jobs').aggregate([
@@ -225,6 +227,18 @@ export const GET = withAdminAuth(async () => {
         outputTokens: { $sum: { $ifNull: ['$usage.outputTokens', 0] } },
         cachedTokens: { $sum: { $ifNull: ['$usage.cachedTokens', 0] } },
         turnsWithUsage: { $sum: { $cond: [{ $gt: ['$usage.promptTokens', 0] }, 1, 0] } },
+      } },
+    ], { maxTimeMS: 10000 }).toArray().catch(() => null),
+
+    // Librarian tool calls and how many threw (last 24h). The answer still
+    // arrives when a tool throws, so nothing else shows it (v3#1089).
+    db.collection('embassy_messages').aggregate<{ _id: string; calls: number; failed: number }>([
+      { $match: { authorType: 'ai', createdAt: { $gte: oneDayAgo }, 'toolCalls.0': { $exists: true } } },
+      { $unwind: '$toolCalls' },
+      { $group: {
+        _id: '$toolCalls.name',
+        calls: { $sum: 1 },
+        failed: { $sum: { $cond: [{ $eq: ['$toolCalls.failed', true] }, 1, 0] } },
       } },
     ], { maxTimeMS: 10000 }).toArray().catch(() => null),
   ]);
@@ -368,10 +382,15 @@ export const GET = withAdminAuth(async () => {
     // reader-facing failure. Only unrepaired links (the reader gets a
     // dead-link disclaimer) count toward status; catches stay visible as info.
     const effectiveErrors = (totalLibErrors - (errByKind['broken_citation'] || 0)) + unrepairedCitations;
+    const toolRows = (librarianToolCalls || []).map(r => ({ name: r._id, calls: r.calls, failed: r.failed }));
+    const brokenTools = failingTools(toolRows);
     checks.librarian = {
       // Errors on a meaningful share of turns = something is broken for
-      // real readers, not a one-off.
-      status: effectiveErrors > Math.max(5, turnCount * 0.2) ? 'warning' : 'ok',
+      // real readers, not a one-off. A tool that throws on a third of its
+      // calls is the same thing with a quieter symptom.
+      status: effectiveErrors > Math.max(5, turnCount * 0.2) || brokenTools.length > 0 ? 'warning' : 'ok',
+      ...(brokenTools.length > 0 ? { failing_tools: brokenTools.map(t => `${t.name} ${t.failed}/${t.calls}`) } : {}),
+      tool_calls_failed_24h: toolRows.reduce((n, r) => n + r.failed, 0),
       errors_24h: totalLibErrors,
       errors_by_kind: errByKind,
       citation_unrepaired_24h: unrepairedCitations,

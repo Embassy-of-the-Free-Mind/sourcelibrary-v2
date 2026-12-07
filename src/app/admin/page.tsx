@@ -72,6 +72,10 @@ export default async function AdminDashboard() {
   // would leave `likely` behind without its days.
   const readerDays = metrics?.series.likelyDaily ?? [];
   const R = readerDays.length > 1 ? metrics?.likely ?? null : null;
+  // Standard definitions (#820): Plausible/GA4 visitors, visits and pageviews, COUNTER 5.1 book use,
+  // likely-human tier. Null on snapshots written before #826; the old tiles stand in until then.
+  const std = metrics?.standard ?? null, S = std?.tiers.likely ?? null;
+  const stdSpan = std ? `${dayLabel(std.from.slice(0, 10))} to ${dayLabel(new Date(+new Date(std.to) - 864e5).toISOString().slice(0, 10))}` : '';
   const sumPv = (rows: typeof readerDays) => rows.reduce((a, d) => a + d.likelyPageviews, 0);
   const readerPv7 = sumPv(readerDays.slice(-7)), readerPvPrev7 = sumPv(readerDays.slice(-14, -7));
   // The newest day before the snapshot's own (UTC) day: the snapshot runs mid-morning, so its last day is partial.
@@ -94,7 +98,8 @@ export default async function AdminDashboard() {
         {live && L && (
           <p className="text-sm text-stone-600 max-w-3xl">
             <b className="text-stone-900">{fmtFull(live.books)} books</b> and <b className="text-stone-900">{fmtK(live.pages)} pages</b> are open to readers{home ? ` in ${home.languageCount} languages` : ''}. <b className="text-stone-900">{fmtFull(L.totals.readableLive)}</b> of those books can be read in English today.
-            {R ? <> About {fmtK(R.mau)} people read something in the last 30 days.</> : metrics && <> {fmtK(metrics.engagement.mau)} browser fingerprints loaded a page in the last 30 days, crawler fleets included.</>}
+            {S ? <> {fmtK(S.visitors)} visitors (likely human) in the last {std!.days} days, about {fmtFull(S.visitorsPerDayMedianLast14)} a day.</>
+              : R ? <> About {fmtK(R.mau)} people read something in the last 30 days.</> : metrics && <> {fmtK(metrics.engagement.mau)} browser fingerprints loaded a page in the last 30 days, crawler fleets included.</>}
             {latestSpendMonth && <> {monthLabel(latestSpendMonth.month)} cost {fmtUsd(monthTotal(latestSpendMonth))} in vendors.</>}
           </p>
         )}
@@ -121,7 +126,8 @@ export default async function AdminDashboard() {
             { l: 'First translations', v: fmtFull(home?.firstTranslationCount ?? snap?.data.canon.first_translations ?? 0), n: home?.firstTranslatedWorksProvisional ? `${fmtFull(home.firstTranslatedWorksProvisional)} provisional` : undefined },
             { l: 'Languages', v: String(home?.languageCount ?? '–'), n: home ? `${fmtFull(home.authorCount)} authors` : undefined },
             { l: 'Collections', v: fmtFull(L.totals.visibleCollections), n: home ? `${fmtK(home.illustrationCount)} illustrations · ${fmtK(home.artworkCount)} artworks` : undefined },
-            R ? { l: 'Readers, 30 days', v: fmtK(R.mau), n: `about ${fmtFull(R.dau)} on a typical day` }
+            S ? { l: `Visitors, ${std!.days} days`, v: fmtK(S.visitors), n: `likely human · about ${fmtFull(S.visitorsPerDayMedianLast14)} a day` }
+              : R ? { l: 'Readers, 30 days', v: fmtK(R.mau), n: `about ${fmtFull(R.dau)} on a typical day` }
               : { l: 'Fingerprints, 30 days', v: metrics ? fmtK(metrics.engagement.mau) : '–', n: metrics ? 'browsers, crawler fleets included' : undefined },
             { l: 'Accounts', v: metrics ? fmtFull(metrics.users.total) : '–', n: metrics ? `${signed(metrics.users.new7)} in 7 days` : undefined, up: !!metrics && metrics.users.new7 > 0 },
             { l: latestSpendMonth ? `Spend, ${monthLabel(latestSpendMonth.month)}` : 'Spend', v: latestSpendMonth ? fmtUsd(monthTotal(latestSpendMonth)) : 'allow-listed', n: latestSpendMonth ? 'vendors, before people' : 'see /admin/spend' },
@@ -227,12 +233,20 @@ export default async function AdminDashboard() {
 
       {/* ───────── Readers ───────── */}
       {metrics && (
-        <Section id="readers" title="Readers" intro={<>{R
+        <Section id="readers" title="Readers" intro={<>{S
+          ? <><b className="text-stone-900">{fmtFull(S.visitorsPerDayMedianLast14)}</b> visitors a day (median of the last 14 days) and <b className="text-stone-900">{fmtK(S.visits)}</b> visits from {stdSpan}, in the standard web definitions, counted without cookies and after the likely-human filter (under Definitions). Books were opened for reading {fmtK(S.counter.uniqueTitleRequests)} times (Unique Title Requests, counted following COUNTER 5.1 definitions), across {fmtFull(std!.booksRequested)} books.</>
+          : R
           ? <>About <b className="text-stone-900">{fmtFull(R.dau)}</b> people read something on a typical day, and about <b className="text-stone-900">{fmtK(R.mau)}</b> in the last 30 days. These count browsers that behave like readers; the rule and its error are under Definitions. Counting every browser instead gives {fmtK(R.mauAll)}, most of them crawler fleets.</>
           : <><b className="text-stone-900">{fmtK(metrics.engagement.mau)}</b> browser fingerprints loaded a page in the last 30 days. Most are crawler fleets, not people; the likely-human count appears with the next daily snapshot.</>
         } The median session with more than one page lasts <b className="text-stone-900">{Math.floor(metrics.engagement.dwellMedianSec / 60)}m {String(metrics.engagement.dwellMedianSec % 60).padStart(2, '0')}s</b>.</>} link={{ href: '/admin/traffic', label: 'Traffic by day, any range' }}>
           <Tiles tiles={[
-            ...(R ? [
+            ...(S && R ? [
+              { l: 'Visitors a day', v: fmtFull(S.visitorsPerDayMedianLast14), n: `likely human · median of the last 14 days · ${fmtFull(std!.tiers.strict.visitorsPerDayMedianLast14)} by the strict rule` },
+              { l: `Visitors, ${std!.days} days`, v: fmtK(S.visitors), n: `one per browser per day, summed · ${fmtK(R.mauAll)} fingerprints before the filter` },
+              { l: `Visits, ${std!.days} days`, v: fmtK(S.visits), n: `${S.bounceRate}% bounce · ${S.engagementRate}% engaged · ${S.viewsPerVisit} pageviews a visit` },
+              { l: `Pageviews, ${std!.days} days`, v: fmtK(S.pageviews), n: `likely human · ${fmtK(readerPv7)} in the last 7 days, ${signed(readerPv7 - readerPvPrev7)} on the week before`, up: readerPv7 > readerPvPrev7 },
+              { l: `Unique Title Requests, ${std!.days} days`, v: fmtK(S.counter.uniqueTitleRequests), n: `COUNTER 5.1 · ${fmtK(S.counter.totalItemRequests)} Total Item Requests · ${fmtFull(std!.booksRequested)} books` },
+            ] : R ? [
               { l: 'Readers a day', v: fmtFull(R.dau), n: `median of the last ${R.dauDays} days · ${fmtFull(R.dauStrict)} by the strict rule` },
               { l: 'Readers, 30 days', v: fmtK(R.mau), n: `${fmtK(R.mauStrict)} by the strict rule` },
               { l: 'All fingerprints, 30 days', v: fmtK(R.mauAll), n: `fleets included · ${pct(R.mau, R.mauAll)} are likely readers` },
@@ -354,6 +368,7 @@ export default async function AdminDashboard() {
               ['Next step', <>The draft rule from #5469, recomputed read-only every night: what each book needs next given its counters, regardless of the status label it carries.</>],
               ['Spend', <>The private spend report the ops repo pushes (vendor invoices, Google Cloud billing export, Atlas CLI). Shown only to the spend allow-list; people and hours never appear here.</>],
               ['Readers', <>The daily metrics snapshot (05:45 UTC) over first-party page-view logs. A reader is a browser fingerprint (IP plus browser) that behaves like a person: it came from another site, read 3 or more pages, or used a phone. Crawler fleets run JavaScript and wear ordinary browser names, so the page-view log cannot tell them from people by name; they are desktop, arrive with no referrer and read one or two pages. Tested on 12 November 2026: the rule keeps 90% of the days of 1,538 browsers known to be people (they loaded a signed-in page) and passed about 3% of the 6 November fleet. It misses a person who opens one or two pages from a bookmark on a desktop, and a person on two devices is two readers. Signed-in readers are counted exactly under “How deeply members read”.</>],
+              ['Standard names', <>Since #820 the reader numbers use the standard definitions, computed from the same first-party logs with no cookie. A <i>visitor</i> is one browser (IP plus browser) on one UTC day, as Plausible counts without cookies, so a month’s visitors are the sum of its days and a person who comes back on three days is three visitors. A <i>visit</i> ends after 30 minutes without a page view (GA4’s session); a <i>bounce</i> is a one-page visit (Plausible); an <i>engaged</i> visit lasts more than 10 seconds, has two or more page views, or has a key event such as a download (GA4). We have no focus timer, so a one-page visit is never engaged and the rate leans low. <i>Total Item Requests</i> and <i>Unique Title Requests</i> count book use following COUNTER 5.1 definitions: reading a page of a book, its whole-text view or an edition, or downloading it, is a Request; that or any page describing the book (front page, guide, overview, search inside it) is an Investigation; a second click on the same URL within 30 seconds counts once, and Unique counts each book once per browser per clock hour (COUNTER’s session when there is no session id). All of these are taken after the likely-human filter. Full rules, sources and deviations: <code className="font-mono text-xs bg-stone-100 px-1 rounded break-all">.claude/docs/metric-definitions.md</code>. Counted following COUNTER 5.1 definitions; not COUNTER-audited.</>],
               ['Strict rule', <>Referred or on a phone only. The “3 or more pages” test is the one a crawler can pass, so strict is the floor and likely human the ceiling.</>],
               ['Freshness', <>Breakdowns and the pipeline series: daily at 05:55 UTC on Hetzner (<code className="font-mono text-xs bg-stone-100 px-1 rounded break-all">scripts/analytics/snapshot-library-dashboard.mjs</code>). Totals and enrichment: hourly (<code className="font-mono text-xs bg-stone-100 px-1 rounded break-all">/api/cron/dashboard-snapshot</code>). Nothing on this page is computed when you load it.</>],
             ] as [string, ReactNode][]).map(([k, v]) => <div key={k} className="contents"><dt className="font-medium text-stone-900">{k}</dt><dd className="min-w-0 max-w-3xl">{v}</dd></div>)}

@@ -1,0 +1,82 @@
+{
+ "491": {
+  "entries": 44,
+  "W": 37,
+  "A": 7,
+  "col1": 18,
+  "col2": 26,
+  "unsure": "col2 Yudhishthira Mahopadhyaya: '(Laghubodha 1645)' read as a date (dated=true), could be a page/verse ref."
+ },
+ "617": {
+  "entries": 53,
+  "W": 34,
+  "A": 19,
+  "col1": 19,
+  "col2": 34,
+  "unsure": "col2 top two em-dash lines (continuing Venkatesakavaca from col1) counted as new entries; col1 Venkatesa 'father of ... (Siddhantacandrodaya 1774)' 1774 read as a date."
+ },
+ "630": {
+  "entries": 61,
+  "W": 59,
+  "A": 2,
+  "col1": 26,
+  "col2": 35,
+  "unsure": ""
+ },
+ "644": {
+  "entries": 24,
+  "W": 14,
+  "A": 10,
+  "col1": 4,
+  "col2": 20,
+  "unsure": "col2 top (Upanishad list + post-rule list of works) treated as continuation of Sankarananda, not counted."
+ },
+ "649": {
+  "entries": 38,
+  "W": 38,
+  "A": 0,
+  "col1": 23,
+  "col2": 15,
+  "unsure": "col2 bottom: indented C: list under Sabdanusasana (Hemacandra) after a rule not counted."
+ },
+ "712": {
+  "entries": 46,
+  "W": 42,
+  "A": 4,
+  "col1": 23,
+  "col2": 23,
+  "unsure": "col1 last line '— and C: by Ramacandra' counted as an em-dash entry; col2 top C: lines are continuation."
+ },
+ "738": {
+  "entries": 55,
+  "W": 34,
+  "A": 21,
+  "col1": 26,
+  "col2": 29,
+  "unsure": ""
+ },
+ "741": {
+  "entries": 54,
+  "W": 43,
+  "A": 11,
+  "col1": 25,
+  "col2": 29,
+  "unsure": "Subuddhimisra Mahesvara and Subodhakara typed A (person designations)."
+ },
+ "745": {
+  "entries": 38,
+  "W": 32,
+  "A": 6,
+  "col1": 24,
+  "col2": 14,
+  "unsure": "col1 top: Roman lines at the margin (Laghu Susruta, Vriddha Susruta, Susrutapathasuddhi) are continuation of Susruta from the previous page, not counted."
+ },
+ "754": {
+  "entries": 5,
+  "W": 4,
+  "A": 1,
+  "col1": 5,
+  "col2": 0,
+  "unsure": "col2 is entirely the indented '—' list of Skandapurana sections continuing from col1 (dashes indented, no headword) -> 0 entries; if those dashes were judged to be at the margin col2 would add ~39."
+ }
+}

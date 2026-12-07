@@ -5,11 +5,16 @@ import blogRevisions from '@/generated/blog-revisions.json';
 import { canonWorkForWorkId } from '@/lib/canon-works';
 import { languageSlug } from '@/lib/language-utils';
 import { isLivePath } from '@/lib/page-status';
-import { isRepeatCapture } from '@/lib/page-counts';
+import { highlightPageEntries, HIGHLIGHT_LIST_DATE } from '@/lib/highlight-pages';
 import { HISTORIES } from '@/app/explore/histories/histories';
 import { mapThemeForConcept, sourcesHref } from '@/lib/explore-maps';
 import { sibuCodes } from '@/lib/sibu-catalogue';
-import { BOOKS_PER_CHUNK, SITEMAP_BOOK_FILTER } from '@/lib/sitemap-index';
+import { BOOKS_PER_CHUNK, sitemapBookFilter } from '@/lib/sitemap-index';
+import { bookIsIndexable } from '@/lib/book-indexable';
+import {
+  CHAPTER_BOOKS_PER_CHUNK, CHAPTER_SELECT_PROJECTION, CHAPTER_SITEMAP_BOOK_FILTER, CHAPTER_SITEMAP_CHUNK_OFFSET,
+  selectChapterPages, type ChapterBook,
+} from '@/lib/chapter-pages';
 
 // Next.js sitemap with generateSitemaps() for multi-file output.
 // Google handles chunked sitemaps much better for large sites (10K+ URLs).
@@ -19,15 +24,17 @@ import { BOOKS_PER_CHUNK, SITEMAP_BOOK_FILTER } from '@/lib/sitemap-index';
 //   0 = static pages + blog + categories
 //   1 = collections + libraries + languages + works + authors
 //   2+ = books (up to 5000 per chunk)
-//   1000+ = indexable reader pages (seo_indexable; up to 5000 per chunk)
+//   1000 = highlight pages (#1158): the only single pages crawlers may read
 //   2000+ = gallery images (public, gallery_quality >= 0.7; with <image:loc>)
 //   3000+ = artwork pages (books with resource_type; with <image:loc>)
+//   4000+ = chapter pages of translated books (#1096; 250 books per chunk, <=50K URLs)
 
 const BASE_URL = 'https://sourcelibrary.org';
-const PAGES_PER_CHUNK = 5000;
-// Indexable reader-page chunks get a high id offset so they never collide with
-// the dynamically-counted book chunks (2..N). Books realistically span a
-// handful of chunks; 1000 is a safe gap. See issue #2688.
+// The highlight-page chunk gets a high id so it never collides with the
+// dynamically-counted book chunks (2..N); 1000 is the id the reader-page chunks had
+// (#2688), so an old /sitemap/1000.xml address now lists exactly the highlight pages.
+// One chunk: the list is a few thousand pages, and robots.txt carries a line for
+// each, which keeps it far under a sitemap's 50,000 URLs.
 const PAGE_CHUNK_OFFSET = 1000;
 // Gallery-image and artwork chunks (issue #4357, Phase 1). Gallery images are
 // ~150K rows (30 chunks), so the artwork offset leaves the same 1000-chunk
@@ -96,26 +103,18 @@ export function generateSitemaps() {
 
 async function computeSitemapIds() {
   // Count books to determine how many chunks we need
+  const bookFilter = await sitemapBookFilter();
   const bookCount = await safeQuery('book-count', async (db) => {
     return db.collection('books').countDocuments(
-      SITEMAP_BOOK_FILTER,
+      bookFilter,
       { maxTimeMS: 30000 }
     );
   }, 10000);
 
   const bookChunks = Math.ceil(bookCount / BOOKS_PER_CHUNK);
 
-  // Count indexable reader pages (issue #2688) for their own chunk range.
-  // Generous timeout: if this times out it falls back to 0 and silently drops
-  // EVERY page chunk from the index (the seo_indexable_id_partial index makes
-  // the count ~50ms, but Atlas can be slow mid-build).
-  const pageCount = await safeQuery('indexable-page-count', async (db) => {
-    return db.collection('pages').countDocuments(
-      { seo_indexable: true },
-      { maxTimeMS: 30000 }
-    );
-  }, 0);
-  const pageChunks = Math.ceil(pageCount / PAGES_PER_CHUNK);
+  // Highlight pages (#1158): one chunk from the build-time list, no query.
+  const pageChunks = highlightPageEntries().length ? 1 : 0;
 
   const galleryCount = await safeQuery('gallery-image-count', async (db) => {
     return db.collection('gallery_images').countDocuments(
@@ -133,6 +132,11 @@ async function computeSitemapIds() {
   }, 0);
   const artworkChunks = Math.ceil(artworkCount / ARTWORKS_PER_CHUNK);
 
+  const chapterBookCount = await safeQuery('chapter-book-count', async (db) => {
+    return db.collection('books').countDocuments(CHAPTER_SITEMAP_BOOK_FILTER, { maxTimeMS: 30000 });
+  }, 0);
+  const chapterChunks = Math.ceil(chapterBookCount / CHAPTER_BOOKS_PER_CHUNK);
+
   // Chunk 0 = static, 1 = dynamic non-books, 2+ = books, 1000+ = reader pages,
   // 2000+ = gallery images, 3000+ = artworks
   const ids = [{ id: 0 }, { id: 1 }];
@@ -147,6 +151,9 @@ async function computeSitemapIds() {
   }
   for (let i = 0; i < artworkChunks; i++) {
     ids.push({ id: ARTWORK_CHUNK_OFFSET + i });
+  }
+  for (let i = 0; i < chapterChunks; i++) {
+    ids.push({ id: CHAPTER_SITEMAP_CHUNK_OFFSET + i });
   }
 
   return ids;
@@ -192,6 +199,10 @@ export default async function sitemap({
   }
 
   // Offset ranges — highest first, since each test is only a lower bound.
+  if (Number.isFinite(chunkId) && chunkId >= CHAPTER_SITEMAP_CHUNK_OFFSET) {
+    return getChapterPages(chunkId - CHAPTER_SITEMAP_CHUNK_OFFSET);
+  }
+
   if (Number.isFinite(chunkId) && chunkId >= ARTWORK_CHUNK_OFFSET) {
     return getArtworks(chunkId - ARTWORK_CHUNK_OFFSET);
   }
@@ -200,9 +211,9 @@ export default async function sitemap({
     return getGalleryImages(chunkId - GALLERY_CHUNK_OFFSET);
   }
 
-  // Chunk 1000+: indexable reader pages (paginated)
+  // Chunk 1000: the highlight pages. 1001+ (the old reader-page chunks) are empty.
   if (Number.isFinite(chunkId) && chunkId >= PAGE_CHUNK_OFFSET) {
-    return getIndexablePages(chunkId - PAGE_CHUNK_OFFSET);
+    return chunkId === PAGE_CHUNK_OFFSET ? getHighlightPages() : [];
   }
 
   // Chunk 2+: Books (paginated)
@@ -333,12 +344,37 @@ function categoryPages(): MetadataRoute.Sitemap {
 
 // --- Dynamic DB-driven content ---
 
+// Chapter pages (#1096). A chunk is a fixed run of books, not of URLs, so the index can size it
+// from a book count; at most MAX_CHAPTER_PAGES_PER_BOOK each keeps a chunk within 50,000 URLs.
+// The same selector the route uses decides which chapters are listed.
+async function getChapterPages(chunkIndex: number): Promise<MetadataRoute.Sitemap> {
+  return safeQuery('chapter-pages', async (db) => {
+    const books = await db.collection('books').find(CHAPTER_SITEMAP_BOOK_FILTER, {
+      projection: { ...CHAPTER_SELECT_PROJECTION, updated_at: 1 },
+      sort: { _id: 1 },
+      skip: chunkIndex * CHAPTER_BOOKS_PER_CHUNK,
+      limit: CHAPTER_BOOKS_PER_CHUNK,
+      maxTimeMS: 25000,
+    }).toArray();
+    const out: MetadataRoute.Sitemap = [];
+    for (const book of books) {
+      const updated = book.updated_at ? new Date(book.updated_at) : null;
+      const lastModified = updated && !isNaN(updated.getTime()) ? updated : undefined;
+      for (const entry of selectChapterPages(book as unknown as ChapterBook)) {
+        out.push({ url: `${BASE_URL}${entry.path}`, ...(lastModified ? { lastModified } : {}), changeFrequency: 'monthly', priority: 0.6 });
+      }
+    }
+    return out;
+  }, []);
+}
+
 async function getBooks(chunkIndex: number): Promise<MetadataRoute.Sitemap> {
+  const bookFilter = await sitemapBookFilter();
   return safeQuery('books', async (db) => {
     const books = await db.collection('books').find(
       // Shared with the index count (#78): slugged, live books, including
-      // untranslated and short ones.
-      SITEMAP_BOOK_FILTER,
+      // untranslated and short ones, minus BPH's (they redirect to the BPH host).
+      bookFilter,
       {
         projection: { slug: 1, updated_at: 1, pages_ocr: 1, pages_translated: 1, is_first_translation: 1, human_read_count: 1 },
         sort: { _id: 1 },
@@ -349,7 +385,9 @@ async function getBooks(chunkIndex: number): Promise<MetadataRoute.Sitemap> {
     ).toArray();
 
     return books
-      .filter((book) => book.slug)
+      // Same rule as the book page's robots meta (src/lib/book-indexable.ts): a
+      // noindex page in a sitemap is a contradiction Search Console reports.
+      .filter((book) => book.slug && bookIsIndexable(book as { pages_ocr?: number | null; pages_translated?: number | null }))
       .map((book) => {
         let lastModified: Date;
         try {
@@ -376,73 +414,22 @@ async function getBooks(chunkIndex: number): Promise<MetadataRoute.Sitemap> {
   }, [] as MetadataRoute.Sitemap);
 }
 
-// Indexable reader pages — the demand-proven subset opened to indexing by
-// scripts/seo/flag-indexable-pages.mjs (issue #2688). `seo_url` is precomputed
-// (`/book/<slug>/page/<id>`) so no per-page book join is needed here.
-async function getIndexablePages(chunkIndex: number): Promise<MetadataRoute.Sitemap> {
-  return safeQuery('indexable-pages', async (db) => {
-    // Two steps, so the skip walks index keys and never page documents (#5545).
-    // A filter on seo_url (not in the index) puts the SKIP above the FETCH:
-    // chunk k fetched k×5000 full page docs just to discard them, ~15M fetches
-    // per build across ~80 chunks, which evicted Atlas's cache for readers.
-    // Step 1 is covered by seo_indexable_id_partial (keys only): find the
-    // chunk's first _id. Step 2 fetches only that chunk's 5,000 docs.
-    const pagesColl = db.collection('pages');
-    const [start] = await pagesColl.find(
-      { seo_indexable: true },
-      {
-        projection: { _id: 1 },
-        sort: { _id: 1 },
-        skip: chunkIndex * PAGES_PER_CHUNK,
-        limit: 1,
-        hint: 'seo_indexable_id_partial',
-        maxTimeMS: 30000,
-      }
-    ).toArray();
-    if (!start) return [];
-    const pages = await pagesColl.find(
-      { seo_indexable: true, _id: { $gte: start._id } },
-      {
-        projection: { _id: 0, seo_url: 1, updated_at: 1, book_id: 1, repeat_of: 1 },
-        sort: { _id: 1 },
-        limit: PAGES_PER_CHUNK,
-        hint: 'seo_indexable_id_partial',
-        maxTimeMS: 60000,
-      }
-    ).toArray();
-
-    // Drop pages whose parent book is no longer public. seo_indexable is set
-    // once by flag-indexable-pages.mjs and never cleared, so pages of books
-    // later hidden (e.g. hidden_reason 'duplicate') stayed listed while their
-    // /book/<slug>/page/<id> URL 404s (~2.5% of this chunk range, #2266).
-    const bookIds = [...new Set(pages.map((p) => p.book_id).filter((b): b is string => typeof b === 'string'))];
-    const liveBooks = await db.collection('books').find(
-      { id: { $in: bookIds }, visible: true },
-      { projection: { _id: 0, id: 1 }, maxTimeMS: 30000 }
-    ).toArray();
-    const liveBookIds = new Set(liveBooks.map((b) => b.id as string));
-
-    return pages
-      // A hidden repeat capture (#5056) 307s to its kept page: not a URL to list.
-      .filter((p) => typeof p.seo_url === 'string' && p.seo_url.startsWith('/book/') && liveBookIds.has(p.book_id) && !isRepeatCapture(p))
-      .map((p) => {
-        let lastModified: Date;
-        try {
-          lastModified = p.updated_at ? new Date(p.updated_at) : new Date();
-          if (isNaN(lastModified.getTime())) lastModified = new Date();
-        } catch {
-          lastModified = new Date();
-        }
-        return {
-          url: `${BASE_URL}${p.seo_url}`,
-          lastModified,
-          changeFrequency: 'monthly' as const,
-          // Below every book front page (0.5–0.9): the front page, with its
-          // contents and summary, is the place we want a crawler to rank first.
-          priority: 0.4,
-        };
-      });
-  }, [] as MetadataRoute.Sitemap);
+// Highlight pages (#1158): the single pages of books every search crawler may read, from
+// src/generated/highlight-pages.json, the list the proxy, robots.txt and the page's
+// canonical also read. Every other reader page names its book's front page as
+// canonical (and is noindex, SEARCH_ENGINES_KEPT_ON_PAGES being empty), so a
+// sitemap must not offer it. The builder (scripts/seo/build-highlight-page-list.mjs)
+// already kept only visible, unheld, non-BPH books and live, kept pages.
+function getHighlightPages(): MetadataRoute.Sitemap {
+  const lastModified = new Date(HIGHLIGHT_LIST_DATE);
+  return highlightPageEntries().map(([pageId, slug]) => ({
+    url: `${BASE_URL}/book/${slug}/page/${pageId}`,
+    ...(isNaN(lastModified.getTime()) ? {} : { lastModified }),
+    changeFrequency: 'monthly' as const,
+    // Below every book front page (0.5–0.9): the front page, with its contents and
+    // summary, is the place we want a crawler to rank first.
+    priority: 0.4,
+  }));
 }
 
 // Gallery-image landing pages with their plate as an <image:loc> entry, so

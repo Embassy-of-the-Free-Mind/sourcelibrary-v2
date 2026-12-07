@@ -3,7 +3,7 @@
  * Synthetic search probe (#2049, eval check 6): a fixed panel of 10 queries through the four
  * search surfaces readers and agents use — `/api/search`, `/api/search/semantic?level=page`, and
  * MCP `search_library` / `search_concept` — every 15 min from the main Hetzner box. One JSON line
- * per run goes to the log; ntfy (sourcelibrary-uptime) fires when a surface's p90 this run is more
+ * per run goes to the log; ntfy (the alarm topic) fires when a surface's p90 this run is more
  * than 2× its trailing-24 h p90 in two runs in a row, or on an error streak (3 runs in a row with a failed or empty call),
  * once per state change, and once more when it clears.
  *
@@ -39,6 +39,8 @@
  */
 import { appendFileSync, readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
+import { ntfyFetch, ntfyUrl } from '../lib/ntfy-send.mjs';
+import { ALARM_STREAK, streak } from '../lib/alarm-streak.mjs';
 
 const argv = process.argv.slice(2);
 const opt = (n, d) => { const i = argv.indexOf(`--${n}`); return i >= 0 ? argv[i + 1] : d; };
@@ -46,7 +48,7 @@ const BASE = opt('base', 'https://sourcelibrary.org').replace(/\/$/, '');
 const LOG = opt('log', '/var/log/sourcelibrary/search-probe.jsonl');
 const STATE = opt('state', '/var/log/sourcelibrary/search-probe.state.json');
 const DRY = argv.includes('--dry-run');
-const NTFY = 'https://ntfy.sh/sourcelibrary-uptime';
+const NTFY = ntfyUrl();
 const UA = 'sl-search-probe/1 (#2049)';
 
 /** Fixed, so every embedding is a repeat. Ten of the most-searched site queries (2026-10, search_queries). */
@@ -57,9 +59,10 @@ export const PANEL = [
 const TIMEOUT_MS = 20000;
 /** Runs needed in the trailing 24 h before a latency alert can fire (6 h of history). */
 const MIN_HISTORY_RUNS = 24;
-const ERROR_STREAK = 3;
+const ERROR_STREAK = ALARM_STREAK;
 const P90_FACTOR = 2;
-const SLOW_STREAK = 2;
+/** Slow and failing both need ALARM_STREAK runs to raise (ntfy noise, Derek, 2026-11-30); the all-clear needs the same many good runs, counted in STATE. */
+const SLOW_STREAK = ALARM_STREAK;
 
 const pct = (xs, p) => { const a = xs.filter((x) => x != null).sort((x, y) => x - y); return a.length ? a[Math.min(a.length - 1, Math.floor(p * a.length))] : null; };
 
@@ -165,7 +168,7 @@ export function judge(run, history) {
 
 async function ntfy(title, body, priority) {
   if (DRY) { console.log(`[dry-run] ntfy: ${title}\n${body}`); return; }
-  await fetch(NTFY, { method: 'POST', headers: { Title: title, Priority: priority, Tags: 'mag' }, body, signal: AbortSignal.timeout(10000) }).catch(() => {});
+  await ntfyFetch(NTFY, { method: 'POST', headers: { Title: title, Priority: priority, Tags: 'mag' }, body, signal: AbortSignal.timeout(10000) }).catch(() => {});
 }
 
 async function main() {
@@ -176,13 +179,18 @@ async function main() {
   if (!DRY) { mkdirSync(path.dirname(LOG), { recursive: true }); appendFileSync(LOG, JSON.stringify(run) + '\n'); }
   console.log(JSON.stringify({ ...run, surfaces: Object.fromEntries(Object.entries(run.surfaces).map(([s, v]) => [s, { ...v, ms: undefined }])) }));
 
-  // Once per state change, per surface.
+  // Once per state change, per surface. judge() already needs ALARM_STREAK bad runs to raise; the all-clear
+  // needs ALARM_STREAK good runs (state kept as { state, pending }; an older plain string is read as the state).
   const prev = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : {};
   const next = {};
   for (const [s, v] of Object.entries(verdict)) {
-    const state = v.bad ? (v.streak ? 'error_streak' : 'slow') : 'ok';
-    next[s] = state;
-    if (state === (prev[s] || 'ok')) continue;
+    const was = typeof prev[s] === 'string' ? { state: prev[s], pending: 0 } : (prev[s] || { state: 'ok', pending: 0 });
+    const rawState = v.bad ? (v.streak ? 'error_streak' : 'slow') : 'ok';
+    const r = streak({ bad: was.state !== 'ok', pending: was.pending }, rawState !== 'ok', { raiseRuns: 1 });
+    // Raised: the kind seen now. Still bad (or still counting good runs): the kind announced before.
+    const state = !r.bad ? 'ok' : was.state !== 'ok' ? (rawState !== 'ok' ? rawState : was.state) : rawState;
+    next[s] = { state, pending: r.pending };
+    if (state === was.state) continue;
     const detail = `${s}: p90 ${v.p90} ms this run (trailing 24 h p90 ${v.trailing_p90 ?? 'n/a'} ms), ${v.errors}/${run.surfaces[s].n} calls failed.`
       + (run.surfaces[s].failed ? `\n${run.surfaces[s].failed.join('\n')}` : '')
       + `\nLog: ${LOG} on main. Panel: ${PANEL.length} fixed queries. #2049`;

@@ -67,9 +67,14 @@ export function isUsableArchive(url) {
  *   via per-page IIIF — and sampling the whole book then tests the wrong pages
  *   and returns a false "aligned". This produced false negatives until fixed.
  * @param {number}                        [opts.samples=3]    interior pages to sample
+ * @param {boolean}                       [opts.tiesAbstain=false] a sample whose source matches BOTH its own archived
+ *   image and the next one (both within HASH_MATCH) casts no vote, and is counted in `votes.tie`. Two pages of the same
+ *   layout (facing versos of a two-column book) can sit 3 or 4 bits apart, and the default rule then lets the smaller
+ *   distance decide: one such sample turned a correctly relabelled book `mixed` (v3#484, 69b635a01c1c21a373828b01).
+ *   Off by default: callers that plan a repair on unanimous votes keep the rule they were measured with.
  * @returns {Promise<{verdict:string, offset?:number, detail:string}>}
  */
-export async function checkAlignment(pages, { hashUrl, sourceUrlFor, isUsableSource, candidates, samples = 3 }) {
+export async function checkAlignment(pages, { hashUrl, sourceUrlFor, isUsableSource, candidates, samples = 3, tiesAbstain = false }) {
   // Sample interior pages carrying both a usable source and a usable archive.
   // Skip page 1 — cover/title special-casing lives there and is legitimately
   // inserted or dropped by some providers.
@@ -84,7 +89,7 @@ export async function checkAlignment(pages, { hashUrl, sourceUrlFor, isUsableSou
     if (p && !picks.includes(p)) picks.push(p);
   }
 
-  let alignedVotes = 0, shiftVotes = 0, checked = 0;
+  let alignedVotes = 0, shiftVotes = 0, checked = 0, ties = 0;
   for (const p of picks) {
     try {
       const oh = await hashUrl(sourceUrlFor(p));
@@ -93,7 +98,8 @@ export async function checkAlignment(pages, { hashUrl, sourceUrlFor, isUsableSou
       const dSame = isUsableArchive(same) ? hammingHex(oh, await hashUrl(same)) : 99;
       const dNext = isUsableArchive(next) ? hammingHex(oh, await hashUrl(next)) : 99;
       checked++;
-      if (dSame <= HASH_MATCH && dSame < dNext) alignedVotes++;
+      if (tiesAbstain && dSame <= HASH_MATCH && dNext <= HASH_MATCH) ties++;
+      else if (dSame <= HASH_MATCH && dSame < dNext) alignedVotes++;
       else if (dNext <= HASH_MATCH && dNext < dSame) shiftVotes++;
     } catch { /* count as no-vote */ }
   }
@@ -103,7 +109,7 @@ export async function checkAlignment(pages, { hashUrl, sourceUrlFor, isUsableSou
   // one flaky fetch turns a genuine shift+1 into `ambiguous` and the book is
   // skipped. A repair caller can safely act on "some samples say shifted and
   // NONE say aligned" — see repair-bulk-jp2-offset.mjs.
-  const votes = { aligned: alignedVotes, shift: shiftVotes, checked };
+  const votes = { aligned: alignedVotes, shift: shiftVotes, checked, ...(tiesAbstain ? { tie: ties } : {}) };
   if (checked === 0) return { verdict: 'unknown', detail: 'all-hash-fetches-failed', votes };
   if (alignedVotes === checked) return { verdict: 'aligned', detail: `${alignedVotes}/${checked}`, votes };
   if (shiftVotes === checked) return { verdict: 'shift+1', offset: 1, detail: `${shiftVotes}/${checked}`, votes };

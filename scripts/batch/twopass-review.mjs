@@ -40,6 +40,7 @@ import { getPageSource } from '../lib/page-image-url.mjs';
 import { ocrFirstGate } from '../lib/ocr-first-gate.mjs';
 import { splitBlockReply } from './claude-translate.mjs';
 import { claudeBlocked, noteLimitHit } from '../lib/model-limits.mjs';
+import { claudeEnv } from '../lib/claude-cli-env.mjs';  // allowlist, not a strip (#636)
 
 const READ_SITE = 'scripts/batch/twopass-review.mjs';
 const PROMPT_VARIANT = 'twopass-review-6865';
@@ -63,7 +64,6 @@ const USAGE_LIMIT = /usage limit|limit reached|hit your (?:usage )?limit|out of 
 const STRIP = /<(summary|keywords)>[\s\S]*?<\/\1>/g;
 const strip = (t) => t.replace(STRIP, '').trim();
 const tail = (t) => (t.match(STRIP) || []).join('\n');
-const claudeEnv = () => { const e = { ...process.env }; for (const k of Object.keys(e)) if (/^ANTHROPIC_|^CLAUDE_CODE_USE_|^OPENROUTER/.test(k)) delete e[k]; return e; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function claudeCall(prompt, cwd) {

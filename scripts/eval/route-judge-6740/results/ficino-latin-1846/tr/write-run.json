@@ -1,0 +1,43 @@
+{
+ "run_id": "ficino-1846-tr",
+ "undo": "node --env-file=.env.production.local scripts/maintenance/revert-run.mjs --run-id ficino-1846-tr --apply",
+ "arms": {
+  "latin-cli-agy4": {
+   "written": [
+    19,
+    19,
+    29,
+    33,
+    34,
+    35,
+    39,
+    41,
+    48,
+    49,
+    70,
+    73,
+    78,
+    93,
+    96,
+    183,
+    192,
+    198,
+    203,
+    292,
+    355,
+    417,
+    443,
+    525
+   ],
+   "summary": "written: 24   skipped: {}   run ficino-1846-tr"
+  },
+  "latin-cli-agy4+glossary": {
+   "written": [
+    73,
+    145,
+    373
+   ],
+   "summary": "written: 3   skipped: {}   run ficino-1846-tr"
+  }
+ }
+}

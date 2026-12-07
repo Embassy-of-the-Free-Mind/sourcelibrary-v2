@@ -1,0 +1,49 @@
+key iast | agy | claude | potter | other-european (agy/claude) | ambiguous
+FA01 Bhagavadgītā                   | translated/same_work | translated/same_work | - | ['French', 'German']/['French', 'German', 'Latin'] | False/False
+FA02 Meghadūta                      | translated/same_work | translated/same_work | - | ['French', 'German']/['German'] | False/False
+FA03 Arthaśāstra                    | translated/same_work | translated/same_work | - | ['German']/['German'] | False/True
+FA04 Yogasūtra                      | translated/same_work | FAIL/None | listed, EN | ['German']/[] | False/None
+FA05 Kathāsaritsāgara               | translated/same_work | translated/same_work | - | ['German']/['French', 'German'] | False/False
+FA06 Abhijñānaśākuntala             | translated/same_work | translated/same_work | - | ['French', 'German']/['French', 'German'] | False/False
+FA07 Raghuvaṃśa                     | translated/same_work | translated/same_work | - | ['French', 'Latin']/['French', 'Latin'] | False/False
+FA08 Gītagovinda                    | translated/same_work | translated/same_work | - | ['French', 'German']/['French', 'German', 'Latin'] | False/False
+FA09 Hitopadeśa                     | translated/same_work | translated/same_work | - | ['French', 'German']/['French', 'Latin'] | False/False
+FA10 Manusmṛti                      | translated/same_work | translated/same_work | - | ['French', 'German']/['French', 'German'] | False/False
+FA11 Nyāyasūtra                     | translated/same_work | translated/same_work | listed, EN | ['French']/['French', 'German'] | False/False
+FA12 Sāṃkhyakārikā                  | translated/same_work | translated/same_work | listed, EN | ['French']/['French', 'German', 'Latin'] | False/False
+FA13 Vākyapadīya                    | translated/same_work | translated/same_work | listed, EN | ['French']/['French'] | False/False
+FA14 Kāvyādarśa                     | translated/same_work | translated/same_work | - | ['German']/['German', 'German (partial: ch. 1 and ch. 3)'] | False/False
+FA15 Mṛcchakaṭika                   | translated/same_work | translated/same_work | - | ['French', 'German']/['French'] | False/False
+FA16 Daśakumāracarita               | translated/same_work | translated/same_work | - | ['French', 'German']/['German'] | False/False
+FA17 Rājataraṅgiṇī                  | translated/same_work | translated/same_work | - | ['French']/['French'] | True/True
+FA18 Vedāntasāra                    | translated/same_work | translated/same_work | listed, EN | ['German']/['French'] | True/True
+FA19 Kumārasambhava                 | translated/same_work | translated/same_work | - | ['French', 'German', 'Latin']/['French', 'German'] | False/False
+FA20 Śiśupālavadha                  | translated/same_work | translated/same_work | - | ['German']/['German'] | False/False
+OB01 Gāyatrīpuraścaraṇaprayoga      | untranslated/none | untranslated/none | - | []/[] | True/True
+OB02 Veṅkaṭeśamaṅgala               | translated/same_work | untranslated/none | - | []/[] | True/True
+OB03 Gāyatrīpañcāṅga                | untranslated/none | untranslated/none | - | []/[] | True/True
+OB04 Sūktyādarśa                    | untranslated/none | untranslated/none | - | []/[] | False/False
+OB05 Nānāśāstra                     | untranslated/none | untranslated/none | - | []/[] | True/False
+OB06 Vaiśvadevaprayoga              | untranslated/none | untranslated/none | - | []/[] | True/True
+OB07 Sundarīkavaca                  | untranslated/none | untranslated/none | - | []/[] | True/True
+OB08 Baladevāhnika                  | untranslated/none | untranslated/none | - | []/[] | False/True
+OB09 Rāmaikadaśī kārttikakṛṣṇā      | untranslated/none | uncertain/none | - | []/[] | False/True
+OB10 Śabdānuśāsana                  | translated/same_work | translated/same_work | - | ['French', 'German']/['French', 'German'] | True/False
+OB11 Yuddhajayotsava                | untranslated/none | untranslated/none | - | []/[] | False/False
+OB12 Gayāprayoga                    | untranslated/none | untranslated/none | - | []/[] | True/True
+OB13 Mīmāṃsābālaprakāśa             | untranslated/none | untranslated/none | listed, no EN | []/[] | False/True
+OB14 Apāmārjanastotra               | translated/same_work | translated/same_work | - | []/[] | True/True
+OB15 Garbhādhānādisaṃskārāḥ         | untranslated/none | untranslated/none | - | []/[] | True/True
+OB16 Aikāhikacāturmāsyapaddhati     | untranslated/none | untranslated/none | - | []/[] | False/False
+OB17 Bhāvadīpikā                    | untranslated/none | untranslated/none | listed, no EN | []/[] | True/True
+OB18 Auṣadhakalpa                   | untranslated/none | untranslated/none | - | []/[] | True/True
+OB19 Ekoddiṣṭaśrāddhaprayoga        | untranslated/none | untranslated/none | - | []/[] | True/True
+OB20 Vaiśvānarapathikṛtpūrvakadarśa | untranslated/none | untranslated/none | - | []/[] | False/False
+FA agy {'translated': 20} partial: 0 no_search: 0
+FA claude {'FAIL': 1, 'translated': 19} partial: 0 no_search: 0
+FA agree 19
+OB agy {'untranslated': 17, 'translated': 3} partial: 0 no_search: 0
+OB claude {'uncertain': 1, 'untranslated': 17, 'translated': 2} partial: 0 no_search: 0
+OB agree 18
+agy median wall s 31.0 fails 0
+claude median wall s 13.0 fails 1

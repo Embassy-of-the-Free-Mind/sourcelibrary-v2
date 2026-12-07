@@ -50,6 +50,12 @@ export interface EditComment {
   text: string;
 }
 
+/** A group in the founders section, e.g. "Co-founders and board members". `note` is an affiliation, optional. */
+export interface FounderGroup {
+  label: string;
+  people: { name: string; note?: string }[];
+}
+
 /** One phase of the five-year plan. `promise` is the line a donor can check later. */
 export interface Phase {
   years: string;
@@ -81,6 +87,8 @@ export interface VisionContent {
   bodyConvener: string[];
   signoff: string;
   signature: { name: string; role: string; email: string; photo: string };
+  /** The co-founders and founding partners, shown under the signature. */
+  founders: { heading: string; intro: string; groups: FounderGroup[] };
   plan: { heading: string; intro: string; items: PlanItem[]; footnote: string };
   ways: {
     heading: string;
@@ -105,7 +113,7 @@ export const VISION_HERO_IMAGE = '/vision/hero.jpg';
 export const visionContent: VisionContent = {
   hero: {
     title: 'Bringing ancient wisdom into the future',
-    subtitle: 'A letter from Derek Lomas, founder of Source Library',
+    subtitle: 'A letter from Derek Lomas, director and co-founder of Source Library',
     image: VISION_HERO_IMAGE,
     imageAlt: 'Historical illustration from the Bibliotheca Philosophica Hermetica',
   },
@@ -202,10 +210,47 @@ export const visionContent: VisionContent = {
   signoff: 'With gratitude,',
   signature: {
     name: 'Derek Lomas, PhD',
-    role: 'Founder, Source Library · Asst. Professor of Positive AI, TU Delft',
+    role: 'Director and co-founder, Source Library · Asst. Professor of Positive AI, TU Delft',
     email: 'derek@sourcelibrary.org',
     // The portrait from dereklomas.me (1200×1350), brought in 2026-11-13.
     photo: '/vision/derek-lomas.webp',
+  },
+  // Founders (2026-11-17, Derek: show him as director and co-founder, and the
+  // Wisdom Frontiers people, the Gambrell Foundation and the Embassy as co-founders
+  // and founding partners, "so Tim and Albert can take credit"). Board composition
+  // per the ops narrative docs/program-budget-narrative-2026-09.md §2 and
+  // fundraising/wf-campaign-2026-11/internal-facts.md; confirm names and
+  // affiliations with each person before this goes live.
+  founders: {
+    heading: 'The founders',
+    intro: 'Source Library was started by a group of people and institutions, not by one person. I direct it day to day. These are its co-founders and founding partners.',
+    groups: [
+      {
+        label: 'Co-founders and board members',
+        people: [
+          { name: 'Albert Lin', note: 'National Geographic Explorer' },
+          { name: 'Tim Mullen', note: 'Intheon' },
+          { name: 'Luke Barrington', note: 'Google Earth AI' },
+        ],
+      },
+      {
+        label: 'Co-founders',
+        people: [
+          { name: 'Derek Lomas', note: 'Director' },
+          { name: 'Leo Trottier' },
+          { name: 'Eli Spencer' },
+          { name: 'Qasim Anwar' },
+        ],
+      },
+      {
+        label: 'Founding partners',
+        people: [
+          { name: '[Embassy of the Free Mind](https://embassyofthefreemind.com)', note: 'Amsterdam, home of the Bibliotheca Philosophica Hermetica, where Source Library is based' },
+          { name: '[Wisdom Frontiers Society](https://wisdom-frontiers.com)', note: 'La Jolla, California' },
+          { name: '[The Gambrell Foundation](https://gambrellfoundation.org)', note: 'Charlotte, North Carolina' },
+        ],
+      },
+    ],
   },
   plan: {
     heading: 'The five-year budget: $2.9 million',

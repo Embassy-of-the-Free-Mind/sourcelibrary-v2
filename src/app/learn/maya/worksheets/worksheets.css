@@ -139,7 +139,6 @@
     break-before: page;
   }
   .ws-noprint,
-  [data-cookie-banner],
   [data-site-mode-indicator] {
     display: none !important;
   }

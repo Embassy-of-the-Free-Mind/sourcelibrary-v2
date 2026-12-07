@@ -24,7 +24,8 @@ MAX_NEW=${PRE_OCR_SCREEN_MAX_NEW:-150}  # ~2 min a pair at 4 workers on the main
 WORKERS=${PRE_OCR_SCREEN_WORKERS:-4}
 APPLY=${PRE_OCR_SCREEN_APPLY:-1}
 MAX_DISK_PCT=${PRE_OCR_SCREEN_MAX_DISK_PCT:-90}
-TOPIC=${PRE_OCR_SCREEN_TOPIC:-https://ntfy.sh/sourcelibrary-uptime}
+TOPIC=${PRE_OCR_SCREEN_TOPIC:-}
+for NTFY_LIB in "$(cd "$(dirname "$0")" 2>/dev/null && pwd)/../lib/ntfy.sh" /root/sourcelibrary/scripts/lib/ntfy.sh /data/scratch/sl/sourcelibrary/scripts/lib/ntfy.sh; do [ -f "$NTFY_LIB" ] && break; done  # alarm topic + token (#444)
 UV=${UV:-/root/.local/bin/uv}
 RUN=$STATE/runs/$(date -u +%F)
 CACHE=$STATE/cache
@@ -32,8 +33,8 @@ SCREEN="npx tsx --env-file=.env.production.local scripts/audit/pre-ocr-duplicate
 
 note() {
   echo "$(date -u +%FT%TZ) PAGED: $1"
-  curl -s -m 20 -H "Title: pre-OCR duplicate screen" -H "Priority: high" \
-    -d "$1. Log: /var/log/sourcelibrary/pre-ocr-dupe-screen.log (#4285)" "$TOPIC" > /dev/null
+  bash "$NTFY_LIB" ${TOPIC:+"--url=$TOPIC"} -s -m 20 -H "Title: pre-OCR duplicate screen" -H "Priority: high" \
+    -d "$1. Log: /var/log/sourcelibrary/pre-ocr-dupe-screen.log (#4285)" > /dev/null
 }
 fail() { note "FAILED: $1"; exit 1; }
 trap 'rm -rf "$CACHE"' EXIT

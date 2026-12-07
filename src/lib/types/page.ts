@@ -483,7 +483,7 @@ export interface TranslationData extends ProcessingMetadata {
  */
 export type WithheldTranslationReason =
   | 'stale_after_reocr' | 'ocr_unreadable' | 'source_loop' | 'unverified_script_ocr'
-  | 'illegible_source' | 'invented_by_eye' | 'blank_source';
+  | 'illegible_source' | 'invented_by_eye' | 'blank_source' | 'wrong_leaf_by_check';
 
 export interface WithheldTranslation extends Omit<TranslationData, 'data'> {
   reason: WithheldTranslationReason;

@@ -1,0 +1,2771 @@
+{
+ "margin": 0.05,
+ "reps": 4000,
+ "start": 10,
+ "cap": 100,
+ "night": 5,
+ "aggregate": {
+  "a": {
+   "false_switch_max": 0.873,
+   "false_switch_mean": 0.8316,
+   "tie_pass_mean": 0.9773,
+   "tie_pages_to_pass_mean": 15.7,
+   "tie_pages_any_mean": 17.6,
+   "tie_hold_mean": 0.0227,
+   "worse_correct_mean": 0.0,
+   "worse_false_pass_max": 0.522,
+   "worse_pages_any_mean": 63.7,
+   "worse_hold_mean": 0.5677
+  },
+  "a90": {
+   "false_switch_max": 0.2988,
+   "false_switch_mean": 0.2802,
+   "tie_pass_mean": 0.7055,
+   "tie_pages_to_pass_mean": 35.5,
+   "tie_pages_any_mean": 54.5,
+   "tie_hold_mean": 0.2945,
+   "worse_correct_mean": 0.0,
+   "worse_false_pass_max": 0.0858,
+   "worse_pages_any_mean": 95.7,
+   "worse_hold_mean": 0.9468
+  },
+  "a1_30": {
+   "false_switch_max": 0.4763,
+   "false_switch_mean": 0.4574,
+   "tie_pass_mean": 0.7579,
+   "tie_pages_to_pass_mean": 30.0,
+   "tie_pages_any_mean": 30.0,
+   "tie_hold_mean": 0.2421,
+   "worse_correct_mean": 0.0,
+   "worse_false_pass_max": 0.1988,
+   "worse_pages_any_mean": 30.0,
+   "worse_hold_mean": 0.8683
+  },
+  "a1_100": {
+   "false_switch_max": 0.471,
+   "false_switch_mean": 0.4554,
+   "tie_pass_mean": 0.903,
+   "tie_pages_to_pass_mean": 100.0,
+   "tie_pages_any_mean": 100.0,
+   "tie_hold_mean": 0.097,
+   "worse_correct_mean": 0.0,
+   "worse_false_pass_max": 0.073,
+   "worse_pages_any_mean": 100.0,
+   "worse_hold_mean": 0.9694
+  },
+  "b": {
+   "false_switch_max": 0.0205,
+   "false_switch_mean": 0.014,
+   "tie_pass_mean": 0.1507,
+   "tie_pages_to_pass_mean": 57.3,
+   "tie_pages_any_mean": 93.6,
+   "tie_hold_mean": 0.8427,
+   "worse_correct_mean": 0.5235,
+   "worse_false_pass_max": 0.0032,
+   "worse_pages_any_mean": 74.2,
+   "worse_hold_mean": 0.4757
+  },
+  "c": {
+   "false_switch_max": 0.0315,
+   "false_switch_mean": 0.0245,
+   "tie_pass_mean": 0.228,
+   "tie_pages_to_pass_mean": 60.3,
+   "tie_pages_any_mean": 88.3,
+   "tie_hold_mean": 0.7244,
+   "worse_correct_mean": 0.8398,
+   "worse_false_pass_max": 0.004,
+   "worse_pages_any_mean": 51.3,
+   "worse_hold_mean": 0.1591
+  }
+ },
+ "grid": [
+  {
+   "ref": 0.95,
+   "phi": 0.0,
+   "truth": "boundary",
+   "cand": 0.89,
+   "arms": {
+    "a": {
+     "p_pass": 0.836,
+     "p_worse": 0.0,
+     "p_hold": 0.164,
+     "mean_pages_to_pass": 18.1,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 31.5
+    },
+    "a90": {
+     "p_pass": 0.2662,
+     "p_worse": 0.0,
+     "p_hold": 0.7338,
+     "mean_pages_to_pass": 32.3,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 82.0
+    },
+    "a1_30": {
+     "p_pass": 0.454,
+     "p_worse": 0.0,
+     "p_hold": 0.546,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.451,
+     "p_worse": 0.0,
+     "p_hold": 0.549,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0097,
+     "p_worse": 0.0617,
+     "p_hold": 0.9285,
+     "mean_pages_to_pass": 53.2,
+     "mean_pages_to_worse": 54.5,
+     "mean_pages_any": 96.7
+    },
+    "c": {
+     "p_pass": 0.0192,
+     "p_worse": 0.2667,
+     "p_hold": 0.714,
+     "mean_pages_to_pass": 55.3,
+     "mean_pages_to_worse": 49.0,
+     "mean_pages_any": 85.5
+    }
+   }
+  },
+  {
+   "ref": 0.95,
+   "phi": 0.0,
+   "truth": "tie",
+   "cand": 0.95,
+   "arms": {
+    "a": {
+     "p_pass": 0.995,
+     "p_worse": 0.0,
+     "p_hold": 0.005,
+     "mean_pages_to_pass": 13.4,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 13.9
+    },
+    "a90": {
+     "p_pass": 0.8035,
+     "p_worse": 0.0,
+     "p_hold": 0.1965,
+     "mean_pages_to_pass": 36.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 48.6
+    },
+    "a1_30": {
+     "p_pass": 0.8237,
+     "p_worse": 0.0,
+     "p_hold": 0.1763,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.9665,
+     "p_worse": 0.0,
+     "p_hold": 0.0335,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.204,
+     "p_worse": 0.0005,
+     "p_hold": 0.7955,
+     "mean_pages_to_pass": 65.7,
+     "mean_pages_to_worse": 51.0,
+     "mean_pages_any": 93.0
+    },
+    "c": {
+     "p_pass": 0.2965,
+     "p_worse": 0.011,
+     "p_hold": 0.6925,
+     "mean_pages_to_pass": 64.6,
+     "mean_pages_to_worse": 35.2,
+     "mean_pages_any": 88.8
+    }
+   }
+  },
+  {
+   "ref": 0.95,
+   "phi": 0.0,
+   "truth": "worse",
+   "cand": 0.8,
+   "arms": {
+    "a": {
+     "p_pass": 0.408,
+     "p_worse": 0.0,
+     "p_hold": 0.592,
+     "mean_pages_to_pass": 15.6,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 65.6
+    },
+    "a90": {
+     "p_pass": 0.049,
+     "p_worse": 0.0,
+     "p_hold": 0.951,
+     "mean_pages_to_pass": 18.3,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 96.0
+    },
+    "a1_30": {
+     "p_pass": 0.1077,
+     "p_worse": 0.0,
+     "p_hold": 0.8922,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.0168,
+     "p_worse": 0.0,
+     "p_hold": 0.9832,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0,
+     "p_worse": 0.5667,
+     "p_hold": 0.4333,
+     "mean_pages_to_pass": null,
+     "mean_pages_to_worse": 51.3,
+     "mean_pages_any": 72.4
+    },
+    "c": {
+     "p_pass": 0.0003,
+     "p_worse": 0.8812,
+     "p_hold": 0.1185,
+     "mean_pages_to_pass": 20.0,
+     "mean_pages_to_worse": 41.9,
+     "mean_pages_any": 48.8
+    }
+   }
+  },
+  {
+   "ref": 0.95,
+   "phi": 0.13,
+   "truth": "boundary",
+   "cand": 0.89,
+   "arms": {
+    "a": {
+     "p_pass": 0.8518,
+     "p_worse": 0.0,
+     "p_hold": 0.1482,
+     "mean_pages_to_pass": 17.9,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a90": {
+     "p_pass": 0.2697,
+     "p_worse": 0.0,
+     "p_hold": 0.7303,
+     "mean_pages_to_pass": 32.7,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 81.9
+    },
+    "a1_30": {
+     "p_pass": 0.4487,
+     "p_worse": 0.0,
+     "p_hold": 0.5513,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.4535,
+     "p_worse": 0.0,
+     "p_hold": 0.5465,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0088,
+     "p_worse": 0.0457,
+     "p_hold": 0.9455,
+     "mean_pages_to_pass": 57.9,
+     "mean_pages_to_worse": 59.7,
+     "mean_pages_any": 97.8
+    },
+    "c": {
+     "p_pass": 0.017,
+     "p_worse": 0.2417,
+     "p_hold": 0.7412,
+     "mean_pages_to_pass": 59.6,
+     "mean_pages_to_worse": 49.1,
+     "mean_pages_any": 87.0
+    }
+   }
+  },
+  {
+   "ref": 0.95,
+   "phi": 0.13,
+   "truth": "tie",
+   "cand": 0.95,
+   "arms": {
+    "a": {
+     "p_pass": 0.9955,
+     "p_worse": 0.0,
+     "p_hold": 0.0045,
+     "mean_pages_to_pass": 13.3,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 13.7
+    },
+    "a90": {
+     "p_pass": 0.8177,
+     "p_worse": 0.0,
+     "p_hold": 0.1823,
+     "mean_pages_to_pass": 36.1,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 47.7
+    },
+    "a1_30": {
+     "p_pass": 0.8373,
+     "p_worse": 0.0,
+     "p_hold": 0.1627,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.9725,
+     "p_worse": 0.0,
+     "p_hold": 0.0275,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.2102,
+     "p_worse": 0.0005,
+     "p_hold": 0.7893,
+     "mean_pages_to_pass": 66.3,
+     "mean_pages_to_worse": 55.0,
+     "mean_pages_any": 92.9
+    },
+    "c": {
+     "p_pass": 0.3083,
+     "p_worse": 0.011,
+     "p_hold": 0.6807,
+     "mean_pages_to_pass": 65.5,
+     "mean_pages_to_worse": 35.5,
+     "mean_pages_any": 88.7
+    }
+   }
+  },
+  {
+   "ref": 0.95,
+   "phi": 0.13,
+   "truth": "worse",
+   "cand": 0.8,
+   "arms": {
+    "a": {
+     "p_pass": 0.3927,
+     "p_worse": 0.0,
+     "p_hold": 0.6073,
+     "mean_pages_to_pass": 15.3,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 66.7
+    },
+    "a90": {
+     "p_pass": 0.038,
+     "p_worse": 0.0,
+     "p_hold": 0.962,
+     "mean_pages_to_pass": 17.5,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 96.9
+    },
+    "a1_30": {
+     "p_pass": 0.0955,
+     "p_worse": 0.0,
+     "p_hold": 0.9045,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.0103,
+     "p_worse": 0.0,
+     "p_hold": 0.9898,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0,
+     "p_worse": 0.6428,
+     "p_hold": 0.3572,
+     "mean_pages_to_pass": null,
+     "mean_pages_to_worse": 52.4,
+     "mean_pages_any": 69.4
+    },
+    "c": {
+     "p_pass": 0.0,
+     "p_worse": 0.9048,
+     "p_hold": 0.0952,
+     "mean_pages_to_pass": null,
+     "mean_pages_to_worse": 40.8,
+     "mean_pages_any": 46.5
+    }
+   }
+  },
+  {
+   "ref": 0.95,
+   "phi": 0.3,
+   "truth": "boundary",
+   "cand": 0.89,
+   "arms": {
+    "a": {
+     "p_pass": 0.8605,
+     "p_worse": 0.0,
+     "p_hold": 0.1395,
+     "mean_pages_to_pass": 17.1,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 28.7
+    },
+    "a90": {
+     "p_pass": 0.2505,
+     "p_worse": 0.0,
+     "p_hold": 0.7495,
+     "mean_pages_to_pass": 33.5,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 83.3
+    },
+    "a1_30": {
+     "p_pass": 0.4522,
+     "p_worse": 0.0,
+     "p_hold": 0.5477,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.4567,
+     "p_worse": 0.0,
+     "p_hold": 0.5433,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.006,
+     "p_worse": 0.0432,
+     "p_hold": 0.9507,
+     "mean_pages_to_pass": 65.5,
+     "mean_pages_to_worse": 64.3,
+     "mean_pages_any": 98.2
+    },
+    "c": {
+     "p_pass": 0.0147,
+     "p_worse": 0.2308,
+     "p_hold": 0.7545,
+     "mean_pages_to_pass": 59.5,
+     "mean_pages_to_worse": 51.4,
+     "mean_pages_any": 88.2
+    }
+   }
+  },
+  {
+   "ref": 0.95,
+   "phi": 0.3,
+   "truth": "tie",
+   "cand": 0.95,
+   "arms": {
+    "a": {
+     "p_pass": 0.999,
+     "p_worse": 0.0,
+     "p_hold": 0.001,
+     "mean_pages_to_pass": 12.5,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 12.6
+    },
+    "a90": {
+     "p_pass": 0.87,
+     "p_worse": 0.0,
+     "p_hold": 0.13,
+     "mean_pages_to_pass": 36.3,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 44.6
+    },
+    "a1_30": {
+     "p_pass": 0.8755,
+     "p_worse": 0.0,
+     "p_hold": 0.1245,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.9825,
+     "p_worse": 0.0,
+     "p_hold": 0.0175,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.2545,
+     "p_worse": 0.0,
+     "p_hold": 0.7455,
+     "mean_pages_to_pass": 69.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 92.1
+    },
+    "c": {
+     "p_pass": 0.3782,
+     "p_worse": 0.0037,
+     "p_hold": 0.618,
+     "mean_pages_to_pass": 66.5,
+     "mean_pages_to_worse": 30.7,
+     "mean_pages_any": 87.1
+    }
+   }
+  },
+  {
+   "ref": 0.95,
+   "phi": 0.3,
+   "truth": "worse",
+   "cand": 0.8,
+   "arms": {
+    "a": {
+     "p_pass": 0.3725,
+     "p_worse": 0.0,
+     "p_hold": 0.6275,
+     "mean_pages_to_pass": 13.9,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 67.9
+    },
+    "a90": {
+     "p_pass": 0.0262,
+     "p_worse": 0.0,
+     "p_hold": 0.9738,
+     "mean_pages_to_pass": 19.4,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 97.9
+    },
+    "a1_30": {
+     "p_pass": 0.0715,
+     "p_worse": 0.0,
+     "p_hold": 0.9285,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.005,
+     "p_worse": 0.0,
+     "p_hold": 0.995,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0,
+     "p_worse": 0.7388,
+     "p_hold": 0.2612,
+     "mean_pages_to_pass": null,
+     "mean_pages_to_worse": 53.4,
+     "mean_pages_any": 65.6
+    },
+    "c": {
+     "p_pass": 0.0,
+     "p_worse": 0.9387,
+     "p_hold": 0.0613,
+     "mean_pages_to_pass": null,
+     "mean_pages_to_worse": 40.4,
+     "mean_pages_any": 44.1
+    }
+   }
+  },
+  {
+   "ref": 0.95,
+   "phi": 0.45,
+   "truth": "boundary",
+   "cand": 0.89,
+   "arms": {
+    "a": {
+     "p_pass": 0.873,
+     "p_worse": 0.0,
+     "p_hold": 0.127,
+     "mean_pages_to_pass": 16.6,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 27.2
+    },
+    "a90": {
+     "p_pass": 0.253,
+     "p_worse": 0.0,
+     "p_hold": 0.747,
+     "mean_pages_to_pass": 36.3,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 83.9
+    },
+    "a1_30": {
+     "p_pass": 0.4607,
+     "p_worse": 0.0,
+     "p_hold": 0.5393,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.4465,
+     "p_worse": 0.0,
+     "p_hold": 0.5535,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0063,
+     "p_worse": 0.0365,
+     "p_hold": 0.9573,
+     "mean_pages_to_pass": 71.1,
+     "mean_pages_to_worse": 67.9,
+     "mean_pages_any": 98.6
+    },
+    "c": {
+     "p_pass": 0.0195,
+     "p_worse": 0.207,
+     "p_hold": 0.7735,
+     "mean_pages_to_pass": 62.9,
+     "mean_pages_to_worse": 53.6,
+     "mean_pages_any": 89.7
+    }
+   }
+  },
+  {
+   "ref": 0.95,
+   "phi": 0.45,
+   "truth": "tie",
+   "cand": 0.95,
+   "arms": {
+    "a": {
+     "p_pass": 0.9978,
+     "p_worse": 0.0,
+     "p_hold": 0.0022,
+     "mean_pages_to_pass": 12.1,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 12.3
+    },
+    "a90": {
+     "p_pass": 0.88,
+     "p_worse": 0.0,
+     "p_hold": 0.12,
+     "mean_pages_to_pass": 36.7,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 44.3
+    },
+    "a1_30": {
+     "p_pass": 0.8862,
+     "p_worse": 0.0,
+     "p_hold": 0.1138,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.9882,
+     "p_worse": 0.0,
+     "p_hold": 0.0118,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.2825,
+     "p_worse": 0.0,
+     "p_hold": 0.7175,
+     "mean_pages_to_pass": 71.2,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 91.9
+    },
+    "c": {
+     "p_pass": 0.4185,
+     "p_worse": 0.0022,
+     "p_hold": 0.5793,
+     "mean_pages_to_pass": 68.6,
+     "mean_pages_to_worse": 37.8,
+     "mean_pages_any": 86.7
+    }
+   }
+  },
+  {
+   "ref": 0.95,
+   "phi": 0.45,
+   "truth": "worse",
+   "cand": 0.8,
+   "arms": {
+    "a": {
+     "p_pass": 0.3655,
+     "p_worse": 0.0,
+     "p_hold": 0.6345,
+     "mean_pages_to_pass": 13.5,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 68.4
+    },
+    "a90": {
+     "p_pass": 0.0075,
+     "p_worse": 0.0,
+     "p_hold": 0.9925,
+     "mean_pages_to_pass": 28.8,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 99.5
+    },
+    "a1_30": {
+     "p_pass": 0.0532,
+     "p_worse": 0.0,
+     "p_hold": 0.9467,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.0013,
+     "p_worse": 0.0,
+     "p_hold": 0.9988,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0,
+     "p_worse": 0.8355,
+     "p_hold": 0.1645,
+     "mean_pages_to_pass": null,
+     "mean_pages_to_worse": 55.9,
+     "mean_pages_any": 63.2
+    },
+    "c": {
+     "p_pass": 0.0,
+     "p_worse": 0.962,
+     "p_hold": 0.038,
+     "mean_pages_to_pass": null,
+     "mean_pages_to_worse": 39.7,
+     "mean_pages_any": 41.9
+    }
+   }
+  },
+  {
+   "ref": 0.9,
+   "phi": 0.0,
+   "truth": "boundary",
+   "cand": 0.84,
+   "arms": {
+    "a": {
+     "p_pass": 0.8255,
+     "p_worse": 0.0,
+     "p_hold": 0.1745,
+     "mean_pages_to_pass": 18.6,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 32.8
+    },
+    "a90": {
+     "p_pass": 0.2953,
+     "p_worse": 0.0,
+     "p_hold": 0.7047,
+     "mean_pages_to_pass": 30.5,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 79.5
+    },
+    "a1_30": {
+     "p_pass": 0.4612,
+     "p_worse": 0.0,
+     "p_hold": 0.5388,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.4465,
+     "p_worse": 0.0,
+     "p_hold": 0.5535,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0175,
+     "p_worse": 0.0648,
+     "p_hold": 0.9177,
+     "mean_pages_to_pass": 43.4,
+     "mean_pages_to_worse": 44.2,
+     "mean_pages_any": 95.4
+    },
+    "c": {
+     "p_pass": 0.0278,
+     "p_worse": 0.2665,
+     "p_hold": 0.7057,
+     "mean_pages_to_pass": 45.4,
+     "mean_pages_to_worse": 44.7,
+     "mean_pages_any": 83.7
+    }
+   }
+  },
+  {
+   "ref": 0.9,
+   "phi": 0.0,
+   "truth": "tie",
+   "cand": 0.9,
+   "arms": {
+    "a": {
+     "p_pass": 0.9782,
+     "p_worse": 0.0,
+     "p_hold": 0.0218,
+     "mean_pages_to_pass": 16.1,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 17.9
+    },
+    "a90": {
+     "p_pass": 0.688,
+     "p_worse": 0.0,
+     "p_hold": 0.312,
+     "mean_pages_to_pass": 34.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 54.6
+    },
+    "a1_30": {
+     "p_pass": 0.7482,
+     "p_worse": 0.0,
+     "p_hold": 0.2518,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.9018,
+     "p_worse": 0.0,
+     "p_hold": 0.0982,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.1353,
+     "p_worse": 0.0045,
+     "p_hold": 0.8602,
+     "mean_pages_to_pass": 55.5,
+     "mean_pages_to_worse": 34.8,
+     "mean_pages_any": 93.7
+    },
+    "c": {
+     "p_pass": 0.2112,
+     "p_worse": 0.045,
+     "p_hold": 0.7438,
+     "mean_pages_to_pass": 60.2,
+     "mean_pages_to_worse": 35.0,
+     "mean_pages_any": 88.7
+    }
+   }
+  },
+  {
+   "ref": 0.9,
+   "phi": 0.0,
+   "truth": "worse",
+   "cand": 0.75,
+   "arms": {
+    "a": {
+     "p_pass": 0.4313,
+     "p_worse": 0.0,
+     "p_hold": 0.5687,
+     "mean_pages_to_pass": 16.3,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 63.9
+    },
+    "a90": {
+     "p_pass": 0.0595,
+     "p_worse": 0.0,
+     "p_hold": 0.9405,
+     "mean_pages_to_pass": 18.9,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 95.2
+    },
+    "a1_30": {
+     "p_pass": 0.1492,
+     "p_worse": 0.0,
+     "p_hold": 0.8508,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.0305,
+     "p_worse": 0.0,
+     "p_hold": 0.9695,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0005,
+     "p_worse": 0.4615,
+     "p_hold": 0.538,
+     "mean_pages_to_pass": 24.5,
+     "mean_pages_to_worse": 48.9,
+     "mean_pages_any": 76.4
+    },
+    "c": {
+     "p_pass": 0.0013,
+     "p_worse": 0.819,
+     "p_hold": 0.1797,
+     "mean_pages_to_pass": 42.0,
+     "mean_pages_to_worse": 42.5,
+     "mean_pages_any": 52.8
+    }
+   }
+  },
+  {
+   "ref": 0.9,
+   "phi": 0.13,
+   "truth": "boundary",
+   "cand": 0.84,
+   "arms": {
+    "a": {
+     "p_pass": 0.8325,
+     "p_worse": 0.0,
+     "p_hold": 0.1675,
+     "mean_pages_to_pass": 18.4,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 32.1
+    },
+    "a90": {
+     "p_pass": 0.28,
+     "p_worse": 0.0,
+     "p_hold": 0.72,
+     "mean_pages_to_pass": 30.1,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 80.4
+    },
+    "a1_30": {
+     "p_pass": 0.465,
+     "p_worse": 0.0,
+     "p_hold": 0.535,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.4475,
+     "p_worse": 0.0,
+     "p_hold": 0.5525,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0152,
+     "p_worse": 0.0617,
+     "p_hold": 0.923,
+     "mean_pages_to_pass": 51.9,
+     "mean_pages_to_worse": 50.0,
+     "mean_pages_any": 96.2
+    },
+    "c": {
+     "p_pass": 0.0265,
+     "p_worse": 0.2652,
+     "p_hold": 0.7083,
+     "mean_pages_to_pass": 50.0,
+     "mean_pages_to_worse": 45.7,
+     "mean_pages_any": 84.3
+    }
+   }
+  },
+  {
+   "ref": 0.9,
+   "phi": 0.13,
+   "truth": "tie",
+   "cand": 0.9,
+   "arms": {
+    "a": {
+     "p_pass": 0.9835,
+     "p_worse": 0.0,
+     "p_hold": 0.0165,
+     "mean_pages_to_pass": 15.8,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 17.2
+    },
+    "a90": {
+     "p_pass": 0.7165,
+     "p_worse": 0.0,
+     "p_hold": 0.2835,
+     "mean_pages_to_pass": 36.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 54.2
+    },
+    "a1_30": {
+     "p_pass": 0.756,
+     "p_worse": 0.0,
+     "p_hold": 0.244,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.921,
+     "p_worse": 0.0,
+     "p_hold": 0.079,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.1435,
+     "p_worse": 0.0025,
+     "p_hold": 0.854,
+     "mean_pages_to_pass": 58.5,
+     "mean_pages_to_worse": 50.7,
+     "mean_pages_any": 93.9
+    },
+    "c": {
+     "p_pass": 0.2147,
+     "p_worse": 0.0357,
+     "p_hold": 0.7495,
+     "mean_pages_to_pass": 61.3,
+     "mean_pages_to_worse": 34.1,
+     "mean_pages_any": 89.3
+    }
+   }
+  },
+  {
+   "ref": 0.9,
+   "phi": 0.13,
+   "truth": "worse",
+   "cand": 0.75,
+   "arms": {
+    "a": {
+     "p_pass": 0.419,
+     "p_worse": 0.0,
+     "p_hold": 0.581,
+     "mean_pages_to_pass": 16.2,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 64.9
+    },
+    "a90": {
+     "p_pass": 0.055,
+     "p_worse": 0.0,
+     "p_hold": 0.945,
+     "mean_pages_to_pass": 17.9,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 95.5
+    },
+    "a1_30": {
+     "p_pass": 0.1283,
+     "p_worse": 0.0,
+     "p_hold": 0.8718,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.0262,
+     "p_worse": 0.0,
+     "p_hold": 0.9738,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0,
+     "p_worse": 0.5055,
+     "p_hold": 0.4945,
+     "mean_pages_to_pass": null,
+     "mean_pages_to_worse": 49.9,
+     "mean_pages_any": 74.7
+    },
+    "c": {
+     "p_pass": 0.0008,
+     "p_worse": 0.8395,
+     "p_hold": 0.1597,
+     "mean_pages_to_pass": 20.0,
+     "mean_pages_to_worse": 42.2,
+     "mean_pages_any": 51.4
+    }
+   }
+  },
+  {
+   "ref": 0.9,
+   "phi": 0.3,
+   "truth": "boundary",
+   "cand": 0.84,
+   "arms": {
+    "a": {
+     "p_pass": 0.831,
+     "p_worse": 0.0,
+     "p_hold": 0.169,
+     "mean_pages_to_pass": 19.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 32.7
+    },
+    "a90": {
+     "p_pass": 0.2632,
+     "p_worse": 0.0,
+     "p_hold": 0.7368,
+     "mean_pages_to_pass": 30.9,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 81.8
+    },
+    "a1_30": {
+     "p_pass": 0.4385,
+     "p_worse": 0.0,
+     "p_hold": 0.5615,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.45,
+     "p_worse": 0.0,
+     "p_hold": 0.55,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0155,
+     "p_worse": 0.0568,
+     "p_hold": 0.9277,
+     "mean_pages_to_pass": 54.7,
+     "mean_pages_to_worse": 53.0,
+     "mean_pages_any": 96.6
+    },
+    "c": {
+     "p_pass": 0.0248,
+     "p_worse": 0.2722,
+     "p_hold": 0.703,
+     "mean_pages_to_pass": 54.4,
+     "mean_pages_to_worse": 47.9,
+     "mean_pages_any": 84.7
+    }
+   }
+  },
+  {
+   "ref": 0.9,
+   "phi": 0.3,
+   "truth": "tie",
+   "cand": 0.9,
+   "arms": {
+    "a": {
+     "p_pass": 0.9895,
+     "p_worse": 0.0,
+     "p_hold": 0.0105,
+     "mean_pages_to_pass": 14.6,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 15.5
+    },
+    "a90": {
+     "p_pass": 0.753,
+     "p_worse": 0.0,
+     "p_hold": 0.247,
+     "mean_pages_to_pass": 35.5,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 51.4
+    },
+    "a1_30": {
+     "p_pass": 0.792,
+     "p_worse": 0.0,
+     "p_hold": 0.208,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.9425,
+     "p_worse": 0.0,
+     "p_hold": 0.0575,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.1615,
+     "p_worse": 0.002,
+     "p_hold": 0.8365,
+     "mean_pages_to_pass": 61.1,
+     "mean_pages_to_worse": 47.0,
+     "mean_pages_any": 93.6
+    },
+    "c": {
+     "p_pass": 0.2437,
+     "p_worse": 0.0267,
+     "p_hold": 0.7295,
+     "mean_pages_to_pass": 62.9,
+     "mean_pages_to_worse": 34.0,
+     "mean_pages_any": 89.2
+    }
+   }
+  },
+  {
+   "ref": 0.9,
+   "phi": 0.3,
+   "truth": "worse",
+   "cand": 0.75,
+   "arms": {
+    "a": {
+     "p_pass": 0.3947,
+     "p_worse": 0.0,
+     "p_hold": 0.6053,
+     "mean_pages_to_pass": 15.3,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 66.6
+    },
+    "a90": {
+     "p_pass": 0.0418,
+     "p_worse": 0.0,
+     "p_hold": 0.9583,
+     "mean_pages_to_pass": 18.6,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 96.6
+    },
+    "a1_30": {
+     "p_pass": 0.1075,
+     "p_worse": 0.0,
+     "p_hold": 0.8925,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.0132,
+     "p_worse": 0.0,
+     "p_hold": 0.9868,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0005,
+     "p_worse": 0.6042,
+     "p_hold": 0.3952,
+     "mean_pages_to_pass": 31.0,
+     "mean_pages_to_worse": 52.2,
+     "mean_pages_any": 71.1
+    },
+    "c": {
+     "p_pass": 0.0005,
+     "p_worse": 0.8908,
+     "p_hold": 0.1088,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": 40.9,
+     "mean_pages_any": 47.3
+    }
+   }
+  },
+  {
+   "ref": 0.9,
+   "phi": 0.45,
+   "truth": "boundary",
+   "cand": 0.84,
+   "arms": {
+    "a": {
+     "p_pass": 0.8315,
+     "p_worse": 0.0,
+     "p_hold": 0.1685,
+     "mean_pages_to_pass": 17.9,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 31.7
+    },
+    "a90": {
+     "p_pass": 0.2735,
+     "p_worse": 0.0,
+     "p_hold": 0.7265,
+     "mean_pages_to_pass": 32.2,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 81.4
+    },
+    "a1_30": {
+     "p_pass": 0.4455,
+     "p_worse": 0.0,
+     "p_hold": 0.5545,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.4457,
+     "p_worse": 0.0,
+     "p_hold": 0.5543,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0073,
+     "p_worse": 0.0545,
+     "p_hold": 0.9383,
+     "mean_pages_to_pass": 61.8,
+     "mean_pages_to_worse": 58.9,
+     "mean_pages_any": 97.5
+    },
+    "c": {
+     "p_pass": 0.0173,
+     "p_worse": 0.2572,
+     "p_hold": 0.7255,
+     "mean_pages_to_pass": 61.7,
+     "mean_pages_to_worse": 49.4,
+     "mean_pages_any": 86.3
+    }
+   }
+  },
+  {
+   "ref": 0.9,
+   "phi": 0.45,
+   "truth": "tie",
+   "cand": 0.9,
+   "arms": {
+    "a": {
+     "p_pass": 0.9932,
+     "p_worse": 0.0,
+     "p_hold": 0.0068,
+     "mean_pages_to_pass": 14.1,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 14.7
+    },
+    "a90": {
+     "p_pass": 0.7945,
+     "p_worse": 0.0,
+     "p_hold": 0.2055,
+     "mean_pages_to_pass": 36.4,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 49.5
+    },
+    "a1_30": {
+     "p_pass": 0.8185,
+     "p_worse": 0.0,
+     "p_hold": 0.1815,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.9625,
+     "p_worse": 0.0,
+     "p_hold": 0.0375,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.1925,
+     "p_worse": 0.0003,
+     "p_hold": 0.8073,
+     "mean_pages_to_pass": 65.7,
+     "mean_pages_to_worse": 34.0,
+     "mean_pages_any": 93.4
+    },
+    "c": {
+     "p_pass": 0.282,
+     "p_worse": 0.016,
+     "p_hold": 0.702,
+     "mean_pages_to_pass": 65.6,
+     "mean_pages_to_worse": 39.2,
+     "mean_pages_any": 89.3
+    }
+   }
+  },
+  {
+   "ref": 0.9,
+   "phi": 0.45,
+   "truth": "worse",
+   "cand": 0.75,
+   "arms": {
+    "a": {
+     "p_pass": 0.3725,
+     "p_worse": 0.0,
+     "p_hold": 0.6275,
+     "mean_pages_to_pass": 14.2,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 68.1
+    },
+    "a90": {
+     "p_pass": 0.0283,
+     "p_worse": 0.0,
+     "p_hold": 0.9718,
+     "mean_pages_to_pass": 19.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 97.7
+    },
+    "a1_30": {
+     "p_pass": 0.0737,
+     "p_worse": 0.0,
+     "p_hold": 0.9263,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.0055,
+     "p_worse": 0.0,
+     "p_hold": 0.9945,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0,
+     "p_worse": 0.7185,
+     "p_hold": 0.2815,
+     "mean_pages_to_pass": null,
+     "mean_pages_to_worse": 53.9,
+     "mean_pages_any": 66.8
+    },
+    "c": {
+     "p_pass": 0.0005,
+     "p_worse": 0.9383,
+     "p_hold": 0.0613,
+     "mean_pages_to_pass": 45.0,
+     "mean_pages_to_worse": 40.3,
+     "mean_pages_any": 44.0
+    }
+   }
+  },
+  {
+   "ref": 0.8,
+   "phi": 0.0,
+   "truth": "boundary",
+   "cand": 0.74,
+   "arms": {
+    "a": {
+     "p_pass": 0.829,
+     "p_worse": 0.0,
+     "p_hold": 0.171,
+     "mean_pages_to_pass": 19.5,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 33.2
+    },
+    "a90": {
+     "p_pass": 0.2988,
+     "p_worse": 0.0,
+     "p_hold": 0.7012,
+     "mean_pages_to_pass": 28.9,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 78.8
+    },
+    "a1_30": {
+     "p_pass": 0.4763,
+     "p_worse": 0.0,
+     "p_hold": 0.5237,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.47,
+     "p_worse": 0.0,
+     "p_hold": 0.53,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0205,
+     "p_worse": 0.0617,
+     "p_hold": 0.9177,
+     "mean_pages_to_pass": 35.9,
+     "mean_pages_to_worse": 36.6,
+     "mean_pages_any": 94.8
+    },
+    "c": {
+     "p_pass": 0.0297,
+     "p_worse": 0.271,
+     "p_hold": 0.6992,
+     "mean_pages_to_pass": 45.6,
+     "mean_pages_to_worse": 44.8,
+     "mean_pages_any": 83.4
+    }
+   }
+  },
+  {
+   "ref": 0.8,
+   "phi": 0.0,
+   "truth": "tie",
+   "cand": 0.8,
+   "arms": {
+    "a": {
+     "p_pass": 0.9577,
+     "p_worse": 0.0,
+     "p_hold": 0.0423,
+     "mean_pages_to_pass": 17.8,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 21.3
+    },
+    "a90": {
+     "p_pass": 0.6048,
+     "p_worse": 0.0,
+     "p_hold": 0.3952,
+     "mean_pages_to_pass": 34.7,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 60.5
+    },
+    "a1_30": {
+     "p_pass": 0.6887,
+     "p_worse": 0.0,
+     "p_hold": 0.3113,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.835,
+     "p_worse": 0.0,
+     "p_hold": 0.165,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0943,
+     "p_worse": 0.0125,
+     "p_hold": 0.8932,
+     "mean_pages_to_pass": 50.6,
+     "mean_pages_to_worse": 31.3,
+     "mean_pages_any": 94.5
+    },
+    "c": {
+     "p_pass": 0.148,
+     "p_worse": 0.0838,
+     "p_hold": 0.7682,
+     "mean_pages_to_pass": 55.8,
+     "mean_pages_to_worse": 35.9,
+     "mean_pages_any": 88.1
+    }
+   }
+  },
+  {
+   "ref": 0.8,
+   "phi": 0.0,
+   "truth": "worse",
+   "cand": 0.65,
+   "arms": {
+    "a": {
+     "p_pass": 0.4933,
+     "p_worse": 0.0,
+     "p_hold": 0.5068,
+     "mean_pages_to_pass": 17.8,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 59.4
+    },
+    "a90": {
+     "p_pass": 0.0823,
+     "p_worse": 0.0,
+     "p_hold": 0.9177,
+     "mean_pages_to_pass": 19.7,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 93.4
+    },
+    "a1_30": {
+     "p_pass": 0.1865,
+     "p_worse": 0.0,
+     "p_hold": 0.8135,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.069,
+     "p_worse": 0.0,
+     "p_hold": 0.931,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.002,
+     "p_worse": 0.359,
+     "p_hold": 0.639,
+     "mean_pages_to_pass": 22.6,
+     "mean_pages_to_worse": 45.7,
+     "mean_pages_any": 80.3
+    },
+    "c": {
+     "p_pass": 0.002,
+     "p_worse": 0.7465,
+     "p_hold": 0.2515,
+     "mean_pages_to_pass": 26.2,
+     "mean_pages_to_worse": 43.4,
+     "mean_pages_any": 57.6
+    }
+   }
+  },
+  {
+   "ref": 0.8,
+   "phi": 0.13,
+   "truth": "boundary",
+   "cand": 0.74,
+   "arms": {
+    "a": {
+     "p_pass": 0.8195,
+     "p_worse": 0.0,
+     "p_hold": 0.1805,
+     "mean_pages_to_pass": 20.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 34.4
+    },
+    "a90": {
+     "p_pass": 0.2955,
+     "p_worse": 0.0,
+     "p_hold": 0.7045,
+     "mean_pages_to_pass": 30.5,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 79.5
+    },
+    "a1_30": {
+     "p_pass": 0.454,
+     "p_worse": 0.0,
+     "p_hold": 0.546,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.471,
+     "p_worse": 0.0,
+     "p_hold": 0.529,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.019,
+     "p_worse": 0.0703,
+     "p_hold": 0.9107,
+     "mean_pages_to_pass": 40.4,
+     "mean_pages_to_worse": 41.1,
+     "mean_pages_any": 94.7
+    },
+    "c": {
+     "p_pass": 0.0272,
+     "p_worse": 0.2797,
+     "p_hold": 0.693,
+     "mean_pages_to_pass": 42.8,
+     "mean_pages_to_worse": 44.4,
+     "mean_pages_any": 82.9
+    }
+   }
+  },
+  {
+   "ref": 0.8,
+   "phi": 0.13,
+   "truth": "tie",
+   "cand": 0.8,
+   "arms": {
+    "a": {
+     "p_pass": 0.9617,
+     "p_worse": 0.0,
+     "p_hold": 0.0383,
+     "mean_pages_to_pass": 17.8,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 21.0
+    },
+    "a90": {
+     "p_pass": 0.6115,
+     "p_worse": 0.0,
+     "p_hold": 0.3885,
+     "mean_pages_to_pass": 35.4,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 60.5
+    },
+    "a1_30": {
+     "p_pass": 0.69,
+     "p_worse": 0.0,
+     "p_hold": 0.31,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.8455,
+     "p_worse": 0.0,
+     "p_hold": 0.1545,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0995,
+     "p_worse": 0.0125,
+     "p_hold": 0.888,
+     "mean_pages_to_pass": 47.2,
+     "mean_pages_to_worse": 30.9,
+     "mean_pages_any": 93.9
+    },
+    "c": {
+     "p_pass": 0.1542,
+     "p_worse": 0.0808,
+     "p_hold": 0.765,
+     "mean_pages_to_pass": 53.6,
+     "mean_pages_to_worse": 36.2,
+     "mean_pages_any": 87.7
+    }
+   }
+  },
+  {
+   "ref": 0.8,
+   "phi": 0.13,
+   "truth": "worse",
+   "cand": 0.65,
+   "arms": {
+    "a": {
+     "p_pass": 0.4798,
+     "p_worse": 0.0,
+     "p_hold": 0.5202,
+     "mean_pages_to_pass": 17.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 60.2
+    },
+    "a90": {
+     "p_pass": 0.0678,
+     "p_worse": 0.0,
+     "p_hold": 0.9323,
+     "mean_pages_to_pass": 18.7,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 94.5
+    },
+    "a1_30": {
+     "p_pass": 0.1747,
+     "p_worse": 0.0,
+     "p_hold": 0.8253,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.0558,
+     "p_worse": 0.0,
+     "p_hold": 0.9443,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.001,
+     "p_worse": 0.381,
+     "p_hold": 0.618,
+     "mean_pages_to_pass": 29.2,
+     "mean_pages_to_worse": 47.0,
+     "mean_pages_any": 79.7
+    },
+    "c": {
+     "p_pass": 0.0013,
+     "p_worse": 0.7685,
+     "p_hold": 0.2302,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": 43.4,
+     "mean_pages_any": 56.5
+    }
+   }
+  },
+  {
+   "ref": 0.8,
+   "phi": 0.3,
+   "truth": "boundary",
+   "cand": 0.74,
+   "arms": {
+    "a": {
+     "p_pass": 0.8235,
+     "p_worse": 0.0,
+     "p_hold": 0.1765,
+     "mean_pages_to_pass": 19.8,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 33.9
+    },
+    "a90": {
+     "p_pass": 0.2938,
+     "p_worse": 0.0,
+     "p_hold": 0.7063,
+     "mean_pages_to_pass": 29.7,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 79.4
+    },
+    "a1_30": {
+     "p_pass": 0.4555,
+     "p_worse": 0.0,
+     "p_hold": 0.5445,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.4585,
+     "p_worse": 0.0,
+     "p_hold": 0.5415,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0147,
+     "p_worse": 0.0617,
+     "p_hold": 0.9235,
+     "mean_pages_to_pass": 41.0,
+     "mean_pages_to_worse": 44.3,
+     "mean_pages_any": 95.7
+    },
+    "c": {
+     "p_pass": 0.0288,
+     "p_worse": 0.2697,
+     "p_hold": 0.7015,
+     "mean_pages_to_pass": 44.6,
+     "mean_pages_to_worse": 44.8,
+     "mean_pages_any": 83.5
+    }
+   }
+  },
+  {
+   "ref": 0.8,
+   "phi": 0.3,
+   "truth": "tie",
+   "cand": 0.8,
+   "arms": {
+    "a": {
+     "p_pass": 0.9708,
+     "p_worse": 0.0,
+     "p_hold": 0.0292,
+     "mean_pages_to_pass": 17.3,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 19.7
+    },
+    "a90": {
+     "p_pass": 0.65,
+     "p_worse": 0.0,
+     "p_hold": 0.35,
+     "mean_pages_to_pass": 35.1,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 57.8
+    },
+    "a1_30": {
+     "p_pass": 0.7218,
+     "p_worse": 0.0,
+     "p_hold": 0.2782,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.881,
+     "p_worse": 0.0,
+     "p_hold": 0.119,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.1217,
+     "p_worse": 0.0073,
+     "p_hold": 0.871,
+     "mean_pages_to_pass": 53.0,
+     "mean_pages_to_worse": 37.1,
+     "mean_pages_any": 93.8
+    },
+    "c": {
+     "p_pass": 0.186,
+     "p_worse": 0.058,
+     "p_hold": 0.756,
+     "mean_pages_to_pass": 56.2,
+     "mean_pages_to_worse": 35.9,
+     "mean_pages_any": 88.1
+    }
+   }
+  },
+  {
+   "ref": 0.8,
+   "phi": 0.3,
+   "truth": "worse",
+   "cand": 0.65,
+   "arms": {
+    "a": {
+     "p_pass": 0.4333,
+     "p_worse": 0.0,
+     "p_hold": 0.5667,
+     "mean_pages_to_pass": 16.1,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 63.7
+    },
+    "a90": {
+     "p_pass": 0.064,
+     "p_worse": 0.0,
+     "p_hold": 0.936,
+     "mean_pages_to_pass": 17.9,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 94.7
+    },
+    "a1_30": {
+     "p_pass": 0.1462,
+     "p_worse": 0.0,
+     "p_hold": 0.8538,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.0315,
+     "p_worse": 0.0,
+     "p_hold": 0.9685,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0005,
+     "p_worse": 0.4562,
+     "p_hold": 0.5433,
+     "mean_pages_to_pass": 29.5,
+     "mean_pages_to_worse": 49.5,
+     "mean_pages_any": 76.9
+    },
+    "c": {
+     "p_pass": 0.0018,
+     "p_worse": 0.8203,
+     "p_hold": 0.178,
+     "mean_pages_to_pass": 35.7,
+     "mean_pages_to_worse": 43.3,
+     "mean_pages_any": 53.4
+    }
+   }
+  },
+  {
+   "ref": 0.8,
+   "phi": 0.45,
+   "truth": "boundary",
+   "cand": 0.74,
+   "arms": {
+    "a": {
+     "p_pass": 0.8215,
+     "p_worse": 0.0,
+     "p_hold": 0.1785,
+     "mean_pages_to_pass": 18.8,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 33.3
+    },
+    "a90": {
+     "p_pass": 0.2918,
+     "p_worse": 0.0,
+     "p_hold": 0.7083,
+     "mean_pages_to_pass": 30.9,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 79.9
+    },
+    "a1_30": {
+     "p_pass": 0.467,
+     "p_worse": 0.0,
+     "p_hold": 0.533,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.458,
+     "p_worse": 0.0,
+     "p_hold": 0.542,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0123,
+     "p_worse": 0.061,
+     "p_hold": 0.9267,
+     "mean_pages_to_pass": 45.8,
+     "mean_pages_to_worse": 50.7,
+     "mean_pages_any": 96.3
+    },
+    "c": {
+     "p_pass": 0.027,
+     "p_worse": 0.2747,
+     "p_hold": 0.6983,
+     "mean_pages_to_pass": 48.6,
+     "mean_pages_to_worse": 46.1,
+     "mean_pages_any": 83.8
+    }
+   }
+  },
+  {
+   "ref": 0.8,
+   "phi": 0.45,
+   "truth": "tie",
+   "cand": 0.8,
+   "arms": {
+    "a": {
+     "p_pass": 0.9802,
+     "p_worse": 0.0,
+     "p_hold": 0.0198,
+     "mean_pages_to_pass": 16.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 17.6
+    },
+    "a90": {
+     "p_pass": 0.7067,
+     "p_worse": 0.0,
+     "p_hold": 0.2933,
+     "mean_pages_to_pass": 35.1,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 54.2
+    },
+    "a1_30": {
+     "p_pass": 0.752,
+     "p_worse": 0.0,
+     "p_hold": 0.248,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.907,
+     "p_worse": 0.0,
+     "p_hold": 0.093,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.132,
+     "p_worse": 0.0043,
+     "p_hold": 0.8638,
+     "mean_pages_to_pass": 56.8,
+     "mean_pages_to_worse": 37.9,
+     "mean_pages_any": 94.0
+    },
+    "c": {
+     "p_pass": 0.2082,
+     "p_worse": 0.0437,
+     "p_hold": 0.748,
+     "mean_pages_to_pass": 60.4,
+     "mean_pages_to_worse": 38.9,
+     "mean_pages_any": 89.1
+    }
+   }
+  },
+  {
+   "ref": 0.8,
+   "phi": 0.45,
+   "truth": "worse",
+   "cand": 0.65,
+   "arms": {
+    "a": {
+     "p_pass": 0.4228,
+     "p_worse": 0.0,
+     "p_hold": 0.5773,
+     "mean_pages_to_pass": 15.2,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 64.2
+    },
+    "a90": {
+     "p_pass": 0.042,
+     "p_worse": 0.0,
+     "p_hold": 0.958,
+     "mean_pages_to_pass": 18.3,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 96.6
+    },
+    "a1_30": {
+     "p_pass": 0.114,
+     "p_worse": 0.0,
+     "p_hold": 0.886,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.0198,
+     "p_worse": 0.0,
+     "p_hold": 0.9802,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0,
+     "p_worse": 0.5605,
+     "p_hold": 0.4395,
+     "mean_pages_to_pass": null,
+     "mean_pages_to_worse": 51.6,
+     "mean_pages_any": 72.9
+    },
+    "c": {
+     "p_pass": 0.0,
+     "p_worse": 0.867,
+     "p_hold": 0.133,
+     "mean_pages_to_pass": null,
+     "mean_pages_to_worse": 42.2,
+     "mean_pages_any": 49.9
+    }
+   }
+  },
+  {
+   "ref": 0.7,
+   "phi": 0.0,
+   "truth": "boundary",
+   "cand": 0.64,
+   "arms": {
+    "a": {
+     "p_pass": 0.8153,
+     "p_worse": 0.0,
+     "p_hold": 0.1847,
+     "mean_pages_to_pass": 19.9,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 34.7
+    },
+    "a90": {
+     "p_pass": 0.2858,
+     "p_worse": 0.0,
+     "p_hold": 0.7143,
+     "mean_pages_to_pass": 30.1,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 80.0
+    },
+    "a1_30": {
+     "p_pass": 0.4615,
+     "p_worse": 0.0,
+     "p_hold": 0.5385,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.4635,
+     "p_worse": 0.0,
+     "p_hold": 0.5365,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.02,
+     "p_worse": 0.064,
+     "p_hold": 0.916,
+     "mean_pages_to_pass": 34.7,
+     "mean_pages_to_worse": 32.2,
+     "mean_pages_any": 94.4
+    },
+    "c": {
+     "p_pass": 0.0307,
+     "p_worse": 0.2868,
+     "p_hold": 0.6825,
+     "mean_pages_to_pass": 47.4,
+     "mean_pages_to_worse": 43.9,
+     "mean_pages_any": 82.3
+    }
+   }
+  },
+  {
+   "ref": 0.7,
+   "phi": 0.0,
+   "truth": "tie",
+   "cand": 0.7,
+   "arms": {
+    "a": {
+     "p_pass": 0.947,
+     "p_worse": 0.0,
+     "p_hold": 0.053,
+     "mean_pages_to_pass": 18.3,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 22.6
+    },
+    "a90": {
+     "p_pass": 0.5505,
+     "p_worse": 0.0,
+     "p_hold": 0.4495,
+     "mean_pages_to_pass": 35.2,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 64.4
+    },
+    "a1_30": {
+     "p_pass": 0.651,
+     "p_worse": 0.0,
+     "p_hold": 0.349,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.7987,
+     "p_worse": 0.0,
+     "p_hold": 0.2013,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0843,
+     "p_worse": 0.0208,
+     "p_hold": 0.895,
+     "mean_pages_to_pass": 44.6,
+     "mean_pages_to_worse": 27.7,
+     "mean_pages_any": 93.8
+    },
+    "c": {
+     "p_pass": 0.1405,
+     "p_worse": 0.099,
+     "p_hold": 0.7605,
+     "mean_pages_to_pass": 53.3,
+     "mean_pages_to_worse": 38.7,
+     "mean_pages_any": 87.4
+    }
+   }
+  },
+  {
+   "ref": 0.7,
+   "phi": 0.0,
+   "truth": "worse",
+   "cand": 0.55,
+   "arms": {
+    "a": {
+     "p_pass": 0.522,
+     "p_worse": 0.0,
+     "p_hold": 0.478,
+     "mean_pages_to_pass": 17.5,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 56.9
+    },
+    "a90": {
+     "p_pass": 0.0843,
+     "p_worse": 0.0,
+     "p_hold": 0.9157,
+     "mean_pages_to_pass": 18.9,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 93.2
+    },
+    "a1_30": {
+     "p_pass": 0.1988,
+     "p_worse": 0.0,
+     "p_hold": 0.8013,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.073,
+     "p_worse": 0.0,
+     "p_hold": 0.927,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0032,
+     "p_worse": 0.3202,
+     "p_hold": 0.6765,
+     "mean_pages_to_pass": 24.7,
+     "mean_pages_to_worse": 44.0,
+     "mean_pages_any": 81.8
+    },
+    "c": {
+     "p_pass": 0.003,
+     "p_worse": 0.7188,
+     "p_hold": 0.2782,
+     "mean_pages_to_pass": 28.3,
+     "mean_pages_to_worse": 43.7,
+     "mean_pages_any": 59.3
+    }
+   }
+  },
+  {
+   "ref": 0.7,
+   "phi": 0.13,
+   "truth": "boundary",
+   "cand": 0.64,
+   "arms": {
+    "a": {
+     "p_pass": 0.827,
+     "p_worse": 0.0,
+     "p_hold": 0.173,
+     "mean_pages_to_pass": 19.7,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 33.6
+    },
+    "a90": {
+     "p_pass": 0.2895,
+     "p_worse": 0.0,
+     "p_hold": 0.7105,
+     "mean_pages_to_pass": 30.7,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 79.9
+    },
+    "a1_30": {
+     "p_pass": 0.4595,
+     "p_worse": 0.0,
+     "p_hold": 0.5405,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.4657,
+     "p_worse": 0.0,
+     "p_hold": 0.5343,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0195,
+     "p_worse": 0.0663,
+     "p_hold": 0.9143,
+     "mean_pages_to_pass": 32.7,
+     "mean_pages_to_worse": 38.1,
+     "mean_pages_any": 94.6
+    },
+    "c": {
+     "p_pass": 0.0315,
+     "p_worse": 0.2772,
+     "p_hold": 0.6912,
+     "mean_pages_to_pass": 44.1,
+     "mean_pages_to_worse": 44.4,
+     "mean_pages_any": 82.8
+    }
+   }
+  },
+  {
+   "ref": 0.7,
+   "phi": 0.13,
+   "truth": "tie",
+   "cand": 0.7,
+   "arms": {
+    "a": {
+     "p_pass": 0.9513,
+     "p_worse": 0.0,
+     "p_hold": 0.0487,
+     "mean_pages_to_pass": 18.4,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 22.3
+    },
+    "a90": {
+     "p_pass": 0.575,
+     "p_worse": 0.0,
+     "p_hold": 0.425,
+     "mean_pages_to_pass": 35.3,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 62.8
+    },
+    "a1_30": {
+     "p_pass": 0.6673,
+     "p_worse": 0.0,
+     "p_hold": 0.3327,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.8153,
+     "p_worse": 0.0,
+     "p_hold": 0.1847,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0835,
+     "p_worse": 0.017,
+     "p_hold": 0.8995,
+     "mean_pages_to_pass": 48.4,
+     "mean_pages_to_worse": 26.0,
+     "mean_pages_any": 94.4
+    },
+    "c": {
+     "p_pass": 0.1353,
+     "p_worse": 0.1,
+     "p_hold": 0.7648,
+     "mean_pages_to_pass": 56.5,
+     "mean_pages_to_worse": 38.3,
+     "mean_pages_any": 88.0
+    }
+   }
+  },
+  {
+   "ref": 0.7,
+   "phi": 0.13,
+   "truth": "worse",
+   "cand": 0.55,
+   "arms": {
+    "a": {
+     "p_pass": 0.5052,
+     "p_worse": 0.0,
+     "p_hold": 0.4948,
+     "mean_pages_to_pass": 17.4,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 58.3
+    },
+    "a90": {
+     "p_pass": 0.0858,
+     "p_worse": 0.0,
+     "p_hold": 0.9143,
+     "mean_pages_to_pass": 19.6,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 93.1
+    },
+    "a1_30": {
+     "p_pass": 0.1985,
+     "p_worse": 0.0,
+     "p_hold": 0.8015,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.066,
+     "p_worse": 0.0,
+     "p_hold": 0.934,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0027,
+     "p_worse": 0.3365,
+     "p_hold": 0.6607,
+     "mean_pages_to_pass": 23.6,
+     "mean_pages_to_worse": 45.3,
+     "mean_pages_any": 81.4
+    },
+    "c": {
+     "p_pass": 0.004,
+     "p_worse": 0.724,
+     "p_hold": 0.272,
+     "mean_pages_to_pass": 29.4,
+     "mean_pages_to_worse": 44.0,
+     "mean_pages_any": 59.2
+    }
+   }
+  },
+  {
+   "ref": 0.7,
+   "phi": 0.3,
+   "truth": "boundary",
+   "cand": 0.64,
+   "arms": {
+    "a": {
+     "p_pass": 0.813,
+     "p_worse": 0.0,
+     "p_hold": 0.187,
+     "mean_pages_to_pass": 19.6,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 34.6
+    },
+    "a90": {
+     "p_pass": 0.2943,
+     "p_worse": 0.0,
+     "p_hold": 0.7057,
+     "mean_pages_to_pass": 31.1,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 79.7
+    },
+    "a1_30": {
+     "p_pass": 0.4602,
+     "p_worse": 0.0,
+     "p_hold": 0.5397,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.456,
+     "p_worse": 0.0,
+     "p_hold": 0.544,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0173,
+     "p_worse": 0.065,
+     "p_hold": 0.9177,
+     "mean_pages_to_pass": 39.5,
+     "mean_pages_to_worse": 40.1,
+     "mean_pages_any": 95.1
+    },
+    "c": {
+     "p_pass": 0.0265,
+     "p_worse": 0.2915,
+     "p_hold": 0.682,
+     "mean_pages_to_pass": 46.7,
+     "mean_pages_to_worse": 45.3,
+     "mean_pages_any": 82.6
+    }
+   }
+  },
+  {
+   "ref": 0.7,
+   "phi": 0.3,
+   "truth": "tie",
+   "cand": 0.7,
+   "arms": {
+    "a": {
+     "p_pass": 0.9663,
+     "p_worse": 0.0,
+     "p_hold": 0.0337,
+     "mean_pages_to_pass": 17.6,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 20.4
+    },
+    "a90": {
+     "p_pass": 0.6195,
+     "p_worse": 0.0,
+     "p_hold": 0.3805,
+     "mean_pages_to_pass": 35.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 59.7
+    },
+    "a1_30": {
+     "p_pass": 0.7033,
+     "p_worse": 0.0,
+     "p_hold": 0.2967,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.851,
+     "p_worse": 0.0,
+     "p_hold": 0.149,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0983,
+     "p_worse": 0.012,
+     "p_hold": 0.8898,
+     "mean_pages_to_pass": 49.5,
+     "mean_pages_to_worse": 30.3,
+     "mean_pages_any": 94.2
+    },
+    "c": {
+     "p_pass": 0.1512,
+     "p_worse": 0.0772,
+     "p_hold": 0.7715,
+     "mean_pages_to_pass": 55.5,
+     "mean_pages_to_worse": 36.3,
+     "mean_pages_any": 88.4
+    }
+   }
+  },
+  {
+   "ref": 0.7,
+   "phi": 0.3,
+   "truth": "worse",
+   "cand": 0.55,
+   "arms": {
+    "a": {
+     "p_pass": 0.4715,
+     "p_worse": 0.0,
+     "p_hold": 0.5285,
+     "mean_pages_to_pass": 16.5,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 60.6
+    },
+    "a90": {
+     "p_pass": 0.0663,
+     "p_worse": 0.0,
+     "p_hold": 0.9337,
+     "mean_pages_to_pass": 18.6,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 94.6
+    },
+    "a1_30": {
+     "p_pass": 0.1688,
+     "p_worse": 0.0,
+     "p_hold": 0.8313,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.0425,
+     "p_worse": 0.0,
+     "p_hold": 0.9575,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0013,
+     "p_worse": 0.4022,
+     "p_hold": 0.5965,
+     "mean_pages_to_pass": 22.0,
+     "mean_pages_to_worse": 47.6,
+     "mean_pages_any": 78.8
+    },
+    "c": {
+     "p_pass": 0.0022,
+     "p_worse": 0.7905,
+     "p_hold": 0.2073,
+     "mean_pages_to_pass": 26.7,
+     "mean_pages_to_worse": 44.2,
+     "mean_pages_any": 55.7
+    }
+   }
+  },
+  {
+   "ref": 0.7,
+   "phi": 0.45,
+   "truth": "boundary",
+   "cand": 0.64,
+   "arms": {
+    "a": {
+     "p_pass": 0.8155,
+     "p_worse": 0.0,
+     "p_hold": 0.1845,
+     "mean_pages_to_pass": 19.1,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 34.1
+    },
+    "a90": {
+     "p_pass": 0.283,
+     "p_worse": 0.0,
+     "p_hold": 0.717,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 80.2
+    },
+    "a1_30": {
+     "p_pass": 0.4585,
+     "p_worse": 0.0,
+     "p_hold": 0.5415,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.4467,
+     "p_worse": 0.0,
+     "p_hold": 0.5533,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.014,
+     "p_worse": 0.0683,
+     "p_hold": 0.9177,
+     "mean_pages_to_pass": 47.3,
+     "mean_pages_to_worse": 44.7,
+     "mean_pages_any": 95.5
+    },
+    "c": {
+     "p_pass": 0.0235,
+     "p_worse": 0.2818,
+     "p_hold": 0.6947,
+     "mean_pages_to_pass": 47.0,
+     "mean_pages_to_worse": 44.9,
+     "mean_pages_any": 83.2
+    }
+   }
+  },
+  {
+   "ref": 0.7,
+   "phi": 0.45,
+   "truth": "tie",
+   "cand": 0.7,
+   "arms": {
+    "a": {
+     "p_pass": 0.9705,
+     "p_worse": 0.0,
+     "p_hold": 0.0295,
+     "mean_pages_to_pass": 16.8,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 19.3
+    },
+    "a90": {
+     "p_pass": 0.6465,
+     "p_worse": 0.0,
+     "p_hold": 0.3535,
+     "mean_pages_to_pass": 34.9,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 57.9
+    },
+    "a1_30": {
+     "p_pass": 0.7153,
+     "p_worse": 0.0,
+     "p_hold": 0.2847,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.8762,
+     "p_worse": 0.0,
+     "p_hold": 0.1238,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.1133,
+     "p_worse": 0.0095,
+     "p_hold": 0.8772,
+     "mean_pages_to_pass": 53.1,
+     "mean_pages_to_worse": 29.6,
+     "mean_pages_any": 94.0
+    },
+    "c": {
+     "p_pass": 0.1722,
+     "p_worse": 0.0673,
+     "p_hold": 0.7605,
+     "mean_pages_to_pass": 57.6,
+     "mean_pages_to_worse": 36.8,
+     "mean_pages_any": 88.4
+    }
+   }
+  },
+  {
+   "ref": 0.7,
+   "phi": 0.45,
+   "truth": "worse",
+   "cand": 0.55,
+   "arms": {
+    "a": {
+     "p_pass": 0.4333,
+     "p_worse": 0.0,
+     "p_hold": 0.5667,
+     "mean_pages_to_pass": 16.3,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 63.7
+    },
+    "a90": {
+     "p_pass": 0.0542,
+     "p_worse": 0.0,
+     "p_hold": 0.9457,
+     "mean_pages_to_pass": 18.7,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 95.6
+    },
+    "a1_30": {
+     "p_pass": 0.1333,
+     "p_worse": 0.0,
+     "p_hold": 0.8668,
+     "mean_pages_to_pass": 30.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 30.0
+    },
+    "a1_100": {
+     "p_pass": 0.023,
+     "p_worse": 0.0,
+     "p_hold": 0.977,
+     "mean_pages_to_pass": 100.0,
+     "mean_pages_to_worse": null,
+     "mean_pages_any": 100.0
+    },
+    "b": {
+     "p_pass": 0.0003,
+     "p_worse": 0.4875,
+     "p_hold": 0.5122,
+     "mean_pages_to_pass": 23.0,
+     "mean_pages_to_worse": 50.7,
+     "mean_pages_any": 75.9
+    },
+    "c": {
+     "p_pass": 0.0005,
+     "p_worse": 0.8273,
+     "p_hold": 0.1723,
+     "mean_pages_to_pass": 20.0,
+     "mean_pages_to_worse": 42.8,
+     "mean_pages_any": 52.6
+    }
+   }
+  }
+ ]
+}

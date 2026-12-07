@@ -1,0 +1,26 @@
+{
+ "question": "route",
+ "issue": "v3#743",
+ "stage": "ocr",
+ "languages": [
+  "Hebrew",
+  "Aramaic"
+ ],
+ "baseline": "Z",
+ "arms": [
+  "Z"
+ ],
+ "batch": {
+  "pages_per_call": 1,
+  "tested": null
+ },
+ "noise_floor": {
+  "repeat_kind": "repeat",
+  "from": "scripts/eval/route-judge-6740/results/talmud-print-zoned-736/paired-score.json"
+ },
+ "feeds": "decision",
+ "router_evidence": "none \u2014 whole-book zoned Opus reads (claude -p) of four Talmud prints; not a lane route, no Hebrew print cell is bound",
+ "waive": {
+  "R1": "whole books by design (v3#743 brief): the sample is 1 page in 15 of each book, so a book contributes many pages; by-book intervals are reported beside the pooled k/n"
+ }
+}

@@ -52,8 +52,10 @@ import {
   pageBreakVariant,
   dropLeafSeamBreaches,
   isEnglishBook,
+  facingEditionLeaf,
   seamGuardOn,
 } from '../lib/translate-core.mjs';
+import { hasPublishedFacingTranslation } from '../lib/facing-translation.mjs';
 import { leafSeamsPreserved } from '../lib/leaf-break.mjs';
 import { checkWrittenText } from '../lib/write-text-guard.mjs';
 import { isTruncatedCandidate } from '../lib/truncated-response.mjs';
@@ -751,6 +753,13 @@ const preGateRefusals = {};
 // ── Process one book (sequential batches for context) ──
 async function processBook(db, book, job, globalCounter, deadline) {
   const label = (book.title || book.id).substring(0, 50);
+  // A facing-page edition (#1256): the flag is read before the pages, because its leaves are dropped below and the
+  // per-run cap must not fill with them (an empty list marks the book translate_complete). The book projections here
+  // leave the flag out, so it is read once.
+  if (!('facing_translation' in book)) {
+    book.facing_translation = (await db.collection('books').findOne({ id: book.id }, { projection: { _id: 0, facing_translation: 1 } }))?.facing_translation;
+  }
+  const facingBook = hasPublishedFacingTranslation(book);
   const pages = await db.collection('pages')
     .find({
       book_id: book.id,
@@ -773,8 +782,19 @@ async function processBook(db, book, job, globalCounter, deadline) {
     })
     .sort({ page_number: 1 })
     .project({ id: 1, page_number: 1, 'ocr.data': 1, 'ocr.updated_at': 1, page_type: 1 })
-    .limit(200) // Cap per book per run — large books don't monopolize a worker slot
+    .limit(facingBook ? 0 : 200) // Cap per book per run — large books don't monopolize a worker slot (none on a facing edition, #1256: most of its pages are dropped below)
     .toArray();
+
+  // ── A facing-page edition's leaves (#1256) ──
+  // A Loeb flagged books.facing_translation prints its English on the leaf beside the original, and an English leaf
+  // serves its own transcription: no stored English is written for either (translate-core facingEditionLeaf, the rule
+  // the split swap admits these books by).
+  const facingLeaves = pages.filter(p => facingEditionLeaf(book, p));
+  if (facingLeaves.length > 0) {
+    const ids = new Set(facingLeaves.map(p => p.id));
+    pages.splice(0, pages.length, ...pages.filter(p => !ids.has(p.id)));
+    console.log(`  [${label}] FACING EDITION: ${facingLeaves.length} leaf/leaves left untranslated, the printed English faces the original (#1256)`);
+  }
 
   // ── Detect blank pages missing page_type (pre-pipeline OCR) ──
   // Some older OCR outputs have <lang>None</lang> or "Blank page" in meta but never set page_type.

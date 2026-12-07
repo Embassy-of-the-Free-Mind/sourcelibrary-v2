@@ -1,0 +1,39 @@
+{
+ "generated_at": "2026-12-04",
+ "judge": "claude-opus-5-5 (claude -p), blind, one output a call, page image attached",
+ "prereg": "scripts/eval/latin-flash3-1821/PREREG.md",
+ "look": "look 2 (175 books)",
+ "cells": {
+  "latin-flash3": {
+   "lang": "Latin",
+   "task": "ocr",
+   "routes": {
+    "3flash": {
+     "accept": "144/175",
+     "wrong_text": "20/175",
+     "fidelity_mean": 4.13
+    },
+    "3flash>opus": {
+     "accept": "174/174",
+     "wrong_text": "0/175",
+     "fidelity_mean": 4.69,
+     "no_output": 1,
+     "accept_prereg": "174/175"
+    },
+    "agy-h4-low@4-read": {
+     "accept": "165/175",
+     "wrong_text": "6/175",
+     "fidelity_mean": 4.57
+    },
+    "3flash>agy-h4-low": {
+     "accept": "159/174",
+     "wrong_text": "9/175",
+     "fidelity_mean": 4.34,
+     "no_output": 1,
+     "accept_prereg": "159/175"
+    }
+   }
+  }
+ },
+ "note": "accept = judged pages (lane_judge_verdicts rows). no_output: the corrector answered CONTAIN on page 6a357eda2aadc65cf0908139, whose stored text is another leaf's (both correctors, rightly); the preregistered analysis counts it as not accepted (accept_prereg)."
+}

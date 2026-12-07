@@ -1,0 +1,16 @@
+<scan-quality>good</scan-quality>
+<language>Literary Chinese (hanmun)</language>
+<script>printed</script>
+<page-type>text</page-type>
+<warning>The fold strip at the left edge is cut off and cannot be read, so no header or leaf number is given. The printed form of some characters is ambiguous. In column 2 the character after 射摩 looks like 白 and is transcribed that way, though the sense would be 曰. 尒 is a variant of 爾.</warning>
+厥以人祭纛常取阿嗻部落用之射摩即斬阿嗻
+至暮還海神女報射摩白尒手斬人血氣腥穢因
+緣絕矣
+突厥事祆神无祠廟刻氈爲形盛於皮袋行動之
+處以脂酥塗之或繫之竿上四時祀之
+堅昆部落非狼種其先所生之窟在曲漫山北自
+謂上代有神与牸牛交於此窟其人髮黃目綠赤
+髭髯其髭髯俱黑者漢將李陵及其兵衆之胤也
+西屠俗染齒令黑
+獠在牂牁其婦人七月生子死則豎棺埋之
+<vocab>突厥, 纛, 阿嗻, 射摩, 海神女, 祆神, 祠廟, 氈, 堅昆, 狼種, 曲漫山, 牸牛, 李陵, 西屠, 染齒, 獠, 牂牁, 豎棺</vocab>

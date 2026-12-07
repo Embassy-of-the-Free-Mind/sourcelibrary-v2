@@ -11,6 +11,7 @@
  */
 
 import { iiifFullSizeUrl } from '../../lib/iiif-utils.mjs';
+import { fetchMindingErara } from '../../lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 /**
  * Ensure indexes on the iiif_manifests collection. Call once at startup.
@@ -247,7 +248,7 @@ export async function fetchAndStoreManifest(db, opts) {
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), timeoutMs);
       try {
-        res = await fetch(manifest_url, {
+        res = await fetchMindingErara(manifest_url, {
           headers: { 'User-Agent': USER_AGENT, Accept: 'application/json, application/ld+json' },
           signal: ctrl.signal,
         });

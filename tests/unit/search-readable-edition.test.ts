@@ -2,10 +2,12 @@ import { describe, it, expect } from 'vitest';
 import type { Db } from 'mongodb';
 import { collapseByWork } from '@/lib/search/work-grouping';
 import {
+  catalogReadabilitySource,
   fetchTranslatedEditions,
   namesOneVolume,
   pickTranslatedEdition,
   readabilityTier,
+  readableTakesRow,
   TIER_IMAGES_ONLY,
   TIER_PARTLY_TRANSLATED,
   TIER_READABLE,
@@ -241,5 +243,33 @@ describe('fetchTranslatedEditions', () => {
       collection() { throw new Error('no query expected'); },
     } as unknown as Db;
     await expect(fetchTranslatedEditions(exploding, [{ bookId: 'row-1', workId: null }])).resolves.toEqual(new Map());
+  });
+});
+
+// #1755: the unified lane takes the same rule, and reads the rung off the
+// catalogue's flat columns.
+describe('readableTakesRow (shared by /api/search and the unified lane)', () => {
+  const r = (tier: number | undefined, title = 'Opera') => ({ tier, title });
+  it('a strictly more readable sibling, no worse on the source rungs, takes the row', () => {
+    expect(readableTakesRow(r(TIER_READABLE), r(TIER_TEXT_ONLY), 0)).toBe(true);
+    expect(readableTakesRow(r(TIER_READABLE), r(TIER_TEXT_ONLY), -1)).toBe(true);
+  });
+  it('abstains on a weaker match, an equal tier, an unknown tier, or one volume for the whole', () => {
+    expect(readableTakesRow(r(TIER_READABLE), r(TIER_TEXT_ONLY), 1)).toBe(false);
+    expect(readableTakesRow(r(TIER_READABLE), r(TIER_READABLE), 0)).toBe(false);
+    expect(readableTakesRow(r(undefined), r(TIER_TEXT_ONLY), 0)).toBe(false);
+    expect(readableTakesRow(r(TIER_READABLE, 'Opera, Tomus II'), r(TIER_TEXT_ONLY, 'Opera'), 0)).toBe(false);
+    expect(readableTakesRow(r(TIER_READABLE, 'Opera, Tomus II'), r(TIER_TEXT_ONLY, 'Opera, Tomus I'), 0)).toBe(true);
+  });
+});
+
+describe('catalogReadabilitySource', () => {
+  it('tiers a catalogue row exactly as the Mongo book it mirrors', () => {
+    expect(readabilityTier(catalogReadabilitySource({ translation_rung: 'complete' }))).toBe(TIER_READABLE);
+    expect(readabilityTier(catalogReadabilitySource({ translation_rung: 'transcribed', english_original: true }))).toBe(TIER_READABLE);
+    expect(readabilityTier(catalogReadabilitySource({ translation_rung: 'transcribing' }))).toBe(TIER_TEXT_ONLY);
+    // Unstamped: the counters, at the rung's own bar.
+    expect(readabilityTier(catalogReadabilitySource({ translation_rung: null, pages_count: 10, pages_translated: 9 }))).toBe(TIER_READABLE);
+    expect(readabilityTier(catalogReadabilitySource({ translation_rung: null, pages_count: 10, pages_translated: 0 }))).toBe(TIER_IMAGES_ONLY);
   });
 });

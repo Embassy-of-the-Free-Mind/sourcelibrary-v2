@@ -1,0 +1,1565 @@
+{
+ "seed": "greek-ms-opus-test-1026",
+ "rule": "Greek (language/original_language) books, manuscriptReason, not Clm/Cgm, pipeline_auto.status held, hold not manifest-only-lazy-pages and not a containment hold; pages with empty ocr.data and an R2 image; interior (10%-90% of the book), page_class (where present) not a non-Greek script or blank/image; candidates screened by eye for a text page",
+ "books": 130,
+ "books_with_unread": 119,
+ "pages": 54634,
+ "unread_pages": 38610,
+ "frame_pages": 30417,
+ "frame_books": 118,
+ "byBook": {
+  "6ac50302eefc6804b9d7afd0": {
+   "title": "IOAN.CASELII Ad illustrissimum principem, Dn. BOGISLAVM, Bogislai F. ducem Pomeranie &c. PARAINESIS.",
+   "published": "1599",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 5,
+   "unread": 5,
+   "classes": {
+    "?/?/?/?": 5
+   }
+  },
+  "6ac513e50749a01cb81bfb41": {
+   "title": "DIŌNOS TU CHRYSOSTOMU Peri logu askēseōs",
+   "published": "1589",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 9,
+   "unread": 9,
+   "classes": {
+    "?/?/?/?": 9
+   }
+  },
+  "6ac53292ed10b8de50a22fbd": {
+   "title": "Threni Super Obitum luctuosissimum Viri Excellentißimi, Clarißimi atq[ue] Doctißimi Dn. M. Joh. Matthiae Schneuberi, p. t. Poêseos Professoris &amp; Gymnasiarchae Fidelissimi, nostri Praeceptoris &amp; Visitatoris dignissimi",
+   "published": "1665",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 13,
+   "unread": 13,
+   "classes": {
+    "?/?/?/?": 13
+   }
+  },
+  "6ac52d51ed10b8de509f0095": {
+   "title": "Akrostichis In Nvptias Illvstrissimi, Et Virtvte, Maiorvmqve Insignibvs Ornatissimi Principis Ac Domini, D. Friderici, Dei gratia Comitis Palatini Rheni, Ducis Bauariae, Sacri Imperij Romani archidapiferi &amp; Electoris: Et generosae Dominae, D. Ameleiae à Nouaquila, ex inclida familia Comitum de Moers, Matronae omni pietatis genere excellentis",
+   "published": "1569",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 13,
+   "unread": 13,
+   "classes": {
+    "?/?/?/?": 13
+   }
+  },
+  "6ac52c73ed10b8de509e7bd5": {
+   "title": "VITVPERATIO PHILOSOPHIAE ex Gorgia Platonis",
+   "published": "1587",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 15,
+   "unread": 15,
+   "classes": {
+    "?/?/?/?": 15
+   }
+  },
+  "6ac52e1eed10b8de509f5fa5": {
+   "title": "Carmen gratulatorium: In Honorem Reverendi Viri, Pietate, Ervditione, Atqve Omni Virtvtvm Genere, Ornatissimi, Domini Petri Patientis, Ecclesiarvm in inferiori Palatinatu Electorali Superattendentis generalis vigilantissimi, &amp;c.: Cum ei gradus Doctoratus decerneretur in inclyta Academia Heydelbergensi",
+   "published": "1582",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 15,
+   "unread": 15,
+   "classes": {
+    "?/?/?/?": 15
+   }
+  },
+  "6ac51d99ed10b8de5096c48d": {
+   "title": "Joannis Heumanni Professoris Lugdunensis Proloquium De Sacræ Scripturæ Lectione Graeco Sermone Vulgari Conscriptum: =",
+   "published": "1746",
+   "provider": "heidelberg",
+   "visible": true,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 17,
+   "unread": 17,
+   "classes": {
+    "?/?/?/?": 17
+   }
+  },
+  "6ac50300eefc6804b9d7afbc": {
+   "title": "IŌ.KASĒLIU PROS CHRISTIANON BELLINON.epistolē.",
+   "published": "1599",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 17,
+   "unread": 17,
+   "classes": {
+    "?/?/?/?": 17
+   }
+  },
+  "6ac52c32ed10b8de509e669d": {
+   "title": "Carmina Paregorica Ad clariss. Virum Casparem Pevcervm [Peucerum], immaturo obitu filij Casparis Med. doctoris maerentem",
+   "published": "1587",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 18,
+   "unread": 18,
+   "classes": {
+    "?/?/?/?": 18
+   }
+  },
+  "6ac5194b0749a01cb81e5063": {
+   "title": "ORATIO, De vita, studiis, moribus, & morte, reverendissimi & clarissi-mi Domini D. Davidis Chytraei, Viri incomparabilis, de ecclesia Chri-stiana praeclare meriti, [et]c.: Recitata in Academia Rostochiensi, pridie Cal. Iul. postridie exequiarum ispsius",
+   "published": "1600",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 29,
+   "unread": 29,
+   "classes": {
+    "?/?/?/?": 29
+   }
+  },
+  "6ac53295ed10b8de50a22fdd": {
+   "title": "Epicedia Beatis Manibus Sacra Viri Excellentißimi &amp; Praeclarißimi Dn. M. Joh. Matthiae Schneuberi, P. L. C. Poesios In Academia Argentoratensi Professoris Publ. &amp; Gymnasiarchae meritissimi: quem Deus ex hoc aerumnarum ... agentem aetatis annum 52. die 26. Decembr. Anni 1665.",
+   "published": "1665",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 29,
+   "unread": 29,
+   "classes": {
+    "?/?/?/?": 29
+   }
+  },
+  "6ac52c84ed10b8de509e89d9": {
+   "title": "PLVTAR/CHU TU CHAI/RŌNEŌS SYNGRAMMA PERI TĒS EUTHYMIAS",
+   "published": "1570",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 41,
+   "unread": 41,
+   "classes": {
+    "?/?/?/?": 41
+   }
+  },
+  "6ac53257ed10b8de50a21e96": {
+   "title": "Epithalamion Illvstrissimo Principi Ac Domino, Domino Iohanni Casimiro, Pa=latino Rheni, Dvci Bavariæ, Co-miti Simerensi &amp; Spanheimensi, [et]c. &amp; Illustrissimæ Principi ac Dominæ, Dominæ Elisabetæ, Illustrißimi Principis ac Domini, Domini Avgvsti, Ducis Saxo-niæ, Sacri Romani Imperij Electoris &amp; Archi-marschalli [et]c. filiæ, virgini pudiciss.",
+   "published": "1570",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 45,
+   "unread": 45,
+   "classes": {
+    "?/?/?/?": 45
+   }
+  },
+  "6ade4564f91cf4c2bc75a49f": {
+   "title": "Prophezeiungen über Konstantinopel; Ms. graec. fol. 62",
+   "published": "Unknown",
+   "provider": "sbb",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10b",
+   "pages": 49,
+   "unread": 49,
+   "classes": {
+    "?/?/?/?": 49
+   }
+  },
+  "6ac5132b0749a01cb81baced": {
+   "title": "Aeide Mousa moi file (Universität Heidelberg, Musikwissenschaftliches Seminar, Th Nat 27)",
+   "published": "Unknown",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 51,
+   "unread": 51,
+   "classes": {
+    "?/?/?/?": 51
+   }
+  },
+  "6ac526c7ed10b8de5099da98": {
+   "title": "Pselli Philosophi &amp; Mathematici clarissimi Geometria",
+   "published": "1589",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 57,
+   "unread": 57,
+   "classes": {
+    "?/?/?/?": 57
+   }
+  },
+  "6ac513150749a01cb81bac31": {
+   "title": "Litanei (Universität Heidelberg, Musikwissenschaftliches Seminar, Th Du 3)",
+   "published": "1. Hälfte 19. Jahrhundert",
+   "provider": "heidelberg",
+   "visible": true,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 65,
+   "unread": 65,
+   "classes": {
+    "?/?/?/?": 65
+   }
+  },
+  "6ac51ab90749a01cb81edc75": {
+   "title": "Evangelia, griechisch (Heid. Hs. 1617)",
+   "published": "12./13. Jh.",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 67,
+   "unread": 67,
+   "classes": {
+    "?/?/?/?": 67
+   }
+  },
+  "6ac5028feefc6804b9d770ed": {
+   "title": "TA EN TĒ BIBLIŌ TŌ-DE ESTI TADE, Archytu Pheromenoi deka logoi katholi-koi: Dialēpsis peri tēs kalumenēs logi-kēs, ti te kai poion ti estin. anōnymu ti-nos tōn proteron. Heteru anōnymu kai autu methodos eis tus tropus tēs philosophias. Geōrgiu Pachymeriu peri tōn hex tēs phi-losophias horismōn",
+   "published": "1564",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 73,
+   "unread": 73,
+   "classes": {
+    "?/?/?/?": 73
+   }
+  },
+  "6ac512a00749a01cb81b686c": {
+   "title": "Scholia in Pythias 5-12 Pindari (Cod. Pal. graec. 353)",
+   "published": "Anfang 16. Jh.",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 77,
+   "unread": 77,
+   "classes": {
+    "?/?/?/?": 77
+   }
+  },
+  "6ac5129f0749a01cb81b6804": {
+   "title": "Sammelhandschrift (Cod. Pal. graec. 341)",
+   "published": "Übergang vom 15. zum 16. Jh.",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 101,
+   "unread": 101,
+   "classes": {
+    "?/?/?/?": 101
+   }
+  },
+  "6ac5194d0749a01cb81e5083": {
+   "title": "EDVCATIO PVERILIS LINguae graecae.",
+   "published": "1541",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 102,
+   "unread": 102,
+   "classes": {
+    "?/?/?/?": 102
+   }
+  },
+  "6a952a8ad5f269de866d62fd": {
+   "title": "Muḥammad ibn Muḥammad Naṣīr al-Dīn al-Ṭūsī, Taḥrīr usūl al-handasa wa-al-ḥisāb. Commentaire des Eléments d’Euclide.",
+   "published": "1401-1500",
+   "provider": "gallica",
+   "visible": true,
+   "hold": "scans-only-publish-7270",
+   "pages": 108,
+   "unread": 58,
+   "classes": {
+    "?/?/?/?": 58
+   }
+  },
+  "69b3f83aa107e55a0ee1e2a8": {
+   "title": "Proclus, Institutio theologica (BPG 59)",
+   "published": "1280",
+   "provider": "leiden",
+   "hold": "ocr-flash-cli-7075",
+   "pages": 113,
+   "unread": 1,
+   "classes": {
+    "?/?/?/?": 1
+   }
+  },
+  "6ac50417eefc6804b9d80e9e": {
+   "title": "Beniaminis Coberi Siles. Glazensis Exercitationvm Platonicarvm Praelvdivm: Sev Dialogvs De Philosophia: Interpretatione Latinâ, & perpetuâ Analysi Logicâ, & Diiudicatione controuersiae Socraticae, & Scholijs ita explanatus, vt Scholasticae iuuentuti vtiliter proponi ... possit",
+   "published": "1605",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 114,
+   "unread": 114,
+   "classes": {
+    "?/?/?/?": 114
+   }
+  },
+  "6a9530dfdd238097cc3c816e": {
+   "title": "Le Kάρπός de Ptolémée avec un commentaire par Nasir al-Din al-Tousi.",
+   "published": "1273-1274",
+   "provider": "gallica",
+   "visible": true,
+   "hold": "scans-only-publish-7270",
+   "pages": 114,
+   "unread": 1,
+   "classes": {
+    "?/?/?/?": 1
+   }
+  },
+  "6ac4fb6beefc6804b9d5383c": {
+   "title": "Philo Byzantivs De Septem Orbis Spectacvlis",
+   "published": "1640",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 121,
+   "unread": 121,
+   "classes": {
+    "?/?/?/?": 121
+   }
+  },
+  "6a9529e7d5f269de866d57cf": {
+   "title": "Abrégé des éléments d'Euclide en arabe",
+   "published": "1401-1500",
+   "provider": "gallica",
+   "visible": true,
+   "hold": "scans-only-publish-7270",
+   "pages": 137,
+   "unread": 114,
+   "classes": {
+    "?/?/?/?": 114
+   }
+  },
+  "6ac519ac0749a01cb81e7f47": {
+   "title": "Jacobi Gretseri Societatis Iesv, Institutionum Linguae Graecae Liber ...: De Recta Partium Orationis Constructione, Pro Schola Humanitatis",
+   "published": "1708",
+   "provider": "heidelberg",
+   "visible": true,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 145,
+   "unread": 145,
+   "classes": {
+    "?/?/?/?": 145
+   }
+  },
+  "69a5e3d8006a409842216887": {
+   "title": "Reg.gr.80",
+   "published": "14th century",
+   "provider": "vatican",
+   "visible": true,
+   "hold": "ocr-unsettled-6420",
+   "pages": 148,
+   "unread": 0,
+   "classes": {}
+  },
+  "6ac52e7fed10b8de509f8d68": {
+   "title": "Martini Rulandi FRISINGENSIS, de emendata linguae Graecae stru=ctura, Libri II.: Vnvs, Peri syntaxeōs, seu de constructione.",
+   "published": "1559",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 157,
+   "unread": 157,
+   "classes": {
+    "?/?/?/?": 157
+   }
+  },
+  "6ac503c5eefc6804b9d7e15c": {
+   "title": "M. T. Ciceronis, De Partitione Oratoria Dialogus: uno fasce, quod aiunt, omnem dicendi doctrinam complectens, unà cum Scholijs Christophori Hegendorphini, iam recens & natis & editis. Et alia quaedam opuscula graeca elegantißima, ab eodem Hegendorphino latine reddita, quoru[m] titulos in proxima pagella Lector reperies",
+   "published": "1528",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 169,
+   "unread": 169,
+   "classes": {
+    "?/?/?/?": 169
+   }
+  },
+  "6ac519ae0749a01cb81e7fdb": {
+   "title": "Jacobi Gretseri Societatis Iesv, Institutionum Linguae Graecae Liber ...: De Syllabarum Dimensione. Pro Schola Rhetorices",
+   "published": "1708",
+   "provider": "heidelberg",
+   "visible": true,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 171,
+   "unread": 171,
+   "classes": {
+    "?/?/?/?": 171
+   }
+  },
+  "6ac5139b0749a01cb81bd8ab": {
+   "title": "DEMOSTHENIS DE FALSA LEGATIONE CON=tra Aeschinem Oratio",
+   "published": "1550",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 177,
+   "unread": 177,
+   "classes": {
+    "?/?/?/?": 177
+   }
+  },
+  "6ac5129d0749a01cb81b674f": {
+   "title": "Historiae Romanae (Cod. Pal. graec. 299)",
+   "published": "Mitte 16. Jh.",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 178,
+   "unread": 178,
+   "classes": {
+    "?/?/?/?": 178
+   }
+  },
+  "6a953189dd238097cc3c82d3": {
+   "title": "Euclide (0323-0285 av. J.-C.). Éléments de géométrie (arabe). ‫ יסוד היסודות",
+   "published": "1401-1500",
+   "provider": "gallica",
+   "visible": true,
+   "hold": "scans-only-publish-7270",
+   "pages": 182,
+   "unread": 103,
+   "classes": {
+    "?/?/?/?": 103
+   }
+  },
+  "6ac51d86ed10b8de5096c20c": {
+   "title": "HESIODI Opera &amp; dies",
+   "published": "1564",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 185,
+   "unread": 185,
+   "classes": {
+    "?/?/?/?": 185
+   }
+  },
+  "6ac50121eefc6804b9d6fce0": {
+   "title": "Antiquitatum Græcarum, Præcipue Atticarum, Descriptio brevis",
+   "published": "1716",
+   "provider": "heidelberg",
+   "visible": true,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 199,
+   "unread": 199,
+   "classes": {
+    "?/?/?/?": 199
+   }
+  },
+  "6a9531c9dd238097cc3c838f": {
+   "title": "تحرير اصول اقليديس « Révision des Éléments d'Euclide ».",
+   "published": "1401-1500",
+   "provider": "gallica",
+   "visible": true,
+   "hold": "scans-only-publish-7270",
+   "pages": 204,
+   "unread": 204,
+   "classes": {
+    "?/?/?/?": 204
+   }
+  },
+  "6ac512960749a01cb81b647f": {
+   "title": "Alexandra mit Scholien (Cod. Pal. graec. 264)",
+   "published": "1. Hälfte 15. Jh.",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 209,
+   "unread": 209,
+   "classes": {
+    "?/?/?/?": 209
+   }
+  },
+  "6ac5129b0749a01cb81b6679": {
+   "title": "Grammatische Sammelhandschrift (Cod. Pal. graec. 292)",
+   "published": "I. Spätes 15. oder frühes 16. Jh. / II. 2. Hälfte 15./Anf. 16. Jh. / III. 14. oder 15. Jh. / IV. 15./16. Jh. / V. um 1490",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 211,
+   "unread": 211,
+   "classes": {
+    "?/?/?/?": 211
+   }
+  },
+  "6ac515d00749a01cb81d154e": {
+   "title": "EUANGELIA TE KAI EPISTO-LAI TŌN KYRIAKŌN KAI heortastikon hēmerōn hellēnisti kai romaisti.",
+   "published": "1573",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 215,
+   "unread": 215,
+   "classes": {
+    "?/?/?/?": 215
+   }
+  },
+  "6ac512ae0749a01cb81b7449": {
+   "title": "Zusammengesetzte Handschrift (Cod. Pal. graec. 43)",
+   "published": "I. 2. Hälfte 13. Jh. / II. und III. Mitte 14. Jh.",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 217,
+   "unread": 217,
+   "classes": {
+    "?/?/?/?": 217
+   }
+  },
+  "6ac5139d0749a01cb81bd95f": {
+   "title": "Dēmosthenus Kata Philippu, logoi D.",
+   "published": "1563",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 217,
+   "unread": 217,
+   "classes": {
+    "?/?/?/?": 217
+   }
+  },
+  "6ac512ac0749a01cb81b736b": {
+   "title": "Sammelhandschrift (Cod. Pal. graec. 415)",
+   "published": "Mitte 16. Jh.",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 219,
+   "unread": 219,
+   "classes": {
+    "?/?/?/?": 219
+   }
+  },
+  "6a95311fdd238097cc3c81e5": {
+   "title": "تحرير المجسطى « Remaniement de l'Almageste », par Naṣîr al-Dîn Moḥammad ibn Moḥammad al-Ṭoûsî.",
+   "published": "1401-1500",
+   "provider": "gallica",
+   "visible": true,
+   "hold": "scans-only-publish-7270",
+   "pages": 229,
+   "unread": 229,
+   "classes": {
+    "?/?/?/?": 229
+   }
+  },
+  "69a5e61ee751f06e74b89835": {
+   "title": "Euripidis Hecuba, Orestes, Phoenissae (Barocci 120)",
+   "published": "1300-1325",
+   "provider": "bodleian",
+   "visible": true,
+   "hold": "ocr-unsettled-6420",
+   "pages": 238,
+   "unread": 0,
+   "classes": {}
+  },
+  "6ac4fb77eefc6804b9d53bf2": {
+   "title": "Leonis Allatii De Libris Ecclesiasticis Graecorum, Dissertationes Duae: Quarum unâ, Divinorum Officiorum potiores usitatioresque Libri percensentur: altera Triodium, Pentecostarium & Paracletice examinantur",
+   "published": "1722",
+   "provider": "heidelberg",
+   "visible": true,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 259,
+   "unread": 259,
+   "classes": {
+    "?/?/?/?": 259
+   }
+  },
+  "6ab56085ac3d9914288aa65b": {
+   "title": "Paris, BnF, Grec 2832 — Greek miscellany with Plethon's commentary on the Chaldean Oracles, Psellus and Horapollo",
+   "published": "1301-1400; 1401-1500; 1501-1600",
+   "provider": "gallica",
+   "visible": false,
+   "hold": "plethon-folios-only",
+   "pages": 271,
+   "unread": 262,
+   "classes": {
+    "?/?/?/?": 262
+   }
+  },
+  "6a9529efd5f269de866d585b": {
+   "title": "Abrégé des éléments d'Euclide en arabe",
+   "published": "1401-1500",
+   "provider": "gallica",
+   "visible": true,
+   "hold": "scans-only-publish-7270",
+   "pages": 275,
+   "unread": 275,
+   "classes": {
+    "?/?/?/?": 275
+   }
+  },
+  "6ac515d10749a01cb81d1628": {
+   "title": "EUANGELIA TE KAI EPISTO=LAI TŌN KYRIAKŌN kai heortastikon hēmerōn hel-lēnisti kai romaisti",
+   "published": "1581",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 281,
+   "unread": 281,
+   "classes": {
+    "?/?/?/?": 281
+   }
+  },
+  "6a952a27d5f269de866d5b33": {
+   "title": "Fragments du traité sur les plantes de Dioscoride.",
+   "published": "1101-1200",
+   "provider": "gallica",
+   "visible": true,
+   "hold": "scans-only-publish-7270",
+   "pages": 433,
+   "unread": 408,
+   "classes": {
+    "?/?/?/?": 408
+   }
+  },
+  "6993830384cf5845c644c637": {
+   "title": "Lucian, Libanius, Aelius Aristides (MS)",
+   "published": "1300",
+   "provider": "cambridge",
+   "visible": true,
+   "hold": "summary-placeholder-6117",
+   "pages": 289,
+   "unread": 8,
+   "classes": {
+    "?/?/?/?": 8
+   }
+  },
+  "69906e708a353648e1ecfec8": {
+   "title": "Greek Astrological and Divinatory Texts (Geomancy, Onomancy)",
+   "published": "1325",
+   "provider": "cambridge",
+   "visible": true,
+   "hold": "ocr-unsettled-6420",
+   "pages": 290,
+   "unread": 0,
+   "classes": {}
+  },
+  "6ac512980749a01cb81b6553": {
+   "title": "Sammelhandschrift (Cod. Pal. graec. 272)",
+   "published": "I. Ende 15. Jh./Anfang 16. Jh. / II. 1465–1470",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 291,
+   "unread": 291,
+   "classes": {
+    "?/?/?/?": 291
+   }
+  },
+  "6a952a78d5f269de866d6214": {
+   "title": "Le Traité des plantes de Dioscoride, traduction d'Étienne, revue par Ḥonaïn ibn Isḥâq, pour Moḥammad ibn Moûsâ.",
+   "published": "1219",
+   "provider": "gallica",
+   "visible": true,
+   "hold": "scans-only-publish-7270",
+   "pages": 441,
+   "unread": 441,
+   "classes": {
+    "?/?/?/?": 441
+   }
+  },
+  "6993839250654cbbe2917710": {
+   "title": "Sophocles, Tragedies (MS, 13th-14th c.)",
+   "published": "1300",
+   "provider": "vatican",
+   "visible": true,
+   "hold": "ocr-flash-cli-7075",
+   "pages": 441,
+   "unread": 2,
+   "classes": {
+    "?/?/?/?": 2
+   }
+  },
+  "6ac5128b0749a01cb81b5815": {
+   "title": "Philologische Sammelhandschrift (Cod. Pal. graec. 155)",
+   "published": "1475–1500",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 295,
+   "unread": 295,
+   "classes": {
+    "?/?/?/?": 295
+   }
+  },
+  "6a952a66d5f269de866d604f": {
+   "title": "Le Traité des plantes de Dioscoride, traduction d'Étienne, revue par Ḥonaïn ibn Isḥâq, pour Moḥammad ibn Moûsâ.",
+   "published": "1219",
+   "provider": "gallica",
+   "visible": true,
+   "hold": "scans-only-publish-7270",
+   "pages": 444,
+   "unread": 444,
+   "classes": {
+    "?/?/?/?": 444
+   }
+  },
+  "6ac513890749a01cb81bd43e": {
+   "title": "Hai pasōn tōn tēs Kainēs Diathēkēs Lexeōn Pēgai kai Diexhodoi sive, Omnium N. T. Vocum Fontes & Rivuli: ita repræsentati, ut ex Fontibus Primitivorum & Simplicium majusculis, tanqvam pronis alveolis deducantur uberiores Derivatorum & Compositorum Rivuli: ad qvos videndos & consectandos Cellensem atqve adeo Omnem eruditæ pietatis cupidam Adolescentiam peramanter invitat",
+   "published": "1704",
+   "provider": "heidelberg",
+   "visible": true,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 297,
+   "unread": 297,
+   "classes": {
+    "?/?/?/?": 297
+   }
+  },
+  "6a9530c5dd238097cc3c8043": {
+   "title": "المجسطى لبطلميوس « L'Almageste de Ptolémée ».",
+   "published": "1221",
+   "provider": "gallica",
+   "visible": true,
+   "hold": "scans-only-publish-7270",
+   "pages": 298,
+   "unread": 298,
+   "classes": {
+    "?/?/?/?": 298
+   }
+  },
+  "6a952a6fd5f269de866d60e6": {
+   "title": "Le Traité des plantes de Dioscoride, traduction d'Étienne, revue par Ḥonaïn ibn Isḥâq, pour Moḥammad ibn Moûsâ.",
+   "published": "1219",
+   "provider": "gallica",
+   "visible": true,
+   "hold": "scans-only-publish-7270",
+   "pages": 299,
+   "unread": 299,
+   "classes": {
+    "?/?/?/?": 299
+   }
+  },
+  "6a952a31d5f269de866d5bc7": {
+   "title": "Fragments du traité sur les plantes de Dioscoride.",
+   "published": "1101-1200",
+   "provider": "gallica",
+   "visible": true,
+   "hold": "scans-only-publish-7270",
+   "pages": 311,
+   "unread": 311,
+   "classes": {
+    "?/?/?/?": 311
+   }
+  },
+  "6ac50cfc0749a01cb816d4f8": {
+   "title": "Gottesdienstordnung für Marienfeste (Cod. Trübner 152)",
+   "published": "1718",
+   "provider": "heidelberg",
+   "visible": true,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 325,
+   "unread": 325,
+   "classes": {
+    "?/?/?/?": 325
+   }
+  },
+  "6ac515ce0749a01cb81d1402": {
+   "title": "EUANGE-LIA TE KAI EPISTOLAI tōn kyriakōn, kai heortastikon hēmerōn hellēnisti kai romaisti.",
+   "published": "1568",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 329,
+   "unread": 329,
+   "classes": {
+    "?/?/?/?": 329
+   }
+  },
+  "6ac518cc0749a01cb81e061e": {
+   "title": "Joh. Girberti, Jenensis, Syntagma Dictorum Scripturæ CCCC.: Cum Definitionibus Theologicis Principalioribus Compendiorum D. Hutteri Et Dieterici Ad XXX. Locos In Usum Studiosæ Juventutis",
+   "published": "1729",
+   "provider": "heidelberg",
+   "visible": true,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 335,
+   "unread": 335,
+   "classes": {
+    "?/?/?/?": 335
+   }
+  },
+  "6ac52c82ed10b8de509e8887": {
+   "title": "Plutarchu Peri Isidos kai Osiridos: Graece et Anglice",
+   "published": "1744",
+   "provider": "heidelberg",
+   "visible": true,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 335,
+   "unread": 335,
+   "classes": {
+    "?/?/?/?": 335
+   }
+  },
+  "6a952a42d5f269de866d5e58": {
+   "title": "L'Almageste de Ptolémée.",
+   "published": "1401-1500",
+   "provider": "gallica",
+   "visible": true,
+   "hold": "scans-only-publish-7270",
+   "pages": 507,
+   "unread": 507,
+   "classes": {
+    "?/?/?/?": 507
+   }
+  },
+  "6a952a3ad5f269de866d5d01": {
+   "title": "L'Almageste de Ptolémée.",
+   "published": "1401-1500",
+   "provider": "gallica",
+   "visible": true,
+   "hold": "scans-only-publish-7270",
+   "pages": 340,
+   "unread": 340,
+   "classes": {
+    "?/?/?/?": 340
+   }
+  },
+  "6a952aa6d5f269de866d636c": {
+   "title": "Ptolémée. Almageste.",
+   "published": "1380",
+   "provider": "gallica",
+   "visible": true,
+   "hold": "scans-only-publish-7270",
+   "pages": 341,
+   "unread": 341,
+   "classes": {
+    "?/?/?/?": 341
+   }
+  },
+  "6ac512ee0749a01cb81b9bfa": {
+   "title": "Stephanos Tu Eniautu: tutesin, Exēgēsis Euangeliōn Kai Epistolōn Tōn Di Olu Tu Eniautu ...: A Paschatis tempore, usque ad Pentecosten",
+   "published": "1602",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 345,
+   "unread": 345,
+   "classes": {
+    "?/?/?/?": 345
+   }
+  },
+  "6ac512b10749a01cb81b77f6": {
+   "title": "Dionysiaca (Cod. Pal. graec. 85)",
+   "published": "Spätes 15./frühes 16. Jh.",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 351,
+   "unread": 351,
+   "classes": {
+    "?/?/?/?": 351
+   }
+  },
+  "6ac519aa0749a01cb81e7ddd": {
+   "title": "Jacobi Gretseri Societatis Iesv, Institutionum Linguae Graecae Liber ...: De Octo Partibus Orationis Pro Schola Syntaxeos: Cum Indice Graeco-Latino",
+   "published": "1708",
+   "provider": "heidelberg",
+   "visible": true,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 359,
+   "unread": 359,
+   "classes": {
+    "?/?/?/?": 359
+   }
+  },
+  "6ac53241ed10b8de50a21605": {
+   "title": "Joannis Schefferi Argentoratensis De militia navali veterum libri quatuor: ad historiam Graecam Latinamque utiles",
+   "published": "1654",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 365,
+   "unread": 365,
+   "classes": {
+    "?/?/?/?": 365
+   }
+  },
+  "6a9529f9d5f269de866d5971": {
+   "title": "Al-moutawassithat, recueil, formé par Nasir al-Din al-Tousi, de quinze traités de mathématiques, géométrie, physique et astronomie, que les étudiants apprenaient après l'étude des Éléments d'Euclide, et avant d'aborder celle de l'Almageste de Ptolémée ; cet exemplaire est décoré de figures géométriq",
+   "published": "1322-1323",
+   "provider": "gallica",
+   "visible": true,
+   "hold": "scans-only-publish-7270",
+   "pages": 552,
+   "unread": 552,
+   "classes": {
+    "?/?/?/?": 552
+   }
+  },
+  "6ac512890749a01cb81b56a1": {
+   "title": "Moralia (Cod. Pal. graec. 153)",
+   "published": "10./11. Jh.",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 369,
+   "unread": 369,
+   "classes": {
+    "?/?/?/?": 369
+   }
+  },
+  "6ac515740749a01cb81ce9dc": {
+   "title": "Arriani Nicomediensis De Epicteti philosophi, praeceptoris sui, dissertationibus: Libri IIII ... nunćq[ue] primùm in lucem editi",
+   "published": "1554",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 383,
+   "unread": 383,
+   "classes": {
+    "?/?/?/?": 383
+   }
+  },
+  "6ac52cd4ed10b8de509eb225": {
+   "title": "PSALTĒRION DABID PROPHĒTU KAI BASILEŌS.",
+   "published": "1545",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 393,
+   "unread": 393,
+   "classes": {
+    "?/?/?/?": 393
+   }
+  },
+  "6993837f50654cbbe2916cba": {
+   "title": "Thucydides, Histories (MS, 11th c.)",
+   "published": "1050",
+   "provider": "vatican",
+   "visible": true,
+   "hold": "served-audit-6691",
+   "pages": 400,
+   "unread": 9,
+   "classes": {
+    "?/?/?/?": 9
+   }
+  },
+  "6ac512a10749a01cb81b68bc": {
+   "title": "Rhetorisches Handbuch (Cod. Pal. graec. 356)",
+   "published": "Ende 13. bis Anfang 14. Jh.",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 413,
+   "unread": 413,
+   "classes": {
+    "?/?/?/?": 413
+   }
+  },
+  "6ac5128e0749a01cb81b5b53": {
+   "title": "Vitae parallelae (Cod. Pal. graec. 169)",
+   "published": "11./12. Jh.",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 413,
+   "unread": 413,
+   "classes": {
+    "?/?/?/?": 413
+   }
+  },
+  "6993882874305116d72cf9f3": {
+   "title": "Diogenes Laertius, Lives of the Philosophers",
+   "published": "1300",
+   "provider": "vatican",
+   "visible": true,
+   "hold": "ocr-unsettled-6420",
+   "pages": 416,
+   "unread": 0,
+   "classes": {}
+  },
+  "6ac51e32ed10b8de5096eaab": {
+   "title": "Horapollinis Hieroglyphica: Graece &amp; Latine",
+   "published": "1727",
+   "provider": "heidelberg",
+   "visible": true,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 437,
+   "unread": 437,
+   "classes": {
+    "?/?/?/?": 437
+   }
+  },
+  "6ac50410eefc6804b9d808ea": {
+   "title": "Institutiones ABSOLVTISSIMAE IN GRAECAM LIN-GVAM.",
+   "published": "1576",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 451,
+   "unread": 451,
+   "classes": {
+    "?/?/?/?": 451
+   }
+  },
+  "6ac512f20749a01cb81b9f4e": {
+   "title": "Stephanos Tu Eniautu: tutesin, Exēgēsis Euangeliōn Kai Epistolōn Tōn Di Olu Tu Eniautu ...: Festos dies Apostolorum, & aliorum Sanctorum, continens",
+   "published": "1602",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 453,
+   "unread": 453,
+   "classes": {
+    "?/?/?/?": 453
+   }
+  },
+  "6ac512f30749a01cb81ba116": {
+   "title": "Stephanos Tu Eniautu: tutesin, Exēgēsis Euangeliōn Kai Epistolōn Tōn Di Olu Tu Eniautu ...",
+   "published": "1603",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 453,
+   "unread": 453,
+   "classes": {
+    "?/?/?/?": 453
+   }
+  },
+  "6ac52ca8ed10b8de509e9864": {
+   "title": "Evangelia Et Epistolae, Qvae Diebvs Dominicis Et Festis Sanctorum in Ecclesia vsitato more proponi solent",
+   "published": "1598",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 453,
+   "unread": 453,
+   "classes": {
+    "?/?/?/?": 453
+   }
+  },
+  "6ac519390749a01cb81e4996": {
+   "title": "M. Zachariae Goezii Illustr. Gymnasii Osnabr. Rectoris De Nvmis Dissertationes XX: Antehac In Disputationibus Solemnibus Ventilatae Partim, Partim Orationibus Panegyricis Et Publicis Praemissae, Jam Vero Emendatae Et Auctae, In Unum Volumen Redactae, Una Cum Figuris Aereis",
+   "published": "1716",
+   "provider": "heidelberg",
+   "visible": true,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 469,
+   "unread": 469,
+   "classes": {
+    "?/?/?/?": 469
+   }
+  },
+  "6ac512f00749a01cb81b9d56": {
+   "title": "Stephanos Tu Eniautu: tutesin, Exēgēsis Euangeliōn Kai Epistolōn Tōn Di Olu Tu Eniautu ...: a Pentecoste, usque ad Christi adventum & nativitatem, unde primus Tomus inceperat",
+   "published": "1602",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 501,
+   "unread": 501,
+   "classes": {
+    "?/?/?/?": 501
+   }
+  },
+  "6ac515370749a01cb81cd963": {
+   "title": "Calendarivm Historicvm",
+   "published": "1550",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 503,
+   "unread": 503,
+   "classes": {
+    "?/?/?/?": 503
+   }
+  },
+  "6ac52abfed10b8de509db761": {
+   "title": "Graecae linguae EROTEMATA, QVAE HOC ORDINE EXPLI-CATA COMPLE=ctuntur.: 1 Etymologiam, tertiam Grammatices partem, cum regulis omnibus obseruatu necessarijs. 2 Regulas generales &amp; speciales de accentibus. 3 Verba anomala &amp; defectiua. 4 Syntaxes illas praecipue, quae a Latina decli-nare videntur. 5 Dialectos apud Poëtas maxime obuias. 6 Regulas quasdam generales &amp; speciales de syl-labarum quantitate, &amp; carminum apud Grae-cos ratione. ...",
+   "published": "1577",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 505,
+   "unread": 505,
+   "classes": {
+    "?/?/?/?": 505
+   }
+  },
+  "699383a750654cbbe2917f1b": {
+   "title": "Pseudo-Dionysius the Areopagite (MS, 9th-10th c.)",
+   "published": "950",
+   "provider": "vatican",
+   "visible": true,
+   "hold": "qa-enrich-1007",
+   "pages": 771,
+   "unread": 2,
+   "classes": {
+    "manuscript/prose/1/Grek": 1,
+    "?/?/?/?": 1
+   }
+  },
+  "6ac512aa0749a01cb81b7161": {
+   "title": "Philologische Sammelhandschrift (Cod. Pal. graec. 40)",
+   "published": "1. Viertel 14. Jh.",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 519,
+   "unread": 519,
+   "classes": {
+    "?/?/?/?": 519
+   }
+  },
+  "6ac512a40749a01cb81b6cae": {
+   "title": "Taktische Schriften (Cod. Pal. graec. 393)",
+   "published": "1570-1578",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 521,
+   "unread": 521,
+   "classes": {
+    "?/?/?/?": 521
+   }
+  },
+  "69942f3bb2f6748db4abfe01": {
+   "title": "Maximus Confessor Theological Works",
+   "published": "1125",
+   "provider": "vatican",
+   "visible": true,
+   "hold": "ocr-flash-cli-7075",
+   "pages": 792,
+   "unread": 478,
+   "classes": {
+    "?/?/?/?": 470,
+    "?/?/1/?": 3,
+    "?/prose/1/?": 4,
+    "manuscript/?/1/Grek": 1
+   }
+  },
+  "6ac5128d0749a01cb81b593f": {
+   "title": "Vitae parallelae (Cod. Pal. graec. 168)",
+   "published": "11./12. Jh.",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 529,
+   "unread": 529,
+   "classes": {
+    "?/?/?/?": 529
+   }
+  },
+  "6993899a0f04c37dcfa61b3c": {
+   "title": "Sophocles, Hesiod, Euripides (18 tragedies), and Aeschylus",
+   "published": "1350",
+   "provider": "laurenziana",
+   "visible": true,
+   "hold": "broken-text-6056",
+   "pages": 532,
+   "unread": 25,
+   "classes": {
+    "?/?/?/?": 25
+   }
+  },
+  "6ac51f33ed10b8de5097845f": {
+   "title": "Opera, griech.",
+   "published": "1496",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 534,
+   "unread": 534,
+   "classes": {
+    "?/?/?/?": 534
+   }
+  },
+  "6ac512880749a01cb81b5479": {
+   "title": "Sammelhandschrift (Cod. Pal. graec. 132)",
+   "published": "2. Hälfte 15. Jh.",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 549,
+   "unread": 549,
+   "classes": {
+    "?/?/?/?": 549
+   }
+  },
+  "699383a450654cbbe2917cef": {
+   "title": "Theophrastus, Historia Plantarum (MS, 9th-10th c.)",
+   "published": "950",
+   "provider": "vatican",
+   "visible": true,
+   "hold": "ocr-flash-cli-7075",
+   "pages": 554,
+   "unread": 216,
+   "classes": {
+    "?/?/?/?": 213,
+    "?/prose/1/?": 1,
+    "?/?/1/?": 1,
+    "?/prose/?/?": 1
+   }
+  },
+  "6ac51faded10b8de5097d589": {
+   "title": "Thesauros keras hamaltheias kai kēpoi Adōnidos",
+   "published": "1496",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 568,
+   "unread": 568,
+   "classes": {
+    "?/?/?/?": 568
+   }
+  },
+  "6ac52d93ed10b8de509f2060": {
+   "title": "Laurentii Rhodomani Catechismus Geminus: Graecolatino, Carmine Concinnatus, Quorum unus exhibet Theologiae Christianae tyrocinia, Alter Catechismum Lutheri Minorem",
+   "published": "1626",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 588,
+   "unread": 588,
+   "classes": {
+    "?/?/?/?": 588
+   }
+  },
+  "6ac512a30749a01cb81b6a5c": {
+   "title": "Sammelhandschrift (Cod. Pal. graec. 375)",
+   "published": "2. Hälfte 10. Jh.",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 591,
+   "unread": 591,
+   "classes": {
+    "?/?/?/?": 591
+   }
+  },
+  "69bfccdf8ab50eb88e8c6c4c": {
+   "title": "Bodleian Library MS. Barocci 241",
+   "published": "1326–1350",
+   "provider": "bodleian",
+   "visible": true,
+   "hold": "ocr-unsettled-6420",
+   "pages": 594,
+   "unread": 0,
+   "classes": {}
+  },
+  "6ac4fc23eefc6804b9d56758": {
+   "title": "Florilegivm Diversorvm Epigrammatvm: In Septem Libros. Solerti nuper repurgatum cura M.D.XXI.",
+   "published": "1521",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 597,
+   "unread": 597,
+   "classes": {
+    "?/?/?/?": 597
+   }
+  },
+  "6ac512900749a01cb81b5cf3": {
+   "title": "Ilias cum scholiis (Cod. Pal. graec. 222)",
+   "published": "2. Hälfte des 15. Jhs. und Ende des 13./Anfang des 14. Jhs.",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 597,
+   "unread": 597,
+   "classes": {
+    "?/?/?/?": 597
+   }
+  },
+  "6a50817a78825bd7fde4a611": {
+   "title": "Plutarchi Chaeronensis Vitae Parallelae, Cum Singulis Aliquot :Graece Et Latine ; Adduntur Variantes Lectiones ex MSS. Codd. Veteres & Novae, Doctorum Virorum Notae & Emendationes, Et Indices accuratissimi. 3",
+   "published": "1723",
+   "provider": "bsb",
+   "visible": true,
+   "hold": "scans-only-publish-7270",
+   "pages": 604,
+   "unread": 50,
+   "classes": {
+    "?/?/?/?": 50
+   }
+  },
+  "6a50842d78825bd7fde65b57": {
+   "title": "Plutarchi Chaeronensis Vitae Parallelae, Cum Singulis Aliquot :Graece Et Latine ; Adduntur Variantes Lectiones ex MSS. Codd. Veteres & Novae, Doctorum Virorum Notae & Emendationes, Et Indices accuratissimi. 1",
+   "published": "1729",
+   "provider": "bsb",
+   "visible": true,
+   "hold": "scans-only-publish-7270",
+   "pages": 610,
+   "unread": 487,
+   "classes": {
+    "?/?/?/?": 487
+   }
+  },
+  "6ac512910749a01cb81b5f4b": {
+   "title": "Anthologia Palatina (Cod. Pal. graec. 23)",
+   "published": "Mitte 10. Jh.",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 651,
+   "unread": 651,
+   "classes": {
+    "?/?/?/?": 651
+   }
+  },
+  "6ac52712ed10b8de509a083c": {
+   "title": "Palæographia Græca, Sive De Ortu Et Progressu Literarum Græcarum",
+   "published": "1708",
+   "provider": "heidelberg",
+   "visible": true,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 661,
+   "unread": 661,
+   "classes": {
+    "?/?/?/?": 661
+   }
+  },
+  "6ac512930749a01cb81b61d9": {
+   "title": "Historiae (Cod. Pal. graec. 252)",
+   "published": "Ende 9. Jh.",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 675,
+   "unread": 675,
+   "classes": {
+    "?/?/?/?": 675
+   }
+  },
+  "6ac512a70749a01cb81b6eba": {
+   "title": "Sammelhandschrift (Cod. Pal. graec. 398)",
+   "published": "Ende 9. Jh.",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 676,
+   "unread": 676,
+   "classes": {
+    "?/?/?/?": 676
+   }
+  },
+  "6ac512af0749a01cb81b7525": {
+   "title": "Deipnosophistae (Cod. Pal. graec. 47)",
+   "published": "1505-1506",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 718,
+   "unread": 718,
+   "classes": {
+    "?/?/?/?": 718
+   }
+  },
+  "6ac5182c0749a01cb81dc514": {
+   "title": "Servatii Gallaei Dissertationes de Sibyllis earumque oraculis ...: cum figuris aeneis",
+   "published": "1688",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 763,
+   "unread": 763,
+   "classes": {
+    "?/?/?/?": 763
+   }
+  },
+  "69938a84e07f979c72ac628f": {
+   "title": "Euclid, Elements I-XV (888 CE, oldest dated classical MS)",
+   "published": "888",
+   "provider": "bodleian",
+   "visible": true,
+   "hold": "ocr-flash-cli-7075",
+   "pages": 1164,
+   "unread": 776,
+   "classes": {
+    "?/?/?/?": 767,
+    "manuscript/?/1/Grek": 1,
+    "manuscript/prose/1/Grek": 1,
+    "?/?/2/?": 1,
+    "manuscript/?/?/Grek": 2,
+    "manuscript/prose/?/Grek": 2,
+    "?/prose/?/?": 2
+   }
+  },
+  "69bfcd0d8ab50eb88e8c7728": {
+   "title": "Bodleian Library MS. Barocci 233",
+   "published": "1076–1310",
+   "provider": "bodleian",
+   "visible": true,
+   "hold": "barocci-reocr-7090",
+   "pages": 776,
+   "unread": 0,
+   "classes": {}
+  },
+  "6ac5159b0749a01cb81d00a7": {
+   "title": "Novvm Testamentvm Iesv Christi, Graece Et Latiné: Adiectis Argvmentis Cvm Concordantiis In Margi-ne, & quadam adiuncta separatim utili tam explicatione uocabulorũ quorundam, quàm monstratione certorum ad intelli-gentiam ueritatis pertinen-tium locorum.",
+   "published": "1566",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 793,
+   "unread": 793,
+   "classes": {
+    "?/?/?/?": 793
+   }
+  },
+  "69b6728ab3f4fc04415a7160": {
+   "title": "Bibliothêkê toy Phôtioy : = Librorum quos legit Photius patriarcha excerpta et censurae : quatuor mss. codicibus ex Graecia, Germania, Italia, Gallia collatis",
+   "published": "1601",
+   "provider": "e-rara",
+   "visible": false,
+   "hold": "warehouse-promotion-5470",
+   "pages": 984,
+   "unread": 984,
+   "classes": {
+    "?/?/?/?": 975,
+    "print/prose/1/Grek": 5,
+    "print/?/1/Grek": 2,
+    "print/prose/?/Grek": 2
+   }
+  },
+  "69bfccb18ab50eb88e8c5ec1": {
+   "title": "Bodleian Library MS. Barocci 235",
+   "published": "876–900",
+   "provider": "bodleian",
+   "visible": true,
+   "hold": "ocr-unsettled-6420",
+   "pages": 984,
+   "unread": 4,
+   "classes": {
+    "?/?/?/?": 4
+   }
+  },
+  "6ac534a6ed10b8de50a31e30": {
+   "title": "Thukydidu Tu Oloru, Peri Tu Peloponnēsiaku Polemu Biblia oktō",
+   "published": "1594",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 987,
+   "unread": 987,
+   "classes": {
+    "?/?/?/?": 987
+   }
+  },
+  "69a5e5e385fa13e734e41894": {
+   "title": "Procli Opera (Grec 1839)",
+   "published": "1350-1375",
+   "provider": "gallica",
+   "visible": true,
+   "hold": "ocr-unsettled-6420",
+   "pages": 1060,
+   "unread": 0,
+   "classes": {}
+  },
+  "6ac52439ed10b8de50989915": {
+   "title": "Hē Kainē Diathēkē, sive Novum Domini ac Salvatoris nostri Jesu Christi Testamentum",
+   "published": "1702",
+   "provider": "heidelberg",
+   "visible": true,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 1065,
+   "unread": 1065,
+   "classes": {
+    "?/?/?/?": 1065
+   }
+  },
+  "6ac53416ed10b8de50a2c7f6": {
+   "title": "Strabōnos Geōgraphikōn Bibloi Hepta Kai Deka: Adiectae Svnt Eivsdem Annotativncvlae non pœnitendæ ... Accesservnt Inventaria Locvpletissima rerum &amp; uerborum memorabilium ...",
+   "published": "1571",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 1078,
+   "unread": 1078,
+   "classes": {
+    "?/?/?/?": 1078
+   }
+  },
+  "6ac52cc6ed10b8de509ea96f": {
+   "title": "Hē Kainē Diathēkē: =",
+   "published": "1709",
+   "provider": "heidelberg",
+   "visible": true,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 1088,
+   "unread": 1088,
+   "classes": {
+    "?/?/?/?": 1088
+   }
+  },
+  "699382d984cf5845c644af1f": {
+   "title": "Homer, Iliad and Odyssey with Quintus of Smyrna (MS)",
+   "published": "1475",
+   "provider": "cambridge",
+   "visible": true,
+   "hold": "ocr-unsettled-6420",
+   "pages": 1110,
+   "unread": 3,
+   "classes": {
+    "?/?/?/?": 3
+   }
+  },
+  "6993838c50654cbbe29170c5": {
+   "title": "Aristotle, Organon (MS, 13th c.)",
+   "published": "1250",
+   "provider": "vatican",
+   "visible": true,
+   "hold": "ocr-unsettled-6420",
+   "pages": 1352,
+   "unread": 0,
+   "classes": {}
+  },
+  "6ac4fc63eefc6804b9d586b0": {
+   "title": "Psalterium prophetae Dauidis , Hebraeum, Graecum et Latinum",
+   "published": "1569",
+   "provider": "heidelberg",
+   "visible": false,
+   "hold": "acquisition-wave-2026-10-images-only",
+   "pages": 1455,
+   "unread": 1455,
+   "classes": {
+    "?/?/?/?": 1455
+   }
+  },
+  "69b6ed6c3c7947b468d38f3d": {
+   "title": "Tōn Diōnos tou Kassiou tou Kokkēianou Rōmaikōn historiōn ta sōzomena : Graeca ex codicibus Mss. et fragmentis supplevit, emendavit Latinam Versionem Xylandro-Leuvclavianam limavit varias lectiones notas doctorum et suas cum Apparatu et indicibus adiecit",
+   "published": "1750",
+   "provider": "e-rara",
+   "visible": false,
+   "hold": "warehouse-promotion-5470",
+   "pages": 1784,
+   "unread": 0,
+   "classes": {}
+  },
+  "69b66b7ab3f4fc044157f268": {
+   "title": "Tou  en hagiois ontos patros hēmōn Iōannou tou Chrysostomou ... : Hermēneia eis tas tou hagiou Paulou epistolas = S. Ioannis Chrysostomi ... Expositio in divi Pauli epistolas : Graeca Veronensis editio, locis quam plurimis mutila, integritati restituta ope mss. illustriss. Bibliothecae Palatinae &amp; Augustanae. D. Ioannis Apocalypsis",
+   "published": "1596",
+   "provider": "e-rara",
+   "visible": false,
+   "hold": "warehouse-promotion-5470",
+   "pages": 2151,
+   "unread": 0,
+   "classes": {}
+  },
+  "69b6e4c6a8d7b8d17a6788a9": {
+   "title": "Hē  palaia diathēkē kata tous hebdomēkonta : = Vetus Testamentum ex versione Septuaginta interpretum olim ad fidem codicis ms. Alexandrini",
+   "published": "1730",
+   "provider": "e-rara",
+   "visible": false,
+   "hold": "warehouse-promotion-5470",
+   "pages": 2462,
+   "unread": 0,
+   "classes": {}
+  }
+ }
+}

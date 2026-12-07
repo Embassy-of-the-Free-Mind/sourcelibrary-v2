@@ -1,0 +1,35 @@
+{
+ "@id": "https://manifests.sub.uni-goettingen.de/id/PPN664356419",
+ "metadata": [
+  {
+   "label": "Autor",
+   "value": [
+    "<a href=\"https://gdz.sub.uni-goettingen.de/suche?filter%5B0%5D%5Bfacet_creator_personal%5D=Kinderling,%20Andreas\">Kinderling, Andreas</a>"
+   ]
+  },
+  {
+   "label": "Ort",
+   "value": [
+    "[S.l.]"
+   ]
+  },
+  {
+   "label": "Jahr",
+   "value": "1661"
+  },
+  {
+   "label": "Sprache",
+   "value": [
+    "Latein"
+   ]
+  },
+  {
+   "label": "Signatur",
+   "value": "4 HLP V, 10/3 (2)"
+  },
+  {
+   "label": "PURL",
+   "value": "<a href=\"https://resolver.sub.uni-goettingen.de/purl?PPN664356419\">https://resolver.sub.uni-goettingen.de/purl?PPN664356419</a>"
+  }
+ ]
+}

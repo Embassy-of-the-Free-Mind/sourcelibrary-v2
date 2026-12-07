@@ -107,9 +107,13 @@ export function collectPriorTranslations(
 
 /** "trans. A, B and C" — Oxford-free join of translator names. */
 export function formatTranslators(translators: string[]): string {
-  const names = (translators || []).filter(Boolean);
+  const names = (translators || []).map(n => String(n).trim()).filter(Boolean);
   if (names.length === 0) return '';
   if (names.length === 1) return names[0];
+  // A list that ends "and many others" (stored that way by the web-search lane) already carries its own
+  // conjunction; adding ours printed "M.L. West and and many others" on the Works and Days page.
+  const last = names[names.length - 1];
+  if (/^(and|&)\s/i.test(last)) return `${names.slice(0, -1).join(', ')} ${last}`;
   if (names.length === 2) return `${names[0]} and ${names[1]}`;
   return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
 }

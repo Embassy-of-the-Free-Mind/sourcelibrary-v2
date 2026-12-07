@@ -1,11 +1,11 @@
 #!/bin/bash
 # Point-in-time restore (#346): the state of the whole set at UNTIL, from the off-site copy only.
-#   UNTIL=2026-11-17T10:57:00Z [PORT=27217] [DIR=/var/lib/sl-pitr] [CHECK=file.js] [KEEP=1] pitr-restore.sh
+#   UNTIL=2026-11-17T10:57:00Z [PORT=27218] [DIR=/var/lib/sl-pitr] [CHECK=file.js] [KEEP=1] pitr-restore.sh
 # Base: the newest fallback dump (mongodump --oplog, daily) whose oplog ends before UNTIL, restored as the restore
 # test does (archive-tee.py | mongorestore, then oplog-replay.mjs over the dump's own oplog). Then PBM's 1-minute
 # oplog slices (pbmPitr/) from the dump's last entry up to UNTIL are downloaded, checked for continuity, and
 # replayed with the same initial-sync rules (AFTER_TS < ts <= UNTIL_TS). The result is a running scratch mongod
-# on 127.0.0.1:PORT (its own keyfile; production's users, so the admin password is the set's) that holds the set
+# on 127.0.0.1:PORT (its own keyfile and admin password, in $RUN/admin.pw; production's users are left out) that holds the set
 # as it was at UNTIL; KEEP=0 tears it down after CHECK. Search indexes are not restored (README, Backups).
 #
 # Why not `pbm restore --time`: PBM 2.17 cannot restore its own 9.0 backups (README); its slices, though, are
@@ -15,16 +15,16 @@
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/common.sh"
 : "${UNTIL:?UNTIL=<UTC time to restore to> is required}"
-PORT=${PORT:-27217}; DIR=${DIR:-/var/lib/sl-pitr}; RUN=/run/sl-pitr; KEEP=${KEEP:-1}
+PORT=${PORT:-27218}; DIR=${DIR:-/var/lib/sl-pitr}; RUN=/run/sl-pitr; KEEP=${KEEP:-1}
 EPHEMERAL=${EPHEMERAL:-bookstore.presence}
 until_s=$(date -u -d "$UNTIL" +%s) || exit 64
 t0=$(date +%s)
 fail() { log "FAILED: $*"; exit 1; }
 teardown() {
   mongosh --quiet "mongodb://127.0.0.1:$PORT/?directConnection=true" --eval "db.getSiblingDB('admin').auth('admin', fs.readFileSync('$RUN/admin.pw','utf8').trim()); db.adminCommand({shutdown:1, force:true})" >/dev/null 2>&1
-  sleep 3; pkill -f "[m]ongod --config $RUN/mongod.conf" 2>/dev/null; rm -rf "$DIR"; }
+  sleep 3; pkill -f "[m]ongod --config $RUN/mongod.conf" 2>/dev/null; rm -rf "$DIR" "$RUN"; }
 [ "$KEEP" = 1 ] || trap teardown EXIT
-[ "$PORT" != 27017 ] || fail "PORT 27017 is the live member; a restore goes to a scratch port"
+[ "$PORT" != 27017 ] && [ "$PORT" != 27217 ] || fail "PORT $PORT is the live member's or the restore test's; a point-in-time restore goes to its own scratch port"
 
 # 1. base: the newest dump whose manifest point (a second after its oplog ends) is before UNTIL
 mkdir -p "$RUN"; chown root:mongodb "$RUN"; chmod 750 "$RUN"
@@ -43,8 +43,10 @@ last_end=$(echo "$last_slice" | sed -E 's/^[0-9]+-[0-9]+\.([0-9]{8})([0-9]{2})([
 [ -n "$last_slice" ] && [ "$(date -u -d "$last_end" +%s)" -ge "$until_s" ] || fail "PBM oplog slices do not reach $UNTIL yet (newest: ${last_slice:-none})"
 
 # 2. scratch set, as restore-test.sh builds it (loopback, own keyfile, TTL monitor off)
-pkill -f "[m]ongod --config $RUN/mongod.conf" 2>/dev/null; rm -rf "$DIR"; mkdir -p "$DIR/db" "$DIR/slices"; chown -R mongodb: "$DIR"
-(umask 077; openssl rand -base64 756 > "$RUN/keyfile"; tr -d '\n' < /etc/sl-mongo/admin.pw > "$RUN/admin.pw")
+pkill -f "[m]ongod --config $RUN/mongod.conf" 2>/dev/null; rm -rf "$DIR"; mkdir -p "$DIR/db" "$DIR/slices"; chown -R mongodb: "$DIR"; chmod 700 "$DIR"  # a copy of production: no other account may read it (#1121)
+# a password of its own, as restore-test.sh does: the restore leaves production's users out (admin.system.*), and the
+# restore box (sl-web-4) holds no password of the live set (v3 #942: this line read /etc/sl-mongo/admin.pw there)
+(umask 077; openssl rand -base64 756 > "$RUN/keyfile"; openssl rand -hex 24 | tr -d '\n' > "$RUN/admin.pw")
 chown mongodb: "$RUN/keyfile"; chmod 400 "$RUN/keyfile"
 cat > "$RUN/mongod.conf" <<EOF
 storage: { dbPath: $DIR/db, wiredTiger: { engineConfig: { cacheSizeGB: ${CACHE_GB:-4} }, collectionConfig: { blockCompressor: zstd } } }
@@ -106,6 +108,6 @@ AFTER_TS=$dump_last UNTIL_TS="$until_s:4294967295" node "$HERE/oplog-replay.mjs"
 log "slices: $(cat "$RUN/replay-pitr.json")"
 META="$RUN/archive-meta.json" ONLY="$EPHEMERAL" EPHEMERAL="$EPHEMERAL" ADMIN_PW_FILE=$RUN/admin.pw sl_mongosh "load('$HERE/build-indexes.js')" "$PORT" > "$RUN/indexes.log" 2>&1 \
   || fail "recreating $EPHEMERAL failed: $(tail -c 300 "$RUN/indexes.log")"
-log "restored to $UNTIL in $(( $(date +%s) - t0 )) s; scratch set on 127.0.0.1:$PORT (admin = the set's admin password)"
+log "restored to $UNTIL in $(( $(date +%s) - t0 )) s; scratch set on 127.0.0.1:$PORT (admin password in $RUN/admin.pw)"
 [ -n "${CHECK:-}" ] && { ADMIN_PW_FILE=$RUN/admin.pw sl_mongosh "load('$CHECK')" "$PORT" || fail "CHECK $CHECK failed"; }
 exit 0

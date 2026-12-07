@@ -1,0 +1,308 @@
+{
+ "bars": {
+  "coverage": 0.6,
+  "coverage_lo": 0.5,
+  "lift": 1.5
+ },
+ "strata": {
+  "uniform": {
+   "pages": 11012,
+   "t10_pages": 1858,
+   "ocr_flag_pages": 5355,
+   "o6_pages": 4173,
+   "t10_rate": 0.16872502724300764,
+   "ocr_flag_share": 0.4862876861605521,
+   "coverage_ocr": 0.7518837459634015,
+   "coverage_o6": 0.601184068891281,
+   "t10_given_ocr": 0.2608776844070962,
+   "t10_given_clean_ocr": 0.08149195686759766,
+   "lift_ocr": 1.5461706462276334,
+   "lift_o6": 1.586445954141094,
+   "books": 1181,
+   "coverage_ocr_ci": [
+    0.724,
+    0.781
+   ],
+   "coverage_o6_ci": [
+    0.568,
+    0.635
+   ],
+   "lift_ocr_ci": [
+    1.489,
+    1.601
+   ]
+  },
+  "risk": {
+   "pages": 8139,
+   "t10_pages": 1221,
+   "ocr_flag_pages": 3203,
+   "o6_pages": 2360,
+   "t10_rate": 0.15001842978252858,
+   "ocr_flag_share": 0.39353728959331613,
+   "coverage_ocr": 0.5986895986895987,
+   "coverage_o6": 0.4438984438984439,
+   "t10_given_ocr": 0.22822354043084608,
+   "t10_given_clean_ocr": 0.09927066450567261,
+   "lift_ocr": 1.5213033542724457,
+   "lift_o6": 1.5308853537667095,
+   "books": 756,
+   "coverage_ocr_ci": [
+    0.559,
+    0.64
+   ],
+   "coverage_o6_ci": [
+    0.401,
+    0.486
+   ],
+   "lift_ocr_ci": [
+    1.436,
+    1.612
+   ]
+  }
+ },
+ "by_language_uniform": {
+  "Greek": {
+   "pages": 1031,
+   "t10_pages": 253,
+   "ocr_flag_pages": 684,
+   "o6_pages": 557,
+   "t10_rate": 0.245,
+   "ocr_flag_share": 0.663,
+   "coverage_ocr": 0.842,
+   "coverage_o6": 0.652,
+   "t10_given_ocr": 0.311,
+   "t10_given_clean_ocr": 0.115,
+   "lift_ocr": 1.269,
+   "lift_o6": 1.207
+  },
+  "Hebrew": {
+   "pages": 689,
+   "t10_pages": 233,
+   "ocr_flag_pages": 591,
+   "o6_pages": 398,
+   "t10_rate": 0.338,
+   "ocr_flag_share": 0.858,
+   "coverage_ocr": 0.957,
+   "coverage_o6": 0.652,
+   "t10_given_ocr": 0.377,
+   "t10_given_clean_ocr": 0.102,
+   "lift_ocr": 1.116,
+   "lift_o6": 1.129
+  },
+  "other": {
+   "pages": 1048,
+   "t10_pages": 195,
+   "ocr_flag_pages": 531,
+   "o6_pages": 387,
+   "t10_rate": 0.186,
+   "ocr_flag_share": 0.507,
+   "coverage_ocr": 0.651,
+   "coverage_o6": 0.503,
+   "t10_given_ocr": 0.239,
+   "t10_given_clean_ocr": 0.132,
+   "lift_ocr": 1.285,
+   "lift_o6": 1.361
+  },
+  "Japanese": {
+   "pages": 446,
+   "t10_pages": 181,
+   "ocr_flag_pages": 383,
+   "o6_pages": 343,
+   "t10_rate": 0.406,
+   "ocr_flag_share": 0.859,
+   "coverage_ocr": 0.923,
+   "coverage_o6": 0.845,
+   "t10_given_ocr": 0.436,
+   "t10_given_clean_ocr": 0.222,
+   "lift_ocr": 1.074,
+   "lift_o6": 1.099
+  },
+  "Latin": {
+   "pages": 1672,
+   "t10_pages": 177,
+   "ocr_flag_pages": 737,
+   "o6_pages": 583,
+   "t10_rate": 0.106,
+   "ocr_flag_share": 0.441,
+   "coverage_ocr": 0.814,
+   "coverage_o6": 0.684,
+   "t10_given_ocr": 0.195,
+   "t10_given_clean_ocr": 0.035,
+   "lift_ocr": 1.846,
+   "lift_o6": 1.961
+  },
+  "Sanskrit": {
+   "pages": 515,
+   "t10_pages": 138,
+   "ocr_flag_pages": 340,
+   "o6_pages": 263,
+   "t10_rate": 0.268,
+   "ocr_flag_share": 0.66,
+   "coverage_ocr": 0.87,
+   "coverage_o6": 0.688,
+   "t10_given_ocr": 0.353,
+   "t10_given_clean_ocr": 0.103,
+   "lift_ocr": 1.317,
+   "lift_o6": 1.348
+  },
+  "Korean": {
+   "pages": 539,
+   "t10_pages": 138,
+   "ocr_flag_pages": 439,
+   "o6_pages": 386,
+   "t10_rate": 0.256,
+   "ocr_flag_share": 0.814,
+   "coverage_ocr": 0.913,
+   "coverage_o6": 0.804,
+   "t10_given_ocr": 0.287,
+   "t10_given_clean_ocr": 0.12,
+   "lift_ocr": 1.121,
+   "lift_o6": 1.123
+  },
+  "Arabic": {
+   "pages": 745,
+   "t10_pages": 136,
+   "ocr_flag_pages": 506,
+   "o6_pages": 426,
+   "t10_rate": 0.183,
+   "ocr_flag_share": 0.679,
+   "coverage_ocr": 0.816,
+   "coverage_o6": 0.721,
+   "t10_given_ocr": 0.219,
+   "t10_given_clean_ocr": 0.105,
+   "lift_ocr": 1.202,
+   "lift_o6": 1.26
+  },
+  "German": {
+   "pages": 718,
+   "t10_pages": 65,
+   "ocr_flag_pages": 208,
+   "o6_pages": 160,
+   "t10_rate": 0.091,
+   "ocr_flag_share": 0.29,
+   "coverage_ocr": 0.554,
+   "coverage_o6": 0.431,
+   "t10_given_ocr": 0.173,
+   "t10_given_clean_ocr": 0.057,
+   "lift_ocr": 1.912,
+   "lift_o6": 1.933
+  },
+  "French": {
+   "pages": 498,
+   "t10_pages": 51,
+   "ocr_flag_pages": 71,
+   "o6_pages": 44,
+   "t10_rate": 0.102,
+   "ocr_flag_share": 0.143,
+   "coverage_ocr": 0.176,
+   "coverage_o6": 0.118,
+   "t10_given_ocr": 0.127,
+   "t10_given_clean_ocr": 0.098,
+   "lift_ocr": 1.238,
+   "lift_o6": 1.332
+  },
+  "Tibetan": {
+   "pages": 498,
+   "t10_pages": 50,
+   "ocr_flag_pages": 113,
+   "o6_pages": 96,
+   "t10_rate": 0.1,
+   "ocr_flag_share": 0.227,
+   "coverage_ocr": 0.22,
+   "coverage_o6": 0.18,
+   "t10_given_ocr": 0.097,
+   "t10_given_clean_ocr": 0.101,
+   "lift_ocr": 0.97,
+   "lift_o6": 0.934
+  },
+  "Italian": {
+   "pages": 542,
+   "t10_pages": 48,
+   "ocr_flag_pages": 154,
+   "o6_pages": 94,
+   "t10_rate": 0.089,
+   "ocr_flag_share": 0.284,
+   "coverage_ocr": 0.396,
+   "coverage_o6": 0.167,
+   "t10_given_ocr": 0.123,
+   "t10_given_clean_ocr": 0.075,
+   "lift_ocr": 1.393,
+   "lift_o6": 0.961
+  },
+  "Dutch": {
+   "pages": 521,
+   "t10_pages": 44,
+   "ocr_flag_pages": 146,
+   "o6_pages": 102,
+   "t10_rate": 0.084,
+   "ocr_flag_share": 0.28,
+   "coverage_ocr": 0.295,
+   "coverage_o6": 0.227,
+   "t10_given_ocr": 0.089,
+   "t10_given_clean_ocr": 0.083,
+   "lift_ocr": 1.054,
+   "lift_o6": 1.161
+  },
+  "Persian": {
+   "pages": 157,
+   "t10_pages": 38,
+   "ocr_flag_pages": 135,
+   "o6_pages": 111,
+   "t10_rate": 0.242,
+   "ocr_flag_share": 0.86,
+   "coverage_ocr": 0.947,
+   "coverage_o6": 0.763,
+   "t10_given_ocr": 0.267,
+   "t10_given_clean_ocr": 0.091,
+   "lift_ocr": 1.102,
+   "lift_o6": 1.079
+  },
+  "English": {
+   "pages": 359,
+   "t10_pages": 36,
+   "ocr_flag_pages": 41,
+   "o6_pages": 22,
+   "t10_rate": 0.1,
+   "ocr_flag_share": 0.114,
+   "coverage_ocr": 0.222,
+   "coverage_o6": 0.139,
+   "t10_given_ocr": 0.195,
+   "t10_given_clean_ocr": 0.088,
+   "lift_ocr": 1.946,
+   "lift_o6": 2.266
+  },
+  "Chinese": {
+   "pages": 277,
+   "t10_pages": 35,
+   "ocr_flag_pages": 147,
+   "o6_pages": 126,
+   "t10_rate": 0.126,
+   "ocr_flag_share": 0.531,
+   "coverage_ocr": 0.686,
+   "coverage_o6": 0.657,
+   "t10_given_ocr": 0.163,
+   "t10_given_clean_ocr": 0.085,
+   "lift_ocr": 1.292,
+   "lift_o6": 1.445
+  },
+  "Russian": {
+   "pages": 547,
+   "t10_pages": 29,
+   "ocr_flag_pages": 79,
+   "o6_pages": 39,
+   "t10_rate": 0.053,
+   "ocr_flag_share": 0.144,
+   "coverage_ocr": 0.172,
+   "coverage_o6": 0.103,
+   "t10_given_ocr": 0.063,
+   "t10_given_clean_ocr": 0.051,
+   "lift_ocr": 1.194,
+   "lift_o6": 1.451
+  }
+ },
+ "verdict": {
+  "coverage_bar": true,
+  "lift_bar": true,
+  "pass": true
+ }
+}

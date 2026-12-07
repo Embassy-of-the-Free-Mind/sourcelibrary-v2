@@ -98,6 +98,13 @@ describe('pr-tier: a PR whose diff GitHub will not serve holds instead of crashi
       expect(classifyPaths([f]).reasons.map((r: { reason: string }) => r.reason).join(' ')).toMatch(/crons/);
   });
 
+  it('the web-box secrets list and the tool that writes secrets hold; the rest of that folder does not (v3#1567 was classed AUTO)', () => {
+    for (const f of ['infrastructure/web-box/make-env.mjs', 'infrastructure/web-box/set-setting.mjs']) {
+      expect(classifyPaths([f]).reasons.map((r: { reason: string }) => r.reason).join(' ')).toMatch(/secrets/);
+    }
+    expect(classifyPaths(['infrastructure/web-box/README.md', 'tests/unit/web-box-set-setting.test.ts']).tier).toBe('AUTO');
+  });
+
   it('a readable diff of harmless paths is AUTO', () => {
     expect(classifyPR(5991, fakeGh(() => '')).result.tier).toBe('AUTO');
   });

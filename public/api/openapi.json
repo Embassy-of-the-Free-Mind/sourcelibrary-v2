@@ -647,7 +647,7 @@
             "description": "OK"
           }
         },
-        "description": "Bot-gated: untrusted crawlers see the first 20% of a book.",
+        "description": "Bot-gated: untrusted crawlers see the opening of a book (20%, at most 10 pages) plus its search-indexed pages.",
         "parameters": [
           {
             "name": "resource",

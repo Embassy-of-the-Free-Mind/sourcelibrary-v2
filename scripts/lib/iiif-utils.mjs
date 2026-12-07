@@ -17,6 +17,7 @@
  */
 
 import { fetchWithStallTimeout } from './fetch-stall-timeout.mjs';
+import { isEraraUrl, isEraraStopped } from './erara-fetch.mjs';
 
 // ── Per-domain rate limits (requests per second) ──
 
@@ -264,6 +265,11 @@ export async function rateLimitedFetch(url, opts = {}) {
         if (res.status >= 400 && res.status < 500 && res.status !== 429) {
           refused = new Error(`HTTP ${res.status}`);
         }
+        // e-rara: a 429 is not retried either. The letter on v3#466 promises we stop on 403/429, and
+        // erara-fetch.mjs (reached through fetchWithStallTimeout) keeps the box-wide count that latches it.
+        else if (isEraraUrl(url)) {
+          refused = new Error(`HTTP ${res.status}`);
+        }
         // A 429 is the host telling us our RATE is wrong. Retrying at the same
         // rate is the one response guaranteed not to work — slow this host down
         // for every subsequent caller, not just this retry.
@@ -276,6 +282,8 @@ export async function rateLimitedFetch(url, opts = {}) {
         return buffer;
       }
     } catch (e) {
+      // A latched e-rara stop refuses before any network call: asking again is the one thing it forbids.
+      if (isEraraStopped(e)) throw e;
       lastErr = e;
       // Stall/backstop abort (the message names which), ECONNRESET, ETIMEDOUT, "fetch failed" — all transient, retry.
     }
@@ -753,6 +761,9 @@ export function shouldTileStitch(info, photoUrl) {
   return false;
 }
 
+/** An IA IIIF v3 image URL that renders one member of the item's `_jp2.zip` (#1061). */
+const IA_ZIP_PATH_RE = /iiif\.archive\.org\/image\/iiif\/3\/[^/]*_jp2\.zip%2F[^/]*\.jp2\/full\//i;
+
 /**
  * Fetch the best master a source will actually give us, and say what was available.
  *
@@ -801,8 +812,21 @@ export async function fetchPageMaster(url, opts = {}) {
     };
   }
 
+  let buffer;
+  try {
+    buffer = await download(fullUrl);
+  } catch (err) {
+    // IA's IIIF renderer refuses some leaves on every request (500/504 at full/max) while
+    // the JP2 they render downloads fine (#1061). A throttled refusal is not retried here.
+    if (err?.throttled || !IA_ZIP_PATH_RE.test(String(fullUrl))) throw err;
+    const fetchMember = opts.fetchIaMember ?? (await import('./ia-zip-ledger.mjs')).fetchIaMemberJpeg;
+    const member = await fetchMember(fullUrl).catch((e2) => {
+      throw new Error(`${err.message}; JP2 member fallback: ${e2.message}`);
+    });
+    return { buffer: member.buffer, nativeWidth: member.width, nativeHeight: member.height, stitchedTiles: 0, url: member.url };
+  }
   return {
-    buffer: await download(fullUrl),
+    buffer,
     nativeWidth: info?.width ?? null,
     nativeHeight: info?.height ?? null,
     stitchedTiles: 0,

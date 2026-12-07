@@ -50,8 +50,9 @@ import {
 import { rrfScores } from '@/lib/search/rrf';
 import { diversify, traditionFamily, traditionSpread, type DiversityMode } from '@/lib/search/diversity';
 import { loadBookFacets, type LoadedBookFacets } from '@/lib/search/diversity-facets';
-import { stripEditorialWrappers } from '@/lib/strip-editorial-wrappers';
+import { pageWordsForSnippet } from '@/lib/strip-editorial-wrappers';
 import { stripMarkupTags } from '@/lib/strip-markup-tags';
+import { loadRepeatKeepers, foldRepeatHits, mongoFindPagesByIds, REPEAT_HIT_FIELDS, type KeeperPage } from '@/lib/search/repeat-capture-hits';
 
 /** Rows asked of `match_semantic` (its ef_search is 100, #5853; 40 is the pool, not the ceiling). */
 const CANDIDATES = 40;
@@ -126,7 +127,7 @@ const key = (r: { book_id: string; page_number: number }) => `${r.book_id}-p${r.
 
 /** The page's own text as a snippet: wrappers out content-and-all, then tags, then whitespace. */
 export function ocrSnippet(ocr: string | null | undefined, chars = 300): string {
-  return stripMarkupTags(stripEditorialWrappers(ocr || '')).replace(/\s+/g, ' ').trim().slice(0, chars);
+  return stripMarkupTags(pageWordsForSnippet(ocr || '')).replace(/\s+/g, ' ').trim().slice(0, chars);
 }
 
 async function loadOcrSnippets(rows: ConceptPageRow[]): Promise<Map<string, string>> {
@@ -228,17 +229,23 @@ export async function fuseConceptLanes(
 
   // Without the facts there is nothing to count by; the lanes' order stands.
   const applied: DiversityMode = lookup.ok ? requested : 'off';
+  // The margin guards the DEFAULT spread, which a caller did not ask for: a
+  // clearly nearer page is not traded for variety. `author` is only ever asked
+  // for by name, and with the margin it did not hold: six of ten rows were one
+  // book when that book's pages scored 0.0203 above the rest (#569). So the
+  // author cap is absolute; the best remaining row fills a place only when no
+  // other author is left among the candidates.
   const ordered = diversify(fused, {
     mode: applied,
     bookId: (r) => r.book_id,
     facets,
     score: (r) => r.score,
-    margin: DIVERSITY_MARGIN,
+    margin: applied === 'author' ? undefined : DIVERSITY_MARGIN,
     extra: [{ key: (r) => (laneOnly.has(key(r)) ? 'original' : null), cap: ORIGINAL_PER_SCREEN }],
   });
 
   // Over-read by the rows that may turn out to have no text to show.
-  const head = ordered.slice(0, limit + ORIGINAL_PER_SCREEN + 2);
+  const head = await keptLeaves(ordered.slice(0, limit + ORIGINAL_PER_SCREEN + 2));
   const snippets = await loadOcrSnippets(head.filter((r) => r.text_lane === 'original'));
   const rows = head
     .map((r) => {
@@ -257,6 +264,37 @@ export async function fuseConceptLanes(
     lanes: { untranslated: original.state },
     traditions: traditionSpread(rows, (r) => r.book_id, facets),
   };
+}
+
+/**
+ * The rows with each hidden repeat capture answered as the leaf the reader
+ * keeps (#594). The vector rows are keyed by page id and carry a second
+ * capture of a leaf (Kepler's scan 332 of scan 330) as a page of its own,
+ * which no reader turns to. One `id: {$in}` read over the screen's rows;
+ * the keepers are read only when one of them is a repeat. A failed read
+ * leaves the rows as the lanes gave them, as the facet lookup does.
+ */
+async function keptLeaves(rows: ConceptPageRow[]): Promise<ConceptPageRow[]> {
+  const ids = rows.map((r) => r.page_id).filter(Boolean);
+  if (ids.length === 0) return rows;
+  let keepers: Map<string, KeeperPage>;
+  try {
+    const db = await getDb();
+    const hitRows = await db.collection('pages')
+      .find({ id: { $in: ids } }, { projection: { _id: 0, ...REPEAT_HIT_FIELDS }, maxTimeMS: 3000 })
+      .toArray();
+    keepers = await loadRepeatKeepers(mongoFindPagesByIds(db), hitRows);
+  } catch {
+    return rows;
+  }
+  return foldRepeatHits(rows, keepers, (r) => r.page_id, key, (r, k) => {
+    const moved = { ...r, page_id: k.id, page_number: k.page_number };
+    // The kept leaf's own English, else its transcription (filled by loadOcrSnippets).
+    const english = r.text_lane === 'translated' ? ocrSnippet(k.translation) : '';
+    return english
+      ? { ...moved, snippet: english, snippet_type: 'translation' }
+      : { ...moved, snippet: '', snippet_type: 'ocr', text_lane: 'original' };
+  });
 }
 
 export { traditionFamily };

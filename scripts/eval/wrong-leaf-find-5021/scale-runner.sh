@@ -11,7 +11,8 @@
 set -uo pipefail
 ARM=$1; PREFIX=$2; QUEUE=$3; OUT=$4
 REPO=$(cd "$(dirname "$0")/../../.." && pwd)
-NTFY=${NTFY:-https://ntfy.sh/sourcelibrary-uptime}
+NTFY=${NTFY:-}
+for NTFY_LIB in "$(cd "$(dirname "$0")" 2>/dev/null && pwd)/../../lib/ntfy.sh" /root/sourcelibrary/scripts/lib/ntfy.sh /data/scratch/sl/sourcelibrary/scripts/lib/ntfy.sh; do [ -f "$NTFY_LIB" ] && break; done  # alarm topic + token (#444)
 MAX_WEEKLY=${MAX_WEEKLY:-90}
 STOP_FILE=${STOP_FILE:-$OUT/STOP-$ARM}
 export AGY_HOME=${AGY_HOME:-/root/.agy-milo}
@@ -36,5 +37,5 @@ for f in "$QUEUE"/"$PREFIX"-*.jsonl; do
   if [ "$got" -lt $((want * 95 / 100)) ]; then reason="quota stop in $name ($got/$want)"; break; fi
   done_chunks=$((done_chunks + 1))
 done
-curl -s -o /dev/null -d "#5021 wrong-leaf screen ($ARM, $PREFIX): $done_chunks chunks done, ended: $reason. Answers under $OUT." "$NTFY" || true
+bash "$NTFY_LIB" ${NTFY:+"--url=$NTFY"} -s -o /dev/null -d "#5021 wrong-leaf screen ($ARM, $PREFIX): $done_chunks chunks done, ended: $reason. Answers under $OUT." || true
 echo "END $ARM $PREFIX: $done_chunks chunks, $reason"

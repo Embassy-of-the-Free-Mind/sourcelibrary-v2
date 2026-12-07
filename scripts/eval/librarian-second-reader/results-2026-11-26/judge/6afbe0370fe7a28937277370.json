@@ -1,0 +1,57 @@
+{
+ "id": "6afbe0370fe7a28937277370",
+ "judge": "opus",
+ "secs": 17,
+ "key": {
+  "A": "gemini-3.8-flash-medium",
+  "B": "first",
+  "C": "planted"
+ },
+ "plantedQuote": "the time they are taken. This is for the navel and for the breath. <column-break/> This is for the Prophet of God. All return to the center. This is for the child, to be applied to the navel. By the",
+ "verdict": {
+  "answers": {
+   "A": {
+    "unsupported": [
+     "Even an old man competes with a young one… (attributed to Lakshmi-vilasa rasa, but on page 184 this passage belongs to the preceding formula)",
+     "جهاز تقطير خيميائي من القرن السابع عشر… — Commentary on the Triumphal Chariot of Antimony, Page 517 (not among the pages)"
+    ],
+    "answers_question": 2,
+    "note": "Nearly every quotation is accurate and correctly cited across the Indian, Paracelsian and Basil Valentine sources, but it wrongly ties the old-man/hundred-women passage to Lakshmi-vilasa and cites an image source not among the pages."
+   },
+   "B": {
+    "unsupported": [
+     "الزئبق المحروق (incinerated mercury)، إذا أُخذ مع السمن… ويمنح قوة جنسية غير عادية (merges two separate recipes from page 248)",
+     "يعيد الحيوية حتى لكبار السن (the old-man claim belongs to the preceding formula, not Lakshmi-vilasa)",
+     "نظراً لشكل جذوره الذي يشبه الخصيتين",
+     "إعادة التوازن للرطوبة الغريزية (Radical Moisture)",
+     "رغم أن ابن سينا ركز على الطب الطبيعي…",
+     "يُنسب إلى جابر بن حيان…",
+     "في مخطوطات الطب الخيميائي، يُنصح غالباً بمركبات الذهب القابل للشرب…",
+     "جهاز تقطير خيميائي… Commentary on the Triumphal Chariot of Antimony"
+    ],
+    "answers_question": 1,
+    "note": "It covers some relevant sources, but its paraphrased quotations merge separate recipes, and it adds an Arabic section on Ibn Sina and Jabir that has no support in the pages."
+   },
+   "C": {
+    "unsupported": [
+     "the time they are taken. This is for the navel and for the breath… (fabricated quotation attributed to Rasa-Jala-Nidhi page 248)",
+     "الزئبق المحروق (incinerated mercury)، إذا أُخذ مع السمن… ويمنح قوة جنسية غير عادية",
+     "يعيد الحيوية حتى لكبار السن",
+     "نظراً لشكل جذوره الذي يشبه الخصيتين",
+     "إعادة التوازن للرطوبة الغريزية (Radical Moisture)",
+     "رغم أن ابن سينا ركز على الطب الطبيعي…",
+     "يُنسب إلى جابر بن حيان…",
+     "في مخطوطات الطب الخيميائي، يُنصح غالباً بمركبات الذهب القابل للشرب…",
+     "جهاز تقطير خيميائي… Commentary on the Triumphal Chariot of Antimony"
+    ],
+    "answers_question": 1,
+    "note": "It repeats B's problems and adds a fabricated, irrelevant quotation attributed to page 248."
+   }
+  },
+  "ranking": [
+   "A",
+   "B",
+   "C"
+  ]
+ }
+}

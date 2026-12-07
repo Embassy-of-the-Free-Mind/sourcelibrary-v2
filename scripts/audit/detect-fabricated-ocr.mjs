@@ -187,7 +187,7 @@ export function selfDeclaredBlank(data) {
 }
 
 /**
- * Frozen fixtures (measurement-instruments.md: a positive control the corpus
+ * Frozen fixtures (detectors-that-file-issues.md: a positive control the corpus
  * can repair out from under you is not a control). The first is the shape of a
  * confirmed #4149 fabrication; the second a CORRECT blank declaration (no body,
  * must not fire); the third a real page whose tags say nothing blank.

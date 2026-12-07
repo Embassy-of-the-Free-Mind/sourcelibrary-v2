@@ -88,6 +88,34 @@ export function isUnfiltered(f: BphFilters): boolean {
   );
 }
 
+/** True when something besides the search words narrows the result: a filter or the digitised-only view. */
+export function hasBphNarrowing(f: BphFilters): boolean {
+  return !isUnfiltered({ ...f, q: '' }) || !!f.digitized;
+}
+
+/** The same words and sort with every other filter taken off. */
+export function withoutBphNarrowing(f: BphFilters): BphFilters {
+  return { ...readBphFilters(new URLSearchParams()), q: f.q, sort: f.sort };
+}
+
+/**
+ * The columns behind each field of the Advanced form that is searched by name.
+ * Two readers: the per-field filter below falls back to them when the `*_norm`
+ * roll-ups are missing, and "Did you mean?" builds its word list from them
+ * (bph-catalog-suggest.ts). One list, so a name the form can search for is a name
+ * a misspelling can be corrected to. Until 2026-11 the word list was kept by hand
+ * and left out printers and publishers: José Bouman typed "houthaek" for the
+ * printer Houthaeck and was offered nothing (#984).
+ */
+export const BPH_NAME_FIELD_COLUMNS = {
+  author: ['author', 'variant_author', 'pseudonym'],
+  title: ['title', 'parallel_title', 'uniform_title'],
+  editor: ['editor', 'variant_editor'],
+  place: ['place'],
+  printer: ['printer', 'variant_printer'],
+  publisher: ['publisher', 'variant_publisher'],
+} as const;
+
 /** A term of only digits, and the shape that may be a publication year. */
 const isNumber = (term: string) => /^\p{N}+$/u.test(term);
 const isYearShaped = (term: string) => /^\d{3,4}$/.test(term);
@@ -131,6 +159,38 @@ export function parseBphSearchTerms(q: string): string[] {
     else merged.push({ ...term });
   }
   return merged.map((term) => term.text);
+}
+
+/** A search may be retried with one word left out only when it has this many words. */
+const FEWER_WORDS_MIN = 2;
+const FEWER_WORDS_MAX = 6;
+/** What is left must hold a word at least this long, or it matches half the catalogue. */
+const FEWER_WORDS_ANCHOR_LENGTH = 4;
+
+/**
+ * The search with one word left out, once for each word. A search needs every
+ * word in one record, so a single word the record spells differently ("Gog and
+ * Magog" for the Dutch "Gog en Magog") empties the result. The caller counts
+ * each and offers those that find something.
+ *
+ * Empty for a search with a quoted phrase, or one whose words `parseBphSearchTerms`
+ * keeps together ("M 309", "PH 144"): taking a word out of a phrase makes a
+ * different question, not a wider one.
+ */
+export function bphFewerWordQueries(q: string): Array<{ query: string; without: string }> {
+  if (q.includes('"')) return [];
+  const words = [...q.matchAll(/(?:\p{L}\.)+|[\p{L}\p{M}\p{N}]+/gu)].map((m) => m[0]);
+  if (words.length < FEWER_WORDS_MIN || words.length > FEWER_WORDS_MAX) return [];
+  if (parseBphSearchTerms(q).length !== words.length) return [];
+
+  const queries: Array<{ query: string; without: string }> = [];
+  words.forEach((without, i) => {
+    const rest = words.filter((_, j) => j !== i);
+    const anchored = rest.some((w) => [...normalizeBphSearchText(w)].length >= FEWER_WORDS_ANCHOR_LENGTH);
+    const query = rest.join(' ');
+    if (anchored && !queries.some((c) => c.query === query)) queries.push({ query, without });
+  });
+  return queries;
 }
 
 /**
@@ -220,21 +280,12 @@ export function applyBphFilters<T extends FilterableQuery<T>>(query: T, f: BphFi
         query = query.ilike(col === 'shelf_mark' ? 'shelf_mark_norm' : `${col}_norm`, `%${normVal}%`);
         return;
       }
-      if (col === 'author') {
-        query = query.or(`author.ilike.%${safe}%,variant_author.ilike.%${safe}%,pseudonym.ilike.%${safe}%`);
-      } else if (col === 'title') {
-        query = query.or(`title.ilike.%${safe}%,parallel_title.ilike.%${safe}%,uniform_title.ilike.%${safe}%`);
-      } else if (col === 'editor') {
-        query = query.or(`editor.ilike.%${safe}%,variant_editor.ilike.%${safe}%`);
-      } else if (col === 'printer') {
-        query = query.or(`printer.ilike.%${safe}%,variant_printer.ilike.%${safe}%`);
-      } else if (col === 'publisher') {
-        query = query.or(`publisher.ilike.%${safe}%,variant_publisher.ilike.%${safe}%`);
-      } else if (col === 'shelf_mark') {
-        query = query.or(`shelf_mark.ilike.%${safe}%,state_shelf_mark.ilike.%${safe}%`);
-      } else {
-        query = query.ilike(col, `%${safe}%`);
-      }
+      const columns: readonly string[] = col === 'shelf_mark'
+        ? ['shelf_mark', 'state_shelf_mark']
+        : BPH_NAME_FIELD_COLUMNS[col as keyof typeof BPH_NAME_FIELD_COLUMNS] ?? [col];
+      query = columns.length > 1
+        ? query.or(columns.map((c) => `${c}.ilike.%${safe}%`).join(','))
+        : query.ilike(columns[0], `%${safe}%`);
     } else if (['author', 'title', 'place', 'printer', 'publisher', 'shelf_mark'].includes(col)) {
       // Legacy schema has only these; editor / language / provenance are
       // silently dropped rather than erroring.

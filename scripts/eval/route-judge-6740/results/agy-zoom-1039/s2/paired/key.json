@@ -1,0 +1,542 @@
+[
+ {
+  "id": "ae43f84859c3",
+  "judged_as": "ae43f84859c3",
+  "cell": "latin-glossed-incunable",
+  "route": "Z2",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d7dc",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "6717e3295c6b",
+  "judged_as": "6717e3295c6b",
+  "cell": "latin-glossed-incunable",
+  "route": "O",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d7dc",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "3225d7b46ec0",
+  "judged_as": "3225d7b46ec0",
+  "cell": "latin-glossed-incunable",
+  "route": "Z1",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d7dc",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "923b8fa15ae5",
+  "judged_as": "923b8fa15ae5",
+  "cell": "latin-glossed-incunable",
+  "route": "A",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d7dc",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "bb6228ec806a",
+  "judged_as": "bb6228ec806a",
+  "cell": "latin-glossed-incunable",
+  "route": "Z2",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d98d",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "cbdbec945137",
+  "judged_as": "cbdbec945137",
+  "cell": "latin-glossed-incunable",
+  "route": "A",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d98d",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "0f5ea9837dcf",
+  "judged_as": "0f5ea9837dcf",
+  "cell": "latin-glossed-incunable",
+  "route": "Z1",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d98d",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "843813adf275",
+  "judged_as": "843813adf275",
+  "cell": "latin-glossed-incunable",
+  "route": "O",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d98d",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "4293d571d57c",
+  "judged_as": "4293d571d57c",
+  "cell": "latin-glossed-incunable",
+  "route": "Z1",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d7f4",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "661cd72f90bd",
+  "judged_as": "661cd72f90bd",
+  "cell": "latin-glossed-incunable",
+  "route": "O",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d7f4",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "7f004505e6cd",
+  "judged_as": "7f004505e6cd",
+  "cell": "latin-glossed-incunable",
+  "route": "Z2",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d7f4",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "8a5793783a1a",
+  "judged_as": "8a5793783a1a",
+  "cell": "latin-glossed-incunable",
+  "route": "A",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d7f4",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "e5326e423a72",
+  "judged_as": "e5326e423a72",
+  "cell": "latin-glossed-incunable",
+  "route": "A",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4da47",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "172444118f84",
+  "judged_as": "172444118f84",
+  "cell": "latin-glossed-incunable",
+  "route": "Z1",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4da47",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "26175daf19fd",
+  "judged_as": "26175daf19fd",
+  "cell": "latin-glossed-incunable",
+  "route": "O",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4da47",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "93d3abe4d006",
+  "judged_as": "93d3abe4d006",
+  "cell": "latin-glossed-incunable",
+  "route": "Z2",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4da47",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "c2f756ae7b6d",
+  "judged_as": "c2f756ae7b6d",
+  "cell": "latin-glossed-incunable",
+  "route": "Z1",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4da46",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "fa5000b84809",
+  "judged_as": "fa5000b84809",
+  "cell": "latin-glossed-incunable",
+  "route": "O",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4da46",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "c759b368ef1f",
+  "judged_as": "c759b368ef1f",
+  "cell": "latin-glossed-incunable",
+  "route": "Z2",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4da46",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "fbfbda1c3e6d",
+  "judged_as": "fbfbda1c3e6d",
+  "cell": "latin-glossed-incunable",
+  "route": "A",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4da46",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "30e7a4ea2123",
+  "judged_as": "30e7a4ea2123",
+  "cell": "latin-glossed-incunable",
+  "route": "A",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d814",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "a90416aa96e1",
+  "judged_as": "a90416aa96e1",
+  "cell": "latin-glossed-incunable",
+  "route": "O",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d814",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "373957acbb6a",
+  "judged_as": "373957acbb6a",
+  "cell": "latin-glossed-incunable",
+  "route": "Z2",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d814",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "8794160df153",
+  "judged_as": "8794160df153",
+  "cell": "latin-glossed-incunable",
+  "route": "Z1",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d814",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "50b882a73f47",
+  "judged_as": "50b882a73f47",
+  "cell": "latin-glossed-incunable",
+  "route": "A",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d7e0",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "a5b68c1c56d7",
+  "judged_as": "a5b68c1c56d7",
+  "cell": "latin-glossed-incunable",
+  "route": "O",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d7e0",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "08d6f3764830",
+  "judged_as": "08d6f3764830",
+  "cell": "latin-glossed-incunable",
+  "route": "Z1",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d7e0",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "a5c51b7f05a2",
+  "judged_as": "a5c51b7f05a2",
+  "cell": "latin-glossed-incunable",
+  "route": "Z2",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d7e0",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "e2a0af65c708",
+  "judged_as": "e2a0af65c708",
+  "cell": "latin-glossed-incunable",
+  "route": "A",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d6ab",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "533fad13e650",
+  "judged_as": "533fad13e650",
+  "cell": "latin-glossed-incunable",
+  "route": "Z2",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d6ab",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "e76597cd1adf",
+  "judged_as": "e76597cd1adf",
+  "cell": "latin-glossed-incunable",
+  "route": "Z1",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d6ab",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "1add399ebd58",
+  "judged_as": "1add399ebd58",
+  "cell": "latin-glossed-incunable",
+  "route": "O",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d6ab",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "4899dcafce17",
+  "judged_as": "4899dcafce17",
+  "cell": "latin-glossed-incunable",
+  "route": "Z1",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4da1e",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "8ab3ff1f645b",
+  "judged_as": "8ab3ff1f645b",
+  "cell": "latin-glossed-incunable",
+  "route": "O",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4da1e",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "b10cadbe4e19",
+  "judged_as": "b10cadbe4e19",
+  "cell": "latin-glossed-incunable",
+  "route": "Z2",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4da1e",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "4d3690b8a016",
+  "judged_as": "4d3690b8a016",
+  "cell": "latin-glossed-incunable",
+  "route": "A",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4da1e",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "9ab4538f3f40",
+  "judged_as": "9ab4538f3f40",
+  "cell": "latin-glossed-incunable",
+  "route": "Z2",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d924",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "f8ac298c9af9",
+  "judged_as": "f8ac298c9af9",
+  "cell": "latin-glossed-incunable",
+  "route": "O",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d924",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "6a4af6d9e94d",
+  "judged_as": "6a4af6d9e94d",
+  "cell": "latin-glossed-incunable",
+  "route": "A",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d924",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "d17ff07e80cb",
+  "judged_as": "d17ff07e80cb",
+  "cell": "latin-glossed-incunable",
+  "route": "Z1",
+  "kind": "item",
+  "page_id": "69b300cb5545150b61b4d924",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "d6b7f275ab36",
+  "judged_as": "d6b7f275ab36",
+  "cell": "latin-glossed-incunable",
+  "route": "A",
+  "kind": "repeat",
+  "page_id": "69b300cb5545150b61b4d7dc",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "a92c96633220",
+  "judged_as": "a92c96633220",
+  "cell": "latin-glossed-incunable",
+  "route": "O",
+  "kind": "repeat",
+  "page_id": "69b300cb5545150b61b4d7dc",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "04b3eefcdbf5",
+  "judged_as": "04b3eefcdbf5",
+  "cell": "latin-glossed-incunable",
+  "route": "A",
+  "kind": "repeat",
+  "page_id": "69b300cb5545150b61b4d98d",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "2b5bdab94b1e",
+  "judged_as": "2b5bdab94b1e",
+  "cell": "latin-glossed-incunable",
+  "route": "O",
+  "kind": "repeat",
+  "page_id": "69b300cb5545150b61b4d98d",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "11fcfde2805a",
+  "judged_as": "11fcfde2805a",
+  "cell": "latin-glossed-incunable",
+  "route": "O",
+  "kind": "repeat",
+  "page_id": "69b300cb5545150b61b4da46",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "abe727d57ab6",
+  "judged_as": "abe727d57ab6",
+  "cell": "latin-glossed-incunable",
+  "route": "A",
+  "kind": "repeat",
+  "page_id": "69b300cb5545150b61b4da46",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "3744f9e94219",
+  "judged_as": "3744f9e94219",
+  "cell": "latin-glossed-incunable",
+  "route": "O",
+  "kind": "repeat",
+  "page_id": "69b300cb5545150b61b4da47",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "d1bcf01c5ffb",
+  "judged_as": "d1bcf01c5ffb",
+  "cell": "latin-glossed-incunable",
+  "route": "A",
+  "kind": "repeat",
+  "page_id": "69b300cb5545150b61b4da47",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "de9dd55803d5",
+  "judged_as": "de9dd55803d5",
+  "cell": "latin-glossed-incunable",
+  "route": "O",
+  "kind": "repeat",
+  "page_id": "69b300cb5545150b61b4d7f4",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "edfdde3c7031",
+  "judged_as": "edfdde3c7031",
+  "cell": "latin-glossed-incunable",
+  "route": "A",
+  "kind": "repeat",
+  "page_id": "69b300cb5545150b61b4d7f4",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "b475b6d9fa38",
+  "judged_as": "b475b6d9fa38",
+  "cell": "latin-glossed-incunable",
+  "route": "O",
+  "kind": "repeat",
+  "page_id": "69b300cb5545150b61b4d6ab",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "16225030d749",
+  "judged_as": "16225030d749",
+  "cell": "latin-glossed-incunable",
+  "route": "A",
+  "kind": "repeat",
+  "page_id": "69b300cb5545150b61b4d6ab",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "f39c8ccfd5ed",
+  "judged_as": "f39c8ccfd5ed",
+  "cell": "latin-glossed-incunable",
+  "route": "A",
+  "kind": "repeat",
+  "page_id": "69b300cb5545150b61b4d814",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "25ea26a0c6e9",
+  "judged_as": "25ea26a0c6e9",
+  "cell": "latin-glossed-incunable",
+  "route": "O",
+  "kind": "repeat",
+  "page_id": "69b300cb5545150b61b4d814",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "7d260d0385c8",
+  "judged_as": "7d260d0385c8",
+  "cell": "latin-glossed-incunable",
+  "route": "A",
+  "kind": "repeat",
+  "page_id": "69b300cb5545150b61b4d7e0",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "3c93737c9215",
+  "judged_as": "3c93737c9215",
+  "cell": "latin-glossed-incunable",
+  "route": "O",
+  "kind": "repeat",
+  "page_id": "69b300cb5545150b61b4d7e0",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "e10ec6aac1d4",
+  "judged_as": "e10ec6aac1d4",
+  "cell": "latin-glossed-incunable",
+  "route": "O",
+  "kind": "repeat",
+  "page_id": "69b300cb5545150b61b4da1e",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "88212683193f",
+  "judged_as": "88212683193f",
+  "cell": "latin-glossed-incunable",
+  "route": "A",
+  "kind": "repeat",
+  "page_id": "69b300cb5545150b61b4da1e",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "3d41a790100f",
+  "judged_as": "3d41a790100f",
+  "cell": "latin-glossed-incunable",
+  "route": "A",
+  "kind": "repeat",
+  "page_id": "69b300cb5545150b61b4d924",
+  "book_id": "69b300cb5545150b61b4d64f"
+ },
+ {
+  "id": "56bb68f9f625",
+  "judged_as": "56bb68f9f625",
+  "cell": "latin-glossed-incunable",
+  "route": "O",
+  "kind": "repeat",
+  "page_id": "69b300cb5545150b61b4d924",
+  "book_id": "69b300cb5545150b61b4d64f"
+ }
+]

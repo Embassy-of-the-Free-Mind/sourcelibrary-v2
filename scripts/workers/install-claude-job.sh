@@ -42,6 +42,7 @@ dst="${1:-/root/bin/claude-job.sh}"; bin=$(dirname "$dst"); rc=0
 install_one claude-job.sh "$dst" || rc=1
 install_one box-rpc.sh "$bin/box-rpc.sh" || rc=1
 install_one box.sh "$bin/box.sh" || rc=1
+install_one claude-login-read.py "$bin/claude-login-read.py" || rc=1   # the per-box Claude login reader box-rpc.sh `usage` runs (v3#945)
 install_one job-ledger.sh "$bin/job-ledger.sh" || rc=1   # the job ledger (#8606)
 install_one situation.sh "$bin/situation" || rc=1         # one-read briefing of every box (scripts/maintenance/situation.mjs)
 node "$here/lanes-crontab.mjs" --check 2>&1 || true   # the lane table (#70): CHECK ONLY. Logs what this box's crontab block would change; writes nothing

@@ -1,0 +1,371 @@
+{
+ "@id": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00084770/manifest",
+ "metadata": [
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Title"
+    },
+    {
+     "@language": "de",
+     "@value": "Titel"
+    },
+    {
+     "@language": "zh",
+     "@value": "題名"
+    }
+   ],
+   "value": "Hungariae Descriptio"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "By"
+    },
+    {
+     "@language": "de",
+     "@value": "Von"
+    },
+    {
+     "@language": "zh",
+     "@value": "作者"
+    }
+   ],
+   "value": "Wolfgango Lazio Auct."
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Contributor"
+    },
+    {
+     "@language": "de",
+     "@value": "Beteiligt"
+    },
+    {
+     "@language": "zh",
+     "@value": "參與者"
+    }
+   ],
+   "value": "Lazius, Wolfgang, 1514-1565 -- (GND: <a href=\"https://d-nb.info/gnd/118726870\">118726870</a>)"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Published"
+    },
+    {
+     "@language": "de",
+     "@value": "Erschienen"
+    },
+    {
+     "@language": "zh",
+     "@value": "出版資訊"
+    }
+   ],
+   "value": "[Antwerpen]"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Date"
+    },
+    {
+     "@language": "de",
+     "@value": "Zeit"
+    },
+    {
+     "@language": "zh",
+     "@value": "時間"
+    }
+   ],
+   "value": "[1579]"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Extent"
+    },
+    {
+     "@language": "de",
+     "@value": "Umfang"
+    },
+    {
+     "@language": "zh",
+     "@value": "數量"
+    }
+   ],
+   "value": "1 Kt."
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Dimensions"
+    },
+    {
+     "@language": "de",
+     "@value": "Maße"
+    },
+    {
+     "@language": "zh",
+     "@value": "尺寸"
+    }
+   ],
+   "value": "48 x 32 cm"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Scale"
+    },
+    {
+     "@language": "de",
+     "@value": "Maßstab"
+    },
+    {
+     "@language": "zh",
+     "@value": "比例尺"
+    }
+   ],
+   "value": "[Ca. 1:1 400 000]"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Language"
+    },
+    {
+     "@language": "de",
+     "@value": "Sprache"
+    },
+    {
+     "@language": "zh",
+     "@value": "作品語文"
+    }
+   ],
+   "value": [
+    {
+     "@language": "en",
+     "@value": "Not identified"
+    },
+    {
+     "@language": "de",
+     "@value": "Unbestimmt"
+    },
+    {
+     "@language": "zh",
+     "@value": "未詳"
+    }
+   ]
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Note"
+    },
+    {
+     "@language": "de",
+     "@value": "Anmerkung"
+    },
+    {
+     "@language": "zh",
+     "@value": "註記"
+    }
+   ],
+   "value": "Maßstab in graph. Form (Scala Milliarium Hungaricorum)"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Media type"
+    },
+    {
+     "@language": "de",
+     "@value": "Medienart"
+    },
+    {
+     "@language": "zh",
+     "@value": "媒體類型"
+    }
+   ],
+   "value": [
+    {
+     "@language": "en",
+     "@value": "Book"
+    },
+    {
+     "@language": "de",
+     "@value": "Buch"
+    },
+    {
+     "@language": "zh",
+     "@value": "圖書"
+    }
+   ]
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Identifier"
+    },
+    {
+     "@language": "de",
+     "@value": "Identifikator"
+    },
+    {
+     "@language": "zh",
+     "@value": "識別碼"
+    }
+   ],
+   "value": "BSB-ID 991013655869707356"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Identifier"
+    },
+    {
+     "@language": "de",
+     "@value": "Identifikator"
+    },
+    {
+     "@language": "zh",
+     "@value": "識別碼"
+    }
+   ],
+   "value": "BV000449716"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Identifier"
+    },
+    {
+     "@language": "de",
+     "@value": "Identifikator"
+    },
+    {
+     "@language": "zh",
+     "@value": "識別碼"
+    }
+   ],
+   "value": "<span><a href='https://search.worldcat.org/title/159836120'>WorldCat: 159836120</a></span>"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Holding institution"
+    },
+    {
+     "@language": "de",
+     "@value": "Besitzende Institution"
+    },
+    {
+     "@language": "zh",
+     "@value": "典藏機構"
+    }
+   ],
+   "value": "München, Bayerische Staatsbibliothek"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Call number"
+    },
+    {
+     "@language": "de",
+     "@value": "Signatur"
+    },
+    {
+     "@language": "zh",
+     "@value": "索書號"
+    }
+   ],
+   "value": "2 Mapp. 134 m"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Subject"
+    },
+    {
+     "@language": "de",
+     "@value": "Thema"
+    },
+    {
+     "@language": "zh",
+     "@value": "主題"
+    }
+   ],
+   "value": "Altkarte"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Subject"
+    },
+    {
+     "@language": "de",
+     "@value": "Thema"
+    },
+    {
+     "@language": "zh",
+     "@value": "主題"
+    }
+   ],
+   "value": "Ungarn"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "URN"
+    },
+    {
+     "@language": "de",
+     "@value": "URN"
+    },
+    {
+     "@language": "zh",
+     "@value": "URN (統一資源名稱)"
+    }
+   ],
+   "value": "<a href=\"https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb00084770-6\">urn:nbn:de:bvb:12-bsb00084770-6</a>"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Digital Object Identifier"
+    },
+    {
+     "@language": "de",
+     "@value": "Identifikator des digitalen Objekts"
+    },
+    {
+     "@language": "zh",
+     "@value": "數位物件識別碼"
+    }
+   ],
+   "value": "bsb00084770"
+  }
+ ]
+}

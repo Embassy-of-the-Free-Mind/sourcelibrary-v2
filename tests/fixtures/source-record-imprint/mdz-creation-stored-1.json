@@ -1,0 +1,269 @@
+{
+ "@id": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00084770/manifest",
+ "metadata": [
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Title"
+    },
+    {
+     "@language": "de",
+     "@value": "Titel"
+    },
+    {
+     "@language": "zh",
+     "@value": "書名"
+    }
+   ],
+   "value": "Hungariae Descriptio. 61"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "By"
+    },
+    {
+     "@language": "de",
+     "@value": "Von"
+    },
+    {
+     "@language": "zh",
+     "@value": "由"
+    }
+   ],
+   "value": "Wolfgango Lazio Auct."
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Other"
+    },
+    {
+     "@language": "de",
+     "@value": "Beteiligt"
+    },
+    {
+     "@language": "zh",
+     "@value": "涉及"
+    }
+   ],
+   "value": "<span>Lazius, Wolfgang -- (GND: <a href='http://d-nb.info/gnd/118726870'>118726870</a>)</span>"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Creation"
+    },
+    {
+     "@language": "de",
+     "@value": "Entstehung"
+    },
+    {
+     "@language": "zh",
+     "@value": "生成"
+    }
+   ],
+   "value": "[Antwerpen]<br/>[1579]"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Extent"
+    },
+    {
+     "@language": "de",
+     "@value": "Umfang"
+    },
+    {
+     "@language": "zh",
+     "@value": "範疇"
+    }
+   ],
+   "value": "1 Kt."
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Dimensions"
+    },
+    {
+     "@language": "de",
+     "@value": "Maße"
+    },
+    {
+     "@language": "zh",
+     "@value": "尺寸"
+    }
+   ],
+   "value": "48 x 32 cm"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Language"
+    },
+    {
+     "@language": "de",
+     "@value": "Sprache"
+    },
+    {
+     "@language": "zh",
+     "@value": "語言"
+    }
+   ],
+   "value": [
+    {
+     "@language": "en",
+     "@value": ""
+    },
+    {
+     "@language": "de",
+     "@value": ""
+    },
+    {
+     "@language": "zh",
+     "@value": ""
+    }
+   ]
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Note"
+    },
+    {
+     "@language": "de",
+     "@value": "Anmerkung"
+    },
+    {
+     "@language": "zh",
+     "@value": "說明"
+    }
+   ],
+   "value": "Maßstab in graph. Form (Scala Milliarium Hungaricorum)"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Location"
+    },
+    {
+     "@language": "de",
+     "@value": "Standort"
+    },
+    {
+     "@language": "zh",
+     "@value": "位置"
+    }
+   ],
+   "value": "München, Bayerische Staatsbibliothek -- 2 Mapp. 134 m"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Identifier"
+    },
+    {
+     "@language": "de",
+     "@value": "Identifikator"
+    },
+    {
+     "@language": "zh",
+     "@value": "標識"
+    }
+   ],
+   "value": "BSB-ID 991013655869707356"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Identifier"
+    },
+    {
+     "@language": "de",
+     "@value": "Identifikator"
+    },
+    {
+     "@language": "zh",
+     "@value": "標識"
+    }
+   ],
+   "value": "BV000449716"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Identifier"
+    },
+    {
+     "@language": "de",
+     "@value": "Identifikator"
+    },
+    {
+     "@language": "zh",
+     "@value": "標識"
+    }
+   ],
+   "value": "<span><a href='https://search.worldcat.org/title/159836120'>WorldCat: 159836120</a></span>"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "URN"
+    },
+    {
+     "@language": "de",
+     "@value": "URN"
+    },
+    {
+     "@language": "zh",
+     "@value": "數位物件標識"
+    }
+   ],
+   "value": "<a href='https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb00084770-6'>urn:nbn:de:bvb:12-bsb00084770-6</a>"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Media type"
+    },
+    {
+     "@language": "de",
+     "@value": "Medienart"
+    },
+    {
+     "@language": "zh",
+     "@value": "資料類型"
+    }
+   ],
+   "value": [
+    {
+     "@language": "en",
+     "@value": "Book"
+    },
+    {
+     "@language": "de",
+     "@value": "Buch"
+    },
+    {
+     "@language": "zh",
+     "@value": "书"
+    }
+   ]
+  }
+ ]
+}

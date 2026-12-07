@@ -112,11 +112,13 @@ export function requestVerdict({ book, page, tail, brakeStop = null, repeat, cei
     return { verdict: 'refuse', reason: `book is ${pub.state}${pub.reason ? ` (${pub.reason})` : ''}`, pages: 0 };
   }
   if (!(book.pages_count > 0)) return { verdict: 'refuse', reason: 'book has no pages (not live)', pages: 0 };
-  if (isHeld(book) && !holdAllowed) return { verdict: 'refuse', reason: 'book is on pipeline hold', pages: 0 };
-  if (!page) return { verdict: 'refuse', reason: 'page not found in this book', pages: 0 };
-  if ((page.translation?.data || '').length > TRANSLATED_MIN_CHARS) {
+  // A page that already has English is answered whatever the book's hold (#406): the hold keeps lanes from WRITING,
+  // and nothing is written to answer. A contained page is not reached here: withholding removes `translation.data`.
+  if (page && (page.translation?.data || '').length > TRANSLATED_MIN_CHARS) {
     return { verdict: 'done', reason: 'page already translated — answer the reader', pages: 0 };
   }
+  if (isHeld(book) && !holdAllowed) return { verdict: 'refuse', reason: 'book is on pipeline hold', pages: 0 };
+  if (!page) return { verdict: 'refuse', reason: 'page not found in this book', pages: 0 };
   const t = isTranslatablePage(page);
   if (!t.ok && !(ocrPending && t.reason === 'no-ocr')) return { verdict: 'refuse', reason: `page not translatable (${t.reason})`, pages: 0 };
   if (repeat) return { verdict: 'human', reason: repeat, pages: 0 };

@@ -4,10 +4,14 @@
  *
  * Computes all pipeline stats and writes them to system_config._id: 'enrichment_snapshot'.
  * Runs every 2 hours on Hetzner. /progress reads this doc instead of running 15+ slow queries.
+ *
+ *   --ledger-only   compute the work ledger (#1374) and print it as JSON; writes nothing.
  */
 
 import { MongoClient } from 'mongodb';
 import { READABLE_IN_ENGLISH_EXPR, READABLE_IN_ENGLISH_FILTER } from '../lib/page-counts.mjs';
+import { buildWorkLedger } from '../lib/work-ledger.mjs';
+import { gapFilter } from './lib/enrich-batch-lane.mjs';
 
 const MONGODB_URI = process.env.MONGODB_URI;
 if (!MONGODB_URI) { console.error('MONGODB_URI not set'); process.exit(1); }
@@ -114,6 +118,16 @@ async function run() {
     }).catch(() => {});
   }
 
+  // 10. The work ledger (#1374): every stage's books, pages left and 90-day reads, in one table. Its own failure.
+  let work_ledger;
+  try {
+    work_ledger = await computeWorkLedger(db);
+    console.log(`  work ledger: ${work_ledger.stages.map(s => `${s.key}=${s.books ?? '-'}b/${s.pages_left ?? '-'}p`).join(' ')} (${work_ledger.computation_ms} ms)`);
+  } catch (e) {
+    console.error(`  work ledger failed: ${e.message}`);
+    work_ledger = { error: e.message, computed_at: new Date() };
+  }
+
   // Write snapshot
   const snapshot = {
     _id: 'enrichment_snapshot',
@@ -159,6 +173,7 @@ async function run() {
     paused: control?.paused || false,
     paused_phases: control?.paused_phases || [],
     translation_stalled: translationStalled,
+    work_ledger,
   };
 
   await db.collection('system_config').replaceOne(
@@ -180,6 +195,45 @@ async function run() {
   await computeDataPageSnapshot(db);
 
   await client.close();
+}
+
+/**
+ * The reads behind the work ledger (scripts/lib/work-ledger.mjs builds the rows). Each read is indexed and bounded:
+ *   live books' counters (books, visible + pages_count), stale pages per book (pages_translation_stale_partial),
+ *   the enrichment gap ids (gapFilter, as the agy lane selects), the staleness report and the router board (one findOne
+ *   each), and 90-day human reads per book (analytics_events, index event_ts).
+ */
+async function computeWorkLedger(db) {
+  const t0 = Date.now();
+  const maxTimeMS = 120000;
+  const since = new Date(Date.now() - 90 * 86400000);
+  const [books, staleAgg, gapRows, readsAgg, staleness, board] = await Promise.all([
+    db.collection('books').find({ visible: true, pages_count: { $gt: 0 } }, { maxTimeMS })
+      .project({ _id: 0, id: 1, pages_count: 1, pages_ocr: 1, pages_translated: 1, pages_blank: 1, 'translation_state.english_original': 1 }).toArray(),
+    db.collection('pages').aggregate([
+      { $match: { 'translation_stale.reason': { $exists: true } } },
+      { $group: { _id: '$book_id', n: { $sum: 1 } } },
+    ], { hint: 'pages_translation_stale_partial', maxTimeMS }).toArray(),
+    db.collection('books').find(gapFilter({}, { allowHeld: true }), { maxTimeMS }).project({ _id: 0, id: 1 }).toArray(),
+    db.collection('analytics_events').aggregate([
+      { $match: { event: { $in: ['book_read', 'page_read'] }, timestamp: { $gte: since }, traffic_class: 'human' } },
+      { $group: { _id: '$book_id', n: { $sum: 1 } } },
+    ], { maxTimeMS }).toArray(),
+    db.collection('ops_reports').findOne({ _id: 'enrichment-staleness:latest' }, { projection: { generated_at: 1, books: 1 } }),
+    db.collection('ops_reports').findOne({ _id: 'router-board:latest' }, { projection: { as_of: 1, table: 1, cells: 1 } }),
+  ]);
+  const redo = new Set((staleness?.books || [])
+    .filter(r => r.summary?.material || r.index?.material || r.chapters?.material).map(r => r.id));
+  const ledger = buildWorkLedger({
+    books: books.map(b => ({ ...b, english_original: b.translation_state?.english_original === true })),
+    reads: new Map(readsAgg.filter(r => r._id).map(r => [r._id, r.n])),
+    stale: new Map(staleAgg.filter(r => r._id).map(r => [r._id, r.n])),
+    gap: new Set(gapRows.map(r => r.id)),
+    redo,
+    board,
+    redoAsOf: staleness?.generated_at ? new Date(staleness.generated_at).toISOString() : null,
+  });
+  return { ...ledger, computed_at: new Date(), computation_ms: Date.now() - t0 };
 }
 
 /**
@@ -330,4 +384,10 @@ async function computeDataPageSnapshot(db) {
   console.log(`[data-page-snapshot] Done in ${elapsed}s — ${totalBooks} books, ${data.languages.length} languages`);
 }
 
-run().catch(e => { console.error(e); process.exit(1); });
+async function ledgerOnly() {
+  const client = new MongoClient(MONGODB_URI);
+  await client.connect();
+  try { console.log(JSON.stringify(await computeWorkLedger(client.db('bookstore')), null, 2)); } finally { await client.close(); }
+}
+
+(process.argv.includes('--ledger-only') ? ledgerOnly() : run()).catch(e => { console.error(e); process.exit(1); });

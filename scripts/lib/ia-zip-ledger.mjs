@@ -53,6 +53,46 @@ export function memberFromPhoto(photo) {
   return /\.jp2$/i.test(member) ? member : null;
 }
 
+/**
+ * The archive.org download URL of the one JP2 an IA IIIF v3 zip-path image URL renders, or null.
+ * archive.org serves a single zip member at `/download/<id>/<id>_jp2.zip/<dir>/<file>.jp2`.
+ *
+ * WHY (#1061): IA's IIIF renderer answers 500 or 504 for some leaves on EVERY request at
+ * `full/max`, while the same leaf's JP2 downloads in two seconds. 4,763 of the 4,794 pages missing
+ * from 105 Patrologia Graeca volumes failed that way, for months, and archive-ocr counted each as a
+ * failure until the page was capped. The member URL names the same file the IIIF URL renders, so
+ * the pairing holds by construction (no leaf mapping, unlike the whole-zip route above).
+ */
+export function iaMemberDownloadUrl(photo) {
+  const member = memberFromPhoto(photo);
+  if (!member) return null;
+  const parts = decodeURIComponent(photo.match(/\/image\/iiif\/3\/([^/]+)\/full\//)[1]).split('/');
+  const zip = parts.find(p => /_jp2\.zip$/i.test(p));
+  const enc = (s) => s.split('/').map(encodeURIComponent).join('/');
+  return `https://archive.org/download/${encodeURIComponent(parts[0])}/${encodeURIComponent(zip)}/${enc(member)}`;
+}
+
+/**
+ * Fetch the JP2 an IA zip-path IIIF URL names and decode it at its own resolution.
+ * The fallback for a leaf the IIIF renderer will not serve (see iaMemberDownloadUrl).
+ * @returns {Promise<{buffer: Buffer, width: number, height: number, url: string}>}
+ */
+export async function fetchIaMemberJpeg(photo, { tmpRoot = os.tmpdir(), stallMs = 60_000 } = {}) {
+  const url = iaMemberDownloadUrl(photo);
+  if (!url) throw new Error('not an IA zip-path IIIF URL');
+  if (!zipToolsAvailable()) throw new Error('opj_decompress not on this box');
+  const dir = fs.mkdtempSync(path.join(tmpRoot, 'ia-member-'));
+  const jp2 = path.join(dir, 'page.jp2');
+  try {
+    const { res, bytes } = await fetchToFileWithStallTimeout(url, jp2, { stallMs, headers: { 'User-Agent': UA } });
+    if (!res.ok || !bytes) throw new Error(`HTTP ${res.status} fetching JP2 member`);
+    const out = await decodeJp2(jp2);
+    return { ...out, url };
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 const leafOf = (name) => { const m = String(name).match(/(\d+)\.jp2$/i); return m ? parseInt(m[1], 10) : null; };
 const rising = (xs) => xs.every((x, i) => i === 0 || x > xs[i - 1]);
 

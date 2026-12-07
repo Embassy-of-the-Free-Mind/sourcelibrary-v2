@@ -1,0 +1,8 @@
+[
+ {"page_id":"6a50817678825bd7fde4a1a8","route":"agy-flash-low@4","line":"ὅκωσπερ λύρης","verdict":"printed","what":"handwritten margin note beside the printed Symposium text (ἡ ἁρμ. κοσμ… / Ὁκωτης λυγγ… / κ. τοξ…); the read transcribes ink on the page"},
+ {"page_id":"6a50817678825bd7fde4a1a8","route":"agy-flash-low","line":"Ὀκωτης λύγγιον","verdict":"printed","what":"the same handwritten margin note"},
+ {"page_id":"6a508d0878825bd7fdebf062","route":"agy-flash-low@4","line":"ἐν πλάτωνι ταῦτα","verdict":"printed","what":"handwritten margin note (πλατ … ταῦ…) beside the Ammonius text, tagged <margin> by the read"},
+ {"page_id":"6a505beb78825bd7fddd1804","route":"agy-flash-low","line":"Altercantis foeditatem ἀγωγῆς. uitium obijciens","verdict":"printed","what":"handwritten Latin interlinear glosses over the printed Greek, tagged <gloss> by the read"},
+ {"page_id":"6a084ddf15c643eb1af4039f","route":"3flash","line":"γραῦς ἔριφος. ἀπολλόδωρός φησι …","verdict":"printed","what":"a printed lexicon entry (right column, foot of the page) that the edition window does not contain"},
+ {"page_id":"69938a93d5a98fd66f42d524","route":"agy-flash-low","line":"Κλεομένης δὲ … ὑποστα This request was blocked by Gemini's filte…","verdict":"cut","what":"the read stops mid-word and carries Gemini's filter notice: a RECITATION cut, counted as a refusal, not as invented text"}
+]

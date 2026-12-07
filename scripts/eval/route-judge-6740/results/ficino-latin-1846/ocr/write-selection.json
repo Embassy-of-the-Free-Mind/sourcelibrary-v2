@@ -1,0 +1,37 @@
+{
+ "rule": "per page: the arm whose read the judge accepted with no wrong_text defect; higher fidelity wins; a tie goes to agy-h4-low (no draft, the live first-read shape); a page with no such read stays unread",
+ "pages": {
+  "6a504ab778825bd7fdd89b30": "pero>agy-h4-low",
+  "6a504b4278825bd7fdd8fb8d": "agy-h4-low",
+  "6a504a8b78825bd7fdd8794c": null,
+  "6a5088f378825bd7fde8beec": "agy-h4-low",
+  "6a942890794a02fa75ce0f84": "pero>agy-h4-low",
+  "6a504b2f78825bd7fdd8ee19": "agy-h4-low",
+  "6a425f45744db9e3105a5956": "agy-h4-low",
+  "6a425fe6dfbbb4d07aa64a44": "agy-h4-low",
+  "6a26b85161b3857ed05a5a90": "agy-h4-low",
+  "6a5049e578825bd7fdd86a1e": "agy-h4-low",
+  "6a50459878825bd7fdd7ad7d": "agy-h4-low",
+  "6a504aa078825bd7fdd887fe": "agy-h4-low",
+  "6a26bbded6b178e5aad7f47b": "agy-h4-low",
+  "69b64d2018b87551bfc7b251": "agy-h4-low",
+  "6a4e377e806e65f390cf08e8": "pero>agy-h4-low",
+  "6a50551278825bd7fdda7bba": "agy-h4-low",
+  "6a504a8b78825bd7fdd87a44": null,
+  "6a4a59a29050f0b4342fc27c": "agy-h4-low",
+  "6a4a597b9050f0b4342f964c": "pero>agy-h4-low",
+  "6a504ace78825bd7fdd8af5d": "agy-h4-low",
+  "6a504d2c78825bd7fdd9aa7f": "agy-h4-low",
+  "6a26bf910e247ebad6ded67a": "agy-h4-low",
+  "6a4a598a9050f0b4342fa8a5": "agy-h4-low",
+  "6a504d6678825bd7fdd9bc59": "pero>agy-h4-low",
+  "6a504a9278825bd7fdd87eb8": "agy-h4-low",
+  "6a4a596a9050f0b4342f83e9": "agy-h4-low",
+  "6a504b0a78825bd7fdd8d66c": "agy-h4-low",
+  "6a50481f78825bd7fdd82d81": "agy-h4-low",
+  "6a26bb1317b820d9cae8d52a": "agy-h4-low"
+ },
+ "overrides": {
+  "6a942890794a02fa75ce0f84": "agy-h4-low read refused by --print-only (it tags this printed page handwritten); the pero>agy-h4-low read was accepted at fidelity 5 with no defects"
+ }
+}

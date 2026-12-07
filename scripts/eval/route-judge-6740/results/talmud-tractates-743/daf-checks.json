@@ -1,0 +1,138 @@
+[
+ {
+  "book_id": "6adf66debf12d2ef2059a61f",
+  "from_page": 124,
+  "from_daf": "35",
+  "to_page": 122,
+  "to_daf": "35",
+  "note": "same folio twice (duplicate scan?)"
+ },
+ {
+  "book_id": "6adf66debf12d2ef2059a61f",
+  "from_page": 62,
+  "from_daf": "68",
+  "to_page": 60,
+  "to_daf": "66",
+  "note": "folio step -2 over 2 pages"
+ },
+ {
+  "book_id": "6adf66debf12d2ef2059a61f",
+  "from_page": 26,
+  "from_daf": "14",
+  "to_page": 24,
+  "to_daf": "16",
+  "note": "folio step 2 over 2 pages"
+ },
+ {
+  "book_id": "6adf66debf12d2ef2059a61f",
+  "from_page": 24,
+  "from_daf": "16",
+  "to_page": 22,
+  "to_daf": "16",
+  "note": "same folio twice (duplicate scan?)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "from_page": 142,
+  "from_daf": "55",
+  "to_page": 140,
+  "to_daf": "55",
+  "note": "same folio twice (duplicate scan?)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "from_page": 140,
+  "from_daf": "55",
+  "to_page": 138,
+  "to_daf": "55",
+  "note": "same folio twice (duplicate scan?)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "from_page": 136,
+  "from_daf": "56",
+  "to_page": 134,
+  "to_daf": "55",
+  "note": "folio step -1 over 2 pages"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "from_page": 134,
+  "from_daf": "55",
+  "to_page": 132,
+  "to_daf": "55",
+  "note": "same folio twice (duplicate scan?)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "from_page": 108,
+  "from_daf": "67",
+  "to_page": 106,
+  "to_daf": "63",
+  "note": "folio step -4 over 2 pages"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "from_page": 88,
+  "from_daf": "72",
+  "to_page": 86,
+  "to_daf": "68",
+  "note": "folio step -4 over 2 pages"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "from_page": 86,
+  "from_daf": "68",
+  "to_page": 84,
+  "to_daf": "68",
+  "note": "same folio twice (duplicate scan?)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "from_page": 84,
+  "from_daf": "68",
+  "to_page": 82,
+  "to_daf": "68",
+  "note": "same folio twice (duplicate scan?)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "from_page": 82,
+  "from_daf": "68",
+  "to_page": 80,
+  "to_daf": "68",
+  "note": "same folio twice (duplicate scan?)"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "from_page": 54,
+  "from_daf": "81",
+  "to_page": 50,
+  "to_daf": "78",
+  "note": "folio step -3 over 4 pages"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "from_page": 28,
+  "from_daf": "89",
+  "to_page": 26,
+  "to_daf": "82",
+  "note": "folio step -7 over 2 pages"
+ },
+ {
+  "book_id": "6adfbdf016aaa80a976b26b9",
+  "from_page": 74,
+  "from_daf": "86",
+  "to_page": 72,
+  "to_daf": "86",
+  "note": "same folio twice (duplicate scan?)"
+ },
+ {
+  "book_id": "6adfbdf016aaa80a976b26b9",
+  "from_page": 72,
+  "from_daf": "86",
+  "to_page": 70,
+  "to_daf": "88",
+  "note": "folio step 2 over 2 pages"
+ }
+]

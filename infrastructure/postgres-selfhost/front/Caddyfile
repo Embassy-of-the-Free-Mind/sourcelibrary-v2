@@ -1,0 +1,81 @@
+# The front of our PostgREST (v3 #967; CUTOVER.md "How callers reach our Postgres"; access rules: ACCESS.md).
+# PRIOR ART: infrastructure/web-box/Caddyfile — the same shape (cloudflared → Caddy on loopback → app), the
+# same log filtering of secret headers. Caddy rather than a new program: it is what the web boxes already run.
+#
+# What callers send: supabase-js calls <SUPABASE_URL>/rest/v1/<table or rpc/fn> with the key in both
+# `apikey` and `Authorization: Bearer`; a few scripts send `apikey` alone (Supabase's gateway accepts that).
+#
+#   /rest/v1/*          prefix stripped, to PostgREST, which checks the key (signature, expiry, role) and runs
+#                       private.check_caller() (front/sql/callers.sql) before the request
+#   no key at all       401 here, never reaches PostgREST
+#   apikey only         copied into Authorization, as Supabase's gateway does
+#   anything else       404: /auth/v1, /storage/v1, /realtime/v1, /functions/v1, /graphql/v1, /, …
+#
+# Environment (from /etc/sl-postgres/front.env, written by front/install.sh):
+#   SL_PGFRONT_PORT      the loopback port cloudflared's ingress points at
+#   SL_PGFRONT_UPSTREAM  PostgREST's loopback address, host:port (server-host/server-port of postgrest.conf)
+#   SL_PGFRONT_LOG       the access log file
+{
+	admin off
+	auto_https off
+	# Error lines (a reverse_proxy 502) go to stderr → journald with the request's headers: keys filtered here
+	# too, as on the web boxes (#904 review 909-2).
+	log default {
+		output stderr
+		format filter {
+			request>headers>Authorization delete
+			request>headers>Apikey delete
+			wrap json
+		}
+	}
+}
+
+# No host in the site address: cloudflared passes the caller's Host (the public name), and a site address of
+# 127.0.0.1 would match only Host: 127.0.0.1, so every tunnelled request fell through to Caddy's empty 200 with
+# no key check at all (found installing on sl-pg-1, #976). `bind` keeps it on loopback.
+http://:{$SL_PGFRONT_PORT} {
+	bind 127.0.0.1
+
+	log {
+		output file {$SL_PGFRONT_LOG} {
+			roll_size 100MiB
+			roll_keep 5
+		}
+		format filter {
+			request>headers>Authorization delete
+			request>headers>Apikey delete
+			# Cloudflare's own headers stay: Cf-Connecting-Ip is who called.
+			wrap json
+		}
+	}
+
+	handle_path /rest/v1/* {
+		@nokey {
+			not header Authorization *
+			not header Apikey *
+		}
+		handle @nokey {
+			header Content-Type application/json
+			respond `{"message":"No API key found in request"}` 401
+		}
+
+		@apikeyonly {
+			not header Authorization *
+			header Apikey *
+		}
+		request_header @apikeyonly Authorization "Bearer {http.request.header.Apikey}"
+
+		reverse_proxy {$SL_PGFRONT_UPSTREAM} {
+			header_up -Apikey
+			# PostgREST's longest legitimate answer is the authenticator's 120 s statement timeout; Cloudflare
+			# itself gives up at 100 s (CUTOVER.md), so this only bounds a hung upstream.
+			transport http {
+				response_header_timeout 130s
+			}
+		}
+	}
+
+	handle {
+		respond 404
+	}
+}

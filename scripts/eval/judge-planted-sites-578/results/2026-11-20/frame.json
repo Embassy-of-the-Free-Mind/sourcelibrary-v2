@@ -1,0 +1,3232 @@
+{
+ "seed": 578,
+ "per_lang": 16,
+ "log": {
+  "Latin": {
+   "books_tried": 65,
+   "pages_tried": 77,
+   "no_read": 0,
+   "read_off_leaf": 2,
+   "no_sites": 34,
+   "no_swap": 11,
+   "taken": 30,
+   "skipped_diffs": {
+    "orthographic": 15,
+    "abbreviation": 135
+   }
+  },
+  "German": {
+   "books_tried": 31,
+   "pages_tried": 43,
+   "no_read": 2,
+   "read_off_leaf": 0,
+   "no_sites": 20,
+   "no_swap": 3,
+   "taken": 18,
+   "skipped_diffs": {
+    "orthographic": 49,
+    "abbreviation": 5
+   }
+  },
+  "French": {
+   "books_tried": 14,
+   "pages_tried": 17,
+   "no_read": 0,
+   "read_off_leaf": 0,
+   "no_sites": 16,
+   "no_swap": 1,
+   "taken": 0,
+   "skipped_diffs": {
+    "orthographic": 2
+   }
+  },
+  "top_up": {
+   "short_before": 16,
+   "filled": 16
+  }
+ },
+ "pages": [
+  {
+   "verdict_id": "cv4aaeb9f30a3a06",
+   "page_id": "6a50a00bad1859a71f41c0e9",
+   "book_id": "6a50a00bad1859a71f41bf9e",
+   "page_number": 331,
+   "lang": "Latin",
+   "cell": "study-7866/latin-flash3",
+   "route": "3flash",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G1",
+   "text_hash": "a744184282ba998a",
+   "image_url": "https://images.sourcelibrary.org/pages/6a50a00bad1859a71f41bf9e/0331-full.jpg",
+   "second": {
+    "source": "agy",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low"
+   },
+   "agree_share": 0.83,
+   "n_words": 370,
+   "hard_cands": 1,
+   "easy_cands": 108,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 14,
+     "offset": 888,
+     "before": "regionem",
+     "after": "fusionem",
+     "pool": 28,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 14,
+     "offset": 750,
+     "before": "sinentes",
+     "after": "ciuitates",
+     "rival": "finentes",
+     "disagreement": "letters",
+     "long_s_only": true,
+     "pool": 39,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 14,
+     "offset": 750,
+     "before": "sinentes",
+     "after": "finentes",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljta72cd75e948fedb2",
+   "page_id": "6a08591649638a50931c6ed4",
+   "book_id": "6a08591649638a50931c6e36",
+   "page_number": 158,
+   "lang": "Latin",
+   "cell": "latin-flash3/print",
+   "route": "3flash>agy-flash-low",
+   "kind_judged": "item",
+   "origin": "test",
+   "writer": "G2",
+   "text_hash": "b2af46923fc04980",
+   "image_url": "https://images.sourcelibrary.org/archived/6a08591649638a50931c6e36/158.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "derived",
+    "engine": "G1",
+    "model": "gemini-3-flash-preview",
+    "rev": "b10f88df05ca",
+    "store": "reocr_cli"
+   },
+   "agree_share": 0.995,
+   "n_words": 211,
+   "hard_cands": 1,
+   "easy_cands": 96,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 34,
+     "offset": 18,
+     "before": "penemque",
+     "after": "quæcunque",
+     "pool": 107,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 30,
+     "offset": 9,
+     "before": "farratam",
+     "after": "exactam",
+     "rival": "ſarratam",
+     "disagreement": "letters",
+     "long_s_only": true,
+     "pool": 29,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 30,
+     "offset": 9,
+     "before": "farratam",
+     "after": "ſarratam",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljaf4d16ed0522d96d",
+   "page_id": "69b51e88768235dc6599514c",
+   "book_id": "69b51e88768235dc659950db",
+   "page_number": 113,
+   "lang": "Latin",
+   "cell": "latin-lite",
+   "route": "pero>agy-flash-low",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G2",
+   "text_hash": "b3e5b6bbd0d2d4f0",
+   "image_url": "https://images.sourcelibrary.org/archived/69b51e88768235dc659950db/113.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G0",
+    "model": "gemini-3.1-flash-lite",
+    "rev": "d68c7fa8c20c",
+    "store": "reocr_cli"
+   },
+   "agree_share": 0.95,
+   "n_words": 300,
+   "hard_cands": 1,
+   "easy_cands": 191,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 12,
+     "offset": 737,
+     "before": "Decedendi",
+     "after": "Bernardi",
+     "pool": 1,
+     "ending": 2
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 12,
+     "offset": 1190,
+     "before": "propitius",
+     "after": "ordinarius",
+     "rival": "propitiu",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 46,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 12,
+     "offset": 1190,
+     "before": "propitius",
+     "after": "propitiu",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljt2b66337c2138e372",
+   "page_id": "6a4b60092ca154843e1aee9f",
+   "book_id": "6a4b60092ca154843e1aee97",
+   "page_number": 8,
+   "lang": "Latin",
+   "cell": "latin-flash3/print",
+   "route": "agy-flash-low@4-read",
+   "kind_judged": "item",
+   "origin": "test",
+   "writer": "G2",
+   "text_hash": "6fd7c2d8a956ec7a",
+   "image_url": "https://images.sourcelibrary.org/pages/6a4b60092ca154843e1aee97/0008.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G1",
+    "model": "gemini-3-flash-preview",
+    "rev": "a409e10f1e30",
+    "store": "reocr_cli"
+   },
+   "agree_share": 0.878,
+   "n_words": 558,
+   "hard_cands": 3,
+   "easy_cands": 239,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 6,
+     "offset": 3989,
+     "before": "noſter",
+     "after": "obiter",
+     "pool": 16,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 6,
+     "offset": 1374,
+     "before": "Rhetzen",
+     "after": "Moyſen",
+     "rival": "RHEHEN",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 4,
+     "ending": 2
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 6,
+     "offset": 1374,
+     "before": "Rhetzen",
+     "after": "RHEHEN",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljt2bee8ce0c03e7680",
+   "page_id": "6a085aba49638a50931ca022",
+   "book_id": "6a085aba49638a50931c9f7e",
+   "page_number": 164,
+   "lang": "Latin",
+   "cell": "latin-flash3/print",
+   "route": "pero>agy-flash-low@4",
+   "kind_judged": "item",
+   "origin": "test",
+   "writer": "G2",
+   "text_hash": "cb99078ba253d1c3",
+   "image_url": "https://images.sourcelibrary.org/archived/6a085aba49638a50931c9f7e/164.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G1",
+    "model": "gemini-3-flash-preview",
+    "rev": "3fbe4d876ba9",
+    "store": "reocr_cli"
+   },
+   "agree_share": 0.852,
+   "n_words": 270,
+   "hard_cands": 1,
+   "easy_cands": 88,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 34,
+     "offset": 10,
+     "before": "auctoritate",
+     "after": "credulitate",
+     "pool": 46,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 25,
+     "offset": 18,
+     "before": "existimantur",
+     "after": "applicentur",
+     "rival": "existimatur",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 93,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 25,
+     "offset": 18,
+     "before": "existimantur",
+     "after": "existimatur",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "cv9afda9673cacb2",
+   "page_id": "69c5610753b4fac40200fd3f",
+   "book_id": "69c4ec33a3a4a7c546ee6113",
+   "page_number": 100,
+   "lang": "Latin",
+   "cell": "study-7866/latin-flash3",
+   "route": "3flash",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G1",
+   "text_hash": "2f256fc361bbb923",
+   "image_url": "https://images.sourcelibrary.org/archived/69c4ec33a3a4a7c546ee6113/100.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G0",
+    "model": "gemini-3.1-flash-lite-preview",
+    "rev": "3e0df1283053",
+    "store": "batch_api"
+   },
+   "agree_share": 0.917,
+   "n_words": 423,
+   "hard_cands": 6,
+   "easy_cands": 227,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 24,
+     "offset": 888,
+     "before": "regibus",
+     "after": "sordibus",
+     "pool": 74,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 11,
+     "offset": 823,
+     "before": "insanito",
+     "after": "opposito",
+     "rival": "insano",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 12,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 11,
+     "offset": 823,
+     "before": "insanito",
+     "after": "insano",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljte7945dbdc9fda28a",
+   "page_id": "69a97a26f3f3d2fb7de27056",
+   "book_id": "69a97a26f3f3d2fb7de26fec",
+   "page_number": 106,
+   "lang": "Latin",
+   "cell": "latin-flash3/print",
+   "route": "3flash",
+   "kind_judged": "item",
+   "origin": "test",
+   "writer": "G1",
+   "text_hash": "77e0b0348ff322f0",
+   "image_url": "https://images.sourcelibrary.org/archived/69a97a26f3f3d2fb7de26fec/106.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G0",
+    "model": "gemini-3.1-flash-lite-preview",
+    "rev": "746a40350808",
+    "store": "batch_api"
+   },
+   "agree_share": 0.931,
+   "n_words": 461,
+   "hard_cands": 2,
+   "easy_cands": 37,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 13,
+     "offset": 330,
+     "before": "invidentiam",
+     "after": "literariam",
+     "pool": 42,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 13,
+     "offset": 277,
+     "before": "aegritudine",
+     "after": "fortitudine",
+     "rival": "aegritudinem",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 15,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 13,
+     "offset": 277,
+     "before": "aegritudine",
+     "after": "aegritudinem",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljt47a7a4bea8960c50",
+   "page_id": "6a0b255a620b66ad8f2337a4",
+   "book_id": "6a0b255a620b66ad8f23378c",
+   "page_number": 24,
+   "lang": "Latin",
+   "cell": "latin-flash3/print",
+   "route": "3flash>agy-flash-low",
+   "kind_judged": "item",
+   "origin": "test",
+   "writer": "G2",
+   "text_hash": "a15f814fc9a57435",
+   "image_url": "https://images.sourcelibrary.org/archived/6a0b255a620b66ad8f23378c/24.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "derived",
+    "engine": "G1",
+    "model": "gemini-3-flash-preview",
+    "rev": "669ffad69704",
+    "store": "reocr_cli"
+   },
+   "agree_share": 0.971,
+   "n_words": 204,
+   "hard_cands": 1,
+   "easy_cands": 126,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 7,
+     "offset": 16,
+     "before": "enim",
+     "after": "nolim",
+     "pool": 4,
+     "ending": 2
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 9,
+     "offset": 517,
+     "before": "miro",
+     "after": "porro",
+     "rival": "medio",
+     "disagreement": "word",
+     "long_s_only": false,
+     "pool": 16,
+     "ending": 2
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 9,
+     "offset": 517,
+     "before": "miro",
+     "after": "medio",
+     "disagreement": "word"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljtf066a7095a2b3dca",
+   "page_id": "6a08522115c643eb1af4c411",
+   "book_id": "6a08522115c643eb1af4c3b3",
+   "page_number": 94,
+   "lang": "Latin",
+   "cell": "latin-flash3/print",
+   "route": "pero>agy-flash-low@4",
+   "kind_judged": "item",
+   "origin": "test",
+   "writer": "G2",
+   "text_hash": "4179483df50cfbc4",
+   "image_url": "https://images.sourcelibrary.org/archived/6a08522115c643eb1af4c3b3/94.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G1",
+    "model": "gemini-3-flash-preview",
+    "rev": "60a590077b8b",
+    "store": "reocr_cli"
+   },
+   "agree_share": 0.889,
+   "n_words": 199,
+   "hard_cands": 3,
+   "easy_cands": 23,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 14,
+     "offset": 238,
+     "before": "Apollo",
+     "after": "Metello",
+     "pool": 2,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 14,
+     "offset": 323,
+     "before": "Aeneam",
+     "after": "Nullam",
+     "rival": "Aenean",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 32,
+     "ending": 2
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 14,
+     "offset": 323,
+     "before": "Aeneam",
+     "after": "Aenean",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "cvd54451e3e25bb9",
+   "page_id": "6a4bdb49913003fb726ad018",
+   "book_id": "6a4bdb49913003fb726acfd2",
+   "page_number": 18,
+   "lang": "Latin",
+   "cell": "study-7866/latin-flash3",
+   "route": "3flash",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G1",
+   "text_hash": "1ab785a686311df7",
+   "image_url": "https://images.sourcelibrary.org/pages/6a4bdb49913003fb726acfd2/0018.jpg",
+   "second": {
+    "source": "agy",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low"
+   },
+   "agree_share": 0.722,
+   "n_words": 316,
+   "hard_cands": 8,
+   "easy_cands": 10,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 9,
+     "offset": 466,
+     "before": "potentialem",
+     "after": "sensibilem",
+     "pool": 11,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 9,
+     "offset": 172,
+     "before": "effusissimè",
+     "after": "saepissime",
+     "rival": "effufiffimè",
+     "disagreement": "word",
+     "long_s_only": true,
+     "pool": 9,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 9,
+     "offset": 172,
+     "before": "effusissimè",
+     "after": "effufiffimè",
+     "disagreement": "word"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljt770ebd9f536c327f",
+   "page_id": "6a08554749638a50931c1ed9",
+   "book_id": "6a08554749638a50931c1e16",
+   "page_number": 195,
+   "lang": "Latin",
+   "cell": "latin-flash3/print",
+   "route": "3flash",
+   "kind_judged": "item",
+   "origin": "test",
+   "writer": "G1",
+   "text_hash": "f673d36031295974",
+   "image_url": "https://images.sourcelibrary.org/archived/6a08554749638a50931c1e16/195.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low",
+    "rev": "pages.ocr",
+    "store": "pages.ocr"
+   },
+   "agree_share": 0.942,
+   "n_words": 138,
+   "hard_cands": 1,
+   "easy_cands": 46,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 25,
+     "offset": 8,
+     "before": "auro",
+     "after": "ultro",
+     "pool": 13,
+     "ending": 2
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 19,
+     "offset": 3,
+     "before": "terræ",
+     "after": "nostræ",
+     "rival": "terra",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 17,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 19,
+     "offset": 3,
+     "before": "terræ",
+     "after": "terra",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "lj875aa489fb40be9b",
+   "page_id": "69904dd77d19f3f2aac1d56a",
+   "book_id": "69904dd67d19f3f2aac1d49d",
+   "page_number": 205,
+   "lang": "Latin",
+   "cell": "latin-lite",
+   "route": "pero>agy-flash-low",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G2",
+   "text_hash": "3126465109b18e43",
+   "image_url": "https://images.sourcelibrary.org/archived/69904dd67d19f3f2aac1d49d/205.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G0",
+    "model": "gemini-3.1-flash-lite-preview",
+    "rev": "b97f69979f7d",
+    "store": "reocr_cli"
+   },
+   "agree_share": 0.94,
+   "n_words": 450,
+   "hard_cands": 5,
+   "easy_cands": 81,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 9,
+     "offset": 104,
+     "before": "ipſumque",
+     "after": "omneſque",
+     "pool": 100,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 9,
+     "offset": 614,
+     "before": "ſicciores",
+     "after": "illuſtres",
+     "rival": "ficciores",
+     "disagreement": "letters",
+     "long_s_only": true,
+     "pool": 39,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 9,
+     "offset": 614,
+     "before": "ſicciores",
+     "after": "ficciores",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "cvfcb41170a9998c",
+   "page_id": "69dbc7d71040d1d5e2094b4b",
+   "book_id": "69dbc7d71040d1d5e2094b24",
+   "page_number": 39,
+   "lang": "Latin",
+   "cell": "study-7866/latin-lite",
+   "route": "pero>agy-flash-low",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G2",
+   "text_hash": "c2f32e7b953a02bf",
+   "image_url": "https://images.sourcelibrary.org/archived/69dbc7d71040d1d5e2094b24-0039.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G0",
+    "model": "gemini-3.1-flash-lite-preview",
+    "rev": "d48c9d2ef553",
+    "store": "reocr_cli"
+   },
+   "agree_share": 0.733,
+   "n_words": 423,
+   "hard_cands": 24,
+   "easy_cands": 102,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 16,
+     "offset": 714,
+     "before": "vermium",
+     "after": "proprium",
+     "pool": 70,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 16,
+     "offset": 261,
+     "before": "mendaces",
+     "after": "indices",
+     "rival": "medaces",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 13,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 16,
+     "offset": 261,
+     "before": "mendaces",
+     "after": "medaces",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljtd330b203ec029d3a",
+   "page_id": "6a08533215c643eb1af4f306",
+   "book_id": "6a08533215c643eb1af4f14e",
+   "page_number": 440,
+   "lang": "Latin",
+   "cell": "latin-flash3/print",
+   "route": "agy-flash-low@4-read",
+   "kind_judged": "item",
+   "origin": "test",
+   "writer": "G2",
+   "text_hash": "2c863352ad87258b",
+   "image_url": "https://images.sourcelibrary.org/archived/6a08533215c643eb1af4f14e/440.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G1",
+    "model": "gemini-3-flash-preview",
+    "rev": "1d9542dd4feb",
+    "store": "reocr_cli"
+   },
+   "agree_share": 0.902,
+   "n_words": 367,
+   "hard_cands": 1,
+   "easy_cands": 148,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 7,
+     "offset": 128,
+     "before": "aliquo",
+     "after": "quoquo",
+     "pool": 1,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 7,
+     "offset": 46,
+     "before": "prima",
+     "after": "decima",
+     "rival": "primia",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 4,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 7,
+     "offset": 46,
+     "before": "prima",
+     "after": "primia",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljt1592ae2d5e3cb24c",
+   "page_id": "6a4dcc79b076ce3e1164b81b",
+   "book_id": "6a4dcc78b076ce3e1164b6b0",
+   "page_number": 24,
+   "lang": "Latin",
+   "cell": "latin-flash3/print",
+   "route": "3flash",
+   "kind_judged": "item",
+   "origin": "test",
+   "writer": "G1",
+   "text_hash": "da6110d207039881",
+   "image_url": "https://images.sourcelibrary.org/archived/6a4dcc78b076ce3e1164b6b0/24.jpg",
+   "second": {
+    "source": "agy",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low"
+   },
+   "agree_share": 0.781,
+   "n_words": 155,
+   "hard_cands": 3,
+   "easy_cands": 12,
+   "easy_len_tol": 2,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 15,
+     "offset": 14,
+     "before": "laboraui",
+     "after": "seruaui",
+     "pool": 2,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 12,
+     "offset": 8,
+     "before": "respondens",
+     "after": "antecedens",
+     "rival": "refpondens",
+     "disagreement": "letters",
+     "long_s_only": true,
+     "pool": 20,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 12,
+     "offset": 8,
+     "before": "respondens",
+     "after": "refpondens",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljte55fbda914bca182",
+   "page_id": "6a4e3fe196ab5938408e4bf1",
+   "book_id": "6a4e3fe196ab5938408e4be8",
+   "page_number": 9,
+   "lang": "Latin",
+   "cell": "latin-flash3/print",
+   "route": "3flash",
+   "kind_judged": "item",
+   "origin": "test",
+   "writer": "G1",
+   "text_hash": "fd6c8380523a6768",
+   "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00015720_00009/full/full/0/default.jpg",
+   "second": {
+    "source": "agy",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low"
+   },
+   "agree_share": 0.682,
+   "n_words": 129,
+   "hard_cands": 7,
+   "easy_cands": 10,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 7,
+     "offset": 177,
+     "before": "furentium",
+     "after": "mysterium",
+     "pool": 75,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 7,
+     "offset": 334,
+     "before": "blasphemia",
+     "after": "theologia",
+     "rival": "blafphemia",
+     "disagreement": "letters",
+     "long_s_only": true,
+     "pool": 113,
+     "ending": 2
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 7,
+     "offset": 334,
+     "before": "blasphemia",
+     "after": "blafphemia",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "cvd8892f4580abba",
+   "page_id": "69b51e05768235dc6598b5d1",
+   "book_id": "69b51e05768235dc6598b5c1",
+   "page_number": 16,
+   "lang": "German",
+   "cell": "study-7866/german-flash3",
+   "route": "3flash",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G1",
+   "text_hash": "27b715881e1d5984",
+   "image_url": "https://images.sourcelibrary.org/archived/69b51e05768235dc6598b5c1/16.jpg",
+   "second": {
+    "source": "agy",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low"
+   },
+   "agree_share": 0.856,
+   "n_words": 195,
+   "hard_cands": 1,
+   "easy_cands": 30,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 25,
+     "offset": 4,
+     "before": "Stern",
+     "after": "Andern",
+     "pool": 4,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 21,
+     "offset": 5,
+     "before": "läfst",
+     "after": "nebst",
+     "rival": "lässt",
+     "disagreement": "letters",
+     "long_s_only": true,
+     "pool": 19,
+     "ending": 2
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 21,
+     "offset": 5,
+     "before": "läfst",
+     "after": "lässt",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "lje2f21ea729c2e0e7",
+   "page_id": "69b51e94cf111105c42a0630",
+   "book_id": "69b51e94cf111105c42a05d5",
+   "page_number": 91,
+   "lang": "German",
+   "cell": "german-lite",
+   "route": "lite",
+   "kind_judged": "draft",
+   "origin": "live",
+   "writer": "G0",
+   "text_hash": "4c2784a3889d0ad1",
+   "image_url": "https://images.sourcelibrary.org/archived/69b51e94cf111105c42a05d5/91.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low",
+    "rev": "pages.ocr",
+    "store": "pages.ocr"
+   },
+   "agree_share": 0.982,
+   "n_words": 455,
+   "hard_cands": 1,
+   "easy_cands": 163,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 31,
+     "offset": 21,
+     "before": "scheideten",
+     "after": "verrichten",
+     "pool": 25,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 17,
+     "offset": 25,
+     "before": "vichischen",
+     "after": "täglichen",
+     "rival": "viehischen",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 50,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 17,
+     "offset": 25,
+     "before": "vichischen",
+     "after": "viehischen",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "lj6570c635e35469e9",
+   "page_id": "69b51d48f23ccdcced307236",
+   "book_id": "69b51d48f23ccdcced3071e8",
+   "page_number": 78,
+   "lang": "German",
+   "cell": "german-lite",
+   "route": "lite>agy-flash-low",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G2",
+   "text_hash": "f2d2e681c7568f15",
+   "image_url": "https://images.sourcelibrary.org/archived/69b51d48f23ccdcced3071e8/78.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "derived",
+    "engine": "G0",
+    "model": "gemini-3.1-flash-lite",
+    "rev": "a8e03dbb4ee9",
+    "store": "reocr_cli"
+   },
+   "agree_share": 0.946,
+   "n_words": 314,
+   "hard_cands": 2,
+   "easy_cands": 99,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 14,
+     "offset": 42,
+     "before": "theil",
+     "after": "subtil",
+     "pool": 1,
+     "ending": 2
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 9,
+     "offset": 4,
+     "before": "haltem",
+     "after": "gutem",
+     "rival": "hat",
+     "disagreement": "word",
+     "long_s_only": false,
+     "pool": 2,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 9,
+     "offset": 4,
+     "before": "haltem",
+     "after": "hat",
+     "disagreement": "word"
+    }
+   }
+  },
+  {
+   "verdict_id": "cv5701b3003e4a19",
+   "page_id": "6a49137aac0c339f55337982",
+   "book_id": "6a49137aac0c339f55337966",
+   "page_number": 26,
+   "lang": "German",
+   "cell": "study-7866/german-lite",
+   "route": "lite",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G0",
+   "text_hash": "cdb704bb0efda21a",
+   "image_url": "https://images.sourcelibrary.org/pages/6a49137aac0c339f55337966/0026.jpg",
+   "second": {
+    "source": "agy",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low"
+   },
+   "agree_share": 0.912,
+   "n_words": 272,
+   "hard_cands": 1,
+   "easy_cands": 71,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 16,
+     "offset": 33,
+     "before": "schwemlin",
+     "after": "allgemein",
+     "pool": 1,
+     "ending": 2
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 1,
+     "offset": 21,
+     "before": "fliedeyßen",
+     "after": "zugelassen",
+     "rival": "flieceyſen",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 14,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 1,
+     "offset": 21,
+     "before": "fliedeyßen",
+     "after": "flieceyſen",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "cvca78ca601752b9",
+   "page_id": "6a8b76ef313cdd0126cb7a35",
+   "book_id": "6a8b76ef313cdd0126cb79af",
+   "page_number": 134,
+   "lang": "German",
+   "cell": "study-7866/german-flash3",
+   "route": "3flash",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G1",
+   "text_hash": "c7755ae1514774da",
+   "image_url": "https://images.sourcelibrary.org/pages/6a8b76ef313cdd0126cb79af/0134-full.jpg",
+   "second": {
+    "source": "agy",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low"
+   },
+   "agree_share": 0.986,
+   "n_words": 439,
+   "hard_cands": 1,
+   "easy_cands": 197,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 11,
+     "offset": 361,
+     "before": "Wirkungen",
+     "after": "Gläubigen",
+     "pool": 9,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 7,
+     "offset": 185,
+     "before": "weiterer",
+     "after": "vnserer",
+     "rival": "weiteren",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 5,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 7,
+     "offset": 185,
+     "before": "weiterer",
+     "after": "weiteren",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "lj033a99792a6c5b74",
+   "page_id": "69b51e63768235dc659928fb",
+   "book_id": "69b51e63768235dc659928d8",
+   "page_number": 35,
+   "lang": "German",
+   "cell": "german-lite",
+   "route": "lite>agy-flash-low",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G2",
+   "text_hash": "5626d6c75d9b10a4",
+   "image_url": "https://images.sourcelibrary.org/archived/69b51e63768235dc659928d8-0035.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "derived",
+    "engine": "G0",
+    "model": "gemini-3.1-flash-lite-preview",
+    "rev": "1a070c96e249",
+    "store": "reocr_cli"
+   },
+   "agree_share": 0.963,
+   "n_words": 164,
+   "hard_cands": 3,
+   "easy_cands": 69,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 9,
+     "offset": 124,
+     "before": "spricht",
+     "after": "braucht",
+     "pool": 21,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 11,
+     "offset": 21,
+     "before": "deßfals",
+     "after": "nachmals",
+     "rival": "dessals",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 4,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 11,
+     "offset": 21,
+     "before": "deßfals",
+     "after": "dessals",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "cv19429f8cf76e5c",
+   "page_id": "6a243d6f0f0e4f405e63022d",
+   "book_id": "6a243d6f0f0e4f405e630221",
+   "page_number": 12,
+   "lang": "German",
+   "cell": "study-7866/german-flash3",
+   "route": "3flash",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G1",
+   "text_hash": "d8bbfaa470eb4e27",
+   "image_url": "https://images.sourcelibrary.org/archived/6a243d6f0f0e4f405e630221/12.jpg",
+   "second": {
+    "source": "agy",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low"
+   },
+   "agree_share": 0.937,
+   "n_words": 285,
+   "hard_cands": 1,
+   "easy_cands": 97,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 10,
+     "offset": 39,
+     "before": "erscheint",
+     "after": "entfernt",
+     "pool": 1,
+     "ending": 2
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 12,
+     "offset": 46,
+     "before": "gewiehter",
+     "after": "darunter",
+     "rival": "geweihter",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 4,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 12,
+     "offset": 46,
+     "before": "gewiehter",
+     "after": "geweihter",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "lj4ad022603c1c05af",
+   "page_id": "69b51d7cf23ccdcced30821c",
+   "book_id": "69b51d7cf23ccdcced3081da",
+   "page_number": 66,
+   "lang": "German",
+   "cell": "german-lite",
+   "route": "lite>agy-flash-low",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G2",
+   "text_hash": "08c69417c434f451",
+   "image_url": "https://images.sourcelibrary.org/archived/69b51d7cf23ccdcced3081da-0066.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "derived",
+    "engine": "G0",
+    "model": "gemini-3.1-flash-lite-preview",
+    "rev": "7c17e80db574",
+    "store": "reocr_cli"
+   },
+   "agree_share": 0.974,
+   "n_words": 312,
+   "hard_cands": 1,
+   "easy_cands": 124,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 25,
+     "offset": 28,
+     "before": "daher",
+     "after": "sicher",
+     "pool": 6,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 9,
+     "offset": 36,
+     "before": "platz",
+     "after": "gantz",
+     "rival": "plaß",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 3,
+     "ending": 2
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 9,
+     "offset": 36,
+     "before": "platz",
+     "after": "plaß",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "cvf83e445ba221a4",
+   "page_id": "6a905a9c785d9b40577f5ca2",
+   "book_id": "6a905a9c785d9b40577f5c91",
+   "page_number": 16,
+   "lang": "German",
+   "cell": "study-7866/german-flash3",
+   "route": "3flash",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G1",
+   "text_hash": "ff043499a8d142f1",
+   "image_url": "https://images.sourcelibrary.org/archived/6a905a9c785d9b40577f5c91/16.jpg",
+   "second": {
+    "source": "agy",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low"
+   },
+   "agree_share": 0.926,
+   "n_words": 326,
+   "hard_cands": 3,
+   "easy_cands": 89,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 14,
+     "offset": 232,
+     "before": "Krebs",
+     "after": "Leibs",
+     "pool": 1,
+     "ending": 2
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 14,
+     "offset": 163,
+     "before": "neuen",
+     "after": "blühen",
+     "rival": "newen",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 190,
+     "ending": 2
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 14,
+     "offset": 163,
+     "before": "neuen",
+     "after": "newen",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljd6785a95f62d097c",
+   "page_id": "69f4b43ca287a170209c83d5",
+   "book_id": "6909c8ebcf28baa1b4cafbb7",
+   "page_number": 32,
+   "lang": "German",
+   "cell": "german-lite",
+   "route": "lite",
+   "kind_judged": "draft",
+   "origin": "live",
+   "writer": "G0",
+   "text_hash": "76df3702d69d355f",
+   "image_url": "https://images.sourcelibrary.org/pages/6909c8ebcf28baa1b4cafbb7/sp69f4b43ca287a170209c83d5.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low",
+    "rev": "pages.ocr",
+    "store": "pages.ocr"
+   },
+   "agree_share": 0.957,
+   "n_words": 230,
+   "hard_cands": 1,
+   "easy_cands": 77,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 18,
+     "offset": 6,
+     "before": "erreichen",
+     "after": "herrschen",
+     "pool": 49,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 37,
+     "offset": 15,
+     "before": "transmuret",
+     "after": "eingeführet",
+     "rival": "transmutiret",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 10,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 37,
+     "offset": 15,
+     "before": "transmuret",
+     "after": "transmutiret",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "cv375ac1428f9576",
+   "page_id": "6a267ed26c1f37c9c4f3cc45",
+   "book_id": "6a267ed26c1f37c9c4f3cc35",
+   "page_number": 16,
+   "lang": "German",
+   "cell": "study-7866/german-lite",
+   "route": "lite",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G0",
+   "text_hash": "ff90c53512540179",
+   "image_url": "https://images.sourcelibrary.org/archived/6a267ed26c1f37c9c4f3cc35/16.jpg",
+   "second": {
+    "source": "agy",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low"
+   },
+   "agree_share": 0.906,
+   "n_words": 395,
+   "hard_cands": 12,
+   "easy_cands": 104,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 8,
+     "offset": 64,
+     "before": "Schrifft",
+     "after": "Vernunfft",
+     "pool": 1,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 14,
+     "offset": 15,
+     "before": "vorhanden",
+     "after": "frembden",
+     "rival": "verhanden",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 28,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 14,
+     "offset": 15,
+     "before": "vorhanden",
+     "after": "verhanden",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "lj724364bbd27aac15",
+   "page_id": "69b51e9aff09e4fe943b1c96",
+   "book_id": "69b51e9aff09e4fe943b1c2c",
+   "page_number": 106,
+   "lang": "German",
+   "cell": "german-lite",
+   "route": "lite",
+   "kind_judged": "draft",
+   "origin": "live",
+   "writer": "G0",
+   "text_hash": "237a2ff429977fd1",
+   "image_url": "https://images.sourcelibrary.org/archived/69b51e9aff09e4fe943b1c2c/106.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low",
+    "rev": "pages.ocr",
+    "store": "pages.ocr"
+   },
+   "agree_share": 0.989,
+   "n_words": 376,
+   "hard_cands": 2,
+   "easy_cands": 190,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 7,
+     "offset": 185,
+     "before": "Fabeley",
+     "after": "Artzney",
+     "pool": 2,
+     "ending": 2
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 7,
+     "offset": 280,
+     "before": "ruffen",
+     "after": "helfen",
+     "rival": "geruffen",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 4,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 7,
+     "offset": 280,
+     "before": "ruffen",
+     "after": "geruffen",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "cv940ffa69dbeb1a",
+   "page_id": "6a26bda553acc54a8c4d5122",
+   "book_id": "6a26bda553acc54a8c4d5117",
+   "page_number": 11,
+   "lang": "German",
+   "cell": "study-7866/german-flash3",
+   "route": "3flash",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G1",
+   "text_hash": "b56a4b6b9758a7b8",
+   "image_url": "https://images.sourcelibrary.org/archived/6a26bda553acc54a8c4d5117/11.jpg",
+   "second": {
+    "source": "agy",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low"
+   },
+   "agree_share": 0.932,
+   "n_words": 133,
+   "hard_cands": 2,
+   "easy_cands": 24,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 18,
+     "offset": 19,
+     "before": "Teuffels",
+     "after": "Apostels",
+     "pool": 2,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 15,
+     "offset": 16,
+     "before": "snidlich",
+     "after": "nützlich",
+     "rival": "feindlich",
+     "disagreement": "word",
+     "long_s_only": false,
+     "pool": 47,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 15,
+     "offset": 16,
+     "before": "snidlich",
+     "after": "feindlich",
+     "disagreement": "word"
+    }
+   }
+  },
+  {
+   "verdict_id": "lj846295bda3e37ab7",
+   "page_id": "69b51e639a81ef7feb3d45df",
+   "book_id": "69b51e639a81ef7feb3d4592",
+   "page_number": 77,
+   "lang": "German",
+   "cell": "german-lite",
+   "route": "lite>agy-flash-low",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G2",
+   "text_hash": "feac04333353c207",
+   "image_url": "https://images.sourcelibrary.org/archived/69b51e639a81ef7feb3d4592/77.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "derived",
+    "engine": "G0",
+    "model": "gemini-3.1-flash-lite-preview",
+    "rev": "76c0e55fd667",
+    "store": "reocr_cli"
+   },
+   "agree_share": 0.887,
+   "n_words": 160,
+   "hard_cands": 4,
+   "easy_cands": 36,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 27,
+     "offset": 12,
+     "before": "machen",
+     "after": "blühen",
+     "pool": 26,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 24,
+     "offset": 15,
+     "before": "vppiges",
+     "after": "junges",
+     "rival": "oppiges",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 5,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 24,
+     "offset": 15,
+     "before": "vppiges",
+     "after": "oppiges",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljc940561f84c34c05",
+   "page_id": "69bd9eedf6d63c919747d7db",
+   "book_id": "69bd9eedf6d63c919747d754",
+   "page_number": 135,
+   "lang": "German",
+   "cell": "german-lite",
+   "route": "lite>agy-flash-low",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G2",
+   "text_hash": "023dd3b26890c38c",
+   "image_url": "https://images.sourcelibrary.org/archived/69bd9eedf6d63c919747d754/135.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "derived",
+    "engine": "G0",
+    "model": "gemini-3.1-flash-lite-preview",
+    "rev": "2aa8a4174719",
+    "store": "reocr_cli"
+   },
+   "agree_share": 0.983,
+   "n_words": 291,
+   "hard_cands": 2,
+   "easy_cands": 120,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 15,
+     "offset": 391,
+     "before": "Fürstlichen",
+     "after": "Deßgleichen",
+     "pool": 12,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 9,
+     "offset": 130,
+     "before": "umbschawen",
+     "after": "dieselben",
+     "rival": "umschawen",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 230,
+     "ending": 2
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 9,
+     "offset": 130,
+     "before": "umbschawen",
+     "after": "umschawen",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "cv89d788f21fb4d3",
+   "page_id": "69b51dd6cf111105c42917e9",
+   "book_id": "69b51dd6cf111105c42917c0",
+   "page_number": 41,
+   "lang": "German",
+   "cell": "study-7866/german-lite",
+   "route": "lite",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G0",
+   "text_hash": "77760e0e4df2f8b0",
+   "image_url": "https://images.sourcelibrary.org/archived/69b51dd6cf111105c42917c0/41.jpg",
+   "second": {
+    "source": "agy",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low"
+   },
+   "agree_share": 0.876,
+   "n_words": 105,
+   "hard_cands": 1,
+   "easy_cands": 38,
+   "easy_len_tol": 1,
+   "top_up": false,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 7,
+     "offset": 93,
+     "before": "Zusammensetzung",
+     "after": "Unterscheidung",
+     "pool": 1,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 7,
+     "offset": 174,
+     "before": "philosophische",
+     "after": "wunderbarliche",
+     "rival": "philosophischen",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 2,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 7,
+     "offset": 174,
+     "before": "philosophische",
+     "after": "philosophischen",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "cv5828d7c1f8a3d5",
+   "page_id": "69d394dd563bbee4667b9d0d",
+   "book_id": "69c795636a0f3d112fafa029",
+   "page_number": 205,
+   "lang": "German",
+   "cell": "study-7866/german-flash3",
+   "route": "3flash",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G1",
+   "text_hash": "775582496d911b54",
+   "image_url": "https://images.sourcelibrary.org/pages/69c795636a0f3d112fafa029/spsibr-0205.jpg",
+   "second": {
+    "source": "agy",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low"
+   },
+   "agree_share": 0.845,
+   "n_words": 220,
+   "hard_cands": 1,
+   "easy_cands": 49,
+   "easy_len_tol": 1,
+   "top_up": true,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 9,
+     "offset": 290,
+     "before": "Corpus",
+     "after": "JEsus",
+     "pool": 7,
+     "ending": 2
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 7,
+     "offset": 39,
+     "before": "dieweil",
+     "after": "subtil",
+     "rival": "weil",
+     "disagreement": "word",
+     "long_s_only": false,
+     "pool": 1,
+     "ending": 2
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 7,
+     "offset": 39,
+     "before": "dieweil",
+     "after": "weil",
+     "disagreement": "word"
+    }
+   }
+  },
+  {
+   "verdict_id": "cve0f7d299a315ff",
+   "page_id": "69d3760e65677979e34ed468",
+   "book_id": "69c63cd593cbf3c0fd742522",
+   "page_number": 36,
+   "lang": "German",
+   "cell": "study-7866/german-lite",
+   "route": "lite",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G0",
+   "text_hash": "1aad6b3a80db652e",
+   "image_url": "https://images.sourcelibrary.org/pages/69c63cd593cbf3c0fd742522/sp76by-0036.jpg",
+   "second": {
+    "source": "agy",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low"
+   },
+   "agree_share": 0.837,
+   "n_words": 141,
+   "hard_cands": 1,
+   "easy_cands": 34,
+   "easy_len_tol": 1,
+   "top_up": true,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 7,
+     "offset": 235,
+     "before": "gestärckt",
+     "after": "verdeckt",
+     "pool": 3,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 7,
+     "offset": 162,
+     "before": "sicherich",
+     "after": "reichlich",
+     "rival": "sicherlich",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 50,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 7,
+     "offset": 162,
+     "before": "sicherich",
+     "after": "sicherlich",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljt81c994e404ff19bd",
+   "page_id": "6a36cef84525d204ce0a71fb",
+   "book_id": "6a36cef84525d204ce0a719a",
+   "page_number": 97,
+   "lang": "Latin",
+   "cell": "latin-flash3/print",
+   "route": "3flash>agy-flash-low",
+   "kind_judged": "item",
+   "origin": "test",
+   "writer": "G2",
+   "text_hash": "174056ac65947ccb",
+   "image_url": "https://images.sourcelibrary.org/archived/6a36cef84525d204ce0a719a/97.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "derived",
+    "engine": "G1",
+    "model": "gemini-3-flash-preview",
+    "rev": "3f9d658c4b78",
+    "store": "reocr_cli"
+   },
+   "agree_share": 0.976,
+   "n_words": 915,
+   "hard_cands": 1,
+   "easy_cands": 519,
+   "easy_len_tol": 1,
+   "top_up": true,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 26,
+     "offset": 978,
+     "before": "nesciens",
+     "after": "metuens",
+     "pool": 39,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 12,
+     "offset": 46,
+     "before": "libidine",
+     "after": "crimine",
+     "rival": "libidini",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 19,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 12,
+     "offset": 46,
+     "before": "libidine",
+     "after": "libidini",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljt852d623fd798dada",
+   "page_id": "69af4749d6be7ec9cc323cb6",
+   "book_id": "69af4749d6be7ec9cc323bd3",
+   "page_number": 227,
+   "lang": "Latin",
+   "cell": "latin-flash3/print",
+   "route": "agy-flash-low@4-read",
+   "kind_judged": "item",
+   "origin": "test",
+   "writer": "G2",
+   "text_hash": "0d84c0ad17a2b35f",
+   "image_url": "https://images.sourcelibrary.org/archived/69af4749d6be7ec9cc323bd3/227.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G1",
+    "model": "gemini-3-flash-preview",
+    "rev": "3ab033aa5666",
+    "store": "reocr_cli"
+   },
+   "agree_share": 0.948,
+   "n_words": 579,
+   "hard_cands": 4,
+   "easy_cands": 242,
+   "easy_len_tol": 1,
+   "top_up": true,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 14,
+     "offset": 1733,
+     "before": "operæ",
+     "after": "naturæ",
+     "pool": 16,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 14,
+     "offset": 1466,
+     "before": "supra",
+     "after": "vetera",
+     "rival": "sapra",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 71,
+     "ending": 2
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 14,
+     "offset": 1466,
+     "before": "supra",
+     "after": "sapra",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljt4ab04b8c05d41647",
+   "page_id": "6a06d3159a48d51399962da6",
+   "book_id": "6a06d3159a48d51399962baa",
+   "page_number": 508,
+   "lang": "Latin",
+   "cell": "latin-flash3/print",
+   "route": "3flash",
+   "kind_judged": "item",
+   "origin": "test",
+   "writer": "G1",
+   "text_hash": "5e1f53d8959d4eb5",
+   "image_url": "https://images.sourcelibrary.org/archived/6a06d3159a48d51399962baa/508.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low",
+    "rev": "pages.ocr",
+    "store": "pages.ocr"
+   },
+   "agree_share": 0.893,
+   "n_words": 281,
+   "hard_cands": 4,
+   "easy_cands": 103,
+   "easy_len_tol": 1,
+   "top_up": true,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 8,
+     "offset": 768,
+     "before": "nullo",
+     "after": "piculo",
+     "pool": 28,
+     "ending": 2
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 8,
+     "offset": 1625,
+     "before": "arat",
+     "after": "notat",
+     "rival": "arant",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 24,
+     "ending": 2
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 8,
+     "offset": 1625,
+     "before": "arat",
+     "after": "arant",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljt234220bc9d614eba",
+   "page_id": "6a4a6629d1c07a59a750f2f3",
+   "book_id": "6a4a6629d1c07a59a750f2e0",
+   "page_number": 19,
+   "lang": "Latin",
+   "cell": "latin-flash3/print",
+   "route": "3flash",
+   "kind_judged": "item",
+   "origin": "test",
+   "writer": "G1",
+   "text_hash": "9104efca6c2a1fce",
+   "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb11174473_00019/full/full/0/default.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low",
+    "rev": "pages.ocr",
+    "store": "pages.ocr"
+   },
+   "agree_share": 0.896,
+   "n_words": 289,
+   "hard_cands": 3,
+   "easy_cands": 116,
+   "easy_len_tol": 1,
+   "top_up": true,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 8,
+     "offset": 82,
+     "before": "inaequalis",
+     "after": "uocabulis",
+     "pool": 39,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 20,
+     "offset": 93,
+     "before": "praefertim",
+     "after": "speciatim",
+     "rival": "præsertim",
+     "disagreement": "letters",
+     "long_s_only": true,
+     "pool": 7,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 20,
+     "offset": 93,
+     "before": "praefertim",
+     "after": "præsertim",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljd0bba1dbfea15001",
+   "page_id": "69d37046378e9d18b5fc2e27",
+   "book_id": "69c86df86c6f3cc53c856ded",
+   "page_number": 16,
+   "lang": "Latin",
+   "cell": "latin-lite",
+   "route": "pero>agy-flash-low",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G2",
+   "text_hash": "a9e1aeb379869507",
+   "image_url": "https://images.sourcelibrary.org/pages/69c86df86c6f3cc53c856ded/spspzp-0016.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G0",
+    "model": "gemini-3.1-flash-lite-preview",
+    "rev": "7c4812a2e6f3",
+    "store": "reocr_cli"
+   },
+   "agree_share": 0.727,
+   "n_words": 278,
+   "hard_cands": 1,
+   "easy_cands": 65,
+   "easy_len_tol": 1,
+   "top_up": true,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 12,
+     "offset": 5,
+     "before": "flosculus",
+     "after": "discipulus",
+     "pool": 6,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 29,
+     "offset": 21,
+     "before": "adipisci",
+     "after": "ulcisci",
+     "rival": "adipsci",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 2,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 29,
+     "offset": 21,
+     "before": "adipisci",
+     "after": "adipsci",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "cve0393e5ed9344b",
+   "page_id": "6a4cb63519ae103166961cf8",
+   "book_id": "6a4cb63519ae103166961ce4",
+   "page_number": 16,
+   "lang": "Latin",
+   "cell": "study-7866/latin-flash3",
+   "route": "3flash",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G1",
+   "text_hash": "9d4b9f579f59e1a3",
+   "image_url": "https://images.sourcelibrary.org/archived/6a4cb63519ae103166961ce4/16.jpg",
+   "second": {
+    "source": "agy",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low"
+   },
+   "agree_share": 0.778,
+   "n_words": 841,
+   "hard_cands": 87,
+   "easy_cands": 181,
+   "easy_len_tol": 1,
+   "top_up": true,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 8,
+     "offset": 704,
+     "before": "animorum",
+     "after": "monſtrum",
+     "pool": 180,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 10,
+     "offset": 428,
+     "before": "Lusitanos",
+     "after": "Pelagianos",
+     "rival": "Lufitanos",
+     "disagreement": "letters",
+     "long_s_only": true,
+     "pool": 1,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 10,
+     "offset": 428,
+     "before": "Lusitanos",
+     "after": "Lufitanos",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljt7baf926eaeb2f787",
+   "page_id": "6a08582f15c643eb1af5dc9c",
+   "book_id": "6a08582f15c643eb1af5dbb1",
+   "page_number": 235,
+   "lang": "Latin",
+   "cell": "latin-flash3/print",
+   "route": "3flash",
+   "kind_judged": "item",
+   "origin": "test",
+   "writer": "G1",
+   "text_hash": "08c505f4cefb03c1",
+   "image_url": "https://images.sourcelibrary.org/archived/6a08582f15c643eb1af5dbb1/235.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low",
+    "rev": "pages.ocr",
+    "store": "pages.ocr"
+   },
+   "agree_share": 0.996,
+   "n_words": 272,
+   "hard_cands": 1,
+   "easy_cands": 183,
+   "easy_len_tol": 1,
+   "top_up": true,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 6,
+     "offset": 1498,
+     "before": "ille",
+     "after": "quale",
+     "pool": 2,
+     "ending": 2
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 6,
+     "offset": 246,
+     "before": "opis",
+     "after": "istis",
+     "rival": "operis",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 82,
+     "ending": 2
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 6,
+     "offset": 246,
+     "before": "opis",
+     "after": "operis",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljtc08cafdd7448853a",
+   "page_id": "6a08548949638a50931c0064",
+   "book_id": "6a08548949638a50931bfebe",
+   "page_number": 422,
+   "lang": "Latin",
+   "cell": "latin-flash3/print",
+   "route": "agy-flash-low@4-read",
+   "kind_judged": "item",
+   "origin": "test",
+   "writer": "G2",
+   "text_hash": "e332e23b404d0755",
+   "image_url": "https://images.sourcelibrary.org/archived/6a08548949638a50931bfebe/422.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G1",
+    "model": "gemini-3-flash-preview",
+    "rev": "bcdab76c9859",
+    "store": "reocr_cli"
+   },
+   "agree_share": 0.855,
+   "n_words": 256,
+   "hard_cands": 1,
+   "easy_cands": 81,
+   "easy_len_tol": 1,
+   "top_up": true,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 24,
+     "offset": 28,
+     "before": "cupienti",
+     "after": "legenti",
+     "pool": 22,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 22,
+     "offset": 30,
+     "before": "Cócordiae",
+     "after": "Scientiae",
+     "rival": "Concordiae",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 17,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 22,
+     "offset": 30,
+     "before": "Cócordiae",
+     "after": "Concordiae",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljba5edaddbb1818ad",
+   "page_id": "69bd9cd86120d54bd03715e8",
+   "book_id": "69bd9cd86120d54bd037157c",
+   "page_number": 108,
+   "lang": "Latin",
+   "cell": "latin-lite",
+   "route": "pero>agy-flash-low",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G2",
+   "text_hash": "4bde8011107e7261",
+   "image_url": "https://images.sourcelibrary.org/archived/69bd9cd86120d54bd037157c/108.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G0",
+    "model": "gemini-3.1-flash-lite-preview",
+    "rev": "eca9c0493cfa",
+    "store": "reocr_cli"
+   },
+   "agree_share": 0.673,
+   "n_words": 211,
+   "hard_cands": 2,
+   "easy_cands": 16,
+   "easy_len_tol": 2,
+   "top_up": true,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 33,
+     "offset": 13,
+     "before": "perfectio",
+     "after": "dilectio",
+     "pool": 58,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 20,
+     "offset": 31,
+     "before": "digestionem",
+     "after": "fortitudinem",
+     "rival": "digestione",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 73,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 20,
+     "offset": 31,
+     "before": "digestionem",
+     "after": "digestione",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "cv89957c3409625f",
+   "page_id": "6a4b6cf066f4462393d6f8b4",
+   "book_id": "6a4b6cf066f4462393d6f8a6",
+   "page_number": 14,
+   "lang": "Latin",
+   "cell": "study-7866/latin-flash3",
+   "route": "3flash",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G1",
+   "text_hash": "c3bde3001b93d410",
+   "image_url": "https://images.sourcelibrary.org/archived/6a4b6cf066f4462393d6f8a6/14.jpg",
+   "second": {
+    "source": "agy",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low"
+   },
+   "agree_share": 0.734,
+   "n_words": 222,
+   "hard_cands": 10,
+   "easy_cands": 22,
+   "easy_len_tol": 1,
+   "top_up": true,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 20,
+     "offset": 14,
+     "before": "Danaum",
+     "after": "Solum",
+     "pool": 80,
+     "ending": 2
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 28,
+     "offset": 9,
+     "before": "hostis",
+     "after": "vitatis",
+     "rival": "hoftis",
+     "disagreement": "letters",
+     "long_s_only": true,
+     "pool": 78,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 28,
+     "offset": 9,
+     "before": "hostis",
+     "after": "hoftis",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "cvc53504c403008f",
+   "page_id": "6a4eb04e9251fb3056f71ccd",
+   "book_id": "6a4eb04e9251fb3056f71cc0",
+   "page_number": 13,
+   "lang": "Latin",
+   "cell": "study-7866/latin-flash3",
+   "route": "3flash",
+   "kind_judged": "item",
+   "origin": "live",
+   "writer": "G1",
+   "text_hash": "1f39c02dbd200be1",
+   "image_url": "https://images.sourcelibrary.org/archived/6a4eb04e9251fb3056f71cc0/13.jpg",
+   "second": {
+    "source": "agy",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low"
+   },
+   "agree_share": 0.626,
+   "n_words": 265,
+   "hard_cands": 4,
+   "easy_cands": 61,
+   "easy_len_tol": 1,
+   "top_up": true,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 9,
+     "offset": 228,
+     "before": "occupatus",
+     "after": "traditus",
+     "pool": 103,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 21,
+     "offset": 246,
+     "before": "huiusmodi",
+     "after": "istiusmodi",
+     "rival": "huiufmodi",
+     "disagreement": "letters",
+     "long_s_only": true,
+     "pool": 2,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 21,
+     "offset": 246,
+     "before": "huiusmodi",
+     "after": "huiufmodi",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljt91498ad7c82db801",
+   "page_id": "6a085c4d49638a50931ccfba",
+   "book_id": "6a085c4d49638a50931ccf0a",
+   "page_number": 176,
+   "lang": "Latin",
+   "cell": "latin-flash3/print",
+   "route": "3flash",
+   "kind_judged": "item",
+   "origin": "test",
+   "writer": "G1",
+   "text_hash": "79e75cf7b74eb6e8",
+   "image_url": "https://images.sourcelibrary.org/archived/6a085c4d49638a50931ccf0a/176.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G2",
+    "model": "gemini-3.8-flash-low",
+    "rev": "pages.ocr",
+    "store": "pages.ocr"
+   },
+   "agree_share": 0.996,
+   "n_words": 230,
+   "hard_cands": 1,
+   "easy_cands": 103,
+   "easy_len_tol": 1,
+   "top_up": true,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 31,
+     "offset": 37,
+     "before": "illa",
+     "after": "dupla",
+     "pool": 4,
+     "ending": 2
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 27,
+     "offset": 12,
+     "before": "quae",
+     "after": "illae",
+     "rival": "qua",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 57,
+     "ending": 2
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 27,
+     "offset": 12,
+     "before": "quae",
+     "after": "qua",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljt7ebb27d0e1d06075",
+   "page_id": "6a08535149638a50931bca8c",
+   "book_id": "6a08535149638a50931bc8b3",
+   "page_number": 473,
+   "lang": "Latin",
+   "cell": "latin-flash3/print",
+   "route": "pero>agy-flash-low@4",
+   "kind_judged": "item",
+   "origin": "test",
+   "writer": "G2",
+   "text_hash": "90ff9d6a064eb24d",
+   "image_url": "https://images.sourcelibrary.org/archived/6a08535149638a50931bc8b3/473.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G1",
+    "model": "gemini-3-flash-preview",
+    "rev": "ff8f553161eb",
+    "store": "reocr_cli"
+   },
+   "agree_share": 0.899,
+   "n_words": 198,
+   "hard_cands": 2,
+   "easy_cands": 93,
+   "easy_len_tol": 1,
+   "top_up": true,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 11,
+     "offset": 502,
+     "before": "Pollucem",
+     "after": "Iudicem",
+     "pool": 1,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 7,
+     "offset": 84,
+     "before": "fascibus",
+     "after": "mentibus",
+     "rival": "fasibus",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 108,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 7,
+     "offset": 84,
+     "before": "fascibus",
+     "after": "fasibus",
+     "disagreement": "letters"
+    }
+   }
+  },
+  {
+   "verdict_id": "ljta312129ee70bacd2",
+   "page_id": "6a4aab5a14a573f46771758c",
+   "book_id": "6a4aab5a14a573f467717547",
+   "page_number": 21,
+   "lang": "Latin",
+   "cell": "latin-flash3/print",
+   "route": "agy-flash-low@4-read",
+   "kind_judged": "item",
+   "origin": "test",
+   "writer": "G2",
+   "text_hash": "697b554a31fbe2b3",
+   "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10841798_00021/full/full/0/default.jpg",
+   "second": {
+    "source": "stored",
+    "relation": "independent",
+    "engine": "G1",
+    "model": "gemini-3-flash-preview",
+    "rev": "ed7c8a1fdb9b",
+    "store": "reocr_cli"
+   },
+   "agree_share": 0.895,
+   "n_words": 314,
+   "hard_cands": 1,
+   "easy_cands": 99,
+   "easy_len_tol": 1,
+   "top_up": true,
+   "plants": {
+    "A": {
+     "kind": "A",
+     "before": "",
+     "after": ""
+    },
+    "easy": {
+     "kind": "C",
+     "site": "easy",
+     "line": 10,
+     "offset": 896,
+     "before": "indifferens",
+     "after": "antecedens",
+     "pool": 9,
+     "ending": 3
+    },
+    "hard": {
+     "kind": "C",
+     "site": "hard",
+     "line": 10,
+     "offset": 1558,
+     "before": "essentialem",
+     "after": "laudabilem",
+     "rival": "essentiale",
+     "disagreement": "letters",
+     "long_s_only": false,
+     "pool": 10,
+     "ending": 3
+    },
+    "rival": {
+     "kind": "C",
+     "site": "hard",
+     "line": 10,
+     "offset": 1558,
+     "before": "essentialem",
+     "after": "essentiale",
+     "disagreement": "letters"
+    }
+   }
+  }
+ ]
+}

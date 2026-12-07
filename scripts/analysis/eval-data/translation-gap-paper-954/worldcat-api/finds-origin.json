@@ -1,0 +1,15 @@
+{
+ "note": "Origin of each negative the Opus verify step judged 'translated', by the paper's own tags (N: written in the frame's language; V: the frame's edition is itself a translation from a third language; E: the frame's edition is a translation from English). Set on 2026-11-26 from the verify step's reasoning and the source it cites; the sources were not opened a second time.",
+ "DU712": {
+  "origin": "N",
+  "why": "De tien vermakelikheden des houwelyks (Amsterdam, 1678) was written in Dutch; The Ten Pleasures of Marriage (London, 1682) translates it (Borst and Schaake, DBNL). Complete, a book, catalogued only under its English title. The sampled edition is the 1697 printing. The judge opened the DBNL article only; the WorldCat record pages returned HTTP 403."
+ },
+ "DU562": {
+  "origin": "E",
+  "why": "The frame's edition is the 1679 Amsterdam German version of George Fox, To all magistrates and people in Christendom (1676). The English is the original, not a translation of this work. The edition is in German and was printed at Amsterdam; it sits in the Dutch stratum of the sample."
+ },
+ "FR458": {
+  "origin": "V",
+  "why": "The frame's edition is the French issue of the Latin bull Cum occasione (1653). The English (five propositions, in the English Denzinger) is an excerpt made from the Latin. The hand spot check of 2026-11-25 found the same work."
+ }
+}

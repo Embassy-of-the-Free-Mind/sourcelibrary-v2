@@ -128,6 +128,9 @@ export function cardUrlForCover(displayUrl?: string | null): string | null {
   return null;
 }
 
+/** Google scans on the Internet Archive (`bub_gb_…`, `…goog`), whose item thumbnail is Google's notice sheet. */
+const GOOGLE_IA_ID = /^bub_gb_|goog$/;
+
 export function getBookThumbnailUrl(
   book: { thumbnail?: string | null; thumbnail_blob?: string | null; image_display?: string | null; image_thumb?: string | null },
   size: 'display' | 'thumb' = 'display'
@@ -164,8 +167,14 @@ export function getBookThumbnailUrl(
   // 400, all returned the 1060px master), while /services/img/<id> is 180px and
   // 5–22 KB. Soft on a 2x screen, but a real cover beats a typographic placeholder
   // on ~6.4K visible books until their covers are rehosted on R2.
+  //
+  // Not on a Google scan (`bub_gb_…` and `…goog` items): there the Archive's item
+  // thumbnail is Google's notice sheet whatever leaf the cover names, so the card
+  // would show the notice as the book's cover (v3#1203). The typographic
+  // placeholder stands until cover-after-read or an R2 cover upload gives the book
+  // its title page. Same pattern as GOOGLE_IA_ID in scripts/lib/scanner-covers.mjs.
   const ia = raw.match(/^https:\/\/archive\.org\/download\/([^/?#]+)\/page\//);
-  if (ia) return `https://archive.org/services/img/${ia[1]}`;
+  if (ia) return GOOGLE_IA_ID.test(ia[1]) ? null : `https://archive.org/services/img/${ia[1]}`;
   if (raw.startsWith('http') && !isBrowserRenderableImageUrl(raw)) return null;
 
   // Wikimedia Commons images: serve the upload.wikimedia.org CDN URL as-is.

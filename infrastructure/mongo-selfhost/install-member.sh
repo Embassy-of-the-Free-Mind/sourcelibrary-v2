@@ -86,6 +86,6 @@ mkdir -p /opt/sl-mongo; rm -rf /opt/sl-mongo/backup /opt/sl-mongo/alarms
 cp -r "$SRC/backup" "$SRC/alarms" /opt/sl-mongo/; chmod +x /opt/sl-mongo/backup/*.sh /opt/sl-mongo/alarms/*.sh
 mkdir -p /opt/sl-follower; cp "$SRC/follower/package.json" /opt/sl-follower/
 (cd /opt/sl-follower && npm install --omit=dev --no-audit --no-fund -q >/dev/null)
-for u in sl-alarms.service sl-alarms.timer; do install -m 644 "$SRC/systemd/$u" /etc/systemd/system/$u; done
+for u in sl-alarms.service sl-alarms.timer sl-ship-logs.service sl-ship-logs.timer; do install -m 644 "$SRC/systemd/$u" /etc/systemd/system/$u; done
 systemctl daemon-reload
 echo "built $(hostname -s): mongod $(mongod --version | sed -n 's/^db version v//p') on 127.0.0.1 + $PRIVATE_IP; next: rs.add from the primary"

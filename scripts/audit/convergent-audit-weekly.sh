@@ -31,7 +31,8 @@ RUN="$BASE/${1:-$(date -u +%F)}"
 ENV="${AUDIT_ENV:-$REPO/.env.production.local}"
 # 3.7 was withdrawn from agy on 2026-10-12 and now fails with exit 1, not the quota exit 3, so listing it first
 # would end the pass before 3.8 is tried.
-GEM_MODELS="${AUDIT_GEMINI_MODELS:-gemini-3.8-flash-low}"
+# 3.8 Flash low was withdrawn on 2026-12-01; the agy bulk model since is Gemini 4 Hydrogen low (v3 #1472).
+GEM_MODELS="${AUDIT_GEMINI_MODELS:-${AGY_BULK_MODEL:-gemini-4-hydrogen-low}}"  # SWAP PIN: bulk model (v3 #1599)
 QUOTA_WAIT="${AUDIT_QUOTA_WAIT:-1800}"
 QUOTA_RETRIES="${AUDIT_QUOTA_RETRIES:-8}"
 # Appended, not prepended: cron's PATH is /usr/bin:/bin either way, and the test puts its stubs first.

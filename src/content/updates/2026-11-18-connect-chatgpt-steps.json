@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-18",
+  "kind": "improved",
+  "topic": "assistants",
+  "highlight": false,
+  "title": "Connect: current steps for ChatGPT",
+  "text": "ChatGPT moved where custom connections are added. The steps on the Connect page follow its current Plugins menu, and the Add to Claude button is at the top of the page.",
+  "href": "/connect",
+  "linkLabel": "Connect an assistant",
+  "pr": 486
+}

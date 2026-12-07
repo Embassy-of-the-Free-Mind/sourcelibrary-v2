@@ -1,0 +1,5666 @@
+{
+ "source": "PostHog EU project 148667, HogQL query API",
+ "exported": "2026-11-23",
+ "range": {
+  "from": "2026-03-01",
+  "to_exclusive": "2026-11-24"
+ },
+ "note": "Pageviews by path pattern and month for the 500 patterns with the most pageviews over the whole period (10 or more), main site hosts. Ids are collapsed (:id, :oid, :n, :loc).",
+ "reader_like": "device type Mobile, or a referring domain other than none and our own (the PH_READER rule in scripts/analytics/snapshot-metrics.mjs). Pageviews outside it are mostly automated desktop loads.",
+ "query": "select formatDateTime(toStartOfMonth(timestamp), '%Y-%m') ym, replaceRegexpAll(replaceRegexpAll(replaceRegexpAll(replaceRegexpOne(properties.$pathname, '^/(es|la|zh|de|fr|it|nl|pt|ar|he|ja|ru)(/|$)', '/:loc\\\\2'), '[0-9a-f]{24}(-[0-9]+)?', ':oid'), '^((/:loc)?/(book|collections|author|gallery|articles|work|encyclopedia|read|artwork|concept|entity|topic|tradition|edition|b|s|q|people|person|libraries|languages|browse|rooms|listen|podcast|quote|image)/)[^/]+', '\\\\1:id'), '/[0-9]+(/|$)', '/:n\\\\1') path_pattern, count() pageviews, countIf((properties.$device_type = 'Mobile' or properties.$referring_domain not in ('$direct', 'sourcelibrary.org', 'www.sourcelibrary.org'))) reader_like_pageviews from events where event = '$pageview' and timestamp >= '2026-03-01' and timestamp < '2026-11-24' and properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and replaceRegexpAll(replaceRegexpAll(replaceRegexpAll(replaceRegexpOne(properties.$pathname, '^/(es|la|zh|de|fr|it|nl|pt|ar|he|ja|ru)(/|$)', '/:loc\\\\2'), '[0-9a-f]{24}(-[0-9]+)?', ':oid'), '^((/:loc)?/(book|collections|author|gallery|articles|work|encyclopedia|read|artwork|concept|entity|topic|tradition|edition|b|s|q|people|person|libraries|languages|browse|rooms|listen|podcast|quote|image)/)[^/]+', '\\\\1:id'), '/[0-9]+(/|$)', '/:n\\\\1') in ( select replaceRegexpAll(replaceRegexpAll(replaceRegexpAll(replaceRegexpOne(properties.$pathname, '^/(es|la|zh|de|fr|it|nl|pt|ar|he|ja|ru)(/|$)', '/:loc\\\\2'), '[0-9a-f]{24}(-[0-9]+)?', ':oid'), '^((/:loc)?/(book|collections|author|gallery|articles|work|encyclopedia|read|artwork|concept|entity|topic|tradition|edition|b|s|q|people|person|libraries|languages|browse|rooms|listen|podcast|quote|image)/)[^/]+', '\\\\1:id'), '/[0-9]+(/|$)', '/:n\\\\1') from events where event = '$pageview' and timestamp >= '2026-03-01' and timestamp < '2026-11-24' and properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') group by 1 having count() >= 10 order by count() desc limit 500) group by ym, path_pattern order by ym, pageviews desc limit 20000",
+ "row_count": 942,
+ "rows": [
+  {
+   "ym": "2026-03",
+   "path_pattern": "/book/:id/page/:oid",
+   "pageviews": 92,
+   "reader_like_pageviews": 37
+  },
+  {
+   "ym": "2026-03",
+   "path_pattern": "/",
+   "pageviews": 67,
+   "reader_like_pageviews": 25
+  },
+  {
+   "ym": "2026-03",
+   "path_pattern": "/book/:id",
+   "pageviews": 34,
+   "reader_like_pageviews": 18
+  },
+  {
+   "ym": "2026-03",
+   "path_pattern": "/search",
+   "pageviews": 29,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-03",
+   "path_pattern": "/analytics",
+   "pageviews": 9,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-03",
+   "path_pattern": "/collections/:id",
+   "pageviews": 7,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-03",
+   "path_pattern": "/artwork",
+   "pageviews": 5,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-03",
+   "path_pattern": "/catalog",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-03",
+   "path_pattern": "/press",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-03",
+   "path_pattern": "/browse",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-03",
+   "path_pattern": "/gallery/:id/:oid",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-03",
+   "path_pattern": "/brand",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-03",
+   "path_pattern": "/auth/signin",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-03",
+   "path_pattern": "/developers",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-03",
+   "path_pattern": "/blog",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/book/:id/page/:oid",
+   "pageviews": 522,
+   "reader_like_pageviews": 129
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/book/:id",
+   "pageviews": 456,
+   "reader_like_pageviews": 115
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/",
+   "pageviews": 390,
+   "reader_like_pageviews": 109
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/search",
+   "pageviews": 327,
+   "reader_like_pageviews": 19
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/collections/:id",
+   "pageviews": 112,
+   "reader_like_pageviews": 20
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/reading-room",
+   "pageviews": 63,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/blog/word-alignment",
+   "pageviews": 49,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/auth/signin",
+   "pageviews": 45,
+   "reader_like_pageviews": 15
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/timeline",
+   "pageviews": 41,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/gallery/:id/:oid",
+   "pageviews": 30,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/reading-room/thread/:oid",
+   "pageviews": 29,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/explore/map",
+   "pageviews": 23,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/author/:id",
+   "pageviews": 20,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/developers",
+   "pageviews": 20,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/collections",
+   "pageviews": 19,
+   "reader_like_pageviews": 9
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/experiments/search-v2",
+   "pageviews": 19,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/book/:id/guide",
+   "pageviews": 16,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/reading-room/voice",
+   "pageviews": 14,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/catalog",
+   "pageviews": 12,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/support",
+   "pageviews": 12,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/analytics",
+   "pageviews": 12,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/book/:id/overview",
+   "pageviews": 12,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/libraries/:id",
+   "pageviews": 12,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/identify",
+   "pageviews": 11,
+   "reader_like_pageviews": 9
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/blog/singularity-1486",
+   "pageviews": 11,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/gallery",
+   "pageviews": 10,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/libraries",
+   "pageviews": 10,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/browse/:id/A",
+   "pageviews": 9,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/blog/confident-hallucinator",
+   "pageviews": 8,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/about",
+   "pageviews": 8,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/podcast",
+   "pageviews": 7,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/artwork",
+   "pageviews": 6,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/book/:id/page-number/:n",
+   "pageviews": 6,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/auth/error",
+   "pageviews": 4,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/browse",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/artwork/:id",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/about/research",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/blog/first-translations",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/blog",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/gallery/:id/alchemical-emblems",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/blog/chakra-tradition",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/encyclopedia/:id",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/press",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/about/progress",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/gallery/:id",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/curated",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/librarian/thread/:oid",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/shwep/:n",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/account",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/feedback",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/connect",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/work/:id",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/explore",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/browse/:id/ancient",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/browse/:id",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "path_pattern": "/work/:id/compare",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-05",
+   "path_pattern": "/book/:id/page/:oid",
+   "pageviews": 6,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-05",
+   "path_pattern": "/book/:id",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/book/:id/page/:oid",
+   "pageviews": 29294,
+   "reader_like_pageviews": 5236
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/",
+   "pageviews": 17847,
+   "reader_like_pageviews": 15904
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/book/:id",
+   "pageviews": 9162,
+   "reader_like_pageviews": 2051
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/auth/signin",
+   "pageviews": 2148,
+   "reader_like_pageviews": 1889
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/collections/:id",
+   "pageviews": 2028,
+   "reader_like_pageviews": 1318
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/auth/confirm",
+   "pageviews": 730,
+   "reader_like_pageviews": 452
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/:oid",
+   "pageviews": 713,
+   "reader_like_pageviews": 179
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/artwork/:id",
+   "pageviews": 614,
+   "reader_like_pageviews": 119
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/encyclopedia/:id",
+   "pageviews": 575,
+   "reader_like_pageviews": 30
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/auth/error",
+   "pageviews": 468,
+   "reader_like_pageviews": 307
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/collections",
+   "pageviews": 423,
+   "reader_like_pageviews": 337
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/book/:id/overview",
+   "pageviews": 373,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/:loc",
+   "pageviews": 369,
+   "reader_like_pageviews": 326
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/search",
+   "pageviews": 288,
+   "reader_like_pageviews": 162
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery",
+   "pageviews": 239,
+   "reader_like_pageviews": 64
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/author/:id",
+   "pageviews": 217,
+   "reader_like_pageviews": 31
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/book/:id/search",
+   "pageviews": 127,
+   "reader_like_pageviews": 24
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/librarian",
+   "pageviews": 111,
+   "reader_like_pageviews": 75
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/catalog",
+   "pageviews": 98,
+   "reader_like_pageviews": 81
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/privacy",
+   "pageviews": 65,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/vision",
+   "pageviews": 50,
+   "reader_like_pageviews": 22
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/developers",
+   "pageviews": 45,
+   "reader_like_pageviews": 16
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/:loc/search",
+   "pageviews": 36,
+   "reader_like_pageviews": 29
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/about",
+   "pageviews": 36,
+   "reader_like_pageviews": 23
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/explore/map",
+   "pageviews": 32,
+   "reader_like_pageviews": 24
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/podcast/:id",
+   "pageviews": 26,
+   "reader_like_pageviews": 18
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/default/book/shanhai-jing-classic-of-mountains-and-seas-illustrated-commentary/page-number/:n",
+   "pageviews": 23,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/book/:id/guide",
+   "pageviews": 22,
+   "reader_like_pageviews": 13
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/encyclopedia",
+   "pageviews": 22,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/bph/gallery/image/:oid",
+   "pageviews": 21,
+   "reader_like_pageviews": 15
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/podcast",
+   "pageviews": 18,
+   "reader_like_pageviews": 10
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/libraries/:id",
+   "pageviews": 16,
+   "reader_like_pageviews": 10
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/browse/:id/ancient",
+   "pageviews": 14,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/explore/timeline",
+   "pageviews": 14,
+   "reader_like_pageviews": 10
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/work/:id",
+   "pageviews": 13,
+   "reader_like_pageviews": 10
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/alchemical-emblems",
+   "pageviews": 12,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/brand",
+   "pageviews": 11,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/default/book/:oid",
+   "pageviews": 11,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/shwep/:n",
+   "pageviews": 11,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/contribute",
+   "pageviews": 10,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/explore/constellation",
+   "pageviews": 10,
+   "reader_like_pageviews": 9
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/browse",
+   "pageviews": 9,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/botanical-illustrations",
+   "pageviews": 9,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/analytics",
+   "pageviews": 9,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/collection-arabic-alchemy",
+   "pageviews": 8,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/libraries/:id/catalog/:n",
+   "pageviews": 8,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/collection-spiritual-alchemy",
+   "pageviews": 8,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/libraries",
+   "pageviews": 8,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id",
+   "pageviews": 8,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/support",
+   "pageviews": 7,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/artwork-:oid",
+   "pageviews": 7,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/collection-women-of-the-secret-tradition",
+   "pageviews": 7,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/librarian/thread/:oid",
+   "pageviews": 6,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/mystical-diagrams",
+   "pageviews": 6,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/terms",
+   "pageviews": 6,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/blog/philosophers-stone",
+   "pageviews": 6,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/browse/:id",
+   "pageviews": 5,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/collection-sleep-and-dreams",
+   "pageviews": 5,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/blog/cannabis-bangue",
+   "pageviews": 5,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/portraits",
+   "pageviews": 5,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/architectural-illustrations",
+   "pageviews": 5,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/collection-jewish-kabbalistic-mysticism",
+   "pageviews": 5,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/blog/naked-philosophers",
+   "pageviews": 5,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/browse/:id/A",
+   "pageviews": 5,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/dmca",
+   "pageviews": 4,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/astronomical-diagrams",
+   "pageviews": 4,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/collection-spirit-conjuration",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/browse/:id/1400s",
+   "pageviews": 4,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/account",
+   "pageviews": 4,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/astrological-charts",
+   "pageviews": 4,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/collection-dreams-unconscious",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/collection-maps-of-the-invisible",
+   "pageviews": 4,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/chinese-woodcuts",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/maps-cartography",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/browse/:id/E",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/browse/:id/T",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/sponsors",
+   "pageviews": 3,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/artwork",
+   "pageviews": 3,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/blog/hidden-engineers",
+   "pageviews": 3,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/blog/first-translations",
+   "pageviews": 3,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/favorites",
+   "pageviews": 3,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/press",
+   "pageviews": 3,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/collection-freemasonry",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/frontispieces",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/about/progress",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/collection-ritual-ceremonial-magic",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/developers/pipeline",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/collection-grimoire-tradition",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/anatomical-illustrations",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/:loc/auth/signin",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/collection-natural-magic-sympathies",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/languages/:id",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/blog",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/librarian/voice",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/browse/:id/medieval",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/browse/:id/1500s",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/curated",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/book/:id/preview",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/browse/:id/P",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/browse/:id/R",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/catalog/scholar",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/work/:id/compare",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/collection-alchemy",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/collection-daoist-classics",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/welcome",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/browse/:id/1900s",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/collection-art-of-memory",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/browse/:id/B",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/bph",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/blog/confident-hallucinator",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/browse/:id/1600s",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/blog/reading-classical-chinese",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/browse/:id/K",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/browse/:id/S",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/about/research",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/blog/rithmomachia",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/browse/:id/L",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/kabbalistic-diagrams",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "path_pattern": "/gallery/:id/printers-devices",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/book/:id/page/:oid",
+   "pageviews": 372520,
+   "reader_like_pageviews": 5232
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/book/:id",
+   "pageviews": 21999,
+   "reader_like_pageviews": 2772
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/",
+   "pageviews": 13191,
+   "reader_like_pageviews": 10697
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/:oid",
+   "pageviews": 9158,
+   "reader_like_pageviews": 172
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/encyclopedia/:id",
+   "pageviews": 3663,
+   "reader_like_pageviews": 79
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/book/:id/overview",
+   "pageviews": 3404,
+   "reader_like_pageviews": 45
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/collections/:id",
+   "pageviews": 2559,
+   "reader_like_pageviews": 1352
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/artwork/:id",
+   "pageviews": 2164,
+   "reader_like_pageviews": 130
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/author/:id",
+   "pageviews": 2032,
+   "reader_like_pageviews": 43
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/auth/confirm",
+   "pageviews": 1232,
+   "reader_like_pageviews": 683
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery",
+   "pageviews": 1132,
+   "reader_like_pageviews": 57
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/:loc",
+   "pageviews": 998,
+   "reader_like_pageviews": 884
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/auth/signin",
+   "pageviews": 537,
+   "reader_like_pageviews": 331
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/collections",
+   "pageviews": 468,
+   "reader_like_pageviews": 299
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/search",
+   "pageviews": 448,
+   "reader_like_pageviews": 163
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/auth/error",
+   "pageviews": 359,
+   "reader_like_pageviews": 257
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/librarian",
+   "pageviews": 262,
+   "reader_like_pageviews": 141
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/catalog",
+   "pageviews": 173,
+   "reader_like_pageviews": 111
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/artwork-:oid",
+   "pageviews": 132,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/book/:id/search",
+   "pageviews": 131,
+   "reader_like_pageviews": 20
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/:loc/search",
+   "pageviews": 103,
+   "reader_like_pageviews": 77
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/developers",
+   "pageviews": 87,
+   "reader_like_pageviews": 32
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/explore/timeline",
+   "pageviews": 78,
+   "reader_like_pageviews": 58
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/work/:id",
+   "pageviews": 72,
+   "reader_like_pageviews": 42
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/privacy",
+   "pageviews": 58,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/book/:id/guide",
+   "pageviews": 56,
+   "reader_like_pageviews": 14
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/podcast",
+   "pageviews": 55,
+   "reader_like_pageviews": 46
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/welcome",
+   "pageviews": 43,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/explore/map",
+   "pageviews": 42,
+   "reader_like_pageviews": 22
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/librarian/thread/:oid",
+   "pageviews": 37,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/podcast/:id",
+   "pageviews": 29,
+   "reader_like_pageviews": 17
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/about",
+   "pageviews": 27,
+   "reader_like_pageviews": 15
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/mystical-diagrams",
+   "pageviews": 21,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/astrological-charts",
+   "pageviews": 20,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/alchemical-emblems",
+   "pageviews": 20,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/vision",
+   "pageviews": 19,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/:loc/auth/signin",
+   "pageviews": 18,
+   "reader_like_pageviews": 15
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/developers/pipeline",
+   "pageviews": 18,
+   "reader_like_pageviews": 15
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/ngrams",
+   "pageviews": 17,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/libraries/:id/catalog/:n",
+   "pageviews": 16,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/libraries/:id",
+   "pageviews": 16,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/encyclopedia",
+   "pageviews": 15,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/blog/history-of-astrology",
+   "pageviews": 14,
+   "reader_like_pageviews": 13
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/blog/sound-laboratory",
+   "pageviews": 14,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/astronomical-diagrams",
+   "pageviews": 13,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/definitely-not-real",
+   "pageviews": 13,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/curated",
+   "pageviews": 13,
+   "reader_like_pageviews": 10
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/browse",
+   "pageviews": 13,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/browse/:id/1800s",
+   "pageviews": 12,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/anatomical-illustrations",
+   "pageviews": 12,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/collection-natural-magic-sympathies",
+   "pageviews": 11,
+   "reader_like_pageviews": 10
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/botanical-illustrations",
+   "pageviews": 11,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/licensing",
+   "pageviews": 10,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/census",
+   "pageviews": 10,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/default/book/shanhai-jing-classic-of-mountains-and-seas-illustrated-commentary/page-number/:n",
+   "pageviews": 10,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/collection-sleep-and-dreams",
+   "pageviews": 10,
+   "reader_like_pageviews": 10
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/frontispieces",
+   "pageviews": 9,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/blog/chakra-tradition",
+   "pageviews": 8,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/bph/gallery/image/:oid",
+   "pageviews": 8,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/about/research",
+   "pageviews": 8,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/default/book/:oid",
+   "pageviews": 8,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/browse/:id/ancient",
+   "pageviews": 8,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/blog/cannabis-bangue",
+   "pageviews": 7,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/support",
+   "pageviews": 7,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/browse/:id/medieval",
+   "pageviews": 6,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/languages/:id",
+   "pageviews": 6,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/contribute",
+   "pageviews": 6,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/blog",
+   "pageviews": 6,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/blog/first-translations",
+   "pageviews": 6,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/research",
+   "pageviews": 6,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/blog/rithmomachia",
+   "pageviews": 6,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/about/sources",
+   "pageviews": 6,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/identify",
+   "pageviews": 6,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/collection-arabic-alchemy",
+   "pageviews": 5,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/blog/philosophers-stone",
+   "pageviews": 5,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/brand",
+   "pageviews": 5,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/blog/reading-classical-chinese",
+   "pageviews": 5,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/explore/constellation",
+   "pageviews": 4,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/press",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/blog/hidden-engineers",
+   "pageviews": 4,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/browse/:id/K",
+   "pageviews": 4,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/browse/:id/S",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/browse/:id/X",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/collection-renaissance-music",
+   "pageviews": 4,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/portraits",
+   "pageviews": 4,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/browse/:id/L",
+   "pageviews": 4,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/maps-cartography",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/browse/:id/B",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/browse/:id/E",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/collection-daoist-classics",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/sponsors",
+   "pageviews": 3,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/browse/:id/1400s",
+   "pageviews": 3,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/blog/reciting-not-reading",
+   "pageviews": 3,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/collection-hermetica",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/explore",
+   "pageviews": 3,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/collection-bestiary-tradition",
+   "pageviews": 3,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/in-memoriam",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/feedback",
+   "pageviews": 3,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/collection-grimoire-tradition",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/architectural-illustrations",
+   "pageviews": 3,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/dataset",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/blog/singularity-1486",
+   "pageviews": 3,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/terms",
+   "pageviews": 3,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/chinese-woodcuts",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/collection-freemasonry",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/libraries",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/browse/:id/P",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/collection-women-of-the-secret-tradition",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/about/progress",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/browse/:id/T",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/browse/:id/A",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/about/faq",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/blog/naked-philosophers",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/dmca",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/browse/:id/O",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/collection-spirit-conjuration",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/librarian/voice",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/favorites",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/work/:id/compare",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/browse/:id/Q",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/browse/:id/1500s",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/blog/did-an-ai-write-the-encyclical",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/collection-dreams-unconscious",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/collection-weapon-salve-controversy",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/blog/confident-hallucinator",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/collection-maps-of-the-invisible",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/blog/incunabula-knowledge-graph",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/browse/:id/1900s",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/catalog/scholar",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/collection-ritual-ceremonial-magic",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/browse/:id/1600s",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/collection-art-of-memory",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/browse/:id/R",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/:n/05/:n/magento-404-page-not-found-error-for-admin-panel-access",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/browse/:id",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/kabbalistic-diagrams",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/collection-spiritual-alchemy",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/printers-devices",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "path_pattern": "/gallery/:id/collection-alchemy",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/book/:id/page/:oid",
+   "pageviews": 385042,
+   "reader_like_pageviews": 3775
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/:oid",
+   "pageviews": 57727,
+   "reader_like_pageviews": 194
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/:loc/book/:id/page/:oid",
+   "pageviews": 21837,
+   "reader_like_pageviews": 102
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/book/:id",
+   "pageviews": 18079,
+   "reader_like_pageviews": 1973
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/",
+   "pageviews": 12109,
+   "reader_like_pageviews": 9524
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/auth/signin",
+   "pageviews": 11579,
+   "reader_like_pageviews": 300
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery",
+   "pageviews": 2996,
+   "reader_like_pageviews": 90
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/encyclopedia/:id",
+   "pageviews": 2779,
+   "reader_like_pageviews": 35
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/book/:id/overview",
+   "pageviews": 2728,
+   "reader_like_pageviews": 146
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/collections/:id",
+   "pageviews": 2382,
+   "reader_like_pageviews": 1219
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/artwork/:id",
+   "pageviews": 2184,
+   "reader_like_pageviews": 269
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/author/:id",
+   "pageviews": 1200,
+   "reader_like_pageviews": 68
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/auth/confirm",
+   "pageviews": 1097,
+   "reader_like_pageviews": 592
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/:loc",
+   "pageviews": 757,
+   "reader_like_pageviews": 678
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/search",
+   "pageviews": 559,
+   "reader_like_pageviews": 124
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/collections",
+   "pageviews": 484,
+   "reader_like_pageviews": 321
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/librarian",
+   "pageviews": 311,
+   "reader_like_pageviews": 66
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/work/:id",
+   "pageviews": 254,
+   "reader_like_pageviews": 156
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/:loc/collections/:id",
+   "pageviews": 234,
+   "reader_like_pageviews": 124
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/auth/error",
+   "pageviews": 228,
+   "reader_like_pageviews": 113
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/catalog",
+   "pageviews": 168,
+   "reader_like_pageviews": 50
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/welcome",
+   "pageviews": 158,
+   "reader_like_pageviews": 83
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/book/:id/search",
+   "pageviews": 155,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/:loc/book/:id",
+   "pageviews": 149,
+   "reader_like_pageviews": 55
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/librarian/thread/:oid",
+   "pageviews": 93,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/libraries/:id",
+   "pageviews": 89,
+   "reader_like_pageviews": 10
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/developers",
+   "pageviews": 68,
+   "reader_like_pageviews": 22
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/libraries/:id/catalog/:n",
+   "pageviews": 67,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/podcast/:id",
+   "pageviews": 61,
+   "reader_like_pageviews": 42
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/browse/:id/S",
+   "pageviews": 53,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/about",
+   "pageviews": 51,
+   "reader_like_pageviews": 31
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/explore",
+   "pageviews": 39,
+   "reader_like_pageviews": 17
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/browse",
+   "pageviews": 33,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/book/:id/guide",
+   "pageviews": 26,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/collection-freemasonry",
+   "pageviews": 26,
+   "reader_like_pageviews": 23
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/podcast",
+   "pageviews": 23,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/:loc/search",
+   "pageviews": 23,
+   "reader_like_pageviews": 17
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id",
+   "pageviews": 22,
+   "reader_like_pageviews": 14
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/libraries",
+   "pageviews": 22,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/browse/:id/1600s",
+   "pageviews": 20,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/collection-weapon-salve-controversy",
+   "pageviews": 20,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/give",
+   "pageviews": 20,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/research",
+   "pageviews": 19,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/curated",
+   "pageviews": 19,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/mystical-diagrams",
+   "pageviews": 19,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/browse/:id/A",
+   "pageviews": 18,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/:loc/collections",
+   "pageviews": 18,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/blog",
+   "pageviews": 18,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/work/:id/compare",
+   "pageviews": 17,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/explore/map",
+   "pageviews": 17,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/support",
+   "pageviews": 17,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/:loc/auth/signin",
+   "pageviews": 16,
+   "reader_like_pageviews": 10
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/privacy",
+   "pageviews": 16,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/browse/:id",
+   "pageviews": 16,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/browse/:id/1500s",
+   "pageviews": 15,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/vision",
+   "pageviews": 15,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/identify",
+   "pageviews": 13,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/encyclopedia",
+   "pageviews": 13,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/index",
+   "pageviews": 13,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/alchemical-emblems",
+   "pageviews": 13,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/specimen/aldine",
+   "pageviews": 13,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/browse/:id/ancient",
+   "pageviews": 12,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/brand",
+   "pageviews": 12,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/contribute",
+   "pageviews": 12,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/review",
+   "pageviews": 12,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/dmca",
+   "pageviews": 12,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/botanical-illustrations",
+   "pageviews": 12,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/account",
+   "pageviews": 11,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/browse/:id/K",
+   "pageviews": 11,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/astrological-charts",
+   "pageviews": 11,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/blog/first-translations",
+   "pageviews": 11,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/favorites",
+   "pageviews": 10,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/explore/timeline",
+   "pageviews": 10,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/terms",
+   "pageviews": 10,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/about/progress",
+   "pageviews": 10,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/blog/rithmomachia",
+   "pageviews": 10,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/anatomical-illustrations",
+   "pageviews": 10,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/collection-spirit-conjuration",
+   "pageviews": 10,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/artwork",
+   "pageviews": 10,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/census",
+   "pageviews": 9,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/in-memoriam",
+   "pageviews": 9,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/sponsors",
+   "pageviews": 9,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/blog/reciting-not-reading",
+   "pageviews": 9,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/feedback",
+   "pageviews": 9,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/blog/greek-lemma-table",
+   "pageviews": 7,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/collection-ritual-ceremonial-magic",
+   "pageviews": 7,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/book/:id/page-number/:n",
+   "pageviews": 7,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/astronomical-diagrams",
+   "pageviews": 7,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/blog/worlds-largest-collection",
+   "pageviews": 6,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/bph/gallery/image/:oid",
+   "pageviews": 6,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/frontispieces",
+   "pageviews": 6,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/blog/reading-classical-chinese",
+   "pageviews": 6,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/blog/chakra-tradition",
+   "pageviews": 6,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/languages/:id",
+   "pageviews": 6,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/licensing",
+   "pageviews": 6,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/blog/philosophers-stone",
+   "pageviews": 5,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/browse/:id/R",
+   "pageviews": 5,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/collection-dreams-unconscious",
+   "pageviews": 5,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/browse/:id/E",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/browse/:id/P",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/collection-renaissance-music",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/blog/hidden-engineers",
+   "pageviews": 4,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/portraits",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/blog/incunabula-knowledge-graph",
+   "pageviews": 4,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/browse/:id/B",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/developers/pipeline",
+   "pageviews": 4,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/blog/suda-benchmark",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/:loc/librarian",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/architectural-illustrations",
+   "pageviews": 3,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/browse/:id/L",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/browse/:id/Q",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/bph",
+   "pageviews": 3,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/chinese-woodcuts",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/blog/did-an-ai-write-the-encyclical",
+   "pageviews": 3,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/blog/history-of-astrology",
+   "pageviews": 3,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/collection-maps-of-the-invisible",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/maps-cartography",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/ngrams",
+   "pageviews": 3,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/browse/:id/X",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/about/faq",
+   "pageviews": 3,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/support/business",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/about/sources",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/browse/:id/T",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/collection-spiritual-alchemy",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/blog/confident-hallucinator",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/about/research",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/admin",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/kabbalistic-diagrams",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/book/:id/read",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/blog/naked-philosophers",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/browse/:id/O",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/browse/:id/1900s",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/:n/05/:n/magento-404-page-not-found-error-for-admin-panel-access",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/catalog/scholar",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/collection-natural-magic-sympathies",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/collection-art-of-memory",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/blog/sound-laboratory",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/analytics",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/categories",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/press",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/dataset",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/collection-jewish-kabbalistic-mysticism",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/browse/:id/medieval",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/collection-grimoire-tradition",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/blog/cannabis-bangue",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/librarian/voice",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/collection-sleep-and-dreams",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/blog/word-alignment",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/collection-alchemy",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "path_pattern": "/gallery/:id/collection-daoist-classics",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/book/:id/page/:oid",
+   "pageviews": 153495,
+   "reader_like_pageviews": 2047
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/book/:id",
+   "pageviews": 10063,
+   "reader_like_pageviews": 1726
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/:oid",
+   "pageviews": 7849,
+   "reader_like_pageviews": 886
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/",
+   "pageviews": 6087,
+   "reader_like_pageviews": 4590
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/collections/:id",
+   "pageviews": 1574,
+   "reader_like_pageviews": 905
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/artwork/:id",
+   "pageviews": 1410,
+   "reader_like_pageviews": 375
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/auth/signin",
+   "pageviews": 1179,
+   "reader_like_pageviews": 154
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/book/:id/overview",
+   "pageviews": 1017,
+   "reader_like_pageviews": 43
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/:loc/book/:id/page/:oid",
+   "pageviews": 695,
+   "reader_like_pageviews": 183
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/book/:id/page-number/:n",
+   "pageviews": 631,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/author/:id",
+   "pageviews": 487,
+   "reader_like_pageviews": 59
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/auth/confirm",
+   "pageviews": 436,
+   "reader_like_pageviews": 271
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/:loc/collections/:id",
+   "pageviews": 418,
+   "reader_like_pageviews": 365
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/:loc",
+   "pageviews": 400,
+   "reader_like_pageviews": 346
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/librarian",
+   "pageviews": 383,
+   "reader_like_pageviews": 147
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/search",
+   "pageviews": 327,
+   "reader_like_pageviews": 109
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/collections",
+   "pageviews": 289,
+   "reader_like_pageviews": 216
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/work/:id",
+   "pageviews": 275,
+   "reader_like_pageviews": 101
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery",
+   "pageviews": 263,
+   "reader_like_pageviews": 34
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/encyclopedia/:id",
+   "pageviews": 232,
+   "reader_like_pageviews": 16
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/:loc/book/:id",
+   "pageviews": 159,
+   "reader_like_pageviews": 89
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/auth/error",
+   "pageviews": 132,
+   "reader_like_pageviews": 101
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/welcome",
+   "pageviews": 115,
+   "reader_like_pageviews": 47
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/book/:id/guide",
+   "pageviews": 94,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/catalog",
+   "pageviews": 75,
+   "reader_like_pageviews": 40
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/identify",
+   "pageviews": 48,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/developers",
+   "pageviews": 45,
+   "reader_like_pageviews": 17
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/librarian/thread/:oid",
+   "pageviews": 44,
+   "reader_like_pageviews": 17
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/vision",
+   "pageviews": 42,
+   "reader_like_pageviews": 15
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/book/:id/read",
+   "pageviews": 37,
+   "reader_like_pageviews": 9
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/libraries/:id",
+   "pageviews": 33,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/about",
+   "pageviews": 27,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/:loc/collections",
+   "pageviews": 25,
+   "reader_like_pageviews": 15
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/blog",
+   "pageviews": 24,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/bph/gallery/image/:oid",
+   "pageviews": 23,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/explore/timeline",
+   "pageviews": 22,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/privacy",
+   "pageviews": 21,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/support",
+   "pageviews": 21,
+   "reader_like_pageviews": 9
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/:loc/librarian",
+   "pageviews": 20,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/explore",
+   "pageviews": 20,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/browse/:id",
+   "pageviews": 18,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/blog/philosophers-stone",
+   "pageviews": 18,
+   "reader_like_pageviews": 16
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/artwork",
+   "pageviews": 17,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/rooms/:id",
+   "pageviews": 15,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/languages/:id",
+   "pageviews": 15,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/explore/map",
+   "pageviews": 14,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/libraries",
+   "pageviews": 14,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/blog/techniques-of-the-body",
+   "pageviews": 14,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/:loc/auth/signin",
+   "pageviews": 14,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/browse",
+   "pageviews": 14,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/maps-cartography",
+   "pageviews": 13,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/podcast/:id",
+   "pageviews": 13,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/encyclopedia",
+   "pageviews": 12,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/blog/chakra-tradition",
+   "pageviews": 12,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/:loc/search",
+   "pageviews": 12,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/blog/hidden-engineers",
+   "pageviews": 11,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/curated",
+   "pageviews": 11,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/contribute",
+   "pageviews": 11,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/botanical-illustrations",
+   "pageviews": 11,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/podcast",
+   "pageviews": 10,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id",
+   "pageviews": 10,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/browse/:id/A",
+   "pageviews": 10,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/terms",
+   "pageviews": 9,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/about/progress",
+   "pageviews": 9,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/alchemical-emblems",
+   "pageviews": 8,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/blog/did-an-ai-write-the-encyclical",
+   "pageviews": 8,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/browse/:id/1500s",
+   "pageviews": 8,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/book/:id/search",
+   "pageviews": 8,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/browse/:id/R",
+   "pageviews": 7,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/book/:id/preview",
+   "pageviews": 7,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/architectural-illustrations",
+   "pageviews": 7,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/give",
+   "pageviews": 7,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/book/:id/page/:oid/preview",
+   "pageviews": 7,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/support/business",
+   "pageviews": 6,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/blog/history-of-astrology",
+   "pageviews": 6,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/frontispieces",
+   "pageviews": 6,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/blog/greek-lemma-table",
+   "pageviews": 6,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/review",
+   "pageviews": 6,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/licensing",
+   "pageviews": 6,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/browse/:id/1900s",
+   "pageviews": 6,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/categories",
+   "pageviews": 6,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/browse/:id/X",
+   "pageviews": 6,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/platform/login",
+   "pageviews": 5,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/brand",
+   "pageviews": 5,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/blog/rithmomachia",
+   "pageviews": 5,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/mystical-diagrams",
+   "pageviews": 5,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/blog/suda-benchmark",
+   "pageviews": 5,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/account",
+   "pageviews": 4,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/census",
+   "pageviews": 4,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/blog/singularity-1486",
+   "pageviews": 4,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/anatomical-illustrations",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/browse/:id/T",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/developers/pipeline",
+   "pageviews": 4,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/browse/:id/1800s",
+   "pageviews": 4,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/libraries/:id/catalog/:n",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/sponsors",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/collection-spirit-conjuration",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/favorites",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/astronomical-diagrams",
+   "pageviews": 4,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/blog/naked-philosophers",
+   "pageviews": 3,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/astrological-charts",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/in-memoriam",
+   "pageviews": 3,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/librarian/voice",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/work/:id/compare",
+   "pageviews": 3,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/chinese-woodcuts",
+   "pageviews": 3,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/blog/first-translations",
+   "pageviews": 3,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/index",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/browse/:id/K",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/blog/sound-laboratory",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/collection-spiritual-alchemy",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/collection-maps-of-the-invisible",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/feedback",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/analytics",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/portraits",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/browse/:id/Q",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/research",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/browse/:id/O",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/browse/:id/medieval",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/blog/worlds-largest-collection",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/collection-daoist-classics",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/collection-jewish-kabbalistic-mysticism",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/collection-art-of-memory",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/printers-devices",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/dmca",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/blog/incunabula-knowledge-graph",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/blog/word-alignment",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/ngrams",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/browse/:id/P",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/about/sources",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/browse/:id/L",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/collection-bestiary-tradition",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/blog/confident-hallucinator",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/browse/:id/E",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/collection-arabic-alchemy",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/browse/:id/B",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/collection-alchemy",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/gallery/:id/collection-hermetica",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/about/faq",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/browse/:id/1600s",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/browse/:id/ancient",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/blog/reading-classical-chinese",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "path_pattern": "/lists",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/book/:id/page/:oid",
+   "pageviews": 47295,
+   "reader_like_pageviews": 4397
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/book/:id",
+   "pageviews": 18082,
+   "reader_like_pageviews": 4799
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/:oid",
+   "pageviews": 9445,
+   "reader_like_pageviews": 857
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/",
+   "pageviews": 4627,
+   "reader_like_pageviews": 3257
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/artwork/:id",
+   "pageviews": 3541,
+   "reader_like_pageviews": 1195
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/:loc/book/:id/page/:oid",
+   "pageviews": 2317,
+   "reader_like_pageviews": 147
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/collections/:id",
+   "pageviews": 2222,
+   "reader_like_pageviews": 1112
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/work/:id",
+   "pageviews": 2173,
+   "reader_like_pageviews": 189
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/book/:id/read",
+   "pageviews": 1920,
+   "reader_like_pageviews": 177
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/author/:id",
+   "pageviews": 1340,
+   "reader_like_pageviews": 105
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/book/:id/overview",
+   "pageviews": 1323,
+   "reader_like_pageviews": 84
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/search",
+   "pageviews": 978,
+   "reader_like_pageviews": 321
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/auth/signin",
+   "pageviews": 913,
+   "reader_like_pageviews": 495
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery",
+   "pageviews": 864,
+   "reader_like_pageviews": 66
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/:loc/book/:id",
+   "pageviews": 557,
+   "reader_like_pageviews": 203
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/auth/confirm",
+   "pageviews": 526,
+   "reader_like_pageviews": 323
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/:loc/collections/:id",
+   "pageviews": 521,
+   "reader_like_pageviews": 394
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/articles/:id",
+   "pageviews": 267,
+   "reader_like_pageviews": 105
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/:loc",
+   "pageviews": 253,
+   "reader_like_pageviews": 201
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/collections",
+   "pageviews": 215,
+   "reader_like_pageviews": 108
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/work/:id/compare",
+   "pageviews": 214,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/read/:id",
+   "pageviews": 205,
+   "reader_like_pageviews": 135
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/librarian",
+   "pageviews": 190,
+   "reader_like_pageviews": 110
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/encyclopedia/:id",
+   "pageviews": 173,
+   "reader_like_pageviews": 37
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/catalog",
+   "pageviews": 172,
+   "reader_like_pageviews": 69
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/welcome",
+   "pageviews": 147,
+   "reader_like_pageviews": 65
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/auth/error",
+   "pageviews": 146,
+   "reader_like_pageviews": 103
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/collections/:id/catalog",
+   "pageviews": 123,
+   "reader_like_pageviews": 101
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/research/canon-gap",
+   "pageviews": 106,
+   "reader_like_pageviews": 32
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/developers",
+   "pageviews": 106,
+   "reader_like_pageviews": 73
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/languages/:id",
+   "pageviews": 98,
+   "reader_like_pageviews": 43
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/libraries/:id",
+   "pageviews": 68,
+   "reader_like_pageviews": 21
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/connect",
+   "pageviews": 56,
+   "reader_like_pageviews": 37
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/quality/pareto",
+   "pageviews": 49,
+   "reader_like_pageviews": 17
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/libraries/:id/catalog/:n",
+   "pageviews": 48,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/libraries",
+   "pageviews": 45,
+   "reader_like_pageviews": 17
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/ai-partners",
+   "pageviews": 43,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/about/progress",
+   "pageviews": 41,
+   "reader_like_pageviews": 13
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/about",
+   "pageviews": 39,
+   "reader_like_pageviews": 14
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/research/quality",
+   "pageviews": 39,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/browse/:id",
+   "pageviews": 36,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/:loc/collections",
+   "pageviews": 35,
+   "reader_like_pageviews": 32
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/quality",
+   "pageviews": 33,
+   "reader_like_pageviews": 16
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/:loc/search",
+   "pageviews": 32,
+   "reader_like_pageviews": 24
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/explore",
+   "pageviews": 31,
+   "reader_like_pageviews": 18
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/book/:id/page-number/:n",
+   "pageviews": 31,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/explore/map",
+   "pageviews": 30,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/identify",
+   "pageviews": 29,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/how-it-works",
+   "pageviews": 29,
+   "reader_like_pageviews": 12
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/book/:id/guide",
+   "pageviews": 29,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/catalog/scholar",
+   "pageviews": 28,
+   "reader_like_pageviews": 24
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/learn/maya/worksheets",
+   "pageviews": 27,
+   "reader_like_pageviews": 10
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/podcast/:id",
+   "pageviews": 26,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id",
+   "pageviews": 23,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/librarian/thread/:oid",
+   "pageviews": 22,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/support",
+   "pageviews": 21,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/browse",
+   "pageviews": 19,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/explore/timeline",
+   "pageviews": 19,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/book/:id/checks",
+   "pageviews": 19,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/vision",
+   "pageviews": 18,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/browse/:id/A",
+   "pageviews": 17,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/curated",
+   "pageviews": 17,
+   "reader_like_pageviews": 9
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/research/quality/summary",
+   "pageviews": 16,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/new-in-english",
+   "pageviews": 16,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/contribute",
+   "pageviews": 16,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/research/tibetan",
+   "pageviews": 16,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/about/sources",
+   "pageviews": 15,
+   "reader_like_pageviews": 14
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/browse/:id/1500s",
+   "pageviews": 13,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/articles",
+   "pageviews": 13,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/platform/login",
+   "pageviews": 13,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/terms",
+   "pageviews": 13,
+   "reader_like_pageviews": 9
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/mystical-diagrams",
+   "pageviews": 12,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/alchemical-emblems",
+   "pageviews": 12,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/census",
+   "pageviews": 11,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/book/:id/search",
+   "pageviews": 11,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/favorites",
+   "pageviews": 11,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/bph/gallery/image/:oid",
+   "pageviews": 11,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/botanical-illustrations",
+   "pageviews": 11,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/blog/first-translations",
+   "pageviews": 11,
+   "reader_like_pageviews": 10
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/podcast",
+   "pageviews": 11,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/admin/quality",
+   "pageviews": 10,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/collection-alchemy",
+   "pageviews": 10,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/blog",
+   "pageviews": 10,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/learn/maya",
+   "pageviews": 10,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/research/canon-quality",
+   "pageviews": 10,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/blog/did-the-ai-read-this",
+   "pageviews": 10,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/blog/techniques-of-the-body",
+   "pageviews": 10,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/blog/trees-of-life",
+   "pageviews": 10,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/bph",
+   "pageviews": 10,
+   "reader_like_pageviews": 10
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/collection-grimoire-tradition",
+   "pageviews": 9,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/browse/:id/R",
+   "pageviews": 9,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/account",
+   "pageviews": 9,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/give",
+   "pageviews": 9,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/about/models",
+   "pageviews": 9,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/chinese-woodcuts",
+   "pageviews": 8,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/review",
+   "pageviews": 8,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/explore/histories",
+   "pageviews": 8,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/browse/:id/B",
+   "pageviews": 8,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/book/:id/preview",
+   "pageviews": 8,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/about/faq",
+   "pageviews": 7,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/maps-cartography",
+   "pageviews": 7,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/blog/history-of-astrology",
+   "pageviews": 7,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/anatomical-illustrations",
+   "pageviews": 7,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/press-releases/embassy-free-mind-announces-source-library",
+   "pageviews": 7,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/browse/:id/X",
+   "pageviews": 7,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/ngrams",
+   "pageviews": 7,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/astronomical-diagrams",
+   "pageviews": 7,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/blog/chakra-tradition",
+   "pageviews": 6,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/architectural-illustrations",
+   "pageviews": 6,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/research",
+   "pageviews": 6,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/lists",
+   "pageviews": 6,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/blog/reading-classical-chinese",
+   "pageviews": 6,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/blog/confident-hallucinator",
+   "pageviews": 6,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/artwork",
+   "pageviews": 6,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/blog/naked-philosophers",
+   "pageviews": 5,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/librarian/voice",
+   "pageviews": 5,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/collection-maps-of-the-invisible",
+   "pageviews": 5,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/collection-hermetica",
+   "pageviews": 5,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/blog/philosophers-stone",
+   "pageviews": 5,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/browse/:id/O",
+   "pageviews": 5,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/blog/reciting-not-reading",
+   "pageviews": 5,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/licensing",
+   "pageviews": 5,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/astrological-charts",
+   "pageviews": 5,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/collection-art-of-memory",
+   "pageviews": 5,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/collection-spirit-conjuration",
+   "pageviews": 5,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/encyclopedia",
+   "pageviews": 5,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/browse/:id/T",
+   "pageviews": 5,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/brand",
+   "pageviews": 4,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/support/business",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/blog/incunabula-knowledge-graph",
+   "pageviews": 4,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/privacy",
+   "pageviews": 4,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/browse/:id/L",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/admin",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/collection-jewish-kabbalistic-mysticism",
+   "pageviews": 4,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/categories",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/browse/:id/Q",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/in-memoriam",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/:n/05/:n/magento-404-page-not-found-error-for-admin-panel-access",
+   "pageviews": 3,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/printers-devices",
+   "pageviews": 3,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/dataset",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/browse/:id/P",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/explore/constellation",
+   "pageviews": 3,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/index",
+   "pageviews": 3,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/:loc/auth/signin",
+   "pageviews": 3,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/feedback",
+   "pageviews": 3,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/book/:id/page/:oid/preview",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/browse/:id/1900s",
+   "pageviews": 3,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/analytics",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/collection-spiritual-alchemy",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/for-researchers",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/portraits",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/about/research",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/collection-daoist-classics",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/collection-bestiary-tradition",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/browse/:id/1400s",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/frontispieces",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/collection-ritual-ceremonial-magic",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/collection-renaissance-music",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/blog/worlds-largest-collection",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/collection-natural-magic-sympathies",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/blog/rithmomachia",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/sponsors",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/collection-sleep-and-dreams",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/browse/:id/S",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/collection-women-of-the-secret-tradition",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/blog/greek-lemma-table",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/browse/:id/1800s",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/browse/:id/E",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/collection-dreams-unconscious",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/collection-weapon-salve-controversy",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/collection-freemasonry",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/browse/:id/ancient",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/kabbalistic-diagrams",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/blog/sound-laboratory",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/blog/suda-benchmark",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/browse/:id/medieval",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/:loc/librarian",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/browse/:id/K",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "path_pattern": "/gallery/:id/collection-arabic-alchemy",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/book/:id/page/:oid",
+   "pageviews": 26450,
+   "reader_like_pageviews": 4945
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/",
+   "pageviews": 15532,
+   "reader_like_pageviews": 12122
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/book/:id",
+   "pageviews": 15473,
+   "reader_like_pageviews": 5264
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/artwork/:id",
+   "pageviews": 8681,
+   "reader_like_pageviews": 671
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/:loc/book/:id",
+   "pageviews": 7776,
+   "reader_like_pageviews": 376
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/book/:id/read",
+   "pageviews": 6800,
+   "reader_like_pageviews": 402
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/encyclopedia/:id",
+   "pageviews": 3325,
+   "reader_like_pageviews": 24
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/connect",
+   "pageviews": 3041,
+   "reader_like_pageviews": 2873
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/collections/:id",
+   "pageviews": 2787,
+   "reader_like_pageviews": 1479
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/:oid",
+   "pageviews": 1820,
+   "reader_like_pageviews": 857
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/auth/confirm",
+   "pageviews": 1462,
+   "reader_like_pageviews": 893
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/search",
+   "pageviews": 1461,
+   "reader_like_pageviews": 602
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/work/:id",
+   "pageviews": 1313,
+   "reader_like_pageviews": 227
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/auth/signin",
+   "pageviews": 1225,
+   "reader_like_pageviews": 621
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/book/:id/overview",
+   "pageviews": 921,
+   "reader_like_pageviews": 67
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/author/:id",
+   "pageviews": 851,
+   "reader_like_pageviews": 115
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/library",
+   "pageviews": 593,
+   "reader_like_pageviews": 346
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/articles/:id",
+   "pageviews": 585,
+   "reader_like_pageviews": 199
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery",
+   "pageviews": 560,
+   "reader_like_pageviews": 83
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/:loc/book/:id/page/:oid",
+   "pageviews": 432,
+   "reader_like_pageviews": 204
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/librarian",
+   "pageviews": 311,
+   "reader_like_pageviews": 128
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/welcome",
+   "pageviews": 295,
+   "reader_like_pageviews": 163
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/auth/error",
+   "pageviews": 294,
+   "reader_like_pageviews": 205
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/read/:id",
+   "pageviews": 283,
+   "reader_like_pageviews": 208
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/:loc/collections/:id",
+   "pageviews": 282,
+   "reader_like_pageviews": 201
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/developers",
+   "pageviews": 256,
+   "reader_like_pageviews": 103
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/:loc",
+   "pageviews": 206,
+   "reader_like_pageviews": 171
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/collections",
+   "pageviews": 173,
+   "reader_like_pageviews": 82
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/curated",
+   "pageviews": 141,
+   "reader_like_pageviews": 127
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/ai-partners",
+   "pageviews": 141,
+   "reader_like_pageviews": 58
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/about",
+   "pageviews": 135,
+   "reader_like_pageviews": 80
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/collections/:id/catalog",
+   "pageviews": 87,
+   "reader_like_pageviews": 74
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/book/:id/checks",
+   "pageviews": 85,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/languages/:id",
+   "pageviews": 84,
+   "reader_like_pageviews": 70
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/explore/histories/magic/sources",
+   "pageviews": 73,
+   "reader_like_pageviews": 46
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/explore",
+   "pageviews": 71,
+   "reader_like_pageviews": 48
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/account",
+   "pageviews": 47,
+   "reader_like_pageviews": 34
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/:loc/search",
+   "pageviews": 43,
+   "reader_like_pageviews": 22
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/terms",
+   "pageviews": 43,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/articles",
+   "pageviews": 41,
+   "reader_like_pageviews": 15
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/privacy",
+   "pageviews": 38,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/catalog",
+   "pageviews": 36,
+   "reader_like_pageviews": 14
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/libraries/:id",
+   "pageviews": 36,
+   "reader_like_pageviews": 10
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/explore/timeline",
+   "pageviews": 31,
+   "reader_like_pageviews": 7
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/librarian/thread/:oid",
+   "pageviews": 29,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/give",
+   "pageviews": 27,
+   "reader_like_pageviews": 11
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/explore/map",
+   "pageviews": 27,
+   "reader_like_pageviews": 10
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/work/:id/compare",
+   "pageviews": 26,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/:loc/articles/:id",
+   "pageviews": 26,
+   "reader_like_pageviews": 14
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/book/:id/guide",
+   "pageviews": 24,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/bph/gallery/image/:oid",
+   "pageviews": 24,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/browse/:id/A",
+   "pageviews": 23,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id",
+   "pageviews": 22,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/browse/:id",
+   "pageviews": 19,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/browse/:id/R",
+   "pageviews": 16,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/mystical-diagrams",
+   "pageviews": 16,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/libraries",
+   "pageviews": 16,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/podcast/:id",
+   "pageviews": 15,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/quality",
+   "pageviews": 15,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/about/faq",
+   "pageviews": 15,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/licensing",
+   "pageviews": 15,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/explore/histories/aliveness/01-lexicon",
+   "pageviews": 14,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/for-researchers",
+   "pageviews": 14,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/explore/histories",
+   "pageviews": 14,
+   "reader_like_pageviews": 9
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/explore/histories/sympathy",
+   "pageviews": 14,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/encyclopedia",
+   "pageviews": 14,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/learn/maya/worksheets/syllable-chart",
+   "pageviews": 13,
+   "reader_like_pageviews": 9
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/browse",
+   "pageviews": 13,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/review",
+   "pageviews": 13,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/:loc/about",
+   "pageviews": 12,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/browse/:id/X",
+   "pageviews": 12,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/artwork",
+   "pageviews": 12,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/favorites",
+   "pageviews": 12,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/astrological-charts",
+   "pageviews": 11,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/maps-cartography",
+   "pageviews": 11,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/support",
+   "pageviews": 11,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/alchemical-emblems",
+   "pageviews": 11,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/research/tibetan",
+   "pageviews": 10,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/ngrams",
+   "pageviews": 10,
+   "reader_like_pageviews": 10
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/identify",
+   "pageviews": 10,
+   "reader_like_pageviews": 8
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/browse/:id/1500s",
+   "pageviews": 10,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/learn/maya/worksheets",
+   "pageviews": 9,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/contribute",
+   "pageviews": 9,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/research",
+   "pageviews": 9,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/architectural-illustrations",
+   "pageviews": 9,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/portraits",
+   "pageviews": 9,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/browse/:id/B",
+   "pageviews": 8,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/frontispieces",
+   "pageviews": 8,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/press-releases/embassy-free-mind-announces-source-library",
+   "pageviews": 8,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/how-it-works",
+   "pageviews": 8,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/podcast",
+   "pageviews": 8,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/lists",
+   "pageviews": 8,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/astronomical-diagrams",
+   "pageviews": 8,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/chinese-woodcuts",
+   "pageviews": 7,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/anatomical-illustrations",
+   "pageviews": 7,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/browse/:id/T",
+   "pageviews": 7,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/browse/:id/O",
+   "pageviews": 7,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/browse/:id/Q",
+   "pageviews": 7,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/bph",
+   "pageviews": 7,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/:loc/collections",
+   "pageviews": 6,
+   "reader_like_pageviews": 6
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/librarian/voice",
+   "pageviews": 6,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/collection-spiritual-alchemy",
+   "pageviews": 6,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/botanical-illustrations",
+   "pageviews": 6,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/collection-alchemy",
+   "pageviews": 6,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/browse/:id/1900s",
+   "pageviews": 6,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/collection-bestiary-tradition",
+   "pageviews": 5,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/kabbalistic-diagrams",
+   "pageviews": 5,
+   "reader_like_pageviews": 4
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/printers-devices",
+   "pageviews": 5,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/:n/05/:n/magento-404-page-not-found-error-for-admin-panel-access",
+   "pageviews": 5,
+   "reader_like_pageviews": 5
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/:loc/auth/signin",
+   "pageviews": 4,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/sponsors",
+   "pageviews": 4,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/collection-ritual-ceremonial-magic",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/admin",
+   "pageviews": 4,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/collection-jewish-kabbalistic-mysticism",
+   "pageviews": 4,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/dataset",
+   "pageviews": 3,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/collection-spirit-conjuration",
+   "pageviews": 3,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/collection-grimoire-tradition",
+   "pageviews": 3,
+   "reader_like_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/collection-hermetica",
+   "pageviews": 3,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/collection-daoist-classics",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/feedback",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/book/:id/search",
+   "pageviews": 2,
+   "reader_like_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/support/business",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/index",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/dmca",
+   "pageviews": 2,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/about/models",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/about/sources",
+   "pageviews": 2,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/developers/pipeline",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/quality/pareto",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/collection-renaissance-music",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/collection-art-of-memory",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/explore/constellation",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/browse/:id/1400s",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/brand",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/admin/quality",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/gallery/:id/collection-women-of-the-secret-tradition",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/research/quality",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/browse/:id/L",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/new-in-english",
+   "pageviews": 1,
+   "reader_like_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "path_pattern": "/book/:id/preview",
+   "pageviews": 1,
+   "reader_like_pageviews": 0
+  }
+ ]
+}

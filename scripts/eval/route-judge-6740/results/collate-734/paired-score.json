@@ -1,0 +1,276 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "prompt",
+  "issue": "v3#734",
+  "stage": "ocr",
+  "languages": [
+   "hebrew"
+  ],
+  "baseline": "free-read",
+  "arms": [
+   "free-read",
+   "collate",
+   "collate-wrong"
+  ],
+  "arm_notes": {
+   "free-read": "Opus (claude -p), live OCR prompt v19.3 Hebrew slot, page.jpg + three enlarged crops",
+   "collate": "same + the Sefaria edition window of the passage (evidence span ± ~30%) and collation rules; VARIANTS list after the transcription (stripped before judging)",
+   "collate-wrong": "copy-rate control on 10 of the 30 pages: same as collate, but the edition window is a DIFFERENT passage of the same work, similar length"
+  },
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": null
+  },
+  "feeds": "none — a pilot of a reading method for Hebrew manuscripts of known texts; no router cell",
+  "router_evidence": null,
+  "judge": "Opus via claude -p, one output per call, page.jpg + 3 crops, blind opaque ids, the TRUE edition window given to every item as a REFERENCE (another witness; the image decides)",
+  "waive": {}
+ },
+ "judges": {
+  "opus-noref": {
+   "cells": {
+    "hebrew-ms": {
+     "routes": {
+      "free-read": {
+       "n": 30,
+       "books": 30,
+       "unjudged": 0,
+       "accept": "23/30",
+       "accept_wilson": [
+        0.591,
+        0.882
+       ],
+       "accept_by_book": [
+        0.6,
+        0.9
+       ],
+       "wrong_text_pages": "6/30",
+       "wrong_text_wilson": [
+        0.095,
+        0.373
+       ],
+       "fidelity_mean": 4.03,
+       "counts": false
+      },
+      "collate": {
+       "n": 30,
+       "books": 30,
+       "unjudged": 0,
+       "accept": "27/30",
+       "accept_wilson": [
+        0.744,
+        0.965
+       ],
+       "accept_by_book": [
+        0.8,
+        1
+       ],
+       "wrong_text_pages": "3/30",
+       "wrong_text_wilson": [
+        0.035,
+        0.256
+       ],
+       "fidelity_mean": 4.53,
+       "counts": false
+      },
+      "collate-wrong": {
+       "n": 0,
+       "books": 0,
+       "unjudged": 10,
+       "accept": "0/0",
+       "accept_wilson": null,
+       "accept_by_book": null,
+       "wrong_text_pages": "0/0",
+       "wrong_text_wilson": null,
+       "fidelity_mean": null,
+       "counts": false
+      }
+     },
+     "controls": {
+      "free-read": {
+       "n": 0,
+       "passed": false
+      },
+      "collate": {
+       "n": 0,
+       "passed": false
+      },
+      "collate-wrong": {
+       "n": 0,
+       "passed": false
+      }
+     },
+     "noise_floor": null,
+     "against_baseline": {
+      "free-read -> collate": {
+       "shared_pages": 30,
+       "better": "13/30",
+       "worse": "0/30",
+       "accept_gained": 4,
+       "accept_lost": 0,
+       "accept_sign_test_p": 0.13,
+       "fidelity_diff": 0.5
+      },
+      "free-read -> collate-wrong": {
+       "shared_pages": 0,
+       "better": "0/0",
+       "worse": "0/0",
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "accept_sign_test_p": null,
+       "fidelity_diff": null
+      }
+     }
+    }
+   }
+  },
+  "opus": {
+   "cells": {
+    "hebrew-ms": {
+     "routes": {
+      "free-read": {
+       "n": 30,
+       "books": 30,
+       "unjudged": 0,
+       "accept": "19/30",
+       "accept_wilson": [
+        0.455,
+        0.781
+       ],
+       "accept_by_book": [
+        0.467,
+        0.8
+       ],
+       "wrong_text_pages": "12/30",
+       "wrong_text_wilson": [
+        0.246,
+        0.577
+       ],
+       "fidelity_mean": 3.77,
+       "counts": true
+      },
+      "collate": {
+       "n": 30,
+       "books": 30,
+       "unjudged": 0,
+       "accept": "27/30",
+       "accept_wilson": [
+        0.744,
+        0.965
+       ],
+       "accept_by_book": [
+        0.8,
+        1
+       ],
+       "wrong_text_pages": "4/30",
+       "wrong_text_wilson": [
+        0.053,
+        0.297
+       ],
+       "fidelity_mean": 4.33,
+       "counts": true
+      },
+      "collate-wrong": {
+       "n": 10,
+       "books": 10,
+       "unjudged": 0,
+       "accept": "7/10",
+       "accept_wilson": [
+        0.397,
+        0.892
+       ],
+       "accept_by_book": [
+        0.4,
+        1
+       ],
+       "wrong_text_pages": "4/10",
+       "wrong_text_wilson": [
+        0.168,
+        0.687
+       ],
+       "fidelity_mean": 3.8,
+       "counts": true
+      }
+     },
+     "controls": {
+      "free-read": {
+       "n": 2,
+       "passed": true
+      },
+      "collate": {
+       "n": 2,
+       "passed": true
+      },
+      "collate-wrong": {
+       "n": 2,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 6,
+      "accept_flips": "0/6",
+      "flip_rate": 0,
+      "fidelity_abs_diff": 0.17
+     },
+     "against_baseline": {
+      "free-read -> collate": {
+       "shared_pages": 30,
+       "better": "14/30",
+       "worse": "0/30",
+       "accept_gained": 8,
+       "accept_lost": 0,
+       "accept_sign_test_p": 0.01,
+       "fidelity_diff": 0.57
+      },
+      "free-read -> collate-wrong": {
+       "shared_pages": 10,
+       "better": "1/10",
+       "worse": "1/10",
+       "accept_gained": 1,
+       "accept_lost": 1,
+       "accept_sign_test_p": 1,
+       "fidelity_diff": 0
+      }
+     }
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "3 arm(s), one page per book each",
+   "waived": false
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque, packet fields carry no arm name",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "controls for all 3 arm(s)",
+   "waived": false
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "6 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

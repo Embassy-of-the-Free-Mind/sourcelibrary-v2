@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { unstable_cache } from 'next/cache';
 import { supabase } from '@/lib/supabase';
-import { applyBphFilters, readBphFilters } from '@/lib/bph-catalog-filters';
+import { applyBphFilters, readBphFilters, type BphFilters } from '@/lib/bph-catalog-filters';
 import {
   BPH_VOCABULARY_COLUMNS,
   buildBphVocabulary,
-  suggestBphQueries,
+  widerBphSearch,
   vocabularyFromWords,
   vocabularyToWords,
   type BphVocabulary,
@@ -15,12 +15,16 @@ import {
 export const dynamic = 'force-dynamic';
 
 /**
- * "Did you mean?" for the BPH catalogue. The catalogue calls this only after a
- * search has found nothing, with the same query string, so a misspelling costs
- * one extra request and an ordinary search costs none.
+ * What a wider search would find, for the BPH catalogue: the same words without
+ * the reader's filters, a corrected spelling ("Did you mean?"), or the search
+ * with one word left out (`widerBphSearch`). The catalogue calls this only after
+ * a search has found nothing, with the same query string, so a failed search
+ * costs one extra request and an ordinary search costs none.
  *
  * Read-only: nothing here writes to `bph_works`.
  */
+
+const NOTHING = { unfilteredTotal: null, suggestion: null, suggestionOutsideFilters: false, total: 0, fewerWords: [] };
 
 // supabase-js silently caps a response at 1,000 rows, so the table is read in pages.
 const PAGE_SIZE = 1000;
@@ -65,7 +69,9 @@ async function loadVocabularyWords(): Promise<BphVocabularyWords> {
 
 // Reading the table takes many seconds, so the result is shared across instances
 // for a day. A thrown load is not cached, so the next search tries again.
-const getSharedVocabularyWords = unstable_cache(loadVocabularyWords, ['bph-catalog-vocabulary-v1'], {
+// The key carries a version: bump it when BPH_VOCABULARY_COLUMNS changes, or the
+// old word list is served for a day (v2: printer and publisher names, #984).
+const getSharedVocabularyWords = unstable_cache(loadVocabularyWords, ['bph-catalog-vocabulary-v2'], {
   revalidate: 24 * 60 * 60,
 });
 
@@ -88,36 +94,29 @@ async function getVocabulary(): Promise<BphVocabulary> {
 
 export async function GET(req: NextRequest) {
   const filters = readBphFilters(req.nextUrl.searchParams);
-  if (filters.q.length < 3) return NextResponse.json({ suggestion: null, total: 0 });
+  if (filters.q.length < 3) return NextResponse.json(NOTHING);
+
+  // The real search, counted. Every offer is confirmed with it, so a click never
+  // lands on another empty page.
+  const count = async (f: BphFilters) => {
+    const query = supabase.from('bph_works').select('uuid', { count: 'exact', head: true });
+    const { count: total, error } = await applyBphFilters(
+      query,
+      f,
+      { mode: 'new', hasNormalizedColumns: true, hasFirstTranslationColumn: true },
+    );
+    if (error) throw new Error(error.message);
+    return total ?? 0;
+  };
 
   try {
-    const vocabulary = await getVocabulary();
-
-    // A candidate is offered only if searching for it, under the filters the
-    // reader has on, finds something. Otherwise the click lands on another
-    // empty page, which is worse than no suggestion.
-    for (const candidate of suggestBphQueries(filters.q, vocabulary)) {
-      const query = supabase.from('bph_works').select('uuid', { count: 'exact', head: true });
-      const { count, error } = await applyBphFilters(
-        query,
-        { ...filters, q: candidate },
-        { mode: 'new', hasNormalizedColumns: true, hasFirstTranslationColumn: true },
-      );
-      if (error) throw new Error(error.message);
-      if (count && count > 0) {
-        return NextResponse.json(
-          { suggestion: candidate, total: count },
-          { headers: { 'Cache-Control': 'public, max-age=0, s-maxage=3600' } },
-        );
-      }
-    }
     return NextResponse.json(
-      { suggestion: null, total: 0 },
+      await widerBphSearch(filters, getVocabulary, count),
       { headers: { 'Cache-Control': 'public, max-age=0, s-maxage=3600' } },
     );
   } catch (err) {
     // A failure here costs the reader a hint, not the search. Never cached.
     console.error('[catalog/bph/suggest]', err);
-    return NextResponse.json({ suggestion: null, total: 0 }, { headers: { 'Cache-Control': 'no-store' } });
+    return NextResponse.json(NOTHING, { headers: { 'Cache-Control': 'no-store' } });
   }
 }

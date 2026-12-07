@@ -1,0 +1,74 @@
+# R2-then-e2 read path AND fence for page-image masters (v2#5989, #1637, #1464 PR 4). NOT DEPLOYED.
+#
+# Deploying this file puts a Worker in front of every master-prefix request on
+# `images.sourcelibrary.org` (routes below) on the production zone. Do it only after copies exist in e2, from Derek's laptop
+# (the only wrangler login that owns the zone). Steps and the positive control: README.md.
+#
+# Deploy it OPEN first (FENCE = "0": fallback only), watch it a week, then set FENCE = "1".
+# Kill switch: E2_FALLBACK = "0" makes it R2-only (R2's domain answers every request exactly as without the Worker); FENCE = "0" opens the masters again. Removing the route (or
+# `npx wrangler delete`) takes the Worker out and R2's custom domain serves as before.
+name = "sourcelibrary-archived-fallback"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+# STAGED ROUTES (#1664). A deploy of this file puts the Worker on the routes listed here and on no others, so
+# the list is widened by PR, one stage at a time, each after the README's checks for the stage before it passed:
+#   stage 1 (now): the canary: only `archived/_e2-control/*`, where nothing readers load lives. Proves the
+#           Worker's fetch() reaches R2's own domain and does not loop back into the Worker, and the e2 fallback.
+#   stage 2: add `archived/69dc272039623978967d8df4/*`, the one book probe.sh reads. Proves that what R2 answers
+#           for a master it holds comes through unchanged (probe.sh diffed against the 2026-12-03 record).
+#   stage 3: replace both with the real routes below.
+# Only masters. `pages/*` (what readers load) is deliberately NOT routed: a Worker bills
+# per request, and visible books' display images stay on R2. See README "What this does
+# not cover" before deleting hidden books' `pages/` objects from R2.
+# The `pages/…-full.jpg` masters are NOT fenced while `pages/*` is unrouted (routes cannot match a suffix);
+# routing `pages/*` would put every reader display image (about 33M requests a month) through the Worker.
+routes = [
+  { pattern = "images.sourcelibrary.org/archived/_e2-control/*", zone_name = "sourcelibrary.org" },
+  # stage 2:
+  # { pattern = "images.sourcelibrary.org/archived/69dc272039623978967d8df4/*", zone_name = "sourcelibrary.org" },
+  # stage 3 (the real routes; remove the two above in the same PR: Cloudflare's known issue is that with both
+  # `x/*` and `x*` present the `x*` route wins, so the canary routes would stop meaning anything anyway).
+  # NO slash after the prefix (#1664 finding 4): R2's domain decodes `%2F`, so `/archived%2F<id>%2F4.jpg` serves
+  # the master `archived/<id>/4.jpg` while NOT matching `archived/*`, which would walk around the fence.
+  # `archive*` covers both `archive/` and `archived/`; the Worker decodes the path before it checks the key, and
+  # passes anything that is not a master key to R2's domain untouched.
+  # { pattern = "images.sourcelibrary.org/archive*", zone_name = "sourcelibrary.org" },
+  # { pattern = "images.sourcelibrary.org/books*", zone_name = "sourcelibrary.org" },
+  # { pattern = "images.sourcelibrary.org/uploads*", zone_name = "sourcelibrary.org" },
+  # deepzoom/: the reader's deep zoom loads these tiles straight from the browser (DeepZoomInline,
+  # gallery image page), so add this route only when zoom goes through /api/image (#1464 PR 2).
+  # { pattern = "images.sourcelibrary.org/deepzoom*", zone_name = "sourcelibrary.org" },
+]
+
+# No R2 binding (#1664): the Worker never reads an object itself. It passes each request to R2's own custom
+# domain with fetch(request), so R2 keeps answering ranges, conditionals, CORS and the edge cache as today.
+
+[vars]
+# "0" until E2_ENDPOINT, E2_BUCKET and both secrets are filled in AND the README's e2 checks passed (#1664
+# finding 3). Even if switched on early, missing settings answer R2's own 404 (`x-sl-e2: unconfigured`).
+E2_FALLBACK = "0"
+# Fill both in from the IDrive e2 console once the account exists. Not secrets.
+E2_ENDPOINT = ""
+E2_BUCKET = ""
+E2_REGION = "us-east-1"
+# Time e2 has to send HEADERS; a body that takes longer still streams whole (finding 7).
+E2_TIMEOUT_MS = "10000"
+# Seconds an e2 "no such key" is remembered, so a stream of absent keys does not reach e2 each time (finding 8).
+E2_MISS_TTL = "300"
+# The fence (#1464 PR 4). "0" = open (default). "1" = masters answer only FENCE_KEY holders and FENCE_ALLOW_IPS.
+FENCE = "0"
+# Which master prefixes the fence covers. Leave one out while its readers still load it directly. An entry that
+# names no master prefix makes the fence cover ALL of them and says so in `x-sl-fence-config` (finding 13).
+# Before FENCE = "1": `books/` pages with no display copy and every reader of `archived_photo` must
+# go through /api/image first (#1464 PR 2 and PR 3), or those pages break for readers.
+FENCE_PREFIXES = "archived/,archive/,books/,uploads/,deepzoom/,pages/"
+
+# Secrets (never in this file):
+#   npx wrangler secret put E2_ACCESS_KEY_ID
+#   npx wrangler secret put E2_SECRET_ACCESS_KEY
+# Use a READ-ONLY e2 access key scoped to the one bucket, WITH s3:ListBucket on it: without ListBucket S3
+# answers 403 for an absent key, and the Worker turns a 403 into a 502 (README, "e2 checks"). The copy job has its own key.
+#   npx wrangler secret put FENCE_KEY         (same value as Vercel env MASTER_FENCE_KEY)
+#   npx wrangler secret put FENCE_ALLOW_IPS   (our boxes' addresses, comma-separated: infrastructure/machines.json;
+#                                             IPv4 or IPv6, CIDR allowed; a bare IPv6 address stands for its /64)

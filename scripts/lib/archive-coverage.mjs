@@ -147,28 +147,30 @@ export async function probeStoredDimensions(url, opts = {}) {
     });
     if (!res.ok) return null;
     const buf = Buffer.from(await res.arrayBuffer());
-    if (buf.length < 4 || buf[0] !== 0xFF || buf[1] !== 0xD8) return null; // not JPEG
-
-    let i = 2;
-    while (i < buf.length - 9) {
-      if (buf[i] !== 0xFF) { i++; continue; }
-      const marker = buf[i + 1];
-      // SOF0..SOF15 carry the frame dimensions; DHT/JPG/DAC share the range.
-      const isSOF = marker >= 0xC0 && marker <= 0xCF
-        && marker !== 0xC4 && marker !== 0xC8 && marker !== 0xCC;
-      if (isSOF) {
-        return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
-      }
-      const len = buf.readUInt16BE(i + 2);
-      if (len < 2) return null; // malformed
-      i += 2 + len;
-    }
-    return null;
+    return jpegDims(buf);
   } catch {
     return null;
   } finally {
     clearTimeout(timer);
   }
+}
+
+/** A JPEG's { width, height } from its SOF header, or null (not a JPEG, malformed, header beyond `buf`). */
+export function jpegDims(buf) {
+  if (!buf || buf.length < 4 || buf[0] !== 0xFF || buf[1] !== 0xD8) return null; // not JPEG
+  let i = 2;
+  while (i < buf.length - 9) {
+    if (buf[i] !== 0xFF) { i++; continue; }
+    const marker = buf[i + 1];
+    // SOF0..SOF15 carry the frame dimensions; DHT/JPG/DAC share the range.
+    const isSOF = marker >= 0xC0 && marker <= 0xCF
+      && marker !== 0xC4 && marker !== 0xC8 && marker !== 0xCC;
+    if (isSOF) return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
+    const len = buf.readUInt16BE(i + 2);
+    if (len < 2) return null; // malformed
+    i += 2 + len;
+  }
+  return null;
 }
 
 /**
@@ -248,7 +250,16 @@ export async function classifyPagePreservation(page, opts = {}) {
     return { state: PreservationState.MISSING, reason: rec.state };
   }
 
-  const stored = await probeStoredDimensions(rec.r2Url, opts);
+  let stored = await probeStoredDimensions(rec.r2Url, opts);
+  let moved = null;
+  // A master that left R2 (#1637): opts.storedMiss(url) (the audit passes one built on master-read.mjs) answers
+  // null for an ordinary miss, { dims, store } when the Storage Box or e2 holds it, { absent: true, key } when
+  // its folder is recorded as moved and no store holds it. This module stays free of store clients.
+  if (!stored && opts.storedMiss) {
+    const m = await opts.storedMiss(rec.r2Url);
+    if (m?.absent) return { state: PreservationState.UNKNOWN, reason: 'moved-absent', key: m.key };
+    if (m?.dims) { stored = m.dims; moved = m.store; }
+  }
   if (!stored) {
     // The record claims an object that we could not read. That is either a
     // dead pointer (record-level coverage overstating reality) or a transient
@@ -263,12 +274,13 @@ export async function classifyPagePreservation(page, opts = {}) {
       state: PreservationState.MASTER,
       storedWidth: stored.width,
       reason: 'no-upstream-source',
+      ...(moved && { moved }),
     };
   }
 
   const native = await fetchNativeWidth(rec.sourceUrl, opts);
   if (!native) {
-    return { state: PreservationState.UNKNOWN, storedWidth: stored.width, reason: 'no-native-dims' };
+    return { state: PreservationState.UNKNOWN, storedWidth: stored.width, reason: 'no-native-dims', ...(moved && { moved }) };
   }
 
   const ratio = stored.width / native;
@@ -277,6 +289,7 @@ export async function classifyPagePreservation(page, opts = {}) {
     storedWidth: stored.width,
     nativeWidth: native,
     ratio: Math.round(ratio * 1000) / 1000,
+    ...(moved && { moved }),
   };
 }
 

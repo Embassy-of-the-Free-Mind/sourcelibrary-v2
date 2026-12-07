@@ -1,0 +1,39 @@
+{
+ "question": "route",
+ "issue": 1039,
+ "stage": "ocr",
+ "languages": [
+  "la"
+ ],
+ "baseline": "A",
+ "arms": [
+  "A",
+  "Z1",
+  "Z2",
+  "O"
+ ],
+ "arm_notes": {
+  "A": "agy gemini-3.8-flash-low, glossed prompt (scripts/eval/glossed-layout-1005/candidate-ocr-prompt.md), whole leaf (#1032's kept read)",
+  "Z1": "as stage 1 Z1, on the glossed prompt",
+  "Z2": "as stage 1 Z2, on the glossed prompt (all 10 pages, or 4 if Z1 met the line on stage 1)",
+  "O": "Opus 5.5, glossed prompt (#1032's kept read)"
+ },
+ "batch": {
+  "pages_per_call": 1,
+  "tested": null,
+  "judge_arms_per_call": 4
+ },
+ "noise_floor": {
+  "repeat_kind": "repeat",
+  "from": "#1032 stage 2 judge on the same A and O reads: those 20 verdicts enter as repeat rows here",
+  "note": "#1032 measured mean |diff| 4 errors a page, accept flips 5/24 between two judge passes"
+ },
+ "feeds": "route",
+ "router_evidence": "none \u2014 no glossed sub-cell in rules.json (#1005); within-book route test (image size, same model and prompt)",
+ "accept_rule": "main text and commentary present, no loop, invented + wrong numbers <= 9 (as #1032)",
+ "decision_line": "no more than 1.5 x Opus's invented + wrong numbers per page, main text and commentary complete, nothing invented at the seams (#1039)",
+ "waive": {
+  "R1": "within-book question by design: the same pages #1032 judged (12 Speculum, 10 Decretales), so the kept reads are re-judged beside the new arms",
+  "R3": "the brief reuses the #1004/#1032 judge unchanged (all arms in one call, blind, shuffled); no wrong-page control in that design. Instead three judge flags per arm are checked against the leaf by eye"
+ }
+}

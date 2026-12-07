@@ -1,0 +1,37 @@
+{
+ "@id": "https://manifests.sub.uni-goettingen.de/iiif/presentation/PPN767936590/manifest",
+ "metadata": [
+  {
+   "label": "Autor",
+   "value": [
+    "<a href=\"https://gdz.sub.uni-goettingen.de/suche?filter%5B0%5D%5Bfacet_creator_personal%5D=Biccius,%20Christianus\">Biccius, Christianus</a>"
+   ]
+  },
+  {
+   "label": "Ort",
+   "value": [
+    "Weissenfelsae"
+   ]
+  },
+  {
+   "label": "Jahr",
+   "value": "1679"
+  },
+  {
+   "label": "Verlag",
+   "value": [
+    "<a href=\"https://gdz.sub.uni-goettingen.de/suche?filter%5B0%5D%5Bfacet_publisher%5D=Br%C3%BChlius\">Brühlius</a>"
+   ]
+  },
+  {
+   "label": "Sprache",
+   "value": [
+    "Latein"
+   ]
+  },
+  {
+   "label": "PURL",
+   "value": "http://resolver.sub.uni-goettingen.de/purl?PPN767936590"
+  }
+ ]
+}

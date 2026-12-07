@@ -1,0 +1,121 @@
+{
+ "about": "Defect rates per 1,000 words by cell and route, from paired-score.json (#851 persian-cell2, test 2). Opus judge and the Gemini 3.8 Flash-low second judge, both on every item.",
+ "cells": {
+  "opus/print": {
+   "opus-read": {
+    "n": 30,
+    "words": 13583,
+    "misleads_per_1k": 3.09,
+    "wrong_text_per_1k": 1.25,
+    "fidelity_mean": 3.93,
+    "accept": "18/30",
+    "wrong_text_pages": "10/30"
+   },
+   "strips": {
+    "n": 30,
+    "words": 13385,
+    "misleads_per_1k": 1.57,
+    "wrong_text_per_1k": 0.45,
+    "fidelity_mean": 4.17,
+    "accept": "24/30",
+    "wrong_text_pages": "5/30"
+   },
+   "two-read": {
+    "n": 30,
+    "words": 13335,
+    "misleads_per_1k": 2.1,
+    "wrong_text_per_1k": 0.3,
+    "fidelity_mean": 4.23,
+    "accept": "25/30",
+    "wrong_text_pages": "2/30"
+   }
+  },
+  "opus/manuscript": {
+   "opus-read": {
+    "n": 30,
+    "words": 9582,
+    "misleads_per_1k": 4.7,
+    "wrong_text_per_1k": 0.83,
+    "fidelity_mean": 4,
+    "accept": "17/30",
+    "wrong_text_pages": "8/30"
+   },
+   "strips": {
+    "n": 30,
+    "words": 9030,
+    "misleads_per_1k": 3.54,
+    "wrong_text_per_1k": 0.55,
+    "fidelity_mean": 4.07,
+    "accept": "23/30",
+    "wrong_text_pages": "5/30"
+   },
+   "two-read": {
+    "n": 30,
+    "words": 8956,
+    "misleads_per_1k": 2.01,
+    "wrong_text_per_1k": 0.11,
+    "fidelity_mean": 4.07,
+    "accept": "25/30",
+    "wrong_text_pages": "1/30"
+   }
+  },
+  "gemini/print": {
+   "opus-read": {
+    "n": 30,
+    "words": 13583,
+    "misleads_per_1k": 3.83,
+    "wrong_text_per_1k": 9.35,
+    "fidelity_mean": 3.27,
+    "accept": "7/30",
+    "wrong_text_pages": "23/30"
+   },
+   "strips": {
+    "n": 30,
+    "words": 13385,
+    "misleads_per_1k": 4.03,
+    "wrong_text_per_1k": 5.16,
+    "fidelity_mean": 3.63,
+    "accept": "12/30",
+    "wrong_text_pages": "18/30"
+   },
+   "two-read": {
+    "n": 30,
+    "words": 13335,
+    "misleads_per_1k": 5.32,
+    "wrong_text_per_1k": 6.45,
+    "fidelity_mean": 3.7,
+    "accept": "12/30",
+    "wrong_text_pages": "17/30"
+   }
+  },
+  "gemini/manuscript": {
+   "opus-read": {
+    "n": 30,
+    "words": 9582,
+    "misleads_per_1k": 6.99,
+    "wrong_text_per_1k": 16.07,
+    "fidelity_mean": 3.23,
+    "accept": "8/30",
+    "wrong_text_pages": "23/30"
+   },
+   "strips": {
+    "n": 30,
+    "words": 9030,
+    "misleads_per_1k": 10.52,
+    "wrong_text_per_1k": 16.61,
+    "fidelity_mean": 3.17,
+    "accept": "6/30",
+    "wrong_text_pages": "24/30"
+   },
+   "two-read": {
+    "n": 30,
+    "words": 8956,
+    "misleads_per_1k": 11.05,
+    "wrong_text_per_1k": 16.19,
+    "fidelity_mean": 2.97,
+    "accept": "2/30",
+    "wrong_text_pages": "27/30"
+   }
+  }
+ }
+}

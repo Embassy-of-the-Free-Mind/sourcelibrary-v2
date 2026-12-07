@@ -92,6 +92,14 @@ describe('deriveWarnings', () => {
     expect(deriveWarnings([row({ verdict: 'caveat', page_findings: undefined })], untouched([7, 8, 9, 10])).book).toBeNull();
   });
 
+  it('carries the verdict of the check, so the front page can warn on fix alone (#1259)', () => {
+    // The same findings under two verdicts: the count is the same, and the verdict says whether it is a warning.
+    expect(deriveWarnings([row()], untouched([7, 8, 9, 10])).book).toMatchObject({ verdict: 'fix', pagesSerious: 2 });
+    expect(deriveWarnings([row({ verdict: 'caveat' })], untouched([7, 8, 9, 10])).book).toMatchObject({ verdict: 'caveat', pagesSerious: 2 });
+    // A caveat check with findings is still not reported as a clean one.
+    expect(deriveWarnings([row({ verdict: 'caveat' })], untouched([7, 8, 9, 10])).checked).toBeNull();
+  });
+
   it('shows a detector flag only where no review has read the page', () => {
     const det = row({ method_id: 'reasoning-leak', run_id: 'd1', reader: { kind: 'detector', role: 'translation-reasoning-leak', image_opened: false },
       pages_read: [8, 20], text_provenance: [8, 20].map((n) => ({ page_number: n, ocr_model: 'm', translation_model: 'm' })), page_findings: undefined });
@@ -173,6 +181,19 @@ describe('the book line says how many pages were clean (#7082)', () => {
     for (const lang of langs) {
       const l = READER_UI_STRINGS[lang].info.qualityBook({ ...base, read: 10, serious: 3 });
       expect(l, lang).toContain('7');
+    }
+  });
+
+  it('the line for a review that is not a fix names the review and gives no share or verdict (#1259)', () => {
+    const base = { ai: true, image: true, date: '10 Nov 2026' };
+    expect(READER_UI_STRINGS.en.info.qualityReviewed({ ...base, read: 9 })).toBe('An AI reviewer read 9 pages of this book against the scans on 10 Nov 2026.');
+    expect(READER_UI_STRINGS.en.info.qualityReviewed({ ...base, read: 1, ai: false, image: false })).toBe('A reviewer read 1 page of this book on 10 Nov 2026.');
+    for (const lang of langs) {
+      const l = READER_UI_STRINGS[lang].info.qualityReviewed({ ...base, read: 9 });
+      expect(l, lang).toContain('9');
+      expect(l, lang).toContain('10 Nov 2026');
+      // The words each language's fix line uses for "serious": none of them belongs in this one.
+      expect(l, lang).not.toMatch(/serious|graves|gravia|ernstige|严重/);
     }
   });
 });

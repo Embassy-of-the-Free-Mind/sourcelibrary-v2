@@ -35,6 +35,18 @@
    }
   ]
  },
+ "/articles/how-europe-read-mesoamerican-books/humboldt-plate-45.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/3b21cfc5dd70-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/3b21cfc5dd70-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
  "/articles/one-sentence-of-hermes/1532-asclepius-32.jpg": {
   "srcset": [
    {
@@ -128,6 +140,18 @@
    {
     "src": "/articles/heroes/2445ad9bd960-1920.avif",
     "w": 1290
+   }
+  ]
+ },
+ "/articles/the-pythagorean-life/raphael-pythagoras.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/af728af48e22-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/af728af48e22-1920.avif",
+    "w": 1600
    }
   ]
  },
@@ -875,6 +899,18 @@
    }
   ]
  },
+ "https://images.sourcelibrary.org/artwork/art-goltzius-avgvstvs.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/c91935888380-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/c91935888380-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
  "https://images.sourcelibrary.org/artwork/art-goltzius-print-satirical-print.jpg": {
   "srcset": [
    {
@@ -1232,6 +1268,18 @@
    {
     "src": "/articles/heroes/292e01114521-1920.avif",
     "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/artwork/art-musicians-from-the-de-rerum-naturis-manuscript-monte-cassino-ms-casin-132.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/9427765a8a21-1280.avif",
+    "w": 1260
+   },
+   {
+    "src": "/articles/heroes/9427765a8a21-1920.avif",
+    "w": 1260
    }
   ]
  }

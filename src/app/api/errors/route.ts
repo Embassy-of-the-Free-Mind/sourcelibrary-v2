@@ -2,6 +2,20 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
 import { withAdminAuth } from '@/lib/auth-helpers';
 import { recurringErrors } from '@/lib/error-rollup';
+import { classifyHeaders, verdictFields } from '@/lib/analytics-ingest';
+import { routePattern } from '@/lib/page-measures';
+import { uaSummary } from '@/lib/ua-summary';
+
+/** The path of a reported address, which is a full URL from the browser and a bare path from the server. */
+function pathOf(url: unknown): string | null {
+  if (typeof url !== 'string' || !url) return null;
+  if (url.startsWith('/')) return url;
+  try {
+    return new URL(url).pathname;
+  } catch {
+    return null;
+  }
+}
 
 export const maxDuration = 10;
 
@@ -15,7 +29,8 @@ export const maxDuration = 10;
  *
  * `?daily=<days>` (1–90) returns per-day counts in three kinds for the admin chart:
  * `crash` (an error boundary drew an error screen), `browser` (other client errors) and
- * `server`. Each day also carries `crash_visitors`, distinct IPs that saw an error screen.
+ * `server`. Each day also carries `crash_visitors`, distinct visits that saw an error screen
+ * (the visit key, or the stored address on rows from before 2026-11-24).
  * "failed to pipe response" is left out of `server`: it is a client hanging up mid-stream.
  */
 export const GET = withAdminAuth(async (request) => {
@@ -30,7 +45,7 @@ export const GET = withAdminAuth(async (request) => {
         {
           $project: {
             day: { $dateToString: { format: '%Y-%m-%d', date: '$timestamp' } },
-            ip: 1,
+            ip: { $ifNull: ['$visit_key', '$ip'] },
             kind: {
               $switch: {
                 branches: [
@@ -141,6 +156,18 @@ export async function POST(request: NextRequest) {
     // 2026-08-18 took out unrelated API routes and production builds. Failing a
     // log write fast is strictly better than holding a connection to complete it.
     const db = await getDb();
+
+    // Who reported it (#850). A browser report carries the same fields as every other
+    // analytics row: the truncated address (never the full one, and never the Cloudflare
+    // edge that x-forwarded-for names), the write-time class and the visit key. A report
+    // from our own server (instrumentation.ts, source `server_*`) arrives from the
+    // server's address with Node's user agent, which say nothing about the reader, so
+    // those rows carry none of the three. The cap is not asked: errors are not page reads.
+    const fromServer = /^server_/.test(String(source || ''));
+    const classified = fromServer ? null : classifyHeaders(request.headers, { rateCapped: false });
+    const verdict = classified ? await verdictFields(request.headers, classified) : {};
+    const path = pathOf(url);
+
     await db.collection('application_errors').insertOne({
       message: String(message).slice(0, 2000),
       stack: stack ? String(stack).slice(0, 5000) : undefined,
@@ -148,7 +175,16 @@ export async function POST(request: NextRequest) {
       source: source || 'unknown',
       url: url ? String(url).slice(0, 500) : undefined,
       user_agent: userAgent ? String(userAgent).slice(0, 500) : undefined,
-      ip: request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || request.headers.get('x-real-ip'),
+      ...(classified ? { ip: classified.ip } : {}),
+      ...verdict,
+      // The commit this server was built from. A browser running an older bundle than
+      // the server that took its report is filed under the server's.
+      release: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 8) || process.env.CODE_VERSION || null,
+      // The kind of page, every id collapsed: the same rule as web_vitals.
+      ...(path ? { route: routePattern(path) } : {}),
+      // From the reader's user agent: the header for a browser report, the reported
+      // string for a server one.
+      ...uaSummary(fromServer ? String(userAgent || '') : classified?.userAgent || String(userAgent || '')),
       timestamp: new Date(),
     }, { maxTimeMS: 2000 });
 

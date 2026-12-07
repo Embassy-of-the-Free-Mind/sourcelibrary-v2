@@ -1,0 +1,15 @@
+<scan-quality>fair</scan-quality>
+<language>Literary Chinese (hanmun)</language>
+<script>printed</script>
+<page-type>text</page-type>
+<header>宣宗</header>
+<warning>Lower left corner is stained and worn; the last characters of the final small-character note are hard to read.</warning>
+<gloss>官必校嵗月請名器不可私近臣</gloss>鄭光節度猶易以統軍之職
+<gloss>癸酉帝舅光歷平盧河東二鎮入朝與論政極鄙淺上不悅留爲統軍</gloss>惜章服則當
+時重緋紫之榮<gloss>甲戌牛叢刺睦州賜紫遽日且賜緋甞具緋紫數襲備賞賜或半嵗</gloss>
+<gloss>不用其一故當時以緋紫爲榮</gloss>惠小民則罷常貢以代下戸租
+稅<gloss>乙亥罷淮南宣歙浙西冬至元日常貢以代下戸租稅</gloss>均差役則據貧
+富輕重置簿輪差<gloss>乙亥詔州縣役不均自今據人貧富役輕重作役冊送刺史押</gloss>
+<gloss>訖鎖縣廳有役據簿輪差</gloss>欲知州土風物及諸利害則纂次
+一書號處分語<gloss>乙亥密令韋澳纂後鄧州刺史薛弘宗入謝出謂澳曰上處分本<unclear>州</unclear></gloss>
+<vocab>宣宗, 鄭光, 統軍, 章服, 緋紫, 牛叢, 睦州, 常貢, 下戸租稅, 淮南, 宣歙, 浙西, 差役, 役冊, 韋澳, 處分語, 薛弘宗, 鄧州</vocab>

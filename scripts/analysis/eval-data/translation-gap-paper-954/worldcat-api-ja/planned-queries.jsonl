@@ -1,0 +1,2014 @@
+{"key": "J3bf11f", "type": "hepburn_title", "q": "kw:Tendai AND kw:sandaibu AND kw:ehon AND kw:jomoku"}
+{"key": "J3bf11f", "type": "kanji_title", "q": "kw:\"天台三大部会本条目\""}
+{"key": "J3bf11f", "type": "kana_title", "q": "kw:\"てんだいさんだいぶえほんじょうもく\""}
+{"key": "J3bf11f", "type": "english_title", "q": "kw:Topical AND kw:Outline AND kw:Three"}
+{"key": "J3bf11f", "type": "literal_title", "q": "kw:Itemized AND kw:headings AND kw:combined-text"}
+{"key": "J3bf11f", "type": "hepburn_subject", "q": "kw:sandaibu AND kw:Buddhism"}
+{"key": "J9e6db1", "type": "hepburn_title", "q": "kw:Shokoku AND kw:meibutsu AND kw:orai"}
+{"key": "J9e6db1", "type": "kanji_title", "q": "kw:\"諸国名物往来\""}
+{"key": "J9e6db1", "type": "kana_title", "q": "kw:\"しょこくめいぶつおうらい\""}
+{"key": "J9e6db1", "type": "english_title", "q": "kw:Primer AND kw:Famous AND kw:Products"}
+{"key": "J9e6db1", "type": "literal_title", "q": "kw:Correspondence AND kw:primer AND kw:noted"}
+{"key": "J9e6db1", "type": "hepburn_subject", "q": "kw:meibutsu AND kw:geography"}
+{"key": "J5539c0", "type": "hepburn_title", "q": "kw:Hanashi AND kw:monogatari"}
+{"key": "J5539c0", "type": "kanji_title", "q": "kw:\"囃物語\""}
+{"key": "J5539c0", "type": "kana_title", "q": "kw:\"はなしものがたり\""}
+{"key": "J5539c0", "type": "author_english_title", "q": "kw:Kosa AND kw:Tales"}
+{"key": "J5539c0", "type": "author_subject", "q": "au:Kosa AND kw:fiction"}
+{"key": "J202f52", "type": "hepburn_title", "q": "kw:Basho-o AND kw:gyojoki"}
+{"key": "J202f52", "type": "hepburn_joined", "q": "kw:Bashoogyojoki"}
+{"key": "J202f52", "type": "kanji_title", "q": "kw:\"芭蕉翁行状記\""}
+{"key": "J202f52", "type": "kana_title", "q": "kw:\"ばしょうおうぎょうじょうき\""}
+{"key": "J202f52", "type": "author_english_title", "q": "kw:Inbe AND kw:Rotsu AND kw:Bashō"}
+{"key": "J202f52", "type": "author_subject", "q": "au:Inbe AND au:Rotsu AND kw:haikai"}
+{"key": "J83d92f", "type": "hepburn_title", "q": "kw:Funabashi"}
+{"key": "J83d92f", "type": "kanji_title", "q": "kw:\"船橋\""}
+{"key": "J83d92f", "type": "kana_title", "q": "kw:\"ふなばし\""}
+{"key": "J83d92f", "type": "english_title", "q": "kw:Pontoon AND kw:Bridge"}
+{"key": "J83d92f", "type": "literal_title", "q": "kw:Boat AND kw:bridge"}
+{"key": "J83d92f", "type": "hepburn_subject", "q": "kw:Funabashi AND kw:drama"}
+{"key": "Jceeadf", "type": "hepburn_title", "q": "kw:Sancha AND kw:yaburegasa"}
+{"key": "Jceeadf", "type": "hepburn_joined", "q": "kw:Sanchayaburegasa"}
+{"key": "Jceeadf", "type": "kanji_title", "q": "kw:\"山茶やぶれ笠\""}
+{"key": "Jceeadf", "type": "kana_title", "q": "kw:\"さんちゃやぶれがさ\""}
+{"key": "Jceeadf", "type": "author_english_title", "q": "kw:Tontekirin AND kw:Sancha"}
+{"key": "Jceeadf", "type": "author_subject", "q": "au:Tontekirin AND kw:fiction"}
+{"key": "Jed7d5d", "type": "hepburn_title", "q": "kw:Kannon AND kw:betsugyo AND kw:ki"}
+{"key": "Jed7d5d", "type": "hepburn_joined", "q": "kw:Kannonbetsugyoki"}
+{"key": "Jed7d5d", "type": "kanji_title", "q": "kw:\"観音別行記\""}
+{"key": "Jed7d5d", "type": "kana_title", "q": "kw:\"かんのんべつぎょうき\""}
+{"key": "Jed7d5d", "type": "english_title", "q": "kw:Separate AND kw:Practice AND kw:Kannon"}
+{"key": "Jed7d5d", "type": "literal_title", "q": "kw:special AND kw:practice AND kw:Kannon"}
+{"key": "Jed7d5d", "type": "hepburn_subject", "q": "kw:betsugyo AND kw:Buddhism"}
+{"key": "J29e465", "type": "hepburn_title", "q": "kw:Aridoshi"}
+{"key": "J29e465", "type": "kanji_title", "q": "kw:\"蟻通\""}
+{"key": "J29e465", "type": "kana_title", "q": "kw:\"ありどおし\""}
+{"key": "J29e465", "type": "hepburn_subject", "q": "kw:Aridoshi AND kw:drama"}
+{"key": "J6b517d", "type": "hepburn_title", "q": "kw:Kiku AND kw:no AND kw:masegaki"}
+{"key": "J6b517d", "type": "hepburn_joined", "q": "kw:Kikunomasegaki"}
+{"key": "J6b517d", "type": "kanji_title", "q": "kw:\"菊の藩架\""}
+{"key": "J6b517d", "type": "kana_title", "q": "kw:\"きくのませがき\""}
+{"key": "J6b517d", "type": "english_title", "q": "kw:Chrysanthemum AND kw:Fence"}
+{"key": "J6b517d", "type": "literal_title", "q": "kw:Chrysanthemum AND kw:lattice AND kw:fence"}
+{"key": "J6b517d", "type": "hepburn_subject", "q": "kw:masegaki AND kw:drama"}
+{"key": "J0e45fd", "type": "hepburn_title", "q": "kw:Goto AND kw:hyochu AND kw:Kobun AND kw:shinpo AND kw:koshu"}
+{"key": "J0e45fd", "type": "kanji_title", "q": "kw:\"鼇頭評註古文真宝後集\""}
+{"key": "J0e45fd", "type": "kana_title", "q": "kw:\"ごうとうひょうちゅうこぶんしんぽうこうしゅう\""}
+{"key": "J0e45fd", "type": "english_title", "q": "kw:True AND kw:Treasures AND kw:Ancient"}
+{"key": "J0e45fd", "type": "hepburn_subject", "q": "kw:hyochu AND kw:literature"}
+{"key": "J22ba13", "type": "hepburn_title", "q": "kw:Botan AND kw:michishirube"}
+{"key": "J22ba13", "type": "kanji_title", "q": "kw:\"牡丹道知辺\""}
+{"key": "J22ba13", "type": "kana_title", "q": "kw:\"ぼたんみちしるべ\""}
+{"key": "J22ba13", "type": "author_english_title", "q": "kw:Sugioka AND kw:Baiinken AND kw:Peonies"}
+{"key": "J22ba13", "type": "author_subject", "q": "au:Sugioka AND au:Baiinken AND kw:horticulture"}
+{"key": "Ja4aea9", "type": "hepburn_title", "q": "kw:Shosho AND kw:seigi"}
+{"key": "Ja4aea9", "type": "hepburn_joined", "q": "kw:Shoshoseigi"}
+{"key": "Ja4aea9", "type": "kanji_title", "q": "kw:\"尚書正義\""}
+{"key": "Ja4aea9", "type": "kana_title", "q": "kw:\"しょうしょせいぎ\""}
+{"key": "Ja4aea9", "type": "author_english_title", "q": "kw:Ku AND kw:Eidatsu AND kw:Documents"}
+{"key": "Ja4aea9", "type": "author_subject", "q": "au:Ku AND au:Eidatsu AND kw:Confucianism"}
+{"key": "J775c0e", "type": "hepburn_title", "q": "kw:Kokyo AND kw:taigi AND kw:shoryaku AND kw:taizen"}
+{"key": "J775c0e", "type": "kanji_title", "q": "kw:\"孝経大義詳略大全\""}
+{"key": "J775c0e", "type": "kana_title", "q": "kw:\"こうきょうたいぎしょうりゃくたいぜん\""}
+{"key": "J775c0e", "type": "author_english_title", "q": "kw:Mori AND kw:Teisai AND kw:Complete"}
+{"key": "J775c0e", "type": "author_subject", "q": "au:Mori AND au:Teisai AND kw:Confucianism"}
+{"key": "J221ab2", "type": "hepburn_title", "q": "kw:Sho AND kw:mieiku AND kw:hyobyaku AND kw:toro AND kw:kuyo AND kw:hyobyaku"}
+{"key": "J221ab2", "type": "kanji_title", "q": "kw:\"正御影供表白燈籠供養表白\""}
+{"key": "J221ab2", "type": "kana_title", "q": "kw:\"しょうみえいぐひょうびゃくとうろうくようひょうびゃく\""}
+{"key": "J221ab2", "type": "author_english_title", "q": "kw:Raiyo AND kw:Liturgical"}
+{"key": "J221ab2", "type": "author_subject", "q": "au:Raiyo AND kw:Buddhism"}
+{"key": "J48d1a2", "type": "hepburn_title", "q": "kw:Haikai AND kw:no AND kw:hiki"}
+{"key": "J48d1a2", "type": "hepburn_joined", "q": "kw:Haikainohiki"}
+{"key": "J48d1a2", "type": "kanji_title", "q": "kw:\"誹諧之秘記\""}
+{"key": "J48d1a2", "type": "kana_title", "q": "kw:\"はいかいのひき\""}
+{"key": "J48d1a2", "type": "author_english_title", "q": "kw:Matsuo AND kw:Basho AND kw:Secret"}
+{"key": "J48d1a2", "type": "author_subject", "q": "au:Matsuo AND au:Basho AND kw:haikai"}
+{"key": "J9c8c1c", "type": "hepburn_title", "q": "kw:Jodoshu AND kw:yoshu AND kw:kikigaki AND kw:mokuroku"}
+{"key": "J9c8c1c", "type": "kanji_title", "q": "kw:\"浄土宗要集聴書目録\""}
+{"key": "J9c8c1c", "type": "kana_title", "q": "kw:\"じょうどしゅうようしゅうききがきもくろく\""}
+{"key": "J9c8c1c", "type": "english_title", "q": "kw:Index AND kw:Essentials AND kw:Pure"}
+{"key": "J9c8c1c", "type": "literal_title", "q": "kw:Catalogue AND kw:lecture AND kw:Essentials"}
+{"key": "J9c8c1c", "type": "hepburn_subject", "q": "kw:kikigaki AND kw:Buddhism"}
+{"key": "J1e1825", "type": "hepburn_title", "q": "kw:Arashi-za AND kw:kodomo AND kw:tachiyaku AND kw:monzoroe"}
+{"key": "J1e1825", "type": "kanji_title", "q": "kw:\"あらし座子ども立役もんぞろへ\""}
+{"key": "J1e1825", "type": "kana_title", "q": "kw:\"あらしざこどもたちやくもんぞろえ\""}
+{"key": "J1e1825", "type": "author_english_title", "q": "kw:Shohon'ya AND kw:Denshichi AND kw:Crests"}
+{"key": "J1e1825", "type": "author_subject", "q": "au:Shohon'ya AND au:Denshichi AND kw:drama"}
+{"key": "Jcbcc6c", "type": "hepburn_title", "q": "kw:Honzo AND kw:tekiyo"}
+{"key": "Jcbcc6c", "type": "hepburn_joined", "q": "kw:Honzotekiyo"}
+{"key": "Jcbcc6c", "type": "kanji_title", "q": "kw:\"本草摘要\""}
+{"key": "Jcbcc6c", "type": "kana_title", "q": "kw:\"ほんぞうてきよう\""}
+{"key": "Jcbcc6c", "type": "english_title", "q": "kw:Essentials AND kw:Materia AND kw:Medica"}
+{"key": "Jcbcc6c", "type": "literal_title", "q": "kw:Summary AND kw:essentials AND kw:materia"}
+{"key": "Jcbcc6c", "type": "hepburn_subject", "q": "kw:tekiyo AND kw:medicine"}
+{"key": "J6c9ac4", "type": "hepburn_title", "q": "kw:Junrei AND kw:no AND kw:engi"}
+{"key": "J6c9ac4", "type": "hepburn_joined", "q": "kw:Junreinoengi"}
+{"key": "J6c9ac4", "type": "kanji_title", "q": "kw:\"順礼の縁起\""}
+{"key": "J6c9ac4", "type": "kana_title", "q": "kw:\"じゅんれいのえんぎ\""}
+{"key": "J6c9ac4", "type": "english_title", "q": "kw:Origins AND kw:Pilgrimage"}
+{"key": "J6c9ac4", "type": "literal_title", "q": "kw:Origin AND kw:account AND kw:pilgrimage"}
+{"key": "J6c9ac4", "type": "hepburn_subject", "q": "kw:Junrei AND kw:Buddhism"}
+{"key": "Ja22ec0", "type": "hepburn_title", "q": "kw:Sanpo AND kw:ketsugisho"}
+{"key": "Ja22ec0", "type": "hepburn_joined", "q": "kw:Sanpoketsugisho"}
+{"key": "Ja22ec0", "type": "kanji_title", "q": "kw:\"算法闕疑抄\""}
+{"key": "Ja22ec0", "type": "kana_title", "q": "kw:\"さんぽうけつぎしょう\""}
+{"key": "Ja22ec0", "type": "author_english_title", "q": "kw:Isomura AND kw:Yoshinori AND kw:Methods"}
+{"key": "Ja22ec0", "type": "author_subject", "q": "au:Isomura AND au:Yoshinori AND kw:mathematics"}
+{"key": "Jf5957e", "type": "hepburn_title", "q": "kw:Nezumi AND kw:nenju AND kw:gyoji"}
+{"key": "Jf5957e", "type": "hepburn_joined", "q": "kw:Nezuminenjugyoji"}
+{"key": "Jf5957e", "type": "kanji_title", "q": "kw:\"鼠年中行事\""}
+{"key": "Jf5957e", "type": "kana_title", "q": "kw:\"ねずみねんじゅうぎょうじ\""}
+{"key": "Jf5957e", "type": "english_title", "q": "kw:Mice's AND kw:Annual AND kw:Events"}
+{"key": "Jf5957e", "type": "literal_title", "q": "kw:Annual AND kw:observances AND kw:mice"}
+{"key": "Jf5957e", "type": "hepburn_subject", "q": "kw:Nezumi AND kw:fiction"}
+{"key": "J35b9f2", "type": "hepburn_title", "q": "kw:Obaku AND kw:daigodai AND kw:Kosen AND kw:osho AND kw:gyojitsu"}
+{"key": "J35b9f2", "type": "kanji_title", "q": "kw:\"黄檗第五代高泉和尚行実\""}
+{"key": "J35b9f2", "type": "kana_title", "q": "kw:\"おうばくだいごだいこうせんおしょうぎょうじつ\""}
+{"key": "J35b9f2", "type": "author_english_title", "q": "kw:Unso AND kw:Gensho AND kw:Abbot"}
+{"key": "J35b9f2", "type": "author_subject", "q": "au:Unso AND au:Gensho AND kw:Zen"}
+{"key": "Jd33837", "type": "hepburn_title", "q": "kw:Homyo AND kw:doji"}
+{"key": "Jd33837", "type": "hepburn_joined", "q": "kw:Homyodoji"}
+{"key": "Jd33837", "type": "kanji_title", "q": "kw:\"法妙童子\""}
+{"key": "Jd33837", "type": "kana_title", "q": "kw:\"ほうみょうどうじ\""}
+{"key": "Jd33837", "type": "english_title", "q": "kw:Tale AND kw:Hōmyō AND kw:Dōji"}
+{"key": "Jd33837", "type": "hepburn_subject", "q": "kw:Homyo AND kw:fiction"}
+{"key": "J9cf83e", "type": "hepburn_title", "q": "kw:Eshin AND kw:Sozu AND kw:Ingakyo AND kw:no AND kw:sata AND kw:tsuketari AND kw:jigoku AND kw:no AND kw:sandan"}
+{"key": "J9cf83e", "type": "kanji_title", "q": "kw:\"恵真僧都因果経沙汰／付地獄讃談\""}
+{"key": "J9cf83e", "type": "kana_title", "q": "kw:\"えしんそうずいんがきょうのさたつけたりじごくのさんだん\""}
+{"key": "J9cf83e", "type": "english_title", "q": "kw:Bishop AND kw:Eshin AND kw:Sutra"}
+{"key": "J9cf83e", "type": "literal_title", "q": "kw:Bishop AND kw:Eshin's AND kw:exposition"}
+{"key": "J9cf83e", "type": "hepburn_subject", "q": "kw:tsuketari AND kw:drama"}
+{"key": "J154900", "type": "hepburn_title", "q": "kw:Dainichikyo AND kw:sho AND kw:keimo"}
+{"key": "J154900", "type": "kanji_title", "q": "kw:\"大日経疏啓蒙\""}
+{"key": "J154900", "type": "kana_title", "q": "kw:\"だいにちきょうしょけいもう\""}
+{"key": "J154900", "type": "author_english_title", "q": "kw:Unsho AND kw:Commentary"}
+{"key": "J154900", "type": "author_subject", "q": "au:Unsho AND kw:Buddhism"}
+{"key": "J154900", "type": "artname_subject", "q": "kw:Taijin AND kw:Buddhism"}
+{"key": "J87213d", "type": "hepburn_title", "q": "kw:Kasuga AND kw:ryujin"}
+{"key": "J87213d", "type": "hepburn_joined", "q": "kw:Kasugaryujin"}
+{"key": "J87213d", "type": "kanji_title", "q": "kw:\"春日竜神\""}
+{"key": "J87213d", "type": "kana_title", "q": "kw:\"かすがりゅうじん\""}
+{"key": "J87213d", "type": "english_title", "q": "kw:Kasuga AND kw:Dragon"}
+{"key": "J87213d", "type": "literal_title", "q": "kw:dragon AND kw:Kasuga"}
+{"key": "J87213d", "type": "hepburn_subject", "q": "kw:Kasuga AND kw:drama"}
+{"key": "Jf46b0e", "type": "hepburn_title", "q": "kw:Zokuge AND kw:kyohoshu"}
+{"key": "Jf46b0e", "type": "hepburn_joined", "q": "kw:Zokugekyohoshu"}
+{"key": "Jf46b0e", "type": "kanji_title", "q": "kw:\"俗解龔方集\""}
+{"key": "Jf46b0e", "type": "kana_title", "q": "kw:\"ぞくげきょうほうしゅう\""}
+{"key": "Jf46b0e", "type": "author_english_title", "q": "kw:Namura AND kw:Johaku AND kw:Prescriptions"}
+{"key": "Jf46b0e", "type": "author_subject", "q": "au:Namura AND au:Johaku AND kw:medicine"}
+{"key": "J3612cc", "type": "hepburn_title", "q": "kw:Hashimori"}
+{"key": "J3612cc", "type": "kanji_title", "q": "kw:\"橋守\""}
+{"key": "J3612cc", "type": "kana_title", "q": "kw:\"はしもり\""}
+{"key": "J3612cc", "type": "author_english_title", "q": "kw:Yamamoto AND kw:Kakei AND kw:Bridge"}
+{"key": "J3612cc", "type": "author_subject", "q": "au:Yamamoto AND au:Kakei AND kw:haikai"}
+{"key": "J19f68b", "type": "hepburn_title", "q": "kw:Hojo AND kw:renkushu"}
+{"key": "J19f68b", "type": "hepburn_joined", "q": "kw:Hojorenkushu"}
+{"key": "J19f68b", "type": "kanji_title", "q": "kw:\"鳳城聯句集\""}
+{"key": "J19f68b", "type": "kana_title", "q": "kw:\"ほうじょうれんくしゅう\""}
+{"key": "J19f68b", "type": "author_english_title", "q": "kw:Goyozei AND kw:Tenno AND kw:Linked"}
+{"key": "J19f68b", "type": "author_subject", "q": "au:Goyozei AND au:Tenno AND kw:poetry"}
+{"key": "J01f442", "type": "hepburn_title", "q": "kw:Nezamegusa"}
+{"key": "J01f442", "type": "kanji_title", "q": "kw:\"ねさめ草\""}
+{"key": "J01f442", "type": "kana_title", "q": "kw:\"ねざめぐさ\""}
+{"key": "J01f442", "type": "literal_title", "q": "kw:Grasses AND kw:wakefulness"}
+{"key": "J01f442", "type": "hepburn_subject", "q": "kw:Nezamegusa AND kw:fiction"}
+{"key": "J303d11", "type": "hepburn_title", "q": "kw:Myorinbo AND kw:Ryoun AND kw:igi AND kw:kiroku"}
+{"key": "J303d11", "type": "kanji_title", "q": "kw:\"明淋坊了雲異義記録\""}
+{"key": "J303d11", "type": "kana_title", "q": "kw:\"みょうりんぼうりょううんいぎきろく\""}
+{"key": "J303d11", "type": "english_title", "q": "kw:Heresy AND kw:Myōrinbō AND kw:Ryōun"}
+{"key": "J303d11", "type": "literal_title", "q": "kw:heterodoxy AND kw:Myōrinbō AND kw:Ryōun"}
+{"key": "J303d11", "type": "hepburn_subject", "q": "kw:Myorinbo AND kw:Buddhism"}
+{"key": "Jddd832", "type": "hepburn_title", "q": "kw:Kasho AND kw:shakujokyo"}
+{"key": "Jddd832", "type": "hepburn_joined", "q": "kw:Kashoshakujokyo"}
+{"key": "Jddd832", "type": "kanji_title", "q": "kw:\"科訟錫杖経\""}
+{"key": "Jddd832", "type": "kana_title", "q": "kw:\"かしょうしゃくじょうきょう\""}
+{"key": "Jddd832", "type": "author_english_title", "q": "kw:Ryota AND kw:Sutra"}
+{"key": "Jddd832", "type": "author_subject", "q": "au:Ryota AND kw:Buddhism"}
+{"key": "Jddd832", "type": "artname_subject", "q": "kw:Ryotai AND kw:Buddhism"}
+{"key": "Jaa7d84", "type": "hepburn_title", "q": "kw:Shinpen AND kw:jinkoki"}
+{"key": "Jaa7d84", "type": "hepburn_joined", "q": "kw:Shinpenjinkoki"}
+{"key": "Jaa7d84", "type": "kanji_title", "q": "kw:\"新編塵劫記\""}
+{"key": "Jaa7d84", "type": "kana_title", "q": "kw:\"しんぺんじんこうき\""}
+{"key": "Jaa7d84", "type": "literal_title", "q": "kw:Newly AND kw:compiled AND kw:innumerably"}
+{"key": "Jaa7d84", "type": "hepburn_subject", "q": "kw:Shinpen AND kw:mathematics"}
+{"key": "Jb582c4", "type": "hepburn_title", "q": "kw:Teishitsushu"}
+{"key": "Jb582c4", "type": "kanji_title", "q": "kw:\"蹄疾集\""}
+{"key": "Jb582c4", "type": "kana_title", "q": "kw:\"ていしつしゅう\""}
+{"key": "Jb582c4", "type": "author_english_title", "q": "kw:Nakayama AND kw:Sanryu AND kw:Swift"}
+{"key": "Jb582c4", "type": "author_subject", "q": "au:Nakayama AND au:Sanryu AND kw:poetry"}
+{"key": "Jb582c4", "type": "artname_subject", "q": "kw:Kayoshi AND kw:poetry"}
+{"key": "J5b0a2a", "type": "hepburn_title", "q": "kw:Kinki AND kw:yoryaku AND kw:chukai"}
+{"key": "J5b0a2a", "type": "kanji_title", "q": "kw:\"金匱要略注解\""}
+{"key": "J5b0a2a", "type": "kana_title", "q": "kw:\"きんきようりゃくちゅうかい\""}
+{"key": "J5b0a2a", "type": "author_english_title", "q": "kw:Nagoya AND kw:Gen'i AND kw:Golden"}
+{"key": "J5b0a2a", "type": "author_subject", "q": "au:Nagoya AND au:Gen'i AND kw:medicine"}
+{"key": "J708b35", "type": "hepburn_title", "q": "kw:Wakukai"}
+{"key": "J708b35", "type": "kanji_title", "q": "kw:\"和句解\""}
+{"key": "J708b35", "type": "kana_title", "q": "kw:\"わくかい\""}
+{"key": "J708b35", "type": "author_english_title", "q": "kw:Matsunaga AND kw:Teitoku AND kw:Japanese"}
+{"key": "J708b35", "type": "author_subject", "q": "au:Matsunaga AND au:Teitoku AND kw:language"}
+{"key": "J7c3619", "type": "hepburn_title", "q": "kw:Usucha AND kw:chinshahon"}
+{"key": "J7c3619", "type": "hepburn_joined", "q": "kw:Usuchachinshahon"}
+{"key": "J7c3619", "type": "kanji_title", "q": "kw:\"薄茶珍写本\""}
+{"key": "J7c3619", "type": "kana_title", "q": "kw:\"うすちゃちんしゃほん\""}
+{"key": "J7c3619", "type": "english_title", "q": "kw:Rare AND kw:Manuscript AND kw:Thin"}
+{"key": "J7c3619", "type": "literal_title", "q": "kw:Rare AND kw:copied AND kw:thin"}
+{"key": "J7c3619", "type": "hepburn_subject", "q": "kw:chinshahon AND kw:tea"}
+{"key": "J08f676", "type": "hepburn_title", "q": "kw:Munewari"}
+{"key": "J08f676", "type": "kanji_title", "q": "kw:\"むねわり\""}
+{"key": "J08f676", "type": "english_title", "q": "kw:Amida's AND kw:Riven AND kw:Breast"}
+{"key": "J08f676", "type": "literal_title", "q": "kw:breast AND kw:splitting"}
+{"key": "J08f676", "type": "hepburn_subject", "q": "kw:Munewari AND kw:drama"}
+{"key": "J365903", "type": "hepburn_title", "q": "kw:Kokyo AND kw:kokumokai AND kw:kango"}
+{"key": "J365903", "type": "kanji_title", "q": "kw:\"孝経告蒙解刊誤\""}
+{"key": "J365903", "type": "kana_title", "q": "kw:\"こうきょうこくもうかいかんご\""}
+{"key": "J365903", "type": "english_title", "q": "kw:Errata AND kw:Primer AND kw:Explanation"}
+{"key": "J365903", "type": "literal_title", "q": "kw:Correction AND kw:errors AND kw:Explanation"}
+{"key": "J365903", "type": "hepburn_subject", "q": "kw:kokumokai AND kw:Confucianism"}
+{"key": "Jf1f8b9", "type": "hepburn_title", "q": "kw:Jushichi AND kw:kenpo AND kw:chu"}
+{"key": "Jf1f8b9", "type": "hepburn_joined", "q": "kw:Jushichikenpochu"}
+{"key": "Jf1f8b9", "type": "kanji_title", "q": "kw:\"十七憲法註\""}
+{"key": "Jf1f8b9", "type": "kana_title", "q": "kw:\"じゅうしちけんぽうちゅう\""}
+{"key": "Jf1f8b9", "type": "author_english_title", "q": "kw:Choon AND kw:Dokai AND kw:Constitution"}
+{"key": "Jf1f8b9", "type": "author_subject", "q": "au:Choon AND au:Dokai AND kw:law"}
+{"key": "J82d502", "type": "hepburn_title", "q": "kw:Hokekyo AND kw:wadansho"}
+{"key": "J82d502", "type": "hepburn_joined", "q": "kw:Hokekyowadansho"}
+{"key": "J82d502", "type": "kanji_title", "q": "kw:\"法華経和談抄\""}
+{"key": "J82d502", "type": "kana_title", "q": "kw:\"ほけきょうわだんしょう\""}
+{"key": "J82d502", "type": "author_english_title", "q": "kw:Nichion AND kw:Lotus"}
+{"key": "J82d502", "type": "author_subject", "q": "au:Nichion AND kw:Buddhism"}
+{"key": "J82d502", "type": "artname_subject", "q": "kw:Shinshoin AND kw:Buddhism"}
+{"key": "Jfa8155", "type": "hepburn_title", "q": "kw:Kongokai AND kw:mandara AND kw:sho"}
+{"key": "Jfa8155", "type": "kanji_title", "q": "kw:\"金剛界曼荼羅鈔\""}
+{"key": "Jfa8155", "type": "kana_title", "q": "kw:\"こんごうかいまんだらしょう\""}
+{"key": "Jfa8155", "type": "author_english_title", "q": "kw:Shinnichi AND kw:Mandala"}
+{"key": "Jfa8155", "type": "author_subject", "q": "au:Shinnichi AND kw:Buddhism"}
+{"key": "Jfa8155", "type": "artname_subject", "q": "kw:Shinjitsu AND kw:Buddhism"}
+{"key": "J78d0b0", "type": "hepburn_title", "q": "kw:Hokkucho"}
+{"key": "J78d0b0", "type": "kanji_title", "q": "kw:\"発句帳\""}
+{"key": "J78d0b0", "type": "kana_title", "q": "kw:\"ほっくちょう\""}
+{"key": "J78d0b0", "type": "literal_title", "q": "kw:Notebook AND kw:opening AND kw:verses"}
+{"key": "J78d0b0", "type": "hepburn_subject", "q": "kw:Hokkucho AND kw:haikai"}
+{"key": "J1a289c", "type": "hepburn_title", "q": "kw:Honcho AND kw:niju AND kw:fuko"}
+{"key": "J1a289c", "type": "hepburn_joined", "q": "kw:Honchonijufuko"}
+{"key": "J1a289c", "type": "kanji_title", "q": "kw:\"本朝二十不孝\""}
+{"key": "J1a289c", "type": "kana_title", "q": "kw:\"ほんちょうにじゅうふこう\""}
+{"key": "J1a289c", "type": "author_english_title", "q": "kw:Ihara AND kw:Saikaku AND kw:Twenty"}
+{"key": "J1a289c", "type": "author_subject", "q": "au:Ihara AND au:Saikaku AND kw:fiction"}
+{"key": "Je3da0c", "type": "hepburn_title", "q": "kw:Kange AND kw:taishi"}
+{"key": "Je3da0c", "type": "hepburn_joined", "q": "kw:Kangetaishi"}
+{"key": "Je3da0c", "type": "kanji_title", "q": "kw:\"勧化大旨\""}
+{"key": "Je3da0c", "type": "kana_title", "q": "kw:\"かんげたいし\""}
+{"key": "Je3da0c", "type": "author_english_title", "q": "kw:Rennyo AND kw:Main"}
+{"key": "Je3da0c", "type": "author_subject", "q": "au:Rennyo AND kw:Buddhism"}
+{"key": "Je3da0c", "type": "artname_subject", "q": "kw:Kenju AND kw:Buddhism"}
+{"key": "Jae2fde", "type": "hepburn_title", "q": "kw:Nihon AND kw:shakumyo"}
+{"key": "Jae2fde", "type": "hepburn_joined", "q": "kw:Nihonshakumyo"}
+{"key": "Jae2fde", "type": "kanji_title", "q": "kw:\"日本釈名\""}
+{"key": "Jae2fde", "type": "kana_title", "q": "kw:\"にほんしゃくみょう\""}
+{"key": "Jae2fde", "type": "author_english_title", "q": "kw:Kaibara AND kw:Ekiken AND kw:Japanese"}
+{"key": "Jae2fde", "type": "author_subject", "q": "au:Kaibara AND au:Ekiken AND kw:language"}
+{"key": "Jcb9756", "type": "hepburn_title", "q": "kw:Bussetsu AND kw:saikyo AND kw:kachu"}
+{"key": "Jcb9756", "type": "kanji_title", "q": "kw:\"仏説斎経科註\""}
+{"key": "Jcb9756", "type": "kana_title", "q": "kw:\"ぶっせつさいきょうかちゅう\""}
+{"key": "Jcb9756", "type": "author_english_title", "q": "kw:Shi AND kw:Ken AND kw:Sutra"}
+{"key": "Jcb9756", "type": "author_subject", "q": "au:Shi AND au:Ken AND kw:Buddhism"}
+{"key": "Jcb9756", "type": "artname_subject", "q": "kw:Chih-ch'ien AND kw:Buddhism"}
+{"key": "J9867f0", "type": "hepburn_title", "q": "kw:Arisoumi"}
+{"key": "J9867f0", "type": "kanji_title", "q": "kw:\"有磯海\""}
+{"key": "J9867f0", "type": "kana_title", "q": "kw:\"ありそうみ\""}
+{"key": "J9867f0", "type": "author_english_title", "q": "kw:Roka AND kw:Ariso"}
+{"key": "J9867f0", "type": "author_subject", "q": "au:Roka AND kw:haikai"}
+{"key": "J070ce6", "type": "hepburn_title", "q": "kw:Nanboku AND kw:soyo"}
+{"key": "J070ce6", "type": "hepburn_joined", "q": "kw:Nanbokusoyo"}
+{"key": "J070ce6", "type": "kanji_title", "q": "kw:\"南木惣要\""}
+{"key": "J070ce6", "type": "kana_title", "q": "kw:\"なんぼくそうよう\""}
+{"key": "J070ce6", "type": "english_title", "q": "kw:Essentials AND kw:Kusunoki AND kw:School"}
+{"key": "J070ce6", "type": "literal_title", "q": "kw:General AND kw:Essentials AND kw:Nanboku"}
+{"key": "J070ce6", "type": "hepburn_subject", "q": "kw:Nanboku AND kw:military"}
+{"key": "Ja54f16", "type": "hepburn_title", "q": "kw:Yoshitsune AND kw:jigoku AND kw:yaburi"}
+{"key": "Ja54f16", "type": "kanji_title", "q": "kw:\"義経地獄破\""}
+{"key": "Ja54f16", "type": "kana_title", "q": "kw:\"よしつねじごくやぶり\""}
+{"key": "Ja54f16", "type": "english_title", "q": "kw:Yoshitsune AND kw:Conquers AND kw:Hell"}
+{"key": "Ja54f16", "type": "literal_title", "q": "kw:Yoshitsune's AND kw:Smashing AND kw:Hell"}
+{"key": "Ja54f16", "type": "hepburn_subject", "q": "kw:Yoshitsune AND kw:drama"}
+{"key": "J3e308c", "type": "hepburn_title", "q": "kw:Tennoji"}
+{"key": "J3e308c", "type": "kanji_title", "q": "kw:\"天王寺\""}
+{"key": "J3e308c", "type": "kana_title", "q": "kw:\"てんのうじ\""}
+{"key": "J3e308c", "type": "literal_title", "q": "kw:Tennōji AND kw:Temple"}
+{"key": "J3e308c", "type": "hepburn_subject", "q": "kw:Tennoji AND kw:Buddhism"}
+{"key": "J71d992", "type": "hepburn_title", "q": "kw:Jukai AND kw:kahan"}
+{"key": "J71d992", "type": "hepburn_joined", "q": "kw:Jukaikahan"}
+{"key": "J71d992", "type": "kanji_title", "q": "kw:\"授戒家範\""}
+{"key": "J71d992", "type": "kana_title", "q": "kw:\"じゅかいけはん\""}
+{"key": "J71d992", "type": "author_english_title", "q": "kw:Kakuin AND kw:Gitei AND kw:Rules"}
+{"key": "J71d992", "type": "author_subject", "q": "au:Kakuin AND au:Gitei AND kw:Zen"}
+{"key": "Jacf0dd", "type": "hepburn_title", "q": "kw:Senkashi AND kw:shokai AND kw:taisei"}
+{"key": "Jacf0dd", "type": "kanji_title", "q": "kw:\"千家詩詳解大成\""}
+{"key": "Jacf0dd", "type": "kana_title", "q": "kw:\"せんかししょうかいたいせい\""}
+{"key": "Jacf0dd", "type": "author_english_title", "q": "kw:Utsunomiya AND kw:Ton'an AND kw:Thousand"}
+{"key": "Jacf0dd", "type": "author_subject", "q": "au:Utsunomiya AND au:Ton'an AND kw:poetry"}
+{"key": "Jc59708", "type": "hepburn_title", "q": "kw:Haikai AND kw:danbukuro"}
+{"key": "Jc59708", "type": "hepburn_joined", "q": "kw:Haikaidanbukuro"}
+{"key": "Jc59708", "type": "kanji_title", "q": "kw:\"俳諧団袋\""}
+{"key": "Jc59708", "type": "kana_title", "q": "kw:\"はいかいだんぶくろ\""}
+{"key": "Jc59708", "type": "author_english_title", "q": "kw:Hojo AND kw:Dansui AND kw:Round"}
+{"key": "Jc59708", "type": "author_subject", "q": "au:Hojo AND au:Dansui AND kw:haikai"}
+{"key": "J7a0ed1", "type": "hepburn_title", "q": "kw:Kanbun AND kw:seiso"}
+{"key": "J7a0ed1", "type": "hepburn_joined", "q": "kw:Kanbunseiso"}
+{"key": "J7a0ed1", "type": "kanji_title", "q": "kw:\"韓文正宗\""}
+{"key": "J7a0ed1", "type": "kana_title", "q": "kw:\"かんぶんせいそう\""}
+{"key": "J7a0ed1", "type": "author_english_title", "q": "kw:Kan AND kw:Yu AND kw:Prose"}
+{"key": "J7a0ed1", "type": "author_subject", "q": "au:Kan AND au:Yu AND kw:literature"}
+{"key": "J50792c", "type": "hepburn_title", "q": "kw:Kiyomizu AND kw:monogatari"}
+{"key": "J50792c", "type": "kanji_title", "q": "kw:\"清水物語\""}
+{"key": "J50792c", "type": "kana_title", "q": "kw:\"きよみずものがたり\""}
+{"key": "J50792c", "type": "author_english_title", "q": "kw:Asayama AND kw:Irin'an AND kw:Kiyomizu"}
+{"key": "J50792c", "type": "author_subject", "q": "au:Asayama AND au:Irin'an AND kw:fiction"}
+{"key": "Ja8cfab", "type": "hepburn_title", "q": "kw:Kakusho AND kw:mondo AND kw:shu"}
+{"key": "Ja8cfab", "type": "hepburn_joined", "q": "kw:Kakushomondoshu"}
+{"key": "Ja8cfab", "type": "kanji_title", "q": "kw:\"客照問答集\""}
+{"key": "Ja8cfab", "type": "kana_title", "q": "kw:\"かくしょうもんどうしゅう\""}
+{"key": "Ja8cfab", "type": "author_english_title", "q": "kw:Saigin AND kw:Guest"}
+{"key": "Ja8cfab", "type": "author_subject", "q": "au:Saigin AND kw:Buddhism"}
+{"key": "Ja8cfab", "type": "artname_subject", "q": "kw:Seigin AND kw:Buddhism"}
+{"key": "Jbc2de4", "type": "hepburn_title", "q": "kw:Entai AND kw:kigen AND kw:aki AND kw:no AND kw:nezame"}
+{"key": "Jbc2de4", "type": "kanji_title", "q": "kw:\"艶態綺言穐迺寝覚\""}
+{"key": "Jbc2de4", "type": "kana_title", "q": "kw:\"えんたいきげんあきのねざめ\""}
+{"key": "Jbc2de4", "type": "author_english_title", "q": "kw:Tamenaga AND kw:Shunsui AND kw:Autumn"}
+{"key": "Jbc2de4", "type": "author_subject", "q": "au:Tamenaga AND au:Shunsui AND kw:fiction"}
+{"key": "J443605", "type": "hepburn_title", "q": "kw:Ka AND kw:Saiho AND kw:yoketsu AND kw:ryakuchu"}
+{"key": "J443605", "type": "kanji_title", "q": "kw:\"科西方要決略註\""}
+{"key": "J443605", "type": "kana_title", "q": "kw:\"かさいほうようけつりゃくちゅう\""}
+{"key": "J443605", "type": "author_english_title", "q": "kw:Enchi AND kw:Western"}
+{"key": "J443605", "type": "author_subject", "q": "au:Enchi AND kw:Buddhism"}
+{"key": "J5e12e3", "type": "hepburn_title", "q": "kw:Kuge AND kw:kagami"}
+{"key": "J5e12e3", "type": "hepburn_joined", "q": "kw:Kugekagami"}
+{"key": "J5e12e3", "type": "kanji_title", "q": "kw:\"公家鑑\""}
+{"key": "J5e12e3", "type": "kana_title", "q": "kw:\"くげかがみ\""}
+{"key": "J5e12e3", "type": "english_title", "q": "kw:Directory AND kw:Court AND kw:Nobles"}
+{"key": "J5e12e3", "type": "literal_title", "q": "kw:Mirror AND kw:Court AND kw:Nobility"}
+{"key": "J5e12e3", "type": "hepburn_subject", "q": "kw:kagami AND kw:history"}
+{"key": "Je2eba0", "type": "hepburn_title", "q": "kw:Kenshoroku AND kw:yomon"}
+{"key": "Je2eba0", "type": "hepburn_joined", "q": "kw:Kenshorokuyomon"}
+{"key": "Je2eba0", "type": "kanji_title", "q": "kw:\"顕性録要文\""}
+{"key": "Je2eba0", "type": "kana_title", "q": "kw:\"けんしょうろくようもん\""}
+{"key": "Je2eba0", "type": "author_english_title", "q": "kw:Nissho AND kw:Essential"}
+{"key": "Je2eba0", "type": "author_subject", "q": "au:Nissho AND kw:Buddhism"}
+{"key": "J494e52", "type": "hepburn_title", "q": "kw:Karasumaru AND kw:Mitsuhiro AND kw:kashu"}
+{"key": "J494e52", "type": "kanji_title", "q": "kw:\"烏丸光広家集\""}
+{"key": "J494e52", "type": "kana_title", "q": "kw:\"からすまるみつひろかしゅう\""}
+{"key": "J494e52", "type": "author_english_title", "q": "kw:Karasumaru AND kw:Mitsuhiro AND kw:Karasumaru"}
+{"key": "J494e52", "type": "author_subject", "q": "au:Karasumaru AND au:Mitsuhiro AND kw:poetry"}
+{"key": "J98fbd3", "type": "hepburn_title", "q": "kw:Irosugihara"}
+{"key": "J98fbd3", "type": "kanji_title", "q": "kw:\"色杉原\""}
+{"key": "J98fbd3", "type": "kana_title", "q": "kw:\"いろすぎはら\""}
+{"key": "J98fbd3", "type": "author_english_title", "q": "kw:Yukin AND kw:Paper"}
+{"key": "J98fbd3", "type": "author_subject", "q": "au:Yukin AND kw:haikai"}
+{"key": "J940960", "type": "hepburn_title", "q": "kw:Urashima AND kw:Taro"}
+{"key": "J940960", "type": "hepburn_joined", "q": "kw:Urashimataro"}
+{"key": "J940960", "type": "kanji_title", "q": "kw:\"浦島太郎\""}
+{"key": "J940960", "type": "kana_title", "q": "kw:\"うらしまたろう\""}
+{"key": "J940960", "type": "english_title", "q": "kw:Tale AND kw:Urashima"}
+{"key": "J940960", "type": "literal_title", "q": "kw:Urashima AND kw:Tarō"}
+{"key": "J940960", "type": "hepburn_subject", "q": "kw:Urashima AND kw:drama"}
+{"key": "Jaf280e", "type": "hepburn_title", "q": "kw:Hoin AND kw:shiko"}
+{"key": "Jaf280e", "type": "hepburn_joined", "q": "kw:Hoinshiko"}
+{"key": "Jaf280e", "type": "kanji_title", "q": "kw:\"圃隠詩藁\""}
+{"key": "Jaf280e", "type": "kana_title", "q": "kw:\"ほいんしこう\""}
+{"key": "Jaf280e", "type": "author_english_title", "q": "kw:Tei AND kw:Mushu AND kw:P'oŭn"}
+{"key": "Jaf280e", "type": "author_subject", "q": "au:Tei AND au:Mushu AND kw:poetry"}
+{"key": "Jaf280e", "type": "artname_subject", "q": "kw:Poeun AND kw:poetry"}
+{"key": "Jdd2a1f", "type": "hepburn_title", "q": "kw:Eihei AND kw:Gen AND kw:Zenji AND kw:shingi"}
+{"key": "Jdd2a1f", "type": "kanji_title", "q": "kw:\"永平元禅師清規\""}
+{"key": "Jdd2a1f", "type": "kana_title", "q": "kw:\"えいへいげんぜんじしんぎ\""}
+{"key": "Jdd2a1f", "type": "author_english_title", "q": "kw:Dogen AND kw:Pure"}
+{"key": "Jdd2a1f", "type": "author_subject", "q": "au:Dogen AND kw:Zen"}
+{"key": "J2a7565", "type": "hepburn_title", "q": "kw:Shinso AND kw:zoho AND kw:setsuyoshu"}
+{"key": "J2a7565", "type": "kanji_title", "q": "kw:\"真草増補節用集\""}
+{"key": "J2a7565", "type": "kana_title", "q": "kw:\"しんそうぞうほせつようしゅう\""}
+{"key": "J2a7565", "type": "english_title", "q": "kw:Enlarged AND kw:Two-Script AND kw:Setsuyōshū"}
+{"key": "J2a7565", "type": "literal_title", "q": "kw:Enlarged AND kw:setsuyōshū AND kw:standard"}
+{"key": "J2a7565", "type": "hepburn_subject", "q": "kw:setsuyoshu AND kw:lexicography"}
+{"key": "Jce9e7d", "type": "hepburn_title", "q": "kw:Kamakura AND kw:shogun AND kw:kafu"}
+{"key": "Jce9e7d", "type": "kanji_title", "q": "kw:\"鎌倉将軍家譜\""}
+{"key": "Jce9e7d", "type": "kana_title", "q": "kw:\"かまくらしょうぐんかふ\""}
+{"key": "Jce9e7d", "type": "author_english_title", "q": "kw:Hayashi AND kw:Razan AND kw:Kamakura"}
+{"key": "Jce9e7d", "type": "author_subject", "q": "au:Hayashi AND au:Razan AND kw:history"}
+{"key": "J68231c", "type": "hepburn_title", "q": "kw:Naikyo AND kw:kikei AND kw:hachimyaku AND kw:shokai"}
+{"key": "J68231c", "type": "kanji_title", "q": "kw:\"内経奇経八脉詳解\""}
+{"key": "J68231c", "type": "kana_title", "q": "kw:\"ないきょうきけいはちみゃくしょうかい\""}
+{"key": "J68231c", "type": "author_english_title", "q": "kw:Okamoto AND kw:Ippo AND kw:Eight"}
+{"key": "J68231c", "type": "author_subject", "q": "au:Okamoto AND au:Ippo AND kw:medicine"}
+{"key": "J68231c", "type": "artname_subject", "q": "kw:Ipposhi AND kw:medicine"}
+{"key": "J541e1f", "type": "hepburn_title", "q": "kw:Furyu AND kw:Asukagawa"}
+{"key": "J541e1f", "type": "hepburn_joined", "q": "kw:FuryuAsukagawa"}
+{"key": "J541e1f", "type": "kanji_title", "q": "kw:\"風流飛鳥川\""}
+{"key": "J541e1f", "type": "kana_title", "q": "kw:\"ふうりゅうあすかがわ\""}
+{"key": "J541e1f", "type": "english_title", "q": "kw:Fashionable AND kw:Asuka AND kw:River"}
+{"key": "J541e1f", "type": "literal_title", "q": "kw:elegant AND kw:Asuka AND kw:River"}
+{"key": "J541e1f", "type": "hepburn_subject", "q": "kw:Asukagawa AND kw:fiction"}
+{"key": "J673a63", "type": "hepburn_title", "q": "kw:Kinka AND kw:fushi"}
+{"key": "J673a63", "type": "hepburn_joined", "q": "kw:Kinkafushi"}
+{"key": "J673a63", "type": "kanji_title", "q": "kw:\"金華府志\""}
+{"key": "J673a63", "type": "kana_title", "q": "kw:\"きんかふし\""}
+{"key": "J673a63", "type": "author_english_title", "q": "kw:Riku AND kw:Hogi AND kw:Gazetteer"}
+{"key": "J673a63", "type": "author_subject", "q": "au:Riku AND au:Hogi AND kw:geography"}
+{"key": "J3293a2", "type": "hepburn_title", "q": "kw:Koshoku AND kw:ehon AND kw:taizen"}
+{"key": "J3293a2", "type": "kanji_title", "q": "kw:\"好色絵本大全\""}
+{"key": "J3293a2", "type": "kana_title", "q": "kw:\"こうしょくえほんたいぜん\""}
+{"key": "J3293a2", "type": "english_title", "q": "kw:Great AND kw:Amorous AND kw:Picture"}
+{"key": "J3293a2", "type": "literal_title", "q": "kw:Complete AND kw:compendium AND kw:amorous"}
+{"key": "J3293a2", "type": "hepburn_subject", "q": "kw:Koshoku AND kw:fiction"}
+{"key": "J23c557", "type": "hepburn_title", "q": "kw:Seimei AND kw:tsuhen AND kw:uranai"}
+{"key": "J23c557", "type": "kanji_title", "q": "kw:\"清明通変占\""}
+{"key": "J23c557", "type": "kana_title", "q": "kw:\"せいめいつうへんうらない\""}
+{"key": "J23c557", "type": "author_english_title", "q": "kw:Kantenshi AND kw:Seimei's"}
+{"key": "J23c557", "type": "author_subject", "q": "au:Kantenshi AND kw:divination"}
+{"key": "J1633fc", "type": "hepburn_title", "q": "kw:Genji AND kw:hinagata"}
+{"key": "J1633fc", "type": "hepburn_joined", "q": "kw:Genjihinagata"}
+{"key": "J1633fc", "type": "kanji_title", "q": "kw:\"源氏ひながた\""}
+{"key": "J1633fc", "type": "kana_title", "q": "kw:\"げんじひながた\""}
+{"key": "J1633fc", "type": "author_english_title", "q": "kw:Kato AND kw:Yoshisada AND kw:Genji"}
+{"key": "J1633fc", "type": "author_subject", "q": "au:Kato AND au:Yoshisada AND kw:design"}
+{"key": "Je1e4d1", "type": "hepburn_title", "q": "kw:Honen AND kw:Shonin AND kw:hiden AND kw:onruki"}
+{"key": "Je1e4d1", "type": "kanji_title", "q": "kw:\"法然上人秘伝遠流記\""}
+{"key": "Je1e4d1", "type": "kana_title", "q": "kw:\"ほうねんしょうにんひでんおんるき\""}
+{"key": "Je1e4d1", "type": "author_english_title", "q": "kw:Gyoyo AND kw:Exile"}
+{"key": "Je1e4d1", "type": "author_subject", "q": "au:Gyoyo AND kw:Buddhism"}
+{"key": "J7c8069", "type": "hepburn_title", "q": "kw:Seizan AND kw:yawa"}
+{"key": "J7c8069", "type": "hepburn_joined", "q": "kw:Seizanyawa"}
+{"key": "J7c8069", "type": "kanji_title", "q": "kw:\"西山夜話\""}
+{"key": "J7c8069", "type": "kana_title", "q": "kw:\"せいざんやわ\""}
+{"key": "J7c8069", "type": "author_english_title", "q": "kw:Muso AND kw:Soseki AND kw:Talks"}
+{"key": "J7c8069", "type": "author_subject", "q": "au:Muso AND au:Soseki AND kw:Zen"}
+{"key": "J2f9fc5", "type": "hepburn_title", "q": "kw:Shosho AND kw:kisei AND kw:zu"}
+{"key": "J2f9fc5", "type": "hepburn_joined", "q": "kw:Shoshokiseizu"}
+{"key": "J2f9fc5", "type": "kanji_title", "q": "kw:\"諸将旗旌図\""}
+{"key": "J2f9fc5", "type": "kana_title", "q": "kw:\"しょしょうきせいず\""}
+{"key": "J2f9fc5", "type": "english_title", "q": "kw:Banners AND kw:Generals"}
+{"key": "J2f9fc5", "type": "literal_title", "q": "kw:Illustrations AND kw:banners AND kw:flags"}
+{"key": "J2f9fc5", "type": "hepburn_subject", "q": "kw:Shosho AND kw:military"}
+{"key": "Jff981a", "type": "hepburn_title", "q": "kw:Okikaze AND kw:shu"}
+{"key": "Jff981a", "type": "hepburn_joined", "q": "kw:Okikazeshu"}
+{"key": "Jff981a", "type": "kanji_title", "q": "kw:\"興風集\""}
+{"key": "Jff981a", "type": "kana_title", "q": "kw:\"おきかぜしゅう\""}
+{"key": "Jff981a", "type": "author_english_title", "q": "kw:Fujiwara AND kw:no AND kw:Okikaze AND kw:Okikaze"}
+{"key": "Jff981a", "type": "author_subject", "q": "au:Fujiwara AND au:no AND au:Okikaze AND kw:poetry"}
+{"key": "J0da757", "type": "hepburn_title", "q": "kw:Nihon AND kw:miyage"}
+{"key": "J0da757", "type": "hepburn_joined", "q": "kw:Nihonmiyage"}
+{"key": "J0da757", "type": "kanji_title", "q": "kw:\"日本土産\""}
+{"key": "J0da757", "type": "kana_title", "q": "kw:\"にほんみやげ\""}
+{"key": "J0da757", "type": "author_english_title", "q": "kw:Kiyohara AND kw:Kiyojo AND kw:Japan"}
+{"key": "J0da757", "type": "author_subject", "q": "au:Kiyohara AND au:Kiyojo AND kw:geography"}
+{"key": "Jcec0b0", "type": "hepburn_title", "q": "kw:Aoi AND kw:no AND kw:ue"}
+{"key": "Jcec0b0", "type": "hepburn_joined", "q": "kw:Aoinoue"}
+{"key": "Jcec0b0", "type": "kanji_title", "q": "kw:\"葵上\""}
+{"key": "Jcec0b0", "type": "kana_title", "q": "kw:\"あおいのうえ\""}
+{"key": "Jee7524", "type": "hepburn_title", "q": "kw:Busso AND kw:shobo AND kw:jikiden"}
+{"key": "Jee7524", "type": "kanji_title", "q": "kw:\"仏祖正法直伝\""}
+{"key": "Jee7524", "type": "kana_title", "q": "kw:\"ぶっそしょうほうじきでん\""}
+{"key": "Jee7524", "type": "author_english_title", "q": "kw:Soitsu AND kw:Direct"}
+{"key": "Jee7524", "type": "author_subject", "q": "au:Soitsu AND kw:Buddhism"}
+{"key": "Jee7524", "type": "artname_subject", "q": "kw:Zuyi AND kw:Buddhism"}
+{"key": "J4c0bd9", "type": "hepburn_title", "q": "kw:Sankyo AND kw:hyakuhachige"}
+{"key": "J4c0bd9", "type": "kanji_title", "q": "kw:\"山居百八偈\""}
+{"key": "J4c0bd9", "type": "kana_title", "q": "kw:\"さんごひゃくはちげ\""}
+{"key": "J4c0bd9", "type": "author_english_title", "q": "kw:Chigyoku AND kw:Mountain"}
+{"key": "J4c0bd9", "type": "author_subject", "q": "au:Chigyoku AND kw:Buddhism"}
+{"key": "J2adbcf", "type": "hepburn_title", "q": "kw:Genze AND kw:riyaku AND kw:wasan AND kw:sho"}
+{"key": "J2adbcf", "type": "kanji_title", "q": "kw:\"現世利益和讃抄\""}
+{"key": "J2adbcf", "type": "kana_title", "q": "kw:\"げんぜりやくわさんしょう\""}
+{"key": "J2adbcf", "type": "author_english_title", "q": "kw:Jiken AND kw:Benefits"}
+{"key": "J2adbcf", "type": "author_subject", "q": "au:Jiken AND kw:Buddhism"}
+{"key": "J2adbcf", "type": "artname_subject", "q": "kw:Tatsugen AND kw:Buddhism"}
+{"key": "J954d7b", "type": "hepburn_title", "q": "kw:Nihon AND kw:kaisan AND kw:choriku AND kw:zu"}
+{"key": "J954d7b", "type": "kanji_title", "q": "kw:\"日本海山潮陸図\""}
+{"key": "J954d7b", "type": "kana_title", "q": "kw:\"にほんかいさんちょうりくず\""}
+{"key": "J954d7b", "type": "author_english_title", "q": "kw:Ishikawa AND kw:Ryusen AND kw:Japan"}
+{"key": "J954d7b", "type": "author_subject", "q": "au:Ishikawa AND au:Ryusen AND kw:geography"}
+{"key": "J054cb1", "type": "hepburn_title", "q": "kw:Ashikari"}
+{"key": "J054cb1", "type": "kanji_title", "q": "kw:\"蘆刈\""}
+{"key": "J054cb1", "type": "kana_title", "q": "kw:\"あしかり\""}
+{"key": "J054cb1", "type": "english_title", "q": "kw:Reed AND kw:Cutter"}
+{"key": "J054cb1", "type": "literal_title", "q": "kw:Reed AND kw:cutting"}
+{"key": "J054cb1", "type": "hepburn_subject", "q": "kw:Ashikari AND kw:drama"}
+{"key": "J0d5617", "type": "hepburn_title", "q": "kw:Wakagitsune"}
+{"key": "J0d5617", "type": "kanji_title", "q": "kw:\"若狐\""}
+{"key": "J0d5617", "type": "kana_title", "q": "kw:\"わかぎつね\""}
+{"key": "J0d5617", "type": "author_english_title", "q": "kw:Tomonao AND kw:Young"}
+{"key": "J0d5617", "type": "author_subject", "q": "au:Tomonao AND kw:haikai"}
+{"key": "Jde7cfc", "type": "hepburn_title", "q": "kw:Kobai AND kw:senku"}
+{"key": "Jde7cfc", "type": "hepburn_joined", "q": "kw:Kobaisenku"}
+{"key": "Jde7cfc", "type": "kanji_title", "q": "kw:\"紅梅千句\""}
+{"key": "Jde7cfc", "type": "kana_title", "q": "kw:\"こうばいせんく\""}
+{"key": "Jde7cfc", "type": "author_english_title", "q": "kw:Matsunaga AND kw:Teitoku AND kw:Plum"}
+{"key": "Jde7cfc", "type": "author_subject", "q": "au:Matsunaga AND au:Teitoku AND kw:haikai"}
+{"key": "J56f910", "type": "hepburn_title", "q": "kw:Koeki AND kw:honzo AND kw:taisei"}
+{"key": "J56f910", "type": "hepburn_joined", "q": "kw:Koekihonzotaisei"}
+{"key": "J56f910", "type": "kanji_title", "q": "kw:\"広益本草大成\""}
+{"key": "J56f910", "type": "kana_title", "q": "kw:\"こうえきほんぞうたいせい\""}
+{"key": "J56f910", "type": "author_english_title", "q": "kw:Okamoto AND kw:Ippo AND kw:Compendium"}
+{"key": "J56f910", "type": "author_subject", "q": "au:Okamoto AND au:Ippo AND kw:medicine"}
+{"key": "J0798b3", "type": "hepburn_title", "q": "kw:Sange AND kw:monogatari"}
+{"key": "J0798b3", "type": "hepburn_joined", "q": "kw:Sangemonogatari"}
+{"key": "J0798b3", "type": "kanji_title", "q": "kw:\"さんげ物語\""}
+{"key": "J0798b3", "type": "kana_title", "q": "kw:\"さんげものがたり\""}
+{"key": "J0798b3", "type": "english_title", "q": "kw:Tales AND kw:Confession"}
+{"key": "J0798b3", "type": "literal_title", "q": "kw:Tale AND kw:confession"}
+{"key": "J0798b3", "type": "hepburn_subject", "q": "kw:monogatari AND kw:fiction"}
+{"key": "Jb4441b", "type": "hepburn_title", "q": "kw:Taikyoku AND kw:zusetsu AND kw:sho"}
+{"key": "Jb4441b", "type": "kanji_title", "q": "kw:\"太極図説鈔\""}
+{"key": "Jb4441b", "type": "kana_title", "q": "kw:\"たいきょくずせつしょう\""}
+{"key": "Jb4441b", "type": "author_english_title", "q": "kw:Rosai AND kw:Diagram"}
+{"key": "Jb4441b", "type": "author_subject", "q": "au:Rosai AND kw:Confucianism"}
+{"key": "Jb4441b", "type": "artname_subject", "q": "kw:Chosetsufu AND kw:Confucianism"}
+{"key": "J47d2fa", "type": "hepburn_title", "q": "kw:Sansai AND kw:fudosho"}
+{"key": "J47d2fa", "type": "hepburn_joined", "q": "kw:Sansaifudosho"}
+{"key": "J47d2fa", "type": "kanji_title", "q": "kw:\"三西不同鈔\""}
+{"key": "J47d2fa", "type": "kana_title", "q": "kw:\"さんさいふどうしょう\""}
+{"key": "J47d2fa", "type": "author_english_title", "q": "kw:In'yu AND kw:Differences"}
+{"key": "J47d2fa", "type": "author_subject", "q": "au:In'yu AND kw:Buddhism"}
+{"key": "J47d2fa", "type": "artname_subject", "q": "kw:Inyu AND kw:Buddhism"}
+{"key": "Jf15523", "type": "hepburn_title", "q": "kw:Rongo AND kw:shitchu AND kw:sho"}
+{"key": "Jf15523", "type": "hepburn_joined", "q": "kw:Rongoshitchusho"}
+{"key": "Jf15523", "type": "kanji_title", "q": "kw:\"論語集註抄\""}
+{"key": "Jf15523", "type": "kana_title", "q": "kw:\"ろんごしっちゅうしょう\""}
+{"key": "Jf15523", "type": "english_title", "q": "kw:Commentary AND kw:Annotations AND kw:Analects"}
+{"key": "Jf15523", "type": "literal_title", "q": "kw:Commentaries AND kw:Analects"}
+{"key": "Jf15523", "type": "hepburn_subject", "q": "kw:shitchu AND kw:Confucianism"}
+{"key": "J8ca8a9", "type": "hepburn_title", "q": "kw:Nimoshu"}
+{"key": "J8ca8a9", "type": "kanji_title", "q": "kw:\"二蒙集\""}
+{"key": "J8ca8a9", "type": "kana_title", "q": "kw:\"にもうしゅう\""}
+{"key": "J8ca8a9", "type": "author_english_title", "q": "kw:Tatsuno AND kw:Harutoki AND kw:Nimō"}
+{"key": "J8ca8a9", "type": "author_subject", "q": "au:Tatsuno AND au:Harutoki AND kw:geography"}
+{"key": "Jbaf738", "type": "hepburn_title", "q": "kw:Kikka AND kw:hyakushi"}
+{"key": "Jbaf738", "type": "hepburn_joined", "q": "kw:Kikkahyakushi"}
+{"key": "Jbaf738", "type": "kanji_title", "q": "kw:\"菊花百詩\""}
+{"key": "Jbaf738", "type": "kana_title", "q": "kw:\"きっかひゃくし\""}
+{"key": "Jbaf738", "type": "author_english_title", "q": "kw:Tozan AND kw:Junpo AND kw:Hundred"}
+{"key": "Jbaf738", "type": "author_subject", "q": "au:Tozan AND au:Junpo AND kw:poetry"}
+{"key": "J326053", "type": "hepburn_title", "q": "kw:Kongokai AND kw:rengebu AND kw:shin AND kw:nenju AND kw:giki"}
+{"key": "J326053", "type": "kanji_title", "q": "kw:\"金剛界蓮華部心念誦儀軌\""}
+{"key": "J326053", "type": "kana_title", "q": "kw:\"こんごうかいれんげぶしんねんじゅぎき\""}
+{"key": "J326053", "type": "author_english_title", "q": "kw:Eison AND kw:Realm"}
+{"key": "J326053", "type": "author_subject", "q": "au:Eison AND kw:Buddhism"}
+{"key": "J326053", "type": "artname_subject", "q": "kw:Eizon AND kw:Buddhism"}
+{"key": "J9a1c03", "type": "hepburn_title", "q": "kw:Komachi AND kw:odori"}
+{"key": "J9a1c03", "type": "hepburn_joined", "q": "kw:Komachiodori"}
+{"key": "J9a1c03", "type": "kanji_title", "q": "kw:\"小町躍\""}
+{"key": "J9a1c03", "type": "kana_title", "q": "kw:\"こまちおどり\""}
+{"key": "J9a1c03", "type": "author_english_title", "q": "kw:Nonoguchi AND kw:Ryuho AND kw:Komachi"}
+{"key": "J9a1c03", "type": "author_subject", "q": "au:Nonoguchi AND au:Ryuho AND kw:haikai"}
+{"key": "Jfa7360", "type": "hepburn_title", "q": "kw:Kegongyo AND kw:shiki"}
+{"key": "Jfa7360", "type": "hepburn_joined", "q": "kw:Kegongyoshiki"}
+{"key": "Jfa7360", "type": "kanji_title", "q": "kw:\"華厳経旨帰\""}
+{"key": "Jfa7360", "type": "kana_title", "q": "kw:\"けごんぎょうしき\""}
+{"key": "Jfa7360", "type": "author_english_title", "q": "kw:Hozo AND kw:Sutra"}
+{"key": "Jfa7360", "type": "author_subject", "q": "au:Hozo AND kw:Buddhism"}
+{"key": "Jfa7360", "type": "artname_subject", "q": "kw:Fazang AND kw:Buddhism"}
+{"key": "J731fb7", "type": "hepburn_title", "q": "kw:Shuryo AND kw:shingi"}
+{"key": "J731fb7", "type": "hepburn_joined", "q": "kw:Shuryoshingi"}
+{"key": "J731fb7", "type": "kanji_title", "q": "kw:\"衆寮箴規\""}
+{"key": "J731fb7", "type": "kana_title", "q": "kw:\"しゅりょうしんぎ\""}
+{"key": "J731fb7", "type": "author_english_title", "q": "kw:Dogen AND kw:Study"}
+{"key": "J731fb7", "type": "author_subject", "q": "au:Dogen AND kw:Zen"}
+{"key": "J68b232", "type": "hepburn_title", "q": "kw:Kawari AND kw:dojikyo"}
+{"key": "J68b232", "type": "hepburn_joined", "q": "kw:Kawaridojikyo"}
+{"key": "J68b232", "type": "kanji_title", "q": "kw:\"替童子教\""}
+{"key": "J68b232", "type": "kana_title", "q": "kw:\"かわりどうじきょう\""}
+{"key": "J68b232", "type": "english_title", "q": "kw:Version AND kw:Teachings AND kw:Children"}
+{"key": "J68b232", "type": "literal_title", "q": "kw:Altered AND kw:teachings AND kw:children"}
+{"key": "J68b232", "type": "hepburn_subject", "q": "kw:dojikyo AND kw:education"}
+{"key": "Jd50cc2", "type": "hepburn_title", "q": "kw:Hoshikuri AND kw:nannyo AND kw:ichidaiki"}
+{"key": "Jd50cc2", "type": "kanji_title", "q": "kw:\"星繰男女一代記\""}
+{"key": "Jd50cc2", "type": "kana_title", "q": "kw:\"ほしくりなんにょいちだいき\""}
+{"key": "Jd50cc2", "type": "english_title", "q": "kw:Lifetime AND kw:Fortunes AND kw:Women"}
+{"key": "Jd50cc2", "type": "literal_title", "q": "kw:Star-reckoning AND kw:lifetimes AND kw:women"}
+{"key": "Jd50cc2", "type": "hepburn_subject", "q": "kw:Hoshikuri AND kw:divination"}
+{"key": "Jeab66d", "type": "hepburn_title", "q": "kw:En AND kw:no AND kw:gyoja AND kw:ko AND kw:hossoku"}
+{"key": "Jeab66d", "type": "kanji_title", "q": "kw:\"役行者講法則\""}
+{"key": "Jeab66d", "type": "kana_title", "q": "kw:\"えんのぎょうじゃこうほっそく\""}
+{"key": "Jeab66d", "type": "author_english_title", "q": "kw:Gyojun AND kw:Ascetic"}
+{"key": "Jeab66d", "type": "author_subject", "q": "au:Gyojun AND kw:Buddhism"}
+{"key": "Jd014db", "type": "hepburn_title", "q": "kw:Ochikubo AND kw:monogatari"}
+{"key": "Jd014db", "type": "kanji_title", "q": "kw:\"落窪物語\""}
+{"key": "Jd014db", "type": "kana_title", "q": "kw:\"おちくぼものがたり\""}
+{"key": "Jd014db", "type": "english_title", "q": "kw:Tale AND kw:Lady AND kw:Ochikubo"}
+{"key": "Jd014db", "type": "literal_title", "q": "kw:Tale AND kw:sunken AND kw:room"}
+{"key": "Jd014db", "type": "hepburn_subject", "q": "kw:monogatari AND kw:fiction"}
+{"key": "Ja4ca2e", "type": "hepburn_title", "q": "kw:Kohitsu AND kw:kagami"}
+{"key": "Ja4ca2e", "type": "hepburn_joined", "q": "kw:Kohitsukagami"}
+{"key": "Ja4ca2e", "type": "kanji_title", "q": "kw:\"古筆鑑\""}
+{"key": "Ja4ca2e", "type": "kana_title", "q": "kw:\"こひつかがみ\""}
+{"key": "Ja4ca2e", "type": "author_english_title", "q": "kw:Kohitsu AND kw:Ryosa AND kw:Mirror"}
+{"key": "Ja4ca2e", "type": "author_subject", "q": "au:Kohitsu AND au:Ryosa AND kw:calligraphy"}
+{"key": "J39d61b", "type": "hepburn_title", "q": "kw:Kenreimon'in AND kw:Ukyo AND kw:no AND kw:Daibu AND kw:shu"}
+{"key": "J39d61b", "type": "kanji_title", "q": "kw:\"建礼門院右京大夫集\""}
+{"key": "J39d61b", "type": "kana_title", "q": "kw:\"けんれいもんいんうきょうのだいぶしゅう\""}
+{"key": "J39d61b", "type": "author_english_title", "q": "kw:Kenreimon'in AND kw:Ukyo AND kw:no AND kw:Daibu AND kw:Memoirs"}
+{"key": "J39d61b", "type": "author_subject", "q": "au:Kenreimon'in AND au:Ukyo AND au:no AND au:Daibu AND kw:poetry"}
+{"key": "J6236e5", "type": "hepburn_title", "q": "kw:Koshin AND kw:ryaku AND kw:engi"}
+{"key": "J6236e5", "type": "hepburn_joined", "q": "kw:Koshinryakuengi"}
+{"key": "J6236e5", "type": "kanji_title", "q": "kw:\"庚申略縁起\""}
+{"key": "J6236e5", "type": "kana_title", "q": "kw:\"こうしんりゃくえんぎ\""}
+{"key": "J6236e5", "type": "english_title", "q": "kw:Brief AND kw:History AND kw:Kōshin"}
+{"key": "J6236e5", "type": "literal_title", "q": "kw:Abridged AND kw:origin AND kw:account"}
+{"key": "J6236e5", "type": "hepburn_subject", "q": "kw:Koshin AND kw:religion"}
+{"key": "Jf94719", "type": "hepburn_title", "q": "kw:Igaku AND kw:kodan AND kw:hottanben"}
+{"key": "Jf94719", "type": "kanji_title", "q": "kw:\"医学講談発端辨\""}
+{"key": "Jf94719", "type": "kana_title", "q": "kw:\"いがくこうだんほったんべん\""}
+{"key": "Jf94719", "type": "author_english_title", "q": "kw:Okamoto AND kw:Ippo AND kw:Lectures"}
+{"key": "Jf94719", "type": "author_subject", "q": "au:Okamoto AND au:Ippo AND kw:medicine"}
+{"key": "J06fdf9", "type": "hepburn_title", "q": "kw:Yakusha AND kw:danko AND kw:bukuro"}
+{"key": "J06fdf9", "type": "kanji_title", "q": "kw:\"役者談合袋\""}
+{"key": "J06fdf9", "type": "kana_title", "q": "kw:\"やくしゃだんこうぶくろ\""}
+{"key": "J06fdf9", "type": "english_title", "q": "kw:Actors' AND kw:Consultation"}
+{"key": "J06fdf9", "type": "literal_title", "q": "kw:actors' AND kw:consultations"}
+{"key": "J06fdf9", "type": "hepburn_subject", "q": "kw:Yakusha AND kw:fiction"}
+{"key": "J464746", "type": "hepburn_title", "q": "kw:Arimayama AND kw:onsen AND kw:kokagami"}
+{"key": "J464746", "type": "kanji_title", "q": "kw:\"有馬山温泉小鑑\""}
+{"key": "J464746", "type": "kana_title", "q": "kw:\"ありまやまおんせんこかがみ\""}
+{"key": "J464746", "type": "english_title", "q": "kw:Short AND kw:Guide AND kw:Arima"}
+{"key": "J464746", "type": "literal_title", "q": "kw:Small AND kw:mirror AND kw:springs"}
+{"key": "J464746", "type": "hepburn_subject", "q": "kw:Arimayama AND kw:geography"}
+{"key": "J1d2636", "type": "hepburn_title", "q": "kw:Haikai AND kw:hashiradate"}
+{"key": "J1d2636", "type": "kanji_title", "q": "kw:\"誹諧柱立\""}
+{"key": "J1d2636", "type": "kana_title", "q": "kw:\"はいかいはしらだて\""}
+{"key": "J1d2636", "type": "author_english_title", "q": "kw:Shinjuan AND kw:Nyosen AND kw:Pillars"}
+{"key": "J1d2636", "type": "author_subject", "q": "au:Shinjuan AND au:Nyosen AND kw:haikai"}
+{"key": "J0d0850", "type": "hepburn_title", "q": "kw:Miyako AND kw:fuzoku AND kw:kagami"}
+{"key": "J0d0850", "type": "kanji_title", "q": "kw:\"都風俗鑑\""}
+{"key": "J0d0850", "type": "kana_title", "q": "kw:\"みやこふうぞくかがみ\""}
+{"key": "J0d0850", "type": "english_title", "q": "kw:Mirror AND kw:Customs AND kw:Capital"}
+{"key": "J0d0850", "type": "literal_title", "q": "kw:Mirror AND kw:manners AND kw:capital"}
+{"key": "J0d0850", "type": "hepburn_subject", "q": "kw:Miyako AND kw:fiction"}
+{"key": "Jbe019b", "type": "hepburn_title", "q": "kw:Koyomi"}
+{"key": "Jbe019b", "type": "kanji_title", "q": "kw:\"暦\""}
+{"key": "Jbe019b", "type": "kana_title", "q": "kw:\"こよみ\""}
+{"key": "Jbe019b", "type": "author_english_title", "q": "kw:Ihara AND kw:Saikaku AND kw:Calendar"}
+{"key": "Jbe019b", "type": "author_subject", "q": "au:Ihara AND au:Saikaku AND kw:drama"}
+{"key": "Jeacdf2", "type": "hepburn_title", "q": "kw:Nemonogatari"}
+{"key": "Jeacdf2", "type": "kanji_title", "q": "kw:\"寝物語\""}
+{"key": "Jeacdf2", "type": "kana_title", "q": "kw:\"ねものがたり\""}
+{"key": "Jeacdf2", "type": "author_english_title", "q": "kw:Koo AND kw:Talk"}
+{"key": "Jeacdf2", "type": "author_subject", "q": "au:Koo AND kw:haikai"}
+{"key": "Ja3b8dd", "type": "hepburn_title", "q": "kw:Hioke AND kw:no AND kw:soshi"}
+{"key": "Ja3b8dd", "type": "hepburn_joined", "q": "kw:Hiokenososhi"}
+{"key": "Ja3b8dd", "type": "kanji_title", "q": "kw:\"火おけのさうし\""}
+{"key": "Ja3b8dd", "type": "kana_title", "q": "kw:\"ひおけのそうし\""}
+{"key": "Ja3b8dd", "type": "english_title", "q": "kw:Tale AND kw:Brazier"}
+{"key": "Ja3b8dd", "type": "literal_title", "q": "kw:booklet AND kw:wooden AND kw:brazier"}
+{"key": "Ja3b8dd", "type": "hepburn_subject", "q": "kw:Hioke AND kw:fiction"}
+{"key": "Ja615f7", "type": "hepburn_title", "q": "kw:Sozanroku AND kw:shakuge"}
+{"key": "Ja615f7", "type": "hepburn_joined", "q": "kw:Sozanrokushakuge"}
+{"key": "Ja615f7", "type": "kanji_title", "q": "kw:\"曹山録釈解\""}
+{"key": "Ja615f7", "type": "kana_title", "q": "kw:\"そうざんろくしゃくげ\""}
+{"key": "Ja615f7", "type": "author_english_title", "q": "kw:Dokuseiken AND kw:Kanshi AND kw:Caoshan"}
+{"key": "Ja615f7", "type": "author_subject", "q": "au:Dokuseiken AND au:Kanshi AND kw:Zen"}
+{"key": "Jbd8c2b", "type": "hepburn_title", "q": "kw:Shinran AND kw:Shonin AND kw:goshosokushu"}
+{"key": "Jbd8c2b", "type": "kanji_title", "q": "kw:\"親鸞聖人御消息集\""}
+{"key": "Jbd8c2b", "type": "kana_title", "q": "kw:\"しんらんしょうにんごしょうそくしゅう\""}
+{"key": "Jbd8c2b", "type": "author_english_title", "q": "kw:Shinran AND kw:Letters"}
+{"key": "Jbd8c2b", "type": "author_subject", "q": "au:Shinran AND kw:Buddhism"}
+{"key": "J00f3a9", "type": "hepburn_title", "q": "kw:Nankeisho"}
+{"key": "J00f3a9", "type": "kanji_title", "q": "kw:\"難経抄\""}
+{"key": "J00f3a9", "type": "kana_title", "q": "kw:\"なんけいしょう\""}
+{"key": "J00f3a9", "type": "english_title", "q": "kw:Commentary AND kw:Classic AND kw:Difficult"}
+{"key": "J00f3a9", "type": "literal_title", "q": "kw:Classic AND kw:Difficulties"}
+{"key": "J00f3a9", "type": "hepburn_subject", "q": "kw:Nankeisho AND kw:medicine"}
+{"key": "J397836", "type": "hepburn_title", "q": "kw:Kasen AND kw:gai"}
+{"key": "J397836", "type": "hepburn_joined", "q": "kw:Kasengai"}
+{"key": "J397836", "type": "kanji_title", "q": "kw:\"歌仙貝\""}
+{"key": "J397836", "type": "kana_title", "q": "kw:\"かせんがい\""}
+{"key": "J397836", "type": "english_title", "q": "kw:Thirty-Six AND kw:Poetic AND kw:Shells"}
+{"key": "J397836", "type": "literal_title", "q": "kw:Shells AND kw:poetic AND kw:immortals"}
+{"key": "J397836", "type": "hepburn_subject", "q": "kw:Kasen AND kw:poetry"}
+{"key": "Jbb4c34", "type": "hepburn_title", "q": "kw:Daijo AND kw:taiyu AND kw:ben"}
+{"key": "Jbb4c34", "type": "hepburn_joined", "q": "kw:Daijotaiyuben"}
+{"key": "Jbb4c34", "type": "kanji_title", "q": "kw:\"大乗体用辨\""}
+{"key": "Jbb4c34", "type": "kana_title", "q": "kw:\"だいじょうたいゆうべん\""}
+{"key": "Jbb4c34", "type": "english_title", "q": "kw:Essence AND kw:Function AND kw:Mahayana"}
+{"key": "Jbb4c34", "type": "literal_title", "q": "kw:Discrimination AND kw:essence AND kw:function"}
+{"key": "Jbb4c34", "type": "hepburn_subject", "q": "kw:Daijo AND kw:Buddhism"}
+{"key": "J491e64", "type": "hepburn_title", "q": "kw:Naniwazuru AND kw:atooi"}
+{"key": "J491e64", "type": "hepburn_joined", "q": "kw:Naniwazuruatooi"}
+{"key": "J491e64", "type": "kanji_title", "q": "kw:\"難波鶴跡追\""}
+{"key": "J491e64", "type": "kana_title", "q": "kw:\"なにわづるあとおい\""}
+{"key": "J491e64", "type": "author_english_title", "q": "kw:Rosetsu AND kw:Crane"}
+{"key": "J491e64", "type": "author_subject", "q": "au:Rosetsu AND kw:geography"}
+{"key": "Jed2b05", "type": "hepburn_title", "q": "kw:Manzan AND kw:Osho AND kw:Torin AND kw:goroku"}
+{"key": "Jed2b05", "type": "kanji_title", "q": "kw:\"卍山和尚東林語録\""}
+{"key": "Jed2b05", "type": "kana_title", "q": "kw:\"まんざんおしょうとうりんごろく\""}
+{"key": "Jed2b05", "type": "author_english_title", "q": "kw:Manzan AND kw:Dohaku AND kw:Tōrin"}
+{"key": "Jed2b05", "type": "author_subject", "q": "au:Manzan AND au:Dohaku AND kw:Zen"}
+{"key": "Ja0f378", "type": "hepburn_title", "q": "kw:Kobun AND kw:shinpo AND kw:kaden AND kw:jushu"}
+{"key": "Ja0f378", "type": "kanji_title", "q": "kw:\"古文真宝家伝受集／附弟子職\""}
+{"key": "Ja0f378", "type": "kana_title", "q": "kw:\"こぶんしんぽうかでんじゅしゅうつけたりでししょく\""}
+{"key": "Ja0f378", "type": "author_english_title", "q": "kw:Ryoten AND kw:True"}
+{"key": "Ja0f378", "type": "author_subject", "q": "au:Ryoten AND kw:poetry"}
+{"key": "J2e619c", "type": "hepburn_title", "q": "kw:Shokan AND kw:rikusho"}
+{"key": "J2e619c", "type": "hepburn_joined", "q": "kw:Shokanrikusho"}
+{"key": "J2e619c", "type": "kanji_title", "q": "kw:\"傷寒六書\""}
+{"key": "J2e619c", "type": "kana_title", "q": "kw:\"しょうかんりくしょ\""}
+{"key": "J2e619c", "type": "author_english_title", "q": "kw:To AND kw:Ka AND kw:Cold"}
+{"key": "J2e619c", "type": "author_subject", "q": "au:To AND au:Ka AND kw:medicine"}
+{"key": "J58b55e", "type": "hepburn_title", "q": "kw:Yu AND kw:kurenai"}
+{"key": "J58b55e", "type": "hepburn_joined", "q": "kw:Yukurenai"}
+{"key": "J58b55e", "type": "kanji_title", "q": "kw:\"夕くれなゐ\""}
+{"key": "J58b55e", "type": "kana_title", "q": "kw:\"ゆうくれない\""}
+{"key": "J58b55e", "type": "author_english_title", "q": "kw:Chowa AND kw:Crimson"}
+{"key": "J58b55e", "type": "author_subject", "q": "au:Chowa AND kw:haikai"}
+{"key": "J7dc96f", "type": "hepburn_title", "q": "kw:Shoko AND kw:fushi"}
+{"key": "J7dc96f", "type": "hepburn_joined", "q": "kw:Shokofushi"}
+{"key": "J7dc96f", "type": "kanji_title", "q": "kw:\"紹興府志\""}
+{"key": "J7dc96f", "type": "kana_title", "q": "kw:\"しょうこうふし\""}
+{"key": "J7dc96f", "type": "author_english_title", "q": "kw:Cho AND kw:San'i AND kw:Shaoxing"}
+{"key": "J7dc96f", "type": "author_subject", "q": "au:Cho AND au:San'i AND kw:geography"}
+{"key": "J030874", "type": "hepburn_title", "q": "kw:Hochu AND kw:biyo AND kw:Wamyo AND kw:honzo"}
+{"key": "J030874", "type": "kanji_title", "q": "kw:\"庖厨備用倭名本草\""}
+{"key": "J030874", "type": "kana_title", "q": "kw:\"ほうちゅうびようわみょうほんぞう\""}
+{"key": "J030874", "type": "author_english_title", "q": "kw:Mukai AND kw:Gensho AND kw:Japanese"}
+{"key": "J030874", "type": "author_subject", "q": "au:Mukai AND au:Gensho AND kw:medicine"}
+{"key": "J18b733", "type": "hepburn_title", "q": "kw:Tendai AND kw:enshu AND kw:shikyo AND kw:goji AND kw:Tsuganedera AND kw:myomoku"}
+{"key": "J18b733", "type": "kanji_title", "q": "kw:\"天台円宗四教五時津金寺名目\""}
+{"key": "J18b733", "type": "kana_title", "q": "kw:\"てんだいえんじゅうしきょうごじつがねでらみょうもく\""}
+{"key": "J18b733", "type": "author_english_title", "q": "kw:Sonshun AND kw:Tendai"}
+{"key": "J18b733", "type": "author_subject", "q": "au:Sonshun AND kw:Buddhism"}
+{"key": "Jf2be48", "type": "hepburn_title", "q": "kw:Konogorogusa"}
+{"key": "Jf2be48", "type": "kanji_title", "q": "kw:\"このごろ草\""}
+{"key": "Jf2be48", "type": "kana_title", "q": "kw:\"このごろぐさ\""}
+{"key": "Jf2be48", "type": "author_english_title", "q": "kw:Hishikawa AND kw:Moronobu AND kw:Days"}
+{"key": "Jf2be48", "type": "author_subject", "q": "au:Hishikawa AND au:Moronobu AND kw:art"}
+{"key": "J660553", "type": "hepburn_title", "q": "kw:Nakabumi AND kw:shu"}
+{"key": "J660553", "type": "hepburn_joined", "q": "kw:Nakabumishu"}
+{"key": "J660553", "type": "kanji_title", "q": "kw:\"仲文集\""}
+{"key": "J660553", "type": "kana_title", "q": "kw:\"なかぶみしゅう\""}
+{"key": "J660553", "type": "author_english_title", "q": "kw:Fujiwara AND kw:no AND kw:Nakafumi AND kw:Nakafumi"}
+{"key": "J660553", "type": "author_subject", "q": "au:Fujiwara AND au:no AND au:Nakafumi AND kw:poetry"}
+{"key": "J38382e", "type": "hepburn_title", "q": "kw:Fujito"}
+{"key": "J38382e", "type": "kanji_title", "q": "kw:\"藤戸\""}
+{"key": "J38382e", "type": "kana_title", "q": "kw:\"ふじと\""}
+{"key": "J38382e", "type": "literal_title", "q": "kw:Fujito AND kw:Wisteria AND kw:Strait"}
+{"key": "J38382e", "type": "hepburn_subject", "q": "kw:Fujito AND kw:drama"}
+{"key": "Jf25b52", "type": "hepburn_title", "q": "kw:Yugyo AND kw:yanagi"}
+{"key": "Jf25b52", "type": "hepburn_joined", "q": "kw:Yugyoyanagi"}
+{"key": "Jf25b52", "type": "kanji_title", "q": "kw:\"遊行柳\""}
+{"key": "Jf25b52", "type": "kana_title", "q": "kw:\"ゆぎょうやなぎ\""}
+{"key": "Jf25b52", "type": "english_title", "q": "kw:Priest AND kw:Willow"}
+{"key": "Jf25b52", "type": "literal_title", "q": "kw:Wandering AND kw:Priest AND kw:Willow"}
+{"key": "Jf25b52", "type": "hepburn_subject", "q": "kw:yanagi AND kw:drama"}
+{"key": "J5e002d", "type": "hepburn_title", "q": "kw:Ryogon AND kw:ryakusho AND kw:engi"}
+{"key": "J5e002d", "type": "kanji_title", "q": "kw:\"楞厳略疏縁起\""}
+{"key": "J5e002d", "type": "kana_title", "q": "kw:\"りょうごんりゃくしょえんぎ\""}
+{"key": "J5e002d", "type": "author_english_title", "q": "kw:Genken AND kw:Brief"}
+{"key": "J5e002d", "type": "author_subject", "q": "au:Genken AND kw:Buddhism"}
+{"key": "J5e002d", "type": "artname_subject", "q": "kw:Yuanxian AND kw:Buddhism"}
+{"key": "J19fb7c", "type": "hepburn_title", "q": "kw:Ukiyo AND kw:monogatari"}
+{"key": "J19fb7c", "type": "hepburn_joined", "q": "kw:Ukiyomonogatari"}
+{"key": "J19fb7c", "type": "kanji_title", "q": "kw:\"浮世物語\""}
+{"key": "J19fb7c", "type": "kana_title", "q": "kw:\"うきよものがたり\""}
+{"key": "J19fb7c", "type": "author_english_title", "q": "kw:Asai AND kw:Ryoi AND kw:Floating"}
+{"key": "J19fb7c", "type": "author_subject", "q": "au:Asai AND au:Ryoi AND kw:fiction"}
+{"key": "J816297", "type": "hepburn_title", "q": "kw:San'in AND kw:kyokuitsu AND kw:byosho AND kw:horon"}
+{"key": "J816297", "type": "kanji_title", "q": "kw:\"三因極一病証方論\""}
+{"key": "J816297", "type": "kana_title", "q": "kw:\"さんいんきょくいつびょうしょうほうろん\""}
+{"key": "J816297", "type": "author_english_title", "q": "kw:Chin AND kw:Gen AND kw:Three"}
+{"key": "J816297", "type": "author_subject", "q": "au:Chin AND au:Gen AND kw:medicine"}
+{"key": "Jf820a3", "type": "hepburn_title", "q": "kw:Hekigan AND kw:sho"}
+{"key": "Jf820a3", "type": "hepburn_joined", "q": "kw:Hekigansho"}
+{"key": "Jf820a3", "type": "kanji_title", "q": "kw:\"碧巌鈔\""}
+{"key": "Jf820a3", "type": "kana_title", "q": "kw:\"へきがんしょう\""}
+{"key": "Jf820a3", "type": "english_title", "q": "kw:Commentary AND kw:Blue AND kw:Cliff"}
+{"key": "Jf820a3", "type": "literal_title", "q": "kw:Blue AND kw:Cliff"}
+{"key": "Jf820a3", "type": "hepburn_subject", "q": "kw:Hekigan AND kw:Zen"}
+{"key": "J242ac7", "type": "hepburn_title", "q": "kw:Fuso AND kw:sanpu"}
+{"key": "J242ac7", "type": "hepburn_joined", "q": "kw:Fusosanpu"}
+{"key": "J242ac7", "type": "kanji_title", "q": "kw:\"扶桑三賦\""}
+{"key": "J242ac7", "type": "kana_title", "q": "kw:\"ふそうさんぷ\""}
+{"key": "J242ac7", "type": "author_english_title", "q": "kw:Somei AND kw:Three"}
+{"key": "J242ac7", "type": "author_subject", "q": "au:Somei AND kw:poetry"}
+{"key": "J7c5c0d", "type": "hepburn_title", "q": "kw:Ko AND kw:chogo AND kw:ho"}
+{"key": "J7c5c0d", "type": "hepburn_joined", "q": "kw:Kochogoho"}
+{"key": "J7c5c0d", "type": "kanji_title", "q": "kw:\"香調合法\""}
+{"key": "J7c5c0d", "type": "kana_title", "q": "kw:\"こうちょうごうほう\""}
+{"key": "J7c5c0d", "type": "english_title", "q": "kw:Methods AND kw:Incense AND kw:Blending"}
+{"key": "J7c5c0d", "type": "literal_title", "q": "kw:Methods AND kw:blending AND kw:incense"}
+{"key": "J7c5c0d", "type": "hepburn_subject", "q": "kw:chogo AND kw:incense"}
+{"key": "J3a0113", "type": "hepburn_title", "q": "kw:Naniwa AND kw:miyage"}
+{"key": "J3a0113", "type": "hepburn_joined", "q": "kw:Naniwamiyage"}
+{"key": "J3a0113", "type": "kanji_title", "q": "kw:\"難波みやけ\""}
+{"key": "J3a0113", "type": "kana_title", "q": "kw:\"なにわみやげ\""}
+{"key": "J3a0113", "type": "author_english_title", "q": "kw:Seichikuso AND kw:Kikushi AND kw:Naniwa"}
+{"key": "J3a0113", "type": "author_subject", "q": "au:Seichikuso AND au:Kikushi AND kw:haikai"}
+{"key": "Jcdab98", "type": "hepburn_title", "q": "kw:Zenmon AND kw:shososhi AND kw:geju"}
+{"key": "Jcdab98", "type": "kanji_title", "q": "kw:\"禅門諸祖師偈頌\""}
+{"key": "Jcdab98", "type": "kana_title", "q": "kw:\"ぜんもんしょそしげじゅ\""}
+{"key": "Jcdab98", "type": "author_english_title", "q": "kw:Shisho AND kw:Chan"}
+{"key": "Jcdab98", "type": "author_subject", "q": "au:Shisho AND kw:Zen"}
+{"key": "Jcdab98", "type": "artname_subject", "q": "kw:Zisheng AND kw:Zen"}
+{"key": "J4594d9", "type": "hepburn_title", "q": "kw:Hekiganshu AND kw:sho"}
+{"key": "J4594d9", "type": "hepburn_joined", "q": "kw:Hekiganshusho"}
+{"key": "J4594d9", "type": "kanji_title", "q": "kw:\"碧巌集鈔\""}
+{"key": "J4594d9", "type": "kana_title", "q": "kw:\"へきがんしゅうしょう\""}
+{"key": "J4594d9", "type": "english_title", "q": "kw:Commentary AND kw:Blue AND kw:Cliff"}
+{"key": "J4594d9", "type": "literal_title", "q": "kw:Blue AND kw:Cliff"}
+{"key": "J4594d9", "type": "hepburn_subject", "q": "kw:Hekiganshu AND kw:Zen"}
+{"key": "Jef8135", "type": "hepburn_title", "q": "kw:Zekkai AND kw:osho AND kw:goroku"}
+{"key": "Jef8135", "type": "hepburn_joined", "q": "kw:Zekkaioshogoroku"}
+{"key": "Jef8135", "type": "kanji_title", "q": "kw:\"絶海和尚語録\""}
+{"key": "Jef8135", "type": "kana_title", "q": "kw:\"ぜっかいおしょうごろく\""}
+{"key": "Jef8135", "type": "author_english_title", "q": "kw:Zekkai AND kw:Chushin AND kw:Zekkai"}
+{"key": "Jef8135", "type": "author_subject", "q": "au:Zekkai AND au:Chushin AND kw:Zen"}
+{"key": "J85fec9", "type": "hepburn_title", "q": "kw:Kasensho"}
+{"key": "J85fec9", "type": "kanji_title", "q": "kw:\"歌仙抄\""}
+{"key": "J85fec9", "type": "kana_title", "q": "kw:\"かせんしょう\""}
+{"key": "J85fec9", "type": "author_english_title", "q": "kw:Shimokobe AND kw:Choryu AND kw:Poetic"}
+{"key": "J85fec9", "type": "author_subject", "q": "au:Shimokobe AND au:Choryu AND kw:poetry"}
+{"key": "J016963", "type": "hepburn_title", "q": "kw:Sumidagawa AND kw:monogatari"}
+{"key": "J016963", "type": "kanji_title", "q": "kw:\"角田川物かたり\""}
+{"key": "J016963", "type": "kana_title", "q": "kw:\"すみだがわものがたり\""}
+{"key": "J016963", "type": "english_title", "q": "kw:Tale AND kw:Sumida AND kw:River"}
+{"key": "J016963", "type": "hepburn_subject", "q": "kw:Sumidagawa AND kw:fiction"}
+{"key": "J092767", "type": "hepburn_title", "q": "kw:Ju AND kw:Butsu AND kw:wakumon"}
+{"key": "J092767", "type": "hepburn_joined", "q": "kw:Jubutsuwakumon"}
+{"key": "J092767", "type": "kanji_title", "q": "kw:\"儒仏或問\""}
+{"key": "J092767", "type": "kana_title", "q": "kw:\"じゅぶつわくもん\""}
+{"key": "J092767", "type": "english_title", "q": "kw:Questions AND kw:Answers AND kw:Confucianism"}
+{"key": "J092767", "type": "literal_title", "q": "kw:Questions AND kw:someone AND kw:asked"}
+{"key": "J092767", "type": "hepburn_subject", "q": "kw:wakumon AND kw:Confucianism"}
+{"key": "J1bb295", "type": "hepburn_title", "q": "kw:Gofuku AND kw:kyuzoku AND kw:zu"}
+{"key": "J1bb295", "type": "hepburn_joined", "q": "kw:Gofukukyuzokuzu"}
+{"key": "J1bb295", "type": "kanji_title", "q": "kw:\"五服九族図\""}
+{"key": "J1bb295", "type": "kana_title", "q": "kw:\"ごふくきゅうぞくず\""}
+{"key": "J1bb295", "type": "author_english_title", "q": "kw:Hayashi AND kw:Razan AND kw:Mourning"}
+{"key": "J1bb295", "type": "author_subject", "q": "au:Hayashi AND au:Razan AND kw:law"}
+{"key": "J0cf33f", "type": "hepburn_title", "q": "kw:Shinpen AND kw:sanki"}
+{"key": "J0cf33f", "type": "hepburn_joined", "q": "kw:Shinpensanki"}
+{"key": "J0cf33f", "type": "kanji_title", "q": "kw:\"しんへんさん記\""}
+{"key": "J0cf33f", "type": "kana_title", "q": "kw:\"しんぺんさんき\""}
+{"key": "J0cf33f", "type": "author_english_title", "q": "kw:Momokawa AND kw:Jihei AND kw:Calculation"}
+{"key": "J0cf33f", "type": "author_subject", "q": "au:Momokawa AND au:Jihei AND kw:mathematics"}
+{"key": "J1917da", "type": "hepburn_title", "q": "kw:Boshin AND kw:shigo"}
+{"key": "J1917da", "type": "hepburn_joined", "q": "kw:Boshinshigo"}
+{"key": "J1917da", "type": "kanji_title", "q": "kw:\"戊辰試毫\""}
+{"key": "J1917da", "type": "kana_title", "q": "kw:\"ぼしんしごう\""}
+{"key": "J1917da", "type": "author_english_title", "q": "kw:Okanishi AND kw:Ichu AND kw:Year"}
+{"key": "J1917da", "type": "author_subject", "q": "au:Okanishi AND au:Ichu AND kw:haikai"}
+{"key": "Jdc6a61", "type": "hepburn_title", "q": "kw:Manbyo AND kw:sen'yoshu"}
+{"key": "Jdc6a61", "type": "hepburn_joined", "q": "kw:Manbyosenyoshu"}
+{"key": "Jdc6a61", "type": "kanji_title", "q": "kw:\"万病専用集\""}
+{"key": "Jdc6a61", "type": "kana_title", "q": "kw:\"まんびょうせんようしゅう\""}
+{"key": "Jdc6a61", "type": "author_english_title", "q": "kw:Nagata AND kw:Tokuhon AND kw:Diseases"}
+{"key": "Jdc6a61", "type": "author_subject", "q": "au:Nagata AND au:Tokuhon AND kw:medicine"}
+{"key": "J6c9b77", "type": "hepburn_title", "q": "kw:Haikai AND kw:shichibushu"}
+{"key": "J6c9b77", "type": "kanji_title", "q": "kw:\"俳諧七部集\""}
+{"key": "J6c9b77", "type": "kana_title", "q": "kw:\"はいかいしちぶしゅう\""}
+{"key": "J6c9b77", "type": "author_english_title", "q": "kw:Sakuma AND kw:Ryukyo AND kw:Seven"}
+{"key": "J6c9b77", "type": "author_subject", "q": "au:Sakuma AND au:Ryukyo AND kw:haikai"}
+{"key": "Jeaff70", "type": "hepburn_title", "q": "kw:Kogon AND kw:joki"}
+{"key": "Jeaff70", "type": "hepburn_joined", "q": "kw:Kogonjoki"}
+{"key": "Jeaff70", "type": "kanji_title", "q": "kw:\"光厳場記\""}
+{"key": "Jeaff70", "type": "kana_title", "q": "kw:\"こうごんじょうき\""}
+{"key": "Jeaff70", "type": "author_english_title", "q": "kw:Unsho AND kw:Kōgon"}
+{"key": "Jeaff70", "type": "author_subject", "q": "au:Unsho AND kw:Buddhism"}
+{"key": "Jeaff70", "type": "artname_subject", "q": "kw:Deizen AND kw:Buddhism"}
+{"key": "J2f4189", "type": "hepburn_title", "q": "kw:Kundaikan AND kw:sochoki"}
+{"key": "J2f4189", "type": "hepburn_joined", "q": "kw:Kundaikansochoki"}
+{"key": "J2f4189", "type": "kanji_title", "q": "kw:\"君台観左右帳記\""}
+{"key": "J2f4189", "type": "kana_title", "q": "kw:\"くんだいかんそうちょうき\""}
+{"key": "J2f4189", "type": "author_english_title", "q": "kw:Noami AND kw:Shogun's"}
+{"key": "J2f4189", "type": "author_subject", "q": "au:Noami AND kw:art"}
+{"key": "J2f4189", "type": "artname_subject", "q": "kw:Soami AND kw:art"}
+{"key": "Jc79461", "type": "hepburn_title", "q": "kw:Ikkyu AND kw:banashi"}
+{"key": "Jc79461", "type": "hepburn_joined", "q": "kw:Ikkyubanashi"}
+{"key": "Jc79461", "type": "kanji_title", "q": "kw:\"一休ばなし\""}
+{"key": "Jc79461", "type": "kana_title", "q": "kw:\"いっきゅうばなし\""}
+{"key": "Jc79461", "type": "english_title", "q": "kw:Tales AND kw:Ikkyū"}
+{"key": "Jc79461", "type": "hepburn_subject", "q": "kw:banashi AND kw:fiction"}
+{"key": "J7a1ebb", "type": "hepburn_title", "q": "kw:Fuso AND kw:shukaku"}
+{"key": "J7a1ebb", "type": "hepburn_joined", "q": "kw:Fusoshukaku"}
+{"key": "J7a1ebb", "type": "kanji_title", "q": "kw:\"扶桑宗格\""}
+{"key": "J7a1ebb", "type": "kana_title", "q": "kw:\"ふそうしゅうかく\""}
+{"key": "J7a1ebb", "type": "author_english_title", "q": "kw:Joyo AND kw:Japanese"}
+{"key": "J7a1ebb", "type": "author_subject", "q": "au:Joyo AND kw:Buddhism"}
+{"key": "Jf8024b", "type": "hepburn_title", "q": "kw:Ojo AND kw:koshiki"}
+{"key": "Jf8024b", "type": "hepburn_joined", "q": "kw:Ojokoshiki"}
+{"key": "Jf8024b", "type": "kanji_title", "q": "kw:\"往生講式\""}
+{"key": "Jf8024b", "type": "kana_title", "q": "kw:\"おうじょうこうしき\""}
+{"key": "Jf8024b", "type": "author_english_title", "q": "kw:Eikan AND kw:Rebirth"}
+{"key": "Jf8024b", "type": "author_subject", "q": "au:Eikan AND kw:Buddhism"}
+{"key": "Jf8024b", "type": "artname_subject", "q": "kw:Yokan AND kw:Buddhism"}
+{"key": "Jd1a501", "type": "hepburn_title", "q": "kw:Kana AND kw:seiri"}
+{"key": "Jd1a501", "type": "hepburn_joined", "q": "kw:Kanaseiri"}
+{"key": "Jd1a501", "type": "kanji_title", "q": "kw:\"仮名性理\""}
+{"key": "Jd1a501", "type": "kana_title", "q": "kw:\"かなせいり\""}
+{"key": "Jd1a501", "type": "author_english_title", "q": "kw:Fujiwara AND kw:Seika AND kw:Nature"}
+{"key": "Jd1a501", "type": "author_subject", "q": "au:Fujiwara AND au:Seika AND kw:Confucianism"}
+{"key": "J6579b9", "type": "hepburn_title", "q": "kw:Kobun AND kw:shinpo AND kw:koshu AND kw:gokai AND kw:hyorin"}
+{"key": "J6579b9", "type": "kanji_title", "q": "kw:\"古文真宝後集合解評林\""}
+{"key": "J6579b9", "type": "kana_title", "q": "kw:\"こぶんしんぽうこうしゅうごうかいひょうりん\""}
+{"key": "J6579b9", "type": "author_english_title", "q": "kw:Mori AND kw:Teisai AND kw:True"}
+{"key": "J6579b9", "type": "author_subject", "q": "au:Mori AND au:Teisai AND kw:literature"}
+{"key": "J10ee7c", "type": "hepburn_title", "q": "kw:Waka AND kw:dairin AND kw:sho"}
+{"key": "J10ee7c", "type": "hepburn_joined", "q": "kw:Wakadairinsho"}
+{"key": "J10ee7c", "type": "kanji_title", "q": "kw:\"和歌題林抄\""}
+{"key": "J10ee7c", "type": "kana_title", "q": "kw:\"わかだいりんしょう\""}
+{"key": "J10ee7c", "type": "author_english_title", "q": "kw:Ichijo AND kw:Kaneyoshi AND kw:Topics"}
+{"key": "J10ee7c", "type": "author_subject", "q": "au:Ichijo AND au:Kaneyoshi AND kw:poetry"}
+{"key": "J10ee7c", "type": "artname_subject", "q": "kw:Kanera AND kw:poetry"}
+{"key": "Je38a67", "type": "hepburn_title", "q": "kw:Zoho AND kw:dai AND kw:setsuyoshu"}
+{"key": "Je38a67", "type": "kanji_title", "q": "kw:\"増補大節用集\""}
+{"key": "Je38a67", "type": "kana_title", "q": "kw:\"ぞうほだいせつようしゅう\""}
+{"key": "Je38a67", "type": "english_title", "q": "kw:Enlarged AND kw:Great AND kw:Setsuyōshū"}
+{"key": "Je38a67", "type": "literal_title", "q": "kw:Enlarged AND kw:great AND kw:everyday"}
+{"key": "Je38a67", "type": "hepburn_subject", "q": "kw:setsuyoshu AND kw:language"}
+{"key": "Je82787", "type": "hepburn_title", "q": "kw:Jinno AND kw:daido AND kw:hongi"}
+{"key": "Je82787", "type": "hepburn_joined", "q": "kw:Jinnodaidohongi"}
+{"key": "Je82787", "type": "kanji_title", "q": "kw:\"神皇大道本紀\""}
+{"key": "Je82787", "type": "kana_title", "q": "kw:\"じんのうだいどうほんぎ\""}
+{"key": "Je82787", "type": "author_english_title", "q": "kw:Enami AND kw:Mitsunari AND kw:Great"}
+{"key": "Je82787", "type": "author_subject", "q": "au:Enami AND au:Mitsunari AND kw:Shinto"}
+{"key": "Jc6529d", "type": "hepburn_title", "q": "kw:Zashiki AND kw:banashi"}
+{"key": "Jc6529d", "type": "hepburn_joined", "q": "kw:Zashikibanashi"}
+{"key": "Jc6529d", "type": "kanji_title", "q": "kw:\"座敷ばなし\""}
+{"key": "Jc6529d", "type": "kana_title", "q": "kw:\"ざしきばなし\""}
+{"key": "Jc6529d", "type": "author_english_title", "q": "kw:Yashoku AND kw:Jibun AND kw:Parlor"}
+{"key": "Jc6529d", "type": "author_subject", "q": "au:Yashoku AND au:Jibun AND kw:fiction"}
+{"key": "J0c2f9a", "type": "hepburn_title", "q": "kw:Keisei AND kw:ranjatai"}
+{"key": "J0c2f9a", "type": "hepburn_joined", "q": "kw:Keiseiranjatai"}
+{"key": "J0c2f9a", "type": "kanji_title", "q": "kw:\"けいせい蘭麝躰\""}
+{"key": "J0c2f9a", "type": "kana_title", "q": "kw:\"けいせいらんじゃたい\""}
+{"key": "J0c2f9a", "type": "english_title", "q": "kw:Courtesan AND kw:Ranjatai"}
+{"key": "J0c2f9a", "type": "literal_title", "q": "kw:courtesan AND kw:Ranjatai AND kw:incense"}
+{"key": "J0c2f9a", "type": "hepburn_subject", "q": "kw:ranjatai AND kw:drama"}
+{"key": "J20390c", "type": "hepburn_title", "q": "kw:Shido AND kw:gyoyo AND kw:narabini AND kw:inzu"}
+{"key": "J20390c", "type": "kanji_title", "q": "kw:\"四度行用并印図\""}
+{"key": "J20390c", "type": "kana_title", "q": "kw:\"しどぎょうゆうならびにいんず\""}
+{"key": "J20390c", "type": "english_title", "q": "kw:Manual AND kw:Four AND kw:Preliminary"}
+{"key": "J20390c", "type": "literal_title", "q": "kw:Procedures AND kw:fourfold AND kw:practice"}
+{"key": "J20390c", "type": "hepburn_subject", "q": "kw:narabini AND kw:Buddhism"}
+{"key": "Jf981a3", "type": "hepburn_title", "q": "kw:Fugengyo AND kw:ki"}
+{"key": "Jf981a3", "type": "hepburn_joined", "q": "kw:Fugengyoki"}
+{"key": "Jf981a3", "type": "kanji_title", "q": "kw:\"普賢経記\""}
+{"key": "Jf981a3", "type": "kana_title", "q": "kw:\"ふげんぎょうき\""}
+{"key": "Jf981a3", "type": "author_english_title", "q": "kw:Enchin AND kw:Sutra"}
+{"key": "Jf981a3", "type": "author_subject", "q": "au:Enchin AND kw:Buddhism"}
+{"key": "J6edd09", "type": "hepburn_title", "q": "kw:Nasuno AND kw:no AND kw:ikon"}
+{"key": "J6edd09", "type": "hepburn_joined", "q": "kw:Nasunonoikon"}
+{"key": "J6edd09", "type": "kanji_title", "q": "kw:\"なすのゝいこん\""}
+{"key": "J6edd09", "type": "kana_title", "q": "kw:\"なすののいこん\""}
+{"key": "J6edd09", "type": "english_title", "q": "kw:Grudge AND kw:Nasuno"}
+{"key": "J6edd09", "type": "literal_title", "q": "kw:grudge AND kw:Nasu AND kw:Moor"}
+{"key": "J6edd09", "type": "hepburn_subject", "q": "kw:Nasuno AND kw:drama"}
+{"key": "J05db73", "type": "hepburn_title", "q": "kw:Sankashu"}
+{"key": "J05db73", "type": "kanji_title", "q": "kw:\"山家集\""}
+{"key": "J05db73", "type": "kana_title", "q": "kw:\"さんかしゅう\""}
+{"key": "J05db73", "type": "author_english_title", "q": "kw:Saigyo AND kw:Mountain"}
+{"key": "J05db73", "type": "author_subject", "q": "au:Saigyo AND kw:poetry"}
+{"key": "J05db73", "type": "artname_subject", "q": "kw:En'i AND kw:poetry"}
+{"key": "Jaec9ac", "type": "hepburn_title", "q": "kw:Taikoki"}
+{"key": "Jaec9ac", "type": "kanji_title", "q": "kw:\"太閤記\""}
+{"key": "Jaec9ac", "type": "kana_title", "q": "kw:\"たいこうき\""}
+{"key": "Jaec9ac", "type": "english_title", "q": "kw:Chronicle AND kw:Taikō"}
+{"key": "Jaec9ac", "type": "hepburn_subject", "q": "kw:Taikoki AND kw:drama"}
+{"key": "J92cca6", "type": "hepburn_title", "q": "kw:Tendai AND kw:bosatsukai AND kw:sho AND kw:junsho AND kw:ki"}
+{"key": "J92cca6", "type": "kanji_title", "q": "kw:\"天台菩薩戒疏順正記\""}
+{"key": "J92cca6", "type": "kana_title", "q": "kw:\"てんだいぼさつかいしょじゅんしょうき\""}
+{"key": "J92cca6", "type": "author_english_title", "q": "kw:Jisen AND kw:Commentary"}
+{"key": "J92cca6", "type": "author_subject", "q": "au:Jisen AND kw:Buddhism"}
+{"key": "Jb3a40b", "type": "hepburn_title", "q": "kw:Enju AND kw:haizai AND kw:ki"}
+{"key": "Jb3a40b", "type": "hepburn_joined", "q": "kw:Enjuhaizaiki"}
+{"key": "Jb3a40b", "type": "kanji_title", "q": "kw:\"延寿配剤記\""}
+{"key": "Jb3a40b", "type": "kana_title", "q": "kw:\"えんじゅはいざいき\""}
+{"key": "Jb3a40b", "type": "author_english_title", "q": "kw:Manase AND kw:Gensaku AND kw:Prescriptions"}
+{"key": "Jb3a40b", "type": "author_subject", "q": "au:Manase AND au:Gensaku AND kw:medicine"}
+{"key": "Jacac6a", "type": "hepburn_title", "q": "kw:Shinkyoku"}
+{"key": "Jacac6a", "type": "kanji_title", "q": "kw:\"新曲\""}
+{"key": "Jacac6a", "type": "kana_title", "q": "kw:\"しんきょく\""}
+{"key": "Jacac6a", "type": "hepburn_subject", "q": "kw:Shinkyoku AND kw:drama"}
+{"key": "Je4b42e", "type": "hepburn_title", "q": "kw:Soji AND kw:kugi AND kw:sho"}
+{"key": "Je4b42e", "type": "hepburn_joined", "q": "kw:Sojikugisho"}
+{"key": "Je4b42e", "type": "kanji_title", "q": "kw:\"荘子口義抄\""}
+{"key": "Je4b42e", "type": "kana_title", "q": "kw:\"そうじこうぎしょう\""}
+{"key": "Je4b42e", "type": "english_title", "q": "kw:Xiyi's AND kw:Commentary AND kw:Zhuangzi"}
+{"key": "Je4b42e", "type": "literal_title", "q": "kw:Oral AND kw:Explanation AND kw:Zhuangzi"}
+{"key": "Je4b42e", "type": "hepburn_subject", "q": "kw:Soji AND kw:philosophy"}
+{"key": "J17316c", "type": "hepburn_title", "q": "kw:Koshoku AND kw:daikagura"}
+{"key": "J17316c", "type": "hepburn_joined", "q": "kw:Koshokudaikagura"}
+{"key": "J17316c", "type": "kanji_title", "q": "kw:\"好色大神楽\""}
+{"key": "J17316c", "type": "kana_title", "q": "kw:\"こうしょくだいかぐら\""}
+{"key": "J17316c", "type": "english_title", "q": "kw:Amorous AND kw:Daikagura"}
+{"key": "J17316c", "type": "literal_title", "q": "kw:Amorous AND kw:Grand AND kw:Kagura"}
+{"key": "J17316c", "type": "hepburn_subject", "q": "kw:daikagura AND kw:fiction"}
+{"key": "J71e312", "type": "hepburn_title", "q": "kw:Aki AND kw:no AND kw:Miyajima AND kw:Benzaiten AND kw:risho"}
+{"key": "J71e312", "type": "kanji_title", "q": "kw:\"安芸の宮島辨財天利生\""}
+{"key": "J71e312", "type": "kana_title", "q": "kw:\"あきのみやじまべんざいてんりしょう\""}
+{"key": "J71e312", "type": "english_title", "q": "kw:Miracles AND kw:Benzaiten AND kw:Miyajima"}
+{"key": "J71e312", "type": "literal_title", "q": "kw:Divine AND kw:Favor AND kw:Benzaiten"}
+{"key": "J71e312", "type": "hepburn_subject", "q": "kw:Benzaiten AND kw:drama"}
+{"key": "J484e74", "type": "hepburn_title", "q": "kw:Dojikyo AND kw:sho"}
+{"key": "J484e74", "type": "hepburn_joined", "q": "kw:Dojikyosho"}
+{"key": "J484e74", "type": "kanji_title", "q": "kw:\"童子教抄\""}
+{"key": "J484e74", "type": "kana_title", "q": "kw:\"どうじきょうしょう\""}
+{"key": "J484e74", "type": "english_title", "q": "kw:Commentary AND kw:Dōjikyō"}
+{"key": "J484e74", "type": "literal_title", "q": "kw:Commentary AND kw:Teachings AND kw:Children"}
+{"key": "J484e74", "type": "hepburn_subject", "q": "kw:Dojikyo AND kw:education"}
+{"key": "Jbef2bd", "type": "hepburn_title", "q": "kw:Yokihi"}
+{"key": "Jbef2bd", "type": "kanji_title", "q": "kw:\"楊貴妃\""}
+{"key": "Jbef2bd", "type": "kana_title", "q": "kw:\"ようきひ\""}
+{"key": "Jbef2bd", "type": "literal_title", "q": "kw:Yang AND kw:Guifei"}
+{"key": "Jbef2bd", "type": "hepburn_subject", "q": "kw:Yokihi AND kw:drama"}
+{"key": "J7676c2", "type": "hepburn_title", "q": "kw:Shin AND kw:kaeji AND kw:zukushi"}
+{"key": "J7676c2", "type": "hepburn_joined", "q": "kw:Shinkaejizukushi"}
+{"key": "J7676c2", "type": "kanji_title", "q": "kw:\"新替字尽\""}
+{"key": "J7676c2", "type": "kana_title", "q": "kw:\"しんかえじづくし\""}
+{"key": "J7676c2", "type": "english_title", "q": "kw:List AND kw:Alternative AND kw:Characters"}
+{"key": "J7676c2", "type": "literal_title", "q": "kw:Compendium AND kw:Variant AND kw:Characters"}
+{"key": "J7676c2", "type": "hepburn_subject", "q": "kw:zukushi AND kw:education"}
+{"key": "J994233", "type": "hepburn_title", "q": "kw:Maka AND kw:shikan AND kw:zuimonki"}
+{"key": "J994233", "type": "kanji_title", "q": "kw:\"摩訶止観随聞記\""}
+{"key": "J994233", "type": "kana_title", "q": "kw:\"まかしかんずいもんき\""}
+{"key": "J994233", "type": "author_english_title", "q": "kw:Nichion AND kw:Heard"}
+{"key": "J994233", "type": "author_subject", "q": "au:Nichion AND kw:Buddhism"}
+{"key": "J994233", "type": "artname_subject", "q": "kw:Shinsho-in AND kw:Buddhism"}
+{"key": "J9f83aa", "type": "hepburn_title", "q": "kw:Myogo AND kw:mantoku AND kw:sho"}
+{"key": "J9f83aa", "type": "hepburn_joined", "q": "kw:Myogomantokusho"}
+{"key": "J9f83aa", "type": "kanji_title", "q": "kw:\"名号万徳鈔\""}
+{"key": "J9f83aa", "type": "kana_title", "q": "kw:\"みょうごうまんとくしょう\""}
+{"key": "J9f83aa", "type": "author_english_title", "q": "kw:Shoso AND kw:Name"}
+{"key": "J9f83aa", "type": "author_subject", "q": "au:Shoso AND kw:Buddhism"}
+{"key": "J9f83aa", "type": "artname_subject", "q": "kw:Yuyo AND kw:Buddhism"}
+{"key": "Jf9b8ba", "type": "hepburn_title", "q": "kw:Gyuzan AND kw:katto"}
+{"key": "Jf9b8ba", "type": "hepburn_joined", "q": "kw:Gyuzankatto"}
+{"key": "Jf9b8ba", "type": "kanji_title", "q": "kw:\"牛山活套\""}
+{"key": "Jf9b8ba", "type": "kana_title", "q": "kw:\"ぎゅうざんかっとう\""}
+{"key": "Jf9b8ba", "type": "author_english_title", "q": "kw:Katsuki AND kw:Gyuzan AND kw:Gyūzan's"}
+{"key": "Jf9b8ba", "type": "author_subject", "q": "au:Katsuki AND au:Gyuzan AND kw:medicine"}
+{"key": "Jd7a6b6", "type": "hepburn_title", "q": "kw:Hyakushosen"}
+{"key": "Jd7a6b6", "type": "kanji_title", "q": "kw:\"百将選\""}
+{"key": "Jd7a6b6", "type": "kana_title", "q": "kw:\"ひゃくしょうせん\""}
+{"key": "Jd7a6b6", "type": "english_title", "q": "kw:Hundred AND kw:Generals"}
+{"key": "Jd7a6b6", "type": "literal_title", "q": "kw:Selection AND kw:Hundred AND kw:Generals"}
+{"key": "Jd7a6b6", "type": "hepburn_subject", "q": "kw:Hyakushosen AND kw:history"}
+{"key": "J0c743b", "type": "hepburn_title", "q": "kw:Yorozu AND kw:anshi AND kw:tegata AND kw:kagami"}
+{"key": "J0c743b", "type": "kanji_title", "q": "kw:\"万案紙手形鑑\""}
+{"key": "J0c743b", "type": "kana_title", "q": "kw:\"よろずあんしてがたかがみ\""}
+{"key": "J0c743b", "type": "author_english_title", "q": "kw:Namura AND kw:Johaku AND kw:Model"}
+{"key": "J0c743b", "type": "author_subject", "q": "au:Namura AND au:Johaku AND kw:education"}
+{"key": "J0c743b", "type": "artname_subject", "q": "kw:Sodenshi AND kw:education"}
+{"key": "Jd0ba45", "type": "hepburn_title", "q": "kw:Kosei AND kw:seishutsu AND kw:ko"}
+{"key": "Jd0ba45", "type": "hepburn_joined", "q": "kw:Koseiseishutsuko"}
+{"key": "Jd0ba45", "type": "kanji_title", "q": "kw:\"孔聖生卒考\""}
+{"key": "Jd0ba45", "type": "kana_title", "q": "kw:\"こうせいせいしゅつこう\""}
+{"key": "Jd0ba45", "type": "author_english_title", "q": "kw:Oi AND kw:Sekken AND kw:Birth"}
+{"key": "Jd0ba45", "type": "author_subject", "q": "au:Oi AND au:Sekken AND kw:Confucianism"}
+{"key": "Jae2f37", "type": "hepburn_title", "q": "kw:Jogo AND kw:ben"}
+{"key": "Jae2f37", "type": "hepburn_joined", "q": "kw:Jogoben"}
+{"key": "Jae2f37", "type": "kanji_title", "q": "kw:\"助語辨\""}
+{"key": "Jae2f37", "type": "kana_title", "q": "kw:\"じょごべん\""}
+{"key": "Jae2f37", "type": "english_title", "q": "kw:Chinese AND kw:Particles"}
+{"key": "Jae2f37", "type": "literal_title", "q": "kw:Discrimination AND kw:auxiliary AND kw:words"}
+{"key": "Jae2f37", "type": "hepburn_subject", "q": "kw:Jogo AND kw:linguistics"}
+{"key": "Jaa01c5", "type": "hepburn_title", "q": "kw:Joji AND kw:kunrei"}
+{"key": "Jaa01c5", "type": "hepburn_joined", "q": "kw:Jojikunrei"}
+{"key": "Jaa01c5", "type": "kanji_title", "q": "kw:\"畳字訓例\""}
+{"key": "Jaa01c5", "type": "kana_title", "q": "kw:\"じょうじくんれい\""}
+{"key": "Jaa01c5", "type": "english_title", "q": "kw:Examples AND kw:Readings AND kw:Reduplicated"}
+{"key": "Jaa01c5", "type": "literal_title", "q": "kw:Examples AND kw:readings AND kw:repeated"}
+{"key": "Jaa01c5", "type": "hepburn_subject", "q": "kw:kunrei AND kw:linguistics"}
+{"key": "Jdf37a0", "type": "hepburn_title", "q": "kw:Ishii-ryu AND kw:okawa AND kw:no AND kw:tetsuke AND kw:nijubanshu"}
+{"key": "Jdf37a0", "type": "kanji_title", "q": "kw:\"石井流大皷能手附二十番集\""}
+{"key": "Jdf37a0", "type": "kana_title", "q": "kw:\"いしいりゅうおおかわのてつけにじゅうばんしゅう\""}
+{"key": "Jdf37a0", "type": "author_english_title", "q": "kw:Kanze AND kw:Sakon AND kw:Dayu AND kw:Twenty"}
+{"key": "Jdf37a0", "type": "author_subject", "q": "au:Kanze AND au:Sakon AND au:Dayu AND kw:music"}
+{"key": "Jadefb2", "type": "hepburn_title", "q": "kw:Shinso AND kw:den"}
+{"key": "Jadefb2", "type": "hepburn_joined", "q": "kw:Shinsoden"}
+{"key": "Jadefb2", "type": "kanji_title", "q": "kw:\"神僧伝\""}
+{"key": "Jadefb2", "type": "kana_title", "q": "kw:\"しんそうでん\""}
+{"key": "Jadefb2", "type": "english_title", "q": "kw:Biographies AND kw:Thaumaturge AND kw:Monks"}
+{"key": "Jadefb2", "type": "literal_title", "q": "kw:Biographies AND kw:divine AND kw:monks"}
+{"key": "Jadefb2", "type": "hepburn_subject", "q": "kw:Shinso AND kw:Buddhism"}
+{"key": "Jefacd1", "type": "hepburn_title", "q": "kw:Kongenki AND kw:sanpo AND kw:chokkai"}
+{"key": "Jefacd1", "type": "kanji_title", "q": "kw:\"根源記算法直解\""}
+{"key": "Jefacd1", "type": "kana_title", "q": "kw:\"こんげんきさんぽうちょっかい\""}
+{"key": "Jefacd1", "type": "author_english_title", "q": "kw:Higuchi AND kw:Kanetsugu AND kw:Kongenki"}
+{"key": "Jefacd1", "type": "author_subject", "q": "au:Higuchi AND au:Kanetsugu AND kw:mathematics"}
+{"key": "J70fc2a", "type": "hepburn_title", "q": "kw:Kajoshu"}
+{"key": "J70fc2a", "type": "kanji_title", "q": "kw:\"花上集\""}
+{"key": "J70fc2a", "type": "kana_title", "q": "kw:\"かじょうしゅう\""}
+{"key": "J70fc2a", "type": "author_english_title", "q": "kw:Bunkyo AND kw:Kokukei AND kw:Flowers"}
+{"key": "J70fc2a", "type": "author_subject", "q": "au:Bunkyo AND au:Kokukei AND kw:poetry"}
+{"key": "Jeb398c", "type": "hepburn_title", "q": "kw:Shinpen AND kw:jinkoki"}
+{"key": "Jeb398c", "type": "hepburn_joined", "q": "kw:Shinpenjinkoki"}
+{"key": "Jeb398c", "type": "kanji_title", "q": "kw:\"新編塵劫記\""}
+{"key": "Jeb398c", "type": "kana_title", "q": "kw:\"しんぺんじんこうき\""}
+{"key": "Jeb398c", "type": "literal_title", "q": "kw:Newly AND kw:compiled AND kw:minute"}
+{"key": "Jeb398c", "type": "hepburn_subject", "q": "kw:Shinpen AND kw:mathematics"}
+{"key": "J585408", "type": "hepburn_title", "q": "kw:Kokon AND kw:bukyo"}
+{"key": "J585408", "type": "hepburn_joined", "q": "kw:Kokonbukyo"}
+{"key": "J585408", "type": "kanji_title", "q": "kw:\"古今武経\""}
+{"key": "J585408", "type": "kana_title", "q": "kw:\"ここんぶきょう\""}
+{"key": "J585408", "type": "author_english_title", "q": "kw:Kinashi AND kw:Tsunenori AND kw:Military"}
+{"key": "J585408", "type": "author_subject", "q": "au:Kinashi AND au:Tsunenori AND kw:history"}
+{"key": "Jdf0773", "type": "hepburn_title", "q": "kw:Miwa"}
+{"key": "Jdf0773", "type": "kanji_title", "q": "kw:\"三輪\""}
+{"key": "Jdf0773", "type": "kana_title", "q": "kw:\"みわ\""}
+{"key": "Jdf0773", "type": "literal_title", "q": "kw:Miwa AND kw:three AND kw:rings"}
+{"key": "Jdf0773", "type": "hepburn_subject", "q": "kw:Miwa AND kw:drama"}
+{"key": "J7bea3a", "type": "hepburn_title", "q": "kw:Onna AND kw:dojikyo"}
+{"key": "J7bea3a", "type": "hepburn_joined", "q": "kw:Onnadojikyo"}
+{"key": "J7bea3a", "type": "kanji_title", "q": "kw:\"女童子教\""}
+{"key": "J7bea3a", "type": "kana_title", "q": "kw:\"おんなどうじきょう\""}
+{"key": "J7bea3a", "type": "author_english_title", "q": "kw:Isome AND kw:Tsuna AND kw:Teachings"}
+{"key": "J7bea3a", "type": "author_subject", "q": "au:Isome AND au:Tsuna AND kw:education"}
+{"key": "Je3fef9", "type": "hepburn_title", "q": "kw:Anrakushu AND kw:shiki AND kw:kenmon"}
+{"key": "Je3fef9", "type": "kanji_title", "q": "kw:\"安楽集私記見聞\""}
+{"key": "Je3fef9", "type": "kana_title", "q": "kw:\"あんらくしゅうしきけんもん\""}
+{"key": "Je3fef9", "type": "author_english_title", "q": "kw:Ryoei AND kw:Peace"}
+{"key": "Je3fef9", "type": "author_subject", "q": "au:Ryoei AND kw:Buddhism"}
+{"key": "Je3fef9", "type": "artname_subject", "q": "kw:Risshin AND kw:Buddhism"}
+{"key": "Jdbb1db", "type": "hepburn_title", "q": "kw:Shusuishu"}
+{"key": "Jdbb1db", "type": "kanji_title", "q": "kw:\"拾穂集\""}
+{"key": "Jdbb1db", "type": "kana_title", "q": "kw:\"しゅうすいしゅう\""}
+{"key": "Jdbb1db", "type": "author_english_title", "q": "kw:Sokai AND kw:Gleanings"}
+{"key": "Jdbb1db", "type": "author_subject", "q": "au:Sokai AND kw:Buddhism"}
+{"key": "J248a80", "type": "hepburn_title", "q": "kw:Nogyo AND kw:zensho"}
+{"key": "J248a80", "type": "hepburn_joined", "q": "kw:Nogyozensho"}
+{"key": "J248a80", "type": "kanji_title", "q": "kw:\"農業全書\""}
+{"key": "J248a80", "type": "kana_title", "q": "kw:\"のうぎょうぜんしょ\""}
+{"key": "J248a80", "type": "author_english_title", "q": "kw:Miyazaki AND kw:Yasusada AND kw:Agriculture"}
+{"key": "J248a80", "type": "author_subject", "q": "au:Miyazaki AND au:Yasusada AND kw:agriculture"}
+{"key": "Jdaf81b", "type": "hepburn_title", "q": "kw:Jumon AND kw:zakku"}
+{"key": "Jdaf81b", "type": "hepburn_joined", "q": "kw:Jumonzakku"}
+{"key": "Jdaf81b", "type": "kanji_title", "q": "kw:\"頌文雑句\""}
+{"key": "Jdaf81b", "type": "kana_title", "q": "kw:\"じゅもんざっく\""}
+{"key": "Jdaf81b", "type": "english_title", "q": "kw:Miscellaneous AND kw:Verses AND kw:Phrases"}
+{"key": "Jdaf81b", "type": "literal_title", "q": "kw:Verses AND kw:prose AND kw:miscellaneous"}
+{"key": "Jdaf81b", "type": "hepburn_subject", "q": "kw:Jumon AND kw:Zen"}
+{"key": "J326f19", "type": "hepburn_title", "q": "kw:Kokugo AND kw:geikei"}
+{"key": "J326f19", "type": "hepburn_joined", "q": "kw:Kokugogeikei"}
+{"key": "J326f19", "type": "kanji_title", "q": "kw:\"国語秇型\""}
+{"key": "J326f19", "type": "kana_title", "q": "kw:\"こくごげいけい\""}
+{"key": "J326f19", "type": "author_english_title", "q": "kw:To AND kw:Hin'in AND kw:Models"}
+{"key": "J326f19", "type": "author_subject", "q": "au:To AND au:Hin'in AND kw:history"}
+{"key": "Jdb6611", "type": "hepburn_title", "q": "kw:Roankyo"}
+{"key": "Jdb6611", "type": "kanji_title", "q": "kw:\"驢鞍橋\""}
+{"key": "Jdb6611", "type": "kana_title", "q": "kw:\"ろあんきょう\""}
+{"key": "Jdb6611", "type": "author_english_title", "q": "kw:Suzuki AND kw:Shosan AND kw:Donkey-saddle"}
+{"key": "Jdb6611", "type": "author_subject", "q": "au:Suzuki AND au:Shosan AND kw:Zen"}
+{"key": "J8f73d3", "type": "hepburn_title", "q": "kw:Otogi AND kw:boko"}
+{"key": "J8f73d3", "type": "hepburn_joined", "q": "kw:Otogiboko"}
+{"key": "J8f73d3", "type": "kanji_title", "q": "kw:\"御伽婢子\""}
+{"key": "J8f73d3", "type": "kana_title", "q": "kw:\"おとぎぼうこ\""}
+{"key": "J8f73d3", "type": "author_english_title", "q": "kw:Asai AND kw:Ryoi AND kw:Tales"}
+{"key": "J8f73d3", "type": "author_subject", "q": "au:Asai AND au:Ryoi AND kw:fiction"}
+{"key": "J1a0e90", "type": "hepburn_title", "q": "kw:Bosatsu AND kw:kaihon AND kw:shuyo AND kw:sho"}
+{"key": "J1a0e90", "type": "kanji_title", "q": "kw:\"菩薩戒本宗要抄\""}
+{"key": "J1a0e90", "type": "kana_title", "q": "kw:\"ぼさつかいほんしゅうようしょう\""}
+{"key": "J1a0e90", "type": "english_title", "q": "kw:Commentary AND kw:Essentials AND kw:Bodhisattva"}
+{"key": "J1a0e90", "type": "literal_title", "q": "kw:essentials AND kw:bodhisattva AND kw:precept"}
+{"key": "J1a0e90", "type": "hepburn_subject", "q": "kw:Bosatsu AND kw:Buddhism"}
+{"key": "J479128", "type": "hepburn_title", "q": "kw:Itaiji AND kw:ben"}
+{"key": "J479128", "type": "hepburn_joined", "q": "kw:Itaijiben"}
+{"key": "J479128", "type": "kanji_title", "q": "kw:\"異体字辨\""}
+{"key": "J479128", "type": "kana_title", "q": "kw:\"いたいじべん\""}
+{"key": "J479128", "type": "author_english_title", "q": "kw:Nakane AND kw:Genkei AND kw:Variant"}
+{"key": "J479128", "type": "author_subject", "q": "au:Nakane AND au:Genkei AND kw:language"}
+{"key": "J4c4955", "type": "hepburn_title", "q": "kw:Tanabata AND kw:no AND kw:honji"}
+{"key": "J4c4955", "type": "hepburn_joined", "q": "kw:Tanabatanohonji"}
+{"key": "J4c4955", "type": "kanji_title", "q": "kw:\"七夕之本地\""}
+{"key": "J4c4955", "type": "kana_title", "q": "kw:\"たなばたのほんじ\""}
+{"key": "J4c4955", "type": "english_title", "q": "kw:Origins AND kw:Tanabata"}
+{"key": "J4c4955", "type": "literal_title", "q": "kw:original AND kw:ground AND kw:Tanabata"}
+{"key": "J4c4955", "type": "hepburn_subject", "q": "kw:Tanabata AND kw:drama"}
+{"key": "J680b4d", "type": "hepburn_title", "q": "kw:Shogaku AND kw:shusei"}
+{"key": "J680b4d", "type": "hepburn_joined", "q": "kw:Shogakushusei"}
+{"key": "J680b4d", "type": "kanji_title", "q": "kw:\"小学集成\""}
+{"key": "J680b4d", "type": "kana_title", "q": "kw:\"しょうがくしゅうせい\""}
+{"key": "J680b4d", "type": "author_english_title", "q": "kw:Shimura AND kw:Moan AND kw:Learning"}
+{"key": "J680b4d", "type": "author_subject", "q": "au:Shimura AND au:Moan AND kw:Confucianism"}
+{"key": "Jb7600d", "type": "hepburn_title", "q": "kw:Koya AND kw:monogurui"}
+{"key": "Jb7600d", "type": "hepburn_joined", "q": "kw:Koyamonogurui"}
+{"key": "Jb7600d", "type": "kanji_title", "q": "kw:\"高野物狂\""}
+{"key": "Jb7600d", "type": "kana_title", "q": "kw:\"こうやものぐるい\""}
+{"key": "Jb7600d", "type": "english_title", "q": "kw:Madman AND kw:Mount AND kw:Koya"}
+{"key": "Jb7600d", "type": "literal_title", "q": "kw:madness AND kw:Mount AND kw:Kōya"}
+{"key": "Jb7600d", "type": "hepburn_subject", "q": "kw:monogurui AND kw:drama"}
+{"key": "Jee5f0d", "type": "hepburn_title", "q": "kw:Ukare AND kw:kozo"}
+{"key": "Jee5f0d", "type": "hepburn_joined", "q": "kw:Ukarekozo"}
+{"key": "Jee5f0d", "type": "kanji_title", "q": "kw:\"遊小僧\""}
+{"key": "Jee5f0d", "type": "kana_title", "q": "kw:\"うかれこぞう\""}
+{"key": "Jee5f0d", "type": "english_title", "q": "kw:Merry AND kw:Apprentice"}
+{"key": "Jee5f0d", "type": "literal_title", "q": "kw:merry AND kw:young AND kw:monk"}
+{"key": "Jee5f0d", "type": "hepburn_subject", "q": "kw:Ukare AND kw:fiction"}
+{"key": "J95cd20", "type": "hepburn_title", "q": "kw:Shokugensho AND kw:shiki"}
+{"key": "J95cd20", "type": "hepburn_joined", "q": "kw:Shokugenshoshiki"}
+{"key": "J95cd20", "type": "kanji_title", "q": "kw:\"職原抄私記\""}
+{"key": "J95cd20", "type": "kana_title", "q": "kw:\"しょくげんしょうしき\""}
+{"key": "J95cd20", "type": "english_title", "q": "kw:Private AND kw:Origins AND kw:Offices"}
+{"key": "J95cd20", "type": "literal_title", "q": "kw:Private AND kw:Shokugenshō"}
+{"key": "J95cd20", "type": "hepburn_subject", "q": "kw:Shokugensho AND kw:law"}
+{"key": "J9e8405", "type": "hepburn_title", "q": "kw:Shobu AND kw:shiketsu"}
+{"key": "J9e8405", "type": "hepburn_joined", "q": "kw:Shobushiketsu"}
+{"key": "J9e8405", "type": "kanji_title", "q": "kw:\"諸部私訣\""}
+{"key": "J9e8405", "type": "kana_title", "q": "kw:\"しょぶしけつ\""}
+{"key": "J9e8405", "type": "english_title", "q": "kw:Private AND kw:Instructions AND kw:Various"}
+{"key": "J9e8405", "type": "literal_title", "q": "kw:Private AND kw:determinations AND kw:various"}
+{"key": "J9e8405", "type": "hepburn_subject", "q": "kw:shiketsu AND kw:Buddhism"}
+{"key": "J537936", "type": "hepburn_title", "q": "kw:Sancha AND kw:itazurabo AND kw:hyoban"}
+{"key": "J537936", "type": "kanji_title", "q": "kw:\"山茶徒坊評判\""}
+{"key": "J537936", "type": "kana_title", "q": "kw:\"さんちゃいたずらぼうひょうばん\""}
+{"key": "J537936", "type": "english_title", "q": "kw:Critique AND kw:Sancha AND kw:Courtesans"}
+{"key": "J537936", "type": "literal_title", "q": "kw:Critique AND kw:mischievous AND kw:fellows"}
+{"key": "J537936", "type": "hepburn_subject", "q": "kw:itazurabo AND kw:fiction"}
+{"key": "J8938b6", "type": "hepburn_title", "q": "kw:Hana AND kw:no AND kw:en AND kw:monogatari"}
+{"key": "J8938b6", "type": "kanji_title", "q": "kw:\"花の縁物語\""}
+{"key": "J8938b6", "type": "kana_title", "q": "kw:\"はなのえんものがたり\""}
+{"key": "J8938b6", "type": "author_english_title", "q": "kw:Kinoko AND kw:Tale"}
+{"key": "J8938b6", "type": "author_subject", "q": "au:Kinoko AND kw:fiction"}
+{"key": "J8938b6", "type": "artname_subject", "q": "kw:Kishi AND kw:fiction"}
+{"key": "Jac31db", "type": "hepburn_title", "q": "kw:Kagazome"}
+{"key": "Jac31db", "type": "kanji_title", "q": "kw:\"加賀染\""}
+{"key": "Jac31db", "type": "kana_title", "q": "kw:\"かがぞめ\""}
+{"key": "Jac31db", "type": "author_english_title", "q": "kw:Sugino AND kw:Choshi AND kw:Kaga"}
+{"key": "Jac31db", "type": "author_subject", "q": "au:Sugino AND au:Choshi AND kw:haikai"}
+{"key": "J97214e", "type": "hepburn_title", "q": "kw:Dai AND kw:Min AND kw:keishi AND kw:hakkei AND kw:shi"}
+{"key": "J97214e", "type": "kanji_title", "q": "kw:\"大明京師八景詩\""}
+{"key": "J97214e", "type": "kana_title", "q": "kw:\"だいみんけいしはっけいし\""}
+{"key": "J97214e", "type": "english_title", "q": "kw:Poems AND kw:Eight AND kw:Views"}
+{"key": "J97214e", "type": "literal_title", "q": "kw:Poems AND kw:eight AND kw:views"}
+{"key": "J97214e", "type": "hepburn_subject", "q": "kw:keishi AND kw:poetry"}
+{"key": "J62b94e", "type": "hepburn_title", "q": "kw:Kore AND kw:tendo"}
+{"key": "J62b94e", "type": "hepburn_joined", "q": "kw:Koretendo"}
+{"key": "J62b94e", "type": "kanji_title", "q": "kw:\"是天道\""}
+{"key": "J62b94e", "type": "kana_title", "q": "kw:\"これてんどう\""}
+{"key": "J62b94e", "type": "author_english_title", "q": "kw:Sugenoya AND kw:Takamasa AND kw:This"}
+{"key": "J62b94e", "type": "author_subject", "q": "au:Sugenoya AND au:Takamasa AND kw:haikai"}
+{"key": "J3128c9", "type": "hepburn_title", "q": "kw:Bonmokyo AND kw:koshaku AND kw:onchi"}
+{"key": "J3128c9", "type": "kanji_title", "q": "kw:\"梵網経古迹温知\""}
+{"key": "J3128c9", "type": "kana_title", "q": "kw:\"ぼんもうきょうこしゃくおんち\""}
+{"key": "J3128c9", "type": "author_english_title", "q": "kw:Enkyo AND kw:Sutra"}
+{"key": "J3128c9", "type": "author_subject", "q": "au:Enkyo AND kw:Buddhism"}
+{"key": "Je36a16", "type": "hepburn_title", "q": "kw:Geka AND kw:hidenshu"}
+{"key": "Je36a16", "type": "hepburn_joined", "q": "kw:Gekahidenshu"}
+{"key": "Je36a16", "type": "kanji_title", "q": "kw:\"外科秘伝集\""}
+{"key": "Je36a16", "type": "kana_title", "q": "kw:\"げかひでんしゅう\""}
+{"key": "Je36a16", "type": "author_english_title", "q": "kw:Yamamoto AND kw:Gensen AND kw:Secret"}
+{"key": "Je36a16", "type": "author_subject", "q": "au:Yamamoto AND au:Gensen AND kw:medicine"}
+{"key": "J20d05b", "type": "hepburn_title", "q": "kw:Naniwa AND kw:no AND kw:shiori"}
+{"key": "J20d05b", "type": "hepburn_joined", "q": "kw:Naniwanoshiori"}
+{"key": "J20d05b", "type": "kanji_title", "q": "kw:\"難波の枝折\""}
+{"key": "J20d05b", "type": "kana_title", "q": "kw:\"なにわのしおり\""}
+{"key": "J20d05b", "type": "author_english_title", "q": "kw:Takai AND kw:Ryushi AND kw:Naniwa"}
+{"key": "J20d05b", "type": "author_subject", "q": "au:Takai AND au:Ryushi AND kw:haikai"}
+{"key": "J655dde", "type": "hepburn_title", "q": "kw:Ha AND kw:Kirishitan"}
+{"key": "J655dde", "type": "hepburn_joined", "q": "kw:HaKirishitan"}
+{"key": "J655dde", "type": "kanji_title", "q": "kw:\"破吉利支丹\""}
+{"key": "J655dde", "type": "kana_title", "q": "kw:\"はきりしたん\""}
+{"key": "J655dde", "type": "author_english_title", "q": "kw:Suzuki AND kw:Shosan AND kw:Christians"}
+{"key": "J655dde", "type": "author_subject", "q": "au:Suzuki AND au:Shosan AND kw:Buddhism"}
+{"key": "J89d77d", "type": "hepburn_title", "q": "kw:Hannya AND kw:shingyo AND kw:shaku"}
+{"key": "J89d77d", "type": "kanji_title", "q": "kw:\"般若心経釈\""}
+{"key": "J89d77d", "type": "kana_title", "q": "kw:\"はんにゃしんぎょうしゃく\""}
+{"key": "J89d77d", "type": "author_english_title", "q": "kw:Saicho AND kw:Heart"}
+{"key": "J89d77d", "type": "author_subject", "q": "au:Saicho AND kw:Buddhism"}
+{"key": "J89d77d", "type": "artname_subject", "q": "kw:Dengyo AND kw:Buddhism"}
+{"key": "J0dc648", "type": "hepburn_title", "q": "kw:Kyo AND kw:oezu"}
+{"key": "J0dc648", "type": "hepburn_joined", "q": "kw:Kyooezu"}
+{"key": "J0dc648", "type": "kanji_title", "q": "kw:\"京大絵図\""}
+{"key": "J0dc648", "type": "kana_title", "q": "kw:\"きょうおおえず\""}
+{"key": "J0dc648", "type": "english_title", "q": "kw:Great AND kw:Kyoto"}
+{"key": "J0dc648", "type": "literal_title", "q": "kw:Large AND kw:Picture AND kw:Capital"}
+{"key": "J0dc648", "type": "hepburn_subject", "q": "kw:oezu AND kw:geography"}
+{"key": "Je9140f", "type": "hepburn_title", "q": "kw:Kyo AND kw:wa AND kw:yamayama"}
+{"key": "Je9140f", "type": "hepburn_joined", "q": "kw:Kyowayamayama"}
+{"key": "Je9140f", "type": "kanji_title", "q": "kw:\"京は山山\""}
+{"key": "Je9140f", "type": "kana_title", "q": "kw:\"きょうはやまやま\""}
+{"key": "Je9140f", "type": "english_title", "q": "kw:Mountains AND kw:Around AND kw:Capital"}
+{"key": "Je9140f", "type": "literal_title", "q": "kw:Capital AND kw:Mountains AND kw:upon"}
+{"key": "Je9140f", "type": "hepburn_subject", "q": "kw:yamayama AND kw:fiction"}
+{"key": "Jaa45c9", "type": "hepburn_title", "q": "kw:Kenki AND kw:sanpo"}
+{"key": "Jaa45c9", "type": "hepburn_joined", "q": "kw:Kenkisanpo"}
+{"key": "Jaa45c9", "type": "kanji_title", "q": "kw:\"研幾算法\""}
+{"key": "Jaa45c9", "type": "kana_title", "q": "kw:\"けんきさんぽう\""}
+{"key": "Jaa45c9", "type": "author_english_title", "q": "kw:Takebe AND kw:Katahiro AND kw:Mathematical"}
+{"key": "Jaa45c9", "type": "author_subject", "q": "au:Takebe AND au:Katahiro AND kw:mathematics"}
+{"key": "Jc563b2", "type": "hepburn_title", "q": "kw:Risshu AND kw:saji AND kw:konma"}
+{"key": "Jc563b2", "type": "hepburn_joined", "q": "kw:Risshusajikonma"}
+{"key": "Jc563b2", "type": "kanji_title", "q": "kw:\"律宗作持羯磨\""}
+{"key": "Jc563b2", "type": "kana_title", "q": "kw:\"りっしゅうさじこんま\""}
+{"key": "Jc563b2", "type": "author_english_title", "q": "kw:Eison AND kw:School"}
+{"key": "Jc563b2", "type": "author_subject", "q": "au:Eison AND kw:Buddhism"}
+{"key": "Jc563b2", "type": "artname_subject", "q": "kw:Eizon AND kw:Buddhism"}
+{"key": "J3fdd11", "type": "hepburn_title", "q": "kw:Isho AND kw:Nihon AND kw:den"}
+{"key": "J3fdd11", "type": "hepburn_joined", "q": "kw:IshoNihonden"}
+{"key": "J3fdd11", "type": "kanji_title", "q": "kw:\"異称日本伝\""}
+{"key": "J3fdd11", "type": "kana_title", "q": "kw:\"いしょうにほんでん\""}
+{"key": "J3fdd11", "type": "author_english_title", "q": "kw:Matsushita AND kw:Kenrin AND kw:Japan"}
+{"key": "J3fdd11", "type": "author_subject", "q": "au:Matsushita AND au:Kenrin AND kw:history"}
+{"key": "Je24d79", "type": "hepburn_title", "q": "kw:Seiyo AND kw:zakki"}
+{"key": "Je24d79", "type": "hepburn_joined", "q": "kw:Seiyozakki"}
+{"key": "Je24d79", "type": "kanji_title", "q": "kw:\"勢陽雑記\""}
+{"key": "Je24d79", "type": "kana_title", "q": "kw:\"せいようざっき\""}
+{"key": "Je24d79", "type": "author_english_title", "q": "kw:Yamanaka AND kw:Tametsuna AND kw:Miscellany"}
+{"key": "Je24d79", "type": "author_subject", "q": "au:Yamanaka AND au:Tametsuna AND kw:geography"}
+{"key": "J151d2c", "type": "hepburn_title", "q": "kw:Sekidera AND kw:Komachi"}
+{"key": "J151d2c", "type": "hepburn_joined", "q": "kw:SekideraKomachi"}
+{"key": "J151d2c", "type": "kanji_title", "q": "kw:\"関寺小町\""}
+{"key": "J151d2c", "type": "kana_title", "q": "kw:\"せきでらこまち\""}
+{"key": "J151d2c", "type": "english_title", "q": "kw:Komachi AND kw:Sekidera"}
+{"key": "J151d2c", "type": "literal_title", "q": "kw:Komachi AND kw:Sekidera AND kw:Temple"}
+{"key": "J151d2c", "type": "hepburn_subject", "q": "kw:Sekidera AND kw:drama"}
+{"key": "J29620c", "type": "hepburn_title", "q": "kw:Toryu AND kw:hanahi AND kw:taizen"}
+{"key": "J29620c", "type": "kanji_title", "q": "kw:\"当流はなひ大全\""}
+{"key": "J29620c", "type": "kana_title", "q": "kw:\"とうりゅうはなひたいぜん\""}
+{"key": "J29620c", "type": "author_english_title", "q": "kw:Baijoken AND kw:Complete"}
+{"key": "J29620c", "type": "author_subject", "q": "au:Baijoken AND kw:haikai"}
+{"key": "J29620c", "type": "artname_subject", "q": "kw:Zenkaken AND kw:haikai"}
+{"key": "Jcc36bb", "type": "hepburn_title", "q": "kw:Wakoku AND kw:furyu AND kw:kyodai AND kw:kagami"}
+{"key": "Jcc36bb", "type": "kanji_title", "q": "kw:\"和国風流兄弟鑑\""}
+{"key": "Jcc36bb", "type": "kana_title", "q": "kw:\"わこくふうりゅうきょうだいかがみ\""}
+{"key": "Jcc36bb", "type": "english_title", "q": "kw:Mirror AND kw:Fashionable AND kw:Brothers"}
+{"key": "Jcc36bb", "type": "literal_title", "q": "kw:Mirror AND kw:Elegant AND kw:Brothers"}
+{"key": "Jcc36bb", "type": "hepburn_subject", "q": "kw:Wakoku AND kw:drama"}
+{"key": "Je99b10", "type": "hepburn_title", "q": "kw:Kogo"}
+{"key": "Je99b10", "type": "kanji_title", "q": "kw:\"小督\""}
+{"key": "Je99b10", "type": "kana_title", "q": "kw:\"こごう\""}
+{"key": "Je99b10", "type": "english_title", "q": "kw:Lady AND kw:Kogō"}
+{"key": "Je99b10", "type": "literal_title", "q": "kw:Kogō AND kw:Lady AND kw:Kogō"}
+{"key": "Je99b10", "type": "hepburn_subject", "q": "kw:Kogo AND kw:drama"}
+{"key": "Jea420a", "type": "hepburn_title", "q": "kw:Genji AND kw:kokagami"}
+{"key": "Jea420a", "type": "hepburn_joined", "q": "kw:Genjikokagami"}
+{"key": "Jea420a", "type": "kanji_title", "q": "kw:\"源氏小鏡\""}
+{"key": "Jea420a", "type": "kana_title", "q": "kw:\"げんじこかがみ\""}
+{"key": "Jea420a", "type": "author_english_title", "q": "kw:Kazan'in AND kw:Nagachika AND kw:Mirror"}
+{"key": "Jea420a", "type": "author_subject", "q": "au:Kazan'in AND au:Nagachika AND kw:fiction"}
+{"key": "Jea420a", "type": "artname_subject", "q": "kw:Koun AND kw:fiction"}
+{"key": "J602109", "type": "hepburn_title", "q": "kw:Enju AND kw:satsuyo"}
+{"key": "J602109", "type": "hepburn_joined", "q": "kw:Enjusatsuyo"}
+{"key": "J602109", "type": "kanji_title", "q": "kw:\"延寿撮要\""}
+{"key": "J602109", "type": "kana_title", "q": "kw:\"えんじゅさつよう\""}
+{"key": "J602109", "type": "author_english_title", "q": "kw:Manase AND kw:Gensaku AND kw:Essentials"}
+{"key": "J602109", "type": "author_subject", "q": "au:Manase AND au:Gensaku AND kw:medicine"}
+{"key": "J602109", "type": "artname_subject", "q": "kw:Tosei AND kw:medicine"}
+{"key": "Jb617ef", "type": "hepburn_title", "q": "kw:Wakan AND kw:jikihitsu AND kw:tekagami"}
+{"key": "Jb617ef", "type": "kanji_title", "q": "kw:\"和漢直筆手鑑\""}
+{"key": "Jb617ef", "type": "kana_title", "q": "kw:\"わかんじきひつてかがみ\""}
+{"key": "Jb617ef", "type": "english_title", "q": "kw:Album AND kw:Japanese AND kw:Chinese"}
+{"key": "Jb617ef", "type": "literal_title", "q": "kw:Mirror AND kw:Hands AND kw:Autograph"}
+{"key": "Jb617ef", "type": "hepburn_subject", "q": "kw:jikihitsu AND kw:calligraphy"}
+{"key": "Jd7c937", "type": "hepburn_title", "q": "kw:Shoin AND kw:henmoku AND kw:sho"}
+{"key": "Jd7c937", "type": "hepburn_joined", "q": "kw:Shoinhenmokusho"}
+{"key": "Jd7c937", "type": "kanji_title", "q": "kw:\"性員編目鈔\""}
+{"key": "Jd7c937", "type": "kana_title", "q": "kw:\"しょういんへんもくしょう\""}
+{"key": "Jd7c937", "type": "author_english_title", "q": "kw:Son'yu AND kw:Shōin"}
+{"key": "Jd7c937", "type": "author_subject", "q": "au:Son'yu AND kw:Buddhism"}
+{"key": "Jd5530b", "type": "hepburn_title", "q": "kw:Ninno AND kw:hannyakyo AND kw:sho"}
+{"key": "Jd5530b", "type": "kanji_title", "q": "kw:\"仁王般若経疏\""}
+{"key": "Jd5530b", "type": "kana_title", "q": "kw:\"にんのうはんにゃきょうしょ\""}
+{"key": "Jd5530b", "type": "author_english_title", "q": "kw:Kichizo AND kw:Commentary"}
+{"key": "Jd5530b", "type": "author_subject", "q": "au:Kichizo AND kw:Buddhism"}
+{"key": "Jd5530b", "type": "artname_subject", "q": "kw:Jizang AND kw:Buddhism"}
+{"key": "J1c0a50", "type": "hepburn_title", "q": "kw:Jodo AND kw:sanbukyo AND kw:shiki"}
+{"key": "J1c0a50", "type": "kanji_title", "q": "kw:\"浄土三部経私記\""}
+{"key": "J1c0a50", "type": "kana_title", "q": "kw:\"じょうどさんぶきょうしき\""}
+{"key": "J1c0a50", "type": "author_english_title", "q": "kw:Honen AND kw:Pure"}
+{"key": "J1c0a50", "type": "author_subject", "q": "au:Honen AND kw:Buddhism"}
+{"key": "J1c0a50", "type": "artname_subject", "q": "kw:Genku AND kw:Buddhism"}
+{"key": "Jf79986", "type": "hepburn_title", "q": "kw:Ryobu AND kw:mandara AND kw:shisho"}
+{"key": "Jf79986", "type": "kanji_title", "q": "kw:\"両部曼荼羅私鈔\""}
+{"key": "Jf79986", "type": "kana_title", "q": "kw:\"りょうぶまんだらししょう\""}
+{"key": "Jf79986", "type": "author_english_title", "q": "kw:In'yu AND kw:Mandalas"}
+{"key": "Jf79986", "type": "author_subject", "q": "au:In'yu AND kw:Buddhism"}
+{"key": "Jec530f", "type": "hepburn_title", "q": "kw:Dainichikyo AND kw:jushinbon AND kw:sho AND kw:kamon"}
+{"key": "Jec530f", "type": "kanji_title", "q": "kw:\"大日経住心品疏科文\""}
+{"key": "Jec530f", "type": "kana_title", "q": "kw:\"だいにちきょうじゅうしんぼんしょかもん\""}
+{"key": "Jec530f", "type": "author_english_title", "q": "kw:Ryoten AND kw:Commentary"}
+{"key": "Jec530f", "type": "author_subject", "q": "au:Ryoten AND kw:Buddhism"}
+{"key": "J24750e", "type": "hepburn_title", "q": "kw:Gogansho AND kw:mon'i"}
+{"key": "J24750e", "type": "hepburn_joined", "q": "kw:Goganshomon'i"}
+{"key": "J24750e", "type": "kanji_title", "q": "kw:\"五願鈔文意\""}
+{"key": "J24750e", "type": "kana_title", "q": "kw:\"ごがんしょうもんい\""}
+{"key": "J24750e", "type": "author_english_title", "q": "kw:Asai AND kw:Ryoi AND kw:Five"}
+{"key": "J24750e", "type": "author_subject", "q": "au:Asai AND au:Ryoi AND kw:Buddhism"}
+{"key": "J304593", "type": "hepburn_title", "q": "kw:Rokkon AND kw:shojo AND kw:harae AND kw:fuyosho"}
+{"key": "J304593", "type": "kanji_title", "q": "kw:\"六根清浄祓風葉抄\""}
+{"key": "J304593", "type": "kana_title", "q": "kw:\"ろっこんしょうじょうばらえふうようしょう\""}
+{"key": "J304593", "type": "author_english_title", "q": "kw:Mano AND kw:Tokitsuna AND kw:Purification"}
+{"key": "J304593", "type": "author_subject", "q": "au:Mano AND au:Tokitsuna AND kw:Shinto"}
+{"key": "Jf4473d", "type": "hepburn_title", "q": "kw:Momijigari"}
+{"key": "Jf4473d", "type": "kanji_title", "q": "kw:\"紅葉狩\""}
+{"key": "Jf4473d", "type": "kana_title", "q": "kw:\"もみじがり\""}
+{"key": "Jf4473d", "type": "english_title", "q": "kw:Maple AND kw:Viewing"}
+{"key": "Jf4473d", "type": "literal_title", "q": "kw:Hunting AND kw:Autumn AND kw:Leaves"}
+{"key": "Jf4473d", "type": "hepburn_subject", "q": "kw:Momijigari AND kw:drama"}
+{"key": "J70fe1d", "type": "hepburn_title", "q": "kw:Banmin AND kw:tokuyo"}
+{"key": "J70fe1d", "type": "hepburn_joined", "q": "kw:Banmintokuyo"}
+{"key": "J70fe1d", "type": "kanji_title", "q": "kw:\"万民徳用\""}
+{"key": "J70fe1d", "type": "kana_title", "q": "kw:\"ばんみんとくよう\""}
+{"key": "J70fe1d", "type": "author_english_title", "q": "kw:Suzuki AND kw:Shosan AND kw:People"}
+{"key": "J70fe1d", "type": "author_subject", "q": "au:Suzuki AND au:Shosan AND kw:Zen"}
+{"key": "Jc61d39", "type": "hepburn_title", "q": "kw:Hatsu AND kw:koshin AND kw:gakuyu"}
+{"key": "Jc61d39", "type": "kanji_title", "q": "kw:\"初庚申楽遊\""}
+{"key": "Jc61d39", "type": "kana_title", "q": "kw:\"はつこうしんがくゆう\""}
+{"key": "Jc61d39", "type": "english_title", "q": "kw:First AND kw:Kōshin AND kw:Revels"}
+{"key": "Jc61d39", "type": "literal_title", "q": "kw:Musical AND kw:Merrymaking AND kw:First"}
+{"key": "Jc61d39", "type": "hepburn_subject", "q": "kw:koshin AND kw:drama"}
+{"key": "J88a8d6", "type": "hepburn_title", "q": "kw:Koshoku AND kw:haru AND kw:no AND kw:akebono"}
+{"key": "J88a8d6", "type": "kanji_title", "q": "kw:\"好色春の明ぼの\""}
+{"key": "J88a8d6", "type": "kana_title", "q": "kw:\"こうしょくはるのあけぼの\""}
+{"key": "J88a8d6", "type": "english_title", "q": "kw:Dawn AND kw:Amorous AND kw:Spring"}
+{"key": "J88a8d6", "type": "literal_title", "q": "kw:Amorous AND kw:Spring AND kw:Dawn"}
+{"key": "J88a8d6", "type": "hepburn_subject", "q": "kw:Koshoku AND kw:fiction"}
+{"key": "J60ddbb", "type": "hepburn_title", "q": "kw:Shogen AND kw:myogisho"}
+{"key": "J60ddbb", "type": "hepburn_joined", "q": "kw:Shogenmyogisho"}
+{"key": "J60ddbb", "type": "kanji_title", "q": "kw:\"正源明義鈔\""}
+{"key": "J60ddbb", "type": "kana_title", "q": "kw:\"しょうげんみょうぎしょう\""}
+{"key": "J60ddbb", "type": "english_title", "q": "kw:Clarifying AND kw:True AND kw:Origin"}
+{"key": "J60ddbb", "type": "literal_title", "q": "kw:Clarifying AND kw:Meaning AND kw:True"}
+{"key": "J60ddbb", "type": "hepburn_subject", "q": "kw:myogisho AND kw:Buddhism"}
+{"key": "J0aa5c6", "type": "hepburn_title", "q": "kw:Rennyo AND kw:Shonin AND kw:onmonogatari"}
+{"key": "J0aa5c6", "type": "kanji_title", "q": "kw:\"蓮如上人御物語\""}
+{"key": "J0aa5c6", "type": "kana_title", "q": "kw:\"れんにょしょうにんおんものがたり\""}
+{"key": "J0aa5c6", "type": "author_english_title", "q": "kw:Jitsugo AND kw:Rennyo"}
+{"key": "J0aa5c6", "type": "author_subject", "q": "au:Jitsugo AND kw:Buddhism"}
+{"key": "J0aa5c6", "type": "artname_subject", "q": "kw:Kenryo AND kw:Buddhism"}
+{"key": "Jc911d9", "type": "hepburn_title", "q": "kw:Yodarekake"}
+{"key": "Jc911d9", "type": "kanji_title", "q": "kw:\"よだれかけ\""}
+{"key": "Jc911d9", "type": "author_english_title", "q": "kw:Baijoken AND kw:Drool"}
+{"key": "Jc911d9", "type": "author_subject", "q": "au:Baijoken AND kw:fiction"}
+{"key": "Jc911d9", "type": "artname_subject", "q": "kw:Baijo-ken AND kw:fiction"}
+{"key": "J83a87f", "type": "hepburn_title", "q": "kw:Yoshiwara AND kw:geshokugen"}
+{"key": "J83a87f", "type": "kanji_title", "q": "kw:\"吉原下職原\""}
+{"key": "J83a87f", "type": "kana_title", "q": "kw:\"よしわらげしょくげん\""}
+{"key": "J83a87f", "type": "author_english_title", "q": "kw:Onureya AND kw:Mosuke AND kw:Yoshiwara"}
+{"key": "J83a87f", "type": "author_subject", "q": "au:Onureya AND au:Mosuke AND kw:fiction"}
+{"key": "J8d4fdb", "type": "hepburn_title", "q": "kw:Sairei AND kw:setsuge"}
+{"key": "J8d4fdb", "type": "hepburn_joined", "q": "kw:Saireisetsuge"}
+{"key": "J8d4fdb", "type": "kanji_title", "q": "kw:\"祭礼節解\""}
+{"key": "J8d4fdb", "type": "kana_title", "q": "kw:\"さいれいせつげ\""}
+{"key": "J8d4fdb", "type": "author_english_title", "q": "kw:Miyake AND kw:Doitsu AND kw:Rites"}
+{"key": "J8d4fdb", "type": "author_subject", "q": "au:Miyake AND au:Doitsu AND kw:Confucianism"}
+{"key": "J8d4fdb", "type": "artname_subject", "q": "kw:Kyokakusai AND kw:Confucianism"}
+{"key": "J93a537", "type": "hepburn_title", "q": "kw:Shinto AND kw:jinpi"}
+{"key": "J93a537", "type": "hepburn_joined", "q": "kw:Shintojinpi"}
+{"key": "J93a537", "type": "kanji_title", "q": "kw:\"神道深秘\""}
+{"key": "J93a537", "type": "kana_title", "q": "kw:\"しんとうじんぴ\""}
+{"key": "J93a537", "type": "author_english_title", "q": "kw:Saicho AND kw:Secrets"}
+{"key": "J93a537", "type": "author_subject", "q": "au:Saicho AND kw:Shinto"}
+{"key": "J93a537", "type": "artname_subject", "q": "kw:Dengyo AND kw:Shinto"}
+{"key": "J988ff6", "type": "hepburn_title", "q": "kw:Koshoku AND kw:Shinano AND kw:ume"}
+{"key": "J988ff6", "type": "kanji_title", "q": "kw:\"好色しなの梅\""}
+{"key": "J988ff6", "type": "kana_title", "q": "kw:\"こうしょくしなのうめ\""}
+{"key": "J988ff6", "type": "english_title", "q": "kw:Amorous AND kw:Plum AND kw:Shinano"}
+{"key": "J988ff6", "type": "literal_title", "q": "kw:Amorous AND kw:Plums AND kw:Shinano"}
+{"key": "J988ff6", "type": "hepburn_subject", "q": "kw:Koshoku AND kw:fiction"}
+{"key": "J891406", "type": "hepburn_title", "q": "kw:Kongokai AND kw:kugi AND kw:shisho"}
+{"key": "J891406", "type": "kanji_title", "q": "kw:\"金剛界句義私抄\""}
+{"key": "J891406", "type": "kana_title", "q": "kw:\"こんごうかいくぎししょう\""}
+{"key": "J891406", "type": "author_english_title", "q": "kw:Inyu AND kw:Realm"}
+{"key": "J891406", "type": "author_subject", "q": "au:Inyu AND kw:Buddhism"}
+{"key": "Jbaf6b2", "type": "hepburn_title", "q": "kw:Ajirogasa"}
+{"key": "Jbaf6b2", "type": "kanji_title", "q": "kw:\"網代笠\""}
+{"key": "Jbaf6b2", "type": "kana_title", "q": "kw:\"あじろがさ\""}
+{"key": "Jbaf6b2", "type": "author_english_title", "q": "kw:Rosen AND kw:Wicker"}
+{"key": "Jbaf6b2", "type": "author_subject", "q": "au:Rosen AND kw:haikai"}
+{"key": "J376adc", "type": "hepburn_title", "q": "kw:Imagawa AND kw:jo"}
+{"key": "J376adc", "type": "hepburn_joined", "q": "kw:Imagawajo"}
+{"key": "J376adc", "type": "kanji_title", "q": "kw:\"今川状\""}
+{"key": "J376adc", "type": "kana_title", "q": "kw:\"いまがわじょう\""}
+{"key": "J376adc", "type": "author_english_title", "q": "kw:Imagawa AND kw:Ryoshun AND kw:Imagawa"}
+{"key": "J376adc", "type": "author_subject", "q": "au:Imagawa AND au:Ryoshun AND kw:education"}
+{"key": "J83a1c1", "type": "hepburn_title", "q": "kw:Yakusha AND kw:uma AND kw:kagami"}
+{"key": "J83a1c1", "type": "hepburn_joined", "q": "kw:Yakushaumakagami"}
+{"key": "J83a1c1", "type": "kanji_title", "q": "kw:\"役者午鑑\""}
+{"key": "J83a1c1", "type": "kana_title", "q": "kw:\"やくしゃうまかがみ\""}
+{"key": "J83a1c1", "type": "english_title", "q": "kw:Actors' AND kw:Mirror AND kw:Year"}
+{"key": "J83a1c1", "type": "literal_title", "q": "kw:Mirror AND kw:Actors AND kw:Horse"}
+{"key": "J83a1c1", "type": "hepburn_subject", "q": "kw:Yakusha AND kw:drama"}
+{"key": "Je567f2", "type": "hepburn_title", "q": "kw:Nara AND kw:miyage"}
+{"key": "Je567f2", "type": "hepburn_joined", "q": "kw:Naramiyage"}
+{"key": "Je567f2", "type": "kanji_title", "q": "kw:\"奈良土産\""}
+{"key": "Je567f2", "type": "kana_title", "q": "kw:\"ならみやげ\""}
+{"key": "Je567f2", "type": "author_english_title", "q": "kw:Mumei AND kw:Yafu AND kw:Nara"}
+{"key": "Je567f2", "type": "author_subject", "q": "au:Mumei AND au:Yafu AND kw:drama"}
+{"key": "J57a28f", "type": "hepburn_title", "q": "kw:Senjimon AND kw:chu"}
+{"key": "J57a28f", "type": "hepburn_joined", "q": "kw:Senjimonchu"}
+{"key": "J57a28f", "type": "kanji_title", "q": "kw:\"千字文註\""}
+{"key": "J57a28f", "type": "kana_title", "q": "kw:\"せんじもんちゅう\""}
+{"key": "J57a28f", "type": "author_english_title", "q": "kw:Son AND kw:Rokitsu AND kw:Thousand"}
+{"key": "J57a28f", "type": "author_subject", "q": "au:Son AND au:Rokitsu AND kw:philology"}
+{"key": "J72a7b1", "type": "hepburn_title", "q": "kw:Seppo AND kw:myogenron AND kw:hashigaki"}
+{"key": "J72a7b1", "type": "kanji_title", "q": "kw:\"説法明眼論端書\""}
+{"key": "J72a7b1", "type": "kana_title", "q": "kw:\"せっぽうみょうげんろんはしがき\""}
+{"key": "J72a7b1", "type": "author_english_title", "q": "kw:Ryojo AND kw:Treatise"}
+{"key": "J72a7b1", "type": "author_subject", "q": "au:Ryojo AND kw:Buddhism"}
+{"key": "J72a7b1", "type": "artname_subject", "q": "kw:Taichu AND kw:Buddhism"}
+{"key": "J26e222", "type": "hepburn_title", "q": "kw:Sorinshu"}
+{"key": "J26e222", "type": "kanji_title", "q": "kw:\"叢林集\""}
+{"key": "J26e222", "type": "kana_title", "q": "kw:\"そうりんしゅう\""}
+{"key": "J26e222", "type": "author_english_title", "q": "kw:Eku AND kw:Grove"}
+{"key": "J26e222", "type": "author_subject", "q": "au:Eku AND kw:Buddhism"}
+{"key": "J503fc1", "type": "hepburn_title", "q": "kw:Awajishima"}
+{"key": "J503fc1", "type": "kanji_title", "q": "kw:\"淡路島\""}
+{"key": "J503fc1", "type": "kana_title", "q": "kw:\"あわじしま\""}
+{"key": "J503fc1", "type": "author_english_title", "q": "kw:Fuchiku AND kw:Awaji"}
+{"key": "J503fc1", "type": "author_subject", "q": "au:Fuchiku AND kw:haikai"}
+{"key": "J503fc1", "type": "artname_subject", "q": "kw:Shido AND kw:haikai"}
+{"key": "J147935", "type": "hepburn_title", "q": "kw:Sokushinki"}
+{"key": "J147935", "type": "kanji_title", "q": "kw:\"即心記\""}
+{"key": "J147935", "type": "kana_title", "q": "kw:\"そくしんき\""}
+{"key": "J147935", "type": "author_english_title", "q": "kw:Shido AND kw:Munan AND kw:Mind"}
+{"key": "J147935", "type": "author_subject", "q": "au:Shido AND au:Munan AND kw:Zen"}
+{"key": "J7f1815", "type": "hepburn_title", "q": "kw:Nochi AND kw:shii AND kw:no AND kw:ha"}
+{"key": "J7f1815", "type": "hepburn_joined", "q": "kw:Nochishiinoha"}
+{"key": "J7f1815", "type": "kanji_title", "q": "kw:\"後しゐの葉\""}
+{"key": "J7f1815", "type": "kana_title", "q": "kw:\"のちしいのは\""}
+{"key": "J7f1815", "type": "author_english_title", "q": "kw:Shiinomoto AND kw:Saimaro AND kw:Leaves"}
+{"key": "J7f1815", "type": "author_subject", "q": "au:Shiinomoto AND au:Saimaro AND kw:haikai"}
+{"key": "Jb2deee", "type": "hepburn_title", "q": "kw:Kamakura AND kw:Udaisho AND kw:gokenin AND kw:cho"}
+{"key": "Jb2deee", "type": "kanji_title", "q": "kw:\"鎌倉右大将御家人牒\""}
+{"key": "Jb2deee", "type": "kana_title", "q": "kw:\"かまくらうだいしょうごけにんちょう\""}
+{"key": "Jb2deee", "type": "english_title", "q": "kw:Register AND kw:Minamoto AND kw:Yoritomo's"}
+{"key": "Jb2deee", "type": "literal_title", "q": "kw:Register AND kw:Housemen AND kw:Kamakura"}
+{"key": "Jb2deee", "type": "hepburn_subject", "q": "kw:Kamakura AND kw:history"}
+{"key": "Jb9ca4b", "type": "hepburn_title", "q": "kw:Gyosei AND kw:Shingyo AND kw:chuge"}
+{"key": "Jb9ca4b", "type": "kanji_title", "q": "kw:\"御製心経註解\""}
+{"key": "Jb9ca4b", "type": "kana_title", "q": "kw:\"ぎょせいしんぎょうちゅうげ\""}
+{"key": "Jb9ca4b", "type": "author_english_title", "q": "kw:Zenkaku AND kw:Seie AND kw:Heart"}
+{"key": "Jb9ca4b", "type": "author_subject", "q": "au:Zenkaku AND au:Seie AND kw:Buddhism"}
+{"key": "Jb9ca4b", "type": "artname_subject", "q": "kw:Zhenghui AND kw:Buddhism"}
+{"key": "Jdbd113", "type": "hepburn_title", "q": "kw:Nitai AND kw:setsuyoshu"}
+{"key": "Jdbd113", "type": "hepburn_joined", "q": "kw:Nitaisetsuyoshu"}
+{"key": "Jdbd113", "type": "kanji_title", "q": "kw:\"二躰節用集\""}
+{"key": "Jdbd113", "type": "kana_title", "q": "kw:\"にたいせつようしゅう\""}
+{"key": "Jdbd113", "type": "english_title", "q": "kw:Setsuyōshū AND kw:Scripts"}
+{"key": "Jdbd113", "type": "literal_title", "q": "kw:Two-Script-Style AND kw:Economical"}
+{"key": "Jdbd113", "type": "hepburn_subject", "q": "kw:setsuyoshu AND kw:language"}
+{"key": "J6ff0c2", "type": "hepburn_title", "q": "kw:Shin AND kw:Kokin AND kw:zosho"}
+{"key": "J6ff0c2", "type": "hepburn_joined", "q": "kw:ShinKokinzosho"}
+{"key": "J6ff0c2", "type": "kanji_title", "q": "kw:\"新古今増抄\""}
+{"key": "J6ff0c2", "type": "kana_title", "q": "kw:\"しんこきんぞうしょう\""}
+{"key": "J6ff0c2", "type": "author_english_title", "q": "kw:Kato AND kw:Bansai AND kw:Expanded"}
+{"key": "J6ff0c2", "type": "author_subject", "q": "au:Kato AND au:Bansai AND kw:poetry"}
+{"key": "Ja18996", "type": "hepburn_title", "q": "kw:Shoshin AND kw:tongakusho"}
+{"key": "Ja18996", "type": "kanji_title", "q": "kw:\"初心頓覚鈔\""}
+{"key": "Ja18996", "type": "kana_title", "q": "kw:\"しょしんとんがくしょう\""}
+{"key": "Ja18996", "type": "author_english_title", "q": "kw:Dohan AND kw:Sudden"}
+{"key": "Ja18996", "type": "author_subject", "q": "au:Dohan AND kw:Buddhism"}
+{"key": "J98f606", "type": "hepburn_title", "q": "kw:Gohyaku AND kw:rakan AND kw:jimotsu AND kw:meiki"}
+{"key": "J98f606", "type": "kanji_title", "q": "kw:\"五百羅漢持物名記\""}
+{"key": "J98f606", "type": "kana_title", "q": "kw:\"ごひゃくらかんじぶつめいき\""}
+{"key": "J98f606", "type": "english_title", "q": "kw:Attributes AND kw:Five AND kw:Hundred"}
+{"key": "J98f606", "type": "literal_title", "q": "kw:Names AND kw:Objects AND kw:Held"}
+{"key": "J98f606", "type": "hepburn_subject", "q": "kw:Gohyaku AND kw:Buddhism"}
+{"key": "J09d506", "type": "hepburn_title", "q": "kw:Yamato AND kw:meguri"}
+{"key": "J09d506", "type": "hepburn_joined", "q": "kw:Yamatomeguri"}
+{"key": "J09d506", "type": "kanji_title", "q": "kw:\"大和廻\""}
+{"key": "J09d506", "type": "kana_title", "q": "kw:\"やまとめぐり\""}
+{"key": "J09d506", "type": "author_english_title", "q": "kw:Kaibara AND kw:Ekiken AND kw:Yamato"}
+{"key": "J09d506", "type": "author_subject", "q": "au:Kaibara AND au:Ekiken AND kw:geography"}
+{"key": "Jb66a30", "type": "hepburn_title", "q": "kw:Koreki AND kw:binran"}
+{"key": "Jb66a30", "type": "hepburn_joined", "q": "kw:Korekibinran"}
+{"key": "Jb66a30", "type": "kanji_title", "q": "kw:\"古暦便覧\""}
+{"key": "Jb66a30", "type": "kana_title", "q": "kw:\"これきべんらん\""}
+{"key": "Jb66a30", "type": "english_title", "q": "kw:Handbook AND kw:Calendars"}
+{"key": "Jb66a30", "type": "literal_title", "q": "kw:Convenient AND kw:Survey AND kw:Calendars"}
+{"key": "Jb66a30", "type": "hepburn_subject", "q": "kw:Koreki AND kw:calendar"}
+{"key": "J88fedd", "type": "hepburn_title", "q": "kw:Shosatsu AND kw:shoshin AND kw:sho"}
+{"key": "J88fedd", "type": "kanji_title", "q": "kw:\"書札初心抄\""}
+{"key": "J88fedd", "type": "kana_title", "q": "kw:\"しょさつしょしんしょう\""}
+{"key": "J88fedd", "type": "author_english_title", "q": "kw:Sakauchi AND kw:Naoyori AND kw:Letter"}
+{"key": "J88fedd", "type": "author_subject", "q": "au:Sakauchi AND au:Naoyori AND kw:education"}
+{"key": "J88fedd", "type": "artname_subject", "q": "kw:Sanunshi AND kw:education"}
+{"key": "J54d2a1", "type": "hepburn_title", "q": "kw:Gyosei AND kw:suri AND kw:seiun"}
+{"key": "J54d2a1", "type": "hepburn_joined", "q": "kw:Gyoseisuriseiun"}
+{"key": "J54d2a1", "type": "kanji_title", "q": "kw:\"御製数理精蘊\""}
+{"key": "J54d2a1", "type": "kana_title", "q": "kw:\"ぎょせいすうりせいうん\""}
+{"key": "J54d2a1", "type": "author_english_title", "q": "kw:Kokitei AND kw:Principles"}
+{"key": "J54d2a1", "type": "author_subject", "q": "au:Kokitei AND kw:mathematics"}
+{"key": "J54d2a1", "type": "artname_subject", "q": "kw:K'ang-hsi AND kw:mathematics"}
+{"key": "J9a1118", "type": "hepburn_title", "q": "kw:Shinketsu AND kw:ruikai AND kw:kan'yo AND kw:nikki AND kw:koji AND kw:taizen"}
+{"key": "J9a1118", "type": "kanji_title", "q": "kw:\"新鍥類解官様日記故事大全\""}
+{"key": "J9a1118", "type": "kana_title", "q": "kw:\"しんけつるいかいかんようにっきこじたいぜん\""}
+{"key": "J9a1118", "type": "author_english_title", "q": "kw:Cho AND kw:Zuito AND kw:Daily"}
+{"key": "J9a1118", "type": "author_subject", "q": "au:Cho AND au:Zuito AND kw:education"}
+{"key": "J5a974a", "type": "hepburn_title", "q": "kw:Hachikazuki"}
+{"key": "J5a974a", "type": "kanji_title", "q": "kw:\"はちかづき\""}
+{"key": "J5a974a", "type": "english_title", "q": "kw:Bowl AND kw:Girl"}
+{"key": "J5a974a", "type": "hepburn_subject", "q": "kw:Hachikazuki AND kw:fiction"}
+{"key": "Jc898e6", "type": "hepburn_title", "q": "kw:Zoeki AND kw:nichiyo AND kw:shokusei"}
+{"key": "Jc898e6", "type": "kanji_title", "q": "kw:\"増益日用食性\""}
+{"key": "Jc898e6", "type": "kana_title", "q": "kw:\"ぞうえきにちようしょくせい\""}
+{"key": "Jc898e6", "type": "author_english_title", "q": "kw:Fukuda AND kw:Shohaku AND kw:Foods"}
+{"key": "Jc898e6", "type": "author_subject", "q": "au:Fukuda AND au:Shohaku AND kw:medicine"}
+{"key": "J91ac37", "type": "hepburn_title", "q": "kw:Nanreishi"}
+{"key": "J91ac37", "type": "kanji_title", "q": "kw:\"南嶺子\""}
+{"key": "J91ac37", "type": "kana_title", "q": "kw:\"なんれいし\""}
+{"key": "J91ac37", "type": "author_english_title", "q": "kw:Tada AND kw:Nanrei AND kw:Nanrei"}
+{"key": "J91ac37", "type": "author_subject", "q": "au:Tada AND au:Nanrei AND kw:literature"}
+{"key": "Jfff7fc", "type": "hepburn_title", "q": "kw:Ojo AND kw:ronchu AND kw:sanpo AND kw:sho"}
+{"key": "Jfff7fc", "type": "kanji_title", "q": "kw:\"往生論註删補鈔\""}
+{"key": "Jfff7fc", "type": "kana_title", "q": "kw:\"おうじょうろんちゅうさんぽしょう\""}
+{"key": "Jfff7fc", "type": "author_english_title", "q": "kw:Joon AND kw:Hoko AND kw:Commentary"}
+{"key": "Jfff7fc", "type": "author_subject", "q": "au:Joon AND au:Hoko AND kw:Buddhism"}
+{"key": "J885338", "type": "hepburn_title", "q": "kw:Kikyogi AND kw:tsushinki"}
+{"key": "J885338", "type": "hepburn_joined", "q": "kw:Kikyogitsushinki"}
+{"key": "J885338", "type": "kanji_title", "q": "kw:\"帰敬儀通真記\""}
+{"key": "J885338", "type": "kana_title", "q": "kw:\"ききょうぎつうしんき\""}
+{"key": "J885338", "type": "author_english_title", "q": "kw:Ryonen AND kw:Refuge"}
+{"key": "J885338", "type": "author_subject", "q": "au:Ryonen AND kw:Buddhism"}
+{"key": "Jfe8f13", "type": "hepburn_title", "q": "kw:Kohitsu AND kw:tekagami"}
+{"key": "Jfe8f13", "type": "hepburn_joined", "q": "kw:Kohitsutekagami"}
+{"key": "Jfe8f13", "type": "kanji_title", "q": "kw:\"古筆手鑑\""}
+{"key": "Jfe8f13", "type": "kana_title", "q": "kw:\"こひつてかがみ\""}
+{"key": "Jfe8f13", "type": "english_title", "q": "kw:Album AND kw:Exemplary AND kw:Calligraphy"}
+{"key": "Jfe8f13", "type": "literal_title", "q": "kw:Hand-mirror AND kw:brushwork"}
+{"key": "Jfe8f13", "type": "hepburn_subject", "q": "kw:tekagami AND kw:calligraphy"}
+{"key": "J733056", "type": "hepburn_title", "q": "kw:Tsukeai AND kw:kokagami"}
+{"key": "J733056", "type": "hepburn_joined", "q": "kw:Tsukeaikokagami"}
+{"key": "J733056", "type": "kanji_title", "q": "kw:\"附合小鏡\""}
+{"key": "J733056", "type": "kana_title", "q": "kw:\"つけあいこかがみ\""}
+{"key": "J733056", "type": "author_english_title", "q": "kw:Gyuka AND kw:Mirror"}
+{"key": "J733056", "type": "author_subject", "q": "au:Gyuka AND kw:haikai"}
+{"key": "J733056", "type": "artname_subject", "q": "kw:Sara AND kw:haikai"}
+{"key": "J5fa011", "type": "hepburn_title", "q": "kw:Atago AND kw:miyage"}
+{"key": "J5fa011", "type": "hepburn_joined", "q": "kw:Atagomiyage"}
+{"key": "J5fa011", "type": "kanji_title", "q": "kw:\"愛宕宮笥\""}
+{"key": "J5fa011", "type": "kana_title", "q": "kw:\"あたごみやげ\""}
+{"key": "J5fa011", "type": "english_title", "q": "kw:Gift AND kw:Atago"}
+{"key": "J5fa011", "type": "literal_title", "q": "kw:Souvenir AND kw:Atago"}
+{"key": "J5fa011", "type": "hepburn_subject", "q": "kw:miyage AND kw:fire"}
+{"key": "J486192", "type": "hepburn_title", "q": "kw:Eishi AND kw:sotokuroku"}
+{"key": "J486192", "type": "hepburn_joined", "q": "kw:Eishisotokuroku"}
+{"key": "J486192", "type": "kanji_title", "q": "kw:\"永思祖徳録\""}
+{"key": "J486192", "type": "kana_title", "q": "kw:\"えいしそとくろく\""}
+{"key": "J486192", "type": "author_english_title", "q": "kw:Dokutan AND kw:Shoei AND kw:Virtue"}
+{"key": "J486192", "type": "author_subject", "q": "au:Dokutan AND au:Shoei AND kw:Zen"}
+{"key": "Jfe3745", "type": "hepburn_title", "q": "kw:Shogatsugoto"}
+{"key": "Jfe3745", "type": "kanji_title", "q": "kw:\"正月事\""}
+{"key": "Jfe3745", "type": "kana_title", "q": "kw:\"しょうがつごと\""}
+{"key": "Jfe3745", "type": "author_english_title", "q": "kw:Kakyu AND kw:Year"}
+{"key": "Jfe3745", "type": "author_subject", "q": "au:Kakyu AND kw:haikai"}
+{"key": "J0e4232", "type": "hepburn_title", "q": "kw:Monshinge AND kw:shisho"}
+{"key": "J0e4232", "type": "hepburn_joined", "q": "kw:Monshingeshisho"}
+{"key": "J0e4232", "type": "kanji_title", "q": "kw:\"文心解私抄\""}
+{"key": "J0e4232", "type": "kana_title", "q": "kw:\"もんしんげししょう\""}
+{"key": "J0e4232", "type": "author_english_title", "q": "kw:Nichion AND kw:Personal"}
+{"key": "J0e4232", "type": "author_subject", "q": "au:Nichion AND kw:Buddhism"}
+{"key": "J0e4232", "type": "artname_subject", "q": "kw:Shinshoin AND kw:Buddhism"}
+{"key": "Jda3bef", "type": "hepburn_title", "q": "kw:Yakusha AND kw:setsuyoshu"}
+{"key": "Jda3bef", "type": "kanji_title", "q": "kw:\"役者節用集\""}
+{"key": "Jda3bef", "type": "kana_title", "q": "kw:\"やくしゃせつようしゅう\""}
+{"key": "Jda3bef", "type": "english_title", "q": "kw:Actors' AND kw:Dictionary"}
+{"key": "Jda3bef", "type": "literal_title", "q": "kw:Actors' AND kw:household AND kw:dictionary"}
+{"key": "Jda3bef", "type": "hepburn_subject", "q": "kw:setsuyoshu AND kw:drama"}
+{"key": "Jca500d", "type": "hepburn_title", "q": "kw:Daigaku AND kw:Koshi AND kw:no AND kw:isho AND kw:ni AND kw:arazaru AND kw:no AND kw:ben AND kw:o AND kw:benzu"}
+{"key": "Jca500d", "type": "kanji_title", "q": "kw:\"辨大学非孔子之遺書辨\""}
+{"key": "Jca500d", "type": "kana_title", "q": "kw:\"だいがくこうしのいしょにあらざるのべんをべんず\""}
+{"key": "Jca500d", "type": "author_english_title", "q": "kw:Asami AND kw:Keisai AND kw:Great"}
+{"key": "Jca500d", "type": "author_subject", "q": "au:Asami AND au:Keisai AND kw:Confucianism"}
+{"key": "J44770e", "type": "hepburn_title", "q": "kw:Gutokushu"}
+{"key": "J44770e", "type": "kanji_title", "q": "kw:\"愚得集\""}
+{"key": "J44770e", "type": "kana_title", "q": "kw:\"ぐとくしゅう\""}
+{"key": "J44770e", "type": "author_english_title", "q": "kw:Ando AND kw:Seian AND kw:Fool's"}
+{"key": "J44770e", "type": "author_subject", "q": "au:Ando AND au:Seian AND kw:Confucianism"}
+{"key": "J1e96be", "type": "hepburn_title", "q": "kw:Jizukushi AND kw:chohoki AND kw:komoku"}
+{"key": "J1e96be", "type": "kanji_title", "q": "kw:\"字尽重宝記綱目\""}
+{"key": "J1e96be", "type": "kana_title", "q": "kw:\"じづくしちょうほうきこうもく\""}
+{"key": "J1e96be", "type": "author_english_title", "q": "kw:Rakuto AND kw:Inshi AND kw:Characters"}
+{"key": "J1e96be", "type": "author_subject", "q": "au:Rakuto AND au:Inshi AND kw:dictionary"}
+{"key": "J29eda9", "type": "hepburn_title", "q": "kw:Baika AND kw:shin'eki AND kw:shochu AND kw:shinan"}
+{"key": "J29eda9", "type": "kanji_title", "q": "kw:\"梅花心易掌中指南\""}
+{"key": "J29eda9", "type": "kana_title", "q": "kw:\"ばいかしんえきしょうちゅうしなん\""}
+{"key": "J29eda9", "type": "author_english_title", "q": "kw:Baba AND kw:Nobutake AND kw:Plum"}
+{"key": "J29eda9", "type": "author_subject", "q": "au:Baba AND au:Nobutake AND kw:divination"}
+{"key": "Jf42ab8", "type": "hepburn_title", "q": "kw:Erin AND kw:Yomei AND kw:Zenji AND kw:daigo"}
+{"key": "Jf42ab8", "type": "kanji_title", "q": "kw:\"慧林永明禅師代語\""}
+{"key": "Jf42ab8", "type": "kana_title", "q": "kw:\"えりんようめいぜんじだいご\""}
+{"key": "Jf42ab8", "type": "author_english_title", "q": "kw:Kosho AND kw:Chido AND kw:Substitute"}
+{"key": "Jf42ab8", "type": "author_subject", "q": "au:Kosho AND au:Chido AND kw:Zen"}
+{"key": "J06c5ca", "type": "hepburn_title", "q": "kw:Kingoku AND kw:shikan AND kw:heihan"}
+{"key": "J06c5ca", "type": "kanji_title", "q": "kw:\"近極師鑑兵判\""}
+{"key": "J06c5ca", "type": "kana_title", "q": "kw:\"きんごくしかんへいはん\""}
+{"key": "J06c5ca", "type": "author_english_title", "q": "kw:Enomoto AND kw:Morishige AND kw:Mirror"}
+{"key": "J06c5ca", "type": "author_subject", "q": "au:Enomoto AND au:Morishige AND kw:military"}
+{"key": "J0f0081", "type": "hepburn_title", "q": "kw:Waka AND kw:shokumotsu AND kw:honzo"}
+{"key": "J0f0081", "type": "kanji_title", "q": "kw:\"和歌食物本草\""}
+{"key": "J0f0081", "type": "kana_title", "q": "kw:\"わかしょくもつほんぞう\""}
+{"key": "J0f0081", "type": "english_title", "q": "kw:Food AND kw:Materia AND kw:Medica"}
+{"key": "J0f0081", "type": "literal_title", "q": "kw:Materia AND kw:medica AND kw:foods"}
+{"key": "J0f0081", "type": "hepburn_subject", "q": "kw:shokumotsu AND kw:medicine"}
+{"key": "Jaa2864", "type": "hepburn_title", "q": "kw:Fusai AND kw:Zenji AND kw:goroku"}
+{"key": "Jaa2864", "type": "hepburn_joined", "q": "kw:Fusaizenjigoroku"}
+{"key": "Jaa2864", "type": "kanji_title", "q": "kw:\"普済禅師語録\""}
+{"key": "Jaa2864", "type": "kana_title", "q": "kw:\"ふさいぜんじごろく\""}
+{"key": "Jaa2864", "type": "author_english_title", "q": "kw:Fusai AND kw:Zenkyu AND kw:Fusai"}
+{"key": "Jaa2864", "type": "author_subject", "q": "au:Fusai AND au:Zenkyu AND kw:Zen"}
+{"key": "Jdea89a", "type": "hepburn_title", "q": "kw:Shishu AND kw:kenkaku"}
+{"key": "Jdea89a", "type": "hepburn_joined", "q": "kw:Shishukenkaku"}
+{"key": "Jdea89a", "type": "kanji_title", "q": "kw:\"四衆懸隔\""}
+{"key": "Jdea89a", "type": "kana_title", "q": "kw:\"ししゅうけんかく\""}
+{"key": "Jdea89a", "type": "author_english_title", "q": "kw:Haga AND kw:Issho AND kw:Four"}
+{"key": "Jdea89a", "type": "author_subject", "q": "au:Haga AND au:Issho AND kw:haikai"}
+{"key": "J317ca6", "type": "hepburn_title", "q": "kw:Shingon AND kw:kaikoshu"}
+{"key": "J317ca6", "type": "hepburn_joined", "q": "kw:Shingonkaikoshu"}
+{"key": "J317ca6", "type": "kanji_title", "q": "kw:\"真言開庫集\""}
+{"key": "J317ca6", "type": "kana_title", "q": "kw:\"しんごんかいこしゅう\""}
+{"key": "J317ca6", "type": "author_english_title", "q": "kw:Rentai AND kw:Opening"}
+{"key": "J317ca6", "type": "author_subject", "q": "au:Rentai AND kw:Buddhism"}
+{"key": "J4df4b8", "type": "hepburn_title", "q": "kw:Butsuzo AND kw:hyoshikigi AND kw:senchu"}
+{"key": "J4df4b8", "type": "kanji_title", "q": "kw:\"仏像幖幟義箋註\""}
+{"key": "J4df4b8", "type": "kana_title", "q": "kw:\"ぶつぞうひょうしきぎせんちゅう\""}
+{"key": "J4df4b8", "type": "author_english_title", "q": "kw:Gikai AND kw:Buddhist"}
+{"key": "J4df4b8", "type": "author_subject", "q": "au:Gikai AND kw:Buddhism"}
+{"key": "J995774", "type": "hepburn_title", "q": "kw:Tetsu AND kw:senchaku AND kw:hongan AND kw:nenbutsu AND kw:shu"}
+{"key": "J995774", "type": "kanji_title", "q": "kw:\"徹選択本願念仏集\""}
+{"key": "J995774", "type": "kana_title", "q": "kw:\"てつせんちゃくほんがんねんぶつしゅう\""}
+{"key": "J995774", "type": "author_english_title", "q": "kw:Bencho AND kw:Penetrating"}
+{"key": "J995774", "type": "author_subject", "q": "au:Bencho AND kw:Buddhism"}
+{"key": "J995774", "type": "artname_subject", "q": "kw:Shoko AND kw:Buddhism"}
+{"key": "J5b9485", "type": "hepburn_title", "q": "kw:Tozai AND kw:kairiku AND kw:no AND kw:zu"}
+{"key": "J5b9485", "type": "hepburn_joined", "q": "kw:Tozaikairikunozu"}
+{"key": "J5b9485", "type": "kanji_title", "q": "kw:\"東西海陸之図\""}
+{"key": "J5b9485", "type": "kana_title", "q": "kw:\"とうざいかいりくのず\""}
+{"key": "J5b9485", "type": "english_title", "q": "kw:Eastern AND kw:Western AND kw:Land"}
+{"key": "J5b9485", "type": "literal_title", "q": "kw:land AND kw:routes AND kw:east"}
+{"key": "J5b9485", "type": "hepburn_subject", "q": "kw:kairiku AND kw:geography"}
+{"key": "J380131", "type": "hepburn_title", "q": "kw:Taima AND kw:mandara AND kw:komoku AND kw:hiketsusho"}
+{"key": "J380131", "type": "kanji_title", "q": "kw:\"当麻曼陀羅綱目秘決鈔\""}
+{"key": "J380131", "type": "kana_title", "q": "kw:\"たいままんだらこうもくひけつしょう\""}
+{"key": "J380131", "type": "author_english_title", "q": "kw:Yua AND kw:Taima"}
+{"key": "J380131", "type": "author_subject", "q": "au:Yua AND kw:Buddhism"}
+{"key": "J429fda", "type": "hepburn_title", "q": "kw:Jinrin AND kw:chohoki"}
+{"key": "J429fda", "type": "hepburn_joined", "q": "kw:Jinrinchohoki"}
+{"key": "J429fda", "type": "kanji_title", "q": "kw:\"人倫重宝記\""}
+{"key": "J429fda", "type": "kana_title", "q": "kw:\"じんりんちょうほうき\""}
+{"key": "J429fda", "type": "english_title", "q": "kw:Handy AND kw:Guide AND kw:Human"}
+{"key": "J429fda", "type": "literal_title", "q": "kw:Treasury AND kw:human AND kw:relations"}
+{"key": "J429fda", "type": "hepburn_subject", "q": "kw:chohoki AND kw:encyclopedia"}
+{"key": "Jc8ea27", "type": "hepburn_title", "q": "kw:Honcho AND kw:miyasuzume"}
+{"key": "Jc8ea27", "type": "hepburn_joined", "q": "kw:Honchomiyasuzume"}
+{"key": "Jc8ea27", "type": "kanji_title", "q": "kw:\"本朝宮雀\""}
+{"key": "Jc8ea27", "type": "kana_title", "q": "kw:\"ほんちょうみやすずめ\""}
+{"key": "Jc8ea27", "type": "english_title", "q": "kw:Guide AND kw:Shrines AND kw:Japan"}
+{"key": "Jc8ea27", "type": "literal_title", "q": "kw:Shrine AND kw:sparrows AND kw:realm"}
+{"key": "Jc8ea27", "type": "hepburn_subject", "q": "kw:miyasuzume AND kw:Shinto"}
+{"key": "Je9a17a", "type": "hepburn_title", "q": "kw:Shinsen AND kw:kekka AND kw:kokon AND kw:genryu AND kw:shiron"}
+{"key": "Je9a17a", "type": "kanji_title", "q": "kw:\"新箋決科古今源流至論\""}
+{"key": "Je9a17a", "type": "kana_title", "q": "kw:\"しんせんけっかここんげんりゅうしろん\""}
+{"key": "Je9a17a", "type": "author_english_title", "q": "kw:Rin AND kw:Kei AND kw:Supreme"}
+{"key": "Je9a17a", "type": "author_subject", "q": "au:Rin AND au:Kei AND kw:encyclopedia"}
+{"key": "J14484e", "type": "hepburn_title", "q": "kw:Honcho AND kw:ichinin AND kw:isshu"}
+{"key": "J14484e", "type": "kanji_title", "q": "kw:\"本朝一人一首\""}
+{"key": "J14484e", "type": "kana_title", "q": "kw:\"ほんちょういちにんいっしゅ\""}
+{"key": "J14484e", "type": "author_english_title", "q": "kw:Hayashi AND kw:Gaho AND kw:Poem"}
+{"key": "J14484e", "type": "author_subject", "q": "au:Hayashi AND au:Gaho AND kw:poetry"}
+{"key": "J96c931", "type": "hepburn_title", "q": "kw:Shirin AND kw:ryozai"}
+{"key": "J96c931", "type": "hepburn_joined", "q": "kw:Shirinryozai"}
+{"key": "J96c931", "type": "kanji_title", "q": "kw:\"詩林良材\""}
+{"key": "J96c931", "type": "kana_title", "q": "kw:\"しりんりょうざい\""}
+{"key": "J96c931", "type": "english_title", "q": "kw:Fine AND kw:Materials AND kw:Forest"}
+{"key": "J96c931", "type": "literal_title", "q": "kw:Good AND kw:timber AND kw:forest"}
+{"key": "J96c931", "type": "hepburn_subject", "q": "kw:Shirin AND kw:poetry"}
+{"key": "J570d4a", "type": "hepburn_title", "q": "kw:Busso AND kw:shuha AND kw:koyo"}
+{"key": "J570d4a", "type": "hepburn_joined", "q": "kw:Bussoshuhakoyo"}
+{"key": "J570d4a", "type": "kanji_title", "q": "kw:\"仏祖宗派綱要\""}
+{"key": "J570d4a", "type": "kana_title", "q": "kw:\"ぶっそしゅうはこうよう\""}
+{"key": "J570d4a", "type": "author_english_title", "q": "kw:Koten AND kw:Shuin AND kw:Lineages"}
+{"key": "J570d4a", "type": "author_subject", "q": "au:Koten AND au:Shuin AND kw:Zen"}
+{"key": "Jc6620e", "type": "hepburn_title", "q": "kw:Shushi AND kw:bunpan"}
+{"key": "Jc6620e", "type": "hepburn_joined", "q": "kw:Shushibunpan"}
+{"key": "Jc6620e", "type": "kanji_title", "q": "kw:\"朱子文範\""}
+{"key": "Jc6620e", "type": "kana_title", "q": "kw:\"しゅしぶんぱん\""}
+{"key": "Jc6620e", "type": "author_english_title", "q": "kw:Kaibara AND kw:Ekiken AND kw:Writings"}
+{"key": "Jc6620e", "type": "author_subject", "q": "au:Kaibara AND au:Ekiken AND kw:Confucianism"}
+{"key": "Jb1868c", "type": "hepburn_title", "q": "kw:Kon'ya AND kw:chazome AND kw:kudensho"}
+{"key": "Jb1868c", "type": "kanji_title", "q": "kw:\"紺屋茶染口伝書\""}
+{"key": "Jb1868c", "type": "kana_title", "q": "kw:\"こんやちゃぞめくでんしょ\""}
+{"key": "Jb1868c", "type": "english_title", "q": "kw:Secret AND kw:Teachings AND kw:Dyer"}
+{"key": "Jb1868c", "type": "literal_title", "q": "kw:Oral AND kw:Transmissions AND kw:Dyers'"}
+{"key": "Jb1868c", "type": "hepburn_subject", "q": "kw:kudensho AND kw:dyeing"}
+{"key": "J036235", "type": "hepburn_title", "q": "kw:Myomoku AND kw:ruiju AND kw:joka"}
+{"key": "J036235", "type": "hepburn_joined", "q": "kw:Myomokuruijujoka"}
+{"key": "J036235", "type": "kanji_title", "q": "kw:\"名目類集条箇\""}
+{"key": "J036235", "type": "kana_title", "q": "kw:\"みょうもくるいじゅうじょうか\""}
+{"key": "J036235", "type": "english_title", "q": "kw:Classified AND kw:Doctrinal AND kw:Terms"}
+{"key": "J036235", "type": "literal_title", "q": "kw:Itemized AND kw:Articles AND kw:Classified"}
+{"key": "J036235", "type": "hepburn_subject", "q": "kw:Myomoku AND kw:Buddhism"}
+{"key": "J7f22dd", "type": "hepburn_title", "q": "kw:Shichinin AND kw:bikuni"}
+{"key": "J7f22dd", "type": "hepburn_joined", "q": "kw:Shichininbikuni"}
+{"key": "J7f22dd", "type": "kanji_title", "q": "kw:\"七人比丘尼\""}
+{"key": "J7f22dd", "type": "kana_title", "q": "kw:\"しちにんびくに\""}
+{"key": "J7f22dd", "type": "english_title", "q": "kw:Seven AND kw:Nuns"}
+{"key": "J7f22dd", "type": "hepburn_subject", "q": "kw:Shichinin AND kw:fiction"}
+{"key": "J26bd6a", "type": "hepburn_title", "q": "kw:Jinjin AND kw:daiekokyo AND kw:ki"}
+{"key": "J26bd6a", "type": "kanji_title", "q": "kw:\"甚深大回向経記\""}
+{"key": "J26bd6a", "type": "kana_title", "q": "kw:\"じんじんだいえこうきょうき\""}
+{"key": "J26bd6a", "type": "author_english_title", "q": "kw:Shoryo AND kw:Sutra"}
+{"key": "J26bd6a", "type": "author_subject", "q": "au:Shoryo AND kw:Buddhism"}
+{"key": "J1bc8a4", "type": "hepburn_title", "q": "kw:Endonkai AND kw:fujogi"}
+{"key": "J1bc8a4", "type": "hepburn_joined", "q": "kw:Endonkaifujogi"}
+{"key": "J1bc8a4", "type": "kanji_title", "q": "kw:\"円頓戒補助儀\""}
+{"key": "J1bc8a4", "type": "kana_title", "q": "kw:\"えんどんかいふじょぎ\""}
+{"key": "J1bc8a4", "type": "author_english_title", "q": "kw:Tenku AND kw:Josan AND kw:Precepts"}
+{"key": "J1bc8a4", "type": "author_subject", "q": "au:Tenku AND au:Josan AND kw:Buddhism"}
+{"key": "J31b64e", "type": "hepburn_title", "q": "kw:Shinodazuma AND kw:tsurigitsune AND kw:tsuketari AND kw:Abe AND kw:no AND kw:Seimei AND kw:shussho"}
+{"key": "J31b64e", "type": "kanji_title", "q": "kw:\"しのたづまつりぎつね付あべノ清明出生\""}
+{"key": "J31b64e", "type": "kana_title", "q": "kw:\"しのだづまつりぎつねつけたりあべのせいめいしゅっしょう\""}
+{"key": "J31b64e", "type": "english_title", "q": "kw:Wife AND kw:Shinoda"}
+{"key": "J31b64e", "type": "literal_title", "q": "kw:Shinoda AND kw:Wife AND kw:Trapping"}
+{"key": "J31b64e", "type": "hepburn_subject", "q": "kw:tsurigitsune AND kw:drama"}
+{"key": "Jf9d6b2", "type": "hepburn_title", "q": "kw:Rikurigasshaku AND kw:hosshiki AND kw:ryakuge AND kw:chu"}
+{"key": "Jf9d6b2", "type": "kanji_title", "q": "kw:\"六離合釈法式略解注\""}
+{"key": "Jf9d6b2", "type": "kana_title", "q": "kw:\"りくりがっしゃくほっしきりゃくげちゅう\""}
+{"key": "Jf9d6b2", "type": "english_title", "q": "kw:Commentary AND kw:Types AND kw:Sanskrit"}
+{"key": "Jf9d6b2", "type": "literal_title", "q": "kw:Annotated AND kw:Brief AND kw:Explanation"}
+{"key": "Jf9d6b2", "type": "hepburn_subject", "q": "kw:Rikurigasshaku AND kw:linguistics"}
+{"key": "J682a0e", "type": "hepburn_title", "q": "kw:Jusenso"}
+{"key": "J682a0e", "type": "kanji_title", "q": "kw:\"儒仙僧\""}
+{"key": "J682a0e", "type": "kana_title", "q": "kw:\"じゅせんそう\""}
+{"key": "J682a0e", "type": "english_title", "q": "kw:Confucian AND kw:Daoist AND kw:Buddhist"}
+{"key": "J682a0e", "type": "literal_title", "q": "kw:Confucian AND kw:Immortal AND kw:Monk"}
+{"key": "J682a0e", "type": "hepburn_subject", "q": "kw:Jusenso AND kw:Buddhism"}
+{"key": "J8e6162", "type": "hepburn_title", "q": "kw:Sokushin AND kw:jobutsugi AND kw:satsugisho"}
+{"key": "J8e6162", "type": "kanji_title", "q": "kw:\"即身成仏義撮義鈔\""}
+{"key": "J8e6162", "type": "kana_title", "q": "kw:\"そくしんじょうぶつぎさつぎしょう\""}
+{"key": "J8e6162", "type": "author_english_title", "q": "kw:Kakugan AND kw:Digest"}
+{"key": "J8e6162", "type": "author_subject", "q": "au:Kakugan AND kw:Buddhism"}
+{"key": "Jaaba59", "type": "hepburn_title", "q": "kw:Shojaku AND kw:mokuroku AND kw:sakusha AND kw:tsuketari AND kw:taii"}
+{"key": "Jaaba59", "type": "kanji_title", "q": "kw:\"書籍目録作者付大意\""}
+{"key": "Jaaba59", "type": "kana_title", "q": "kw:\"しょじゃくもくろくさくしゃつけたりたいい\""}
+{"key": "Jaaba59", "type": "english_title", "q": "kw:Catalogue AND kw:Books AND kw:Authors"}
+{"key": "Jaaba59", "type": "hepburn_subject", "q": "kw:tsuketari AND kw:bibliography"}
+{"key": "J111ca4", "type": "hepburn_title", "q": "kw:Shirane AND kw:ga AND kw:take"}
+{"key": "J111ca4", "type": "hepburn_joined", "q": "kw:Shiranegatake"}
+{"key": "J111ca4", "type": "kanji_title", "q": "kw:\"白根嶽\""}
+{"key": "J111ca4", "type": "kana_title", "q": "kw:\"しらねがたけ\""}
+{"key": "J111ca4", "type": "author_english_title", "q": "kw:Ichinose AND kw:Chojitsu AND kw:Shirane"}
+{"key": "J111ca4", "type": "author_subject", "q": "au:Ichinose AND au:Chojitsu AND kw:haikai"}
+{"key": "J35e849", "type": "hepburn_title", "q": "kw:Takitsukegusa"}
+{"key": "J35e849", "type": "kanji_title", "q": "kw:\"たきつけ草\""}
+{"key": "J35e849", "type": "kana_title", "q": "kw:\"たきつけぐさ\""}
+{"key": "J35e849", "type": "literal_title", "q": "kw:Kindling AND kw:Grass"}
+{"key": "J35e849", "type": "hepburn_subject", "q": "kw:Takitsukegusa AND kw:fiction"}
+{"key": "J19e660", "type": "hepburn_title", "q": "kw:Shuyosho AND kw:Kamikawa"}
+{"key": "J19e660", "type": "hepburn_joined", "q": "kw:ShuyoshoKamikawa"}
+{"key": "J19e660", "type": "kanji_title", "q": "kw:\"宗要抄上三川\""}
+{"key": "J19e660", "type": "kana_title", "q": "kw:\"しゅうようしょうかみかわ\""}
+{"key": "J19e660", "type": "author_english_title", "q": "kw:Shinshun AND kw:Essentials"}
+{"key": "J19e660", "type": "author_subject", "q": "au:Shinshun AND kw:Buddhism"}
+{"key": "J64d9c6", "type": "hepburn_title", "q": "kw:Keisei AND kw:hotoke AND kw:no AND kw:hara"}
+{"key": "J64d9c6", "type": "kanji_title", "q": "kw:\"けいせい仏の原\""}
+{"key": "J64d9c6", "type": "kana_title", "q": "kw:\"けいせいほとけのはら\""}
+{"key": "J64d9c6", "type": "author_english_title", "q": "kw:Chikamatsu AND kw:Monzaemon AND kw:Courtesan"}
+{"key": "J64d9c6", "type": "author_subject", "q": "au:Chikamatsu AND au:Monzaemon AND kw:drama"}
+{"key": "Jc9b3e9", "type": "hepburn_title", "q": "kw:Meisho AND kw:tsukeai AND kw:dairin"}
+{"key": "Jc9b3e9", "type": "kanji_title", "q": "kw:\"名所付合題林\""}
+{"key": "Jc9b3e9", "type": "kana_title", "q": "kw:\"めいしょつけあいだいりん\""}
+{"key": "Jc9b3e9", "type": "author_english_title", "q": "kw:Okanishi AND kw:Ichu AND kw:Linking"}
+{"key": "Jc9b3e9", "type": "author_subject", "q": "au:Okanishi AND au:Ichu AND kw:poetry"}
+{"key": "J776420", "type": "hepburn_title", "q": "kw:Jokyo AND kw:reki"}
+{"key": "J776420", "type": "hepburn_joined", "q": "kw:Jokyoreki"}
+{"key": "J776420", "type": "kanji_title", "q": "kw:\"貞享暦\""}
+{"key": "J776420", "type": "kana_title", "q": "kw:\"じょうきょうれき\""}
+{"key": "J776420", "type": "english_title", "q": "kw:Jōkyō AND kw:Calendar"}
+{"key": "J776420", "type": "literal_title", "q": "kw:Calendar AND kw:Jōkyō"}
+{"key": "J776420", "type": "hepburn_subject", "q": "kw:Jokyo AND kw:calendar"}
+{"key": "Jf504e2", "type": "hepburn_title", "q": "kw:Toeizan AND kw:Kan'eiji AND kw:issaikyo AND kw:shinkanko AND kw:mokuroku"}
+{"key": "Jf504e2", "type": "kanji_title", "q": "kw:\"東叡山寛永寺一切経新刊行目録\""}
+{"key": "Jf504e2", "type": "kana_title", "q": "kw:\"とうえいざんかんえいじいっさいきょうしんかんこうもくろく\""}
+{"key": "Jf504e2", "type": "english_title", "q": "kw:Catalogue AND kw:Tenkai AND kw:Edition"}
+{"key": "Jf504e2", "type": "literal_title", "q": "kw:Catalogue AND kw:Printing AND kw:Complete"}
+{"key": "Jf504e2", "type": "hepburn_subject", "q": "kw:shinkanko AND kw:Buddhism"}
+{"key": "Jf2c5a5", "type": "hepburn_title", "q": "kw:Ikkyu AND kw:osho AND kw:nenpu"}
+{"key": "Jf2c5a5", "type": "hepburn_joined", "q": "kw:Ikkyuoshonenpu"}
+{"key": "Jf2c5a5", "type": "kanji_title", "q": "kw:\"一休和尚年譜\""}
+{"key": "Jf2c5a5", "type": "kana_title", "q": "kw:\"いっきゅうおしょうねんぷ\""}
+{"key": "Jf2c5a5", "type": "english_title", "q": "kw:Chronicle AND kw:Ikkyū"}
+{"key": "Jf2c5a5", "type": "literal_title", "q": "kw:Chronological AND kw:Priest AND kw:Ikkyū"}
+{"key": "Jf2c5a5", "type": "hepburn_subject", "q": "kw:Ikkyu AND kw:Zen"}
+{"key": "J8c1e67", "type": "hepburn_title", "q": "kw:Saigyo AND kw:monogatari"}
+{"key": "J8c1e67", "type": "hepburn_joined", "q": "kw:Saigyomonogatari"}
+{"key": "J8c1e67", "type": "kanji_title", "q": "kw:\"西行物語\""}
+{"key": "J8c1e67", "type": "kana_title", "q": "kw:\"さいぎょうものがたり\""}
+{"key": "J8c1e67", "type": "english_title", "q": "kw:Tale AND kw:Saigyō"}
+{"key": "J8c1e67", "type": "hepburn_subject", "q": "kw:monogatari AND kw:fiction"}
+{"key": "J960c22", "type": "hepburn_title", "q": "kw:Shijuhachigan AND kw:shuteki AND kw:jikidan"}
+{"key": "J960c22", "type": "kanji_title", "q": "kw:\"四十八願取滴直談\""}
+{"key": "J960c22", "type": "kana_title", "q": "kw:\"しじゅうはちがんしゅてきじきだん\""}
+{"key": "J960c22", "type": "author_english_title", "q": "kw:Kusei AND kw:Forty-eight"}
+{"key": "J960c22", "type": "author_subject", "q": "au:Kusei AND kw:Buddhism"}
+{"key": "J102077", "type": "hepburn_title", "q": "kw:Inmyo AND kw:nisshori AND kw:ron AND kw:sho AND kw:zuigenki"}
+{"key": "J102077", "type": "kanji_title", "q": "kw:\"因明入正理論疏瑞源記\""}
+{"key": "J102077", "type": "kana_title", "q": "kw:\"いんみょうにっしょうりろんしょずいげんき\""}
+{"key": "J102077", "type": "author_english_title", "q": "kw:Hotan AND kw:Commentary"}
+{"key": "J102077", "type": "author_subject", "q": "au:Hotan AND kw:Buddhism"}
+{"key": "J102077", "type": "artname_subject", "q": "kw:Soshun AND kw:Buddhism"}
+{"key": "Jb915ec", "type": "hepburn_title", "q": "kw:Ise AND kw:monogatari AND kw:zosen AND kw:sho"}
+{"key": "Jb915ec", "type": "kanji_title", "q": "kw:\"伊勢物語増撰抄\""}
+{"key": "Jb915ec", "type": "kana_title", "q": "kw:\"いせものがたりぞうせんしょう\""}
+{"key": "Jb915ec", "type": "english_title", "q": "kw:Expanded AND kw:Commentary AND kw:Tales"}
+{"key": "Jb915ec", "type": "literal_title", "q": "kw:Enlarged AND kw:Compiled AND kw:Commentary"}
+{"key": "Jb915ec", "type": "hepburn_subject", "q": "kw:monogatari AND kw:poetry"}
+{"key": "J4fa87f", "type": "hepburn_title", "q": "kw:Shikido AND kw:takarabune"}
+{"key": "J4fa87f", "type": "kanji_title", "q": "kw:\"色道たからぶね\""}
+{"key": "J4fa87f", "type": "kana_title", "q": "kw:\"しきどうたからぶね\""}
+{"key": "J4fa87f", "type": "english_title", "q": "kw:Treasure AND kw:Boat AND kw:Love"}
+{"key": "J4fa87f", "type": "literal_title", "q": "kw:Treasure AND kw:Ship AND kw:Love"}
+{"key": "J4fa87f", "type": "hepburn_subject", "q": "kw:takarabune AND kw:fiction"}
+{"key": "Jba43dd", "type": "hepburn_title", "q": "kw:Taiko AND kw:hidensho"}
+{"key": "Jba43dd", "type": "hepburn_joined", "q": "kw:Taikohidensho"}
+{"key": "Jba43dd", "type": "kanji_title", "q": "kw:\"太皷秘伝書\""}
+{"key": "Jba43dd", "type": "kana_title", "q": "kw:\"たいこひでんしょ\""}
+{"key": "Jba43dd", "type": "english_title", "q": "kw:Secret AND kw:Teachings AND kw:Taiko"}
+{"key": "Jba43dd", "type": "literal_title", "q": "kw:Secret AND kw:Transmissions AND kw:Taiko"}
+{"key": "Jba43dd", "type": "hepburn_subject", "q": "kw:hidensho AND kw:music"}
+{"key": "J333f16", "type": "hepburn_title", "q": "kw:Jusanbutsu AND kw:sho"}
+{"key": "J333f16", "type": "hepburn_joined", "q": "kw:Jusanbutsusho"}
+{"key": "J333f16", "type": "kanji_title", "q": "kw:\"十三仏抄\""}
+{"key": "J333f16", "type": "kana_title", "q": "kw:\"じゅうさんぶつしょう\""}
+{"key": "J333f16", "type": "english_title", "q": "kw:Commentary AND kw:Thirteen AND kw:Buddhas"}
+{"key": "J333f16", "type": "literal_title", "q": "kw:Thirteen AND kw:Buddhas"}
+{"key": "J333f16", "type": "hepburn_subject", "q": "kw:Jusanbutsu AND kw:Buddhism"}
+{"key": "J8c9d5c", "type": "hepburn_title", "q": "kw:Amidakyo AND kw:ryakki"}
+{"key": "J8c9d5c", "type": "hepburn_joined", "q": "kw:Amidakyoryakki"}
+{"key": "J8c9d5c", "type": "kanji_title", "q": "kw:\"阿弥陀経略記\""}
+{"key": "J8c9d5c", "type": "kana_title", "q": "kw:\"あみだきょうりゃっき\""}
+{"key": "J8c9d5c", "type": "author_english_title", "q": "kw:Genshin AND kw:Sutra"}
+{"key": "J8c9d5c", "type": "author_subject", "q": "au:Genshin AND kw:Buddhism"}
+{"key": "J8c9d5c", "type": "artname_subject", "q": "kw:Eshin AND kw:Buddhism"}
+{"key": "J2d3d8e", "type": "hepburn_title", "q": "kw:Kotei AND kw:daikei AND kw:somon AND kw:chusho AND kw:hatsubi"}
+{"key": "J2d3d8e", "type": "kanji_title", "q": "kw:\"黄帝内経素問註証発微\""}
+{"key": "J2d3d8e", "type": "kana_title", "q": "kw:\"こうていだいけいそもんちゅうしょうはつび\""}
+{"key": "J2d3d8e", "type": "author_english_title", "q": "kw:Ma AND kw:Shi AND kw:Yellow"}
+{"key": "J2d3d8e", "type": "author_subject", "q": "au:Ma AND au:Shi AND kw:medicine"}
+{"key": "J8c0de7", "type": "hepburn_title", "q": "kw:Hiden AND kw:yakuhoshu"}
+{"key": "J8c0de7", "type": "hepburn_joined", "q": "kw:Hidenyakuhoshu"}
+{"key": "J8c0de7", "type": "kanji_title", "q": "kw:\"秘伝薬方集\""}
+{"key": "J8c0de7", "type": "kana_title", "q": "kw:\"ひでんやくほうしゅう\""}
+{"key": "J8c0de7", "type": "english_title", "q": "kw:Secret AND kw:Remedies"}
+{"key": "J8c0de7", "type": "literal_title", "q": "kw:Secretly AND kw:Transmitted AND kw:Medicinal"}
+{"key": "J8c0de7", "type": "hepburn_subject", "q": "kw:yakuhoshu AND kw:medicine"}
+{"key": "J9c796f", "type": "hepburn_title", "q": "kw:Mitsukimono"}
+{"key": "J9c796f", "type": "kanji_title", "q": "kw:\"三月物\""}
+{"key": "J9c796f", "type": "kana_title", "q": "kw:\"みつきもの\""}
+{"key": "J9c796f", "type": "author_english_title", "q": "kw:Ito AND kw:Shintoku AND kw:Three"}
+{"key": "J9c796f", "type": "author_subject", "q": "au:Ito AND au:Shintoku AND kw:haikai"}
+{"key": "J04afbc", "type": "hepburn_title", "q": "kw:Futokorogo"}
+{"key": "J04afbc", "type": "kanji_title", "q": "kw:\"懐子\""}
+{"key": "J04afbc", "type": "kana_title", "q": "kw:\"ふところご\""}
+{"key": "J04afbc", "type": "author_english_title", "q": "kw:Matsue AND kw:Shigeyori AND kw:Child"}
+{"key": "J04afbc", "type": "author_subject", "q": "au:Matsue AND au:Shigeyori AND kw:haikai"}
+{"key": "J5419fc", "type": "hepburn_title", "q": "kw:Kazo AND kw:Soga"}
+{"key": "J5419fc", "type": "hepburn_joined", "q": "kw:Kazosoga"}
+{"key": "J5419fc", "type": "kanji_title", "q": "kw:\"加増曾我\""}
+{"key": "J5419fc", "type": "kana_title", "q": "kw:\"かぞうそが\""}
+{"key": "J5419fc", "type": "author_english_title", "q": "kw:Chikamatsu AND kw:Monzaemon AND kw:Soga"}
+{"key": "J5419fc", "type": "author_subject", "q": "au:Chikamatsu AND au:Monzaemon AND kw:drama"}
+{"key": "J420c03", "type": "hepburn_title", "q": "kw:Azuma AND kw:kagami AND kw:shuyo"}
+{"key": "J420c03", "type": "hepburn_joined", "q": "kw:Azumakagamishuyo"}
+{"key": "J420c03", "type": "kanji_title", "q": "kw:\"東鑑集要\""}
+{"key": "J420c03", "type": "kana_title", "q": "kw:\"あずまかがみしゅうよう\""}
+{"key": "J420c03", "type": "author_english_title", "q": "kw:Otsubo AND kw:Musha AND kw:Essentials"}
+{"key": "J420c03", "type": "author_subject", "q": "au:Otsubo AND au:Musha AND kw:history"}
+{"key": "J1ae9ba", "type": "hepburn_title", "q": "kw:Jindai AND kw:wakun AND kw:shuseisho"}
+{"key": "J1ae9ba", "type": "kanji_title", "q": "kw:\"神代和訓集成鈔\""}
+{"key": "J1ae9ba", "type": "kana_title", "q": "kw:\"じんだいわくんしゅうせいしょう\""}
+{"key": "J1ae9ba", "type": "author_english_title", "q": "kw:Asari AND kw:Motokata AND kw:Japanese"}
+{"key": "J1ae9ba", "type": "author_subject", "q": "au:Asari AND au:Motokata AND kw:Shinto"}
+{"key": "J535a0e", "type": "hepburn_title", "q": "kw:Ogura AND kw:monogatari"}
+{"key": "J535a0e", "type": "hepburn_joined", "q": "kw:Oguramonogatari"}
+{"key": "J535a0e", "type": "kanji_title", "q": "kw:\"小倉物語\""}
+{"key": "J535a0e", "type": "kana_title", "q": "kw:\"おぐらものがたり\""}
+{"key": "J535a0e", "type": "english_title", "q": "kw:Tale AND kw:Ogura"}
+{"key": "J535a0e", "type": "hepburn_subject", "q": "kw:monogatari AND kw:fiction"}
+{"key": "J317fdb", "type": "hepburn_title", "q": "kw:Okina"}
+{"key": "J317fdb", "type": "kanji_title", "q": "kw:\"翁\""}
+{"key": "J317fdb", "type": "kana_title", "q": "kw:\"おきな\""}
+{"key": "J317fdb", "type": "hepburn_subject", "q": "kw:Okina AND kw:drama"}
+{"key": "J071020", "type": "hepburn_title", "q": "kw:Shinposan AND kw:shi"}
+{"key": "J071020", "type": "hepburn_joined", "q": "kw:Shinposanshi"}
+{"key": "J071020", "type": "kanji_title", "q": "kw:\"神峰山誌\""}
+{"key": "J071020", "type": "kana_title", "q": "kw:\"しんぽうさんし\""}
+{"key": "J071020", "type": "author_english_title", "q": "kw:Fuyo AND kw:Shinjaku AND kw:Mount"}
+{"key": "J071020", "type": "author_subject", "q": "au:Fuyo AND au:Shinjaku AND kw:Buddhism"}
+{"key": "J2b1131", "type": "hepburn_title", "q": "kw:Tsuzoku AND kw:Ryokan AND kw:kiji"}
+{"key": "J2b1131", "type": "kanji_title", "q": "kw:\"通俗両漢紀事\""}
+{"key": "J2b1131", "type": "kana_title", "q": "kw:\"つうぞくりょうかんきじ\""}
+{"key": "J2b1131", "type": "author_english_title", "q": "kw:Shokoken AND kw:Kian AND kw:Popular"}
+{"key": "J2b1131", "type": "author_subject", "q": "au:Shokoken AND au:Kian AND kw:fiction"}
+{"key": "J62ce95", "type": "hepburn_title", "q": "kw:Takarabako"}
+{"key": "J62ce95", "type": "kanji_title", "q": "kw:\"宝箱\""}
+{"key": "J62ce95", "type": "kana_title", "q": "kw:\"たからばこ\""}
+{"key": "J62ce95", "type": "english_title", "q": "kw:Treasure AND kw:Chest"}
+{"key": "J62ce95", "type": "hepburn_subject", "q": "kw:Takarabako AND kw:fiction"}
+{"key": "Jbafb47", "type": "hepburn_title", "q": "kw:Yokyoku AND kw:shusuisho"}
+{"key": "Jbafb47", "type": "hepburn_joined", "q": "kw:Yokyokushusuisho"}
+{"key": "Jbafb47", "type": "kanji_title", "q": "kw:\"謡曲拾穂鈔\""}
+{"key": "Jbafb47", "type": "kana_title", "q": "kw:\"ようきょくしゅうすいしょう\""}
+{"key": "Jbafb47", "type": "english_title", "q": "kw:Gleanings AND kw:Plays"}
+{"key": "Jbafb47", "type": "literal_title", "q": "kw:Gleaning AND kw:Ears AND kw:Grain"}
+{"key": "Jbafb47", "type": "hepburn_subject", "q": "kw:shusuisho AND kw:drama"}

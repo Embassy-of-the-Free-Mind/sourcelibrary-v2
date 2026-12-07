@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
 import { anonActionGate, SIGNIN_URL } from '@/lib/anon-gate';
 import { getTriggerSource } from '@/lib/cron-auth';
+import { pageGateForRequest, meteredSignInResponse } from '@/lib/metered-gate';
 import {
   hashString,
   resolveModernizationSource,
@@ -32,6 +33,11 @@ export async function POST(
     if (!page) {
       return NextResponse.json({ error: 'Page not found' }, { status: 404 });
     }
+
+    // Metered reader (#4357): a modernization is derived page text, so it follows the page's
+    // free sample. Signed-out callers past it get the sign-in answer, cached or not.
+    const meterGate = await pageGateForRequest(db, request, page);
+    if (meterGate) return meteredSignInResponse(meterGate);
 
     const book = await db.collection('books').findOne({ id: page.book_id }, { projection: { language: 1 } });
     const resolved = resolveModernizationSource(page, book);
@@ -115,6 +121,8 @@ export async function GET(
     if (!page) {
       return NextResponse.json({ error: 'Page not found' }, { status: 404 });
     }
+    const meterGate = await pageGateForRequest(db, request, page);
+    if (meterGate) return meteredSignInResponse(meterGate);
     if (!page.modernized?.data) {
       return NextResponse.json({ modernized: null, message: 'No modernization. Call POST to generate.' });
     }

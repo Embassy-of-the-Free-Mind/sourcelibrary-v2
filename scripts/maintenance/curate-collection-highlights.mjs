@@ -37,6 +37,7 @@ import { spawn } from 'node:child_process';
 import { MongoClient, ObjectId } from 'mongodb';
 import { recordSweepActions } from '../lib/sweep-log.mjs';
 import { revalidateCollection } from '../lib/revalidate.mjs';
+import { claudeEnv } from '../lib/claude-cli-env.mjs';  // allowlist, not a strip (#636)
 
 const STEP = process.argv[2];
 const arg = (n, d) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3) ?? d;
@@ -171,7 +172,6 @@ async function plan() {
 // ── judge ───────────────────────────────────────────────────────────────────────────────────────────────
 const USAGE_LIMIT = /usage limit|limit reached|hit your (?:usage )?limit|out of extra usage|rate.?limit|\b429\b|resets? (?:at )?\d/i;
 // `claude -p` prefers an API key over the subscription login, and node --env-file loads one: strip it (#6553).
-function claudeEnv() { const e = { ...process.env }; for (const k of Object.keys(e)) if (/^ANTHROPIC_|^CLAUDE_CODE_USE_|^OPENROUTER/.test(k)) delete e[k]; return e; }
 export function claudeCall(prompt, model = 'opus') {
   return new Promise((resolve) => {
     const child = spawn(CLI, ['-p', '--model', model, '--tools', '', '--strict-mcp-config', '--no-session-persistence', '--output-format', 'json'],

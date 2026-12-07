@@ -9,7 +9,8 @@
 //
 // Read-only: one ops_reports read plus the latest stage_coverage_snapshots row, the ages of the newest
 // pipeline_next_daily and image-provenance-coverage reports (v3#452), one ntfy poll, and RUNNING.md /
-// DECISIONS-PENDING.md from the ops repo's origin/main (after a fetch). Writes nothing, calls no model, costs $0.
+// DECISIONS-PENDING.md from the ops repo's origin/main (after a fetch). Writes nothing (except `--brief --push`:
+// one ops_reports document), calls no model, costs $0.
 //
 // What it prints, in order (#368): alarms with STANDING ones first (an alarm that fired in this window AND in the
 // 48 h before it, from main's work-board alarm_log, because ntfy.sh forgets after ~12 h); per box its jobs (the
@@ -25,20 +26,32 @@
 //   --json   the assembled object instead of text
 //   --brief  the morning brief (#379): NEEDS YOU (top 3, each with its default), BROKE (each with its owner, or
 //            NO OWNER), FINE (yesterday per stage, pools, Claude weeks, spend). Alarms over 24 h.
-//   --brief --send [--at-local=7 --tz=Europe/Amsterdam]  also post it to ntfy sourcelibrary-uptime (main's cron,
-//            05:23Z and 06:23Z; only the run at 07 local sends, so it is 07:23 Amsterdam in summer and winter)
+//   --brief --send [--at-local=7 --tz=Europe/Amsterdam]  also post it to the ntfy alarm topic (main's cron,
+//            05:23Z and 06:23Z; only the run at 07 local sends, so it is 07:23 Amsterdam in summer and winter).
+//            Since 2026-12-03 this is the ONE morning message with sound (#1431): the 06:00Z digest posts at min, and
+//            what only the digest knew (jobs that did not land, the spend check, the edge cache, feedback, stops) is
+//            a Broke line here when it is not fine (digestItems).
+//   --brief --push  also write it to ops_reports `brief:latest` for the block on /admin/work (#404; main's cron,
+//            hourly), redacted as the send is, then read it back. Independent of --send.
 
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { cronMaxGapMin, CRON_ROWS } from '../lib/lanes.mjs';
+import { cronMaxGapMin, CRON_ROWS, logQuietOk } from '../lib/lanes.mjs';
+import { ntfyFetch, ntfyUrl } from '../lib/ntfy-send.mjs';
+import { dialText } from '../lib/spend-guard.mjs';
+import { NOT_LANDED_TITLE } from './ntfy-morning-digest.mjs';
+import { formatStreams, REPORT_ID as QA_STREAMS_ID } from '../lib/qa-streams.mjs';
+import { loadRegistry, canonicalName, machineRows, formatMachines, costByProject, HEARTBEAT_PREFIX, TRUTH_DOC_ID } from '../lib/machines.mjs';
 
-const NTFY = 'https://ntfy.sh/sourcelibrary-uptime';
-// The reports name main "hetzner"; people say "main".
-const BOX_ALIAS = { hetzner: 'main' };
-const boxName = (b) => BOX_ALIAS[b] || b;
+const NTFY = ntfyUrl();
+// The reports name main "hetzner"; people say "main". Every name a machine answers to comes from the registry
+// (infrastructure/machines.json, v3 #630), so a rename there renames it here.
+let REGISTRY = null;
+try { REGISTRY = loadRegistry(); } catch (e) { console.error(`situation: machines.json unreadable (${e.message}); names as the reports give them`); }
+const boxName = (b) => (REGISTRY ? canonicalName(REGISTRY, b) : b === 'hetzner' ? 'main' : b);
 export const BOXES = ['hetzner', 'gex45', 'l7a', 'cloudlayer'];
 // A report older than this is itself a finding: the push on that box stopped.
 const STALE_MIN = { 'work-board': 30, 'pipeline-now': 150 };
@@ -70,26 +83,43 @@ export const silentAfterMin = (gap) => gap + Math.max(30, gap / 2);
  * A box's cron lanes from its pipeline-now report (#368 item 1), judged at the report's own time: lanes on
  * (not disabled, not a one-shot), how many wrote their log in the hour before, and the ones silent past their
  * schedule. A lane with no log path cannot be judged and is counted as such.
+ *
+ * Who is NOT silent follows the registry's rule (lanes.mjs logSilent, v3#604), so this list and the red LOG SILENT
+ * flag cannot disagree about a line: a LOG_QUIET_OK line (it logs only when it acts), a `paused` row, and a line
+ * whose log was never written, which is listed as `not_run` ("no run yet") unless its row says when it was
+ * installed (`since`) and it is overdue counted from that day.
  */
 export function laneSummary(pn) {
   if (!pn?.lines) return null;
   const at = new Date(pn.generated_at).getTime();
   // `other` lines (a script no stage rule names, v3#428) are listed for the whole-line page and judged nowhere.
   const on = pn.lines.filter((l) => !l.disabled && !l.one_shot && l.stage !== 'other');
-  const wrote = [], silent = [], nolog = [];
+  const wrote = [], silent = [], nolog = [], notRun = [];
   for (const l of on) {
     if (!l.log) { nolog.push(l); continue; }
+    const gap = cronMaxGapMin(l.schedule);
+    const row = { script: l.script, mode: l.mode ?? null, schedule: l.schedule, log_at: l.log_at ?? null, gap_min: gap };
+    const quiet = l.registry?.status === 'paused' || !!logQuietOk(`${l.script ?? ''} ${l.mode ?? ''}`);
+    if (!l.log_at) {
+      const since = CRON_ROWS.find((r) => r.id === l.registry?.id)?.since ?? null;
+      if (quiet) continue;
+      if (since && gap != null && ageMin(`${since}T00:00:00Z`, at) > silentAfterMin(gap)) silent.push({ ...row, since });
+      else notRun.push({ ...row, since });
+      continue;
+    }
     const age = ageMin(l.log_at, at);
     if (age <= 60) wrote.push(l);
-    const gap = cronMaxGapMin(l.schedule);
-    if (gap != null && age > silentAfterMin(gap)) silent.push({ script: l.script, mode: l.mode ?? null, schedule: l.schedule, log_at: l.log_at ?? null, gap_min: gap });
+    if (!quiet && gap != null && age > silentAfterMin(gap)) silent.push(row);
   }
   return {
     at: pn.generated_at,
     on: on.length,
+    // v3#1153: lines whose own log shows their last runs ending in the same crash, `other` lines included.
+    failing: pn.lines.filter((l) => !l.disabled && l.red?.some((r) => r.flag === 'FAILING')).length,
     wrote_1h: wrote.length,
     page_lanes_wrote_1h: wrote.filter((l) => l.stage === 'ocr' || l.stage === 'translate').length,
     silent,
+    not_run: notRun,
     no_log: nolog.length,
   };
 }
@@ -203,14 +233,16 @@ export function lineSourceItems(docs, now) {
   return out;
 }
 
-export function summarize({ reports, live = {}, ops = { dir: null }, snapshot = null, sources = null }, { now = Date.now(), hours = 12, only = null } = {}) {
-  const out = { generated_at: new Date(now).toISOString(), hours, boxes: [], pools: [], accounts: [], stalls: [], alarms: [], alarms_error: live.error || null, alarm_log: null, ops, infra_flags: [], decisions: [], stages: null, line_sources: [] };
+export function summarize({ reports, live = {}, ops = { dir: null }, snapshot = null, sources = null, registry = REGISTRY }, { now = Date.now(), hours = 12, only = null } = {}) {
+  const out = { generated_at: new Date(now).toISOString(), hours, machines: null, boxes: [], pools: [], accounts: [], stalls: [], alarms: [], alarms_error: live.error || null, alarm_log: null, ops, infra_flags: [], decisions: [], decided: [], stages: null, line_sources: [] };
 
   for (const b of BOXES) {
     const wb = reports[`work-board:${b}`];
     const pn = reports[`pipeline-now:${b}`];
     // Decisions are fleet-wide: every box, whatever --box says.
     out.decisions.push({ box: boxName(b), read_at: wb?.generated_at ?? null, ...(wb?.decisions ?? { missing: true }) });
+    // Changes taken after an independent read (v3#1718): fleet-wide too.
+    for (const r of wb?.taken?.rows ?? []) out.decided.push({ box: boxName(b), ...r });
     if (only && boxName(b) !== only && b !== only) continue;
     const jobs = wb?.jobs || [];
     const recent = (j) => ageMin(j.last_activity || j.started, now) <= hours * 60;
@@ -243,6 +275,8 @@ export function summarize({ reports, live = {}, ops = { dir: null }, snapshot = 
   const main = reports['work-board:hetzner'];
   out.alarm_log = main?.alarm_log ? { rows: main.alarm_log.length, read_at: main.generated_at, error: main.alarm_log_error ?? null } : null;
   out.alarms = groupAlarms([...(live.rows || []), ...(main?.alarm_log || [])], now, hours);
+  // The raw rows too, for the brief's job notices (digestItems); --json leaves them out of the printout.
+  Object.defineProperty(out, 'alarm_rows', { value: [...(live.rows || []), ...(main?.alarm_log || [])], enumerable: false });
 
   const lim = reports['claude-limits:latest'];
   out.accounts_read_at = lim?.checked_at || null;
@@ -253,15 +287,25 @@ export function summarize({ reports, live = {}, ops = { dir: null }, snapshot = 
     out.accounts.push({ email: a.email, ok: a.ok, error: a.error, week: week?.percent ?? null, week_resets: week?.resets_at ?? null, fable: fable?.percent ?? null, burn_pct_per_h: week?.burn_pct_per_h ?? null, budget_pct_per_h: week?.budget_pct_per_h ?? null });
   }
 
+  // Opus QA by stream, last 7 days (v3#604): written daily on l7a by quality-sample-snapshot.mjs.
+  out.qa_streams = reports[QA_STREAMS_ID] ?? null;
   const corpus = reports['pipeline-now:corpus'];
   out.corpus_read_at = corpus?.generated_at || null;
   out.rate = corpusRate(corpus);
   out.stalls = (corpus?.stalls || []).filter((s) => s.stalled || s.unknown);
   out.dial = corpus?.dial || null;
+  // v3#1153: defaults taken on an issue, action left to someone, not carried out since (null: report predates the field).
+  out.taken_defaults = corpus?.taken_defaults ?? null;
   if (snapshot && !snapshot.failed) out.stages = { at: snapshot.timestamp, stalled: snapshot.stalled ?? [], stages: snapshot.stages ?? [] };
   // Only when the caller read them (readReports does); a fixture without `sources` judges nothing.
   if (sources) out.line_sources = lineSourceItems({ snapshot, corpus: corpus ?? null, nextDaily: sources.nextDaily ?? null, imageProv: sources.imageProv ?? null }, now);
   for (const id of ['work-board:infra-scaleway', 'work-board:infra-hetzner']) out.infra_flags.push(...(reports[id]?.flags || []));
+  // Machines (v3 #630): every registry row with its heartbeat (ops_reports machine:<name>) and the daily truth check.
+  if (registry) {
+    const heartbeats = Object.fromEntries(Object.entries(reports).filter(([k]) => k.startsWith(HEARTBEAT_PREFIX)).map(([k, d]) => [k.slice(HEARTBEAT_PREFIX.length), d]));
+    const truth = reports[TRUTH_DOC_ID] ?? null;
+    out.machines = { rows: machineRows(registry, { heartbeats, truth }, now), truth, cost: costByProject(registry) };
+  }
   return out;
 }
 
@@ -270,6 +314,9 @@ export function format(s) {
   const L = [];
   L.push(`SITUATION ${s.generated_at.slice(0, 16)}Z — read from ops_reports (pushed by each box), ntfy, and the ops repo`);
 
+  // ── machines first (v3 #630): what we pay for, and whether each is up and busy
+  if (s.machines && REGISTRY) { L.push(''); L.push(...formatMachines(s.machines.rows, REGISTRY, s.machines.truth, now)); }
+
   // ── alarms first, STANDING ones at the top
   L.push('');
   if (s.alarms_error && !s.alarm_log) L.push(`== alarms: ${s.alarms_error}`);
@@ -277,7 +324,7 @@ export function format(s) {
     const hi = s.alarms.filter((a) => a.priority >= 4);
     const st = hi.filter((a) => a.standing);
     const logNote = s.alarm_log ? `48 h log from main, pushed ${ago(s.alarm_log.read_at, now)}${s.alarm_log.error ? `, last poll failed: ${s.alarm_log.error}` : ''}` : 'NO 48 h log (main\'s work-board has no alarm_log): STANDING cannot be told';
-    L.push(`== alarms, last ${s.hours}h: ${s.alarms.length} distinct (${hi.length} high, ${st.length} STANDING) on ntfy sourcelibrary-uptime [${logNote}]${s.alarms_error ? ` · live poll: ${s.alarms_error}` : ''}`);
+    L.push(`== alarms, last ${s.hours}h: ${s.alarms.length} distinct (${hi.length} high, ${st.length} STANDING) on the ntfy alarm topic [${logNote}]${s.alarms_error ? ` · live poll: ${s.alarms_error}` : ''}`);
     for (const a of hi.slice(0, 15)) {
       const tag = a.standing ? `STANDING since ${new Date(a.first * 1000).toISOString().slice(5, 16).replace('T', ' ')}Z (${a.earlier} earlier) ` : '';
       L.push(`   ${hhmm(a.last * 1000)} ${tag}${a.count > 1 ? `x${a.count} ` : ''}${cut(a.title, 50)}: ${cut(a.message, 100)}`);
@@ -301,11 +348,12 @@ export function format(s) {
     const ln = b.lanes;
     if (!ln) L.push('   lanes: no pipeline-now report');
     else {
-      L.push(`   lanes (report ${ago(ln.at, now)}): ${ln.on} on · ${ln.wrote_1h} wrote in the hour before (${ln.page_lanes_wrote_1h} OCR/translate) · ${ln.silent.length} silent past their schedule${ln.no_log ? ` · ${ln.no_log} with no log to judge` : ''}`);
-      for (const x of ln.silent.slice(0, 6)) L.push(`   SILENT ${cut(`${path.basename(x.script || '?')}${x.mode ? ' ' + x.mode : ''}`, 40).padEnd(40)} '${x.schedule}' (gap ${fmtMin(x.gap_min)}), log last written ${x.log_at ? ago(x.log_at, now) : 'never'}`);
+      L.push(`   lanes (report ${ago(ln.at, now)}): ${ln.on} on · ${ln.wrote_1h} wrote in the hour before (${ln.page_lanes_wrote_1h} OCR/translate) · ${ln.silent.length} silent past their schedule · ${ln.failing ?? '?'} FAILING on every recent run${ln.no_log ? ` · ${ln.no_log} with no log to judge` : ''}`);
+      for (const x of ln.silent.slice(0, 6)) L.push(`   SILENT ${cut(`${path.basename(x.script || '?')}${x.mode ? ' ' + x.mode : ''}`, 40).padEnd(40)} '${x.schedule}' (gap ${fmtMin(x.gap_min)}), log ${x.log_at ? `last written ${ago(x.log_at, now)}` : `never written, line installed ${x.since}`}`);
       if (ln.silent.length > 6) L.push(`   SILENT … ${ln.silent.length - 6} more (--json)`);
+      for (const x of (ln.not_run || []).slice(0, 4)) L.push(`   no run yet ${cut(`${path.basename(x.script || '?')}${x.mode ? ' ' + x.mode : ''}`, 36).padEnd(36)} '${x.schedule}': its log has never been written${x.since ? ` (installed ${x.since}; SILENT once overdue)` : ' (no install date in its CRON_ROWS row, so it is never judged)'}`);
     }
-    for (const l of b.red_lines) L.push(`   RED   ${cut(l.script, 50)}: ${l.red.map((r) => `${r.flag} (${cut(r.why, 70)})`).join('; ')}`);
+    for (const l of b.red_lines) L.push(`   RED   ${cut(l.script, 50)}: ${l.red.map((r) => `${r.flag} (${cut(r.why, r.flag === 'FAILING' ? 200 : 70)})`).join('; ')}`);
     if (b.stops.length) {
       const due = b.stops.filter((x) => x.review_by && new Date(x.review_by) <= new Date(now + 3 * 864e5));
       L.push(`   stops: ${b.stops.length} standing${due.length ? `, ${due.length} due for review within 3 days` : ''}: ${b.stops.map((x) => cut(x.id || x.lane, 30) + (x.issue || x.ticket ? ` #${x.issue || x.ticket}` : '')).join(', ')}`);
@@ -323,6 +371,12 @@ export function format(s) {
     const pace = a.burn_pct_per_h != null && a.budget_pct_per_h != null && a.burn_pct_per_h > a.budget_pct_per_h * 1.5 ? '  over pace' : '';
     L.push(`   ${a.email.padEnd(28)} week ${String(a.week).padStart(3)}% · Fable ${String(a.fable ?? '?').padStart(3)}% · resets in ${until(a.week_resets, now)}${pace}`);
   }
+  // Opus QA by stream (v3#604). A report older than two days is said to be stale: the numbers are a week's, not today's.
+  {
+    const q = s.qa_streams, age = q ? ageMin(q.generated_at, now) : Infinity;
+    try { L.push(...formatStreams(q, { ageText: q ? `${ago(q.generated_at, now)}${age > 48 * 60 ? ', STALE: due daily from l7a' : ''}` : null })); }
+    catch (e) { L.push(`== Opus QA by stream: the report could not be read (${cut(e.message, 80)})`); }
+  }
   if (s.dial) L.push(`== spend dial: ${s.dial.paused ? 'PAUSED' : 'on'}, daily budget $${s.dial.daily_budget_usd}`);
 
   // ── fleet throughput and the nightly stage line
@@ -334,6 +388,7 @@ export function format(s) {
     L.push(`== hand-off stalls (corpus report ${ago(s.corpus_read_at, now)})`);
     for (const x of s.stalls) L.push(`   ${x.stalled ? 'STALLED' : 'UNKNOWN'} ${x.label}`);
   }
+  L.push(...formatTakenDefaults(s.taken_defaults, now));
   if (s.stages) {
     const parts = s.stages.stages.map((x) => {
       if (x.status !== 'ok') return `${x.stage} PROBE BROKEN`;
@@ -379,8 +434,24 @@ export function format(s) {
 // the recommended default, so "defaults" answers them), what broke (each with its owner, or NO OWNER), and one
 // line saying the rest is fine, in books where books are the unit.
 
+/**
+ * Taken, not done (v3#1153): the corpus report's defaults taken on an issue with the action left to someone, that no
+ * later PR or comment carried out (scripts/lib/taken-defaults.mjs). Nothing when the report has no such field yet.
+ */
+export function formatTakenDefaults(t, now) {
+  if (!t) return [];
+  if (t.error) return [`== taken defaults: GitHub could not be read (${cut(t.error, 90)})`];
+  const open = t.taken_not_done ?? [];
+  if (!open.length) return [`== taken defaults: ${t.defaults} with an action left to someone, all carried out`];
+  const ref = (d) => `${d.repo === 'sourcelibrary-v3' ? '' : 'v2'}#${d.issue}`;
+  const L = [`== taken, not done (corpus report ${ago(t.generated_at, now)}): ${open.length} of ${t.defaults} defaults with an action left to someone; no later PR or comment carried them out (clear one by doing it, or by a reply on its issue citing its decisions.txt row)`];
+  for (const d of open.slice(0, 8)) L.push(`   TAKEN, NOT DONE ${ref(d).padEnd(8)} ${String(d.days).padStart(3)}d  ${cut(d.default, 70)} → left to: ${cut(d.action, 50)}`);
+  if (open.length > 8) L.push(`   TAKEN, NOT DONE … ${open.length - 8} more (--json)`);
+  return L;
+}
+
 /** Red flags that mean a line is broken, not merely out of policy (PAST REVIEW etc. are counted, not listed). */
-export const BROKE_FLAGS = ['LOG SILENT', 'IDLE 7 DAYS', 'RETIRED BUT LIVE'];
+export const BROKE_FLAGS = ['LOG SILENT', 'FAILING', 'IDLE 7 DAYS', 'RETIRED BUT LIVE'];
 /** The CRON_ROWS row whose line feeds the downstream side of each hand-off edge (hand-off-stalls.mjs): its issue owns a stall. */
 export const STALL_ROW = { 'ft_search->ft_ingest': 'main-ft-nightly', 'translate->enrich': 'main-enrich-agy', 'gpu_draft->armc_correct': 'gex45-armc-campaign' };
 /** Alarms a Broke row already covers (stuck jobs, stalls). */
@@ -418,7 +489,8 @@ export const who = (email) => {
 
 /**
  * Assemble the brief from summarize()'s object plus `extra` (readBriefExtra): pure, so the tests feed it fixtures.
- * Returns { needs: [{ title, default, ref }], needs_more, job_questions, broke: [{ what, owner }], policy_flags, watch, fine }.
+ * Returns { needs: [{ title, default, ref }], needs_more, queue, job_questions, broke: [{ what, owner }], policy_flags, watch, fine }.
+ * `queue` is every DECISIONS-PENDING Open row (for /admin/work, #404), or null when the ops repo could not be read.
  */
 export function briefOf(s, extra = {}) {
   const running = s.boxes.flatMap((b) => b.running.map((j) => ({ ...j, box: b.box })));
@@ -435,6 +507,21 @@ export function briefOf(s, extra = {}) {
     });
   const needs = [...rows, ...jobRows].slice(0, 3);
   const needsMore = Math.max(0, rows.length - 3);
+  // The whole queue for /admin/work (#404): every row, a longer default; the phone keeps its three.
+  const queue = s.ops?.openDecisionRows
+    ? s.ops.openDecisionRows.map((r) => ({ title: dropRef(r.title), default: SENSITIVE.test(`${r.title} ${r.default}`) ? 'default in DECISIONS-PENDING (security: not sent)' : shortDefault(r.default, 160), ref: issueIn(r.title) }))
+    : null;
+
+  // ── decided for you (v3#1718): what jobs changed after an independent read, as what it means and its undo.
+  // A security row carries its issue only, as the queue does.
+  const decided = [...new Map((s.decided || []).map((r) => [r.text, r])).values()]
+    .sort((a, b) => a.day.localeCompare(b.day))
+    .map((r) => {
+      const [what, undo] = String(r.text).split(/\s+—\s+undo:\s*/);
+      const ref = issueIn(undo) || issueIn(what) || `job ${r.job}`;
+      if (SENSITIVE.test(r.text)) return { day: r.day, what: 'a security change (not sent)', undo: null, ref };
+      return { day: r.day, what: dropRef(what), undo: undo ? dropRef(undo) : null, ref };
+    });
 
   // ── broke: stopped pushes, stuck jobs, broken cron lines, hand-off stalls, unreadable accounts, other high alarms
   const broke = [];
@@ -461,13 +548,27 @@ export function briefOf(s, extra = {}) {
     const issue = row?.issue ? `#${row.issue}` : null;
     broke.push({ what: `${x.stalled ? 'stalled' : 'cannot tell'}: ${x.label} (corpus report ${ago(s.corpus_read_at, Date.parse(s.generated_at))})`, owner: ownerOf({ issue, keys: [issue] }, running) });
   }
+  // Taken, not done (v3#1153): one item, the oldest named; the list is in `situation`.
+  const tnd = s.taken_defaults?.taken_not_done ?? [];
+  if (tnd.length) {
+    const o = [...tnd].sort((a, b) => b.days - a.days)[0];
+    const ref = `${o.repo === 'sourcelibrary-v3' ? '' : 'v2'}#${o.issue}`;
+    broke.push({ what: `taken, not done: ${tnd.length} default${tnd.length > 1 ? 's' : ''} left to someone and not carried out; oldest ${o.days}d, ${ref}: ${shortDefault(o.default, 60)}`, owner: null });
+  } else if (s.taken_defaults?.error) broke.push({ what: `taken defaults: GitHub could not be read (${cut(s.taken_defaults.error, 60)})`, owner: null });
   for (const a of s.accounts) if (!a.ok) broke.push({ what: `Claude account ${who(a.email)} unreadable`, owner: null });
   // The whole line's sources (v3#452): stale, missing or unreadable, and last night's broken probes.
   broke.push(...(s.line_sources || []));
-  const hi = s.alarms.filter((a) => a.priority >= 4 && !ALARM_COVERED.test(a.title || a.key));
+  // Machines (v3 #630): a registry the providers contradict, and a machine down, gone, past its lease or nearly full.
+  broke.push(...machineBrokeItems(s.machines));
+  // What only the morning digest used to say (#1431), each only when it is not fine; after the alarms, so an owned
+  // alarm is shown before them when room is short. An edge-cache line replaces the edge-cache alarm (one fact, one line).
+  const fromDigest = digestItems(extra.digest, s.alarm_rows, Date.parse(s.generated_at), s.hours);
+  const edgeItem = fromDigest.some((x) => x.what.startsWith('edge cache'));
+  const hi = s.alarms.filter((a) => a.priority >= 4 && !ALARM_COVERED.test(a.title || a.key) && !(edgeItem && /^Edge cache/.test(a.title || a.key)));
   for (const a of hi.filter((x) => !ALARM_WATCH.test(x.title || x.key))) {
     broke.push({ what: `${a.standing ? 'standing ' : ''}alarm: ${a.title}`, owner: ownerOf({ issue: issueIn(`${a.title} ${a.message}`) }, running) });
   }
+  broke.push(...fromDigest);
   // Unowned first: nobody is on those.
   broke.sort((a, b) => Number(Boolean(a.owner)) - Number(Boolean(b.owner)));
   const policyFlags = s.boxes.reduce((n, b) => n + b.red_lines.filter((l) => l.red.some((r) => !BROKE_FLAGS.includes(r.flag))).length, 0);
@@ -485,14 +586,102 @@ export function briefOf(s, extra = {}) {
     pools: s.pools.map((p) => ({ pool: p.pool.replace(/^\.agy-/, ''), left: p.weekly })),
     accounts: s.accounts.filter((a) => a.ok).map((a) => ({ who: who(a.email), week: a.week })),
     spend: extra.spend ?? null,
-    dial: s.dial,
+    // The dial from processing_control itself when readBriefExtra read it, else the corpus report's hourly copy.
+    dial: extra.dial ?? s.dial,
+    // What each project pays a month in machines (v3 #630), from the registry: { project: { usd, by_currency, machines } }.
+    machines: s.machines?.cost ?? null,
   };
-  return { at: s.generated_at, needs, needs_more: needsMore, job_questions: jobQuestions, broke, policy_flags: policyFlags, watch: hi.filter((x) => ALARM_WATCH.test(x.title || x.key)).map((a) => String(a.title || a.key).split(':')[0]), fine };
+  return { at: s.generated_at, needs, needs_more: needsMore, queue, job_questions: jobQuestions, decided, broke, policy_flags: policyFlags, watch: hi.filter((x) => ALARM_WATCH.test(x.title || x.key)).map((a) => String(a.title || a.key).split(':')[0]), fine };
+}
+
+/** Owners of the lines the digest used to carry (#1431): spend-daily (v2#5743), edge cache (v3#1051), feedback (v3#1286), stops (v2#8283). */
+export const DIGEST_OWNERS = { spend: 'v2#5743', edge: 'v3#1051', feedback: 'v3#1286', stops: 'v2#8283' };
+const ADMIN = 'https://sourcelibrary.org/admin';
+
+/**
+ * Broke items for what only the morning digest used to say (#1431), each only when it is not fine, each with its owner.
+ * `d` is readBriefExtra's `digest`: { spendCheck, edge, feedback, stops }, each data or { error } or absent (not read:
+ * says nothing, as a fixture without them must). `rows` are the raw topic messages summarize() kept (ntfy JSON): the
+ * job notices are on the same topic, so jobs that finished without landing in the last `hours` come from there,
+ * grouped by the issue their Lands header named. A source that could not be read is an item too: "could not read"
+ * must be as loud as "broken".
+ */
+export function digestItems(d = {}, rows = [], now = Date.now(), hours = 24) {
+  const out = [];
+  const unread = (what, e, owner) => out.push({ what: `${what}: could not be read (${cut(e, 60)})`, owner });
+
+  // GAVE UP / DIED are stuck jobs, listed above from the work-board; these are the ones that ended without a report.
+  const byIssue = new Map();
+  const seen = new Set();
+  for (const m of rows ?? []) {
+    const t = String(m?.title || '').match(NOT_LANDED_TITLE);
+    if (!t || /^(GAVE UP|DIED)/.test(t[1]) || seen.has(m.id) || m.time < now / 1000 - hours * 3600) continue;
+    seen.add(m.id);
+    const name = t[2].replace(/\s*\([^)]*\)\s*$/, '');
+    const n = String(m.message || '').match(/#(\d{1,5}) from Lands header|no comment on #(\d{1,5})/);
+    const issue = n ? `v3#${n[1] || n[2]}` : null; // a job's bare #N since 2026-11-12 is v3, and the topic holds days
+    byIssue.set(issue, [...new Set([...(byIssue.get(issue) ?? []), name])]);
+  }
+  for (const [issue, names] of byIssue) {
+    out.push({ what: `${names.length} job${names.length > 1 ? 's' : ''} finished without landing (${names.slice(0, 2).join(', ')}${names.length > 2 ? ', …' : ''})`, owner: issue });
+  }
+
+  const sc = d.spendCheck;
+  if (sc?.error) unread('spend check', sc.error, DIGEST_OWNERS.spend);
+  else if (sc && sc.status !== 'PASS') out.push({ what: `spend check ${String(sc.day).slice(5)}: ${cut(String(sc.line || sc.status).replace(/^spend check: /, ''), 90)}`, owner: DIGEST_OWNERS.spend });
+
+  const e = d.edge;
+  if (e?.error) unread('edge cache', e.error, DIGEST_OWNERS.edge);
+  else if (e && ['low', 'no_reading'].includes(e.state)) out.push({ what: `edge cache ${String(e.day).slice(5)}: ${cut(String(e.line).replace(/^Edge cache \S+: /, ''), 90)}`, owner: DIGEST_OWNERS.edge });
+
+  const f = d.feedback;
+  if (f?.error) unread('feedback', f.error, DIGEST_OWNERS.feedback);
+  else if (f && (f.untriaged > 0 || f.waiting > 0)) out.push({ what: `feedback: ${f.untriaged} untriaged >48h, ${f.waiting} replies waiting for you ${ADMIN}/feedback`, owner: DIGEST_OWNERS.feedback });
+
+  const st = d.stops;
+  if (st?.error) unread('stops', st.error, DIGEST_OWNERS.stops);
+  else if (st?.length) {
+    const unowned = st.filter((x) => !x.issue).length;
+    out.push({ what: `stops: ${st.length} past review or unowned${unowned ? ` (${unowned} name no issue)` : ''} ${ADMIN}/pipeline/now`, owner: DIGEST_OWNERS.stops });
+  }
+  return out;
+}
+
+/** Flags on a machine row that make it a Broke item; NO HEARTBEAT (not rolled out yet) and IDLE are the table's. */
+export const MACHINE_BROKE = /^(DOWN|GONE|LEASE PASSED|DISK )/;
+
+/** Broke items from summarize()'s machines block (v3 #630). Owner: the machine's issue, else v3#630. */
+export function machineBrokeItems(m) {
+  if (!m) return [];
+  const out = [];
+  const r = m.truth?.result;
+  if (r && !r.ok) {
+    const what = [...r.unregistered.map((x) => `${x.name} not registered`), ...r.gone.map((x) => `${x.name} gone`)].join(', ');
+    out.push({ what: `machines: registry does not match the providers (${what})`, owner: 'v3#630' });
+  }
+  for (const row of m.rows) {
+    const flags = row.flags.filter((f) => MACHINE_BROKE.test(f));
+    if (!flags.length) continue;
+    const owner = /^v[23]#[0-9]+$/.test(row.owner_issue ?? '') ? row.owner_issue : 'v3#630';
+    out.push({ what: `machine ${row.name}: ${flags.join(', ')}${row.up === 'DOWN' && row.up_why ? ` (${row.up_why})` : ''}`, owner });
+  }
+  return out;
+}
+
+/** "SL $584, earthlove $137, MakeMode $42 (total $762)": costByProject() as one phone line, in USD. */
+export function machineCostText(cost) {
+  const short = { sourcelibrary: 'SL', earthlove: 'earthlove', makemode: 'MakeMode' };
+  const total = Object.values(cost).reduce((a, o) => a + (o.usd || 0), 0);
+  return `${Object.entries(cost).map(([p, o]) => `${short[p] ?? p} $${Math.round(o.usd)}`).join(', ')} (total $${Math.round(total)})`;
 }
 
 const kilo = (n) => (n == null ? '?' : n >= 10_000 ? `${Math.round(n / 1000)}K` : num(n));
 
 /** The brief as plain text for a phone. */
+/**
+ * maxBroke caps the OWNED items shown. An item with no owner is always listed, however many there are: "and 8 more"
+ * must never hide something nobody is on (#1431).
+ */
 export function formatBrief(b, { maxBroke = 4 } = {}) {
   const L = [];
   if (!b.needs.length) L.push('NEEDS YOU: nothing.');
@@ -500,30 +689,52 @@ export function formatBrief(b, { maxBroke = 4 } = {}) {
     L.push(`NEEDS YOU (${b.needs.length}${b.needs_more ? ` of ${b.needs.length + b.needs_more}` : ''}; reply "defaults" to take them):`);
     b.needs.forEach((n, i) => L.push(`${i + 1}. ${cut(n.title, 70)} → ${n.default}${n.ref ? ` (${n.ref})` : ''}`));
   }
+  // Nothing decided: no line (most mornings). `decided` is absent on a brief built before v3#1718.
+  if (b.decided?.length) {
+    const max = 5;
+    L.push(`DECIDED FOR YOU (${b.decided.length}; made after an independent read, nothing to answer):`);
+    for (const d of b.decided.slice(0, max)) L.push(`- ${cut(d.what, 150)}${d.undo ? ` · undo: ${cut(d.undo, 70)}` : ''} (${d.ref})`);
+    if (b.decided.length > max) L.push(`- and ${b.decided.length - max} more (box.sh <box> taken)`);
+  }
   if (!b.broke.length) L.push('BROKE: nothing.');
   else {
-    const shown = b.broke.slice(0, maxBroke);
-    const unowned = b.broke.filter((x) => !x.owner).length;
-    L.push(`BROKE (${b.broke.length}; ${unowned ? `${unowned} with no owner` : 'all owned'}):`);
+    const unowned = b.broke.filter((x) => !x.owner);
+    const owned = b.broke.filter((x) => x.owner);
+    const shown = [...unowned, ...owned.slice(0, Math.max(0, maxBroke - unowned.length))];
+    L.push(`BROKE (${b.broke.length}; ${unowned.length ? `${unowned.length} with no owner` : 'all owned'}):`);
     for (const x of shown) L.push(`- ${cut(x.what, 100)} · ${x.owner ? `owner ${x.owner}` : 'NO OWNER'}`);
-    if (b.broke.length > shown.length) L.push(`- and ${b.broke.length - shown.length} more (situation --brief on main)`);
+    if (b.broke.length > shown.length) L.push(`- and ${b.broke.length - shown.length} more, each with an owner (situation --brief on main)`);
   }
   const f = b.fine;
   const stages = [
     `OCR ${kilo(f.ocr_pages)} pages`, `translated ${kilo(f.translated_pages)} pages`, `enriched ${kilo(f.enrich_books)} books`,
     `FT ${kilo(f.ft_books)} books`, `QA ${kilo(f.qa_books)} books${f.qa_books === 0 && f.qa_last ? ` (last ${f.qa_last.slice(5)})` : ''}`,
-    `finished ${f.done_delta == null ? '?' : `${f.done_delta >= 0 ? '+' : ''}${num(f.done_delta)}`} books`,
+    `complete ${f.done_delta == null ? '?' : `${f.done_delta >= 0 ? '+' : ''}${num(f.done_delta)}`} books`,
   ].join(', ');
   const pools = f.pools.length ? `agy week left: ${f.pools.map((p) => `${p.pool} ${pct(p.left)}`).join(', ')}` : 'agy pools unread';
   const claude = f.accounts.length ? `Claude week used: ${f.accounts.map((a) => `${a.who} ${a.week}%`).join(', ')}` : 'Claude accounts unread';
   const spend = f.spend ? `paid ${f.spend.day.slice(5)}: $${Number(f.spend.paid_usd).toFixed(2)}` : 'paid spend unread';
-  L.push(`FINE ${f.day ? f.day.slice(5) : '?'}: ${stages}. ${pools}. ${claude}. ${spend}, dial $${f.dial?.daily_budget_usd ?? '?'}/day.`);
+  L.push(`FINE ${f.day ? f.day.slice(5) : '?'}: ${stages}. ${pools}. ${claude}. ${spend}, ${dialText(f.dial)}.`);
+  if (f.machines) L.push(`Machines a month: ${machineCostText(f.machines)}.`);
   const tail = [];
   if (b.policy_flags) tail.push(`${b.policy_flags} cron line(s) out of policy`);
   if (b.watch.length) tail.push(`watching ${b.watch.join(', ')}`);
   if (b.job_questions) tail.push(`${num(b.job_questions)} job questions unmarked (#8551)`);
   if (tail.length) L.push(`Also: ${tail.join(' · ')}.`);
   return L.join('\n');
+}
+
+/** The ops_reports document /admin/work reads (#404): `--brief --push`, hourly on main. */
+export const BRIEF_DOC_ID = 'brief:latest';
+const EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
+
+/**
+ * The brief as one ops_reports document, with the ntfy send's redaction: a security row already carries its title only
+ * (briefOf), and every address anywhere in it is shortened the way the Claude accounts are (`who`).
+ */
+export function briefDoc(b) {
+  const clean = JSON.parse(JSON.stringify(b).replace(EMAIL, (m) => who(m)));
+  return { _id: BRIEF_DOC_ID, type: 'morning-brief', generated_at: new Date(b.at), ...clean };
 }
 
 // ───────────────────────────────────────────── readers (I/O)
@@ -538,7 +749,7 @@ async function readReports() {
     const failed = (what) => (e) => ({ failed: `${what}: ${cut(e.message, 80)}` });
     const [docs, snapshot, nextDaily, imageProv] = await Promise.all([
       db.collection('ops_reports')
-        .find({ _id: { $in: [...BOXES.flatMap((b) => [`work-board:${b}`, `pipeline-now:${b}`]), 'pipeline-now:corpus', 'claude-limits:latest', 'work-board:infra-scaleway', 'work-board:infra-hetzner'] } })
+        .find({ $or: [{ _id: { $in: [...BOXES.flatMap((b) => [`work-board:${b}`, `pipeline-now:${b}`]), 'pipeline-now:corpus', 'claude-limits:latest', 'work-board:infra-scaleway', 'work-board:infra-hetzner', QA_STREAMS_ID, TRUTH_DOC_ID] } }, { type: 'machine-heartbeat' }] })
         .toArray(),
       // The nightly stage-coverage snapshot (#368 item 6): the newest row only.
       db.collection('stage_coverage_snapshots').find({}, { projection: { timestamp: 1, stages: 1, stalled: 1 } }).sort({ timestamp: -1 }).limit(1).maxTimeMS(15_000).next().catch(failed('stage_coverage_snapshots')),
@@ -555,7 +766,7 @@ async function readReports() {
 /** The live poll: what ntfy still holds (~12 h). Main's work-board alarm_log carries the 48 h. */
 async function readAlarms() {
   try {
-    const res = await fetch(`${NTFY}/json?poll=1&since=${STANDING_HOURS}h`, { signal: AbortSignal.timeout(15_000) });
+    const res = await ntfyFetch(`${NTFY}/json?poll=1&since=${STANDING_HOURS}h`, { signal: AbortSignal.timeout(15_000) });
     if (!res.ok) return { error: `ntfy ${res.status}` };
     const rows = (await res.text()).split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((m) => m.event === 'message');
     return { rows };
@@ -608,22 +819,39 @@ async function readBriefExtra(now) {
     // Each read stands alone: one that fails reads ? in the brief, and the brief still goes out.
     const got = await Promise.allSettled([
       ops.findOne({ _id: 'pipeline-now:corpus' }, { projection: { handoffs_per_day: 1 } }),
-      ops.find({ type: 'pipeline_next_daily', day: { $lte: today } }, { projection: { day: 1, steps: 1 } }).sort({ day: -1 }).limit(2).toArray(),
+      // Books finished = the change in Complete between the last two daily reader-state counts (v3#461).
+      ops.find({ type: 'reader_states_daily', day: { $lte: today } }, { projection: { day: 1, 'states.complete.books': 1, change: 1 } }).sort({ day: -1 }).limit(1).toArray(),
       ops.findOne({ _id: `spend-daily-${day}` }, { projection: { day: 1, status: 1, 'checks.ledger.paid_usd': 1 } }),
       // all origins: QA activity counts whoever wrote the verdict. judged_at is an ISO string; ~12K rows, a scan is cheap.
       db.collection('lane_judge_verdicts').distinct('book_id', { judged_at: { $gte: day, $lt: today } }),
       db.collection('lane_judge_verdicts').find({}, { projection: { judged_at: 1 } }).sort({ judged_at: -1 }).limit(1).next(),
+      // The dial from the row the spend guard itself reads, so the brief and the digest name it alike (#1431).
+      db.collection('system_config').findOne({ _id: 'processing_control' }, { projection: { daily_budget_usd: 1, paused: 1 } }),
     ]);
-    const [corpus, next = [], spend, qa, qaLast] = got.map((r) => (r.status === 'fulfilled' ? r.value : undefined));
-    const doneOf = (d) => d?.steps?.find((x) => x.step === 'done')?.live?.books ?? null;
-    const done = next.length === 2 && doneOf(next[0]) != null && doneOf(next[1]) != null
-      ? { books: doneOf(next[0]), delta: doneOf(next[0]) - doneOf(next[1]), from: next[1].day, to: next[0].day } : null;
+    const [corpus, counts = [], spend, qa, qaLast, control] = got.map((r) => (r.status === 'fulfilled' ? r.value : undefined));
+    // What only the morning digest used to say (#1431): read the same way it reads them; one that fails is said.
+    const settle = (p) => p.then((v) => v, (e) => ({ error: e.message || String(e) }));
+    const digestMod = await import('./ntfy-morning-digest.mjs');
+    const [spendCheck, edge, feedback, stops] = await Promise.all([
+      settle(ops.find({ type: 'spend_daily' }, { projection: { day: 1, status: 1, line: 1 } }).sort({ day: -1 }).limit(1).next()
+        .then((r) => (r ? { day: r.day, status: r.status, line: r.line || r.status } : { error: 'no spend_daily row' }))),
+      settle(import('../workers/edge-cache-daily.mjs').then(({ TYPE }) => ops.find({ type: TYPE }, { projection: { day: 1, verdict: 1 } }).sort({ day: -1 }).limit(1).next())
+        .then((r) => (r?.verdict ? { day: r.verdict.day || r.day, state: r.verdict.state, line: r.verdict.line } : { error: r ? 'newest row has no verdict' : 'no row' }))),
+      settle(import('../audit/feedback-untriaged.mjs').then(({ measureFeedbackTriage }) => measureFeedbackTriage(db))
+        .then((m) => ({ untriaged: m.counts.untriaged || 0, waiting: m.counts.waiting || 0 }))),
+      settle(digestMod.readStops(db)),
+    ]);
+    const rs = counts[0];
+    const done = rs?.states?.complete?.books != null
+      ? { books: rs.states.complete.books, delta: rs.change?.net ?? null, from: rs.change?.from_day ?? null, to: rs.day } : null;
     return {
       day,
       handoffs: corpus?.handoffs_per_day ?? null,
       qa: qa ? { books: qa.length, last: qaLast?.judged_at ? String(qaLast.judged_at).slice(0, 10) : null } : null,
       done,
       spend: spend?.checks?.ledger?.paid_usd != null ? { day: spend.day, paid_usd: spend.checks.ledger.paid_usd, status: spend.status } : null,
+      dial: control ?? null,
+      digest: { spendCheck, edge, feedback, stops },
     };
   } finally {
     await client.close();
@@ -633,8 +861,25 @@ async function readBriefExtra(now) {
 /** The hour on the wall clock of `tz` at `now` (cron here runs in UTC and has no CRON_TZ). */
 export const localHour = (now, tz) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', hourCycle: 'h23' }).format(new Date(now)));
 
+/** Write the brief document, then read it back: what the page will show is what was printed. */
+async function pushBrief(b) {
+  const { MongoClient } = await import('mongodb');
+  const client = new MongoClient(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 20_000 });
+  await client.connect();
+  try {
+    const col = client.db('bookstore').collection('ops_reports');
+    const { _id, ...rest } = briefDoc(b);
+    await col.replaceOne({ _id }, rest, { upsert: true });
+    const back = await col.findOne({ _id }, { projection: { generated_at: 1 } });
+    if (!back) throw new Error(`${_id} not found after the write`);
+    return back.generated_at;
+  } finally {
+    await client.close();
+  }
+}
+
 async function sendBrief(text, title) {
-  const res = await fetch(NTFY, { method: 'POST', body: text, headers: { Title: title, Tags: 'sunrise' }, signal: AbortSignal.timeout(15_000) });
+  const res = await ntfyFetch(NTFY, { method: 'POST', body: text, headers: { Title: title, Tags: 'sunrise' }, signal: AbortSignal.timeout(15_000) });
   if (!res.ok) throw new Error(`ntfy HTTP ${res.status}`);
 }
 
@@ -646,6 +891,7 @@ async function main() {
   }
   const brief = process.argv.includes('--brief');
   const send = brief && process.argv.includes('--send');
+  const push = brief && process.argv.includes('--push');
   const now = Date.now();
   // --at-local=7 --tz=Europe/Amsterdam: cron fires at 05:23Z and 06:23Z; only the run that is 07:xx there does anything.
   const at = arg('at-local', null), tz = arg('tz', 'Europe/Amsterdam');
@@ -666,6 +912,8 @@ async function main() {
     return;
   }
   const b = briefOf(s, await readBriefExtra(now));
+  // --push and --send are independent: the hourly push never sends, the 07:23 send never pushes.
+  if (push) console.log(`[brief] pushed ${BRIEF_DOC_ID}, generated_at ${new Date(await pushBrief(b)).toISOString()} (read back)`);
   if (process.argv.includes('--json')) { console.log(JSON.stringify(b, null, 2)); return; }
   const text = formatBrief(b);
   const title = `Morning brief ${new Date(now).toISOString().slice(0, 10)}`;

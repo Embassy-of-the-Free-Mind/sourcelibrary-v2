@@ -36,7 +36,7 @@
  * open while any CLOBBERED / ORPHANED / OPEN_CHAINED book exists, comments and pages ntfy when a
  * NEW book joins that set, and closes the issue on the next run with none. LEAKED is history (a
  * translation already written cannot un-happen), so it is listed in the issue but never holds it
- * open — an alarm masked by its own unfixable backlog is a mute button (measurement-instruments.md).
+ * open — an alarm masked by its own unfixable backlog is a mute button (detectors-that-file-issues.md).
  * State: PIPELINE_HOLD_DRIFT_STATE (default /var/lib/sourcelibrary/pipeline-hold-drift.json);
  * PIPELINE_HOLD_DRIFT_TOPIC overrides the ntfy URL for testing the wiring.
  *
@@ -52,10 +52,11 @@ import { dirname } from 'node:path';
 import { HOLD_STATUS } from '../lib/pipeline-hold.mjs';
 import { MODE as CHAINED_MODE, TERMINAL_PHASES as CHAINED_TERMINAL } from '../lib/translate-batch-chained.mjs';
 import { RUNS_COLLECTION } from '../lib/translate-batch-seam.mjs';
+import { ntfyFetch, ntfyUrl } from '../lib/ntfy-send.mjs';
 const JSON_OUT = process.argv.includes('--json');
 const ALERT = process.argv.includes('--alert');
 const ISSUE_TITLE = 'Pipeline hold drift: held books back in a lane';
-const NTFY_TOPIC = process.env.PIPELINE_HOLD_DRIFT_TOPIC || 'https://ntfy.sh/sourcelibrary-uptime';
+const NTFY_TOPIC = process.env.PIPELINE_HOLD_DRIFT_TOPIC || ntfyUrl();
 const STATE_FILE = process.env.PIPELINE_HOLD_DRIFT_STATE || '/var/lib/sourcelibrary/pipeline-hold-drift.json';
 const log = (...a) => { if (!JSON_OUT) console.log(...a); };
 let mongo;
@@ -165,7 +166,7 @@ async function alert({ clobbered, orphaned, openChained, leaked, summary }) {
   }
   if (fresh.length || (!ids.length && prev.size)) {
     try {
-      const res = await fetch(NTFY_TOPIC, {
+      const res = await ntfyFetch(NTFY_TOPIC, {
         method: 'POST',
         headers: { Title: fresh.length ? `Pipeline hold drift: ${fresh.length} held book(s) back in a lane` : 'Pipeline hold drift cleared', Priority: fresh.length ? 'high' : 'default', Tags: 'lock' },
         body: fresh.length ? `${ids.length} held book(s) with a non-held status (${Object.entries(byStatus).map(([k, v]) => `${k}: ${v}`).join('; ') || 'orphaned/open chained'}). A writer is ignoring NOT_HELD.` : 'No held book is back in a lane.',

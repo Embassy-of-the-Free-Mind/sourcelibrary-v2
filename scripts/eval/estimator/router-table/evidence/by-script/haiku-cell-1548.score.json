@@ -1,0 +1,172 @@
+{
+ "generated_by": "#1548 (job haiku-cell-1548, 2026-12-02): print pages, one per book, Haiku 1 a call vs Gemini 4 Hydrogen Low 4 a call, fresh reads, one blind Opus stream (claude -p). From scripts/eval/route-judge-6740/results/haiku-cell-1548/ by evidence/derive_haiku_cell_1548.py; every page is page-tagged print",
+ "cells": {
+  "latin-lite-1548|print": {
+   "task": "ocr",
+   "lang": "Latin",
+   "routes": {
+    "haiku-read@1": {
+     "n": 32,
+     "books": 32,
+     "accept": "11/32",
+     "wrong_text_pages": "19/32",
+     "classes_k_of_n": {
+      "D1": "1/32",
+      "E2": "14/32",
+      "O1": "2/32",
+      "O10": "7/32",
+      "O11": "6/32",
+      "O12": "7/32",
+      "O14": "1/32",
+      "O16": "7/32",
+      "O17": "1/32",
+      "O4": "1/32",
+      "O5": "5/32",
+      "O6": "26/32",
+      "O7": "3/32",
+      "O8": "15/32",
+      "O9": "1/32",
+      "T6": "3/32"
+     }
+    },
+    "agy-h4-low@4-read": {
+     "n": 32,
+     "books": 32,
+     "accept": "27/32",
+     "wrong_text_pages": "5/32",
+     "classes_k_of_n": {
+      "E2": "12/32",
+      "I4": "1/32",
+      "O1": "1/32",
+      "O10": "2/32",
+      "O11": "1/32",
+      "O12": "8/32",
+      "O5": "5/32",
+      "O6": "16/32",
+      "O7": "2/32",
+      "O8": "12/32",
+      "T6": "2/32"
+     }
+    }
+   },
+   "paired": {
+    "haiku-read@1|agy-h4-low@4-read": {
+     "n": 32,
+     "books": 32,
+     "both": 11,
+     "a_only": 0,
+     "b_only": 16,
+     "neither": 5
+    }
+   }
+  },
+  "latin-flash3-1548|print": {
+   "task": "ocr",
+   "lang": "Latin",
+   "routes": {
+    "haiku-read@1": {
+     "n": 28,
+     "books": 28,
+     "accept": "18/28",
+     "wrong_text_pages": "2/28",
+     "classes_k_of_n": {
+      "E2": "9/28",
+      "O10": "3/28",
+      "O11": "5/28",
+      "O12": "1/28",
+      "O16": "4/28",
+      "O5": "2/28",
+      "O6": "17/28",
+      "O7": "5/28",
+      "O8": "14/28",
+      "T10": "1/28",
+      "T6": "1/28"
+     }
+    },
+    "agy-h4-low@4-read": {
+     "n": 28,
+     "books": 28,
+     "accept": "26/28",
+     "wrong_text_pages": "1/28",
+     "classes_k_of_n": {
+      "D1": "1/28",
+      "E2": "2/28",
+      "O10": "2/28",
+      "O11": "1/28",
+      "O12": "2/28",
+      "O13": "1/28",
+      "O16": "2/28",
+      "O5": "1/28",
+      "O6": "9/28",
+      "O8": "6/28",
+      "T6": "1/28"
+     }
+    }
+   },
+   "paired": {
+    "haiku-read@1|agy-h4-low@4-read": {
+     "n": 28,
+     "books": 28,
+     "both": 16,
+     "a_only": 2,
+     "b_only": 10,
+     "neither": 0
+    }
+   }
+  },
+  "english-lite-1548|print": {
+   "task": "ocr",
+   "lang": "English",
+   "routes": {
+    "haiku-read@1": {
+     "n": 60,
+     "books": 60,
+     "accept": "50/60",
+     "wrong_text_pages": "5/60",
+     "classes_k_of_n": {
+      "D1": "3/60",
+      "E2": "15/60",
+      "O1": "1/60",
+      "O10": "4/60",
+      "O11": "9/60",
+      "O12": "8/60",
+      "O14": "2/60",
+      "O16": "13/60",
+      "O5": "2/60",
+      "O6": "11/60",
+      "O7": "3/60",
+      "O8": "16/60",
+      "T6": "5/60"
+     }
+    },
+    "agy-h4-low@4-read": {
+     "n": 60,
+     "books": 60,
+     "accept": "53/60",
+     "wrong_text_pages": "4/60",
+     "classes_k_of_n": {
+      "D1": "1/60",
+      "E2": "4/60",
+      "O1": "1/60",
+      "O12": "4/60",
+      "O15": "2/60",
+      "O16": "6/60",
+      "O18": "3/60",
+      "O6": "5/60",
+      "O8": "5/60"
+     }
+    }
+   },
+   "paired": {
+    "haiku-read@1|agy-h4-low@4-read": {
+     "n": 60,
+     "books": 60,
+     "both": 46,
+     "a_only": 4,
+     "b_only": 7,
+     "neither": 3
+    }
+   }
+  }
+ }
+}

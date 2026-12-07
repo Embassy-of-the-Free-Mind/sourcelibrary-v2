@@ -11,7 +11,8 @@
  *   reuseInto(outDir, fileKey, hit)                                     -> true when the read dir now holds the read
  *
  * Objects live in the PRIVATE bucket `sl-corpus-snapshots` (images.sourcelibrary.org does not serve it: a read that
- * failed its gate must never be quotable), at candidate-reads/<book_id>/<page_id>/<ocr|translation>/<content_hash>.json,
+ * failed its gate must never be quotable), at candidate-reads/<book_id>/<page_id>/<ocr|translation>/<content_hash>.json (a production pair's challenger
+ * read: the hash of its text plus its pair stamp, #1792),
  * every key checked by assertBookScopedKey (#3362). The exact prompt a call sent goes to
  * candidate-reads/<book_id>/_prompts/<hash>.txt, so a reused read can be applied like a fresh one (the appliers check
  * the meta's prompt_sent_hash against the file it names).
@@ -34,6 +35,7 @@ import { assertBookScopedKey } from './r2-key.mjs';
 import { contentHash } from './write-provenance.mjs';
 import { ocrReadProblem, cliChatterReason } from './cli-chatter.mjs';
 import { imageNeverOpened, imageReadDenied } from './agy-cli.mjs';
+import { pairStampFor } from './production-pairs.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -118,6 +120,9 @@ export function matchesRead(body, { field, model, prompt_hash, derive }) {
   const m = body.meta || {};
   if ((m.exit !== undefined && m.exit !== 0) || m.error_class || m.wrapper) return false;
   if (unseenImageRead(field, m)) return false;
+  // A production pair's challenger read (v3 #1792) is evidence, never served: it never stands in for another read. With
+  // the same model as the live arm (Hydrogen one page a call against four), a live fallback read would otherwise reuse it.
+  if (body.experiment?.arm === 'challenger') return false;
   if (body.reuse?.hash) return body.reuse.hash === prompt_hash && body.reuse.model === model;
   if (typeof derive !== 'function' || (m.model_requested ?? m.model ?? body.model) !== model) return false;
   try { return derive(m) === prompt_hash; } catch { return false; }
@@ -163,7 +168,12 @@ export async function keepRead({ page_id, book_id, page_number = null, field, te
     const c = await client();
     if (!c) return { kept: false, why: 'no R2 credentials' };
     const hash = contentHash(t);
-    const key = candidateKey(book_id, page_id, field, hash);
+    // A production pair's challenger read (v3 #1792) gets its own key: with the same model as the live arm its text can
+    // equal the live read's, whose key (the text's hash) is already taken, and the stamped read would be lost as
+    // 'existed', so the judge would skip the page as one-armed and the pairs would drop exactly the agreements.
+    const stamp = pairStampFor(page_id);
+    const keyHash = stamp?.arm === 'challenger' ? contentHash(`${t}\u0000pair:${stamp.id}:challenger`) : hash;
+    const key = candidateKey(book_id, page_id, field, keyHash);
     const sentHash = meta.prompt_sent_hash ?? (prompt_text ? contentHash(prompt_text) : null);
     const body = {
       text: t, page_id, book_id, page_number, field, content_hash: hash,
@@ -172,10 +182,17 @@ export async function keepRead({ page_id, book_id, page_number = null, field, te
       reuse: prompt_hash ? { hash: prompt_hash, model: model || meta.model || null } : null,
       job, source_path, also_at: [], read_at: meta.finished_at || meta.started_at || new Date().toISOString(),
       meta, outcome: meta.outcome ?? null, gate: null,
+      // A production pair's arm (v3 #1381): the lane names the paired pages in PRODUCTION_PAIR; a read of any other
+      // page, or with no pair set, carries none.
+      ...(stamp ? { experiment: stamp } : {}),
       archived_at: new Date().toISOString(), archived_by: meta.read_site || 'scripts/lib/candidate-reads.mjs', issue: 7075,
     };
     const kept = await putNew(c, key, JSON.stringify(body), 'application/json');
-    if (prompt_text && sentHash && contentHash(prompt_text) === sentHash) await putNew(c, promptKey(book_id, sentHash), prompt_text, 'text/plain; charset=utf-8');
+    // The prompt copy is shared by every read that sent it; a failure there (two keeps racing on it, #1381) is not a
+    // failure of the read just kept, so it is warned about, not returned as kept: false (#1792).
+    if (prompt_text && sentHash && contentHash(prompt_text) === sentHash) {
+      try { await putNew(c, promptKey(book_id, sentHash), prompt_text, 'text/plain; charset=utf-8'); } catch (e) { warn('prompt', `prompt copy for ${book_id} not written: ${e?.message || e}`); }
+    }
     return { kept, key };
   } catch (e) {
     warn('keep', `keep failed for page ${page_id} (${field}): ${e?.message || e}`);
@@ -254,6 +271,39 @@ export async function listKeptReads(bookId, field, pageIds = null) {
     }
     return out;
   } catch (e) { warn('list', `listing ${bookId} failed: ${e.message}`); return []; }
+}
+
+/**
+ * The kept reads of one book and field that carry a production-pair stamp (v3 #1381) for `experimentId` and `arm`, as
+ * [{ page_id, text, experiment, model, key, read_at }], the newest usable read per page. Unusable reads are left out,
+ * as in listKeptReads. Never throws: an error returns [].
+ */
+export async function experimentReads(bookId, field, pageIds, experimentId, arm = 'challenger') {
+  if (off() || !bookId || !pageIds?.length) return [];
+  try {
+    const c = await client();
+    if (!c) return [];
+    const best = new Map();
+    for (const pageId of pageIds) {
+      const prefix = pagePrefix(bookId, pageId, field);
+      const keys = []; let token;
+      do {
+        const r = await send(c, new sdk.ListObjectsV2Command({ Bucket: BUCKET, Prefix: prefix, ContinuationToken: token }));
+        keys.push(...(r.Contents || []).map((o) => o.Key).filter((k) => k.endsWith('.json'))); token = r.IsTruncated ? r.NextContinuationToken : undefined;
+      } while (token);
+      for (const key of keys) {
+        try {
+          const body = JSON.parse(await (await send(c, new sdk.GetObjectCommand({ Bucket: BUCKET, Key: key }))).Body.transformToString());
+          const m = body.meta || {}, x = body.experiment;
+          if (body.book_id !== bookId || body.page_id !== pageId || x?.id !== experimentId || x?.arm !== arm || x?.page_id !== pageId) continue;
+          if (textProblem(body.text, field) || (m.exit !== undefined && m.exit !== 0) || m.error_class || m.wrapper || unseenImageRead(field, m)) continue;
+          const prev = best.get(pageId);
+          if (!prev || String(body.read_at || '') > String(prev.read_at || '')) best.set(pageId, { page_id: pageId, text: body.text, experiment: x, model: body.reuse?.model ?? m.model_requested ?? body.model ?? null, key, read_at: body.read_at ?? null });
+        } catch { /* one unreadable object is one read not offered */ }
+      }
+    }
+    return [...best.values()];
+  } catch (e) { warn('list', `experiment reads of ${bookId} failed: ${e.message}`); return []; }
 }
 
 /** The exact prompt kept for this book and hash, or null. Never throws. */

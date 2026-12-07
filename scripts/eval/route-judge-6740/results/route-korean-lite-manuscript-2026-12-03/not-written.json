@@ -1,0 +1,34 @@
+[
+ {
+  "page_id": "69f33b6d876dd827cbc58d5b",
+  "book_id": "69f33b6d876dd827cbc58d42",
+  "page_number": 25,
+  "stored": [
+   false,
+   4,
+   false
+  ],
+  "best": [
+   4,
+   "lite>opus-correct",
+   false,
+   false
+  ]
+ },
+ {
+  "page_id": "69f329bee174846a67c4cec1",
+  "book_id": "69f329bee174846a67c4ce99",
+  "page_number": 40,
+  "stored": [
+   false,
+   2,
+   true
+  ],
+  "best": [
+   4,
+   "lite>opus-correct",
+   false,
+   true
+  ]
+ }
+]

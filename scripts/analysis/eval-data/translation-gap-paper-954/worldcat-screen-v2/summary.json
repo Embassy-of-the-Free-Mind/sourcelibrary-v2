@@ -1,0 +1,69 @@
+{
+ "issue": [
+  954,
+  1217
+ ],
+ "screen_v2": {
+  "works_with_records": 1099,
+  "works_screened_completely": 1099,
+  "calls_failed": 1,
+  "hit_records": 3011,
+  "works_with_a_hit": 222,
+  "works_sent_to_verify_v2": 104,
+  "records_sent_to_verify_v2": 380
+ },
+ "retention": {
+  "confirmed_after_v1": 90,
+  "checked": 90,
+  "kept_by_v2": 86,
+  "lost": [
+   {
+    "key": "IT533",
+    "role": "negative",
+    "truth": "60605293",
+    "kept": false,
+    "screened": true
+   },
+   {
+    "key": "G199",
+    "role": "negative",
+    "truth": "555660602",
+    "kept": false,
+    "screened": true
+   },
+   {
+    "key": "FR683",
+    "role": "control",
+    "truth": "1066547694",
+    "kept": false,
+    "screened": true
+   },
+   {
+    "key": "G234",
+    "role": "control",
+    "truth": "1090814007",
+    "kept": false,
+    "screened": true
+   }
+  ]
+ },
+ "frame_controls": {
+  "n": 110,
+  "found_v1": 80,
+  "found_union": 82,
+  "new_by_v2": [
+   "G2",
+   "DU293"
+  ]
+ },
+ "frame_negatives": {
+  "n": 1200,
+  "translated_v1": 8,
+  "translated_union": 10,
+  "new_by_v2": [
+   "FR915",
+   "IT688"
+  ],
+  "uncertain_union": 15
+ }
+}

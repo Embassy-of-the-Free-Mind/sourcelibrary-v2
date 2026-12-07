@@ -25,7 +25,7 @@
  *             ([continues], an ellipsis, a dash). The restraint the prompt should ask for (#5305 A).
  *
  * This is a WORK LIST and a RATE, never a verdict on a page. It files no issues
- * (measurement-instruments.md), so it has nothing to close.
+ * (model-as-judge.md), so it has nothing to close.
  *
  * MEASURED 2026-09-30 (#5305), against the #5274 audit's Opus verdicts on 311 served pages
  * (36 with an invention flag, 14 with a major one; base rate 11.6%):

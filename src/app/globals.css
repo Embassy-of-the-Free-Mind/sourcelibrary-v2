@@ -343,6 +343,16 @@ h1, h2, h3, h4 {
   margin-inline: 0;
 }
 
+/* A transcription block and its translation, lit together on hover (#1283,
+   useBlockPairing). The Trace blue, lighter than a traced phrase (22%), so a
+   lit block never reads as a trace. The shadow pads the tint past the text
+   without moving it. */
+[data-reader-panel] [data-pair-lit] {
+  background-color: color-mix(in srgb, var(--trace-blue) 12%, transparent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--trace-blue) 12%, transparent);
+  transition: background-color 120ms ease;
+}
+
 /* Reader themes: components inside the reader style themselves with the CSS
    variables below, so re-declaring the variables on the themed root re-skins
    the whole surface. Values composed from the existing palette (no new
@@ -438,11 +448,6 @@ body:has([data-reader-v2]) {
 [data-reader-v2] textarea:focus,
 [data-reader-v2] textarea:focus-visible {
   outline: none;
-}
-
-/* The phone menu hides the cookie banner while it is open (SiteMenuPanel). */
-html[data-site-menu-open] [data-cookie-banner] {
-  display: none;
 }
 
 /* Same for the site header's search fields: the desktop field's focus state is
@@ -1165,7 +1170,6 @@ body:has(.embed-mode) > header,
 body:has(.embed-mode) > footer,
 body:has(.embed-mode) > section,
 body:has(.embed-mode) .skip-link,
-body:has(.embed-mode) #cookie-consent,
 body:has(.embed-mode) [data-site-mode-indicator] {
   display: none !important;
 }
@@ -1367,6 +1371,17 @@ html[data-sl-hide-ai="1"] [data-view-section="ai-summary-catalog"] {
   .article-page main:not([data-articles-index]) .text-xs { font-size: 0.6875rem; }
 }
 
+/* A larger reading size for an article written for general readers: opt in with
+   `prose-roomy` beside `prose-content` on the <article>. Body 20px (17px on
+   phones), and quotations follow the body size instead of sitting a step under
+   it. These selectors carry one more class than the phone rules above, so they
+   win at every width. */
+.article-page main:not([data-articles-index]) .prose-content.prose-roomy { --reader-font-size: 20px; }
+.article-page main:not([data-articles-index]) .prose-roomy blockquote.text-lg { font-size: 1em; }
+@media (max-width: 639px) {
+  .article-page main:not([data-articles-index]) .prose-content.prose-roomy { --reader-font-size: 17px; }
+}
+
 /* The lightbox is dark: a white focus ring there, not the site's rust one. */
 [data-article-lightbox] :focus-visible { outline: 2px solid rgba(255, 255, 255, 0.8); outline-offset: 2px; }
 /* Catalogue Advanced search: a pending change breathes until applied. */
@@ -1384,4 +1399,15 @@ html[data-sl-hide-ai="1"] [data-view-section="ai-summary-catalog"] {
 }
 @media (prefers-reduced-motion: reduce) {
   .catalog-rise { animation: none; }
+}
+
+/* Homepage Picture Map band (PictureMapSpread): the map's still drifts, slowly zooming and
+   brightening, so the band feels alive without loading the live map. */
+@keyframes picture-map-drift {
+  from { transform: scale(1) rotate(0deg); filter: brightness(0.85); }
+  to   { transform: scale(1.08) rotate(1.5deg); filter: brightness(1.05); }
+}
+.picture-map-drift { animation: picture-map-drift 18s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) {
+  .picture-map-drift { animation: none; }
 }

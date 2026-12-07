@@ -1,0 +1,11 @@
+[Unit]
+Description=Copy this box's Postgres, PostgREST and front logs to the bucket, by day; keep 90 days, 30 for access (v3 #1000)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/sl-postgres/src/postgres-selfhost/logs/ship-logs.sh
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+TimeoutStartSec=1h

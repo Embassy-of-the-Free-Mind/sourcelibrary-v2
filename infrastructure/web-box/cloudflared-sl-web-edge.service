@@ -1,0 +1,25 @@
+# Source Library web box: the SHARED tunnel behind box-edge.sourcelibrary.org (v3 #1111).
+# One tunnel, `sl-web-edge`, with one connector (this unit) on each web box, so one public name, and therefore
+# one zone-cache copy of each page, is served by both boxes. The Worker fetches that name through the zone cache
+# (Tiered Cache keeps one copy every data centre reads); the per-box tunnels (cloudflared-sl-web.service) and their
+# VPC bindings stay as they are and are the Worker's fallback. Same hardening as that unit: dials out, opens no
+# port, the token is the only secret (/etc/cloudflared/sl-web-edge.token, root 0600, never in this repository)
+# and reaches the process as a systemd credential. Installed by infrastructure/web-box/edge-hostname.sh.
+[Unit]
+Description=Source Library web box: shared Cloudflare Tunnel for box-edge (dials out, opens no port)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+LoadCredential=token:/etc/cloudflared/sl-web-edge.token
+ExecStart=/usr/bin/cloudflared tunnel --no-autoupdate run --token-file %d/token
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

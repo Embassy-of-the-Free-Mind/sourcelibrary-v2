@@ -1,0 +1,167 @@
+{
+ "book_id": "6a504ace78825bd7fdd8adbc",
+ "page_id": "6a504ace78825bd7fdd8af5d",
+ "title": "Plotini Divini Illivs E Platonica Familia Philosophi, de rebus philosophicis libri LIIII in enneades sex distributi",
+ "author": "Plotinus",
+ "year": 1540,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 0,
+  "chars": 12821,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "anima",
+   "concept": "soul"
+  },
+  {
+   "la": "animae",
+   "concept": "soul"
+  },
+  {
+   "la": "animam",
+   "concept": "soul"
+  },
+  {
+   "la": "intellectus",
+   "concept": "intellect"
+  },
+  {
+   "la": "mens",
+   "concept": "mind"
+  },
+  {
+   "la": "mente",
+   "concept": "mind"
+  },
+  {
+   "la": "daemones",
+   "concept": "daimōn"
+  }
+ ],
+ "terms": [
+  {
+   "la": "intellectus",
+   "en": "intellect"
+  },
+  {
+   "la": "anima",
+   "en": "soul"
+  },
+  {
+   "la": "mens",
+   "en": "mind"
+  },
+  {
+   "la": "essentia",
+   "en": "essence"
+  },
+  {
+   "la": "bonum",
+   "en": "the Good"
+  },
+  {
+   "la": "intelligentia",
+   "en": "intelligence"
+  },
+  {
+   "la": "intellectio",
+   "en": "intellection"
+  },
+  {
+   "la": "ratio",
+   "en": "reason"
+  },
+  {
+   "la": "actus",
+   "en": "act"
+  },
+  {
+   "la": "endelechia",
+   "en": "entelechy"
+  },
+  {
+   "la": "forma",
+   "en": "form"
+  },
+  {
+   "la": "species",
+   "en": "species"
+  },
+  {
+   "la": "qualitas",
+   "en": "quality"
+  },
+  {
+   "la": "substantia",
+   "en": "substance"
+  },
+  {
+   "la": "corpus",
+   "en": "body"
+  },
+  {
+   "la": "generatio",
+   "en": "generation"
+  },
+  {
+   "la": "prouidentia",
+   "en": "providence"
+  },
+  {
+   "la": "idea",
+   "en": "idea"
+  },
+  {
+   "la": "daemon",
+   "en": "daimōn"
+  },
+  {
+   "la": "motus",
+   "en": "motion"
+  },
+  {
+   "la": "appetitio",
+   "en": "appetite"
+  },
+  {
+   "la": "sensus",
+   "en": "sense"
+  },
+  {
+   "la": "uita",
+   "en": "life"
+  },
+  {
+   "la": "unitas",
+   "en": "unity"
+  },
+  {
+   "la": "simplicitas",
+   "en": "simplicity"
+  },
+  {
+   "la": "natura",
+   "en": "nature"
+  },
+  {
+   "la": "potestas",
+   "en": "power"
+  },
+  {
+   "la": "facultas",
+   "en": "faculty"
+  },
+  {
+   "la": "accidens",
+   "en": "accident"
+  },
+  {
+   "la": "harmonia",
+   "en": "harmony"
+  }
+ ],
+ "at": "2026-12-04T02:06:00.698Z"
+}

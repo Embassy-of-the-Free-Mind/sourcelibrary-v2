@@ -121,7 +121,11 @@ async function stepCounts(db) {
     const step = DAYS * 86400;
     while (s.cursor < s.end) {
       const t0 = Date.now();
-      const match = { _id: { $gte: bound(type, s.cursor), $lt: bound(type, s.cursor + step) } };
+      // An ObjectId's time is 32 bits (ends 2106-02-07); a window past it closes at the largest id, inclusive. Some page
+      // _ids carry such far-future times, and an unclamped bound threw (9 hex digits).
+      const top = s.cursor + step > 0xffffffff;
+      const max = type === 'objectId' ? new ObjectId('f'.repeat(24)) : 'f'.repeat(24);
+      const match = { _id: { $gte: bound(type, s.cursor), ...(top ? { $lte: max } : { $lt: bound(type, s.cursor + step) }) } };
       const [res] = await pages.aggregate([
         { $match: match },
         { $project: Object.fromEntries(['ocr', 'translation'].flatMap((f) => [

@@ -1,0 +1,35 @@
+{
+ "generated_by": "#1397 B2 (job haiku-uses-1397, 2026-11-30): Latin print fresh reads, one page per book, Haiku vs agy Flash low, one page a call, one blind Opus stream (paired-arm.mjs). From scripts/eval/haiku-uses-1397/results/b2-paired-score.json by evidence/derive_haiku_1397.py; no per-page script type stored: the whole source under |unknown",
+ "cells": {
+  "latin-b2-1397|unknown": {
+   "task": "ocr",
+   "lang": "Latin",
+   "routes": {
+    "haiku-read@1": {
+     "n": 15,
+     "books": 15,
+     "accept": "11/15",
+     "wrong_text_pages": "4/15",
+     "classes_k_of_n": {}
+    },
+    "agy-flash-low-read": {
+     "n": 14,
+     "books": 14,
+     "accept": "13/14",
+     "wrong_text_pages": "0/14",
+     "classes_k_of_n": {}
+    }
+   },
+   "paired": {
+    "haiku-read@1|agy-flash-low-read": {
+     "n": 14,
+     "books": 14,
+     "both": 10,
+     "a_only": 0,
+     "b_only": 3,
+     "neither": 1
+    }
+   }
+  }
+ }
+}

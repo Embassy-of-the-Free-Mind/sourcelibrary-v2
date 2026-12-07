@@ -1,0 +1,41 @@
+{
+ "about": "Defect rates per 1,000 words by arm, Opus judge, from paired-score.json (#383). lite = stored gemini-3.1-flash-lite text; agy = agy-flash-low@4-read re-read.",
+ "cells": {
+  "latin-blanket": {
+   "lite": {
+    "n": 200,
+    "words": 160047,
+    "misleads_per_1k": 3.31,
+    "wrong_text_per_1k": 2.31,
+    "fidelity_mean": 3.23,
+    "accept": "62/200"
+   },
+   "agy": {
+    "n": 200,
+    "words": 91261,
+    "misleads_per_1k": 2.73,
+    "wrong_text_per_1k": 1.27,
+    "fidelity_mean": 4.12,
+    "accept": "145/200"
+   }
+  },
+  "latin-targeted": {
+   "lite": {
+    "n": 72,
+    "words": 23757,
+    "misleads_per_1k": 6.15,
+    "wrong_text_per_1k": 2.86,
+    "fidelity_mean": 3.67,
+    "accept": "32/72"
+   },
+   "agy": {
+    "n": 72,
+    "words": 24868,
+    "misleads_per_1k": 2.13,
+    "wrong_text_per_1k": 0.84,
+    "fidelity_mean": 4.29,
+    "accept": "56/72"
+   }
+  }
+ }
+}

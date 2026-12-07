@@ -10,6 +10,7 @@ import {
   quantitiesIn,
   sentences,
   supportCitations,
+  unquoteTranslation,
   type GroundingImage,
   type GroundingPage,
 } from '@/lib/embassy/grounding';
@@ -125,6 +126,15 @@ describe('quotes', () => {
     const bad = '> "...full of mercury; and the oven could be opened twenty times an hour without cooling..." — *[Journal](https://sourcelibrary.org/book/journal-des-voyages)*, [Page 68](https://sourcelibrary.org/book/journal-des-voyages?page=68)';
     expect(ground(bad, { pages: [p68] }).report.blockquotesRemoved).toBe(1);
   });
+  it('does not judge a citation line written with a doubled dash as a quotation', () => {
+    // Live shape, 2026-11: the citation is its own blockquote after a blank line, opened by "——", and was removed as a quote.
+    const p68: GroundingPage = { bookId: 'm', bookSlug: 'journal-des-voyages', bookTitle: 'Journal', page: 68,
+      text: 'which is full of mercury; which, rising when the air of the retort that is on the ashes presses it, plugs the register.' };
+    const text = 'Intro.\n\n> "which is full of mercury; which, rising when the air of the retort that is on the ashes presses it, plugs the register."\n\n> —— Journal of the Voyages by Balthasar de Monconys, Page 68\n\nAfter.';
+    const { out, report } = ground(text, { pages: [p68] });
+    expect(report.blockquotesRemoved).toBe(0);
+    expect(out).toContain('—— Journal of the Voyages');
+  });
   it('checks an elided quote fragment by fragment', () => {
     const ok = 'He saw "a furnace that I have seen … 280 pounds of bread in 24 hours" there — [Page 51](https://sourcelibrary.org/book/journal-des-voyages-monconys/page-number/51).';
     expect(ground(ok).report.quotesUnquoted).toBe(0);
@@ -151,6 +161,83 @@ describe('quotes', () => {
     const kept = 'Monconys wrote:\n\n> "which is two feet square, in which with 6 sous of local coal one bakes 280 pounds of bread in 24 hours"\n> — [Page 51](https://sourcelibrary.org/book/journal-des-voyages-monconys/page-number/51)';
     expect(ground(kept).out).toBe(kept);
   });
+  describe('a quotation translated for the reader is kept as a paraphrase (v3#1089)', () => {
+    // An English page of running prose, long enough that its commonest words are English function words.
+    const PARAGRAPHS = [
+      'The whale is the greatest of all the fishes that are in the sea, and the sailors who go to the New World to fish for it say that it is a beast of wonderful strength. When a storm rises, the whale lifts itself to the highest waves, and by this the fishermen know that the wind is about to change. They follow it in small boats, and when it comes up to breathe they strike it with harpoons that are tied to long ropes.',
+      'For this reason the men who sail there ask the people of the coast to show them the places where the whales are accustomed to feed, and they give them cloth and iron in return. The oil that is taken from the fat of the whale is carried home in barrels, and it is burned in lamps through the whole of the winter. The bones are used by the people of the north to build their houses, because there is no wood in that country.',
+      'The orca is the enemy of the whale, and it is said that the orcas hunt together like wolves. They look for the whales that have young, they place themselves in the way, and they wound them in the narrow places where the whale cannot turn. The old writers say that the whale then flees to the deep water, and that the sea is red with its blood for the space of a mile.',
+      'It is also written that the whale sleeps on the surface of the water, and that sailors have sometimes taken its back for an island, and have landed upon it and made a fire. When the beast feels the heat it goes down into the deep, and the ship and the men are lost with it. This is told in many books, but those who have seen the fishing do not believe it, and I have not found a man who was there.',
+      'The fishing begins in the spring and ends when the ice returns. In a good year one ship takes ten or twelve whales, and the owners of the ship divide the oil among the men according to the custom of the port from which they sailed. The captain has the largest part, and after him the man who throws the harpoon, for on his arm the whole of the voyage depends.',
+      'When the ship comes home the oil is measured in the presence of the officers of the town, and a tenth part of it is given to the church of the port, as it was in the time of their fathers. The rest is sold to the merchants, who send it by the river to the cities of the south, and with the money the men buy bread and wine for the winter and pay what they owe to the owners of the boats.',
+      'Of the many kinds of whale the one that is called the right whale is the most sought after, because it swims slowly and does not sink when it is dead. The sailors know it from far off by the shape of the water that it blows into the air. There is another kind that has teeth, and in its head there is found a white matter that the apothecaries sell at a great price.',
+    ];
+    const WHALES: GroundingPage = {
+      bookId: 'whale1', bookSlug: 'history-of-the-northern-fishery', bookTitle: 'History of the Northern Fishery', page: 12,
+      text: PARAGRAPHS.join('\n\n'),
+    };
+    const CITE = '— *[History of the Northern Fishery](https://sourcelibrary.org/book/history-of-the-northern-fishery)*, [Página 12](https://sourcelibrary.org/book/history-of-the-northern-fishery?page=12)';
+    const whales = (text: string, opts: Partial<Parameters<typeof groundAnswer>[0]> = {}) =>
+      ground(text, { pages: [WHALES], question: '¿Cómo cazaban las ballenas?', ...opts });
+
+    it('keeps a Spanish rendering of an English page, without the blockquote or its quotation marks, and counts it', () => {
+      const text = `El autor explica por qué los marineros dependen de la gente de la costa:\n\n> "Por esta razón, los marineros que viajan al Nuevo Mundo para pescar piden a los lugareños que les muestren los lugares donde las ballenas suelen alimentarse."\n> ${CITE}\n\n### Siguiente`;
+      const { out, report } = whales(text);
+      expect(out).toBe(`El autor explica por qué los marineros dependen de la gente de la costa:\n\nPor esta razón, los marineros que viajan al Nuevo Mundo para pescar piden a los lugareños que les muestren los lugares donde las ballenas suelen alimentarse.\n${CITE}\n\n### Siguiente`);
+      expect(report).toMatchObject({ blockquotesRemoved: 0, blockquotesTranslated: 1 });
+      expect(report.leadInsRemoved ?? 0).toBe(0);
+    });
+
+    it('does the same in Portuguese and German', () => {
+      const pt = '> "Quando se levanta uma tempestade, a baleia ergue-se até as ondas mais altas, e por isso os pescadores sabem que o vento está prestes a mudar."';
+      const de = '> „Wenn ein Sturm aufkommt, erhebt sich der Wal bis zu den höchsten Wellen, und daran erkennen die Fischer, dass der Wind sich bald drehen wird.“';
+      expect(whales(`Intro.\n\n${pt}\n\nAfter.`).report).toMatchObject({ blockquotesRemoved: 0, blockquotesTranslated: 1 });
+      const german = whales(`Intro.\n\n${de}\n\nAfter.`);
+      expect(german.report).toMatchObject({ blockquotesRemoved: 0, blockquotesTranslated: 1 });
+      expect(german.out).toBe('Intro.\n\nWenn ein Sturm aufkommt, erhebt sich der Wal bis zu den höchsten Wellen, und daran erkennen die Fischer, dass der Wind sich bald drehen wird.\n\nAfter.');
+    });
+
+    it('still removes an English quotation that is on no page (negative twin)', () => {
+      // Same pages, same subject, the pages' own language: an invention, not a translation.
+      const invented = '> "The whale is taken in the autumn by the men of the southern islands, who poison the water of the bay and wait for the tide to carry it to the shore."';
+      const { out, report } = whales(`Intro.\n\n${invented}\n\nAfter.`);
+      expect(report.blockquotesRemoved).toBe(1);
+      expect(report.blockquotesTranslated ?? 0).toBe(0);
+      expect(out).toBe('Intro.\n\nAfter.');
+    });
+
+    it('still removes a Spanish quotation that is on no page when the pages read are Spanish', () => {
+      const spanishPage: GroundingPage = {
+        bookId: 'toro1', bookSlug: 'tratado-de-la-jineta', bookTitle: 'Tratado de la jineta', page: 30,
+        text: Array.from({ length: 6 }, (_, i) => `Capítulo ${i + 1}. El caballero que sale a la plaza ha de llevar la lanza baja y el caballo recogido, porque el toro acomete con los ojos abiertos y no se engaña como los otros animales. Si el toro viene derecho, el caballero espera hasta que esté cerca, y entonces le pone la lanza en lo alto de la cerviz, y saca el caballo por el lado de la rienda. Los que no guardan esta regla pierden el caballo, y muchas veces la vida, como se ha visto en las fiestas de esta ciudad y de otras del reino.`).join('\n\n'),
+      };
+      const invented = '> "El caballero debe entrar en la plaza por la puerta del norte cuando el sol está en lo más alto, y saludar primero a las damas que miran desde los balcones."';
+      const { report } = ground(`Intro.\n\n${invented}\n\nAfter.`, { pages: [spanishPage], question: '¿Cómo se toreaba a caballo?' });
+      expect(report.blockquotesRemoved).toBe(1);
+      expect(report.blockquotesTranslated ?? 0).toBe(0);
+    });
+
+    it('does not guess a language from a few words of page text', () => {
+      // The two fixture pages together are under the page-text floor, so the old behaviour holds.
+      const quote = '> "Por esta razón, los marineros que viajan al Nuevo Mundo para pescar piden a los lugareños que les muestren los lugares."';
+      expect(ground(`Intro.\n\n${quote}\n\nAfter.`).report.blockquotesRemoved).toBe(1);
+    });
+
+    it('unquoteTranslation leaves the citation line and unmatched quotation marks alone', () => {
+      expect(unquoteTranslation('> «La ballena duerme en la superficie.»\n> — [Página 12](https://sourcelibrary.org/book/x?page=12)'))
+        .toBe('La ballena duerme en la superficie.\n— [Página 12](https://sourcelibrary.org/book/x?page=12)');
+      expect(unquoteTranslation('> La ballena "duerme" en la superficie.')).toBe('La ballena "duerme" en la superficie.');
+      expect(unquoteTranslation('> "Primera línea,\n> segunda línea."')).toBe('Primera línea,\nsegunda línea.');
+      // The attribution on the quotation's own line: the closing mark is the last one before it.
+      expect(unquoteTranslation('> "La ballena "duerme" en la superficie." — *[Historia](https://sourcelibrary.org/book/x)*, [Página 12](https://sourcelibrary.org/book/x?page=12)'))
+        .toBe('La ballena "duerme" en la superficie. — *[Historia](https://sourcelibrary.org/book/x)*, [Página 12](https://sourcelibrary.org/book/x?page=12)');
+      expect(unquoteTranslation('> «La ballena duerme.» ([Página 12](https://sourcelibrary.org/book/x?page=12))'))
+        .toBe('La ballena duerme. ([Página 12](https://sourcelibrary.org/book/x?page=12))');
+      // A mark in the middle of the words is not a closing mark, whatever follows it.
+      expect(unquoteTranslation('> "La "piedra" (lapis) es una cosa."')).toBe('La "piedra" (lapis) es una cosa.');
+    });
+  });
+
   describe('a removed quotation takes its announcement with it (v3#249)', () => {
     const INVENTED_1 = '> "For the spirit, which is the most subtle of all things, is easily consumed by the heat of the mind\'s perpetual motion."\n> — *[Three Books on Life](https://sourcelibrary.org/book/three-books-on-life-ficino)*, [Page 43](https://sourcelibrary.org/book/three-books-on-life-ficino?page=43)';
     const INVENTED_2 = '> "Saturn, who is the author of contemplation, and the most remote of all planets, is also the cause of the most profound thought."';

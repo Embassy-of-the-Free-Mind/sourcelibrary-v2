@@ -24,7 +24,7 @@
  * a failure is logged with the page count and returned. The weekly page-vector-truth sample
  * exits 1 on any archived page with a served vector, which is the backstop.
  */
-import pg from 'pg';
+import { newPgClient } from './pg-client.mjs';
 
 /** The reasons the 2026-10-11 window used; `--unmove` filters by them. */
 export const WITHDRAW_REASONS = Object.freeze({
@@ -65,7 +65,7 @@ export async function withdrawPageVectors(pageIds, { reason, writer, pg: client 
   try {
     if (!client) {
       if (!process.env.SUPABASE_DB_URL) throw new Error('SUPABASE_DB_URL not set');
-      own = new pg.Client({ connectionString: process.env.SUPABASE_DB_URL, ssl: { rejectUnauthorized: false } });
+      own = newPgClient();
       await own.connect();
     }
     const c = client || own;

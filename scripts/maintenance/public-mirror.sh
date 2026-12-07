@@ -66,7 +66,7 @@ git add -A
 if git diff --cached --quiet; then log "nothing changed since the last mirror (v3@${sha:0:9})"; exit 0; fi
 n=$(git diff --cached --name-only | wc -l | tr -d ' ')
 if [ "$DRY" = 1 ]; then log "dry run: would publish $n changed file(s) from v3@${sha:0:9}"; git reset -q; exit 0; fi
-git -c user.name="J. Derek Lomas" -c user.email="j.d.lomas@tudelft.nl" commit -q -s \
+git -c user.name="J. Derek Lomas" -c user.email="derek@sourcelibrary.org" commit -q -s \
   -m "mirror: sourcelibrary-v3@${sha:0:9}" \
   -m "Weekly public copy of the code that runs sourcelibrary.org (AGPL-3.0). Work happens in a private repo; this tree is its main branch minus agent doctrine, handoffs and evaluation data."
 git push -q origin HEAD:main

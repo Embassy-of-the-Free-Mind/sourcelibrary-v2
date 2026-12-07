@@ -1,5 +1,19 @@
 import { describe, it, expect } from 'vitest';
-import { collectPriorTranslations } from '@/lib/prior-translation';
+import { collectPriorTranslations, formatTranslators } from '@/lib/prior-translation';
+
+describe('formatTranslators', () => {
+  it('joins with commas and a final "and"', () => {
+    expect(formatTranslators(['A', 'B', 'C'])).toBe('A, B and C');
+  });
+  // Works and Days printed "M.L. West and and many others": the stored list ends with its own "and".
+  it('does not add an "and" before an entry that starts with one', () => {
+    expect(formatTranslators(['Glenn Most', 'M.L. West', 'and many others'])).toBe('Glenn Most, M.L. West and many others');
+    expect(formatTranslators(['M.L. West', '& others'])).toBe('M.L. West & others');
+  });
+  it('keeps a name that merely begins with the letters "and"', () => {
+    expect(formatTranslators(['A', 'Andrew Lang'])).toBe('A and Andrew Lang');
+  });
+});
 import type { PriorTranslationCredit } from '@/lib/types/book';
 
 const credit = (over: Partial<PriorTranslationCredit> = {}): PriorTranslationCredit => ({

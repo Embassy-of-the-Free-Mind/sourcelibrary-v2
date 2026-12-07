@@ -476,14 +476,17 @@ async function main() {
   // `--lazy-only`: only manifest-only books (#7343), archived from the manifest. For a lane on a host
   // whose materialized books another archiver already drains (IA: archive-bulk's item zips).
   const LAZY_ONLY = process.argv.includes('--lazy-only');
+  // `--live-only` (#58): draw only books readers can open now (the `live` selection tier). Set on every
+  // lane by archive-lanes.json `live_only`; held books wait until they are published or named with --book.
+  const LIVE_ONLY = process.argv.includes('--live-only');
   const BOOK_MODE = !!(PROVIDER || PROVIDERS || CAMPAIGN || BOOK_IDS);
   // The tier-A campaign (#7343) that step 5 ranks second, after live books.
   const TIER_A_CAMPAIGN = (() => { const i = process.argv.indexOf('--tier-a-campaign'); return i > -1 ? process.argv[i + 1] : 'acquisition-wave-2026-10b'; })();
   // Lane mode (`--providers`, the lane table) draws live → tier A → the rest (laneSelectionTiers);
   // every other book mode keeps its single draw. A --campaign run already names its campaign.
   const selectionTiers = (): Array<{ name: string; filter: Record<string, unknown> }> => (PROVIDERS && !CAMPAIGN && !BOOK_IDS
-    ? laneSelectionTiers({ tierACampaign: TIER_A_CAMPAIGN })
-    : [{ name: 'all', filter: {} }]);
+    ? laneSelectionTiers({ tierACampaign: TIER_A_CAMPAIGN }).filter(t => !LIVE_ONLY || t.name === 'live')
+    : [{ name: 'all', filter: LIVE_ONLY && !BOOK_IDS ? { visible: true } : {} }]);
   const bookModeFilter: Record<string, unknown> = {
     ...(PROVIDER ? { 'image_source.provider': PROVIDER } : {}),
     ...(PROVIDERS ? { 'image_source.provider': { $in: [...PROVIDERS] } } : {}),

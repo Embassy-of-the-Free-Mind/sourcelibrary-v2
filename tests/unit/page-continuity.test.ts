@@ -155,18 +155,36 @@ describe('continuityHint', () => {
     ).toBeNull();
   });
 
-  it('names both neighbours when the page is open at both ends', () => {
+  it('does not guess a neighbour\'s number: the next scan is not always the next leaf (v3#594)', () => {
+    // Kepler, Harmonices mundi: scan 331 is a second capture of scan 329 and the reader skips it.
+    // The hint used to say "continues on p.N+1" from the scan number alone.
     const hint = continuityHint(pageContinuity(p47), 47);
-    expect(hint).toContain('p.46');
-    expect(hint).toContain('p.48');
+    expect(hint).not.toMatch(/p\.\d/);
+    expect(hint).toContain('the leaf before');
+    expect(hint).toContain('the next leaf');
     expect(hint).toContain('context: true');
+  });
+
+  it('names the leaves the context holds, and does not ask for the context again', () => {
+    const hint = continuityHint(pageContinuity(p47), 330, { previous: 329, next: 333 });
+    expect(hint).toContain('p.329 (context.previous_page)');
+    expect(hint).toContain('p.333 (context.next_page)');
+    expect(hint).not.toContain('p.331');
+    expect(hint).not.toContain('context: true');
   });
 
   it('points only forward when only the ending runs on, and calls out the split word', () => {
     const hint = continuityHint(pageContinuity(p46), 46);
-    expect(hint).toContain('p.47');
+    expect(hint).toContain('the next leaf');
     expect(hint).toContain('split');
-    expect(hint).not.toContain('p.45');
+    expect(hint).toContain('foot of p.46');
+    expect(hint).not.toContain('the leaf before');
+  });
+
+  it('says so when the context was asked for and holds no text for that side', () => {
+    const hint = continuityHint(pageContinuity(p46), 46, { previous: 45, next: null });
+    expect(hint).toContain('the next leaf, for which the context holds no text');
+    expect(hint).not.toContain('context: true');
   });
 });
 

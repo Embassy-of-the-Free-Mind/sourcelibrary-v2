@@ -24,7 +24,7 @@
  * caveat as the book-level composer.
  */
 
-import { stripEditorialWrappers } from './strip-editorial-wrappers.mjs';
+import { stripEditorialWrappers, pageWordsForSnippet } from './strip-editorial-wrappers.mjs';
 import { stripMarkupTags } from './strip-markup-tags.mjs';
 import { addEmbedUsage } from './embedding-usage.mjs';
 import { assertStoreVector, GEMINI_TEXT_MODEL } from './vector-truth.mjs';
@@ -64,7 +64,31 @@ const MAX_TEXT_CHARS = 50000;
 export function cleanPageText(text, { maxChars = MAX_CHARS } = {}) {
   if (!text || typeof text !== 'string') return '';
   return stripMarkupTags(stripEditorialWrappers(text)
-    .replace(/<(header|catchword|sig|page-num)(?:\s[^>]*)?>[\s\S]*?<\/\1>/gi, ' '))
+    .replace(APPARATUS_PAIR, ' '))
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxChars);
+}
+
+const APPARATUS_PAIR = /<(header|catchword|sig|page-num)(?:\s[^>]*)?>[\s\S]*?<\/\1>/gi;
+
+/**
+ * The text of one page as the SNIPPET column stores it (#594): `cleanPageText`,
+ * plus the model's own commentary — `<note>`, `<image-desc>`, a definition inside
+ * a `<term>` — dropped content-and-all by the reader's notes-off rule
+ * (`pageWordsForSnippet`). The column is served as a quotable snippet by the
+ * semantic lanes; with the note's words kept, Kepler's "even the aphelion <note>the
+ * point in an orbit furthest from the sun</note> of Mars" was stored and served as
+ * one sentence of Kepler's.
+ *
+ * The VECTOR input stays `cleanPageText`, deliberately: changing it would make new
+ * vectors differ from the 1M+ stored ones for no measured gain. So for a page with
+ * notes the two differ, and that is the point — the vector may match on the
+ * gloss, the snippet never quotes it.
+ */
+export function cleanSnippetText(text, { maxChars = MAX_CHARS } = {}) {
+  if (!text || typeof text !== 'string') return '';
+  return stripMarkupTags(pageWordsForSnippet(text.replace(APPARATUS_PAIR, ' ')))
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, maxChars);
@@ -133,6 +157,33 @@ export function pageEmbeddingRowTs(page) {
   return page?.translation?.updated_at || page?.ocr?.updated_at || page?.updated_at || null;
 }
 
+/** The snippet column for a translated page: its notes-free translation, or `text` when the page object carries none. */
+function snippetColumn(page, text) {
+  const data = page?.translation?.data;
+  return typeof data === 'string' && data ? cleanSnippetText(data) : text;
+}
+
+/**
+ * The `translation` column value of a `page_translations` row, given the composed input
+ * (`pageEmbeddingInput` / `workerEmbeddingInput`). The ONE rule: `buildPageEmbeddingRow` writes
+ * exactly this, and `backfill-clean-snippets.mjs` rewrites stored rows with exactly this (#594),
+ * so the two cannot drift. Only a real translation goes in the column, without the model's notes.
+ */
+export function pageSnippetColumn({ page, text, hasTranslation }) {
+  return (hasTranslation ? snippetColumn(page, text) : '').slice(0, MAX_TEXT_CHARS);
+}
+
+/**
+ * What the embed worker would store in the `translation` column for this page today, or null
+ * when it would write no row at all (`workerEmbeddingInput` returns null). `book` must carry
+ * `language`, `translation_state.english_original` and `facing_translation.source` (#7100).
+ */
+export function storedSnippetForPage(page, { book } = {}) {
+  const input = workerEmbeddingInput(page, { book });
+  if (!input) return null;
+  return pageSnippetColumn({ page, text: input.text, hasTranslation: input.hasTranslation });
+}
+
 export function buildPageEmbeddingRow({ page, book, text, hasTranslation, embedding, model }) {
   assertStoreVector(embedding, { model });
   const mongoTs = pageEmbeddingRowTs(page);
@@ -140,8 +191,10 @@ export function buildPageEmbeddingRow({ page, book, text, hasTranslation, embedd
     page_id: page.id,
     book_id: page.book_id,
     page_number: page.page_number,
-    // Only a real translation goes in this column — see pageEmbeddingInput.
-    translation: (hasTranslation ? text : '').slice(0, 50000),
+    // Only a real translation goes in this column — see pageEmbeddingInput — and
+    // without the model's notes (#594, cleanSnippetText). `text` stays the vector
+    // input; it is the column only when the caller handed no page text.
+    translation: pageSnippetColumn({ page, text, hasTranslation }),
     embedding: JSON.stringify(embedding),
     book_title: book?.title ?? null,
     book_author: book?.author ?? null,

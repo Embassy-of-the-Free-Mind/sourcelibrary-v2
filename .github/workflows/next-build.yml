@@ -41,10 +41,12 @@ jobs:
         # A change to this workflow builds too, so the check is exercised when it changes.
         run: |
           node scripts/vercel-ignore-build.mjs --changed-since "$BASE" | tee inputs.txt
-          if git diff --quiet "$(git merge-base "$BASE" HEAD)" HEAD -- .github/workflows/next-build.yml; then
+          if git diff --quiet "$(git merge-base "$BASE" HEAD)" HEAD -- .github/workflows/next-build.yml \
+              infrastructure/web-box/guard.cjs infrastructure/web-box/make-env.mjs infrastructure/web-box/pr-check.mjs \
+              infrastructure/web-box/read-scope.mjs infrastructure/data-registry.json; then
             grep '^build=' inputs.txt >> "$GITHUB_OUTPUT"
           else
-            echo "next-build.yml changed: building"; echo "build=yes" >> "$GITHUB_OUTPUT"
+            echo "next-build.yml or the box's start files changed: building"; echo "build=yes" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/setup-node@v4
@@ -57,9 +59,24 @@ jobs:
 
       # `npm run build`, not `npx next build`: Vercel runs the npm script, whose
       # prebuild generates src/lib/vendor/lamejs-bundle.js (gitignored).
-      - name: next build (compile only)
+      #
+      # Built as a web box builds it (infrastructure/web-box/deploy.sh; #903 item a, #1559): the
+      # asset prefix /_box (and so the commit as build id), telemetry off, and the write guard
+      # preloaded in build mode, which refuses every socket but loopback. A build that reaches an
+      # outside host fails here as it would fail on a box, where the box then stays on the
+      # previous release. The only other differences from Vercel's build are those two
+      # next.config keys (src/lib/asset-prefix.ts); Vercel's own build of each release still
+      # proves its shape, and the function-size step below does not depend on them.
+      - name: next build (compile only, as a web box builds)
         if: steps.inputs.outputs.build == 'yes'
         run: npm run build -- --experimental-build-mode compile
+        env:
+          SL_ASSET_PREFIX: /_box
+          NEXT_TELEMETRY_DISABLED: "1"
+          NODE_OPTIONS: --require ${{ github.workspace }}/infrastructure/web-box/guard.cjs --max-old-space-size=4096
+          GUARD_MODE: build
+          GUARD_LOG: ${{ runner.temp }}/guard-build.jsonl
+          GUARD_APP_DIR: ${{ github.workspace }}
 
       # A green compile is not a deployable build: #7299 compiled, then the release failed
       # at deploy on a 500 MB /quality function (Vercel's limit is 250 MB). This sums each
@@ -68,3 +85,13 @@ jobs:
       - name: Vercel function size
         if: steps.inputs.outputs.build == 'yes'
         run: node scripts/audit/function-size.mjs --max-mb 220
+
+      # Starts that build as a web box starts it (make-env.mjs's environment, `next start` under the
+      # guard, an empty in-memory database) and asks a dozen routes. Fails when the server does not
+      # come up, a route that needs no database is not 200, a missing book is not 404, a data page
+      # answers 5xx, a page's CSS is not the box's, or the guard refused a Mongo write. What it can
+      # and cannot prove: the header of infrastructure/web-box/pr-check.mjs. About a minute.
+      - name: Start as a web box and ask real routes
+        if: steps.inputs.outputs.build == 'yes'
+        run: node infrastructure/web-box/pr-check.mjs
+        timeout-minutes: 6

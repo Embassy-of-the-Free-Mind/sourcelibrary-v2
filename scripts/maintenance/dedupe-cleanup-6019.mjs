@@ -60,6 +60,7 @@ import { recordSweepActions } from '../lib/sweep-log.mjs';
 import { recountBook, hasOcr } from '../lib/page-counts.mjs';
 import { contentHash } from '../lib/write-provenance.mjs';
 import { findBookByEitherKey } from '../lib/delete-book.mjs';
+import { fetchMindingErara } from '../lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 const ISSUE = 6019;
 const BY = 'script:dedupe-cleanup-6019';
@@ -104,7 +105,7 @@ async function hashUrl(rawUrl) {
   }
   let hash = null;
   try {
-    const res = await fetch(url, { headers: { 'user-agent': 'SourceLibrary-maintenance/1.0 (+https://sourcelibrary.org)' } });
+    const res = await fetchMindingErara(url, { headers: { 'user-agent': 'SourceLibrary-maintenance/1.0 (+https://sourcelibrary.org)' } });
     if (res.ok) hash = await computeDHash(Buffer.from(await res.arrayBuffer()));
   } catch { /* a failed fetch is "no hash", which refuses the move */ }
   memCache.set(url, hash);

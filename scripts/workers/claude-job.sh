@@ -109,14 +109,28 @@ $HOST_RULES
 - Before you write the done file, \`git status --porcelain\` in your worktree must be empty: commit and push what
   is worth keeping, move scratch to \$JOB_SCRATCH, delete the rest. Anything left uncommitted or unpushed pages
   Derek at high priority as work at risk (#6358).
-- DECIDE, don't ask, unless it is a one-way door. Raise a DECISION only for: paid spend above the \$10
-  floor or a new recurring cost, deleting or migrating data, auth/security, contacting outside people, or anything
-  irreversible. Everything else (a \$0.15 arm, copying a fix to another box, resuming after a reset,
-  rejecting a model, which of two equivalent methods, public copy and wording: Derek delegated it 2026-10-15,
-  no AI flourish) you decide: take the default, do it, and log it in
-  your FINAL message as \`TAKEN: <what you decided> — why: <one line> (#issue)\`. (#6360: 176 DECISION
-  lines in six days, half of them this kind.)
-- A real decision: end your FINAL message with one line each:
+- DECIDE, don't ask. Every choice is one of three kinds (v3#1718); unsure between two, it is the later one.
+  (1) YOURS: anything not in (2) or (3): a \$0.15 arm, copying a fix to another box, resuming after a reset,
+  rejecting a model, which of two equivalent methods, public copy and wording (Derek delegated it 2026-10-15,
+  no AI flourish). Take the default, do it, and log it in your FINAL message as
+  \`TAKEN: <what you decided> — why: <one line> (#issue)\`.
+  (2) REVIEW-AND-TAKE: a change to production or security that HAS AN UNDO: a deploy, a traffic share, a
+  tier:hold merge, a withhold or a publish, a box or cron setting (a cron install: back up the crontab, append
+  only, verify), a change that narrows access, doctrine, hooks, workflows. Derek is not asked. (a) Name the undo
+  and check it is real. (b) Write a packet file: for each item the diff or plan, its evidence and its undo, NOT
+  your conclusion. Batch what is ready; never hold a ready item to fill a batch; a reader-facing breakage goes
+  alone. (c) Run \`claude-job.sh reader <packet-file>\` once per batch (it takes minutes: Bash timeout 600000):
+  a fresh Fable session (Opus when this login's Fable week is at 80%) that only judges, asked for reasons NOT
+  to do each item. \`READ FAILED\` means nothing may be taken. (d) No blocking
+  objection: do it and verify it. An objection: fix it, or raise that one item as a DECISION; a blocked item
+  never holds the rest. If a reader-facing change goes wrong, undo it first and report second. (e) Report each
+  on its own issue and in your FINAL message, what it means first:
+  \`TAKEN after review: <what it means for readers, the bill and safety> — undo: <how> (#issue)\`.
+  The wrapper keeps these lines in taken.txt (\`box.sh <box> taken\`); a line with no read behind it is a false report.
+  (3) DEREK'S WORD, never taken whatever the read says: it cannot be undone (deleting or migrating data or
+  files), spends above the \$20 floor or adds a recurring cost, contacts outside people or changes copy Derek
+  wrote himself, or WIDENS access (a new login, key or grant; a guard or alarm removed or loosened). End your
+  FINAL message with one line each, a yes/no question with what happens meanwhile:
   \`DECISION: <question> — default: <recommended answer> (#issue)\`. The wrapper collects them into
   $JD/decisions.txt for the morning digest and posts each on the issue it names; they do not page. Ask each
   question once, end the line with the issue it belongs to, and read that issue first: it may already be answered (#8551).
@@ -411,8 +425,8 @@ refuse_login_without_profile() {  # exits 9 when the login in use cannot run a j
 # main box and box.sh push-limits copies it to the others every 5 min, so the account is looked up by this
 # box's own Claude login, not by the meter's. Prints the weekly all-models percent, or nothing when the
 # meter is absent, stale (> 30 min) or unreadable.
-weekly_pct() {
-  local f=/root/.claude-limits/latest.json
+weekly_pct() {  # $1 the limit key, default the all-models week
+  local f=${CLAUDE_LIMITS_FILE:-/root/.claude-limits/latest.json} key=${1:-weekly_all:all}
   [ -f "$f" ] && [ -n "$(find "$f" -mmin -30 2>/dev/null)" ] || return 0
   python3 -c '
 import json, sys
@@ -422,10 +436,91 @@ except Exception: pass
 for a in d.get("accounts", []):
     if a.get("email") == me and a.get("ok"):
         for l in a.get("limits", []):
-            if l.get("key") == "weekly_all:all": print(int(l.get("percent") or 0))
-' "$f" "$(claude_json)" 2>/dev/null | head -1
+            if l.get("key") == sys.argv[3]: print(int(l.get("percent") or 0))
+' "$f" "$(claude_json)" "$key" 2>/dev/null | head -1
+}
+# The independent read of review-and-take (v3#1718). Fable judges; when this login's Fable week is at 80% or more
+# the reader is Opus. No meter (absent, stale, account not in it) reads as Fable. READER_MODEL overrides.
+reader_model() {
+  local f; f=$(weekly_pct weekly_scoped:Fable)
+  if [ -n "${READER_MODEL:-}" ]; then echo "$READER_MODEL"
+  elif [ -n "$f" ] && [ "$f" -ge "${READER_OPUS_AT:-80}" ]; then echo claude-opus-5-5
+  else echo claude-fable-5-2; fi
+}
+reader_prompt() { cat <<'P'
+You are the independent reader for a batch of changes someone else wants to make to a production system. You
+only judge. You change nothing: no edits, no commits, no comments, no merges, no writes of any kind.
+For each item in the packet below, look for reasons NOT to do it: a claim the evidence does not support, an undo
+that would not really put things back, a way readers, the bill or safety could be hurt, something the packet
+leaves out. Also say if an item is not reversible at all, deletes or migrates data, spends more than $20 or adds
+a recurring cost, contacts outside people, or widens access: such an item is not for this process, whatever
+its merits.
+The packet is your evidence. Do not survey the repository. You may check a specific doubt with read-only
+commands (gh pr diff, gh issue view, git show, reading one file), at most about 15 tool calls in all; for
+anything larger send a subagent, not yourself.
+Answer per item, in the packet's order, in this shape:
+  ITEM <n>: BLOCK | NO BLOCKING OBJECTION
+  Reasons not to do it: <the strongest first; "none found" is allowed only after you looked>
+  Before or after taking it: <a condition or a check, or "nothing">
+Then one last line: what you could not check.
+
+THE PACKET
+P
+}
+# It judges only by its prompt: the file-edit tools are off, but it has the job's own shell. A read counts only when
+# it gives a verdict line for at least one item (a limit notice or a cut-off answer is ordinary text, and has none).
+# Every read is kept in $JD/reads/, so a `TAKEN after review` line can be traced to the read behind it.
+run_reader() {  # $1 packet file -> the read on stdout, then one READ line with the model, tokens, turns and the kept copy
+  local model out keep; model=$(reader_model); out=$(mktemp "${TMPDIR:-/tmp}/reader.XXXXXX")
+  mkdir -p "$JD/reads" 2>/dev/null; keep="$JD/reads/$(date -u +%Y%m%dT%H%M%SZ)-$$.txt"
+  { reader_prompt; cat "$1"; } | CLAUDE_CODE_SUBAGENT_MODEL=sonnet claude_capped -p --model "$model" \
+    --disallowedTools Edit Write NotebookEdit --output-format json > "$out" 2>"$out.err" || true
+  python3 - "$out" "$model" "$keep" <<'PY'
+import json, re, sys
+try: d = json.load(open(sys.argv[1]))
+except Exception as e:
+    print("READ FAILED: no answer from the reader (%s). Nothing may be taken on this read." % e); sys.exit(4)
+if isinstance(d, list): d = next((x for x in reversed(d) if isinstance(x, dict) and x.get("type") == "result"), {})
+text = d.get("result") or ""
+if d.get("is_error") or not text.strip():
+    print("READ FAILED: %s. Nothing may be taken on this read." % (text.strip()[:300] or "empty answer")); sys.exit(4)
+if not re.search(r"ITEM\s+\S+\s*:\s*\**\s*(BLOCK|NO BLOCKING OBJECTION)", text):
+    print(text.rstrip()); print("READ FAILED: the answer has no verdict line for any item. Nothing may be taken on this read."); sys.exit(4)
+u = d.get("usage") or {}
+tok = sum(int(u.get(k) or 0) for k in ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
+last = "READ: model=%s tokens=%d turns=%s kept=%s" % (sys.argv[2], tok, d.get("num_turns", "?"), sys.argv[3])
+try: open(sys.argv[3], "w", encoding="utf-8").write(text.rstrip() + "\n" + last + "\n")
+except OSError: last = last.rsplit(" kept=", 1)[0] + " kept=no"
+print(text.rstrip()); print(last)
+PY
+  local rc=$?; [ $rc -eq 0 ] || head -c 400 "$out.err" >&2; rm -f "$out" "$out.err"; return $rc
 }
 MAX_WEEKLY_PCT=${MAX_WEEKLY_PCT:-90}
+
+# Burn alarm (#1863). On 2026-12-03/04 the USTC judge (#1804) took team@ from 16% to 76% of its week in seven hours,
+# and nothing paged: the weekly cap only stops a job at MAX_WEEKLY_PCT, after the spend. While a job runs, this
+# compares its login's weekly % with the value at the job's start and pages once per JOB_BURN_ALERT (15) points
+# gained, naming the brief's own `Cost:` estimate when it has one. Other jobs on the same login move the same meter,
+# so the page lists the box's live jobs; the ledger's week_pct (job-ledger.sh) tells them apart afterwards.
+JOB_BURN_ALERT=${JOB_BURN_ALERT:-15}
+burn_watch() {  # $1 job name; runs in the background for the life of run()
+  local name="$1" w0 w next est live
+  w0=$(weekly_pct); [ -n "$w0" ] || w0=""
+  next=$JOB_BURN_ALERT
+  est=$(head -15 "$JD/$name.brief.txt" 2>/dev/null | grep -m1 -iE '^[[:space:]]*Cost:' | sed -E 's/^[^:]*:[[:space:]]*//' | cut -c1-80)
+  while sleep "${JOB_BURN_EVERY:-600}"; do
+    tmux has-session -t "=job-$name" 2>/dev/null || exit 0   # the job was stopped or ended: never page for it
+    w=$(weekly_pct); [ -n "$w" ] || continue
+    if [ -z "$w0" ] || [ "$w" -lt "$w0" ]; then w0=$w; next=$JOB_BURN_ALERT; continue; fi   # first reading, or the week reset
+    if [ $((w - w0)) -ge "$next" ]; then
+      live=$(tmux ls -F '#{session_name}' 2>/dev/null | sed -n 's/^job-//p' | paste -sd ' ' - | cut -c1-200)
+      ntfy_job high moneybag "Job $name has used $((w - w0)) points of its login's week ($HOST)" \
+        "Login week ${w0}% -> ${w}% since the job started. Brief's estimate: ${est:-none stated}. Live jobs on $HOST: ${live:-?}. Stop it: claude-job.sh stop $name"
+      echo "[claude-job] burn alarm: login week ${w0}% -> ${w}% $(date -u +%FT%TZ)" >> "$LOGD/$name.log"
+      next=$((next + JOB_BURN_ALERT))
+    fi
+  done
+}
 
 # May a job start on this box now? ONE answer (#70). Before this, `where` and `start` each decided for themselves.
 # On 2026-11-12 gex45's `where` said ready=yes with 13% of its root disk free and a load of 110 on 20 threads,
@@ -506,6 +601,41 @@ start_refusal() {  # $1 job name, $2 ready_state's answer -> prints why; returns
 # login, and the weekly check reads that login's account, not the box's.
 claude_json() { if [ -n "${CLAUDE_CONFIG_DIR:-}" ]; then echo "$CLAUDE_CONFIG_DIR/.claude.json"; else echo /root/.claude.json; fi; }
 job_claude_home() { [ -s "$JD/$1.claude-home" ] && export CLAUDE_CONFIG_DIR="$(cat "$JD/$1.claude-home")"; return 0; }
+
+# The extra logins this box holds (#931), for `where`'s logins= field: one "<dir>:<email>:<profile>" per
+# /root/.claude-<name> dir whose `claude auth status` says loggedIn, comma-joined; profile is ok, or noprofile when
+# login_profile_gap would refuse it at start. A login on the box's own account is left out (same meter, same
+# row). On 2026-11-24 gex45 held account@example.com at /root/.claude-dgmail with 0% of a fresh week, and
+# job-where.sh, which saw one account per box, never offered it. CLAUDE_LOGIN_DIRS overrides the glob (tests).
+extra_logins() {  # $1 the box's own account email
+  local d st email prof out="" seen=" ${1,,} "
+  for d in ${CLAUDE_LOGIN_DIRS:-/root/.claude-*}; do
+    [ -d "$d" ] && [ -f "$d/.claude.json" ] || continue
+    case "$d" in *[,:\ ]*) continue ;; esac
+    st=$(CLAUDE_CONFIG_DIR="$d" timeout 15 claude auth status --json 2>/dev/null) || continue
+    email=$(printf '%s' "$st" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("email") or "" if d.get("loggedIn") else "")' 2>/dev/null)
+    email=${email,,}
+    [ -n "$email" ] || continue
+    case "$seen" in *" $email "*) continue ;; esac
+    seen="$seen$email "
+    if login_profile_gap "$d" >/dev/null; then prof=ok; else prof=noprofile; fi
+    out="$out,$d:$email:$prof"
+  done
+  echo "${out#,}"
+}
+# A start through the mesh (box.sh <box> start) cannot pass JOB_CLAUDE_HOME, so the brief may name the login in a
+# `Claude-home: /root/.claude-<name>` header line (#931); job-where.sh prints it when an extra login wins.
+# JOB_CLAUDE_HOME, when set, wins. Returns 1 (and says why) on a value that is not an existing /root/.claude-* dir.
+brief_login_home() {  # $1 brief file; sets and exports JOB_CLAUDE_HOME
+  local h; h=$(brief_header Claude-home "$1")
+  [ -z "$h" ] || [ -n "${JOB_CLAUDE_HOME:-}" ] && return 0
+  case "$h" in ${CLAUDE_LOGIN_DIRS:-/root/.claude-*}) ;; *) h="" ;; esac
+  if [ -z "$h" ] || [ ! -f "$h/.claude.json" ] || case "$h" in *[!A-Za-z0-9/._-]*) true ;; *) false ;; esac; then
+    echo "REFUSED: the brief's Claude-home: line names $(brief_header Claude-home "$1"), which is not a logged-in /root/.claude-* dir on this box"
+    return 1
+  fi
+  export JOB_CLAUDE_HOME="$h"; echo "login: $h (brief's Claude-home line)"
+}
 
 # The job session's transcript lives on the job disk (#367). Claude Code keeps every session's transcript in
 # <home>/projects/<working directory, each non-alphanumeric character a dash>, and on 2026-11-15 those folders held
@@ -598,7 +728,7 @@ move_by_hand() {  # $1 name, [$2 box]
 }
 # ntfy page for job outcomes (Derek 2026-10-04: "not getting notifications any more").
 # Same topic as the box alerts. Never fails the job: a dead ntfy is not a dead job.
-NTFY_TOPIC="${NTFY_TOPIC:-https://ntfy.sh/sourcelibrary-uptime}"
+NTFY_TOPIC="${NTFY_TOPIC:-}"  # "" = the alarm topic; topic + token from scripts/lib/ntfy.sh in $SL (#444)
 # The topic can be read by anyone and a page can quote a job's log, so credentials, addresses and IPs are removed first.
 ntfy_scrub() {
   printf '%s' "$1" | sed -E \
@@ -609,7 +739,7 @@ ntfy_scrub() {
     -e 's/(sk-[[:alnum:]_-]{10,}|gh[pousr]_[[:alnum:]]{10,}|AKIA[0-9A-Z]{12,}|AIza[[:alnum:]_-]{20,})/[redacted]/g'
 }
 ntfy_job() {  # $1 priority (min|low|default|high|urgent)  $2 tags  $3 title  $4 message
-  curl -s -m 10 -H "Title: $(ntfy_scrub "$3")" -H "Priority: $1" -H "Tags: $2" -d "$(ntfy_scrub "$4")" "$NTFY_TOPIC" >/dev/null 2>&1 || true
+  bash "$SL/scripts/lib/ntfy.sh" ${NTFY_TOPIC:+"--url=$NTFY_TOPIC"} -s -m 10 -H "Title: $(ntfy_scrub "$3")" -H "Priority: $1" -H "Tags: $2" -d "$(ntfy_scrub "$4")" >/dev/null 2>&1 || true
 }
 
 # Auth preflight (#5627). On 2026-10-02 two cloudlayer jobs hit "Not logged in · Please run /login": the
@@ -717,6 +847,21 @@ P
     return 0
   done
 }
+# The job's token total (#1879), for its end record: its session transcripts (and subagents), its claudeCall() log and
+# its agy rows, by model (scripts/workers/job-tokens.mjs). Prints one JSON line, or "null". Never fails the job.
+job_tokens() {  # $1 name
+  local d p dirs=() since jt
+  d=$(wt_dir "$1")
+  for p in "$d" "$(realpath -m "$d" 2>/dev/null)"; do
+    p="${CLAUDE_CONFIG_DIR:-/root/.claude}/projects/$(printf %s "$p" | sed 's/[^A-Za-z0-9]/-/g')"
+    [ -d "$p" ] && dirs+=(--transcripts "$p")
+  done
+  since=$(date -u -r "$JD/$1.brief.txt" +%FT%TZ 2>/dev/null)
+  jt="$(dirname "$0")/job-tokens.mjs"; [ -f "$jt" ] || jt="$SL/scripts/workers/job-tokens.mjs"
+  [ -f "$jt" ] || { echo null; return 0; }
+  timeout 300 nice -n 19 node "$jt" --job "$1" "${dirs[@]}" --calls "$DATA/$1/claude-calls.jsonl" \
+    --agy-dir "${AGY_USAGE_LOG:-/root/agy-quota/usage}" ${since:+--since "$since"} 2>/dev/null || echo null
+}
 ctx_verdict() {  # $1 name -> one line for the job: "... FRESH ..." or "... continue"
   local c; c=$(session_ctx "$1")
   if [ -z "$c" ]; then echo "context unknown (no transcript found): continue"
@@ -741,6 +886,40 @@ fresh_prompt() {  # $1 name, $2 n -> rules, brief, then the state file the last 
 # Subagents on Sonnet (#7869): they were 11% of transcript cost, all Opus. A brief that needs Opus subagents
 # says `Subagents: opus — <why>` in its first 15 lines.
 subagent_model() { case "$(brief_header Subagents "$1" | tr 'A-Z' 'a-z')" in opus*) echo opus ;; *) echo sonnet ;; esac; }
+# What the job's subagents actually ran on, read from its transcripts when it ends (v3#628). The Sonnet default above
+# is overridden by any Agent call that passes `model: "opus"`, which the rules allow for judging and page reading, and
+# which left no trace: on gex45 in the week to 2026-11-20 one job spent $66-eq on nine such subagents. Logged, never
+# refused. Prints one line when a subagent ran on Opus or Fable, else nothing. $-eq as in claude-limits/per_session.py
+# (Opus list prices; Sonnet x0.6, Haiku x0.2). Never fails the job.
+opus_subagent_note() {  # $1 name
+  local d p; d=$(wt_dir "$1")
+  for p in "$d" "$(realpath -m "$d" 2>/dev/null)"; do
+    p="${CLAUDE_CONFIG_DIR:-/root/.claude}/projects/$(printf %s "$p" | sed 's/[^A-Za-z0-9]/-/g')"
+    [ -d "$p" ] || continue
+    python3 - "$p" <<'P' 2>/dev/null
+import collections, glob, json, os, sys
+big, n_big, n_all, small, seen = 0.0, 0, 0, 0.0, set()
+for f in glob.glob(os.path.join(sys.argv[1], '**', 'subagents', '*.jsonl'), recursive=True):
+    by = collections.Counter()
+    for l in open(f, errors='replace'):
+        try: m = json.loads(l).get('message') or {}
+        except Exception: continue
+        u, mid, model = m.get('usage'), m.get('id'), (m.get('model') or '').lower()
+        if not u or not mid or mid in seen: continue
+        seen.add(mid)
+        cc = u.get('cache_creation') or {}
+        w1 = cc.get('ephemeral_1h_input_tokens', 0); w5 = cc.get('ephemeral_5m_input_tokens', 0) if cc else u.get('cache_creation_input_tokens', 0)
+        k = 0.2 if 'haiku' in model else 0.6 if 'sonnet' in model else 1.0
+        by[model] += k * (u.get('input_tokens', 0) * 5 + w1 * 10 + w5 * 6.25 + u.get('cache_read_input_tokens', 0) * 0.5 + u.get('output_tokens', 0) * 25) / 1e6
+    if not by: continue
+    n_all += 1; top = by.most_common(1)[0][0]
+    if 'opus' in top or 'fable' in top: n_big += 1; big += sum(by.values())
+    else: small += sum(by.values())
+if n_big: print(f'{n_big} of {n_all} subagents on Opus or Fable, ${big:.0f}-eq (the others ${small:.0f}-eq)')
+P
+    return 0
+  done
+}
 # Hard backstop for the fresh-session rule above, which only fires when a job reaches a stage boundary and asks:
 # compact automatically at 30% of the 1M window, about 300K (#7869). Twelve jobs averaged over 300K a turn in the week
 # to 2026-11-03, read-surface-2-6740 519K. Measured 2026-11-03 on Claude Code 2.1.316: at 5%, a 35K context did not
@@ -771,7 +950,8 @@ run() {  # inside tmux
   # Heartbeat (2026-10-04, #5709): `claude -p` writes nothing to the log until it exits, so an empty
   # log cannot tell a working job from one the OOM killer took with its tmux. This file can.
   ( while :; do date +%s > "$JD/$name.hb"; sleep 60; done ) & hb=$!
-  trap 'kill $hb 2>/dev/null' EXIT
+  burn_watch "$name" & bw=$!
+  trap 'kill $hb $bw 2>/dev/null' EXIT
   rm -f "$JD/$name.stopped"
   export CLAUDE_CODE_SUBAGENT_MODEL="$(subagent_model "$JD/$name.brief.txt")"
   MAIN_MODEL="$(main_model "$JD/$name.brief.txt")"
@@ -843,14 +1023,20 @@ You exited before writing $JD/$name.done. Any background task or watcher you sta
     land=$(landing_check "$name"); echo "[claude-job] landing: $land" >> "$log"
     # One line per finished job, for the morning digest: ntfy.sh keeps only ~12 h of the topic.
     echo "$(date -u +%FT%TZ) | $HOST | $name | $land" >> "$JD/landings.txt"
-    ledger record done "$name" "$JD/$name.brief.txt"
+    tok=$(job_tokens "$name"); echo "[claude-job] tokens: $tok" >> "$log"
+    JOB_LEDGER_TOKENS="$tok" ledger record done "$name" "$JD/$name.brief.txt"
+    # "landed" is routine: priority min = no sound, no popup, but it stays in the topic history, which is what
+    # the 07:00 morning digest counts (it reads the topic; the two boxes have separate landings.txt files).
+    # "report not found" stays a real push (low) and the digest lists it under "did NOT land".
     case "$land" in
-      ok*) ntfy_job low white_check_mark "Job done + landed: $name ($HOST)" "${land#ok }" ;;
+      ok*) ntfy_job min white_check_mark "Job done + landed: $name ($HOST)" "${land#ok }" ;;
       AT-RISK:*) ntfy_job high warning "Job finished, work at risk on the box: $name ($HOST)" "${land#AT-RISK:} — commit and push it from the worktree, or \`claude-job.sh resume $name\`" ;;
       *) ntfy_job low mag "Job done, report not found: $name ($HOST)" "${land#REPORT:}" ;;
     esac
   else
     echo "[claude-job] GAVE UP${capped:+ on the $capped cap}${authfail:+ (not logged in)} after $i resumes $(date -u +%FT%TZ)" >> "$log"
+    tok=$(job_tokens "$name"); echo "[claude-job] tokens: $tok" >> "$log"
+    JOB_LEDGER_TOKENS="$tok" ledger record gave_up "$name" "$JD/$name.brief.txt"   # an end record, so the ledger never shows it as running (#1863)
     cp=$(checkpoint "$name" "${authfail:+not logged in}${authfail:-${capped:+$capped cap}${capped:-gave up}}")
     moved=""; [ -n "${capped:-}" ] && moved=$(move_job "$name" "${cp:-}")
     if [ -n "$authfail" ]; then
@@ -862,22 +1048,62 @@ You exited before writing $JD/$name.done. Any background task or watcher you sta
       ntfy_job high warning "Job GAVE UP${capped:+ (weekly cap)}: $name ($HOST)" "$(grep -vE '^\[claude-job\]|^\s*$' "$log" | tail -n 1 | cut -c1-160)${cp:+ — work checkpointed to $cp.}$move"
     fi
   fi
+  # One line per job whose subagents ran on Opus or Fable, with what its brief asked for (v3#628); the weekly
+  # efficiency review reads $JD/opus-subagents.txt on each box.
+  sa=$(opus_subagent_note "$name")
+  if [ -n "$sa" ]; then
+    sl=$(brief_header Subagents "$JD/$name.brief.txt")
+    echo "[claude-job] subagents: $sa; brief Subagents line: ${sl:-none}" >> "$log"
+    echo "$(date -u +%FT%TZ) | $HOST | $name | $sa | brief Subagents line: ${sl:-none}" >> "$JD/opus-subagents.txt"
+  fi
   collect_decisions "$name"
+  # Count the job's transcript into the claude-usage ledger now (#367), so the steward may archive it a day after,
+  # not 16: /admin/tokens and spend-vs-output read the ledger. The steward also counts hourly; this is only sooner.
+  local cul; cul="$(dirname "$0")/claude-usage-ledger.mjs"; [ -f "$cul" ] || cul="$SL/scripts/workers/claude-usage-ledger.mjs"
+  [ -f "$cul" ] && timeout 900 nice -n 19 node "$cul" --quiet >> "$log" 2>&1
   rm -f "$JD/$name.hb"
   reap_if_clean "$name"
 }
 
+# Prints the date of the earlier row this DECISION line repeats, or nothing (#520). A repeat comes from the same job
+# (a moved <name>-mv counts as <name>), names the same last #NNNN, and shares at least 0.6 of its question words
+# (Jaccard; lowercase, 3+ letters, the text before "— default:") with a row of that job, marked or not. Of 396 lines
+# read by eye, 0.5 joined different questions. No issue on the line, or any failure here, means not a repeat.
+decision_repeat_of() {  # $1 job name, $2 the DECISION line
+  python3 - "$1" "$2" "$JD/decisions.txt" 2>/dev/null <<'PY' || true
+import re, sys
+name, line, path = sys.argv[1:4]
+base = lambda j: re.sub(r'-mv$', '', j.strip())
+issue = lambda t: (re.findall(r'#([0-9]{3,5})', t) or [''])[-1]
+words = lambda t: set(re.findall(r'[^\W\d_]{3,}', re.split(r'\s[—-]+\s*default:', t)[0].replace('DECISION:', '').lower()))
+want, mine = issue(line), words(line)
+if want and mine:
+    for row in open(path, encoding='utf-8', errors='replace'):
+        m = re.search(r'([0-9]{4}-[0-9]{2}-[0-9]{2}) \| ([^|]+) \| DECISION: (.*)$', row)
+        if not m or base(m[2]) != base(name) or issue(m[3]) != want: continue
+        old = words(m[3])
+        if old and len(mine & old) / len(mine | old) >= 0.6:
+            print(m[1]); break
+PY
+}
+
 # DECISION: lines from the job's output -> one shared file + a page (#5709 follow-up, 2026-10-04).
 collect_decisions() {
-  local name="$1" log="$LOGD/$1.log" new
+  local name="$1" log="$LOGD/$1.log" new rep
   new=$(grep -oE 'DECISION: .*' "$log" 2>/dev/null | sed 's/\\n.*//; s/[`"]*$//' | sort -u | while read -r l; do
+    grep -qF "$name | $l" "$JD/decisions.txt" 2>/dev/null && continue
+    # A resumed job asks its question again in new words (#520): keep the row, marked, and do not post it.
+    rep=$(decision_repeat_of "$name" "$l")
     # The lock is shared with box-rpc.sh decisions-mark, which rewrites the file (#90 item 6).
-    grep -qF "$name | $l" "$JD/decisions.txt" 2>/dev/null || { ( flock -w 30 9; echo "$(date -u +%F) | $name | $l" >> "$JD/decisions.txt" ) 9>"$JD/decisions.txt.lock"; echo "$l"; }
+    ( flock -w 30 9; echo "${rep:+[REPEAT of $rep] }$(date -u +%F) | $name | $l" >> "$JD/decisions.txt" ) 9>"$JD/decisions.txt.lock"
+    [ -n "$rep" ] || echo "$l"
   done)
   [ -n "$new" ] && post_decisions "$name" "$new"
   # Decisions reach Derek through the morning digest, which reads decisions.txt, never one page each
   # (#6360 fix 3). TAKEN lines are the record of what a job decided alone, for the weekly measure.
-  grep -oE 'TAKEN: .*' "$log" 2>/dev/null | sed 's/\\n.*//; s/[`"]*$//' | sort -u | while read -r l; do
+  # "TAKEN after review:" is a review-and-take change, already made (v3#1718): same file, so `box.sh <box> taken`
+  # carries both. Nothing lists them for Derek yet: the job reports each on its issue (the brief is a later PR).
+  grep -oE 'TAKEN( after review)?: .*' "$log" 2>/dev/null | sed 's/\\n.*//; s/[`"]*$//' | sort -u | while read -r l; do
     grep -qF "$name | $l" "$JD/taken.txt" 2>/dev/null || echo "$(date -u +%F) | $name | $l" >> "$JD/taken.txt"
   done
   return 0
@@ -927,12 +1153,12 @@ job_state() {
 # so any box or the phone can answer "where did this job come from?". Best effort: it never fails or delays a job.
 ledger() {
   local jl; jl="$(dirname "$0")/job-ledger.sh"; [ -f "$jl" ] || jl="$SL/scripts/workers/job-ledger.sh"
-  [ -f "$jl" ] && bash "$jl" "$@" >/dev/null 2>&1; return 0
+  [ -f "$jl" ] && JOB_LEDGER_TOKENS="${JOB_LEDGER_TOKENS:-}" bash "$jl" "$@" >/dev/null 2>&1; return 0
 }
 
 # `where`: one line a dispatcher can compare across boxes (job-where.sh, box.sh pick and spare-lane.py ask for it).
 where_line() {
-  local cores load load5 mem cap cur room disk live ready wk acct pf pace
+  local cores load load5 mem cap cur room disk live ready wk acct pf pace logins
   cores=$(nproc); load=$(cut -d' ' -f1 /proc/loadavg); load5=$(cut -d' ' -f2 /proc/loadavg)
   mem=$(awk '/MemAvailable/{printf "%d", $2/1024}' /proc/meminfo)
   if [ "$HOST" != hetzner ]; then  # guest hosts and gex45: what the slice still allows, if that is less
@@ -949,7 +1175,10 @@ where_line() {
   # (meter-error:..., burn-unknown:..., no-account), shown here so a blind guard is visible from the mesh (#7869).
   pf=/root/claude-pace/${acct:-?}.slots; pace="-"
   [ -s "$pf" ] && pace="$(tr ' ' '/' < "$pf" | tr -d '\n')/$(( ($(date +%s) - $(stat -c %Y "$pf")) / 60 ))m"
-  echo "host=$HOST cores=$cores load1=$load load5=$load5 mem_free_mb=$mem job_disk_free_gb=$disk root_free_gb=$(root_free_gb) root_free_pct=$(root_free_pct) live_jobs=$live weekly_pct=${wk:-?} account=${acct:-?} ready=$ready pace=$pace"
+  # logins= the box's other Claude logins (#931); job-where.sh scores each as its own row. Last, so readers that
+  # split on spaces keep every field they had; "-" when there are none.
+  logins=$(extra_logins "${acct:-}")
+  echo "host=$HOST cores=$cores load1=$load load5=$load5 mem_free_mb=$mem job_disk_free_gb=$disk root_free_gb=$(root_free_gb) root_free_pct=$(root_free_pct) live_jobs=$live weekly_pct=${wk:-?} account=${acct:-?} ready=$ready pace=$pace logins=${logins:--}"
 }
 
 # Claim guard (#239). On 2026-11-13 job error-zoo-site-244 commented "taking this" on #244 at 13:22Z, and a second job
@@ -990,6 +1219,7 @@ case "${1:-status}" in
     shift; pos=()
     for a in "$@"; do [ "$a" = --force-claim ] && JOB_FORCE_CLAIM=1 || pos+=("$a"); done  # not exported: the job must not inherit it
     name="${pos[0]:-}"; brief="${pos[1]:-}"; [ -f "$brief" ] || { echo "no brief file $brief"; exit 2; }
+    brief_login_home "$brief" || exit 2
     [ -n "${JOB_CLAUDE_HOME:-}" ] && export CLAUDE_CONFIG_DIR="$JOB_CLAUDE_HOME"
     # An empty brief launched harmony-authors-a and -b on 2026-10-21: each ran with only the HEADLESS RULES.
     grep -q '[^[:space:]]' "$brief" || { echo "REFUSED: brief file $brief is empty"; exit 2; }
@@ -998,6 +1228,10 @@ case "${1:-status}" in
     rc_script="$SL/scripts/workers/brief-route-check.sh"
     if [ -f "$rc_script" ]; then rc_out=$(bash "$rc_script" "$brief") || { echo "$rc_out"; exit 8; }; echo "route check: $rc_out"
     else echo "note: $rc_script not on this box yet; route header not checked"; fi
+    # A job estimated at 25% or more of a login's week needs Derek's yes first (#1863, brief-cost-check.sh).
+    cc_script="$SL/scripts/workers/brief-cost-check.sh"
+    if [ -f "$cc_script" ]; then cc_out=$(bash "$cc_script" "$brief") || { echo "$cc_out"; exit 11; }; echo "cost check: $cc_out"
+    else echo "note: $cc_script not on this box yet; Cost header not checked"; fi
     # Preflight (#6223, #70): a job started on a full root disk dies silently with an empty log, and one on a spent
     # account cannot run. Both refusals come from ready_state, the answer `where` prints, so the two cannot differ.
     start_refusal "$name" "$(ready_state)" || exit $?
@@ -1090,6 +1324,9 @@ case "${1:-status}" in
   move) move_by_hand "${2:-}" "${3:-}"; exit $? ;;  # stop here, checkpoint, continue as <name>-mv on another box (#70)
   _reap) reap_if_clean "$2"; tail -1 "$LOGD/$2.log" ;;  # test/one-off: apply the reap rule to one job
   _land) landing_check "$2" ;;  # test/one-off: would this job count as landed?
+  reader)  # review-and-take's one independent read per batch (v3#1718); run by the job itself, in its own login
+    [ -s "${2:-}" ] || { echo "usage: claude-job.sh reader <packet-file>   (each item: the diff or plan, its evidence, its undo; not your conclusion)"; exit 2; }
+    run_reader "$2"; exit $? ;;
   ctx)  # fresh session per stage (#7869): the job asks at each stage boundary whether to hand over to a fresh session
     [ -n "${2:-}" ] || { echo "usage: claude-job.sh ctx <name>"; exit 2; }
     job_claude_home "$2"; ctx_verdict "$2" ;;

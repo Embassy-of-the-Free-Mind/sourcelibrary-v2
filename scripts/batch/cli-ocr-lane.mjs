@@ -59,6 +59,8 @@
  *        [--first=PAGE_ID,PAGE_ID] [--apply | --dry-run]
  *
  * `--first` reads those pages of a book before its others (reader-request-lane.mjs: the pages a reader asked for, #8395).
+ * A page named in `--first` is exempt from the 15%-95% interior rule below (#406: a reader asked for p9 of a 557-page
+ * book, the interior starts at p84, and every run ended "queue empty"); every other page rule still applies to it.
  * `--first-only` reads those pages and no others; `--reader-hold=REASON` (only with `--book`) admits that book while it is
  * held with exactly REASON (reader-request-lane.mjs READER OVERRIDE, #406: a reader's request reads the asked pages of a
  * book held scans-only; the hold stays). Without it a held book is "0 books in frame", every run. `--reason-note=TEXT`
@@ -103,6 +105,17 @@
  *     with the most English first. --reread-tiers restricts a run. The `rest` tier runs only while no first read waits
  *     for a book readers opened or requested (REST YIELDS, #8519; readerFirstReadsWaiting). The stale English it leaves is drained by
  *     cli-translate-lane.mjs stale, in the same order.
+ *
+ * FLASH3 RE-READ (#1827, Derek 2026-12-03 "do it": Hydrogen on agy for all of latin-flash3/print, Opus only for pages
+ * flagged afterwards). `correct --reread-per-call=4 --reread-languages=Latin --reread-source=flash3 [--reread-tiers=...]`
+ * is the Latin re-read above, with every guard, book rule, tier order and the REST YIELDS rule, on the pages whose stored
+ * text is the old 3 Flash read (REREAD_SOURCES.flash3.models) instead of Flash-Lite. It stamps `ocr.pipeline =
+ * agy-reread-flash3-1827` (REREAD_FLASH3_LANE) and marks the English stale with that name, so cli-translate-lane.mjs
+ * `stale --stale-lane=agy-reread-flash3-1827` re-translates it, and the lane judge draws it as its own lane. No
+ * --finish-first step: a 3 Flash page is not a draft a translation waits on. Router: cell latin-flash3/print, route
+ * agy-h4-low@4-read. Run it with its own --out root so its ledger and claims are its own. THE STOP: if #1821 finds
+ * Hydrogen no better than the stored 3 Flash text, comment the lane line out (lanes.tsv) and leave the pages read; the
+ * old text of each is in page_revisions (restore: scripts/batch/greek-reocr-5813/restore-pages.mjs is the pattern).
  *
  * LATIN FIRST (#7263). `latin-first --agy-home=P --max-pages=N --concurrency=C --deadline-min=M [--root=/root/jobs] [--apply]`
  * is one pool's cron run, in order (latinFirstSteps): FINISH FIRST (#8482), the Latin re-read and then the German/French
@@ -173,12 +186,13 @@
  *   ... cli-ocr-lane.mjs count --cohort=visible-unread [--languages=la,de,fr]
  *   ... cli-ocr-lane.mjs run --cohort=visible-unread --out=DIR [--languages=la,de,fr] [--max-pages=N] [--max-books=N]
  *        [--book-chunk=40] [--per-call=4] [--concurrency=N] [--deadline-min=M] [--floor-5h=0.25] [--weekly-end=0]
- *        [--pace-off-until=ISO] [--agy-home=default|auto|DIR] [--book=ID[,ID]] [--apply]
+ *        [--pace-off-until=ISO] [--agy-home=default|auto|DIR] [--shard=K/N] [--book=ID[,ID]] [--apply]
  *
  * Books (firstReadSkip): visible, held with a reason in FIRST_READ_HOLDS (published as scans, OCR not read), never
  * pipeline_auto.held, not an unsplit spread nor a possible one (spreadReason on its unread pages), not a manuscript by
- * library, title or date (manuscriptReason), routed to a print model (flash-lite or Flash), in --languages. Order: books
- * with no OCR first, then Latin and German, then processing_priority, then fewest pages read. Pages: UNREAD.
+ * library, title or date (manuscriptReason), routed to a print model (flash-lite or Flash), in --languages. Order: the
+ * priority queue's ranks (scripts/lib/priority-queue.mjs, v3#461; #1054), and without a fresh ranks document books with
+ * no OCR first, then Latin and German, then processing_priority, then fewest pages read. Pages: UNREAD.
  * Each chunk is read by `cli-ocr.mjs read` on gemini-3.8-flash-low (--per-call for Latin, German and French: #7522,
  * #7701 cheap routes; every other language 1 a call) and written by `cli-ocr.mjs apply --lane=agy-first-read-7701 --first-read-only
  * --print-only`: only while the page has no OCR, only when the reader tags it printed, stamped ocr.pipeline with the
@@ -188,7 +202,7 @@
  * agy-first-read-correct-7701; an UNCHANGED, CONTAIN or refused correction leaves the first read. Never flash-lite.
  * THE HOLD STAYS: this lane never releases a book, so no pipeline phase (Phase 2's paid OCR, Phase 4's paid
  * translation, the chained Batch enrolment, which refuses a held book) selects it because it now has text.
- * Ledger DIR/../first-read-ledger.jsonl (every page tried, never tried again), claims DIR/../claims-first-read/, quota
+ * Ledger DIR/../first-read-ledger.jsonl (every page tried, never tried again), claims DIR/../../cli-ocr-first-read-claims/ (firstReadClaimsDir), quota
  * floor and pools as the correction lane's (QUOTA FLOOR, POOL above).
  * IMAGE-SET GATE (v3#466): a book whose stored images sit off their page rows is asked about BEFORE it is drawn
  * (imageSetLaneStep): refused, it costs no page of the budget and no ledger row, and its verdict is kept in
@@ -265,10 +279,13 @@ import { translateLaneForBook } from '../lib/translate-core.mjs';
 import { toLanguageCodes } from '../lib/language-normalize.mjs';
 import { scriptFamily } from '../lib/quality-gate-screens.mjs';
 import { agyClaudeGate, AGY_GEMINI_EMPTY } from '../lib/agy-cli.mjs';
+import { AGY_BULK_MODEL, AGY_WITHDRAWN_BULK, routeForModel } from '../lib/agy-bulk-model.mjs';
 import { agyEnv, quotaBuckets, readQuotaStdout, readPools, choosePool, poolName, weeklyReserve, pullFinishQueue, finishQueueNote } from '../lib/agy-pools.mjs';
 import { laneRouteCheck, servedByFirstRead, servedByCorrect, servedByReread, servedByArmcFirstRead } from '../lib/router-binding.mjs';
-import { bookImageSet, imageSetReadRefusal, imageSetRepaired, imageSetLaneStep, isSettledVerdict, shiftPronePageMatch, gateWriteOffs, IMAGE_SET_RECHECK_DAYS } from '../lib/image-set-gate.mjs';
+import { pairChunk } from '../lib/production-pairs.mjs';
+import { bookImageSet, imageSetReadRefusal, imageSetWaitReason, imageSetRepaired, imageSetLaneStep, isSettledVerdict, shiftPronePageMatch, stoppedWriters, gateWriteOffs, IMAGE_SET_RECHECK_DAYS } from '../lib/image-set-gate.mjs';
 import { ntfyPost } from '../lib/ntfy-send.mjs';
+import { fetchPageImage } from '../lib/master-read.mjs';  // e-rara through its one door (v3#466); a master that left R2 from the Storage Box or e2 (#1637)
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -282,10 +299,14 @@ export function spreadReason(book, pages) {
 
 /** The CLI model that reads in place of each routed model agy does not offer (see WHICH MODEL above). */
 // flash-lite: since 2026-11-06 no OCR model runs on the paid API (API_OCR_MODELS is empty, Derek "everything on agy"),
-// so a book the router labels lite is held for this lane and read by 3.8 Flash-low, 4 pages a call (#7522, #7701).
+// so a book the router labels lite is held for this lane and read by the agy bulk model, 4 pages a call (#7522, #7701):
+// 3.8 Flash-low until Google withdrew it on 2026-12-01, Gemini 4 Hydrogen low since (v3 #1472, AGY_BULK_MODEL).
 export const CLI_MODEL_FOR = Object.freeze({
-  'gemini-3-flash-preview': 'gemini-3.8-flash-low',
-  'gemini-3.1-flash-lite': 'gemini-3.8-flash-low',
+  'gemini-3-flash-preview': AGY_BULK_MODEL,
+  'gemini-3.1-flash-lite': AGY_BULK_MODEL,
+  // a routed label naming a withdrawn reader (3.8 Flash low, or any bulk model the #1599 swap retired); the writer
+  // records the model that runs
+  ...Object.fromEntries(AGY_WITHDRAWN_BULK.map((m) => [m, AGY_BULK_MODEL])),
   [OCR_MODEL_AGY]: OCR_MODEL_AGY,   // the router table names the reader itself (#8283)
 });
 
@@ -329,6 +350,25 @@ export function perCallFor(book, { perCall = 1, perCallArabic = 1 } = {}) {
   return family === 'latin' ? perCall : family === 'arabic' ? perCallArabic : 1;
 }
 
+/**
+ * Removes the page-image copies cli-ocr.mjs read puts in a book's folder: one ws-<page_id> workspace a page, or one
+ * ws-call-<id> a call when it reads several pages a call. They are copies of images the library already holds (the
+ * meta keeps each one's URL and sha256), and nothing reads them after the reader exits: apply compares the recorded
+ * hash. The first-read `run` mode never removed them, and from 2026-12-01 (4 pages a call) they took 23 GB of main's
+ * root in three days, about 4 GB a day, all of it headed for R2 with the day folder (#1586). Text, metas and raw
+ * replies stay. Returns how many folders it removed.
+ */
+export function dropPageImages(dir) {
+  let n = 0;
+  let entries = [];
+  try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return 0; }
+  for (const e of entries) {
+    if (!e.isDirectory() || !e.name.startsWith('ws-')) continue;
+    fs.rmSync(path.join(dir, e.name), { recursive: true, force: true });
+    n++;
+  }
+  return n;
+}
 const readLedger = (f) => new Set(fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l).page_id) : []);
 
 async function heldBooks(db) {
@@ -342,7 +382,9 @@ async function heldBooks(db) {
 
 // ── correct (#7558) ──
 export const CORRECT_LANE = 'agy-correct-lite-7558';
-export const CORRECT_MODEL = 'gemini-3.8-flash-low';
+// The agy bulk model (v3 #1472: gemini-4-hydrogen-low since 2026-12-01; 3.8 Flash low before, which every router k/n
+// named agy-flash-low was measured on).
+export const CORRECT_MODEL = AGY_BULK_MODEL;
 /** The cells the correction passed (#7520): German and French. Latin is re-read, not corrected (#7263: REREAD_LANGUAGE_NAMES). */
 export const CORRECT_LANGUAGES = /^(German|French)/;
 /** The Claude fallback (#7545, header): Latin lite>opus, where lite>agy-opus accepted 15/15 against claude -p's 15/15. */
@@ -373,12 +415,29 @@ export function parseRereadPerCall(v) {
   if (!(Number.isInteger(n) && n >= 1 && n <= 4)) throw new Error(`--reread-per-call must be 1 to 4, got ${v}`);
   return n;
 }
-/** The router's id for the route a re-read run serves: agy-flash-low@4-read at 4 a call, agy-flash-low-read at 1. */
-export const rereadRoute = (perCall) => (perCall > 1 ? `agy-flash-low@${perCall}-read` : 'agy-flash-low-read');
+/** The router's id for the route a re-read run serves: agy-h4-low@4-read at 4 a call, agy-h4-low-read at 1 (the stage names the model, v3 #1472). */
+export const rereadRoute = (perCall, model = CORRECT_MODEL) => routeForModel(perCall > 1 ? `agy-flash-low@${perCall}-read` : 'agy-flash-low-read', model);
 /** Which run this is: the re-read when the Gemini floor is open, else none (no Claude fallback: it serves Latin only). */
 export function rereadMode({ buckets, floor5h = 0.25, weeklyEnd = 0, paceOffUntil = null, now = Date.now(), languages = CORRECT_LANGUAGES, yieldToFinish = false } = {}) {
   const q = quotaFloor(buckets, { now, floor5h, weeklyEnd, paceOffUntil, yieldToFinish });
   return q.ok ? { mode: 'reread', model: CORRECT_MODEL, lane: REREAD_LANE, languages, q } : { mode: null, why: `quota floor: ${q.why}` };
+}
+/**
+ * WHICH STORED TEXT the re-read replaces (`--reread-source`, header: FLASH3 RE-READ). `lite` (no flag, as before): the
+ * Flash-Lite pages, cells `<lang>-lite/print`, stamped REREAD_LANE. `flash3` (#1827, Derek 2026-12-03 "do it"): the old
+ * 3 Flash pages of Latin print, cell `latin-flash3/print`, stamped REREAD_FLASH3_LANE, so the lane judge, the English
+ * stale lane, a stop and a restore can find them apart from the Flash-Lite re-read.
+ */
+export const REREAD_FLASH3_LANE = 'agy-reread-flash3-1827';
+export const REREAD_SOURCES = Object.freeze({
+  lite: Object.freeze({ models: ['gemini-3.1-flash-lite', 'gemini-3.1-flash-lite-preview'], lane: REREAD_LANE, cell: 'lite', label: 'Flash-Lite', languages: ['Latin', 'German', 'French'] }),
+  flash3: Object.freeze({ models: ['gemini-3-flash-preview'], lane: REREAD_FLASH3_LANE, cell: 'flash3', label: '3 Flash', languages: ['Latin'] }),
+});
+/** `--reread-source=lite|flash3` → its REREAD_SOURCES entry (lite when absent). Throws on another value. */
+export function parseRereadSource(v) {
+  const k = v == null ? 'lite' : String(v);
+  if (!Object.hasOwn(REREAD_SOURCES, k)) throw new Error(`--reread-source must be ${Object.keys(REREAD_SOURCES).join(' or ')}, got ${v}`);
+  return { key: k, ...REREAD_SOURCES[k] };
 }
 // ── Latin re-read (#7263, header: LATIN RE-READ) ──
 export const REREAD_LANGUAGE_NAMES = Object.freeze(['Latin', 'German', 'French']);
@@ -506,12 +565,12 @@ export function latinFirstSteps({ home, root, date, maxPages, latinMaxPages = 80
   ];
 }
 /** The re-read's reader: the plain read (live first-read prompt, no draft), N pages a call, kept reads reused (no --fresh). */
-export function rereadReadArgs({ cli, ids, dir, model = CORRECT_MODEL, job, perCall }) {
-  return [cli, 'read', `--page-ids-file=${ids}`, `--out=${dir}`, `--model=${model}`, `--lane=${REREAD_LANE}`, `--job=${job}`, '--stop-on-quota', ...(perCall > 1 ? [`--per-call=${perCall}`] : [])];
+export function rereadReadArgs({ cli, ids, dir, model = CORRECT_MODEL, job, perCall, lane = REREAD_LANE }) {
+  return [cli, 'read', `--page-ids-file=${ids}`, `--out=${dir}`, `--model=${model}`, `--lane=${lane}`, `--job=${job}`, '--stop-on-quota', ...(perCall > 1 ? [`--per-call=${perCall}`] : [])];
 }
 /** The re-read's writer: the plain apply over the stored text, this chunk only, stamped and flagged with REREAD_LANE. */
-export function rereadApplyArgs({ cli, ids, dir, reason, apply }) {
-  return [cli, 'apply', `--out=${dir}`, `--only=${ids}`, `--reason=${reason}`, `--lane=${REREAD_LANE}`, '--print-only', `--mark-stale=${REREAD_LANE}`, ...(apply ? ['--apply'] : [])];
+export function rereadApplyArgs({ cli, ids, dir, reason, apply, lane = REREAD_LANE }) {
+  return [cli, 'apply', `--out=${dir}`, `--only=${ids}`, `--reason=${reason}`, `--lane=${lane}`, '--print-only', `--mark-stale=${lane}`, ...(apply ? ['--apply'] : [])];
 }
 /**
  * FLAGGED (#380, Derek 2026-11-15: re-reads only of pages a check flags). `correct --flagged` takes only the pages a
@@ -600,6 +659,12 @@ export function finishedTally(before, after) {
  * so a window cut from `pages_count` slides toward the front and drops the tail of the book (PR #7777 review S2).
  */
 export const isInterior = (pn, lastPage) => pn > Math.floor(lastPage * 0.15) && pn <= Math.ceil(lastPage * 0.95);
+/**
+ * The page-position rule of the correction and re-read frame: interior, or named in `--first` (a page a reader asked for,
+ * #406). The interior rule is where the router test drew, a default for a whole-book sweep; it is not a reason to leave a
+ * reader's asked page on its Flash-Lite draft, which is what the alternative is.
+ */
+export const inCorrectFrame = (p, lastPage, first = null) => !!first?.has(p.id) || isInterior(p.page_number, lastPage);
 /** The highest page_number a book lists (repeats included: they sit inside the span). Index-covered, one key. */
 export async function lastPageNumber(db, bookId) {
   const p = await db.collection('pages').findOne({ book_id: bookId, page_number: { $gt: 0 } }, { sort: { page_number: -1 }, projection: { _id: 0, page_number: 1 } });
@@ -664,7 +729,7 @@ export function claimBook(dir, bookId, me) {
  * Books a correction reader is reading right now on this box, from /proc (cli-ocr.mjs read --lane=<CORRECT_LANE>; the
  * book is the folder of its --page-ids-file). Covers a run that does not claim (code from before the claims).
  */
-export function liveReaderBooks(procDir = '/proc', lanes = [CORRECT_LANE, REREAD_LANE]) {
+export function liveReaderBooks(procDir = '/proc', lanes = [CORRECT_LANE, REREAD_LANE, REREAD_FLASH3_LANE]) {
   const out = new Set();
   for (const pid of fs.readdirSync(procDir).filter((d) => /^\d+$/.test(d))) {
     let argv;
@@ -685,6 +750,39 @@ export function parseShard(v) {
   return { k: +m[1], n: +m[2] };
 }
 export const releaseBookClaim = (dir, bookId) => fs.rmSync(path.join(dir, `${bookId}.json`), { force: true });
+
+/**
+ * NOT READ IS NOT TRIED (#406). A page the reader never read (no read came back, the cli was killed or stopped, the model
+ * never opened the image or asked for it under another path, the image was never fetched) says nothing about the page.
+ * Until #406 every mode ledgered it like a page tried, and a ledgered page is never selected again: a reader's page whose
+ * image-set check waited on e-rara was written off in four seconds (Trois traitez p10-14, 2026-12-01), and 1,064 armc
+ * rows say only "cli exit -9". Such a row now has `outcome: not_read` and the page is selected again on later runs; after
+ * NOT_READ_TRIES of them it is ledgered for good with the reason, so a page whose read fails the same way every time
+ * cannot head every run's budget (the shape of v3#466's 21 runs). A page the image-set gate held back for a latched
+ * source stop is not ledgered at all (it waits; nothing was tried).
+ */
+export const NOT_READ_TRIES = 3;
+/** Pure: does an apply/lane reason say the page was never read? */
+export const notRead = (why) => /^(not_read$|cli exit |no image fetched)|never opened the page image|^a denied image read/.test(String(why ?? ''));
+/** Pure: the ledger outcome of a page with this reason; `k` is the mode's own outcome for a page that was read. */
+export const ledgerOutcome = (why, k) => (notRead(why) ? 'not_read' : k);
+/** Pure: one ledger row into the skip set. `counts` holds each page's not_read rows (NOT READ IS NOT TRIED). */
+export function ledgerApply(set, counts, r) {
+  if (!r?.page_id) return;
+  if (r.outcome === 'released') { set.delete(r.page_id); counts.delete(r.page_id); return; }
+  if (r.outcome === 'not_read') {
+    const n = (counts.get(r.page_id) ?? 0) + 1;
+    counts.set(r.page_id, n);
+    if (n >= NOT_READ_TRIES) set.add(r.page_id);
+    return;
+  }
+  set.add(r.page_id);
+}
+/** The image-set gate's wait (a latched source stop) for `bookId` as the reader kept it in `dir`, or null. */
+export function readerImageSetWait(dir, bookId) {
+  try { return imageSetWaitReason(JSON.parse(fs.readFileSync(path.join(dir, 'image-set.json'), 'utf8'))[bookId]); } catch { return null; }
+}
+
 /** Ledger lines appended since the last call (other runs write the same file): adds their page ids to `set`. */
 function ledgerTail(file, set, state) {
   if (!file || !fs.existsSync(file)) return;
@@ -698,24 +796,26 @@ function ledgerTail(file, set, state) {
   const cut = text.lastIndexOf('\n') + 1;      // a line still being written waits for the next call
   state.offset += Buffer.byteLength(text.slice(0, cut));
   // A `released` row takes its page out again: the attempt it cancels was a book the image-set gate refused (v3#466).
-  for (const l of text.slice(0, cut).split('\n').filter(Boolean)) { try { const r = JSON.parse(l); if (r.outcome === 'released') set.delete(r.page_id); else set.add(r.page_id); } catch { /* skip */ } }
+  // A `not_read` row counts towards NOT_READ_TRIES only (NOT READ IS NOT TRIED, #406).
+  state.notRead ??= new Map();
+  for (const l of text.slice(0, cut).split('\n').filter(Boolean)) { try { ledgerApply(set, state.notRead, JSON.parse(l)); } catch { /* skip */ } }
 }
 
 /**
  * The Mongo match of the correctable pages of one book (see CORRECT in the header), shared by correct and the re-read.
  * A page the re-read wrote carries ocr.pipeline = REREAD_LANE (and a Flash model): never selected again.
  */
-export const correctablePageMatch = (bookId, skipPageTypes, { untranslatedOnly = false } = {}) => ({
-  book_id: bookId, ...VISIBLE_PAGE_MATCH, 'ocr.model': { $in: LITE_MODELS }, 'ocr.pipeline': { $ne: REREAD_LANE }, 'ocr.edited_by': { $exists: false },
+export const correctablePageMatch = (bookId, skipPageTypes, { untranslatedOnly = false, models = LITE_MODELS, lane = REREAD_LANE } = {}) => ({
+  book_id: bookId, ...VISIBLE_PAGE_MATCH, 'ocr.model': { $in: models }, 'ocr.pipeline': { $ne: lane }, 'ocr.edited_by': { $exists: false },
   'ocr.source': { $ne: 'manual' }, translation_withheld: { $ne: true }, page_type: { $nin: skipPageTypes }, 'ocr.data': { $type: 'string' },
   // --finish-first (#8482): only the pages a translation waits on, so the re-read marks no English stale
   ...(untranslatedOnly && { 'translation.data': { $in: [null, ''] } }),
 });
 /** The correctable pages of one book (see CORRECT in the header), filtered in Mongo; ids and page numbers only. */
-async function correctablePages(db, book, { SKIP_TRANSLATION_PAGE_TYPES, printOnly = null, untranslatedOnly = false }) {
+async function correctablePages(db, book, { SKIP_TRANSLATION_PAGE_TYPES, printOnly = null, untranslatedOnly = false, first = null, source = REREAD_SOURCES.lite }) {
   const rows = await db.collection('pages').aggregate([
     // strlen-safe: correctablePageMatch carries 'ocr.data': { $type: 'string' }, the stage before
-    { $match: correctablePageMatch(book.id, SKIP_TRANSLATION_PAGE_TYPES, { untranslatedOnly }) },
+    { $match: correctablePageMatch(book.id, SKIP_TRANSLATION_PAGE_TYPES, { untranslatedOnly, models: source.models, lane: source.lane }) },
     { $project: { _id: 0, id: 1, page_number: 1, script_type: 1, ocr_at: '$ocr.updated_at', n:{ $strLenCP: '$ocr.data' }, hw: { $regexMatch: { input: '$ocr.data', regex: printOnly ? '<script>\\s*(handwrit|manuscript|mixed|none|n/a)' : '<script>\\s*handwritten', options: 'i' } }, printed: { $regexMatch: { input: '$ocr.data', regex: '<script>\\s*print', options: 'i' } } } },
     { $match: { n: { $gte: 300 }, hw: false } },
     { $sort: { page_number: 1 } },
@@ -723,7 +823,7 @@ async function correctablePages(db, book, { SKIP_TRANSLATION_PAGE_TYPES, printOn
   const last = await lastPageNumber(db, book.id);
   // printOnly (the Latin re-read, header): scriptClass's order, the tag and then the field; an unknown page only where allowed
   const script = (p) => (p.printed ? 'print' : p.script_type === 'printed' ? 'print' : p.script_type ? 'other' : 'unknown');
-  return rows.filter((p) => isInterior(p.page_number, last) && (!printOnly || script(p) === 'print' || (script(p) === 'unknown' && printOnly.untagged)));
+  return rows.filter((p) => inCorrectFrame(p, last, first) && (!printOnly || script(p) === 'print' || (script(p) === 'unknown' && printOnly.untagged)));
 }
 
 /**
@@ -736,7 +836,7 @@ function routeCheck(served, arg) {
   if (!['off', 'warn', 'refuse'].includes(mode)) { console.error('--route-check: off | warn | refuse'); process.exit(2); }
   return laneRouteCheck(served, {
     mode,
-    page: (title, body) => ntfyPost('https://ntfy.sh/sourcelibrary-uptime', { method: 'POST', headers: { Title: title, Priority: 'high', Tags: 'twisted_rightwards_arrows' }, body }),
+    page: (title, body) => ntfyPost(null, { method: 'POST', headers: { Title: title, Priority: 'high', Tags: 'twisted_rightwards_arrows' }, body }),
   });
 }
 
@@ -754,13 +854,20 @@ async function correctMain(mode, arg) {
   let REREAD_NAMES, TIERS;
   try { REREAD_NAMES = parseRereadLanguages(arg('reread-languages')); TIERS = parseRereadTiers(arg('reread-tiers')); } catch (e) { console.error(e.message); process.exit(2); }
   if ((REREAD_NAMES || TIERS) && !REREAD) { console.error('--reread-languages and --reread-tiers go with --reread-per-call'); process.exit(2); }
+  // --reread-source (header: FLASH3 RE-READ): which stored text is replaced; lite unless named
+  let SOURCE;
+  try { SOURCE = parseRereadSource(arg('reread-source')); } catch (e) { console.error(e.message); process.exit(2); }
+  if (SOURCE.key !== 'lite' && !REREAD) { console.error('--reread-source goes with --reread-per-call'); process.exit(2); }
+  if (SOURCE.key !== 'lite' && (!REREAD_NAMES || REREAD_NAMES.some((n) => !SOURCE.languages.includes(n)))) { console.error(`--reread-source=${SOURCE.key}: name --reread-languages=${SOURCE.languages.join(',')} (its only cells)`); process.exit(2); }
+  if (SOURCE.key !== 'lite' && process.argv.includes('--finish-first')) { console.error(`--reread-source=${SOURCE.key} has no --finish-first step (header: FLASH3 RE-READ)`); process.exit(2); }
+  const RLANE = SOURCE.lane;
   const LANGUAGE_NAMES = REREAD_NAMES ?? CORRECT_LANGUAGES.source.match(/\(([^)]*)\)/)[1].split('|');
   const REREAD_LANGUAGES = new RegExp(`^(${LANGUAGE_NAMES.join('|')})`);
   // The Latin re-read's book and page rules and its order (header: LATIN RE-READ); German and French keep theirs.
   const LATIN = !!REREAD_NAMES?.includes('Latin');
   if (LATIN && REREAD_NAMES.length > 1) { console.error('--reread-languages: Latin runs alone (its own frame and order)'); process.exit(2); }
   const BY_EYE = LATIN ? loadLatinByEye() : null;
-  if (mode === 'correct') await routeCheck(REREAD ? servedByReread({ languages: LANGUAGE_NAMES, perCall: REREAD }) : servedByCorrect({ languages: LANGUAGE_NAMES }), arg);
+  if (mode === 'correct') await routeCheck(REREAD ? servedByReread({ languages: LANGUAGE_NAMES, perCall: REREAD, source: SOURCE.cell }) : servedByCorrect({ languages: LANGUAGE_NAMES }), arg);
   const { SKIP_TRANSLATION_PAGE_TYPES } = await import('../lib/translate-core.mjs');
   const client = new MongoClient(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 60000 });
   await client.connect();
@@ -799,9 +906,10 @@ async function correctMain(mode, arg) {
   process.on('exit', () => { for (const id of held) releaseBookClaim(CLAIMS_DIR, id); });
   // The run's mode (header: CLAUDE FALLBACK; RE-READ has none). correct-count counts the Gemini lane's frame unless --fallback.
   const gate = () => (REREAD ? rereadMode : correctMode)({ buckets: readQuota(HOME), gate: () => agyClaudeGate(HOME || ''), floor5h: FLOOR5H, weeklyEnd: WEEKLY_END, paceOffUntil: PACE_OFF_UNTIL, languages: REREAD_LANGUAGES, yieldToFinish: YIELD });
-  const M = mode === 'correct-count' ? (REREAD ? { mode: 'reread', languages: REREAD_LANGUAGES, lane: REREAD_LANE } : process.argv.includes('--fallback') ? { mode: 'fallback', ...FALLBACK } : { mode: 'gemini', languages: CORRECT_LANGUAGES, lane: CORRECT_LANE })
+  const M = mode === 'correct-count' ? (REREAD ? { mode: 'reread', languages: REREAD_LANGUAGES, lane: RLANE } : process.argv.includes('--fallback') ? { mode: 'fallback', ...FALLBACK } : { mode: 'gemini', languages: CORRECT_LANGUAGES, lane: CORRECT_LANE })
     : gate();
   if (!M.mode) { console.log(`correct: not run: ${M.why}`); await client.close(); return; }
+  if (M.mode === 'reread') M.lane = RLANE;
   // A book held for the CLI translation lane (CLI_TRANSLATE_HOLD, #7263) is in the frame too: that lane's OCR-first gate
   // skips a book whose OCR is mostly a Flash-Lite draft, so this lane is the one that can unblock it. Without this, the
   // German and French cli rows of translation-routing-table.json would take those books out of the correction frame.
@@ -826,7 +934,7 @@ async function correctMain(mode, arg) {
       && (!FINISH || finishFirstBook(b)))
     .sort(FINISH ? byFinishFirst : LATIN ? byRereadPriority : (a, b) => (b.processing_priority ?? 0) - (a.processing_priority ?? 0) || a.id.localeCompare(b.id));
   // A Latin page's print rule (header: LATIN RE-READ); undefined elsewhere, as before. --finish-first: untranslated pages only.
-  const pageRule = (b) => ({ ...(LATIN && { printOnly: { untagged: untaggedPagesAllowed(b, BY_EYE) } }), ...(FINISH && { untranslatedOnly: true }) });
+  const pageRule = (b) => ({ ...(LATIN && { printOnly: { untagged: untaggedPagesAllowed(b, BY_EYE) } }), ...(FINISH && { untranslatedOnly: true }), source: SOURCE });
   if (mode === 'correct-count') {
     const t = {};
     for (const b of books) {
@@ -859,7 +967,7 @@ async function correctMain(mode, arg) {
   }
   console.log(`correct${FINISH ? ' --finish-first' : YIELD ? ' (yields to the finishing lanes)' : ''} (${M.mode}: ${M.model}, ${M.lane}${M.mode === 'fallback' ? `; ${M.why}` : ''}${REREAD ? `; route ${ROUTE}, run ${LANE_RUN}${APPLY ? '' : ', DRY RUN'}` : ''}): pool ${POOL}${WEEKLY_END ? ` (weekly floor ${100 * WEEKLY_END}%)` : ''}; ${books.length} books in frame${SHARD ? ` (shard ${SHARD.k}/${SHARD.n})` : ''}, up to ${MAX} pages, ${CONCURRENCY} book(s) at a time, ${CHUNK} pages a book chunk${Number.isFinite(DEADLINE) ? `, no new chunk after ${new Date(DEADLINE).toISOString()}` : ''}`);
   let budget = MAX, stop = null, bi = 0;
-  const tally = { written: 0, unchanged: 0, contain: 0, other: 0 };
+  const tally = { written: 0, unchanged: 0, contain: 0, other: 0, not_read: 0 };
   const rungs = rungTracker(db);
   const dryWhy = {};   // a dry run's would-write / skip reasons (nothing is ledgered)
   const nextChunk = async () => {
@@ -869,7 +977,7 @@ async function correctMain(mode, arg) {
       if (!claimBook(CLAIMS_DIR, b.id, ME)) continue;  // another live run is on this book
       held.add(b.id);
       ledgerTail(LEDGER, ledger, tailState);
-      const open = firstPagesFirst((await correctablePages(db, b, { SKIP_TRANSLATION_PAGE_TYPES, ...pageRule(b) })).filter((p) => !ledger.has(p.id) && (!FLAGGED || flaggedLive(FLAGGED, b.id, p)) && (!FIRST_ONLY || FIRST.has(p.id))), FIRST);
+      const open = firstPagesFirst((await correctablePages(db, b, { SKIP_TRANSLATION_PAGE_TYPES, ...pageRule(b), first: FIRST })).filter((p) => !ledger.has(p.id) && (!FLAGGED || flaggedLive(FLAGGED, b.id, p)) && (!FIRST_ONLY || FIRST.has(p.id))), FIRST);
       if (open.length) return { book: b, open };
       releaseBookClaim(CLAIMS_DIR, b.id); held.delete(b.id);
     }
@@ -901,17 +1009,18 @@ async function correctMain(mode, arg) {
       await rungs.before(book.id);
       console.log(`\n${tag}${book.id} ${String(book.title || '').slice(0, 40)} (${book.language}): ${take.length} of ${c.open.length} pages; pool ${POOL} ${q ? `weekly ${(100 * q.weekly).toFixed(1)}% (line ${(100 * q.line).toFixed(1)}%), 5h ${(100 * q.five_h).toFixed(1)}%` : now.why}`);
       const CLI = path.join(HERE, 'cli-ocr.mjs');
-      const read = await run(REREAD ? rereadReadArgs({ cli: CLI, ids, dir, model: M.model, job, perCall: REREAD })
+      const read = await run(REREAD ? rereadReadArgs({ cli: CLI, ids, dir, model: M.model, job, perCall: REREAD, lane: RLANE })
         : [CLI, 'read', `--page-ids-file=${ids}`, `--out=${dir}`, `--model=${M.model}`, `--correct-prompt=${TPL}`, `--lane=${M.lane}`, `--job=${job}`, '--stop-on-quota'], tag, CHILD_ENV);
       if (read === 3) { release(); stop ??= 'quota'; console.log(`${tag}quota reached: stopping; the next run resumes`); break; }
       if (read !== 0) { release(); console.log(`${tag}  reader exited ${read}: chunk skipped this run`); continue; }
-      const reason = (LATIN ? `#7263 Latin re-read lane, route ${ROUTE}: the stored Flash-Lite text replaced by a fresh ${M.model} read of the image through agy, ${REREAD} page(s) a call (Derek 2026-11-03; V4, PR #8000: 20/30 accepted against the served 9/30); lane run ${LANE_RUN}`
+      const reason = (SOURCE.key === 'flash3' ? `#1827 Latin 3 Flash re-read lane, route ${ROUTE}: the stored 3 Flash text replaced by a fresh ${M.model} read of the image through agy, ${REREAD} page(s) a call (Derek 2026-12-03 "do it": Hydrogen for all of latin-flash3/print, Opus only for flagged pages; 26/28 read at 4 a call; stop check #1821); lane run ${LANE_RUN}`
+        : LATIN ? `#7263 Latin re-read lane, route ${ROUTE}: the stored Flash-Lite text replaced by a fresh ${M.model} read of the image through agy, ${REREAD} page(s) a call (Derek 2026-11-03; V4, PR #8000: 20/30 accepted against the served 9/30); lane run ${LANE_RUN}`
         : REREAD ? `#7853 re-read lane, route ${ROUTE}: the stored Flash-Lite text replaced by a fresh ${M.model} read of the image through agy, ${REREAD} page(s) a call (Derek 2026-11-01: re-read, not correct; read@4 accepted 0.82 German / 0.91 French against the correction's 0.72 / 0.78); lane run ${LANE_RUN}`
         : M.mode === 'fallback' ? `#7545 Claude fallback of the correction lane: Flash-Lite draft corrected by ${M.model} through agy on an account whose Gemini pool is empty (${FALLBACK.why})`
-        : `#7558 correction lane: Flash-Lite draft corrected by ${CORRECT_MODEL} through agy (lite>agy-flash-low passed #7520's router test on German and French)`)
+        : `#7558 correction lane: Flash-Lite draft corrected by ${CORRECT_MODEL} through agy (lite>agy-flash-low passed #7520's router test on German and French, measured on 3.8 Flash low)`)
         + (arg('reason-note') ? `; ${arg('reason-note')}` : '');
       const t0 = Date.now();
-      const applied = await run(REREAD ? rereadApplyArgs({ cli: CLI, ids, dir, reason, apply: APPLY })
+      const applied = await run(REREAD ? rereadApplyArgs({ cli: CLI, ids, dir, reason, apply: APPLY, lane: RLANE })
         : [CLI, 'apply', `--out=${dir}`, `--reason=${reason}`, `--mark-stale=${M.lane}`, ...(APPLY ? ['--apply'] : [])], tag, CHILD_ENV);
       if (!APPLY && applied === 0) {
         // Dry run: say what the writer would do with each page of the chunk; ledger nothing, delete nothing.
@@ -927,11 +1036,15 @@ async function correctMain(mode, arg) {
       const written = new Set(sum.written_page_ids || []);
       await rungs.after(book.id);
       for (const cl of sum.contain_claims || []) if (take.some((p) => p.id === cl.page_id)) fs.appendFileSync(CLAIMS, JSON.stringify({ ...cl, at: new Date().toISOString(), lane: M.lane }) + '\n');
+      // The reader held the book back for a latched source stop (v3#466): it read nothing of it, and nothing was tried.
+      const readerWait = readerImageSetWait(dir, book.id);
       for (const p of take) {
         const why = written.has(p.id) ? 'written' : sum.skipped_pages?.[p.id] ?? 'not_read';
-        const k = why === 'written' ? 'written' : /UNCHANGED/.test(why) ? 'unchanged' : /CONTAIN/.test(why) ? 'contain' : 'other';
-        tally[k]++;
-        fs.appendFileSync(LEDGER, JSON.stringify({ page_id: p.id, book_id: book.id, page_number: p.page_number, outcome: k, why, at: new Date().toISOString(), ...(REREAD && { lane: REREAD_LANE, route: ROUTE, lane_run: LANE_RUN, run: sum.run ?? null }) }) + '\n');
+        // Held back by a latched source stop at the write or the read (v3#466): not a failure of the page, so not ledgered.
+        if (/^image-set check waits/.test(why) || (why === 'not_read' && readerWait)) { tally.image_set_later = (tally.image_set_later ?? 0) + 1; continue; }
+        const k = ledgerOutcome(why, why === 'written' ? 'written' : /UNCHANGED/.test(why) ? 'unchanged' : /CONTAIN/.test(why) ? 'contain' : 'other');
+        tally[k] = (tally[k] ?? 0) + 1;
+        fs.appendFileSync(LEDGER, JSON.stringify({ page_id: p.id, book_id: book.id, page_number: p.page_number, outcome: k, why, at: new Date().toISOString(), ...(REREAD && { lane: RLANE, route: ROUTE, lane_run: LANE_RUN, run: sum.run ?? null }) }) + '\n');
         ledger.add(p.id);
       }
       // The chunk is written and ledgered: its page images (~420 KB a page, ~1.3 GB a full run) are not needed again
@@ -969,7 +1082,7 @@ async function latinFirstMain(arg) {
 
 // ── gpu-correct (#7263, route C) ──
 export const GPU_LANE = 'pero-agy-flash-low-7263';
-export const GPU_ROUTE = 'pero>agy-flash-low';
+export const GPU_ROUTE = routeForModel('pero>agy-flash-low', CORRECT_MODEL);
 export const GPU_LANE_REASON = '#7263 GPU-draft lane';
 /** The #7263 TEST template (arm C), byte for byte; its sha256 prefix is checked before any call. */
 export const GPU_TEMPLATE = Object.freeze({ file: 'scripts/eval/euro-gpu-correct-7567/prompts/agy-0601ef30e816f7a7.txt', hash: '0601ef30e816f7a7' });
@@ -1070,7 +1183,7 @@ async function gpuMain(mode, arg) {
   const { getPageSource } = await import('../lib/page-image-url.mjs');
   console.log(`gpu-correct: pool ${POOL}${WEEKLY_END ? ` (weekly floor ${100 * WEEKLY_END}%)` : ''}; ${books.length} books in frame, up to ${MAX} pages${Number.isFinite(MAX_BOOKS) ? ` in ${MAX_BOOKS} books` : ''}, ${CONCURRENCY} book(s) at a time, ${CHUNK} pages a chunk; template ${GPU_TEMPLATE.hash}`);
   let budget = MAX, stop = null, bi = 0, booksTaken = 0;
-  const tally = { written: 0, check_flagged: 0, unchanged: 0, contain: 0, manuscript: 0, blank: 0, other: 0, agy_calls: 0, pero_secs: 0, books: 0 };
+  const tally = { written: 0, check_flagged: 0, unchanged: 0, contain: 0, manuscript: 0, blank: 0, other: 0, not_read: 0, agy_calls: 0, pero_secs: 0, books: 0 };
   const nextChunk = async () => {
     while (bi < books.length) {
       const b = books[bi++];
@@ -1112,7 +1225,7 @@ async function gpuMain(mode, arg) {
       // 1. The images PERO reads: the same resolver, the same bytes the reader fetches (the read checks the hash).
       for (const p of take) {
         const src = getPageSource(p);
-        try { const r = src && await fetch(src); if (r?.ok) fs.writeFileSync(path.join(imgDir, `${p.id}.jpg`), Buffer.from(await r.arrayBuffer())); } catch { /* no draft: the read skips it */ }
+        try { const r = src && await fetchPageImage(src); if (r?.ok) fs.writeFileSync(path.join(imgDir, `${p.id}.jpg`), Buffer.from(await r.arrayBuffer())); } catch { /* no draft: the read skips it */ }
       }
       // 2. PERO drafts (CPU, as in the TEST).
       const peroOut = path.join(dir, `pero-${path.basename(imgDir)}.json`);
@@ -1122,7 +1235,7 @@ async function gpuMain(mode, arg) {
       const pero = JSON.parse(fs.readFileSync(peroOut, 'utf8'));
       tally.pero_secs += pero._engine?.wall_secs ?? 0;
       // Why a page the reader never sent was not sent (cli-ocr.mjs read applies the same 30-character floor).
-      const unsent = (p) => (!fs.existsSync(path.join(imgDir, `${p.id}.jpg`)) ? 'no image fetched' : !pero[p.id] ? 'PERO wrote no draft' : pero[p.id].text.replace(/\W/g, '').length < 30 ? 'GPU draft under 30 word characters (blank or near-blank page)' : null);
+      const unsent = (p) => (!fs.existsSync(path.join(imgDir, `${p.id}.jpg`)) ? 'no image fetched' : !pero[p.id] ? 'PERO wrote no draft' : pero[p.id].text.replace(/[^\p{L}\p{N}]/gu, '').length < 30 ? 'GPU draft under 30 word characters (blank or near-blank page)' : null);
       const unsentWhy = new Map(take.map((p) => [p.id, unsent(p)]));
       // 3. The agy correction with the image, 4. the write.
       const ids = path.join(dir, `page-ids-${Date.now()}.json`);
@@ -1131,7 +1244,7 @@ async function gpuMain(mode, arg) {
       if (read !== 0) fs.rmSync(imgDir, { recursive: true, force: true });
       if (read === 3) { release(); stop ??= 'quota'; console.log(`${tag}quota reached: stopping; the next run resumes`); break; }
       if (read !== 0) { release(); console.log(`${tag}  reader exited ${read}: chunk skipped this run`); continue; }
-      const reason = `${GPU_LANE_REASON}: PERO-OCR draft (${book.language} print, no OCR before) corrected by ${CORRECT_MODEL} through agy with the page image, template ${GPU_TEMPLATE.hash} (route ${GPU_ROUTE}: #7263 Latin TEST 105/108 usable, Derek 2026-10-28)`;
+      const reason = `${GPU_LANE_REASON}: PERO-OCR draft (${book.language} print, no OCR before) corrected by ${CORRECT_MODEL} through agy with the page image, template ${GPU_TEMPLATE.hash} (route ${GPU_ROUTE}; its 3.8 Flash low form pero>agy-flash-low: #7263 Latin TEST 105/108 usable, Derek 2026-10-28; v3 #1472)`;
       const t0 = Date.now();
       const applied = await run([path.join(HERE, 'cli-ocr.mjs'), 'apply', `--out=${dir}`, `--only=${ids}`, `--reason=${reason}`, ...(APPLY ? ['--apply'] : [])], tag, env);
       for (const p of take) { try { tally.agy_calls += JSON.parse(fs.readFileSync(path.join(dir, `${p.id}.meta.json`), 'utf8')).calls ?? 0; } catch { /* not read */ } }
@@ -1143,9 +1256,9 @@ async function gpuMain(mode, arg) {
       let hand = 0;
       for (const p of take) {
         const why = written.has(p.id) ? 'written' : sum.skipped_pages?.[p.id] ?? unsentWhy.get(p.id) ?? 'not_read';
-        const k = why === 'written' ? 'written' : /UNCHANGED/.test(why) ? 'unchanged' : /CONTAIN/.test(why) ? 'contain' : /print only/.test(why) ? 'manuscript' : /under 30 word/.test(why) ? 'blank' : 'other';
+        const k = ledgerOutcome(why, why === 'written' ? 'written' : /UNCHANGED/.test(why) ? 'unchanged' : /CONTAIN/.test(why) ? 'contain' : /print only/.test(why) ? 'manuscript' : /under 30 word/.test(why) ? 'blank' : 'other');
         if (k === 'manuscript') hand++;
-        tally[k]++;
+        tally[k] = (tally[k] ?? 0) + 1;
         const share = sum.change_shares?.[p.id];
         if (k === 'written' && share >= 0.27) tally.check_flagged++;
         fs.appendFileSync(LEDGER, JSON.stringify({ page_id: p.id, book_id: book.id, page_number: p.page_number, outcome: k, why, change_share: share ?? null, run: sum.run ?? null, at: new Date().toISOString() }) + '\n');
@@ -1170,8 +1283,8 @@ export const ARMC_LANE = 'gpu-agy-correct-lite-7567';
 export const ARMC_REASON = '#7567 arm-c lane';
 /** The languages arm c passed in E5 (la 23→4, it 8→2 misleading against lite→Flash), each one's GPU draft engine and router cell/route. */
 export const ARMC_ENGINES = Object.freeze({
-  la: { language: /^Latin/, engine: 'pero', cell: 'latin-lite', route: 'pero>agy-flash-low' },
-  it: { language: /^Italian/, engine: 'lightonocr', cell: 'italian-lite', route: 'lighton>agy-flash-low' },
+  la: { language: /^Latin/, engine: 'pero', cell: 'latin-lite', route: routeForModel('pero>agy-flash-low', CORRECT_MODEL) },
+  it: { language: /^Italian/, engine: 'lightonocr', cell: 'italian-lite', route: routeForModel('lighton>agy-flash-low', CORRECT_MODEL) },
 });
 export const ARMC_YEARS = Object.freeze([1450, 1800]);
 /** E2's draftText (scripts/eval/euro-gpu-correct-7567/e2-correct.mjs), unchanged: the GPU read as E5's arm c sent it. */
@@ -1271,7 +1384,7 @@ const ARMC_TRANSLATE_PROJECTION = { id: 1, title: 1, language: 1, year: 1, pages
  */
 export const ARMC_CAMPAIGN_LANE = 'gpu-agy-campaign-first-read';
 export const ARMC_CAMPAIGN_REASON = 'campaign first-read arm-c lane';
-const LO_ROUTE = 'lighton>agy-flash-low';
+const LO_ROUTE = routeForModel('lighton>agy-flash-low', CORRECT_MODEL);
 export const ARMC_CAMPAIGNS = Object.freeze({
   'jcb-1600-8049': {
     issue: 8049,
@@ -1281,8 +1394,8 @@ export const ARMC_CAMPAIGNS = Object.freeze({
     // accepted, 2 wrong text (3.6%), P 0.99. HELD (one draw): es 15/18, it 23/27, de 13/19, en 19/25, nl 15/22, pt 26/29
     // (wrong text over 4% or P under 0.9; Portuguese has no unsampled A/B book left for a second draw).
     langs: {
-      la: { language: /^Latin/, engine: 'pero', route: 'pero>agy-flash-low', evidence: '#8049 cell test, two draws pooled: 29/30 written accepted, 0 wrong text' },
-      fr: { language: /^French/, engine: 'lightonocr', route: LO_ROUTE, evidence: '#8049 cell test, two draws pooled: 51/55 written accepted, 2 wrong text' },
+      la: { language: /^Latin/, engine: 'pero', route: routeForModel('pero>agy-flash-low', CORRECT_MODEL), evidence: '#8049 cell test (on 3.8 Flash low), two draws pooled: 29/30 written accepted, 0 wrong text' },
+      fr: { language: /^French/, engine: 'lightonocr', route: LO_ROUTE, evidence: '#8049 cell test (on 3.8 Flash low), two draws pooled: 51/55 written accepted, 2 wrong text' },
     },
   },
 });
@@ -1560,7 +1673,7 @@ async function armcFetch(db, P, arg, LANGS, ledger) {
     if (!fs.existsSync(img)) {
       const src = docs.get(p.id) && getPageSource(docs.get(p.id));
       let ok = false;
-      for (let a = 0; a < 2 && !ok; a++) { try { const r = src && await fetch(src); if (r?.ok) { const b = Buffer.from(await r.arrayBuffer()); if (b.length > 2000) { fs.writeFileSync(img, b); ok = true; } } } catch { /* retry once */ } }
+      for (let a = 0; a < 2 && !ok; a++) { try { const r = src && await fetchPageImage(src); if (r?.status === 403 || r?.status === 429) break; if (r?.ok) { const b = Buffer.from(await r.arrayBuffer()); if (b.length > 2000) { fs.writeFileSync(img, b); ok = true; } } } catch { /* retry once */ } }
       if (!ok) { failed++; fs.writeFileSync(path.join(P.drafts, p.bid, `${p.id}.json`), JSON.stringify({ text: '', error: 'no image fetched', at: new Date().toISOString() })); return; }
     }
     const st = path.join(P.stage, p.lang); fs.mkdirSync(st, { recursive: true });
@@ -1609,7 +1722,7 @@ async function armcImport(db, P, arg, ledger, CELL) {
       if (v.verdict !== 'write') { const k = `${v.verdict}:${v.reason}`; t.guard[k] = (t.guard[k] ?? 0) + 1; continue; }
       if (!inFrame.has(r.pid)) { t.page_left_frame++; continue; }
       let buf = null;
-      for (let a = 0; a < 2 && !buf; a++) { try { const res = await fetch(r.url); if (res.ok) { const b = Buffer.from(await res.arrayBuffer()); if (b.length > 2000) buf = b; } } catch { /* retry once */ } }
+      for (let a = 0; a < 2 && !buf; a++) { try { const res = await fetchPageImage(r.url); if (res.status === 403 || res.status === 429) break; if (res.ok) { const b = Buffer.from(await res.arrayBuffer()); if (b.length > 2000) buf = b; } } catch { /* retry once */ } }
       if (!buf) { t.no_image++; continue; }
       if (read.image_sha256 && sha(buf) !== read.image_sha256) { t.image_changed++; continue; }
       fs.mkdirSync(path.join(P.drafts, bid, 'img'), { recursive: true });
@@ -1680,7 +1793,7 @@ async function armcRun(db, P, arg, ledger, tailState, SKIP, FRAME = 'correct', C
   process.on('exit', () => { for (const id of held) releaseBookClaim(P.claims, id); });
   console.log(`armc: pool ${POOL}; ${order.length} planned books, up to ${MAX} pages, ${CONCURRENCY} book(s) at a time, ${CHUNK} pages a chunk; template ${GPU_TEMPLATE.hash}`);
   let budget = MAX, stop = null, bi = 0;
-  const tally = { written: 0, unchanged: 0, contain: 0, put_back_all: 0, put_back_unsafe: 0, no_draft: 0, out_of_frame: 0, other: 0, agy_calls: 0, pages_flagged: 0, put_back: 0, books: 0 };
+  const tally = { written: 0, unchanged: 0, contain: 0, put_back_all: 0, put_back_unsafe: 0, no_draft: 0, out_of_frame: 0, other: 0, not_read: 0, agy_calls: 0, pages_flagged: 0, put_back: 0, books: 0 };
   const ledgerRow = (r) => { fs.appendFileSync(P.ledger, JSON.stringify({ ...r, at: new Date().toISOString() }) + '\n'); ledger.add(r.page_id); };
   const skippedBooks = EU ? readLedger(P.booksSkipped) : new Set();   // rows carry page_id = the book id
   const nextChunk = async () => {
@@ -1733,7 +1846,7 @@ async function armcRun(db, P, arg, ledger, tailState, SKIP, FRAME = 'correct', C
       for (const p of take) {
         const d = readJson(path.join(P.drafts, book.id, `${p.id}.json`), {});
         if (!inFrame.has(p.id)) { unsent.set(p.id, ['out_of_frame', bookOk ? 'the page left the frame since the plan (re-read, edited, withheld)' : 'the book left the frame since the plan (held, busy, hidden)']); continue; }
-        if (!d.text || d.text.replace(/\W/g, '').length < 30) { unsent.set(p.id, ['no_draft', d.error || 'GPU draft under 30 word characters']); continue; }
+        if (!d.text || d.text.replace(/[^\p{L}\p{N}]/gu, '').length < 30) { unsent.set(p.id, ['no_draft', d.error || 'GPU draft under 30 word characters']); continue; }
         drafts._engine ??= d.engine;
         if (d.engine?.name !== drafts._engine?.name) { unsent.set(p.id, ['other', 'draft from another engine than the chunk\'s']); continue; }
         drafts[p.id] = { text: d.text, image_sha256: d.image_sha256 };
@@ -1765,7 +1878,7 @@ async function armcRun(db, P, arg, ledger, tailState, SKIP, FRAME = 'correct', C
       for (const p of take) {
         const pre = unsent.get(p.id);
         const why = pre ? pre[1] : written.has(p.id) ? 'written' : sum.skipped_pages?.[p.id] ?? 'not_read';
-        const k = pre ? pre[0] : why === 'written' ? 'written' : /UNCHANGED/.test(why) ? 'unchanged' : /CONTAIN/.test(why) ? 'contain' : /put back by the diff guard/.test(why) ? 'put_back_all' : /put-back cannot be spliced|put-back changed/.test(why) ? 'put_back_unsafe' : 'other';
+        const k = pre ? pre[0] : notRead(why) ? 'not_read' : why === 'written' ? 'written' : /UNCHANGED/.test(why) ? 'unchanged' : /CONTAIN/.test(why) ? 'contain' : /put back by the diff guard/.test(why) ? 'put_back_all' : /put-back cannot be spliced|put-back changed/.test(why) ? 'put_back_unsafe' : 'other';
         tally[k]++;
         ledgerRow({ page_id: p.id, book_id: book.id, page_number: p.pn, lang: plan.lang, outcome: k, why, run: sum.run ?? null });
         chunkRows.push({ why });
@@ -1787,7 +1900,7 @@ async function armcRun(db, P, arg, ledger, tailState, SKIP, FRAME = 'correct', C
 // ── run --cohort=visible-unread (#7701) ──
 export const FIRST_READ_COHORT = 'visible-unread';
 export const FIRST_READ_LANE = 'agy-first-read-7701';
-export const FIRST_READ_MODEL = 'gemini-3.8-flash-low';
+export const FIRST_READ_MODEL = AGY_BULK_MODEL;   // v3 #1472
 /** The second pass (#7701 arm B, `--correct=deu`): the #7558 correction of the first read, its own ocr.pipeline stamp. */
 export const FIRST_READ_CORRECT_LANE = 'agy-first-read-correct-7701';
 export const FIRST_READ_REASON = '#7701 first-read lane';
@@ -1805,11 +1918,12 @@ export const PRINT_ROUTE_MODELS = Object.freeze([OCR_MODEL_LITE, OCR_MODEL_FLASH
 /** Languages read 4 pages a call (#7522 held quality on German and Latin print; French by the #7701 cheap-routes cell test,
  * 2026-10-29: read@4 24/24 written, 0 wrong text, against read@1's 20/21, 1 wrong text); every other language reads 1. */
 export const FIRST_READ_PER_CALL_LANGUAGES = Object.freeze(['lat', 'deu', 'fra']);
-/** Languages read MORE pages a call than --per-call, when --per-call > 1 (so --per-call=1 still reads one). German 8
- * (#6740 read-surface, Derek 2026-11-01): on 78 German queue books 8 a call beat 4 paired 8-1 at about half the quota a
- * accepted page; neither preregistered rule passed, so it runs as a decision under a router waiver (current.json), and the
- * lane's acceptance k/n is the stop: back to 4 if it falls below live's. Latin stays 4 (8 reads long s as f). */
-export const FIRST_READ_PER_CALL_BY_LANGUAGE = Object.freeze({ deu: 8 });
+/** Languages read MORE pages a call than --per-call, when --per-call > 1 (so --per-call=1 still reads one). Empty since
+ * 2026-12-01 (v3 #1462): German ran 8 a call from 2026-11-01 (#6740) under a router waiver whose stop rule was "back to 4
+ * if the lane's acceptance k/n falls below live's". At 8 it stood 18/22 against @4's 63/68, and the second waiver lapsed
+ * 11-30, so German is back to 4 a call like Latin and French. Latin stays 4 (8 reads long s as f). To raise a language
+ * again, the router table's cell must name that route, or carry a dated waiver. */
+export const FIRST_READ_PER_CALL_BY_LANGUAGE = Object.freeze({});
 /** Pages a call for a first read in `lang` under `--per-call=perCall`. */
 export function firstReadPerCall(lang, perCall) {
   if (!(perCall > 1) || !FIRST_READ_PER_CALL_LANGUAGES.includes(lang)) return 1;
@@ -1817,9 +1931,28 @@ export function firstReadPerCall(lang, perCall) {
 }
 /** The languages read first after books with no OCR (the order before French moved to 4 a call). */
 const FIRST_READ_FIRST_LANGUAGES = Object.freeze(['lat', 'deu']);
-/** Libraries whose held, unread books here are manuscripts and archival hands (census 2026-10-29: Vat.sir., Cod. Pal., Universitätsarchiv). */
-export const MANUSCRIPT_PROVIDERS = Object.freeze(['vatican', 'heidelberg', 'morgan', 'museumsofindia']);
-const MANUSCRIPT_TITLE = /\bmanuscripts?\b|\bMS\.?\s?[A-Z]*\s?\d|\bcodex\b|\bmss?\b|\bcod\.\s|handschrift|\bVat\.\s?[a-z]+\.\s?\d/i;
+/** Libraries whose held, unread books here are manuscripts and archival hands (census 2026-10-29: Vat.sir., Morgan, Museums of India).
+ * Heidelberg was removed (#1407): digi.ub.uni-heidelberg.de hosts both manuscripts (Palatinus, Salem, Heid. Hs.,
+ * Universitätsarchiv, partner Hs. collections) and ~4,400 digitized early prints; heidelbergManuscriptReason separates them. */
+export const MANUSCRIPT_PROVIDERS = Object.freeze(['vatican', 'morgan', 'museumsofindia']);
+// `BSB Clm 27788` / `Cgm`: Munich shelfmarks (Codices latini / germanici monacenses) are manuscripts; seven Clm lecture
+// notes catalogued Greek reached the Greek print first-read set (#1026). `Heid. Hs.` / `Hs. 5664` / `Urkunde` /
+// `Universitätsarchiv Heidelberg` cover Heidelberg's German manuscript & archival charter shelfmarks (#1407).
+const MANUSCRIPT_TITLE = /\bC[lg]m\s?\d|\bmanuscripts?\b|\bMS\.?\s?[A-Z]*\s?\d|\bcodex\b|\bmss?\b|\bcod\.\s|handschrift|\bVat\.\s?[a-z]+\.\s?\d|\bHeid\.\s*Hs\.|\bHs\.?\s*(?:[IVXLCDM]+\s*)?\d|\bUrkunde\b|Universitätsarchiv\s+Heidelberg/i;
+// Heidelberg diglit slugs for manuscript & archival collections (Palatinus, Salem, Heid. Hs., Lehmann, Barth,
+// Universitätsarchiv, music seminar, partner libraries' Hs. collections, Lorsch codices; #1407).
+const HEIDELBERG_MANUSCRIPT_SLUG = /^(?:cpg|cpl|cpgraec|cod|sal(?:vii|viii|ix|x|xi|xii|xiii|xiv)(?:[_\d]|$)|heidhs|heidurk|lehm|barth|uah|d-hems|bav_pal|mzstb_hs|gnm_hs|gnm_merkel_hs|gnm_hk|de-2498-hs|bodleian|bl_or|slub_|mergentheim_)|(?:^|_)hs(?:_|\d)/i;
+const HEIDELBERG_CENTURY_DATE = /\b\d{1,2}\.\s*Jh\.|\b\d{1,2}(?:st|nd|rd|th)\s+cent/i;
+
+function heidelbergManuscriptReason(book) {
+  const url = String(book?.image_source?.iiif_manifest || book?.image_source?.source_url || book?.image_source?.identifier || '');
+  if (/archivum-laureshamense/i.test(url)) return 'manuscript library (heidelberg: archivum-laureshamense)';
+  const slug = (/diglit\/(?:iiif\/)?([^/]+)/i.exec(url)?.[1] || String(book?.image_source?.identifier || '')).toLowerCase();
+  if (slug && HEIDELBERG_MANUSCRIPT_SLUG.test(slug)) return `manuscript shelfmark (heidelberg: ${slug})`;
+  const pub = String(book?.published || '');
+  if (HEIDELBERG_CENTURY_DATE.test(pub)) return `manuscript date (heidelberg: ${pub})`;
+  return null;
+}
 
 /** The book's first language code, ISO 639-3 (`Latin` and `la` alike → 'lat'), or null. */
 export const firstReadLanguage = (book) => toLanguageCodes(book?.language).codes[0] ?? null;
@@ -1829,8 +1962,32 @@ export function manuscriptReason(book) {
   const provider = String(book?.image_source?.provider || '').toLowerCase();
   if (MANUSCRIPT_PROVIDERS.includes(provider)) return `manuscript library (${provider})`;
   if (MANUSCRIPT_TITLE.test(String(book?.title || ''))) return 'manuscript by title';
+  if (provider === 'heidelberg') {
+    const heid = heidelbergManuscriptReason(book);
+    if (heid) return heid;
+  }
   const year = /\b(\d{4})\b/.exec(String(book?.published || ''))?.[1];
   if (year && +year < 1450) return `published ${year}: before print`;
+  return null;
+}
+
+/**
+ * Greek print the first-read and finish lanes may read (#1026): published 1450 or later (print era; undated books
+ * still stay out because they cannot be placed). On 2026-12-03 Derek adopted Option A (2026-12-03-greek-print-hydrogen-1026.md):
+ * Gemini 4 Hydrogen low (1 page/call) + scripts/batch/greek-diplomatic-instruction.txt cuts pre-1600 Greek corrected CER
+ * in half (1.91% vs 4.36% median, excess upper 0.0094, 0 invented lines) and clears 1600on (2.03%, excess upper 0.0040),
+ * opening greek-print-pre1600/print (1.16M HOLD pages) alongside greek-print-1600on/print.
+ */
+export const GREEK_FIRST_READ_FROM_YEAR = 1450;
+export const GREEK_DIPLOMATIC_INSTRUCTION = path.join(HERE, 'greek-diplomatic-instruction.txt');
+export function greekInstructionArgs(book) {
+  return firstReadLanguage(book) === 'grc' ? [`--instruction-file=${GREEK_DIPLOMATIC_INSTRUCTION}`] : [];
+}
+export function greekPeriodReason(book) {
+  if (firstReadLanguage(book) !== 'grc') return null;
+  const year = /\b(\d{4})\b/.exec(String(book?.published || ''))?.[1];
+  if (!year) return 'Greek with no year: no CER cell (#1026)';
+  if (+year < GREEK_FIRST_READ_FROM_YEAR) return `Greek before ${GREEK_FIRST_READ_FROM_YEAR}: before print (#1026)`;
   return null;
 }
 
@@ -1849,6 +2006,8 @@ export function firstReadSkip(book, { languages = null } = {}) {
   const { model } = ocrLaneForBook(book);
   if (!PRINT_ROUTE_MODELS.includes(model)) return `route ${model}: not a print route`;
   if (languages && !languages.includes(firstReadLanguage(book))) return 'language not in --languages';
+  const greek = greekPeriodReason(book);
+  if (greek) return greek;
   return null;
 }
 
@@ -1867,29 +2026,73 @@ export const FIRST_READ_BOOKS = Object.freeze({
 /**
  * FINISH COHORT (#8482): `run --cohort=finish` is the first read above on the books closest to done: visible, not an
  * English original, >= FINISH_MIN_SHARE of their translatable pages translated and not complete (isFinishBook), idle
- * and unheld or held for the CLI translation lane, never pipeline_auto.held, with unread pages. finishReadSkip's book
- * rules are firstReadSkip's without the hold rule. Order: the priority queue's ranks (v3#461), else byFinishFirst. Same reader, writer (--first-read-only
- * --print-only), lane stamp and guards; its own --out (ledger, claims). A finish book is not held, so nothing here
- * changes a hold; the CLI translation lane (cli-translate-lane.mjs finish) translates what this writes.
+ * and unheld, held for the CLI translation lane, or held "published as scans" (FIRST_READ_HOLDS, below), never
+ * pipeline_auto.held, with unread pages. finishReadSkip's book rules are firstReadSkip's with the hold rule widened.
+ * Order: the priority queue's ranks (v3#461), else byFinishFirst. Same reader, writer (--first-read-only --print-only),
+ * lane stamp and guards; its own --out (ledger), the claims of every first-read cohort on the box (firstReadClaimsDir).
+ * Nothing here changes a hold; the CLI translation lane (cli-translate-lane.mjs finish, and --frame=first-read for the
+ * held books) translates what this writes.
+ *
+ * HELD FINISH BOOKS (#378). The priority queue puts a book held under FIRST_READ_HOLDS in tier 1 when it is 80%+ in
+ * English (those holds are served by the lanes: priority-queue.mjs blockingHold), but this selector took only unheld
+ * books, and the visible-unread cohort that reads held books runs Latin only. Measured 2026-12-02: 6,550 unread pages
+ * in 1,762 tier-1 books (German 4,201, Latin 1,640, French 709) were read by no lane. They are read here now, under
+ * the same rules as the visible-unread cohort (firstReadSkip), and the hold stays.
  */
 export const FINISH_READ_COHORT = 'finish';
+/**
+ * The claims folder of every first-read cohort on a box: the lane folders' parent (/root/jobs/cli-ocr-first and
+ * /root/jobs/cli-ocr-finish on gex45 share /root/jobs/cli-ocr-first-read-claims). Each cohort kept its own folder
+ * beside its ledger, which was enough while their books never met; since the finish cohort reads held finish books
+ * too (#378), the Latin ones are also in the visible-unread frame, in the same queue order, so both would claim and
+ * read the same book at once (the writer's --first-read-only keeps the second read out, after its quota is spent).
+ */
+export const firstReadClaimsDir = (ledger) => path.join(path.dirname(path.dirname(path.resolve(ledger))), 'cli-ocr-first-read-claims');
 export const FINISH_READ_BOOKS = Object.freeze({
   visible: true, pages_count: { $gt: 0 }, 'translation_state.english_original': { $ne: true },
   'translation_state.rung': { $in: ['transcribing', 'translating', 'readable'] }, 'pipeline_auto.held': { $ne: true }, ...NOT_UNSPLIT_SPREAD,
   $expr: { $lt: [{ $ifNull: ['$pages_ocr', 0] }, '$pages_count'] },
-  $or: [{ 'pipeline_auto.status': { $in: IDLE_STATUSES }, 'pipeline_auto.hold': { $exists: false } }, { 'pipeline_auto.status': HOLD_STATUS, 'pipeline_auto.hold.reason': CLI_TRANSLATE_HOLD.reason }],
+  $or: [
+    { 'pipeline_auto.status': { $in: IDLE_STATUSES }, 'pipeline_auto.hold': { $exists: false } },
+    { 'pipeline_auto.status': HOLD_STATUS, 'pipeline_auto.hold.reason': { $in: [CLI_TRANSLATE_HOLD.reason, ...FIRST_READ_HOLDS] } },
+  ],
 });
-/** Why the finish cohort does not read this book, or null (firstReadSkip without its hold rule). */
+/** Pure twin of FINISH_READ_BOOKS' hold clause: null when the finish cohort may read the book, else why not. */
+export function finishReadHoldReason(book) {
+  const pa = book?.pipeline_auto ?? {};
+  if (pa.status === HOLD_STATUS) {
+    const r = pa.hold?.reason;
+    return r === CLI_TRANSLATE_HOLD.reason || FIRST_READ_HOLDS.includes(r) ? null : `other hold (${r ?? 'no reason'})`;
+  }
+  if (pa.hold) return `hold marker on a ${pa.status ?? 'statusless'} book`;
+  return IDLE_STATUSES.includes(pa.status) ? null : `pipeline status ${pa.status ?? 'none'}`;
+}
+/** Why the finish cohort does not read this book, or null (firstReadSkip with the hold rule above). */
 export function finishReadSkip(book, { languages = null } = {}) {
   if (!book?.visible || !(book.pages_count > 0)) return 'not visible';
   if (book.pipeline_auto?.held === true) return 'pipeline_auto.held';
+  const hold = finishReadHoldReason(book);
+  if (hold) return hold;
   if (!isFinishBook(book)) return `under ${100 * FINISH_MIN_SHARE}% translated, or complete`;
   if (isUnsplitSpread(book)) return 'unsplit spread (needs_splitting)';
   if (manuscriptReason(book)) return 'manuscript';
   const { model } = ocrLaneForBook(book);
   if (!PRINT_ROUTE_MODELS.includes(model)) return `route ${model}: not a print route`;
   if (languages && !languages.includes(firstReadLanguage(book))) return 'language not in --languages';
+  const greek = greekPeriodReason(book);
+  if (greek) return greek;
   return null;
+}
+/**
+ * The books a `run --cohort` run reads, in order: the cohort's rows minus --book, the books ledgered as skipped, the
+ * cohort's skip rules and, with --shard=K/N, every book outside shard K (#70: a run on another box takes the other
+ * shard, so no book is in two boxes' queues; claims and ledgers are one box's).
+ */
+export function firstReadFrame(rows, { finish = false, languages = null, only = null, skippedBooks = new Set(), shard = null } = {}) {
+  return rows
+    .filter((b) => (!only || only.has(b.id)) && !skippedBooks.has(b.id) && (!shard || bookShard(b.id, shard.n) === shard.k)
+      && !(finish ? finishReadSkip : firstReadSkip)(b, { languages }))
+    .sort(finish ? byFinishFirst : byFirstReadOrder);
 }
 const FIRST_READ_PROJECTION = { id: 1, title: 1, language: 1, published: 1, visible: 1, pages_count: 1, pages_ocr: 1, processing_priority: 1, image_source: 1, needs_splitting: 1, split_completed: 1, translation_state: 1, 'pipeline_auto.status': 1, 'pipeline_auto.hold': 1, 'pipeline_auto.held': 1, 'pipeline_auto.split_checked': 1, 'archive_metadata.jp2_offset_repaired': 1, 'archive_metadata.jp2_offset_post_verdict': 1 };
 
@@ -1967,13 +2170,15 @@ async function firstReadMain(mode, arg) {
     await client.close(); return;
   }
 
-  const books = (await db.collection('books').find(FINISH ? FINISH_READ_BOOKS : FIRST_READ_BOOKS, { projection: FIRST_READ_PROJECTION }).toArray())
-    .filter((b) => (!ONLY || ONLY.has(b.id)) && !skippedBooks.has(b.id) && !(FINISH ? finishReadSkip : firstReadSkip)(b, { languages: LANGS }))
-    .sort(FINISH ? byFinishFirst : byFirstReadOrder);
-  if (FINISH) {
-    // The finish cohort takes books in the priority queue's order (v3#461); without a fresh ranks document it keeps
-    // byFinishFirst, and the log says which.
-    const q = queueRankOrder(await readQueueRanks(db), byFinishFirst);
+  let SHARD;
+  try { SHARD = parseShard(arg('shard')); } catch (e) { console.error(e.message); await client.close(); process.exit(2); }
+  const books = firstReadFrame(await db.collection('books').find(FINISH ? FINISH_READ_BOOKS : FIRST_READ_BOOKS, { projection: FIRST_READ_PROJECTION }).toArray(),
+    { finish: FINISH, languages: LANGS, only: ONLY, skippedBooks, shard: SHARD });
+  {
+    // Both cohorts take books in the priority queue's order (v3#461; the first-read cohort since #1054, whose 4,934
+    // held preview stubs sat behind ~3.8M no-OCR Latin pages in byFirstReadOrder). Without a fresh ranks document each
+    // keeps its own order (byFinishFirst / byFirstReadOrder, already applied by firstReadFrame), and the log says which.
+    const q = queueRankOrder(await readQueueRanks(db), FINISH ? byFinishFirst : byFirstReadOrder);
     if (q.order) books.sort(q.order);
     console.log(`${q.note}${q.order ? `; ${books.filter((b) => q.rank.has(b.id)).length} of ${books.length} books ranked` : ''}`);
   }
@@ -1991,7 +2196,7 @@ async function firstReadMain(mode, arg) {
   } else if (HOME && !fs.existsSync(HOME)) { console.error(`--agy-home: ${HOME} does not exist`); await client.close(); process.exit(2); }
   const POOL = poolName({ home: HOME });
   const CHILD_ENV = agyEnv(HOME, process.env, { AGY_JOB: 'cli-ocr-first-read-7701' });
-  const CLAIMS_DIR = path.join(path.dirname(LEDGER), 'claims-first-read');
+  const CLAIMS_DIR = firstReadClaimsDir(LEDGER);
   const ME = { pid: process.pid, pool: POOL, lane: FIRST_READ_LANE };
   const held = new Set();
   process.on('exit', () => { for (const id of held) releaseBookClaim(CLAIMS_DIR, id); });
@@ -2004,9 +2209,9 @@ async function firstReadMain(mode, arg) {
     const r = spawnSync(process.execPath, [path.join(HERE, '../eval/flash-reread-5924/fc-prompt.mjs'), TPL], { stdio: 'inherit', env: process.env });
     if (r.status !== 0) { console.error('fc-prompt.mjs refused: the correction template could not be built; nothing read'); await client.close(); process.exit(1); }
   }
-  console.log(`run --cohort=${COHORT}: pool ${POOL}; ${books.length} books in frame${LANGS ? ` (${LANGS.join(',')})` : ''}, up to ${MAX} pages${Number.isFinite(MAX_BOOKS) ? ` in ${MAX_BOOKS} books` : ''}, ${CONCURRENCY} book(s) at a time, ${CHUNK} pages a chunk, ${FIRST_READ_PER_CALL_LANGUAGES.map((l) => `${l} ${firstReadPerCall(l, PER_CALL)}`).join(', ')} a call${Number.isFinite(DEADLINE) ? `, no new chunk after ${new Date(DEADLINE).toISOString()}` : ''}`);
+  console.log(`run --cohort=${COHORT}: pool ${POOL}; ${books.length} books in frame${LANGS ? ` (${LANGS.join(',')})` : ''}${SHARD ? ` (shard ${SHARD.k}/${SHARD.n})` : ''}, up to ${MAX} pages${Number.isFinite(MAX_BOOKS) ? ` in ${MAX_BOOKS} books` : ''}, ${CONCURRENCY} book(s) at a time, ${CHUNK} pages a chunk, ${FIRST_READ_PER_CALL_LANGUAGES.map((l) => `${l} ${firstReadPerCall(l, PER_CALL)}`).join(', ')} a call${Number.isFinite(DEADLINE) ? `, no new chunk after ${new Date(DEADLINE).toISOString()}` : ''}`);
   let budget = MAX, stop = null, bi = 0, booksTaken = 0;
-  const tally = { written: 0, handwritten: 0, has_ocr_now: 0, failed: 0, other: 0, books: 0, books_skipped_handwritten: 0, spread_wait: 0, corrected: 0, correct_unchanged: 0, correct_other: 0, image_set_refused: 0, image_set_wait: 0, image_set_later: 0, released: 0 };
+  const tally = { written: 0, handwritten: 0, has_ocr_now: 0, failed: 0, not_read: 0, other: 0, books: 0, books_skipped_handwritten: 0, spread_wait: 0, corrected: 0, correct_unchanged: 0, correct_other: 0, image_set_refused: 0, image_set_wait: 0, image_set_later: 0, released: 0 };
   const rungs = rungTracker(db);
 
   // IMAGE-SET GATE, LANE SIDE (v3#466; scripts/lib/image-set-gate.mjs). The reader refuses a book whose stored images sit
@@ -2052,6 +2257,15 @@ async function firstReadMain(mode, arg) {
   const shiftProne = new Set();
   const unrepaired = books.filter((b) => !imageSetRepaired(b)).map((b) => b.id);
   for (let i = 0; i < unrepaired.length; i += 1000) for (const id of await db.collection('pages').distinct('book_id', shiftPronePageMatch(unrepaired.slice(i, i + 1000)))) shiftProne.add(id);
+  // A source whose stop is latched (e-rara after two 403/429 in a row, scripts/lib/erara-fetch.mjs, v3#466): its books
+  // that need a check wait (`later`) instead of being checked or read unchecked. Asked once here; a stop that latches
+  // part-way through the run comes back from the check itself as a `stopped` verdict and is handled the same way.
+  const stopped = stoppedWriters();
+  const sourceStopped = new Set();
+  if (stopped.length) {
+    for (let i = 0; i < unrepaired.length; i += 1000) for (const id of await db.collection('pages').distinct('book_id', shiftPronePageMatch(unrepaired.slice(i, i + 1000), stopped))) sourceStopped.add(id);
+    console.log(`image-set gate: the source stop is latched for ${stopped.join(', ')}: ${sourceStopped.size} book(s) in frame wait for a run after it lifts`);
+  }
   let gateChecks = 0;
   /** The gate's verdict for a book, kept in the file the reader reads (DIR/<book>/image-set.json), so it is fetched once a day. */
   const laneImageSet = async (b) => {
@@ -2075,7 +2289,7 @@ async function firstReadMain(mode, arg) {
       if (booksTaken >= MAX_BOOKS) return null;
       const b = books[bi++];
       // A book the reader refused is the gate's business even when the three-row sample did not name it.
-      const step = imageSetLaneStep({ shiftProne: shiftProne.has(b.id) || !!imageSetReadRefusal(imageSets.get(b.id)), book: b, known: imageSets.get(b.id), checksLeft: GATE_CHECKS - gateChecks });
+      const step = imageSetLaneStep({ shiftProne: shiftProne.has(b.id) || !!imageSetReadRefusal(imageSets.get(b.id)), book: b, known: imageSets.get(b.id), checksLeft: GATE_CHECKS - gateChecks, stopped: sourceStopped.has(b.id) });
       if (step === 'wait') { tally.image_set_wait++; continue; }
       if (step === 'later') { tally.image_set_later++; continue; }
       if (!claimBook(CLAIMS_DIR, b.id, ME)) continue;  // another live run is on this book
@@ -2084,6 +2298,11 @@ async function firstReadMain(mode, arg) {
         gateChecks++;   // before the await, so two workers never both take the last check
         const v = await laneImageSet(b);
         if (imageSetReadRefusal(v)) { refuseBook(b, v); releaseBookClaim(CLAIMS_DIR, b.id); held.delete(b.id); continue; }
+        if (imageSetWaitReason(v)) {   // the stop latched since the run began: the book waits, its check is not counted
+          gateChecks--; sourceStopped.add(b.id); tally.image_set_later++;
+          console.log(`${b.id} not drawn: ${imageSetWaitReason(v)}`);
+          releaseBookClaim(CLAIMS_DIR, b.id); held.delete(b.id); continue;
+        }
         noteImageSet(b.id, v);
       }
       ledgerTail(LEDGER, ledger, tailState);
@@ -2120,25 +2339,41 @@ async function firstReadMain(mode, arg) {
       await rungs.before(book.id);
       console.log(`\n${tag}${book.id} ${String(book.title || '').slice(0, 40)} (${book.language}, ${book.pages_ocr ?? 0}/${book.pages_count} read, ${FINISH ? `${Math.floor(100 * translatedShare(book))}% translated` : `hold ${book.pipeline_auto.hold.reason}`}): ${take.length} of ${c.open.length} pages, ${perCall}/call; pool ${POOL} weekly ${(100 * q.weekly).toFixed(1)}% (line ${(100 * q.line).toFixed(1)}%), 5h ${(100 * q.five_h).toFixed(1)}%`);
       const read = await run([path.join(HERE, 'cli-ocr.mjs'), 'read', `--page-ids-file=${ids}`, `--out=${dir}`, `--model=${FIRST_READ_MODEL}`, `--job=${job}`, '--stop-on-quota',
-        ...(perCall > 1 ? [`--per-call=${perCall}`] : [])], tag, CHILD_ENV);
+        ...(perCall > 1 ? [`--per-call=${perCall}`] : []), ...greekInstructionArgs(book)], tag, CHILD_ENV);
       if (read === 3) { release(); stop ??= 'quota'; console.log(`${tag}quota reached: stopping; the next run resumes`); break; }
       if (read !== 0) { release(); console.log(`${tag}  reader exited ${read}: chunk skipped this run`); continue; }
       // The reader's own gate refused a book the lane let through (not in the three-row sample, or a kept verdict that
       // no longer holds): nothing was read, so the pages go back to the budget and stay out of the ledger.
       let readerSet = null;
       try { readerSet = JSON.parse(fs.readFileSync(path.join(dir, 'image-set.json'), 'utf8'))[book.id]; } catch { /* the reader kept no verdict */ }
-      if (imageSetReadRefusal(readerSet)) {
+      if (imageSetReadRefusal(readerSet) || imageSetWaitReason(readerSet)) {
         budget += take.length; tally.books--; booksTaken--;   // the book cost nothing: not the page budget, not a --max-books place
         if (stop === 'page budget spent') stop = null;       // another worker stopped on the pages this one just gave back
+        if (imageSetWaitReason(readerSet)) {   // the reader could not check it (source stop latched): unread, unledgered, later
+          sourceStopped.add(book.id); tally.image_set_later++;
+          console.log(`${tag}  not read: ${imageSetWaitReason(readerSet)}`);
+          release(); continue;
+        }
         // A book repaired since the reader kept that verdict today: drop the kept verdict, so the next run samples the
         // new images. Without this the reader answers from its day file until midnight.
         if (imageSetRepaired(book)) { fs.rmSync(path.join(dir, 'image-set.json'), { force: true }); console.log(`${tag}  the reader refused from a verdict kept before the repair: verdict dropped, read on the next run`); }
         else refuseBook(book, readerSet, tag);
         release(); continue;
       }
-      const reason = `${FIRST_READ_REASON}: ${FINISH ? `finish cohort (#8482): visible book ${Math.floor(100 * translatedShare(book))}% translated` : `visible book held ${book.pipeline_auto.hold.reason} (the hold stays)`}, routed ${routed}, first read by ${FIRST_READ_MODEL} through agy${perCall > 1 ? `, ${perCall} pages a call (#7522)` : ''}`;
+      // PRODUCTION PAIRS (v3 #1381, scripts/lib/production-pairs.mjs; off unless production-pairs.json enables it): the
+      // chunk's seeded paired pages are read again by the cell's admitted challenger, kept and never applied here, and
+      // the live apply below stamps the same pages (engine.run.experiment). Any failure leaves the chunk as it was.
+      // The pairs are drawn from c.open, the book's unread pages this lane will read, never the whole book: pages that
+      // already had text were drawn and read by neither arm, so no pair got its live stamp (#1381, 2026-12-01).
+      const servedList = servedByFirstRead({ languages: [firstReadLanguage(book)], correct: CORRECT_LANGS, perCall: PER_CALL, perCallLanguages: FIRST_READ_PER_CALL_LANGUAGES, perCallByLanguage: FIRST_READ_PER_CALL_BY_LANGUAGE });
+      const bookYear = Number(/\b(\d{4})\b/.exec(String(book?.published || ''))?.[1] ?? NaN);
+      const served = (firstReadLanguage(book) === 'grc' && bookYear < 1600
+        ? servedList.find((s) => s.cell.startsWith('greek-print-pre1600'))
+        : servedList[0]) ?? servedList[0];
+      const pair = await pairChunk({ db, fn: 'ocr', book, ctx: { cell: served?.cell, live: served?.route }, chunkIds: take.map((p) => p.id), root: path.resolve(HERE, '../..'), dir, job, apply: APPLY, env: CHILD_ENV, spawn: (argv, env) => run(argv, tag, env), log: (m) => console.log(`${tag}${m}`), pagesOf: async () => c.open });
+      const reason = `${FIRST_READ_REASON}: ${FINISH ? `finish cohort (#8482): visible book ${Math.floor(100 * translatedShare(book))}% translated${book.pipeline_auto?.hold?.reason ? `, held ${book.pipeline_auto.hold.reason} (the hold stays, #378)` : ''}` : `visible book held ${book.pipeline_auto.hold.reason} (the hold stays)`}, routed ${routed}, first read by ${FIRST_READ_MODEL} through agy${perCall > 1 ? `, ${perCall} pages a call (#7522)` : ''}`;
       const t0 = Date.now();
-      const applied = await run([path.join(HERE, 'cli-ocr.mjs'), 'apply', `--out=${dir}`, `--only=${ids}`, `--reason=${reason}`, `--lane=${FIRST_READ_LANE}`, '--first-read-only', '--print-only', ...(APPLY ? ['--apply'] : [])], tag, CHILD_ENV);
+      const applied = await run([path.join(HERE, 'cli-ocr.mjs'), 'apply', `--out=${dir}`, `--only=${ids}`, `--reason=${reason}`, `--lane=${FIRST_READ_LANE}`, '--first-read-only', '--print-only', ...(APPLY ? ['--apply'] : [])], tag, pair.env);
       if (!APPLY || applied !== 0) { release(); continue; }
       const summaryFile = fs.readdirSync(dir).filter((f) => /^apply-summary-(?!dry|refused).*\.json$/.test(f)).map((f) => path.join(dir, f)).filter((f) => fs.statSync(f).mtimeMs >= t0).sort().pop();
       const sum = summaryFile ? JSON.parse(fs.readFileSync(summaryFile, 'utf8')) : {};
@@ -2147,9 +2382,9 @@ async function firstReadMain(mode, arg) {
       let hand = 0;
       for (const p of take) {
         const why = written.has(p.id) ? 'written' : sum.skipped_pages?.[p.id] ?? 'not_read';
-        const k = why === 'written' ? 'written' : /--print-only/.test(why) ? 'handwritten' : /has OCR now/.test(why) ? 'has_ocr_now' : /cli exit|empty read|refus|wrapper|not_read/.test(why) ? 'failed' : 'other';
+        const k = ledgerOutcome(why, why === 'written' ? 'written' : /--print-only/.test(why) ? 'handwritten' : /has OCR now/.test(why) ? 'has_ocr_now' : /cli exit|empty read|refus|wrapper|not_read/.test(why) ? 'failed' : 'other');
         if (k === 'handwritten') hand++;
-        tally[k]++;
+        tally[k] = (tally[k] ?? 0) + 1;
         fs.appendFileSync(LEDGER, JSON.stringify({ page_id: p.id, book_id: book.id, page_number: p.page_number, outcome: k, why, run: sum.run ?? null, pool: POOL, at: new Date().toISOString() }) + '\n');
         ledger.add(p.id);
       }
@@ -2167,7 +2402,8 @@ async function firstReadMain(mode, arg) {
         if (cread === 0) {
           const t1 = Date.now();
           const creason = `${FIRST_READ_CORRECT_REASON}: the first read (${FIRST_READ_LANE}) corrected by ${FIRST_READ_MODEL} through agy with the image (the #7558 template; #7701 arm B, the router's pick for ${firstReadLanguage(book)})`;
-          const capplied = await run([path.join(HERE, 'cli-ocr.mjs'), 'apply', `--out=${cdir}`, `--only=${cids}`, `--reason=${creason}`, ...(APPLY ? ['--apply'] : [])], tag, CHILD_ENV);
+          // The correction is the live route's second stage: a paired page it rewrites keeps the live arm's stamp (pair.env).
+          const capplied = await run([path.join(HERE, 'cli-ocr.mjs'), 'apply', `--out=${cdir}`, `--only=${cids}`, `--reason=${creason}`, ...(APPLY ? ['--apply'] : [])], tag, pair.env);
           const cf = capplied === 0 && APPLY ? fs.readdirSync(cdir).filter((f) => /^apply-summary-(?!dry|refused).*\.json$/.test(f)).map((f) => path.join(cdir, f)).filter((f) => fs.statSync(f).mtimeMs >= t1).sort().pop() : null;
           const cs = cf ? JSON.parse(fs.readFileSync(cf, 'utf8')) : {};
           for (const id of written) { const w = (cs.written_page_ids || []).includes(id) ? 'corrected' : /UNCHANGED/.test(cs.skipped_pages?.[id] ?? '') ? 'correct_unchanged' : 'correct_other'; tally[w]++; }
@@ -2271,8 +2507,12 @@ async function main() {
     const ids = path.join(dir, 'page-ids.json');
     fs.writeFileSync(ids, JSON.stringify(take.map((p) => p.id)));
     console.log(`\n${tag}${label}: ${take.length} of ${r.open.length} pages on ${cliModel} (routed ${lane.model}), ${perCall}/call`);
+    // Whatever the outcome, the page-image copies go when this book's turn ends: a page read again is fetched again.
+    try { await readAndApply({ book, lane, cliModel, tag, take, perCall, dir, ids }); } finally { dropPageImages(dir); }
+  };
+  const readAndApply = async ({ book, lane, cliModel, tag, take, perCall, dir, ids }) => {
     const read = await run([path.join(HERE, 'cli-ocr.mjs'), 'read', `--page-ids-file=${ids}`, `--out=${dir}`, `--model=${cliModel}`, `--job=${job}`, '--stop-on-quota',
-      ...(perCall > 1 ? [`--per-call=${perCall}`] : []), ...(VARIANT ? [`--prompt-variant=${VARIANT}`] : [])], tag);
+      ...(perCall > 1 ? [`--per-call=${perCall}`] : []), ...(VARIANT ? [`--prompt-variant=${VARIANT}`] : []), ...greekInstructionArgs(book)], tag);
     if (read === 3) { stop ??= 'quota'; console.log(`${tag}quota reached: stopping; the next run resumes`); return; }
     if (read !== 0) { console.log(`${tag}  reader exited ${read}: book skipped this run`); return; }
     const reason = `#7089 CLI OCR lane: routed ${lane.model}, read by ${cliModel} through agy (agy offers no 3 Flash)${perCall > 1 ? `, ${perCall} pages a call (#7558)` : ''}`;
@@ -2290,14 +2530,27 @@ async function main() {
     if (remaining === 0) console.log(`${tag}  released: ${JSON.stringify(await releaseBook(db, book.id, { note: 'every unread page read by the CLI OCR lane (#7089)', source: 'cli-ocr-lane' }))}`);
   };
   const queue = [...toRead];
+  // A HIDDEN book reads only on spare quota (v3 #95, Derek 2026-11-21: the printed Sanskrit books "queue for agy reading
+  // when quota allows"; 2026-11-17 "too much agy on OCR"): before each hidden book, the weekly straight line and the
+  // 5-hour floor (quotaFloor, yielding to the finish queue). Under it, the hidden books wait for the next run and the
+  // visible ones still read until agy itself answers with a quota reply, as before.
+  let hiddenWait = null;
+  const hiddenMayRead = () => {
+    if (hiddenWait) return false;
+    const q = quotaFloor(readQuota(process.env.AGY_HOME || ''), { yieldToFinish: true });
+    if (!q.ok) { hiddenWait = q.why; console.log(`hidden books wait for the next run: ${q.why}`); }
+    return q.ok;
+  };
   await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
     while (queue.length && !stop) {
       if (budget <= 0) { stop ??= 'page budget spent'; break; }
       if (Date.now() >= DEADLINE) { stop ??= 'deadline'; break; }
-      await readBook(queue.shift());
+      const next = queue.shift();
+      if (!next.book.visible && !hiddenMayRead()) continue;
+      await readBook(next);
     }
   }));
-  console.log(`\nrun ended: ${stop ?? 'queue empty'}; ${MAX - budget} page(s) taken, ${queue.length} book(s) left for the next run`);
+  console.log(`\nrun ended: ${stop ?? 'queue empty'}; ${MAX - budget} page(s) taken, ${queue.length} book(s) left for the next run${hiddenWait ? `; hidden books waited (${hiddenWait})` : ''}`);
   await client.close();
 }
 

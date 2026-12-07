@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse, after } from 'next/server';
 import { readUtm } from '@/lib/email-utm';
 import { getDb } from '@/lib/mongodb';
-import { clientIpFromHeaders } from '@/lib/analytics-ingest';
-import { classifyTraffic, type TrafficClass } from '@/lib/traffic-classification';
+import { classifyHeaders, verdictFields } from '@/lib/analytics-ingest';
+import type { TrafficClass } from '@/lib/traffic-classification';
 import { clientCountry } from '@/lib/client-ip';
+import { cleanViewportClass, primaryLanguage, uaSummary } from '@/lib/ua-summary';
 
 const SITE_HOST = 'sourcelibrary.org';
 
@@ -113,31 +114,26 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     // Support both formats: { path, referrer, userAgent } and { event, properties: { path, referrer, userAgent } }
-    const { path, referrer, userAgent, search } = body.properties || body;
+    const { path, referrer, userAgent, search, wd, vw } = body.properties || body;
 
     // Use server-side UA header as authoritative (client can be spoofed)
     const serverUA = request.headers.get('user-agent');
     const effectiveUA = serverUA || userAgent;
     const host = resolveHost(request);
 
-    // Cloudflare bot-management signals (we're behind CF).
-    const cfVerifiedBot = request.headers.get('cf-verified-bot') === 'true';
-    const cfThreat = parseInt(request.headers.get('cf-threat-score') || '', 10);
-
-    // Shared with /api/analytics/track so both pageview and event streams key
-    // on the same address. Reads cf-connecting-ip first — see the note on
-    // clientIpFromHeaders for why the previous header order recorded Cloudflare
-    // edge nodes instead of readers.
-    const ip = clientIpFromHeaders(request.headers);
-
+    // One verdict for every analytics writer (#850): the user-agent patterns,
+    // Cloudflare's bot signals, our own tools, forged Chrome hints, and a browser
+    // that says it is driven by an automation tool (`wd`, sent by PageTracker).
+    // The pageview cap below stays this route's own: it also asks whether one
+    // address wore more than one user agent, which the shared event cap does not.
+    const first = classifyHeaders(request.headers, { rateCapped: false, webdriver: wd === true });
+    const ip = first.ip;
     // Spoofed-UA scrapers that pass the UA check are caught by the per-IP cap.
     const rateCapped = exceedsIpCap(ip, effectiveUA || '');
-
-    const cls = classifyTraffic(effectiveUA, {
-      verifiedBot: cfVerifiedBot,
-      threatScore: Number.isFinite(cfThreat) ? cfThreat : undefined,
-      rateCapped,
-    });
+    const classified = rateCapped
+      ? classifyHeaders(request.headers, { rateCapped: true, webdriver: wd === true })
+      : first;
+    const cls = classified.cls;
 
     // Non-human traffic: record the compact class counter only, no pageview.
     if (cls !== 'human') {
@@ -177,9 +173,19 @@ export async function POST(request: NextRequest) {
     const chPlatform = request.headers.get('sec-ch-ua-platform')?.slice(0, 40) ?? null;
     // Newsletter campaign tags; absent on most rows (see src/lib/email-utm.ts).
     const utm = readUtm(typeof search === 'string' ? search.slice(0, 500) : null);
+    // Countable summaries (#850), so a report need not read the user-agent string:
+    // the reader's first language (primary subtag only), the width class of the
+    // window as the page sent it, and the device, browser family and system.
+    const lang = primaryLanguage(request.headers.get('accept-language'));
+    const viewport = cleanViewportClass(vw);
+    const summary = uaSummary(effectiveUA);
 
+    const headers = request.headers;
     deferDbWrite(async () => {
       const db = await getDb();
+      // traffic_class is always 'human' here (other classes are counted above and
+      // not stored); it is written so one filter works on pageviews and events alike.
+      const verdict = await verdictFields(headers, classified);
       await Promise.all([
         db.collection('analytics_pageviews').insertOne({
           path,
@@ -191,6 +197,10 @@ export async function POST(request: NextRequest) {
           ch_platform: chPlatform,
           timestamp: new Date(),
           ip,
+          ...summary,
+          lang,
+          ...(viewport ? { vw: viewport } : {}),
+          ...verdict,
           ...(utm ? { utm } : {}),
         }),
         recordClass(db, host, 'human'),

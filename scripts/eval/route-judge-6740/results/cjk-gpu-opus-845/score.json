@@ -1,0 +1,309 @@
+{
+ "judge": "opus",
+ "cells": {
+  "kor": {
+   "routes": {
+    "base-p": {
+     "n": 23,
+     "books": 23,
+     "accept": "16/23",
+     "wrong_text_pages": "4/23",
+     "invented_pages": "1/23",
+     "classes_k_of_n": {
+      "O6": "10/23",
+      "O12": "7/23",
+      "O11": "3/23",
+      "E2": "2/23",
+      "O7": "2/23",
+      "O10": "2/23",
+      "O17": "1/23",
+      "O5": "1/23",
+      "O1": "1/23",
+      "O14": "1/23",
+      "I4": "1/23",
+      "D1": "1/23",
+      "O16": "1/23"
+     },
+     "no_read": 1,
+     "p_hold": 0.089,
+     "p_invented_over_2pct": 0.821,
+     "gate": "HOLD"
+    },
+    "p-agy": {
+     "n": 23,
+     "books": 23,
+     "accept": "12/23",
+     "wrong_text_pages": "8/23",
+     "invented_pages": "2/23",
+     "classes_k_of_n": {
+      "O6": "10/23",
+      "O12": "7/23",
+      "O11": "4/23",
+      "O5": "3/23",
+      "O7": "2/23",
+      "O1": "2/23",
+      "O8": "2/23",
+      "O10": "1/23",
+      "O4": "1/23",
+      "E2": "1/23",
+      "O14": "1/23",
+      "O16": "1/23"
+     },
+     "no_read": 1,
+     "p_hold": 0.001,
+     "p_invented_over_2pct": 0.97,
+     "gate": "HOLD (blocked: invented)"
+    },
+    "p-opus": {
+     "n": 23,
+     "books": 23,
+     "accept": "17/23",
+     "wrong_text_pages": "6/23",
+     "invented_pages": "0/23",
+     "classes_k_of_n": {
+      "O6": "7/23",
+      "O16": "3/23",
+      "O5": "2/23",
+      "O11": "2/23",
+      "O12": "1/23",
+      "O7": "1/23",
+      "O14": "1/23",
+      "E2": "1/23"
+     },
+     "no_read": 1,
+     "p_hold": 0.189,
+     "p_invented_over_2pct": 0.332,
+     "gate": "HOLD"
+    }
+   },
+   "controls": {
+    "base-p": {
+     "wrong_page_rejected": "1/1",
+     "plants_caught": "2/2",
+     "repeat_flips": "1/2"
+    },
+    "p-agy": {
+     "wrong_page_rejected": "1/1",
+     "plants_caught": "2/2",
+     "repeat_flips": "0/1"
+    },
+    "p-opus": {
+     "wrong_page_rejected": "1/1",
+     "plants_caught": "2/2",
+     "repeat_flips": "1/1"
+    }
+   }
+  },
+  "jpr": {
+   "routes": {
+    "base-p": {
+     "n": 15,
+     "books": 15,
+     "accept": "5/15",
+     "wrong_text_pages": "7/15",
+     "invented_pages": "1/15",
+     "classes_k_of_n": {
+      "O6": "10/15",
+      "O5": "7/15",
+      "O10": "6/15",
+      "O12": "6/15",
+      "O11": "5/15",
+      "O17": "4/15",
+      "O7": "3/15",
+      "O16": "3/15",
+      "O8": "1/15",
+      "E2": "1/15",
+      "O1": "1/15"
+     },
+     "no_read": 1,
+     "p_hold": 0.0,
+     "p_invented_over_2pct": 0.897,
+     "gate": "HOLD"
+    },
+    "p-agy": {
+     "n": 14,
+     "books": 14,
+     "accept": "5/14",
+     "wrong_text_pages": "6/14",
+     "invented_pages": "2/14",
+     "classes_k_of_n": {
+      "O6": "8/14",
+      "O10": "6/14",
+      "O5": "5/14",
+      "O8": "3/14",
+      "O17": "3/14",
+      "E2": "3/14",
+      "O12": "3/14",
+      "O16": "3/14",
+      "O4": "2/14",
+      "O1": "2/14",
+      "O11": "1/14",
+      "O13": "1/14",
+      "O7": "1/14"
+     },
+     "no_read": 2,
+     "p_hold": 0.0,
+     "p_invented_over_2pct": 0.991,
+     "gate": "HOLD (blocked: invented)"
+    },
+    "p-opus": {
+     "n": 14,
+     "books": 14,
+     "accept": "9/14",
+     "wrong_text_pages": "2/14",
+     "invented_pages": "0/14",
+     "classes_k_of_n": {
+      "O6": "7/14",
+      "O10": "3/14",
+      "O12": "3/14",
+      "O17": "2/14",
+      "O16": "2/14",
+      "E2": "2/14",
+      "O5": "1/14",
+      "O7": "1/14",
+      "O11": "1/14"
+     },
+     "no_read": 2,
+     "p_hold": 0.061,
+     "p_invented_over_2pct": 0.448,
+     "gate": "HOLD"
+    },
+    "pL-opus": {
+     "n": 15,
+     "books": 15,
+     "accept": "14/15",
+     "wrong_text_pages": "1/15",
+     "invented_pages": "0/15",
+     "classes_k_of_n": {
+      "O6": "6/15",
+      "O10": "5/15",
+      "O12": "5/15",
+      "O11": "2/15",
+      "O8": "2/15",
+      "E2": "1/15",
+      "O14": "1/15",
+      "O15": "1/15"
+     },
+     "no_read": 1,
+     "p_hold": 0.859,
+     "p_invented_over_2pct": 0.432,
+     "gate": "HOLD"
+    }
+   },
+   "controls": {
+    "base-p": {
+     "wrong_page_rejected": "1/1",
+     "plants_caught": "2/2",
+     "repeat_flips": "0/2"
+    },
+    "p-agy": {
+     "wrong_page_rejected": "1/1",
+     "plants_caught": "2/2",
+     "repeat_flips": "0/1"
+    },
+    "p-opus": {
+     "wrong_page_rejected": "1/1",
+     "plants_caught": "2/2",
+     "repeat_flips": "0/1"
+    },
+    "pL-opus": {
+     "wrong_page_rejected": "1/1",
+     "plants_caught": "2/2",
+     "repeat_flips": "0/1"
+    }
+   }
+  },
+  "jms": {
+   "routes": {
+    "base-n": {
+     "n": 23,
+     "books": 23,
+     "accept": "0/23",
+     "wrong_text_pages": "22/23",
+     "invented_pages": "9/23",
+     "classes_k_of_n": {
+      "O6": "23/23",
+      "O1": "9/23",
+      "O5": "8/23",
+      "O7": "7/23",
+      "I4": "7/23",
+      "O12": "5/23",
+      "O10": "2/23",
+      "E2": "2/23",
+      "O11": "2/23",
+      "O17": "1/23",
+      "T8": "1/23",
+      "O8": "1/23"
+     },
+     "no_read": 0,
+     "p_hold": 0.0,
+     "p_invented_over_2pct": 1.0,
+     "gate": "HOLD (blocked: invented)"
+    },
+    "n-full": {
+     "n": 23,
+     "books": 23,
+     "accept": "0/23",
+     "wrong_text_pages": "21/23",
+     "invented_pages": "11/23",
+     "classes_k_of_n": {
+      "O6": "23/23",
+      "O1": "11/23",
+      "O5": "8/23",
+      "I4": "6/23",
+      "O12": "6/23",
+      "O7": "5/23",
+      "O17": "3/23",
+      "O10": "3/23",
+      "E2": "3/23",
+      "O13": "1/23",
+      "O8": "1/23",
+      "T8": "1/23"
+     },
+     "no_read": 0,
+     "p_hold": 0.0,
+     "p_invented_over_2pct": 1.0,
+     "gate": "HOLD (blocked: invented)"
+    },
+    "n-opus": {
+     "n": 23,
+     "books": 23,
+     "accept": "15/23",
+     "wrong_text_pages": "4/23",
+     "invented_pages": "0/23",
+     "classes_k_of_n": {
+      "O6": "14/23",
+      "O12": "8/23",
+      "O16": "7/23",
+      "E2": "5/23",
+      "O10": "3/23",
+      "O5": "3/23",
+      "O8": "1/23",
+      "O14": "1/23"
+     },
+     "no_read": 0,
+     "p_hold": 0.036,
+     "p_invented_over_2pct": 0.332,
+     "gate": "HOLD"
+    }
+   },
+   "controls": {
+    "base-n": {
+     "wrong_page_rejected": "1/1",
+     "plants_caught": "2/2",
+     "repeat_flips": "0/2"
+    },
+    "n-full": {
+     "wrong_page_rejected": "1/1",
+     "plants_caught": "2/2",
+     "repeat_flips": "0/1"
+    },
+    "n-opus": {
+     "wrong_page_rejected": "1/1",
+     "plants_caught": "2/2",
+     "repeat_flips": "0/1"
+    }
+   }
+  }
+ }
+}

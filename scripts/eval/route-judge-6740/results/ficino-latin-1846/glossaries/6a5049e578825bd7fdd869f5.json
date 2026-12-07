@@ -1,0 +1,103 @@
+{
+ "book_id": "6a5049e578825bd7fdd869f5",
+ "page_id": "6a5049e578825bd7fdd86a1e",
+ "title": "Epistolae elegantes",
+ "author": "Pico della Mirandola, Giovanni",
+ "year": 1535,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 0,
+  "chars": 4752,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "mens",
+   "concept": "mind"
+  }
+ ],
+ "terms": [
+  {
+   "la": "mens",
+   "en": "mind"
+  },
+  {
+   "la": "animus",
+   "en": "spirit"
+  },
+  {
+   "la": "ingenium",
+   "en": "talent"
+  },
+  {
+   "la": "genius",
+   "en": "genius"
+  },
+  {
+   "la": "theologia",
+   "en": "theology"
+  },
+  {
+   "la": "dogma",
+   "en": "doctrine"
+  },
+  {
+   "la": "mysterium",
+   "en": "mystery"
+  },
+  {
+   "la": "oraculum",
+   "en": "oracle"
+  },
+  {
+   "la": "magus",
+   "en": "magus"
+  },
+  {
+   "la": "disciplina",
+   "en": "discipline"
+  },
+  {
+   "la": "numen",
+   "en": "divine power"
+  },
+  {
+   "la": "energia",
+   "en": "force"
+  },
+  {
+   "la": "enarratio",
+   "en": "exposition"
+  },
+  {
+   "la": "interpretatio",
+   "en": "interpretation"
+  },
+  {
+   "la": "quaestio",
+   "en": "question"
+  },
+  {
+   "la": "voluptas",
+   "en": "pleasure"
+  },
+  {
+   "la": "gloria",
+   "en": "glory"
+  },
+  {
+   "la": "cupido",
+   "en": "desire"
+  },
+  {
+   "la": "amicitia",
+   "en": "friendship"
+  },
+  {
+   "la": "comoedia",
+   "en": "comedy"
+  }
+ ],
+ "at": "2026-12-04T02:04:19.579Z"
+}

@@ -1,0 +1,147 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "route",
+  "issue": "v3#736",
+  "stage": "ocr",
+  "languages": [
+   "Hebrew",
+   "Aramaic"
+  ],
+  "baseline": "P",
+  "arms": [
+   "P",
+   "Z"
+  ],
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": null
+  },
+  "feeds": "decision",
+  "router_evidence": "none — pilot on named Talmud passages; arm Z (Opus zoned read via claude -p) is not a lane route, and no Hebrew print cell is bound",
+  "waive": {
+   "R1": "the brief names passages (Gittin 68a-b, Sanhedrin 65b, Berakhot 3a, Bava Metzia 59b) and censored control leaves, so pages cluster in 7 books (up to 5 pages from one book); by-book intervals are reported beside the pooled k/n"
+  }
+ },
+ "judges": {
+  "opus": {
+   "cells": {
+    "talmud-print": {
+     "routes": {
+      "P": {
+       "n": 20,
+       "books": 6,
+       "unjudged": 0,
+       "accept": "0/20",
+       "accept_wilson": [
+        0,
+        0.161
+       ],
+       "accept_by_book": [
+        0,
+        0
+       ],
+       "wrong_text_pages": "18/20",
+       "wrong_text_wilson": [
+        0.699,
+        0.972
+       ],
+       "fidelity_mean": 1.95,
+       "counts": true,
+       "words": 29034,
+       "misleads_per_1k": 2.51,
+       "wrong_text_per_1k": 2.82
+      },
+      "Z": {
+       "n": 20,
+       "books": 6,
+       "unjudged": 0,
+       "accept": "20/20",
+       "accept_wilson": [
+        0.839,
+        1
+       ],
+       "accept_by_book": [
+        1,
+        1
+       ],
+       "wrong_text_pages": "0/20",
+       "wrong_text_wilson": [
+        0,
+        0.161
+       ],
+       "fidelity_mean": 4.05,
+       "counts": true,
+       "words": 31442,
+       "misleads_per_1k": 0.25,
+       "wrong_text_per_1k": 0
+      }
+     },
+     "controls": {
+      "P": {
+       "n": 2,
+       "passed": true
+      },
+      "Z": {
+       "n": 2,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 6,
+      "accept_flips": "0/6",
+      "flip_rate": 0,
+      "fidelity_abs_diff": 0
+     },
+     "against_baseline": {
+      "P -> Z": {
+       "shared_pages": 20,
+       "better": "20/20",
+       "worse": "0/20",
+       "accept_gained": 20,
+       "accept_lost": 0,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": 2.1
+      }
+     }
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "WAIVED: the brief names passages (Gittin 68a-b, Sanhedrin 65b, Berakhot 3a, Bava Metzia 59b) and censored control leaves, so pages cluster in 7 books (up to 5 pages from one book); by-book intervals are reported beside the pooled k/n (talmud-print/P: 6 book(s) with more than one page (6adf6ab9bf12d2ef2059ca12×3, 6adfbdf016aaa80a976b26b9×4, 6adf66debf12d2ef2059a61f×4); talmud-print/Z: 6 book(s) with more than one page (6adf6ab9bf12d2ef2059ca12×3, 6adfbdf016aaa80a976b26b9×4, 6adf66debf12d2ef2059a61f×4))",
+   "waived": true
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque, packet fields carry no arm name",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "controls for all 2 arm(s)",
+   "waived": false
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "6 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

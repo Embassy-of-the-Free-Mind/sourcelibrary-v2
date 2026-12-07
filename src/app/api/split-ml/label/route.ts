@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
 import { detectSplitWithGemini, extractFeatures } from '@/lib/page-split/splitDetectionML';
 import { withAuth } from '@/lib/auth-helpers';
+import { withMasterFence } from '@/lib/master-fence';
 
 /**
  * POST - Generate ground truth labels for pages using Gemini
@@ -56,7 +57,7 @@ export const POST = withAuth(async (request: NextRequest) => {
         const geminiResult = await detectSplitWithGemini(page.photo);
 
         // Fetch image and extract features
-        const imageResponse = await fetch(page.photo);
+        const imageResponse = await fetch(page.photo, withMasterFence(page.photo)); // a books/ page has no display copy (#1664)
         if (!imageResponse.ok) {
           errors.push({ pageId: page.id, error: 'Failed to fetch image' });
           continue;

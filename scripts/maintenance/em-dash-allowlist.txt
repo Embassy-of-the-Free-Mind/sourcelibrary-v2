@@ -36,7 +36,7 @@ src/app/admin/r2-coverage/page.tsx 12  # rewritten in a #6215 copy PR; --tighten
 src/app/admin/scan-evaluation/page.tsx 16  # rewritten in a #6215 copy PR; --tighten after it merges
 src/app/admin/shared-findings/page.tsx 1  # rewritten in a #6215 copy PR; --tighten after it merges
 src/app/admin/spend/page.tsx 1  # rewritten in a #6215 copy PR; --tighten after it merges
-src/app/admin/system-map/page.tsx 118  # rewritten in a #6215 copy PR; --tighten after it merges
+src/app/admin/system-map/SystemMapFlow.tsx 3  # rewritten in a #6215 copy PR; --tighten after it merges
 src/app/admin/users/page.tsx 10  # rewritten in a #6215 copy PR; --tighten after it merges
 src/app/admin/work/page.tsx 7  # rewritten in a #6215 copy PR; --tighten after it merges
 src/app/adopt/certificate/[token]/page.tsx 2  # rewritten in a #6215 copy PR; --tighten after it merges
@@ -294,7 +294,6 @@ src/app/not-found.tsx 1  # rewritten in a #6215 copy PR; --tighten after it merg
 src/app/platform/(protected)/admin/gallery-dedup-review/page.tsx 1  # rewritten in a #6215 copy PR; --tighten after it merges
 src/app/platform/(protected)/admin/line/page.tsx 5  # rewritten in a #6215 copy PR; --tighten after it merges
 src/app/platform/(protected)/admin/metrics/page.tsx 25  # rewritten in a #6215 copy PR; --tighten after it merges
-src/app/platform/(protected)/admin/ocr-evidence/page.tsx 18  # rewritten in a #6215 copy PR; --tighten after it merges
 src/app/platform/(protected)/admin/reading-register/page.tsx 9  # rewritten in a #6215 copy PR; --tighten after it merges
 src/app/platform/(protected)/admin/summary-review/ReviewClient.tsx 1  # rewritten in a #6215 copy PR; --tighten after it merges
 src/app/platform/(protected)/admin/translation-failures/TranslationFailuresClient.tsx 5  # rewritten in a #6215 copy PR; --tighten after it merges
@@ -449,7 +448,6 @@ src/components/pipeline/TranslationEditor.tsx 10  # rewritten in a #6215 copy PR
 src/components/presence/ReaderPresence.tsx 1  # rewritten in a #6215 copy PR; --tighten after it merges
 src/components/press/releases/EmbassyAnnouncesSourceLibrary.tsx 15  # rewritten in a #6215 copy PR; --tighten after it merges
 src/components/press/releases/SourceLibraryPublicBetaLaunch.tsx 9  # rewritten in a #6215 copy PR; --tighten after it merges
-src/components/providers/AnalyticsScripts.tsx 3  # comments inside an inline <script> template literal
 src/components/reader/NotesRenderer.tsx 8  # rewritten in a #6215 copy PR; --tighten after it merges
 src/components/reader/PageDeepZoomButton.tsx 1  # rewritten in a #6215 copy PR; --tighten after it merges
 src/components/reader/PageMetadataPanel.tsx 2  # rewritten in a #6215 copy PR; --tighten after it merges
@@ -503,3 +501,4 @@ src/app/articles/aliveness/page.tsx 2  # verbatim quotation: Helen Wilmans, A Se
 src/app/articles/agrippa-against-himself/page.tsx 4  # em dashes inside SourceQuote quotations, kept as the library's translation prints them (Derek, 2026-10-28)
 src/app/articles/kircher-hieroglyphs/page.tsx 6  # verbatim quotations of the library's English in SourceQuote; they must match the linked page character for character (#7983)
 src/app/articles/what-the-bath-does/page.tsx 2  # verbatim quotations (Catlin, Letters and Notes, 1841: "public property—accessible to all"; the library's English of a scholion on Euripides: "the water—having tasted the drink")
+src/app/articles/harmony-made-by-hand/page.tsx 6  # all six inside quotations as printed or translated (Vinaya, Boehme, Aristides, Kircher's tarantella)

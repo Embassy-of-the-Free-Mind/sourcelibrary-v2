@@ -3,6 +3,11 @@
 # (port 27217, loopback only, TTL monitor off) and compare every collection's count and index names with
 # the manifest recorded at the backup's own consistency point. Pages on failure, and when the newest
 # backup is more than 26 hours old.
+# WHERE: since 2026-11-22 on sl-web-4, a box that is not a member (README "Restore test"): with mongot's search
+# indexes built, sl-db-1 no longer has room for a second copy beside its own. METHOD=fallback needs no local
+# member (the collection list comes from the manifest); METHOD=pbm still needs one and runs on a member by hand.
+# The result also goes to restore-tests/latest.json in the bucket, which sl-db-1's alarm (restore-test-failed)
+# copies to its own /var/lib/sl-backup/restore-test.json.
 # METHOD=fallback (default): the mongodump --oplog archive (fallback-dump.sh, daily), restored with
 #   mongorestore --oplogReplay. METHOD=pbm: the Percona backup, restored with pbm restore. On 2026-11-16 PBM
 #   2.17 could not restore its own 9.0 backup: its oplog replay skipped part of the backup's oplog and stopped
@@ -27,7 +32,8 @@ finish() { python3 - "$1" "$2" > "$RESULT.tmp" <<EOF
 import json, sys
 print(json.dumps({"at": "$(date -u +%FT%TZ)", "ok": sys.argv[1] == "true", "note": sys.argv[2], "backup": "${name:-}", "scope": "${SCOPE:-}", "secs": $(( $(date +%s) - t0 )), "checked": ${checked:-0}, "mismatches": json.load(open("$RUN/mismatches.json")) if __import__("os").path.exists("$RUN/mismatches.json") else []}))
 EOF
-  mv "$RESULT.tmp" "$RESULT"; $S3 cp --only-show-errors "$RESULT" "s3://$S3_BUCKET/restore-tests/$(date -u +%F).json" || true; }
+  mv "$RESULT.tmp" "$RESULT"; $S3 cp --only-show-errors "$RESULT" "s3://$S3_BUCKET/restore-tests/$(date -u +%F).json" || true
+  $S3 cp --only-show-errors "$RESULT" "s3://$S3_BUCKET/restore-tests/latest.json" || page 4 "restore test result not uploaded" "the alarm on sl-db-1 reads restore-tests/latest.json; this run's result is only in $RESULT on $HOST"; }
 # PBM reports a failed oplog apply as a bare "applyOps had one or more errors"; the reason is in the scratch
 # mongod's log, which teardown deletes. Keep the last of both logs beside the result.
 keep_logs() { for f in mongod.log pbm-agent.log; do [ -f "$DIR/$f" ] && tail -c 2000000 "$DIR/$f" > "$STATE/restore-test-failed-$f"; done; true; }
@@ -58,11 +64,11 @@ $S3 cp --only-show-errors "s3://$S3_BUCKET/$mkey" "$M" || fail "manifest for $na
 log "restore test ($METHOD) of $name (${age_h} h old)"
 
 # 2. scratch cluster
-rm -rf "$DIR"; mkdir -p "$DIR/db"; chown -R mongodb: "$DIR"
+rm -rf "$DIR"; mkdir -p "$DIR/db"; chown -R mongodb: "$DIR"; chmod 700 "$DIR"  # a copy of production: no other account on the box (the CI runners on sl-web-4, #1121) may list or read it
 (umask 077; openssl rand -base64 756 > "$RUN/keyfile"; openssl rand -hex 24 | tr -d '\n' > "$RUN/admin.pw"; openssl rand -hex 24 | tr -d '\n' > "$RUN/pbm.pw")
-# a fallback restore brings production's admin.system.users with it and replaces the scratch users; with the same
-# admin password the restoring session and the checks after it still authenticate. The set stays loopback-only.
-[ "$METHOD" = fallback ] && (umask 077; tr -d '\n' < /etc/sl-mongo/admin.pw > "$RUN/admin.pw")
+# The scratch admin password is random. A fallback restore leaves production's users out (--nsExclude
+# 'admin.system.*' below), so the scratch users survive the restore; production's admin password is not needed
+# on the box that runs the test (it used to be copied in, from before that exclude existed).
 chown mongodb: "$RUN/keyfile"; chmod 400 "$RUN/keyfile"
 cat > "$RUN/mongod.conf" <<EOF
 storage: { dbPath: $DIR/db, wiredTiger: { engineConfig: { cacheSizeGB: 2 }, collectionConfig: { blockCompressor: zstd } } }
@@ -99,17 +105,29 @@ pbmc list -o json 2>/dev/null | grep -q "\"$name\"" || fail "scratch PBM does no
 fi
 
 # 4. chunks by live storage size, restore, compare, drop
+if [ "$METHOD" = fallback ]; then
+  # one pass, one chunk: the collection list is the manifest's; sizes do not matter (no local member needed)
+  python3 -c "import json,sys;m=json.load(open(sys.argv[1]));print(json.dumps([[d+'.'+c,0] for d,cs in m['dbs'].items() for c in cs]))" "$M" > "$RUN/sizes.json" || fail "could not list collections from the manifest"
+else
 sl_mongosh "const m=JSON.parse(fs.readFileSync('$M','utf8')); const out=[];
 for (const [d, cs] of Object.entries(m.dbs)) for (const c of Object.keys(cs)) {
   let s = 0; try { const st = db.getSiblingDB(d).getCollection(c).aggregate([{\$collStats:{storageStats:{}}}]).toArray()[0].storageStats; s = Number(st.storageSize) + Number(st.totalIndexSize);  /* Longs: + would join them as strings */ } catch (e) {}
   out.push([d + '.' + c, s]); }
 print(JSON.stringify(out));" > "$RUN/sizes.json" || fail "could not size collections"
+fi
 SCOPE=${SCOPE:-}
 # mongorestore refuses --oplogReplay with --nsInclude, and the archive streams whole whatever is chosen: the
 # fallback restores in ONE pass (the whole archive), so the box needs room for a second copy.
 if [ "$METHOD" = fallback ]; then
   SCOPE=full; CHUNK_GB=100000
-  need_kb=$(( $(du -sk /var/lib/mongodb | cut -f1) * 3 / 2 )); free_kb=$(df -k --output=avail / | tail -1)
+  # room for the restored copy: 2.5 x the gzipped archive (2026-11-18: 39.8 GB archive, about 65 GB restored
+  # plus the captured oplog), or 1.5 x a local member's data where there is one, whichever is larger
+  arch_b=$($S3API head-object --bucket "$S3_BUCKET" --key "fallback/$arch" --query ContentLength --output text)
+  [[ "$arch_b" =~ ^[0-9]+$ ]] || fail "could not size $arch in the bucket"
+  arch_kb=$(( arch_b / 1024 * 5 / 2 ))
+  mdb_kb=0; [ -d /var/lib/mongodb ] && mdb_kb=$(( $(du -sk /var/lib/mongodb | cut -f1) * 3 / 2 ))
+  need_kb=$(( arch_kb > mdb_kb ? arch_kb : mdb_kb )); free_kb=$(df -k --output=avail "$(dirname "$DIR")" | tail -1)
+  # 60 GB to spare: the box's own 75 % disk alarm, and room for the oplog file the tee writes beside the data
   [ $(( free_kb - need_kb )) -gt $(( 60 * 1024 * 1024 )) ] || fail "not enough disk for a one-pass restore: $(( free_kb / 1048576 )) GB free, needs $(( need_kb / 1048576 )) GB and 60 GB to spare"
 fi
 if [ -z "$SCOPE" ]; then

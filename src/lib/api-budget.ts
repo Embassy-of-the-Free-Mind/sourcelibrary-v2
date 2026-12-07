@@ -10,13 +10,15 @@
  * website itself) get the signed-in budget; this is enough for any human reader
  * and stops Origin-spoofing scrapers from getting unlimited access.
  *
- * Key holders pass through; their tier-specific limits are enforced inside the
- * dataset routes, and on /text we treat any valid key as "trusted" so partners
- * can build research tools without bumping into a daily wall.
+ * A key's cap is its own `rate_limit.pages_per_day` when it has one, else its
+ * tier's (pickLimit). One pool per key covers every door that charges pages:
+ * /text, /quote, /book/<id>/read, the MCP text tools AND the bulk door
+ * /api/dataset/v1/pages (#828; before it the bulk door kept a second count, so
+ * a 2,000-page key got 2,000 on each side). Images are a pool of their own.
  */
 import type { ApiIdentity } from '@/lib/api-auth';
 import type { NextRequest } from 'next/server';
-import { getPagesServedLast24h } from '@/lib/api-usage';
+import { freeKeyHolder, getPagesServedLast24h } from '@/lib/api-usage';
 import { DATASET_TIERS, type DatasetTier } from '@/lib/dataset/types';
 import { API_LIMITS } from '@/lib/api-limits';
 
@@ -27,6 +29,8 @@ export interface BudgetCheck {
   remaining: number;
   /** Why we picked this limit, for the error body and logs. */
   tier: 'apikey' | 'session' | 'anon';
+  /** True for a free key: its pages are counted across all of its holder's keys (#828). */
+  perHolder?: boolean;
 }
 
 // Raised 2026-07-05 as part of the open-access + reserved-training posture
@@ -63,7 +67,13 @@ export function pickLimit(identity: ApiIdentity): { limit: number; tier: BudgetC
     const cfg = identity.apiKeyTier
       ? DATASET_TIERS[identity.apiKeyTier as DatasetTier]
       : undefined;
-    const perDay = (cfg ? cfg.pagesPerDay : DATASET_TIERS.explorer.pagesPerDay);
+    const tierPerDay = (cfg ? cfg.pagesPerDay : DATASET_TIERS.explorer.pagesPerDay);
+    // The key's own cap (#828). On a capped tier it can only RAISE the number:
+    // free keys minted before the 100 -> 2,000 raise still store 100. On an
+    // uncapped tier any stored number is the cap, which is how a partner key
+    // gets a daily limit without dropping to the free tier.
+    const own = identity.apiKeyPagesPerDay && identity.apiKeyPagesPerDay > 0 ? identity.apiKeyPagesPerDay : 0;
+    const perDay = tierPerDay > 0 ? Math.max(own, tierPerDay) : own;
     return perDay > 0
       ? { limit: perDay, tier: 'apikey' }
       : { limit: Number.POSITIVE_INFINITY, tier: 'apikey' };
@@ -94,7 +104,8 @@ export async function checkPageBudget(input: {
   }
   const used = await getPagesServedLast24h(input);
   const remaining = Math.max(0, limit - used);
-  return { allowed: used < limit, used, limit, remaining, tier };
+  const perHolder = freeKeyHolder(input.identity) !== null;
+  return { allowed: used < limit, used, limit, remaining, tier, ...(perHolder ? { perHolder } : {}) };
 }
 
 /**
@@ -108,8 +119,10 @@ export async function checkPageBudget(input: {
  * The exception is /book/<id>/read, which is many pages at once: src/lib/read-budget.ts.
  */
 export function bulkBudgetExceededBody(check: BudgetCheck, readOnSite?: string) {
-  const next = check.tier === 'apikey'
-    ? `Your free Explorer key is capped at ${check.limit} pages/day on /text. Upgrade for uncapped access (see https://sourcelibrary.org/licensing), or bulk-export at https://sourcelibrary.org/api/dataset/v1/pages.`
+  const next = check.tier === 'apikey' && check.perHolder
+    ? `A free key has ${check.limit} pages a day, counted across the text and dataset endpoints and across all the keys of one account, so a new key does not start the day again. If you need more, write to team@sourcelibrary.org or see https://sourcelibrary.org/licensing.`
+    : check.tier === 'apikey'
+    ? `This key is capped at ${check.limit} pages a day, counted across the text and dataset endpoints. If you need more, write to team@sourcelibrary.org or see https://sourcelibrary.org/licensing.`
     : check.tier === 'session'
     ? `Generate a free API key at https://sourcelibrary.org/developers (${DATASET_TIERS.explorer.pagesPerDay.toLocaleString('en-US')} pages/day on /text).`
     : 'Sign in (free) at https://sourcelibrary.org/auth/signin for a higher limit, or grab an API key at https://sourcelibrary.org/developers.';

@@ -18,6 +18,9 @@ import { MongoClient } from 'mongodb';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import sharp from 'sharp';
 import { makeBookDoc } from './lib/book-docs.mjs';
+import { artworkBirth, insertArtwork, ArtworkSourceError } from './lib/artwork-import.mjs';
+
+const SCRIPT = 'scripts/import-getty-artworks.mjs';
 
 const GETTY_API = 'https://data.getty.edu/museum/collection';
 const GETTY_IIIF = 'https://media.getty.edu/iiif/image';
@@ -298,50 +301,59 @@ async function main() {
             }
           }
 
-          const doc = makeBookDoc({
-            id: generateId(),
-            slug,
-            title,
-            display_title: title,
-            author: artist,
-            language: 'Visual',
-            published: item.dateBegin ? String(item.dateBegin) : item.date?.match(/\d{4}/)?.[0] || '',
-            resource_type: resourceType,
-            medium: item.medium || '',
-            dimensions_display: item.dimensions || '',
-            thumbnail: thumbUrl,
-            thumbnail_blob: displayUrl,
-            pages_count: 1,
-            pages_ocr: 0,
-            pages_translated: 0,
-            status: 'published',
-            visible: true,
-            categories: [`Visual Art — ${resourceType.charAt(0).toUpperCase() + resourceType.slice(1)}`],
-            created_at: new Date(),
-            updated_at: new Date(),
-            commons_width: width,
-            commons_height: height,
-            commons_title: `Getty: ${title}`,
-            commons_url: `https://www.getty.edu/art/collection/object/${id}`,
-            commons_full_url: imageUrl,
-            commons_license: 'CC0 1.0',
-            commons_description: [item.medium, item.dimensions, item.creditLine].filter(Boolean).join('\n'),
-            commons_categories: [target.type, target.culture].filter(Boolean),
-            image_source: {
-              provider: 'getty',
-              provider_name: 'J. Paul Getty Museum',
-              source_url: `https://www.getty.edu/art/collection/object/${id}`,
-              identifier: `getty-${id}`,
-              license: 'CC0 1.0',
-              attribution: item.creditLine || '',
-              contributing_library: 'J. Paul Getty Museum, Los Angeles',
-              access_date: new Date().toISOString(),
-            },
-            harvested_at: new Date(),
-          });
+          let birth;
+          try {
+            birth = await artworkBirth({ provider: 'getty', identifier: String(id), record: null, fetched_by: SCRIPT, fields: {
+              id: generateId(),
+              slug,
+              title,
+              display_title: title,
+              author: artist,
+              language: 'Visual',
+              published: item.dateBegin ? String(item.dateBegin) : item.date?.match(/\d{4}/)?.[0] || '',
+              resource_type: resourceType,
+              medium: item.medium || '',
+              dimensions_display: item.dimensions || '',
+              thumbnail: thumbUrl,
+              thumbnail_blob: displayUrl,
+              pages_count: 1,
+              pages_ocr: 0,
+              pages_translated: 0,
+              status: 'published',
+              visible: true,
+              created_at: new Date(),
+              updated_at: new Date(),
+              commons_width: width,
+              commons_height: height,
+              commons_title: `Getty: ${title}`,
+              commons_url: `https://www.getty.edu/art/collection/object/${id}`,
+              commons_full_url: imageUrl,
+              commons_license: 'CC0 1.0',
+              commons_description: [item.medium, item.dimensions, item.creditLine].filter(Boolean).join('\n'),
+              commons_categories: [target.type, target.culture].filter(Boolean),
+              image_source: {
+                provider: 'getty',
+                provider_name: 'J. Paul Getty Museum',
+                source_url: `https://www.getty.edu/art/collection/object/${id}`,
+                identifier: `getty-${id}`,
+                license: 'CC0 1.0',
+                attribution: item.creditLine || '',
+                contributing_library: 'J. Paul Getty Museum, Los Angeles',
+                access_date: new Date().toISOString(),
+              },
+              harvested_at: new Date(),
+            } });
+          } catch (err) {
+            // No stored provider record, no row (#1362): skip this object, keep the run going.
+            if (!(err instanceof ArtworkSourceError)) throw err;
+            console.error(`  ✗ ${err.message}`);
+            totalErrors++;
+            return;
+          }
+          const doc = makeBookDoc(birth.doc);
 
           try {
-            await books.insertOne(doc);
+            await insertArtwork(db, doc, birth.sourceDoc);
             console.log(`  ✓ ${slug} — ${artist} — ${title.substring(0, 50)} (${item.date || '?'})`);
             totalImported++;
           } catch (err) {

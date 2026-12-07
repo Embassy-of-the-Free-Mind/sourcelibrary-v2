@@ -1,0 +1,23 @@
+# Source Library web box: the Cloudflare Tunnel the Worker reaches this box through (#920).
+# cloudflared dials OUT to Cloudflare and opens no public port; the Worker's VPC service names where the
+# tunnel may connect on this box (Caddy on loopback, see README). The token is the only secret: it lives in
+# /etc/cloudflared/sl-web.token (root, 0600), never in this repository, and reaches the process as a systemd
+# credential so the process itself can run as an unprivileged throwaway user.
+[Unit]
+Description=Source Library web box: Cloudflare Tunnel (dials out, opens no port)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+LoadCredential=token:/etc/cloudflared/sl-web.token
+ExecStart=/usr/bin/cloudflared tunnel --no-autoupdate run --token-file %d/token
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -14,9 +14,17 @@
  * --book-checks (v3#381) also reads the paired-fifths book checks (book_checks, method paired-fifths-check) of the
  * same windows from Mongo: since 2026-11-15 the daily lane on cloudlayer is the QA read and the weekly single-page
  * round is off by default, so without it "this week" would be empty. Their strata are books, not pages: `pf-uniform`
- * (uniform inside a language x form cell, equal books a cell, so NOT the library rate) and `pf-risk`
- * (book-check-priority); a check with no book stratum is `pf-other`, counted in the totals only. Classes are compared
+ * (uniform inside a language x form cell; cells get books by a monthly floor and then Neyman allocation, not in
+ * proportion to their size, so NOT the library rate) and `pf-risk` (book-check-priority); a check with no book stratum
+ * is `pf-other`, counted in the totals only. A deliberate second read (`uniform-repeat`, v3#811) is left out: its pages
+ * are already counted once. Classes are compared
  * only within one instrument.
+ *
+ * One instrument means one method_version (v2#8632, reflection 2026-12-02). paired-fifths-check v3 (2026-11-21, #656)
+ * counts a page only for a sure critical, where v2 counted every misleads/wrong_text: the 11-23 and 11-30 digests read
+ * that switch as every class and language falling. Only the newest version's rows enter the strata; older-version rows
+ * are counted in the totals and named in one line, never compared (as quality-sample-snapshot.mjs keeps versions apart).
+ * --now ISO rebuilds a past week's digest (replay).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,7 +33,7 @@ import { spawnSync } from 'node:child_process';
 const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : d; };
 const BASES = (arg('base', '') || '').split(',').filter(Boolean);
 const QUEUE = arg('queue'), OUT = arg('out', '/tmp/loop-week.md'), POST = arg('post');
-const now = Date.now(), DAY = 86400e3;
+const now = arg('now') ? Date.parse(arg('now')) : Date.now(), DAY = 86400e3;
 const CODE = /\b([IOTDE]\d{1,2})\b/;
 const langOf = (l) => String(l || '?').split(/[,;/(]| and /)[0].trim() || '?';
 
@@ -51,25 +59,36 @@ if (process.argv.includes('--book-checks')) {
   try {
     const since = new Date(now - 35 * DAY);
     const cur = client.db('bookstore').collection('book_checks').find({ method_id: 'paired-fifths-check', checked_at: { $gte: since } },
-      { projection: { run_id: 1, checked_at: 1, frame: 1, pages_read: 1, page_findings: 1 } }).batchSize(1000);
+      { projection: { run_id: 1, method_version: 1, checked_at: 1, frame: 1, pages_read: 1, page_findings: 1 } }).batchSize(1000);
     for await (const c of cur) {
+      if (new Date(c.checked_at).getTime() > now) continue;
       const age = (now - new Date(c.checked_at).getTime()) / DAY;
       const bucket = age <= 7 ? 'this' : 'before';
       const pf = new Map((c.page_findings || []).map((f) => [f.page_number, f]));
       // A check with no book stratum (the one-off runs before the rounds, e.g. pfc-p5-2026-11-10) is neither: pf-other.
+      if (c.frame?.stratum === 'uniform-repeat') continue;
       const stratum = { uniform: 'pf-uniform', risk: 'pf-risk' }[c.frame?.stratum] ?? 'pf-other';
       for (const pn of c.pages_read || []) {
         const f = pf.get(pn);
-        weeks[bucket].push({ run: c.run_id, reader: 'paired-fifths', stratum, lang: langOf(String(c.frame?.cell || '?').split('/')[0]), serious: !!f,
+        weeks[bucket].push({ run: c.run_id, reader: 'paired-fifths', stratum, version: Number(c.method_version) || 0, checked_at: c.checked_at, lang: langOf(String(c.frame?.cell || '?').split('/')[0]), serious: !!f,
           classes: [...new Set((f?.errors || []).map((e) => (String(e.class || '').match(CODE) || [])[1]).filter(Boolean))] });
       }
     }
   } finally { await client.close(); }
 }
+// A version bump starts a new series: older paired-fifths versions leave the strata (counted in the totals only).
+const pfRows = [...weeks.this, ...weeks.before].filter((x) => x.reader === 'paired-fifths');
+const PF_VERSION = Math.max(0, ...pfRows.map((x) => x.version));
+const oldPf = pfRows.filter((x) => x.version !== PF_VERSION);
+for (const x of oldPf) x.stratum = `pf-v${x.version}`;
+const pfSince = pfRows.filter((x) => x.version === PF_VERSION).map((x) => new Date(x.checked_at).toISOString().slice(0, 10)).sort()[0];
 const pct = (k, n) => (n ? `${Math.round(100 * k / n)}%` : '—');
-const md = [`**Weekly loop digest (#8632)**: ${new Date().toISOString().slice(0, 10)}`, ''];
+const md = [`**Weekly loop digest (#8632)**: ${new Date(now).toISOString().slice(0, 10)}`, ''];
 const W = weeks.this, B = weeks.before;
 md.push(`Reads this week: ${W.length} page reads from ${new Set(W.map((x) => x.run)).size} audit runs; the four weeks before: ${B.length} from ${new Set(B.map((x) => x.run)).size}.`, '');
+if (oldPf.length) md.push(`Paired-fifths rows are compared only within method version ${PF_VERSION} (since ${pfSince}). ${oldPf.length} page reads of older versions (${[...new Set(oldPf.map((x) => `v${x.version}`))].join(', ')}) are counted above and left out of every comparison below: a version changes what counts as serious.`, '');
+const lastPf = pfRows.map((x) => new Date(x.checked_at).getTime()).sort((a, b) => b - a)[0];
+if (process.argv.includes('--book-checks') && (!lastPf || now - lastPf > 2 * DAY)) md.push(`No paired-fifths check in the last ${lastPf ? Math.floor((now - lastPf) / DAY) : 35} days${lastPf ? ` (last ${new Date(lastPf).toISOString().slice(0, 10)})` : ''}: the paired-fifths columns below cover fewer days than the window.`, '');
 
 // aim check: risk stratum vs random, this week and before
 md.push('**Did the risk stratum earn its place?** Share of pages with a serious finding:', '', '| | random | risk top decile | lane-B written | paired-fifths uniform | paired-fifths risk |', '|---|---|---|---|---|---|');
@@ -77,7 +96,7 @@ for (const [lab, X] of [['this week', W], ['4 weeks before', B]]) {
   const r = (s) => { const xs = X.filter((x) => x.stratum === s); return `${pct(xs.filter((x) => x.serious).length, xs.length)} of ${xs.length}`; };
   md.push(`| ${lab} | ${r('random')} | ${r('risk-top-decile')} | ${r('lane-b-written')} | ${r('pf-uniform')} | ${r('pf-risk')} |`);
 }
-md.push('', 'Random is the library rate (single pages). Paired-fifths uniform is ten pages a book, equal books in every language x form cell, so it over-weights small cells and is not the library rate. The risk columns are the precision of the aim and are never quoted as rates.', '');
+md.push('', 'Random is the library rate (single pages). Paired-fifths uniform is ten pages a book, drawn inside language x form cells with a floor of books in every cell, so it over-weights small cells and is not the library rate (that is the daily snapshot, /admin/quality/sample). The risk columns are the precision of the aim and are never quoted as rates.', '');
 
 // class movers, per instrument, on its unaimed stratum (single pages: random; paired fifths: uniform), per 100 page reads
 for (const [ref, name] of [['random', 'single-page random stratum'], ['pf-uniform', 'paired-fifths uniform stratum']]) {
@@ -99,13 +118,15 @@ for (const [ref, name] of [['random', 'single-page random stratum'], ['pf-unifor
 }
 if (!W.some((x) => x.stratum === 'random' || x.stratum === 'pf-uniform')) md.push('No unaimed reads this week (neither a single-page random stratum nor a paired-fifths uniform round), so no class rates.', '');
 
-// languages: random stratum serious rate, this week vs before, where both have 10+ reads
+// languages: serious rate on each instrument's unaimed stratum, this week vs before, where both have 10+ reads. The two
+// instruments are never pooled (single-page random and paired-fifths uniform judge on different scales).
 const langs = [...new Set(W.map((x) => x.lang))];
-const unaimed = (x) => x.stratum === 'random' || x.stratum === 'pf-uniform';
-const lrow = langs.map((l) => { const a = W.filter((x) => unaimed(x) && x.lang === l), b = B.filter((x) => unaimed(x) && x.lang === l); return { l, a, b }; }).filter((x) => x.a.length >= 10 && x.b.length >= 10);
+const lrow = [['random', 'single-page random'], ['pf-uniform', 'paired-fifths uniform']].flatMap(([ref, name]) => langs.map((l) => {
+  const a = W.filter((x) => x.stratum === ref && x.lang === l), b = B.filter((x) => x.stratum === ref && x.lang === l); return { l, name, a, b };
+})).filter((x) => x.a.length >= 10 && x.b.length >= 10);
 if (lrow.length) {
-  md.push('**By language** (unaimed reads: single-page random and paired-fifths uniform pages, 10+ in both windows):', '', '| language | this week | before |', '|---|---|---|');
-  for (const x of lrow) md.push(`| ${x.l} | ${pct(x.a.filter((y) => y.serious).length, x.a.length)} of ${x.a.length} | ${pct(x.b.filter((y) => y.serious).length, x.b.length)} of ${x.b.length} |`);
+  md.push('**By language** (each instrument\'s unaimed stratum, compared only with itself, 10+ reads in both windows):', '', '| language | stratum | this week | before |', '|---|---|---|---|');
+  for (const x of lrow) md.push(`| ${x.l} | ${x.name} | ${pct(x.a.filter((y) => y.serious).length, x.a.length)} of ${x.a.length} | ${pct(x.b.filter((y) => y.serious).length, x.b.length)} of ${x.b.length} |`);
   md.push('');
 }
 

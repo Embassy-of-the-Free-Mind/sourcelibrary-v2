@@ -6,7 +6,7 @@
 import { describe, it, expect } from 'vitest';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — plain-JS module, no declarations
-import { chartForBook, eligibleBook } from '../../scripts/batch/refused-pages.mjs';
+import { chartForBook, eligibleBook, routeReader } from '../../scripts/batch/refused-pages.mjs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — plain-JS module, no declarations
 import { ocrRefusalFallback } from '../../scripts/lib/ocr-routing.mjs';
@@ -20,6 +20,14 @@ describe('refused-pages: chart and eligibility', () => {
     expect(chartForBook({ language: 'Chinese' })).toBe('chinese-print');
     expect(chartForBook({ language: 'Syriac' })).toBe('syriac');
     expect(chartForBook({ language: null })).toBe(null);
+  });
+
+  it('reads every chart with Opus: Sonnet is off the four routes (v2#8283 decision 4, v3#1131)', () => {
+    for (const chart of ['english', 'latin', 'latin-script-other', 'greek', 'hebrew', 'chinese-print', 'manuscript', 'other', 'none']) {
+      expect([chart, routeReader(ocrRefusalFallback(chart)).engine]).not.toEqual([chart, 'claude-sonnet-5-5']);
+    }
+    expect(routeReader({ chart: 'english', engine: 'claude-sonnet-5-5', lane: 'x' })).toMatchObject({ engine: 'claude-opus-5-5', overridden: 'claude-sonnet-5-5' });
+    expect(routeReader({ chart: 'zh', engine: 'paddle', lane: 'y' })).toEqual({ chart: 'zh', engine: 'paddle', lane: 'y' });
   });
 
   it('never sends a refused page back to Gemini, whatever the chart', () => {

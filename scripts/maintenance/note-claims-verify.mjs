@@ -13,7 +13,7 @@
  * the bare mantra/dharani descriptions), plus the #5624-judged notes as a calibration set.
  *
  *   model     gemini-3-flash-preview + googleSearch, thinkingBudget 512 (flash-lite does not
- *             ground; -1 suppresses grounding — measurement-instruments.md)
+ *             ground; -1 suppresses grounding — ai-models.md)
  *   lane      Batch API (probed 2026-10-03: an inline batch request with google_search returns
  *             groundingMetadata), submitted in WAVES so each wave is priced before the next
  *             one is sent (spend-controls.md failure mode 4: a batch is unpriced in flight)

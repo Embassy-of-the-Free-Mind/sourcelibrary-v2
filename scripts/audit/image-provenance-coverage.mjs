@@ -39,14 +39,16 @@
  * own original width, which needs the width of the file we served (known here, a guess in the wild).
  *
  * EXIT. 0 pass, 1 recent writes below --min (a finding), 2 could not measure or a control failed.
- * Exit 2 is never a finding about the corpus (measurement-instruments.md: a detector that cannot
+ * Exit 2 is never a finding about the corpus (detectors-that-file-issues.md: a detector that cannot
  * run goes red, it does not report).
  *
  * Usage:
  *   node --env-file=.env.production.local scripts/audit/image-provenance-coverage.mjs
  *   ... --books=400 --pages=400 --recent=200 --recent-days=7 --not-before=2026-11-05T00:00:00Z
  *   ... --ntfy                 page when recent writes fall below --min or a control fails
- *   ... --close-issue=4406     close the issue when books AND pages are both at or above --min
+ *   ... --close-issue=v2#4406  close the issue when books AND pages are both at or above --min. `v2#N` is an issue
+ *                              opened before the move to v3; a bare N is the checkout's own repo (v3), where a v2
+ *                              number does not resolve, so the close never happened (v3#601).
  *   ... --json=/path/out.json
  *   ... --robustness=30        marked pages put through the copier row (0 turns it off)
  *   ... --no-record            do not store the report (an ad-hoc or small-sample run)
@@ -63,7 +65,7 @@ import sharp from 'sharp';
 import { S3Client, GetObjectCommand } from '@aws-sdk/client-s3';
 import { detectWatermark, markImage } from '../lib/provenance-mark.mjs';
 import { READER_DISPLAY_FIELDS, readerServesDisplay } from '../lib/reader-display.mjs';
-import { ntfyPost } from '../lib/ntfy-send.mjs';
+import { ntfyPost, ntfyUrl } from '../lib/ntfy-send.mjs';
 
 const arg = (n, d) => { const a = process.argv.find((x) => x.startsWith(`--${n}=`)); return a ? a.split('=').slice(1).join('=') : d; };
 const has = (n) => process.argv.includes(`--${n}`);
@@ -78,11 +80,16 @@ const MIN = Number(arg('min', 0.9));
 const N_ROBUST = Number(arg('robustness', 30));
 const CONCURRENCY = Number(arg('concurrency', 8));
 const NTFY = has('ntfy');
-const CLOSE_ISSUE = arg('close-issue', null);
+/** `v2#N` → the v2 issue's URL (gh resolves a URL in any checkout); anything else as given. */
+function issueRef(v) {
+  const m = /^v2#(\d+)$/.exec(String(v ?? ''));
+  return m ? `https://github.com/Embassy-of-the-Free-Mind/sourcelibrary-v2/issues/${m[1]}` : v;
+}
+const CLOSE_ISSUE = issueRef(arg('close-issue', null));
 const JSON_OUT = arg('json', null);
 const RECORD = !has('no-record');
 const REPORT_ID = 'image-provenance-coverage';
-const NTFY_TOPIC = process.env.PROVENANCE_AUDIT_TOPIC || 'https://ntfy.sh/sourcelibrary-uptime';
+const NTFY_TOPIC = process.env.PROVENANCE_AUDIT_TOPIC || ntfyUrl();
 
 /** A sl-v5 object baked 2026-08 and measured by hand on #4406. The backfill never rewrites it. */
 const POSITIVE = { bookId: '695aa97dbe4023bd34bd6715', key: 'pages/695aa97dbe4023bd34bd6715/0015.jpg' };
@@ -354,7 +361,7 @@ async function main() {
     try {
       const state = execFileSync('gh', ['issue', 'view', CLOSE_ISSUE, '--json', 'state', '--jq', '.state'], { encoding: 'utf8' }).trim();
       if (state === 'OPEN') execFileSync('gh', ['issue', 'close', CLOSE_ISSUE, '--comment', body], { stdio: 'inherit' });
-    } catch (e) { console.error(`[image-provenance-coverage] could not close #${CLOSE_ISSUE}: ${e.message}`); }
+    } catch (e) { console.error(`[image-provenance-coverage] could not close ${CLOSE_ISSUE}: ${e.message}`); }
   }
   process.exit(recentLow ? 1 : 0);
 }

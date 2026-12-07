@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   FREE_PAGE_PERCENT,
+  FREE_PAGE_MAX_PAGES,
   freeMaxPage,
   isPageFree,
   stripGatedPage,
@@ -27,15 +28,19 @@ describe('free-preview policy', () => {
     for (const n of [0, 1, 4, 5, 100, 250, 999]) {
       expect(freeMaxPage(n)).toBe(botMaxPage(n));
     }
-    expect(freeMaxPage(100)).toBe(20);
+    expect(freeMaxPage(100)).toBe(10); // capped (Derek 2026-11-30, #916)
+    expect(freeMaxPage(1000)).toBe(10);
+    expect(freeMaxPage(50)).toBe(10);
+    expect(freeMaxPage(40)).toBe(8); // short books keep 20%
     expect(freeMaxPage(4)).toBe(1); // never less than one free page
     expect(freeMaxPage(0)).toBe(0); // unknown length: deny by default
     expect(FREE_PAGE_PERCENT).toBe(20);
+    expect(FREE_PAGE_MAX_PAGES).toBe(10);
   });
 
   it('pages inside the sample are free, pages beyond it are not', () => {
-    expect(isPageFree({ page_number: 20 }, 100)).toBe(true);
-    expect(isPageFree({ page_number: 21 }, 100)).toBe(false);
+    expect(isPageFree({ page_number: 10 }, 100)).toBe(true);
+    expect(isPageFree({ page_number: 11 }, 100)).toBe(false);
   });
 
   it('seo_indexable pages are free regardless of position', () => {
@@ -77,7 +82,7 @@ describe('free-preview policy', () => {
     expect(gated.page_type).toBe('text');
     // marked, with the numbers the wall copy needs
     expect(gated.gated).toBe(true);
-    expect(gated.gate.free_pages).toBe(20);
+    expect(gated.gate.free_pages).toBe(10);
     expect(gated.gate.pages_count).toBe(100);
     // input object untouched (routes reuse it)
     expect(page.ocr.data).toBe('secret transcription');

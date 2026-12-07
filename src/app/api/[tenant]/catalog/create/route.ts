@@ -6,6 +6,7 @@ import {
   BphCatalogError,
   type FieldChangeMap,
 } from '@/lib/bph-catalog';
+import { normalizeDigitalCopyUrl } from '@/lib/bph-digital-copy';
 import { ROLE_LEVEL, type Role } from '@/lib/auth';
 import { getDb } from '@/lib/mongodb';
 
@@ -180,6 +181,15 @@ export const POST = withAuth(
           ? { evidence: (change as { evidence: string }).evidence }
           : {}),
       };
+    }
+
+    // Shown as a link on the public record, so it must be a web address.
+    if (fieldChanges.digital_copy_url) {
+      try {
+        fieldChanges.digital_copy_url.to = normalizeDigitalCopyUrl(fieldChanges.digital_copy_url.to);
+      } catch (err) {
+        return NextResponse.json({ error: (err as Error).message }, { status: 400 });
+      }
     }
 
     if (Object.keys(fieldChanges).length === 0) {

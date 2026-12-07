@@ -130,16 +130,28 @@ jobs:
       - run: npm ci --omit=dev --ignore-scripts
         if: steps.diff.outputs.build == 'yes'
 
-      # Exit 0 is clear; 1 (a sweep is live) and 2 (UNKNOWN) are not. Retry every 15 min for 2 h.
+      # Exit 0 is clear; 1 (a sweep is live) and 2 (UNKNOWN) are not. Ask once a minute for 2 h.
+      # The check and its threshold are unchanged; only how often it is asked. The enrichment lane
+      # writes one book's entities in a burst and then nothing until the next book, so the check is
+      # clear only in the gaps: 37 of 350 minutes on 2026-11-26, in 8 stretches of 2 to 11 minutes.
+      # Asked every 15 minutes it met a gap about one time in ten, and two releases failed after
+      # the full 2 h (#837). Asked each minute it meets every gap.
       - name: Entities-sweep interlock
         if: steps.diff.outputs.build == 'yes'
         env:
           MONGODB_URI: ${{ secrets.MONGODB_URI }}
         run: |
-          for i in $(seq 1 9); do
-            if node scripts/audit/entities-sweep-active.mjs; then echo "interlock clear"; exit 0; fi
-            echo "interlock not clear (attempt $i of 9)"
-            [ "$i" -lt 9 ] && sleep 900
+          # Bounded by the clock, not by a count: a check that cannot reach the database takes up to
+          # 35 s to say so, and a counted loop of those would outlast the job's timeout, which
+          # cancels the job without paging.
+          end=$((SECONDS + 7200)); i=0
+          while :; do
+            i=$((i + 1))
+            if out=$(node scripts/audit/entities-sweep-active.mjs 2>&1); then echo "$out"; echo "interlock clear (ask $i)"; exit 0; fi
+            # One line per ask: the write count, a named sweep, or why the check could not run.
+            echo "ask $i, not clear: $(grep -E 'entities updated|heartbeat|could not run|Missing' <<<"$out" | tr '\n' ' ')"
+            [ "$SECONDS" -ge "$end" ] && break
+            sleep 60
           done
           echo "::error::entities-sweep interlock not clear after 2 h; release not pushed."
           exit 1
@@ -176,7 +188,9 @@ jobs:
 
       - name: Page on failure
         if: failure()
+        env:
+          NTFY_URL: ${{ secrets.NTFY_URL }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
         run: |
-          curl -s -H "Title: Release to production failed" -H "Priority: high" -H "Tags: rocket" \
-            -d "release.yml run ${{ github.run_id }} failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-            https://ntfy.sh/sourcelibrary-uptime || true
+          bash scripts/lib/ntfy.sh -s -H "Title: Release to production failed" -H "Priority: high" -H "Tags: rocket" \
+            -d "release.yml run ${{ github.run_id }} failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true

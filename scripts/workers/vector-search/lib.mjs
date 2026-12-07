@@ -229,7 +229,9 @@ export async function pgClient() {
   if (!url) throw new Error('SUPABASE_DB_URL not set (run with node --env-file=/root/sourcelibrary/.env.production.local)');
   let pg;
   try { pg = require('pg'); } catch { pg = createRequire('/root/sourcelibrary/package.json')('pg'); }
-  const c = new pg.Client({ connectionString: url });
+  // TLS inline, not scripts/lib/pg-client.mjs: this directory is deployed as a standalone copy
+  // (README) with no scripts/lib beside it. Same setting as that helper's PG_TLS (#508).
+  const c = new pg.Client({ connectionString: url, ssl: { rejectUnauthorized: false } });
   c.on('error', (e) => log('pg client error:', e.message)); // a dropped socket must fail the next query, not kill the process
   await c.connect();
   // The pooler refuses startup parameters, so the timeout is set per session.

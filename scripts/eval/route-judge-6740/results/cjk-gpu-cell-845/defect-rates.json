@@ -1,0 +1,42 @@
+{
+ "about": "Defect rates by cell and route from the Opus judge verdicts of the #845 GPU cell test. CJK text has no word spaces, so the unit is 1,000 CHARACTERS of body text (letters and digits in any script, metadata tags removed): the fields named _per_1k are per 1,000 characters, not words. hard_floor_pages: pages with a class in rules.json hard_floor.classes.",
+ "unit": "characters",
+ "cells": {
+  "opus/kor": {
+   "arm-p": {
+    "n": 23,
+    "characters": 4735,
+    "misleads_per_1k": 4.44,
+    "wrong_text_per_1k": 1.48,
+    "fidelity_mean": 4.17,
+    "accept": "16/23",
+    "wrong_text_pages": "4/23",
+    "hard_floor_pages": "1/23"
+   }
+  },
+  "opus/jms": {
+   "arm-n": {
+    "n": 23,
+    "characters": 4173,
+    "misleads_per_1k": 23.72,
+    "wrong_text_per_1k": 24.44,
+    "fidelity_mean": 2.43,
+    "accept": "0/23",
+    "wrong_text_pages": "22/23",
+    "hard_floor_pages": "9/23"
+   }
+  },
+  "opus/jpr": {
+   "arm-p": {
+    "n": 15,
+    "characters": 2695,
+    "misleads_per_1k": 15.58,
+    "wrong_text_per_1k": 13.73,
+    "fidelity_mean": 3.47,
+    "accept": "5/15",
+    "wrong_text_pages": "7/15",
+    "hard_floor_pages": "1/15"
+   }
+  }
+ }
+}

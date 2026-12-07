@@ -1,0 +1,106 @@
+[
+ {
+  "n": 1,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69b300cb5545150b61b4d7dc.jpg",
+  "text": "/data/scratch/sl/jobs/agy-example-1032/s2/arm-agy/69b300cb5545150b61b4d7dc.txt",
+  "kind": "invented",
+  "printed": "Bern.",
+  "written": "Hern."
+ },
+ {
+  "n": 2,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69b300cb5545150b61b4d7f4.jpg",
+  "text": "/data/scratch/sl/jobs/agy-example-1032/s2/arm-agy/69b300cb5545150b61b4d7f4.txt",
+  "kind": "invented",
+  "printed": "q̃rēs (querens)",
+  "written": "papa qui res"
+ },
+ {
+  "n": 3,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69b300cb5545150b61b4d924.jpg",
+  "text": "/data/scratch/sl/jobs/agy-example-1032/s2/arm-agy/69b300cb5545150b61b4d924.txt",
+  "kind": "invented",
+  "printed": "Inq̄si.",
+  "written": "Cumque si."
+ },
+ {
+  "n": 4,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69b300cb5545150b61b4d7dc.jpg",
+  "text": "/data/scratch/sl/jobs/agy-zoom-1039/s2/arm-Z1/69b300cb5545150b61b4d7dc.txt",
+  "kind": "invented",
+  "printed": "ꝯtra iusticiā",
+  "written": "et cetera"
+ },
+ {
+  "n": 5,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69b300cb5545150b61b4d7e0.jpg",
+  "text": "/data/scratch/sl/jobs/agy-zoom-1039/s2/arm-Z1/69b300cb5545150b61b4d7e0.txt",
+  "kind": "invented",
+  "printed": "ꝑsulatus (presulatus)",
+  "written": "postulatur"
+ },
+ {
+  "n": 6,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69b300cb5545150b61b4d7dc.jpg",
+  "text": "/data/scratch/sl/jobs/agy-zoom-1039/s2/arm-Z1/69b300cb5545150b61b4d7dc.txt",
+  "kind": "invented",
+  "printed": "q ma. accu. pos. insup.",
+  "written": "de maioritate . accusationibus postea . insuper"
+ },
+ {
+  "n": 7,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69b300cb5545150b61b4d7e0.jpg",
+  "text": "/data/scratch/sl/jobs/agy-zoom-1039/s2/arm-Z2/69b300cb5545150b61b4d7e0.txt",
+  "kind": "invented",
+  "printed": "j. (infra)",
+  "written": "§."
+ },
+ {
+  "n": 8,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69b300cb5545150b61b4d814.jpg",
+  "text": "/data/scratch/sl/jobs/agy-zoom-1039/s2/arm-Z2/69b300cb5545150b61b4d814.txt",
+  "kind": "invented",
+  "printed": "q̄ (qui)",
+  "written": "quod"
+ },
+ {
+  "n": 9,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69b300cb5545150b61b4da47.jpg",
+  "text": "/data/scratch/sl/jobs/agy-zoom-1039/s2/arm-Z2/69b300cb5545150b61b4da47.txt",
+  "kind": "invented",
+  "printed": "imita/re",
+  "written": "imitarentur"
+ },
+ {
+  "n": 10,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69b300cb5545150b61b4d814.jpg",
+  "text": "/data/scratch/sl/jobs/agy-example-1032/s2/arm-opus/69b300cb5545150b61b4d814.txt",
+  "kind": "invented",
+  "printed": "zepū (zepum)",
+  "written": "compulit"
+ },
+ {
+  "n": 11,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69b300cb5545150b61b4da1e.jpg",
+  "text": "/data/scratch/sl/jobs/agy-example-1032/s2/arm-opus/69b300cb5545150b61b4da1e.txt",
+  "kind": "invented",
+  "printed": "pena ꝯhit (contrahit)",
+  "written": "penam incurrit"
+ },
+ {
+  "n": 12,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69b300cb5545150b61b4da1e.jpg",
+  "text": "/data/scratch/sl/jobs/agy-example-1032/s2/arm-opus/69b300cb5545150b61b4da1e.txt",
+  "kind": "wrong_numbers",
+  "printed": "xij. q. ij. que et humanis",
+  "written": "xvi. q. ii."
+ },
+ {
+  "n": 13,
+  "image": "/data/scratch/sl/jobs/agy-zoom-1039/img/69b300cb5545150b61b4d7e0.jpg",
+  "text": "/data/scratch/sl/jobs/agy-zoom-1039/s2/arm-Z2/69b300cb5545150b61b4d7e0.txt",
+  "kind": "looped",
+  "printed": "once?",
+  "written": "testes de illa consanguinitate (written twice?)"
+ }
+]

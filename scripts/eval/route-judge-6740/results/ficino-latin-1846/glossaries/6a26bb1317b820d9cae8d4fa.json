@@ -1,0 +1,183 @@
+{
+ "book_id": "6a26bb1317b820d9cae8d4fa",
+ "page_id": "6a26bb1317b820d9cae8d52a",
+ "title": "De phantasia liber",
+ "author": "Pico della Mirandola, Giovanni Francesco",
+ "year": 1536,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 8,
+  "chars": 9018,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "phantasia",
+   "concept": "imagination"
+  },
+  {
+   "la": "imaginatio",
+   "concept": "imagination"
+  },
+  {
+   "la": "imaginativa",
+   "concept": "imagination"
+  },
+  {
+   "la": "imaginationem",
+   "concept": "imagination"
+  },
+  {
+   "la": "imaginatione",
+   "concept": "imagination"
+  },
+  {
+   "la": "phantasiam",
+   "concept": "imagination"
+  },
+  {
+   "la": "anima",
+   "concept": "soul"
+  },
+  {
+   "la": "animae",
+   "concept": "soul"
+  },
+  {
+   "la": "virtute",
+   "concept": "virtue"
+  },
+  {
+   "la": "uirtus",
+   "concept": "virtue"
+  },
+  {
+   "la": "mente",
+   "concept": "mind"
+  }
+ ],
+ "terms": [
+  {
+   "la": "phantasia",
+   "en": "phantasy"
+  },
+  {
+   "la": "imaginatio",
+   "en": "imagination"
+  },
+  {
+   "la": "anima",
+   "en": "soul"
+  },
+  {
+   "la": "intellectus",
+   "en": "intellect"
+  },
+  {
+   "la": "ratio",
+   "en": "reason"
+  },
+  {
+   "la": "mens",
+   "en": "mind"
+  },
+  {
+   "la": "animus",
+   "en": "mind"
+  },
+  {
+   "la": "sensus",
+   "en": "sense"
+  },
+  {
+   "la": "opinio",
+   "en": "opinion"
+  },
+  {
+   "la": "intellectio",
+   "en": "intellection"
+  },
+  {
+   "la": "potestas",
+   "en": "faculty"
+  },
+  {
+   "la": "vis",
+   "en": "power"
+  },
+  {
+   "la": "virtus",
+   "en": "faculty"
+  },
+  {
+   "la": "species",
+   "en": "species"
+  },
+  {
+   "la": "similitudo",
+   "en": "likeness"
+  },
+  {
+   "la": "imago",
+   "en": "image"
+  },
+  {
+   "la": "affectus",
+   "en": "passion"
+  },
+  {
+   "la": "voluptas",
+   "en": "pleasure"
+  },
+  {
+   "la": "dolor",
+   "en": "pain"
+  },
+  {
+   "la": "potentia",
+   "en": "potentiality"
+  },
+  {
+   "la": "actus",
+   "en": "actuality"
+  },
+  {
+   "la": "sensibilis",
+   "en": "sensible"
+  },
+  {
+   "la": "intelligibilis",
+   "en": "intelligible"
+  },
+  {
+   "la": "materia",
+   "en": "matter"
+  },
+  {
+   "la": "corpus",
+   "en": "body"
+  },
+  {
+   "la": "caro",
+   "en": "flesh"
+  },
+  {
+   "la": "peccatum",
+   "en": "sin"
+  },
+  {
+   "la": "gratia",
+   "en": "grace"
+  },
+  {
+   "la": "ratiocinatio",
+   "en": "reasoning"
+  },
+  {
+   "la": "sensorium",
+   "en": "sensorium"
+  }
+ ],
+ "at": "2026-12-04T02:07:34.218Z"
+}

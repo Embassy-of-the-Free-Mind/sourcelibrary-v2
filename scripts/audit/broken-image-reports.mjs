@@ -23,7 +23,7 @@
  * (or the reverse), and a CSP block fails only in the browser. The report prints the status per
  * host so the reader of the report can tell which it is.
  *
- * EXIT CONTRACT (.claude/docs/invariants/measurement-instruments.md)
+ * EXIT CONTRACT (.claude/docs/invariants/detectors-that-file-issues.md)
  *   0  ran; no reported URL still fails
  *   1  ran; at least one reported URL still fails (listed by book)
  *   2  could not run — no measurement was taken. Never read as clean.
@@ -31,11 +31,41 @@
  * USAGE
  *   node --env-file=.env.production.local scripts/audit/broken-image-reports.mjs [--days=1] [--max=600] [--json] [--alert]
  *
- * --alert (the daily Hetzner cron): on exit 1, page ntfy sourcelibrary-uptime once with the count
+ * --alert (the daily Hetzner cron): on exit 1, page the ntfy alarm topic once with the count
  * and the three biggest places, so a broken image reaches a person the day a reader hits it.
  */
+import { pathToFileURL } from 'node:url';
 import { MongoClient } from 'mongodb';
-import { ntfyPost } from '../lib/ntfy-send.mjs';
+import { ntfyPost, ntfyUrl } from '../lib/ntfy-send.mjs';
+import { listMovedUnits, movedMissLabel, masterKeyOfUrl } from '../lib/master-read.mjs';
+
+/** The master key behind a reported URL: a direct images.sourcelibrary.org URL, or the `url` of an /api/image proxy. */
+export function masterKeyOfReported(u) {
+  try {
+    const abs = new URL(u, 'https://sourcelibrary.org');
+    if (abs.pathname === '/api/image' && abs.searchParams.get('url')) return masterKeyOfUrl(abs.searchParams.get('url'));
+    return masterKeyOfUrl(abs.href);
+  } catch { return null; }
+}
+
+/**
+ * Masters recorded as moved off R2 (#1637) among URLs that still FAIL for readers (#1665 finding 4). Every one stays
+ * in `failing`: the reader got no image, whichever store holds the bytes. A held one has its status labelled
+ * `moved-held-not-served (<store>)`; one in no store is returned in `movedLost`, and pages only when `sure` (every
+ * store answered absent; #1665 finding 1). Returns { movedHeld, movedLost }.
+ */
+export async function labelMovedFailures(failing, { movedUnits, label = movedMissLabel, keyOf = masterKeyOfReported } = {}) {
+  const movedHeld = [], movedLost = [];
+  if (!movedUnits?.size) return { movedHeld, movedLost };
+  for (const f of failing) {
+    const key = keyOf(f.url);
+    const v = key && await label(key, { movedUnits });
+    if (!v) continue;
+    f.status = `${f.status} ${v.label}${v.store ? ` (${v.store})` : ''}`;
+    (v.store ? movedHeld : movedLost).push({ url: f.url, key, store: v.store, tried: v.tried, unsure: !v.sure });
+  }
+  return { movedHeld, movedLost };
+}
 
 const argv = process.argv.slice(2);
 const opt = (k, d) => argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1] ?? d;
@@ -43,7 +73,7 @@ const DAYS = Number(opt('days', '1'));
 const MAX = parseInt(opt('max', '600'), 10);
 const JSON_OUT = argv.includes('--json');
 const ALERT = argv.includes('--alert');
-const NTFY_TOPIC = process.env.BROKEN_IMAGE_TOPIC || 'https://ntfy.sh/sourcelibrary-uptime';
+const NTFY_TOPIC = process.env.BROKEN_IMAGE_TOPIC || ntfyUrl();
 const ORIGIN = 'https://sourcelibrary.org';
 // An honest UA, never a browser's: our own crawler gate 403s a Chrome UA that lacks a browser's other
 // headers, and that read as 340 "still broken" URLs that were serving readers fine (2026-11-01).
@@ -111,6 +141,18 @@ async function main() {
     }
     if (unverified) console.log(`unverified (still rate-limited after a retry): ${unverified}`);
 
+    // Masters recorded as moved off R2 (#1637). They stay failing: the reader got no image (#1665 finding 4). A held
+    // one is labelled moved-held-not-served; one in no store pages at high priority when every store said absent.
+    let movedHeld = [], movedLost = [];
+    if (failing.length) {
+      let movedUnits = null;
+      try { movedUnits = await listMovedUnits(); } catch (e) { console.log(`moved-masters list failed: ${e.message} — moved masters are judged as ordinary failures`); }
+      ({ movedHeld, movedLost } = await labelMovedFailures(failing, { movedUnits }));
+    }
+    const movedLostSure = movedLost.filter((m) => !m.unsure);
+    if (movedHeld.length) console.log(`moved off R2, held elsewhere, and NOT served to readers (still failing): ${movedHeld.length} — ${movedHeld.slice(0, 5).map((m) => `${m.key} in ${m.store}`).join(', ')}`);
+    if (movedLost.length) console.log(`MOVED OFF R2 AND IN NO STORE: ${movedLostSure.length} sure, ${movedLost.length - movedLostSure.length} unsure (a store errored or is not configured here) — ${movedLost.slice(0, 10).map((m) => `${m.key}${m.unsure ? ' (unsure)' : ''}`).join(', ')}`);
+
     // Group what still fails by book, with the book's visibility.
     const groups = new Map();
     for (const f of failing) {
@@ -139,7 +181,15 @@ async function main() {
       console.log(`  ${r.visible === true ? 'LIVE  ' : r.visible === false ? 'hidden' : '?     '} ${String(r.urls).padStart(4)} url(s) ${String(r.readers).padStart(3)} reader(s)  ${Object.entries(r.statuses).map(([k, n]) => `${k}×${n}`).join(', ')}`);
       console.log(`         ${r.title ?? ''} ${r.link}`);
     }
-    if (JSON_OUT) console.log(JSON.stringify({ at: new Date(), days: DAYS, probed: urls.length, failing: failing.length, rows }));
+    if (JSON_OUT) console.log(JSON.stringify({ at: new Date(), days: DAYS, probed: urls.length, failing: failing.length, moved_held: movedHeld.length, moved_lost: movedLost, rows }));
+    if (ALERT && movedLostSure.length) {
+      const res = await ntfyPost(NTFY_TOPIC, {
+        method: 'POST',
+        headers: { Title: `Moved masters in no store: ${movedLostSure.length}`, Priority: 'high', Tags: 'rotating_light' },
+        body: `Readers reported these masters broken. Each is recorded as moved off R2, and the Storage Box and e2 each answered that they do not hold it:\n${movedLostSure.slice(0, 5).map((m) => `${m.key} (${m.tried.map((t) => `${t.store}: ${t.outcome}`).join('; ')})`).join('\n')}\nStop any R2 delete; run scripts/audit/moved-masters-agree.mjs (#1637).`,
+      });
+      console.log(`ntfy (moved masters): ${res.status}`);
+    }
     if (ALERT && rows.length) {
       const top = rows.slice(0, 3).map((r) => `${r.urls}× ${Object.keys(r.statuses).join(', ')} — ${r.title ?? ''} ${r.link}`).join('\n');
       const res = await ntfyPost(NTFY_TOPIC, {
@@ -149,10 +199,12 @@ async function main() {
       });
       console.log(`ntfy: ${res.status}`);
     }
-    process.exitCode = failing.length ? 1 : 0;
+    process.exitCode = failing.length || movedLost.length ? 1 : 0;
   } finally {
     await mc.close();
   }
 }
 
-main().catch((e) => { console.error(`could not run: ${e.message} — no measurement taken`); process.exit(2); });
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((e) => { console.error(`could not run: ${e.message} — no measurement taken`); process.exit(2); });
+}

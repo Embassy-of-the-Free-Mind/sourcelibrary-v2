@@ -8,6 +8,9 @@ import { driftReport, driftMarkdown } from '../../scripts/maintenance/router-boa
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — plain-JS module
 import { v4Verdict, routeRunner, currentRoute, frameFor } from '../../scripts/eval/router-confirm/confirm.mjs';
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore — plain-JS module
+import { AGY_ROUTE } from '../../scripts/lib/agy-bulk-model.mjs';
 
 type Row = { id: string; decision: string; route: string; pages_waiting: number; routes: { id: string; k: number; n: number }[]; before?: string; current?: string };
 const row = (id: string, decision: string, route: string, pages_waiting = 0): Row => ({ id, decision, route, pages_waiting, routes: [{ id: route, k: 9, n: 10 }] });
@@ -16,7 +19,8 @@ const CORRECT_LINE = '0 * * * * node scripts/batch/cli-ocr-lane.mjs correct --ma
 
 describe('driftReport: has each decided cell shipped?', () => {
   const rows = [
-    row('german-lite/unknown', 'switch', 'lite>agy-flash-low', 0),
+    // the lane runs the bound route's shape on the agy bulk model (v3 #1472: Gemini 4 Hydrogen low, agy-h4-low)
+    row('german-lite/unknown', 'switch', `lite>${AGY_ROUTE}`, 0),
     row('french-lite/print', 'switch', 'agy-flash-low@4-read', 1000),
     row('latin-lite/print', 'keep', 'lite>opus', 5000),
     row('russian-lite/unknown', 'switch', 'agy-flash-low-read', 0),

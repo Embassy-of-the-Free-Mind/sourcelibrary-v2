@@ -53,13 +53,14 @@ import { hostname } from 'os';
 import { basename, dirname, relative, resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { WORKER_HEARTBEAT_COLLECTION, WORKER_LIVE_WINDOW_MS, WORKER_HEARTBEAT_TTL_S } from '../workers/lib/worker-heartbeat.mjs';
+import { ntfyFetch, ntfyUrl } from '../lib/ntfy-send.mjs';
 
 const execFileAsync = promisify(execFile);
 
 export const DEFAULT_GRACE_MS = 30 * 60 * 1000;
 /** Commits that can change what a worker loads. A docs-only merge does not make a loop stale. */
 export const CODE_PATHS = ['scripts', 'src/lib', 'package.json', 'package-lock.json'];
-const NTFY_TOPIC = 'https://ntfy.sh/sourcelibrary-uptime';
+const NTFY_TOPIC = ntfyUrl();
 const ALERT_STATE = '/tmp/sl-worker-code-drift.alert.json';
 const REALERT_MS = 6 * 3600 * 1000;
 
@@ -274,7 +275,7 @@ async function alert(result) {
   // Silent tier (#6181): a stale worker needs a human restart decision, not a phone buzz; the
   // morning digest and the daily health email carry it too.
   try {
-    await fetch(NTFY_TOPIC, {
+    await ntfyFetch(NTFY_TOPIC, {
       method: 'POST',
       headers: { Title: `Worker running code older than main (${result.stale.length + (result.checkoutBehind ? 1 : 0)})`, Priority: 'low', Tags: 'hourglass' },
       body: `${result.lines.join('\n')}\n\nMerged is not in effect for a long-lived loop. Restart is a human decision: check open batch runs and the lock it holds first.`,

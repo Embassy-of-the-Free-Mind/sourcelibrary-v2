@@ -22,7 +22,7 @@ export default async function ReadSurfaceLivePage() {
   return (
     <main className="max-w-6xl mx-auto px-1 sm:px-4 py-6 text-[#e6edf3]">
       <p className="text-sm text-[#8b949e]">
-        <Link href="/platform/admin/ocr-evidence" className="underline decoration-[#30363d] hover:text-[#58a6ff]">OCR evidence</Link> /{' '}
+        <Link href="/admin/router" className="underline decoration-[#30363d] hover:text-[#58a6ff]">Router</Link> /{' '}
         <Link href="/platform/admin/ocr-evidence/read-surface" className="underline decoration-[#30363d] hover:text-[#58a6ff]">read settings</Link> / live
       </p>
       <h1 className="text-2xl font-semibold text-[#f0f6fc] mt-1">The read-settings experiment, live</h1>

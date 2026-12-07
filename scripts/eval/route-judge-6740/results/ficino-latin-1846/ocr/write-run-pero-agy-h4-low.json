@@ -1,0 +1,32 @@
+{
+ "at": "2026-12-04T02:09:30.684Z",
+ "apply": true,
+ "run": "ficino-1846-ocr",
+ "reason": "#1846 cell test: pero>agy-h4-low read accepted by blind Opus image judge",
+ "written": 5,
+ "skipped": {},
+ "held_yatags": 0,
+ "yatags_hits": 0,
+ "yatags_kept": 0,
+ "yatags_reverted": 0,
+ "written_page_ids": [
+  "6a4e377e806e65f390cf08e8",
+  "6a942890794a02fa75ce0f84",
+  "6a4a597b9050f0b4342f964c",
+  "6a504d6678825bd7fdd9bc59",
+  "6a504ab778825bd7fdd89b30"
+ ],
+ "write_guard_repaired": 0,
+ "write_guard_refused": [],
+ "skipped_pages": {},
+ "contain_claims": [],
+ "change_shares": {
+  "6a4e377e806e65f390cf08e8": 0.247,
+  "6a942890794a02fa75ce0f84": 0.4965,
+  "6a4a597b9050f0b4342f964c": 0.4735,
+  "6a504d6678825bd7fdd9bc59": 0.25,
+  "6a504ab778825bd7fdd89b30": 0.6574
+ },
+ "check_flagged": 3,
+ "failed_reads": 0
+}

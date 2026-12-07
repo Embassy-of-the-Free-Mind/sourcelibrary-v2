@@ -17,7 +17,9 @@
 //
 // BINDING (#8283): a build's rows carry `bound_route`, what the cell runs (build.py bind): a HOLD cell runs it too, and the
 // nightly rebuild moves this pointer by itself (planBind; scripts/eval/lane-judge-sampler.mjs). An older build's row binds its
-// route only when the decision is keep or switch. boundRoute answers for both.
+// route only when the decision is keep or switch. boundRoute answers for both. THE GUARD (v3 #360, bindGuard): the nightly
+// applies a move of at most 3 cells and 200,000 waiting pages by itself; a larger one is held for a session, and a cell
+// with a live waiver is left to its waiver.
 //
 // A lane derives the routes it runs from its own flags (servedByFirstRead, servedByCorrect, servedByReread) and calls checkBinding.
 // Each served cell gets one status:
@@ -26,15 +28,26 @@
 //   waived     a mismatch with a live waiver
 //   undecided  the cell binds no route (held, planned, or an older build's HOLD / UNTESTED): reported, not an error
 //   no-cell    the current table has no such cell
+//
+// THE AGY STAGE NAMES THE MODEL (v3 #1472). A route id is an evidence key: `agy-flash-low` is what 3.8 Flash low was
+// measured as. Since Google withdrew that model (2026-12-01) the lanes run Gemini 4 Hydrogen low, and the servedBy*
+// functions below name what they run with routeForModel (agy-h4-low@4-written, #218's name for Hydrogen low), so a cell bound to a flash-low
+// route reads as a mismatch until a dated waiver in current.json or a build with Hydrogen evidence covers it. Never
+// rename a measured flash-low route to make the check pass.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { AGY_BULK_MODEL, AGY_BULK_HISTORY, agyRouteStage, agyTranslateEngine, isBulkStage, routeForModel } from './agy-bulk-model.mjs';
 
 export const ROUTER_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../eval/estimator/router-table');
 export const WAIVER_MAX_DAYS = 14;
 
 // ISO 639-3 → the router's cell prefix. Only languages the router table has cells for.
 const CELL_LANGUAGE = Object.freeze({ lat: 'latin', deu: 'german', fra: 'french', ita: 'italian', eng: 'english' });
+/** The cells Greek first reads land in (#1026: typed-edition CER, print dated 1450 on; pre-1600 unblocked 2026-12-03). */
+export const GREEK_FIRST_READ_CELL = 'greek-print-1600on/print';
+export const GREEK_PRE1600_CELL = 'greek-print-pre1600/print';
+export const GREEK_FIRST_READ_CELLS = Object.freeze([GREEK_FIRST_READ_CELL, GREEK_PRE1600_CELL]);
 
 /**
  * The current table: { name, rows: Map(cell id → row), waivers, pointer }. A cell named in pointer.cells takes its row
@@ -67,7 +80,7 @@ export function routeReader(route) {
   const stages = String(route).split('>');
   const name = (s) => s.split(/[@+]/)[0];
   const first = name(stages[0]), last = name(stages[stages.length - 1]);
-  const reader = /^agy-flash-low\b/.test(last) ? 'agy' : /^opus\b/.test(last) ? 'opus' : null;
+  const reader = isBulkStage(last) ? 'agy' : /^opus\b/.test(last) ? 'opus' : null;
   const reading = stages.find((s) => /^(agy|opus)/.test(s));
   return {
     first_read: !['lite', '3flash', 'flash3', 'stored', 'scans-only'].includes(first), reader,
@@ -82,15 +95,20 @@ export function routeReader(route) {
  * correction pass runs, `-written` because the lane scores what it writes. Print only: the lane skips manuscripts.
  * `perCallByLanguage` (the lane's FIRST_READ_PER_CALL_BY_LANGUAGE) raises N for a language when perCall > 1.
  */
-export function servedByFirstRead({ languages, correct = [], perCall = 1, perCallLanguages, perCallByLanguage = {} }) {
+export function servedByFirstRead({ languages, correct = [], perCall = 1, perCallLanguages, perCallByLanguage = {}, model = AGY_BULK_MODEL }) {
   if (!Array.isArray(perCallLanguages)) throw new Error('servedByFirstRead: pass the lane\'s FIRST_READ_PER_CALL_LANGUAGES');
   const langs = languages && languages.length ? languages : Object.keys(CELL_LANGUAGE);
-  return langs.map((lang) => {
+  return langs.flatMap((lang) => {
     const n = perCall > 1 && perCallLanguages.includes(lang) ? Math.max(perCall, perCallByLanguage[lang] ?? perCall) : 1;
+    // Greek (#1026): the lane reads dated print from 1450 on (cli-ocr-lane.mjs greekPeriodReason), covering both cells
+    if (lang === 'grc') {
+      const route = routeForModel(n > 1 ? `agy-flash-low@${n}-read` : 'agy-flash-low-read', model);
+      return GREEK_FIRST_READ_CELLS.map((cell) => ({ lane: 'first-read', cell, route }));
+    }
     let route = n > 1 ? `agy-flash-low@${n}` : 'agy-flash-low';
     if (correct.includes(lang)) route += '>agy-flash-low';
     route += '-written';
-    return { lane: 'first-read', cell: CELL_LANGUAGE[lang] ? `${CELL_LANGUAGE[lang]}-blank/print` : `${lang}-blank/print`, route };
+    return [{ lane: 'first-read', cell: CELL_LANGUAGE[lang] ? `${CELL_LANGUAGE[lang]}-blank/print` : `${lang}-blank/print`, route: routeForModel(route, model) }];
   });
 }
 
@@ -98,9 +116,9 @@ export function servedByFirstRead({ languages, correct = [], perCall = 1, perCal
  * Cells the correction lane (`correct`, Gemini mode) runs: books in `languages` (the lane's CORRECT_LANGUAGES names)
  * with Flash-Lite text, corrected by agy Flash-low. It does not exclude manuscripts, so those cells are served too.
  */
-export function servedByCorrect({ languages = ['German', 'French'] } = {}) {
+export function servedByCorrect({ languages = ['German', 'French'], model = AGY_BULK_MODEL } = {}) {
   return languages.flatMap((name) => ['print', 'unknown', 'manuscript'].map((script) => (
-    { lane: 'correct', cell: `${name.toLowerCase()}-lite/${script}`, route: 'lite>agy-flash-low' })));
+    { lane: 'correct', cell: `${name.toLowerCase()}-lite/${script}`, route: routeForModel('lite>agy-flash-low', model) })));
 }
 
 /**
@@ -108,26 +126,34 @@ export function servedByCorrect({ languages = ['German', 'French'] } = {}) {
  * by agy Flash-low, N pages a call. Print only: the writer runs --print-only, so a page the reader does not tag printed
  * keeps its stored text, and no manuscript or unknown-script page is written.
  */
-export function servedByReread({ languages = ['German', 'French'], perCall = 4 } = {}) {
-  const route = perCall > 1 ? `agy-flash-low@${perCall}-read` : 'agy-flash-low-read';
-  return languages.map((name) => ({ lane: 'reread', cell: `${name.toLowerCase()}-lite/print`, route }));
+export function servedByReread({ languages = ['German', 'French'], perCall = 4, model = AGY_BULK_MODEL, source = 'lite' } = {}) {
+  const route = routeForModel(perCall > 1 ? `agy-flash-low@${perCall}-read` : 'agy-flash-low-read', model);
+  // source (cli-ocr-lane.mjs --reread-source): the stored text replaced, `lite` (Flash-Lite) or `flash3` (old 3 Flash, #1827)
+  return languages.map((name) => ({ lane: source === 'lite' ? 'reread' : `reread-${source}`, cell: `${name.toLowerCase()}-${source}/print`, route }));
 }
 
 /**
  * Cells the arm-c lane (`armc --frame=first-read`, #7567) runs: the language's GPU draft (la PERO-OCR, it LightOnOCR)
  * corrected by agy Flash-low, scored as written. Other frames correct a stored draft and are not checked yet.
  */
-export function servedByArmcFirstRead({ langs = ['la'] } = {}) {
+export function servedByArmcFirstRead({ langs = ['la'], model = AGY_BULK_MODEL } = {}) {
   const draft = { la: 'pero', it: 'lighton' }, iso = { la: 'lat', it: 'ita' };
-  return langs.map((l) => ({ lane: 'armc-first-read', cell: `${CELL_LANGUAGE[iso[l]] || l}-blank/print`, route: `${draft[l] || l}>agy-flash-low-written` }));
+  return langs.map((l) => ({ lane: 'armc-first-read', cell: `${CELL_LANGUAGE[iso[l]] || l}-blank/print`, route: routeForModel(`${draft[l] || l}>agy-flash-low-written`, model) }));
 }
 
+const waiverLive = (w, today) => {
+  if (!w.reason || !w.set || !w.until) return false;
+  const days = (Date.parse(w.until) - Date.parse(w.set)) / 864e5;
+  return days >= 0 && days <= WAIVER_MAX_DAYS && today >= w.set && today <= w.until;
+};
+
 function liveWaiver(waivers, cell, lane, today) {
-  return waivers.find((w) => {
-    if (w.cell !== cell || (w.lane && w.lane !== lane) || !w.reason || !w.set || !w.until) return false;
-    const days = (Date.parse(w.until) - Date.parse(w.set)) / 864e5;
-    return days >= 0 && days <= WAIVER_MAX_DAYS && today <= w.until;
-  });
+  return waivers.find((w) => w.cell === cell && !(w.lane && w.lane !== lane) && waiverLive(w, today));
+}
+
+/** A live waiver on the cell for any lane (the latest-ending one), or null: the nightly bind leaves such a cell alone (v3 #360). */
+export function cellWaiver(waivers, cell, today) {
+  return (waivers || []).filter((w) => w.cell === cell && waiverLive(w, today)).sort((a, b) => (a.until < b.until ? 1 : -1))[0] ?? null;
 }
 
 const kn = (row, route) => {
@@ -206,7 +232,7 @@ export async function laneRouteCheck(served, { mode = 'warn', page, stampDir = '
   return findings;
 }
 
-const TRANSLATION_ROUTE_ENGINE = Object.freeze({ 'opus-cli': 'claude-opus-5-5', 'agy-flash-low': 'gemini-3.8-flash+agy-cli', 'flash-lite': 'gemini-3.1-flash-lite', flash3: 'gemini-3-flash-preview' });
+const TRANSLATION_ROUTE_ENGINE = Object.freeze({ 'opus-cli': 'claude-opus-5-5', ...Object.fromEntries(AGY_BULK_HISTORY.map((m) => [agyRouteStage(m), agyTranslateEngine(m)])), 'flash-lite': 'gemini-3.1-flash-lite', flash3: 'gemini-3-flash-preview' });
 
 /**
  * A translation cell whose bound route the translation router does not run (#8283): the reason, or null. Only `<lang>-tr-first`
@@ -249,16 +275,65 @@ export function planBind(table, next, { name, today, refuse = () => null }) {
   for (const row of next.rows) {
     const old = table.rows.get(row.id), from = boundRoute(old), to = boundRoute(row);
     if (from === to) continue;
+    // v3 #360: a cell with a live waiver is left to it. The waiver names the route that runs and the issue deciding the
+    // cell (the Hydrogen cells: #1515), so the nightly does not decide it underneath them.
+    const waiver = cellWaiver(table.waivers, row.id, today);
+    if (waiver) {
+      blocked.push({ cell: row.id, from, to, why: `left to its waiver until ${waiver.until} (${waiver.lane || 'every lane'})`, waived: waiver.until });
+      pins[row.id] = table.pointer.cells?.[row.id] ?? { table: old ? table.name : null, set: today, why: `Not auto-bound on ${today} (v3 #360): a live waiver until ${waiver.until} decides this cell.` };
+      continue;
+    }
     const rulePick = isDecided(row) && row.route === to && !/\(default:/.test(row.decision) && !row.rule_alone;
     if (rulePick && row.v3 === undefined) throw new Error(`planBind: ${row.id} has no V3 result: run v3_sim.py --annotate first`);
     const why = rulePick && row.v3 && !row.v3.passes ? `V3 false-pick rate ${(100 * row.v3.false_pick_boundary).toFixed(1)}% over the 5% bar`
       : row.judge_validity?.held ? `judge not valid: ${row.judge_validity.held}` : refuse(row);
-    if (!why) { moved.push({ cell: row.id, from, to, decision: row.decision, pages_waiting: row.pages_waiting ?? 0 }); continue; }
+    if (!why) { moved.push({ cell: row.id, from, to, kn_from: from ? kn(old, from) : null, kn_to: to ? kn(row, to) : null, decision: row.decision, pages_waiting: row.pages_waiting ?? 0 }); continue; }
     blocked.push({ cell: row.id, from, to, why });
     pins[row.id] = table.pointer.cells?.[row.id] ?? { table: old ? table.name : null, set: today, why: `Not auto-bound on ${today} (#8283): ${why}.` };
   }
   const { cells: _old, ...pointer } = table.pointer;
   return { moved, blocked, pointer: { ...pointer, table: name, set: today, why: `Nightly rebuild (#8283): ${moved.length} cell(s) moved; the PR body is the diff. Rollback: revert the PR.`, cells: pins, waivers: table.waivers } };
+}
+
+/**
+ * THE BIND GUARD (v3 #360, Derek 2026-12-02 on #1596 item 3): the nightly bind applies a change by itself unless it moves
+ * more than 3 cells or more than 200,000 waiting pages at once; a larger change is held, pages once, and waits for a session.
+ * Pages are the moved cells' pages_waiting, summed. Both limits are inclusive ("at or under" applies).
+ */
+export const BIND_GUARD = Object.freeze({ maxCells: 3, maxPages: 200_000 });
+
+/** { verdict: 'none' | 'apply' | 'hold', cells, pages, over: [plain reasons], limits } for planBind's plan. */
+export function bindGuard(plan, limits = BIND_GUARD) {
+  const { maxCells, maxPages } = { ...BIND_GUARD, ...limits };
+  const cells = plan.moved.length, pages = plan.moved.reduce((t, m) => t + (Number(m.pages_waiting) || 0), 0);
+  const over = [];
+  if (cells > maxCells) over.push(`${cells} cells would move; the bind applies by itself only up to ${maxCells}`);
+  if (pages > maxPages) over.push(`${pages.toLocaleString('en-US')} waiting pages would change route; the bind applies by itself only up to ${maxPages.toLocaleString('en-US')}`);
+  return { verdict: !cells ? 'none' : over.length ? 'hold' : 'apply', cells, pages, over, limits: { maxCells, maxPages } };
+}
+
+/** Same moves, same signature: a held bind pages once, not every night it stays the same. */
+export const bindSignature = (plan) => plan.moved.map((m) => `${m.cell}:${m.from ?? '-'}>${m.to ?? '-'}`).sort().join('|');
+
+/** The diff in plain words (issue, PR, admin record): what each cell runs now, what it would run, the k/n, pages waiting. */
+export function bindDiffMarkdown(plan, guard, { name, sha } = {}) {
+  const r = (route, k) => (route ? `\`${route}\`${k ? ` (${k})` : ''}` : 'nothing bound');
+  const fmt = (n) => Number(n || 0).toLocaleString('en-US');
+  const head = guard.verdict === 'hold'
+    ? `**Held.** ${guard.over.join('; ')}. The live table is unchanged; a session decides (see below).`
+    : guard.verdict === 'apply'
+      ? `**Applies by itself**: ${guard.cells} cell(s) and ${fmt(guard.pages)} waiting pages, within the limits (${guard.limits.maxCells} cells, ${fmt(guard.limits.maxPages)} pages).`
+      : '**Nothing to bind**: no cell changes the route it runs.';
+  const waived = plan.blocked.filter((b) => b.waived), other = plan.blocked.filter((b) => !b.waived);
+  return [
+    `Nightly bind \`${name ?? 'unnamed'}\`${sha ? ` (build.py on main ${sha})` : ''}. ${head}`, '',
+    ...(plan.moved.length ? [`**Would move: ${plan.moved.length} cell(s), ${fmt(guard.pages)} pages waiting**`, '',
+      '| cell | runs now (k/n) | would run (k/n) | decision | pages waiting |', '|---|---|---|---|---:|',
+      ...[...plan.moved].sort((a, b) => (b.pages_waiting || 0) - (a.pages_waiting || 0))
+        .map((m) => `| ${m.cell} | ${r(m.from, m.kn_from)} | ${r(m.to, m.kn_to)} | ${String(m.decision || '').replace(/\|/g, '/').slice(0, 100)} | ${fmt(m.pages_waiting)} |`), ''] : []),
+    ...(waived.length ? [`**Left to their waivers: ${waived.length} cell(s)** (not counted): ${waived.map((b) => `${b.cell} (until ${b.waived})`).join(', ')}`, ''] : []),
+    ...(other.length ? [`**Not moved by the gates: ${other.length} cell(s)** (V3, judge validity, or a router that cannot follow; not counted): ${other.map((b) => b.cell).join(', ')}`, ''] : []),
+  ].join('\n');
 }
 
 /**
@@ -292,7 +367,9 @@ export function ledgerYield(text, { lang = null, sinceIso = null } = {}) {
       if (c) { tried -= c[0]; written -= c[1]; counted.delete(r.page_id); }
       continue;
     }
-    if ((lang && r.lang && r.lang !== lang) || (sinceIso && r.at && r.at < sinceIso) || r.outcome === 'has_ocr_now') continue;
+    if ((lang && r.lang && r.lang !== lang) || (sinceIso && r.at && r.at < sinceIso) || r.outcome === 'has_ocr_now'
+      // a page never read says nothing of the route (cli-ocr-lane.mjs NOT READ IS NOT TRIED, #406)
+      || r.outcome === 'not_read') continue;
     const w = r.outcome === 'written' ? 1 : 0;
     tried++; written += w;
     if (r.page_id) { const c = counted.get(r.page_id) ?? [0, 0]; c[0]++; c[1] += w; counted.set(r.page_id, c); }

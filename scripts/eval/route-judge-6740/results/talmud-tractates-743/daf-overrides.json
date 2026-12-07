@@ -1,0 +1,208 @@
+{
+ "7b46a5c50472c1ab6f4c34ed": {
+  "daf": "20",
+  "side": "a",
+  "basis": "printed",
+  "how_read": "folio כ printed (read by eye; the reader gave ב)"
+ },
+ "5ef8b2c0c38b1c20e896d4d8": {
+  "daf": "16",
+  "side": "a",
+  "basis": "printed",
+  "how_read": "folio יו printed (read by eye; the reader gave יז). p22 prints יו too: the print repeats the number; by sequence this leaf is 15"
+ },
+ "0412a35df9d49cbdb00de14b": {
+  "daf": "68",
+  "side": "a",
+  "basis": "printed",
+  "how_read": "folio סח printed, checked by eye; by sequence this leaf is 65 (printer's misnumbering)"
+ },
+ "040c4b2b5ba5f9098cd52376": {
+  "daf": "76",
+  "side": "a",
+  "basis": "printed",
+  "how_read": "folio עו printed (read by eye; the reader gave ע)"
+ },
+ "71035a1750852143d0466698": {
+  "daf": "86",
+  "side": "a",
+  "basis": "printed",
+  "how_read": "folio פו printed, checked by eye; p74 prints פו too on a different leaf: the print repeats the number; by sequence this leaf is 87"
+ },
+ "62ec9781161d2cc2432f76fa": {
+  "daf": "4",
+  "side": "b",
+  "basis": "verso-of-printed-recto",
+  "recto_page": 238,
+  "how_read": "no folio printed (checked by eye: header has no tractate name, as on every verso; the reader's ד was not a folio); back of p238 (folio ד printed)"
+ },
+ "be9b4dcf0a40442a7c56d695": {
+  "daf": "24",
+  "side": "a",
+  "basis": "printed",
+  "printed_as": "כר",
+  "how_read": "folio printed כר, a ר set for ד (220 is no folio of this volume; neighbours p200 כג and p196 כה); recorded as 24"
+ },
+ "a7a4c4ebf0191fb47a079492": {
+  "daf": "34",
+  "side": "b",
+  "basis": "verso-of-printed-recto",
+  "recto_page": 126,
+  "duplicate_of": 125,
+  "how_read": "no folio printed; same scan as p125 (identical text). The scan repeats a run of leaves here, so p124 is not this leaf's recto; back of p126 (folio printed), as p125"
+ },
+ "afe1d784e67e9e82dbed66ff": {
+  "daf": "81",
+  "side": "b",
+  "basis": "verso-of-printed-recto",
+  "recto_page": 44,
+  "duplicate_of": 43,
+  "how_read": "no folio printed; same scan as p43 (identical text). The scan repeats a run of leaves here, so p28 is not this leaf's recto; back of p44 (folio printed), as p43"
+ },
+ "bad8d0c39ef0555239afbb30": {
+  "daf": "77",
+  "side": "b",
+  "basis": "verso-of-printed-recto",
+  "recto_page": 62,
+  "duplicate_of": 61,
+  "how_read": "no folio printed; same scan as p61 (identical text). The scan repeats a run of leaves here, so p52 is not this leaf's recto; back of p62 (folio printed), as p61"
+ },
+ "5a0b02542f5ccafed5e25ec4": {
+  "daf": "67",
+  "side": "b",
+  "basis": "verso-of-printed-recto",
+  "recto_page": 98,
+  "duplicate_of": [
+   81,
+   83,
+   85,
+   87
+  ],
+  "how_read": "no folio printed; text runs on from 67a (p98, folio סז printed) and into 68a ('איגניב'); p80-87 photograph the 67b/68a opening four times, so the next page is not this leaf's recto"
+ },
+ "226de2102ad6e77830323adc": {
+  "daf": "67",
+  "side": "b",
+  "basis": "verso-of-printed-recto",
+  "recto_page": 98,
+  "duplicate_of": [
+   81,
+   83,
+   85,
+   97
+  ],
+  "how_read": "no folio printed; text runs on from 67a (p98, folio סז printed) and into 68a ('איגניב'); p80-87 photograph the 67b/68a opening four times, so the next page is not this leaf's recto"
+ },
+ "520d41aed84b2ea9b8c0b554": {
+  "daf": "62",
+  "side": "b",
+  "basis": "verso-of-printed-recto",
+  "recto_page": 118,
+  "duplicate_of": 117,
+  "how_read": "no folio printed; same scan as p117 (identical text). The scan repeats a run of leaves here, so p108 is not this leaf's recto; back of p118 (folio printed), as p117"
+ },
+ "e35b4d61876231daf0a2a828": {
+  "daf": "54",
+  "side": "b",
+  "basis": "verso-of-printed-recto",
+  "recto_page": 144,
+  "duplicate_of": [
+   133,
+   139,
+   141,
+   143
+  ],
+  "how_read": "no folio printed; text runs on from 54a (p144, folio נד printed: '...דתניא' -> 'נפלו ונתפצעו') and its catchword 'ומאי' opens 55a; p132-143 photograph the 54b/55a opening five times"
+ },
+ "b772a4c720341715196abc26": {
+  "daf": "67",
+  "side": "b",
+  "basis": "verso-of-printed-recto",
+  "recto_page": 98,
+  "duplicate_of": [
+   83,
+   85,
+   87,
+   97
+  ],
+  "how_read": "no folio printed; text runs on from 67a (p98, folio סז printed) and into 68a ('איגניב'); p80-87 photograph the 67b/68a opening four times, so the next page is not this leaf's recto"
+ },
+ "4700ef658ef696a97195be2e": {
+  "daf": "67",
+  "side": "b",
+  "basis": "verso-of-printed-recto",
+  "recto_page": 98,
+  "duplicate_of": [
+   81,
+   85,
+   87,
+   97
+  ],
+  "how_read": "no folio printed; text runs on from 67a (p98, folio סז printed) and into 68a ('איגניב'); p80-87 photograph the 67b/68a opening four times, so the next page is not this leaf's recto"
+ },
+ "9b0ec1835be02199f69381a2": {
+  "daf": "67",
+  "side": "b",
+  "basis": "verso-of-printed-recto",
+  "recto_page": 98,
+  "duplicate_of": [
+   81,
+   83,
+   87,
+   97
+  ],
+  "how_read": "no folio printed; text runs on from 67a (p98, folio סז printed) and into 68a ('איגניב'); p80-87 photograph the 67b/68a opening four times, so the next page is not this leaf's recto"
+ },
+ "84d1db74f601dbc2840366aa": {
+  "daf": "54",
+  "side": "b",
+  "basis": "verso-of-printed-recto",
+  "recto_page": 144,
+  "duplicate_of": [
+   135,
+   139,
+   141,
+   143
+  ],
+  "how_read": "no folio printed; text runs on from 54a (p144, folio נד printed: '...דתניא' -> 'נפלו ונתפצעו') and its catchword 'ומאי' opens 55a; p132-143 photograph the 54b/55a opening five times"
+ },
+ "fe03f0f9bb8a1aebff32b60a": {
+  "daf": "54",
+  "side": "b",
+  "basis": "verso-of-printed-recto",
+  "recto_page": 144,
+  "duplicate_of": [
+   133,
+   135,
+   141,
+   143
+  ],
+  "how_read": "no folio printed; text runs on from 54a (p144, folio נד printed: '...דתניא' -> 'נפלו ונתפצעו') and its catchword 'ומאי' opens 55a; p132-143 photograph the 54b/55a opening five times"
+ },
+ "384374325cbf44a07009241d": {
+  "daf": "54",
+  "side": "b",
+  "basis": "verso-of-printed-recto",
+  "recto_page": 144,
+  "duplicate_of": [
+   133,
+   135,
+   139,
+   143
+  ],
+  "how_read": "no folio printed; text runs on from 54a (p144, folio נד printed: '...דתניא' -> 'נפלו ונתפצעו') and its catchword 'ומאי' opens 55a; p132-143 photograph the 54b/55a opening five times"
+ },
+ "6293781e4597f21cfc91579d": {
+  "daf": "54",
+  "side": "b",
+  "basis": "verso-of-printed-recto",
+  "recto_page": 144,
+  "duplicate_of": [
+   133,
+   135,
+   139,
+   141
+  ],
+  "how_read": "no folio printed; text runs on from 54a (p144, folio נד printed: '...דתניא' -> 'נפלו ונתפצעו') and its catchword 'ומאי' opens 55a; p132-143 photograph the 54b/55a opening five times"
+ }
+}

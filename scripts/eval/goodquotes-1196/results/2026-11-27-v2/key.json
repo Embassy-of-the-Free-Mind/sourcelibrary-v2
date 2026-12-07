@@ -1,0 +1,2178 @@
+{
+ "same_as_opening": [
+  "698420e330aac710f1240925",
+  "6990627b40bf901934ab9b7f",
+  "69dbc8bf1040d1d5e209c385",
+  "6a3c711e39b4508b04e51ea6",
+  "6a4afc0219bd0084b1bf0efb",
+  "69af0fc06f6d83348c7fa40c",
+  "69b3e5bd304c1c6b39509eb8",
+  "6a4bc38b6a8b1dab563df2e6",
+  "6a3c6280879008ba7e1630fc",
+  "69b1863dc4be2cdd0edc573a",
+  "6991dc63569478bd6c9d44ec",
+  "69567835be7c607c5f03b7e5"
+ ],
+ "rows": [
+  {
+   "id": "q1tk46cm",
+   "book_id": "6a42a1a9dec0f9e2ecca0b8c",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q8psewh",
+   "book_id": "6a42a1a9dec0f9e2ecca0b8c",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1ye8ktu",
+   "book_id": "6990540438e1fdee57b364df",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1uu0cdx",
+   "book_id": "6990540438e1fdee57b364df",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qqjk1y3",
+   "book_id": "6991dc6b569478bd6c9d488e",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q11yrvwc",
+   "book_id": "6991dc6b569478bd6c9d488e",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q10zfqmi",
+   "book_id": "6a1aa827c8638d1ea5c81282",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1cr91ot",
+   "book_id": "6a1aa827c8638d1ea5c81282",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qsclmr6",
+   "book_id": "6a06d1319a48d5139995e8f8",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1rfez0x",
+   "book_id": "6a06d1319a48d5139995e8f8",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1djofzl",
+   "book_id": "6991d68e8c1030b12444bade",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qul0bay",
+   "book_id": "6991d68e8c1030b12444bade",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q9tnbve",
+   "book_id": "69c89c076c6f3cc53c85d4c9",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1i1bax5",
+   "book_id": "69c89c076c6f3cc53c85d4c9",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qovo5cv",
+   "book_id": "69bd9581d9007d72ade0c407",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qf2zt5o",
+   "book_id": "69bd9581d9007d72ade0c407",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q2jrmot",
+   "book_id": "69925831ad311253224ce035",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qwkyady",
+   "book_id": "69925831ad311253224ce035",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qw5ffpu",
+   "book_id": "6991eb0d2f801130a473f42a",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1bj6u21",
+   "book_id": "6991eb0d2f801130a473f42a",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qk1hp54",
+   "book_id": "6b058e04d43a6fb69fb8198f",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qqtimyn",
+   "book_id": "6b058e04d43a6fb69fb8198f",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q185sd8f",
+   "book_id": "69af212c7c27d4b637fed0e8",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qymqnio",
+   "book_id": "69af212c7c27d4b637fed0e8",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1gaodj3",
+   "book_id": "6a09fb0ebd8d6455220a0f3e",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1py1wec",
+   "book_id": "6a09fb0ebd8d6455220a0f3e",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1bjkybp",
+   "book_id": "6a3c718d01fe4f593c1d8c49",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1vompey",
+   "book_id": "6a3c718d01fe4f593c1d8c49",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1m88dnr",
+   "book_id": "69dbcbe81040d1d5e20bb324",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1i8b1n8",
+   "book_id": "69dbcbe81040d1d5e20bb324",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q19ytkvb",
+   "book_id": "6970e37b9b09d309d780a2bc",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q14oqmtc",
+   "book_id": "6970e37b9b09d309d780a2bc",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q13esum2",
+   "book_id": "69b51e5ccf111105c429b59d",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q17r0yrd",
+   "book_id": "69b51e5ccf111105c429b59d",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qqq1n4y",
+   "book_id": "69b51e8acf111105c429f5eb",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q13n21rl",
+   "book_id": "69b51e8acf111105c429f5eb",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q6u9x2d",
+   "book_id": "698255ec3e158c7e3c9a4f78",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q8ke5fm",
+   "book_id": "698255ec3e158c7e3c9a4f78",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qy73wnz",
+   "book_id": "69ac9bf5dc7bbeb920621900",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1yfdn38",
+   "book_id": "69ac9bf5dc7bbeb920621900",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1ny5xsp",
+   "book_id": "6a3c6b1739b4508b04e40873",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1ff8c5u",
+   "book_id": "6a3c6b1739b4508b04e40873",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1h23oms",
+   "book_id": "699246eb8f106fccb284e122",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1aygo3f",
+   "book_id": "699246eb8f106fccb284e122",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qyqz8pu",
+   "book_id": "69c63918881bf48c13c42647",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qewfqrt",
+   "book_id": "69c63918881bf48c13c42647",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qwmjilt",
+   "book_id": "69af238fc6df16b7172aa09c",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q11ksinq",
+   "book_id": "69af238fc6df16b7172aa09c",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qk5tu0x",
+   "book_id": "69af0cfc067c0c26ee26cd3c",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qgzngmi",
+   "book_id": "69af0cfc067c0c26ee26cd3c",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1931apl",
+   "book_id": "69c4ec33a3a4a7c546ee6111",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qwtqgym",
+   "book_id": "69c4ec33a3a4a7c546ee6111",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q104ir8e",
+   "book_id": "6aa94eb398dd95a3208044a5",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q16lj94x",
+   "book_id": "6aa94eb398dd95a3208044a5",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1bligjz",
+   "book_id": "69a0278e8bd5062dbf9e3a96",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qqry0j4",
+   "book_id": "69a0278e8bd5062dbf9e3a96",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q9cl2of",
+   "book_id": "6991bc8cdbc9a79256550c12",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qv45lb0",
+   "book_id": "6991bc8cdbc9a79256550c12",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qox5vfx",
+   "book_id": "6a267dae6c1f37c9c4f3abea",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1sdnrc6",
+   "book_id": "6a267dae6c1f37c9c4f3abea",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1awbxg1",
+   "book_id": "6970e35c9b09d309d780a25a",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qq3ke12",
+   "book_id": "6970e35c9b09d309d780a25a",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qc9afgs",
+   "book_id": "69c879206c6f3cc53c8583fa",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1p09v5v",
+   "book_id": "69c879206c6f3cc53c8583fa",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q5t55jr",
+   "book_id": "69bd936e2d11455793b3f209",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qn1uuwk",
+   "book_id": "69bd936e2d11455793b3f209",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qljiify",
+   "book_id": "69c8839e6c6f3cc53c8597e3",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1cwy1a9",
+   "book_id": "69c8839e6c6f3cc53c8597e3",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q7iw2m1",
+   "book_id": "69907d1c554109373feddc8b",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q13z628u",
+   "book_id": "69907d1c554109373feddc8b",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qgj968k",
+   "book_id": "6ab231874ac37d55a2134fa2",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qh0255v",
+   "book_id": "6ab231874ac37d55a2134fa2",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1hygpff",
+   "book_id": "6a4afa64ac252ba4d6bf27d1",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1f0i9qc",
+   "book_id": "6a4afa64ac252ba4d6bf27d1",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1asns3j",
+   "book_id": "6a3c678a39b4508b04e36bb3",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1r3ma0k",
+   "book_id": "6a3c678a39b4508b04e36bb3",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q5rlxiv",
+   "book_id": "69c83e9d6c6f3cc53c8501d0",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1alwc68",
+   "book_id": "69c83e9d6c6f3cc53c8501d0",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qdswkny",
+   "book_id": "698255f272562d277d385143",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1y9z705",
+   "book_id": "698255f272562d277d385143",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1bhe9mx",
+   "book_id": "69b43d4dee0300187dbd1906",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qeqx8pu",
+   "book_id": "69b43d4dee0300187dbd1906",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qe5oify",
+   "book_id": "69b4c1126248be021e020c3e",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q8o28mx",
+   "book_id": "69b4c1126248be021e020c3e",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1hj6rpi",
+   "book_id": "69a5530e0aade5c1d01fec31",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qzxn681",
+   "book_id": "69a5530e0aade5c1d01fec31",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qi6pjp8",
+   "book_id": "69c7a6db92b884e4f8173c5a",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1mb10o7",
+   "book_id": "69c7a6db92b884e4f8173c5a",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qvbcza6",
+   "book_id": "69e750d310ee9075bcdcc97a",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qguzoxt",
+   "book_id": "69e750d310ee9075bcdcc97a",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1wuwntf",
+   "book_id": "69b51e0ecf111105c4296303",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1ks01w",
+   "book_id": "69b51e0ecf111105c4296303",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q14iiw6b",
+   "book_id": "69dbcb031040d1d5e20b0a80",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qw70rrs",
+   "book_id": "69dbcb031040d1d5e20b0a80",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q10u3jy4",
+   "book_id": "69b3031053ddf423eb7cb1e3",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q6o9lrv",
+   "book_id": "69b3031053ddf423eb7cb1e3",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1ox8c53",
+   "book_id": "69e75386095c302d3fddafac",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qwk3me0",
+   "book_id": "69e75386095c302d3fddafac",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qcy7nmk",
+   "book_id": "6a43068b4e06bc233ed01f88",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1ti96aj",
+   "book_id": "6a43068b4e06bc233ed01f88",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1pajci3",
+   "book_id": "6a4525583f399e60338183c9",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q10c6og8",
+   "book_id": "6a4525583f399e60338183c9",
+   "stratum": "tr",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1kwh85y",
+   "book_id": "69905c87aaa7f10ed4cfbefb",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1n2fum1",
+   "book_id": "69905c87aaa7f10ed4cfbefb",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qcwjjvy",
+   "book_id": "6ac3ade2864e04424c043050",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1b8m65h",
+   "book_id": "6ac3ade2864e04424c043050",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qn6ezws",
+   "book_id": "6ab229fb277b509c83e8fd55",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qleqiqb",
+   "book_id": "6ab229fb277b509c83e8fd55",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qv0jyd",
+   "book_id": "69b99c6e6ed9e04909907d0c",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1bk1dz2",
+   "book_id": "69b99c6e6ed9e04909907d0c",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qboyzju",
+   "book_id": "6a5947dc4bef54032e6b7b78",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q10iwn7l",
+   "book_id": "6a5947dc4bef54032e6b7b78",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qi12m7k",
+   "book_id": "69afec7b5b98061872aba010",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qfq4f8f",
+   "book_id": "69afec7b5b98061872aba010",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qj7ocsz",
+   "book_id": "6a08a85e50cb4ea746a0a0d8",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qg87nnw",
+   "book_id": "6a08a85e50cb4ea746a0a0d8",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1c47ksm",
+   "book_id": "6955930b7bd6d2cd1d61b98d",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qfdafs1",
+   "book_id": "6955930b7bd6d2cd1d61b98d",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qdmz8pc",
+   "book_id": "6ab2463487d2180b7f5e85ff",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1x2k307",
+   "book_id": "6ab2463487d2180b7f5e85ff",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qfm7rr",
+   "book_id": "6a3e74f728fae891bf277d31",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1pr7h34",
+   "book_id": "6a3e74f728fae891bf277d31",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qlxqq9p",
+   "book_id": "6ab233e64ac37d55a21396df",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q14bkqce",
+   "book_id": "6ab233e64ac37d55a21396df",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1vrf7gk",
+   "book_id": "69ad799b5df8352a245fa78f",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1hkodcr",
+   "book_id": "69ad799b5df8352a245fa78f",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q18snpro",
+   "book_id": "699258bc8812793469fdcc2d",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qen1xbn",
+   "book_id": "699258bc8812793469fdcc2d",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q4sjwq6",
+   "book_id": "6ab231e24ac37d55a21356ff",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1asme4t",
+   "book_id": "6ab231e24ac37d55a21356ff",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1443ppf",
+   "book_id": "69924691bc722ec0ee80e81a",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q13gezoo",
+   "book_id": "69924691bc722ec0ee80e81a",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qkt42t4",
+   "book_id": "6991bd3170254d38471e2cdc",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qng3oqf",
+   "book_id": "6991bd3170254d38471e2cdc",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qtpmd2t",
+   "book_id": "69c877ac6c6f3cc53c85809b",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q9og1jm",
+   "book_id": "69c877ac6c6f3cc53c85809b",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q141ifa8",
+   "book_id": "6a4a1f80fd99a02b936ff38c",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q2mq76v",
+   "book_id": "6a4a1f80fd99a02b936ff38c",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qroersa",
+   "book_id": "69ad7491059a2da73405f7ef",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q193oir9",
+   "book_id": "69ad7491059a2da73405f7ef",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q2wkdpk",
+   "book_id": "69aec4473b6ebce5e0ee5929",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1qir95n",
+   "book_id": "69aec4473b6ebce5e0ee5929",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1e47fxo",
+   "book_id": "695234ddab34727b1f044cd2",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1vetzv3",
+   "book_id": "695234ddab34727b1f044cd2",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1ffrco0",
+   "book_id": "69ad6a5b5e7e0803b48e6298",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qg5u5dv",
+   "book_id": "69ad6a5b5e7e0803b48e6298",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qank8uj",
+   "book_id": "69d8ca3fa09828f83ddca25f",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q3pq2hg",
+   "book_id": "69d8ca3fa09828f83ddca25f",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qzgqre4",
+   "book_id": "6ab239c061b5fd3232b86901",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qp9q3hr",
+   "book_id": "6ab239c061b5fd3232b86901",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q21v1q4",
+   "book_id": "69ee47246dd925d126f4173f",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q15b53af",
+   "book_id": "69ee47246dd925d126f4173f",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q16brcsj",
+   "book_id": "69aec5053b6ebce5e0ee8644",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q9lvpj8",
+   "book_id": "69aec5053b6ebce5e0ee8644",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1loykoj",
+   "book_id": "6a35341cc8ce407afbe051ce",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1nod970",
+   "book_id": "6a35341cc8ce407afbe051ce",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qo1c3le",
+   "book_id": "6953c9c277f38f6761bdee0f",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q16eu1cp",
+   "book_id": "6953c9c277f38f6761bdee0f",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qafzff5",
+   "book_id": "69afd0f6a05f2a637ad40751",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qkijxm6",
+   "book_id": "69afd0f6a05f2a637ad40751",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q9amn5o",
+   "book_id": "6b08771bccdd59a8b2c980c0",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1ek15df",
+   "book_id": "6b08771bccdd59a8b2c980c0",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qem3kmx",
+   "book_id": "69b99e9b6ed9e0490990a36b",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qmpntsy",
+   "book_id": "69b99e9b6ed9e0490990a36b",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1l2b4dk",
+   "book_id": "699066722ec9f7db5717a60f",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qytpmbj",
+   "book_id": "699066722ec9f7db5717a60f",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1iyf19n",
+   "book_id": "69b6426e535439aaa48941d3",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q117ep98",
+   "book_id": "69b6426e535439aaa48941d3",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q11ymt6d",
+   "book_id": "6a4a3dfff0f4a3b75e90845e",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q4bf0ie",
+   "book_id": "6a4a3dfff0f4a3b75e90845e",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qg4vwdr",
+   "book_id": "699246acbc722ec0ee8109a9",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1icdox0",
+   "book_id": "699246acbc722ec0ee8109a9",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1m61xbc",
+   "book_id": "69ac7f0f20878c5c9ba524b5",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "qzw8gxj",
+   "book_id": "69ac7f0f20878c5c9ba524b5",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1e18bqh",
+   "book_id": "6991bd1870254d38471e2073",
+   "stratum": "en",
+   "kind": "item",
+   "first": "A",
+   "second": "B",
+   "order": 0
+  },
+  {
+   "id": "q1bp2aiq",
+   "book_id": "6991bd1870254d38471e2073",
+   "stratum": "en",
+   "kind": "item",
+   "first": "B",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q59viyv",
+   "book_id": "6991eb0d2f801130a473f42a",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "q7vtt5s",
+   "book_id": "6991eb0d2f801130a473f42a",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q3fgwtr",
+   "book_id": "6a1aa827c8638d1ea5c81282",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "qa5gsac",
+   "book_id": "6a1aa827c8638d1ea5c81282",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1t8u74b",
+   "book_id": "698255f272562d277d385143",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "q1bvcfv8",
+   "book_id": "698255f272562d277d385143",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1lk0hu7",
+   "book_id": "6b058e04d43a6fb69fb8198f",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "q1kmn3hw",
+   "book_id": "6b058e04d43a6fb69fb8198f",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qxemwbf",
+   "book_id": "69905c87aaa7f10ed4cfbefb",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "qdbsrl0",
+   "book_id": "69905c87aaa7f10ed4cfbefb",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "ql9399l",
+   "book_id": "69b51e0ecf111105c4296303",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "q1csqcra",
+   "book_id": "69b51e0ecf111105c4296303",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1o7qq3a",
+   "book_id": "6ab231874ac37d55a2134fa2",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "qebiftl",
+   "book_id": "6ab231874ac37d55a2134fa2",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1fu62c7",
+   "book_id": "69bd936e2d11455793b3f209",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "qr9edpc",
+   "book_id": "69bd936e2d11455793b3f209",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1sgehs6",
+   "book_id": "6991dc63569478bd6c9d44ec",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "q1awl84h",
+   "book_id": "6991dc63569478bd6c9d44ec",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q12hkasw",
+   "book_id": "69dbcbe81040d1d5e20bb324",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "q1yisnh3",
+   "book_id": "69dbcbe81040d1d5e20bb324",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qmodh6m",
+   "book_id": "69ad7491059a2da73405f7ef",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "q1u4o73d",
+   "book_id": "69ad7491059a2da73405f7ef",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qmudxrq",
+   "book_id": "6991bd1870254d38471e2073",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "q1ubn8x9",
+   "book_id": "6991bd1870254d38471e2073",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q11fhv1d",
+   "book_id": "6a4afa64ac252ba4d6bf27d1",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "q17hfise",
+   "book_id": "6a4afa64ac252ba4d6bf27d1",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1hc8i1y",
+   "book_id": "6970e35c9b09d309d780a25a",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "qllldk5",
+   "book_id": "6970e35c9b09d309d780a25a",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1ac3yn",
+   "book_id": "69c8839e6c6f3cc53c8597e3",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "qsp5eps",
+   "book_id": "69c8839e6c6f3cc53c8597e3",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1jwu70d",
+   "book_id": "6a267dae6c1f37c9c4f3abea",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "q1tdetry",
+   "book_id": "6a267dae6c1f37c9c4f3abea",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qo0jftj",
+   "book_id": "69c63918881bf48c13c42647",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "q19igoks",
+   "book_id": "69c63918881bf48c13c42647",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qikkno5",
+   "book_id": "6ab229fb277b509c83e8fd55",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "qnsu1rm",
+   "book_id": "6ab229fb277b509c83e8fd55",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q12r1i05",
+   "book_id": "695234ddab34727b1f044cd2",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "q178oya6",
+   "book_id": "695234ddab34727b1f044cd2",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1jzm5tf",
+   "book_id": "69b99c6e6ed9e04909907d0c",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "q1rr4jdg",
+   "book_id": "69b99c6e6ed9e04909907d0c",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q7v8gxg",
+   "book_id": "6a42a1a9dec0f9e2ecca0b8c",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "q7rs5af",
+   "book_id": "6a42a1a9dec0f9e2ecca0b8c",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qgfz987",
+   "book_id": "69b43d4dee0300187dbd1906",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "q19ugx18",
+   "book_id": "69b43d4dee0300187dbd1906",
+   "stratum": "tr",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1yb0sf6",
+   "book_id": "6a4a1f80fd99a02b936ff38c",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "qca73o1",
+   "book_id": "6a4a1f80fd99a02b936ff38c",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1p848jj",
+   "book_id": "6a08a85e50cb4ea746a0a0d8",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "q1bfzl74",
+   "book_id": "6a08a85e50cb4ea746a0a0d8",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "q1b0rkn7",
+   "book_id": "69ad6a5b5e7e0803b48e6298",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A",
+   "second": "A2",
+   "order": 0
+  },
+  {
+   "id": "qou0518",
+   "book_id": "69ad6a5b5e7e0803b48e6298",
+   "stratum": "en",
+   "kind": "repeat",
+   "first": "A2",
+   "second": "A",
+   "order": 1
+  },
+  {
+   "id": "qs5t4bu",
+   "book_id": "6955d9d58407b7c9ae213304",
+   "stratum": "control",
+   "kind": "positive",
+   "first": "famous",
+   "second": "dull",
+   "order": 0
+  },
+  {
+   "id": "q1ac2qw1",
+   "book_id": "6955d9d58407b7c9ae213304",
+   "stratum": "control",
+   "kind": "positive",
+   "first": "dull",
+   "second": "famous",
+   "order": 1
+  },
+  {
+   "id": "q53iwhp",
+   "book_id": "69c886bb6c6f3cc53c859e88",
+   "stratum": "control",
+   "kind": "positive",
+   "first": "famous",
+   "second": "dull",
+   "order": 0
+  },
+  {
+   "id": "qb1pjhm",
+   "book_id": "69c886bb6c6f3cc53c859e88",
+   "stratum": "control",
+   "kind": "positive",
+   "first": "dull",
+   "second": "famous",
+   "order": 1
+  },
+  {
+   "id": "qcvir9x",
+   "book_id": "6953ce9577f38f6761be535d",
+   "stratum": "control",
+   "kind": "positive",
+   "first": "famous",
+   "second": "dull",
+   "order": 0
+  },
+  {
+   "id": "qgw84fm",
+   "book_id": "6953ce9577f38f6761be535d",
+   "stratum": "control",
+   "kind": "positive",
+   "first": "dull",
+   "second": "famous",
+   "order": 1
+  },
+  {
+   "id": "q1nbfij8",
+   "book_id": "69aff9af3346b1fdd94b33c9",
+   "stratum": "control",
+   "kind": "positive",
+   "first": "famous",
+   "second": "dull",
+   "order": 0
+  },
+  {
+   "id": "q1e6hp27",
+   "book_id": "69aff9af3346b1fdd94b33c9",
+   "stratum": "control",
+   "kind": "positive",
+   "first": "dull",
+   "second": "famous",
+   "order": 1
+  },
+  {
+   "id": "q1yp3cut",
+   "book_id": "6953e50577f38f6761bef758",
+   "stratum": "control",
+   "kind": "positive",
+   "first": "famous",
+   "second": "dull",
+   "order": 0
+  },
+  {
+   "id": "q1deeyae",
+   "book_id": "6953e50577f38f6761bef758",
+   "stratum": "control",
+   "kind": "positive",
+   "first": "dull",
+   "second": "famous",
+   "order": 1
+  },
+  {
+   "id": "qe1qwai",
+   "book_id": "3df15003-6bc5-4bec-931c-9ecb7386fc85",
+   "stratum": "control",
+   "kind": "positive",
+   "first": "famous",
+   "second": "dull",
+   "order": 0
+  },
+  {
+   "id": "q1fmlvnd",
+   "book_id": "3df15003-6bc5-4bec-931c-9ecb7386fc85",
+   "stratum": "control",
+   "kind": "positive",
+   "first": "dull",
+   "second": "famous",
+   "order": 1
+  },
+  {
+   "id": "qbfccva",
+   "book_id": "6ab6d1de8a91de9cd82fcb35",
+   "stratum": "control",
+   "kind": "positive",
+   "first": "famous",
+   "second": "dull",
+   "order": 0
+  },
+  {
+   "id": "q3ckfp1",
+   "book_id": "6ab6d1de8a91de9cd82fcb35",
+   "stratum": "control",
+   "kind": "positive",
+   "first": "dull",
+   "second": "famous",
+   "order": 1
+  }
+ ]
+}

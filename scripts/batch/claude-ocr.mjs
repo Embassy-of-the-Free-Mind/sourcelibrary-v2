@@ -4,7 +4,7 @@
 // for these reads too (it gained `cli: 'claude'` support for this, #6559): this script writes no page.
 // scripts/eval/second-reader/run-readers.sh — the sealed `claude -p --restricted --tools Read` reader (a folder holding
 // only what the model may see). scripts/batch/ocr-convergence/driver.mjs — the Opus adjudicate step, whose
-// `claudeEnv()` strip (subscription, never the API key) is copied here. None of them reads a whole book with Opus.
+// `claudeEnv()` (now the shared allowlist in scripts/lib/claude-cli-env.mjs, #636). None of them reads a whole book with Opus.
 /**
  * OCR pages with Anthropic's Opus through the Claude CLI, on the subscription — the reader Derek chose for the
  * Nahuatl and Mayan-language books (#6559: Gemini normalised their orthography 2-4x more and alone failed or filled
@@ -12,6 +12,7 @@
  *
  *   node --env-file=.env.production.local scripts/batch/claude-ocr.mjs --out=DIR (--books-file=F | --page-ids-file=F)
  *        [--model=opus] [--per-call=10] [--concurrency=2] [--max-pages=N] [--job=NAME] [--language=NAME] [--reread]
+ *        [--prompt-file=F]   (a candidate OCR prompt in place of the live default, for an eval; #1005)
  *   node --env-file=.env.production.local scripts/batch/cli-ocr.mjs apply --out=DIR --reason="..." [--apply]
  *
  * --books-file: book ids, one per line; reads every live page (page_number > 0) of each that has NO OCR yet (a page with text is never
@@ -53,11 +54,12 @@ import { ocrReadProblem } from '../lib/cli-chatter.mjs';
 import { checkWrittenText } from '../lib/write-text-guard.mjs';
 import { ocrBlockRefusals } from '../lib/block-page-guard.mjs';
 import { getPageSource } from '../lib/page-image-url.mjs';
-import { liveOcrPrompt } from '../lib/live-ocr-prompt.mjs';
+import { liveOcrPrompt, fileOcrPrompt } from '../lib/live-ocr-prompt.mjs';
 import { claudeBlocked, noteLimitHit } from '../lib/model-limits.mjs';
 import { laneForWrite } from '../lib/lanes.mjs';
 import { recordLaneBooks, laneJob } from '../lib/lane-book-list.mjs';
 import { keepRead, findRead, reuseInto, reuseHash, wantsFresh, hasKeptReads } from '../lib/candidate-reads.mjs';
+import { claudeEnv } from '../lib/claude-cli-env.mjs';  // allowlist, not a strip (#636)
 
 const READ_SITE = 'scripts/batch/claude-ocr.mjs';
 const CLI = 'claude';
@@ -115,8 +117,7 @@ export function splitPages(reply, n) {
 
 const USAGE_LIMIT = /usage limit|limit reached|hit your (?:usage )?limit|out of extra usage|rate.?limit|\b429\b|resets? (?:at )?\d/i;
 
-// `claude -p` prefers an API key over the subscription login, and node --env-file loads one: strip it (#6553).
-function claudeEnv() { const e = { ...process.env }; for (const k of Object.keys(e)) if (/^ANTHROPIC_|^CLAUDE_CODE_USE_|^OPENROUTER/.test(k)) delete e[k]; return e; }
+// The reader's env is an allowlist (scripts/lib/claude-cli-env.mjs): no API key (#6553), no production setting (#636).
 
 /** One sealed `claude -p` call. Resolves {text, model, usage, code, cls, err, secs}. Shared with claude-ocr-two-read.mjs. */
 export function claudeCall(prompt, model, cwd) {
@@ -157,6 +158,11 @@ async function main() {
   if (LANGUAGE) slotLanguage(null, LANGUAGE);   // refuse an unknown override before touching anything
   const REREAD = process.argv.includes('--reread');
   if (REREAD && !arg('page-ids-file')) { console.error('--reread needs --page-ids-file: a re-read names its pages'); process.exit(2); }
+  // --prompt-file=F (#1005, as cli-ocr.mjs read --prompt-file, #8567): F replaces the live default prompt (a candidate
+  // prompt version under test); the language slot is filled the same way and prompt-ref.json names the file and its hash.
+  const PROMPT_FILE = arg('prompt-file');
+  const PROMPT_TEXT = PROMPT_FILE ? fs.readFileSync(PROMPT_FILE, 'utf8') : null;
+  const promptOf = (db, slot) => (PROMPT_FILE ? fileOcrPrompt(PROMPT_TEXT, PROMPT_FILE, slot) : liveOcrPrompt(db, slot));
   if (!OUT || !(arg('books-file') || arg('page-ids-file'))) { console.error('usage: claude-ocr.mjs --out=DIR (--books-file=F | --page-ids-file=F) (see the header)'); process.exit(2); }
   const version = spawnSync(CLI, ['--version'], { encoding: 'utf8' }).stdout?.trim();
   if (!version) { console.error(`${CLI} is not installed or not on PATH`); process.exit(1); }
@@ -178,10 +184,10 @@ async function main() {
   // stamp these pages when cli-ocr.mjs apply writes them (an anthropic engine). No page or book is written here.
   await recordLaneBooks(db, { lane: laneForWrite('ocr', { call_site: 'scripts/batch/cli-ocr.mjs', name: 'anthropic' }), ...laneJob(JOB), pages });
   const books = new Map((await db.collection('books').find({ id: { $in: [...new Set(pages.map((p) => p.book_id))] } }, { projection: { id: 1, language: 1, title: 1 } }).toArray()).map((b) => [b.id, b]));
-  const { base, ref } = await liveOcrPrompt(db);   // the auto-detect base, for the log line; each book's slot is filled here
+  const { base, ref } = await promptOf(db);   // the auto-detect base, for the log line; each book's slot is filled here
   const promptFor = {};
   for (const b of books.values()) {
-    const live = await liveOcrPrompt(db, languageInstruction(slotLanguage(b.language, LANGUAGE)));
+    const live = await promptOf(db, languageInstruction(slotLanguage(b.language, LANGUAGE)));
     if (live.ref.hash !== ref.hash || live.ref.version !== ref.version) throw new Error('the live OCR prompt changed during setup; re-run');
     promptFor[b.id] = live.base;
   }

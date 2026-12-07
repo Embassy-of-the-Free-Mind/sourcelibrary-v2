@@ -1,0 +1,223 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "route",
+  "issue": 383,
+  "stage": "ocr",
+  "languages": [
+   "la"
+  ],
+  "baseline": "lite",
+  "arms": [
+   "lite",
+   "agy"
+  ],
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": null
+  },
+  "feeds": "route",
+  "router_evidence": [
+   "latin-lite/print"
+  ],
+  "waive": {
+   "R3": "latin-targeted is a side cell judged by the same judge, prompt and session as latin-blanket, whose 10+10 wrong-page controls stand for it"
+  },
+  "note": "arm lite = the stored Flash-Lite text the blanket re-read replaced (newest page_revisions row, reason '#7263 Latin re-read lane'); arm agy = the current text written by that lane (agy-flash-low@4-read). Judge: Opus via claude -p, one output a call, image attached. latin-targeted is a side cell: pages re-read one a call by the #5021/#5026/#5274 screens."
+ },
+ "judges": {
+  "opus": {
+   "cells": {
+    "latin-blanket": {
+     "routes": {
+      "lite": {
+       "n": 200,
+       "books": 200,
+       "unjudged": 0,
+       "accept": "62/200",
+       "accept_wilson": [
+        0.25,
+        0.377
+       ],
+       "accept_by_book": [
+        0.245,
+        0.375
+       ],
+       "wrong_text_pages": "116/200",
+       "wrong_text_wilson": [
+        0.511,
+        0.646
+       ],
+       "fidelity_mean": 3.23,
+       "counts": true,
+       "words": 160047,
+       "misleads_per_1k": 3.31,
+       "wrong_text_per_1k": 2.31
+      },
+      "agy": {
+       "n": 200,
+       "books": 200,
+       "unjudged": 0,
+       "accept": "145/200",
+       "accept_wilson": [
+        0.659,
+        0.782
+       ],
+       "accept_by_book": [
+        0.66,
+        0.785
+       ],
+       "wrong_text_pages": "43/200",
+       "wrong_text_wilson": [
+        0.164,
+        0.277
+       ],
+       "fidelity_mean": 4.12,
+       "counts": true,
+       "words": 91261,
+       "misleads_per_1k": 2.73,
+       "wrong_text_per_1k": 1.27
+      }
+     },
+     "controls": {
+      "lite": {
+       "n": 10,
+       "passed": true
+      },
+      "agy": {
+       "n": 10,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 20,
+      "accept_flips": "1/20",
+      "flip_rate": 0.05,
+      "fidelity_abs_diff": 0.15
+     },
+     "against_baseline": {
+      "lite -> agy": {
+       "shared_pages": 200,
+       "better": "129/200",
+       "worse": "8/200",
+       "accept_gained": 85,
+       "accept_lost": 2,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": 0.89
+      }
+     }
+    },
+    "latin-targeted": {
+     "routes": {
+      "lite": {
+       "n": 72,
+       "books": 72,
+       "unjudged": 0,
+       "accept": "32/72",
+       "accept_wilson": [
+        0.335,
+        0.559
+       ],
+       "accept_by_book": [
+        0.333,
+        0.556
+       ],
+       "wrong_text_pages": "27/72",
+       "wrong_text_wilson": [
+        0.272,
+        0.49
+       ],
+       "fidelity_mean": 3.67,
+       "counts": false,
+       "words": 23757,
+       "misleads_per_1k": 6.15,
+       "wrong_text_per_1k": 2.86
+      },
+      "agy": {
+       "n": 72,
+       "books": 72,
+       "unjudged": 0,
+       "accept": "56/72",
+       "accept_wilson": [
+        0.669,
+        0.858
+       ],
+       "accept_by_book": [
+        0.681,
+        0.861
+       ],
+       "wrong_text_pages": "11/72",
+       "wrong_text_wilson": [
+        0.088,
+        0.253
+       ],
+       "fidelity_mean": 4.29,
+       "counts": false,
+       "words": 24868,
+       "misleads_per_1k": 2.13,
+       "wrong_text_per_1k": 0.84
+      }
+     },
+     "controls": {
+      "lite": {
+       "n": 0,
+       "passed": false
+      },
+      "agy": {
+       "n": 0,
+       "passed": false
+      }
+     },
+     "noise_floor": null,
+     "against_baseline": {
+      "lite -> agy": {
+       "shared_pages": 72,
+       "better": "42/72",
+       "worse": "5/72",
+       "accept_gained": 27,
+       "accept_lost": 3,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": 0.63
+      }
+     }
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "4 arm(s), one page per book each",
+   "waived": false
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque, packet fields carry no arm name",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "WAIVED: latin-targeted is a side cell judged by the same judge, prompt and session as latin-blanket, whose 10+10 wrong-page controls stand for it (no wrong_page control for latin-targeted/lite, latin-targeted/agy)",
+   "waived": true
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "20 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

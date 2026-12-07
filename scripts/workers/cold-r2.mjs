@@ -10,7 +10,11 @@
 //   cold-r2.mjs get <key> [--sum-to <file>] R2 → stdout; writes {"bytes","sha256"} of what it read to <file>
 //   cold-r2.mjs put-json <key> <json>       a small manifest object beside the archive
 //   cold-r2.mjs head <key> | rm <key>
-// Bucket: sl-corpus-snapshots (private; nothing serves it publicly). Keys must start with cold/.
+//   cold-r2.mjs list <prefix>               one "key<TAB>bytes" line per object under the prefix (cold-slim.sh, #1586)
+// Store (COLD_STORE): hetzner = Hetzner Object Storage, the bucket that holds the restic repo (endpoint, bucket and
+//   keys from COLD_HETZNER_ENV, default /root/.config/restic-hetzner.env); r2 = Cloudflare R2 bucket
+//   sl-corpus-snapshots. New archives go to hetzner (Derek, 2026-12-02, #367: keep it all on Hetzner, nothing new in
+//   R2); r2 stays so the folders archived there before can still be restored. Private either way. Keys start with cold/.
 // The SDK is resolved from the checkout (DISK_STEWARD_SL, default /root/sourcelibrary), so this file runs from
 // /root/bin, where node_modules does not exist.
 import { createRequire } from 'node:module';
@@ -21,20 +25,43 @@ import path from 'node:path';
 const SL = process.env.DISK_STEWARD_SL || '/root/sourcelibrary';
 const require = createRequire(path.join(SL, 'package.json'));
 const sdk = require('@aws-sdk/client-s3');
-const BUCKET = process.env.COLD_R2_BUCKET || 'sl-corpus-snapshots';
+
 const PART = 64 * 1024 * 1024;   // R2 wants every part but the last the same size
 const CONCURRENCY = 4;           // parts in flight: 256 MB of buffers at most
 const RANGE = 256 * 1024 * 1024; // one ranged GET at a time on read-back
 const MAX_FAILS = 6;             // failures in a row with no bytes read
 
-for (const k of ['R2_ACCOUNT_ID', 'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY']) {
-  if (!process.env[k]) { console.error(`cold-r2: ${k} is not set`); process.exit(2); }
+const STORE = process.env.COLD_STORE || 'r2';
+// KEY=value lines, `export` optional (scripts/lib/object-copy-helpers.mjs readEnvFile; inlined, this file runs from /root/bin).
+function readEnvFile(file) {
+  const out = {};
+  for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+    const m = line.match(/^\s*(?:export\s+)?([A-Z0-9_]+)=(.*)$/);
+    if (m) out[m[1]] = m[2].trim().replace(/^(['"])(.*)\1$/, '$2');
+  }
+  return out;
 }
-const s3 = new sdk.S3Client({ region: 'auto', endpoint: `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
-  credentials: { accessKeyId: process.env.R2_ACCESS_KEY_ID, secretAccessKey: process.env.R2_SECRET_ACCESS_KEY } });
+let s3, BUCKET;
+if (STORE === 'hetzner') {
+  const file = process.env.COLD_HETZNER_ENV || '/root/.config/restic-hetzner.env';
+  let e; try { e = readEnvFile(file); } catch { console.error(`cold-r2: cannot read ${file}`); process.exit(2); }
+  const m = (e.RESTIC_REPOSITORY || '').match(/^s3:(https?:\/\/([a-z0-9-]+)\.[^/]+)\/([^/]+)/);
+  if (!m || !e.AWS_ACCESS_KEY_ID || !e.AWS_SECRET_ACCESS_KEY) { console.error(`cold-r2: ${file} lacks an s3: RESTIC_REPOSITORY or AWS_* keys`); process.exit(2); }
+  BUCKET = process.env.COLD_BUCKET || m[3];
+  s3 = new sdk.S3Client({ region: m[2], endpoint: m[1], forcePathStyle: true,
+    credentials: { accessKeyId: e.AWS_ACCESS_KEY_ID, secretAccessKey: e.AWS_SECRET_ACCESS_KEY } });
+} else if (STORE === 'r2') {
+  for (const k of ['R2_ACCOUNT_ID', 'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY']) {
+    if (!process.env[k]) { console.error(`cold-r2: ${k} is not set`); process.exit(2); }
+  }
+  BUCKET = process.env.COLD_BUCKET || process.env.COLD_R2_BUCKET || 'sl-corpus-snapshots';
+  s3 = new sdk.S3Client({ region: 'auto', endpoint: `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+    credentials: { accessKeyId: process.env.R2_ACCESS_KEY_ID, secretAccessKey: process.env.R2_SECRET_ACCESS_KEY } });
+} else { console.error(`cold-r2: unknown COLD_STORE ${STORE}`); process.exit(2); }
 
 const [cmd, key, ...rest] = process.argv.slice(2);
-if (!key || !/^cold\/[A-Za-z0-9._~\/-]+$/.test(key) || key.includes('..')) { console.error(`cold-r2: bad key ${key}`); process.exit(2); }
+if (cmd === 'where') { console.log(JSON.stringify({ store: STORE, bucket: BUCKET })); process.exit(0); }
+if (cmd !== 'where' && (!key || !/^cold\/[A-Za-z0-9._~\/-]+$/.test(key) || key.includes('..'))) { console.error(`cold-r2: bad key ${key}`); process.exit(2); }
 
 async function put() {
   const h = createHash('sha256'); let bytes = 0;
@@ -116,6 +143,14 @@ try {
   if (cmd === 'put') await put();
   else if (cmd === 'get') await get();
   else if (cmd === 'head') await head();
+  else if (cmd === 'list') {
+    let ContinuationToken;
+    do {
+      const r = await s3.send(new sdk.ListObjectsV2Command({ Bucket: BUCKET, Prefix: key, ContinuationToken }));
+      for (const o of r.Contents || []) process.stdout.write(`${o.Key}\t${o.Size}\n`);
+      ContinuationToken = r.NextContinuationToken;
+    } while (ContinuationToken);
+  }
   else if (cmd === 'rm') await s3.send(new sdk.DeleteObjectCommand({ Bucket: BUCKET, Key: key }));
   else if (cmd === 'put-json') {
     JSON.parse(rest[0]);

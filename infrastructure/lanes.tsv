@@ -18,4 +18,48 @@
 #
 # Example (a comment, not a lane):
 # example-hourly	gex45	20 * * * *	cd /root/sourcelibrary && flock -n /tmp/example.lock node scripts/example.mjs >> /var/log/sourcelibrary/example.log 2>&1
+#
+# German/French first reads (#7701, #380; #70): one cohort split across three boxes by --shard (cli-ocr-lane.mjs
+# firstReadFrame, sha1 of the book id mod 3), so no book is in two boxes' queues: gex45 shard 0 on the default and
+# .agy-james logins (james at 2 calls), l7a shard 1, main shard 2 (both --agy-home=auto: the login with the most weekly
+# left). Each box keeps its own /root/jobs/cli-ocr-first ledger; the shard-1 and shard-2 rows of gex45's were copied to
+# l7a and main before their first runs, so apply on l7a and main only after gex45 has applied its shard-0 rows (Derek
+# 2026-11-25 "add lanes": two boxes idle while gex45 is CPU-bound). The grep for firstReadFrame keeps a run off a
+# checkout whose `run` would ignore --shard. Latin first reads stay on gex45 by hand (router waiver).
+#
+# first-read-other-l7a: the first-read languages no other lane reads (English, Spanish, Italian, Russian), one page a
+# call; no router cell, so the agy default runs. Its own ledger directory, /root/jobs/cli-ocr-first-other.
+# Greek joins it (#1026, 2026-11-26): Greek print dated 1600 on passed the typed-edition CER gate at one page a call
+# (router cell greek-print-1600on/print, current.json); the lane skips Greek before 1600 or with no year
+# (greekPeriodReason). Same calls and ledger, no new memory on l7a: the Greek pages share the lane's 1500 a run.
+#
+# translate-*-main: the gex45 translation `finish` lanes (first-read frame and >= 80% books) run on main too. No shard:
+# cli-translate-lane.mjs leases every book in Mongo book_claims before reading it, so a book gex45 holds is skipped.
+#
+# 2026-11-25 Stage 3 (#70, Derek "scale a bit"): l7a 6 -> 10 calls (deu-fra 6, other 4), not 12: its slice throttles at
+# 12 GB (MemoryHigh) and Stage 1 held ~1.1 GB a call; the spot check of the l7a lanes' output (30 pages) found nothing invented.
+# main stays at 3 + 4 + 4 calls: with its three lanes running, Stage 2 measured load 17-36 on 16 vCPU (about 4% idle), so it has
+# no cores for 2x. Raise main only after its translation lanes are measured cheaper per page.
+# first-read-deu-fra-l7a --max-pages 1500 -> 2500: at 6 calls run 4 spent 1,500 in ~60 min, then held the flock past :50 and
+# the lane sat idle to the next hour. 2500 lets the 95-min deadline end the run instead (2026-11-25, #70).
 lane	box	schedule	command
+first-read-deu-fra-default	gex45	50 * * * *	export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin; f=/root/sourcelibrary/scripts/batch/cli-ocr-lane.mjs; [ -f $f ] && grep -q -- 'firstReadFrame' $f && cd /root/sourcelibrary && flock -n /tmp/cli-ocr-first.lock timeout 110m node --no-warnings --env-file=.env.production.local $f run --cohort=visible-unread --languages=deu,fra --per-call=4 --out=/root/jobs/cli-ocr-first/$(date +\%F) --max-pages=1500 --concurrency=3 --book-chunk=40 --deadline-min=95 --agy-home=default --pace-off-until=2026-10-30T21:30Z --shard=0/3 --apply >> /var/log/sourcelibrary/cli-ocr-first.log 2>&1
+first-read-deu-fra-james	gex45	20 * * * *	export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin; f=/root/sourcelibrary/scripts/batch/cli-ocr-lane.mjs; [ -f $f ] && grep -q -- 'firstReadFrame' $f && cd /root/sourcelibrary && flock -n /tmp/cli-ocr-first-james.lock timeout 110m node --no-warnings --env-file=.env.production.local $f run --cohort=visible-unread --languages=deu,fra --per-call=4 --out=/root/jobs/cli-ocr-first/$(date +\%F) --max-pages=1500 --concurrency=2 --book-chunk=40 --deadline-min=95 --agy-home=/root/.agy-james --shard=0/3 --apply >> /var/log/sourcelibrary/cli-ocr-first-james.log 2>&1
+first-read-deu-fra-l7a	l7a	50 * * * *	export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin; f=/data/scratch/sl/sourcelibrary/scripts/batch/cli-ocr-lane.mjs; [ -f $f ] && grep -q -- 'firstReadFrame' $f && cd /data/scratch/sl/sourcelibrary && mkdir -p /var/log/sourcelibrary && flock -n /tmp/cli-ocr-first-l7a.lock timeout 110m systemd-run --quiet --scope --slice=sourcelibrary.slice /usr/bin/node --no-warnings --env-file=/root/sourcelibrary/.env.production.local $f run --cohort=visible-unread --languages=deu,fra --per-call=4 --out=/root/jobs/cli-ocr-first/$(date +\%F) --max-pages=2500 --concurrency=6 --book-chunk=40 --deadline-min=95 --agy-home=auto --shard=1/3 --apply >> /var/log/sourcelibrary/cli-ocr-first-l7a.log 2>&1
+first-read-other-l7a	l7a	35 * * * *	export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin; f=/data/scratch/sl/sourcelibrary/scripts/batch/cli-ocr-lane.mjs; [ -f $f ] && grep -q -- 'firstReadFrame' $f && cd /data/scratch/sl/sourcelibrary && mkdir -p /var/log/sourcelibrary && flock -n /tmp/cli-ocr-first-other-l7a.lock timeout 110m systemd-run --quiet --scope --slice=sourcelibrary.slice /usr/bin/node --no-warnings --env-file=/root/sourcelibrary/.env.production.local $f run --cohort=visible-unread --languages=eng,spa,ita,rus,grc --per-call=1 --out=/root/jobs/cli-ocr-first-other/$(date +\%F) --max-pages=1500 --concurrency=4 --book-chunk=40 --deadline-min=95 --agy-home=auto --apply >> /var/log/sourcelibrary/cli-ocr-first-other-l7a.log 2>&1
+first-read-deu-fra-main	main	45 * * * *	export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin; f=/root/sourcelibrary/scripts/batch/cli-ocr-lane.mjs; [ -f $f ] && grep -q -- 'firstReadFrame' $f && cd /root/sourcelibrary && flock -n /tmp/cli-ocr-first-main.lock timeout 110m node --no-warnings --env-file=.env.production.local $f run --cohort=visible-unread --languages=deu,fra --per-call=4 --out=/root/jobs/cli-ocr-first/$(date +\%F) --max-pages=1500 --concurrency=3 --book-chunk=40 --deadline-min=95 --agy-home=auto --shard=2/3 --apply >> /var/log/sourcelibrary/cli-ocr-first-main.log 2>&1
+translate-first-read-main	main	0 * * * *	export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin; f=/root/sourcelibrary/scripts/batch/cli-translate-lane.mjs; [ -f $f ] && grep -q -- 'FIRST_READ_TRANSLATE_BOOKS' $f && cd /root/sourcelibrary && flock -n /tmp/cli-translate-first-read-main.lock timeout 110m node --no-warnings --env-file=.env.production.local $f finish --frame=first-read --agy-home=auto --concurrency=4 --book-chunk=40 --max-pages=2000 --deadline-min=95 --out=/root/jobs/cli-translate-first-read/$(date +\%F) --apply >> /var/log/sourcelibrary/cli-translate-first-read-main.log 2>&1
+translate-finish-main	main	25 * * * *	export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin; f=/root/sourcelibrary/scripts/batch/cli-translate-lane.mjs; [ -f $f ] && grep -q -- 'FINISH_JOB' $f && cd /root/sourcelibrary && flock -n /tmp/cli-translate-finish-main.lock timeout 110m node --no-warnings --env-file=.env.production.local $f finish --agy-home=auto --concurrency=4 --book-chunk=40 --max-pages=2000 --deadline-min=95 --out=/root/jobs/cli-translate-finish/$(date +\%F) --apply >> /var/log/sourcelibrary/cli-translate-finish-main.log 2>&1
+#
+# Latin print with old 3 Flash text (v3 #1827, Derek 2026-12-03 "do it"): router cell latin-flash3/print, route agy-h4-low@4-read.
+# reread-latin-flash3 re-reads the 3 Flash pages at 4 a call (cli-ocr-lane.mjs header FLASH3 RE-READ; stamp agy-reread-flash3-1827),
+# readers' books first, as a quality lane (--yield-to-finish: it keeps every LANE_RESERVES share plus FINISH_RESERVE, so first
+# reads, reader requests and finishing books come first; REST YIELDS holds its rest tier). retranslate-latin-flash3 re-translates
+# the English those re-reads mark stale (cli-translate-lane.mjs stale, row latin-cli-agy4). Both have their own ledger roots.
+# THE STOP: if #1821 finds Hydrogen no better than the stored 3 Flash text, set both rows' box to off and say so on #1827; the pages
+# read stay, their old text in page_revisions. Undo: box off (or delete the rows) and apply.
+# OFF until Derek turns them on (#1827 DECISION): two of four agy logins are suspended for ToS and the clause-6 question is open
+# on #182; re-embedding the cell (~$57+) is more than the December embeddings envelope holds. To start: set box to gex45, then
+# node scripts/workers/lanes-crontab.mjs --apply on gex45.
+reread-latin-flash3	off	55 * * * *	export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin; f=/root/sourcelibrary/scripts/batch/cli-ocr-lane.mjs; [ -f $f ] && grep -q -- 'REREAD_FLASH3_LANE' $f && cd /root/sourcelibrary && flock -n /tmp/cli-ocr-reread-flash3.lock timeout 110m node --no-warnings --env-file=.env.production.local $f correct --reread-per-call=4 --reread-languages=Latin --reread-source=flash3 --reread-tiers=readers,period,rest --yield-to-finish --out=/root/jobs/cli-ocr-reread-flash3/$(date +\%F) --max-pages=3000 --concurrency=3 --book-chunk=40 --deadline-min=95 --agy-home=auto --apply >> /var/log/sourcelibrary/cli-ocr-reread-flash3.log 2>&1
+retranslate-latin-flash3	off	28 * * * *	export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin; f=/root/sourcelibrary/scripts/batch/cli-translate-lane.mjs; [ -f $f ] && grep -q -- 'stale-lane' $f && cd /root/sourcelibrary && flock -n /tmp/cli-retranslate-latin-flash3.lock timeout 110m node --no-warnings --env-file=.env.production.local $f stale --stale-lane=agy-reread-flash3-1827 --row=latin-cli-agy4 --per-call=4 --concurrency=4 --max-pages=3000 --deadline-min=95 --agy-home=auto --out=/root/jobs/cli-retranslate-flash3/$(date +\%F) --apply >> /var/log/sourcelibrary/cli-retranslate-latin-flash3.log 2>&1

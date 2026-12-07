@@ -5,7 +5,19 @@ import path from "path";
 
 const INPUT_FILE = path.join(process.cwd(), "input.json");
 
+// A local development tool that keeps notes in ./input.json. It does not
+// exist in production.
+function notInProduction(): NextResponse | null {
+  if (process.env.NODE_ENV === "production") {
+    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
+  return null;
+}
+
 export async function GET() {
+  const off = notInProduction();
+  if (off) return off;
+
   try {
     if (!existsSync(INPUT_FILE)) {
       return NextResponse.json([]);
@@ -18,6 +30,9 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  const off = notInProduction();
+  if (off) return off;
+
   try {
     const item = await request.json();
 
@@ -39,6 +54,9 @@ export async function POST(request: NextRequest) {
 }
 
 export async function DELETE() {
+  const off = notInProduction();
+  if (off) return off;
+
   try {
     await writeFile(INPUT_FILE, "[]");
     return NextResponse.json({ success: true });

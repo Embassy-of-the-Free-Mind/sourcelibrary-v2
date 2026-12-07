@@ -6,7 +6,7 @@ import { pages as pagesApi, readingHistory } from '@/lib/api-client';
 import { useStableSession } from '@/hooks/useStableSession';
 import { useEmbedHref } from '@/lib/EmbedContext';
 import { getPageDisplayUrl } from '@/lib/utils';
-import { pageHasNoTextToShow } from '@/lib/reader-panes';
+import { pageNoTextReason, type NoTextReason } from '@/lib/reader-panes';
 import { localeFromPathname, readsOriginal } from '@/lib/locale-path';
 import { isEnglishBook } from '@/lib/translation-pane-state';
 import { facingStepIndex, hasPublishedFacingTranslation } from '@/lib/facing-translation';
@@ -37,6 +37,19 @@ export interface ReaderSettings {
    * than a choice; this is how the two are told apart.
    */
   textScaleChosen?: boolean;
+  /**
+   * Desktop: scrolling the scan, the transcription or the translation moves
+   * the other panes to the same point. Off, each pane scrolls on its own, so
+   * the foot of a map can sit beside the top of its translation (#1282).
+   */
+  linkScroll: boolean;
+  /**
+   * Desktop: what a wheel or two-finger scroll does over the scan. 'zoom'
+   * (default) zooms around the pointer at any zoom level; 'scroll' pans the
+   * scan like any other pane (EFM's scroll-to-pan, #7747). Pinch always
+   * zooms and drag always pans. Switched from the scan header (#1336).
+   */
+  scanWheel: 'zoom' | 'scroll';
 }
 
 export interface ViewState {
@@ -70,7 +83,43 @@ export const DEFAULT_SETTINGS: ReaderSettings = {
   lineHeight: 1.7,
   glosses: true,
   translationLang: 'en',
+  linkScroll: true,
+  scanWheel: 'zoom',
 };
+
+/**
+ * Pane choices are kept PER BOOK (#1280). One global choice meant a reader who
+ * turned the transcription on once, on one book, opened every later book on
+ * it too: "OCR nor romanization should not be on by default" (Derek,
+ * 2026-11-03). Now a toggle holds for the book it was made on, and every other
+ * book opens on its own default. One localStorage entry holds the map, capped
+ * to the books opened most recently.
+ */
+const BOOK_VIEWS_CAP = 200;
+
+function loadBookViews(key: string, bookId: string): ViewState | null {
+  try {
+    const raw = window.localStorage.getItem(key);
+    const map = raw ? JSON.parse(raw) : null;
+    const v = map && typeof map === 'object' ? map[bookId] : null;
+    return v && typeof v === 'object' ? v as ViewState : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveBookViews(key: string, bookId: string, views: ViewState): void {
+  try {
+    const raw = window.localStorage.getItem(key);
+    const map: Record<string, ViewState> = raw ? JSON.parse(raw) : {};
+    // Re-insert so the most recent book is last, then drop the oldest.
+    delete map[bookId];
+    map[bookId] = views;
+    const ids = Object.keys(map);
+    for (const id of ids.slice(0, Math.max(0, ids.length - BOOK_VIEWS_CAP))) delete map[id];
+    window.localStorage.setItem(key, JSON.stringify(map));
+  } catch { /* private mode, or a full store */ }
+}
 
 function loadStored<T>(key: string, fallback: T): T {
   if (typeof window === 'undefined') return fallback;
@@ -366,7 +415,9 @@ export function useReaderV2(
   // `ocr: true` on every tap whether or not the reader asked for it. Those
   // stored states are the old default, not a choice, and they kept the
   // transcription up on translated books after the default turned it off.
-  const viewsKeyBase = `sl-reader-v2-views-${variant}-p2`;
+  // `-b` (#1280): from here the entry is a map of book id → choice, and the
+  // global choices stored under `-p2` no longer apply to every book.
+  const viewsKeyBase = `sl-reader-v2-views-${variant}-b`;
   // Phone and desktop keep SEPARATE stored choices. The layouts differ (three
   // stacked panes vs a grid), so a choice made on one is wrong on the other —
   // a desktop "everything on" followed the reader to their phone and buried
@@ -382,9 +433,13 @@ export function useReaderV2(
   // working through untranscribed pages taps once. Computed from the page, so
   // the server render is already right and nothing jumps on load.
   const [textPanesAsked, setTextPanesAsked] = useState(false);
+  const pageNoText = pageNoTextReason(currentPage);
   const imageOnly = !textPanesAsked
     && !!getPageDisplayUrl(currentPage as unknown as Record<string, unknown>)
-    && pageHasNoTextToShow(currentPage);
+    && pageNoText !== null;
+  // What the image-only view must say, so a bare scan does not read as a
+  // broken page (#1056). Null whenever the text panes are what is showing.
+  const noTextReason: NoTextReason | null = imageOnly ? pageNoText : null;
   const views: ViewState = imageOnly
     ? { scan: true, ocr: false, en: false, translit: false }
     : storedViews;
@@ -412,14 +467,14 @@ export function useReaderV2(
     // picker no longer makes (#5219). A new key gives them the whole stack.
     const viewsKey = isPhone ? `${localeKeyBase}-m2` : localeKeyBase;
     viewsKeyRef.current = viewsKey;
-    let hasChosen = false;
-    try { hasChosen = window.localStorage.getItem(viewsKey) !== null; } catch { /* private mode */ }
-    const stored = loadStored(viewsKey, defaultViews);
-    // Views are stored globally, not per book, so a reader who last turned off
-    // OCR and translation arrives at an image-less book (6,743 pages, the CDLI
-    // tablets among them) with scan on, nothing to show in it, and a blank
-    // reader. Fall back to whatever this page actually has — on a phone that
-    // is the translation alone; a desktop grid has room for both text panes.
+    const chosen = loadBookViews(viewsKey, book.id);
+    const hasChosen = chosen !== null;
+    const stored: ViewState = { ...defaultViews, ...chosen };
+    // A reader who turned off OCR and translation on this book, or a page
+    // whose book has no scan (6,743 pages, the CDLI tablets among them), would
+    // open on scan alone with nothing to show in it: a blank reader. Fall back
+    // to whatever this page actually has — on a phone that is the translation
+    // alone; a desktop grid has room for both text panes.
     const hasScan = !!getPageDisplayUrl(initialPage as unknown as Record<string, unknown>);
     // A link can ask for specific panes (?views=scan,ocr,en) — /identify
     // sends the visitor to the page they photographed, and the scan is what
@@ -479,10 +534,10 @@ export function useReaderV2(
       const next = { ...prev, [key]: !prev[key] };
       // At least one pane must stay on — clicking the last active pane is a no-op
       if (!next.scan && !next.ocr && !next.en) return prev;
-      try { window.localStorage.setItem(viewsKeyRef.current, JSON.stringify(next)); } catch { /* private mode */ }
+      saveBookViews(viewsKeyRef.current, book.id, next);
       return next;
     });
-  }, [imageOnly]);
+  }, [imageOnly, book.id]);
   /**
    * The phone's pane picker is a jump, not a filter (#5219). It used to show
    * the tapped pane and nothing else (#5062), so a reader on the translation
@@ -501,10 +556,10 @@ export function useReaderV2(
     }
     setViews(prev => {
       const next: ViewState = { scan: hasScan, ocr: prev.ocr, en: true, translit: prev.translit, [key]: true };
-      try { window.localStorage.setItem(viewsKeyRef.current, JSON.stringify(next)); } catch { /* private mode */ }
+      saveBookViews(viewsKeyRef.current, book.id, next);
       return next;
     });
-  }, [imageOnly]);
+  }, [imageOnly, book.id]);
 
   // ── settings ───────────────────────────────────────────────────────────
   const [settings, setSettings] = useState<ReaderSettings>(DEFAULT_SETTINGS);
@@ -623,7 +678,7 @@ export function useReaderV2(
     book, bookPath, pageList, currentPage, currentPageId, currentIndex, totalPages,
     pageLoading, pageError, progress,
     goToPage, goToIndex, goNext, goPrev, goToPageNumber, syncCurrentPage, fetchPage, applyPageUpdate,
-    views, toggleView, revealView,
+    views, toggleView, revealView, noTextReason,
     settings, updateSettings, settingsOpen, setSettingsOpen,
     chapters, currentChapter,
   };

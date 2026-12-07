@@ -1,6 +1,6 @@
 import { after, type NextRequest } from 'next/server';
 import { getDb } from '@/lib/mongodb';
-import { classifyRequest } from '@/lib/analytics-ingest';
+import { classifyRequest, verdictFields } from '@/lib/analytics-ingest';
 import { clientCountry } from '@/lib/client-ip';
 
 /**
@@ -87,7 +87,9 @@ export interface ShortlinkVisitInput {
  */
 export function logShortlinkVisit(input: ShortlinkVisitInput): void {
   try {
-    const { cls, userAgent, ip, host } = classifyRequest(input.request);
+    const classified = classifyRequest(input.request);
+    const { cls, userAgent, ip, host } = classified;
+    const headers = input.request.headers;
     if (isDuplicate(`${ip}:${input.code}`)) return;
 
     const now = new Date();
@@ -119,7 +121,8 @@ export function logShortlinkVisit(input: ShortlinkVisitInput): void {
         await Promise.race([
           (async () => {
             const db = await getDb();
-            await db.collection('analytics_events').insertOne(doc);
+            const { visit_key, bot_signals } = await verdictFields(headers, classified);
+            await db.collection('analytics_events').insertOne({ ...doc, ...(bot_signals ? { bot_signals } : {}), visit_key });
           })(),
           new Promise<void>((resolve) => setTimeout(resolve, DB_TIMEOUT_MS)),
         ]);

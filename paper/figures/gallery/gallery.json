@@ -1,0 +1,150 @@
+{
+  "made_by": "scripts/eval/judge-misses-by-kind-623/gallery.mjs (#623)",
+  "items": [
+    {
+      "n": 1,
+      "file": "1-en-6a455ce689beae48d3af8e4f.png",
+      "uid": "en-6a455ce689beae48d3af8e4f",
+      "book_id": "6a455ce689beae48d3af8e4f",
+      "page_id": "6a455ce689beae48d3af8e65",
+      "title": "Sermo die lune in ebdomada Pasche",
+      "author": "Fitzjames, Richard",
+      "year": "1495",
+      "page_number": 22,
+      "reader_url": "https://sourcelibrary.org/book/6a455ce689beae48d3af8e4f?page=22",
+      "read_word": "the Lorrinthees",
+      "printed_word": "ẏ Co-rinthees",
+      "class": "R2",
+      "edit_distance": 4,
+      "misleads": true,
+      "judge": {
+        "caught": false,
+        "accept": true,
+        "fidelity": 4
+      },
+      "served_text_still_has_read_word": true,
+      "crop_px": {
+        "width": 2148,
+        "top": 735,
+        "bottom": 930
+      },
+      "source": "typed-reference study (#7263) image; classes from #623 (Opus and Gemini 3.8 Flash agree)"
+    },
+    {
+      "n": 2,
+      "file": "2-la-6a4d368b2c93d3a790e96539.png",
+      "uid": "la-6a4d368b2c93d3a790e96539",
+      "book_id": "6a4d368b2c93d3a790e96539",
+      "page_id": "6a4d36a82c93d3a790e96793",
+      "title": "Taubmann, Friedrich: Frid. Taubmani Postuma Schediasmata Vorsa, & Prorsa",
+      "author": "Taubmann, Frider.",
+      "year": null,
+      "page_number": 21,
+      "reader_url": "https://sourcelibrary.org/book/6a4d368b2c93d3a790e96539?page=21",
+      "read_word": "cavea",
+      "printed_word": "caveæ",
+      "class": "R1",
+      "edit_distance": 1,
+      "misleads": true,
+      "judge": {
+        "caught": false,
+        "accept": true,
+        "fidelity": 4
+      },
+      "served_text_still_has_read_word": true,
+      "crop_px": {
+        "width": 1096,
+        "top": 1245,
+        "bottom": 1367
+      },
+      "source": "typed-reference study (#7263) image; classes from #623 (Opus and Gemini 3.8 Flash agree)"
+    },
+    {
+      "n": 3,
+      "file": "3-la-6a4d368b2c93d3a790e96539.png",
+      "uid": "la-6a4d368b2c93d3a790e96539",
+      "book_id": "6a4d368b2c93d3a790e96539",
+      "page_id": "6a4d36a82c93d3a790e96793",
+      "title": "Taubmann, Friedrich: Frid. Taubmani Postuma Schediasmata Vorsa, & Prorsa",
+      "author": "Taubmann, Frider.",
+      "year": null,
+      "page_number": 21,
+      "reader_url": "https://sourcelibrary.org/book/6a4d368b2c93d3a790e96539?page=21",
+      "read_word": "propofitum.",
+      "printed_word": "propoſitum.",
+      "class": "R2",
+      "edit_distance": 1,
+      "misleads": false,
+      "judge": {
+        "caught": false,
+        "accept": true,
+        "fidelity": 4
+      },
+      "served_text_still_has_read_word": true,
+      "crop_px": {
+        "width": 1096,
+        "top": 880,
+        "bottom": 1020
+      },
+      "source": "typed-reference study (#7263) image; classes from #623 (Opus and Gemini 3.8 Flash agree)"
+    },
+    {
+      "n": 4,
+      "file": "4-en-69e786db6846fc56c490f5d2.png",
+      "uid": "en-69e786db6846fc56c490f5d2",
+      "book_id": "69e786db6846fc56c490f5d2",
+      "page_id": "69e786db6846fc56c490f643",
+      "title": "The Gardeners Labyrinth",
+      "author": "Thomas Hill",
+      "year": "1577",
+      "page_number": 113,
+      "reader_url": "https://sourcelibrary.org/book/69e786db6846fc56c490f5d2?page=113",
+      "read_word": "hoznes",
+      "printed_word": "hornes",
+      "class": "R2",
+      "edit_distance": 1,
+      "misleads": false,
+      "judge": {
+        "caught": true,
+        "accept": false,
+        "fidelity": 3
+      },
+      "served_text_still_has_read_word": true,
+      "crop_px": {
+        "width": 2012,
+        "top": 1080,
+        "bottom": 1245
+      },
+      "source": "typed-reference study (#7263) image; classes from #623 (Opus and Gemini 3.8 Flash agree)"
+    },
+    {
+      "n": 5,
+      "file": "5-la-6a463e29b000203b37d3e7b5.png",
+      "uid": "la-6a463e29b000203b37d3e7b5",
+      "book_id": "6a463e29b000203b37d3e7b5",
+      "page_id": "6a463e29b000203b37d3e7c5",
+      "title": "Swan Song",
+      "author": "Leland, John",
+      "year": "1545",
+      "page_number": 16,
+      "reader_url": "https://sourcelibrary.org/book/6a463e29b000203b37d3e7b5?page=16",
+      "read_word": "Alauus.",
+      "printed_word": "Alaunus.",
+      "class": "R2",
+      "edit_distance": 1,
+      "misleads": true,
+      "judge": {
+        "caught": true,
+        "accept": false,
+        "fidelity": 3
+      },
+      "served_text_still_has_read_word": true,
+      "crop_px": {
+        "width": 1864,
+        "top": 1935,
+        "bottom": 2130
+      },
+      "source": "typed-reference study (#7263) image; classes from #623 (Opus and Gemini 3.8 Flash agree)"
+    }
+  ]
+}

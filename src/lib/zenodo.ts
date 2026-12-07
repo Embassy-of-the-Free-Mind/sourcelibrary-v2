@@ -12,6 +12,7 @@
 import { TranslationEdition, Book } from './types';
 import { resolveHoldingCopy } from './holding-library';
 import { resolveImprintPlace } from './imprint';
+import { citableUstcId } from './ustc-citation';
 
 const ZENODO_API = process.env.ZENODO_SANDBOX === 'true'
   ? 'https://sandbox.zenodo.org/api'
@@ -439,7 +440,8 @@ function buildDescription(book: Book, edition: TranslationEdition): string {
     book.published ? `<li>Published: ${book.published}</li>` : '',
     resolveImprintPlace(book) ? `<li>Place: ${resolveImprintPlace(book)!.display}</li>` : '',
     book.publisher ? `<li>Publisher: ${book.publisher}</li>` : '',
-    book.ustc_id ? `<li>USTC: ${book.ustc_id}</li>` : '',
+    // A DOI record is permanent: only a number verified against our title page (#1685, #1804).
+    citableUstcId(book) ? `<li>USTC: ${citableUstcId(book)}</li>` : '',
     '</ul>',
     '',
     // The copy behind the scan (#4360) — the edition lines above hold for any

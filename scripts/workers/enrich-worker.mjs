@@ -74,7 +74,8 @@ import { runEnrichAgyLane, parseJsonLoose } from './lib/enrich-agy-lane.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import pg from 'pg';
+import { newPgPool } from '../lib/pg-client.mjs';
+import { loadLayerKeywords } from '../lib/layer-keywords.mjs';
 
 // Announce the code version this process loaded (#5442) — read by scripts/audit/worker-code-drift.mjs.
 startWorkerBeacon(import.meta.url);
@@ -293,7 +294,7 @@ let pagePgPool = null;
 function getPagePgPool() {
   const url = (process.env.SUPABASE_DB_URL || '').trim();
   if (!url) return null;
-  if (!pagePgPool) pagePgPool = new pg.Pool({ connectionString: url, max: 2 });
+  if (!pagePgPool) pagePgPool = newPgPool({ connectionString: url, max: 2 });
   return pagePgPool;
 }
 
@@ -646,7 +647,7 @@ function extractTerms(text, tag) {
   return terms;
 }
 
-function buildConceptIndexFromBatches(batches, pages) {
+function buildConceptIndexFromBatches(batches, pages, layerKeywords = new Map()) {
   const peopleMap = new Map();
   const placesMap = new Map();
   const conceptsMap = new Map();
@@ -706,7 +707,9 @@ function buildConceptIndexFromBatches(batches, pages) {
       }
     }
     if (page.translation?.data) {
-      for (const term of extractTerms(page.translation.data, 'keywords')) {
+      // A page translated with no inline apparatus (PLAIN, #1434) has no <keywords>: its terms are its notes' anchors.
+      const own = extractTerms(page.translation.data, 'keywords');
+      for (const term of own.length ? own : (layerKeywords.get(page.id) || [])) {
         if (!keywordMap.has(term)) keywordMap.set(term, []);
         keywordMap.get(term).push(pageNum);
       }
@@ -1186,7 +1189,7 @@ async function finishEnrichBook(db, book, inputs, batchExtractions, generated, {
   const { pages, translatedCount } = inputs;
 
   // Build concept index
-  const conceptIndex = buildConceptIndexFromBatches(batchExtractions, pages);
+  const conceptIndex = buildConceptIndexFromBatches(batchExtractions, pages, await loadLayerKeywords(db, pages));
 
   // Page summaries
   const pageSummaries = batchExtractions.flatMap(batch =>
@@ -1715,7 +1718,7 @@ async function main() {
         status: report.errors.length ? 'completed_with_errors' : 'success', failed: false,
         actions: { ...report, errors: undefined, books: undefined }, errors: report.errors.slice(0, 20).map(message => ({ message, timestamp: new Date() })),
         error_count: report.errors.length,
-        summary: `W:${report.written} C:${report.chaptersWritten} calls:${report.calls} F:${report.failed} stop:${report.stop || '-'}`,
+        summary: `W:${report.written} C:${report.chaptersWritten} calls:${report.calls} F:${report.failed} retr-wait:${report.skipped?.['retranslation-pending'] || 0} stop:${report.stop || '-'}`,
       }).catch(() => {});
     }
     await drainBackgroundTasks();
@@ -1761,7 +1764,7 @@ async function main() {
         status: report.errors.length ? 'completed_with_errors' : 'success', failed: false,
         actions: { ...report, errors: undefined }, errors: report.errors.slice(0, 20).map(message => ({ message, timestamp: new Date() })),
         error_count: report.errors.length,
-        summary: `W:${report.written} C:${report.chaptersWritten} A:${report.admitted} S:${report.submitted.length} P:${report.pending} err:${report.errors.length}`,
+        summary: `W:${report.written} C:${report.chaptersWritten} A:${report.admitted} S:${report.submitted.length} P:${report.pending} retr-wait:${report.skipped?.['retranslation-pending'] || 0} err:${report.errors.length}`,
       }).catch(() => {});
     }
     await drainBackgroundTasks();

@@ -87,6 +87,11 @@ export const BOOK_FIELDS = Object.freeze([
   // Written by scripts/maintenance/loeb-facing-census.mjs; read by src/lib/facing-translation.ts.
   'facing_translation',
   'content_type', 'work_id', 'work_id_source',
+  // script_type: 'handwritten' | 'printed', the form the catalogue states. The OCR router reads it
+  // (ocr-routing.mjs: manuscript vs print cell) and it is otherwise empty in practice; an importer
+  // that knows the form from the catalogue sets it at insert (#867, NIJL 写/刊). Not a new field:
+  // books-known-fields.json lists it and the #845 imports carry it.
+  'script_type',
   // provenance / source
   'ia_identifier', 'source_fingerprint', 'source_fingerprints',
   'image_source', 'contributing_library',
@@ -101,6 +106,9 @@ export const BOOK_FIELDS = Object.freeze([
   'provenance_reference', 'acquisition_campaign',
   // pipeline / status
   'status', 'hidden', 'visible', 'pipeline_auto', 'pipeline_status',
+  // production pairs (v3 #1381): the seeded pages a new book's first read and translation give to a challenger
+  // route; written once per function by scripts/lib/production-pairs.mjs assignPairs(), never by an importer.
+  'production_pairs',
   // publication state (#5340): spread initialPublication() from scripts/lib/publication.mjs
   // into a new book; never hand-write it, nor visible/hidden/hidden_reason (.claude/docs/publication-state.md)
   'publication', 'hidden_at',
@@ -173,6 +181,9 @@ export const BOOK_FIELDS = Object.freeze([
   'commons_license_url', 'commons_mediatype', 'commons_page_title',
   'commons_restrictions', 'commons_sha1', 'commons_title', 'commons_upload_date',
   'commons_uploader', 'commons_url', 'commons_usage_terms', 'commons_width',
+  // { <provider>: <identifier> } — the link to the artwork's provider record in `artwork_source_records`
+  // ("<provider>:<identifier>", stage A of #1362). Not a new field: 23.6K artworks carried it before the lane.
+  'source_ids',
   'met_object_id', 'met_classification', 'met_department', 'met_dimensions',
   'met_dynasty', 'met_medium', 'met_period', 'met_reign',
   'rijksmuseum_id',
@@ -199,6 +210,12 @@ export const PAGE_FIELDS = Object.freeze([
   'iiif_info', 'stitched_tiles',
   // #5876: where the page sits inside the scan (fractions of the display image).
   'page_frame',
+  // #5122: what the page image IS, read before any OCR — { script, leaves, kind, medium, p, basis,
+  // engine { probe, vlm, vlm_said }, image_sha256, run, at }. script/leaves only where a SigLIP2 probe and
+  // Qwen3-VL agree, kind table|plate|prose on agreement or music VLM-only (never date-dense), medium
+  // probe-only; an absent sub-field is an abstention (fall back to the catalogue). A routing hint, never a
+  // gate. Written by scripts/maintenance/page-class-5122/write-page-class.mjs on a 9-page sample per book.
+  'page_class',
   // text
   // `translation` sub-fields added by #5942 (decided 2026-10-10): `text` — the book's words, the
   // annotation-layer parser's output; `text_from` — { source: 'parser'|'model', parser_version,
@@ -279,6 +296,31 @@ function makeDoc(fields, allowed, label) {
   return doc;
 }
 
+/** The artwork reading rule of src/lib/artwork-record.ts isArtworkRecord(): an explicit book/text label wins. */
+function isArtworkDoc(doc) {
+  if (doc.content_type && doc.content_type !== 'artwork') return false;
+  return doc.content_type === 'artwork' || !!doc.resource_type;
+}
+
+/**
+ * Null when an artwork row carries what artworkBirth() writes, else the reason: a `source_ids` entry, a title stamp
+ * naming that record ("<provider>:<identifier>") and a rule version, a stamp on any author/published value, and the
+ * append-only history twin.
+ */
+export function artworkBirthProblem(doc) {
+  const ids = doc.source_ids && typeof doc.source_ids === 'object'
+    ? Object.entries(doc.source_ids).filter(([, v]) => v != null && v !== '') : [];
+  if (!ids.length) return 'no source_ids.<provider> naming its provider record';
+  const rids = new Set(ids.map(([p, v]) => `${p}:${v}`));
+  const t = doc.field_provenance?.title;
+  if (!t || !rids.has(t.record_id) || !t.rule_version) return 'no field_provenance.title stamp naming its source record and rule version';
+  for (const name of ['author', 'published']) {
+    if (doc[name] != null && doc[name] !== '' && !doc.field_provenance?.[name]) return `field ${name} has a value but no field_provenance stamp`;
+  }
+  if (!doc.field_provenance_history?.title) return 'no field_provenance_history.title';
+  return null;
+}
+
 /**
  * Build a `books` insert doc, throwing if any key is not on the whitelist.
  * Fills created_at/updated_at with the current time when absent.
@@ -287,6 +329,18 @@ function makeDoc(fields, allowed, label) {
  */
 export function makeBookDoc(fields) {
   const doc = makeDoc(fields, BOOK_FIELD_SET, 'makeBookDoc');
+  // An artwork is born with its provider record and its stamps (#1362, the artwork lane). The date bug of #1344
+  // ran for months because nothing said `published` came from a Commons file timestamp, and the same mapping was
+  // wrong in two importers: a rule broken twice becomes a constructor that throws.
+  if (isArtworkDoc(doc)) {
+    const problem = artworkBirthProblem(doc);
+    if (problem) {
+      throw new Error(
+        `makeBookDoc: artwork row refused: ${problem}. Build it with artworkBirth() and insert it with insertArtwork() ` +
+          'from scripts/lib/artwork-import.mjs, which store the provider record (stage A) and stamp each field from it (stage B, #1362).'
+      );
+    }
+  }
   // Stamp the tier-1 fingerprint SET here rather than in each importer. This is
   // the one line every adopted direct importer already runs through, so the
   // field cannot be forgotten by a caller that never heard of dedup. Pure

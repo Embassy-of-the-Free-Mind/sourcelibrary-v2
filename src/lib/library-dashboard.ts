@@ -71,6 +71,20 @@ export interface MetricsHistoryRow {
   geoLikely?: Record<string, number>;
 }
 
+/** One traffic tier of `MetricsSnapshot.standard` (scripts/lib/standard-metrics.mjs `summarise`). */
+export interface StandardTier {
+  /** Plausible: one visitor per address + browser per UTC day, so a month's visitors are the sum of its days. */
+  visitors: number; visitorsPerDayMedian: number; visitorsPerDayMedianLast14: number; visitorsPerDayMean: number;
+  visits: number; pageviews: number; viewsPerVisit: number; bounceRate: number;
+  engagedVisits: number; engagementRate: number; visitDurationMeanSec: number; visitDurationMedianSec: number;
+  counter: {
+    totalItemInvestigations: number; uniqueItemInvestigations: number; totalItemRequests: number; uniqueItemRequests: number;
+    uniqueTitleInvestigations: number; uniqueTitleRequests: number; doubleClicksRemoved: number;
+  };
+  /** Kept on the `likely` and `strict` tiers only. */
+  daily?: { date: string; visitors: number; pageviews: number; visits: number; uniqueItemRequests: number }[];
+}
+
 export interface LikelyDay { date: string; all: number; likely: number; strict: number; pageviews: number; likelyPageviews: number }
 
 /** The subset of system_config.metrics_snapshot the dashboard renders (full shape: scripts/analytics/snapshot-metrics.mjs). */
@@ -106,13 +120,28 @@ export interface MetricsSnapshot {
     /** Median per day over the last `dauDays` full days. */
     dau: number; dauStrict: number; dauAll: number; dauDays: number;
   };
+  /**
+   * Audience numbers in standard definitions (#820): visitors, visits and
+   * pageviews as Plausible and GA4 define them (computed without cookies), and
+   * book use as COUNTER 5.1 counts it. One block per traffic tier; `likely` is
+   * the headline. Definitions: .claude/docs/metric-definitions.md. Absent on
+   * snapshots written before #826.
+   */
+  standard?: {
+    method: string;
+    from: string; to: string; days: number;
+    tiers: Record<'stored' | 'counter' | 'standard' | 'likely' | 'strict', StandardTier>;
+    robots?: { counterOnly: number; crawlerOnly: number; both: number };
+    topBooks: { book: string; slug: string | null; title: string; author: string; totalItemRequests: number; uniqueTitleRequests: number; totalItemInvestigations: number; uniqueTitleInvestigations: number }[];
+    booksRequested: number;
+  };
   /** Likely-human visitors by country, 30 days (#8522); absent on snapshots before 2026-11-11. */
   geo?: { windowDays: number; since?: string; method: string; countries: { country: string; all: number; likely: number; referred: number }[] };
   /** Keyword tallies over /welcome introductions; counts only, never text (#8541). */
   introductions?: { n: number; kinds?: Record<string, number>; interests?: Record<string, number> };
-  /** PostHog reader pageviews by country, last 30 days (browser-side geolocation, #8541). */
-  geoReaders?: { windowDays: number; source: string; method: string; countries: { country: string; all: number; likely: number; referred: number }[] };
-  /** PostHog reader pageviews by month and country since 2026-06 (#8541). */
+  /** Reader pages by country, last 30 days, from our own page views (#804; the rule is READER_PAGE in snapshot-metrics.mjs). */
+  geoReaders?: { windowDays: number; since?: string; source: string; method: string; countries: { country: string; all: number; likely: number; referred: number }[] };
+  /** Reader pages by month and country since 2026-06: the tracker archive to 2026-11-23, our own page views from 2026-12 (#804). */
   readersMonthly?: { source: string; method: string; months: Record<string, Record<string, number>> };
   /** `human` excludes known bots and, from #48, our own probe and tools (`ownTools` counts what was removed). */
   search: { human: number; ownTools?: number; zeroResult: number; topQueries: { query: string; count: number }[]; zeroQueries: { query: string; count: number }[] };

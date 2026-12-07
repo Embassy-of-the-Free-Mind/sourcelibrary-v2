@@ -1,0 +1,20 @@
+{
+  "question": "route",
+  "issue": 845,
+  "stage": "ocr",
+  "languages": ["Korean", "Japanese"],
+  "baseline": null,
+  "arms": ["arm-n", "arm-p"],
+  "arm_names_sealed": {
+    "arm-n": "NDL Koten OCR v3 (ndlkotenocr, commit 939cbfaf, run on CPU), raw lines wrapped with ndl-koten-lane.mjs envelope(raw,'manuscript'); Japanese manuscript cell",
+    "arm-p": "PaddleOCR-VL-1.6-0.9B (genai vLLM server, layout off) draft, corrected by agy gemini-3.8-flash-low with scripts/eval/euro-gpu-correct-7567/prompts/agy-0601ef30e816f7a7.txt via cli-ocr.mjs read --gpu-draft; Korean print and Japanese print cells"
+  },
+  "cells": {"kor": "Korean print before 1600 (hanmun)", "jms": "Japanese manuscript 1450-1649", "jpr": "Japanese print 1450-1649"},
+  "unit": "one LEAF per book: NDL two-leaf spreads split as the paddle print lane's prepPage does (ruler crop, gutter detect, 3% overlap)",
+  "batch": { "pages_per_call": 1, "tested": null },
+  "noise_floor": { "repeat_kind": "repeat", "from": null },
+  "feeds": "route",
+  "router_evidence": "none yet: no CJK cell exists in ocr-routing-table.json router_cells; a passing cell adds one",
+  "gate": "No stored text on these pages (new imports): the gate is the harms (rules.json hard_floor, no invented page) and acceptance against hold P(acc>=0.8)>=0.9, as the agy cell test (#845).",
+  "waive": { "baseline": "new imports with no stored text: there is no live route on these pages to pair against; the agy cell test (#845, whole-spread reads) is the context, not a paired baseline" }
+}

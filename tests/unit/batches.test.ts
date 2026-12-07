@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest';
 import {
   assertShape, blockersOf, currentStage, isContained, issueRepo, lanesForHold, parseRoutes, routeHolds, sortBatches, stagesOf,
 } from '../../scripts/lib/batches.mjs';
-import { assembleRows, pickImageBatches } from '../../scripts/maintenance/batches-push.mjs';
+import { assembleRows } from '../../scripts/maintenance/batches-push.mjs';
 
 const NOW = new Date('2026-11-13T19:00:00Z');
 
@@ -165,12 +165,6 @@ describe('rows', () => {
   });
   it('sorts largest first, contained last', () => {
     expect(sortBatches([{ kind: 'contained', books: 99 }, { kind: 'hold', books: 1 }, { kind: 'campaign', books: 50 }]).map(r => r.kind)).toEqual(['campaign', 'hold', 'contained']);
-  });
-  it('picks never-measured batches first and stops at the budget', () => {
-    const groups = [g({ name: 'old' }), g({ name: 'new' }), g({ name: 'never' })];
-    const prev = new Map([['hold:old', { as_of: '2026-11-13T10:00:00Z', ms: 100_000 }], ['hold:new', { as_of: '2026-11-13T18:00:00Z', ms: 100_000 }]]);
-    expect(pickImageBatches(groups, prev, 150).map(x => x.name)).toEqual(['never', 'old']);
-    expect(pickImageBatches(groups, prev, 1, { full: true })).toHaveLength(3);
   });
 });
 

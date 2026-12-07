@@ -3,6 +3,9 @@ import type { Db } from 'mongodb';
 import { anonymizeIp } from '@/lib/anonymize-ip';
 import { classifyTraffic, type TrafficClass } from '@/lib/traffic-classification';
 import { trustedClientIp } from '@/lib/client-ip';
+import { hasForgedChromeHints } from '@/lib/client-hint-gate';
+import { visitKey } from '@/lib/visit-key';
+import { OWN_TOOL_UA } from '../../scripts/lib/likely-human.mjs';
 
 /**
  * Shared ingestion-side traffic classification for the analytics write paths.
@@ -92,6 +95,15 @@ function exceedsEventCap(ip: string): boolean {
   return s.count > IP_EVENT_CAP;
 }
 
+/**
+ * What a request says about itself beyond its user-agent pattern (#850). Each one forces
+ * the class to `other_bot`. Stored on the row as `bot_signals` when any fired.
+ *  - own_tool: one of our own tools (the search probe, a bare Node script).
+ *  - forged_chrome: claims to be desktop Chrome without the client hints Chrome always sends.
+ *  - webdriver: the browser said it is driven by an automation tool (sent by the page beacon).
+ */
+export type BotSignal = 'own_tool' | 'forged_chrome' | 'webdriver';
+
 export interface ClassifiedRequest {
   cls: TrafficClass;
   isHuman: boolean;
@@ -99,6 +111,18 @@ export interface ClassifiedRequest {
   userAgent: string;
   ip: string;
   host: string;
+  /** Signals that fired, in a fixed order. Empty for almost every request. */
+  signals: BotSignal[];
+}
+
+export interface ClassifyOptions {
+  /** `navigator.webdriver` as the page reported it. */
+  webdriver?: boolean;
+  /**
+   * The caller's own per-address verdict. Omit it and the shared event cap is asked, which
+   * counts this request; pass it (even `false`) and the cap is neither asked nor counted.
+   */
+  rateCapped?: boolean;
 }
 
 /**
@@ -106,8 +130,8 @@ export interface ClassifiedRequest {
  * authoritative (a client-supplied one can be anything), and Cloudflare's bot
  * signals are folded in the same way `/api/track` folds them.
  */
-export function classifyRequest(request: NextRequest): ClassifiedRequest {
-  return classifyHeaders(request.headers);
+export function classifyRequest(request: NextRequest, opts: ClassifyOptions = {}): ClassifiedRequest {
+  return classifyHeaders(request.headers, opts);
 }
 
 /**
@@ -120,18 +144,46 @@ export function classifyRequest(request: NextRequest): ClassifiedRequest {
  * point of this module is that there is one classifier, so a new write path
  * cannot be born contaminated (#3405).
  */
-export function classifyHeaders(headers: Headers): ClassifiedRequest {
+export function classifyHeaders(headers: Headers, opts: ClassifyOptions = {}): ClassifiedRequest {
   const userAgent = (headers.get('user-agent') || '').slice(0, 200);
   const ip = clientIpFromHeaders(headers);
   const cfThreat = parseInt(headers.get('cf-threat-score') || '', 10);
 
-  const cls = classifyTraffic(userAgent, {
+  let cls = classifyTraffic(userAgent, {
     verifiedBot: headers.get('cf-verified-bot') === 'true',
     threatScore: Number.isFinite(cfThreat) ? cfThreat : undefined,
-    rateCapped: exceedsEventCap(ip),
+    rateCapped: opts.rateCapped ?? exceedsEventCap(ip),
   });
 
-  return { cls, isHuman: cls === 'human', userAgent, ip, host: resolveHostFromHeaders(headers) };
+  const signals: BotSignal[] = [];
+  if (OWN_TOOL_UA.test(userAgent)) signals.push('own_tool');
+  if (hasForgedChromeHints(headers)) signals.push('forged_chrome');
+  if (opts.webdriver === true) signals.push('webdriver');
+  // A signal never upgrades a named class: a crawler that is also rate-capped stays a crawler.
+  if (signals.length > 0 && cls === 'human') cls = 'other_bot';
+
+  return { cls, isHuman: cls === 'human', userAgent, ip, host: resolveHostFromHeaders(headers), signals };
+}
+
+/**
+ * The verdict fields every stored analytics row carries (#850): the class, the signals
+ * that fired (absent when none did) and the visit key. One shape for `analytics_pageviews`,
+ * `analytics_events`, `search_queries` and `application_errors`, so one filter and one
+ * `$group` work across all of them.
+ */
+export interface VerdictFields {
+  traffic_class: TrafficClass;
+  bot_signals?: BotSignal[];
+  visit_key: string | null;
+}
+
+/** Async because the visit key needs the day's salt. Never throws; the key is null on any failure. */
+export async function verdictFields(headers: Headers, classified: ClassifiedRequest): Promise<VerdictFields> {
+  return {
+    traffic_class: classified.cls,
+    ...(classified.signals.length > 0 ? { bot_signals: classified.signals } : {}),
+    visit_key: await visitKey(headers),
+  };
 }
 
 /**

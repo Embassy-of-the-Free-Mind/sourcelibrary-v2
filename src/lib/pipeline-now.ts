@@ -16,7 +16,7 @@ export const BOX_STALE_MIN = 150;
 /** The corpus section runs nightly. */
 export const CORPUS_STALE_MIN = 26 * 60;
 
-/** `other`: a line whose script matches no stage rule (pipeline-now-push.mjs OTHER_STAGE). It is never judged red. */
+/** `other`: a line whose script matches no stage rule (pipeline-now-push.mjs OTHER_STAGE). It is judged red for one thing only: FAILING, a line crashing on every run (v3#1153). */
 export type Stage = 'qc' | 'research' | 'orchestrator' | 'embed' | 'translate' | 'ocr' | 'enrich' | 'import' | 'other';
 export const STAGE_ORDER: Stage[] = ['ocr', 'translate', 'enrich', 'embed', 'import', 'orchestrator', 'qc', 'research', 'other'];
 export const STAGE_LABEL: Record<Stage, string> = {

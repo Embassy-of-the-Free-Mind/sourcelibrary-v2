@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="380" viewBox="0 0 820 380"><rect width="100%" height="100%" fill="#fcfcfb"/>
+<text x="16.0" y="26.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0b0b0b" text-anchor="start" font-weight="bold">Figure 2. What is in English is the older layer</text>
+<text x="16.0" y="46.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#52514e" text-anchor="start" font-weight="normal">Share of sampled works with an English translation (origin N), 95% Wilson interval; raw sample counts, before any adjustment</text>
+<text x="56.0" y="66.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="bold">Five vernaculars, by century of first printing</text>
+<line x1="56" x2="526" y1="304.0" y2="304.0" stroke="#d9d8d3" stroke-width="1"/>
+<text x="50.0" y="308.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="end" font-weight="normal">0%</text>
+<line x1="56" x2="526" y1="230.7" y2="230.7" stroke="#d9d8d3" stroke-width="1"/>
+<text x="50.0" y="234.7" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="end" font-weight="normal">5%</text>
+<line x1="56" x2="526" y1="157.3" y2="157.3" stroke="#d9d8d3" stroke-width="1"/>
+<text x="50.0" y="161.3" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="end" font-weight="normal">10%</text>
+<line x1="56" x2="526" y1="84.0" y2="84.0" stroke="#d9d8d3" stroke-width="1"/>
+<text x="50.0" y="88.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="end" font-weight="normal">15%</text>
+<rect x="65.0" y="231.2" width="36.0" height="72.8" fill="#2a78d6"><title>German 1500s: 7/141 = 5.0% [2.4–9.9]</title></rect>
+<line x1="83.0" x2="83.0" y1="158.9" y2="268.4" stroke="#0b0b0b" stroke-width="1"/>
+<text x="83.0" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#52514e" text-anchor="middle" font-weight="normal">1500s</text>
+<rect x="105.0" y="302.3" width="36.0" height="1.7" fill="#e8743b"><title>German 1600s: 1/840 = 0.1% [0.0–0.7]</title></rect>
+<line x1="123.0" x2="123.0" y1="294.2" y2="303.7" stroke="#0b0b0b" stroke-width="1"/>
+<text x="123.0" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#52514e" text-anchor="middle" font-weight="normal">1600s</text>
+<text x="103.0" y="334.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">German</text>
+<rect x="159.0" y="243.6" width="36.0" height="60.4" fill="#2a78d6"><title>French 1500s: 7/170 = 4.1% [2.0–8.3]</title></rect>
+<line x1="177.0" x2="177.0" y1="182.9" y2="274.5" stroke="#0b0b0b" stroke-width="1"/>
+<text x="177.0" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#52514e" text-anchor="middle" font-weight="normal">1500s</text>
+<rect x="199.0" y="267.6" width="36.0" height="36.4" fill="#e8743b"><title>French 1600s: 20/806 = 2.5% [1.6–3.8]</title></rect>
+<line x1="217.0" x2="217.0" y1="248.2" y2="280.4" stroke="#0b0b0b" stroke-width="1"/>
+<text x="217.0" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#52514e" text-anchor="middle" font-weight="normal">1600s</text>
+<text x="197.0" y="334.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">French</text>
+<rect x="253.0" y="262.0" width="36.0" height="42.0" fill="#2a78d6"><title>Italian 1500s: 10/349 = 2.9% [1.6–5.2]</title></rect>
+<line x1="271.0" x2="271.0" y1="227.8" y2="281.1" stroke="#0b0b0b" stroke-width="1"/>
+<text x="271.0" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#52514e" text-anchor="middle" font-weight="normal">1500s</text>
+<rect x="293.0" y="289.7" width="36.0" height="14.3" fill="#e8743b"><title>Italian 1600s: 6/614 = 1.0% [0.4–2.1]</title></rect>
+<line x1="311.0" x2="311.0" y1="273.0" y2="297.4" stroke="#0b0b0b" stroke-width="1"/>
+<text x="311.0" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#52514e" text-anchor="middle" font-weight="normal">1600s</text>
+<text x="291.0" y="334.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">Italian</text>
+<rect x="347.0" y="194.3" width="36.0" height="109.7" fill="#2a78d6"><title>Spanish 1500s: 8/107 = 7.5% [3.8–14.1]</title></rect>
+<line x1="365.0" x2="365.0" y1="97.7" y2="247.7" stroke="#0b0b0b" stroke-width="1"/>
+<text x="365.0" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#52514e" text-anchor="middle" font-weight="normal">1500s</text>
+<rect x="387.0" y="290.2" width="36.0" height="13.8" fill="#e8743b"><title>Spanish 1600s: 8/850 = 0.9% [0.5–1.8]</title></rect>
+<line x1="405.0" x2="405.0" y1="276.9" y2="297.0" stroke="#0b0b0b" stroke-width="1"/>
+<text x="405.0" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#52514e" text-anchor="middle" font-weight="normal">1600s</text>
+<text x="385.0" y="334.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">Spanish</text>
+<rect x="441.0" y="267.3" width="36.0" height="36.7" fill="#2a78d6"><title>Dutch 1500s: 3/120 = 2.5% [0.9–7.1]</title></rect>
+<line x1="459.0" x2="459.0" y1="200.0" y2="291.5" stroke="#0b0b0b" stroke-width="1"/>
+<text x="459.0" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#52514e" text-anchor="middle" font-weight="normal">1500s</text>
+<rect x="481.0" y="292.0" width="36.0" height="12.0" fill="#e8743b"><title>Dutch 1600s: 7/859 = 0.8% [0.4–1.7]</title></rect>
+<line x1="499.0" x2="499.0" y1="279.5" y2="298.2" stroke="#0b0b0b" stroke-width="1"/>
+<text x="499.0" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#52514e" text-anchor="middle" font-weight="normal">1600s</text>
+<text x="479.0" y="334.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">Dutch</text>
+<text x="600.0" y="66.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="bold">Chinese, by era of writing</text>
+<line x1="600" x2="800" y1="304.0" y2="304.0" stroke="#d9d8d3" stroke-width="1"/>
+<text x="594.0" y="308.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="end" font-weight="normal">0%</text>
+<line x1="600" x2="800" y1="255.1" y2="255.1" stroke="#d9d8d3" stroke-width="1"/>
+<text x="594.0" y="259.1" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="end" font-weight="normal">10%</text>
+<line x1="600" x2="800" y1="206.2" y2="206.2" stroke="#d9d8d3" stroke-width="1"/>
+<text x="594.0" y="210.2" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="end" font-weight="normal">20%</text>
+<line x1="600" x2="800" y1="157.3" y2="157.3" stroke="#d9d8d3" stroke-width="1"/>
+<text x="594.0" y="161.3" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="end" font-weight="normal">30%</text>
+<line x1="600" x2="800" y1="108.4" y2="108.4" stroke="#d9d8d3" stroke-width="1"/>
+<text x="594.0" y="112.4" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="end" font-weight="normal">40%</text>
+<rect x="609.0" y="154.2" width="42.5" height="149.8" fill="#2a78d6"><title>Siku Zongmu pre-Song: 19/62 = 30.6% [20.6–43.0]</title></rect>
+<line x1="630.2" x2="630.2" y1="93.9" y2="203.4" stroke="#0b0b0b" stroke-width="1"/>
+<text x="630.2" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#52514e" text-anchor="middle" font-weight="normal">pre-Song</text>
+<rect x="655.5" y="289.7" width="42.5" height="14.3" fill="#2a78d6"><title>Siku Zongmu Song–Yuan: 7/239 = 2.9% [1.4–5.9]</title></rect>
+<line x1="676.8" x2="676.8" y1="275.1" y2="297.0" stroke="#0b0b0b" stroke-width="1"/>
+<text x="676.8" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#52514e" text-anchor="middle" font-weight="normal">Song–Yuan</text>
+<rect x="702.0" y="304.0" width="42.5" height="0.0" fill="#2a78d6"><title>Siku Zongmu Ming: 0/419 = 0.0% [0.0–0.9]</title></rect>
+<line x1="723.2" x2="723.2" y1="299.6" y2="304.0" stroke="#0b0b0b" stroke-width="1"/>
+<text x="723.2" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#52514e" text-anchor="middle" font-weight="normal">Ming</text>
+<rect x="748.5" y="302.2" width="42.5" height="1.8" fill="#2a78d6"><title>Siku Zongmu Qing: 1/273 = 0.4% [0.1–2.0]</title></rect>
+<line x1="769.8" x2="769.8" y1="294.0" y2="303.7" stroke="#0b0b0b" stroke-width="1"/>
+<text x="769.8" y="318.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#52514e" text-anchor="middle" font-weight="normal">Qing</text>
+<text x="700.0" y="334.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">Siku Zongmu</text>
+<text x="16.0" y="354.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">Vernacular samples of 1,000 per language, newspaper issues included; each bar is k of n works drawn from that century. 1400s and 1700 omitted (n ≤ 28).</text>
+<text x="16.0" y="368.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">Sources: vernacular census record (by century of first printing); Chinese census record (by era).</text>
+</svg>

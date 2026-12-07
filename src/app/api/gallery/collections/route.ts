@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
 import { randomUUID } from 'crypto';
 import { resolveTenantId } from '@/lib/tenant-context';
+import { withAuth } from '@/lib/auth-helpers';
 
 export const preferredRegion = 'fra1';
 
@@ -76,10 +77,10 @@ export async function GET(request: NextRequest) {
 /**
  * POST /api/gallery/collections
  *
- * Create a new collection.
+ * Create a new collection. Needs an editor; GET above stays public.
  * Body: { title, description, slug?, image_ids, cover_image_id?, featured?, sort_order? }
  */
-export async function POST(request: NextRequest) {
+export const POST = withAuth(async (request: NextRequest) => {
   try {
     const body = await request.json();
     const { title, description, image_ids, cover_image_id, featured, sort_order, type, book_collection_slug } = body;
@@ -128,7 +129,7 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     );
   }
-}
+}, { minRole: 'editor' });
 
 /**
  * Resolve cover image IDs to thumbnail URLs.

@@ -193,8 +193,10 @@ export default function FeedbackWidget({ className, style, initialMessage, label
 
   return (
     <>
+      {/* type="button": inside a form (the pledge form) a bare button submits it. */}
       <button
         ref={buttonRef}
+        type="button"
         onClick={() => { if (initialMessage && !message) setMessage(initialMessage); setStatus('idle'); setSubmittedAsVolunteer(false); setOpen(true); }}
         className={className || "text-accent-rust hover:text-accent-gold transition-colors"}
         style={style}

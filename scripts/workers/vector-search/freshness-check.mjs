@@ -1,4 +1,4 @@
-// Is the page-vector service current? Pages ntfy (sourcelibrary-uptime) once per state change, never per run.
+// Is the page-vector service current? Pages ntfy (the alarm topic) once per state change, never per run.
 //   node --env-file=/root/sourcelibrary/.env.production.local freshness-check.mjs [--dry-run]
 //
 // Fails on any of:
@@ -23,10 +23,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { LOG_DIR, RECONCILE_PATH, writeJsonAtomic, log } from './lib.mjs';
-import { ntfyPost } from '../../lib/ntfy-send.mjs';
+import { ntfyPost, ntfyUrl } from '../../lib/ntfy-send.mjs';
 
 const LOCAL = `http://127.0.0.1:${process.env.VECTOR_SEARCH_LOCAL_PORT || 3459}`;
-const NTFY_TOPIC = process.env.VECTOR_SEARCH_NTFY || 'https://ntfy.sh/sourcelibrary-uptime';
+const NTFY_TOPIC = process.env.VECTOR_SEARCH_NTFY || ntfyUrl();
 const STATE_FILE = path.join(LOG_DIR, 'freshness-state.json');
 const STALE_MS = 2 * 3600e3;
 const RESTART_GRACE_MS = 45 * 60e3; // > one delta interval

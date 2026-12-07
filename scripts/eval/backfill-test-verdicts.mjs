@@ -229,6 +229,47 @@ function flagsOnly({ testId, file, score, cellOf, arms, record, issue = 7263 }) 
   return { rows, published };
 }
 
+/** haiku-cell-1548 (#1548): 120 print pages (latin-lite 32, latin-flash3 28, english-lite 60), Hydrogen Low @4 vs Haiku @1. */
+function haikuCell1548() {
+  const dir = 'scripts/eval/route-judge-6740/results/haiku-cell-1548';
+  const score = 'haiku-cell-1548.score.json';
+  const key = readJson(`${dir}/key.json`);
+  const V = new Map(readJsonl(`${dir}/verdicts-opus.jsonl.gz`).map((v) => [v.id, v]));
+  const items = new Map(readJson(`${dir}/packet.json.gz`).items.map((x) => [x.id, x]));
+  const PS = readJson(`${dir}/paired-score.json`);
+  const CELL = { 'latin-lite/print': 'latin-lite-1548', 'latin-flash3/print': 'latin-flash3-1548', 'english-lite/print': 'english-lite-1548' };
+  const LANG = { 'latin-lite/print': 'Latin', 'latin-flash3/print': 'Latin', 'english-lite/print': 'English' };
+  const ROUTE = { hydrogen: 'agy-h4-low@4-read', haiku: 'haiku-read@1' };
+  const MODEL = { hydrogen: 'gemini-4-hydrogen-low', haiku: 'claude-haiku-5-5' };
+  const rows = [], published = [];
+  for (const k of key) {
+    const v = V.get(k.judged_as ?? k.id);
+    if (!v) continue;
+    if (!['item', 'wrong_page', 'planted'].includes(k.kind)) continue;
+    const scoreCell = CELL[k.cell] ?? k.cell;
+    const route = ROUTE[k.route] ?? k.route;
+    const pkt = items.get(k.judged_as ?? k.id);
+    const textHash = pkt?.text != null ? sha(String(pkt.text).trim()) : null;
+    rows.push(testRow({
+      kind: k.kind, book_id: k.book_id, page_id: k.page_id ?? null, page_number: k.page_number ?? null,
+      selection: 'random', cell: scoreCell, route, script_type: 'print', lang: LANG[k.cell] ?? null, task: 'ocr',
+      test: { id: 'route-judge:haiku-cell-1548', issue: 1548, record: `${dir}/`, arm: k.route, evidence: `${EVID}${score}`, stratum: k.cell, verdict_id: v.id },
+      rep: 0, judge: judgeOf(v), verdict: routeJudgeVerdict(v.verdict), cost: { judge_list_usd: usd(v) },
+      judged_at: v.at ?? null, backfilled_at: NOW, text_hash: textHash,
+      settings: { model: MODEL[k.route] ?? null, pages_per_call: k.route === 'hydrogen' ? 4 : 1 },
+      router: routerOf(score, scoreCell, route),
+    }));
+  }
+  const opusCells = PS.judges?.opus?.cells ?? {};
+  for (const [cell, C] of Object.entries(opusCells)) {
+    const scoreCell = CELL[cell] ?? cell;
+    for (const [arm, x] of Object.entries(C.arms || C.routes || {})) {
+      if (x?.accept) published.push({ cell: scoreCell, route: ROUTE[arm] ?? arm, accept: x.accept, source: `${dir}/paired-score.json` });
+    }
+  }
+  return { rows, published };
+}
+
 export const TESTS = {
   'zh-gemini-reocr-7263': () => zhReocr({ testId: 'zh-gemini-reocr-7263', dir: 'scripts/eval/zh-gemini-reocr-7263/results', score: 'zh-gemini-reocr-7263.score.json',
     record: 'scripts/eval/experiments/2026-11-03-zh-gemini-reocr-cell-7263.md', armsWanted: ['served', 'P', 'O', 'Pu'] }),
@@ -246,6 +287,9 @@ export const TESTS = {
     'first-read-7701-2026-10-29', 'flash3-cell-tests-8632-2026-11-13'].map((d) => [`route-judge:${d}`, () => routeJudgeDir(d)])),
   'route-judge:hydrogen-218': () => routeJudgeDir('hydrogen-218', 218),
   'route-judge:indic-ocr-cells-225': () => routeJudgeDir('indic-ocr-cells-225', 225),
+  'route-judge:haiku-cell-1548': haikuCell1548,
+  // #1821: latin-flash3/print, stored 3 Flash vs Opus correction vs Hydrogen low (read @4, correct @1), look 2 = 175 books
+  'route-judge:latin-flash3-1821': () => routeJudgeDir('latin-flash3-1821', 1821),
 };
 
 /** Same verdict reused by a later test (route-judge folders reuse the pilot's): one row, the later test in also_in. */

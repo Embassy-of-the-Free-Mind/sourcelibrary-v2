@@ -156,7 +156,7 @@ export const getEntity = cache(async (name: string) => {
       { sort: { book_count: -1 } }
     ) ?? await db.collection('entities').findOne(
       { name: { $regex: `^${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, $options: 'i' } },
-      { sort: { book_count: -1 } }
+      { sort: { book_count: -1 }, maxTimeMS: 8000 }
     );
     if (!entity) return null;
 
@@ -208,7 +208,11 @@ export const getEntity = cache(async (name: string) => {
         book_count: (r.book_count || 0) as number,
       })),
     };
-  } catch {
+  } catch (err) {
+    // A time-out is not "no such entity": rethrow it so ISR keeps the last good
+    // page instead of caching a 404 for a day (revalidate = 86400). The regex
+    // fallback above measured up to 29.4 s on Atlas (#704).
+    if ((err as { code?: number })?.code === 50) throw err;
     return null;
   }
 });

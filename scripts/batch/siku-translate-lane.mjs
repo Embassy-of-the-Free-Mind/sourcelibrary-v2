@@ -96,6 +96,8 @@ import { POOL_HOMES, parseQuota, choosePool as choosePoolBy, readPool as readPoo
 import { AGY_GEMINI_EMPTY } from '../lib/agy-cli.mjs';
 import { SIKU_LANE_HOLDS } from '../lib/hold-reasons.mjs';
 import { judgeRequests, requestedFirst } from './reader-request-lane.mjs';
+import { claudeEnv } from '../lib/claude-cli-env.mjs';  // allowlist, not a strip (#636)
+import { AGY_BULK_MODEL } from '../lib/agy-bulk-model.mjs';
 
 export { POOL_HOMES, parseQuota, poolName };
 
@@ -114,7 +116,7 @@ export const SPOT_N = 10;
 export const SPOT_METHOD = 'lane-spot-check';
 /** scripts/eval/methods/lane-spot-check.md, "Readers": whether these rows warn readers is decided there, not by accident. */
 export const SPOT_READER_WARNING = true;
-export const MODEL = 'gemini-3.8-flash-low';
+export const MODEL = AGY_BULK_MODEL;
 export const REASON = 'Siku lane #5600, Derek 2026-10-27';
 /** #7090: reader requests, translated by their own job. */
 export const ISSUE_7090_BOOKS = Object.freeze(['6a3cbe33ec254ff6cadfe195', '6a3cbd2eec254ff6cadf6bf3']);
@@ -199,7 +201,7 @@ const readSkips = () => new Set(fs.existsSync(P.skips) ? fs.readFileSync(P.skips
 const ledger = (row) => fs.appendFileSync(P.ledger, JSON.stringify({ ...row, at: new Date().toISOString() }) + '\n');
 
 async function ntfy(title, msg) {
-  try { await ntfyPost('https://ntfy.sh/sourcelibrary-uptime', { method: 'POST', headers: { Title: title, Priority: 'high', Tags: 'warning' }, body: msg }); } catch { /* best effort */ }
+  try { await ntfyPost(null, { method: 'POST', headers: { Title: title, Priority: 'high', Tags: 'warning' }, body: msg }); } catch { /* best effort */ }
 }
 function comment(body) {
   const r = spawnSync('gh', ['issue', 'comment', String(ISSUE), '--repo', 'Embassy-of-the-Free-Mind/sourcelibrary-v2', '--body-file', '-'], { input: body, encoding: 'utf8' });
@@ -512,7 +514,6 @@ export async function recordSpot(db, dir, { apply = true, evidence, exposure = '
   }, { apply });
 }
 
-function claudeEnv() { const e = { ...process.env }; for (const k of Object.keys(e)) if (/^ANTHROPIC_|^CLAUDE_CODE_USE_|^OPENROUTER/.test(k)) delete e[k]; return e; }
 /** The judge's claude binary: /usr/bin/claude first (an older ~/.local/bin/claude lacks --restricted), else the first
  *  one on this box that has it. l7a has no /usr/bin/claude (2026-10-29: the spot check died with ENOENT there). */
 function claudeBin() {
@@ -531,7 +532,7 @@ function judgeSealed(dir, items) {
   const prompt = 'Your instructions are the full text of `JUDGE.md` in this folder; follow them exactly. Work only inside this folder.\nITEMS_FILE: `items.json`\nOUTPUT_FILE: `review.json`';
   return new Promise((resolve) => {
     const out = fs.openSync(path.join(dir, 'transcript.jsonl'), 'w');
-    const child = spawn(claudeBin(), ['-p', prompt, '--model', 'opus', '--restricted', '--tools', 'Read', 'Write', '--allowedTools', 'Read', 'Write', '--strict-mcp-config', '--no-session-persistence', '--output-format', 'stream-json', '--verbose'], { cwd: dir, stdio: ['ignore', out, out], env: claudeEnv() });
+    const child = spawn(claudeBin(), ['-p', prompt, '--model', 'opus', '--restricted', '--tools', 'Read', 'Write', '--allowedTools', 'Read', 'Write', '--strict-mcp-config', '--setting-sources', '', '--no-session-persistence', '--output-format', 'stream-json', '--verbose'], { cwd: dir, stdio: ['ignore', out, out], env: claudeEnv() });
     const timer = setTimeout(() => child.kill('SIGKILL'), 45 * 60e3);
     child.on('close', () => {
       clearTimeout(timer); fs.closeSync(out);

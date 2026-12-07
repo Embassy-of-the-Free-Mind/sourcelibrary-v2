@@ -1,0 +1,1689 @@
+{
+ "rule": "in_order",
+ "min_labels": 3,
+ "pages": 2178,
+ "books": 147,
+ "all": {
+  "pages": 2178,
+  "letters": 585174,
+  "cer_pooled": 0.152,
+  "cer_median_page": 0.1572
+ },
+ "by_model": {
+  "gemini-3-flash-preview": {
+   "pages": 1471,
+   "letters": 360400,
+   "cer_pooled": 0.1393,
+   "cer_median_page": 0.1542
+  },
+  "gemini-3.1-flash-lite-preview": {
+   "pages": 309,
+   "letters": 139171,
+   "cer_pooled": 0.1953,
+   "cer_median_page": 0.1638
+  },
+  "gemini-3.1-flash-lite": {
+   "pages": 293,
+   "letters": 59646,
+   "cer_pooled": 0.1507,
+   "cer_median_page": 0.1657
+  },
+  "claude-opus-5-5": {
+   "pages": 36,
+   "letters": 7916,
+   "cer_pooled": 0.1043,
+   "cer_median_page": 0.162
+  },
+  "gemini-3.8-flash-low": {
+   "pages": 35,
+   "letters": 13167,
+   "cer_pooled": 0.0643,
+   "cer_median_page": 0.0594
+  },
+  "gemini-4-hydrogen-low": {
+   "pages": 22,
+   "letters": 2518,
+   "cer_pooled": 0.1839,
+   "cer_median_page": 0.2086
+  },
+  "claude-fable-5-2": {
+   "pages": 10,
+   "letters": 1892,
+   "cer_pooled": 0.2072,
+   "cer_median_page": 0.2766
+  },
+  "gemini-4-argon-high": {
+   "pages": 1,
+   "letters": 96,
+   "cer_pooled": 0.4062,
+   "cer_median_page": 0.4062
+  },
+  "gemini-2.5-flash": {
+   "pages": 1,
+   "letters": 368,
+   "cer_pooled": 0.0326,
+   "cer_median_page": 0.0326
+  }
+ },
+ "by_book": {
+  "6953b59b77f38f6761bd990c": {
+   "pages": 30,
+   "letters": 18518,
+   "cer_pooled": 0.1088,
+   "cer_median_page": 0.1019
+  },
+  "6958ea069659a6529d577c98": {
+   "pages": 30,
+   "letters": 12403,
+   "cer_pooled": 0.2596,
+   "cer_median_page": 0.3075
+  },
+  "69908ad8285673ff8cb80bac": {
+   "pages": 30,
+   "letters": 16418,
+   "cer_pooled": 0.1213,
+   "cer_median_page": 0.1208
+  },
+  "69908ac1c0656c0b3bcc0813": {
+   "pages": 30,
+   "letters": 3370,
+   "cer_pooled": 0.2549,
+   "cer_median_page": 0.2599
+  },
+  "69935b348e28d8f4c5d3cb86": {
+   "pages": 30,
+   "letters": 13282,
+   "cer_pooled": 0.0605,
+   "cer_median_page": 0.0579
+  },
+  "69c1b7acfe4b8f25b9200ccf": {
+   "pages": 30,
+   "letters": 37701,
+   "cer_pooled": 0.0626,
+   "cer_median_page": 0.0603
+  },
+  "69c1b7b48522835be8448cf5": {
+   "pages": 30,
+   "letters": 6139,
+   "cer_pooled": 0.0945,
+   "cer_median_page": 0.0815
+  },
+  "69c1b7bd8522835be844902a": {
+   "pages": 30,
+   "letters": 32265,
+   "cer_pooled": 0.0657,
+   "cer_median_page": 0.0496
+  },
+  "69c1b88c8522835be844a9ed": {
+   "pages": 30,
+   "letters": 11051,
+   "cer_pooled": 0.0729,
+   "cer_median_page": 0.0739
+  },
+  "69d5abbf4dc55b8478ddcfa6": {
+   "pages": 30,
+   "letters": 10887,
+   "cer_pooled": 0.2867,
+   "cer_median_page": 0.2014
+  },
+  "69d5abce4dc55b8478ddd014": {
+   "pages": 30,
+   "letters": 33576,
+   "cer_pooled": 0.2742,
+   "cer_median_page": 0.2468
+  },
+  "69d5abdcd0bd3547a5654368": {
+   "pages": 30,
+   "letters": 8692,
+   "cer_pooled": 0.3724,
+   "cer_median_page": 0.4763
+  },
+  "69d5abfd4dc55b8478ddd5c2": {
+   "pages": 30,
+   "letters": 6695,
+   "cer_pooled": 0.1585,
+   "cer_median_page": 0.1562
+  },
+  "69d5ac5f4dc55b8478ddd6b6": {
+   "pages": 30,
+   "letters": 13405,
+   "cer_pooled": 0.127,
+   "cer_median_page": 0.1323
+  },
+  "69d665abdaca889caf927527": {
+   "pages": 30,
+   "letters": 12562,
+   "cer_pooled": 0.2974,
+   "cer_median_page": 0.2985
+  },
+  "69e41138f41cc469d6880160": {
+   "pages": 30,
+   "letters": 12581,
+   "cer_pooled": 0.1267,
+   "cer_median_page": 0.1246
+  },
+  "69e80646fdad300064d9e91e": {
+   "pages": 30,
+   "letters": 11688,
+   "cer_pooled": 0.1402,
+   "cer_median_page": 0.143
+  },
+  "69ef2f4d55d5fee247f6cc53": {
+   "pages": 30,
+   "letters": 11221,
+   "cer_pooled": 0.2948,
+   "cer_median_page": 0.2935
+  },
+  "69f33576876dd827cbc4e877": {
+   "pages": 30,
+   "letters": 34328,
+   "cer_pooled": 0.0631,
+   "cer_median_page": 0.0679
+  },
+  "6a2032a718654bf8e190335f": {
+   "pages": 30,
+   "letters": 13727,
+   "cer_pooled": 0.0749,
+   "cer_median_page": 0.0689
+  },
+  "6a2032b418654bf8e19035b3": {
+   "pages": 30,
+   "letters": 9519,
+   "cer_pooled": 0.1365,
+   "cer_median_page": 0.0883
+  },
+  "6a2032bf18654bf8e19036c9": {
+   "pages": 30,
+   "letters": 3610,
+   "cer_pooled": 0.1255,
+   "cer_median_page": 0.1094
+  },
+  "6a2032f518654bf8e1903e92": {
+   "pages": 30,
+   "letters": 3589,
+   "cer_pooled": 0.0741,
+   "cer_median_page": 0.0657
+  },
+  "6a20333618654bf8e1904946": {
+   "pages": 30,
+   "letters": 5933,
+   "cer_pooled": 0.0072,
+   "cer_median_page": 0.0
+  },
+  "69c1b7bf8522835be84491a8": {
+   "pages": 30,
+   "letters": 12781,
+   "cer_pooled": 0.058,
+   "cer_median_page": 0.0583
+  },
+  "69c1b8828522835be844a673": {
+   "pages": 30,
+   "letters": 18878,
+   "cer_pooled": 0.0035,
+   "cer_median_page": 0.0
+  },
+  "695931c4b91a6184ea9432e3": {
+   "pages": 29,
+   "letters": 3884,
+   "cer_pooled": 0.1926,
+   "cer_median_page": 0.2088
+  },
+  "69c1b7a1fe4b8f25b9200659": {
+   "pages": 29,
+   "letters": 4565,
+   "cer_pooled": 0.0068,
+   "cer_median_page": 0.0
+  },
+  "69d5ac52d0bd3547a5656002": {
+   "pages": 29,
+   "letters": 4942,
+   "cer_pooled": 0.124,
+   "cer_median_page": 0.125
+  },
+  "69ea0f8f13a685002bb8e780": {
+   "pages": 29,
+   "letters": 11109,
+   "cer_pooled": 0.1537,
+   "cer_median_page": 0.1452
+  },
+  "69f33450876dd827cbc4ca21": {
+   "pages": 29,
+   "letters": 6855,
+   "cer_pooled": 0.0848,
+   "cer_median_page": 0.0916
+  },
+  "6a20329d18654bf8e190328a": {
+   "pages": 29,
+   "letters": 3138,
+   "cer_pooled": 0.4165,
+   "cer_median_page": 0.4338
+  },
+  "6a2032ec18654bf8e1903c24": {
+   "pages": 29,
+   "letters": 3994,
+   "cer_pooled": 0.2824,
+   "cer_median_page": 0.2973
+  },
+  "6a2032ef18654bf8e1903d7e": {
+   "pages": 29,
+   "letters": 4612,
+   "cer_pooled": 0.2123,
+   "cer_median_page": 0.2202
+  },
+  "69c1b7b98522835be8448e25": {
+   "pages": 29,
+   "letters": 4969,
+   "cer_pooled": 0.1449,
+   "cer_median_page": 0.1486
+  },
+  "69c1b8858522835be844a7b7": {
+   "pages": 29,
+   "letters": 7187,
+   "cer_pooled": 0.197,
+   "cer_median_page": 0.2008
+  },
+  "69907c165f855ec553e71de7": {
+   "pages": 28,
+   "letters": 2483,
+   "cer_pooled": 0.2992,
+   "cer_median_page": 0.2704
+  },
+  "69c1b7a6fe4b8f25b9200a17": {
+   "pages": 28,
+   "letters": 1494,
+   "cer_pooled": 0.2925,
+   "cer_median_page": 0.2582
+  },
+  "69f3288faeeee0fa38c64a0d": {
+   "pages": 28,
+   "letters": 7891,
+   "cer_pooled": 0.1307,
+   "cer_median_page": 0.1243
+  },
+  "69f32897aeeee0fa38c64b0d": {
+   "pages": 28,
+   "letters": 4800,
+   "cer_pooled": 0.2448,
+   "cer_median_page": 0.2477
+  },
+  "6a2032aa18654bf8e1903416": {
+   "pages": 28,
+   "letters": 2480,
+   "cer_pooled": 0.0597,
+   "cer_median_page": 0.0467
+  },
+  "6a2032b918654bf8e19035f3": {
+   "pages": 28,
+   "letters": 8874,
+   "cer_pooled": 0.2831,
+   "cer_median_page": 0.314
+  },
+  "6a20331318654bf8e1904192": {
+   "pages": 28,
+   "letters": 2901,
+   "cer_pooled": 0.0738,
+   "cer_median_page": 0.0422
+  },
+  "6a2198371994d1df1e5e0235": {
+   "pages": 28,
+   "letters": 15220,
+   "cer_pooled": 0.1227,
+   "cer_median_page": 0.121
+  },
+  "69c1b8c88522835be844b371": {
+   "pages": 28,
+   "letters": 2818,
+   "cer_pooled": 0.0323,
+   "cer_median_page": 0.0
+  },
+  "6a2032d218654bf8e1903805": {
+   "pages": 27,
+   "letters": 3179,
+   "cer_pooled": 0.1139,
+   "cer_median_page": 0.1284
+  },
+  "6a2032f718654bf8e1903f05": {
+   "pages": 27,
+   "letters": 2493,
+   "cer_pooled": 0.3622,
+   "cer_median_page": 0.383
+  },
+  "69f33cf0876dd827cbc5b31c": {
+   "pages": 26,
+   "letters": 4232,
+   "cer_pooled": 0.1808,
+   "cer_median_page": 0.2664
+  },
+  "69593093a41e40e9146a500f": {
+   "pages": 25,
+   "letters": 3369,
+   "cer_pooled": 0.2164,
+   "cer_median_page": 0.2372
+  },
+  "69a5efb5bfd8cafd91e44089": {
+   "pages": 25,
+   "letters": 3791,
+   "cer_pooled": 0.1949,
+   "cer_median_page": 0.1676
+  },
+  "69f325c852a77bb28fdb5cd7": {
+   "pages": 25,
+   "letters": 3221,
+   "cer_pooled": 0.1919,
+   "cer_median_page": 0.2148
+  },
+  "6a2032e518654bf8e1903b96": {
+   "pages": 25,
+   "letters": 1165,
+   "cer_pooled": 0.1288,
+   "cer_median_page": 0.0909
+  },
+  "6a2032ea18654bf8e1903bf9": {
+   "pages": 25,
+   "letters": 2067,
+   "cer_pooled": 0.0692,
+   "cer_median_page": 0.0571
+  },
+  "69f33c41876dd827cbc5a088": {
+   "pages": 24,
+   "letters": 5413,
+   "cer_pooled": 0.094,
+   "cer_median_page": 0.1203
+  },
+  "6a2032c318654bf8e1903736": {
+   "pages": 24,
+   "letters": 1760,
+   "cer_pooled": 0.083,
+   "cer_median_page": 0.0598
+  },
+  "6a20331d18654bf8e19042cb": {
+   "pages": 20,
+   "letters": 1214,
+   "cer_pooled": 0.1186,
+   "cer_median_page": 0.1161
+  },
+  "6958ea53d3a89283348157dc": {
+   "pages": 19,
+   "letters": 1204,
+   "cer_pooled": 0.2051,
+   "cer_median_page": 0.1786
+  },
+  "69d66592daca889caf92725b": {
+   "pages": 19,
+   "letters": 8972,
+   "cer_pooled": 0.3382,
+   "cer_median_page": 0.3461
+  },
+  "6a20329818654bf8e19031b7": {
+   "pages": 19,
+   "letters": 2976,
+   "cer_pooled": 0.3051,
+   "cer_median_page": 0.34
+  },
+  "69f3283baeeee0fa38c640e4": {
+   "pages": 18,
+   "letters": 8226,
+   "cer_pooled": 0.1492,
+   "cer_median_page": 0.143
+  },
+  "69f328aaaeeee0fa38c64de1": {
+   "pages": 18,
+   "letters": 3749,
+   "cer_pooled": 0.2193,
+   "cer_median_page": 0.2322
+  },
+  "6a2032da18654bf8e19038d9": {
+   "pages": 17,
+   "letters": 1068,
+   "cer_pooled": 0.0936,
+   "cer_median_page": 0.1
+  },
+  "69f33d8b876dd827cbc5c068": {
+   "pages": 17,
+   "letters": 1721,
+   "cer_pooled": 0.2289,
+   "cer_median_page": 0.2278
+  },
+  "69f32832aeeee0fa38c63cc0": {
+   "pages": 16,
+   "letters": 3267,
+   "cer_pooled": 0.2807,
+   "cer_median_page": 0.2902
+  },
+  "6a2032e118654bf8e1903954": {
+   "pages": 16,
+   "letters": 1227,
+   "cer_pooled": 0.1891,
+   "cer_median_page": 0.287
+  },
+  "6a2032e218654bf8e1903a74": {
+   "pages": 16,
+   "letters": 1697,
+   "cer_pooled": 0.1998,
+   "cer_median_page": 0.2386
+  },
+  "6a20331618654bf8e1904204": {
+   "pages": 16,
+   "letters": 643,
+   "cer_pooled": 0.2691,
+   "cer_median_page": 0.2544
+  },
+  "6a2032fa18654bf8e1903f74": {
+   "pages": 15,
+   "letters": 1808,
+   "cer_pooled": 0.3346,
+   "cer_median_page": 0.3359
+  },
+  "6a2032a118654bf8e19032fc": {
+   "pages": 14,
+   "letters": 1759,
+   "cer_pooled": 0.2604,
+   "cer_median_page": 0.2797
+  },
+  "6a20331a18654bf8e19042ab": {
+   "pages": 14,
+   "letters": 1980,
+   "cer_pooled": 0.1854,
+   "cer_median_page": 0.2016
+  },
+  "69ae674a4b74f168e0c15926": {
+   "pages": 13,
+   "letters": 582,
+   "cer_pooled": 0.201,
+   "cer_median_page": 0.2195
+  },
+  "69b3e596c94a4ff7cce22d4f": {
+   "pages": 13,
+   "letters": 1670,
+   "cer_pooled": 0.2216,
+   "cer_median_page": 0.2281
+  },
+  "69e80657fdad300064d9ece7": {
+   "pages": 13,
+   "letters": 895,
+   "cer_pooled": 0.2067,
+   "cer_median_page": 0.2093
+  },
+  "6a2032d518654bf8e1903867": {
+   "pages": 13,
+   "letters": 385,
+   "cer_pooled": 0.3091,
+   "cer_median_page": 0.3182
+  },
+  "6a20330a18654bf8e190406e": {
+   "pages": 13,
+   "letters": 1317,
+   "cer_pooled": 0.1405,
+   "cer_median_page": 0.1282
+  },
+  "6a952a81d5f269de866d62aa": {
+   "pages": 13,
+   "letters": 1229,
+   "cer_pooled": 0.0773,
+   "cer_median_page": 0.0986
+  },
+  "6a20329e18654bf8e19032d0": {
+   "pages": 12,
+   "letters": 517,
+   "cer_pooled": 0.0851,
+   "cer_median_page": 0.0296
+  },
+  "6a2032d018654bf8e19037f3": {
+   "pages": 12,
+   "letters": 1064,
+   "cer_pooled": 0.3195,
+   "cer_median_page": 0.3519
+  },
+  "6a2032f118654bf8e1903de6": {
+   "pages": 12,
+   "letters": 1015,
+   "cer_pooled": 0.266,
+   "cer_median_page": 0.2852
+  },
+  "6a2032be18654bf8e190369d": {
+   "pages": 11,
+   "letters": 2661,
+   "cer_pooled": 0.1413,
+   "cer_median_page": 0.1325
+  },
+  "6a9530dfdd238097cc3c816e": {
+   "pages": 11,
+   "letters": 3111,
+   "cer_pooled": 0.1617,
+   "cer_median_page": 0.1288
+  },
+  "69c1b8c38522835be844b11b": {
+   "pages": 8,
+   "letters": 783,
+   "cer_pooled": 0.1839,
+   "cer_median_page": 0.1519
+  },
+  "6a2032a518654bf8e190334a": {
+   "pages": 8,
+   "letters": 255,
+   "cer_pooled": 0.2,
+   "cer_median_page": 0.1991
+  },
+  "6a2032a818654bf8e19033ff": {
+   "pages": 8,
+   "letters": 631,
+   "cer_pooled": 0.1363,
+   "cer_median_page": 0.0891
+  },
+  "6a2032b718654bf8e19035d7": {
+   "pages": 8,
+   "letters": 827,
+   "cer_pooled": 0.3495,
+   "cer_median_page": 0.3883
+  },
+  "6953b56577f38f6761bd979d": {
+   "pages": 7,
+   "letters": 793,
+   "cer_pooled": 0.3304,
+   "cer_median_page": 0.3758
+  },
+  "69907bd95f855ec553e7160b": {
+   "pages": 7,
+   "letters": 544,
+   "cer_pooled": 0.3364,
+   "cer_median_page": 0.3896
+  },
+  "69c1b7bb8522835be8448e80": {
+   "pages": 7,
+   "letters": 265,
+   "cer_pooled": 0.2679,
+   "cer_median_page": 0.2593
+  },
+  "6a2032dd18654bf8e190390e": {
+   "pages": 7,
+   "letters": 238,
+   "cer_pooled": 0.2941,
+   "cer_median_page": 0.28
+  },
+  "69c1b7cb8522835be8449d14": {
+   "pages": 7,
+   "letters": 312,
+   "cer_pooled": 0.4808,
+   "cer_median_page": 0.4906
+  },
+  "69d5ad494dc55b8478ddfbe8": {
+   "pages": 6,
+   "letters": 399,
+   "cer_pooled": 0.4787,
+   "cer_median_page": 0.4782
+  },
+  "69f32843aeeee0fa38c642f2": {
+   "pages": 5,
+   "letters": 680,
+   "cer_pooled": 0.2706,
+   "cer_median_page": 0.3145
+  },
+  "6a2032b218654bf8e190359d": {
+   "pages": 5,
+   "letters": 639,
+   "cer_pooled": 0.3584,
+   "cer_median_page": 0.3676
+  },
+  "6a2032d418654bf8e1903850": {
+   "pages": 5,
+   "letters": 855,
+   "cer_pooled": 0.1111,
+   "cer_median_page": 0.1515
+  },
+  "6a2032f418654bf8e1903e54": {
+   "pages": 5,
+   "letters": 148,
+   "cer_pooled": 0.223,
+   "cer_median_page": 0.3182
+  },
+  "6a20331518654bf8e19041e9": {
+   "pages": 5,
+   "letters": 170,
+   "cer_pooled": 0.2941,
+   "cer_median_page": 0.2791
+  },
+  "6a06cdd7c749b698e5b2c9a4": {
+   "pages": 5,
+   "letters": 591,
+   "cer_pooled": 0.2284,
+   "cer_median_page": 0.2471
+  },
+  "69b4189ce9bfda40a8a6c7b9": {
+   "pages": 4,
+   "letters": 783,
+   "cer_pooled": 0.0639,
+   "cer_median_page": 0.047
+  },
+  "69c1b7b68522835be8448dbb": {
+   "pages": 4,
+   "letters": 1011,
+   "cer_pooled": 0.0702,
+   "cer_median_page": 0.0585
+  },
+  "6a2032af18654bf8e1903556": {
+   "pages": 4,
+   "letters": 149,
+   "cer_pooled": 0.2685,
+   "cer_median_page": 0.3496
+  },
+  "6a2032b518654bf8e19035c4": {
+   "pages": 4,
+   "letters": 693,
+   "cer_pooled": 0.2872,
+   "cer_median_page": 0.286
+  },
+  "6a2032df18654bf8e190393c": {
+   "pages": 4,
+   "letters": 107,
+   "cer_pooled": 0.3271,
+   "cer_median_page": 0.3405
+  },
+  "6a2032e818654bf8e1903be2": {
+   "pages": 4,
+   "letters": 408,
+   "cer_pooled": 0.2868,
+   "cer_median_page": 0.3347
+  },
+  "6a2032fc18654bf8e1903f85": {
+   "pages": 4,
+   "letters": 312,
+   "cer_pooled": 0.1346,
+   "cer_median_page": 0.1391
+  },
+  "6a20330418654bf8e1904012": {
+   "pages": 4,
+   "letters": 287,
+   "cer_pooled": 0.4216,
+   "cer_median_page": 0.4755
+  },
+  "6a20330718654bf8e1904042": {
+   "pages": 4,
+   "letters": 194,
+   "cer_pooled": 0.366,
+   "cer_median_page": 0.3568
+  },
+  "695931d4b91a6184ea9433a8": {
+   "pages": 3,
+   "letters": 111,
+   "cer_pooled": 0.4234,
+   "cer_median_page": 0.4423
+  },
+  "69a5ea0d815633a563894d0e": {
+   "pages": 3,
+   "letters": 271,
+   "cer_pooled": 0.1993,
+   "cer_median_page": 0.2807
+  },
+  "69b87c580d6083c38e2e9db0": {
+   "pages": 3,
+   "letters": 299,
+   "cer_pooled": 0.0535,
+   "cer_median_page": 0.0517
+  },
+  "69f33c6b876dd827cbc5a49d": {
+   "pages": 3,
+   "letters": 79,
+   "cer_pooled": 0.5063,
+   "cer_median_page": 0.5833
+  },
+  "6a20329b18654bf8e190326e": {
+   "pages": 3,
+   "letters": 775,
+   "cer_pooled": 0.1742,
+   "cer_median_page": 0.2274
+  },
+  "6a2032e418654bf8e1903b68": {
+   "pages": 3,
+   "letters": 82,
+   "cer_pooled": 0.4024,
+   "cer_median_page": 0.4186
+  },
+  "6a2032f218654bf8e1903e24": {
+   "pages": 3,
+   "letters": 1397,
+   "cer_pooled": 0.0429,
+   "cer_median_page": 0.0359
+  },
+  "6a2032f918654bf8e1903f58": {
+   "pages": 3,
+   "letters": 1056,
+   "cer_pooled": 0.0786,
+   "cer_median_page": 0.0865
+  },
+  "6a2032ff18654bf8e1903fa3": {
+   "pages": 3,
+   "letters": 123,
+   "cer_pooled": 0.4228,
+   "cer_median_page": 0.4
+  },
+  "6a20330518654bf8e1904025": {
+   "pages": 3,
+   "letters": 188,
+   "cer_pooled": 0.2819,
+   "cer_median_page": 0.2602
+  },
+  "6a20330b18654bf8e1904083": {
+   "pages": 3,
+   "letters": 195,
+   "cer_pooled": 0.2872,
+   "cer_median_page": 0.3256
+  },
+  "69c1ba588522835be845849d": {
+   "pages": 3,
+   "letters": 194,
+   "cer_pooled": 0.3093,
+   "cer_median_page": 0.3203
+  },
+  "69c1b8928522835be844ad59": {
+   "pages": 2,
+   "letters": 133,
+   "cer_pooled": 0.4962,
+   "cer_median_page": 0.4975
+  },
+  "69c1b7affe4b8f25b92010a5": {
+   "pages": 2,
+   "letters": 134,
+   "cer_pooled": 0.3731,
+   "cer_median_page": 0.3984
+  },
+  "6a2032d818654bf8e19038c3": {
+   "pages": 2,
+   "letters": 49,
+   "cer_pooled": 0.2041,
+   "cer_median_page": 0.2312
+  },
+  "69f33b7d876dd827cbc58dbf": {
+   "pages": 2,
+   "letters": 168,
+   "cer_pooled": 0.2917,
+   "cer_median_page": 0.2917
+  },
+  "69f33b9e876dd827cbc59027": {
+   "pages": 2,
+   "letters": 361,
+   "cer_pooled": 0.3657,
+   "cer_median_page": 0.4207
+  },
+  "6a20330018654bf8e1903fdc": {
+   "pages": 2,
+   "letters": 74,
+   "cer_pooled": 0.4459,
+   "cer_median_page": 0.4548
+  },
+  "6a20330218654bf8e1903ff6": {
+   "pages": 2,
+   "letters": 149,
+   "cer_pooled": 0.2685,
+   "cer_median_page": 0.2339
+  },
+  "6a20331818654bf8e190427d": {
+   "pages": 2,
+   "letters": 62,
+   "cer_pooled": 0.0968,
+   "cer_median_page": 0.1399
+  },
+  "6a20331b18654bf8e19042bf": {
+   "pages": 2,
+   "letters": 58,
+   "cer_pooled": 0.1552,
+   "cer_median_page": 0.1442
+  },
+  "6953619d9c494f9f9f042608": {
+   "pages": 1,
+   "letters": 23,
+   "cer_pooled": 0.3478,
+   "cer_median_page": 0.3478
+  },
+  "69b3e5db304c1c6b3950a6a1": {
+   "pages": 1,
+   "letters": 288,
+   "cer_pooled": 0.1528,
+   "cer_median_page": 0.1528
+  },
+  "69c1b79ffe4b8f25b9200411": {
+   "pages": 1,
+   "letters": 26,
+   "cer_pooled": 0.2308,
+   "cer_median_page": 0.2308
+  },
+  "69d5abced0bd3547a5654189": {
+   "pages": 1,
+   "letters": 53,
+   "cer_pooled": 0.3208,
+   "cer_median_page": 0.3208
+  },
+  "69d5ad384dc55b8478ddfbbd": {
+   "pages": 1,
+   "letters": 20,
+   "cer_pooled": 0.35,
+   "cer_median_page": 0.35
+  },
+  "69d6659cdaca889caf9273c3": {
+   "pages": 1,
+   "letters": 147,
+   "cer_pooled": 0.2517,
+   "cer_median_page": 0.2517
+  },
+  "69f33aad876dd827cbc581ed": {
+   "pages": 1,
+   "letters": 25,
+   "cer_pooled": 0.24,
+   "cer_median_page": 0.24
+  },
+  "69f33cda876dd827cbc5afac": {
+   "pages": 1,
+   "letters": 76,
+   "cer_pooled": 0.3289,
+   "cer_median_page": 0.3289
+  },
+  "69ef2f6c72c1376fdf2af335": {
+   "pages": 1,
+   "letters": 71,
+   "cer_pooled": 0.5775,
+   "cer_median_page": 0.5775
+  },
+  "6a2032b118654bf8e1903571": {
+   "pages": 1,
+   "letters": 36,
+   "cer_pooled": 0.3611,
+   "cer_median_page": 0.3611
+  },
+  "6a2032c418654bf8e1903798": {
+   "pages": 1,
+   "letters": 93,
+   "cer_pooled": 0.2903,
+   "cer_median_page": 0.2903
+  },
+  "6a2032cd18654bf8e19037d6": {
+   "pages": 1,
+   "letters": 23,
+   "cer_pooled": 0.1304,
+   "cer_median_page": 0.1304
+  },
+  "6a2032cf18654bf8e19037d9": {
+   "pages": 1,
+   "letters": 27,
+   "cer_pooled": 0.4074,
+   "cer_median_page": 0.4074
+  },
+  "6a2032ed18654bf8e1903d4f": {
+   "pages": 1,
+   "letters": 56,
+   "cer_pooled": 0.2679,
+   "cer_median_page": 0.2679
+  },
+  "6a20330818654bf8e1904060": {
+   "pages": 1,
+   "letters": 45,
+   "cer_pooled": 0.4222,
+   "cer_median_page": 0.4222
+  },
+  "6a20330d18654bf8e190409f": {
+   "pages": 1,
+   "letters": 96,
+   "cer_pooled": 0.4167,
+   "cer_median_page": 0.4167
+  },
+  "6a20331218654bf8e190411e": {
+   "pages": 1,
+   "letters": 26,
+   "cer_pooled": 0.2692,
+   "cer_median_page": 0.2692
+  },
+  "69c1b7b1fe4b8f25b92010ef": {
+   "pages": 1,
+   "letters": 59,
+   "cer_pooled": 0.2542,
+   "cer_median_page": 0.2542
+  },
+  "6a952a8ad5f269de866d62fd": {
+   "pages": 1,
+   "letters": 108,
+   "cer_pooled": 0.5648,
+   "cer_median_page": 0.5648
+  },
+  "6a952a0bd5f269de866d5ab0": {
+   "pages": 1,
+   "letters": 162,
+   "cer_pooled": 0.0556,
+   "cer_median_page": 0.0556
+  }
+ },
+ "book_meta": {
+  "6953b56577f38f6761bd979d": {
+   "title": "Kitab al-Bulhan Bodleian Library MS. Bodl. Or. 133",
+   "lib": "Bodleian Library, University of Oxford",
+   "year": 1400
+  },
+  "6953b59b77f38f6761bd990c": {
+   "title": "Book of Curiosities (Kitab Gharaib al-funun)",
+   "lib": "Bodleian Library, University of Oxford",
+   "year": 1020
+  },
+  "695931d4b91a6184ea9433a8": {
+   "title": "Amulette composée par Al-Buni",
+   "lib": "Bibliothèque nationale de France",
+   "year": 1225
+  },
+  "6953619d9c494f9f9f042608": {
+   "title": "Majmu nafis fi al-kimiya (Jabir ibn Hayyan)",
+   "lib": "Internet Archive",
+   "year": 800
+  },
+  "6958ea069659a6529d577c98": {
+   "title": "Traite des medicaments (Jami al-Mufradat)",
+   "lib": "Bibliothèque nationale de France",
+   "year": 1245
+  },
+  "6958ea53d3a89283348157dc": {
+   "title": "Parties du traite des plantes (12th c. illustrated)",
+   "lib": "Bibliothèque nationale de France",
+   "year": 1150
+  },
+  "69593093a41e40e9146a500f": {
+   "title": "Traité sur les talismans, invocations et formules magiques",
+   "lib": "Bibliothèque nationale de France",
+   "year": 1800
+  },
+  "695931c4b91a6184ea9432e3": {
+   "title": "Shams al-Ma'arif (Sun of Knowledge) - Talismans & Magic Squares",
+   "lib": "Bibliothèque nationale de France",
+   "year": 1225
+  },
+  "69908ad8285673ff8cb80bac": {
+   "title": "Merveilles des pays",
+   "lib": "Bibliothèque nationale de France",
+   "year": 1400
+  },
+  "69907bd95f855ec553e7160b": {
+   "title": "Kitab al-Bulhan (Book of Wonders)",
+   "lib": "Bodleian Library, University of Oxford",
+   "year": 1390
+  },
+  "69908ac1c0656c0b3bcc0813": {
+   "title": "Kalila wa-Dimna",
+   "lib": "Bibliothèque nationale de France",
+   "year": 1300
+  },
+  "69907c165f855ec553e71de7": {
+   "title": "Qisas al-Anbiya (Legends of the Prophets)",
+   "lib": "Biblioteca Apostolica Vaticana",
+   "year": 1500
+  },
+  "69935b348e28d8f4c5d3cb86": {
+   "title": "Three Theological Treatises (Manuscript, 4 years after Ghazālī)",
+   "lib": "Internet Archive",
+   "year": 1115
+  },
+  "69a5ea0d815633a563894d0e": {
+   "title": "Kitāb fī al-shaṭranj wa-manṣūbātihi wa-mulaḥih",
+   "lib": "Qatar Digital Library / British Library",
+   "year": 1257
+  },
+  "69a5efb5bfd8cafd91e44089": {
+   "title": "'Umdat al-muhtajj fi hukm al-shatranj (On the Legal Ruling of Chess)",
+   "lib": "Qatar Digital Library / British Library",
+   "year": 1450
+  },
+  "69ae674a4b74f168e0c15926": {
+   "title": "Sirr al-Asrar (Secret of Secrets)",
+   "lib": "Internet Archive",
+   "year": 1420
+  },
+  "69c1b8928522835be844ad59": {
+   "title": "Composite manuscript containing a treatise on music and an astrological work.",
+   "lib": "John Rylands Library, University of Manchester",
+   "year": 1908
+  },
+  "69c1b8c38522835be844b11b": {
+   "title": "Kitāb shudhūr al-dhahab",
+   "lib": "John Rylands Library, University of Manchester",
+   "year": 1350
+  },
+  "69b4189ce9bfda40a8a6c7b9": {
+   "title": "Paracelsus: Arabic Translation (PH254)",
+   "lib": "Bibliotheca Philosophica Hermetica",
+   "year": 1650
+  },
+  "69b3e596c94a4ff7cce22d4f": {
+   "title": "Collection of magical and other treatises ascribed to Hermes Trismegistus",
+   "lib": "Bodleian Library, University of Oxford",
+   "year": 1325
+  },
+  "69b3e5db304c1c6b3950a6a1": {
+   "title": "Sirr al-asrar (Secret of Secrets)",
+   "lib": "Bodleian Library, University of Oxford",
+   "year": 1350
+  },
+  "69c1b79ffe4b8f25b9200411": {
+   "title": "The Ibn al-Bawwab Qur'an (Baghdad, c. 1000 CE)",
+   "lib": "Chester Beatty Library",
+   "year": 1001
+  },
+  "69c1b7a1fe4b8f25b9200659": {
+   "title": "The Ruzbihan Qur'an (Shiraz, c. 1410)",
+   "lib": "Chester Beatty Library",
+   "year": 1550
+  },
+  "69c1b7a6fe4b8f25b9200a17": {
+   "title": "Hijazi Qur'an (possibly 7th century)",
+   "lib": "Chester Beatty Library",
+   "year": 650
+  },
+  "69c1b7acfe4b8f25b9200ccf": {
+   "title": "al-Shifa (The Cure): Philosophy and Medicine",
+   "lib": "Chester Beatty Library",
+   "year": 1027
+  },
+  "69c1b7affe4b8f25b92010a5": {
+   "title": "al-Fusul al-Hikmiyya (Philosophical Aphorisms)",
+   "lib": "Chester Beatty Library",
+   "year": 1362
+  },
+  "69c1b7b48522835be8448cf5": {
+   "title": "Fourteen Texts on Geometry, Cosmology, Philosophy and the Qur'an",
+   "lib": "Chester Beatty Library",
+   "year": 1300
+  },
+  "69c1b7b68522835be8448dbb": {
+   "title": "al-Turuq al-Saniyya fi al-Alat al-Ruhaniyya (Spiritual Devices)",
+   "lib": "Chester Beatty Library",
+   "year": 1559
+  },
+  "69c1b7bb8522835be8448e80": {
+   "title": "Ijtima' al-Shaml fi Tariq al-Raml (Geomancy)",
+   "lib": "Chester Beatty Library",
+   "year": 1477
+  },
+  "69c1b7bd8522835be844902a": {
+   "title": "Athar al-Bilad (Cosmography and Wonders of Creation)",
+   "lib": "Chester Beatty Library",
+   "year": 1275
+  },
+  "69c1b88c8522835be844a9ed": {
+   "title": "Iʿlām al-Nās bima waqaʿa li-l-Baramikat min banī al-ʿAbās",
+   "lib": "John Rylands Library, University of Manchester",
+   "year": 1740
+  },
+  "69d5abced0bd3547a5654189": {
+   "title": "Al-Hawi fi al-Tibb",
+   "lib": "Internet Archive",
+   "year": 1094
+  },
+  "69d5abbf4dc55b8478ddcfa6": {
+   "title": "Fusus al-Hikam",
+   "lib": "Bibliothèque nationale de France",
+   "year": 1501
+  },
+  "69d5abce4dc55b8478ddd014": {
+   "title": "Al-Futuhat al-Makkiyya",
+   "lib": "Bibliothèque nationale de France",
+   "year": 1231
+  },
+  "69d5abdcd0bd3547a5654368": {
+   "title": "Al-Mansuri fi al-Tibb",
+   "lib": "Bibliothèque nationale de France",
+   "year": 900
+  },
+  "69d5abfd4dc55b8478ddd5c2": {
+   "title": "Kitab al-Qanun fi al-Tibb",
+   "lib": "Bibliothèque nationale de France",
+   "year": 1000
+  },
+  "69d5ac52d0bd3547a5656002": {
+   "title": "Maqamat al-Hariri",
+   "lib": "Bibliothèque nationale de France",
+   "year": 1237
+  },
+  "69d5ac5f4dc55b8478ddd6b6": {
+   "title": "Alf Layla wa-Layla",
+   "lib": "Bibliothèque nationale de France",
+   "year": 1400
+  },
+  "69d5ad384dc55b8478ddfbbd": {
+   "title": "Munyat al-murid",
+   "lib": "Internet Archive",
+   "year": 1780
+  },
+  "69d5ad494dc55b8478ddfbe8": {
+   "title": "Kashf al-Ghummah",
+   "lib": "Internet Archive",
+   "year": 1733
+  },
+  "69d66592daca889caf92725b": {
+   "title": "Kitab al-Majisti",
+   "lib": "University of Pennsylvania Libraries (Schoenberg Collection)",
+   "year": 1381
+  },
+  "69d6659cdaca889caf9273c3": {
+   "title": "Alchemical Compilation",
+   "lib": "University of Pennsylvania Libraries (Schoenberg Collection)",
+   "year": 1496
+  },
+  "69d665abdaca889caf927527": {
+   "title": "al-Qanun fi al-Tibb, Book I",
+   "lib": "University of Pennsylvania Libraries (Schoenberg Collection)",
+   "year": 1025
+  },
+  "69b87c580d6083c38e2e9db0": {
+   "title": "أنموذج القتال في نقل العوال (Unmūdhaj al-Qitāl fī Naql al-Awāl)",
+   "lib": "John Rylands Library, University of Manchester",
+   "year": 1446
+  },
+  "69e41138f41cc469d6880160": {
+   "title": "Kalila wa-Dimna (BnF Arabe 3465, c. 1220, 98 miniatures)",
+   "lib": "Bibliothèque nationale de France",
+   "year": 1220
+  },
+  "69e80646fdad300064d9e91e": {
+   "title": "القانون في الطب (al-Qānūn fī al-Ṭibb / Canon of Medicine)",
+   "lib": "Internet Archive",
+   "year": 1076
+  },
+  "69e80657fdad300064d9ece7": {
+   "title": "شرح طبيعة الإنسان (Commentary on Anatomy)",
+   "lib": "Internet Archive",
+   "year": 1269
+  },
+  "69ea0f8f13a685002bb8e780": {
+   "title": "Instructions Nautiques Arabes (incl. Ahmad ibn Majid)",
+   "lib": "Internet Archive",
+   "year": 1921
+  },
+  "69f33aad876dd827cbc581ed": {
+   "title": "Ajwibat al-asʼilah al-ithnay ʻashar fī al-ʻulūm al-ithnay ʻashar : wa-hiya al-ṣarf wa-al-n",
+   "lib": "Harvard Library",
+   "year": 1582
+  },
+  "69f33c41876dd827cbc5a088": {
+   "title": "Ḥawāshin ʻalá fann al-umūr al-ʻāmmah min Sharḥ al-Mawāqif",
+   "lib": "Harvard Library",
+   "year": 1700
+  },
+  "69f33c6b876dd827cbc5a49d": {
+   "title": "Hādhihi Natījat al-afkār fī aʻmāl al-layl wa-al-nahār / taʼlīf al-Imām al-mudaqqiq al-ḥāsi",
+   "lib": "Harvard Library",
+   "year": 1702
+  },
+  "69f33cda876dd827cbc5afac": {
+   "title": "Hādhā kitāb Tasṭīḥ al-aṣṭurlāb / min inshāʼ al-Mawlá al-Aʻẓam ʻAllāmah Muḥyī al-Millah wa-",
+   "lib": "Harvard Library",
+   "year": 1739
+  },
+  "69f33cf0876dd827cbc5b31c": {
+   "title": "Hādhā kitāb al-Thaʻālibī al-musammá bi-Riyāḍ al-ṣāliḥīn wa-tuḥfat al-muttaqīn",
+   "lib": "Harvard Library",
+   "year": 1742
+  },
+  "69ef2f4d55d5fee247f6cc53": {
+   "title": "Kitab al-Qanun fi al-Tibb (Canon of Medicine, Arabic MS c.1100)",
+   "lib": "Internet Archive",
+   "year": 1100
+  },
+  "69ef2f6c72c1376fdf2af335": {
+   "title": "Kitab-i Hashayish (Arabic/Persian Dioscorides, illustrated MS)",
+   "lib": "Internet Archive",
+   "year": 1595
+  },
+  "69f325c852a77bb28fdb5cd7": {
+   "title": "Kitāb al-Tabṣirah fī ʻilm al-hayʼah",
+   "lib": "Harvard Library",
+   "year": 1200
+  },
+  "69f32832aeeee0fa38c63cc0": {
+   "title": "Sharḥ Qānūn Āmulī",
+   "lib": "Harvard Library",
+   "year": 1353
+  },
+  "69f3283baeeee0fa38c640e4": {
+   "title": "Kitāb Sharḥ al-Birjandī ʻalá al-Tadhkirah al-Ṭūsīyah fī al-hayʼah",
+   "lib": "Harvard Library",
+   "year": 1525
+  },
+  "69f32843aeeee0fa38c642f2": {
+   "title": "Ḥāwāshī Sharḥ Qāḍīʻzādah al-Rūmī ʻalá al-Jaghmīnī / lil-ʻAllāmah al-Muḥarrir Faṣīḥ al-Dīn ",
+   "lib": "Harvard Library",
+   "year": null
+  },
+  "69f3288faeeee0fa38c64a0d": {
+   "title": "Sharḥ Hayākil al-nūr / li-Jalāl al-Dīn Muḥammad al-Dawwānī",
+   "lib": "Harvard Library",
+   "year": 1500
+  },
+  "69f32897aeeee0fa38c64b0d": {
+   "title": "Sharḥ Hidāyat al-ḥikmah",
+   "lib": "Harvard Library",
+   "year": 1504
+  },
+  "69f328aaaeeee0fa38c64de1": {
+   "title": "Ḥāshiyah ʻalá al-ilāhīyāt wa-al-samʻīyāt min Sharḥ al-Maqāṣid",
+   "lib": "Harvard Library",
+   "year": null
+  },
+  "69f33450876dd827cbc4ca21": {
+   "title": "Majmūʻah",
+   "lib": "Harvard Library",
+   "year": 1469
+  },
+  "69f33576876dd827cbc4e877": {
+   "title": "Sharḥ al-Mawāqif",
+   "lib": "Harvard Library",
+   "year": 1455
+  },
+  "6a20329818654bf8e19031b7": {
+   "title": "al- Alfiyah Or. 6978",
+   "lib": "leiden",
+   "year": 1879
+  },
+  "6a20329b18654bf8e190326e": {
+   "title": "Nubdhah fī ṛadd ahl al-Ṭarīqah fī singgapūrah sanat 1269 Or. 6982",
+   "lib": "leiden",
+   "year": 1885
+  },
+  "6a20329d18654bf8e190328a": {
+   "title": "al- Alfiyah Or. 6991",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a20329e18654bf8e19032d0": {
+   "title": "Al- Qurʾān; Sūrat Yāsīn Or. 6994",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032a118654bf8e19032fc": {
+   "title": "Daqāʾiq al-Ḥaqāʾiq Or. 7008",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032a518654bf8e190334a": {
+   "title": "[Collection of Khuṭbah's in Arabic from Aceh] Or. 7020",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032a718654bf8e190335f": {
+   "title": "Minhāj al-ʿAbidīn Or. 7024",
+   "lib": "leiden",
+   "year": 1804
+  },
+  "6a2032a818654bf8e19033ff": {
+   "title": "al- Tuḥfah al-Mursalah ilá Rūḥ al-Nabī Or. 7028",
+   "lib": "leiden",
+   "year": 1895
+  },
+  "6a2032aa18654bf8e1903416": {
+   "title": "Belongs to Or. 5684, and has been added to that manuscript Or. 7040",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032af18654bf8e1903556": {
+   "title": "Juzʾ (part) of Qurʾān; from Java. Or. 7064",
+   "lib": "leiden",
+   "year": 1750
+  },
+  "6a2032b118654bf8e1903571": {
+   "title": "Dhikr Or. 7065",
+   "lib": "leiden",
+   "year": 1889
+  },
+  "6a2032b218654bf8e190359d": {
+   "title": "al- Alfiyyah Or. 7070",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032b418654bf8e19035b3": {
+   "title": "Faṣl al-Wikālah, Kitāb al-Iqrār; only fragment of a commentary on Fiqh work Or. 7073",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032b518654bf8e19035c4": {
+   "title": "Kifāyat al-Mabādiʾ ʿalá ʿAqīdah al-Mubtadiʾ Or. 7074",
+   "lib": "leiden",
+   "year": 1822
+  },
+  "6a2032b718654bf8e19035d7": {
+   "title": "al- Alfiyyah Or. 7078",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032b918654bf8e19035f3": {
+   "title": "[Taḥrīr al-ʾAsīr; Anonymous Indonesian collection of notes and abstracts on Fiqh] Or. 7",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032be18654bf8e190369d": {
+   "title": "Masʾalat al-Qiblah fīl-Baṭāwī Or. 7091",
+   "lib": "leiden",
+   "year": 1902
+  },
+  "6a2032bf18654bf8e19036c9": {
+   "title": "[Juzʾ (part) of Qurʾān; from Java] Or. 7092",
+   "lib": "leiden",
+   "year": 1750
+  },
+  "6a2032c318654bf8e1903736": {
+   "title": "Wird Or. 7097",
+   "lib": "leiden",
+   "year": 1879
+  },
+  "6a2032c418654bf8e1903798": {
+   "title": "Another copy of the same list of manuscripts in al-Madrasah al-Maḥmūdiyah in Medīnah Or",
+   "lib": "leiden",
+   "year": 1906
+  },
+  "6a2032cd18654bf8e19037d6": {
+   "title": "Duʿāʾ Mawlid Or. 7167",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032cf18654bf8e19037d9": {
+   "title": "Bāb Maʿrifat al-Islām wal-Īmān Or. 7176",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032d018654bf8e19037f3": {
+   "title": "Manāsik al-Ḥajj Or. 7177",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032d218654bf8e1903805": {
+   "title": "[Copy of a book of prayers; Duʿāʾ; and litanies; some parts with Malay interlinear transl",
+   "lib": "leiden",
+   "year": 1892
+  },
+  "6a2032d418654bf8e1903850": {
+   "title": "[Treatise about Dhikr] Or. 7179",
+   "lib": "leiden",
+   "year": 1889
+  },
+  "6a2032d518654bf8e1903867": {
+   "title": "[A similar booklet of a book of prayers; Duʿāʾ; and litanies; with Javanese titles. Proba",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032d818654bf8e19038c3": {
+   "title": "[Juzʾ (part) of Qurʿān; from Java] Or. 7182",
+   "lib": "leiden",
+   "year": 1750
+  },
+  "6a2032da18654bf8e19038d9": {
+   "title": "[Qurʾān, part of the text] Or. 7184",
+   "lib": "leiden",
+   "year": 1750
+  },
+  "6a2032dd18654bf8e190390e": {
+   "title": "[Duʾāʾ. A book of prayers and litanies with Javanese titles] Or. 7186",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032df18654bf8e190393c": {
+   "title": "[Munawwir al-Qulūb fī Fatḥ al-Ghuyūb. Anonymous treatise on Dhikr and Tawḥīd] Or. 71",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032e118654bf8e1903954": {
+   "title": "[A collection of Fatāwī from Indonesia, some passages in Javanese] Or. 7188",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032e218654bf8e1903a74": {
+   "title": "[A collection of Fatāwī, with citations from works on Fiqh] Or. 7189",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032e418654bf8e1903b68": {
+   "title": "Kitāb al-muqaddīmah al-Ajurrūmiyah Or. 7190",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032e518654bf8e1903b96": {
+   "title": "[Wird. A collection of Awrād for the seven days of 7 days of the week. With Malay titles]",
+   "lib": "leiden",
+   "year": 1879
+  },
+  "69f33b7d876dd827cbc58dbf": {
+   "title": "Bulūgh al-arab bi-taḥrīr al-nisab / li-Mawlānā al-Imām al-ʻAllāmah al-Humām Sībawayh zamān",
+   "lib": "Harvard Library",
+   "year": 1622
+  },
+  "69f33b9e876dd827cbc59027": {
+   "title": "ʻUmdat al-ṭullāb fī maʻrifat ʻilm al-ḥisāb",
+   "lib": "Harvard Library",
+   "year": 1637
+  },
+  "6a2032e818654bf8e1903be2": {
+   "title": "al- Miftāḥ fī Sharḥ Maʿrifat al-Islām; Commentary on Bāb Maʿrifat al-Islām wal-Īma",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032ea18654bf8e1903bf9": {
+   "title": "Kāfiyah Dhawī al-Adab fī ʿIlm Kalām al-ʿArab Or. 7196",
+   "lib": "leiden",
+   "year": 1898
+  },
+  "6a2032ec18654bf8e1903c24": {
+   "title": "Taḥrīr Tanqīḥ al-Lubāb Or. 7198",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032ed18654bf8e1903d4f": {
+   "title": "[Jumlah min Taṣrīf al-Afʿāl. Anonymous grammatical tract much used in Indonesia] Or. 72",
+   "lib": "leiden",
+   "year": 1872
+  },
+  "6a2032ef18654bf8e1903d7e": {
+   "title": "Manẓūmah fil-Tawḥīd, the poetical compilation Or. 7202",
+   "lib": "leiden",
+   "year": 1764
+  },
+  "6a2032f118654bf8e1903de6": {
+   "title": "[Collection of prayers, Duʿāʾ in Arabic, with Qur'anic quotations, apparently all for rec",
+   "lib": "leiden",
+   "year": 1308
+  },
+  "6a2032f218654bf8e1903e24": {
+   "title": "Injāz al-Waʿd fī Iṭtāʿ al-Raʿd Or. 7205",
+   "lib": "leiden",
+   "year": 1902
+  },
+  "6a2032f418654bf8e1903e54": {
+   "title": "Qaṭr al-Nada̓ wa-Ball al-Ṣaḍa̓ Or. 7206",
+   "lib": "leiden",
+   "year": 1230
+  },
+  "6a2032f518654bf8e1903e92": {
+   "title": "Kitāb al-Shamā'il Or. 7207",
+   "lib": "leiden",
+   "year": 1756
+  },
+  "6a2032f718654bf8e1903f05": {
+   "title": "al- Alfiyah Or. 7213",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032f918654bf8e1903f58": {
+   "title": "[A copy in which another short tract of the same kind and some abstracts follow the paradi",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032fa18654bf8e1903f74": {
+   "title": "al- Alfiyah Or. 7589a",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032fc18654bf8e1903f85": {
+   "title": "[Notes on Muslim prayers, Duʿāʾ; in Arabic",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2032ff18654bf8e1903fa3": {
+   "title": "[Six flags from Western Java : Copies on paper of the Arabic inscriptions on four of the f",
+   "lib": "leiden",
+   "year": 1887
+  },
+  "6a20330018654bf8e1903fdc": {
+   "title": "[A booklet on Dhikr, possibly Turunan, as the word turun is written several times in the m",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a20330218654bf8e1903ff6": {
+   "title": "Rātib Rifāʿī Or. 7613",
+   "lib": "leiden",
+   "year": 1890
+  },
+  "6a20330418654bf8e1904012": {
+   "title": "Rātib Rifāʿī Or. 7614",
+   "lib": "leiden",
+   "year": 1890
+  },
+  "6a20330518654bf8e1904025": {
+   "title": "Rātib Rifāʿī Or. 7616",
+   "lib": "leiden",
+   "year": 1890
+  },
+  "6a20330718654bf8e1904042": {
+   "title": "Dhikr Rifāʿī :a copy entiteld Kitāb Pangdikiran Or. 7617",
+   "lib": "leiden",
+   "year": 1887
+  },
+  "6a20330818654bf8e1904060": {
+   "title": "Dhikr Rifāʿī; the Javanese title Kitāb pangdikiran. Or. 7618",
+   "lib": "leiden",
+   "year": 1887
+  },
+  "6a20330a18654bf8e190406e": {
+   "title": "[Two Khuṭba's from Java. The first for ʿĪd al-Fiṭr, the second for ʿĪd al-Aḍḥá] Or.",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a20330b18654bf8e1904083": {
+   "title": "Rātib Rifāʿī Or. 7624",
+   "lib": "leiden",
+   "year": 1890
+  },
+  "6a20330d18654bf8e190409f": {
+   "title": "Rātib Rifāʿī Or. 7626",
+   "lib": "leiden",
+   "year": 1890
+  },
+  "6a20331218654bf8e190411e": {
+   "title": "Duʿāʾ, prayer Or. 8203",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a20331318654bf8e1904192": {
+   "title": "[A book of prayers and litanies; some parts with Malay interinear translation] Or. 8207",
+   "lib": "leiden",
+   "year": 1875
+  },
+  "6a20331518654bf8e19041e9": {
+   "title": "Duʿāʾ, prayer Or. 8208",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a20331618654bf8e1904204": {
+   "title": "Duʿāʾ, prayer Or. 8209",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a20331818654bf8e190427d": {
+   "title": "Fragment of Mawlid (or Mawlūd) Sharaf al-Anām Or. 8225",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a20331a18654bf8e19042ab": {
+   "title": "Naẓm Ḍawī al-Arḥām Or. 8387",
+   "lib": "leiden",
+   "year": 1893
+  },
+  "6a20331b18654bf8e19042bf": {
+   "title": "Qādiriyah Silsilah Or. 8458",
+   "lib": "leiden",
+   "year": 1866
+  },
+  "69f33d8b876dd827cbc5c068": {
+   "title": "Sharḥ ʻalá Īsāghūjī",
+   "lib": "Harvard Library",
+   "year": 1778
+  },
+  "6a20331d18654bf8e19042cb": {
+   "title": "Muqaddimah fi ʿilm al-ʿArabiyah (mutammimah) li masāʾil al-ajrrūmiyah Or. 8471",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a20333618654bf8e1904946": {
+   "title": "Quran. On f3b-5b some notes on recitation in Malay and Achehnese Or. 2064",
+   "lib": "leiden",
+   "year": 1850
+  },
+  "6a2198371994d1df1e5e0235": {
+   "title": "Al-Athar al-Baqiyah 'an al-Qurun al-Khaliyah",
+   "lib": "internet_archive",
+   "year": 1873
+  },
+  "6a06cdd7c749b698e5b2c9a4": {
+   "title": "الروض العاطر في نزهة الخاطر al-Rawḍ al-ʿāṭir fī nuzhat al-khāṭir: The Perfumed Garden (Ara",
+   "lib": "internet_archive",
+   "year": 1883
+  },
+  "69c1b7bf8522835be84491a8": {
+   "title": "Ihya Ulum al-Din vol. 1 (Revival of the Religious Sciences)",
+   "lib": "chester_beatty",
+   "year": 1176
+  },
+  "69c1b7b98522835be8448e25": {
+   "title": "Nasayih Iskandar (Counsels for Alexander) — Pseudo-Aristotle",
+   "lib": "chester_beatty",
+   "year": 1425
+  },
+  "69c1b8828522835be844a673": {
+   "title": "al-Qurʾān",
+   "lib": "manchester",
+   "year": null
+  },
+  "69c1b8858522835be844a7b7": {
+   "title": "Kalīlah wa-Dimnah",
+   "lib": "manchester",
+   "year": 1824
+  },
+  "69c1b7b1fe4b8f25b92010ef": {
+   "title": "Astrology Texts Attributed to Ptolemy and Hermes",
+   "lib": "chester_beatty",
+   "year": null
+  },
+  "69c1b7cb8522835be8449d14": {
+   "title": "48 Texts on Philosophy (Ibn Sina, Mir Damad, Davvani, Baba Afzal)",
+   "lib": "chester_beatty",
+   "year": 1600
+  },
+  "6a952a8ad5f269de866d62fd": {
+   "title": "Muḥammad ibn Muḥammad Naṣīr al-Dīn al-Ṭūsī, Taḥrīr usūl al-handasa wa-al-ḥisāb. Commentair",
+   "lib": "gallica",
+   "year": 1401
+  },
+  "6a952a81d5f269de866d62aa": {
+   "title": "Los aphorismos? Hippocrate, traduction de Ḥunayn ibn Isḥāq, attribuée à Abū al-Qāsim ʻAb",
+   "lib": "gallica",
+   "year": 1776
+  },
+  "6a9530dfdd238097cc3c816e": {
+   "title": "Le Kάρπός de Ptolémée avec un commentaire par Nasir al-Din al-Tousi.",
+   "lib": "gallica",
+   "year": null
+  },
+  "6a952a0bd5f269de866d5ab0": {
+   "title": "Commentaire de Galien sur le كتاب الاسابيع « Le Livre des septenaires » d'Hippocrate, ouvr",
+   "lib": "gallica",
+   "year": 1801
+  },
+  "69c1b8c88522835be844b371": {
+   "title": "Collection of Qur'anic suras, prayers and passages",
+   "lib": "John Rylands Library, University of Manchester",
+   "year": 1805
+  },
+  "69c1ba588522835be845849d": {
+   "title": "Collectio 183 Epistolarum variis annis conscriptarum ad Viros toto Oriente celeberrimos Ap",
+   "lib": "John Rylands Library, University of Manchester",
+   "year": 1550
+  }
+ }
+}

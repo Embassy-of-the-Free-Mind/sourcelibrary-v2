@@ -34,7 +34,7 @@ const OUT = path.join(REPO, 'src', 'data', 'model-roster.json');
 const engines = new Map();   // id → { label, stages:Set }
 for (const [stage, f] of [['ocr', 'ocr-pareto.json'], ['translation', 'translation-pareto.json']]) {
   const d = JSON.parse(fs.readFileSync(path.join(REPO, 'src', 'data', f), 'utf8'));
-  for (const c of d.charts) for (const p of c.panels) for (const x of [...p.placed, ...p.no_cost]) {
+  for (const c of [...d.charts, ...(d.usable_charts || [])]) for (const p of c.panels) for (const x of [...p.placed, ...p.no_cost]) {
     const id = x.engine.split('|')[0];   // "<engine>|kraken" is the same engine on another input
     const label = x.label.replace(/ on the (Kraken text|typed e-text)$/, '');
     if (!engines.has(id)) engines.set(id, { label, stages: new Set() });

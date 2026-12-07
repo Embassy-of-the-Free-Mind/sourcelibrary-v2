@@ -39,7 +39,7 @@ on:
 # a red scheduled run pages no one: it failed silently four times (#7016, #7428,
 # #7724, #8031; the last for 37 hours, a note above a heading), while every
 # write-up merged in between was missing from EXPERIMENTS.md, index.json and
-# /quality. A failure now pages ntfy `sourcelibrary-uptime` when the previous
+# /quality. A failure now pages the ntfy alarm topic when the previous
 # run passed, and again every 6 hours while it stays red (the job runs every 30
 # minutes; one page per run would be 48 a day). The PR-time check
 # (experiments-valid.yml) is the prevention; this is the alarm.
@@ -59,19 +59,22 @@ jobs:
     runs-on: [self-hosted, sl]
     timeout-minutes: 5
     steps:
-      - name: Test the page path
-        if: inputs.page_test
-        run: |
-          curl -sf -H "Title: Eval ledgers: page-path test" -H "Priority: low" -H "Tags: test_tube" \
-            -d "Test only, nothing failed. eval-ledgers-regenerate.yml run ${{ github.run_id }} checked its failure page (#6553)." \
-            https://ntfy.sh/sourcelibrary-uptime
-          echo "page-path test sent; skipping the rebuild"
-
+      # Unconditional: the page-path test below also needs scripts/lib/ntfy.sh.
       - uses: actions/checkout@v4
-        if: ${{ !inputs.page_test }}
         with:
           ref: main
           fetch-depth: 1
+
+      # After the checkout: the page goes through scripts/lib/ntfy.sh (alarm topic + token, #444).
+      - name: Test the page path
+        if: inputs.page_test
+        env:
+          NTFY_URL: ${{ secrets.NTFY_URL }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+        run: |
+          bash scripts/lib/ntfy.sh -sf -H "Title: Eval ledgers: page-path test" -H "Priority: low" -H "Tags: test_tube" \
+            -d "Test only, nothing failed. eval-ledgers-regenerate.yml run ${{ github.run_id }} checked its failure page (#6553)."
+          echo "page-path test sent; skipping the rebuild"
 
       - uses: actions/setup-node@v4
         if: ${{ !inputs.page_test }}
@@ -83,6 +86,9 @@ jobs:
         run: |
           node scripts/eval/build-experiments.mjs
           node scripts/eval/build-index.mjs
+          # the model scoreboard (#1568): its inputs (price_records, router builds, current.json) are under
+          # scripts/eval too; tests/unit/model-scoreboard.test.ts holds a PR to it, this heals two merges that raced
+          node scripts/eval/model-scoreboard.mjs
 
       # The build may also ADOPT an entry a pre-#5436 PR still wrote into
       # EXPERIMENTS.md, creating a new file under experiments/ — commit that too,
@@ -90,7 +96,7 @@ jobs:
       - name: Commit if anything changed
         if: ${{ !inputs.page_test }}
         run: |
-          git add -A -- scripts/eval/EXPERIMENTS.md scripts/eval/INDEX.md scripts/eval/experiments
+          git add -A -- scripts/eval/EXPERIMENTS.md scripts/eval/INDEX.md scripts/eval/experiments scripts/eval/model-scoreboard.json scripts/eval/MODEL-SCOREBOARD.md
           if git diff --cached --quiet; then
             echo "ledgers already current"; exit 0
           fi
@@ -106,6 +112,8 @@ jobs:
         if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
+          NTFY_URL: ${{ secrets.NTFY_URL }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
         run: |
           prev=$(gh run list -R "$GITHUB_REPOSITORY" --workflow eval-ledgers-regenerate.yml --status completed --limit 5 \
             --json databaseId,conclusion -q "[.[] | select(.databaseId != ${{ github.run_id }})][0].conclusion" 2>/dev/null || echo unknown)
@@ -113,6 +121,5 @@ jobs:
           if [ "$prev" = "failure" ] && [ $((10#$hour % 6)) -ne 0 -o $((10#$min)) -ge 30 ]; then
             echo "still failing since an earlier run (already paged); next reminder at the next 6-hour mark"; exit 0
           fi
-          curl -s -H "Title: Eval ledgers stopped regenerating" -H "Priority: high" -H "Tags: warning" \
-            -d "eval-ledgers-regenerate.yml failed (previous run: ${prev}). EXPERIMENTS.md / index.json / /quality stop updating until a write-up is fixed. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-            https://ntfy.sh/sourcelibrary-uptime || true
+          bash scripts/lib/ntfy.sh -s -H "Title: Eval ledgers stopped regenerating" -H "Priority: high" -H "Tags: warning" \
+            -d "eval-ledgers-regenerate.yml failed (previous run: ${prev}). EXPERIMENTS.md / index.json / /quality stop updating until a write-up is fixed. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true

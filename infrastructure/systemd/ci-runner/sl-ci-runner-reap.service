@@ -1,0 +1,9 @@
+# The second net (v3#952): while a runner unit runs no job, end processes in it that do not descend from the unit's
+# main process and are over 5 minutes old (what a job left when its job-completed hook never ran). Installed by
+# scripts/workers/ci-runner/install.sh files.
+[Unit]
+Description=End leftover CI job processes in idle GitHub runner units (v3#952)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/sl-ci-runner/reap.sh idle-all

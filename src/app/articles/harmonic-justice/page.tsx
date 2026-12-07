@@ -116,6 +116,7 @@ const PAGE_IMG = {
   kepler203: `${PAGES}/697d9ca2e930671f09614566/0203.jpg`,
   kepler204: `${PAGES}/697d9ca2e930671f09614566/0204.jpg`,
   splendor129: `${PAGES}/6952dbf977f38f6761bc7720/0129.jpg`,
+  // The title page is row 5; this book's stored images sit one leaf behind their rows (#484), so its picture is image 6.
   becher6: `${PAGES}/6a42727728e9db2e39c14050/0006.jpg`,
   smith344: `${PAGES}/69568c79be7c607c5f03d7bb/0344.jpg`,
 };
@@ -442,9 +443,11 @@ export default function HarmonicJusticePage() {
           call the golden ratio. Pacioli lists the ways it resembles God. The third:
         </p>
 
+        {/* The words are on page 23 (its text, and archive.org's image n22). Our archived images of this book sit one
+            leaf behind their rows, so the picture of that leaf is archived image 24 (#558). */}
         <SourceQuote
           book={SLUG.divina}
-          page={24}
+          page={23}
           src={IMG(ID.divina, 24)}
           pageAlt="A page of De divina proportione in roman type; the third and fourth 'convenientie' of the proportion stand near the top."
           source="Luca Pacioli, De divina proportione (Venice, 1509), Part I, ch. 5. Copy: Getty Research Institute"
@@ -791,9 +794,9 @@ export default function HarmonicJusticePage() {
           Johann Joachim Becher (1635&ndash;1682) carried the same mixture into the next generation. He was an alchemist,
           a physician, an economic adviser to the emperor in Vienna, and a promoter of manufactories and trading
           companies. One of his books in the library is a ledger of his own projects. Its title promises{' '}
-          <Link href={`${BOOK.becher}?page=6`}>
-            &ldquo;one hundred political, physical, mechanical and mercantile concepts and propositions, some of which
-            went well and some came to nothing&rdquo;
+          <Link href={`${BOOK.becher}?page=5`}>
+            &ldquo;one hundred political as well as physical, mechanical and mercantile concepts and propositions, whereof
+            some have done well, some have come to nothing&rdquo;
           </Link>{' '}
           (<em>Närrische Weißheit und weise Narrheit</em>, &ldquo;Foolish Wisdom and Wise Folly&rdquo;, 1707
           edition). A generation later Isaac Newton, who spent decades on alchemy, was running the Royal Mint.
@@ -802,7 +805,7 @@ export default function HarmonicJusticePage() {
         <PageFigure
           src={PAGE_IMG.becher6}
           alt="Title page in black and red Fraktur: D. Joh. Joachim Bechers Närrische Weißheit und Weise Narrheit, oder ein hundert so politische als physicalische, mechanische und mercantilische Concepten und Propositionen, Anno MDCCVII"
-          href={`${BOOK.becher}?page=6`}
+          href={`${BOOK.becher}?page=5`}
           source={<>Becher, <em>Närrische Weißheit und weise Narrheit</em> (1707)</>}
         >
           The title page, printed in black and red, with the promise of a hundred concepts &ldquo;deren etliche gut

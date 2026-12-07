@@ -1,0 +1,16 @@
+{
+  "question": "route",
+  "issue": 1395,
+  "stage": "translation",
+  "languages": ["pli"],
+  "baseline": "opus",
+  "arms": ["opus", "sonnet", "agy", "stored"],
+  "batch": { "pages_per_call": 1, "tested": null },
+  "noise_floor": { "repeat_kind": "repeat", "from": null },
+  "feeds": "route",
+  "router_evidence": "pali-tr (new cell row in rules.json: Pali translation, live pali-cli-opus)",
+  "rule_stated_before_judging": "Recommend a switch away from Opus only if a cheaper arm's usable (accept) share is not lower than Opus's on the same pages (paired, sign test on discordant pages) AND the second-family judge (agy gemini-3.8-flash-low, image open, blind) does not reverse the direction on the pages it read. Otherwise 'keep Opus' or 'no difference shown'. A recommended switch needs a confirming run on books this run did not use; no route changes in this job.",
+  "waive": {
+    "R1": "37 printed Pali books qualify (53 live; 4 have no interior page with OCR, 12 are palm-leaf manuscripts whose OCR is a description or Sinhala prose, not Pali text). To reach ~60 pages, 22 books give a second page at least a fifth of the book away. The book is the unit: every interval is by book (clusterCI), and a one-page-per-book view (first page only, n = 37) is reported beside it."
+  }
+}

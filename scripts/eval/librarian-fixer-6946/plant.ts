@@ -1,6 +1,6 @@
 /**
  * Librarian citation fixer (#6946) — planted-error controls: seeded positives the fixer must catch
- * (measurement-instruments.md: a judge or screen is validated on seeded positives, not on agreement).
+ * (model-as-judge.md: a judge or screen is validated on seeded positives, not on agreement).
  *
  * From replay answers outside the dev set, seeded by a fixed string so a rerun plants the same errors:
  *  - 40 answers with at least two page links BOTH pre-fix judges call `cited`;

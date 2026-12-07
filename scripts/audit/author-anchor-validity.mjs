@@ -37,6 +37,8 @@
  *   set -a; source .env.production.local; set +a
  *   node scripts/audit/author-anchor-validity.mjs                 # audit all anchors
  *   node scripts/audit/author-anchor-validity.mjs --min-books 5   # only anchors carrying >=5 books
+ *   node scripts/audit/author-anchor-validity.mjs --qids-file f.txt --out f.json   # only these QIDs (one per line; #1704)
+ * The full run takes over 20 minutes on a job box; --qids-file scopes it to the anchors a run is about to use.
  */
 import { MongoClient } from 'mongodb';
 import fs from 'node:fs';
@@ -45,13 +47,18 @@ import { anchorProblem } from '../lib/author-anchor-classes.mjs';
 const UA = 'SourceLibrary-author-anchor-audit/1.0 (https://sourcelibrary.org; team@sourcelibrary.org)';
 const MIN_BOOKS = parseInt((process.argv.find(a => a.startsWith('--min-books=')) || '').split('=')[1]
   || process.argv[process.argv.indexOf('--min-books') + 1] || '0', 10) || 0;
+const QIDS_FILE = process.argv.includes('--qids-file') ? process.argv[process.argv.indexOf('--qids-file') + 1] : null;
+const OUT = process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : '/tmp/author-anchor-validity.json';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const mc = new MongoClient(process.env.MONGODB_URI); await mc.connect();
 const db = mc.db('bookstore');
 
+const onlyQids = QIDS_FILE ? fs.readFileSync(QIDS_FILE, 'utf8').split(/\s+/).filter(Boolean) : null;
+if (onlyQids && !onlyQids.length) { console.error(`--qids-file ${QIDS_FILE} names no QID: nothing checked, which is not a clean bill.`); await mc.close(); process.exit(2); }
+if (!OUT) { console.error('--out needs a path'); await mc.close(); process.exit(2); }
 const anchors = await db.collection('authors')
-  .find({ wikidata_id: { $exists: true, $ne: null } }, { projection: { _id: 1, canonical_name: 1, wikidata_id: 1 } })
+  .find(onlyQids ? { wikidata_id: { $in: [...onlyQids, ...onlyQids.map(q => `wd:${q}`)] } } : { wikidata_id: { $exists: true, $ne: null } }, { projection: { _id: 1, canonical_name: 1, wikidata_id: 1 } })
   .toArray();
 // how many books each anchor actually carries — severity, so the report ranks by blast radius
 const counts = new Map((await db.collection('books').aggregate([
@@ -69,10 +76,17 @@ for (let i = 0; i < qids.length; i += 50) {
   const values = qids.slice(i, i + 50).map(q => `wd:${q}`).join(' ');
   const query = `SELECT ?a ?type WHERE { VALUES ?a { ${values} } OPTIONAL { ?a wdt:P31 ?type } }`;
   try {
-    const r = await fetch('https://query.wikidata.org/sparql?' + new URLSearchParams({ query, format: 'json' }),
-      { headers: { 'User-Agent': UA, Accept: 'application/sparql-results+json' }, signal: AbortSignal.timeout(60000) });
-    if (!r.ok) throw new Error('SPARQL ' + r.status);
-    const d = await r.json();
+    // WDQS answers 429/5xx routinely; three tries with backoff before a batch is recorded as unchecked
+    let d, lastErr;
+    for (let attempt = 0; attempt < 3 && !d; attempt++) {
+      try {
+        const r = await fetch('https://query.wikidata.org/sparql?' + new URLSearchParams({ query, format: 'json' }),
+          { headers: { 'User-Agent': UA, Accept: 'application/sparql-results+json' }, signal: AbortSignal.timeout(60000) });
+        if (!r.ok) throw new Error('SPARQL ' + r.status);
+        d = await r.json();
+      } catch (e) { lastErr = e; await sleep(5000 * 2 ** attempt); }
+    }
+    if (!d) throw lastErr;
     for (const b of d.results.bindings) {
       const a = b.a.value.split('/').pop();
       const t = b.type?.value?.split('/').pop();
@@ -103,7 +117,7 @@ bad.sort((x, y) => y.books - x.books);
 
 console.log(`\n${bad.length} INVALID anchor(s)${failed ? `; ${failed} not checked (SPARQL failures — rerun)` : ''}`);
 for (const b of bad) console.log(`  ${String(b.books).padStart(5)} books  ${b._id.padEnd(34)} ${String(b.wikidata_id).padEnd(11)} ${b.canonical_name?.slice(0, 26).padEnd(26)} ${b.why}`);
-fs.writeFileSync('/tmp/author-anchor-validity.json', JSON.stringify({ checked: qids.length - failed, unchecked: failed, bad }, null, 2));
-console.log(`\nfull -> /tmp/author-anchor-validity.json`);
+fs.writeFileSync(OUT, JSON.stringify({ checked: qids.length - failed, unchecked: failed, bad }, null, 2));
+console.log(`\nfull -> ${OUT}`);
 if (failed) { console.error('INCOMPLETE — some anchors were never checked; this is a floor, not a clean bill.'); await mc.close(); process.exit(2); }
 await mc.close();

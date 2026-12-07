@@ -290,6 +290,79 @@ describe('/api/books/[id]/quote and MCP get_quote', () => {
     expect(latin.body.quote.facing).toMatchObject({ role: 'translation', page: 41, printed_page: '29', translator: 'William Armistead Falconer' });
   });
 
+  // #569: a context page came as bare text, so the half of a sentence that ran onto
+  // it had no link and no page number until a second quote call.
+  it('context pages carry their own citation, and say whose words they are', async () => {
+    const { GET } = await import('@/app/api/books/[id]/quote/route');
+    const res = await GET(new NextRequest(`https://sourcelibrary.org/api/books/${L118_BOOK.id}/quote?page=321&include_context=true`), { params: Promise.resolve({ id: L118_BOOK.id }) });
+    const body = await res.json();
+    expect(stripMarks(body.context.next_page)).toContain(GODLEY);
+    const next = body.context.next_page_citation;
+    // The same strings a quote call on page 322 returns.
+    const direct = (await quote(L118_BOOK, 322)).body.citation;
+    expect(next).toEqual({
+      page: 322, printed_page: '297', locator: 'p. 297 [scan 322]',
+      inline: direct.inline, short_url: direct.short_url, url: direct.url,
+      text_source: 'ocr_original',
+    });
+    expect(next.short_url).not.toBe(body.citation.short_url);
+    // No leaf before scan 321 in this fixture: no text, so no citation to an absent page.
+    expect(body.context.previous_page).toBeUndefined();
+    expect(body.context).not.toHaveProperty('previous_page_citation');
+  });
+
+  // Kepler's Harmonices mundi: scans 331-332 are a second capture of 329-330, so the
+  // "next page" of scan 330 (printed 203) was a repeat of printed 202 (#569).
+  it('context skips a repeat capture and a digitizer insert: the neighbour is the leaf a reader turns to', async () => {
+    const leaf = (n: number, extra: Doc = {}) => ({
+      ...CONTROL_ENGLISH, id: `control-${n}`, page_number: n,
+      printed_page: { label: String(n - 25), numbering: 'arabic', rate: 1 },
+      translation: { data: `Text of scan ${n}.` }, ...extra,
+    });
+    store.pages.push(
+      leaf(323, { repeat_of: CONTROL_GREEK.id }) as unknown as Doc,
+      leaf(324, { page_type: 'digitizer-insert' }) as unknown as Doc,
+      leaf(325) as unknown as Doc,
+    );
+    const { GET } = await import('@/app/api/books/[id]/quote/route');
+    const ctx = async (page: number) => (await (await GET(
+      new NextRequest(`https://sourcelibrary.org/api/books/${CONTROL_BOOK.id}/quote?page=${page}&include_context=true`),
+      { params: Promise.resolve({ id: CONTROL_BOOK.id }) },
+    )).json()).context;
+    const from322 = await ctx(322);
+    expect(from322.next_page_citation).toMatchObject({ page: 325, printed_page: '300', locator: 'p. 300 [scan 325]' });
+    expect(stripMarks(from322.next_page)).toContain('Text of scan 325.');
+    expect(from322.previous_page_citation).toMatchObject({ page: 321 });
+    // Backwards over the same gap.
+    expect((await ctx(325)).previous_page_citation).toMatchObject({ page: 322 });
+    // A cited page that is itself the repeat keeps its neighbours in capture order.
+    const fromRepeat = await ctx(323);
+    expect(fromRepeat.previous_page_citation).toMatchObject({ page: 322 });
+    expect(fromRepeat.next_page_citation).toMatchObject({ page: 324 });
+  });
+
+  it('a failed neighbour lookup costs the skip, not the quote', async () => {
+    const real = fakeDb.collection;
+    const spy = vi.spyOn(fakeDb, 'collection').mockImplementation((name: string) => {
+      const c = real(name);
+      return { ...c, find: (filter: Doc = {}, opts?: { projection?: Record<string, unknown> }) => {
+        if (name === 'pages' && filter.page_number && typeof filter.page_number === 'object') throw new Error('mongo timeout');
+        return c.find(filter, opts);
+      } };
+    });
+    try {
+      const { GET } = await import('@/app/api/books/[id]/quote/route');
+      const res = await GET(new NextRequest(`https://sourcelibrary.org/api/books/${CONTROL_BOOK.id}/quote?page=321&include_context=true`), { params: Promise.resolve({ id: CONTROL_BOOK.id }) });
+      expect(res.status).toBe(200);
+      const body = await res.json();
+      expect(body.quote.text_source).toBeDefined();
+      // Scan N+1 stands, with its own citation.
+      expect(body.context.next_page_citation).toMatchObject({ page: 322 });
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
   it('the unflagged control quotes as before, with no facing field', async () => {
     const { body } = await quote(CONTROL_BOOK, 322);
     expect(body.quote.text_source).toBe('translation');

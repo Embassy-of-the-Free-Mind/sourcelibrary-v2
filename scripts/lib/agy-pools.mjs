@@ -19,8 +19,12 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { dropAgyStopsFromBeforeThisWeek } from './model-limits.mjs';
 
-/** Other agy logins this box may carry (scripts/workers/agy-guard.sh AGY_HOME, #7517). */
-export const POOL_HOMES = Object.freeze(['/root/.agy-james', '/root/.agy-milo']);
+/**
+ * Other agy logins this box may carry (scripts/workers/agy-guard.sh AGY_HOME, #7517). The default login is
+ * dereklomasme@ since 2026-12-02; /root/.agy-derek is dereklomas@ (Derek's personal account), capped by its
+ * weekly-floor file to the top half of its week (see weeklyFloor).
+ */
+export const POOL_HOMES = Object.freeze(['/root/.agy-james', '/root/.agy-milo', '/root/.agy-derek']);
 /** Env marks of lanes that share a pool rather than own it (see BUSY). */
 export const SHARED_MARKS = Object.freeze(['AGY_POOL_SHARED=1', 'SIKU_LANE_CHILD=1']);
 
@@ -82,6 +86,7 @@ export function readQuotaStdout(home, { model = null, env = {} } = {}) {
   const r = spawnSync('agy', ['-p', '/quota', '--output-format', 'json', ...(model ? ['--model', model] : [])],
     { encoding: 'utf8', env: agyEnv(home, process.env, env), timeout: 120e3, cwd: os.tmpdir() });
   if (quotaError(`${r.stdout || ''}\n${r.stderr || ''}`) === 'auth') noteAuthLoss(home);
+  else if (quotaBuckets(r.stdout)) noteAuthOk(home);
   return r.stdout || '';
 }
 
@@ -104,42 +109,80 @@ export function quotaError(text) {
 }
 
 export const AUTH_PAGE_EVERY_MS = 6 * 3600e3;
+/**
+ * How long a login must keep failing, with no good /quota read in between, before it pages (v3 #69). agy-guard
+ * restores a lost token file at most once per 10 minutes (AGY_TOKEN_RESTORE_MIN), and a /quota read that lands while
+ * the CLI is rewriting the file fails once and works on the next call. Paging on the first failure sent a high page
+ * in the same minute as the restore: on 2026-11-25 and 11-26 gex45 logged 21 restores and paged the milo login twice
+ * (13:20Z and 09:55Z, each beside a restore line in token-keeper.log). 15 minutes is one full restore window plus a
+ * read after it.
+ */
+export const AUTH_CONFIRM_MS = 15 * 60e3;
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const NTFY_SH = path.join(HERE, '../workers/ntfy-send.sh');
-const NTFY_TOPIC = 'https://ntfy.sh/sourcelibrary-uptime';
 const defaultStampDir = () => (fs.existsSync('/root/agy-quota') ? '/root/agy-quota/auth-lost' : path.join(os.tmpdir(), 'agy-auth-lost'));
+const poolOf = (home) => (home ? path.basename(home) : 'default');
 
 /**
- * Record and page a lost agy login, at most once per AUTH_PAGE_EVERY_MS per pool on this box (a stamp file per pool).
+ * Record a failed login and page it once it has lasted AUTH_CONFIRM_MS, at most once per AUTH_PAGE_EVERY_MS per pool
+ * on this box. Two files per pool in stampDir: `<pool>.first` is when the current run of failures began (noteAuthOk
+ * removes it on the next good read), `<pool>.stamp` is the last page.
  * Synchronous on purpose: readQuotaStdout is, and a lane may exit right after. AGY_AUTH_PAGE=0 records without paging.
- * Returns { paged, stamp }.
+ * Returns { paged, stamp, failingMs }.
  */
 export function noteAuthLoss(home, { now = Date.now(), stampDir = defaultStampDir(), send = sendPage, host = os.hostname() } = {}) {
-  const pool = home ? path.basename(home) : 'default';
+  const pool = poolOf(home);
   const stamp = path.join(stampDir, `${pool}.stamp`);
+  const first = path.join(stampDir, `${pool}.first`);
   console.error(`agy-pools: pool ${pool} on ${host} is NOT LOGGED IN (agy /quota: authentication); its lanes skip until it is restored`);
+  let failingMs = 0;
   try {
-    const last = fs.existsSync(stamp) ? fs.statSync(stamp).mtimeMs : 0;
-    if (now - last < AUTH_PAGE_EVERY_MS) return { paged: false, stamp };
     fs.mkdirSync(stampDir, { recursive: true });
+    // The file's content is the start of the run. One that cannot be read as a date is written again, so the
+    // wait starts now instead of never ending.
+    let began = fs.existsSync(first) ? Date.parse(fs.readFileSync(first, 'utf8').trim()) : NaN;
+    if (!Number.isFinite(began)) { began = now; fs.writeFileSync(first, new Date(now).toISOString() + '\n'); }
+    failingMs = Math.max(0, now - began);
+    if (failingMs < AUTH_CONFIRM_MS) return { paged: false, stamp, failingMs };
+    const last = fs.existsSync(stamp) ? fs.statSync(stamp).mtimeMs : 0;
+    if (now - last < AUTH_PAGE_EVERY_MS) return { paged: false, stamp, failingMs };
     fs.writeFileSync(stamp, new Date(now).toISOString() + '\n');
-  } catch { return { paged: false, stamp }; }
-  if (process.env.AGY_AUTH_PAGE === '0') return { paged: false, stamp };
+  } catch { return { paged: false, stamp, failingMs }; }
+  if (process.env.AGY_AUTH_PAGE === '0') return { paged: false, stamp, failingMs };
   send(`agy NOT LOGGED IN: ${pool} on ${host}`,
-    `The ${pool} agy login on ${host} fails /quota with an authentication error, so every lane on that pool skips. `
+    `The ${pool} agy login on ${host} has failed /quota with an authentication error for ${Math.round(failingMs / 60e3)} min with no good read in between, so every lane on that pool skips. `
     + `agy-guard's last-good copy did not bring it back (/root/agy-quota/token-keeper.log, v3 #69). Fix (scripts/workers/JOB-HOSTS.md): copy antigravity-oauth-token from main's ${home ? `${home}/` : '/root/'}.gemini/antigravity-cli/ to this box; do not log in again here.`);
-  return { paged: true, stamp };
+  return { paged: true, stamp, failingMs };
+}
+
+/** A good /quota read ends the run of failures: the next failure starts a new AUTH_CONFIRM_MS wait. Never throws. */
+export function noteAuthOk(home, { stampDir = defaultStampDir() } = {}) {
+  try { fs.rmSync(path.join(stampDir, `${poolOf(home)}.first`), { force: true }); } catch { /* nothing to clear */ }
 }
 
 function sendPage(title, msg) {
-  try { spawnSync('bash', [NTFY_SH, NTFY_TOPIC, title, 'high', 'key', msg], { env: { ...process.env, NTFY_SRC: 'agy-pools.mjs' }, timeout: 20e3 }); } catch { /* a page never fails the lane */ }
+  try { spawnSync('bash', [NTFY_SH, '', title, 'high', 'key', msg], { env: { ...process.env, NTFY_SRC: 'agy-pools.mjs' }, timeout: 20e3 }); } catch { /* a page never fails the lane */ }
 }
 
-/** One pool's reading (parseQuota), tried twice, or null. */
+/**
+ * The share of a login's week its lanes must leave unspent: AGY_HOME/weekly-floor (a fraction), else 0. agy-guard.sh
+ * refuses calls under it; readPool subtracts it, so the pickers and reserves see only the spendable part and do not
+ * keep choosing a pool the guard will refuse (dereklomas@: 0.5, Derek 2026-12-02).
+ */
+export function weeklyFloor(home) {
+  if (!home) return 0;
+  try {
+    const f = Number(fs.readFileSync(path.join(home, 'weekly-floor'), 'utf8').trim());
+    return Number.isFinite(f) && f > 0 && f < 1 ? f : 0;
+  } catch { return 0; }
+}
+
+/** One pool's reading (parseQuota) with its weekly floor taken off (weeklyRaw keeps the bucket), tried twice, or null. */
 export function readPool(home, opts) {
+  const floor = weeklyFloor(home);
   for (let i = 0; i < 2; i++) {
     const q = parseQuota(readQuotaStdout(home, opts));
-    if (q) return q;
+    if (q) return floor ? { ...q, weeklyRaw: q.weekly, weekly: Math.max(0, q.weekly - floor) } : q;
   }
   return null;
 }
@@ -185,12 +228,19 @@ export const LANE_RESERVES = Object.freeze({
   'cli-translate': 0.03, // scripts/batch/cli-translate-lane.mjs, agy engine
   enrich: 0.03, // scripts/workers/lib/enrich-agy-lane.mjs (#7628)
   'reader-requests': 0.02, // books readers asked for (#7090)
+  // The standing repair of flagged and withheld pages: its blind second reads, wave audit and re-translations
+  // (scripts/batch/wrong-leaf-repair.mjs, lane REPAIR_LANE in scripts/audit/repair-recheck.mjs). Derek 2026-11-27,
+  // v3#930: "set aside part" after the pools ran dry and no repair could run for a week. Resize from the agy call
+  // counts in each run's usage.json once a week of runs is in.
+  'wrong-leaf-repair-627': 0.05,
 });
 export const RESERVE_DROP_HOURS = 36;
 
 // ── finish books first (#8482, Derek 2026-11-10) ──
 /**
- * FINISH FIRST. The order the agy pools are spent in: (1) the pages that finish a book already 80% or more translated
+ * FINISH FIRST. The order the agy pools are spent in: (0) the pages a reader asked for (scripts/batch/reader-request-lane.mjs,
+ * every 2 h on main: OCR and translation of the requested pages, ahead of everything below; v3#406, Derek 2026-11-26),
+ * (1) the pages that finish a book already 80% or more translated
  * (their first reads, then their translations), (2) untranslated pages of other visible books, (3) quality re-reads and
  * re-translations of pages that already have text (the Latin re-read, the German/French correction, the stale Latin
  * re-translation). Measured 3-9 Nov 2026 on gex45: ~96K re-reads and ~63K re-translations against 0 pages from the

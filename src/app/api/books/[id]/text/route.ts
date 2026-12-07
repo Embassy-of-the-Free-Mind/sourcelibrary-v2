@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { NOT_REPEAT_CAPTURE, isReaderListedPage } from '@/lib/reader-pages';
 import { getDb } from '@/lib/mongodb';
 import { ObjectId } from 'mongodb';
+import { samplePlainHeader } from '@/lib/mcp-book-sample';
 import { isBot, isTrustedBot, botMaxPage, botGateResponse } from '@/lib/bot-gate';
 import { logBotRead } from '@/lib/bot-reads';
 import { getChapterTexts, CHAPTER_TEXT_FIELDS_TRANSLATION } from '@/lib/chapter-text';
@@ -10,6 +11,7 @@ import { inProcessCaller } from '@/lib/inprocess-caller';
 import { resolveKeptEdition } from '@/lib/kept-edition';
 import { findBookByIdOrSlug } from '@/lib/book-lookup';
 import { checkPageBudget, bulkBudgetExceededBody } from '@/lib/api-budget';
+import { keyOutOfScope, keyScopeRefusalBody } from '@/lib/api-limits';
 import { isBookReadable, canReadHiddenBook, hasCronAuth } from '@/lib/book-access';
 import { isProtectedPartnerBook, partnerTextAccess } from '@/lib/partner-access';
 import { PARTNER_TERMS_URL } from '@/lib/partner-terms-version';
@@ -83,6 +85,7 @@ function facingEditionTextNote(book: object): string {
  *   chapter=N — return chapter N (0-indexed). Overrides from/to.
  *   format=json|plain (default: json)
  *   include_metadata=true — include page-level OCR/translation metadata
+ *   sample=1 — serve only the free sample (freeMaxPage), as for an unverified bot
  */
 export const GET = withApiAuth(async (
   request: NextRequest,
@@ -170,7 +173,7 @@ export const GET = withApiAuth(async (
     // Find book by id or _id. `translation_state.english_original`: on an
     // English edition an English leaf serves its transcription, never a stored
     // English-to-English rewording (#7100).
-    const TEXT_BOOK_PROJECTION = { id: 1, title: 1, display_title: 1, author: 1, published: 1, year: 1, pages_count: 1, visible: 1, tenantId: 1, hidden_reason: 1, duplicate_of: 1, ...ENGLISH_ORIGINAL_BOOK_PROJECTION };
+    const TEXT_BOOK_PROJECTION = { id: 1, collections: 1, title: 1, display_title: 1, author: 1, published: 1, year: 1, pages_count: 1, visible: 1, tenantId: 1, hidden_reason: 1, duplicate_of: 1, ...ENGLISH_ORIGINAL_BOOK_PROJECTION };
     let book = await db.collection('books').findOne(
       { id: bookId },
       { projection: TEXT_BOOK_PROJECTION }
@@ -206,18 +209,27 @@ export const GET = withApiAuth(async (
       );
     }
 
+    // A key limited to some collections reads only their books (#828). After the
+    // readable check, so the answer never says whether a hidden book exists.
+    if (keyOutOfScope(identity, book as { collections?: unknown })) {
+      return NextResponse.json(
+        keyScopeRefusalBody(identity, `https://sourcelibrary.org/book/${encodeURIComponent(book.id || bookId)}`),
+        { status: 403, headers: { 'Cache-Control': 'private, no-store' } },
+      );
+    }
+
     const resolvedBookId = book.id || bookId;
     const englishEdition = isEnglishOriginalBook(book);
     const facingEdition = hasPublishedFacingTranslation(book);
 
-    // Bot gating: non-trusted bots get the first 20% of pages from any book.
+    // Bot gating: non-trusted bots get the free sample (20%, at most 10 pages) of any book.
     // When METERED_READER=1 the same clamp applies to anonymous humans
     // (#4357) — this route is the highest-volume text egress and would
     // otherwise hand the reader wall's content out the side door.
     const isBotRequest = isBot(request) && !(await isTrustedBot(request));
     const meteredAnon = !isBotRequest && (await isMeteredAnonRequest(request));
     // A protected partner's book (#8098): what is not a browser, a credential or
-    // a proven crawler gets the same first 20%; a client that says it reads for
+    // a proven crawler gets the same free sample; a client that says it reads for
     // a person gets its next stretch per call instead.
     const partnerAccess = !hasCronAuth(request) && (await isProtectedPartnerBook(book))
       ? partnerTextAccess(request, identity, isBotRequest)
@@ -225,7 +237,12 @@ export const GET = withApiAuth(async (
     const partnerPreview = partnerAccess.kind === 'preview';
     const partnerWindow = partnerAccess.kind === 'window' ? partnerAccess.pages : undefined;
     const clampedCaller = isBotRequest || partnerPreview;
-    const botPageLimit = clampedCaller || meteredAnon ? botMaxPage(book.pages_count || 0) : undefined;
+    // `sample=1`: the caller asks for the free sample only. The MCP connector
+    // sets it for an anonymous get_book_text while MCP_ACCOUNT_SIGNIN=1 (#1699).
+    // A self-restriction, so anyone may send it; it changes nothing else (no
+    // notice, no campaign ref: those stay keyed on clampedCaller).
+    const sampleOnly = searchParams.get('sample') === '1';
+    const botPageLimit = clampedCaller || meteredAnon || sampleOnly ? botMaxPage(book.pages_count || 0) : undefined;
     if (isBot(request)) {
       // Chapter mode resolves its span later; the log keeps the requested span,
       // and an unbounded request is clamped whenever the book exceeds the ceiling.
@@ -426,7 +443,7 @@ export const GET = withApiAuth(async (
     }
 
     // Build page query. The max page number this request may reach is the
-    // tightest of: requested `to`, the bot 20% limit, and the per-request budget
+    // tightest of: requested `to`, the bot free-sample limit, and the per-request budget
     // cap (counted from the start page). budgetMaxPage closes the granularity gap
     // where one big range would otherwise serve past the daily cap in a single call.
     const startPage = localizedChapterRange?.from ?? fromPage ?? 1;
@@ -499,6 +516,11 @@ export const GET = withApiAuth(async (
     const windowTruncated = windowMaxPage !== undefined
       && effectiveToPage === windowMaxPage
       && (localizedChapterRange?.to ?? requestedEnd) > windowMaxPage;
+    // `sample=1` (#1699): did the free sample, not the requested range, end this
+    // answer? A range or chapter wholly inside the sample is not cut.
+    const sampleTruncated = sampleOnly && botPageLimit !== undefined
+      && effectiveToPage === botPageLimit
+      && (localizedChapterRange?.to ?? requestedEnd) > botPageLimit;
     const windowNote = windowTruncated
       ? `Served up to p.${windowMaxPage}: this collection is served ${partnerWindow} pages per call. Ask again with from=${windowMaxPage! + 1} to continue.`
       : undefined;
@@ -524,6 +546,7 @@ export const GET = withApiAuth(async (
       lines.push(`# ${AI_TRAINING_NOTICE}`);
       if (windowNote) lines.push(`# ${windowNote}`);
       if (partnerTermsNote) lines.push(`# ${partnerTermsNote}`);
+      if (sampleTruncated) lines.push(samplePlainHeader(botPageLimit!, book.pages_count || 0));
       lines.push('');
 
       // Notice once at the head, fenced so it can never read as page text.
@@ -634,6 +657,9 @@ export const GET = withApiAuth(async (
           partnership: 'https://sourcelibrary.org/llms.txt',
         },
       } : {}),
+      ...(sampleOnly && botPageLimit !== undefined ? {
+        sample: { truncated: sampleTruncated, pages_accessible: botPageLimit, pages_total: book.pages_count || pages.length },
+      } : {}),
       ...(partnerTermsNote ? { terms_of_use: partnerTermsNote } : {}),
       ...(windowTruncated ? {
         reading_window: {
@@ -651,12 +677,11 @@ export const GET = withApiAuth(async (
           used_24h: budget.used,
           limit_24h: budget.limit,
           note: budget.tier === 'apikey'
-            ? `Served up to p.${budgetMaxPage}; the rest of this range is beyond your Explorer key's daily page budget (${budget.used}/${budget.limit} used in 24h). Upgrade for uncapped /text access (https://sourcelibrary.org/licensing) or bulk-export instead.`
+            ? `Served up to p.${budgetMaxPage}; the rest of this range is beyond this key's daily page budget (${budget.used}/${budget.limit} used in 24h, counted across the text and dataset endpoints). If you need more, write to team@sourcelibrary.org or see https://sourcelibrary.org/licensing.`
             : `Served up to p.${budgetMaxPage}; the rest of this range is beyond your remaining daily page budget (${budget.used}/${budget.limit} used in 24h). Retrying immediately will be rate-limited. Sign in or use an API key for a higher limit, or bulk-export instead.`,
           next_steps: budget.tier === 'apikey'
             ? {
                 upgrade: 'https://sourcelibrary.org/licensing',
-                bulk_export: 'https://sourcelibrary.org/api/dataset/v1/pages',
               }
             : {
                 sign_in: 'https://sourcelibrary.org/auth/signin',

@@ -21,7 +21,22 @@ node scripts/translation-layer/09-scan-coverage.mjs          # evidence-backed s
 node scripts/translation-layer/09-scan-coverage.mjs --lang german  # same, against phase-11 WORKS of any language; writes scan-queue-<lang>.jsonl (#7751)
 node scripts/translation-layer/10-sl-coverage.mjs           # SL holdings/translations x external priors 2x2 (#7751)
 node scripts/translation-layer/11-work-graph.mjs            # real WORK unit over USTC editions + our books; 2x2 at work level (#7751)
+node scripts/translation-layer/11b-adjudicate-joins.mjs --concurrency 4   # claude -p (subscription) judges title joins with cover < 0.5 (#1659)
+node scripts/translation-layer/11-work-graph.mjs --reject scripts/output/rejected-joins.jsonl  # rebuild without the joins judged different
+node scripts/translation-layer/12-latin-priority.mjs        # every Latin work we hold and cannot yet read in English, one row per work (#1659)
 ```
+
+**Phase 11 join flags (#1659).** Author name variants are stripped from the
+title join by default (`WG_NAMES=0` turns it off). The frequency-based epithet
+rule stays off (`WG_EPITHETS=1`), because half of the tokens it dropped were the
+names of works. `work-graph-sl-links.jsonl` gives each of our books its join
+method, score and `cover`, which is the share of our title's rare tokens found
+in the catalogue title. Measured on 2026-12-03 over 110 seeded joins: cover ≥ 0.5
+was 78/80 the same work. Below 0.5 it was 27/32 before adjudication and 27/29 after it. `11b` judges
+only the joins below 0.5 (Sonnet screens them and Opus confirms every
+"different"), and its verdicts in `adjudicated-joins.jsonl` let a rerun pick up
+where the last one stopped. The 2026-12-03 run, with the precision samples, is in
+R2 at `cold/gex45/latin-priority-1659-2026-12-03.tar.zst`.
 
 ### Multi-language external side, staged (#7769)
 

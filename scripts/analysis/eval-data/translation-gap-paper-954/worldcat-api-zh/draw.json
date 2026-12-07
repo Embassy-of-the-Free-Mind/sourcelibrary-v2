@@ -1,0 +1,76 @@
+{
+ "issue": "#1304",
+ "parent": [
+  "#954",
+  "#784"
+ ],
+ "seed": 1304,
+ "generated": "2026-11-28",
+ "census": "siku-census-784/siku-final-verdicts.jsonl (n=1,000, seed 7751, a uniform draw of the frame)",
+ "frame_n": 10254,
+ "frame_by_part": {
+  "經": 1776,
+  "史": 2136,
+  "子": 2941,
+  "集": 3401
+ },
+ "excluded_first_wave": [
+  "ZH0019",
+  "ZH0057",
+  "ZH0070",
+  "ZH0100",
+  "ZH0102",
+  "ZH0154",
+  "ZH0191",
+  "ZH0194",
+  "ZH0243",
+  "ZH0306",
+  "ZH0319",
+  "ZH0323",
+  "ZH0342",
+  "ZH0385",
+  "ZH0482",
+  "ZH0565",
+  "ZH0567",
+  "ZH0577",
+  "ZH0625",
+  "ZH0728",
+  "ZH0735",
+  "ZH0744",
+  "ZH0755",
+  "ZH0770",
+  "ZH0785",
+  "ZH0799",
+  "ZH0812",
+  "ZH0872",
+  "ZH0900",
+  "ZH0974"
+ ],
+ "negatives": {
+  "rule": "final not_found, tag null (no partial English find), not unsure",
+  "n": 300,
+  "quota_by_part": {
+   "經": 52,
+   "史": 62,
+   "子": 86,
+   "集": 100
+  },
+  "pool_by_part": {
+   "史": 195,
+   "子": 241,
+   "經": 166,
+   "集": 311
+  },
+  "pool": 913
+ },
+ "controls": {
+  "rule": "final translated tag N (all), then partial finds that are a standalone English book (monograph, thesis or selected translation; not snippet-only); max 40",
+  "n": 25,
+  "by_tier": {
+   "complete": 20,
+   "substantial": 2,
+   "partial_book": 3
+  },
+  "note": "the census found 27 N works in 1,000; 5 were first-wave controls, so 22 remain, short of 40"
+ }
+}

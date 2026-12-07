@@ -177,33 +177,56 @@ export interface CatalogStats {
 }
 
 
-type StatRow = { language: string | null; year: number | null; translation_rung: TranslationRung | null; english_original: boolean | null };
+type StatRow = { id: string; language: string | null; year: number | null; translation_rung: TranslationRung | null; english_original: boolean | null };
 
 const PAGE = 1000;
-const PARALLEL = 6;
+/** 500,000 rows, far past the catalogue: only so a server that ignores the key cannot make this loop for ever. */
+const MAX_PIECES = 500;
 
 /**
- * Every matching row's stat columns, paged past the 1,000-row response cap.
- * Ordered by id: unordered `.range()` windows overlap and skip, and identical
- * loads then disagree (#4236 measured 101, 112, 116 languages).
+ * Every matching row's stat columns, read past the 1,000-row response cap.
+ *
+ * By KEY, one piece after another: each piece asks for the rows whose id comes after the last
+ * one read. Until 2026-11-26 it read by offset, six pieces at a time, each with an exact count
+ * of every matching row. At 71,319 rows that is 72 pieces a run; one piece took 0.3 to 1.3 s on
+ * a quiet database and the runs timed each other out (#1104). A piece by key took 0.13 to 0.22 s
+ * at any depth, and nothing is counted. Reading by id is also what keeps identical loads agreeing
+ * (#4236 measured 101, 112, 116 languages over unordered windows).
+ *
+ * It ends on an EMPTY piece, not a short one: a response cap lowered below PAGE would make every
+ * piece short, and ending there would report the first piece as the whole catalogue.
  */
 async function sweep(columns: string, f: CatalogFilters, ignoreYears: boolean): Promise<StatRow[]> {
-  const base = () => applyCatalogFilters(supabase.from('books_catalog').select(columns, { count: 'exact' }), f, { ignoreYears }).order('id', { ascending: true });
-  const first = await base().range(0, PAGE - 1);
-  if (first.error) throw new Error(`catalogue stats failed: ${first.error.message}`);
-  const rows = [...((first.data || []) as unknown as StatRow[])];
-  const total = first.count ?? rows.length;
-  const offsets: number[] = [];
-  for (let o = PAGE; o < total; o += PAGE) offsets.push(o);
-  for (let i = 0; i < offsets.length; i += PARALLEL) {
-    const pages = await Promise.all(offsets.slice(i, i + PARALLEL).map(async (o) => {
-      const r = await base().range(o, o + PAGE - 1);
-      if (r.error) throw new Error(`catalogue stats failed: ${r.error.message}`);
-      return (r.data || []) as unknown as StatRow[];
-    }));
-    for (const p of pages) rows.push(...p);
+  const rows: StatRow[] = [];
+  let after: string | null = null;
+  for (let piece = 0; piece < MAX_PIECES; piece++) {
+    const from = after;
+    const answer = await askTwice(() => {
+      const q = applyCatalogFilters(supabase.from('books_catalog').select(`id, ${columns}`), f, { ignoreYears });
+      return (from === null ? q : q.gt('id', from)).order('id', { ascending: true }).limit(PAGE);
+    });
+    const got = (answer.data || []) as unknown as StatRow[];
+    if (got.length === 0) return rows;
+    rows.push(...got);
+    after = got[got.length - 1].id;
   }
-  return rows;
+  throw new Error('catalogue stats failed: the sweep did not reach an end');
+}
+
+type SweepAnswer = { data: unknown[] | null; error: { message: string } | null };
+const RETRY_PAUSE_MS = 400;
+
+/**
+ * One piece of the sweep, asked a second time if the first answer is an error. A run is some 70
+ * pieces and is only stored when all of them answer, so without this one timeout discards the run.
+ */
+async function askTwice(ask: () => PromiseLike<SweepAnswer>): Promise<SweepAnswer> {
+  const first = await ask();
+  if (!first.error) return first;
+  await new Promise((r) => setTimeout(r, RETRY_PAUSE_MS));
+  const second = await ask();
+  if (second.error) throw new Error(`catalogue stats failed: ${second.error.message}`);
+  return second;
 }
 
 const readable = (r: StatRow) => !!r.translation_rung && (
@@ -236,8 +259,33 @@ async function computeStats(f: CatalogFilters): Promise<CatalogStats> {
   };
 }
 
+// Runs under way and runs that just failed, per filter set, in this process. A failed run stores
+// nothing in the cache, so without these the next caller starts all of it again: measured
+// 2026-11-26, 1,124 runs in 23.6 hours where 24 were intended, and 5,010 of the 10,872 catalogue
+// timeouts of that day (#1104). The /library page alone asks twice at once for the unfiltered set.
+const runsUnderWay = new Map<string, Promise<CatalogStats>>();
+const runsFailed = new Map<string, { at: number; error: unknown }>();
+/** After a failed run, the same filter set is not counted again for this long; callers get the same error. */
+export const FAILED_RUN_HOLD_MS = 60_000;
+
 /** Exact numbers for the band, cached an hour per filter set. */
-export async function catalogStats(f: CatalogFilters): Promise<CatalogStats> {
+export function catalogStats(f: CatalogFilters): Promise<CatalogStats> {
   const key = JSON.stringify(f, Object.keys(f).sort());
-  return unstable_cache(() => computeStats(f), ['catalog-stats-v1', key], { revalidate: 3600, tags: ['catalog-stats'] })();
+  const underWay = runsUnderWay.get(key);
+  if (underWay) return underWay;
+  const failed = runsFailed.get(key);
+  if (failed && Date.now() - failed.at < FAILED_RUN_HOLD_MS) return Promise.reject(failed.error);
+
+  const run = unstable_cache(() => computeStats(f), ['catalog-stats-v1', key], { revalidate: 3600, tags: ['catalog-stats'] })()
+    .then(
+      (stats) => { runsFailed.delete(key); return stats; },
+      (err) => {
+        if (runsFailed.size > 500) runsFailed.clear(); // filter sets are reader-supplied; keep the map small
+        runsFailed.set(key, { at: Date.now(), error: err });
+        throw err;
+      },
+    )
+    .finally(() => { runsUnderWay.delete(key); });
+  runsUnderWay.set(key, run);
+  return run;
 }

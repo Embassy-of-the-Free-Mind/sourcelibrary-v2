@@ -8,6 +8,7 @@
  * Image URL: https://www.digital.archives.go.jp/acv/auto_conversion/conv/jp2jpeg?ID={ID}&p={PAGE}
  */
 
+import './lib/master-freeze.mjs'; // R2 writes to a page master keep the old bytes in frozen/ first, or are refused (v2#4406)
 import { MongoClient, ObjectId } from 'mongodb';
 import sharp from 'sharp';
 import * as fs from 'fs';

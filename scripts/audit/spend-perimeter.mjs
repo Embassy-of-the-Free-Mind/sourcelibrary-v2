@@ -44,6 +44,10 @@
  *      (pipeline-phases.md, the system map) or the emergency-stop route names a
  *      `paused_phases` entry that no lane reads — a brake keyed by a word no
  *      worker reads is not a brake (spend-controls.md, failure mode 5).
+ *   F. THE R2 STORAGE CEILING (v3#62, v3#178). Storage is a standing cost the dial does
+ *      not meter: R2 grew about 6 TB in ten days in November 2026. Every bulk writer of
+ *      page images in R2_CEILING_WRITERS calls `checkR2Ceiling` on its write path, and
+ *      every script that imports the helper is on that list.
  *
  * WHAT IT DOES NOT CHECK. Traffic-driven Vercel routes (chat, ask, explain,
  * identify, ai-expand, transliterate…) are outside the dial by construction:
@@ -78,14 +82,26 @@ const UNATTENDED = [
     note: 'clones v3, rsyncs, pushes the code to the public v2 repo; no model call, no paid API (v3#1)' },
   { match: 'climits check', spends: false, gated: false,
     note: 'reads the four Claude accounts\' usage meters (subscription quota, no paid API) (#6360)' },
+  { match: 'subscription-meter-log.mjs', spends: false, gated: false,
+    note: 'reads the Claude meter file and each agy pool\'s /quota (subscription quota reads, no generation, no paid API) into a history file (#1488)' },
+  { match: 'subscription-waste-report.mjs', spends: false, gated: false,
+    note: 'reads the meter history file, writes one ops_reports doc; no model call (#1488)' },
   { match: 'embed-frame-height.mjs', spends: false, gated: false,
     note: 'loads a few partner book pages in a local headless browser, pushes ntfy on a failure; no model call (#8054)' },
   { match: 'edge-crawl-alert.mjs', spends: false, gated: false,
     note: 'reads Cloudflare GraphQL analytics (free) and pushes ntfy; no model call (#6398)' },
   { match: 'edge-stops-daily.mjs', spends: false, gated: false,
     note: 'reads Cloudflare GraphQL firewall events (free) into analytics_edge_daily; no model call (#7585)' },
+  { match: 'edge-traffic-log.mjs', spends: false, gated: false,
+    note: 'reads Cloudflare GraphQL request analytics (free) into analytics_edge_log; no model call (v3 #763)' },
+  { match: 'edge-cache-daily.mjs', spends: false, gated: false,
+    note: 'reads Cloudflare GraphQL request analytics and the Worker Analytics Engine (free) into ops_reports edge-cache-<day>, pushes ntfy on a drop; no model call (v3 #1051)' },
   { match: 'attack-canary.mjs', spends: false, gated: false,
     note: '~24 plain HTTP requests a week to our own hosts, pushes ntfy on change; no model call (#4476)' },
+  { match: 'bot-scorecard.mjs', spends: false, gated: false,
+    note: 'weekly; reads Cloudflare GraphQL request analytics (free), Mongo and one GitHub comment, posts one GitHub comment; no model call, no writes to Mongo (v3 #1700)' },
+  { match: 'social-desk.ts', spends: false, gated: false,
+    note: 'daily snapshot for /analytics/social: reads analytics_pageviews, analytics_events, users, volunteers; writes one ops_reports row; no model call (#1225)' },
   { match: 'agy-wal-checkpoint.py', spends: false, gated: false,
     note: 'SQLite WAL checkpoint on the Gemini CLI\'s local db; no model call (#6223)' },
   { match: 'atlas-egress-meter.sh', spends: false, gated: false,
@@ -146,6 +162,12 @@ const UNATTENDED = [
   { match: 'archive-ocr.mjs', spends: false, gated: false,
     note: 'free archiver — deliberately not gated (#2616)',
     pauseKey: 'archive', pausePath: [{ file: 'scripts/workers/archive-ocr.mjs', fn: 'main' }] },
+  // The nine host lanes (archive-lane.sh) and the hourly cron: the largest R2 writer. Not on
+  // infrastructure/hetzner-crontab, so check B never matches it. Until v3#62 it read no pause, so
+  // pausing `archive` stopped archive-bulk and none of the lanes, and this list did not show it (v3#178).
+  { match: 'archive-acquired.ts', spends: false, gated: false,
+    note: 'copies library page images to R2; no model call; R2 storage is its cost (check F)',
+    pauseKey: 'archive', pausePath: [{ file: 'scripts/catalog-coverage/archive-acquired.ts', fn: 'main' }] },
   { match: 'sync-worker.mjs', spends: false, gated: false, note: 'Mongo→Supabase sync' },
   { match: 'enrichment-snapshot.mjs', spends: false, gated: false, note: 'reads only' },
   { match: 'suggest-vocabulary-snapshot.mjs', spends: false, gated: false, note: 'reads only' },
@@ -192,6 +214,9 @@ const UNATTENDED = [
   { match: 'search-probe.mjs', spends: true, gated: false,
     note: 'synthetic search probe (#2049): 10 FIXED queries through /api/search, semantic page and MCP every 15 min; no model call of its own, but a cold Vercel instance embeds each query once (Gemini, ~10 tokens; ≲ $0.01/day). Fixed-rate, outside the dial.',
     pauseKey: null, pauseWhy: 'outside the pause as it is outside the dial: it calls public routes, which read no processing_control' },
+  { match: 'speed-probe.mjs', spends: true, gated: false,
+    note: 'fixed speed probe (#896): the same book page, reader page, search and MCP get_book every 15 min (crontab.production); no model call of its own, but the fixed search query is embedded once by a cold Vercel instance (~10 tokens). Fixed-rate, outside the dial.',
+    pauseKey: null, pauseWhy: 'outside the pause as it is outside the dial: it calls public routes, which read no processing_control' },
   // Non-sourcelibrary lines on the same box.
   { match: 'moltbook', spends: false, gated: false, note: 'not this project' },
   { match: 'oura', spends: false, gated: false, note: 'not this project' },
@@ -221,6 +246,28 @@ const NOT_GATED_BY_DESIGN = [
   'src/app/api/contribute/process/route.ts',
 ];
 
+/**
+ * Check F: writers that add page-image bytes to R2 in bulk, and where each asks the storage
+ * ceiling (`checkR2Ceiling`, scripts/lib/r2-storage-ceiling.mjs, v3#62). `path` names the
+ * function (or the top-level block after an anchor comment) on the write path that must call it.
+ * A script that imports the helper and is not listed here fails too, so this list stays the
+ * register: a writer that later stops asking is caught, not just the ones known today.
+ */
+const R2_CEILING_LIB = 'scripts/lib/r2-storage-ceiling.mjs';
+const R2_CEILING_WRITERS = [
+  { file: 'scripts/catalog-coverage/archive-acquired.ts', path: [{ fn: 'main' }],
+    note: 'library page images, nine host lanes + hourly cron' },
+  { file: 'scripts/workers/archive-bulk.mjs', path: [{ fn: 'main' }],
+    note: 'Internet Archive page images from the JP2 zip, every 10 min' },
+  { file: 'scripts/maintenance/rearchive-iiif-fullres.mjs', path: [{ fn: 'main' }],
+    note: 'full-resolution re-archive sweep' },
+  // Asks before the first write (main) and again every few minutes inside the sweep (run).
+  { file: 'scripts/maintenance/backfill-display-marks.mjs', path: [{ fn: 'main' }, { fn: 'run' }],
+    note: 'display copies with the provenance mark (v3#94)' },
+  { file: 'scripts/workers/deepzoom-tile-pages.mjs', path: [{ block: '// The standing R2 storage budget' }],
+    note: 'deep-zoom tiles: every tile is a new object (v3#94)' },
+];
+
 const findings = [];
 
 // ── Check A: orchestrator phases that spend must be gated ──────────────────
@@ -241,12 +288,20 @@ lines.forEach((l, i) => {
 
 // Gemini spend markers inside the orchestrator.
 const SPEND_RE = /GEMINI_API_BASE\}\/models\/|submitCrossBookOcrBatches\(|submitOcrDirectly\(|submitImageExtractionBatch\(|submitCrossBookImageBatches\(|transliteratePage\(|dispatchTranslation/;
+/**
+ * `submitOcrDirectly(db, book, { cliOnly: true })` is the closed-dial Phase 2 pass (#1078): it places the CLI-lane hold
+ * or advances a finished book, and returns before every paid path (tests/unit/closed-dial-flow-1078.test.ts asserts the
+ * return sits above the first paid call). Such a call is not spend, so it does not make its block a spending phase.
+ * Any OTHER spend marker in the same block still does.
+ */
+const FREE_CALL_RE = /submitOcrDirectly\(\s*db,\s*book,\s*\{\s*cliOnly:\s*true\s*\}\s*\)/g;
+const spends = (body) => SPEND_RE.test(body.replace(FREE_CALL_RE, ''));
 
 for (let n = 0; n < phaseOpens.length; n++) {
   const { idx, cond, phase } = phaseOpens[n];
   const end = n + 1 < phaseOpens.length ? phaseOpens[n + 1].idx : lines.length;
   const body = lines.slice(idx, end).join('\n');
-  if (!SPEND_RE.test(body)) continue;
+  if (!spends(body)) continue;
   // Gated either in the condition, or by a guard variable computed in-body
   // (Phase 1.25 keeps its free screen running and gates only the paid call).
   const gatedInCond = /budgetAllowsDispatch/.test(cond);
@@ -310,6 +365,12 @@ function functionBody(src, name) {
   for (let j = open; j < src.length; j++) {
     if (src[j] === '{') depth++;
     else if (src[j] === '}' && --depth === 0) return src.slice(open, j + 1);
+  }
+  // The count never closed: a brace inside a string or regex in the body (rearchive-iiif-fullres.mjs
+  // main() tests `l.startsWith('{')`). A top-level function still ends at the first `}` in column 0.
+  if (m.index === 0 || src[m.index - 1] === '\n') {
+    const end = src.indexOf('\n}', open);
+    if (end >= 0) return src.slice(open, end + 2);
   }
   return null;
 }
@@ -375,7 +436,7 @@ if (!/isPaused\(/.test(shouldRunBody) || !/PHASE_PAUSE_KEY/.test(shouldRunBody))
 for (let n = 0; n < phaseOpens.length; n++) {
   const { idx, cond, phase } = phaseOpens[n];
   const end = n + 1 < phaseOpens.length ? phaseOpens[n + 1].idx : lines.length;
-  if (!SPEND_RE.test(lines.slice(idx, end).join('\n'))) continue;
+  if (!spends(lines.slice(idx, end).join('\n'))) continue;
   const phases = phase.split('/').map(Number);
   const key = PHASE_PAUSE_KEY[phases[0]];
   if (!key) {
@@ -406,7 +467,7 @@ const VOCAB_SITES = [
   '.claude/docs/pipeline-phases.md',
   '.claude/docs/pipeline.md',
   '.claude/docs/system-map.md',
-  'src/app/admin/system-map/page.tsx',
+  'src/app/admin/system-map/SystemMapFlow.tsx',
   'src/app/api/admin/emergency-stop/route.ts',
 ];
 for (const file of VOCAB_SITES) {
@@ -431,6 +492,37 @@ for (const file of VOCAB_SITES) {
 }
 if (!/validatePauseKeys\(/.test(read('src/app/api/admin/emergency-stop/route.ts'))) {
   findings.push({ kind: 'ROUTE_UNVALIDATED', what: 'src/app/api/admin/emergency-stop/route.ts', why: 'writes paused_phases without validatePauseKeys — it would accept a key no worker reads' });
+}
+
+// ── Check F: every bulk R2 image writer asks the storage ceiling on its write path (v3#178) ──
+for (const w of R2_CEILING_WRITERS) {
+  if (!fs.existsSync(path.join(ROOT, w.file))) {
+    findings.push({ kind: 'CEILING_WRITER_MISSING', what: w.file, why: 'listed in R2_CEILING_WRITERS but the file does not exist' });
+    continue;
+  }
+  const src = read(w.file);
+  for (const p of w.path) {
+    const body = p.fn ? functionBody(src, p.fn) : anchoredBlock(src, p.block);
+    const where = `${w.file} ${p.fn ? `${p.fn}()` : `block "${p.block}"`}`;
+    if (!body) {
+      findings.push({ kind: 'CEILING_PATH_MISSING', what: where, why: 'the write path named in R2_CEILING_WRITERS was not found' });
+    } else if (!/\bcheckR2Ceiling\(/.test(body)) {
+      findings.push({ kind: 'CEILING_UNCHECKED', what: where, why: `on the write path of an R2 image writer (${w.note}), but never calls checkR2Ceiling — it would keep writing past the approved storage total` });
+    }
+  }
+}
+// The reverse: a script that imports the helper is a ceiling reader, so it belongs on the list.
+const listedWriters = new Set(R2_CEILING_WRITERS.map((w) => w.file));
+for (const rel of fs.readdirSync(path.join(ROOT, 'scripts'), { recursive: true })) {
+  if (!/\.(mjs|ts|js|cjs)$/.test(rel) || /(^|\/)(node_modules|output)\//.test(rel)) continue;
+  const file = path.posix.join('scripts', rel.split(path.sep).join('/'));
+  if (file === R2_CEILING_LIB || listedWriters.has(file)) continue;
+  // A directory or a dangling symlink can carry a script's name; only a readable file is a script.
+  let src;
+  try { src = read(file); } catch { continue; }
+  if (/from\s+['"][^'"]*r2-storage-ceiling\.mjs['"]/.test(src) && /\bcheckR2Ceiling\b/.test(src)) {
+    findings.push({ kind: 'CEILING_READER_UNLISTED', what: file, why: 'imports checkR2Ceiling but is not in R2_CEILING_WRITERS — add it with its write path, so a later edit that drops the call fails here' });
+  }
 }
 
 // ── Check B: every unattended entry point is classified ────────────────────
@@ -468,13 +560,17 @@ for (const k of PAUSE_KEYS) {
   const phases = Object.entries(PHASE_PAUSE_KEY).filter(([, v]) => v === k).map(([ph]) => ph);
   console.log(`  ${k.padEnd(11)} ${[...lanes, ...(phases.length ? [`orchestrator phases ${phases.join(', ')}`] : [])].join('; ') || 'NO READER'}`);
 }
+console.log(`\nR2 image writers that ask the storage ceiling (${R2_CEILING_LIB}):`);
+for (const w of R2_CEILING_WRITERS) {
+  console.log(`  ${w.file} — ${w.path.map((p) => (p.fn ? `${p.fn}()` : 'top-level block')).join(', ')} — ${w.note}`);
+}
 console.log(`\nTraffic-driven routes outside the dial by construction: ${NOT_GATED_BY_DESIGN.length}`);
 console.log('  (spend scales with visitors and bots; the dial cannot see them)');
 for (const r of NOT_GATED_BY_DESIGN) console.log(`  [OPEN] ${r}`);
 
 console.log('');
 if (findings.length === 0) {
-  console.log('PASS — every spending orchestrator phase asks the dial, every spender asks its pause key on its spending path, and every schedule is classified.');
+  console.log('PASS — every spending orchestrator phase asks the dial, every spender asks its pause key on its spending path, every listed R2 image writer asks the storage ceiling, and every schedule is classified.');
 } else {
   console.log(`FAIL — ${findings.length} finding(s):\n`);
   for (const f of findings) console.log(`  ${f.kind}: ${f.what}\n    ${f.why}`);

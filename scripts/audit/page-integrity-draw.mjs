@@ -46,10 +46,11 @@ import { scriptsOfLanguage } from '../lib/stray-script.mjs';
 import { getPageSource, isUsableImageUrl } from '../lib/page-image-url.mjs';
 import { claudeBlocked, noteLimitHit } from '../lib/model-limits.mjs';
 import { getTranslationText } from '../lib/translation-text.mjs';
-import { ntfyPost } from '../lib/ntfy-send.mjs';
+import { ntfyPost, ntfyUrl } from '../lib/ntfy-send.mjs';
+import { claudeEnv } from '../lib/claude-cli-env.mjs';  // allowlist, not a strip (#636)
 
 export const ISSUE = 8040;
-const NTFY = process.env.PAGE_INTEGRITY_TOPIC || 'https://ntfy.sh/sourcelibrary-uptime';
+const NTFY = process.env.PAGE_INTEGRITY_TOPIC || ntfyUrl();
 const SERIES = 'scripts/eval/experiments/_series-monthly-page-integrity.md';
 const TEXT_HEAD = 4500, TEXT_TAIL = 1500;
 const WEEKLY_HEADROOM = 90; // a run this size stops short of the wall so the box's other jobs keep their week
@@ -216,8 +217,7 @@ async function writeFrameImage(frame, dir) {
 
 // ── the sealed call ──
 const USAGE_LIMIT = /usage limit|limit reached|hit your (?:usage )?limit|out of extra usage|rate.?limit|\b429\b|resets? (?:at )?\d/i;
-// `claude -p` prefers an API key over the subscription login, and node --env-file loads one: strip it (#6553).
-function claudeEnv() { const e = { ...process.env }; for (const k of Object.keys(e)) if (/^ANTHROPIC_|^CLAUDE_CODE_USE_|^OPENROUTER/.test(k)) delete e[k]; return e; }
+// The child env is an allowlist (scripts/lib/claude-cli-env.mjs): no API key (#6553), no production setting (#636).
 
 export function parseStream(out) {
   const reads = []; let result = null;

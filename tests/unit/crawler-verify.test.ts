@@ -104,11 +104,17 @@ describe('isTrustedBot', () => {
     expect(await isTrustedBot(req('Claude-User/1.0', anthropicIp))).toBe(true);
     expect(await isTrustedBot(req('Claude-SearchBot/1.0', anthropicIp))).toBe(true);
     expect(await isTrustedBot(req('OAI-SearchBot/1.4', oaiSearchIp))).toBe(true);
+    const perplexitySearchIp = RANGES['perplexity-search'].prefixes[0].split('/')[0];
+    const PERPLEXITYBOT = 'Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)';
+    expect(await isTrustedBot(req(PERPLEXITYBOT, perplexitySearchIp))).toBe(true);
     // The same names from anywhere else are forgeries.
     expect(await isTrustedBot(req('Claude-User/1.0', '198.51.100.7'))).toBe(false);
     expect(await isTrustedBot(req('OAI-SearchBot/1.4', '198.51.100.7'))).toBe(false);
-    // One operator's name on another's list proves nothing.
+    expect(await isTrustedBot(req(PERPLEXITYBOT, '198.51.100.7'))).toBe(false);
+    // One operator's name on another's list proves nothing, and neither does
+    // Perplexity's fetcher list for its crawler's name.
     expect(await isTrustedBot(req('OAI-SearchBot/1.4', anthropicIp))).toBe(false);
+    expect(await isTrustedBot(req(PERPLEXITYBOT, RANGES.perplexity.prefixes.find((p) => !RANGES['perplexity-search'].prefixes.includes(p))!.split('/')[0]))).toBe(false);
     expect(reverse).not.toHaveBeenCalled();
   });
 

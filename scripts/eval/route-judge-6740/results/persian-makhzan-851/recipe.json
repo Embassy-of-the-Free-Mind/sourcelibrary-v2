@@ -1,0 +1,29 @@
+{
+ "question": "route",
+ "issue": 851,
+ "stage": "ocr",
+ "languages": [
+  "fa"
+ ],
+ "baseline": "two-read",
+ "arms": [
+  "two-read",
+  "makhzan",
+  "makhzan>opus"
+ ],
+ "batch": {
+  "pages_per_call": 1,
+  "tested": null
+ },
+ "noise_floor": {
+  "repeat_kind": "repeat",
+  "from": null
+ },
+ "feeds": "route",
+ "router_evidence": [
+  "persian-print",
+  "persian-manuscript"
+ ],
+ "waive": {},
+ "design": "Third #851 cell test on the SAME draw as tests 1 and 2 (print 23 lithograph + 7 typeset; manuscript 17 Panjab IA, 6 Vatican, 7 Manchester; one page per book; the same image bytes). Baseline two-read = test 2's leader, carried over (same item ids; verdicts reused, not rerun). makhzan = a Qwen2.5-VL-7B LoRA line reader trained on OpenITI MAKHZAN (CC BY-NC-SA 4.0; Persian manuscript lines x2 + Arabic, Ottoman, Urdu, Malay; Gulistan dropped for leakage), on kraken 7.1.1 blla lines, page = reads joined in kraken order, no tags. makhzan>opus = that page text as a draft, corrected by Opus via sealed claude -p (page + 4 strips, live OCR prompt + test 2's Persian slot + the #6561 draft block worded for lines). Judges as before: Opus via claude -p, blind, one output a call, image attached; Gemini 3.8 Flash-low via agy on every item. Preregistered: scripts/eval/experiments/2026-11-25-persian-makhzan-prereg-851.md."
+}

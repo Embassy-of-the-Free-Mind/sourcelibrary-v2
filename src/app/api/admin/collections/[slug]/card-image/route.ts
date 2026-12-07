@@ -4,6 +4,7 @@ import { getDb } from '@/lib/mongodb';
 import { withAuth } from '@/lib/auth-helpers';
 import { toGalleryCardUrl } from '@/lib/utils';
 import { readCardFraming, DEFAULT_CARD_FRAMING } from '@/lib/collection-card-image';
+import { withMasterFence } from '@/lib/master-fence';
 
 /**
  * The cover a collection shows on its cards (search, the collections index,
@@ -57,7 +58,7 @@ export const GET = withAuth(async (_req: NextRequest, _session: Session, context
 
 async function exists(url: string): Promise<boolean> {
   try {
-    const r = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(4000) });
+    const r = await fetch(url, withMasterFence(url, { method: 'HEAD', signal: AbortSignal.timeout(4000) })); // (#1664)
     return r.ok;
   } catch {
     return false;

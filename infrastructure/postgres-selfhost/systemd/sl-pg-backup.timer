@@ -1,0 +1,10 @@
+[Unit]
+Description=pgBackRest backup, daily 02:40 UTC (v3 #632)
+
+[Timer]
+OnCalendar=*-*-* 02:40:00 UTC
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

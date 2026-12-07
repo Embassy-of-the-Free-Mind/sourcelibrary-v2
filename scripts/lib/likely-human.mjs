@@ -37,6 +37,13 @@ export const PHONE_UA = 'Mobile|Android|iPhone|iPad';
 export const DEEP_PAGES = 3;
 
 /**
+ * Our crawler pattern over user agents: what the dashboard has called "human"
+ * page views is the stored rows minus this. Moved here from snapshot-metrics.mjs
+ * so the standard metrics (scripts/lib/standard-metrics.mjs) apply the same one.
+ */
+export const CRAWLER_UA = /(bot|crawler|spider|preview|monitor|uptime|wget|curl|python-requests|libwww|http-client|headless|chrome-lighthouse|MCP)/i;
+
+/**
  * User agents of our own tools: the search probe, the eval harness and bare
  * Node scripts. They are not bots by the crawler pattern and not readers.
  * (`sl-search-probe/1` wrote 49,671 of 176,378 "human" searches in 30 days, #48.)
@@ -104,10 +111,10 @@ export function mergeDaily(stored, fresh, { keepDays, now = Date.now() }) {
   return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
 }
 
-/** Distinct fingerprints over the whole window (a 30-day window is the monthly figure). */
-export async function likelyHumanTotal(pageviews, { from, match = {} }) {
+/** Distinct fingerprints over the whole window (a 30-day window is the monthly figure). `to` is optional (default: now). */
+export async function likelyHumanTotal(pageviews, { from, to, match = {} }) {
   const [r] = await pageviews.aggregate([
-    { $match: { timestamp: { $gt: from }, ...match } },
+    { $match: { timestamp: { $gt: from, ...(to ? { $lt: to } : {}) }, ...match } },
     { $group: { _id: fingerprint, ...fingerprintSignals } },
     { $group: { _id: null, ...tally } },
   ], { allowDiskUse: true }).toArray();

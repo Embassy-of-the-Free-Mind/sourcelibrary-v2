@@ -34,6 +34,7 @@ import { markDisplay } from './workers/lib/display-image.mjs';
 import { withdrawPageVectors } from './lib/withdraw-page-vectors.mjs';
 import { gatedImageCall, firstJson } from './lib/agy-cli.mjs';
 import { assertBookScopedKey } from './lib/r2-key.mjs';
+import { AGY_BULK_MODEL } from './lib/agy-bulk-model.mjs';
 
 const args = process.argv.slice(2);
 const arg = (n) => args.find(a => a.startsWith(`--${n}=`))?.split('=').slice(1).join('=');
@@ -46,7 +47,7 @@ const OUT_DIR = arg('out') || 'scripts/output/split-pecha';
 const PAGES = arg('pages') ? arg('pages').split('-').map(Number) : null; // inclusive page_number range
 if (!DRY_RUN && !PLAN) { console.error('Refusing to apply without --plan=<reviewed plan.json>. Run --dry-run first and check the sheets.'); process.exit(1); }
 if (!DRY_RUN && ALL) { console.error('--all is dry-run only; apply one book at a time with its reviewed --plan.'); process.exit(1); }
-const BBOX_MODEL = 'gemini-3.8-flash-low';
+const BBOX_MODEL = AGY_BULK_MODEL;
 const FAILURE_ABORT_PCT = 0.2;
 const MIN_LEAF_FRAC = 0.12;   // a leaf must be ≥12% of image height (reject slivers)
 

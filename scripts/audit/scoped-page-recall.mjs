@@ -44,7 +44,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import pg from 'pg';
+import { newPgClient } from '../lib/pg-client.mjs';
 import { MongoClient } from 'mongodb';
 
 const args = process.argv.slice(2);
@@ -108,7 +108,7 @@ const ids = (await db.collection('books')
 await m.close();
 const idSet = new Set(ids);
 
-const c = new pg.Client({ connectionString: process.env.SUPABASE_DB_URL });
+const c = newPgClient();
 await c.connect();
 await c.query('BEGIN');
 await c.query("SET LOCAL statement_timeout = '180s'");

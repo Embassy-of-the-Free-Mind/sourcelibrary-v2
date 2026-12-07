@@ -42,6 +42,8 @@
 
 import { MongoClient } from 'mongodb';
 import { loadLaneTable } from '../catalog-coverage/archive-lanes.mjs';
+import { ntfyFetch, ntfyUrl } from '../lib/ntfy-send.mjs';
+import { listMovedUnits, movedVerdict, masterKeyOfUrl, readMaster, isMasterUnreadable } from '../lib/master-read.mjs';
 import {
   measureByProvider, laneOfProvider, laneRates, quietLanes, alarmTransition, SNAPSHOT_TYPE, ALARM_ID, QUIET_HOURS,
   archivedBooksTotal, ARCHIVED_BOOKS_TARGET,
@@ -49,6 +51,7 @@ import {
 import {
   classifyPageRecord,
   classifyPagePreservation,
+  jpegDims,
   RecordState,
   PreservationState,
   emptyRecordTally,
@@ -172,11 +175,24 @@ async function main() {
     // in 48 hours during August 2026. An audit must never be the thing that
     // costs us access to the corpus it is auditing — so it runs slowly and
     // small rather than concurrently. ~1.5 req/s across all hosts combined.
+    // Masters recorded as moved off R2 (#1637) are measured from the store that holds them; one in no store is
+    // reported (and paged by r2-coverage-snapshot and master-read's readers).
+    let movedUnits = null;
+    try { movedUnits = await listMovedUnits(); } catch (e) { console.log(`  moved-masters list failed: ${e.message} — moved masters read as unknown`); }
+    const storedMiss = movedUnits?.size ? async (url) => {
+      const key = masterKeyOfUrl(url);
+      const v = key && await movedVerdict(key, { movedUnits });
+      if (!v) return null;
+      if (!v.store) return { absent: true, key };
+      try { return { dims: jpegDims((await readMaster(key, { skipR2: 'absent (404)' })).bytes), store: v.store }; } catch (e) { if (isMasterUnreadable(e)) return { absent: true, key }; throw e; }
+    } : undefined;
     const results = [];
     for (const d of picks) {
-      results.push(await classifyPagePreservation(d).catch(() => ({ state: PreservationState.UNKNOWN, reason: 'threw' })));
+      results.push(await classifyPagePreservation(d, { storedMiss }).catch(() => ({ state: PreservationState.UNKNOWN, reason: 'threw' })));
       await new Promise(r => setTimeout(r, 650));
     }
+    const movedHeld = results.filter((r) => r.moved).length;
+    const movedAbsent = results.filter((r) => r.reason === 'moved-absent');
     for (const r of results) {
       preservation[r.state]++;
       if (r.reason) reasons[r.reason] = (reasons[r.reason] || 0) + 1;
@@ -192,6 +208,8 @@ async function main() {
       console.log(`  mean stored/native width ratio: ${ratioN ? (ratioSum / ratioN).toFixed(3) : '—'}`);
       console.log(`  -> pages below master are #3186 debt: they serve, and cannot be regenerated larger.`);
     }
+    console.log(`  moved off R2 (#1637): ${movedUnits ? `${movedHeld} measured from the Storage Box or e2, ${movedAbsent.length} in NO store` : 'unknown (no R2 connection)'}`);
+    if (movedAbsent.length) console.log(`  MOVED MASTERS IN NO STORE: ${movedAbsent.map((r) => r.key).join(', ')}`);
     if (Object.keys(reasons).length) {
       console.log(`  unknown/skip reasons: ${Object.entries(reasons).map(([k, v]) => `${k}=${v}`).join(' ')}`);
     }
@@ -261,7 +279,8 @@ async function progress(db) {
   }
   const snaps = await reports.find({ type: SNAPSHOT_TYPE, at: { $gte: new Date(now.getTime() - 30 * 3600e3) } }).sort({ at: 1 }).toArray();
   if (snaps.length === 0) { console.log('no archive-progress snapshots yet — run with --record'); return; }
-  const rates = laneRates(snaps, laneOf, { now });
+  const liveOnly = table.live_only === true;
+  const rates = laneRates(snaps, laneOf, { now, liveOnly });
   const first = snaps[0], last = snaps[snaps.length - 1];
   console.log(`archive progress per lane — ${snaps.length} snapshots, ${first.at.toISOString().slice(0, 16)} → ${last.at.toISOString().slice(0, 16)} UTC`);
   if (first.r2 && last.r2) console.log(`R2 bucket: ${(last.r2.bytes / 1e12).toFixed(3)} TB (+${((last.r2.bytes - first.r2.bytes) / 1e9).toFixed(1)} GB over the window)`);
@@ -273,19 +292,20 @@ async function progress(db) {
     const out = Object.values(last.by_provider).reduce((s, r) => ({ books: s.books + (r.catalogue_only_books || 0), pages: s.pages + (r.catalogue_only_pages || 0) }), { books: 0, pages: 0 });
     console.log(`catalogue-only, not copied until wanted: ${num(out.books)} books, ${num(out.pages)} pages (not in "remaining")`);
   }
-  console.log('  lane                     pages/day   +24h(span h)   +6h   remaining    finish      books (lazy)');
-  const rows = Object.entries(rates).filter(([, r]) => r.remaining > 0 || r.added_24h > 0).sort((a, b) => b[1].remaining - a[1].remaining);
+  if (liveOnly) console.log('lanes draw VISIBLE books only (archive-lanes.json live_only, #58): "owed" is visible pages, "remaining" all in-scope pages');
+  console.log('  lane                     pages/day   +24h(span h)   +6h        owed   remaining    finish      books (lazy)');
+  const rows = Object.entries(rates).filter(([, r]) => r.remaining > 0 || r.added_24h > 0).sort((a, b) => b[1].owed - a[1].owed || b[1].remaining - a[1].remaining);
   for (const [lane, r] of rows) {
-    console.log(`  ${lane.padEnd(24)} ${String(r.per_day ?? '—').padStart(9)}   ${String(r.added_24h).padStart(7)} (${String(r.span_24h).padStart(4)})  ${String(r.added_6h).padStart(6)}  ${num(r.remaining).padStart(10)}    ${(r.finish ?? '—').padEnd(10)}  ${num(r.books)} (${num(r.lazy_books)})`);
+    console.log(`  ${lane.padEnd(24)} ${String(r.per_day ?? '—').padStart(9)}   ${String(r.added_24h).padStart(7)} (${String(r.span_24h).padStart(4)})  ${String(r.added_6h).padStart(6)}  ${num(r.owed).padStart(10)}  ${num(r.remaining).padStart(10)}    ${(r.finish ?? '—').padEnd(10)}  ${num(r.books)} (${num(r.lazy_books)})`);
   }
   if (has('--json')) console.log(JSON.stringify({ at: last.at, rates }, null, 0));
   if (!has('--alert')) return;
   const quiet = quietLanes(rates, table.lanes);
   const prev = await reports.findOne({ _id: ALARM_ID });
   const t = alarmTransition(prev?.alarmed, quiet);
-  const topic = process.env.ARCHIVE_PROGRESS_TOPIC || 'https://ntfy.sh/sourcelibrary-uptime';
+  const topic = process.env.ARCHIVE_PROGRESS_TOPIC || ntfyUrl();
   const page = async (title, body, priority) => {
-    const res = await fetch(topic, { method: 'POST', headers: { Title: title, Priority: priority, Tags: 'card_file_box' }, body, signal: AbortSignal.timeout(15_000) });
+    const res = await ntfyFetch(topic, { method: 'POST', headers: { Title: title, Priority: priority, Tags: 'card_file_box' }, body, signal: AbortSignal.timeout(15_000) });
     if (!res.ok) throw new Error(`ntfy HTTP ${res.status}`);
   };
   try {

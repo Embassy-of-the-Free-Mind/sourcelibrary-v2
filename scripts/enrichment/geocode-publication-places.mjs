@@ -528,9 +528,13 @@ function addTo(byGeo, geo, id) {
 
 async function laneUstc(db, resolver, placed) {
   const books = await db.collection('books').find(
-    { ...UNPLACED, ustc_id: { $exists: true, $nin: [null, ''] } }, { projection: { id: 1, ustc_id: 1 } },
+    // Only a number verified as this printing (#1804): an `unverified` one can be another printing in
+    // another city, and this lane writes its place at confidence 'high'.
+    { ...UNPLACED, ustc_id: { $exists: true, $nin: [null, ''] }, 'edition_external_ids.ustc_scope': 'edition' },
+    { projection: { id: 1, ustc_id: 1, 'edition_external_ids.ustc': 1 } },
   ).toArray();
-  const todo = books.filter((b) => !placed.has(b.id)).slice(0, LIMIT || undefined);
+  const todo = books.filter((b) => !placed.has(b.id) && String(b.edition_external_ids?.ustc ?? '') === String(b.ustc_id))
+    .slice(0, LIMIT || undefined);
   const rows = await db.collection('catalog_coverage').find(
     { ustc_id: { $in: todo.map((b) => Number(b.ustc_id)).filter(Number.isFinite) } }, { projection: { ustc_id: 1, place: 1 } },
   ).toArray();

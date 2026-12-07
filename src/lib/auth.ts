@@ -17,6 +17,11 @@ import { membershipState } from './membership-status';
 import { recordAuthEvent } from './auth-events';
 import { resolvePostSignInRedirect } from './auth-redirect';
 import { SITE_TERMS_VERSION } from './api-terms-version';
+import { headers } from 'next/headers';
+import { trustedClientIp } from './client-ip';
+import { codeForEmail, deleteSigninCode, signinCodeMode } from './signin-code';
+import { signinEmailHtml, SIGNIN_EMAIL_SUBJECT } from './signin-email';
+import { inboxAccountState, newAccountAllowedForIp } from './signup-guard';
 
 const dbName = process.env.MONGODB_DB || 'bookstore';
 
@@ -103,34 +108,15 @@ if (process.env.RESEND_API_KEY) {
           // rather than failing the whole sign-in.
         }
         const linkUrl = confirmUrl;
+        // A six-digit code for the same sign-in, typed where the reader asked
+        // (#1757). Null with SIGNIN_CODE_MODE off (the default), for an account
+        // above reader, and on any failure: then the email is exactly as before.
+        const code = await codeForEmail(async () => (await clientPromise).db(dbName), email, url);
         await resend.emails.send({
           from: process.env.EMAIL_FROM || 'Source Library <noreply@sourcelibrary.org>',
           to: email,
-          subject: 'Sign in to Source Library',
-          html: `
-            <div style="font-family: Georgia, 'Times New Roman', serif; max-width: 520px; margin: 0 auto; padding: 40px 24px; color: #1a1612;">
-              <div style="text-align: center; margin-bottom: 32px;">
-                <img src="https://sourcelibrary.org/brand/svg/icon-only--black-on-white.svg" alt="Source Library" width="48" height="48" style="margin-bottom: 16px; border-radius: 50%; border: 1px solid #e7ddcc;" />
-                <h1 style="font-size: 24px; font-weight: 500; margin: 0 0 8px; letter-spacing: -0.01em;">Sign in to Source Library</h1>
-                <p style="color: #6b6560; font-size: 15px; line-height: 1.6; margin: 0;">
-                  Click the button below to access the collection.
-                </p>
-              </div>
-              <div style="text-align: center; margin: 32px 0;">
-                <a href="${linkUrl}" style="display: inline-block; padding: 14px 40px; background: #9e4a3a; color: #ffffff; text-decoration: none; border-radius: 8px; font-size: 16px; font-family: -apple-system, sans-serif;">
-                  Sign In
-                </a>
-              </div>
-              <div style="border-top: 1px solid #e8e4dc; padding-top: 24px; text-align: center;">
-                <p style="color: #8a8480; font-size: 12px; line-height: 1.6; margin: 0;">
-                  If you didn&rsquo;t request this email, you can safely ignore it.
-                  This link expires in 24 hours.
-                  <br /><br />
-                  <a href="https://sourcelibrary.org" style="color: #8a8480;">sourcelibrary.org</a>
-                </p>
-              </div>
-            </div>
-          `,
+          subject: SIGNIN_EMAIL_SUBJECT,
+          html: signinEmailHtml(linkUrl, code),
         });
         // Record the SEND, not just the eventual sign-in. A `magic_link_sent`
         // with no matching `signin` is the signature of a broken magic-link
@@ -164,6 +150,8 @@ if (process.env.RESEND_API_KEY) {
 const SHARE_SUBDOMAIN_COOKIE = process.env.VERCEL_ENV === 'production';
 const SECURE_COOKIE = process.env.NODE_ENV === 'production';
 const SHARED_COOKIE_DOMAIN = '.sourcelibrary.org';
+/** The same scope for the signed-out marker (src/lib/auth-marker.ts, #1802), so the two cannot drift. */
+export const SESSION_COOKIE_SCOPE = { shared: SHARE_SUBDOMAIN_COOKIE, secure: SECURE_COOKIE };
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   providers,
@@ -268,6 +256,11 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           isNewUser,
           headers: await safeHeaders(),
         });
+        // A pressed button spends the link, so the code in the same email must
+        // stop working too (#1757). Nothing to do with the flag off.
+        if (account?.provider === 'nodemailer' && signinCodeMode() !== 'off') {
+          await deleteSigninCode(db, user.email).catch(() => {});
+        }
       } catch (error) {
         console.error('[auth] Failed to stamp lastLogin:', error);
       }
@@ -283,30 +276,38 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       return resolvePostSignInRedirect(url, baseUrl);
     },
     // Enforce signup restrictions based on tenant allowSignup setting
-    async signIn({ user, account }) {
+    async signIn({ user, email: emailStep }) {
       if (!user?.email) return true;
 
       const email = user.email.toLowerCase();
-      
+
       try {
         const client = await clientPromise;
         const db = client.db(dbName);
 
-        // Check if this is a new user (only during initial sign-in)
-        // If we have an `account` object, it's a new OAuth sign-in
-        const isNewOAuthUser = !!account && account.type !== 'email';
-        
-        // For email provider, check if user already exists
-        let isNewEmailUser = false;
-        if (!isNewOAuthUser && account?.provider === 'email') {
-          const existingUser = await db.collection('users').findOne({ email });
-          isNewEmailUser = !existingUser;
+        // An existing account signs in exactly as before, whatever the provider.
+        const existingUser = await db.collection('users').findOne({ email }, { projection: { _id: 1 } });
+        if (existingUser) return true;
+
+        // A NEW account (#1470, door 5): refuse a second account for the same
+        // inbox under another spelling, and cap new accounts per network a day.
+        // The magic-link path runs this callback twice: once to send the link
+        // (verificationRequest) and once when it is clicked; the per-network
+        // count is taken only on the step that creates the account.
+        // An account stored with capitals in its address is still this reader's own.
+        const inbox = await inboxAccountState(db, email);
+        if (inbox === 'own') return true;
+        if (inbox === 'other') {
+          console.warn('[auth] new account refused: InboxAlreadyUsed');
+          return '/auth/error?error=InboxAlreadyUsed';
         }
-
-        const isNewUser = isNewOAuthUser || isNewEmailUser;
-
-        // If user exists, allow sign-in (they're logging in)
-        if (!isNewUser) return true;
+        if (!emailStep?.verificationRequest) {
+          const ip = trustedClientIp(await headers());
+          if (!(await newAccountAllowedForIp(ip))) {
+            console.warn('[auth] new account refused: TooManyAccounts');
+            return '/auth/error?error=TooManyAccounts';
+          }
+        }
 
         // If it's a new user attempting to sign up, check tenant restrictions
         // Try to determine which tenant they're accessing

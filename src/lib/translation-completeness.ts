@@ -184,3 +184,30 @@ export function translationVerdict(book: TranslationStateSource | null | undefin
   if (rung === 'readable') return 'translated';
   return isReadableInEnglish(book) ? 'english_original' : 'none';
 }
+
+/**
+ * What a reader will get from a book, read off the stored rung alone (#1777): the
+ * line a search row shows under the title so a reader knows before the click
+ * whether a book is English, the original text, or page images.
+ *   - `complete` / `translated` the verdict above; English to read now
+ *   - `in_english`              an English original a reader can read as printed
+ *                               (at any readable rung, as `CollectionBookCard` does:
+ *                               its "translation" is a copy, never a count to show)
+ *   - `english_transcribing`    an English original whose text is still being transcribed
+ *   - `original`                text in the original language, little or no English
+ *   - `scans`                   page images only (`no_text`)
+ *   - `null`                    unstamped, or a picture record (`no_pages`): say nothing new
+ * This never computes a rung; it names the one {@link translationVerdict} reads.
+ */
+export type ReadsAs = 'complete' | 'translated' | 'in_english' | 'english_transcribing' | 'original' | 'scans';
+
+export function readsAs(book: TranslationStateSource | null | undefined): ReadsAs | null {
+  const rung = storedRung(book);
+  if (rung === null || rung === 'no_pages') return null;
+  if (rung === 'no_text') return 'scans';
+  const englishOriginal = !!book?.translation_state?.english_original;
+  if (englishOriginal) return rung === 'transcribing' ? 'english_transcribing' : 'in_english';
+  const verdict = translationVerdict(book);
+  if (verdict === 'complete' || verdict === 'translated') return verdict;
+  return 'original';
+}

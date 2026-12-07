@@ -1,0 +1,89 @@
+verify-v2: 88 works with a newly screened record
+verify-v2 ZH0017: not_translated   27s
+verify-v2 ZH0321: not_translated   41s
+verify-v2 ZH0587: translated excerpt article 49s
+verify-v2 ZH0377: not_translated null null 54s
+verify-v2 ZH0033: not_translated   34s
+verify-v2 ZH0963: uncertain   65s
+verify-v2 ZH0624: not_translated   17s
+verify-v2 ZH0805: not_translated   27s
+verify-v2 ZH1000: not_translated   24s
+verify-v2 ZH0357: translated complete book 38s
+verify-v2 ZH0814: not_translated   36s
+verify-v2 ZH0428: not_translated   46s
+verify-v2 ZH0248: not_translated   30s
+verify-v2 ZH0232: not_translated   39s
+verify-v2 ZH0233: not_translated   21s
+verify-v2 ZH0398: translated excerpt book 57s
+verify-v2 ZH0011: translated complete book 23s
+verify-v2 ZH0077: not_translated   49s
+verify-v2 ZH0473: translated excerpt article 37s
+verify-v2 ZH0763: not_translated   35s
+verify-v2 ZH0979: translated complete book 41s
+verify-v2 ZH0868: not_translated   39s
+verify-v2 ZH0103: not_translated   186s
+verify-v2 ZH0739: translated complete book 43s
+verify-v2 ZH0175: not_translated null null 184s
+verify-v2 ZH0741: translated complete book 35s
+verify-v2 ZH0476: translated complete book 33s
+verify-v2 ZH0085: translated complete book 30s
+verify-v2 ZH0766: not_translated   26s
+verify-v2 ZH0174: uncertain   25s
+verify-v2 ZH0443: translated complete book 39s
+verify-v2 ZH0998: not_translated   26s
+verify-v2 ZH0789: not_translated   45s
+verify-v2 ZH0207: translated complete book 38s
+verify-v2 ZH0347: not_translated   33s
+verify-v2 ZH0545: not_translated   34s
+verify-v2 ZH0219: not_translated   29s
+verify-v2 ZH0811: uncertain   40s
+verify-v2 ZH0467: uncertain excerpt book 71s
+verify-v2 ZH0148: translated complete book 50s
+verify-v2 ZH0068: not_translated   121s
+verify-v2 ZH0494: not_translated   190s
+verify-v2 ZH0421: not_translated   49s
+verify-v2 ZH0914: not_translated   34s
+verify-v2 ZH0535: not_translated   50s
+verify-v2 ZH0112: not_translated   162s
+verify-v2 ZH0720: not_translated   158s
+verify-v2 ZH0609: translated substantial book 35s
+verify-v2 ZH0020: not_translated   36s
+verify-v2 ZH0605: translated complete book 25s
+verify-v2 ZH0468: not_translated   194s
+verify-v2 ZH0023: translated complete book 41s
+verify-v2 ZH0997: translated excerpt book 26s
+verify-v2 ZH0326: not_translated   34s
+verify-v2 ZH0501: not_translated   37s
+verify-v2 ZH0753: not_translated   34s
+verify-v2 ZH0576: not_translated   18s
+verify-v2 ZH0446: not_translated   157s
+verify-v2 ZH0450: uncertain   67s
+verify-v2 ZH0806: translated complete book 47s
+verify-v2 ZH0290: translated complete book 27s
+verify-v2 ZH0544: not_translated   18s
+verify-v2 ZH0246: not_translated   19s
+verify-v2 ZH0502: not_translated   196s
+verify-v2 ZH0173: not_translated   81s
+verify-v2 ZH0045: not_translated   172s
+verify-v2 ZH0117: not_translated   50s
+verify-v2 ZH0493: not_translated   37s
+verify-v2 ZH0663: not_translated   27s
+verify-v2 ZH0525: translated complete book 27s
+verify-v2 ZH0748: not_translated   24s
+verify-v2 ZH0819: not_translated   27s
+verify-v2 ZH0977: not_translated   294s
+verify-v2 ZH0315: not_translated   24s
+verify-v2 ZH0210: translated complete book 90s
+verify-v2 ZH0845: not_translated   63s
+verify-v2 ZH0513: uncertain   36s
+verify-v2 ZH0903: translated complete book 44s
+verify-v2 ZH0892: not_translated   45s
+verify-v2 ZH0181: not_translated   32s
+verify-v2 ZH0418: not_translated   29s
+verify-v2 ZH0278: not_translated   71s
+verify-v2 ZH0860: translated complete book 27s
+verify-v2 ZH0817: not_translated   31s
+verify-v2 ZH0552: not_translated   51s
+verify-v2 ZH0593: uncertain excerpt article 216s
+verify-v2 ZH0653: translated complete article 59s
+verify-v2 ZH0915: not_translated   186s

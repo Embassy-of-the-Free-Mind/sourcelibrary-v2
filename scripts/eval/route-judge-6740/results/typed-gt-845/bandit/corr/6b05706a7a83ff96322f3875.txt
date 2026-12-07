@@ -1,0 +1,17 @@
+<scan-quality>good</scan-quality>
+<language>Literary Chinese (hanmun)</language>
+<script>printed</script>
+<page-type>text</page-type>
+<warning>One character in column 3 (after 以) is blotted to a dark square and is read as 圖 with uncertainty. The character read as 甘 in column 8 is partly ambiguous. Faint reddish stains in the lower left are not legible text. The fold strip at the left edge is cut off and illegible.</warning>
+而附勢𠔃紛變化其難推全純愚以靖處𠔃將與彼而
+異宜欲奔走以及事𠔃顧初心而自非朝騁騖乎書林
+𠔃夕翺翔乎藝苑諒却步以<unclear>圖</unclear>前𠔃不浸近而逾逺哀
+白日之不與吾謀𠔃至今十年其猶初豈不登名於一
+科𠔃曾不補其遺餘進旣不獲其志願𠔃退將遁而窮
+居排國門而東出𠔃慨余行之舒舒時憑高以廻顧𠔃
+涕泣下之交如戾洛師而悵望𠔃聊浮遊以躊躇假大
+龜以視兆𠔃求幽貞之所廬甘潜伏以老死𠔃不顯著
+其名譽非夫子之洵美𠔃吾何爲乎浚之都小人之懷
+惠𠔃猶知歟其至愚固余異於牛馬𠔃寧止乎飲水而
+求芻伏門下之黙黙𠔃竟歲年以康娛時乗間以獲進
+<vocab>兮, 書林, 藝苑, 洛師, 龜, 兆, 幽貞, 夫子, 浚之都, 牛馬, 門下, 康娛</vocab>

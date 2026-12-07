@@ -1,0 +1,8 @@
+[Unit]
+Description=Guard for the first copy from Supabase (v3 #969): stops the subscription on a loop, 170 GB or low disk
+After=postgresql@17-main.service network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/sl-postgres/src/postgres-selfhost/live-copy/guard.sh
+TimeoutStartSec=5min

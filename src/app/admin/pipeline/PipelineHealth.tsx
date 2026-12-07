@@ -238,7 +238,8 @@ export default function PipelineDashboard({ nextStep }: { nextStep?: React.React
             <StatCard
               label="Pipeline Queue"
               value={inFlightCount.toLocaleString('en-US')}
-              sub={`${completedCount.toLocaleString('en-US')} complete`}
+              // pipeline_auto.status 'complete': the orchestrator's legacy status, not the reader state Complete (v3#461).
+              sub={`${completedCount.toLocaleString('en-US')} at orchestrator status complete (legacy)`}
               icon={<BookOpen className="w-4 h-4" />}
               color="var(--accent-violet)"
             />
@@ -319,7 +320,7 @@ export default function PipelineDashboard({ nextStep }: { nextStep?: React.React
               {/* Terminal: complete */}
               <div className="flex items-center gap-3 pt-2 mt-2 border-t" style={{ borderColor: 'var(--border-light)' }}>
                 <span className="text-xs w-40 text-right" style={{ color: 'var(--accent-sage)' }}>
-                  <CheckCircle className="w-3 h-3 inline mr-1" />complete
+                  <CheckCircle className="w-3 h-3 inline mr-1" />complete (legacy status)
                 </span>
                 <span className="text-sm tabular-nums" style={{ color: 'var(--accent-sage)' }}>
                   {completedCount.toLocaleString('en-US')}
@@ -633,7 +634,9 @@ function EnrichmentCoverageSection({ cov }: { cov: EnrichmentCoverage }) {
     { label: 'Image extraction', count: cov.imageExtraction },
     { label: 'Faceted tags', count: cov.facetedTags },
     { label: 'Author entity linking', count: cov.authorEntity },
-    { label: 'Pipeline complete', count: cov.pipelineComplete },
+    // pipeline_auto.status 'complete', a legacy orchestrator status. Finished books are the reader state Complete,
+    // on the whole line above (v3#461).
+    { label: 'Orchestrator status complete (legacy)', count: cov.pipelineComplete },
   ];
   return (
     <Section title={`Enrichment coverage (${cov.total.toLocaleString('en-US')} books with pages · ${cov.galleryImages.toLocaleString('en-US')} gallery images)`}>

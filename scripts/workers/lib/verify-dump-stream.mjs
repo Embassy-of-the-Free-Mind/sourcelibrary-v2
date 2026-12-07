@@ -35,11 +35,24 @@ const mode = process.argv[2];
 const ei = process.argv.indexOf('--expect');
 const expect = ei > -1 ? JSON.parse(readFileSync(process.argv[ei + 1], 'utf8')) : null;
 
+/**
+ * Lease collections: every document lives minutes (a TTL on a short `until`/`expireAt`), so the
+ * count swings between the estimate and the dump and EMPTY is a normal state. The 2026-11-23
+ * rehearsal failed on `book_claims: expected ~63, dump has 0` (30-minute work leases, 37 a few
+ * hours later). They must still be IN the dump (an absent collection still fails); only their
+ * row counts are not judged. Add a collection here only if its documents expire within hours.
+ */
+const LEASE_COLLECTIONS = new Set([
+  'book_claims', // scripts/lib/book-claims.mjs — 30-min leases, TTL on `until`
+  'rate_limits', // ensure-indexes.mjs — TTL on `expireAt`
+]);
+
 function judge(counts, extra) {
   const problems = [];
   if (expect) {
     for (const [name, est] of Object.entries(expect)) {
       const got = counts[name];
+      if (LEASE_COLLECTIONS.has(name) && got !== undefined) continue;
       if (est > 0 && !got) problems.push(`${name}: expected ~${est}, dump has ${got ?? 'nothing'}`);
       else if (est >= 100 && got < est * 0.5) problems.push(`${name}: expected ~${est}, dump has only ${got}`);
     }

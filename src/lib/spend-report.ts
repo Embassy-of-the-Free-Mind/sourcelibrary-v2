@@ -225,6 +225,116 @@ export async function getLatestPaidVsGot(): Promise<PaidVsGotDoc | null> {
   }
 }
 
+/** The weekly cost-per-book and runway row (v3 #1577), written by scripts/maintenance/pipeline-runway.mjs --apply. */
+export const RUNWAY_TYPE = 'pipeline-runway';
+export interface RunwayPlan {
+  calls: number; tokens: number; rows: number; units: number;
+  usd_week: number | null; pages_per_call: number | null; per_1k_units_usd: number | null;
+}
+export interface RunwayLine {
+  key: string; stage: string | null; side: 'ocr' | 'translation' | 'book' | 'outside'; label: string;
+  counted: boolean; calls: number; tokens: number; measured_share: number | null;
+  usd_week: number | null; account_weeks: number | null; per_1k_base_usd: number | null; base: string | null;
+  units: Record<string, number>; by_plan: Record<string, RunwayPlan>; unpriced_tokens: number; not_counted_why: string | null;
+}
+export interface RunwayWork {
+  books: number; pages: number; ocr_pages: number; translate_pages: number; usd: number | null; account_weeks: number | null;
+  weeks_at_pools?: number | null; weeks_at_page_pace_ocr?: number | null; weeks_at_page_pace_translation?: number | null;
+}
+export interface RunwayDoc {
+  _id: string;
+  generated_at: Date | string;
+  window: { since: string; until: string; days: number };
+  complete: boolean;
+  missing_boxes: string[];
+  prices: {
+    fee_week_usd: number; fee_source: string;
+    agy: { share_per_mtok: number; usd_per_mtok: number | null; status: string; window: string; n: string; source: string };
+    claude: { list_usd_per_account_week: { mid: number; lo: number; hi: number; status?: string } | null; source: string };
+  };
+  coverage: { box: string; days_with_rows: number; days_missing: string[]; newest_run: string | null }[];
+  base: { first_read_pages: number; translated_pages: number; source: string };
+  lines: RunwayLine[];
+  headline: {
+    ocr_per_1k_usd: number | null; book_overhead_per_1k_usd: number | null; translation_per_1k_usd: number | null;
+    one_pass_per_1k_non_english_usd: number | null; one_pass_per_1k_english_usd: number | null;
+    avg_live_book_pages: number | null; per_avg_book_non_english_usd: number | null; per_avg_book_english_usd: number | null;
+    week_usd: number | null; week_account_weeks: number | null; note: string;
+  };
+  backlog: {
+    source: string; priced_at: string;
+    rows: (RunwayWork & { scope: 'live' | 'all'; part: 'ready' | 'held' })[];
+    live: RunwayWork; live_ready: RunwayWork;
+  };
+  pools: { n: number; names: string[]; source: string };
+  fixed: { boxes_week_usd: number | null; boxes: number; source: string } | null;
+  waste: { source: string; unused_usd: number | null; week?: { from: string; to: string } } | null;
+  not_counted: { what: string; why: string }[];
+}
+
+/** The newest weekly runway rows, newest first (the first is shown, the rest are the trend). [] when none or unreadable. */
+export async function getRunwayReports(limit = 8): Promise<RunwayDoc[]> {
+  try {
+    const db = await getDb();
+    const docs = await db
+      .collection<RunwayDoc>(OPS_REPORTS_COLLECTION)
+      .find({ type: RUNWAY_TYPE } as Record<string, unknown>, { projection: { 'waste.line': 0 } })
+      .sort({ 'window.until': -1 })
+      .limit(limit)
+      .toArray();
+    return docs.filter(d => Array.isArray(d.lines) && d.headline && d.backlog);
+  } catch {
+    return [];
+  }
+}
+
+/** The per-book cost ledger of new books (v3 #1585), written daily by scripts/maintenance/book-cost-ledger.mjs --apply. */
+export const BOOK_LEDGER_ID = 'book-cost-ledger:latest';
+export interface BookLedgerSummary {
+  n: number; usd_total: number | null; pages: number;
+  median_usd: number | null; p90_usd: number | null; per_1k_pages_usd: number | null;
+  median_days: number | null; p90_days: number | null;
+}
+export interface BookLedgerBook {
+  book_id: string; title: string | null; language: string | null; pages: number | null; route: string | null;
+  first_call_at: string | null; usd: number | null; calls: number; ocr_metered: boolean; preview_before_cohort?: boolean | null;
+  frozen: { finished_at: string; usd: number | null; per_1k_pages_usd: number | null; days: number | null; route: string | null; ocr_metered: boolean } | null;
+  usd_after_finish: number | null;
+}
+export interface BookLedgerDoc {
+  _id: string; until: string; generated_at: Date | string;
+  cohort: { start: string; rule: string };
+  finished_rule: string;
+  prices: { fee_week_usd: number; agy: { share_per_mtok: number; usd_per_mtok: number | null; status: string; window: string } };
+  coverage: { box: string; days: number; days_with_books: number; days_missing: string[] }[];
+  complete: boolean;
+  counts: { cohort: number; finished: number; finished_ocr_metered: number; finished_ocr_unmetered: number; in_progress: number; in_progress_usd: number | null };
+  summary: BookLedgerSummary & { loaded_median_usd: number | null; loaded_per_1k_pages_usd: number | null };
+  summary_ocr_unmetered: BookLedgerSummary;
+  by_language: (BookLedgerSummary & { key: string })[];
+  by_route: (BookLedgerSummary & { key: string })[];
+  overhead: {
+    since: string; counted_usd: number | null; attributed_usd: number | null; cohort_usd: number | null; older_books_usd: number | null;
+    unattributed_usd: number | null; unattributed_share: number | null; load_factor: number | null; note: string;
+  };
+  /** The newest finished books only (the loader keeps 20); the full list stays in the document. */
+  books: BookLedgerBook[];
+}
+
+export async function getBookLedger(): Promise<BookLedgerDoc | null> {
+  try {
+    const db = await getDb();
+    const [doc] = await db.collection(OPS_REPORTS_COLLECTION).aggregate([
+      { $match: { _id: BOOK_LEDGER_ID } },
+      { $addFields: { books: { $slice: [{ $sortArray: { input: { $filter: { input: '$books', as: 'b', cond: { $ne: ['$$b.frozen', null] } } }, sortBy: { 'frozen.finished_at': -1 } } }, 20] } } },
+      { $project: { 'books.by_stage': 0, 'books.frozen.by_stage': 0 } },
+    ]).toArray();
+    return doc && (doc as unknown as BookLedgerDoc).counts ? (doc as unknown as BookLedgerDoc) : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Strip the people-only sections for viewers not on that list. Never mutates. */
 export function redactForViewer(data: SpendData, viewer: SpendViewer): SpendData {
   if (viewer.canSeePeople) return data;

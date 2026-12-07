@@ -5,11 +5,18 @@ import { notFound } from 'next/navigation';
 import { getReadDb } from '@/lib/mongodb';
 import SiteHeader from '@/components/layout/SiteHeader';
 import { sanitizeThumbnail } from '@/lib/collections-utils';
-import { artistAuthorRegex, artistTokens } from '@/lib/artist-match';
+import { artistAuthorFilter, reversedArtistAuthorFilter } from '@/lib/artist-match';
 
 // Must be a finite number — `false` would cache a bad-render fallback forever
 // (e.g. the noindex metadata below) until the next deploy.
 export const revalidate = 21600;
+
+// The author match is a case-insensitive anchored regex. On its own it cannot
+// use the author index tightly (#704: max 25.4 s; #1498: ~71K docs examined per
+// render), so artistAuthorFilter wraps it in case-sensitive prefix ranges the
+// index can bound. Keep the cap anyway: a timeout throws, and ISR keeps the
+// last good page.
+const ARTIST_QUERY_MAX_MS = 8000;
 export const dynamicParams = true;
 
 interface PageProps {
@@ -27,14 +34,14 @@ async function getArtist(slug: string) {
 
   // Placeholder-name rejection and the dash-or-space regex both live in
   // artist-match.ts — see there for why a dash cannot be treated as a space.
-  const authorRegex = artistAuthorRegex(slug);
-  if (!authorRegex) return null;
+  const authorFilter = artistAuthorFilter(slug);
+  if (!authorFilter) return null;
 
   // Fetch artworks and books by this author in parallel
   const [artworks, books] = await Promise.all([
     db.collection('books')
       .find(
-        { author: authorRegex, resource_type: { $exists: true } },
+        { ...authorFilter, resource_type: { $exists: true } },
         { projection: {
           slug: 1, title: 1, display_title: 1, author: 1, published: 1,
           resource_type: 1, medium: 1, thumbnail: 1, thumbnail_blob: 1, image_display: 1, image_thumb: 1,
@@ -42,35 +49,37 @@ async function getArtist(slug: string) {
         }},
       )
       .sort({ published: 1 })
+      .maxTimeMS(ARTIST_QUERY_MAX_MS)
       .toArray(),
     db.collection('books')
       .find(
-        { author: authorRegex, resource_type: { $exists: false }, visible: true },
+        { ...authorFilter, resource_type: { $exists: false }, visible: true },
         { projection: {
           slug: 1, title: 1, display_title: 1, author: 1, published: 1,
           language: 1, thumbnail: 1, thumbnail_blob: 1, image_display: 1, image_thumb: 1, pages_translated: 1,
         }},
       )
       .sort({ published: 1 })
+      .maxTimeMS(ARTIST_QUERY_MAX_MS)
       .toArray(),
   ]);
 
   // Also check reversed name format for books (e.g. "Dürer, Albrecht")
   let allBooks = books;
   if (books.length === 0 && !artistName.includes(',')) {
-    const parts = artistTokens(slug);
-    if (parts.length >= 2) {
-      // Same dash-or-space matching as above, with the surname moved in front.
-      const reversedPattern = `^${parts[parts.length - 1]},[-\\s]+${parts.slice(0, -1).join('[-\\s]+')}$`;
+    // Same dash-or-space matching as above, with the surname moved in front.
+    const reversedFilter = reversedArtistAuthorFilter(slug);
+    if (reversedFilter) {
       allBooks = await db.collection('books')
         .find(
-          { author: { $regex: reversedPattern, $options: 'i' }, resource_type: { $exists: false }, visible: true },
+          { ...reversedFilter, resource_type: { $exists: false }, visible: true },
           { projection: {
             slug: 1, title: 1, display_title: 1, author: 1, published: 1,
             language: 1, thumbnail: 1, thumbnail_blob: 1, image_display: 1, image_thumb: 1, pages_translated: 1,
           }},
         )
         .sort({ published: 1 })
+        .maxTimeMS(ARTIST_QUERY_MAX_MS)
         .toArray();
     }
   }

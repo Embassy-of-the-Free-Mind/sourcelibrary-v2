@@ -11,15 +11,18 @@
 // most FETCH_CONCURRENCY reads at once) and replaces the local copies or deletes the ones Atlas no
 // longer has. Position is saved only after a batch is fully applied: a crash replays, never skips.
 //
-// Env: ATLAS_URI_FILE (/etc/sl-mongo/atlas.uri), LOCAL_PW_FILE (/etc/sl-mongo/follower.pw), LOCAL_HOST (127.0.0.1:27017), LOCAL_USER (follower),
+// Env: SOURCE_URI_FILE or ATLAS_URI_FILE (/etc/sl-mongo/atlas.uri), TARGET_URI_FILE (a full URI; unset = the LOCAL_* set below),
+//      SOURCE_DB / TARGET_DB (bookstore), DIRECTION (forward|reverse, for the lock and logs), APP_NAME, LOCK_FILE
+//      (/var/lib/sl-follower/apply.lock, shared by both directions), LOCAL_PW_FILE (/etc/sl-mongo/follower.pw), LOCAL_HOST (127.0.0.1:27017), LOCAL_USER (follower),
 //      LOCAL_REPLSET (rs0 once the set has several members; LOCAL_HOST is then the seed list),
 //      JOURNAL_DIR (/var/lib/sl-follower/journal), STATE_DIR (/var/lib/sl-follower)
 // Exit 2 = stopped on an event it must not guess at (state.stopped_reason says which). The unit does
-// not restart on 2; the alarm pages.
+// not restart on 2; the alarm pages. Exit 4 = refused to start: the other direction holds the apply lock,
+// or source and target are the same set (no restart either).
 import { MongoClient, BSON } from 'mongodb';
 import fs from 'node:fs';
 import path from 'node:path';
-import { decodeLine, planSteps, syncDecision, keyOf, lagSummary, completeLines, duplicateKeyFilter } from './lib.mjs';
+import { decodeLine, planSteps, syncDecision, keyOf, lagSummary, completeLines, duplicateKeyFilter, lockRefusal, sameSet } from './lib.mjs';
 
 const { EJSON } = BSON;
 const JOURNAL_DIR = process.env.JOURNAL_DIR || '/var/lib/sl-follower/journal';
@@ -38,19 +41,60 @@ const readJson = (f, dflt) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 
 const writeJson = (f, s) => { fs.writeFileSync(f + '.tmp', JSON.stringify(s)); fs.renameSync(f + '.tmp', f); };
 const alert = (level, reason, extra = {}) => { fs.appendFileSync(ALERTS, JSON.stringify({ at: new Date().toISOString(), level, reason, ...extra }) + '\n'); log(level.toUpperCase(), reason); };
 
-const atlasUri = fs.readFileSync(process.env.ATLAS_URI_FILE || '/etc/sl-mongo/atlas.uri', 'utf8').trim();
-const localPw = fs.readFileSync(process.env.LOCAL_PW_FILE || '/etc/sl-mongo/follower.pw', 'utf8').trim();
-const atlas = new MongoClient(atlasUri, { appName: 'sl-follower-apply', compressors: ['zlib'], readPreference: 'secondaryPreferred', maxPoolSize: FETCH_CONCURRENCY });
+// Two directions, one code path. Forward (until cutover): source = Atlas, target = our set. Reverse (after
+// it, so Atlas stays a current way back): source = our set, target = Atlas (TARGET_URI_FILE). Inside this
+// file `atlas`/`adb` is always the SOURCE and `local`/`ldb` the TARGET, whichever way round that is.
+const DIRECTION = process.env.DIRECTION || 'forward';
+const SOURCE_DB = process.env.SOURCE_DB || 'bookstore';
+const TARGET_DB = process.env.TARGET_DB || SOURCE_DB;
+const APP_NAME = process.env.APP_NAME || 'sl-follower-apply';
+const atlasUri = fs.readFileSync(process.env.SOURCE_URI_FILE || process.env.ATLAS_URI_FILE || '/etc/sl-mongo/atlas.uri', 'utf8').trim();
+const atlas = new MongoClient(atlasUri, { appName: APP_NAME, compressors: ['zlib'], readPreference: 'secondaryPreferred', maxPoolSize: FETCH_CONCURRENCY });
 const LOCAL_HOST = process.env.LOCAL_HOST || '127.0.0.1:27017';
 const LOCAL_USER = process.env.LOCAL_USER || 'follower';
 // LOCAL_REPLSET set (a multi-member set): connect to the set, so writes follow the primary wherever it is;
 // LOCAL_HOST is then a seed list. Unset: this box's member directly (a one-member set).
 const LOCAL_REPLSET = process.env.LOCAL_REPLSET || '';
-const local = new MongoClient(`mongodb://${LOCAL_USER}:${encodeURIComponent(localPw)}@${LOCAL_HOST}/?authSource=admin&${LOCAL_REPLSET ? `replicaSet=${LOCAL_REPLSET}` : 'directConnection=true'}`, { appName: 'sl-follower-apply', maxPoolSize: 8 });
+const targetUri = process.env.TARGET_URI_FILE
+  ? fs.readFileSync(process.env.TARGET_URI_FILE, 'utf8').trim()
+  : `mongodb://${LOCAL_USER}:${encodeURIComponent(fs.readFileSync(process.env.LOCAL_PW_FILE || '/etc/sl-mongo/follower.pw', 'utf8').trim())}@${LOCAL_HOST}/?authSource=admin&${LOCAL_REPLSET ? `replicaSet=${LOCAL_REPLSET}` : 'directConnection=true'}`;
+const local = new MongoClient(targetUri, { appName: APP_NAME, maxPoolSize: 8, ...(process.env.TARGET_URI_FILE ? { compressors: ['zlib'] } : {}) });
+
+// Loop guard 1: one applier at a time on this box, whichever direction (lib.mjs, lockRefusal). The units
+// also carry Conflicts= on each other; this holds when someone starts one by hand.
+const LOCK_FILE = process.env.LOCK_FILE || '/var/lib/sl-follower/apply.lock';
+const me = { pid: process.pid, direction: DIRECTION, since: new Date().toISOString() };
+{
+  let holder = null;
+  try { holder = JSON.parse(fs.readFileSync(LOCK_FILE, 'utf8')); } catch { holder = null; }
+  // Alive = that pid still runs AND is an applier: after a SIGKILL or OOM the lock stays behind, and a reused pid
+  // (another program) must not keep this unit refusing for ever.
+  let alive = false;
+  if (holder?.pid) {
+    try { alive = fs.readFileSync(`/proc/${holder.pid}/cmdline`, 'utf8').includes('apply.mjs'); } catch { alive = false; }
+  }
+  const refusal = lockRefusal(holder, alive, me);
+  if (refusal) { log(refusal); process.exit(4); }
+  fs.mkdirSync(path.dirname(LOCK_FILE), { recursive: true });
+  if (holder) fs.rmSync(LOCK_FILE, { force: true }); // stale (or our own pid): take it over
+  // 'wx': create only if absent, so two appliers starting in the same instant cannot both take it
+  try { fs.writeFileSync(LOCK_FILE, JSON.stringify(me), { flag: 'wx' }); }
+  catch (e) { if (e.code === 'EEXIST') { log('another applier took the apply lock just now; refusing'); process.exit(4); } throw e; }
+}
+const releaseLock = () => { try { if (JSON.parse(fs.readFileSync(LOCK_FILE, 'utf8')).pid === process.pid) fs.rmSync(LOCK_FILE); } catch {} };
+process.on('exit', releaseLock);
+
 await atlas.connect();
 await local.connect();
-const adb = atlas.db('bookstore');
-const ldb = local.db('bookstore');
+// Loop guard 2: source and target must be different sets (by set name and a shared host; the same set reached by
+// two names, private and listener, would pass this, so the lock and Conflicts= remain the main guard).
+{
+  const [hs, ht] = [await atlas.db('admin').command({ hello: 1 }), await local.db('admin').command({ hello: 1 })];
+  if (sameSet(hs, ht)) { log(`source and target are the same replica set (${hs.setName}); refusing`); process.exit(4); }
+}
+log(`direction ${DIRECTION}: ${SOURCE_DB} -> ${TARGET_DB}`);
+const adb = atlas.db(SOURCE_DB);
+const ldb = local.db(TARGET_DB);
 
 let state = readJson(STATE, { file: null, offset: 0, events: 0, batches: 0, deferred: {} });
 if (state.stopped_reason) { log('stopped earlier:', state.stopped_reason, '— clear stopped_reason in', STATE, 'after fixing'); process.exit(2); }
@@ -190,7 +234,7 @@ async function flushDeferred(t, i) {
 }
 
 async function applyEvents(events, source) {
-  const steps = planSteps(events);
+  const steps = planSteps(events, SOURCE_DB, TARGET_DB);
   const lags = [];
   let last = null;
   for (const step of steps) {

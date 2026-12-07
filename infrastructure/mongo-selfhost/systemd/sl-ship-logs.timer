@@ -1,0 +1,11 @@
+[Unit]
+Description=Copy rotated mongod logs to the backup bucket, keep 90 days (v3 #833)
+
+[Timer]
+# an hour after logrotate (00:00 UTC), so the newest rotated file is complete
+OnCalendar=*-*-* 01:10:00 UTC
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

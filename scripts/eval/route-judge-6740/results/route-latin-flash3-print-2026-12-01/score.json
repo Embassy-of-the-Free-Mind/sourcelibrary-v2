@@ -1,0 +1,323 @@
+{
+ "generated_at": "2026-12-01T11:57:23.742Z",
+ "judge": "claude-opus-5-5 (claude -p), reading each output against the page image; no Opus text is the key",
+ "calls": {
+  "judged": 88,
+  "unparsed": 0,
+  "list_usd_equiv": 0
+ },
+ "meter": null,
+ "cells": {
+  "latin-flash3": {
+   "task": "ocr",
+   "lang": "Latin",
+   "frame": {
+    "rule": "v3#1409 spare-route test: the repair queue's no-route pages of router cell latin-flash3/print (ops_reports repair-queue:no-route, queue built 2026-11-30T06:00Z, router table 2026-11-01-validated-7263), one a book, most-read books first (spare-route-test.mjs pages --n=120); dropped: book held (1), stored OCR no longer 3 Flash (4), human-edited or rewritten since the queue was built (0); first 30 books taken",
+    "candidates": 120,
+    "eligible": 115,
+    "pages_from": "/mnt/HC_Volume_105839809/jobs/spare-route-20261201-main/from-sample.json"
+   },
+   "controls": {
+    "3flash": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "3flash>opus-correct": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "3flash>hydrogen-low": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    }
+   },
+   "routes": {
+    "3flash": {
+     "served": "served (the stored draft)",
+     "n": 30,
+     "books": 30,
+     "accept": "24/30",
+     "accept_rate": 0.8,
+     "accept_ci": {
+      "ci95": [
+       0.667,
+       0.933
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "2/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0.167
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "1/30",
+      "O5": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "24/30",
+      "E2": "16/30",
+      "O8": "9/30",
+      "O12": "6/30",
+      "O16": "5/30",
+      "O11": "4/30",
+      "T6": "4/30",
+      "D1": "2/30",
+      "O5": "2/30",
+      "O10": "2/30",
+      "O7": "1/30",
+      "O14": "1/30"
+     },
+     "fidelity_mean": 4.03,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "69593410b282844d7b277966:127",
+       "quote": "sine aqua Mercury",
+       "severity": "wrong_text",
+       "what": "page reads 'siue' (\"or\"), not 'sine' (\"without\"). This reverses the sense: the water of Mercury is equated with Juno and Jupiter, not excluded."
+      },
+      {
+       "page": "695203a5ab34727b1f041c53:50",
+       "quote": "perfectioni-",
+       "severity": "misleads",
+       "what": "page reads 'perfectiori-bus' (more perfect bodies), not 'perfectionibus'"
+      },
+      {
+       "page": "695203a5ab34727b1f041c53:50",
+       "quote": "Solutio fiquidem",
+       "severity": "cosmetic",
+       "what": "long s misread as f; page has 'ſiquidem'"
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "basis": "gemini-3-flash-preview (route-costs.json)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.00427
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "0/30",
+     "skipped": 0
+    },
+    "3flash>opus-correct": {
+     "served": "this run's correction of the stored draft, not served (opus)",
+     "n": 30,
+     "books": 30,
+     "accept": "30/30",
+     "accept_rate": 1,
+     "accept_ci": {
+      "ci95": [
+       1,
+       1
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "0/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {},
+     "classes_k_of_n": {
+      "E2": "7/30",
+      "O6": "4/30",
+      "O8": "3/30",
+      "O16": "2/30",
+      "O12": "2/30",
+      "T6": "2/30",
+      "O10": "1/30",
+      "O15": "1/30",
+      "O14": "1/30",
+      "O5": "1/30",
+      "O11": "1/30"
+     },
+     "fidelity_mean": 4.83,
+     "commonest": "E2",
+     "examples": [
+      {
+       "page": "0c19cab9-00d4-49b1-ace1-9122b5a45cc9:34",
+       "quote": "> Benedicite dominum uniuersa ger-",
+       "severity": "cosmetic",
+       "what": "The Benedicite quotation is inline on the page, running from 'cantantibus:' to 'hominum. Nulla'. The candidate sets it off as a block quote and breaks the two surrounding lines; no words are lost."
+      },
+      {
+       "page": "69527376ab34727b1f04948a:8",
+       "quote": "<vocab>1ere edition, curieux ouvrage, provenance, shelf mark</vocab>",
+       "severity": "cosmetic",
+       "what": "the vocab tag adds the cataloguer's words 'provenance' and 'shelf mark', which are not written on the leaf; it is markup, not page text"
+      },
+      {
+       "page": "a5d0c381-d4ea-42cd-8864-44457e7fda33:34",
+       "quote": "box=\"470,245,770,910\"",
+       "severity": "cosmetic",
+       "what": "The image box runs too low. The woodcut ends at about 0.70 of the page height, not 0.77."
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "basis": "draft + one Opus image call (route-costs claude_points_per_call (a Sonnet text call; images not metered); correct.mjs at one page a call here)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.00342
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "0/30",
+     "skipped": 0
+    },
+    "3flash>hydrogen-low": {
+     "served": "this run's correction of the stored draft, not served (agy gemini-4-hydrogen-low)",
+     "n": 30,
+     "books": 30,
+     "accept": "29/30",
+     "accept_rate": 0.97,
+     "accept_ci": {
+      "ci95": [
+       0.9,
+       1
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "0/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {},
+     "classes_k_of_n": {
+      "E2": "16/30",
+      "O6": "14/30",
+      "O8": "10/30",
+      "O16": "4/30",
+      "O5": "3/30",
+      "T6": "3/30",
+      "O12": "3/30",
+      "D1": "2/30",
+      "O10": "2/30",
+      "O11": "2/30",
+      "O14": "1/30"
+     },
+     "fidelity_mean": 4.3,
+     "commonest": "E2",
+     "examples": [
+      {
+       "page": "0c19cab9-00d4-49b1-ace1-9122b5a45cc9:34",
+       "quote": "nōnnuquam tamen omis-",
+       "severity": "cosmetic",
+       "what": "misspelling: the page reads 'nõnunquam'"
+      },
+      {
+       "page": "0c19cab9-00d4-49b1-ace1-9122b5a45cc9:34",
+       "quote": "nōnnuq̃ tamē pro libitu",
+       "severity": "cosmetic",
+       "what": "misspelling: the page reads 'nõnunq̃'"
+      },
+      {
+       "page": "0c19cab9-00d4-49b1-ace1-9122b5a45cc9:34",
+       "quote": "addisce-\nda sunt",
+       "severity": "cosmetic",
+       "what": "the macron in 'addiscē' is dropped, so the word reads 'addisceda' and not 'addiscenda'"
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "agy_share": 0.00000225,
+      "basis": "draft + one agy gemini-4-hydrogen-low call"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.00354,
+      "agy_share": 0.00000233
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "14/30",
+     "skipped": 0
+    }
+   },
+   "made_worse": {
+    "3flash -> 3flash>opus-correct": {
+     "pairs": 30,
+     "identical_text": 0,
+     "fidelity_diff": 0.8,
+     "fidelity_diff_ci": [
+      0.633,
+      0.933
+     ],
+     "worse": "0/30",
+     "better": "24/30",
+     "accept_lost": "0/30",
+     "accept_gained": "6/30",
+     "wrong_text_added": "0/30",
+     "worse_pages": []
+    },
+    "3flash -> 3flash>hydrogen-low": {
+     "pairs": 30,
+     "identical_text": 14,
+     "fidelity_diff": 0.27,
+     "fidelity_diff_ci": [
+      0.133,
+      0.433
+     ],
+     "worse": "0/30",
+     "better": "8/30",
+     "accept_lost": "0/30",
+     "accept_gained": "5/30",
+     "wrong_text_added": "0/30",
+     "worse_pages": []
+    }
+   }
+  }
+ },
+ "contain_candidates": []
+}

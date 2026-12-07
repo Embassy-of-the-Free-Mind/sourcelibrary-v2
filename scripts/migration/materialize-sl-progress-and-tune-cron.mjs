@@ -25,12 +25,12 @@
  *   set -a; source .env.production.local; set +a
  *   node scripts/migration/materialize-sl-progress-and-tune-cron.mjs
  */
-import pg from 'pg';
+import { newPgClient } from '../lib/pg-client.mjs';
 
 const url = process.env.SUPABASE_DB_URL;
 if (!url) { console.error('Missing SUPABASE_DB_URL'); process.exit(1); }
 // Direct port (not the :6543 pooler) so DDL / CONCURRENTLY behave.
-const client = new pg.Client({ connectionString: url.replace(':6543/', ':5432/') });
+const client = newPgClient({ connectionString: url, direct: true });
 
 // The live get_sl_progress() body, verbatim. Used both as the matview definition
 // and (post-swap) replaced by a thin read. Keep this in sync if the metric ever changes.

@@ -50,6 +50,7 @@
  *   2 — script error (Mongo down, etc.)
  */
 import { MongoClient } from 'mongodb';
+import { purgeUrls } from '../lib/cloudflare-purge.mjs';
 
 const argv = process.argv.slice(2);
 const flag = name => argv.includes(`--${name}`);
@@ -183,28 +184,12 @@ async function purgeCloudflare(orphans) {
     urls.push(`${BASE_URL}/gallery/image/${o.id}`);
     urls.push(`${BASE_URL}/book/${o.book_id}/page/${o.page_id}`);
   }
-  // CF caps purge_cache `files` at 30 per request — chunk it.
-  let purged = 0;
-  for (let i = 0; i < urls.length; i += 30) {
-    const chunk = urls.slice(i, i + 30);
-    try {
-      const r = await fetch(
-        `https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache`,
-        {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ files: chunk }),
-        }
-      );
-      if (r.ok) purged += chunk.length;
-    } catch {
-      // Skip on transient failure; next run will catch up
-    }
-  }
-  console.log(`[purge-cf] requested purge for ${purged}/${urls.length} URLs`);
+  // The shared purge (#904 item 8): batches of 30, and the web-origin Worker's box copy of
+  // each /book URL too. It reads CLOUDFLARE_ZONE_ID; this script's CF_ZONE_ID default stays.
+  process.env.CLOUDFLARE_ZONE_ID ||= CF_ZONE_ID;
+  // A failed batch is skipped; the next run catches up.
+  const r = await purgeUrls(urls);
+  console.log(`[purge-cf] requested purge for ${r.purged}/${r.requested} URLs (box copies included)`);
 }
 
 async function main() {

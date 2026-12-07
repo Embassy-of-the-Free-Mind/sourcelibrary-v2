@@ -1,0 +1,33 @@
+{
+ "issue": "#1326",
+ "parent": [
+  "#954"
+ ],
+ "seed": 1326,
+ "census": "japanese-census-1326 (NIJL Kokusho frame, stratified; estimate.py final verdicts)",
+ "negatives": {
+  "rule": "final negative: no English at any extent, not unsure, not a container",
+  "n": 300,
+  "quota_by_stratum": {
+   "P_out": 8,
+   "P_und": 100,
+   "P_win": 36,
+   "L": 156
+  },
+  "pool_by_stratum": {
+   "L": 497,
+   "P_out": 8,
+   "P_und": 239,
+   "P_win": 128
+  },
+  "pool": 872,
+  "allocation": "in proportion to each stratum's estimated in-frame size"
+ },
+ "controls": {
+  "rule": "complete or substantial English (origin N, then V), then origin-N works found only as excerpts; max 40",
+  "n": 40,
+  "by_tier": {
+   "complete_N": 40
+  }
+ }
+}

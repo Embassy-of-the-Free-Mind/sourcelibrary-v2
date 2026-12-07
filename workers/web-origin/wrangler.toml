@@ -1,34 +1,306 @@
-# Reader-origin split for the staged traffic test (#8384). NOT DEPLOYED.
+# Reader-origin split: anonymous /book readers to our own web boxes, Vercel as fallback
+# (#8384, #834 stage 1, #884). DEPLOYED 2026-11-24 at PERCENT=0 (staff cookie only, every
+# reader passed to Vercel). PERCENT=5 from 2026-11-25 10:52 UTC; 25 from 2026-11-26 14:00 UTC;
+# PERCENT=50 since 2026-11-27 09:25 UTC, on Derek's "move to 25 now and move to 50 then" (#834):
+# 50 in 100 anonymous /book readers get their page from a box. PERCENT=100 since 2026-11-29, on
+# Derek's "can you do it?" (#834) after 36 h clean at 50: every anonymous /book reader gets a box
+# page (bots stay on Vercel, INCLUDE_BOTS=0). Any other value is Derek's call.
 #
-# Deploying this file creates the two routes below on the production zone. Do that only
-# with Derek's go for stage 0 (#8384, "What needs Derek"), from his laptop (the only
-# wrangler login that owns the zone):
+# The boxes: sl-web-2 and sl-web-3, in Hetzner Falkenstein, reading our own MongoDB replica
+# set over the private network (Atlas stopped being the database on 2026-11-24). See
+# infrastructure/web-box/README.md.
+#
+# How the Worker reaches a box (#919, Derek's choice on #898, 2026-11-24): a Cloudflare Tunnel
+# per box (`cloudflared` on the box, outbound only) and a Workers VPC service on that tunnel,
+# bound below as [[vpc_services]]. The boxes have no public port, DNS record or certificate.
+#
+# Deploying this file creates (or keeps) the routes below on the production zone. Do that only
+# with Derek's go, from his laptop (the only wrangler login that owns the zone). Both tunnels and
+# VPC services exist (#920, 2026-11-24) and their ids are below:
 #
 #   cd workers/web-origin
-#   npx wrangler secret put BOX_SECRET     # the value in sl-web-1:/etc/sl-web/caddy.env
+#   npx wrangler secret put BOX_SECRET     # the value in /etc/sl-web/caddy.env, the same on both boxes
 #   npx wrangler secret put STAFF_TOKEN    # any long random string; staff set it as a cookie
-#   npx wrangler deploy
+#   npx wrangler deploy                    # runs check-config.mjs first: refuses a bad service id
 #
-# Kill switch: PERCENT = "0" (the default) sends nobody but staff. Remove the routes (or
-# `npx wrangler delete`) to take the Worker out entirely.
+# and install the stop's detector on the Hetzner main box (README, "The automatic stop").
+#
+# Kill switch: PERCENT = "0" sends nobody but staff (`npx wrangler deploy --var PERCENT:0`,
+# under a minute). Remove the routes (or `npx wrangler delete`) to take the Worker out entirely.
+#
+# Plan check BEFORE DEPLOY, even at PERCENT=0: every /book request runs this Worker, not
+# only the ones it sends to a box. The Workers Free plan stops at 100,000 requests a day
+# and then answers error 1027 on the route for EVERY reader (fail closed; fail open skips
+# the Worker instead), https://developers.cloudflare.com/workers/platform/limits/. /book
+# traffic is well above that, so the account needs Workers Paid before `wrangler deploy`
+# (README, "Before deploy"; #904 item 5).
 name = "sourcelibrary-web-origin"
 main = "src/index.ts"
 compatibility_date = "2026-11-01"
 
+# No workers.dev or preview hostname: the Worker answers on the zone's routes only (#904 N1).
+# Wrangler's default for workers_dev is already false when routes are set, and preview_urls
+# keeps whatever the account had; both are written out so a deploy never depends on that.
+workers_dev = false
+preview_urls = false
+
+# Apex only: tenant hosts (bph.sourcelibrary.org etc.) never run this Worker and stay on
+# Vercel, where the tenant lockdown lives. The Worker also refuses any other host itself.
 routes = [
   { pattern = "sourcelibrary.org/book", zone_name = "sourcelibrary.org" },
   { pattern = "sourcelibrary.org/book/*", zone_name = "sourcelibrary.org" },
   { pattern = "sourcelibrary.org/_box/*", zone_name = "sourcelibrary.org" },
+  # The localized book twins (#1315): 83% of the translated copies on the Vercel bill (#1095). The
+  # Worker sends only the twin shapes to a box (isLocaleBookPath(): landing, reader page, page-number);
+  # anything else under these, the link-preview cards included, passes to Vercel untouched.
+  { pattern = "sourcelibrary.org/es/book/*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/la/book/*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/nl/book/*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/zh/book/*", zone_name = "sourcelibrary.org" },
+  # The API slice (#1539): read-only GET routes with no sign-in. Dark until API_PERCENT (below) is raised:
+  # at 0 the Worker passes every call to Vercel untouched. The Worker sends only the exact shapes in
+  # isApiSlicePath() (so /api/books/<id>/text and the rest under /api/books/* stay on Vercel), never a call
+  # with an Authorization header or a session cookie, never a bot.
+  # Every route here ends in `*` (#1551): Cloudflare matches a route against the whole URL, query string
+  # included, and a pattern cannot hold one, so `…/api/likes` alone never fires on `/api/likes?book_id=…`
+  # (https://developers.cloudflare.com/workers/configuration/routing/routes/). The `*` also catches longer
+  # paths (`/api/prompts/<id>`); isApiSlicePath() is exact, so the Worker passes those to Vercel untouched.
+  { pattern = "sourcelibrary.org/api/likes*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/api/presence/count*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/api/prompts*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/api/books/*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/api/gallery/image/*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/api/analytics/stats*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/api/access*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/api/gallery/stats*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/api/gallery/collections*", zone_name = "sourcelibrary.org" },
+  # The image slice (#1561): `/api/image`, dark until IMAGE_PERCENT (below) is raised: at 0 the Worker passes
+  # every call to Vercel untouched. It sends a box only an anonymous, key-less, non-bot GET whose `url` is on
+  # images.sourcelibrary.org (the one outside host the box's guard lets it fetch). Ends in `*`: every call
+  # carries `?url=…` (#1551). Any longer path it catches goes to Vercel untouched.
+  { pattern = "sourcelibrary.org/api/image*", zone_name = "sourcelibrary.org" },
+  # The page families outside /book (#1538). The Worker runs on these paths, but sends a page to a box only
+  # when its family's share in FAMILY_PERCENT is above 0 (pageFamily(); default 0 for every family: Vercel
+  # answers untouched, the very Response it sent). A wildcard here may catch a path no family holds
+  # (/search/text, a file, a card): the Worker passes those to Vercel untouched too. A test fails when a
+  # path pageFamily() names has no route here, or a route matches no family path at all.
+  # Each route ends in `*` so that it also fires when the URL has a query string (#1551, as for the API
+  # routes above), except the five homepages: `/es*` would put every Spanish page on the Worker and `/*`
+  # the whole site, so a homepage with a query string (`/?utm_source=…`) never reaches the Worker and
+  # Vercel answers it. The same holds for `/book?…` above.
+  { pattern = "sourcelibrary.org/", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/es", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/la", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/nl", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/zh", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/collections*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/es/collections*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/zh/collections*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/gallery*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/artwork*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/artist/*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/articles*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/es/articles*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/es/blog*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/encyclopedia*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/author/*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/library*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/browse*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/explore*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/works*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/work/*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/search*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/es/search*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/la/search*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/zh/search*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/about*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/es/about*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/la/about*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/nl/about*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/zh/about*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/ai-partners*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/for-researchers*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/privacy*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/terms*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/licensing*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/dmca*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/sponsors*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/developers*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/brand*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/connect*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/identify*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/curated*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/volunteers*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/librarian*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/es/librarian*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/zh/librarian*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/support*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/es/support*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/contribute*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/quality*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/updates*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/lists*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/give*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/pledge*", zone_name = "sourcelibrary.org" },
 ]
 
-# One data point per request: outcome (box / vercel / fallback), reason, page|asset,
-# duration and status. Read with the Analytics Engine SQL API.
+# Keep the Worker's logs (the fallback lines) in Workers Logs (#904 N1). Tables come AFTER
+# `routes`: a key written below a [table] header belongs to that table, and before #919
+# `routes` sat under [observability], so a deploy would have had no route at all (TOML;
+# check-config.mjs refuses that shape).
+[observability]
+enabled = true
+
+# Before every deploy (and `wrangler dev`): check-config.mjs refuses this file while any
+# service_id below is not a real id, or a box in BOX_BINDINGS has no [[vpc_services]] entry,
+# or two entries share one service. A Worker deployed with a placeholder would have no box
+# and send every reader to Vercel without a word; this makes the deploy fail instead.
+[build]
+command = "node ./check-config.mjs"
+
+# One VPC service per box, each on that box's own tunnel (#920 creates them). Each service:
+#   type http, ipv4 127.0.0.1, https_port 8443 and no http_port, on that box's tunnel;
+#   certificate verification disabled (the hop is cloudflared to Caddy on the same box's
+#   loopback). See README, "Reaching the boxes".
+# remote = true: `wrangler dev` uses the real binding (Cloudflare's documented form).
+# The ids are the services the laptop session created on 2026-11-24 (#920; services named
+# sl-web-2 and sl-web-3, checked through a throwaway Worker). Not secret. A new service means
+# a new id here; check-config.mjs refuses anything that is not one (e.g. "PLACEHOLDER-…").
+[[vpc_services]]
+binding = "BOX_WEB2"
+service_id = "01a20f52-f9f7-7bd3-a44c-0e068e6ce1bf"
+remote = true
+
+[[vpc_services]]
+binding = "BOX_WEB3"
+service_id = "01a20f53-02dc-7553-8b9e-93c71a6505c0"
+remote = true
+
+# One data point per request: outcome (box / vercel / fallback), reason, page|asset, the box
+# that answered (or `cache`), edge cache hit|miss|bypass, box errors; duration and status.
+# Read with the Analytics Engine SQL API; scripts/audit/web-origin-fallbacks.mjs reads it
+# every 5 minutes for the stop rule.
 [[analytics_engine_datasets]]
 binding = "METRICS"
 dataset = "sl_web_origin"
 
 [vars]
-PERCENT = "0"
-BOX_ORIGIN = "https://box1.sourcelibrary.org"
+PERCENT = "100"
+# Both boxes, comma-separated, as BINDING=origin. A reader's bucket picks the first one tried;
+# the other is next, then Vercel. BINDING is a [[vpc_services]] binding above: it decides where
+# the request goes, and names the box in the counters (BOX_WEB2 → web2). The origin is NOT
+# fetched and needs no DNS record: its host is only the Host header and TLS SNI, and must be
+# the name in the box's SL_BOX_SITE (Caddy matches its site address on it and its internal
+# certificate is issued for it; both boxes use box1.sourcelibrary.org:8443, read on the boxes
+# 2026-11-24); its scheme picks the service's port (https → https_port 8443).
+BOX_BINDINGS = "BOX_WEB2=https://box1.sourcelibrary.org,BOX_WEB3=https://box1.sourcelibrary.org"
+# Time to response headers: the first box tried gets the short one, so a dead box costs a
+# reader 1.5 s, not 3 s (the breaker is per isolate and rarely opens at low traffic, #904
+# item 7); the next box gets BOX_TIMEOUT_MS.
+FIRST_BOX_TIMEOUT_MS = "1500"
+# Far colos (#834): HKG measured 15% first-box timeouts at 1.5 s on 2026-11-30, the boxes fast.
+FAR_COLOS = "HKG"
+FAR_FIRST_BOX_TIMEOUT_MS = "3000"
 BOX_TIMEOUT_MS = "3000"
+# Time for EVERY box try of one request together, headers and body: the longest a reader
+# waits before Vercel is asked (#904 review 914-1). A box page is buffered and checked before
+# the reader gets it, so a render that stalls or fails after the shell still falls back
+# (#904 item 3). 5 s is above the boxes' p95 for a book landing page, the slowest route
+# (3.64-3.76 s, #886 timing table 2026-11-24; reader pages p95 < 0.2 s).
+BOX_DEADLINE_MS = "5000"
+# Longest a box page is kept in the edge cache, whatever its CDN-Cache-Control says (a day):
+# short until stage 0 has measured how often a box page is a soft error (#904 item 3).
+EDGE_TTL_MAX_S = "600"
+# Crawlers have their own share (#1314): BOT_PERCENT in 100 known bots (the Worker's isBot()) go to a box,
+# by the same address bucket; PERCENT never sends a bot. Staged 10 → 25 → 50 → 100, each after a clean 24 h
+# (README, "Crawlers"). A bot never uses the readers' edge copies (the proxy answers crawlers differently on the
+# same URL, #1109); BOT_EDGE_COPY below is the crawlers' own. Back: `npx wrangler deploy --var BOT_PERCENT:0`. Each stage also changes this line by PR, so a later
+# plain deploy (or `--var PERCENT:0`) does not quietly put the bots back to whatever is written here.
+# 2026-11-29: 10 at 14:27Z (stage 1); 25 at 16:03Z on Derek's "go to 25% now to get more data" (1 h clean at 10:
+# 0 of ~2,300 bot pages failed). Next 50 after a clean 24 h at 25.
+BOT_PERCENT = "100"
+# Before #1314: "1" sent bots with the readers' PERCENT. Kept as a synonym (BOT_PERCENT = max(BOT_PERCENT, PERCENT)); leave "0".
 INCLUDE_BOTS = "0"
+# The API slice (#1539): share of anonymous API callers (no key, no sign-in, no bot) sent to a box, by address
+# bucket. "0": nobody, staff included; "staff": staff only. Raise only after both boxes' Caddy has the @api block
+# (infrastructure/web-box/Caddyfile) and the README's API check passed. Back: `npx wrangler deploy --var API_PERCENT:0`.
+# "10" since 2026-12-02 07:14 UTC (version f66881f4), on Derek's "defaults" to the job's DECISION (#1539): Caddy
+# updated on both boxes, staff check passed on all nine routes. No step past 10 before both gates
+# of #1554: the box-behind-release alarm (PR #1553) on main's cron, and a clean 24 h of the stop at 10.
+# "25" since 2026-12-03 08:43 UTC (version d8c1617a), on Derek's yes: both gates met (the alarm on main's cron
+# since 2 Dec; every run of the stop ok from 1 Dec). Next: 50 after a clean 24 h, and the 2 December Vercel bill read first.
+API_PERCENT = "25"
+# The image slice (#1561): share of anonymous `/api/image` calls (no key, no sign-in, no bot, no signed `itk`,
+# source on images.sourcelibrary.org) sent to a box, by address bucket. "0": nobody, staff included; "staff":
+# staff only. Raise only after both boxes run the guard that allows the image host and Caddy's @image block, in
+# the README's order ("The image slice"). Back: `npx wrangler deploy --var IMAGE_PERCENT:0`.
+# 10 since 2026-12-02 15:27 UTC (Derek's "yes"; version 4e9d58cd): guard and Caddy on both boxes, staff check
+# passed, the box's image byte-identical to Vercel's. No step past 10 before the gate of #1554 (a clean 24 h).
+# 25 since 2026-12-03 21:28 UTC (version 4371c545; taken after an independent read, #1554): at 10 the stop
+# counted 0 failed of 250 box image answers. Back to 10: `npx wrangler deploy --var IMAGE_PERCENT:10`.
+IMAGE_PERCENT = "25"
+# "0" turns the Worker's edge cache for box pages off (every box reader then renders).
+BOX_EDGE_CACHE = "1"
+# The crawlers' copy of a book's front page (#1717): "1" = a named search crawler (src/index.ts COPY_CRAWLERS)
+# asking for /book/<book> or a localized twin, no query string, is answered from a copy this data centre kept for
+# EDGE_TTL_MAX_S, under its own key (/_box/crawler-cache/...), never the readers'. "0" (and anything else) = none:
+# every bot request is a box render, as before 2026-12-03. Measured on 2 December: 188,236 crawler front pages over
+# 48,639 URLs, 0 from a copy; a copy per data centre kept 600 s would have answered 28%. A hit does not reach the
+# app, so its crawler-read log (logBotRead) counts renders, not requests; the edge log counts every request.
+# Back: `npx wrangler deploy --var BOT_EDGE_COPY:0` (under a minute; copies already kept are then never read and
+# run out in EDGE_TTL_MAX_S), then this line to "0" by PR, or the next plain deploy turns it back on.
+# check-config.mjs refuses any value but "0" and "1".
+BOT_EDGE_COPY = "1"
+# The shared copy (#1111): box pages fetched through the boxes' public name and the zone cache, so Tiered
+# Cache keeps ONE copy every data centre reads (the Cache API above is per data centre: 0.1% of box pages
+# came from it, about 25% could). One tunnel, a connector on each box (infrastructure/web-box/edge-hostname.sh);
+# the VPC bindings above stay the fallback. "staff" = staff requests only (the first deploy: check it from
+# two data centres, README "The shared copy"), "1" = every box page, "0" = off (the old path, exactly).
+# "1" since 2026-11-27 15:27 UTC (version e6352e6e), on Derek's "go from step 4. finish this": the edge rule
+# is in place (infrastructure/web-box/edge-rule.sh --apply), staff saw MISS in Amsterdam then HIT in Paris,
+# and a purge gave MISS then HIT. Back: `npx wrangler deploy --var BOX_SHARED:0` (under a minute).
+BOX_SHARED = "1"
+BOX_SHARED_ORIGIN = "https://box-edge.sourcelibrary.org"
+# The localized book twins /es|la|nl|zh/book/* (#1315): "staff" = staff requests only (the first deploy:
+# check one twin of each locale through the Worker, workers/web-origin/README "Localized twins"), "1" = as
+# /book, by the same PERCENT, "0" = none (Vercel answers them untouched). Caddy on both boxes must forward
+# them BEFORE this is "1" (infrastructure/web-box/Caddyfile @reader), or every twin is a box failure.
+# "1" since 2026-11-29 ~11:00 UTC: Caddy updated on both boxes, staff check passed for es/la/nl/zh (MISS then HIT, box). Derek "keep going".
+BOX_LOCALE_TWINS = "1"
+# The page families outside /book (#1538): `family=percent` pairs (`collections=10,gallery=10`), `all=10` for
+# every family, or `family=staff` for staff requests only. Families: home collections gallery artwork articles
+# encyclopedia authors library works search about give (workers/web-origin README, "Page families"). Empty (the
+# default) = 0 for every family: Vercel answers them untouched. The boxes' Caddy must carry the @family matcher
+# (infrastructure/web-box/Caddyfile) before any share here is above 0, or every family page is a box failure.
+# "all=10" since 2026-12-02 07:14 UTC (version f66881f4), on Derek's "defaults" to the job's DECISION (#1538):
+# Caddy updated on both boxes, staff check passed on every family. Crawlers (below) stay on Vercel, and no
+# family goes past 10, before both gates of #1554 (the alarm of PR #1553 on main's cron; a clean 24 h at 10). Back to dark: `npx wrangler deploy --var FAMILY_PERCENT: --var FAMILY_BOT_PERCENT:`.
+# "all=25" since 2026-12-03 08:43 UTC (version d8c1617a), on Derek's yes, both gates met. Crawlers still on Vercel.
+# Next: 50 after a clean 24 h, and the 2 December Vercel bill read first.
+FAMILY_PERCENT = "all=25"
+# Known bots on family pages, the same form (no `staff`). Empty = every bot stays on Vercel.
+# "all=10,home=0,search=0,library=0" since 2026-12-03 22:55 UTC (version d47372d9; taken after an independent read, #1554). Parity as Googlebot,
+# box against Vercel, on 57 real addresses: 49 the same on every field an indexer reads, 2 a 404 on both. Left out:
+# home (the parity tool cannot reach a homepage: it adds a query, and a homepage with a query has no route),
+# search (the box page has an h1 and twice the text of Vercel's cached one; not explained), library
+# (`/browse/titles/other?page=N` is a soft error on a box for N > 1, so a crawler walking it would page the stop).
+# Deployed by a plain `npx wrangler deploy` of this file, not `--var`: the value has commas. Back to none:
+# `npx wrangler deploy --var FAMILY_BOT_PERCENT:` (readers keep their share).
+FAMILY_BOT_PERCENT = "all=10,home=0,search=0,library=0"
+# The stored copy (#1602, option A of #902): when every box AND Vercel fail (a Hetzner outage takes the boxes and
+# the database Vercel reads), a reader gets the last copy of the page this data centre kept, marked
+# `X-SL-Origin: stored` with its age, instead of an error. "0" = off: nothing kept, read or served, every answer as
+# before. "staff" = kept and served for staff requests only, and the staff outage test works (README, "The stored
+# copy"); "1" = every box page. Turn-on order and undo: README. check-config.mjs refuses any other value.
+# "1" since 2026-12-03 08:52 UTC (version 10e83690), on Derek's yes: deployed at "0" (08:34, two clean runs of the
+# stop), "staff" (08:47), the staff outage test PASS from main (FRA) and the laptop (AMS), then "1".
+STORED_COPY = "1"
+# Oldest copy a reader may get, seconds. A DAY, not the default week: a script that withholds a page without a
+# purge leaves its copy until this runs out, and a day is the gap the CDN's own HTML copy already has. Raise it
+# only after the withhold and containment scripts are shown to purge (#1602). Also the Cache API max-age.
+STORED_COPY_MAX_S = "86400"
+# With a stored copy in hand after every box failed, how long Vercel gets for its headers before the copy is served.
+STORED_COPY_VERCEL_TIMEOUT_MS = "8000"
+# One Vercel-path request in this many is recorded (weighted), to keep the dataset small
+# while the Worker runs on every /book request (#904 item 5).
+VERCEL_SAMPLE = "100"

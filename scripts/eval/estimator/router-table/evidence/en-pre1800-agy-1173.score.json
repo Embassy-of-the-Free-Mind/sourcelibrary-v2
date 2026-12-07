@@ -1,0 +1,101 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/en-pre1800-agy-1173/run.mjs score (job america-wave-1173, #1173; no model calls in this step)",
+ "provenance": "#1173 English pre-1800 cell test: run.mjs draw (the first 30 books of the #1173 wave whose read ended, on l7a or gex45; one interior page per book), read by agy gemini-3.8-flash-low one page a call (cli-ocr.mjs read, live default OCR prompt) 2026-11-26; written = cli-ocr.mjs apply --first-read-only --print-only (ocr.pipeline agy-first-read-1173); Opus judge blind against the image, wrong-page, planted and repeat controls (RULE.md)",
+ "judge": "claude-opus-5-5 (claude -p), route-judge-6740 judgePrompt against the page image",
+ "cells": {
+  "en-pre1800-agy": {
+   "task": "ocr",
+   "lang": "English",
+   "frame": {
+    "books_in_frame": 30,
+    "rule": "the first 30 books of the #1173 wave (EEBO microfilm on the Internet Archive, ia_microfilm, single portrait leaves) whose agy read ended; NOT a random draw of the 41,224-page english-blank-pre1800 frame (see RULE.md frame amendment)",
+    "drawn": 30,
+    "written": 25,
+    "not_written": [
+     "cli exit 3",
+     "cli exit -9",
+     "cli exit 3",
+     "cli exit 3",
+     "not written (read on gex45: refused or empty)"
+    ]
+   },
+   "controls": {
+    "wrong_page": [
+     {
+      "page_id": "53a30ab26dc9defaab320077",
+      "accept": false,
+      "fidelity": 1
+     },
+     {
+      "page_id": "02ee0ba27f8fcbc52579120b",
+      "accept": false,
+      "fidelity": 1
+     }
+    ],
+    "wrong_page_passed": true,
+    "planted": [
+     {
+      "kind": "B",
+      "accepted": false,
+      "named": true,
+      "caught": true
+     },
+     {
+      "kind": "D",
+      "accepted": false,
+      "named": true,
+      "caught": true
+     }
+    ],
+    "plants_void": false
+   },
+   "noise_floor": {
+    "repeat_flips": "0/5"
+   },
+   "routes": {
+    "agy-flash-low": {
+     "n": 30,
+     "books": 30,
+     "accept": "21/30",
+     "wrong_text_pages": "3/30",
+     "classes_k_of_n": {
+      "E2": "13/30",
+      "O8": "8/30",
+      "O16": "6/30",
+      "O6": "5/30",
+      "O12": "3/30",
+      "O5": "2/30",
+      "O11": "2/30",
+      "D1": "1/30",
+      "O7": "1/30",
+      "O14": "1/30",
+      "O15": "1/30",
+      "O18": "1/30"
+     },
+     "note": "every drawn page (a refused, killed or unwritten read is not accepted)"
+    },
+    "agy-flash-low-written": {
+     "n": 25,
+     "books": 25,
+     "accept": "21/25",
+     "wrong_text_pages": "3/25",
+     "classes_k_of_n": {
+      "E2": "13/25",
+      "O8": "8/25",
+      "O16": "6/25",
+      "O6": "5/25",
+      "O12": "3/25",
+      "O5": "2/25",
+      "O11": "2/25",
+      "D1": "1/25",
+      "O7": "1/25",
+      "O14": "1/25",
+      "O15": "1/25",
+      "O18": "1/25"
+     },
+     "note": "the drawn pages apply wrote, judged; a page not written stays scans-only. One of the 3 wrong-text pages (O18/O14) stored the model's recitation refusal as text; scrubbed to empty on 2026-11-26 (scrub.mjs)"
+    }
+   }
+  }
+ }
+}

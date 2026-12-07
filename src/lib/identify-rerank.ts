@@ -3,6 +3,7 @@ import { GLOBAL_SCOPE, matchGalleryText } from './tenant-search-scope';
 import { getQueryEmbedding } from './semantic-search';
 import { getNextApiKey } from './gemini-client';
 import { logGeminiCall, outputTokensFrom } from './gemini-logger';
+import { withMasterFence } from '@/lib/master-fence';
 
 // Two-stage identification (issue #3193): cheap retrieval channels propose
 // candidates (CLIP crop-index + gallery-description text match), then a single
@@ -153,7 +154,7 @@ export async function rerankByVisualComparison(
   const thumbs = await Promise.all(candidates.map(async c => {
     if (!c.thumbnailUrl) return null;
     try {
-      const res = await fetch(c.thumbnailUrl, { signal: AbortSignal.timeout(6000) });
+      const res = await fetch(c.thumbnailUrl, withMasterFence(c.thumbnailUrl, { signal: AbortSignal.timeout(6000) })); // (#1664)
       if (!res.ok) return null;
       const buf = Buffer.from(await res.arrayBuffer());
       if (buf.length > 3 * 1024 * 1024) return null; // keep the rerank request small

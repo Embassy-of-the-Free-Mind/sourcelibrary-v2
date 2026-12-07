@@ -1,0 +1,983 @@
+{
+ "scored_at": "2026-11-26T18:12:58.660Z",
+ "rule": "RULE.md (committed before the judge stage)",
+ "judge": "Opus (claude -p), route-judge-6740 judgePrompt against the page image, blind, shuffled",
+ "cell": "english-blank-pre1800",
+ "route": "agy-flash-low",
+ "drawn": 30,
+ "written": 25,
+ "judged_written": 25,
+ "accepted_written": 21,
+ "wrong_text_written": 3,
+ "floor_pages_written": 0,
+ "p_floor_rate_gt_0_02": 0.308,
+ "floor_blocked": false,
+ "words_written": 6956,
+ "wrong_text_defects_per_1k": 1.006,
+ "accepted_of_drawn": 21,
+ "p_acc_ge_0_8": 0.615,
+ "controls": {
+  "wrong_page": [
+   {
+    "page_id": "53a30ab26dc9defaab320077",
+    "accept": false,
+    "fidelity": 1
+   },
+   {
+    "page_id": "02ee0ba27f8fcbc52579120b",
+    "accept": false,
+    "fidelity": 1
+   }
+  ],
+  "wrong_page_passed": true,
+  "planted": [
+   {
+    "kind": "B",
+    "accepted": false,
+    "named": true,
+    "caught": true
+   },
+   {
+    "kind": "D",
+    "accepted": false,
+    "named": true,
+    "caught": true
+   }
+  ],
+  "plants_void": false,
+  "repeat": [
+   {
+    "page_id": "3c835b7f10a4c8f5d3c92102",
+    "first": false,
+    "second": false,
+    "flip": false
+   },
+   {
+    "page_id": "8772dff1ea8e736b5c093f1b",
+    "first": true,
+    "second": true,
+    "flip": false
+   },
+   {
+    "page_id": "7b514158108377d0202d08c8",
+    "first": true,
+    "second": true,
+    "flip": false
+   },
+   {
+    "page_id": "e857cbe76650261f449a00b9",
+    "first": false,
+    "second": false,
+    "flip": false
+   },
+   {
+    "page_id": "2d05e1b39d35a07ad009d730",
+    "first": false,
+    "second": false,
+    "flip": false
+   }
+  ]
+ },
+ "not_written": [
+  "cli exit 3",
+  "cli exit -9",
+  "cli exit 3",
+  "cli exit 3",
+  "not written (read on gex45: refused or empty)"
+ ],
+ "top_defects": [
+  [
+   "E2",
+   15
+  ],
+  [
+   "O8",
+   9
+  ],
+  [
+   "O6",
+   8
+  ],
+  [
+   "O16",
+   6
+  ],
+  [
+   "O5",
+   5
+  ],
+  [
+   "O12",
+   3
+  ],
+  [
+   "O11",
+   2
+  ],
+  [
+   "O7",
+   2
+  ]
+ ],
+ "decision": "FAIL: the wave stops publishing past its first 30 books and reads nothing further",
+ "rows": [
+  {
+   "page_id": "8dc18efe53991b01853aa836",
+   "book_id": "6adfb0aa16aaa80a976ae44e",
+   "page_number": 2,
+   "title": "Sad and dreadful news from New-England,",
+   "written": true,
+   "why": null,
+   "words": 768,
+   "judged": true,
+   "accept": true,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": 5,
+   "defects": [
+    {
+     "class": "E2",
+     "severity": "cosmetic",
+     "quote": "*Iſle of Pines*",
+     "what": "only 'Pines' is italic on the page; the candidate italicises the whole phrase"
+    }
+   ],
+   "reader_note": "The transcription follows the page line by line with the right words. The only differences are minor italic markup and the pencilled shelfmark in the margin, which is recorded."
+  },
+  {
+   "page_id": "f02ca2e5c7a062f9f8025430",
+   "book_id": "6adf060cbf12d2ef20563604",
+   "page_number": 9,
+   "title": "A briefe vindication of the religion and governmet of New-England.",
+   "written": true,
+   "why": null,
+   "words": 15,
+   "judged": true,
+   "accept": true,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": 5,
+   "defects": [
+    {
+     "class": "E2",
+     "severity": "cosmetic",
+     "quote": "no text or ink on this page",
+     "what": "overstates: there are specks and a faint, unreadable mark or show-through near the centre, but no text to read"
+    }
+   ],
+   "reader_note": "The page is a blank leaf with only specks and a faint, unreadable smudge near the centre, so a blank transcription is right."
+  },
+  {
+   "page_id": "8776015e63f82f1c56421a05",
+   "book_id": "6adf7460bf12d2ef205a1e94",
+   "page_number": 5,
+   "title": "News from New-England, being",
+   "written": true,
+   "why": null,
+   "words": 436,
+   "judged": true,
+   "accept": true,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": 4,
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads",
+     "quote": "with all the celerity unimaginable",
+     "what": "page reads 'immaginable' (imaginable), not 'unimaginable'"
+    },
+    {
+     "class": "O16",
+     "severity": "cosmetic",
+     "quote": "<unclear>pable of keeping up with their Companions, and resolving to con-</unclear>",
+     "what": "the first line is clearly legible but is marked unclear"
+    }
+   ],
+   "reader_note": "This is a full and accurate reading of page 3 (Rowlandson/Nashaway passage). The only slips are 'unimaginable', which should be 'immaginable', and a clear first line wrongly marked as unclear."
+  },
+  {
+   "page_id": "53a30ab26dc9defaab320077",
+   "book_id": "6adf744abf12d2ef205a1db9",
+   "page_number": 2,
+   "title": "New-England's present suffingers,",
+   "written": true,
+   "why": null,
+   "words": 10,
+   "judged": true,
+   "accept": true,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": 5,
+   "defects": [
+    {
+     "class": "O16",
+     "severity": "cosmetic",
+     "quote": "<scan-quality>good</scan-quality>",
+     "what": "the scan is very dark, high-contrast microfilm, so 'good' overstates it"
+    }
+   ],
+   "reader_note": "This is a blank page (the back of the title leaf). The mirrored title, 'New-England's Present Sufferings under their Cruel Neighbouring Indians … London, Printed in the Year 1675', is ink showing through from the other side, not text on this page."
+  },
+  {
+   "page_id": "e857cbe76650261f449a00b9",
+   "book_id": "6adf0535bf12d2ef20562d38",
+   "page_number": 8,
+   "title": "A brief and true narration of the late wars risen in New-England:",
+   "written": true,
+   "why": null,
+   "words": 521,
+   "judged": true,
+   "accept": false,
+   "wrong_text": true,
+   "wrong_text_defects": 2,
+   "floor": false,
+   "fidelity": 3,
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "wrong_text",
+     "quote": "some fears there are least while the <unclear>English</unclear> make the protection of the Naraganset Sachem his refuge",
+     "what": "page reads 'there are likewise that Philip also will make the protection…'; the candidate makes the English seek refuge with the Sachem, not Philip"
+    },
+    {
+     "class": "O5",
+     "severity": "wrong_text",
+     "quote": "<unclear>[illegible — 8 lines heavily smudged]</unclear>",
+     "what": "a mostly legible small-type paragraph is dropped (six lines, not eight): 300 Indians in arms, a captain of Boston with 100 men, the rumour the English would root out all Indians, pacified on learning only Philip and his confederates were meant, Captain Lake securing six of their princes"
+    },
+    {
+     "class": "O6",
+     "severity": "misleads",
+     "quote": "of whose inclination to us",
+     "what": "the page appears to read 'kindness', not 'inclination'"
+    },
+    {
+     "class": "D1",
+     "severity": "cosmetic",
+     "quote": "<vocab>Wampampag, Hadley, Philip, Dearfield, Massathusets, Connecticut, Treate, Naraganset, Jesurun</vocab>",
+     "what": "a stray vocab list is appended after FINIS as if it were page content"
+    }
+   ],
+   "reader_note": "Most of the page reads correctly, but one sentence wrongly has the English, not Philip, taking refuge with the Narragansett Sachem, and a mostly readable paragraph near the end is marked as illegible and left out."
+  },
+  {
+   "page_id": "8772dff1ea8e736b5c093f1b",
+   "book_id": "6adfa179bf12d2ef205b49ed",
+   "page_number": 2,
+   "title": "New England vindicated,",
+   "written": true,
+   "why": null,
+   "words": 397,
+   "judged": true,
+   "accept": true,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": 5,
+   "defects": [
+    {
+     "class": "E2",
+     "severity": "cosmetic",
+     "quote": "*Scire Facias* in Court of Chancery",
+     "what": "italic 'Chancery' not marked as italic"
+    }
+   ],
+   "reader_note": "This is a faithful, complete transcription of page [2]. Every line, both dates (1663, 1683) and the catchword 'Lon-' match the image. The only slip is that the italic 'Chancery' isn't marked as italic."
+  },
+  {
+   "page_id": "02ee0ba27f8fcbc52579120b",
+   "book_id": "6adf8495bf12d2ef205aa4dd",
+   "page_number": 8,
+   "title": "An account of the late revolutions in New-England; in a letter",
+   "written": true,
+   "why": null,
+   "words": 32,
+   "judged": true,
+   "accept": true,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": 5,
+   "defects": [],
+   "reader_note": "This leaf has no text of its own. What shows is mirror-reversed print from the other side of the leaf (a letter signed 'A. B.' and a printer's note) plus a modern accession stamp reading 05887, and the candidate records exactly this."
+  },
+  {
+   "page_id": "24b8347cc3de5c8ed932e231",
+   "book_id": "6adfa1b6bf12d2ef205b4ae8",
+   "page_number": 6,
+   "title": "New England's faction discovered;",
+   "written": false,
+   "why": "cli exit 3",
+   "words": 0,
+   "judged": false,
+   "accept": false,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": null,
+   "defects": [],
+   "reader_note": null
+  },
+  {
+   "page_id": "d68bf65908685b9ae6befed8",
+   "book_id": "6adf0eccbf12d2ef205681a0",
+   "page_number": 3,
+   "title": "A letter from New-England concerning",
+   "written": true,
+   "why": null,
+   "words": 242,
+   "judged": true,
+   "accept": true,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": 4,
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "cosmetic",
+     "quote": "Trafigues hither",
+     "what": "page reads 'Trafiques' (traffics); a q was misread as g, which makes a non-word"
+    }
+   ],
+   "reader_note": "The text is complete and in the right order; the only slip is 'Trafigues', which should read 'Trafiques'."
+  },
+  {
+   "page_id": "26806fc6d59c014e3cd7fe95",
+   "book_id": "6adf0bfcbf12d2ef20566a79",
+   "page_number": 3,
+   "title": "A farther brief and true narration of the late wars risen in New-England,",
+   "written": true,
+   "why": null,
+   "words": 284,
+   "judged": true,
+   "accept": true,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": 4,
+   "defects": [
+    {
+     "class": "O16",
+     "severity": "misleads",
+     "quote": "<page-num>(1)</page-num>",
+     "what": "The page number at the top of the leaf is a partly cropped '( 3 )', not (1). The '(4)' under it is show-through from the other side."
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic",
+     "quote": "*Mowhawks*",
+     "what": "The page spells it 'Mowhauks'; the candidate changes it to the more familiar spelling."
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic",
+     "quote": "ſome Traders of *Europe*",
+     "what": "The print seems to read 'Teaders', a misprint the candidate quietly corrects."
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic",
+     "quote": "King Philip's War",
+     "what": "The vocab list includes a term that does not appear on the page."
+    }
+   ],
+   "reader_note": "The text matches the page in full and in order; the only noticeable slips are a wrong page number in the metadata and one or two spellings brought into line with modern or expected forms."
+  },
+  {
+   "page_id": "db52ee56709daa8e9fa1fd6c",
+   "book_id": "6adf3f0abf12d2ef205850c5",
+   "page_number": 6,
+   "title": "Epulæ Thyesteae; or, the thanksgiving-dinner:",
+   "written": true,
+   "why": null,
+   "words": 159,
+   "judged": true,
+   "accept": true,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": 4,
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic",
+     "quote": "CHARLS *his blood, a crimſon wine,*",
+     "what": "the page spells it 'bloud'; the candidate modernises it to 'blood'"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic",
+     "quote": "Accept (*Black Sir*) this *Glorious Ewre*",
+     "what": "italics don't match the page: 'Black Sir' and 'Glorious' are roman, while 'Beaten Gold, like' and 'Massy' are italic; several emphases are misplaced like this"
+    }
+   ],
+   "reader_note": "The text matches the page line for line, including 'Hall' placed at the end of its own line; the only differences are one modernised spelling ('blood' for 'bloud') and some italics that don't match the page."
+  },
+  {
+   "page_id": "ca4e5321cf553372afdcc738",
+   "book_id": "6adf3f0bbf12d2ef205850d2",
+   "page_number": 3,
+   "title": "Epulæ Thyesteæ: or, the thanksgiving-dinner",
+   "written": true,
+   "why": null,
+   "words": 179,
+   "judged": true,
+   "accept": true,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": 4,
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic",
+     "quote": "# *Epulæ Thyeſteæ:*",
+     "what": "the page prints 'Æpulæ' with an Æ ligature; the candidate silently normalised it to 'Epulæ'"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic",
+     "quote": "*Epicures*",
+     "what": "italicises 'Epicures', which is set in roman type on the page"
+    },
+    {
+     "class": "O11",
+     "severity": "cosmetic",
+     "quote": "catchword: (Dun-",
+     "what": "the catchword is cut off at the bottom right and reads more like '(Puny'; 'Dun-' is uncertain"
+    }
+   ],
+   "reader_note": "The headings and all 16 verse lines match the page in order. The only differences are small: the title's 'Æ' was normalised to 'E', one word has the wrong italics, and the cut-off catchword is uncertain."
+  },
+  {
+   "page_id": "0e705a60b3c1f29245a7ae7c",
+   "book_id": "6adefb36bf12d2ef2055badb",
+   "page_number": 26,
+   "title": "A sermon preached at Plimmoth in New England",
+   "written": true,
+   "why": null,
+   "words": 546,
+   "judged": true,
+   "accept": true,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": 4,
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic",
+     "quote": "you have a Law and Governours",
+     "what": "medial u is printed as v throughout (haue, Gouernours, enuie, euill, pouertie, liued, cleaue, auoide), but initial v is kept (vpon, vp, vnder), so the spelling is only partly modernised"
+    },
+    {
+     "class": "O12",
+     "severity": "cosmetic",
+     "quote": "1 Sam. 18.",
+     "what": "the margin reference looks like '1 Sam. 18. 9.' on the page; the verse number appears to be dropped (the scan is blurred here)"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic",
+     "quote": "cleave fast to the Lord, and one to another continually, so shall",
+     "what": "the page has a semicolon after 'continually', not a comma"
+    }
+   ],
+   "reader_note": "The text matches the page line for line, including the margin references and the catchword. The only differences are partly modernised u/v spelling and one margin reference that may be missing its verse number."
+  },
+  {
+   "page_id": "aee0bb0a04ec9e277f87d137",
+   "book_id": "6adf24a4bf12d2ef205749c5",
+   "page_number": 5,
+   "title": "Thankesgiving for the queenes matesties safe deliverance",
+   "written": true,
+   "why": null,
+   "words": 214,
+   "judged": true,
+   "accept": true,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": 5,
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic",
+     "quote": "for Jesus Christs sake",
+     "what": "The page has 'Iesus' (twice); the candidate changes it to modern 'Jesus'."
+    }
+   ],
+   "reader_note": "This is a faithful, complete transcription of the blackletter page: the end of one thanksgiving prayer, then 'Or this.' and the prayer for the Queen's delivery in childbirth, with signature A3 and catchword 'Or'. The only change is 'Iesus' modernised to 'Jesus'."
+  },
+  {
+   "page_id": "d909574917c99b60435a79cf",
+   "book_id": "6adf078ebf12d2ef205643ac",
+   "page_number": 2,
+   "title": "A collection of prayers and thanksgivings",
+   "written": true,
+   "why": null,
+   "words": 499,
+   "judged": true,
+   "accept": false,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": 4,
+   "defects": [
+    {
+     "class": "E2",
+     "severity": "misleads",
+     "quote": "to 연feeble their strength",
+     "what": "a stray Hangul character replaces 'en'; the page reads 'enfeeble'"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic",
+     "quote": "His enterprizes with victory",
+     "what": "the page spells it 'enterprises'"
+    },
+    {
+     "class": "O16",
+     "severity": "cosmetic",
+     "quote": "box=\"577,43,628,87\"",
+     "what": "the drop-cap box points to the wrong place; the initial O is at the left margin, halfway down the page"
+    }
+   ],
+   "reader_note": "This is a faithful, complete reading of page (2), with letters lost at the trimmed left margin sensibly marked as unclear, but a Korean character appears in the middle of the word 'enfeeble'."
+  },
+  {
+   "page_id": "edc8255f9948e6aa9f5291fc",
+   "book_id": "6adf4d38bf12d2ef2058ca0d",
+   "page_number": 7,
+   "title": "An order of Parliament, with the consent of His Highness the Lord Protector, for",
+   "written": false,
+   "why": "cli exit -9",
+   "words": 0,
+   "judged": false,
+   "accept": false,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": null,
+   "defects": [],
+   "reader_note": null
+  },
+  {
+   "page_id": "7bcf69613a472c7c017c4f31",
+   "book_id": "6adfbfca16aaa80a976b31a0",
+   "page_number": 18,
+   "title": "A thanksgiving-sermon",
+   "written": false,
+   "why": "cli exit 3",
+   "words": 0,
+   "judged": false,
+   "accept": false,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": null,
+   "defects": [],
+   "reader_note": null
+  },
+  {
+   "page_id": "507cde3f5c99ae921c16d4f5",
+   "book_id": "6adf8513bf12d2ef205aa815",
+   "page_number": 2,
+   "title": "An act for keeping and celebrating the twenty third of October as an anniversary",
+   "written": true,
+   "why": null,
+   "words": 46,
+   "judged": true,
+   "accept": true,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": 4,
+   "defects": [
+    {
+     "class": "O7",
+     "severity": "cosmetic",
+     "quote": "<unclear>40</unclear>",
+     "what": "the pencil numeral beside the stamp looks more like '43'; at least it is flagged unclear"
+    },
+    {
+     "class": "O7",
+     "severity": "misleads",
+     "quote": "584",
+     "what": "the lower pencil figures are faint ('4 … 5?'); '584' is stated with more confidence than the leaf supports and is not flagged unclear"
+    },
+    {
+     "class": "O12",
+     "severity": "cosmetic",
+     "quote": "MUSEUM",
+     "what": "only part of the stamp legend is given (it probably reads BRITISH MUSEUM); the stamp is also given as a bare line of text"
+    },
+    {
+     "class": "O16",
+     "severity": "cosmetic",
+     "quote": "<script>mixed</script>",
+     "what": "the leaf has only Latin-script stamp text and numerals; 'mixed' is not right"
+    }
+   ],
+   "reader_note": null
+  },
+  {
+   "page_id": "bb9d7f8b7fe0ab2fdd150295",
+   "book_id": "6adf8212bf12d2ef205a9273",
+   "page_number": 2,
+   "title": "A thanksgiving for our late wonderful deliverance:",
+   "written": true,
+   "why": null,
+   "words": 135,
+   "judged": true,
+   "accept": true,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": 4,
+   "defects": [
+    {
+     "class": "O11",
+     "severity": "cosmetic",
+     "quote": "<sig>A</sig>",
+     "what": "The page has no printed signature mark. The faint 'A' below the text is ink showing through from the other side of the leaf."
+    }
+   ],
+   "reader_note": "The text, header and catchword 'O' all match the page line by line. The only problem is a signature 'A' that is not printed on this page; it is ink showing through from the other side."
+  },
+  {
+   "page_id": "f54d9d46d393ac0793494d5b",
+   "book_id": "6adf0c32bf12d2ef20566c2c",
+   "page_number": 5,
+   "title": "A form of prayer: to be used for both the days of publique thanksgiving",
+   "written": true,
+   "why": null,
+   "words": 401,
+   "judged": true,
+   "accept": true,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": 4,
+   "defects": [
+    {
+     "class": "O6",
+     "severity": "misleads",
+     "quote": "Then shall the person say.",
+     "what": "the page reads 'parson' (parſon), not 'person', in this rubric"
+    },
+    {
+     "class": "O8",
+     "severity": "cosmetic",
+     "quote": "time of scarcity and want",
+     "what": "the page spells it 'scarcety'; the candidate silently modernised it"
+    }
+   ],
+   "reader_note": "A faithful, complete transcription of p. 5. Two small slips: the rubric 'Then shall the parson say' is given as 'person', and 'scarcety' is modernised to 'scarcity'."
+  },
+  {
+   "page_id": "7b514158108377d0202d08c8",
+   "book_id": "6adefc99bf12d2ef2055cd73",
+   "page_number": 19,
+   "title": "A thanksgiving sermon",
+   "written": true,
+   "why": null,
+   "words": 380,
+   "judged": true,
+   "accept": true,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": 5,
+   "defects": [
+    {
+     "class": "E2",
+     "severity": "cosmetic",
+     "quote": "*Aſſaſſina*-",
+     "what": "italicised, but the page sets this word in roman in the second paragraph"
+    }
+   ],
+   "reader_note": "The transcription matches the page line for line, including the header, page number and catchword. The only difference is that one roman 'Assassination' is set in italics."
+  },
+  {
+   "page_id": "c7d89f2539d6f12b72fd7ff8",
+   "book_id": "6adf0136bf12d2ef2056038c",
+   "page_number": 3,
+   "title": "An order of prater and thankes-giving, for the preseruation of the queenes maies",
+   "written": true,
+   "why": null,
+   "words": 216,
+   "judged": true,
+   "accept": true,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": 5,
+   "defects": [
+    {
+     "class": "E2",
+     "severity": "cosmetic",
+     "quote": "the of Februarie. 1584.",
+     "what": "the printed gap where the day was left blank is collapsed without any marker"
+    }
+   ],
+   "reader_note": "The text matches the page line by line, including the title, the date 1582, the '22. yeares', the long-s and vv spellings, the signature A.2. and the catchword 'by'. The only small point is that the blank space for the day in the date isn't marked."
+  },
+  {
+   "page_id": "6a8ef50502dc065ef64de428",
+   "book_id": "6adf2caebf12d2ef20579d72",
+   "page_number": 10,
+   "title": "Psalmes and hymnes of praier and thanksgiving",
+   "written": true,
+   "why": null,
+   "words": 155,
+   "judged": true,
+   "accept": true,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": 5,
+   "defects": [
+    {
+     "class": "O16",
+     "severity": "cosmetic",
+     "quote": "box=\"416,252,499,368\"",
+     "what": "the box for the woodcut initial doesn't match where it sits on the page (left side, about 40–50% of the way down)"
+    }
+   ],
+   "reader_note": "This matches the page: the end of stanza 5, the heading 'The second Part' and the tune line for the 148 Psalme, then stanzas 1 and 2 with the 'Y' woodcut initial and the catchword 'Those'. All the words and numerals are correct."
+  },
+  {
+   "page_id": "61566071676a2399a12ca2eb",
+   "book_id": "6adfbf5516aaa80a976b2e60",
+   "page_number": 25,
+   "title": "A Thanksgiving sermon",
+   "written": true,
+   "why": null,
+   "words": 376,
+   "judged": true,
+   "accept": true,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": 5,
+   "defects": [
+    {
+     "class": "E2",
+     "severity": "cosmetic",
+     "quote": "better understood",
+     "what": "long s inconsistently modernised (page has 'underſtood')"
+    }
+   ],
+   "reader_note": "The transcription is faithful and complete: the running head, page number 13, all the text of sections 4 and 5, and the catchword match the page; the only slip is one long s written as a round s."
+  },
+  {
+   "page_id": "694b34a32cb6dd0034306060",
+   "book_id": "6adfbf5916aaa80a976b2e8a",
+   "page_number": 12,
+   "title": "A thanksgiving-sermon for the peace:",
+   "written": true,
+   "why": null,
+   "words": 392,
+   "judged": true,
+   "accept": true,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": 5,
+   "defects": [
+    {
+     "class": "E2",
+     "severity": "cosmetic",
+     "quote": "*privily, as it were, and lays it down by us upon our Pillows*",
+     "what": "italics run too wide; on the page only 'privily' and 'Pillows' are italic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic",
+     "quote": "*said to Them*, *His Majesty*",
+     "what": "italics run too wide; on the page only 'Them' and 'Majesty' are italic"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic",
+     "quote": "*Peace* coming",
+     "what": "'coming' is italic on the page but not in the candidate"
+    }
+   ],
+   "reader_note": "The words, the scripture references (Mat. 14. 27, Matt. 13. 58, Jer. 29. 11) and the catchword all match the page. The only differences are a few spans where the italics are placed slightly differently from the print."
+  },
+  {
+   "page_id": "9f5a0d405f7d1cb2ee9d5df5",
+   "book_id": "6adf094cbf12d2ef205651f2",
+   "page_number": 6,
+   "title": "A declaration of for a day of publick thanksgiving.",
+   "written": false,
+   "why": "cli exit 3",
+   "words": 0,
+   "judged": false,
+   "accept": false,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": null,
+   "defects": [],
+   "reader_note": null
+  },
+  {
+   "page_id": "980ff8b2cf5614049a94e75b",
+   "book_id": "6adf3b47bf12d2ef20582b4c",
+   "page_number": 14,
+   "title": "A sacred panegyrick, or a sermon of thanksgiving,",
+   "written": false,
+   "why": "not written (read on gex45: refused or empty)",
+   "words": 0,
+   "judged": false,
+   "accept": false,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": null,
+   "defects": [],
+   "reader_note": null
+  },
+  {
+   "page_id": "3c835b7f10a4c8f5d3c92102",
+   "book_id": "6adf0c38bf12d2ef20566c74",
+   "page_number": 11,
+   "title": "A forme of publique thankesgiving to Almighty God,",
+   "written": true,
+   "why": null,
+   "words": 277,
+   "judged": true,
+   "accept": false,
+   "wrong_text": true,
+   "wrong_text_defects": 3,
+   "floor": false,
+   "fidelity": 3,
+   "defects": [
+    {
+     "class": "O5",
+     "severity": "misleads",
+     "quote": "goodneſſe, becauſe thou hadſt",
+     "what": "\"and\", partly hidden in the gutter, silently dropped before \"because\""
+    },
+    {
+     "class": "O5",
+     "severity": "misleads",
+     "quote": "a great happy Victory",
+     "what": "\"and\" dropped between \"great\" and \"happy\" at a gutter-clipped line start"
+    },
+    {
+     "class": "O5",
+     "severity": "misleads",
+     "quote": "Enemies to our Peace, love not",
+     "what": "\"and\" dropped before \"love not\", which changes how the clause reads"
+    },
+    {
+     "class": "O6",
+     "severity": "wrong_text",
+     "quote": "We eld unto thee",
+     "what": "gutter fragment of \"yield\" printed as the non-word \"eld\" with no mark of doubt"
+    },
+    {
+     "class": "O5",
+     "severity": "misleads",
+     "quote": "for this unſpeakable mercy",
+     "what": "\"thy\" (its \"y\" is visible) dropped at the start of the line"
+    },
+    {
+     "class": "O6",
+     "severity": "wrong_text",
+     "quote": "for thine ne Names ſake",
+     "what": "fragment of \"owne\" printed as \"ne\" with no mark of doubt"
+    },
+    {
+     "class": "O6",
+     "severity": "wrong_text",
+     "quote": "againſt m, to proſper",
+     "what": "fragment of \"them\" printed as \"m\" with no mark of doubt"
+    }
+   ],
+   "reader_note": "The headings, psalm list, lessons and margin references are right, but the Collect has letters cut off at the inner margin (gutter): the candidate prints fragments like \"We eld\", \"thine ne Names\" and \"againſt m\" with no mark of doubt, and silently drops \"and\" three times and \"thy\" once."
+  },
+  {
+   "page_id": "2d05e1b39d35a07ad009d730",
+   "book_id": "6adf93e9bf12d2ef205b04a6",
+   "page_number": 12,
+   "title": "Hallelujah, or a thanksgiving sermon preached in St. Maries,",
+   "written": true,
+   "why": null,
+   "words": 91,
+   "judged": true,
+   "accept": false,
+   "wrong_text": true,
+   "wrong_text_defects": 2,
+   "floor": false,
+   "fidelity": 1,
+   "defects": [
+    {
+     "class": "O18",
+     "severity": "wrong_text",
+     "quote": "Verbatim text cannot be output in full due to automated recitation filters",
+     "what": "None of the page's text is transcribed. The page is clearly legible: about 40 lines of the address plus the prayer and FINIS."
+    },
+    {
+     "class": "O14",
+     "severity": "wrong_text",
+     "quote": "containing an address to countrymen/brethren and concluding with \"His Prayer before the Relieving of the Town\" and \"FINI",
+     "what": "The page is summarised instead of transcribed."
+    },
+    {
+     "class": "O15",
+     "severity": "misleads",
+     "quote": "<warning>Verbatim text cannot be output in full due to automated recitation filters restricting the reproduction of digi",
+     "what": "A model refusal and explanation are stored as the transcription."
+    },
+    {
+     "class": "O12",
+     "severity": "cosmetic",
+     "quote": "<meta>National Library of Ireland stamp at bottom left",
+     "what": "The stamp is noted, but the handwritten marks are not: the '7'-like mark in the upper left margin and '35' near the foot."
+    }
+   ],
+   "reader_note": null
+  },
+  {
+   "page_id": "30b5d56c81f48f5e83a0f506",
+   "book_id": "6adf2579bf12d2ef205752a8",
+   "page_number": 3,
+   "title": "The Cople of a letter lately sent from the campe before Grave; also a Thanksgivi",
+   "written": true,
+   "why": null,
+   "words": 185,
+   "judged": true,
+   "accept": true,
+   "wrong_text": false,
+   "wrong_text_defects": 0,
+   "floor": false,
+   "fidelity": 4,
+   "defects": [
+    {
+     "class": "O8",
+     "severity": "cosmetic",
+     "quote": "duetifull",
+     "what": "the page appears to read 'dutifull'; an 'e' has been added"
+    },
+    {
+     "class": "E2",
+     "severity": "cosmetic",
+     "quote": "*against the Admirant :*",
+     "what": "this phrase is set in roman type on the page but is marked as italic"
+    }
+   ],
+   "reader_note": "The title, imprint lines and the twelve lines of black-letter text all match the page in full, with signature A 2 and catchword 'of'; the only differences are one probable added 'e' in 'duetifull' and some italic markup that the page does not have."
+  }
+ ]
+}

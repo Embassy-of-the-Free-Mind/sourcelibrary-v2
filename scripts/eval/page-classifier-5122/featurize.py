@@ -4,18 +4,19 @@
 # for every manifest image, cheap image statistics AND SigLIP2 image embeddings, on the CPU (the GPU queue is busy;
 # the arm must be $0 and must not disturb it). Read only.
 # Usage: [DEVICE=cuda] [TILES=1] python featurize.py MANIFEST IMGDIR OUT.npz [model ...]
-import sys, json, hashlib, os, numpy as np, torch
+# The functions (image_key, stats, featurize) are also imported by scripts/maintenance/page-class-5122/ (train-probe.py,
+# classify-chunk.py), so the production probe sees exactly the features the pilot scored (#5122). Change them here only.
+import sys, json, hashlib, os, numpy as np
 from PIL import Image, ImageOps
-torch.set_num_threads(int(os.environ.get('THREADS', 8)))
-man, imgdir, outp = sys.argv[1:4]; models = sys.argv[4:] or ['google/siglip2-base-patch16-224']
-rows = [json.loads(l) for l in open(man)]
-key = lambda u: hashlib.sha1(u.encode()).hexdigest()[:16]
-paths = [f"{imgdir}/{key(r['image_url'])}.jpg" for r in rows]
-ok = np.array([os.path.exists(p) for p in paths])
+
+def image_key(u): return hashlib.sha1(u.encode()).hexdigest()[:16]
+key = image_key
 
 def stats(path):
     im = ImageOps.exif_transpose(Image.open(path)).convert('L'); W, H = im.size
-    g = np.asarray(im.resize((256, 256)), dtype=np.float32) / 255.0
+    # a placeholder (1x1 px) is not a page; its 2x2 tiles would be empty and crash the embedder (#5122 trial)
+    if min(W, H) < 32: raise ValueError(f'image too small to classify: {W}x{H}')
+    g =np.asarray(im.resize((256, 256)), dtype=np.float32) / 255.0
     ink = g < 0.5  # rough: dark = ink
     col = g.mean(0); row = g.mean(1)
     mid = col[96:160]; edge = np.r_[col[32:96], col[160:224]]
@@ -35,37 +36,51 @@ def stats(path):
     sat = c.max(2) - c.min(2); f += [sat.mean(), (sat > 0.25).mean()]
     return f
 
-S = np.zeros((len(rows), 19), np.float32)
-for i, p in enumerate(paths):
-    if ok[i]:
-        try: S[i] = stats(p)
-        except Exception as e: ok[i] = False; print('stats fail', p, e)
-out = {'uid': np.array([r['uid'] for r in rows]), 'ok': ok, 'stats': S}
-from transformers import AutoModel, AutoProcessor
-for m in models:
-    dev = os.environ.get('DEVICE', 'cpu'); tiles = os.environ.get('TILES') == '1'
-    model = AutoModel.from_pretrained(m).eval().to(dev); proc = AutoProcessor.from_pretrained(m)
-    E = None; B = 32
-    def emb(ims):
-        with torch.no_grad():
-            x = proc(images=ims, return_tensors='pt').to(dev)
-            e = model.get_image_features(**x)
-            e = e.pooler_output if hasattr(e, 'pooler_output') else e
-            return torch.nn.functional.normalize(e.float(), dim=-1).cpu().numpy()
-    def quads(im):  # 2x2 tiles: the model sees each quarter at its full input size (4x the pixels per glyph)
-        w, h = im.size
-        return [im.crop((x0, y0, x0 + w // 2, y0 + h // 2)) for y0 in (0, h // 2) for x0 in (0, w // 2)]
-    idx = np.where(ok)[0]
-    for s in range(0, len(idx), B):
-        b = idx[s:s + B]
-        ims = [Image.open(paths[i]).convert('RGB') for i in b]
-        e = emb(ims)
-        if tiles:  # full-page embedding, then the mean of its four quarter embeddings
-            q = emb([t for im in ims for t in quads(im)]).reshape(len(ims), 4, -1).mean(1)
-            e = np.hstack([e, q])
-        if E is None: E = np.zeros((len(rows), e.shape[1]), np.float32)
-        E[b] = e
-        if s % 640 == 0: print(m, s, '/', len(idx), flush=True)
-    out['emb:' + m] = E
-np.savez_compressed(outp, **out)
-print('wrote', outp, ok.sum(), 'of', len(rows))
+def featurize(paths, models, dev='cpu', tiles=False, log=print):
+    """-> (ok[bool], S[n,19], {'emb:'+model: E[n,d]}) for a list of image paths; a missing or unreadable image is ok=False."""
+    import torch
+    from transformers import AutoModel, AutoProcessor
+    torch.set_num_threads(int(os.environ.get('THREADS', 8)))
+    ok = np.array([os.path.exists(p) for p in paths], dtype=bool)
+    S = np.zeros((len(paths), 19), np.float32)
+    for i, p in enumerate(paths):
+        if ok[i]:
+            try: S[i] = stats(p)
+            except Exception as e: ok[i] = False; log('stats fail', p, e)
+    out = {}
+    for m in models:
+        model = AutoModel.from_pretrained(m).eval().to(dev); proc = AutoProcessor.from_pretrained(m)
+        E = None; B = 32
+        def emb(ims):
+            with torch.no_grad():
+                x = proc(images=ims, return_tensors='pt').to(dev)
+                e = model.get_image_features(**x)
+                e = e.pooler_output if hasattr(e, 'pooler_output') else e
+                return torch.nn.functional.normalize(e.float(), dim=-1).cpu().numpy()
+        def quads(im):  # 2x2 tiles: the model sees each quarter at its full input size (4x the pixels per glyph)
+            w, h = im.size
+            return [im.crop((x0, y0, x0 + w // 2, y0 + h // 2)) for y0 in (0, h // 2) for x0 in (0, w // 2)]
+        idx = np.where(ok)[0]
+        for s in range(0, len(idx), B):
+            b = idx[s:s + B]
+            ims = [Image.open(paths[i]).convert('RGB') for i in b]
+            e = emb(ims)
+            if tiles:  # full-page embedding, then the mean of its four quarter embeddings
+                q = emb([t for im in ims for t in quads(im)]).reshape(len(ims), 4, -1).mean(1)
+                e = np.hstack([e, q])
+            if E is None: E = np.zeros((len(paths), e.shape[1]), np.float32)
+            E[b] = e
+            if s % 640 == 0: log(m, s, '/', len(idx), flush=True)
+        out['emb:' + m] = E
+        del model
+        if dev != 'cpu': torch.cuda.empty_cache()
+    return ok, S, out
+
+if __name__ == '__main__':
+    man, imgdir, outp = sys.argv[1:4]; models = sys.argv[4:] or ['google/siglip2-base-patch16-224']
+    rows = [json.loads(l) for l in open(man)]
+    paths = [f"{imgdir}/{key(r['image_url'])}.jpg" for r in rows]
+    ok, S, E = featurize(paths, models, os.environ.get('DEVICE', 'cpu'), os.environ.get('TILES') == '1')
+    out = {'uid': np.array([r['uid'] for r in rows]), 'ok': ok, 'stats': S, **E}
+    np.savez_compressed(outp, **out)
+    print('wrote', outp, ok.sum(), 'of', len(rows))

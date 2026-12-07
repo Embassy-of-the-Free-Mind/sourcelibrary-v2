@@ -27,7 +27,8 @@
  * sees again. Books IN that lane's statuses are left to it, so the two never pay twice. Held books
  * (status + NOT_HELD marker), books with any withheld translation (#4523/#4757 — the derived lane
  * waits for retranslation) and bad-read flags are excluded, and re-checked at write time because a
- * batch can sit for hours. Priority: reader views, then translated pages.
+ * batch can sit for hours. So is a book with any page still waiting on re-translation (`translation_stale`, #1374):
+ * selection only, counted in the run's skip line. Priority: reader views, then translated pages.
  *
  * MONEY. Admission prices every round of a book up front (index from its real prompt text, summary
  * and chapters from measured ratios) and stops at `maxUsd` for the run. Every submitted job writes a
@@ -162,8 +163,15 @@ export function gapFilter(scopeFilter = {}, { allowHeld = false } = {}) {
  *   - kangyur-import: the 103 Derge Kangyur volumes (#5665). Kept out while their translation was an unapproved, priced
  *     decision; Derek published all 103 on 2026-11-11 (#8482), translated by the #6948 queue while held. A volume
  *     with pages that have no e-text yet (they wait on Tibetan OCR) still counts as untranslated and stays out.
- * NOT here, on purpose: tengyur-import-5497 (translation not approved: a priced decision), paddle-zh-6388-ocr-only (its pages were held for invented English), scans-only-* and acquisition-wave-* (no text),
- * and every containment hold.
+ *   - scans-only-publish-7270, scans-only-publish-7176, acquisition-wave-2026-10-images-only (v3#518): books published
+ *     as scans whose hold stays while the first-read lanes (#7701, ARMC Euro) and the translation lanes read them. They
+ *     were left out on 2026-11-09 because they had no text. By 2026-11-18, 1,820 visible ones were at the `readable`
+ *     rung (1,054 of them English originals) and no enrichment lane would take them: 1,360 had no untranslated page
+ *     and no withheld page, and the agy lane's queue had been empty since 11-13. The hold publishes
+ *     the scans; it is not a verdict on the text, which readers are already served.
+ * NOT here, on purpose: tengyur-import-5497 (translation not approved: a priced decision), paddle-zh-6388-ocr-only (its
+ * pages were held for invented English), acquisition-wave-2026-10b (not acquired: no pages), and every containment
+ * hold (text-shift-erara-5803, ia-wrong-leaf-4790, ...).
  */
 export const ENRICHABLE_HOLD_REASONS = Object.freeze({
   'paddle-zh-5600-ocr-only': 'Siku cohort; translated by the Siku lane while held',
@@ -176,6 +184,10 @@ export const ENRICHABLE_HOLD_REASONS = Object.freeze({
   // stays. Enrichment needs no release: an English original is summarised from its OCR (pagesForEnrichment), any
   // other book only once every page is translated (enrichmentSkip's held-untranslated gate). #8577.
   'paddle-print-6101': 'Paddle print OCR written; translation engine decided separately (#6101)',
+  // Publication holds: the scans are public, the lanes read them while held (v3#518).
+  'scans-only-publish-7270': 'published as scans (#7270); read and translated by the lanes while held (v3#518)',
+  'scans-only-publish-7176': 'published as scans (#7176); read and translated by the lanes while held (v3#518)',
+  'acquisition-wave-2026-10-images-only': 'acquired as images (October wave); read and translated by the lanes while held (v3#518)',
 });
 
 /**
@@ -250,24 +262,68 @@ export async function hasUntranslatedPages(db, bookId) {
 }
 
 /**
+ * How many pages of the book carry `translation_stale` (their OCR was rewritten after the English was made, and the
+ * re-translation has not run yet). Read through the partial index `pages_translation_stale_partial`
+ * (ensure-indexes.mjs: { translation_stale.reason, book_id }), so it costs a few index keys per book.
+ */
+export async function retranslationPendingCount(db, bookId) {
+  return db.collection('pages').countDocuments(
+    { 'translation_stale.reason': { $exists: true }, book_id: bookId },
+    { hint: 'pages_translation_stale_partial', maxTimeMS: 30000 },
+  );
+}
+
+/**
  * Why this candidate book is not enriched (a short key for the run's skip counts), or null; plus the withheld page
  * ids to leave out of its input.
- *   `held:<reason>`              a hold not on the allowlist (or any hold, with allowHeld false)
- *   `held-untranslated:<reason>` an allowlisted hold whose lane has not finished translating
- *   `withheld>2%`                withheld pages over WITHHELD_MAX_SHARE of the translatable pages (or any, if not tolerated)
+ *   `held:<reason>`                 a hold not on the allowlist (or any hold, with allowHeld false)
+ *   `held-untranslated:<reason>`    an allowlisted hold whose lane has not finished translating
+ *   `retranslation-pending:<n>`     n pages still wait on re-translation (translation_stale): the English is not settled
+ *   `withheld>2%`                   withheld pages over WITHHELD_MAX_SHARE of the translatable pages (or any, if not tolerated)
  * `book` needs id, pipeline_auto.hold, pages_translatable, pages_count and translation_state.english_original.
+ *
+ * ENRICHMENT WAITS FOR THE ENGLISH TO SETTLE (#1374). A summary, index and chapter list are made from the English. A book
+ * whose pages are being re-read has English that is about to change, and once 10% (or 5 pages) of it changes the
+ * staleness rule (enrichment-staleness.mjs) asks for the whole enrichment again. Enriching it mid-way pays twice: #1320
+ * found books enriched 2-4 times in one week. So a book with any `translation_stale` page waits, with the count as its
+ * reason. `guideRequested`: a reader asked for this book's guide (enrich-agy-lane requestedGuideBookIds); they get it
+ * now, from the English as it stands. `checkStale: false` is the write-time recheck (stillEligible): pages marked stale
+ * during the call do not throw the call away; the next staleness pass judges the change.
  */
-export async function enrichmentSkip(db, book, { allowHeld = false, tolerateWithheld = false } = {}) {
+export async function enrichmentSkip(db, book, { allowHeld = false, tolerateWithheld = false, guideRequested = false, checkStale = true } = {}) {
   const hold = book.pipeline_auto?.hold ? (book.pipeline_auto.hold.reason ?? 'unknown') : null;
   if (hold) {
     if (!allowHeld || !ENRICHABLE_HOLD_REASONS[hold]) return { skip: `held:${hold}`, withheldIds: [] };
     if (!book.translation_state?.english_original && await hasUntranslatedPages(db, book.id)) return { skip: `held-untranslated:${hold}`, withheldIds: [] };
+  }
+  if (checkStale && !guideRequested) {
+    const pending = await retranslationPendingCount(db, book.id);
+    if (pending > 0) return { skip: `retranslation-pending:${pending}`, withheldIds: [] };
   }
   const ids = await withheldPageIds(db, book.id);
   if (!ids.length) return { skip: null, withheldIds: [] };
   const base = book.pages_translatable || book.pages_count || ids.length;
   if (!tolerateWithheld || ids.length / base > WITHHELD_MAX_SHARE) return { skip: 'withheld>2%', withheldIds: ids };
   return { skip: null, withheldIds: ids };
+}
+
+/**
+ * Count one skip into a run's tally. `retranslation-pending:<n>` is counted under `retranslation-pending` (books), with
+ * its pages summed under `retranslation-pending-pages`, so the log reads as reasons, not one line per page count.
+ */
+export function countSkip(tally, skip) {
+  const m = /^retranslation-pending:(\d+)$/.exec(skip);
+  const key = m ? 'retranslation-pending' : skip;
+  tally[key] = (tally[key] || 0) + 1;
+  if (m) tally['retranslation-pending-pages'] = (tally['retranslation-pending-pages'] || 0) + Number(m[1]);
+  return tally;
+}
+
+/** One line of skip counts, largest first: `retranslation-pending 12 (3,400 pages), held:x 2`, or `none`. */
+export function formatSkips(tally) {
+  const pages = tally['retranslation-pending-pages'];
+  return Object.entries(tally).filter(([k]) => k !== 'retranslation-pending-pages').sort((x, y) => y[1] - x[1])
+    .map(([k, n]) => `${k} ${n}${k === 'retranslation-pending' && pages ? ` (${pages} pages)` : ''}`).join(', ') || 'none';
 }
 
 /** Mongo filter fragment: a book that may be enriched now (not held, or held for an allowlisted lane). */
@@ -286,7 +342,7 @@ export async function stillEligible(db, bookId, { withheld = true, allowHeld = f
   // English text whose holes the withheld check guards the summary and index against.
   if (!withheld) return null;
   if (allowHeld) {
-    const { skip } = await enrichmentSkip(db, book, { allowHeld, tolerateWithheld: true });
+    const { skip } = await enrichmentSkip(db, book, { allowHeld, tolerateWithheld: true, checkStale: false });
     return skip ? (skip.startsWith('withheld') ? 'translation withheld' : skip) : null;
   }
   if (await hasWithheldPages(db, bookId)) return 'translation withheld';
@@ -365,7 +421,7 @@ export async function runEnrichBatchLane(o) {
   const { db, phases, model, dryRun } = o;
   const states = db.collection(BOOKS_COLL);
   const jobs = db.collection(JOBS_COLL);
-  const report = { collected: 0, written: 0, chaptersWritten: 0, admitted: 0, admittedUsd: 0, submitted: [], pending: 0, failed: 0, dropped: 0, errors: [] };
+  const report = { collected: 0, written: 0, chaptersWritten: 0, admitted: 0, admittedUsd: 0, submitted: [], pending: 0, failed: 0, dropped: 0, skipped: {}, errors: [] };
   if (!dryRun) {
     await states.createIndex({ stage: 1 }).catch(() => {});
     await jobs.createIndex({ status: 1 }).catch(() => {});
@@ -513,7 +569,8 @@ async function admit(o, report) {
     if (admitted.length >= o.limit) break;
     const prior = known.get(b.id);
     if (prior && (prior.stage !== 'failed' || (prior.attempts || 0) >= MAX_ATTEMPTS)) continue; // in flight, done, dropped, or out of attempts
-    if (await hasWithheldPages(db, b.id)) continue;
+    const sk = await enrichmentSkip(db, b); // not held (gapFilter), no withheld page, English settled (#1374)
+    if (sk.skip) { countSkip(report.skipped, sk.skip); continue; }
     const hasIndexRow = !!(await db.collection('book_indexes').findOne({ book_id: b.id }, { projection: { _id: 1 } }));
     const needIndex = !b.summary || !hasIndexRow;
     const needChapters = (b.pages_count || 0) >= MIN_CHAPTER_PAGES && !b.chapters_extracted_at && !(Array.isArray(b.chapters) && b.chapters.length);
@@ -548,6 +605,7 @@ async function admit(o, report) {
 
   report.admitted = admitted.length;
   report.admittedUsd = +usd.toFixed(4);
+  console.log(`  [batch] skipped: ${formatSkips(report.skipped)}`);
   console.log(`  [batch] admitting ${admitted.length} book(s), ${lines.length} index request(s), est $${usd.toFixed(2)} across all rounds (cap $${o.maxUsd})`);
   if (dryRun || !admitted.length) {
     if (dryRun) for (const a of admitted) console.log(`    ${a.b.id}  reads=${a.b.read_count || 0}  pt=${a.b.pages_translated}  index=${a.needIndex}(${a.nLines} req)  chapters=${a.needChapters}  est $${a.estUsd.toFixed(3)}`);

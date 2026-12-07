@@ -335,6 +335,8 @@ describe('wiring', () => {
       /^src\/app\/about\//,
       /^src\/app\/articles\//,
       /^src\/app\/api\/embassy\//,
+      // Update-log entries (#568): rendered only at /updates, which is in the block list.
+      /^src\/content\/updates\//,
     ];
     // Not a rendered link: warm lists, route metadata, the locale registry,
     // the block list itself.

@@ -14,7 +14,7 @@
  * measuring the corpus and multiplying by the published rate. A full English
  * pass is ≈$180 on the same arithmetic. A dial that cannot see the largest
  * embedding job in the repo does not report that it is blind — it just returns
- * a smaller number, which is exactly the failure `measurement-instruments.md`
+ * a smaller number, which is exactly the failure `spend-controls.md`
  * is about.
  *
  * ## Tokens are ESTIMATED, and the row says so

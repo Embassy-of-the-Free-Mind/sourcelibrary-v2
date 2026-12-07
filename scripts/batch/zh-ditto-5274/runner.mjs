@@ -25,12 +25,13 @@
  * still counts as translated (page-counts.mjs), so the write cannot push it under. A held book only under one of the
  * OCR-only holds (their release names translation as the priced decision, not OCR). Anything else: ledgered, not read.
  * Ceiling: CEILING_POINTS weekly-percent points moved on this login (2.5 account-weeks), then it stops.
- * On done or stop: ntfy sourcelibrary-uptime and a comment on #5274.
+ * On done or stop: the ntfy alarm topic and a comment on #5274.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { ntfyFetch } from '../../lib/ntfy-send.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '../../..');
@@ -80,7 +81,7 @@ async function meter() {
   return m;
 }
 async function ntfy(title, body, priority = 'default') {
-  try { await fetch('https://ntfy.sh/sourcelibrary-uptime', { method: 'POST', headers: { Title: title, Priority: priority, Tags: 'zh-ditto-5274' }, body }); } catch { /* best effort */ }
+  try { await ntfyFetch(null, { method: 'POST', headers: { Title: title, Priority: priority, Tags: 'zh-ditto-5274' }, body }); } catch { /* best effort */ }
 }
 function comment(body) { spawnSync('gh', ['issue', 'comment', String(ISSUE), '--repo', 'Embassy-of-the-Free-Mind/sourcelibrary-v2', '--body', body], { encoding: 'utf8', timeout: 120000 }); }
 

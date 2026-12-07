@@ -39,6 +39,7 @@ import { createHash } from 'node:crypto';
 import { MongoClient } from 'mongodb';
 import { ocrReadProblem } from '../../lib/cli-chatter.mjs';
 import { GROUPS, groupOf, translationLaneReason, pairCer, diffSpans, sideOf } from './lib.mjs';
+import { claudeEnv } from '../../lib/claude-cli-env.mjs';  // allowlist, not a strip (#636)
 
 const STEP = process.argv[2];
 const arg = (n, d) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3) ?? d;
@@ -227,7 +228,6 @@ async function packets() {
 // The adjudicator is Opus on the SUBSCRIPTION. Run under `node --env-file=.env.production.local` (for Mongo), the child
 // inherits ANTHROPIC_API_KEY, and `claude -p` prefers an API key over the subscription login: every chunk then goes to
 // the paid API, or fails 401 when the key is dead (2026-10-12, #6553). Same strip as scripts/eval/stale-gate-6567.
-function claudeEnv() { const e = { ...process.env }; for (const k of Object.keys(e)) if (/^ANTHROPIC_|^CLAUDE_CODE_USE_|^OPENROUTER/.test(k)) delete e[k]; return e; }
 
 function runSealed(chunkFile, outFile, metaDir, model, brief = 'ADJUDICATOR.md') {
   const name = path.basename(chunkFile, '.json');

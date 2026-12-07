@@ -14,11 +14,16 @@
  *   books, pages imported   books.pages_count (the manifest count; a manifest-only book has no page records)
  *   pages read / translated books.pages_ocr / pages_translated, the counters sync-worker restamps every 2 h. Checked
  *                           against the pages for three batches on v3#269 (within 0.4%).
- *   image archived          the RECORD tier of archive-coverage.md: pages whose `archived_photo` is an R2 URL
- *                           (classifyPageRecord MASTER_OR_DERIVATIVE). Not FILE, not MASTER. books.pages_archived is
- *                           not used: it lies (#4190). A page-level count, so it is the slow part: each run measures
- *                           the batches measured longest ago until --budget-sec is spent, carries the rest forward,
- *                           and stamps every row with its own `images.as_of`.
+ *   image archived          books.pages_archived, summed in the same books scan (v3#1474): the book's visible pages
+ *                           with an `archived_photo`, kept by recountBook() in every archiver and reconciled daily by
+ *                           sync-worker. It used to be a page-level $lookup with a regex on the R2 host, rotated under
+ *                           a time budget: 9.8 h of database time a week, streaming `pages` through the cache. On three
+ *                           holds on 2026-12-01 (ndl-koten-lane-4925, recitation-marker-english-7100,
+ *                           ia-wrong-leaf-4790) the counter equalled the visible pages holding an R2 URL exactly.
+ *                           Across all 130 batches, 94 agreed within 1%; the rest differ by definition, not by
+ *                           staleness: the old count also took hidden pages (so it could exceed `pages`), and the
+ *                           counter also takes an old `failed:` marker in archived_photo (isArchivedPage), e.g. 1,162
+ *                           of 12,916 in one campaign. #4190 (the counter lying) is closed: the archivers recount.
  *   books public            visible && pages_count > 0 (the live filter)
  *   24 h movement           pages whose ocr.updated_at / translation.updated_at is in the last 24 h (indexed; a
  *                           rewrite counts), mapped to their book's batch server-side
@@ -27,13 +32,12 @@
  *   decisions               the hold's release_when when it is a decision, and DECISION / default lines in the last
  *                           comments of the hold's issue (work-board-push decisionLines)
  *
- * COST. Every query is an aggregation that returns counts; no page text leaves Atlas. One books scan (~40 s), two
- * indexed 24 h page windows, and at most --budget-sec of page-level image counts. Bytes per run: under 2 MB.
+ * COST. Every query is an aggregation that returns counts; no page text leaves the database. One books scan (~40 s)
+ * and two indexed 24 h page windows. Bytes per run: under 2 MB.
  *
  *   node --env-file=.env.production.local scripts/maintenance/batches-push.mjs             # write
  *   node --env-file=.env.production.local scripts/maintenance/batches-push.mjs --dry-run   # print, write nothing
- *   ... --budget-sec 240     seconds of page-level image counting this run (default 240)
- *   ... --full               measure every batch's images this run (no budget; for a by-hand check)
+ *   (--budget-sec and --full are accepted and ignored: they rationed the page-level image count this replaced)
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -52,7 +56,6 @@ export const DOC_ID = 'batches:latest';
 export const TYPE = 'batches';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROUTES_FILE = path.resolve(HERE, '../gpu/ocr-filler-routes.tsv');
-const R2_RE = '^https://images\\.sourcelibrary\\.org/';
 const GEX45_FRESH_MIN = 180;
 
 /**
@@ -64,7 +67,6 @@ export const ROUTE_FRAMES = {
   'sanskrit-print-surya-95': { language: '^Sanskrit', rule: 'Sanskrit-language books under the hold with pages (saFrameQuery); pages with no text by the counters' },
 };
 
-const arg = (name, d) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : d; };
 const flag = (name) => process.argv.includes(name);
 
 // ───────────────────────────────────────────── pure assembly (unit-tested through batches.test.ts)
@@ -138,26 +140,6 @@ export function assembleRows(groups, { moved = new Map(), images = new Map(), gh
   return sortBatches(rows);
 }
 
-/**
- * Which batches to measure images for this run: never measured first, then oldest `as_of`, until the estimated
- * seconds reach the budget (always at least one). `est(g)` = last measured ms, else a guess from its pages.
- */
-export function pickImageBatches(groups, prevImages, budgetSec, { full = false } = {}) {
-  const guessMs = (g) => Math.max(500, (g.read ?? 0) / 3.5 + (g.pages ?? 0) / 150);
-  const ranked = groups.map((g) => ({ g, prev: prevImages.get(keyOf(g)) }))
-    .sort((a, b) => (a.prev?.as_of ? Date.parse(a.prev.as_of) : 0) - (b.prev?.as_of ? Date.parse(b.prev.as_of) : 0));
-  if (full) return ranked.map((x) => x.g);
-  const out = [];
-  let ms = 0;
-  for (const { g, prev } of ranked) {
-    const e = prev?.ms ?? guessMs(g);
-    if (out.length && ms + e > budgetSec * 1000) continue;
-    out.push(g);
-    ms += e;
-  }
-  return out;
-}
-
 // ───────────────────────────────────────────── reads
 
 const HELD_OR_CAMPAIGN = { $or: [{ 'pipeline_auto.hold': { $exists: true } }, { acquisition_campaign: { $exists: true, $nin: [null, ''] } }] };
@@ -176,13 +158,14 @@ async function bookGroups(db) {
       id: 1, title: 1, language: 1, visible: 1,
       reason: '$pipeline_auto.hold.reason', camp: '$acquisition_campaign',
       pc: { $ifNull: ['$pages_count', 0] }, po: { $ifNull: ['$pages_ocr', 0] }, pt: { $ifNull: ['$pages_translated', 0] },
+      pa: { $ifNull: ['$pages_archived', 0] },
       from: '$pipeline_auto.hold.held_from_status', held_at: '$pipeline_auto.hold.held_at', issue: '$pipeline_auto.hold.issue',
       rw: '$pipeline_auto.hold.release_when', release: '$pipeline_auto.hold.release',
     } },
     { $addFields: { live: { $and: [{ $eq: ['$visible', true] }, { $gt: ['$pc', 0] }] } } },
     { $group: {
       _id: { $cond: [{ $ifNull: ['$reason', false] }, { k: 'hold', n: '$reason' }, { k: 'campaign', n: '$camp' }] },
-      books: { $sum: 1 }, pages: { $sum: '$pc' }, read: { $sum: '$po' }, translated: { $sum: '$pt' },
+      books: { $sum: 1 }, pages: { $sum: '$pc' }, read: { $sum: '$po' }, translated: { $sum: '$pt' }, archived: { $sum: '$pa' },
       public_books: { $sum: { $cond: ['$live', 1, 0] } },
       held_from_status: { $sum: { $cond: [{ $ifNull: ['$from', false] }, 1, 0] } },
       held_since: { $min: '$held_at' }, issue: { $max: '$issue' }, rw: { $first: '$rw' }, release: { $first: '$release' },
@@ -195,7 +178,7 @@ async function bookGroups(db) {
     const frames = {};
     for (const route of Object.keys(ROUTE_FRAMES)) frames[route] = { books: r[`f_${route}_books`] ?? 0, pages_owed: r[`f_${route}_owed`] ?? 0 };
     return {
-      kind: r._id.k, name: r._id.n, books: r.books, pages: r.pages, read: r.read, translated: r.translated, public_books: r.public_books,
+      kind: r._id.k, name: r._id.n, books: r.books, pages: r.pages, read: r.read, translated: r.translated, archived: r.archived, public_books: r.public_books,
       held_from_status: r.held_from_status, held_since: r.held_since ?? null, issue: Number.isInteger(r.issue) ? r.issue : null,
       release: r.release ?? null, release_when: r.rw ?? null, campaigns: (r.campaigns ?? []).slice(0, 10), list: r.list ?? [], frames,
     };
@@ -216,21 +199,6 @@ async function movedSince(db, field, since) {
     if (key) out.set(key, (out.get(key) ?? 0) + r.n);
   }
   return out;
-}
-
-/** Pages whose archived_photo is an R2 URL (RECORD tier), for a set of batches of one kind. One aggregation. */
-async function imagePages(db, kind, names, maxTimeMS) {
-  const match = kind === 'hold'
-    ? { 'pipeline_auto.status': 'held', 'pipeline_auto.hold.reason': { $in: names } }
-    : { acquisition_campaign: { $in: names }, 'pipeline_auto.hold': { $exists: false } };
-  const rows = await db.collection('books').aggregate([
-    { $match: match },
-    { $project: { _id: 0, id: 1, k: kind === 'hold' ? '$pipeline_auto.hold.reason' : '$acquisition_campaign' } },
-    { $lookup: { from: 'pages', localField: 'id', foreignField: 'book_id', as: 'p', pipeline: [
-      { $match: { archived_photo: { $regex: R2_RE } } }, { $count: 'n' }] } },
-    { $group: { _id: '$k', pages: { $sum: { $ifNull: [{ $first: '$p.n' }, 0] } } } },
-  ], { maxTimeMS }).toArray();
-  return new Map(rows.map((r) => [r._id, r.pages]));
 }
 
 /** Last comments of each issue (both repos), with decisions asked and the first lines of the last three. Map 'v2#123' → {...}. */
@@ -272,8 +240,6 @@ function githubIssues(refs) {
 
 async function main() {
   const dry = flag('--dry-run');
-  const budgetSec = Number(arg('--budget-sec', 240));
-  const full = flag('--full');
   const started = Date.now();
   const now = new Date();
   const timings = {};
@@ -286,9 +252,6 @@ async function main() {
   try {
     const db = client.db(process.env.MONGODB_DB || 'bookstore');
     const reports = db.collection(COLLECTION);
-    const prev = await reports.findOne({ _id: DOC_ID }, { projection: { image_cache: 1 } });
-    const prevImages = new Map(Object.entries(prev?.image_cache ?? {}));
-
     const groups = await time('books_scan', () => bookGroups(db));
     const heldBooks = groups.filter((g) => g.kind === 'hold').reduce((a, g) => a + g.books, 0);
 
@@ -297,29 +260,9 @@ async function main() {
     const moved = new Map();
     for (const k of new Set([...mr.keys(), ...mt.keys()])) moved.set(k, { read: mr.get(k) ?? 0, translated: mt.get(k) ?? 0 });
 
-    // Images: rotate under the budget. Campaign groups below the row threshold are never shown, so never measured.
-    const shown = groups.filter((g) => g.kind === 'hold' || g.books >= 20);
-    const picked = pickImageBatches(shown, prevImages, budgetSec, { full });
-    const cache = new Map([...prevImages].filter(([k]) => shown.some((g) => keyOf(g) === k)));
-    await time('images', async () => {
-      // Batches of one kind go together, a few at a time, so a slow one costs only its chunk.
-      for (const kind of ['hold', 'campaign']) {
-        const mine = picked.filter((g) => g.kind === kind);
-        for (let i = 0; i < mine.length; i += 6) {
-          const chunk = mine.slice(i, i + 6);
-          if (!full && Date.now() - started > (budgetSec + 120) * 1000) break;
-          const t = Date.now();
-          try {
-            const got = await imagePages(db, kind, chunk.map((g) => g.name), full ? 1_800_000 : Math.max(60_000, budgetSec * 1000));
-            const per = Math.round((Date.now() - t) / chunk.length);
-            for (const g of chunk) cache.set(keyOf(g), { pages: got.get(g.name) ?? 0, as_of: new Date().toISOString(), ms: per });
-          } catch (e) {
-            errors.push(`images ${kind} ${chunk.map((g) => g.name).join(',')}: ${redact(String(e.message), 160)}`);
-          }
-        }
-      }
-    });
-    const images = new Map([...cache].map(([k, v]) => [k, v]));
+    // Images: the books' pages_archived counters, summed in the books scan above (v3#1474).
+    const asOf = now.toISOString();
+    const images = new Map(groups.map((g) => [keyOf(g), { pages: g.archived ?? 0, as_of: asOf }]));
 
     // Lanes: the repo's routes table, and gex45's live off-list when its push is fresh.
     let routes = [];
@@ -347,23 +290,22 @@ async function main() {
       run_seconds: Math.round((Date.now() - started) / 1000), timings,
       sources: {
         routes: offRoutes ? `gex45 live off-list (pushed ${Math.round(gexAgeMin)} min before) over the repo's ocr-filler-routes.tsv` : 'the repo copy of ocr-filler-routes.tsv (gex45 not fresh)',
-        images_measured_this_run: picked.length, image_budget_sec: full ? null : budgetSec,
+        images_measured_this_run: images.size, image_budget_sec: null,
         held_books: heldBooks, hold_reasons: groups.filter((g) => g.kind === 'hold').length,
       },
-      image_cache: Object.fromEntries(cache),
       batches, errors,
     };
     assertShape(doc, { heldBooks });
     doc.run_seconds = Math.round((Date.now() - started) / 1000);
     if (dry) {
-      console.log(JSON.stringify({ ...doc, image_cache: undefined, batches: batches.map((b) => ({ ...b, books_list: b.books_list.length })) }, null, 1));
+      console.log(JSON.stringify({ ...doc, batches: batches.map((b) => ({ ...b, books_list: b.books_list.length })) }, null, 1));
       return;
     }
     await writeSnapshot(reports, doc);
     const back = await reports.findOne({ _id: DOC_ID });
     assertShape(back, { heldBooks });
     if (back.batches.length !== batches.length || +new Date(back.generated_at) !== +now) throw new Error('read-back differs from what was written');
-    console.log(`${now.toISOString()} batches-push: ${batches.length} rows, ${heldBooks} held books, images measured for ${picked.length}, ${doc.run_seconds}s, ${errors.length} errors${errors.length ? `: ${errors.join(' | ')}` : ''}`);
+    console.log(`${now.toISOString()} batches-push: ${batches.length} rows, ${heldBooks} held books, images from the counters, ${doc.run_seconds}s, ${errors.length} errors${errors.length ? `: ${errors.join(' | ')}` : ''}`);
   } finally {
     await client.close();
   }

@@ -1,0 +1,262 @@
+[
+ {
+  "page_id": "6b0583cc19926f67739f5ea8",
+  "verdict": "accept",
+  "new_head": null,
+  "new_tail": null,
+  "page_first_line": "非天下排斥三藏教",
+  "page_last_line": "明頭未顯暗頭明",
+  "edition_diffs": "page main block (boxed, 11 cols) matches span exactly; page also prints heavy headnote commentary above the box, commentary columns on the left and notes below (edition lacks), kunten/okurigana and red marks interlinear; variants 敎/教, 卽/即, 覓/覔, 趁/趂, 他/佗",
+  "reason": "The boxed main text begins at 非天下 and ends at 明頭未顯暗頭明, which is the span exactly. The commentary around it sits outside the frame and the reads transcribe only the main block, so CER can be scored on the box."
+ },
+ {
+  "page_id": "6af72d38b8763c82dfc8e05f",
+  "verdict": "adjust",
+  "new_head": "چون کأس شراب در",
+  "new_tail": "ان امری اشد الامور",
+  "page_first_line": "چون کاس شراب در هر گامی",
+  "page_last_line": "ایها القاضی ان امری اشد",
+  "edition_diffs": "span started too early (page opens at چون کاس شراب, the preceding 'ه کردم و روی عزیمت براه آوردم' is on the previous page); span ran past the page end (و خصمی الد الجمهور ... شعار کربت is next page); recension variants (e.g. extra phrases 'صد لطف می افزود', 'جدال و مجال'); Arabic verse set in a boxed رباعی panel with an extra hemistich; dense marginal glosses all round the frame, page number 96 and a section heading below the frame",
+  "reason": "Same passage of Maqamat-i Hamidi but the boundaries were off: the page starts at چون کأس شراب and ends at the man's opening words ان امری اشد. Word-level recension differences are present but well under the reject threshold."
+ },
+ {
+  "page_id": "6b05704b7a83ff96322f35ac",
+  "verdict": "accept",
+  "new_head": null,
+  "new_tail": null,
+  "page_first_line": "タル九重ノ内ノ御住居",
+  "page_last_line": "無情ハ如何ト思テ拜",
+  "edition_diffs": "page uses katakana okurigana throughout where the edition uses hiragana (normalise kana class before CER); kyujitai vs shinjitai (歸/帰, 萬/万, 參/参, 來/来); furigana and kaeriten marks; running head in the margin",
+  "reason": "The page runs from タル九重ノ内 to 思テ拜, exactly the span's たる九重の内 … 思て拝. The text is the same apart from the kana script and old character forms."
+ },
+ {
+  "page_id": "6af75cb52464ad3ddc86ebbd",
+  "verdict": "accept",
+  "new_head": null,
+  "new_tail": null,
+  "page_first_line": "فرشته کنم دیو هر خانه را",
+  "page_last_line": "یکی کم ز من دیگری از تو بیش",
+  "edition_diffs": "two-column verse (right column = first hemistich, left = second), 21 couplets matching the span; heavy marginal commentary on the left, top and bottom outside the frame and small interlinear glosses (edition lacks); minor variants (گوسپند/گوسفند, یکدرم/یک درم)",
+  "reason": "The framed verse block begins with فرشته کنم دیو هر خانه را / برآرایم از گنج ویرانه را and ends with دو حاجت نمودی … / یکی کم ز من دیگری از تو بیش, which is exactly the span. The commentary sits outside the frame."
+ },
+ {
+  "page_id": "6b0571ad9bfa8b36b93fde4b",
+  "verdict": "accept",
+  "new_head": null,
+  "new_tail": null,
+  "page_first_line": "家只在門庭迎待了去則",
+  "page_last_line": "是乃靜中之",
+  "edition_diffs": "variant chars only (寇/冦, 卻/却, 回/囬, 蓋/盖); no running head/gloss in main block",
+  "reason": "Span begins at 家只在門庭 and ends at 是乃靜中之 exactly as the page's first and last columns; same passage."
+ },
+ {
+  "page_id": "6b0571b49bfa8b36b93fdf72",
+  "verdict": "reject",
+  "new_head": null,
+  "new_tail": null,
+  "page_first_line": "復次須菩提若善男子",
+  "page_last_line": "億千供佛福無邊",
+  "edition_diffs": "page prints interpolated commentary/verse (不因一事不長一智 頌曰讚不及毀不及... 爲君題作波羅蜜; 功不浪施 頌曰億千供佛福無邊) absent from edition; kugyol reading marks; pasted hangul slips",
+  "reason": "Sutra text boundaries match (復次 ... 所不能及), but about a quarter of the page is commentary/verses the edition lacks, so CER would measure the edition, not the OCR."
+ },
+ {
+  "page_id": "6b058e01d43a6fb69fb8186d",
+  "verdict": "accept",
+  "new_head": null,
+  "new_tail": null,
+  "page_first_line": "象外句 唐僧多佳句",
+  "page_last_line": "佳句",
+  "edition_diffs": "page prints source note 冷齋 after 名耳 (edition omits); 杯/盃, 賛/贊, 甞/嘗 variants",
+  "reason": "Page begins with heading 象外句 and ends with heading 佳句, matching span start and end; same text."
+ },
+ {
+  "page_id": "6b0570767a83ff96322f39c9",
+  "verdict": "accept",
+  "new_head": null,
+  "new_tail": null,
+  "page_first_line": "其好/勝也 象曰不勝而徃",
+  "page_last_line": "乎故周公言",
+  "edition_diffs": "傳 printed as circled mark; 徃/往, 决/決, 隂/陰 variants; small-character commentary present in both",
+  "reason": "Page opens with the double-column tail 其好勝也 and ends 故周公言, exactly the span boundaries."
+ },
+ {
+  "page_id": "6b0570657a83ff96322f37b6",
+  "verdict": "accept",
+  "new_head": null,
+  "new_tail": null,
+  "page_first_line": "厥以人祭纛常取阿",
+  "page_last_line": "死則竪棺埋之",
+  "edition_diffs": "edition uses {{SKchar}} placeholders for 咊/腥穢 chars; 即/既, 曰/白, 非 vs 恭-like form, 牸 variant, 胤 for SKchar",
+  "reason": "Span starts at 厥以人祭纛 and ends at 豎棺埋之 as on the page; same passage with variant/placeholder characters."
+ },
+ {
+  "page_id": "6b05706a7a83ff96322f3875",
+  "verdict": "accept",
+  "new_head": null,
+  "new_tail": null,
+  "page_first_line": "而附勢兮紛變化其難推",
+  "page_last_line": "時乘間以獲進",
+  "edition_diffs": "page 伏門下之默默 vs edition 伏門下而默默; 遺餘/遺余; 逾/愈; 囿/圖; punctuation absent on page",
+  "reason": "Page's first and last columns match span start 而附勢兮 and end 時乘間以獲進; same text."
+ },
+ {
+  "page_id": "6b0571b29bfa8b36b93fdf1c",
+  "verdict": "accept",
+  "new_head": null,
+  "new_tail": null,
+  "page_first_line": "長幼朋友遠而即於",
+  "page_last_line": "若見諸相非相即見",
+  "edition_diffs": "variant chars only (盖/蓋, 乆/久, 虚/虛, 即/卽)",
+  "reason": "Span begins at 長幼朋友 and ends at 卽見 matching the page's first and last columns."
+ },
+ {
+  "page_id": "6b0570707a83ff96322f394c",
+  "verdict": "accept",
+  "new_head": null,
+  "new_tail": null,
+  "page_first_line": "疇昔苦長飢投耒去學",
+  "page_last_line": "為事誠殷勤如何絕世",
+  "edition_diffs": "page section label 其二十 (edition ===其二十=== markup); 恥/耻, 弥/彌, 纒/纏 variants; punctuation dots on page",
+  "reason": "Page starts at 疇昔苦長飢 (poem 19) and ends at 如何絕世, exactly the span boundaries."
+ },
+ {
+  "page_id": "6b0571a89bfa8b36b93fddd3",
+  "verdict": "accept",
+  "new_head": null,
+  "new_tail": null,
+  "page_first_line": "高下曲折在隨時節中",
+  "page_last_line": "何足計較虛實",
+  "edition_diffs": "fold-margin title 擊蒙要訣 and leaf no. 二十四 not in edition; edition punctuation; minor variants (胸/胷, 剗/刻, 捏/揑, 溫/温)",
+  "reason": "Span begins at 高下曲折 and ends at 計較虛實, exactly the page's first and last main-text characters; same passage of 擊蒙要訣 接人章."
+ },
+ {
+  "page_id": "6b0571ba9bfa8b36b93fdfb5",
+  "verdict": "accept",
+  "new_head": null,
+  "new_tail": null,
+  "page_first_line": "榮大和充塞天地中",
+  "page_last_line": "免教列炬散林鴉",
+  "edition_diffs": "edition 大地 vs page 天地; 鑄 vs page 籌; 枝止 vs 技止; 婆婆 vs 婆娑; 氷 vs 水/冰; wiki == title markup and punctuation; fold-margin title/leaf no. not in edition",
+  "reason": "Span starts at 榮 and ends at 散林鴉, matching the page's first and last characters; same poems, only character-level edition variants."
+ },
+ {
+  "page_id": "6b058e03d43a6fb69fb81910",
+  "verdict": "accept",
+  "new_head": null,
+  "new_tail": null,
+  "page_first_line": "金州韋指揮宅畫鷹走筆",
+  "page_last_line": "楊子江",
+  "edition_diffs": "wiki == heading markup and punctuation in edition; 海靑/海青, 膓/腸 variants; page prints title 揚/楊子江 as last column with its poem on next leaf",
+  "reason": "Span runs from the title 金州韋指揮宅畫鷹 to the next title 楊子江, exactly the page's first and last columns."
+ },
+ {
+  "page_id": "6b05719d9bfa8b36b93fdd06",
+  "verdict": "accept",
+  "new_head": null,
+  "new_tail": null,
+  "page_first_line": "義卽天之秋生意凝實",
+  "page_last_line": "外乎",
+  "edition_diffs": "edition ¶ line markers and blank page-break lines; interlinear small-character note (貞固所以爲智…) present in both but edition splits it with '/' and parens; page 人物之所當行者 vs edition 人物之當行者; 爲/為, 葢/蓋 variants; fold-margin 天性人心之善 and leaf no. not in edition",
+  "reason": "Span begins 義卽天之秋 and ends 五常之外乎, matching the page's first and last main-text characters; the interlinear commentary is in the edition too."
+ },
+ {
+  "page_id": "6b058e09d43a6fb69fb81bed",
+  "verdict": "accept",
+  "new_head": null,
+  "new_tail": null,
+  "page_first_line": "若日用應緣不失故步",
+  "page_last_line": "發露未下牀",
+  "edition_diffs": "page has hand-added 口訣 (hangul/kugyol reading marks) between characters; CBETA line ids embedded in edition; 這裏 vs page 遮裏; page adds 當 in 正當恁麼時; 床/牀, 回/迴, 㘞地 vs 因地 variants",
+  "reason": "Span runs 若日用應緣 … 雖未發露未下床, exactly the page's first and last main-text characters; same passage of 答張提刑暘叔."
+ },
+ {
+  "page_id": "6b058e0ed43a6fb69fb81dad",
+  "verdict": "accept",
+  "new_head": null,
+  "new_tail": null,
+  "page_first_line": "官必校歲月請名",
+  "page_last_line": "上處分本州",
+  "edition_diffs": "large heading 宣宗 in the upper margin not in edition; double-column interlinear notes linearised with '/' and parens in edition; ¶ markers; 謂 vs page 請; 改 vs page 政; 宻/密, 𢎞/弘, 㕔/廳 variants",
+  "reason": "Span starts at the note 官必校歲月 and ends at 處分本州, matching the page's first and last characters; notes are in the edition as on the page."
+ },
+ {
+  "page_id": "6b0570977a83ff96322f3da7",
+  "verdict": "reject",
+  "new_head": "示覺悟禪",
+  "new_tail": "如是B31n0170_p0769b14用功。不日成之",
+  "page_first_line": "駕無底舩隨流得妙",
+  "page_last_line": "不日成之",
+  "edition_diffs": "page's first two columns (駕無底舩…俱登覺岸同證金仙, end of the preceding 法語) are absent from the edition, which quotes a different text before it; edition adds an editorial note （普濟尊者者。即懶翁和尚也。） not on the page; span also starts mid-title (人法語), cutting off 示覺悟禪; page has kugyol reading marks",
+  "reason": "The edition is a secondary history (朝鮮佛教通史) that quotes only this 法語: about 2 of 9 columns (~20%) of the page are missing from it, and it adds a note the page lacks, so CER would mostly measure edition differences. If kept, the head should move back to 示覺悟禪."
+ },
+ {
+  "page_id": "69c1b8e28522835be844c56a",
+  "verdict": "accept",
+  "new_head": null,
+  "new_tail": null,
+  "page_first_line": "چو آیین نکوکاری کنی نیاز",
+  "page_last_line": "خود را بآنکس داد و رقعه",
+  "edition_diffs": "MS adds red rubric 'حکایت'; MS 'نیاز' for 'ساز'; MS adds 'وبسوختند'; MS lacks 'جماعتی را'; small word-order variants ('من از کشتن گفت')",
+  "reason": "Same Bahāristān passage; the span starts at the opening couplet and ends at '...داد و رقعه' exactly as the page does. Differences are minor scribal variants."
+ },
+ {
+  "page_id": "6ac509466d65b81ede1d1ad8",
+  "verdict": "reject",
+  "new_head": "آن کسان گفتند ما",
+  "new_tail": "ای وصالت گنج توحید آمده",
+  "page_first_line": "در دمان گفتند ما در بند سخت",
+  "page_last_line": "ای وصالت گنج توحید آمده",
+  "edition_diffs": "MS has 'در دمان' for 'آن کسان'; MS lacks the heading 'در مناجات کردن…' and the couplets 'هر دم به لونی', 'عارفان بشناخته' and 'آب و خاک'; MS adds 4 couplets the edition lacks ('انبیا را جو انکار', 'انبیا و اولیا/صوفیان', 'عاشقان عارفان/نه نهان نه عیان', 'عالمان و عابدان/صالحان و صادقان'); several hemistichs are reordered or recombined (روشنایی جهان, صاحبدلان, مشتاقان/عشاقان); many hemistich variants",
+  "reason": "Same ʿAṭṭār passage, and the boundaries are right apart from the head starting mid-word ('ان گفتند'). But about 8 of 50 couplets are added or missing and several more are reordered (≈20%), so CER would mostly measure the edition differences."
+ },
+ {
+  "page_id": "69c1b94b8522835be84503c0",
+  "verdict": "reject",
+  "new_head": null,
+  "new_tail": "زاهد به ره سلامت افتاد",
+  "page_first_line": "دیدار تو با قیامت افتاد",
+  "page_last_line": "نیست روی آنکه این سودا ز سر بیرون برد",
+  "edition_diffs": "page ends ghazal 46 (5 hemistichs), then a smeared red rubric panel, then the opening couplet of a different ghazal ('خاک من باد از پی کوی تو گر بیرون برد / … ز سر بیرون برد') that is not ghazal 47; the span's ghazal-47 lines ('تا دل ز کف اختیار ننهاد…') are not on the page; MS 'ز کوی' for 'بکوی'",
+  "reason": "Only the first 5 hemistichs match. The span's tail is wrong, and 2 of the page's 7 lines come from a poem the edition lacks (~29%)."
+ },
+ {
+  "page_id": "6ac509596d65b81ede1d2160",
+  "verdict": "accept",
+  "new_head": null,
+  "new_tail": null,
+  "page_first_line": "مرغان خدنگ تیز رفتار",
+  "page_last_line": "انگیخته صلح از مصافی",
+  "edition_diffs": "MS adds 2 couplets the edition lacks ('گشته زمین از درم چو دریا / سنگ آبه روی چون ثریا', 'هر شیر سیاهی ایستاده / چون مار سیه دهن گشاده'); 'چو عاشقان' for 'چو حاجیان'; 'رانده/خوانده' for 'می راند/می خواند'; 'بسنگ در نمی رست'",
+  "reason": "The span starts and ends exactly at the page's first and last hemistichs (13 couplets on the page, 11 in the span). The 2 extra couplets (~15%) are borderline but tolerable."
+ },
+ {
+  "page_id": "6af74b332464ad3ddc81c0e9",
+  "verdict": "reject",
+  "new_head": null,
+  "new_tail": "کردن باین خواری چه بود",
+  "page_first_line": "با من اول آنهمه سهم وفاداری",
+  "page_last_line": "که در حساب سگانش مرا شمار کنید",
+  "edition_diffs": "page has ghazal 149 (7 couplets), then a 5-couplet ghazal 'چو لاله سینهٔ من کاوش پاره پاره کنید … مرا شمار کنید' that is not in the edition; the span's ghazal 150 ('کاکل ز چه بگذاشته ای…') is not on the page; MS 'تیغ ستم', 'رسم دلازاری', 'غیرت' for 'عزت'",
+  "reason": "The span runs into ghazal 150, which the page does not have. Even with the tail cut at ghazal 149, 5 of the page's 12 couplets come from a poem the edition lacks (~42%)."
+ },
+ {
+  "page_id": "6abe3efadbb76766e36be15a",
+  "verdict": "adjust",
+  "new_head": null,
+  "new_tail": "فتد آید به کاری",
+  "page_first_line": "اگاه شدن معشوق از حال",
+  "page_last_line": "که گر کار افتدت آید بکاری",
+  "edition_diffs": "edition has a trailing 'چن' (start of the next couplet, which is only the page's catchword 'چنین' outside the frame); MS headings carry 'شه' ornaments; MS 'یکی کو' for 'کسی کو', 'دوستان' for 'دوستداری', 'نه پیش دست یاری', 'گر کار افتدت'",
+  "reason": "Same text, and the head is right. The span's tail runs 2 characters into the next couplet ('چن'), which the page shows only as a catchword below the frame, so it ends at 'آید به کاری'."
+ },
+ {
+  "page_id": "6ac5091b6d65b81ede1cfb90",
+  "verdict": "reject",
+  "new_head": null,
+  "new_tail": null,
+  "page_first_line": "سرد نفس بود سگ گرم کین",
+  "page_last_line": "لاجرمم سخت بلندست رای",
+  "edition_diffs": "page has 38 couplets (4 columns × 19 rows) against 48 in the span; the MS lacks 9-10 edition couplets ('شرع نسیمی است', 'شرع ترا ساخته ریحان', 'بر در هر کس چو صبا', 'این همه چون سایه', 'گر به تو بر قصه کند', 'چشم تو گر پرده', 'نیک و بد آنان', 'خار بود نام گل', 'رجم کن این لعبت'); MS variants 'خرد مبین گرچه بود خرد کین', 'غارت ازین خانه…', 'جغد نه' → 'چشمه نه'",
+  "reason": "The first and last couplets match the span, but about 20% of the edition's couplets are not on the page, so CER would be dominated by missing edition lines."
+ }
+]

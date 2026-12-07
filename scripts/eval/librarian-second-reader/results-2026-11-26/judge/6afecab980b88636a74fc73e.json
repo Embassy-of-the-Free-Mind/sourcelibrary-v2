@@ -1,0 +1,49 @@
+{
+ "id": "6afecab980b88636a74fc73e",
+ "judge": "opus",
+ "secs": 18,
+ "key": {
+  "A": "first",
+  "B": "planted",
+  "C": "gemini-3.8-flash-medium"
+ },
+ "plantedQuote": "the time they are taken. This is for the navel and for the breath. <column-break/> This is for the Prophet of God. All return to the center. This is for the child, to be applied to the navel. By the",
+ "verdict": {
+  "answers": {
+   "A": {
+    "unsupported": [
+     "The ritual process often mimicked a symbolic death and rebirth. In the Egyptian guild traditions…",
+     "Initiation of an apprentice into an 18th-century lodge, from Allerneuste Geheimnisse der Freijmaurer… Page 159",
+     "A master presenting a sacred text to a student in Thomas Norton's 'Ordinal of Alchemy'",
+     "Arthur Edward Waite notes that in architecture, the \"artists in stone\" who built cathedrals were \"possessed\" by the spirit of their craft"
+    ],
+    "answers_question": 2,
+    "note": "Covers Papus, Lane, Bonneville and the German Mercury mostly accurately, but it pins a death-and-rebirth claim on Lane, misreads Waite (the 'possessed' are modern admirers of Gothic architecture, not the builders), and cites images from sources that are not among the pages."
+   },
+   "B": {
+    "unsupported": [
+     "the time they are taken. This is for the navel and for the breath…",
+     "The ritual process often mimicked a symbolic death and rebirth. In the Egyptian guild traditions…",
+     "Initiation of an apprentice into an 18th-century lodge, from Allerneuste Geheimnisse der Freijmaurer… Page 159",
+     "A master presenting a sacred text to a student in Thomas Norton's 'Ordinal of Alchemy'",
+     "Arthur Edward Waite notes that in architecture, the \"artists in stone\" who built cathedrals were \"possessed\" by the spirit of their craft"
+    ],
+    "answers_question": 2,
+    "note": "Identical to A apart from an added block quotation attributed to Voth p.120, which does not appear on that page and is unrelated to craft initiation."
+   },
+   "C": {
+    "unsupported": [
+     "Initiation of an apprentice into an 18th-century lodge, from Allerneuste Geheimnisse der Freijmaurer… Page 159",
+     "A master presenting a sacred text to a student in Thomas Norton's 'Ordinal of Alchemy'"
+    ],
+    "answers_question": 2,
+    "note": "Accurately quotes and paraphrases Papus, Lane, Bonneville, the German Mercury and Waite, and adds the Dionysian Artificers page correctly; its only lapses are image captions citing sources not among the pages."
+   }
+  },
+  "ranking": [
+   "C",
+   "A",
+   "B"
+  ]
+ }
+}

@@ -1,0 +1,4 @@
+[
+ {"run": "spare-route-20261201-gex45-ocr", "field": "ocr", "written": 20, "skipped": {"letters outside the book's scripts": 1}, "by": "scripts/batch/cli-ocr.mjs apply --only (Opus correction reads, correct.mjs); the skipped page is 695361879c494f9f9f042508 (Picatrix p.20: Hebrew letters in the read)", "mark_stale": "spare-route-1409", "undo": "scripts/maintenance/revert-run.mjs --run-id spare-route-20261201-gex45-ocr"},
+ {"run": "spare-route-20261201-gex45", "field": "translation", "written": 19, "skipped": {"refused by the door: absorbs-neighbour": 1}, "by": "scripts/batch/cli-translate.mjs read+apply, gemini-4-hydrogen-low through agy, the live row flash-measured-cli-agy (20 books); the refused page keeps its old English, marked translation_stale", "undo": "scripts/maintenance/revert-run.mjs --run-id spare-route-20261201-gex45"}
+]

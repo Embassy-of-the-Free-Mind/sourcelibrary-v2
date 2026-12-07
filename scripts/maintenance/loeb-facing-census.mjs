@@ -27,6 +27,7 @@
  *   - flag when ≥ MIN_LEAVES originals, ≥ MIN_LEAVES English leaves, and the
  *     ≥ MIN_LEAVES pairs cover ≥ MIN_PAIR_SHARE of the smaller side ("mostly alternate");
  *   - only books published MIN_YEAR..MAX_YEAR (US public domain) are eligible;
+ *   - the translator credited is the one the title page names (translatorOf), never the catalogue's;
  *   - frame shape: a book whose frames are landscape (image_width > image_height)
  *     or whose transcriptions carry two printed page numbers is stored as
  *     two-leaf SPREADS, not leaves. It is never flagged or paired: it is listed
@@ -45,7 +46,7 @@
 import { MongoClient } from 'mongodb';
 import fs from 'node:fs';
 import path from 'node:path';
-import { leafRole, printedNumber, isFacingPair, FACING_PAIRING_RULE } from '../lib/facing-translation.mjs';
+import { FACING_PAIRING_RULE, FACING_CENSUS, facingCensus, facingEligible, publicationYear, titlePageTranslator } from '../lib/facing-translation.mjs';
 import { recordSweepActions } from '../lib/sweep-log.mjs';
 
 const arg = (name) => (process.argv.find((a) => a.startsWith(`--${name}=`)) || '').split('=').slice(1).join('=');
@@ -53,39 +54,30 @@ const APPLY = process.argv.includes('--apply');
 const ONE_BOOK = arg('book');
 const OUT = arg('out') || path.join('scripts', 'maintenance', 'output', 'loeb-facing-census.jsonl');
 const DETECTOR = 'loeb-facing-census/v1';
-const MIN_LEAVES = 20;
-const MIN_PAIR_SHARE = 0.6;
-const MAX_YEAR = 1930;
-/**
- * The series began in 1912. A catalogued year before it (Seneca's Epistulae
- * "1512", Plato's Theaetetus "1869") is a wrong year, not an early Loeb, and
- * the real one may be after 1930 — so such a book is reported, never flagged.
- */
-const MIN_YEAR = 1912;
+// The thresholds (MIN_LEAVES, MIN_PAIR_SHARE, the 1912–1930 years, SPREAD_SHARE) and the rule itself live in
+// scripts/lib/facing-translation.mjs facingCensus / facingEligible, shared with split-swap.mjs --facing-edition (#1256).
+// The series began in 1912: a catalogued year before it (Seneca's Epistulae "1512", Plato's Theaetetus "1869") is a
+// wrong year, not an early Loeb, and the real one may be after 1930, so such a book is reported, never flagged.
 const RE = /loeb|heinemann/i;
-/** Share of measured frames that must be landscape / two-numbered to call a book spreads. */
-const SPREAD_SHARE = 0.3;
 
-/** The distinct arabic numbers in a transcription's `<page-num>` tags. */
-function pageNumsInOcr(ocrData) {
-  const nums = new Set();
-  for (const m of String(ocrData || '').matchAll(/<page-num>\s*(\d+)\s*<\/page-num>/gi)) nums.add(Number(m[1]));
-  return nums;
-}
-
-/** The year the edition was published: `year`, else the first 4-digit run in `published`. */
-function publicationYear(book) {
-  const y = Number(book.year);
-  if (Number.isInteger(y) && y > 1400 && y < 2100) return y;
-  const m = String(book.published ?? '').match(/\b(1[5-9]\d\d|20\d\d)\b/);
-  return m ? Number(m[1]) : null;
-}
-
-/** The translator, from the verified prior-translation record when there is one. */
-function translatorOf(book) {
-  const t = book.prior_translation?.translators;
-  if (Array.isArray(t) && t.length && typeof t[0] === 'string') return t.join(', ');
-  return typeof book.translator === 'string' && book.translator.trim() ? book.translator.trim() : null;
+/**
+ * The translator the flag credits (#1256 follow-up c). Never `prior_translation` or `books.translator`: they describe an
+ * EARLIER translation of the work (Whiston on the Loeb Josephus II, Goodwin on Moralia 2, Rawlinson on Herodotus), not
+ * the English printed here. A credit already on the flag is kept: those were checked against the title page by hand
+ * (sweep loeb-translator-credit-1216) and are often fuller than the title-page line ("Earnest Cary (on the basis of
+ * the version of Herbert Baldwin Foster)"). An empty one is filled from the book's own title page
+ * (titlePageTranslator), or left unset. When the title page names someone whose surname the kept credit lacks, the
+ * row says so (`translator_disagrees`) for a person to check; the census does not overwrite it.
+ * Returns { translator, from: 'kept' | 'title-page' | null, title_page, disagrees }.
+ */
+function translatorOf(book, pages) {
+  const read = titlePageTranslator(pages);
+  const had = typeof book.facing_translation?.translator === 'string' ? book.facing_translation.translator.trim() : '';
+  if (had) {
+    const surname = read?.split(' ').pop().toLowerCase();
+    return { translator: had, from: 'kept', title_page: read, disagrees: !!read && !had.toLowerCase().includes(surname) };
+  }
+  return { translator: read, from: read ? 'title-page' : null, title_page: read, disagrees: false };
 }
 
 function matchedOn(book) {
@@ -129,49 +121,17 @@ for (const book of books) {
     { book_id: book.id, page_number: { $gte: 0 } },
     { projection: { page_number: 1, 'ocr.data': 1, printed_page: 1, image_width: 1, image_height: 1 } },
   ).sort({ page_number: 1 }).toArray();
-  let original = 0, translation = 0, pairs = 0, pairsOnVerso = 0, reversePairs = 0;
-  let measured = 0, landscape = 0, twoNumbered = 0, numbered = 0;
-  for (const p of pages) {
-    const w = Number(p.image_width), h = Number(p.image_height);
-    if (w > 0 && h > 0) { measured++; if (w > h) landscape++; }
-    const nums = pageNumsInOcr(p.ocr?.data);
-    if (nums.size) numbered++;
-    if (nums.size >= 2) twoNumbered++;
-  }
-  const landscapeShare = measured ? landscape / measured : 0;
-  const twoNumberShare = numbered ? twoNumbered / numbered : 0;
-  const spreads = landscapeShare >= SPREAD_SHARE || twoNumberShare >= SPREAD_SHARE;
-  const roles = pages.map((p) => leafRole(p.ocr?.data));
-  for (let i = 0; i < pages.length; i++) {
-    if (roles[i] === 'original') original++;
-    if (roles[i] === 'translation') translation++;
-    if (i + 1 < pages.length) {
-      if (isFacingPair(pages[i], pages[i + 1])) {
-        pairs++;
-        if (printedNumber(pages[i]) % 2 === 0) pairsOnVerso++;
-      }
-      // English-first editions would pair the other way; measured, never flagged.
-      else if (roles[i] === 'translation' && roles[i + 1] === 'original'
-        && pages[i + 1].page_number === pages[i].page_number + 1) {
-        const a = printedNumber(pages[i]); const b = printedNumber(pages[i + 1]);
-        if (a !== null && b === a + 1) reversePairs++;
-      }
-    }
-  }
-  const pairShare = Math.min(original, translation) ? pairs / Math.min(original, translation) : 0;
-  const facing = !spreads && original >= MIN_LEAVES && translation >= MIN_LEAVES && pairs >= MIN_LEAVES
-    && pairShare >= MIN_PAIR_SHARE;
+  const census = facingCensus(pages);
   const year = publicationYear(book);
+  const credit = translatorOf(book, pages);
   const row = {
     book_id: book.id, title: book.title, author: book.author ?? null, language: book.language ?? null,
     year, visible: book.visible === true, pages: pages.length,
     english_original: book.translation_state?.english_original ?? null,
-    translator: translatorOf(book), matched_on: matchedOn(book),
-    original_leaves: original, english_leaves: translation, pairs, pairs_on_verso: pairsOnVerso, reverse_pairs: reversePairs,
-    pair_share: Math.round(pairShare * 100) / 100,
-    frames_measured: measured, landscape_share: Math.round(landscapeShare * 100) / 100,
-    two_number_share: Math.round(twoNumberShare * 100) / 100, spreads,
-    facing, eligible: facing && year !== null && year >= MIN_YEAR && year <= MAX_YEAR,
+    translator: credit.translator, translator_from: credit.from, translator_title_page: credit.title_page,
+    translator_disagrees: credit.disagrees,
+    matched_on: matchedOn(book),
+    ...census, eligible: facingEligible(census, year),
     already_flagged: !!book.facing_translation,
   };
   rows.push(row);
@@ -187,9 +147,11 @@ console.log(JSON.stringify({
   facing_le_1930: count((r) => r.eligible),
   facing_le_1930_visible: count((r) => r.eligible && r.visible),
   facing_no_year: count((r) => r.facing && r.year === null),
-  facing_year_before_series: count((r) => r.facing && r.year !== null && r.year < MIN_YEAR),
-  facing_after_1930: count((r) => r.facing && r.year !== null && r.year > MAX_YEAR),
+  facing_year_before_series: count((r) => r.facing && r.year !== null && r.year < FACING_CENSUS.MIN_YEAR),
+  facing_after_1930: count((r) => r.facing && r.year !== null && r.year > FACING_CENSUS.MAX_YEAR),
   spreads_need_split: count((r) => r.spreads),
+  translator_from_title_page: count((r) => r.eligible && r.translator_from === 'title-page'),
+  translator_disagrees: rows.filter((r) => r.eligible && r.translator_disagrees).map((r) => `${r.book_id} ${r.translator} | title page: ${r.translator_title_page}`),
   out: OUT,
 }, null, 1));
 
@@ -201,7 +163,7 @@ if (APPLY) {
   for (const r of eligible) {
     const value = {
       source: 'published', series: 'loeb',
-      ...(r.translator ? { translator: r.translator } : {}),
+      ...(r.translator ? { translator: r.translator, translator_from: r.translator_from } : {}),
       year: r.year, pairing: FACING_PAIRING_RULE, detected_at: now, detector: DETECTOR,
       pairs: r.pairs,
     };

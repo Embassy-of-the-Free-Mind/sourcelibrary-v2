@@ -1,0 +1,520 @@
+{
+ "generated_at": "2026-11-20T18:23:43.479Z",
+ "model": "gemini-3.8-flash-medium",
+ "tau": 0.01,
+ "items": 210,
+ "judged_gemini": 210,
+ "calls": {
+  "main": 210,
+  "repeat": 20,
+  "total": 230,
+  "cap": 260,
+  "image_not_opened": 0,
+  "unparsed": 0
+ },
+ "missing": {
+  "n": 0,
+  "by_stratum": {
+   "la-print": 0,
+   "de-print": 0,
+   "fr-print": 0,
+   "en-print": 0,
+   "it-ms": 0,
+   "el-ms": 0,
+   "la-ms": 0
+  },
+  "by_kind": {
+   "read:bad": 0,
+   "read:good": 0,
+   "gold": 0
+  }
+ },
+ "own": {
+  "opus": {
+   "bad_caught": {
+    "k": 30,
+    "n": 73,
+    "rate": 0.411,
+    "ci": [
+     0.3053,
+     0.5255
+    ]
+   },
+   "good_reads_accepted": {
+    "k": 66,
+    "n": 67,
+    "rate": 0.9851,
+    "ci": [
+     0.9202,
+     0.9974
+    ]
+   },
+   "golds_accepted": {
+    "k": 57,
+    "n": 70,
+    "rate": 0.8143,
+    "ci": [
+     0.7077,
+     0.8881
+    ]
+   },
+   "good_all_accepted": {
+    "k": 123,
+    "n": 137,
+    "rate": 0.8978,
+    "ci": [
+     0.8358,
+     0.9381
+    ]
+   }
+  },
+  "gemini": {
+   "bad_caught": {
+    "k": 60,
+    "n": 73,
+    "rate": 0.8219,
+    "ci": [
+     0.7188,
+     0.8929
+    ]
+   },
+   "good_reads_accepted": {
+    "k": 46,
+    "n": 67,
+    "rate": 0.6866,
+    "ci": [
+     0.568,
+     0.7849
+    ]
+   },
+   "golds_accepted": {
+    "k": 25,
+    "n": 70,
+    "rate": 0.3571,
+    "ci": [
+     0.255,
+     0.4741
+    ]
+   },
+   "good_all_accepted": {
+    "k": 71,
+    "n": 137,
+    "rate": 0.5182,
+    "ci": [
+     0.4352,
+     0.6003
+    ]
+   }
+  }
+ },
+ "shared": {
+  "n": 210,
+  "bad": 73,
+  "opus": {
+   "bad_caught": {
+    "k": 30,
+    "n": 73,
+    "rate": 0.411,
+    "ci": [
+     0.3053,
+     0.5255
+    ]
+   },
+   "good_reads_accepted": {
+    "k": 66,
+    "n": 67,
+    "rate": 0.9851,
+    "ci": [
+     0.9202,
+     0.9974
+    ]
+   },
+   "golds_accepted": {
+    "k": 57,
+    "n": 70,
+    "rate": 0.8143,
+    "ci": [
+     0.7077,
+     0.8881
+    ]
+   }
+  },
+  "gemini": {
+   "bad_caught": {
+    "k": 60,
+    "n": 73,
+    "rate": 0.8219,
+    "ci": [
+     0.7188,
+     0.8929
+    ]
+   },
+   "good_reads_accepted": {
+    "k": 46,
+    "n": 67,
+    "rate": 0.6866,
+    "ci": [
+     0.568,
+     0.7849
+    ]
+   },
+   "golds_accepted": {
+    "k": 25,
+    "n": 70,
+    "rate": 0.3571,
+    "ci": [
+     0.255,
+     0.4741
+    ]
+   }
+  }
+ },
+ "primary": {
+  "n": 73,
+  "diff": 0.411,
+  "ci": [
+   0.3014,
+   0.5205
+  ],
+  "discordant": {
+   "gem_only": 30,
+   "opus_only": 0
+  },
+  "call": "Gemini catches more"
+ },
+ "good_accept_diff": {
+  "reads": {
+   "n": 67,
+   "diff": -0.2985,
+   "ci": [
+    -0.403,
+    -0.194
+   ]
+  },
+  "golds": {
+   "n": 70,
+   "diff": -0.4571,
+   "ci": [
+    -0.5714,
+    -0.3429
+   ]
+  }
+ },
+ "overlap": {
+  "n": 73,
+  "both_accepted": 13,
+  "opus_missed": 43,
+  "gemini_missed": 13,
+  "expected_if_independent": 7.66,
+  "ratio": 1.698,
+  "ratio_ci": [
+   1.4314,
+   2.0857
+  ],
+  "phi": 0.389
+ },
+ "two_judge": {
+  "bad_caught": {
+   "k": 60,
+   "n": 73,
+   "rate": 0.8219,
+   "ci": [
+    0.7188,
+    0.8929
+   ]
+  },
+  "good_reads_accepted": {
+   "k": 46,
+   "n": 67,
+   "rate": 0.6866,
+   "ci": [
+    0.568,
+    0.7849
+   ]
+  },
+  "golds_accepted": {
+   "k": 25,
+   "n": 70,
+   "rate": 0.3571,
+   "ci": [
+    0.255,
+    0.4741
+   ]
+  },
+  "gain_over_opus_bad": 0.411,
+  "loss_vs_opus_good_reads": 0.2985,
+  "loss_vs_opus_golds": 0.4571,
+  "gain_ci": [
+   0.3014,
+   0.5205
+  ],
+  "loss_vs_opus_good_all": 0.3796,
+  "loss_good_all_ci": [
+   0.2937,
+   0.4676
+  ]
+ },
+ "by_band": {
+  "1-3%": {
+   "n": 18,
+   "opus": "2/18",
+   "gemini": "11/18",
+   "two_judge": "11/18"
+  },
+  "3-10%": {
+   "n": 28,
+   "opus": "10/28",
+   "gemini": "22/28",
+   "two_judge": "22/28"
+  },
+  ">=10%": {
+   "n": 27,
+   "opus": "18/27",
+   "gemini": "27/27",
+   "two_judge": "27/27"
+  }
+ },
+ "by_type": {
+  "print": {
+   "bad": 16,
+   "opus_caught": "6/16",
+   "gemini_caught": "13/16",
+   "two_judge_caught": "13/16",
+   "opus_good_reads": "63/64",
+   "gemini_good_reads": "46/64",
+   "opus_golds": "35/40",
+   "gemini_golds": "19/40"
+  },
+  "manuscript": {
+   "bad": 57,
+   "opus_caught": "24/57",
+   "gemini_caught": "47/57",
+   "two_judge_caught": "47/57",
+   "opus_good_reads": "3/3",
+   "gemini_good_reads": "0/3",
+   "opus_golds": "22/30",
+   "gemini_golds": "6/30"
+  }
+ },
+ "by_stratum": {
+  "la-print": {
+   "bad": 7,
+   "opus_caught": 2,
+   "gemini_caught": 5,
+   "golds": 10,
+   "opus_golds_acc": 8,
+   "gemini_golds_acc": 3
+  },
+  "de-print": {
+   "bad": 3,
+   "opus_caught": 0,
+   "gemini_caught": 3,
+   "golds": 10,
+   "opus_golds_acc": 7,
+   "gemini_golds_acc": 5
+  },
+  "fr-print": {
+   "bad": 4,
+   "opus_caught": 2,
+   "gemini_caught": 3,
+   "golds": 10,
+   "opus_golds_acc": 10,
+   "gemini_golds_acc": 4
+  },
+  "en-print": {
+   "bad": 2,
+   "opus_caught": 2,
+   "gemini_caught": 2,
+   "golds": 10,
+   "opus_golds_acc": 10,
+   "gemini_golds_acc": 7
+  },
+  "it-ms": {
+   "bad": 18,
+   "opus_caught": 3,
+   "gemini_caught": 14,
+   "golds": 10,
+   "opus_golds_acc": 8,
+   "gemini_golds_acc": 2
+  },
+  "el-ms": {
+   "bad": 19,
+   "opus_caught": 10,
+   "gemini_caught": 17,
+   "golds": 10,
+   "opus_golds_acc": 7,
+   "gemini_golds_acc": 2
+  },
+  "la-ms": {
+   "bad": 20,
+   "opus_caught": 11,
+   "gemini_caught": 16,
+   "golds": 10,
+   "opus_golds_acc": 7,
+   "gemini_golds_acc": 2
+  }
+ },
+ "family_2x2": {
+  "written by Opus": {
+   "bad_n": 34,
+   "opus_judge_accepted": "27/34",
+   "gemini_judge_accepted": "7/34",
+   "good_n": 36,
+   "opus_judge_good_accepted": "36/36",
+   "gemini_judge_good_accepted": "26/36"
+  },
+  "written by Gemini": {
+   "bad_n": 39,
+   "opus_judge_accepted": "16/39",
+   "gemini_judge_accepted": "6/39",
+   "good_n": 31,
+   "opus_judge_good_accepted": "30/31",
+   "gemini_judge_good_accepted": "20/31"
+  }
+ },
+ "family_gap": {
+  "opus_judge": {
+   "gap": 0.3839,
+   "ci": [
+    0.1744,
+    0.5863
+   ]
+  },
+  "gemini_judge": {
+   "gap": -0.052,
+   "ci": [
+    -0.2323,
+    0.1256
+   ]
+  },
+  "note": "share of bad reads accepted when the judge's own family wrote the read, minus when the other family did; the writers' error mix differs (manuscript-heavy Opus misses), so this is not CER-matched"
+ },
+ "accepted_bad_defects": {
+  "shared": {
+   "opus": {
+    "n": 43,
+    "misleading": 14,
+    "cosmetic_only": 24,
+    "none": 5
+   },
+   "gemini": {
+    "n": 13,
+    "misleading": 0,
+    "cosmetic_only": 6,
+    "none": 7
+   }
+  },
+  "own": {
+   "opus": {
+    "n": 43,
+    "misleading": 14,
+    "cosmetic_only": 24,
+    "none": 5
+   },
+   "gemini": {
+    "n": 13,
+    "misleading": 0,
+    "cosmetic_only": 6,
+    "none": 7
+   }
+  }
+ },
+ "agreement": {
+  "n": 210,
+  "agree": 128,
+  "kappa": 0.3
+ },
+ "repeat": {
+  "gemini": {
+   "n": 20,
+   "flips": 4,
+   "uncounted": 0
+  },
+  "opus_7263_all": {
+   "n": 20,
+   "flips": 1
+  },
+  "opus_7263_reads_golds": {
+   "n": 12,
+   "flips": 1
+  }
+ },
+ "exploratory_opus_fidelity5": {
+  "bad_caught": "57/73",
+  "good_reads_accepted": "52/67",
+  "golds_accepted": "25/70",
+  "both_missed_with_gemini": 9,
+  "expected_if_independent": 2.85,
+  "gemini_only_caught": 7,
+  "opus5_only_caught": 4
+ },
+ "exploratory_623": {
+  "pages": 73,
+  "opus_adjudicated": {
+   "still_bad": 51,
+   "opus_caught": {
+    "k": 27,
+    "n": 51,
+    "rate": 0.5294,
+    "ci": [
+     0.3952,
+     0.6595
+    ]
+   },
+   "gemini_caught": {
+    "k": 46,
+    "n": 51,
+    "rate": 0.902,
+    "ci": [
+     0.7902,
+     0.9574
+    ]
+   },
+   "diff": 0.3725,
+   "diff_ci": [
+    0.2353,
+    0.5098
+   ],
+   "both_missed": 5,
+   "expected_if_independent": 2.35,
+   "not_bad_after": 22,
+   "opus_rejected_not_bad": 3,
+   "gemini_rejected_not_bad": 14
+  },
+  "flash_adjudicated": {
+   "still_bad": 54,
+   "opus_caught": {
+    "k": 27,
+    "n": 54,
+    "rate": 0.5,
+    "ci": [
+     0.3711,
+     0.6289
+    ]
+   },
+   "gemini_caught": {
+    "k": 49,
+    "n": 54,
+    "rate": 0.9074,
+    "ci": [
+     0.8009,
+     0.9598
+    ]
+   },
+   "diff": 0.4074,
+   "diff_ci": [
+    0.2778,
+    0.537
+   ],
+   "both_missed": 5,
+   "expected_if_independent": 2.5,
+   "not_bad_after": 19,
+   "opus_rejected_not_bad": 3,
+   "gemini_rejected_not_bad": 11
+  }
+ },
+ "usage": {
+  "calls_with_usage": 230,
+  "mean_secs": 114
+ }
+}

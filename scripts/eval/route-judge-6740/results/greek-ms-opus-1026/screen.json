@@ -1,0 +1,641 @@
+{
+ "labels": {
+  "4": {
+   "cat": "greek_hand",
+   "book_id": "6993837f50654cbbe2916cba",
+   "page_id": "6993837f50654cbbe2916d04"
+  },
+  "13": {
+   "cat": "greek_hand",
+   "book_id": "699382d984cf5845c644af1f",
+   "page_id": "699382d984cf5845c644b24c"
+  },
+  "14": {
+   "cat": "greek_hand",
+   "book_id": "6ac512930749a01cb81b61d9",
+   "page_id": "6ac512950749a01cb81b6350"
+  },
+  "17": {
+   "cat": "greek_hand",
+   "book_id": "6993839250654cbbe2917710",
+   "page_id": "6a270790a8999c97b240da0f"
+  },
+  "20": {
+   "cat": "greek_hand",
+   "book_id": "6993830384cf5845c644c637",
+   "page_id": "6993830384cf5845c644c6f3"
+  },
+  "21": {
+   "cat": "greek_hand",
+   "book_id": "6ac50cfc0749a01cb816d4f8",
+   "page_id": "6ac50cfe0749a01cb816d616"
+  },
+  "22": {
+   "cat": "greek_hand",
+   "book_id": "6ac512af0749a01cb81b7525",
+   "page_id": "6ac512b10749a01cb81b7665"
+  },
+  "23": {
+   "cat": "greek_hand",
+   "book_id": "6ac5129d0749a01cb81b674f",
+   "page_id": "6ac5129f0749a01cb81b6789"
+  },
+  "24": {
+   "cat": "greek_hand",
+   "book_id": "6ac512aa0749a01cb81b7161",
+   "page_id": "6ac512ac0749a01cb81b721b"
+  },
+  "25": {
+   "cat": "greek_hand",
+   "book_id": "6ac5128d0749a01cb81b593f",
+   "page_id": "6ac5128e0749a01cb81b5acd"
+  },
+  "29": {
+   "cat": "greek_hand",
+   "book_id": "6ac512900749a01cb81b5cf3",
+   "page_id": "6ac512910749a01cb81b5ed9"
+  },
+  "34": {
+   "cat": "greek_hand",
+   "book_id": "6ac512a10749a01cb81b68bc",
+   "page_id": "6ac512a30749a01cb81b69c8"
+  },
+  "35": {
+   "cat": "greek_hand",
+   "book_id": "6ac51ab90749a01cb81edc75",
+   "page_id": "6ac51abb0749a01cb81edca8"
+  },
+  "37": {
+   "cat": "greek_hand",
+   "book_id": "69942f3bb2f6748db4abfe01",
+   "page_id": "6a2720a321a46c17fb4b61c9"
+  },
+  "38": {
+   "cat": "greek_hand",
+   "book_id": "6ac512a30749a01cb81b6a5c",
+   "page_id": "6ac512a40749a01cb81b6c32"
+  },
+  "42": {
+   "cat": "greek_hand",
+   "book_id": "6ade4564f91cf4c2bc75a49f",
+   "page_id": "6ade4564f91cf4c2bc75a4ae"
+  },
+  "51": {
+   "cat": "greek_hand",
+   "book_id": "6ac512ac0749a01cb81b736b",
+   "page_id": "6ac512ae0749a01cb81b740b"
+  },
+  "55": {
+   "cat": "greek_hand",
+   "book_id": "6ac512a70749a01cb81b6eba",
+   "page_id": "6ac512aa0749a01cb81b6fa3"
+  },
+  "61": {
+   "cat": "greek_hand",
+   "book_id": "6ac512880749a01cb81b5479",
+   "page_id": "6ac512890749a01cb81b5642"
+  },
+  "62": {
+   "cat": "greek_hand",
+   "book_id": "6ac512980749a01cb81b6553",
+   "page_id": "6ac5129b0749a01cb81b65c9"
+  },
+  "69": {
+   "cat": "greek_hand",
+   "book_id": "6ac512ae0749a01cb81b7449",
+   "page_id": "6ac512af0749a01cb81b74ae"
+  },
+  "71": {
+   "cat": "greek_hand",
+   "book_id": "69bfccb18ab50eb88e8c5ec1",
+   "page_id": "69bfccb18ab50eb88e8c613e"
+  },
+  "74": {
+   "cat": "greek_hand",
+   "book_id": "6ac5128b0749a01cb81b5815",
+   "page_id": "6ac5128c0749a01cb81b58bf"
+  },
+  "75": {
+   "cat": "greek_hand",
+   "book_id": "699383a750654cbbe2917f1b",
+   "page_id": "6a271d4463b04f91e2dec03b"
+  },
+  "77": {
+   "cat": "greek_hand",
+   "book_id": "699383a450654cbbe2917cef",
+   "page_id": "699383a550654cbbe2917d78"
+  },
+  "78": {
+   "cat": "greek_hand",
+   "book_id": "6ac512890749a01cb81b56a1",
+   "page_id": "6ac5128b0749a01cb81b57ad"
+  },
+  "81": {
+   "cat": "greek_hand",
+   "book_id": "6993899a0f04c37dcfa61b3c",
+   "page_id": "6993899a0f04c37dcfa61ca8"
+  },
+  "84": {
+   "cat": "greek_hand",
+   "book_id": "6ac512960749a01cb81b647f",
+   "page_id": "6ac512980749a01cb81b6500"
+  },
+  "91": {
+   "cat": "greek_hand",
+   "book_id": "6ac512a00749a01cb81b686c",
+   "page_id": "6ac512a10749a01cb81b6881"
+  },
+  "94": {
+   "cat": "greek_hand",
+   "book_id": "6ac512b10749a01cb81b77f6",
+   "page_id": "6ac512b30749a01cb81b791f"
+  },
+  "97": {
+   "cat": "greek_hand",
+   "book_id": "6ac5128e0749a01cb81b5b53",
+   "page_id": "6ac512900749a01cb81b5bdd"
+  },
+  "101": {
+   "cat": "greek_hand",
+   "book_id": "6ac512910749a01cb81b5f4b",
+   "page_id": "6ac512930749a01cb81b611b"
+  },
+  "103": {
+   "cat": "greek_hand",
+   "book_id": "6ac5129b0749a01cb81b6679",
+   "page_id": "6ac5129d0749a01cb81b66dd"
+  },
+  "117": {
+   "cat": "greek_hand",
+   "book_id": "6ac5129f0749a01cb81b6804",
+   "page_id": "6ac512a00749a01cb81b6829"
+  },
+  "0": {
+   "cat": "print",
+   "book_id": "6ac53295ed10b8de50a22fdd",
+   "page_id": "6ac53297ed10b8de50a22fe9"
+  },
+  "1": {
+   "cat": "print",
+   "book_id": "6ac52ca8ed10b8de509e9864",
+   "page_id": "6ac52ca9ed10b8de509e9941"
+  },
+  "2": {
+   "cat": "print",
+   "book_id": "6ac503c5eefc6804b9d7e15c",
+   "page_id": "6ac503c8eefc6804b9d7e1a4"
+  },
+  "3": {
+   "cat": "print",
+   "book_id": "6ac5159b0749a01cb81d00a7",
+   "page_id": "6ac5159c0749a01cb81d0360"
+  },
+  "5": {
+   "cat": "print",
+   "book_id": "6ac5139d0749a01cb81bd95f",
+   "page_id": "6ac5139f0749a01cb81bd9a7"
+  },
+  "8": {
+   "cat": "print",
+   "book_id": "6ac52d51ed10b8de509f0095",
+   "page_id": "6ac52d53ed10b8de509f009f"
+  },
+  "11": {
+   "cat": "print",
+   "book_id": "6ac50417eefc6804b9d80e9e",
+   "page_id": "6ac50419eefc6804b9d80eaf"
+  },
+  "12": {
+   "cat": "print",
+   "book_id": "6ac512f00749a01cb81b9d56",
+   "page_id": "6ac512f20749a01cb81b9f19"
+  },
+  "15": {
+   "cat": "print",
+   "book_id": "6ac515d10749a01cb81d1628",
+   "page_id": "6ac515d30749a01cb81d171f"
+  },
+  "16": {
+   "cat": "print",
+   "book_id": "6ac52cd4ed10b8de509eb225",
+   "page_id": "6ac52cd6ed10b8de509eb339"
+  },
+  "19": {
+   "cat": "print",
+   "book_id": "6ac519ae0749a01cb81e7fdb",
+   "page_id": "6ac519b00749a01cb81e800b"
+  },
+  "26": {
+   "cat": "print",
+   "book_id": "6ac5139b0749a01cb81bd8ab",
+   "page_id": "6ac5139d0749a01cb81bd93f"
+  },
+  "27": {
+   "cat": "print",
+   "book_id": "6ac50300eefc6804b9d7afbc",
+   "page_id": "6ac50302eefc6804b9d7afca"
+  },
+  "28": {
+   "cat": "print",
+   "book_id": "6ac5194d0749a01cb81e5083",
+   "page_id": "6ac5194f0749a01cb81e50aa"
+  },
+  "30": {
+   "cat": "print",
+   "book_id": "6ac515740749a01cb81ce9dc",
+   "page_id": "6ac515760749a01cb81ceaee"
+  },
+  "32": {
+   "cat": "print",
+   "book_id": "6ac53257ed10b8de50a21e96",
+   "page_id": "6ac53259ed10b8de50a21eba"
+  },
+  "33": {
+   "cat": "print",
+   "book_id": "6ac4fb6beefc6804b9d5383c",
+   "page_id": "6ac4fb6eeefc6804b9d538a9"
+  },
+  "39": {
+   "cat": "print",
+   "book_id": "6ac4fb77eefc6804b9d53bf2",
+   "page_id": "6ac4fb79eefc6804b9d53c6a"
+  },
+  "40": {
+   "cat": "print",
+   "book_id": "6ac518cc0749a01cb81e061e",
+   "page_id": "6ac518ce0749a01cb81e06d8"
+  },
+  "41": {
+   "cat": "print",
+   "book_id": "6ac52c82ed10b8de509e8887",
+   "page_id": "6ac52c83ed10b8de509e8982"
+  },
+  "43": {
+   "cat": "print",
+   "book_id": "6ac515d00749a01cb81d154e",
+   "page_id": "6ac515d10749a01cb81d15f6"
+  },
+  "44": {
+   "cat": "print",
+   "book_id": "6a50842d78825bd7fde65b57",
+   "page_id": "6a50842d78825bd7fde65ca1"
+  },
+  "45": {
+   "cat": "print",
+   "book_id": "6ac52e7fed10b8de509f8d68",
+   "page_id": "6ac52e81ed10b8de509f8d8b"
+  },
+  "48": {
+   "cat": "print",
+   "book_id": "6ac50302eefc6804b9d7afd0",
+   "page_id": "6ac50304eefc6804b9d7afd5"
+  },
+  "49": {
+   "cat": "print",
+   "book_id": "6ac5182c0749a01cb81dc514",
+   "page_id": "6ac5182e0749a01cb81dc631"
+  },
+  "50": {
+   "cat": "print",
+   "book_id": "6ac513890749a01cb81bd43e",
+   "page_id": "6ac5138b0749a01cb81bd45f"
+  },
+  "52": {
+   "cat": "print",
+   "book_id": "6ac512ee0749a01cb81b9bfa",
+   "page_id": "6ac512f00749a01cb81b9cd3"
+  },
+  "54": {
+   "cat": "print",
+   "book_id": "6ac512f30749a01cb81ba116",
+   "page_id": "6ac512f50749a01cb81ba24f"
+  },
+  "58": {
+   "cat": "print",
+   "book_id": "6ac52d93ed10b8de509f2060",
+   "page_id": "6ac52d95ed10b8de509f224c"
+  },
+  "59": {
+   "cat": "print",
+   "book_id": "69b6728ab3f4fc04415a7160",
+   "page_id": "69b6728ab3f4fc04415a7352"
+  },
+  "60": {
+   "cat": "print",
+   "book_id": "6ac515ce0749a01cb81d1402",
+   "page_id": "6ac515cf0749a01cb81d14cc"
+  },
+  "64": {
+   "cat": "print",
+   "book_id": "6ac519aa0749a01cb81e7ddd",
+   "page_id": "6ac519ac0749a01cb81e7f20"
+  },
+  "65": {
+   "cat": "print",
+   "book_id": "6ac4fc23eefc6804b9d56758",
+   "page_id": "6ac4fc26eefc6804b9d568c2"
+  },
+  "67": {
+   "cat": "print",
+   "book_id": "6ac51f33ed10b8de5097845f",
+   "page_id": "6ac51f34ed10b8de509785c2"
+  },
+  "72": {
+   "cat": "print",
+   "book_id": "6ac50121eefc6804b9d6fce0",
+   "page_id": "6ac50123eefc6804b9d6fd5a"
+  },
+  "73": {
+   "cat": "print",
+   "book_id": "6ac534a6ed10b8de50a31e30",
+   "page_id": "6ac534a7ed10b8de50a31fa5"
+  },
+  "76": {
+   "cat": "print",
+   "book_id": "6ac52439ed10b8de50989915",
+   "page_id": "6ac5243aed10b8de50989cb8"
+  },
+  "79": {
+   "cat": "print",
+   "book_id": "6ac515370749a01cb81cd963",
+   "page_id": "6ac515390749a01cb81cdb1f"
+  },
+  "80": {
+   "cat": "print",
+   "book_id": "6ac51d99ed10b8de5096c48d",
+   "page_id": "6ac51d9bed10b8de5096c493"
+  },
+  "83": {
+   "cat": "print",
+   "book_id": "6ac519ac0749a01cb81e7f47",
+   "page_id": "6ac519ae0749a01cb81e7fa1"
+  },
+  "88": {
+   "cat": "print",
+   "book_id": "6ac52cc6ed10b8de509ea96f",
+   "page_id": "6ac52cc7ed10b8de509eabdc"
+  },
+  "89": {
+   "cat": "print",
+   "book_id": "6ac512f20749a01cb81b9f4e",
+   "page_id": "6ac512f30749a01cb81b9ff4"
+  },
+  "90": {
+   "cat": "print",
+   "book_id": "6ac5028feefc6804b9d770ed",
+   "page_id": "6ac50291eefc6804b9d770f9"
+  },
+  "92": {
+   "cat": "print",
+   "book_id": "6ac51faded10b8de5097d589",
+   "page_id": "6ac51fb0ed10b8de5097d6b0"
+  },
+  "93": {
+   "cat": "print",
+   "book_id": "6ac52c32ed10b8de509e669d",
+   "page_id": "6ac52c33ed10b8de509e66aa"
+  },
+  "95": {
+   "cat": "print",
+   "book_id": "6ac51d86ed10b8de5096c20c",
+   "page_id": "6ac51d88ed10b8de5096c253"
+  },
+  "96": {
+   "cat": "print",
+   "book_id": "6ac52c73ed10b8de509e7bd5",
+   "page_id": "6ac52c75ed10b8de509e7be0"
+  },
+  "99": {
+   "cat": "print",
+   "book_id": "6ac53241ed10b8de50a21605",
+   "page_id": "6ac53242ed10b8de50a21631"
+  },
+  "100": {
+   "cat": "print",
+   "book_id": "6ac53416ed10b8de50a2c7f6",
+   "page_id": "6ac53418ed10b8de50a2ca58"
+  },
+  "102": {
+   "cat": "print",
+   "book_id": "6ac52abfed10b8de509db761",
+   "page_id": "6ac52ac1ed10b8de509db809"
+  },
+  "104": {
+   "cat": "print",
+   "book_id": "6a50817a78825bd7fde4a611",
+   "page_id": "6a50817a78825bd7fde4a829"
+  },
+  "105": {
+   "cat": "print",
+   "book_id": "6ac4fc63eefc6804b9d586b0",
+   "page_id": "6ac4fc66eefc6804b9d58ae2"
+  },
+  "106": {
+   "cat": "print",
+   "book_id": "6ac52712ed10b8de509a083c",
+   "page_id": "6ac52713ed10b8de509a09d5"
+  },
+  "107": {
+   "cat": "print",
+   "book_id": "6ac519390749a01cb81e4996",
+   "page_id": "6ac5193b0749a01cb81e4abe"
+  },
+  "109": {
+   "cat": "print",
+   "book_id": "6ac52c84ed10b8de509e89d9",
+   "page_id": "6ac52c85ed10b8de509e89f0"
+  },
+  "110": {
+   "cat": "print",
+   "book_id": "6ac513e50749a01cb81bfb41",
+   "page_id": "6ac513e60749a01cb81bfb46"
+  },
+  "112": {
+   "cat": "print",
+   "book_id": "6ac526c7ed10b8de5099da98",
+   "page_id": "6ac526c8ed10b8de5099dabd"
+  },
+  "113": {
+   "cat": "print",
+   "book_id": "6ac5194b0749a01cb81e5063",
+   "page_id": "6ac5194d0749a01cb81e506f"
+  },
+  "116": {
+   "cat": "print",
+   "book_id": "6ac51e32ed10b8de5096eaab",
+   "page_id": "6ac51e34ed10b8de5096ec30"
+  },
+  "6": {
+   "cat": "other_hand",
+   "book_id": "6a95311fdd238097cc3c81e5",
+   "page_id": "6a953120dd238097cc3c8236"
+  },
+  "7": {
+   "cat": "other_hand",
+   "book_id": "6a952a3ad5f269de866d5d01",
+   "page_id": "6a952a3ad5f269de866d5d28"
+  },
+  "9": {
+   "cat": "other_hand",
+   "book_id": "6ac512a40749a01cb81b6cae",
+   "page_id": "6ac512a70749a01cb81b6e7e"
+  },
+  "10": {
+   "cat": "other_hand",
+   "book_id": "6a9530c5dd238097cc3c8043",
+   "page_id": "6a9530c7dd238097cc3c8135"
+  },
+  "47": {
+   "cat": "other_hand",
+   "book_id": "6a952a42d5f269de866d5e58",
+   "page_id": "6ac43c151f5cd40236b89850"
+  },
+  "53": {
+   "cat": "other_hand",
+   "book_id": "6a9530dfdd238097cc3c816e",
+   "page_id": "6a9530e0dd238097cc3c81bd"
+  },
+  "63": {
+   "cat": "other_hand",
+   "book_id": "6a952a6fd5f269de866d60e6",
+   "page_id": "6a952a6fd5f269de866d610a"
+  },
+  "66": {
+   "cat": "other_hand",
+   "book_id": "6a952a27d5f269de866d5b33",
+   "page_id": "6ac1053302862c46c5e55084"
+  },
+  "85": {
+   "cat": "other_hand",
+   "book_id": "6a952a78d5f269de866d6214",
+   "page_id": "6ac19b04861d1489de44b804"
+  },
+  "108": {
+   "cat": "other_hand",
+   "book_id": "6a952a31d5f269de866d5bc7",
+   "page_id": "6a952a31d5f269de866d5c4b"
+  },
+  "111": {
+   "cat": "other_hand",
+   "book_id": "6a9529f9d5f269de866d5971",
+   "page_id": "6ac6df0a1b778a04b930485f"
+  },
+  "114": {
+   "cat": "other_hand",
+   "book_id": "6a9529efd5f269de866d585b",
+   "page_id": "6a9529efd5f269de866d58bb"
+  },
+  "115": {
+   "cat": "other_hand",
+   "book_id": "6a952a66d5f269de866d604f",
+   "page_id": "6ac19d438de76e84c41a7ad5"
+  },
+  "36": {
+   "cat": "two_leaf_spread",
+   "book_id": "6a9529e7d5f269de866d57cf",
+   "page_id": "6a9529e7d5f269de866d5804"
+  },
+  "57": {
+   "cat": "two_leaf_spread",
+   "book_id": "6a952aa6d5f269de866d636c",
+   "page_id": "6a952aa6d5f269de866d63b9"
+  },
+  "68": {
+   "cat": "two_leaf_spread",
+   "book_id": "6ab56085ac3d9914288aa65b",
+   "page_id": "6ab56087ac3d9914288aa73e"
+  },
+  "82": {
+   "cat": "two_leaf_spread",
+   "book_id": "6a9531c9dd238097cc3c838f",
+   "page_id": "6a9531cadd238097cc3c83e5"
+  },
+  "86": {
+   "cat": "two_leaf_spread",
+   "book_id": "6a953189dd238097cc3c82d3",
+   "page_id": "6a95318add238097cc3c835b"
+  },
+  "87": {
+   "cat": "two_leaf_spread",
+   "book_id": "6a952a8ad5f269de866d62fd",
+   "page_id": "6a952a8ad5f269de866d635b"
+  },
+  "18": {
+   "cat": "blank_music_object",
+   "book_id": "6ac50410eefc6804b9d808ea",
+   "page_id": "6ac50412eefc6804b9d809af"
+  },
+  "31": {
+   "cat": "blank_music_object",
+   "book_id": "69938a84e07f979c72ac628f",
+   "page_id": "6a272c3b043749b7b5c08121"
+  },
+  "46": {
+   "cat": "blank_music_object",
+   "book_id": "6ac53292ed10b8de50a22fbd",
+   "page_id": "6ac53294ed10b8de50a22fc3"
+  },
+  "56": {
+   "cat": "blank_music_object",
+   "book_id": "6ac513150749a01cb81bac31",
+   "page_id": "6ac513170749a01cb81bac3b"
+  },
+  "70": {
+   "cat": "blank_music_object",
+   "book_id": "6ac52e1eed10b8de509f5fa5",
+   "page_id": "6ac52e20ed10b8de509f5fb0"
+  },
+  "98": {
+   "cat": "blank_music_object",
+   "book_id": "6ac5132b0749a01cb81baced",
+   "page_id": "6ac5132c0749a01cb81bad12"
+  }
+ },
+ "chosen": [
+  4,
+  13,
+  14,
+  17,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  29,
+  34,
+  35,
+  37,
+  38,
+  42,
+  51,
+  55,
+  61,
+  62,
+  69,
+  71,
+  74,
+  75,
+  77,
+  78,
+  81,
+  84,
+  91,
+  94
+ ],
+ "by_count": {
+  "greek_hand": 34,
+  "print": 59,
+  "other_hand": 13,
+  "two_leaf_spread": 6,
+  "blank_music_object": 6
+ },
+ "by_unread_pages": {
+  "print": 21493,
+  "greek_hand": 10037,
+  "other_hand": 4626,
+  "blank_music_object": 1371,
+  "two_leaf_spread": 1082
+ },
+ "note": "one seeded interior page per book, labelled by eye from a contact sheet (Opus 5.5, this job); a book is labelled by its drawn page, so mixed books are not caught"
+}

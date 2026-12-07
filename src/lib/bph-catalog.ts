@@ -26,6 +26,8 @@
 import { supabaseAdmin } from '@/lib/supabase';
 import { getDb } from '@/lib/mongodb';
 import { catalogKeyColumn } from '@/lib/bph-catalog-key';
+import { withDerivedYear } from '@/lib/bph-year';
+import { normalizeDigitalCopyUrl } from '@/lib/bph-digital-copy';
 
 /**
  * Fields a contributor or editor can change through this helper. Adding a
@@ -76,6 +78,10 @@ export const EDITABLE_BPH_FIELDS = [
   'publisher',
   'variant_printer',
   'variant_publisher',
+  // The date as catalogued ("1903-1912", "[ca. 1650]"); `year` is the integer
+  // derived from it for sorting and filters (src/lib/bph-year.ts). The editor
+  // form edits `year_raw`; applyWorkRevision keeps the two in step.
+  'year_raw',
   'year',
   // Verbatim original imprint line as printed on the title page (Paul D.).
   'impressum_original',
@@ -112,6 +118,11 @@ export const EDITABLE_BPH_FIELDS = [
   // External identifiers — contributors can correct/add a USTC or IA match
   'ustc_sn',
   'ia_identifier',
+  // A digital copy at another library's site (Google Books, Gallica, MDZ…),
+  // pasted by a cataloguer (José B., 2026-11-19). An http(s) URL, checked by
+  // normalizeDigitalCopyUrl (src/lib/bph-digital-copy.ts). Not sl_external_*,
+  // which names a scan imported into Source Library and is set by scripts.
+  'digital_copy_url',
 ] as const;
 
 export type EditableBphField = (typeof EDITABLE_BPH_FIELDS)[number];
@@ -213,7 +224,7 @@ export async function applyWorkRevision(input: ApplyWorkRevisionInput): Promise<
   const {
     ubn,
     changeType = 'edit',
-    fieldChanges,
+    fieldChanges: requestedChanges,
     editorEmail,
     proposedBy = null,
     sourcePendingId = null,
@@ -222,6 +233,21 @@ export async function applyWorkRevision(input: ApplyWorkRevisionInput): Promise<
 
   if (!ubn) throw new BphCatalogError('ubn is required');
   if (!editorEmail) throw new BphCatalogError('editorEmail is required');
+  // A year edit carries its partner column along, so a range typed into the
+  // form ("1903-1912") still sorts and filters as 1903 (José Bouman, 2026-11-18).
+  const fieldChanges = withDerivedYear(requestedChanges as Record<string, FieldChange>) as FieldChangeMap;
+  // The routes check the link first, for a clean 400; this covers every other
+  // caller (pending approval, scripts), so a bad URL never reaches the row.
+  if (fieldChanges.digital_copy_url) {
+    try {
+      fieldChanges.digital_copy_url = {
+        ...fieldChanges.digital_copy_url,
+        to: normalizeDigitalCopyUrl(fieldChanges.digital_copy_url.to),
+      };
+    } catch (err) {
+      throw new BphCatalogError(`Field "digital_copy_url" is not editable to that value: ${(err as Error).message}`);
+    }
+  }
   if (Object.keys(fieldChanges).length === 0) {
     throw new BphCatalogError('fieldChanges is empty — nothing to apply');
   }

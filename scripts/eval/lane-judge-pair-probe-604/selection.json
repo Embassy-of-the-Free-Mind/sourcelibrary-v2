@@ -1,0 +1,246 @@
+{
+ "selected_at": "2026-11-20T12:23:59.247Z",
+ "frame": 166,
+ "picked": [
+  {
+   "page_id": "69b6e82af8a84d859cde5bb1",
+   "book_id": "69b6e82af8a84d859cde5ba3",
+   "page_number": 14,
+   "cell": "latin-gpu-7263",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "side": "B",
+   "neighbour_page": 13,
+   "neighbour_id": "69b6e82af8a84d859cde5bb0",
+   "single": {
+    "accept": true,
+    "fidelity": 5,
+    "judged_at": "2026-10-28T20:59:25.536Z"
+   }
+  },
+  {
+   "page_id": "69904fb27d19f3f2aac1d62f",
+   "book_id": "69904fb17d19f3f2aac1d59a",
+   "page_number": 149,
+   "cell": "italian-lite",
+   "route": "lighton>agy-flash-low",
+   "lang": "Italian",
+   "side": "A",
+   "neighbour_page": 150,
+   "neighbour_id": "69904fb27d19f3f2aac1d630",
+   "single": {
+    "accept": true,
+    "fidelity": 4,
+    "judged_at": "2026-10-29T01:22:09.185Z"
+   }
+  },
+  {
+   "page_id": "69f73acc2a34140ad1d004a3",
+   "book_id": "69c80aee6c6f3cc53c8465ce",
+   "page_number": 655,
+   "cell": "italian-lite",
+   "route": "lighton>agy-flash-low",
+   "lang": "Italian",
+   "side": "A",
+   "neighbour_page": 656,
+   "neighbour_id": "69f73acc2a34140ad1d004a8",
+   "single": {
+    "accept": true,
+    "fidelity": 4,
+    "judged_at": "2026-10-29T01:29:13.898Z"
+   }
+  },
+  {
+   "page_id": "69f6a6ffd003c47d22ea0ed7",
+   "book_id": "69c880496c6f3cc53c859041",
+   "page_number": 130,
+   "cell": "latin-lite",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "side": "A",
+   "neighbour_page": 131,
+   "neighbour_id": "69f6a6ffd003c47d22ea0ed8",
+   "single": {
+    "accept": true,
+    "fidelity": 4,
+    "judged_at": "2026-10-29T01:32:01.910Z"
+   }
+  },
+  {
+   "page_id": "69af0c30ca8f47eb1206acb0",
+   "book_id": "69af0c30ca8f47eb1206ac4a",
+   "page_number": 102,
+   "cell": "latin-blank",
+   "route": "pero>agy-flash-low-written",
+   "lang": "Latin",
+   "side": "A",
+   "neighbour_page": 103,
+   "neighbour_id": "69af0c30ca8f47eb1206acb1",
+   "single": {
+    "accept": true,
+    "fidelity": 5,
+    "judged_at": "2026-11-16T04:32:52.781Z"
+   }
+  },
+  {
+   "page_id": "69b64a1a18b87551bfc62c25",
+   "book_id": "69b64a1a18b87551bfc62c16",
+   "page_number": 15,
+   "cell": "latin-gpu-7263",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "side": "B",
+   "neighbour_page": 14,
+   "neighbour_id": "69b64a1a18b87551bfc62c24",
+   "single": {
+    "accept": false,
+    "fidelity": 2,
+    "judged_at": "2026-10-28T20:53:37.041Z"
+   }
+  },
+  {
+   "page_id": "69dbc7d71040d1d5e2094b38",
+   "book_id": "69dbc7d71040d1d5e2094b24",
+   "page_number": 20,
+   "cell": "latin-lite",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "side": "A",
+   "neighbour_page": 21,
+   "neighbour_id": "69dbc7d71040d1d5e2094b39",
+   "single": {
+    "accept": false,
+    "fidelity": 4,
+    "judged_at": "2026-10-29T01:32:53.869Z"
+   }
+  },
+  {
+   "page_id": "69b63c911c1c21a373854588",
+   "book_id": "69b63c911c1c21a37385457d",
+   "page_number": 11,
+   "cell": "latin-gpu-7263",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "side": "A",
+   "neighbour_page": 12,
+   "neighbour_id": "69b63c911c1c21a373854589",
+   "single": {
+    "accept": true,
+    "fidelity": 4,
+    "judged_at": "2026-10-28T20:51:39.685Z"
+   }
+  },
+  {
+   "page_id": "69b632f91c1c21a373815384",
+   "book_id": "69b632f91c1c21a373815366",
+   "page_number": 30,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "side": "A",
+   "neighbour_page": 31,
+   "neighbour_id": "69b632f91c1c21a373815385",
+   "single": {
+    "accept": false,
+    "fidelity": 3,
+    "judged_at": "2026-11-16T04:40:33.919Z"
+   }
+  },
+  {
+   "page_id": "69aebfc3e997cc01b0cab1df",
+   "book_id": "69aebfc3e997cc01b0caafe3",
+   "page_number": 508,
+   "cell": "italian-lite",
+   "route": "lighton>agy-flash-low",
+   "lang": "Italian",
+   "side": "A",
+   "neighbour_page": 509,
+   "neighbour_id": "69aebfc3e997cc01b0cab1e0",
+   "single": {
+    "accept": true,
+    "fidelity": 5,
+    "judged_at": "2026-10-29T01:25:10.743Z"
+   }
+  },
+  {
+   "page_id": "69b6370c1c1c21a373830ce7",
+   "book_id": "69b6370c1c1c21a373830cd8",
+   "page_number": 15,
+   "cell": "latin-gpu-7263",
+   "route": "pero>agy-flash-low",
+   "lang": "Latin",
+   "side": "A",
+   "neighbour_page": 16,
+   "neighbour_id": "69b6370c1c1c21a373830ce8",
+   "single": {
+    "accept": false,
+    "fidelity": 3,
+    "judged_at": "2026-10-28T20:50:04.459Z"
+   }
+  },
+  {
+   "page_id": "69b632ca1c1c21a3738136d2",
+   "book_id": "69b632ca1c1c21a3738136c7",
+   "page_number": 11,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "side": "A",
+   "neighbour_page": 12,
+   "neighbour_id": "69b632ca1c1c21a3738136d3",
+   "single": {
+    "accept": false,
+    "fidelity": 3,
+    "judged_at": "2026-11-16T04:37:59.034Z"
+   }
+  },
+  {
+   "page_id": "69b632cc1c1c21a3738138e3",
+   "book_id": "69b632cc1c1c21a3738138d7",
+   "page_number": 12,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "side": "A",
+   "neighbour_page": 13,
+   "neighbour_id": "69b632cc1c1c21a3738138e4",
+   "single": {
+    "accept": false,
+    "fidelity": 3,
+    "judged_at": "2026-11-16T04:38:16.187Z"
+   }
+  },
+  {
+   "page_id": "69b633031c1c21a3738159b3",
+   "book_id": "69b633031c1c21a373815995",
+   "page_number": 30,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "side": "A",
+   "neighbour_page": 31,
+   "neighbour_id": "69b633031c1c21a3738159b4",
+   "single": {
+    "accept": false,
+    "fidelity": 2,
+    "judged_at": "2026-11-16T04:41:46.401Z"
+   }
+  },
+  {
+   "page_id": "69b632f11c1c21a373814c5f",
+   "book_id": "69b632f11c1c21a373814c56",
+   "page_number": 9,
+   "cell": "latin-blank",
+   "route": "agy-flash-low@4-written",
+   "lang": "Latin",
+   "side": "A",
+   "neighbour_page": 10,
+   "neighbour_id": "69b632f11c1c21a373814c60",
+   "single": {
+    "accept": false,
+    "fidelity": 3,
+    "judged_at": "2026-11-16T04:39:52.199Z"
+   }
+  }
+ ]
+}

@@ -1,3 +1,4 @@
+import { keyCollections } from '@/lib/api-limits';
 import { NextRequest, NextResponse } from 'next/server';
 import { getReadDb } from '@/lib/mongodb';
 import { resolveApiKey, checkKeyRequestRate } from '@/lib/dataset/api-keys';
@@ -71,6 +72,9 @@ export async function GET(request: NextRequest) {
   const filter: any = { visible: true, pages_count: { $gt: 0 } };
   if (language) filter.language = language;
   if (cluster) filter['taxonomy.cluster'] = cluster;
+  // A key limited to some collections lists only their books (#828).
+  const scope = keyCollections(apiKey);
+  if (scope) filter.collections = { $in: scope };
   if (fromYear || toYear) {
     filter.year = {};
     if (fromYear) filter.year.$gte = parseInt(fromYear);

@@ -6,7 +6,14 @@
 /**
  * SWAP a book's staged split leaves in (#7605, build then swap; Derek 2026-10-30).
  *
- *   node --env-file=.env.production.local scripts/maintenance/split-swap.mjs <book_id> [--codes-file=F] [--apply]
+ *   node --env-file=.env.production.local scripts/maintenance/split-swap.mjs <book_id> [--codes-file=F] [--facing-edition] [--apply]
+ *
+ * --facing-edition (#1256, a split Loeb): the book's original and English leaves need no stored English, as on a book
+ * flagged books.facing_translation (swapTranslatable). The flag is written by loeb-facing-census.mjs, which reads live
+ * pages only, so it cannot be set before the leaves are live; instead the census rule itself (facingCensus /
+ * facingEligible) is run here on the staged leaves as they will be numbered, and the swap is refused unless it passes.
+ * Run loeb-facing-census.mjs --apply --book=<id> right after: it gives the same answer on the same leaves.
+ * A book already flagged is a facing edition without the option.
  *
  * Dry run unless --apply. Refuses (scripts/lib/split-stage.mjs swapRefusal) unless the staged run covers exactly the
  * book's live pages, no spread was re-read since the stage, and every leaf has OCR and, where it has anything to
@@ -31,6 +38,7 @@ import { fileURLToPath } from 'node:url';
 import { MongoClient } from 'mongodb';
 import { swapRefusal, swapTranslatable, swapStamps, stagedLeavesQuery, splitIntoByFrame, firstLeafByOldNumber, leafNumberOf, carriedTranslation } from '../lib/split-stage.mjs';
 import { isTranslatablePage, sameLanguageReason } from '../lib/translate-core.mjs';
+import { facingCensus, facingEligible, publicationYear, hasPublishedFacingTranslation } from '../lib/facing-translation.mjs';
 import { recountBook } from '../lib/page-counts.mjs';
 import { withdrawPageVectors } from '../lib/withdraw-page-vectors.mjs';
 import { recordSweepAction } from '../lib/sweep-log.mjs';
@@ -41,20 +49,32 @@ import { writePageText } from '../lib/page-text-writer.mjs';
 const args = process.argv.slice(2);
 const bookId = args.find((a) => !a.startsWith('--'));
 const APPLY = args.includes('--apply');
+const FACING_EDITION = args.includes('--facing-edition');
 const codesFile = args.find((a) => a.startsWith('--codes-file='))?.split('=').slice(1).join('=');
-if (!bookId) { console.error('usage: split-swap.mjs <book_id> [--codes-file=F] [--apply]'); process.exit(2); }
+if (!bookId) { console.error('usage: split-swap.mjs <book_id> [--codes-file=F] [--facing-edition] [--apply]'); process.exit(2); }
 
 const client = new MongoClient(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 60000 });
 await client.connect();
 const db = client.db('bookstore');
 const pages = db.collection('pages');
 try {
-  const book = await db.collection('books').findOne({ id: bookId }, { projection: { id: 1, slug: 1, title: 1, language: 1, cover_page: 1, needs_splitting: 1, split_completed: 1, pages_count: 1, pages_translated: 1, pages_ocr: 1, 'pipeline_auto.hold': 1 } });
+  const book = await db.collection('books').findOne({ id: bookId }, { projection: { id: 1, slug: 1, title: 1, language: 1, cover_page: 1, year: 1, published: 1, facing_translation: 1, needs_splitting: 1, split_completed: 1, pages_count: 1, pages_translated: 1, pages_ocr: 1, 'pipeline_auto.hold': 1 } });
   if (!book) throw new Error(`book ${bookId} not found`);
   const frames = await pages.find({ book_id: bookId, page_number: { $gte: 0 }, page_type: { $ne: 'archived-spread' } }, { projection: { id: 1, page_number: 1, 'ocr.data': 1, translation: 1 } }).sort({ page_number: 1 }).toArray();
-  const leaves = await pages.find(stagedLeavesQuery(bookId), { projection: { id: 1, page_number: 1, page_type: 1, staged_split: 1, split_side: 1, ocr: 1, translation: 1 } }).toArray();
+  const leaves = await pages.find(stagedLeavesQuery(bookId), { projection: { id: 1, page_number: 1, page_type: 1, staged_split: 1, split_side: 1, ocr: 1, translation: 1, image_width: 1, image_height: 1, printed_page: 1 } }).toArray();
   // A staged leaf is judged as the page it will be, with translate-core's own rules (an English book needs no English).
-  const translatable = swapTranslatable({ book, isTranslatablePage, sameLanguageReason });
+  // A facing edition (#1256): flagged already, or --facing-edition with the census rule passing on the staged leaves.
+  let facing = hasPublishedFacingTranslation(book);
+  let facingWhy = null;
+  if (!facing && FACING_EDITION) {
+    const asLive = [...leaves].sort((a, b) => leafNumberOf(a) - leafNumberOf(b)).map((l) => ({ ...l, page_number: leafNumberOf(l) }));
+    const census = facingCensus(asLive);
+    const year = publicationYear(book);
+    console.log(`  facing census on the staged leaves: ${census.original_leaves} original, ${census.english_leaves} English, ${census.pairs} pairs (share ${census.pair_share}), spreads ${census.spreads}, year ${year}`);
+    facing = facingEligible(census, year);
+    if (!facing) facingWhy = `--facing-edition: the census would not flag these leaves (facing ${census.facing}, year ${year})`;
+  }
+  const translatable = swapTranslatable({ book, isTranslatablePage, sameLanguageReason, facing });
   // A leaf that is its whole frame, with the frame's text, keeps the frame's English (carriedTranslation).
   const frameById = new Map(frames.map((f) => [f.id, f]));
   const carries = leaves.map((l) => [l, carriedTranslation(l, frameById.get(l.staged_split.frame_id))]).filter(([, t]) => t);
@@ -63,7 +83,7 @@ try {
   // A held book is out of every lane until its holder releases it: a containment hold (#7605: recited Qur'an text on
   // 6a20329e…) means the text under these leaves is in question, so they do not go live either.
   const held = book.pipeline_auto?.hold?.reason;
-  const why = held ? `book is held (${held}): release it first` : swapRefusal({ frames, leaves, translatable });
+  const why = held ? `book is held (${held}): release it first` : facingWhy || swapRefusal({ frames, leaves, translatable });
   console.log(`${bookId} ${String(book.title).slice(0, 60)}: ${frames.length} live spreads, ${leaves.length} staged leaves`);
   if (why) { console.log(`REFUSED: ${why}`); process.exitCode = 1; }
   else {
@@ -128,7 +148,7 @@ try {
         await db.collection('shortlink_redirects').updateOne({ code: r.code }, { $set: { ...r, reason: 'spread split #7605', run: leaves[0].staged_split.run, created_at: now } }, { upsert: true });
       }
       const after = { readable: counts.after?.pages_ocr ?? null, translated: counts.after?.pages_translated ?? null, pages: counts.after?.pages_count ?? null };
-      const detail = { issue: 7605, run: leaves[0].staged_split.run, frames: frames.length, leaves: leaves.length, page_order: pageOrder, english_carried: carries.map(([l]) => leafNumberOf(l)), before, after, redirects: redirects.map((r) => r.code), vectors_withdrawn: withdrawn?.withdrawn ?? null };
+      const detail = { issue: 7605, ...(facing ? { facing_edition: true, issue_facing: 1256 } : {}), run: leaves[0].staged_split.run, frames: frames.length, leaves: leaves.length, page_order: pageOrder, english_carried: carries.map(([l]) => leafNumberOf(l)), before, after, redirects: redirects.map((r) => r.code), vectors_withdrawn: withdrawn?.withdrawn ?? null };
       await db.collection('book_events').insertOne({ book_id: bookId, type: 'spread_split', at: now, source: 'split-swap', details: detail });
       await recordSweepAction(db, { sweep: 'split-swap-7605', book_id: bookId, action: 'swapped-in-staged-leaves', detail });
       // Supabase `pages` (keyword search) is synced by ocr/translation timestamps, which a swap does not move: without

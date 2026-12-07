@@ -26,7 +26,7 @@
  *
  * Calls: one per pack of books (about 12K characters of English for summaries, 16K for chapter lists, at most 30 books). Each call is counted in
  * DIR/calls.jsonl; the run stops at --max-calls-day (UTC day, default 1200) or --max-calls-total (default 4500, every language together: one ledger per DIR), and on
- * the first quota reply (exit 3), never retrying into it. Model: agy-guard's default, gemini-3.8-flash-low.
+ * the first quota reply (exit 3), never retrying into it. Model: AGY_BULK_MODEL (gemini-4-hydrogen-low since v3 #1472; 3.8 Flash low before).
  *
  *   node --env-file=.env.production.local scripts/batch/localize-metadata-cli.mjs run --field=summary --limit=30 --out=$JOB_SCRATCH
  */
@@ -37,6 +37,7 @@ import { spawnSync } from 'node:child_process';
 import { MongoClient } from 'mongodb';
 import { CLI, gatedTextCall, TRANSLATE_SUFFIX } from '../lib/agy-cli.mjs';
 import { recordSweepActions } from '../lib/sweep-log.mjs';
+import { AGY_BULK_MODEL } from '../lib/agy-bulk-model.mjs';
 
 const CMD = process.argv[2];
 const arg = (n, d) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=').slice(1).join('=') ?? d;
@@ -44,7 +45,7 @@ const has = (f) => process.argv.includes(`--${f}`);
 const FIELD = arg('field');
 const APPLY = has('apply');
 const OUT = path.resolve(arg('out', process.env.JOB_SCRATCH || path.join(os.tmpdir(), 'localize-metadata-cli')));
-const MODEL = 'gemini-3.8-flash-low';
+const MODEL = AGY_BULK_MODEL;
 const LANG = arg('lang', 'es');
 // Per language: its name, the `books.language` values whose readers read the original (skipped), and the examples the
 // prompts give. es: localize-titles-batch.mjs NATIVE. zh: src/lib/localized.ts NATIVE_EDITION_LANGUAGE.zh, plus

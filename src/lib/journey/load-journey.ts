@@ -37,6 +37,7 @@ import {
   firstMarginNote, containsLoose, clip, pickOutroSentence,
 } from './journey-text';
 import type { JourneyConnect, JourneyData, JourneyImage, JourneyInstanceConfig, JourneyRevisions } from './types';
+import { USTC_CITATION_PROJECTION } from '@/lib/ustc-citation';
 
 const SITE = 'https://sourcelibrary.org';
 /** Only our own R2 host sends the CORS header WebGL textures need. */
@@ -47,7 +48,7 @@ const BOOK_PROJECTION = {
   language: 1, original_language: 1, visible: 1, hidden: 1, pages_count: 1, pages_archived: 1, work_id: 1,
   categories: 1, 'image_source.provider_name': 1, 'image_source.source_url': 1, thumbnail: 1, thumbnail_blob: 1, image_thumb: 1, image_display: 1,
   // generateCitations (see QUOTE_BOOK_PROJECTION in the quote route)
-  text_role: 1, is_translation: 1, doi: 1, format: 1, publisher: 1, ustc_id: 1,
+  text_role: 1, is_translation: 1, doi: 1, format: 1, publisher: 1, ustc_id: 1, ...USTC_CITATION_PROJECTION,
   content_type: 1, resource_type: 1, field_provenance: 1,
   ...IMPRINT_PLACE_PROJECTION,
   contributing_library: 1, shelfmark: 1,
@@ -203,6 +204,17 @@ function duringBuild(): boolean {
 }
 
 /**
+ * True on a server with no key to embed the query: a reader box (#1603). Its
+ * environment is make-env.mjs's allowlist, which holds no Gemini key on purpose,
+ * so the search can only come back empty there. Throwing would not keep a last
+ * good render either: a box builds compile-only and renders the page first on
+ * request, so /how-it-works answered 500 on every box while Vercel served it.
+ */
+function cannotEmbedQueries(): boolean {
+  return !process.env.GEMINI_API_KEY;
+}
+
+/**
  * Runs the curated search by meaning and keeps it only if this page is near
  * the top. A search that simply no longer finds the page drops the claim.
  *
@@ -217,6 +229,10 @@ function duringBuild(): boolean {
  *
  * An EMPTY result is treated the same way: during a build it drops the panel
  * (a build with no embedding key gets no rows, #8306); at request time it throws.
+ *
+ * On a server with no embedding key (a reader box) the search is not run at
+ * all and the panel is left out, as in a build: the rest of the page needs only
+ * reads, and Vercel, which has the key, keeps the panel (#1603).
  * Exported for tests.
  */
 export async function loadSearch(
@@ -224,6 +240,7 @@ export async function loadSearch(
   query: string,
   here: { bookId: string; pageId: string; workId?: string },
 ): Promise<JourneyConnect['search']> {
+  if (cannotEmbedQueries()) return undefined;
   // Whole-library scope on purpose: the only config with a search is
   // /how-it-works, which the proxy refuses on partner hosts (tenant-global-paths).
   let rows: Awaited<ReturnType<typeof semanticPageSearchGlobal>> = [];

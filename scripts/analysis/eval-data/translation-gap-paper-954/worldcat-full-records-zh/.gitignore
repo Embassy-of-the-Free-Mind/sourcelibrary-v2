@@ -1,0 +1,2 @@
+# The full records (large); a durable copy is kept off-repo. ids.json and fetch.log are committed.
+/full-records.jsonl

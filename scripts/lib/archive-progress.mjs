@@ -59,7 +59,7 @@ export const CATALOGUE_ONLY_UNWANTED_EXPR = Object.freeze({ $and: [
   { $not: [{ $gt: [{ $ifNull: ['$archive_metadata.manifest_ledger.n_done', 0] }, 0] }] },
 ] });
 
-const ROW_FIELDS = Object.freeze(['books', 'pages', 'archived', 'remaining', 'lazy_books', 'books_done', 'catalogue_only_books', 'catalogue_only_pages']);
+const ROW_FIELDS = Object.freeze(['books', 'pages', 'archived', 'remaining', 'remaining_live', 'lazy_books', 'books_done', 'catalogue_only_books', 'catalogue_only_pages']);
 
 /**
  * Per-provider sums: books, pages, archived (counter or ledger), remaining (pages owed by IN-SCOPE
@@ -73,13 +73,15 @@ export async function measureByProvider(db) {
   const finished = { $in: [{ $ifNull: ['$archive_status', ''] }, ['archive_complete', 'archive_complete_with_gaps']] };
   const rows = await db.collection('books').aggregate([
     { $match: { pages_count: { $gt: 0 } } },
-    { $project: { p: { $ifNull: ['$image_source.provider', 'none'] }, total, archived, finished, lazy, unwanted: CATALOGUE_ONLY_UNWANTED_EXPR } },
+    { $project: { p: { $ifNull: ['$image_source.provider', 'none'] }, visible: 1, total, archived, finished, lazy, unwanted: CATALOGUE_ONLY_UNWANTED_EXPR } },
     { $group: {
       _id: '$p',
       books: { $sum: 1 },
       pages: { $sum: '$total' },
       archived: { $sum: '$archived' },
       remaining: { $sum: { $cond: [{ $or: ['$finished', '$unwanted'] }, 0, { $max: [0, { $subtract: ['$total', '$archived'] }] }] } },
+      // Pages owed by books readers can open now: the only work a `live_only` lane table draws (#58).
+      remaining_live: { $sum: { $cond: [{ $or: ['$finished', { $ne: ['$visible', true] }] }, 0, { $max: [0, { $subtract: ['$total', '$archived'] }] }] } },
       lazy_books: { $sum: { $cond: ['$lazy', 1, 0] } },
       books_done: { $sum: { $cond: [{ $or: ['$finished', { $gte: ['$archived', '$total'] }] }, 1, 0] } },
       catalogue_only_books: { $sum: { $cond: ['$unwanted', 1, 0] } },
@@ -118,8 +120,11 @@ export function byLane(byProvider, laneOf) {
 /**
  * Rates from snapshots (oldest first). For each lane: archived in the last 24 h and in the last
  * QUIET_HOURS, the span actually covered, and a projected finish date at the 24 h rate.
+ * `owed` is the work the lanes will actually draw: with `liveOnly` (the lane table's `live_only`,
+ * #58) only visible books' pages, otherwise every in-scope page. The finish date and the quiet-lane
+ * alarm read `owed`, so a lane that has finished its visible books does not page as stalled.
  */
-export function laneRates(snapshots, laneOf, { now = new Date() } = {}) {
+export function laneRates(snapshots, laneOf, { now = new Date(), liveOnly = false } = {}) {
   const snaps = [...snapshots].sort((a, b) => a.at - b.at);
   if (snaps.length === 0) return {};
   const latest = snaps[snaps.length - 1];
@@ -140,9 +145,10 @@ export function laneRates(snapshots, laneOf, { now = new Date() } = {}) {
     const added24 = v.archived - (old24[lane]?.archived ?? v.archived);
     const added6 = v.archived - (old6[lane]?.archived ?? v.archived);
     const perDay = span24 > 0 ? (added24 / span24) * 24 : null;
-    const days = perDay && perDay > 0 ? v.remaining / perDay : null;
+    const owed = liveOnly ? v.remaining_live : v.remaining;
+    const days = perDay && perDay > 0 ? owed / perDay : null;
     out[lane] = {
-      ...v, added_24h: added24, span_24h: +span24.toFixed(2), per_day: perDay == null ? null : Math.round(perDay),
+      ...v, owed, added_24h: added24, span_24h: +span24.toFixed(2), per_day: perDay == null ? null : Math.round(perDay),
       added_6h: added6, span_6h: +span6.toFixed(2),
       finish: days == null ? null : new Date(latest.at.getTime() + days * 86400e3).toISOString().slice(0, 10),
     };
@@ -158,8 +164,8 @@ export function quietLanes(rates, lanes) {
   return lanes
     .filter(l => l.box !== 'mac')
     .map(l => ({ lane: l.name, box: l.box, r: rates[l.name] }))
-    .filter(x => x.r && x.r.span_6h >= QUIET_HOURS - 0.25 && x.r.added_6h <= 0 && x.r.remaining > 0)
-    .map(x => ({ lane: x.lane, box: x.box, remaining: x.r.remaining }));
+    .filter(x => x.r && x.r.span_6h >= QUIET_HOURS - 0.25 && x.r.added_6h <= 0 && (x.r.owed ?? x.r.remaining) > 0)
+    .map(x => ({ lane: x.lane, box: x.box, remaining: x.r.owed ?? x.r.remaining }));
 }
 
 /**

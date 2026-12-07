@@ -1,0 +1,411 @@
+{
+ "scored_at": "2026-11-29T16:38:37.583Z",
+ "version": "pd-1",
+ "pictures_judged": 300,
+ "axes": {
+  "topic": {
+   "right": 529,
+   "wrong": 64,
+   "cannot_tell": 0,
+   "none": 0,
+   "right_share": 89.2,
+   "ci95": [
+    86.5,
+    91.5
+   ]
+  },
+  "thing": {
+   "right": 689,
+   "wrong": 89,
+   "cannot_tell": 60,
+   "none": 0,
+   "right_share": 88.6,
+   "ci95": [
+    86.1,
+    90.6
+   ]
+  },
+  "thing:object": {
+   "right": 183,
+   "wrong": 33,
+   "cannot_tell": 1,
+   "none": 0,
+   "right_share": 84.7,
+   "ci95": [
+    79.3,
+    88.9
+   ]
+  },
+  "thing:motif": {
+   "right": 198,
+   "wrong": 37,
+   "cannot_tell": 11,
+   "none": 0,
+   "right_share": 84.3,
+   "ci95": [
+    79.1,
+    88.4
+   ]
+  },
+  "kind": {
+   "right": 263,
+   "wrong": 35,
+   "cannot_tell": 0,
+   "none": 2,
+   "right_share": 88.3,
+   "ci95": [
+    84.1,
+    91.4
+   ]
+  },
+  "technique": {
+   "right": 115,
+   "wrong": 12,
+   "cannot_tell": 0,
+   "none": 0,
+   "right_share": 90.6,
+   "ci95": [
+    84.2,
+    94.5
+   ]
+  },
+  "thing:person": {
+   "right": 56,
+   "wrong": 16,
+   "cannot_tell": 38,
+   "none": 0,
+   "right_share": 77.8,
+   "ci95": [
+    66.9,
+    85.8
+   ]
+  },
+  "thing:place": {
+   "right": 242,
+   "wrong": 3,
+   "cannot_tell": 9,
+   "none": 0,
+   "right_share": 98.8,
+   "ci95": [
+    96.5,
+    99.6
+   ]
+  },
+  "thing:work": {
+   "right": 2,
+   "wrong": 0,
+   "cannot_tell": 1,
+   "none": 0,
+   "right_share": 100,
+   "ci95": [
+    34.2,
+    100
+   ]
+  },
+  "thing:scene": {
+   "right": 8,
+   "wrong": 0,
+   "cannot_tell": 0,
+   "none": 0,
+   "right_share": 100,
+   "ci95": [
+    67.6,
+    100
+   ]
+  }
+ },
+ "planted": {
+  "n": 60,
+  "wrong": 57,
+  "right": 0,
+  "cannot_tell": 3,
+  "caught_share": 95
+ },
+ "repeat_agreement": {
+  "same": 53,
+  "pairs": 53,
+  "share": 100
+ },
+ "by_type": {
+  "emblem": {
+   "pictures": 32,
+   "with_missing": 30,
+   "missing_items": 71,
+   "topics": {
+    "right": 52,
+    "wrong": 3,
+    "cannot_tell": 0,
+    "none": 0,
+    "right_share": 94.5,
+    "ci95": [
+     85.1,
+     98.1
+    ]
+   },
+   "things": {
+    "right": 70,
+    "wrong": 17,
+    "cannot_tell": 4,
+    "none": 0,
+    "right_share": 80.5,
+    "ci95": [
+     70.9,
+     87.4
+    ]
+   },
+   "missing_share": 93.8
+  },
+  "engraving": {
+   "pictures": 32,
+   "with_missing": 26,
+   "missing_items": 66,
+   "topics": {
+    "right": 68,
+    "wrong": 7,
+    "cannot_tell": 0,
+    "none": 0,
+    "right_share": 90.7,
+    "ci95": [
+     82,
+     95.4
+    ]
+   },
+   "things": {
+    "right": 98,
+    "wrong": 15,
+    "cannot_tell": 9,
+    "none": 0,
+    "right_share": 86.7,
+    "ci95": [
+     79.2,
+     91.8
+    ]
+   },
+   "missing_share": 81.3
+  },
+  "decorative": {
+   "pictures": 32,
+   "with_missing": 21,
+   "missing_items": 21,
+   "topics": {
+    "right": 32,
+    "wrong": 0,
+    "cannot_tell": 0,
+    "none": 0,
+    "right_share": 100,
+    "ci95": [
+     89.3,
+     100
+    ]
+   },
+   "things": {
+    "right": 8,
+    "wrong": 3,
+    "cannot_tell": 0,
+    "none": 0,
+    "right_share": 72.7,
+    "ci95": [
+     43.4,
+     90.3
+    ]
+   },
+   "missing_share": 65.6
+  },
+  "diagram": {
+   "pictures": 33,
+   "with_missing": 18,
+   "missing_items": 22,
+   "topics": {
+    "right": 57,
+    "wrong": 5,
+    "cannot_tell": 0,
+    "none": 0,
+    "right_share": 91.9,
+    "ci95": [
+     82.5,
+     96.5
+    ]
+   },
+   "things": {
+    "right": 47,
+    "wrong": 4,
+    "cannot_tell": 0,
+    "none": 0,
+    "right_share": 92.2,
+    "ci95": [
+     81.5,
+     96.9
+    ]
+   },
+   "missing_share": 54.5
+  },
+  "portrait": {
+   "pictures": 32,
+   "with_missing": 24,
+   "missing_items": 58,
+   "topics": {
+    "right": 71,
+    "wrong": 4,
+    "cannot_tell": 0,
+    "none": 0,
+    "right_share": 94.7,
+    "ci95": [
+     87.1,
+     97.9
+    ]
+   },
+   "things": {
+    "right": 40,
+    "wrong": 8,
+    "cannot_tell": 16,
+    "none": 0,
+    "right_share": 83.3,
+    "ci95": [
+     70.4,
+     91.3
+    ]
+   },
+   "missing_share": 75
+  },
+  "map": {
+   "pictures": 32,
+   "with_missing": 28,
+   "missing_items": 92,
+   "topics": {
+    "right": 90,
+    "wrong": 8,
+    "cannot_tell": 0,
+    "none": 0,
+    "right_share": 91.8,
+    "ci95": [
+     84.7,
+     95.8
+    ]
+   },
+   "things": {
+    "right": 271,
+    "wrong": 9,
+    "cannot_tell": 5,
+    "none": 0,
+    "right_share": 96.8,
+    "ci95": [
+     94,
+     98.3
+    ]
+   },
+   "missing_share": 87.5
+  },
+  "symbol": {
+   "pictures": 32,
+   "with_missing": 12,
+   "missing_items": 17,
+   "topics": {
+    "right": 36,
+    "wrong": 28,
+    "cannot_tell": 0,
+    "none": 0,
+    "right_share": 56.3,
+    "ci95": [
+     44.1,
+     67.7
+    ]
+   },
+   "things": {
+    "right": 24,
+    "wrong": 9,
+    "cannot_tell": 5,
+    "none": 0,
+    "right_share": 72.7,
+    "ci95": [
+     55.8,
+     84.9
+    ]
+   },
+   "missing_share": 37.5
+  },
+  "woodcut": {
+   "pictures": 33,
+   "with_missing": 22,
+   "missing_items": 51,
+   "topics": {
+    "right": 69,
+    "wrong": 1,
+    "cannot_tell": 0,
+    "none": 0,
+    "right_share": 98.6,
+    "ci95": [
+     92.3,
+     99.7
+    ]
+   },
+   "things": {
+    "right": 70,
+    "wrong": 7,
+    "cannot_tell": 8,
+    "none": 0,
+    "right_share": 90.9,
+    "ci95": [
+     82.4,
+     95.5
+    ]
+   },
+   "missing_share": 66.7
+  },
+  "unknown": {
+   "pictures": 32,
+   "with_missing": 26,
+   "missing_items": 63,
+   "topics": {
+    "right": 37,
+    "wrong": 7,
+    "cannot_tell": 0,
+    "none": 0,
+    "right_share": 84.1,
+    "ci95": [
+     70.6,
+     92.1
+    ]
+   },
+   "things": {
+    "right": 38,
+    "wrong": 13,
+    "cannot_tell": 10,
+    "none": 0,
+    "right_share": 74.5,
+    "ci95": [
+     61.1,
+     84.5
+    ]
+   },
+   "missing_share": 81.3
+  },
+  "illustration": {
+   "pictures": 10,
+   "with_missing": 9,
+   "missing_items": 24,
+   "topics": {
+    "right": 17,
+    "wrong": 1,
+    "cannot_tell": 0,
+    "none": 0,
+    "right_share": 94.4,
+    "ci95": [
+     74.2,
+     99
+    ]
+   },
+   "things": {
+    "right": 23,
+    "wrong": 4,
+    "cannot_tell": 3,
+    "none": 0,
+    "right_share": 85.2,
+    "ci95": [
+     67.5,
+     94.1
+    ]
+   },
+   "missing_share": 90
+  }
+ }
+}

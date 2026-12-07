@@ -34,10 +34,11 @@
  */
 
 import { createClient } from '@supabase/supabase-js';
+import { ntfyFetch, ntfyUrl } from '../lib/ntfy-send.mjs';
 
 const NO_PUSH = process.argv.includes('--no-push');
 const AS_JSON = process.argv.includes('--json');
-const NTFY_TOPIC = 'https://ntfy.sh/sourcelibrary-uptime';
+const NTFY_TOPIC = ntfyUrl();
 
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -55,7 +56,7 @@ async function push(title, body, priority = 'default') {
     return;
   }
   try {
-    await fetch(NTFY_TOPIC, {
+    await ntfyFetch(NTFY_TOPIC, {
       method: 'POST',
       headers: { Title: title, Priority: priority },
       body,

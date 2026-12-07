@@ -1,0 +1,120 @@
+{
+ "source": "scripts/eval/estimator/router-table/evidence/en-pre1800-gpu-6871.score.json",
+ "generated_by": "scripts/eval/router-next-7263/split_unsplit_12.mjs (per-page script-type.mjs classification, reconciled against source score.json)",
+ "cells": {
+  "en-pre1800|print": {
+   "routes": {
+    "lighton-written": {
+     "n": 20,
+     "books": 20,
+     "accept": "11/20",
+     "wrong_text_pages": "8/20",
+     "classes_k_of_n": {
+      "E2": "9/20",
+      "O1": "1/20",
+      "O10": "1/20",
+      "O11": "5/20",
+      "O12": "3/20",
+      "O5": "2/20",
+      "O6": "13/20",
+      "O7": "2/20",
+      "O8": "11/20",
+      "T4": "1/20",
+      "T6": "4/20"
+     },
+     "script_basis": {
+      "book": 20
+     }
+    },
+    "lighton": {
+     "n": 21,
+     "books": 21,
+     "accept": "11/21",
+     "wrong_text_pages": "8/21",
+     "classes_k_of_n": {
+      "E2": "9/21",
+      "O1": "1/21",
+      "O10": "1/21",
+      "O11": "5/21",
+      "O12": "3/21",
+      "O5": "2/21",
+      "O6": "13/21",
+      "O7": "2/21",
+      "O8": "11/21",
+      "T4": "1/21",
+      "T6": "4/21"
+     },
+     "script_basis": {
+      "book": 20
+     }
+    }
+   }
+  },
+  "en-pre1800|manuscript": {
+   "routes": {
+    "lighton-written": {
+     "n": 1,
+     "books": 1,
+     "accept": "0/1",
+     "wrong_text_pages": "1/1",
+     "classes_k_of_n": {
+      "O10": "1/1",
+      "O6": "1/1"
+     },
+     "script_basis": {
+      "book": 1
+     }
+    },
+    "lighton": {
+     "n": 1,
+     "books": 1,
+     "accept": "0/1",
+     "wrong_text_pages": "1/1",
+     "classes_k_of_n": {
+      "O10": "1/1",
+      "O6": "1/1"
+     },
+     "script_basis": {
+      "book": 1
+     }
+    }
+   }
+  },
+  "en-pre1800|unknown": {
+   "routes": {
+    "lighton-written": {
+     "n": 8,
+     "books": 8,
+     "accept": "7/8",
+     "wrong_text_pages": "1/8",
+     "classes_k_of_n": {
+      "E2": "4/8",
+      "O12": "1/8",
+      "O6": "4/8",
+      "O7": "1/8",
+      "O8": "5/8"
+     },
+     "script_basis": {
+      "none": 8
+     }
+    },
+    "lighton": {
+     "n": 8,
+     "books": 8,
+     "accept": "7/8",
+     "wrong_text_pages": "1/8",
+     "classes_k_of_n": {
+      "E2": "4/8",
+      "O12": "1/8",
+      "O6": "4/8",
+      "O7": "1/8",
+      "O8": "5/8"
+     },
+     "script_basis": {
+      "none": 8
+     }
+    }
+   }
+  }
+ }
+}

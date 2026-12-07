@@ -137,6 +137,9 @@ async function passWikipedia(db) {
   const filter = {
     wikipedia_url: { $exists: true, $ne: '' },
     wikidata_id: { $exists: false },
+    // A quarantined id (scripts/maintenance/fix-794-entity-wikidata-ids.mjs) was judged wrong; do not
+    // re-derive one from the link without a human looking — the link often names the same wrong item.
+    wikidata_id_rejected: { $exists: false },
   };
   if (TYPE_FILTER) filter.type = TYPE_FILTER;
 
@@ -307,6 +310,7 @@ async function passSearch(db) {
   const filter = {
     wikidata_id: { $exists: false },
     wikidata_id_suggested: { $exists: false },
+    wikidata_id_rejected: { $exists: false }, // see passWikipedia: a quarantined id waits for a human
   };
   if (TYPE_FILTER) filter.type = TYPE_FILTER;
 

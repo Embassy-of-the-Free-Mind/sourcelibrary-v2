@@ -1,0 +1,95 @@
+{
+ "book_id": "6a504b2f78825bd7fdd8edd0",
+ "page_id": "6a504b2f78825bd7fdd8ee19",
+ "title": "Candida :gewidmet Giovanni Francesco Pico",
+ "author": "Pittorio, Luigi Bigi",
+ "year": 1491,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 0,
+  "chars": 4496,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "anima",
+   "concept": "soul"
+  }
+ ],
+ "terms": [
+  {
+   "la": "anima",
+   "en": "soul"
+  },
+  {
+   "la": "amor",
+   "en": "love"
+  },
+  {
+   "la": "fides",
+   "en": "fidelity"
+  },
+  {
+   "la": "divus",
+   "en": "deity"
+  },
+  {
+   "la": "musa",
+   "en": "Muse"
+  },
+  {
+   "la": "lar",
+   "en": "household god"
+  },
+  {
+   "la": "chaos",
+   "en": "chaos"
+  },
+  {
+   "la": "cometa",
+   "en": "comet"
+  },
+  {
+   "la": "polus",
+   "en": "heaven"
+  },
+  {
+   "la": "signum",
+   "en": "sign"
+  },
+  {
+   "la": "exta",
+   "en": "entrails"
+  },
+  {
+   "la": "magicus",
+   "en": "magical"
+  },
+  {
+   "la": "ars",
+   "en": "art"
+  },
+  {
+   "la": "basiolum",
+   "en": "kiss"
+  },
+  {
+   "la": "cyathus",
+   "en": "wine-cup"
+  },
+  {
+   "la": "nardus",
+   "en": "spikenard"
+  },
+  {
+   "la": "ebrietas",
+   "en": "drunkenness"
+  },
+  {
+   "la": "nequitia",
+   "en": "wantonness"
+  }
+ ],
+ "at": "2026-12-04T02:03:36.300Z"
+}

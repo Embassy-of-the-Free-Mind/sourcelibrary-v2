@@ -40,7 +40,7 @@
  *   blocked         → reported with the reason and a count, exits 0. Waiting on
  *                     metadata, tracked in #4390, not actionable here.
  *
- * EXIT CONTRACT (.claude/docs/invariants/measurement-instruments.md)
+ * EXIT CONTRACT (.claude/docs/invariants/detectors-that-file-issues.md)
  *   0  ran; no REPAIRABLE placeholder slug on a visible book (blocked ones may
  *      still be reported — read the output, not just the code)
  *   1  ran, found a repairable placeholder slug on a visible book

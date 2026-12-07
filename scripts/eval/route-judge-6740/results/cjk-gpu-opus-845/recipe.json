@@ -1,0 +1,26 @@
+{
+  "question": "route",
+  "issue": 845,
+  "stage": "ocr",
+  "languages": ["Korean", "Japanese"],
+  "baseline": null,
+  "arms": ["base-p", "base-n", "n-full", "n-opus", "p-opus", "pL-opus", "p-agy"],
+  "arm_names_sealed": {
+    "base-p": "cjk-gpu-cell-845 arm-p, reused unchanged (its ids, texts and Opus verdicts): PaddleOCR-VL-1.6 layout-off draft on the 2744 px leaf, corrected by agy gemini-3.8-flash-low with the 7567 GPU-correct prompt",
+    "base-n": "cjk-gpu-cell-845 arm-n, reused unchanged: NDL Koten OCR v3 on the 2744 px leaf (42% of source resolution), envelope(raw,'manuscript')",
+    "n-full": "NDL Koten OCR v3, same commit and models, on the FULL-resolution leaf (~6500 px tall), envelope(raw,'manuscript'), no correction",
+    "n-opus": "n-full draft, corrected by Opus (sealed claude -p, subscription) with prompts/jms-opus.txt; images: full-res leaf + four 2x2 tiles",
+    "p-opus": "PaddleOCR-VL-1.6 layout-off draft on the full-res text-block crop (facing-leaf column cropped out), corrected by Opus with prompts/kor-opus.txt or jpr-opus.txt; images: crop + 2x2 tiles",
+    "pL-opus": "PaddleOCR-VL-1.6 layout-ON draft on the same crop (Japanese print only), corrected by Opus with prompts/jpr-opus.txt",
+    "p-agy": "the p-opus draft on the same crop, corrected by the OLD corrector (agy gemini-3.8-flash-low, 7567 GPU-correct prompt): separates the input-prep effect from the corrector effect"
+  },
+  "cells": {"kor": "Korean print before 1600 (hanmun)", "jms": "Japanese manuscript 1450-1649", "jpr": "Japanese print 1450-1649"},
+  "unit": "one LEAF per book, the cjk-gpu-cell-845 draw (same pages); the judge sees the cjk-gpu-cell-845 leaf image for every arm",
+  "judges": {"opus": "claude -p --model opus, judge.mjs judgePrompt (sealed, Read only)", "gemini": "agy gemini-3.8-flash-low, the same judgePrompt, sealed workspace (bin/gemini-judge.mjs): second judge because reader/corrector and judge are both Opus"},
+  "batch": { "pages_per_call": 1, "tested": null },
+  "noise_floor": { "repeat_kind": "repeat", "from": null },
+  "feeds": "route",
+  "router_evidence": "none yet: no CJK cell in ocr-routing-table.json router_cells; a passing cell adds one",
+  "gate": "No stored text on these pages (new imports): harms (rules.json hard_floor, no invented page) and acceptance hold P(acc>=0.8)>=0.9 under Beta(1+k,1+n-k), on the Opus judge; the Gemini judge must not contradict it.",
+  "waive": { "baseline": "new imports with no stored text: no live route to pair against; base-p/base-n are the cell-845 arms on the same pages and are compared as context" }
+}

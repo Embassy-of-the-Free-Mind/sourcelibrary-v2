@@ -1,0 +1,233 @@
+{
+ "_about": "Seeded into pr-check.mjs's empty in-memory Mongo (#1603). books/pages[0]: the /how-it-works film page (src/app/how-it-works/page.tsx BOOK_ID, PAGE), copied from production on 2026-12-02 (fields the page reads). tenants and the sl-pr-check-* books are made up: two partner rooms with one book each and one global book, for the partner-host lockdown checks.",
+ "tenants": [
+  {
+   "id": "sl-pr-check-tenant-bph",
+   "slug": "bph",
+   "status": "active"
+  },
+  {
+   "id": "sl-pr-check-tenant-bhutan",
+   "slug": "bhutan",
+   "status": "active"
+  }
+ ],
+ "books": [
+  {
+   "id": "6991d89a8c1030b12444c076",
+   "slug": "light-on-hatha-yoga-hathayogapradipika-with-commentaries-svatmarama",
+   "title": "Hathayogapradipika with Jyotsna and Manobhilasini Commentaries",
+   "display_title": "Light on the Yoga of Force with Commentaries",
+   "author": "Svatmarama",
+   "published": "undated",
+   "language": "Sanskrit",
+   "visible": true,
+   "pages_count": 200,
+   "pages_archived": 200,
+   "work_id": "local:a:svatmarama-2:commentaries-force-light-yoga",
+   "categories": [
+    "mysticism",
+    "spiritual-alchemy"
+   ],
+   "image_source": {
+    "provider": "wellcome",
+    "provider_name": "Wellcome Collection",
+    "source_url": "https://wellcomecollection.org/works/pu5cf3nd",
+    "iiif_manifest": "https://iiif.wellcomecollection.org/presentation/v2/b30095013",
+    "identifier": "pu5cf3nd",
+    "license": "pdm",
+    "license_url": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+    "attribution": "Wellcome Collection",
+    "access_date": "2026-02-15T14:30:50.605Z",
+    "contributing_library": "Wellcome Collection",
+    "rights_normalized": {
+     "class": "public-domain",
+     "statement_uri": null,
+     "class_from": "image_source.license",
+     "attribution_required": "Wellcome Collection",
+     "attribution_from": "image_source.attribution",
+     "terms_text": null,
+     "raw": {
+      "license": "pdm",
+      "license_url": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "attribution": "Wellcome Collection"
+     },
+     "status": "stated",
+     "source": "importer-license-field",
+     "manifest_url": null,
+     "read_at": "2026-09-18T22:54:29.314Z"
+    }
+   },
+   "thumbnail": "https://images.sourcelibrary.org/archived/6991d89a8c1030b12444c076/5.jpg",
+   "image_thumb": "https://images.sourcelibrary.org/pages/6991d89a8c1030b12444c076/0005-thumb.jpg",
+   "image_display": "https://images.sourcelibrary.org/archived/6991d89a8c1030b12444c076/5.jpg",
+   "text_role": "original",
+   "contributing_library": "Wellcome Collection"
+  },
+  {
+   "id": "sl-pr-check-bph-book",
+   "slug": "sl-pr-check-bph-book",
+   "title": "A BPH book (pr-check)",
+   "visible": true,
+   "pages_count": 1,
+   "language": "Latin",
+   "tenantId": "sl-pr-check-tenant-bph"
+  },
+  {
+   "id": "sl-pr-check-bhutan-book",
+   "slug": "sl-pr-check-bhutan-book",
+   "title": "A Bhutan book (pr-check)",
+   "visible": true,
+   "pages_count": 1,
+   "language": "Latin",
+   "tenantId": "sl-pr-check-tenant-bhutan"
+  },
+  {
+   "id": "sl-pr-check-global-book",
+   "slug": "sl-pr-check-global-book",
+   "title": "A global book (pr-check)",
+   "visible": true,
+   "pages_count": 1,
+   "language": "Latin"
+  }
+ ],
+ "pages": [
+  {
+   "id": "6991d89a8c1030b12444c08a",
+   "book_id": "6991d89a8c1030b12444c076",
+   "page_number": 20,
+   "printed_page": {
+    "label": "8",
+    "numbering": "arabic",
+    "rate": 1,
+    "method": "read",
+    "source": "tag",
+    "run_len": 167,
+    "fit_share": 0.82,
+    "fitter": "fitPrintedPages/v1",
+    "run": "backfill-printed-page-4291@2026-10-03T23:13:59.867Z",
+    "at": "2026-10-03T23:33:57.173Z"
+   },
+   "ocr": {
+    "data": "<language>Sanskrit</language>\n<page-type>text</page-type>\n<page-num>( ८ )</page-num>\n<header>हठयोगप्रदीपिकायां</header>\n\nमू० अल्लामः प्रभुदेवश्च घोडा चोली च टिटिणिः ॥\nभानुकी नारदेवश्च खंडः कापालिकस्तथा ॥ ८ ॥\nइत्यादयो महासिद्धा हठयोगप्रभावतः ॥\nखंडयित्वा कालदंडं ब्रह्मांडं विचरंति ते ॥ ९ ॥\nअशेषतापतप्तानां समाश्रयमठो हठः ॥\nअशेषयोगयुक्तानामाधारकमठो हठः ॥ १० ॥\n\n->centered text<-\n॥ टीका ॥\n\nअल्लाम इति । तथाशब्दः समुच्चये ॥ ८ ॥\nइत्यादय इति । इति पूर्वोक्ता आदयो येषां ते तथा । आदिशब्देन तारानाथा-\nदयो ग्राह्याः । महांश्च ते सिद्धाश्च अप्रतिहतैश्वर्या इत्यर्थः । हठयोगस्य प्रभावा-\nत्सामर्थ्यादिति हठयोगप्रभावतः । पंचम्यास्तसिल् । कालो मृत्युः तस्य दंडनं\nदंडः देहप्राणवियोगानुकूलो व्यापारः तं खंडयित्वा छित्त्वा । मृत्युं जित्वेत्यर्थः ।\nब्रह्मांडमध्ये विचरंति विशेषेणाव्याहतगत्या चरंतीत्यर्थः । तदुक्तं भागवते । 'यो-\nगेश्वराणां गतिमाहुर्तरंतर्बहस्त्रिलोक्याः पवनां-\nतरात्मनाम् । ' इति ॥ ९ ॥\nहठस्याशेषतापनाशकत्वमशेषयोगसाधकत्वं च मठकमठरूपकेणाह ॥ अशेषेति ॥\nअशेषाः आध्यात्मिक आधिभौतिक आधिदैविक भेदेन त्रिविधाः । तत्राध्यात्मिके द्वि-\nविधं । शारीरं मानसं च । तत्र शारीरं दुःखं व्याधिजं मानसं दुःखं कामादिजं ।\nआधिभौतिकं व्याघ्रसर्पादिजनितं । आधिदैविकं ग्रहादिजनितं । ते च ते तापाश्च\nतैस्तप्तानां संतप्तानां पुंसां हठो हठयोगः सम्यगाश्रीयत इति समाश्रयः आश्रयः आ-\nश्रयभूतो मठः मठ एव । तथा हठः अशेषयोगयुक्तानां अशेषयोगयुक्ताः मंत्रयोगकर्म-\nयोगादियुक्तास्तेषामाधारभूतः कमठः एवं । त्रिविधतापतप्तानां पुंसां आश्रयो\nहठः । यथा च विश्वाधारः कमठः एवं निखिलयोगिनामाधारो हठ इत्यर्थः ॥ १०॥\n\n->centered text<-\n॥ भाषा ॥\n\nअल्लाम इति । अल्लाम प्रभुदेव घोडा चोली टिटिणि भानुकी नारदेव खंड कापालिक ॥ ८ ॥\nइत्यादय इति । ये हैं आदिमें जिनके ऐसे तारानाथादिक ओरबी महांत्त सिद्ध अखंड\nऐश्वर्य जिनके ते सब हठयोगके प्रभावतें मृत्युको दंड ताय छेदन कर कहा मृत्युंकूं जीत-\nकर ब्रह्मांडमें विचरें हैं अखंड गतीकरकें ॥ ९ ॥\nअशेषेति । आध्यात्मिक आधिभौतिक आधिदैविक इन भेदनकर तीन प्रकारकी\n\n<vocab>हठयोग, महासिद्ध, कालदंड, आध्यात्मिक, आधिभौतिक, आधिदैविक, कमठ, अल्लाम, प्रभुदेव</vocab>",
+    "language": "Sanskrit",
+    "model": "gemini-3-flash-preview",
+    "updated_at": {
+     "$date": "2026-02-20T03:06:50.463Z"
+    },
+    "source": "ai",
+    "prompt_version": "v5.2026-02",
+    "content_hash": "dc577e617c7323691155f12df0b8fafc7797011919ac10ad48b24500127d8a49"
+   },
+   "translation": {
+    "data": "<meta>This page continues the catalog of the Great Masters (Mahasiddhas) of the Natha lineage. It concludes the list of names and explains the existential benefits of Hatha Yoga as both a refuge from suffering and the foundational support for all other spiritual practices.</meta>\n\n<page-num>( 8 )</page-num>\n<header>The Lamp on Hatha Yoga</header>\n\n**Allama, Prabhudeva, Ghoda, Choli, Tintini, Bhanuki, Naradeva, Khanda, and Kapalika. || 8 ||**\n\n**These and other Great Masters <term>Mahasiddhas</term> <note>Perfected beings who have attained physical and spiritual immortality</note>, through the power of Hatha Yoga, have broken the rod of Death <note>original: \"kala-dandam,\" literally the staff or punishment of Time/Death</note> and now roam throughout the entire universe. || 9 ||**\n\n**Hatha Yoga is a sheltering monastery for those scorched by every kind of suffering. For those engaged in any form of Yoga, Hatha is the supporting tortoise. || 10 ||**\n\n->॥ Commentary ॥<-\n\nRegarding \"Allama\": The word \"and\" <note>original: \"tatha\"</note> is used here as a conjunction to connect the names. || 8 ||\n\nRegarding \"These and others\": This refers to the masters previously mentioned and those who follow. The word \"others\" <note>original: \"adi\"</note> includes masters such as Taranatha and his peers. They are called \"Great Masters\" <note>original: \"Mahasiddhas\"</note> because they possess unobstructed divine power. \"Through the power of Hatha Yoga\" means by its inherent strength. \"Time\" <note>original: \"kala\"</note> refers to death; its \"rod\" or \"punishment\" <note>original: \"danda\"</note> is the process of separating the life force from the body. Having \"broken\" or severed this rod, they have conquered death. They \"roam the universe\" <note>original: \"brahmandam vicharanti\"</note>, meaning they move with total freedom and without obstruction. As stated in the *Bhagavata Purana*: \"The path of the lords of Yoga—who are the inner soul of the winds—is said to be both within and without the three worlds.\" || 9 ||\n\nThe author uses the metaphors of a \"monastery\" <note>original: \"matha\"</note> and a \"tortoise\" <note>original: \"kamatha\"</note> to describe how Hatha Yoga destroys all suffering and facilitates all other Yogas. \n\nRegarding \"scorched by every kind\": There are three types of suffering:\n1. **Internal** <term>Adhyatmika</term> <note>Suffering arising from one's own body or mind</note>. This is twofold: bodily (caused by diseases) and mental (caused by desires and passions).\n2. **Environmental** <term>Adhibhautika</term> <note>Suffering caused by other living beings</note>, such as tigers or snakes.\n3. **Celestial** <term>Adhidaivika</term> <note>Suffering caused by supernatural or planetary influences</note>, such as unfavorable astrological alignments.\n\nFor people tormented by these sufferings, Hatha Yoga is a \"sheltering monastery\"—a place of perfect refuge. Furthermore, for those practicing \"all forms of Yoga\"—such as Mantra Yoga or Karma Yoga—Hatha is the \"supporting tortoise.\" Just as the cosmic tortoise supports the foundation of the entire world, Hatha Yoga is the foundation for all practitioners of Yoga. || 10 ||\n\n->॥ Vernacular Translation ॥<-\n\nRegarding \"Allama\": Allama, Prabhudeva, Ghoda, Choli, Tintini, Bhanuki, Naradeva, Khanda, and Kapalika. || 8 ||\n\nRegarding \"These and others\": These masters, beginning with those named and including others like Taranatha, are Great Masters of unbroken power. Through the influence of Hatha Yoga, they have severed the rod of Death—which is to say, they have conquered death—and roam the universe with unobstructed movement. || 9 ||\n\nRegarding \"Every kind\": There are three types of suffering: Internal, Environmental, and Celestial...\n\n<summary>This page completes the lineage list of 33 Mahasiddhas and defines Hatha Yoga as the essential foundation (metaphorically the \"cosmic tortoise\") that supports all other spiritual paths and provides a refuge from the three types of human suffering.</summary>\n<keywords>Allama, Mahasiddha, conquering death, three types of suffering, Adhyatmika, Adhibhautika, Adhidaivika, cosmic tortoise, foundation of yoga</keywords>",
+    "language": "English",
+    "model": "gemini-3-flash-preview",
+    "updated_at": {
+     "$date": "2026-02-21T09:09:45.613Z"
+    },
+    "source": "ai",
+    "prompt_version": "v2",
+    "content_hash": "f3a70adfaaeab6b1",
+    "prompt_hash": "6f712937c0c374e54a0dce2e823b84b8",
+    "prompt_name": "Standard Translation"
+   },
+   "word_alignment": {
+    "version": 1,
+    "model": "gemini-3.1-flash-lite",
+    "created_at": "2026-10-06T21:53:00.397Z",
+    "ocr_hash": "7ef4564b19237c5d729786a0fba8e39d5fc9c0dcffd939f1ff7fe9b7a17bf2e7",
+    "translation_hash": "2dc09bf8c3d6b0977cdb5c08fb1b421b155edb1f1a037aaf4d9c870e3f636615",
+    "translit_hash": "b9184cd2b12c93da1b47630ee777dc1da446d06a34903b57eebf4c11e5b589c7",
+    "pairs": [
+     {
+      "s": "अल्लामः प्रभुदेवश्च घोडा चोली च टिटिणिः ॥\nभानुकी नारदेवश्च खंडः कापालिकस्तथा ॥ ८ ॥",
+      "t": "Allama, Prabhudeva, Ghoda, Choli, Tintini, Bhanuki, Naradeva, Khanda, and Kapalika. || 8 ||",
+      "so": 71,
+      "to": 71,
+      "r": "allāmaḥ prabhudevaśca ghoḍā colī ca ṭiṭiniḥ ॥\nbhānukī nāradevaśca khaṇḍaḥ kāpālikastathā ॥ 8 ॥",
+      "ro": 33
+     },
+     {
+      "s": "अशेषतापतप्तानां समाश्रयमठो हठः ॥",
+      "t": "Hatha Yoga is a sheltering monastery for those scorched by every kind of suffering.",
+      "so": 235,
+      "to": 509,
+      "r": "aśeṣatāpataptānāṃ samāśrayamaṭho haṭhaḥ ॥",
+      "ro": 224
+     },
+     {
+      "s": "अशेषयोगयुक्तानामाधारकमठो हठः ॥ १० ॥",
+      "t": "For those engaged in any form of Yoga, Hatha is the supporting tortoise. || 10 ||",
+      "so": 268,
+      "to": 593,
+      "r": "aśeṣayogayuktānāmādhārakamaṭho haṭhaḥ ॥ 10 ॥",
+      "ro": 266
+     },
+     {
+      "s": "इत्यादय इति । इति पूर्वोक्ता आदयो येषां ते तथा ।",
+      "t": "Regarding \"These and others\": This refers to the masters previously mentioned and those who follow.",
+      "so": 366,
+      "to": 819,
+      "r": "ityādaya iti । iti pūrvoktā ādayo yeṣāṃ te tathā ।",
+      "ro": 377
+     },
+     {
+      "s": "मृत्युं जित्वेत्यर्थः ।",
+      "t": "they have conquered death.",
+      "so": 650,
+      "to": 1406,
+      "r": "mṛtyuṃ jittvetyarthaḥ ।",
+      "ro": 687
+     },
+     {
+      "s": "अशेषाः आध्यात्मिक आधिभौतिक आधिदैविक भेदेन त्रिविधाः ।",
+      "t": "Regarding \"scorched by every kind\": There are three types of suffering:",
+      "so": 891,
+      "to": 1949,
+      "r": "aśeṣāḥ ādhyātmika ādhibhautika ādhidaivika bhedena trividhāḥ ।",
+      "ro": 964
+     },
+     {
+      "s": "त्रिविधतापतप्तानां पुंसां आश्रयो\nहठः । यथा च विश्वाधारः कमठः एवं निखिलयोगिनामाधारो हठ इत्यर्थः ॥ १०॥",
+      "t": "Just as the cosmic tortoise supports the foundation of the entire world, Hatha Yoga is the foundation for all practitioners of Yoga. || 10 ||",
+      "so": 1306,
+      "to": 2717,
+      "r": "trividhatāpataptānāṃ puṃsāṃ āśrayo\nhaṭhaḥ । yathā ca viśvādhāraḥ kamaṭhaḥ evaṃ nikhilayogināmādhāro haṭha ityarthaḥ ॥ 10॥",
+      "ro": 1452
+     },
+     {
+      "s": "अल्लाम इति । अल्लाम प्रभुदेव घोडा चोली टिटिणि भानुकी नारदेव खंड कापालिक ॥ ८ ॥",
+      "t": "Regarding \"Allama\": Allama, Prabhudeva, Ghoda, Choli, Tintini, Bhanuki, Naradeva, Khanda, and Kapalika. || 8 ||",
+      "so": 1432,
+      "to": 2888,
+      "r": "allāma iti । allāma prabhudeva ghoḍā colī ṭiṭini bhānukī nāradeva khaṇḍa kāpālika ॥ 8 ॥",
+      "ro": 1600
+     },
+     {
+      "s": "अशेषेति । आध्यात्मिक आधिभौतिक आधिदैविक इन भेदनकर तीन प्रकारकी",
+      "t": "Regarding \"Every kind\": There are three types of suffering: Internal, Environmental, and Celestial...",
+      "so": 1714,
+      "to": 3321,
+      "r": "aśeṣeti । ādhyātmika ādhibhautika ādhidaivika ina bhedanakara tīna prakārakī",
+      "ro": 1926
+     }
+    ]
+   },
+   "photo": "https://images.sourcelibrary.org/archived/6991d89a8c1030b12444c076/20.jpg",
+   "photo_original": "https://iiif.wellcomecollection.org/image/b30095013_0020.jp2/full/1000,/0/default.jpg",
+   "archived_photo": "https://images.sourcelibrary.org/archived/6991d89a8c1030b12444c076/20.jpg",
+   "display_photo": "https://images.sourcelibrary.org/pages/6991d89a8c1030b12444c076/0020.jpg",
+   "thumbnail": "https://iiif.wellcomecollection.org/image/b30095013_0020.jp2/full/200,/0/default.jpg",
+   "image_width": 2840,
+   "image_height": 4459,
+   "archive_metadata": {
+    "archived_at": {
+     "$date": "2026-02-17T13:54:47.898Z"
+    },
+    "bytes": 378223,
+    "source_url": "https://iiif.wellcomecollection.org/image/b30095013_0020.jp2/full/1000,/0/default.jpg"
+   }
+  }
+ ]
+}

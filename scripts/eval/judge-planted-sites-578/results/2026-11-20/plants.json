@@ -1,0 +1,866 @@
+{
+ "6a50a00bad1859a71f41c0e9": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "regionem",
+   "after": "fusionem"
+  },
+  "hard": {
+   "before": "sinentes",
+   "after": "ciuitates"
+  },
+  "rival": {
+   "before": "sinentes",
+   "after": "finentes"
+  }
+ },
+ "6a08591649638a50931c6ed4": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "penemque",
+   "after": "quæcunque"
+  },
+  "hard": {
+   "before": "farratam",
+   "after": "exactam"
+  },
+  "rival": {
+   "before": "farratam",
+   "after": "ſarratam"
+  }
+ },
+ "69b51e88768235dc6599514c": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "Decedendi",
+   "after": "Bernardi"
+  },
+  "hard": {
+   "before": "propitius",
+   "after": "ordinarius"
+  },
+  "rival": {
+   "before": "propitius",
+   "after": "propitiu"
+  }
+ },
+ "6a4b60092ca154843e1aee9f": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "noſter",
+   "after": "obiter"
+  },
+  "hard": {
+   "before": "Rhetzen",
+   "after": "Moyſen"
+  },
+  "rival": {
+   "before": "Rhetzen",
+   "after": "RHEHEN"
+  }
+ },
+ "6a085aba49638a50931ca022": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "auctoritate",
+   "after": "credulitate"
+  },
+  "hard": {
+   "before": "existimantur",
+   "after": "applicentur"
+  },
+  "rival": {
+   "before": "existimantur",
+   "after": "existimatur"
+  }
+ },
+ "69c5610753b4fac40200fd3f": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "regibus",
+   "after": "sordibus"
+  },
+  "hard": {
+   "before": "insanito",
+   "after": "opposito"
+  },
+  "rival": {
+   "before": "insanito",
+   "after": "insano"
+  }
+ },
+ "69a97a26f3f3d2fb7de27056": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "invidentiam",
+   "after": "literariam"
+  },
+  "hard": {
+   "before": "aegritudine",
+   "after": "fortitudine"
+  },
+  "rival": {
+   "before": "aegritudine",
+   "after": "aegritudinem"
+  }
+ },
+ "6a0b255a620b66ad8f2337a4": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "enim",
+   "after": "nolim"
+  },
+  "hard": {
+   "before": "miro",
+   "after": "porro"
+  },
+  "rival": {
+   "before": "miro",
+   "after": "medio"
+  }
+ },
+ "6a08522115c643eb1af4c411": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "Apollo",
+   "after": "Metello"
+  },
+  "hard": {
+   "before": "Aeneam",
+   "after": "Nullam"
+  },
+  "rival": {
+   "before": "Aeneam",
+   "after": "Aenean"
+  }
+ },
+ "6a4bdb49913003fb726ad018": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "potentialem",
+   "after": "sensibilem"
+  },
+  "hard": {
+   "before": "effusissimè",
+   "after": "saepissime"
+  },
+  "rival": {
+   "before": "effusissimè",
+   "after": "effufiffimè"
+  }
+ },
+ "6a08554749638a50931c1ed9": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "auro",
+   "after": "ultro"
+  },
+  "hard": {
+   "before": "terræ",
+   "after": "nostræ"
+  },
+  "rival": {
+   "before": "terræ",
+   "after": "terra"
+  }
+ },
+ "69904dd77d19f3f2aac1d56a": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "ipſumque",
+   "after": "omneſque"
+  },
+  "hard": {
+   "before": "ſicciores",
+   "after": "illuſtres"
+  },
+  "rival": {
+   "before": "ſicciores",
+   "after": "ficciores"
+  }
+ },
+ "69dbc7d71040d1d5e2094b4b": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "vermium",
+   "after": "proprium"
+  },
+  "hard": {
+   "before": "mendaces",
+   "after": "indices"
+  },
+  "rival": {
+   "before": "mendaces",
+   "after": "medaces"
+  }
+ },
+ "6a08533215c643eb1af4f306": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "aliquo",
+   "after": "quoquo"
+  },
+  "hard": {
+   "before": "prima",
+   "after": "decima"
+  },
+  "rival": {
+   "before": "prima",
+   "after": "primia"
+  }
+ },
+ "6a4dcc79b076ce3e1164b81b": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "laboraui",
+   "after": "seruaui"
+  },
+  "hard": {
+   "before": "respondens",
+   "after": "antecedens"
+  },
+  "rival": {
+   "before": "respondens",
+   "after": "refpondens"
+  }
+ },
+ "6a4e3fe196ab5938408e4bf1": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "furentium",
+   "after": "mysterium"
+  },
+  "hard": {
+   "before": "blasphemia",
+   "after": "theologia"
+  },
+  "rival": {
+   "before": "blasphemia",
+   "after": "blafphemia"
+  }
+ },
+ "69b51e05768235dc6598b5d1": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "Stern",
+   "after": "Andern"
+  },
+  "hard": {
+   "before": "läfst",
+   "after": "nebst"
+  },
+  "rival": {
+   "before": "läfst",
+   "after": "lässt"
+  }
+ },
+ "69b51e94cf111105c42a0630": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "scheideten",
+   "after": "verrichten"
+  },
+  "hard": {
+   "before": "vichischen",
+   "after": "täglichen"
+  },
+  "rival": {
+   "before": "vichischen",
+   "after": "viehischen"
+  }
+ },
+ "69b51d48f23ccdcced307236": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "theil",
+   "after": "subtil"
+  },
+  "hard": {
+   "before": "haltem",
+   "after": "gutem"
+  },
+  "rival": {
+   "before": "haltem",
+   "after": "hat"
+  }
+ },
+ "6a49137aac0c339f55337982": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "schwemlin",
+   "after": "allgemein"
+  },
+  "hard": {
+   "before": "fliedeyßen",
+   "after": "zugelassen"
+  },
+  "rival": {
+   "before": "fliedeyßen",
+   "after": "flieceyſen"
+  }
+ },
+ "6a8b76ef313cdd0126cb7a35": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "Wirkungen",
+   "after": "Gläubigen"
+  },
+  "hard": {
+   "before": "weiterer",
+   "after": "vnserer"
+  },
+  "rival": {
+   "before": "weiterer",
+   "after": "weiteren"
+  }
+ },
+ "69b51e63768235dc659928fb": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "spricht",
+   "after": "braucht"
+  },
+  "hard": {
+   "before": "deßfals",
+   "after": "nachmals"
+  },
+  "rival": {
+   "before": "deßfals",
+   "after": "dessals"
+  }
+ },
+ "6a243d6f0f0e4f405e63022d": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "erscheint",
+   "after": "entfernt"
+  },
+  "hard": {
+   "before": "gewiehter",
+   "after": "darunter"
+  },
+  "rival": {
+   "before": "gewiehter",
+   "after": "geweihter"
+  }
+ },
+ "69b51d7cf23ccdcced30821c": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "daher",
+   "after": "sicher"
+  },
+  "hard": {
+   "before": "platz",
+   "after": "gantz"
+  },
+  "rival": {
+   "before": "platz",
+   "after": "plaß"
+  }
+ },
+ "6a905a9c785d9b40577f5ca2": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "Krebs",
+   "after": "Leibs"
+  },
+  "hard": {
+   "before": "neuen",
+   "after": "blühen"
+  },
+  "rival": {
+   "before": "neuen",
+   "after": "newen"
+  }
+ },
+ "69f4b43ca287a170209c83d5": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "erreichen",
+   "after": "herrschen"
+  },
+  "hard": {
+   "before": "transmuret",
+   "after": "eingeführet"
+  },
+  "rival": {
+   "before": "transmuret",
+   "after": "transmutiret"
+  }
+ },
+ "6a267ed26c1f37c9c4f3cc45": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "Schrifft",
+   "after": "Vernunfft"
+  },
+  "hard": {
+   "before": "vorhanden",
+   "after": "frembden"
+  },
+  "rival": {
+   "before": "vorhanden",
+   "after": "verhanden"
+  }
+ },
+ "69b51e9aff09e4fe943b1c96": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "Fabeley",
+   "after": "Artzney"
+  },
+  "hard": {
+   "before": "ruffen",
+   "after": "helfen"
+  },
+  "rival": {
+   "before": "ruffen",
+   "after": "geruffen"
+  }
+ },
+ "6a26bda553acc54a8c4d5122": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "Teuffels",
+   "after": "Apostels"
+  },
+  "hard": {
+   "before": "snidlich",
+   "after": "nützlich"
+  },
+  "rival": {
+   "before": "snidlich",
+   "after": "feindlich"
+  }
+ },
+ "69b51e639a81ef7feb3d45df": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "machen",
+   "after": "blühen"
+  },
+  "hard": {
+   "before": "vppiges",
+   "after": "junges"
+  },
+  "rival": {
+   "before": "vppiges",
+   "after": "oppiges"
+  }
+ },
+ "69bd9eedf6d63c919747d7db": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "Fürstlichen",
+   "after": "Deßgleichen"
+  },
+  "hard": {
+   "before": "umbschawen",
+   "after": "dieselben"
+  },
+  "rival": {
+   "before": "umbschawen",
+   "after": "umschawen"
+  }
+ },
+ "69b51dd6cf111105c42917e9": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "Zusammensetzung",
+   "after": "Unterscheidung"
+  },
+  "hard": {
+   "before": "philosophische",
+   "after": "wunderbarliche"
+  },
+  "rival": {
+   "before": "philosophische",
+   "after": "philosophischen"
+  }
+ },
+ "69d394dd563bbee4667b9d0d": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "Corpus",
+   "after": "JEsus"
+  },
+  "hard": {
+   "before": "dieweil",
+   "after": "subtil"
+  },
+  "rival": {
+   "before": "dieweil",
+   "after": "weil"
+  }
+ },
+ "69d3760e65677979e34ed468": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "gestärckt",
+   "after": "verdeckt"
+  },
+  "hard": {
+   "before": "sicherich",
+   "after": "reichlich"
+  },
+  "rival": {
+   "before": "sicherich",
+   "after": "sicherlich"
+  }
+ },
+ "6a36cef84525d204ce0a71fb": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "nesciens",
+   "after": "metuens"
+  },
+  "hard": {
+   "before": "libidine",
+   "after": "crimine"
+  },
+  "rival": {
+   "before": "libidine",
+   "after": "libidini"
+  }
+ },
+ "69af4749d6be7ec9cc323cb6": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "operæ",
+   "after": "naturæ"
+  },
+  "hard": {
+   "before": "supra",
+   "after": "vetera"
+  },
+  "rival": {
+   "before": "supra",
+   "after": "sapra"
+  }
+ },
+ "6a06d3159a48d51399962da6": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "nullo",
+   "after": "piculo"
+  },
+  "hard": {
+   "before": "arat",
+   "after": "notat"
+  },
+  "rival": {
+   "before": "arat",
+   "after": "arant"
+  }
+ },
+ "6a4a6629d1c07a59a750f2f3": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "inaequalis",
+   "after": "uocabulis"
+  },
+  "hard": {
+   "before": "praefertim",
+   "after": "speciatim"
+  },
+  "rival": {
+   "before": "praefertim",
+   "after": "præsertim"
+  }
+ },
+ "69d37046378e9d18b5fc2e27": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "flosculus",
+   "after": "discipulus"
+  },
+  "hard": {
+   "before": "adipisci",
+   "after": "ulcisci"
+  },
+  "rival": {
+   "before": "adipisci",
+   "after": "adipsci"
+  }
+ },
+ "6a4cb63519ae103166961cf8": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "animorum",
+   "after": "monſtrum"
+  },
+  "hard": {
+   "before": "Lusitanos",
+   "after": "Pelagianos"
+  },
+  "rival": {
+   "before": "Lusitanos",
+   "after": "Lufitanos"
+  }
+ },
+ "6a08582f15c643eb1af5dc9c": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "ille",
+   "after": "quale"
+  },
+  "hard": {
+   "before": "opis",
+   "after": "istis"
+  },
+  "rival": {
+   "before": "opis",
+   "after": "operis"
+  }
+ },
+ "6a08548949638a50931c0064": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "cupienti",
+   "after": "legenti"
+  },
+  "hard": {
+   "before": "Cócordiae",
+   "after": "Scientiae"
+  },
+  "rival": {
+   "before": "Cócordiae",
+   "after": "Concordiae"
+  }
+ },
+ "69bd9cd86120d54bd03715e8": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "perfectio",
+   "after": "dilectio"
+  },
+  "hard": {
+   "before": "digestionem",
+   "after": "fortitudinem"
+  },
+  "rival": {
+   "before": "digestionem",
+   "after": "digestione"
+  }
+ },
+ "6a4b6cf066f4462393d6f8b4": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "Danaum",
+   "after": "Solum"
+  },
+  "hard": {
+   "before": "hostis",
+   "after": "vitatis"
+  },
+  "rival": {
+   "before": "hostis",
+   "after": "hoftis"
+  }
+ },
+ "6a4eb04e9251fb3056f71ccd": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "occupatus",
+   "after": "traditus"
+  },
+  "hard": {
+   "before": "huiusmodi",
+   "after": "istiusmodi"
+  },
+  "rival": {
+   "before": "huiusmodi",
+   "after": "huiufmodi"
+  }
+ },
+ "6a085c4d49638a50931ccfba": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "illa",
+   "after": "dupla"
+  },
+  "hard": {
+   "before": "quae",
+   "after": "illae"
+  },
+  "rival": {
+   "before": "quae",
+   "after": "qua"
+  }
+ },
+ "6a08535149638a50931bca8c": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "Pollucem",
+   "after": "Iudicem"
+  },
+  "hard": {
+   "before": "fascibus",
+   "after": "mentibus"
+  },
+  "rival": {
+   "before": "fascibus",
+   "after": "fasibus"
+  }
+ },
+ "6a4aab5a14a573f46771758c": {
+  "A": {
+   "before": "",
+   "after": ""
+  },
+  "easy": {
+   "before": "indifferens",
+   "after": "antecedens"
+  },
+  "hard": {
+   "before": "essentialem",
+   "after": "laudabilem"
+  },
+  "rival": {
+   "before": "essentialem",
+   "after": "essentiale"
+  }
+ }
+}

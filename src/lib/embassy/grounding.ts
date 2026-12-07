@@ -40,7 +40,7 @@
  *     (Khunrath's athanor captioned as Drebbel's oven) is replaced with one
  *     built from the image's own record. A missing caption is added.
  *
- * Uncheckable is not unsupported (measurement-instruments.md, #4777): when the
+ * Uncheckable is not unsupported (model-as-judge.md, #4777): when the
  * support text could not be loaded, or a quote is mostly in a non-Latin script
  * (folding and word boundaries are not trustworthy there), nothing is changed.
  *
@@ -89,7 +89,7 @@ export interface GroundingImage {
 
 // 'notebook_claim' is not produced here: src/lib/embassy/notebook-claims.ts (#6255).
 // 'citation_page' is produced by src/lib/embassy/citation-pages.ts (#6946).
-export type GroundingEditReason = 'attach_citation' | 'unquote' | 'drop_sentence' | 'drop_blockquote' | 'caption' | 'notebook_claim' | 'citation_page' | 'requested_rewrite' | 'repeated_opening';
+export type GroundingEditReason = 'attach_citation' | 'unquote' | 'drop_sentence' | 'drop_blockquote' | 'caption' | 'notebook_claim' | 'citation_page' | 'requested_rewrite' | 'repeated_opening' | 'translated_quote';
 
 export interface GroundingEdit {
   /** Exact substring of the streamed text. Edits are in document order. */
@@ -110,6 +110,8 @@ export interface GroundingReport {
   blockquotesRemoved: number;
   /** Unsupported blockquotes kept, unquoted, because the reader asked for a rewrite (REWRITE_REQUEST). */
   blockquotesUnquoted: number;
+  /** Blockquotes in another language than the pages read: the model's translation, kept as a paraphrase (v3#1089). */
+  blockquotesTranslated?: number;
   quantitiesChecked: number;
   sentencesDropped: number;
   captionsChecked: number;
@@ -207,6 +209,12 @@ interface SupportIndex {
   pageSeqs: string[];
   pageSets: Array<Set<string>>;
   extraSeq: string;
+  /** Every word on the pages read. */
+  vocab: Set<string>;
+  /** The pages' commonest words: in running prose these are the function words of the language the pages are in. */
+  common: Set<string>;
+  /** Words on the pages read, counted with repeats. */
+  pageWords: number;
 }
 
 /**
@@ -261,11 +269,69 @@ function buildIndex(pages: GroundingPage[], extra: string): SupportIndex {
   const readings = pages.map(p => pageReadings(p.text).map(foldWords));
   const spreads = spreadReadings(pages).map(foldWords);
   const extraWords = foldWords(extra.replace(ANY_TAG, ' '));
+  const pageSets = readings.map(rs => new Set(rs.flat()));
+  const counts = new Map<string, number>();
+  let pageWords = 0;
+  for (const rs of readings) {
+    for (const w of rs[0] ?? []) {
+      if (/^\d+$/.test(w)) continue;
+      counts.set(w, (counts.get(w) ?? 0) + 1);
+      pageWords++;
+    }
+  }
+  const common = new Set([...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, COMMON_WORDS).map(([w]) => w));
   return {
     pageSeqs: [...readings.flatMap(rs => rs.map(w => ` ${w.join(' ')} `)), ...spreads.map(w => ` ${w.join(' ')} `)],
-    pageSets: readings.map(rs => new Set(rs.flat())),
+    pageSets,
     extraSeq: ` ${extraWords.join(' ')} `,
+    vocab: new Set(pageSets.flatMap(set => [...set])),
+    common,
+    pageWords,
   };
+}
+
+/**
+ * A quotation in another language than the pages (v3#1089). The page text the
+ * model reads is the English translation and the original; a reader who writes
+ * in Spanish or Portuguese gets the quotation translated for them, which is on
+ * no page, so the check removed it as invented. In the 30 days to 2026-11-26
+ * block quotes were removed at 1.0% of quotes checked in English answers, 23%
+ * in Spanish and 13% in Portuguese, and 62 of 118 Spanish answers lost at least
+ * one. Those words are the model's rendering of a page it read, not an
+ * invention: they stay, without the quotation marks that say "the page's own
+ * words", and keep their page link.
+ *
+ * The test needs no list of languages. The commonest words on the pages read
+ * are the function words of the pages' language (the, of, and / et, in, est),
+ * and an English quotation is a third to a half made of them whether or not it
+ * is on a page. Measured on the 216 removed block quotes of those 30 days that
+ * could be matched to their turn's pages (120 characters of each, as logged):
+ * English, share of the quote's words among the pages' 50 commonest, p10 0.32
+ * and median 0.47; other languages, median 0.05.
+ *
+ * corpus-number-ok: removed block quotes in Librarian answers, measured 2026-11-26, not a library count
+ * With the second condition (under half of its longer words anywhere on the
+ * pages) the rule keeps 113 of 149 quotations in other languages and 1 of 67
+ * in English. The quotations in other languages that it still removes were
+ * mostly checked against pages in their own language (a Spanish book), where a
+ * miss is a real miss.
+ */
+const COMMON_WORDS = 50;
+const TRANSLATED_MAX_COMMON_SHARE = 0.15;
+const TRANSLATED_MAX_LONG_WORD_SHARE = 0.5;
+/** Below these the shares mean nothing: a short quote, or too little page text to know its language. */
+const TRANSLATED_MIN_QUOTE_WORDS = 6;
+const TRANSLATED_MIN_PAGE_WORDS = 500;
+
+export function inAnotherLanguageThanPages(quote: string, idx: Pick<SupportIndex, 'vocab' | 'common' | 'pageWords'>): boolean {
+  if (idx.pageWords < TRANSLATED_MIN_PAGE_WORDS) return false;
+  const words = foldWords(quote.replace(/\[[^\]]*\]/g, ' ')).filter(w => !/^\d+$/.test(w));
+  if (words.length < TRANSLATED_MIN_QUOTE_WORDS) return false;
+  const long = [...new Set(words.filter(w => w.length >= 4))];
+  if (long.length === 0) return false;
+  const commonShare = words.filter(w => idx.common.has(w)).length / words.length;
+  const longShare = long.filter(w => idx.vocab.has(w)).length / long.length;
+  return commonShare < TRANSLATED_MAX_COMMON_SHARE && longShare < TRANSLATED_MAX_LONG_WORD_SHARE;
 }
 
 type QuoteVerdict = 'exact' | 'near' | 'unsupported';
@@ -590,7 +656,7 @@ export function blockquoteWords(body: string): string {
     if (end > 0) return t.slice(1, end);
   }
   // No enclosing quotation marks: cut at a dash that introduces a link.
-  const cite = t.search(/\s[—–]\s*\*?\[[^\]]*\]\(/);
+  const cite = t.search(/\s[—–]{1,2}\s*\*?\[[^\]]*\]\(/);
   return cite > 0 ? t.slice(0, cite) : t;
 }
 
@@ -712,6 +778,30 @@ function unquoteBlock(raw: string): string {
   return raw.split('\n').map(l => l.replace(/^(\s*)>\s?/, '$1')).join('\n');
 }
 
+/**
+ * A translated quotation as a paraphrase: the `>` markers go, and so do the
+ * quotation marks around the words. The attribution line under it ("— *Title*,
+ * Page 12") stays, so the reader still has the page. The attribution is as
+ * often on the quotation's own line (`"…" — [Title](…), [Page 12](…)`) as under
+ * it, so the closing mark is the last one on the line, followed by nothing or
+ * by a dash, a bracket or a link.
+ */
+const OPENING_QUOTE = /^(\s*(?:\*{1,2}|_)?)["“«„]\s*/;
+const CLOSING_QUOTE = /\s*["”»“]((?:\*{1,2}|_)?[.,;]?(?:\s*(?:[—–-]+|[([]|\*\[)[^"”»“]*)?\s*)$/;
+export function unquoteTranslation(raw: string): string {
+  const lines = unquoteBlock(raw).split('\n');
+  const isWords = (l: string) => l.trim() !== '' && !/^\s*[—–]/.test(l);
+  const first = lines.findIndex(isWords);
+  let last = -1;
+  lines.forEach((l, i) => { if (isWords(l)) last = i; });
+  if (first === -1) return lines.join('\n');
+  if (OPENING_QUOTE.test(lines[first]) && CLOSING_QUOTE.test(lines[last])) {
+    lines[first] = lines[first].replace(OPENING_QUOTE, '$1');
+    lines[last] = lines[last].replace(CLOSING_QUOTE, '$1');
+  }
+  return lines.join('\n');
+}
+
 export function groundAnswer(input: GroundingInput): { edits: GroundingEdit[]; report: GroundingReport } {
   const { text, pages, siteBase } = input;
   const report: GroundingReport = {
@@ -727,18 +817,28 @@ export function groundAnswer(input: GroundingInput): { edits: GroundingEdit[]; r
 
   // What happens to each blockquote, decided before the pass so the paragraph
   // that introduces a removed quotation is repaired in its own single edit.
-  const quoteFate = new Map<number, { quote: string; fate: 'keep' | 'remove' | 'unquote' }>();
+  const quoteFate = new Map<number, { quote: string; fate: 'keep' | 'remove' | 'unquote' | 'translated' }>();
   if (report.checkable) {
     units.forEach((u, i) => {
       if (u.kind !== 'blockquote') return;
       const body = u.raw.split('\n')
         .map(l => l.trim().replace(/^>\s?/, ''))
-        .filter(l => !/^[—–]\s/.test(l.trim()))
+        // A citation line under the quote ("— *[Book](…)*, Page 45"). The model
+        // also writes it with a doubled dash ("—— Theatrum Chemicum Britannicum,
+        // Page 396"); before that counted, the citation itself was judged as a
+        // quotation and removed (4 in the 30 days to 2026-11-26).
+        .filter(l => !/^[—–]{1,2}\s/.test(l.trim()))
         .join(' ');
       const quote = plainText(blockquoteWords(body)).replace(/^[\s"“”«»]+|[\s"“”«»]+$/g, '').trim();
       if (quote.split(/\s+/).length < 3 || !isMostlyLatin(quote)) return;
       const supported = checkQuote(quote, idx) !== 'unsupported';
-      quoteFate.set(i, { quote, fate: supported ? 'keep' : REWRITE_REQUEST.test(input.question) ? 'unquote' : 'remove' });
+      quoteFate.set(i, {
+        quote,
+        fate: supported ? 'keep'
+          : REWRITE_REQUEST.test(input.question) ? 'unquote'
+          : inAnotherLanguageThanPages(quote, idx) ? 'translated'
+          : 'remove',
+      });
     });
   }
   // A paragraph or list item whose quotations were ALL removed — every
@@ -813,6 +913,12 @@ export function groundAnswer(input: GroundingInput): { edits: GroundingEdit[]; r
         edits.push({ find: u.raw, replace: unquoteBlock(u.raw), at: u.start, reasons: ['requested_rewrite'] });
         report.blockquotesUnquoted++;
         report.details.push(`blockquote kept as the requested rewrite, unquoted: ${decided.quote.slice(0, 120)}`);
+        return;
+      }
+      if (decided.fate === 'translated') {
+        edits.push({ find: u.raw, replace: unquoteTranslation(u.raw), at: u.start, reasons: ['translated_quote'] });
+        report.blockquotesTranslated = (report.blockquotesTranslated ?? 0) + 1;
+        report.details.push(`blockquote in another language than the pages, kept as a paraphrase: ${decided.quote.slice(0, 120)}`);
         return;
       }
       edits.push({ find: removal(), replace: '', at: u.start, reasons: ['drop_blockquote'] });

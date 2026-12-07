@@ -1,0 +1,76 @@
+{
+ "generated": "2026-11-25",
+ "issue": 954,
+ "about": "The #832 pace restated in the paper's units, plus two sensitivities the hostile review asked for.",
+ "latin_832": {
+  "per_year": 14.9,
+  "per_year_ci": [
+   7.4,
+   24.2
+  ],
+  "stock_opus_chain": 112077,
+  "stock_section5_used_by_832": 105616,
+  "years_to_finish": 7506,
+  "years_to_finish_ci": [
+   4637,
+   15080
+  ],
+  "scenario_g3_years": 183,
+  "scenario_g5_years": 122
+ },
+ "vernacular_832": {
+  "per_year": 31.9,
+  "per_year_ci": [
+   16.7,
+   49.8
+  ],
+  "nonissue_graph_frame": 440669,
+  "stock_nonissue_graph_works": 432062,
+  "stock_used_by_832": 540271,
+  "years_to_finish": 13534,
+  "years_to_finish_ci": [
+   8684,
+   25922
+  ]
+ },
+ "weak_recents_latin": {
+  "removed": [
+   {
+    "key": "L0536",
+    "why": "one-sheet riddle, translated inside a monograph (Schiltz 2015)",
+    "unit": 1,
+    "weight": 82.24,
+    "per_year": 1.79
+   },
+   {
+    "key": "L0615",
+    "why": "More's letter to Brixius, translated as an appendix (Yale CW 3/2, 1984)",
+    "unit": 1,
+    "weight": 82.24,
+    "per_year": 1.79
+   },
+   {
+    "key": "L1950",
+    "why": "first-edition year not confirmed (1994 given; a 2011 reprint confirmed)",
+    "unit": 0.5,
+    "weight": 82.24,
+    "per_year": 0.89
+   }
+  ],
+  "per_year_without": 10.5,
+  "per_year_with": 14.9
+ },
+ "weak_recents_vernacular": {
+  "removed": [
+   {
+    "key": "ITS0039",
+    "why": "libretto in a CD booklet, translator unnamed",
+    "unit": 1,
+    "weight": 60.69,
+    "per_year": 1.32
+   }
+  ],
+  "per_year_without": 30.6,
+  "per_year_with": 31.9
+ }
+}

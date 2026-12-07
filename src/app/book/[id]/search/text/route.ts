@@ -28,6 +28,7 @@ import { withApiAuth } from '@/lib/api-auth';
 import { isBot, isTrustedBot } from '@/lib/bot-gate';
 import { getReadDb } from '@/lib/mongodb';
 import { getTenantContextFromRequest } from '@/lib/tenant-context';
+import { emptySearchNotes, emptySearchNoteText, type BookTextState } from '@/lib/book-search-empty';
 
 export const preferredRegion = 'fra1';
 
@@ -138,16 +139,25 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       : `<p>Search did not answer. Try again, or read the book at <a href="${bookUrl}">${bookUrl}</a>.</p>`);
   }
 
-  const data = await res.json() as { total?: number; results?: Result[] };
-  const results = (data.results ?? []).filter((r) => r.pageId && r.pageNumber != null).slice(0, PASSAGES_SHOWN);
-  const total = typeof data.total === 'number' ? data.total : results.length;
+  const data = await res.json() as { total?: number; results?: Result[]; absent?: boolean; text_state?: BookTextState };
+  // `absent`: no page prints the words, and the pages sent are only the nearest by meaning,
+  // under the drift line. Listing them as "matching pages" gave an assistant seven pages to
+  // cite for a word the book does not print (#1034).
+  const results = data.absent ? [] : (data.results ?? []).filter((r) => r.pageId && r.pageNumber != null).slice(0, PASSAGES_SHOWN);
+  const total = data.absent ? 0 : typeof data.total === 'number' ? data.total : results.length;
+  // What the book's stored state says about its text, e.g. "34 of 400 pages are transcribed
+  // so far" (#990). A typed page number is the person's screen's business, not this page's.
+  const textNotes = emptySearchNotes(q, data.text_state)
+    .flatMap((note) => (note.kind === 'page_number' ? [] : [emptySearchNoteText(note)]))
+    .map((text) => ` ${esc(text)}`)
+    .join('');
 
   const body = [
     `<h1>Passages matching “${esc(q)}”</h1>`,
     heading,
     results.length
       ? `<p>${results.length === total ? `${total} matching pages.` : `The top ${results.length} of ${total} matching pages.`}</p><ol>${results.map((r) => renderResult(r, bookPath, book.id!, title)).join('')}</ol>`
-      : '<p>No passages matched. Empty results mean try other words, not that the book does not discuss it: try the period’s own vocabulary and the original language.</p>',
+      : `<p>No passages matched. Empty results mean try other words, not that the book does not discuss it: try the period’s own vocabulary and the original language.${textNotes}</p>`,
     results.length ? `<h2>Using these</h2><p>Open a page to read it beside its scan. Quote only text you received, word for word, and give the author, the date, the page and the link, so the reader can check it against the scan. Most English here is machine translation, so say so. More: <a href="${BASE}/llms.txt">${BASE}/llms.txt</a></p>` : '',
     `<p>To go further, change the words. To search the whole library: <a href="${BASE}/search/text?q=${encodeURIComponent(q)}">${BASE}/search/text?q=${esc(encodeURIComponent(q))}</a></p>`,
   ].filter(Boolean).join('');

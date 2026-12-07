@@ -3,7 +3,7 @@
  * corpus report's split, and the rendered mail. Numbers are the 2026-11-16 corpus report's, trimmed.
  */
 import { describe, it, expect } from 'vitest';
-import { ocrKind, translationKind, stateOf, facetRow, facetsOf, snapshotSeries, doneSeries, queueOf, subjectOf, formatText, formatHtml, kilo } from '../../scripts/lib/facet-day.mjs';
+import { ocrKind, translationKind, stateOf, facetRow, facetsOf, snapshotSeries, queueOf, subjectOf, formatText, formatHtml, kilo } from '../../scripts/lib/facet-day.mjs';
 import { splitPerDay } from '../../scripts/maintenance/pipeline-now-push.mjs';
 import { RULE_LABEL } from '../../scripts/lib/stale-routes.mjs';
 
@@ -84,17 +84,23 @@ const corpus = {
     { day: '2026-11-16', lane: 'agy-flash-translate', sub: 'scripts/batch/cli-translate.mjs', pages: 52589, books: 484 },
     { day: '2026-11-16', lane: 'ai', sub: 'scripts/lib/seam-pass.mjs', pages: 3607, books: 93 },
   ],
-  handoffs_per_day: [{ day: '2026-11-15', ft_search: 2902 }, { day: '2026-11-16', ft_search: 0 }],
+  handoffs_per_day: [{ day: '2026-11-15', ft_search: 2902, enrich_books: 30 }, { day: '2026-11-16', ft_search: 0, enrich_books: 12 }],
 };
 const snapshots = [
   { timestamp: '2026-11-17T04:19:17Z', stages: [{ stage: 'archived', status: 'ok', delta: 146539 }, { stage: 'summaries', status: 'ok', delta: 12 }] },
-  { timestamp: '2026-11-16T04:20:23Z', stages: [{ stage: 'archived', status: 'ok', delta: 153199 }, { stage: 'summaries', status: 'ok', delta: 27 }] },
+  { timestamp: '2026-11-16T04:20:23Z', stages: [{ stage: 'archived', status: 'ok', delta: 153199 }, { stage: 'summaries', status: 'ok', delta: 99 }] },
 ];
 const done = (day: string, books: number) => ({ day, steps: [{ step: 'done', live: { books, pages: 1 } }, { step: 'ocr', live: { books: 5622, pages: 1246353 } }] });
 const nextDaily = [done('2026-11-17', 1543), done('2026-11-16', 1533), done('2026-11-15', 1500)];
+// The daily reader-state counts (v3#461): the count of day D carries the change since D-1, put on D-1.
+const counts = (day: string, from: string | null, entered: number, left: number) => ({
+  day, states: { complete: { books: 15270, held: 1088, free: 14182 } }, total: 71337,
+  change: from ? { from_day: from, entered, left, net: entered - left } : null,
+});
+const readerStates = [counts('2026-11-17', '2026-11-16', 15, 3), counts('2026-11-16', '2026-11-15', 40, 2), counts('2026-11-14', null, 0, 0)];
 
 describe('facetsOf', () => {
-  const facets = facetsOf({ corpus, snapshots, nextDaily, checks: null, imports: null }, '2026-11-16');
+  const facets = facetsOf({ corpus, snapshots, readerStates, checks: null, imports: null }, '2026-11-16');
   const by = Object.fromEntries(facets.map((f: { key: string }) => [f.key, f]));
   it('measures each facet from its own source', () => {
     expect(by.ocr_first.y).toEqual({ pages: 78168, books: 2114 });
@@ -105,14 +111,23 @@ describe('facetsOf', () => {
     expect(by.seam.y.pages).toBe(3607);
     expect(by.ft.state).toBe('stopped');
     expect(by.archive.y.pages).toBe(146539);
+    // Summaries written on the day (v3#600), from the corpus report, not the net change of the snapshot (27 here).
     expect(by.enrich.y.books).toBe(12);
-    expect(by.done.y.books).toBe(10);
+    expect(by.enrich.avg.books).toBe(30);
+    // Books complete, not pipeline_next "done" (which moved by 10 here).
+    expect(by.complete.y.books).toBe(12);
+    expect(by.complete.note).toBe('15 entered Complete, 3 left it');
+    expect(by.complete.days).toBe(1);
+    expect(by.done).toBeUndefined();
     expect(by.qa.state).toBe('not measured');
     expect(by.import.state).toBe('not measured');
   });
-  it('snapshot deltas are the day before the snapshot; done is report to report', () => {
+  it('snapshot deltas are the day before the snapshot', () => {
     expect(snapshotSeries(snapshots, 'archived', 'pages')['2026-11-16']).toEqual({ pages: 146539 });
-    expect(doneSeries(nextDaily)).toEqual({ '2026-11-15': { books: 33 }, '2026-11-16': { books: 10 } });
+  });
+  it('with no reader-state count the complete facet is not measured, never zero', () => {
+    const f = facetsOf({ corpus }, '2026-11-16').find((x: { key: string }) => x.key === 'complete');
+    expect(f.state).toBe('not measured');
   });
   it('a corpus report from before v3#460 still gives pages, by lane, and says what it lacks', () => {
     const old = { since: corpus.since, ocr_per_day: [{ day: '2026-11-16', lane: 'agy-flash-ocr', model: 'm', pages: 79979 }] };
@@ -124,15 +139,20 @@ describe('facetsOf', () => {
     const stale = [{ cell: 'latin-lite/print', rule: 'thin', why: '835K pages waiting on 20/30 judged pages', pages_waiting: 835238 }];
     const subject = subjectOf({ day: '2026-11-16', facets, stale });
     expect(subject).toBe('[PIPELINE] 11-16: OCR 133K pages, translated 53K · 1 stopped · 1 stale route');
-    const view = { day: '2026-11-16', facets, queue: queueOf(nextDaily), stale, staleLabel: RULE_LABEL, alerts: [], retired: ['ocr_throughput'] };
+    const view = { day: '2026-11-16', facets, states: readerStates[0], queue: queueOf(nextDaily), stale, staleLabel: RULE_LABEL, alerts: [], retired: ['ocr_throughput'] };
     const text = formatText(view);
     expect(text).toContain('OCR: first reads: MOVING');
     expect(text).toContain('78K pages · 2,114 books (1-day avg 40K pages)');
     expect(text).toContain('latin-lite/print: 835K pages waiting');
     expect(text).toContain('ocr 5,622 books / 1.25M pages');
+    expect(text).toContain('Books complete (net, live): SLOW');
+    expect(text).toContain('Reader states, 71,337 live books (counted 2026-11-17):');
+    expect(text).toContain('Complete: 15,270 (1,088 held)');
+    expect(text).toContain('Complete today: +12 (15 in, 3 out) since the 11-16 count');
     const html = formatHtml(view);
     expect(html).toContain('<code>latin-lite/print</code>');
     expect(html).not.toContain('<table');
+    expect(html).toContain('Complete: <b>15,270</b>');
     expect(kilo(1246353)).toBe('1.25M');
   });
 });

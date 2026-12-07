@@ -51,7 +51,7 @@
  *            --weekly-end defaults to 0.35, so the Latin re-read keeps first claim on what is under it (#7263). No pool
  *            open → the run sleeps to the earliest reset it read, and reads /quota again only then.
  *            Progress: DIR/progress.json after every book. At the end of a --frame=all run it pages ntfy
- *            (sourcelibrary-uptime) and comments the counts on #5021.
+ *            (the ntfy alarm topic) and comments the counts on #5021.
  * judge      The gate: per gate page one sealed `claude -p --model opus` call with the scans and transcriptions of
  *            n-1, n, n+1 and two Englishes for page n in a seeded random order (the stored one and the new read),
  *            not told which is which: for each, which leaf it renders and its defects against THAT leaf.
@@ -72,6 +72,8 @@ import { readPools, agyEnv, poolName, weeklyReserve } from '../lib/agy-pools.mjs
 import { releaseBook } from '../lib/pipeline-hold.mjs';
 import { claudeBlocked } from '../lib/model-limits.mjs';
 import { screen as ocrNeighbourScreen } from '../eval/leak-repair-5026/ocr-neighbour.mjs';
+import { ntfyCurlSync } from '../lib/ntfy-send.mjs';
+import { AGY_BULK_MODEL } from '../lib/agy-bulk-model.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
@@ -105,7 +107,7 @@ const NB_DIR = path.join(ROOT, 'scripts/eval/results/zh-near-blank-screen-5274')
 // The one prompt line the 5274 gate may add (--prompt-line), appended to each page's prompt via --instructions-file.
 const NB_PROMPT_LINE = 'This leaf may carry only a title, a caption or a few labels beside a picture. In the translation, the notes, the summary and the keywords alike, say only what is printed on this leaf or plainly visible in its picture: translate the printed words, describe the picture if there is one, and add no entry text, use, date, dynasty, source work, author or background that the leaf itself does not give.';
 const REREAD_LANE = 'agy-reread-lite-7853';
-const AGY_MODEL = 'gemini-3.8-flash-low';
+const AGY_MODEL = AGY_BULK_MODEL;
 const FLAG_CUTOFF = '2026-11-03T12:00:00Z';
 const SCREEN = path.join(ROOT, 'scripts/eval/results/shift-screen-5021/2026-11-03/screen-answers.jsonl.gz');
 const VERDICT_FILES = [
@@ -629,7 +631,7 @@ async function run() {
   if (['all', 'ids'].includes(frame) && apply && has('release')) rel = await release();
   if (['all', 'ids'].includes(frame) && apply && has('notify')) {
     const msg = `${JOB} run finished: ${JSON.stringify(p.by_state)}${rel ? `; holds released ${rel.released.length} of ${rel.held}` : ''}. Progress: ${path.join(OUT, 'progress.json')}`;
-    spawnSync('curl', ['-s', '-H', `Title: #${ISSUE} ${P5274 ? 'near-blank' : 'wrong-leaf'} re-translation done`, '-d', msg, 'https://ntfy.sh/sourcelibrary-uptime']);
+    ntfyCurlSync({ headers: { Title: `#${ISSUE} ${P5274 ? 'near-blank' : 'wrong-leaf'} re-translation done` }, body: msg, timeoutSec: null });
     spawnSync('gh', ['issue', 'comment', String(ISSUE), '--body', `**${JOB} runner finished** (${p.finished_at}, \`--issue=${ISSUE}\`).\n\n\`\`\`\n${JSON.stringify(p.by_state, null, 1)}\n\`\`\`\nState key: \`withheld|served : retranslated | ocr-refused (the Flash-Lite OCR could not be re-read under the guards; English kept or still withheld) | apply-refused | read-failed | skip-*\`. ${rel ? `\n\nHolds \`${HOLD_REASON}\`: ${rel.released.length} of ${rel.held} released; ${rel.kept_queue} kept with queued pages, ${rel.kept_withheld} kept with a withheld page.` : ''}\nLedger: \`${LEDGER}\`. Progress: \`node --env-file=.env.production.local scripts/maintenance/wrong-leaf-fix-5021.mjs status --issue=${PROFILE} --out=${OUT}\``], { cwd: ROOT });
   }
 }

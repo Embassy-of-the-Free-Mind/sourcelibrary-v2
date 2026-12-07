@@ -36,7 +36,7 @@ from guard import guard  # noqa: E402  (frozen; imported unchanged)
 ap = argparse.ArgumentParser()
 ap.add_argument('--books', required=True); ap.add_argument('--out', required=True)
 ap.add_argument('--limit', type=int, default=0); ap.add_argument('--parallel', type=int, default=2)
-ap.add_argument('--model', default='gemini-3.8-flash-low')
+ap.add_argument('--model', default=os.environ.get('AGY_BULK_MODEL', 'gemini-4-hydrogen-low'))  # v3 #1472: 3.8 Flash low withdrawn 2026-12-01. SWAP PIN: bulk model (v3 #1599)
 a = ap.parse_args()
 O = os.path.abspath(a.out); os.makedirs(f'{O}/img', exist_ok=True)
 JOB = 'zh-guarded-read-6871'

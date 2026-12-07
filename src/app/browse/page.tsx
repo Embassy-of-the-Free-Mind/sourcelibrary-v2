@@ -106,6 +106,25 @@ export default async function BrowsePage() {
           </div>
         </section>
 
+        {/* By Printer — global only: /printer is refused on tenant hosts (#1870) */}
+        {!tenantSlug && (
+          <section className="mb-12">
+            <h2 className="text-xl font-serif mb-4" style={{ color: 'var(--text-primary)' }}>
+              By Printer
+            </h2>
+            <p className="text-sm mb-4" style={{ color: 'var(--text-muted)' }}>
+              The presses behind our early printed books: Aldus, Froschauer, Estienne, Plantin and thousands more.
+            </p>
+            <Link
+              href="/printer"
+              className="inline-flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium transition-colors hover:opacity-80"
+              style={{ background: 'var(--bg-warm)', color: 'var(--text-primary)', border: '1px solid var(--border-light)' }}
+            >
+              Browse by Printer →
+            </Link>
+          </section>
+        )}
+
         {/* By Subject */}
         <section className="mb-12">
           <h2 className="text-xl font-serif mb-4" style={{ color: 'var(--text-primary)' }}>

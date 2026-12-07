@@ -1,0 +1,1213 @@
+{
+ "built": "2026-12-03",
+ "issue": 1755,
+ "queries": [
+  {
+   "id": "aristotle",
+   "query": "Aristotle",
+   "author": "Aristotle",
+   "live_books": 366
+  },
+  {
+   "id": "cicero",
+   "query": "Cicero",
+   "author": "Cicero",
+   "live_books": 340
+  },
+  {
+   "id": "paracelsus",
+   "query": "Paracelsus",
+   "author": "Paracelsus",
+   "live_books": 305
+  },
+  {
+   "id": "plutarch",
+   "query": "Plutarch",
+   "author": "Plutarch",
+   "live_books": 273
+  },
+  {
+   "id": "erasmus",
+   "query": "Erasmus",
+   "author": "Erasmus",
+   "live_books": 215
+  },
+  {
+   "id": "john-calvin",
+   "query": "Calvin",
+   "author": "John Calvin",
+   "live_books": 212
+  },
+  {
+   "id": "martin-luther",
+   "query": "Luther",
+   "author": "Martin Luther",
+   "live_books": 201
+  },
+  {
+   "id": "heinrich-bullinger",
+   "query": "Bullinger",
+   "author": "Heinrich Bullinger",
+   "live_books": 178
+  },
+  {
+   "id": "jakob-bohme",
+   "query": "Böhme",
+   "author": "Jakob Böhme",
+   "live_books": 163
+  },
+  {
+   "id": "nikola-tesla",
+   "query": "Tesla",
+   "author": "Nikola Tesla",
+   "live_books": 160
+  },
+  {
+   "id": "thomas-aquinas",
+   "query": "Aquinas",
+   "author": "Thomas Aquinas",
+   "live_books": 138
+  },
+  {
+   "id": "theodore-beza",
+   "query": "Beza",
+   "author": "Theodore Beza",
+   "live_books": 123
+  },
+  {
+   "id": "albertus-magnus",
+   "query": "Magnus",
+   "author": "Albertus Magnus",
+   "live_books": 116
+  },
+  {
+   "id": "plato",
+   "query": "Plato",
+   "author": "Plato",
+   "live_books": 110
+  },
+  {
+   "id": "johannes-zwinger",
+   "query": "Zwinger",
+   "author": "Johannes Zwinger",
+   "live_books": 100
+  },
+  {
+   "id": "marsilio-ficino",
+   "query": "Ficino",
+   "author": "Marsilio Ficino",
+   "live_books": 98
+  },
+  {
+   "id": "ulrich-zwingli",
+   "query": "Zwingli",
+   "author": "Ulrich Zwingli",
+   "live_books": 96
+  },
+  {
+   "id": "heinrich-cornelius-agrippa",
+   "query": "Agrippa",
+   "author": "Heinrich Cornelius Agrippa",
+   "live_books": 92
+  },
+  {
+   "id": "johann-jakob-grynaeus",
+   "query": "Grynaeus",
+   "author": "Johann Jakob Grynaeus",
+   "live_books": 92
+  },
+  {
+   "id": "johann-niklaus-stupanus",
+   "query": "Stupanus",
+   "author": "Johann Niklaus Stupanus",
+   "live_books": 89
+  },
+  {
+   "id": "seneca",
+   "query": "Seneca",
+   "author": "Seneca",
+   "live_books": 85
+  },
+  {
+   "id": "buxtorf-johann",
+   "query": "Buxtorf",
+   "author": "Buxtorf, Johann",
+   "live_books": 81
+  },
+  {
+   "id": "gwalther-rudolf",
+   "query": "Gwalther",
+   "author": "Gwalther, Rudolf",
+   "live_books": 80
+  },
+  {
+   "id": "jan-hus",
+   "query": "Hus",
+   "author": "Jan Hus",
+   "live_books": 80
+  },
+  {
+   "id": "johann-heinrich-heidegger",
+   "query": "Heidegger",
+   "author": "Johann Heinrich Heidegger",
+   "live_books": 80
+  },
+  {
+   "id": "giambattista-della-porta",
+   "query": "Porta",
+   "author": "Giambattista della Porta",
+   "live_books": 77
+  },
+  {
+   "id": "amandus-polanus-von-polansdorf",
+   "query": "Polansdorf",
+   "author": "Amandus Polanus von Polansdorf",
+   "live_books": 75
+  },
+  {
+   "id": "johann-jakob-hottinger",
+   "query": "Hottinger",
+   "author": "Johann Jakob Hottinger",
+   "live_books": 75
+  },
+  {
+   "id": "manuzio-paolo",
+   "query": "Manuzio",
+   "author": "Manuzio, Paolo",
+   "live_books": 75
+  },
+  {
+   "id": "proclus",
+   "query": "Proclus",
+   "author": "Proclus",
+   "live_books": 75
+  },
+  {
+   "id": "hermes-trismegistus",
+   "query": "Trismegistus",
+   "author": "Hermes Trismegistus",
+   "live_books": 74
+  },
+  {
+   "id": "athanasius-kircher",
+   "query": "Kircher",
+   "author": "Athanasius Kircher",
+   "live_books": 73
+  },
+  {
+   "id": "boethius",
+   "query": "Boethius",
+   "author": "Boethius",
+   "live_books": 73
+  },
+  {
+   "id": "johannes-okolampadius",
+   "query": "Ökolampadius",
+   "author": "Johannes Ökolampadius",
+   "live_books": 73
+  },
+  {
+   "id": "william-walker-atkinson",
+   "query": "Atkinson",
+   "author": "William Walker Atkinson",
+   "live_books": 71
+  },
+  {
+   "id": "johann-heinrich-hottinger",
+   "query": "Hottinger",
+   "author": "Johann Heinrich Hottinger",
+   "live_books": 70
+  },
+  {
+   "id": "peter-werenfels",
+   "query": "Werenfels",
+   "author": "Peter Werenfels",
+   "live_books": 70
+  },
+  {
+   "id": "galen",
+   "query": "Galen",
+   "author": "Galen",
+   "live_books": 69
+  },
+  {
+   "id": "annie-besant",
+   "query": "Besant",
+   "author": "Annie Besant",
+   "live_books": 68
+  },
+  {
+   "id": "zwinger-theodor",
+   "query": "Zwinger",
+   "author": "Zwinger, Theodor",
+   "live_books": 68
+  },
+  {
+   "id": "emmanuel-swedenborg",
+   "query": "Swedenborg",
+   "author": "Emmanuel Swedenborg",
+   "live_books": 66
+  },
+  {
+   "id": "conrad-gessner",
+   "query": "Gessner",
+   "author": "Conrad Gessner",
+   "live_books": 64
+  },
+  {
+   "id": "augustine-of-hippo",
+   "query": "Hippo",
+   "author": "Augustine of Hippo",
+   "live_books": 63
+  },
+  {
+   "id": "david-albinus",
+   "query": "Albinus",
+   "author": "David Albinus",
+   "live_books": 62
+  },
+  {
+   "id": "melanchthon-philipp",
+   "query": "Melanchthon",
+   "author": "Melanchthon, Philipp",
+   "live_books": 62
+  },
+  {
+   "id": "francis-bacon",
+   "query": "Bacon",
+   "author": "Francis Bacon",
+   "live_books": 60
+  },
+  {
+   "id": "johann-rudolf-glauber",
+   "query": "Glauber",
+   "author": "Johann Rudolf Glauber",
+   "live_books": 60
+  },
+  {
+   "id": "ramon-llull",
+   "query": "Llull",
+   "author": "Ramon Llull",
+   "live_books": 59
+  },
+  {
+   "id": "michael-maier",
+   "query": "Maier",
+   "author": "Michael Maier",
+   "live_books": 58
+  },
+  {
+   "id": "patritius-sporer",
+   "query": "Sporer",
+   "author": "Patritius Sporer",
+   "live_books": 55
+  },
+  {
+   "id": "henri-estienne",
+   "query": "Estienne",
+   "author": "Henri Estienne",
+   "live_books": 54
+  },
+  {
+   "id": "ovid",
+   "query": "Ovid",
+   "author": "Ovid",
+   "live_books": 54
+  },
+  {
+   "id": "basil-valentine",
+   "query": "Valentine",
+   "author": "Basil Valentine",
+   "live_books": 52
+  },
+  {
+   "id": "guillaume-postel",
+   "query": "Postel",
+   "author": "Guillaume Postel",
+   "live_books": 52
+  },
+  {
+   "id": "porphyry",
+   "query": "Porphyry",
+   "author": "Porphyry",
+   "live_books": 52
+  },
+  {
+   "id": "george-washington",
+   "query": "Washington",
+   "author": "George Washington",
+   "live_books": 51
+  },
+  {
+   "id": "giovanni-pico-della-mirandola",
+   "query": "Mirandola",
+   "author": "Giovanni Pico della Mirandola",
+   "live_books": 51
+  },
+  {
+   "id": "euclid",
+   "query": "Euclid",
+   "author": "Euclid",
+   "live_books": 49
+  },
+  {
+   "id": "johann-rudolf-wettstein",
+   "query": "Wettstein",
+   "author": "Johann Rudolf Wettstein",
+   "live_books": 49
+  },
+  {
+   "id": "ptolemy",
+   "query": "Ptolemy",
+   "author": "Ptolemy",
+   "live_books": 49
+  },
+  {
+   "id": "robert-boyle",
+   "query": "Boyle",
+   "author": "Robert Boyle",
+   "live_books": 49
+  },
+  {
+   "id": "vitruvius",
+   "query": "Vitruvius",
+   "author": "Vitruvius",
+   "live_books": 48
+  },
+  {
+   "id": "christopher-besoldus",
+   "query": "Besoldus",
+   "author": "Christopher Besoldus",
+   "live_books": 47
+  },
+  {
+   "id": "johann-jacob-ulrich",
+   "query": "Ulrich",
+   "author": "Johann Jacob Ulrich",
+   "live_books": 47
+  },
+  {
+   "id": "johannes-kepler",
+   "query": "Kepler",
+   "author": "Johannes Kepler",
+   "live_books": 47
+  },
+  {
+   "id": "leonardo-da-vinci",
+   "query": "Vinci",
+   "author": "Leonardo da Vinci",
+   "live_books": 47
+  },
+  {
+   "id": "manuzio-aldo",
+   "query": "Manuzio",
+   "author": "Manuzio, Aldo",
+   "live_books": 47
+  },
+  {
+   "id": "regiomontanus-johannes-muller",
+   "query": "Regiomontanus",
+   "author": "Regiomontanus (Johannes Muller)",
+   "live_books": 47
+  },
+  {
+   "id": "giovanni-francesco-pico-della-mirandola",
+   "query": "Mirandola",
+   "author": "Giovanni Francesco Pico della Mirandola",
+   "live_books": 46
+  },
+  {
+   "id": "manly-p-hall",
+   "query": "Hall",
+   "author": "Manly P. Hall",
+   "live_books": 46
+  },
+  {
+   "id": "tommaso-campanella",
+   "query": "Campanella",
+   "author": "Tommaso Campanella",
+   "live_books": 46
+  },
+  {
+   "id": "andreas-libavius",
+   "query": "Libavius",
+   "author": "Andreas Libavius",
+   "live_books": 44
+  },
+  {
+   "id": "robert-fludd",
+   "query": "Fludd",
+   "author": "Robert Fludd",
+   "live_books": 43
+  },
+  {
+   "id": "avicenna",
+   "query": "Avicenna",
+   "author": "Avicenna",
+   "live_books": 42
+  },
+  {
+   "id": "danaeus",
+   "query": "Danaeus",
+   "author": "Danaeus",
+   "live_books": 42
+  },
+  {
+   "id": "jean-pierre-de-crousaz",
+   "query": "Crousaz",
+   "author": "Jean-Pierre de Crousaz",
+   "live_books": 42
+  },
+  {
+   "id": "johannes-trithemius",
+   "query": "Trithemius",
+   "author": "Johannes Trithemius",
+   "live_books": 42
+  },
+  {
+   "id": "christiaan-huygens",
+   "query": "Huygens",
+   "author": "Christiaan Huygens",
+   "live_books": 41
+  },
+  {
+   "id": "ludwig-lucius",
+   "query": "Lucius",
+   "author": "Ludwig Lucius",
+   "live_books": 41
+  },
+  {
+   "id": "philo",
+   "query": "Philo",
+   "author": "Philo",
+   "live_books": 41
+  },
+  {
+   "id": "roger-bacon",
+   "query": "Bacon",
+   "author": "Roger Bacon",
+   "live_books": 41
+  },
+  {
+   "id": "sebastian-beck",
+   "query": "Beck",
+   "author": "Sebastian Beck",
+   "live_books": 41
+  },
+  {
+   "id": "homer",
+   "query": "Homer",
+   "author": "Homer",
+   "live_books": 40
+  },
+  {
+   "id": "johann-reuchlin",
+   "query": "Reuchlin",
+   "author": "Johann Reuchlin",
+   "live_books": 40
+  },
+  {
+   "id": "terence",
+   "query": "Terence",
+   "author": "Terence",
+   "live_books": 40
+  },
+  {
+   "id": "jacob-brandmuller",
+   "query": "Brandmüller",
+   "author": "Jacob Brandmüller",
+   "live_books": 39
+  },
+  {
+   "id": "lucas-gernler",
+   "query": "Gernler",
+   "author": "Lucas Gernler",
+   "live_books": 39
+  },
+  {
+   "id": "carl-linnaeus",
+   "query": "Linnaeus",
+   "author": "Carl Linnaeus",
+   "live_books": 38
+  },
+  {
+   "id": "samuel-werenfels",
+   "query": "Werenfels",
+   "author": "Samuel Werenfels",
+   "live_books": 37
+  },
+  {
+   "id": "virgil",
+   "query": "Virgil",
+   "author": "Virgil",
+   "live_books": 37
+  },
+  {
+   "id": "gaspar-schott",
+   "query": "Schott",
+   "author": "Gaspar Schott",
+   "live_books": 36
+  },
+  {
+   "id": "hans-kaspar-wolf",
+   "query": "Wolf",
+   "author": "Hans Kaspar Wolf",
+   "live_books": 36
+  },
+  {
+   "id": "livy",
+   "query": "Livy",
+   "author": "Livy",
+   "live_books": 36
+  },
+  {
+   "id": "a-e-waite",
+   "query": "Waite",
+   "author": "A. E. Waite",
+   "live_books": 35
+  },
+  {
+   "id": "francois-hotman",
+   "query": "Hotman",
+   "author": "François Hotman",
+   "live_books": 35
+  },
+  {
+   "id": "johann-georg-altmann",
+   "query": "Altmann",
+   "author": "Johann Georg Altmann",
+   "live_books": 35
+  },
+  {
+   "id": "caspar-schwenckfeld",
+   "query": "Schwenckfeld",
+   "author": "Caspar Schwenckfeld",
+   "live_books": 34
+  },
+  {
+   "id": "gottfried-wilhelm-leibniz",
+   "query": "Leibniz",
+   "author": "Gottfried Wilhelm Leibniz",
+   "live_books": 34
+  },
+  {
+   "id": "kaspar-waser",
+   "query": "Waser",
+   "author": "Kaspar Waser",
+   "live_books": 34
+  },
+  {
+   "id": "leonhard-euler",
+   "query": "Euler",
+   "author": "Leonhard Euler",
+   "live_books": 34
+  },
+  {
+   "id": "origen",
+   "query": "Origen",
+   "author": "Origen",
+   "live_books": 34
+  },
+  {
+   "id": "samuel-leemann",
+   "query": "Leemann",
+   "author": "Samuel Leemann",
+   "live_books": 34
+  },
+  {
+   "id": "sleidanus",
+   "query": "Sleidanus",
+   "author": "Sleidanus",
+   "live_books": 34
+  },
+  {
+   "id": "lavater",
+   "query": "Lavater",
+   "author": "Lavater",
+   "live_books": 33
+  },
+  {
+   "id": "pierre-viret",
+   "query": "Viret",
+   "author": "Pierre Viret",
+   "live_books": 33
+  },
+  {
+   "id": "sebastian-brant",
+   "query": "Brant",
+   "author": "Sebastian Brant",
+   "live_books": 33
+  },
+  {
+   "id": "sebastian-munster",
+   "query": "Münster",
+   "author": "Sebastian Münster",
+   "live_books": 33
+  },
+  {
+   "id": "hippocrates",
+   "query": "Hippocrates",
+   "author": "Hippocrates",
+   "live_books": 32
+  },
+  {
+   "id": "iamblichus",
+   "query": "Iamblichus",
+   "author": "Iamblichus",
+   "live_books": 32
+  },
+  {
+   "id": "karl-von-eckartshausen",
+   "query": "Eckartshausen",
+   "author": "Karl von Eckartshausen",
+   "live_books": 32
+  },
+  {
+   "id": "lucian-of-samosata",
+   "query": "Samosata",
+   "author": "Lucian of Samosata",
+   "live_books": 32
+  },
+  {
+   "id": "pierre-gassendi",
+   "query": "Gassendi",
+   "author": "Pierre Gassendi",
+   "live_books": 32
+  },
+  {
+   "id": "apuleius",
+   "query": "Apuleius",
+   "author": "Apuleius",
+   "live_books": 31
+  },
+  {
+   "id": "gerolamo-cardano",
+   "query": "Cardano",
+   "author": "Gerolamo Cardano",
+   "live_books": 31
+  },
+  {
+   "id": "glareanus-henricus-loriti",
+   "query": "Glareanus",
+   "author": "Glareanus, Henricus Loriti",
+   "live_books": 31
+  },
+  {
+   "id": "jakob-bidermann",
+   "query": "Bidermann",
+   "author": "Jakob Bidermann",
+   "live_books": 31
+  },
+  {
+   "id": "petrarch",
+   "query": "Petrarch",
+   "author": "Petrarch",
+   "live_books": 31
+  },
+  {
+   "id": "saint-jerome",
+   "query": "Jerome",
+   "author": "Saint Jerome",
+   "live_books": 31
+  },
+  {
+   "id": "clavius-christopher-clavius",
+   "query": "Clavius",
+   "author": "Clavius (Christopher Clavius)",
+   "live_books": 30
+  },
+  {
+   "id": "diogenes-laertius",
+   "query": "Laërtius",
+   "author": "Diogenes Laërtius",
+   "live_books": 30
+  },
+  {
+   "id": "giovanni-boccaccio",
+   "query": "Boccaccio",
+   "author": "Giovanni Boccaccio",
+   "live_books": 30
+  },
+  {
+   "id": "heinrich-khunrath",
+   "query": "Khunrath",
+   "author": "Heinrich Khunrath",
+   "live_books": 30
+  },
+  {
+   "id": "johann-joachim-becher",
+   "query": "Becher",
+   "author": "Johann Joachim Becher",
+   "live_books": 30
+  },
+  {
+   "id": "justus-henning-bohmer",
+   "query": "Böhmer",
+   "author": "Justus Henning Böhmer",
+   "live_books": 30
+  },
+  {
+   "id": "plotinus",
+   "query": "Plotinus",
+   "author": "Plotinus",
+   "live_books": 30
+  },
+  {
+   "id": "rene-descartes",
+   "query": "Descartes",
+   "author": "René Descartes",
+   "live_books": 30
+  },
+  {
+   "id": "rudolf-steiner",
+   "query": "Steiner",
+   "author": "Rudolf Steiner",
+   "live_books": 30
+  },
+  {
+   "id": "felix-plater",
+   "query": "Plater",
+   "author": "Felix Plater",
+   "live_books": 29
+  },
+  {
+   "id": "joanna-southcott",
+   "query": "Southcott",
+   "author": "Joanna Southcott",
+   "live_books": 29
+  },
+  {
+   "id": "johann-jacob-scheuchzer",
+   "query": "Scheuchzer",
+   "author": "Johann Jacob Scheuchzer",
+   "live_books": 29
+  },
+  {
+   "id": "johann-muller",
+   "query": "Müller",
+   "author": "Johann Müller",
+   "live_books": 29
+  },
+  {
+   "id": "johannes-valentinus-andreae",
+   "query": "Andreae",
+   "author": "Johannes Valentinus Andreae",
+   "live_books": 29
+  },
+  {
+   "id": "johannes-wolleb",
+   "query": "Wolleb",
+   "author": "Johannes Wolleb",
+   "live_books": 29
+  },
+  {
+   "id": "patricius",
+   "query": "Patricius",
+   "author": "Patricius",
+   "live_books": 29
+  },
+  {
+   "id": "emmanuel-stupanus",
+   "query": "Stupanus",
+   "author": "Emmanuel Stupanus",
+   "live_books": 28
+  },
+  {
+   "id": "gaspard-bauhin",
+   "query": "Bauhin",
+   "author": "Gaspard Bauhin",
+   "live_books": 28
+  },
+  {
+   "id": "horace",
+   "query": "Horace",
+   "author": "Horace",
+   "live_books": 28
+  },
+  {
+   "id": "johannes-de-sacro-bosco-2",
+   "query": "Bosco",
+   "author": "Johannes de Sacro Bosco",
+   "live_books": 28
+  },
+  {
+   "id": "pietro-martire-vermigli",
+   "query": "Vermigli",
+   "author": "Pietro Martire Vermigli",
+   "live_books": 28
+  },
+  {
+   "id": "samuel-purchas",
+   "query": "Purchas",
+   "author": "Samuel Purchas",
+   "live_books": 28
+  },
+  {
+   "id": "sturm-johann-christoph-1635-1703",
+   "query": "Sturm",
+   "author": "Sturm, Johann Christoph (1635-1703)",
+   "live_books": 28
+  },
+  {
+   "id": "johannes-ge-ner",
+   "query": "Geßner",
+   "author": "Johannes Geßner",
+   "live_books": 27
+  },
+  {
+   "id": "john-amos-comenius",
+   "query": "Comenius",
+   "author": "John Amos Comenius",
+   "live_books": 27
+  },
+  {
+   "id": "john-chrysostom",
+   "query": "Chrysostom",
+   "author": "John Chrysostom",
+   "live_books": 27
+  },
+  {
+   "id": "pliny-the-younger",
+   "query": "Younger",
+   "author": "Pliny the Younger",
+   "live_books": 27
+  },
+  {
+   "id": "benedictus-aretius",
+   "query": "Aretius",
+   "author": "Benedictus Aretius",
+   "live_books": 26
+  },
+  {
+   "id": "e-a-wallis-budge",
+   "query": "Budge",
+   "author": "E. A. Wallis Budge",
+   "live_books": 26
+  },
+  {
+   "id": "euripides",
+   "query": "Euripides",
+   "author": "Euripides",
+   "live_books": 26
+  },
+  {
+   "id": "isaac-newton",
+   "query": "Newton",
+   "author": "Isaac Newton",
+   "live_books": 26
+  },
+  {
+   "id": "jacob-gretser",
+   "query": "Gretser",
+   "author": "Jacob Gretser",
+   "live_books": 26
+  },
+  {
+   "id": "johann-von-muralt",
+   "query": "Muralt",
+   "author": "Johann von Muralt",
+   "live_books": 26
+  },
+  {
+   "id": "albrecht-durer",
+   "query": "Dürer",
+   "author": "Albrecht Dürer",
+   "live_books": 25
+  },
+  {
+   "id": "bernard-p-grenfell",
+   "query": "Grenfell",
+   "author": "Bernard P. Grenfell",
+   "live_books": 25
+  },
+  {
+   "id": "carl-jung",
+   "query": "Jung",
+   "author": "Carl Jung",
+   "live_books": 25
+  },
+  {
+   "id": "galileo-galilei",
+   "query": "Galilei",
+   "author": "Galileo Galilei",
+   "live_books": 25
+  },
+  {
+   "id": "guilelmus",
+   "query": "Guilelmus",
+   "author": "Guilelmus",
+   "live_books": 25
+  },
+  {
+   "id": "jabir-ibn-hayyan",
+   "query": "Hayyan",
+   "author": "Jabir ibn Hayyan",
+   "live_books": 25
+  },
+  {
+   "id": "johann-rudolph-rodolph",
+   "query": "Rodolph",
+   "author": "Johann Rudolph Rodolph",
+   "live_books": 25
+  },
+  {
+   "id": "johann-wirz",
+   "query": "Wirz",
+   "author": "Johann Wirz",
+   "live_books": 25
+  },
+  {
+   "id": "leonhard-christoph-sturm",
+   "query": "Sturm",
+   "author": "Leonhard Christoph Sturm",
+   "live_books": 25
+  },
+  {
+   "id": "wolfgang-hildebrand",
+   "query": "Hildebrand",
+   "author": "Wolfgang Hildebrand",
+   "live_books": 25
+  },
+  {
+   "id": "bellarmino-roberto-s-j",
+   "query": "Bellarmino",
+   "author": "Bellarmino, Roberto, S.J",
+   "live_books": 24
+  },
+  {
+   "id": "ephrem-the-syrian",
+   "query": "Syrian",
+   "author": "Ephrem the Syrian",
+   "live_books": 24
+  },
+  {
+   "id": "g-r-s-mead",
+   "query": "Mead",
+   "author": "G. R. S. Mead",
+   "live_books": 24
+  },
+  {
+   "id": "george-starkey",
+   "query": "Starkey",
+   "author": "George Starkey",
+   "live_books": 24
+  },
+  {
+   "id": "giordano-bruno",
+   "query": "Bruno",
+   "author": "Giordano Bruno",
+   "live_books": 24
+  },
+  {
+   "id": "isidore-of-seville",
+   "query": "Seville",
+   "author": "Isidore of Seville",
+   "live_books": 24
+  },
+  {
+   "id": "john-ray",
+   "query": "Ray",
+   "author": "John Ray",
+   "live_books": 24
+  },
+  {
+   "id": "laurenz-forer",
+   "query": "Forer",
+   "author": "Laurenz Forer",
+   "live_books": 24
+  },
+  {
+   "id": "pedanius-dioscorides",
+   "query": "Dioscorides",
+   "author": "Pedanius Dioscorides",
+   "live_books": 24
+  },
+  {
+   "id": "petrus-canisius",
+   "query": "Canisius",
+   "author": "Petrus Canisius",
+   "live_books": 24
+  },
+  {
+   "id": "robert-estienne",
+   "query": "Estienne",
+   "author": "Robert Estienne",
+   "live_books": 24
+  },
+  {
+   "id": "thomas-vaughan",
+   "query": "Vaughan",
+   "author": "Thomas Vaughan",
+   "live_books": 24
+  },
+  {
+   "id": "thomas-william-rhys-davids",
+   "query": "Davids",
+   "author": "Thomas William Rhys Davids",
+   "live_books": 24
+  },
+  {
+   "id": "albrecht-von-haller",
+   "query": "Haller",
+   "author": "Albrecht von Haller",
+   "live_books": 23
+  },
+  {
+   "id": "antonio-de-herrera",
+   "query": "Herrera",
+   "author": "Antonio de Herrera",
+   "live_books": 23
+  },
+  {
+   "id": "charles-estienne",
+   "query": "Estienne",
+   "author": "Charles Estienne",
+   "live_books": 23
+  },
+  {
+   "id": "christian-wolff",
+   "query": "Wolff",
+   "author": "Christian Wolff",
+   "live_books": 23
+  },
+  {
+   "id": "christoph-luthard",
+   "query": "Luthard",
+   "author": "Christoph Luthard",
+   "live_books": 23
+  },
+  {
+   "id": "georg-wilhelm-friedrich-hegel",
+   "query": "Hegel",
+   "author": "Georg Wilhelm Friedrich Hegel",
+   "live_books": 23
+  },
+  {
+   "id": "johann-rudolf-stucki",
+   "query": "Stucki",
+   "author": "Johann Rudolf Stucki",
+   "live_books": 23
+  },
+  {
+   "id": "johannes-niklaus",
+   "query": "Niklaus",
+   "author": "Johannes Niklaus",
+   "live_books": 23
+  },
+  {
+   "id": "john-philoponus",
+   "query": "Philoponus",
+   "author": "John Philoponus",
+   "live_books": 23
+  },
+  {
+   "id": "petrus",
+   "query": "Petrus",
+   "author": "Petrus",
+   "live_books": 23
+  },
+  {
+   "id": "ruggero-giuseppe-boscovich",
+   "query": "Boscovich",
+   "author": "Ruggero Giuseppe Boscovich",
+   "live_books": 23
+  },
+  {
+   "id": "sallust",
+   "query": "Sallust",
+   "author": "Sallust",
+   "live_books": 23
+  },
+  {
+   "id": "suetonius",
+   "query": "Suetonius",
+   "author": "Suetonius",
+   "live_books": 23
+  },
+  {
+   "id": "theophrastus",
+   "query": "Theophrastus",
+   "author": "Theophrastus",
+   "live_books": 23
+  },
+  {
+   "id": "england",
+   "query": "England",
+   "author": "England",
+   "live_books": 22
+  },
+  {
+   "id": "erycius-puteanus",
+   "query": "Puteanus",
+   "author": "Erycius Puteanus",
+   "live_books": 22
+  },
+  {
+   "id": "helena-blavatsky",
+   "query": "Blavatsky",
+   "author": "Helena Blavatsky",
+   "live_books": 22
+  },
+  {
+   "id": "jean-tixier",
+   "query": "Tixier",
+   "author": "Jean Tixier",
+   "live_books": 22
+  },
+  {
+   "id": "johann-mehler",
+   "query": "Mehler",
+   "author": "Johann Mehler",
+   "live_books": 22
+  },
+  {
+   "id": "oswald-croll",
+   "query": "Croll",
+   "author": "Oswald Croll",
+   "live_books": 22
+  },
+  {
+   "id": "sebastianus-castellio",
+   "query": "Castellio",
+   "author": "Sebastianus Castellio",
+   "live_books": 22
+  },
+  {
+   "id": "valentin-weigel",
+   "query": "Weigel",
+   "author": "Valentin Weigel",
+   "live_books": 22
+  },
+  {
+   "id": "antoine-de-chandieu",
+   "query": "Chandieu",
+   "author": "Antoine de Chandieu",
+   "live_books": 21
+  },
+  {
+   "id": "caspar-schoppe",
+   "query": "Schoppe",
+   "author": "Caspar Schoppe",
+   "live_books": 21
+  },
+  {
+   "id": "du-chesne-joseph",
+   "query": "Chesne",
+   "author": "Du Chesne, Joseph",
+   "live_books": 21
+  },
+  {
+   "id": "jacob-burckhardt",
+   "query": "Burckhardt",
+   "author": "Jacob Burckhardt",
+   "live_books": 21
+  },
+  {
+   "id": "leon-battista-alberti",
+   "query": "alberti",
+   "author": "Leon Battista Alberti",
+   "issue": 1755,
+   "named_case": true
+  }
+ ]
+}

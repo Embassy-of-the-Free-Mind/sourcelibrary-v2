@@ -1,0 +1,188 @@
+[
+ {
+  "page_id": "69d5ac824dc55b8478dddb9b",
+  "book_id": "69d5ac824dc55b8478dddb9a",
+  "page_number": 1,
+  "page_type": "title-page"
+ },
+ {
+  "page_id": "1e195552d579f156f172b9b4",
+  "book_id": "6adf66debf12d2ef2059a61f",
+  "page_number": 1,
+  "page_type": "cover"
+ },
+ {
+  "page_id": "f18878ea793f2721e1997bd9",
+  "book_id": "6adf66debf12d2ef2059a61f",
+  "page_number": 2,
+  "page_type": "blank"
+ },
+ {
+  "page_id": "0317c705ffa883544a7cc6e6",
+  "book_id": "6adf66debf12d2ef2059a61f",
+  "page_number": 3,
+  "page_type": "blank"
+ },
+ {
+  "page_id": "43a6ababe966ce4b8597ced9",
+  "book_id": "6adf66debf12d2ef2059a61f",
+  "page_number": 4,
+  "page_type": "blank"
+ },
+ {
+  "page_id": "1a8cfdd41a70c60c7049b708",
+  "book_id": "6adf66debf12d2ef2059a61f",
+  "page_number": 191,
+  "page_type": "blank"
+ },
+ {
+  "page_id": "574c85da54f36af3541479c0",
+  "book_id": "6adf66debf12d2ef2059a61f",
+  "page_number": 192,
+  "page_type": "title-page"
+ },
+ {
+  "page_id": "90eb4505f676f97e33a43158",
+  "book_id": "6adf66debf12d2ef2059a61f",
+  "page_number": 193,
+  "page_type": "blank"
+ },
+ {
+  "page_id": "a4c2291f940c6f6cff06cf85",
+  "book_id": "6adf66debf12d2ef2059a61f",
+  "page_number": 194,
+  "page_type": "blank"
+ },
+ {
+  "page_id": "274d86891d34c3f7b0570a8b",
+  "book_id": "6adf66debf12d2ef2059a61f",
+  "page_number": 195,
+  "page_type": "blank"
+ },
+ {
+  "page_id": "b713f24c61f733cec188f9e9",
+  "book_id": "6adf66debf12d2ef2059a61f",
+  "page_number": 196,
+  "page_type": "cover"
+ },
+ {
+  "page_id": "ad7370cbf07aad1968575859",
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "page_number": 1,
+  "page_type": "cover"
+ },
+ {
+  "page_id": "386ef2de012f46f3ded2929e",
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "page_number": 2,
+  "page_type": "blank"
+ },
+ {
+  "page_id": "0691ff0729d41f0ddd861609",
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "page_number": 3,
+  "page_type": "blank"
+ },
+ {
+  "page_id": "8c70bd144cae08f5fd45d110",
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "page_number": 4,
+  "page_type": "blank"
+ },
+ {
+  "page_id": "c88e304507cc2e3b9ceee723",
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "page_number": 249,
+  "page_type": "blank"
+ },
+ {
+  "page_id": "8af2766a024a3e43a79b6c1f",
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "page_number": 250,
+  "page_type": "title-page"
+ },
+ {
+  "page_id": "5bb8b792061f032293b03b4b",
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "page_number": 251,
+  "page_type": "blank"
+ },
+ {
+  "page_id": "2963ccd44146064b8ec2f682",
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "page_number": 252,
+  "page_type": "blank"
+ },
+ {
+  "page_id": "eef0219ec62c9d1a09f63a27",
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "page_number": 253,
+  "page_type": "blank"
+ },
+ {
+  "page_id": "557dca87c8903b32c3729e22",
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "page_number": 254,
+  "page_type": "cover"
+ },
+ {
+  "page_id": "3b156e0d0910e1cda3c30583",
+  "book_id": "6adfbdf016aaa80a976b26b9",
+  "page_number": 1,
+  "page_type": "cover"
+ },
+ {
+  "page_id": "4bc78f35075668876ea1a85c",
+  "book_id": "6adfbdf016aaa80a976b26b9",
+  "page_number": 2,
+  "page_type": "blank"
+ },
+ {
+  "page_id": "fb4ec5b30c665ba36b51366b",
+  "book_id": "6adfbdf016aaa80a976b26b9",
+  "page_number": 3,
+  "page_type": "blank"
+ },
+ {
+  "page_id": "b1149b74baac3c75e0f7fe17",
+  "book_id": "6adfbdf016aaa80a976b26b9",
+  "page_number": 4,
+  "page_type": "blank"
+ },
+ {
+  "page_id": "1896e97d24097669ea2a26ae",
+  "book_id": "6adfbdf016aaa80a976b26b9",
+  "page_number": 243,
+  "page_type": "blank"
+ },
+ {
+  "page_id": "e5e8bdd343e3909f036dd491",
+  "book_id": "6adfbdf016aaa80a976b26b9",
+  "page_number": 244,
+  "page_type": "title-page"
+ },
+ {
+  "page_id": "67aba0ff631f86ae544979d2",
+  "book_id": "6adfbdf016aaa80a976b26b9",
+  "page_number": 245,
+  "page_type": "flyleaf-handwritten-notes"
+ },
+ {
+  "page_id": "46bc5a9c096f5cb4dda260d6",
+  "book_id": "6adfbdf016aaa80a976b26b9",
+  "page_number": 246,
+  "page_type": "flyleaf-handwritten-notes"
+ },
+ {
+  "page_id": "964e709241deb956868ff420",
+  "book_id": "6adfbdf016aaa80a976b26b9",
+  "page_number": 247,
+  "page_type": "blank"
+ },
+ {
+  "page_id": "9ddec22344fa5917c43274dc",
+  "book_id": "6adfbdf016aaa80a976b26b9",
+  "page_number": 248,
+  "page_type": "cover"
+ }
+]

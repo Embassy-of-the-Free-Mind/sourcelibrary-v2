@@ -1,0 +1,180 @@
+{
+ "generated_at": "2026-12-04T04:02:45.141Z",
+ "judge": "claude-opus-5-5 (claude -p), reading each output against the page image; no Opus text is the key",
+ "calls": {
+  "judged": 68,
+  "unparsed": 0,
+  "list_usd_equiv": 4.69
+ },
+ "meter": null,
+ "cells": {
+  "latin-blank": {
+   "task": "ocr",
+   "lang": "Latin",
+   "frame": {
+    "rule": "#1846 Ficino-circle Latin cell test: visible Latin books matched by shelvesOf() to hermeticism or florentine-neoplatonism (PR #1843 shelves), one scan per work_id, no work with a visible English-readable edition, most-read first; one interior page with no OCR per book; 7 printed before 1500 (all that qualified), 7 printed 1500-1550 (fill), 15 printed 1500-1699; manuscripts excluded",
+    "candidates": 200,
+    "eligible": 29
+   },
+   "controls": {
+    "agy-h4-low": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "pero>agy-h4-low": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    }
+   },
+   "routes": {
+    "agy-h4-low": {
+     "served": "this run's read, written where chosen (run ficino-1846-ocr)",
+     "n": 29,
+     "books": 29,
+     "accept": "25/29",
+     "accept_rate": 0.86,
+     "accept_ci": {
+      "ci95": [
+       0.724,
+       0.966
+      ],
+      "unit": "book",
+      "units": 29
+     },
+     "wrong_text_pages": "4/29",
+     "wrong_text_ci": {
+      "ci95": [
+       0.034,
+       0.276
+      ],
+      "unit": "book",
+      "units": 29
+     },
+     "wrong_text_classes": {
+      "O6": "3/29",
+      "O5": "1/29"
+     },
+     "classes_k_of_n": {
+      "O6": "6/29",
+      "O8": "6/29",
+      "E2": "5/29",
+      "O5": "2/29",
+      "O16": "2/29",
+      "O12": "2/29",
+      "O11": "1/29",
+      "O10": "1/29",
+      "T6": "1/29"
+     },
+     "fidelity_mean": 4.59,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6a504ab778825bd7fdd899cd:355",
+       "quote": "Post hec autem actis precibus timeo/ quia mundum",
+       "severity": "wrong_text",
+       "what": "page has 'timeus' (Timaeus) as the subject; 'timeo' ('I fear') changes the sense"
+      },
+      {
+       "page": "6a504ab778825bd7fdd899cd:355",
+       "quote": "inuenturum in animas tam atque mentes sed",
+       "severity": "wrong_text",
+       "what": "page reads 'inuenturum non animas tantum atque mentes'; 'non' is dropped and 'in' is invented, which garbles the 'not only... but' structure"
+      },
+      {
+       "page": "6a504a8b78825bd7fdd87988:188",
+       "quote": "οὕτω δύναμιν ἄν τις εἴποι",
+       "severity": "wrong_text",
+       "what": "The page reads ὅπερ εὐχὴν ἄν τις εἴποι, and the facing Latin 'quam dixit quis oratio' agrees. The candidate swaps in 'δύναμιν'."
+      }
+     ],
+     "cost": null,
+     "cost_per_usable_page": null,
+     "counts": true
+    },
+    "pero>agy-h4-low": {
+     "served": "this run's read, written where chosen (run ficino-1846-ocr)",
+     "n": 29,
+     "books": 29,
+     "accept": "27/29",
+     "accept_rate": 0.93,
+     "accept_ci": {
+      "ci95": [
+       0.828,
+       1
+      ],
+      "unit": "book",
+      "units": 29
+     },
+     "wrong_text_pages": "2/29",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0.172
+      ],
+      "unit": "book",
+      "units": 29
+     },
+     "wrong_text_classes": {
+      "O6": "2/29",
+      "O1": "1/29"
+     },
+     "classes_k_of_n": {
+      "O6": "10/29",
+      "O8": "7/29",
+      "E2": "4/29",
+      "O5": "3/29",
+      "O12": "3/29",
+      "O16": "2/29",
+      "O1": "1/29"
+     },
+     "fidelity_mean": 4.59,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6a504a8b78825bd7fdd87910:60",
+       "quote": "In phariseos.",
+       "severity": "wrong_text",
+       "what": "page has 'phīos' (philosophos, i.e. philosophers), not Pharisees; this changes which sects are named"
+      },
+      {
+       "page": "6a504a8b78825bd7fdd87988:188",
+       "quote": "οὕτω δύναμιν ἄν τις εἴποι",
+       "severity": "wrong_text",
+       "what": "page reads ὅσπερ εὐχὴν ἄν τις εἴποι; 'prayer' replaced by 'power'"
+      },
+      {
+       "page": "6a504ab778825bd7fdd899cd:355",
+       "quote": "atque mentes per quodammodo omnia",
+       "severity": "misleads",
+       "what": "the page has 'sz' (sed), not 'per'"
+      }
+     ],
+     "cost": null,
+     "cost_per_usable_page": null,
+     "counts": true
+    }
+   }
+  }
+ },
+ "contain_candidates": []
+}

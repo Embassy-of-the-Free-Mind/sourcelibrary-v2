@@ -1,0 +1,2062 @@
+{
+ "at": "2026-11-30T02:43:07.835Z",
+ "fee_week": 46.15,
+ "conversion": {
+  "measured": 20.801402771666655,
+  "lo": 17.829773804285704,
+  "hi": 24.961683325999985,
+  "points": 6,
+  "from": "2026-11-29T23:41:57.401Z",
+  "to": "2026-11-30T02:34:12.529Z",
+  "list_usd": {
+   "writers": 26.66,
+   "judges": 76.23,
+   "session": 21.92
+  },
+  "used": {
+   "lo": 13.4,
+   "mid": 20.801402771666655,
+   "hi": 24.961683325999985
+  },
+  "history": {
+   "lo": 13.4,
+   "hi": 17.7,
+   "src": "ops costs/subscription 2026-W45..W48 \"Calibration $/point\", all models, full-coverage weeks"
+  }
+ },
+ "agy": {
+  "weekly_drop": 0.0011951550841331482,
+  "requests": 239.9999999999994,
+  "tokens": 2510378.999999988,
+  "share_per_request": 0.000004979812850554796,
+  "from": "2026-11-29T23:42:00.858Z",
+  "to": "2026-11-30T02:32:42.094Z"
+ },
+ "session_tokens": {
+  "in": 426,
+  "out": 134786,
+  "cr": 26887411,
+  "cw": 510242
+ },
+ "controls": {
+  "translation": {
+   "wrong_page": {
+    "n": 20,
+    "caught": 20
+   },
+   "repeats": {
+    "n": 8,
+    "same": 7
+   }
+  },
+  "picture": {
+   "wrong_context": {
+    "n": 40,
+    "caught": 40
+   },
+   "planted": {
+    "n": 8,
+    "caught": 8
+   },
+   "repeats": {
+    "n": 6,
+    "same": 6
+   }
+  },
+  "categorize": {
+   "agy": {
+    "planted": {
+     "n": 60,
+     "wrong": 57,
+     "right": 0,
+     "cannot_tell": 3,
+     "caught_share": 95
+    },
+    "repeat_agreement": {
+     "same": 66,
+     "pairs": 66,
+     "share": 100
+    }
+   },
+   "haiku": {
+    "planted": {
+     "n": 60,
+     "wrong": 58,
+     "right": 1,
+     "cannot_tell": 1,
+     "caught_share": 96.7
+    },
+    "repeat_agreement": {
+     "same": 56,
+     "pairs": 58,
+     "share": 96.6
+    }
+   },
+   "sonnet": {
+    "planted": {
+     "n": 60,
+     "wrong": 56,
+     "right": 0,
+     "cannot_tell": 4,
+     "caught_share": 93.3
+    },
+    "repeat_agreement": {
+     "same": 65,
+     "pairs": 66,
+     "share": 98.5
+    }
+   },
+   "opus": {
+    "planted": {
+     "n": 60,
+     "wrong": 60,
+     "right": 0,
+     "cannot_tell": 0,
+     "caught_share": 100
+    },
+    "repeat_agreement": {
+     "same": 70,
+     "pairs": 74,
+     "share": 94.6
+    }
+   }
+  },
+  "summary": {
+   "wrong_book": {
+    "n": 3,
+    "caught": 3
+   },
+   "repeats": {
+    "n": 3,
+    "same": 3
+   }
+  }
+ },
+ "paired": [
+  {
+   "task": "ocr",
+   "a": "agy",
+   "b": "haiku",
+   "n": 57,
+   "only_a": 6,
+   "only_b": 6,
+   "share_diff": 0,
+   "sign_p": 1
+  },
+  {
+   "task": "ocr",
+   "a": "agy",
+   "b": "sonnet",
+   "n": 57,
+   "only_a": 6,
+   "only_b": 4,
+   "share_diff": 0.035,
+   "sign_p": 0.754
+  },
+  {
+   "task": "ocr",
+   "a": "agy",
+   "b": "opus",
+   "n": 57,
+   "only_a": 6,
+   "only_b": 3,
+   "share_diff": 0.053,
+   "sign_p": 0.508
+  },
+  {
+   "task": "ocr",
+   "a": "haiku",
+   "b": "sonnet",
+   "n": 57,
+   "only_a": 5,
+   "only_b": 3,
+   "share_diff": 0.035,
+   "sign_p": 0.727
+  },
+  {
+   "task": "ocr",
+   "a": "haiku",
+   "b": "opus",
+   "n": 57,
+   "only_a": 4,
+   "only_b": 1,
+   "share_diff": 0.053,
+   "sign_p": 0.375
+  },
+  {
+   "task": "ocr",
+   "a": "sonnet",
+   "b": "opus",
+   "n": 57,
+   "only_a": 5,
+   "only_b": 4,
+   "share_diff": 0.018,
+   "sign_p": 1
+  },
+  {
+   "task": "ocr:image-matches-reference",
+   "a": "agy",
+   "b": "haiku",
+   "n": 45,
+   "only_a": 3,
+   "only_b": 5,
+   "share_diff": -0.044,
+   "sign_p": 0.727
+  },
+  {
+   "task": "ocr:image-matches-reference",
+   "a": "agy",
+   "b": "sonnet",
+   "n": 45,
+   "only_a": 5,
+   "only_b": 3,
+   "share_diff": 0.044,
+   "sign_p": 0.727
+  },
+  {
+   "task": "ocr:image-matches-reference",
+   "a": "agy",
+   "b": "opus",
+   "n": 45,
+   "only_a": 3,
+   "only_b": 3,
+   "share_diff": 0,
+   "sign_p": 1
+  },
+  {
+   "task": "ocr:image-matches-reference",
+   "a": "haiku",
+   "b": "sonnet",
+   "n": 45,
+   "only_a": 5,
+   "only_b": 1,
+   "share_diff": 0.089,
+   "sign_p": 0.219
+  },
+  {
+   "task": "ocr:image-matches-reference",
+   "a": "haiku",
+   "b": "opus",
+   "n": 45,
+   "only_a": 2,
+   "only_b": 0,
+   "share_diff": 0.044,
+   "sign_p": 0.5
+  },
+  {
+   "task": "ocr:image-matches-reference",
+   "a": "sonnet",
+   "b": "opus",
+   "n": 45,
+   "only_a": 2,
+   "only_b": 4,
+   "share_diff": -0.044,
+   "sign_p": 0.688
+  },
+  {
+   "task": "translation",
+   "a": "agy",
+   "b": "haiku",
+   "n": 70,
+   "only_a": 25,
+   "only_b": 4,
+   "share_diff": 0.3,
+   "sign_p": 0
+  },
+  {
+   "task": "translation",
+   "a": "agy",
+   "b": "sonnet",
+   "n": 70,
+   "only_a": 10,
+   "only_b": 10,
+   "share_diff": 0,
+   "sign_p": 1
+  },
+  {
+   "task": "translation",
+   "a": "agy",
+   "b": "opus",
+   "n": 70,
+   "only_a": 4,
+   "only_b": 12,
+   "share_diff": -0.114,
+   "sign_p": 0.077
+  },
+  {
+   "task": "translation",
+   "a": "haiku",
+   "b": "sonnet",
+   "n": 70,
+   "only_a": 2,
+   "only_b": 23,
+   "share_diff": -0.3,
+   "sign_p": 0
+  },
+  {
+   "task": "translation",
+   "a": "haiku",
+   "b": "opus",
+   "n": 70,
+   "only_a": 1,
+   "only_b": 30,
+   "share_diff": -0.414,
+   "sign_p": 0
+  },
+  {
+   "task": "translation",
+   "a": "sonnet",
+   "b": "opus",
+   "n": 70,
+   "only_a": 3,
+   "only_b": 11,
+   "share_diff": -0.114,
+   "sign_p": 0.057
+  },
+  {
+   "task": "translation:Pali",
+   "a": "agy",
+   "b": "haiku",
+   "n": 10,
+   "only_a": 2,
+   "only_b": 1,
+   "share_diff": 0.1,
+   "sign_p": 1
+  },
+  {
+   "task": "translation:Pali",
+   "a": "agy",
+   "b": "sonnet",
+   "n": 10,
+   "only_a": 0,
+   "only_b": 2,
+   "share_diff": -0.2,
+   "sign_p": 0.5
+  },
+  {
+   "task": "translation:Pali",
+   "a": "agy",
+   "b": "opus",
+   "n": 10,
+   "only_a": 2,
+   "only_b": 2,
+   "share_diff": 0,
+   "sign_p": 1
+  },
+  {
+   "task": "translation:Pali",
+   "a": "haiku",
+   "b": "sonnet",
+   "n": 10,
+   "only_a": 0,
+   "only_b": 3,
+   "share_diff": -0.3,
+   "sign_p": 0.25
+  },
+  {
+   "task": "translation:Pali",
+   "a": "haiku",
+   "b": "opus",
+   "n": 10,
+   "only_a": 0,
+   "only_b": 1,
+   "share_diff": -0.1,
+   "sign_p": 1
+  },
+  {
+   "task": "translation:Pali",
+   "a": "sonnet",
+   "b": "opus",
+   "n": 10,
+   "only_a": 2,
+   "only_b": 0,
+   "share_diff": 0.2,
+   "sign_p": 0.5
+  },
+  {
+   "task": "translation:French",
+   "a": "agy",
+   "b": "haiku",
+   "n": 10,
+   "only_a": 2,
+   "only_b": 0,
+   "share_diff": 0.2,
+   "sign_p": 0.5
+  },
+  {
+   "task": "translation:French",
+   "a": "agy",
+   "b": "sonnet",
+   "n": 10,
+   "only_a": 1,
+   "only_b": 1,
+   "share_diff": 0,
+   "sign_p": 1
+  },
+  {
+   "task": "translation:French",
+   "a": "agy",
+   "b": "opus",
+   "n": 10,
+   "only_a": 0,
+   "only_b": 1,
+   "share_diff": -0.1,
+   "sign_p": 1
+  },
+  {
+   "task": "translation:French",
+   "a": "haiku",
+   "b": "sonnet",
+   "n": 10,
+   "only_a": 0,
+   "only_b": 2,
+   "share_diff": -0.2,
+   "sign_p": 0.5
+  },
+  {
+   "task": "translation:French",
+   "a": "haiku",
+   "b": "opus",
+   "n": 10,
+   "only_a": 0,
+   "only_b": 3,
+   "share_diff": -0.3,
+   "sign_p": 0.25
+  },
+  {
+   "task": "translation:French",
+   "a": "sonnet",
+   "b": "opus",
+   "n": 10,
+   "only_a": 0,
+   "only_b": 1,
+   "share_diff": -0.1,
+   "sign_p": 1
+  },
+  {
+   "task": "translation:German",
+   "a": "agy",
+   "b": "haiku",
+   "n": 15,
+   "only_a": 6,
+   "only_b": 2,
+   "share_diff": 0.267,
+   "sign_p": 0.289
+  },
+  {
+   "task": "translation:German",
+   "a": "agy",
+   "b": "sonnet",
+   "n": 15,
+   "only_a": 2,
+   "only_b": 4,
+   "share_diff": -0.133,
+   "sign_p": 0.688
+  },
+  {
+   "task": "translation:German",
+   "a": "agy",
+   "b": "opus",
+   "n": 15,
+   "only_a": 0,
+   "only_b": 4,
+   "share_diff": -0.267,
+   "sign_p": 0.125
+  },
+  {
+   "task": "translation:German",
+   "a": "haiku",
+   "b": "sonnet",
+   "n": 15,
+   "only_a": 1,
+   "only_b": 7,
+   "share_diff": -0.4,
+   "sign_p": 0.07
+  },
+  {
+   "task": "translation:German",
+   "a": "haiku",
+   "b": "opus",
+   "n": 15,
+   "only_a": 0,
+   "only_b": 8,
+   "share_diff": -0.533,
+   "sign_p": 0.008
+  },
+  {
+   "task": "translation:German",
+   "a": "sonnet",
+   "b": "opus",
+   "n": 15,
+   "only_a": 0,
+   "only_b": 2,
+   "share_diff": -0.133,
+   "sign_p": 0.5
+  },
+  {
+   "task": "translation:Latin",
+   "a": "agy",
+   "b": "haiku",
+   "n": 15,
+   "only_a": 6,
+   "only_b": 1,
+   "share_diff": 0.333,
+   "sign_p": 0.125
+  },
+  {
+   "task": "translation:Latin",
+   "a": "agy",
+   "b": "sonnet",
+   "n": 15,
+   "only_a": 4,
+   "only_b": 2,
+   "share_diff": 0.133,
+   "sign_p": 0.688
+  },
+  {
+   "task": "translation:Latin",
+   "a": "agy",
+   "b": "opus",
+   "n": 15,
+   "only_a": 0,
+   "only_b": 4,
+   "share_diff": -0.267,
+   "sign_p": 0.125
+  },
+  {
+   "task": "translation:Latin",
+   "a": "haiku",
+   "b": "sonnet",
+   "n": 15,
+   "only_a": 1,
+   "only_b": 4,
+   "share_diff": -0.2,
+   "sign_p": 0.375
+  },
+  {
+   "task": "translation:Latin",
+   "a": "haiku",
+   "b": "opus",
+   "n": 15,
+   "only_a": 0,
+   "only_b": 9,
+   "share_diff": -0.6,
+   "sign_p": 0.004
+  },
+  {
+   "task": "translation:Latin",
+   "a": "sonnet",
+   "b": "opus",
+   "n": 15,
+   "only_a": 0,
+   "only_b": 6,
+   "share_diff": -0.4,
+   "sign_p": 0.031
+  },
+  {
+   "task": "translation:Italian",
+   "a": "agy",
+   "b": "haiku",
+   "n": 10,
+   "only_a": 5,
+   "only_b": 0,
+   "share_diff": 0.5,
+   "sign_p": 0.063
+  },
+  {
+   "task": "translation:Italian",
+   "a": "agy",
+   "b": "sonnet",
+   "n": 10,
+   "only_a": 2,
+   "only_b": 0,
+   "share_diff": 0.2,
+   "sign_p": 0.5
+  },
+  {
+   "task": "translation:Italian",
+   "a": "agy",
+   "b": "opus",
+   "n": 10,
+   "only_a": 1,
+   "only_b": 0,
+   "share_diff": 0.1,
+   "sign_p": 1
+  },
+  {
+   "task": "translation:Italian",
+   "a": "haiku",
+   "b": "sonnet",
+   "n": 10,
+   "only_a": 0,
+   "only_b": 3,
+   "share_diff": -0.3,
+   "sign_p": 0.25
+  },
+  {
+   "task": "translation:Italian",
+   "a": "haiku",
+   "b": "opus",
+   "n": 10,
+   "only_a": 0,
+   "only_b": 4,
+   "share_diff": -0.4,
+   "sign_p": 0.125
+  },
+  {
+   "task": "translation:Italian",
+   "a": "sonnet",
+   "b": "opus",
+   "n": 10,
+   "only_a": 0,
+   "only_b": 1,
+   "share_diff": -0.1,
+   "sign_p": 1
+  },
+  {
+   "task": "translation:Spanish",
+   "a": "agy",
+   "b": "haiku",
+   "n": 5,
+   "only_a": 1,
+   "only_b": 0,
+   "share_diff": 0.2,
+   "sign_p": 1
+  },
+  {
+   "task": "translation:Spanish",
+   "a": "agy",
+   "b": "sonnet",
+   "n": 5,
+   "only_a": 1,
+   "only_b": 1,
+   "share_diff": 0,
+   "sign_p": 1
+  },
+  {
+   "task": "translation:Spanish",
+   "a": "agy",
+   "b": "opus",
+   "n": 5,
+   "only_a": 1,
+   "only_b": 1,
+   "share_diff": 0,
+   "sign_p": 1
+  },
+  {
+   "task": "translation:Spanish",
+   "a": "haiku",
+   "b": "sonnet",
+   "n": 5,
+   "only_a": 0,
+   "only_b": 1,
+   "share_diff": -0.2,
+   "sign_p": 1
+  },
+  {
+   "task": "translation:Spanish",
+   "a": "haiku",
+   "b": "opus",
+   "n": 5,
+   "only_a": 1,
+   "only_b": 2,
+   "share_diff": -0.2,
+   "sign_p": 1
+  },
+  {
+   "task": "translation:Spanish",
+   "a": "sonnet",
+   "b": "opus",
+   "n": 5,
+   "only_a": 1,
+   "only_b": 1,
+   "share_diff": 0,
+   "sign_p": 1
+  },
+  {
+   "task": "translation:Greek",
+   "a": "agy",
+   "b": "haiku",
+   "n": 5,
+   "only_a": 3,
+   "only_b": 0,
+   "share_diff": 0.6,
+   "sign_p": 0.25
+  },
+  {
+   "task": "translation:Greek",
+   "a": "agy",
+   "b": "sonnet",
+   "n": 5,
+   "only_a": 0,
+   "only_b": 0,
+   "share_diff": 0,
+   "sign_p": 1
+  },
+  {
+   "task": "translation:Greek",
+   "a": "agy",
+   "b": "opus",
+   "n": 5,
+   "only_a": 0,
+   "only_b": 0,
+   "share_diff": 0,
+   "sign_p": 1
+  },
+  {
+   "task": "translation:Greek",
+   "a": "haiku",
+   "b": "sonnet",
+   "n": 5,
+   "only_a": 0,
+   "only_b": 3,
+   "share_diff": -0.6,
+   "sign_p": 0.25
+  },
+  {
+   "task": "translation:Greek",
+   "a": "haiku",
+   "b": "opus",
+   "n": 5,
+   "only_a": 0,
+   "only_b": 3,
+   "share_diff": -0.6,
+   "sign_p": 0.25
+  },
+  {
+   "task": "translation:Greek",
+   "a": "sonnet",
+   "b": "opus",
+   "n": 5,
+   "only_a": 0,
+   "only_b": 0,
+   "share_diff": 0,
+   "sign_p": 1
+  },
+  {
+   "task": "picture",
+   "a": "agy",
+   "b": "haiku",
+   "n": 80,
+   "only_a": 20,
+   "only_b": 15,
+   "share_diff": 0.063,
+   "sign_p": 0.5
+  },
+  {
+   "task": "picture",
+   "a": "agy",
+   "b": "sonnet",
+   "n": 80,
+   "only_a": 16,
+   "only_b": 16,
+   "share_diff": 0,
+   "sign_p": 1
+  },
+  {
+   "task": "picture",
+   "a": "agy",
+   "b": "opus",
+   "n": 80,
+   "only_a": 13,
+   "only_b": 16,
+   "share_diff": -0.037,
+   "sign_p": 0.711
+  },
+  {
+   "task": "picture",
+   "a": "haiku",
+   "b": "sonnet",
+   "n": 80,
+   "only_a": 13,
+   "only_b": 18,
+   "share_diff": -0.063,
+   "sign_p": 0.473
+  },
+  {
+   "task": "picture",
+   "a": "haiku",
+   "b": "opus",
+   "n": 80,
+   "only_a": 17,
+   "only_b": 25,
+   "share_diff": -0.1,
+   "sign_p": 0.28
+  },
+  {
+   "task": "picture",
+   "a": "sonnet",
+   "b": "opus",
+   "n": 80,
+   "only_a": 13,
+   "only_b": 16,
+   "share_diff": -0.037,
+   "sign_p": 0.711
+  },
+  {
+   "task": "categorize",
+   "a": "agy",
+   "b": "haiku",
+   "n": 60,
+   "only_a": 3,
+   "only_b": 11,
+   "share_diff": -0.133,
+   "sign_p": 0.057
+  },
+  {
+   "task": "categorize",
+   "a": "agy",
+   "b": "sonnet",
+   "n": 60,
+   "only_a": 4,
+   "only_b": 12,
+   "share_diff": -0.133,
+   "sign_p": 0.077
+  },
+  {
+   "task": "categorize",
+   "a": "agy",
+   "b": "opus",
+   "n": 60,
+   "only_a": 7,
+   "only_b": 6,
+   "share_diff": 0.017,
+   "sign_p": 1
+  },
+  {
+   "task": "categorize",
+   "a": "haiku",
+   "b": "sonnet",
+   "n": 60,
+   "only_a": 6,
+   "only_b": 6,
+   "share_diff": 0,
+   "sign_p": 1
+  },
+  {
+   "task": "categorize",
+   "a": "haiku",
+   "b": "opus",
+   "n": 60,
+   "only_a": 14,
+   "only_b": 5,
+   "share_diff": 0.15,
+   "sign_p": 0.064
+  },
+  {
+   "task": "categorize",
+   "a": "sonnet",
+   "b": "opus",
+   "n": 60,
+   "only_a": 11,
+   "only_b": 2,
+   "share_diff": 0.15,
+   "sign_p": 0.022
+  },
+  {
+   "task": "summary",
+   "a": "agy",
+   "b": "haiku",
+   "n": 15,
+   "only_a": 3,
+   "only_b": 1,
+   "share_diff": 0.133,
+   "sign_p": 0.625
+  },
+  {
+   "task": "summary",
+   "a": "agy",
+   "b": "sonnet",
+   "n": 15,
+   "only_a": 2,
+   "only_b": 2,
+   "share_diff": 0,
+   "sign_p": 1
+  },
+  {
+   "task": "summary",
+   "a": "haiku",
+   "b": "sonnet",
+   "n": 15,
+   "only_a": 2,
+   "only_b": 4,
+   "share_diff": -0.133,
+   "sign_p": 0.688
+  }
+ ],
+ "table": [
+  {
+   "task": "ocr",
+   "engine": "agy",
+   "n": 57,
+   "usable": 40,
+   "usable_share": 0.702,
+   "usable_ci": [
+    0.573,
+    0.805
+   ],
+   "points_per_item": 0.0005416638539199954,
+   "basis": "milo week 0.120 pts over 240 requests; 1.09 req/item, 14145 tok/item",
+   "usable_per_week": 129555,
+   "usable_per_week_range": [
+    54908,
+    148556
+   ],
+   "usd_per_1k_usable": 0.36,
+   "usd_per_1k_range": [
+    0.31,
+    0.84
+   ]
+  },
+  {
+   "task": "ocr",
+   "engine": "haiku",
+   "n": 57,
+   "usable": 40,
+   "usable_share": 0.702,
+   "usable_ci": [
+    0.573,
+    0.805
+   ],
+   "points_per_item": 0.00014320033442122846,
+   "basis": "list $0.0030/item",
+   "usable_per_week": 490051,
+   "usable_per_week_range": [
+    257924,
+    674308
+   ],
+   "usd_per_1k_usable": 0.09,
+   "usd_per_1k_range": [
+    0.07,
+    0.18
+   ]
+  },
+  {
+   "task": "ocr",
+   "engine": "sonnet",
+   "n": 57,
+   "usable": 38,
+   "usable_share": 0.667,
+   "usable_ci": [
+    0.537,
+    0.775
+   ],
+   "points_per_item": 0.0016419541689045153,
+   "basis": "list $0.0342/item",
+   "usable_per_week": 40602,
+   "usable_per_week_range": [
+    21077,
+    56644
+   ],
+   "usd_per_1k_usable": 1.14,
+   "usd_per_1k_range": [
+    0.81,
+    2.19
+   ]
+  },
+  {
+   "task": "ocr",
+   "engine": "opus",
+   "n": 57,
+   "usable": 37,
+   "usable_share": 0.649,
+   "usable_ci": [
+    0.519,
+    0.76
+   ],
+   "points_per_item": 0.0036348633549682773,
+   "basis": "list $0.0756/item",
+   "usable_per_week": 17858,
+   "usable_per_week_range": [
+    9205,
+    25090
+   ],
+   "usd_per_1k_usable": 2.58,
+   "usd_per_1k_range": [
+    1.84,
+    5.01
+   ]
+  },
+  {
+   "task": "ocr:image-matches-reference",
+   "engine": "agy",
+   "n": 45,
+   "usable": 35,
+   "usable_share": 0.778,
+   "usable_ci": [
+    0.637,
+    0.875
+   ],
+   "points_per_item": 0.0005416638539199954,
+   "basis": "milo week 0.120 pts over 240 requests; 1.09 req/item, 14145 tok/item",
+   "usable_per_week": 143590,
+   "usable_per_week_range": [
+    61032,
+    161457
+   ],
+   "usd_per_1k_usable": 0.32,
+   "usd_per_1k_range": [
+    0.29,
+    0.76
+   ]
+  },
+  {
+   "task": "ocr:image-matches-reference",
+   "engine": "haiku",
+   "n": 45,
+   "usable": 37,
+   "usable_share": 0.822,
+   "usable_ci": [
+    0.687,
+    0.907
+   ],
+   "points_per_item": 0.00014320033442122846,
+   "basis": "list $0.0030/item",
+   "usable_per_week": 574176,
+   "usable_per_week_range": [
+    308912,
+    760102
+   ],
+   "usd_per_1k_usable": 0.08,
+   "usd_per_1k_range": [
+    0.06,
+    0.15
+   ]
+  },
+  {
+   "task": "ocr:image-matches-reference",
+   "engine": "sonnet",
+   "n": 45,
+   "usable": 33,
+   "usable_share": 0.733,
+   "usable_ci": [
+    0.59,
+    0.84
+   ],
+   "points_per_item": 0.0016419541689045153,
+   "basis": "list $0.0342/item",
+   "usable_per_week": 44662,
+   "usable_per_week_range": [
+    23132,
+    61416
+   ],
+   "usd_per_1k_usable": 1.03,
+   "usd_per_1k_range": [
+    0.75,
+    2
+   ]
+  },
+  {
+   "task": "ocr:image-matches-reference",
+   "engine": "opus",
+   "n": 45,
+   "usable": 35,
+   "usable_share": 0.778,
+   "usable_ci": [
+    0.637,
+    0.875
+   ],
+   "points_per_item": 0.0036348633549682773,
+   "basis": "list $0.0756/item",
+   "usable_per_week": 21398,
+   "usable_per_week_range": [
+    11295,
+    28872
+   ],
+   "usd_per_1k_usable": 2.16,
+   "usd_per_1k_range": [
+    1.6,
+    4.09
+   ]
+  },
+  {
+   "task": "translation",
+   "engine": "agy",
+   "n": 70,
+   "usable": 49,
+   "usable_share": 0.7,
+   "usable_ci": [
+    0.585,
+    0.795
+   ],
+   "points_per_item": 0.0004979812850554796,
+   "basis": "milo week 0.120 pts over 240 requests; 1.00 req/item, 7072 tok/item",
+   "usable_per_week": 140568,
+   "usable_per_week_range": [
+    60891,
+    236007
+   ],
+   "usd_per_1k_usable": 0.33,
+   "usd_per_1k_range": [
+    0.2,
+    0.76
+   ]
+  },
+  {
+   "task": "translation",
+   "engine": "haiku",
+   "n": 70,
+   "usable": 28,
+   "usable_share": 0.4,
+   "usable_ci": [
+    0.293,
+    0.517
+   ],
+   "points_per_item": 0.00013376825189426108,
+   "basis": "list $0.0028/item",
+   "usable_per_week": 299025,
+   "usable_per_week_range": [
+    141264,
+    463845
+   ],
+   "usd_per_1k_usable": 0.15,
+   "usd_per_1k_range": [
+    0.1,
+    0.33
+   ]
+  },
+  {
+   "task": "translation",
+   "engine": "sonnet",
+   "n": 70,
+   "usable": 49,
+   "usable_share": 0.7,
+   "usable_ci": [
+    0.585,
+    0.795
+   ],
+   "points_per_item": 0.0017148938926377247,
+   "basis": "list $0.0357/item",
+   "usable_per_week": 40819,
+   "usable_per_week_range": [
+    21958,
+    55605
+   ],
+   "usd_per_1k_usable": 1.13,
+   "usd_per_1k_range": [
+    0.83,
+    2.1
+   ]
+  },
+  {
+   "task": "translation",
+   "engine": "opus",
+   "n": 70,
+   "usable": 57,
+   "usable_share": 0.814,
+   "usable_ci": [
+    0.708,
+    0.888
+   ],
+   "points_per_item": 0.003509158531338386,
+   "basis": "list $0.0730/item",
+   "usable_per_week": 23205,
+   "usable_per_week_range": [
+    12992,
+    30371
+   ],
+   "usd_per_1k_usable": 1.99,
+   "usd_per_1k_range": [
+    1.52,
+    3.55
+   ]
+  },
+  {
+   "task": "picture",
+   "engine": "agy",
+   "n": 80,
+   "usable": 50,
+   "usable_share": 0.625,
+   "usable_ci": [
+    0.515,
+    0.723
+   ],
+   "points_per_item": 0.0004979812850554796,
+   "basis": "milo week 0.120 pts over 240 requests; 1.00 req/item, 9776 tok/item",
+   "usable_per_week": 125507,
+   "usable_per_week_range": [
+    53696,
+    155349
+   ],
+   "usd_per_1k_usable": 0.37,
+   "usd_per_1k_range": [
+    0.3,
+    0.86
+   ]
+  },
+  {
+   "task": "picture",
+   "engine": "haiku",
+   "n": 80,
+   "usable": 45,
+   "usable_share": 0.563,
+   "usable_ci": [
+    0.453,
+    0.666
+   ],
+   "points_per_item": 0.00010796625497846715,
+   "basis": "list $0.0022/item",
+   "usable_per_week": 520996,
+   "usable_per_week_range": [
+    270530,
+    740079
+   ],
+   "usd_per_1k_usable": 0.09,
+   "usd_per_1k_range": [
+    0.06,
+    0.17
+   ]
+  },
+  {
+   "task": "picture",
+   "engine": "sonnet",
+   "n": 80,
+   "usable": 50,
+   "usable_share": 0.625,
+   "usable_ci": [
+    0.515,
+    0.723
+   ],
+   "points_per_item": 0.0016115772111450124,
+   "basis": "list $0.0335/item",
+   "usable_per_week": 38782,
+   "usable_per_week_range": [
+    20605,
+    53840
+   ],
+   "usd_per_1k_usable": 1.19,
+   "usd_per_1k_range": [
+    0.86,
+    2.24
+   ]
+  },
+  {
+   "task": "picture",
+   "engine": "opus",
+   "n": 80,
+   "usable": 53,
+   "usable_share": 0.662,
+   "usable_ci": [
+    0.554,
+    0.757
+   ],
+   "points_per_item": 0.003390145190189273,
+   "basis": "list $0.0705/item",
+   "usable_per_week": 19542,
+   "usable_per_week_range": [
+    10519,
+    26779
+   ],
+   "usd_per_1k_usable": 2.36,
+   "usd_per_1k_range": [
+    1.72,
+    4.39
+   ]
+  },
+  {
+   "task": "categorize",
+   "engine": "agy",
+   "n": 60,
+   "usable": 36,
+   "usable_share": 0.6,
+   "usable_ci": [
+    0.474,
+    0.714
+   ],
+   "points_per_item": 0.000019919251402219196,
+   "basis": "milo week 0.120 pts over 240 requests; 0.04 req/item, 363 tok/item",
+   "usable_per_week": 3012161,
+   "usable_per_week_range": [
+    1233485,
+    4135240
+   ],
+   "usd_per_1k_usable": 0.02,
+   "usd_per_1k_range": [
+    0.01,
+    0.04
+   ]
+  },
+  {
+   "task": "categorize",
+   "engine": "haiku",
+   "n": 60,
+   "usable": 44,
+   "usable_share": 0.733,
+   "usable_ci": [
+    0.61,
+    0.829
+   ],
+   "points_per_item": 0.000012650100390909828,
+   "basis": "list $0.0003/item",
+   "usable_per_week": 5797055,
+   "usable_per_week_range": [
+    3105877,
+    7860887
+   ],
+   "usd_per_1k_usable": 0.01,
+   "usd_per_1k_range": [
+    0.01,
+    0.01
+   ]
+  },
+  {
+   "task": "categorize",
+   "engine": "sonnet",
+   "n": 60,
+   "usable": 44,
+   "usable_share": 0.733,
+   "usable_ci": [
+    0.61,
+    0.829
+   ],
+   "points_per_item": 0.00011876306422460552,
+   "basis": "list $0.0025/item",
+   "usable_per_week": 617476,
+   "usable_per_week_range": [
+    330824,
+    837306
+   ],
+   "usd_per_1k_usable": 0.07,
+   "usd_per_1k_range": [
+    0.06,
+    0.14
+   ]
+  },
+  {
+   "task": "categorize",
+   "engine": "opus",
+   "n": 60,
+   "usable": 35,
+   "usable_share": 0.583,
+   "usable_ci": [
+    0.457,
+    0.699
+   ],
+   "points_per_item": 0.0002573023588241002,
+   "basis": "list $0.0054/item",
+   "usable_per_week": 226711,
+   "usable_per_week_range": [
+    114485,
+    326165
+   ],
+   "usd_per_1k_usable": 0.2,
+   "usd_per_1k_range": [
+    0.14,
+    0.4
+   ]
+  },
+  {
+   "task": "summary",
+   "engine": "agy",
+   "n": 15,
+   "usable": 13,
+   "usable_share": 0.867,
+   "usable_ci": [
+    0.621,
+    0.963
+   ],
+   "points_per_item": 0.0004979812850554796,
+   "basis": "milo week 0.120 pts over 240 requests; 1.00 req/item, 20131 tok/item",
+   "usable_per_week": 174036,
+   "usable_per_week_range": [
+    64706,
+    193308
+   ],
+   "usd_per_1k_usable": 0.27,
+   "usd_per_1k_range": [
+    0.24,
+    0.71
+   ]
+  },
+  {
+   "task": "summary",
+   "engine": "haiku",
+   "n": 15,
+   "usable": 11,
+   "usable_share": 0.733,
+   "usable_ci": [
+    0.48,
+    0.891
+   ],
+   "points_per_item": 0.0004448696770555291,
+   "basis": "list $0.0093/item",
+   "usable_per_week": 164842,
+   "usable_per_week_range": [
+    69577,
+    240347
+   ],
+   "usd_per_1k_usable": 0.28,
+   "usd_per_1k_range": [
+    0.19,
+    0.66
+   ]
+  },
+  {
+   "task": "summary",
+   "engine": "sonnet",
+   "n": 15,
+   "usable": 13,
+   "usable_share": 0.867,
+   "usable_ci": [
+    0.621,
+    0.963
+   ],
+   "points_per_item": 0.006088566304408539,
+   "basis": "list $0.1267/item",
+   "usable_per_week": 14234,
+   "usable_per_week_range": [
+    6572,
+    18973
+   ],
+   "usd_per_1k_usable": 3.24,
+   "usd_per_1k_range": [
+    2.43,
+    7.02
+   ]
+  },
+  {
+   "task": "translation:Pali",
+   "engine": "agy",
+   "n": 10,
+   "usable": 5,
+   "usable_share": 0.5,
+   "usable_ci": [
+    0.237,
+    0.763
+   ],
+   "points_per_item": 0.0004979812850554796,
+   "basis": "milo week 0.120 pts over 240 requests; 1.00 req/item, 7072 tok/item",
+   "usable_per_week": 100405,
+   "usable_per_week_range": [
+    24645,
+    226733
+   ],
+   "usd_per_1k_usable": 0.46,
+   "usd_per_1k_range": [
+    0.2,
+    1.87
+   ]
+  },
+  {
+   "task": "translation:Pali",
+   "engine": "haiku",
+   "n": 10,
+   "usable": 4,
+   "usable_share": 0.4,
+   "usable_ci": [
+    0.168,
+    0.687
+   ],
+   "points_per_item": 0.00013376825189426108,
+   "basis": "list $0.0028/item",
+   "usable_per_week": 299025,
+   "usable_per_week_range": [
+    80989,
+    616586
+   ],
+   "usd_per_1k_usable": 0.15,
+   "usd_per_1k_range": [
+    0.07,
+    0.57
+   ]
+  },
+  {
+   "task": "translation:Pali",
+   "engine": "sonnet",
+   "n": 10,
+   "usable": 7,
+   "usable_share": 0.7,
+   "usable_ci": [
+    0.397,
+    0.892
+   ],
+   "points_per_item": 0.0017148938926377247,
+   "basis": "list $0.0357/item",
+   "usable_per_week": 40819,
+   "usable_per_week_range": [
+    14904,
+    62433
+   ],
+   "usd_per_1k_usable": 1.13,
+   "usd_per_1k_range": [
+    0.74,
+    3.1
+   ]
+  },
+  {
+   "task": "translation:Pali",
+   "engine": "opus",
+   "n": 10,
+   "usable": 5,
+   "usable_share": 0.5,
+   "usable_ci": [
+    0.237,
+    0.763
+   ],
+   "points_per_item": 0.003509158531338386,
+   "basis": "list $0.0730/item",
+   "usable_per_week": 14248,
+   "usable_per_week_range": [
+    4343,
+    26106
+   ],
+   "usd_per_1k_usable": 3.24,
+   "usd_per_1k_range": [
+    1.77,
+    10.63
+   ]
+  },
+  {
+   "task": "translation:French",
+   "engine": "agy",
+   "n": 10,
+   "usable": 9,
+   "usable_share": 0.9,
+   "usable_ci": [
+    0.596,
+    0.982
+   ],
+   "points_per_item": 0.0004979812850554796,
+   "basis": "milo week 0.120 pts over 240 requests; 1.00 req/item, 7072 tok/item",
+   "usable_per_week": 180730,
+   "usable_per_week_range": [
+    62067,
+    291691
+   ],
+   "usd_per_1k_usable": 0.26,
+   "usd_per_1k_range": [
+    0.16,
+    0.74
+   ]
+  },
+  {
+   "task": "translation:French",
+   "engine": "haiku",
+   "n": 10,
+   "usable": 7,
+   "usable_share": 0.7,
+   "usable_ci": [
+    0.397,
+    0.892
+   ],
+   "points_per_item": 0.00013376825189426108,
+   "basis": "list $0.0028/item",
+   "usable_per_week": 523293,
+   "usable_per_week_range": [
+    191074,
+    800379
+   ],
+   "usd_per_1k_usable": 0.09,
+   "usd_per_1k_range": [
+    0.06,
+    0.24
+   ]
+  },
+  {
+   "task": "translation:French",
+   "engine": "sonnet",
+   "n": 10,
+   "usable": 9,
+   "usable_share": 0.9,
+   "usable_ci": [
+    0.596,
+    0.982
+   ],
+   "points_per_item": 0.0017148938926377247,
+   "basis": "list $0.0357/item",
+   "usable_per_week": 52481,
+   "usable_per_week_range": [
+    22382,
+    68724
+   ],
+   "usd_per_1k_usable": 0.88,
+   "usd_per_1k_range": [
+    0.67,
+    2.06
+   ]
+  },
+  {
+   "task": "translation:French",
+   "engine": "opus",
+   "n": 10,
+   "usable": 10,
+   "usable_share": 1,
+   "usable_ci": [
+    0.722,
+    1
+   ],
+   "points_per_item": 0.003509158531338386,
+   "basis": "list $0.0730/item",
+   "usable_per_week": 28497,
+   "usable_per_week_range": [
+    13262,
+    34196
+   ],
+   "usd_per_1k_usable": 1.62,
+   "usd_per_1k_range": [
+    1.35,
+    3.48
+   ]
+  },
+  {
+   "task": "translation:German",
+   "engine": "agy",
+   "n": 15,
+   "usable": 10,
+   "usable_share": 0.667,
+   "usable_ci": [
+    0.417,
+    0.848
+   ],
+   "points_per_item": 0.0004979812850554796,
+   "basis": "milo week 0.120 pts over 240 requests; 1.00 req/item, 7072 tok/item",
+   "usable_per_week": 133874,
+   "usable_per_week_range": [
+    43451,
+    251927
+   ],
+   "usd_per_1k_usable": 0.34,
+   "usd_per_1k_range": [
+    0.18,
+    1.06
+   ]
+  },
+  {
+   "task": "translation:German",
+   "engine": "haiku",
+   "n": 15,
+   "usable": 6,
+   "usable_share": 0.4,
+   "usable_ci": [
+    0.198,
+    0.643
+   ],
+   "points_per_item": 0.00013376825189426108,
+   "basis": "list $0.0028/item",
+   "usable_per_week": 299025,
+   "usable_per_week_range": [
+    95467,
+    576402
+   ],
+   "usd_per_1k_usable": 0.15,
+   "usd_per_1k_range": [
+    0.08,
+    0.48
+   ]
+  },
+  {
+   "task": "translation:German",
+   "engine": "sonnet",
+   "n": 15,
+   "usable": 12,
+   "usable_share": 0.8,
+   "usable_ci": [
+    0.548,
+    0.93
+   ],
+   "points_per_item": 0.0017148938926377247,
+   "basis": "list $0.0357/item",
+   "usable_per_week": 46650,
+   "usable_per_week_range": [
+    20591,
+    65044
+   ],
+   "usd_per_1k_usable": 0.99,
+   "usd_per_1k_range": [
+    0.71,
+    2.24
+   ]
+  },
+  {
+   "task": "translation:German",
+   "engine": "opus",
+   "n": 15,
+   "usable": 14,
+   "usable_share": 0.933,
+   "usable_ci": [
+    0.702,
+    0.988
+   ],
+   "points_per_item": 0.003509158531338386,
+   "basis": "list $0.0730/item",
+   "usable_per_week": 26597,
+   "usable_per_week_range": [
+    12884,
+    33790
+   ],
+   "usd_per_1k_usable": 1.74,
+   "usd_per_1k_range": [
+    1.37,
+    3.58
+   ]
+  },
+  {
+   "task": "translation:Latin",
+   "engine": "agy",
+   "n": 15,
+   "usable": 9,
+   "usable_share": 0.6,
+   "usable_ci": [
+    0.357,
+    0.802
+   ],
+   "points_per_item": 0.0004979812850554796,
+   "basis": "milo week 0.120 pts over 240 requests; 1.00 req/item, 7072 tok/item",
+   "usable_per_week": 120486,
+   "usable_per_week_range": [
+    37236,
+    238122
+   ],
+   "usd_per_1k_usable": 0.38,
+   "usd_per_1k_range": [
+    0.19,
+    1.24
+   ]
+  },
+  {
+   "task": "translation:Latin",
+   "engine": "haiku",
+   "n": 15,
+   "usable": 4,
+   "usable_share": 0.267,
+   "usable_ci": [
+    0.109,
+    0.52
+   ],
+   "points_per_item": 0.00013376825189426108,
+   "basis": "list $0.0028/item",
+   "usable_per_week": 199350,
+   "usable_per_week_range": [
+    52478,
+    466038
+   ],
+   "usd_per_1k_usable": 0.23,
+   "usd_per_1k_range": [
+    0.1,
+    0.88
+   ]
+  },
+  {
+   "task": "translation:Latin",
+   "engine": "sonnet",
+   "n": 15,
+   "usable": 7,
+   "usable_share": 0.467,
+   "usable_ci": [
+    0.248,
+    0.699
+   ],
+   "points_per_item": 0.0017148938926377247,
+   "basis": "list $0.0357/item",
+   "usable_per_week": 27213,
+   "usable_per_week_range": [
+    9319,
+    48901
+   ],
+   "usd_per_1k_usable": 1.7,
+   "usd_per_1k_range": [
+    0.94,
+    4.95
+   ]
+  },
+  {
+   "task": "translation:Latin",
+   "engine": "opus",
+   "n": 15,
+   "usable": 13,
+   "usable_share": 0.867,
+   "usable_ci": [
+    0.621,
+    0.963
+   ],
+   "points_per_item": 0.003509158531338386,
+   "basis": "list $0.0730/item",
+   "usable_per_week": 24697,
+   "usable_per_week_range": [
+    11403,
+    32919
+   ],
+   "usd_per_1k_usable": 1.87,
+   "usd_per_1k_range": [
+    1.4,
+    4.05
+   ]
+  },
+  {
+   "task": "translation:Italian",
+   "engine": "agy",
+   "n": 10,
+   "usable": 10,
+   "usable_share": 1,
+   "usable_ci": [
+    0.722,
+    1
+   ],
+   "points_per_item": 0.0004979812850554796,
+   "basis": "milo week 0.120 pts over 240 requests; 1.00 req/item, 7072 tok/item",
+   "usable_per_week": 200811,
+   "usable_per_week_range": [
+    75256,
+    297000
+   ],
+   "usd_per_1k_usable": 0.23,
+   "usd_per_1k_range": [
+    0.16,
+    0.61
+   ]
+  },
+  {
+   "task": "translation:Italian",
+   "engine": "haiku",
+   "n": 10,
+   "usable": 5,
+   "usable_share": 0.5,
+   "usable_ci": [
+    0.237,
+    0.763
+   ],
+   "points_per_item": 0.00013376825189426108,
+   "basis": "list $0.0028/item",
+   "usable_per_week": 373781,
+   "usable_per_week_range": [
+    113934,
+    684836
+   ],
+   "usd_per_1k_usable": 0.12,
+   "usd_per_1k_range": [
+    0.07,
+    0.41
+   ]
+  },
+  {
+   "task": "translation:Italian",
+   "engine": "sonnet",
+   "n": 10,
+   "usable": 8,
+   "usable_share": 0.8,
+   "usable_ci": [
+    0.49,
+    0.943
+   ],
+   "points_per_item": 0.0017148938926377247,
+   "basis": "list $0.0357/item",
+   "usable_per_week": 46650,
+   "usable_per_week_range": [
+    18412,
+    66009
+   ],
+   "usd_per_1k_usable": 0.99,
+   "usd_per_1k_range": [
+    0.7,
+    2.51
+   ]
+  },
+  {
+   "task": "translation:Italian",
+   "engine": "opus",
+   "n": 10,
+   "usable": 9,
+   "usable_share": 0.9,
+   "usable_ci": [
+    0.596,
+    0.982
+   ],
+   "points_per_item": 0.003509158531338386,
+   "basis": "list $0.0730/item",
+   "usable_per_week": 25647,
+   "usable_per_week_range": [
+    10938,
+    33585
+   ],
+   "usd_per_1k_usable": 1.8,
+   "usd_per_1k_range": [
+    1.37,
+    4.22
+   ]
+  },
+  {
+   "task": "translation:Spanish",
+   "engine": "agy",
+   "n": 5,
+   "usable": 3,
+   "usable_share": 0.6,
+   "usable_ci": [
+    0.231,
+    0.882
+   ],
+   "points_per_item": 0.0004979812850554796,
+   "basis": "milo week 0.120 pts over 240 requests; 1.00 req/item, 7072 tok/item",
+   "usable_per_week": 120486,
+   "usable_per_week_range": [
+    24033,
+    262068
+   ],
+   "usd_per_1k_usable": 0.38,
+   "usd_per_1k_range": [
+    0.18,
+    1.92
+   ]
+  },
+  {
+   "task": "translation:Spanish",
+   "engine": "haiku",
+   "n": 5,
+   "usable": 2,
+   "usable_share": 0.4,
+   "usable_ci": [
+    0.118,
+    0.769
+   ],
+   "points_per_item": 0.00013376825189426108,
+   "basis": "list $0.0028/item",
+   "usable_per_week": 299025,
+   "usable_per_week_range": [
+    56641,
+    690101
+   ],
+   "usd_per_1k_usable": 0.15,
+   "usd_per_1k_range": [
+    0.07,
+    0.81
+   ]
+  },
+  {
+   "task": "translation:Spanish",
+   "engine": "sonnet",
+   "n": 5,
+   "usable": 3,
+   "usable_share": 0.6,
+   "usable_ci": [
+    0.231,
+    0.882
+   ],
+   "points_per_item": 0.0017148938926377247,
+   "basis": "list $0.0357/item",
+   "usable_per_week": 34988,
+   "usable_per_week_range": [
+    8667,
+    61745
+   ],
+   "usd_per_1k_usable": 1.32,
+   "usd_per_1k_range": [
+    0.75,
+    5.32
+   ]
+  },
+  {
+   "task": "translation:Spanish",
+   "engine": "opus",
+   "n": 5,
+   "usable": 3,
+   "usable_share": 0.6,
+   "usable_ci": [
+    0.231,
+    0.882
+   ],
+   "points_per_item": 0.003509158531338386,
+   "basis": "list $0.0730/item",
+   "usable_per_week": 17098,
+   "usable_per_week_range": [
+    4235,
+    30174
+   ],
+   "usd_per_1k_usable": 2.7,
+   "usd_per_1k_range": [
+    1.53,
+    10.9
+   ]
+  },
+  {
+   "task": "translation:Greek",
+   "engine": "agy",
+   "n": 5,
+   "usable": 3,
+   "usable_share": 0.6,
+   "usable_ci": [
+    0.231,
+    0.882
+   ],
+   "points_per_item": 0.0004979812850554796,
+   "basis": "milo week 0.120 pts over 240 requests; 1.00 req/item, 7072 tok/item",
+   "usable_per_week": 120486,
+   "usable_per_week_range": [
+    24033,
+    262068
+   ],
+   "usd_per_1k_usable": 0.38,
+   "usd_per_1k_range": [
+    0.18,
+    1.92
+   ]
+  },
+  {
+   "task": "translation:Greek",
+   "engine": "haiku",
+   "n": 5,
+   "usable": 0,
+   "usable_share": 0,
+   "usable_ci": [
+    0,
+    0.434
+   ],
+   "points_per_item": 0.00013376825189426108,
+   "basis": "list $0.0028/item",
+   "usable_per_week": 0,
+   "usable_per_week_range": [
+    0,
+    389771
+   ],
+   "usd_per_1k_usable": null,
+   "usd_per_1k_range": [
+    0.12,
+    null
+   ]
+  },
+  {
+   "task": "translation:Greek",
+   "engine": "sonnet",
+   "n": 5,
+   "usable": 3,
+   "usable_share": 0.6,
+   "usable_ci": [
+    0.231,
+    0.882
+   ],
+   "points_per_item": 0.0017148938926377247,
+   "basis": "list $0.0357/item",
+   "usable_per_week": 34988,
+   "usable_per_week_range": [
+    8667,
+    61745
+   ],
+   "usd_per_1k_usable": 1.32,
+   "usd_per_1k_range": [
+    0.75,
+    5.32
+   ]
+  },
+  {
+   "task": "translation:Greek",
+   "engine": "opus",
+   "n": 5,
+   "usable": 3,
+   "usable_share": 0.6,
+   "usable_ci": [
+    0.231,
+    0.882
+   ],
+   "points_per_item": 0.003509158531338386,
+   "basis": "list $0.0730/item",
+   "usable_per_week": 17098,
+   "usable_per_week_range": [
+    4235,
+    30174
+   ],
+   "usd_per_1k_usable": 2.7,
+   "usd_per_1k_range": [
+    1.53,
+    10.9
+   ]
+  }
+ ]
+}

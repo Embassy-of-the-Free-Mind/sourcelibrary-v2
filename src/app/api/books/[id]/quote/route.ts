@@ -7,19 +7,25 @@ import { getShortUrl, getRequestBaseUrl } from '@/lib/shortlinks';
 import { readerPageUrl } from '@/lib/slugify';
 import { findFacingPartner, facingTranslationNote, facingTranslationOf, hasPublishedFacingTranslation, type FacingPartner } from '@/lib/facing-translation';
 import { stripEditorialWrappers, stripEditorialWrapperBlocks } from '@/lib/strip-editorial-wrappers';
-import { resolveQuoteText, containsMarginalia, MARGINALIA_NOTE, EDITORIAL_NOTES_NOTE, type EditorialAnnotation, OCR_ORIGINAL_NOTE, ORIGINAL_LANGUAGE_NOTE, SOURCE_COLUMN_NOTE, type QuoteTextSource } from '@/lib/quote-text';
+import { resolveQuoteText, containsMarginalia, MARGINALIA_NOTE, EDITORIAL_NOTES_NOTE, type EditorialAnnotation, PAGE_MARKS_NOTE, type PageMark, OCR_ORIGINAL_NOTE, ORIGINAL_LANGUAGE_NOTE, SOURCE_COLUMN_NOTE, type QuoteTextSource } from '@/lib/quote-text';
 import { languageCode, toBcp47 } from '@/lib/language-normalize';
 import { romanizedForQuote } from '@/lib/romanization';
 import { CONTENT_LICENSE, type ContentLicense } from '@/lib/license-info';
 import { getPageImageUrl } from '@/lib/page-image-url';
+import { capQuoteForMeter } from '@/lib/free-preview';
+import { pageGateForRequest } from '@/lib/metered-gate';
+import { verifyCitationToken } from '@/lib/citation-token';
 import { isBot, isTrustedBot, botMaxPage } from '@/lib/bot-gate';
 import { logBotRead } from '@/lib/bot-reads';
 import { withApiAuth, type ApiIdentity } from '@/lib/api-auth';
 import { checkPageBudget, bulkBudgetExceededBody } from '@/lib/api-budget';
+import { keyOutOfScope, keyScopeRefusalBody } from '@/lib/api-limits';
 import { isBookReadable } from '@/lib/book-access';
+import { isReaderListedPage, isRepeatCapture } from '@/lib/reader-pages';
 import { languageApparatusFields } from '@/lib/edition-language';
 import { IMPRINT_PLACE_PROJECTION } from '@/lib/imprint';
 import { embeddedExtract, EMBEDDED_EXTRACT_NOTE, MAX_LOOKBACK, type EmbeddedExtract, type PageText } from '@/lib/announced-extract';
+import { USTC_CITATION_PROJECTION } from '@/lib/ustc-citation';
 
 /**
  * Projections for this route (#5184). Each is the complete field set its
@@ -37,9 +43,11 @@ import { embeddedExtract, EMBEDDED_EXTRACT_NOTE, MAX_LOOKBACK, type EmbeddedExtr
  * image_source twins), readerPageUrl (slug, id).
  */
 const QUOTE_BOOK_PROJECTION = {
-  _id: 0, id: 1, slug: 1, title: 1, display_title: 1, author: 1, published: 1,
+  _id: 0, id: 1, slug: 1, collections: 1, title: 1, display_title: 1, author: 1, published: 1,
   language: 1, original_language: 1, text_role: 1, text_role_source: 1, is_translation: 1,
   visible: 1, pages_count: 1, doi: 1, format: 1, publisher: 1, ustc_id: 1,
+  // generateCitations prints ustc_id only when its stored scope is `edition` (#1685).
+  ...USTC_CITATION_PROJECTION,
   // resolveQuoteText's English-original test (#7100).
   'translation_state.english_original': 1, facing_translation: 1,
   content_type: 1, resource_type: 1, field_provenance: 1,
@@ -59,17 +67,23 @@ const QUOTE_BOOK_PROJECTION = {
  * ?include_image=true: the image-field family below; citation: id, printed_page.
  */
 const QUOTE_PAGE_PROJECTION = {
-  _id: 0, id: 1, page_number: 1, printed_page: 1, page_type: 1,
+  _id: 0, id: 1, book_id: 1, seo_indexable: 1, page_number: 1, printed_page: 1, page_type: 1, repeat_of: 1,
   'ocr.data': 1, 'translation.data': 1, translations: 1, translation_es: 1, transliteration: 1,
   photo: 1, photo_original: 1, archived_photo: 1, display_photo: 1, cropped_photo: 1, enhanced_photo: 1,
   thumbnail: 1, thumbnail_blob: 1, image_thumb: 1, crop: 1, split_from_spread: 1,
 } as const;
 
-/** Neighbours go through resolveQuoteText only. */
+/** Neighbours go through resolveQuoteText, and through the citation for id and printed_page. */
 const QUOTE_CONTEXT_PAGE_PROJECTION = {
-  _id: 0, id: 1, page_number: 1,
+  _id: 0, id: 1, page_number: 1, printed_page: 1, seo_indexable: 1,
   'ocr.data': 1, 'translation.data': 1, translations: 1, translation_es: 1,
 } as const;
+
+/**
+ * How far either side of the cited page the context looks for the next leaf the
+ * reader lists. A repeated spread is two scans; six covers three in a row.
+ */
+const CONTEXT_NEIGHBOUR_SPAN = 6;
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -120,6 +134,9 @@ interface QuoteResponse {
     /** The translator model's own commentary, taken out of the quotable text (#8567). */
     editorial_notes?: EditorialAnnotation[];
     editorial_notes_note?: string;
+    /** What stands on the leaf beside the running text, taken out of the quotable text (v3#594). */
+    page_marks?: PageMark[];
+    page_marks_note?: string;
     /**
      * ISO code of the language the quoted text is IN — always present, so a
      * caller branches on it rather than assuming English (#4095).
@@ -180,7 +197,27 @@ interface QuoteResponse {
   context?: {
     previous_page?: string;
     next_page?: string;
+    previous_page_citation?: ContextPageCitation;
+    next_page_citation?: ContextPageCitation;
   };
+}
+
+/**
+ * How to cite a neighbour page served as context (#569). Without it a sentence
+ * that runs over the page break could be read whole but only half cited: the
+ * second half had no link and no page number until another quote call.
+ * The strings are the ones a quote call on that page would return.
+ */
+interface ContextPageCitation {
+  /** Scan index: the number a quote call takes. */
+  page: number;
+  printed_page?: string;
+  locator: string;
+  inline: string;
+  short_url: string;
+  url: string;
+  /** Whose words the neighbour's text is, as on a quote: `translation`, `ocr_original` or `source_column`. */
+  text_source: string;
 }
 
 // GET /api/books/[id]/quote?page=N - Get a quote from a specific page
@@ -240,11 +277,22 @@ export const GET = withApiAuth(async (request: NextRequest, context: RouteContex
       return NextResponse.json({ error: 'Book not found' }, { status: 404 });
     }
 
-    // Bot page gating: only allow quotes from the first 20% of pages
+    // A key limited to some collections quotes only their books (#828).
+    if (keyOutOfScope(identity, book as { collections?: unknown })) {
+      return NextResponse.json(
+        keyScopeRefusalBody(identity, `https://sourcelibrary.org/book/${encodeURIComponent(book.slug || book.id)}`),
+        { status: 403, headers: { 'Cache-Control': 'private, no-store' } },
+      );
+    }
+
+    // Bot page gating: only allow quotes from the free sample (freeMaxPage: 20%, at most 10 pages)
     const resolvedBookId = book.id;
+    // The last page an untrusted crawler may be served as CONTEXT: one past its quote limit, as before #569.
+    let botContextLimit: number | undefined;
     if (isBot(request)) {
       const trusted = await isTrustedBot(request);
       const maxPage = trusted ? undefined : botMaxPage(book.pages_count || 0);
+      if (maxPage !== undefined) botContextLimit = maxPage + 1;
       const clamped = maxPage !== undefined && pageNumber > maxPage;
       logBotRead(request, { route: 'quote', book: resolvedBookId, trusted, pageFrom: pageNumber, maxPage, clamped });
       if (clamped) {
@@ -364,12 +412,16 @@ export const GET = withApiAuth(async (request: NextRequest, context: RouteContex
         // Checked on the served text AND the OCR original: a translation often
         // renders the note without the mark-up, so the transcription is the
         // authority on whether the leaf carries one (#4362).
-        ...(containsMarginalia(quotable.text) || containsMarginalia(page.ocr?.data || '')
+        ...(quotable.pageMarks?.some((m) => m.kind === 'margin') || containsMarginalia(quotable.text) || containsMarginalia(page.ocr?.data || '')
           ? { contains_marginalia: true, marginalia_note: MARGINALIA_NOTE }
           : {}),
         // The translator model's commentary, moved out of the quotable text (#8567).
         ...(quotable.editorial?.length
           ? { editorial_notes: quotable.editorial, editorial_notes_note: EDITORIAL_NOTES_NOTE }
+          : {}),
+        // Marginal notes, running heads, page numbers and the like, listed beside the text (v3#594).
+        ...(quotable.pageMarks?.length
+          ? { page_marks: quotable.pageMarks, page_marks_note: PAGE_MARKS_NOTE }
           : {}),
         page: pageNumber,
         ...(citation.printed_page ? { printed_page: citation.printed_page } : {}),
@@ -396,7 +448,11 @@ export const GET = withApiAuth(async (request: NextRequest, context: RouteContex
 
     // Include original text if requested
     if (includeOriginal && page.ocr?.data) {
-      response.quote.original = stripEditorialWrappers(page.ocr.data).trim();
+      // Where the transcription IS the quotable text it is served as running words, like a
+      // translation, with its marks in page_marks. Beside a translation it keeps its mark-up.
+      response.quote.original = quotable.source === 'ocr_original'
+        ? quotable.text
+        : stripEditorialWrappers(page.ocr.data).trim();
       // …and, for non-Latin scripts, its romanization — the third layer of the
       // citation (#3828). Rides the same flag as `original`: it is a reading of
       // the original, so a caller that asked for translation only should not
@@ -433,16 +489,52 @@ export const GET = withApiAuth(async (request: NextRequest, context: RouteContex
 
     // Include context (adjacent pages) if requested
     if (includeContext) {
-      const [prevPage, nextPage] = await Promise.all([
-        db.collection('pages').findOne(
-          { book_id: resolvedBookId, page_number: pageNumber - 1 },
-          { projection: QUOTE_CONTEXT_PAGE_PROJECTION },
-        ),
-        db.collection('pages').findOne(
-          { book_id: resolvedBookId, page_number: pageNumber + 1 },
-          { projection: QUOTE_CONTEXT_PAGE_PROJECTION },
-        ),
-      ]);
+      // The neighbours are the leaves a READER turns to, not scan N-1 and N+1.
+      // A book can hold a second capture of a spread (`repeat_of`, #5056) or a
+      // digitizer's insert between two leaves, and the reader's list leaves
+      // those out. On Kepler's Harmonices mundi scans 331-332 are a second
+      // capture of 329-330, so "the next page" of scan 330 (printed 203) was
+      // served as a repeat of printed 202, and a sentence joined across that
+      // break was not Kepler's (#569). A cited page that is itself a repeat
+      // keeps its neighbours in the capture order.
+      let prevNumber: number | undefined = pageNumber - 1;
+      let nextNumber: number | undefined = pageNumber + 1;
+      if (!isRepeatCapture(page)) {
+        try {
+          const around = await db.collection('pages')
+            .find(
+              { book_id: resolvedBookId, page_number: { $gte: pageNumber - CONTEXT_NEIGHBOUR_SPAN, $lte: pageNumber + CONTEXT_NEIGHBOUR_SPAN } },
+              { projection: { _id: 0, page_number: 1, page_type: 1, repeat_of: 1 }, maxTimeMS: 3000 },
+            )
+            .toArray();
+          const listed = around.filter(isReaderListedPage).map((p) => p.page_number as number).sort((a, b) => a - b);
+          // Undefined when no listed leaf lies inside the span: no context on that side.
+          prevNumber = listed.filter((n) => n < pageNumber).pop();
+          nextNumber = listed.find((n) => n > pageNumber);
+        } catch (err) {
+          // The quote itself is in hand: a slow lookup costs the skip, not the answer.
+          // Scan N-1 and N+1 stand, and each context page's citation says which page it is.
+          console.error('quote context neighbour lookup failed:', err);
+        }
+      }
+      // Skipping repeats must not carry a crawler further into the book than it could already read.
+      if (botContextLimit !== undefined && nextNumber !== undefined && nextNumber > botContextLimit) nextNumber = undefined;
+      const contextPage = (n: number | undefined) => (n === undefined
+        ? null
+        : db.collection('pages').findOne({ book_id: resolvedBookId, page_number: n }, { projection: QUOTE_CONTEXT_PAGE_PROJECTION }));
+      const [prevPage, nextPage] = await Promise.all([contextPage(prevNumber), contextPage(nextNumber)]);
+      // Metered reader (#4357): the last free page must not hand over the first gated one as its
+      // "next page". A neighbour the caller could not read on its own is left out. The cited page's
+      // own gate is applied below; this covers the case where the cited page is free.
+      const gateNeighbour = async (p: unknown) => {
+        const pg = p as Page | null;
+        if (!pg) return null;
+        const gated = await pageGateForRequest(db, request, {
+          book_id: resolvedBookId, page_number: pg.page_number, seo_indexable: (pg as { seo_indexable?: boolean }).seo_indexable,
+        });
+        return gated ? null : pg;
+      };
+      const [prevOpen, nextOpen] = await Promise.all([gateNeighbour(prevPage), gateNeighbour(nextPage)]);
 
       // Same resolution as the cited page: on an English-original book the
       // neighbours have no translation either, and context exists precisely so a
@@ -452,14 +544,52 @@ export const GET = withApiAuth(async (request: NextRequest, context: RouteContex
       // Context exists so a sentence running across a leaf break can be quoted
       // whole — it must therefore be in the SAME language as the quote, or the
       // two halves cannot be joined.
-      const neighbour = (p: unknown) => {
+      const baseUrl = getRequestBaseUrl(request.headers);
+      const neighbour = (p: unknown): { text?: string; citation?: ContextPageCitation } => {
         const pg = p as Page | null;
-        return pg ? resolveQuoteText(pg, resolvedBookId, quotable.lang, { book })?.text : undefined;
+        const resolved = pg ? resolveQuoteText(pg, resolvedBookId, quotable.lang, { book }) : null;
+        if (!pg || !resolved?.text) return {};
+        // Same arguments as the cited page's own citation above, for this page.
+        const transcription = resolved.source === 'ocr_original';
+        const c = generateCitations(book, pg.page_number, resolvedBookId, pg.id, baseUrl, currentEdition, transcription ? undefined : resolved.lang, pg.printed_page, { transcription });
+        return {
+          text: resolved.text,
+          citation: {
+            page: pg.page_number,
+            ...(c.printed_page ? { printed_page: c.printed_page } : {}),
+            locator: c.locator,
+            inline: c.inline,
+            short_url: c.short_url,
+            url: c.url,
+            text_source: resolved.source,
+          },
+        };
       };
+      const prev = neighbour(prevOpen);
+      const next = neighbour(nextOpen);
       response.context = {
-        previous_page: neighbour(prevPage),
-        next_page: neighbour(nextPage),
+        previous_page: prev.text,
+        next_page: next.text,
+        ...(prev.citation ? { previous_page_citation: prev.citation } : {}),
+        ...(next.citation ? { next_page_citation: next.citation } : {}),
       };
+    }
+
+    // Metered reader (#4357): a signed-out, non-proven-assistant caller past the free
+    // sample gets a capped excerpt plus the citation, never the page. Exempt: a valid
+    // ?cite= token for THIS page (from a /q/ shortlink), sessions, cron, trusted bots
+    // (pageGateForRequest's ladder). Tenant reading rooms use the /api/[tenant]/ twin.
+    // No-op unless METERED_READER=1. Search snippets stay open elsewhere (discovery).
+    const gate = await pageGateForRequest(
+      db, request,
+      { book_id: resolvedBookId, page_number: pageNumber, seo_indexable: page.seo_indexable },
+      { exempt: verifyCitationToken(page.id, searchParams.get('cite')) },
+    );
+    if (gate) {
+      return NextResponse.json(
+        capQuoteForMeter(response as unknown as { quote: Record<string, unknown> } & Record<string, unknown>, gate),
+        { headers: { 'Cache-Control': 'private, no-store' } },
+      );
     }
 
     return NextResponse.json(response, { headers: { 'X-Pages-Served': '1' } });

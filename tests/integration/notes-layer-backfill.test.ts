@@ -4,13 +4,17 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { getTestDb, cleanDb } from '../setup';
+import { getTestDb, cleanDb, usePrivateMongod } from '../setup';
 import { processBatch, newTotals, fullIds, runScan, readCheckpoint, writeCheckpoint, EXIT_INTERLOCK } from '../../scripts/maintenance/notes-layer-backfill-5942/backfill.mjs';
 import { beat } from '../../scripts/lib/sweep-heartbeat.mjs';
 import { undoRun } from '../../scripts/maintenance/notes-layer-backfill-5942/undo.mjs';
 import { rewritePage } from '../../scripts/maintenance/notes-layer-backfill-5942/rewrite-stale.mjs';
 import { getTranslationText, translationTextIsCurrent, translationLayers, writePageAnnotations, getPageAnnotations, PARSER_VERSION } from '../../scripts/lib/translation-text.mjs';
 import { splitAnnotations } from '../../scripts/lib/annotation-layer.mjs';
+
+// The CLI test below spawns backfill.mjs, which opens `bookstore` by name and ends with dropDatabase(): on the
+// run's shared mongod that database would be every such file's at once (#580).
+usePrivateMongod();
 
 // #5942 failure modes that need a real database: a page edited between read and write, withheld
 // and empty pages, a writer that forgets the new fields, and undo byte for byte.

@@ -1,0 +1,23 @@
+<scan-quality>good</scan-quality>
+<language>Literary Chinese (hanmun)</language>
+<script>printed</script>
+<page-type>text</page-type>
+<warning>Partial characters at the left edge belong to the facing leaf and fold strip and are not transcribed. Character after 用 in column 5 reads as 車 in the image (expected 事); transcribed as printed.</warning>
+
+### 象外句
+
+唐僧多佳句其琢句法比物以意而不指言一物謂之
+象外句如無可上人詩曰聽雨寒更盡開門落葉深是
+落葉比雨聲也又曰微陽下喬木遠燒入秋山是微陽
+比遠燒也用車琢句妙在言其用而不言其名耳<gloss><unclear>冷</unclear>齋</gloss>
+
+### 折句
+
+六一居士詩云靜愛竹時來野寺獨尋春偶過溪橋俗
+謂之折句盧贊元雪詩云想行客過梅橋滑免老農憂
+麥壠乾效此格也余亦嘗云鸚鵡杯且酌清濁麒麟閣
+懶畫丹青<gloss>漁隱</gloss>
+
+### 佳句
+
+<vocab>象外句, 折句, 佳句, 琢句, 無可上人, 六一居士, 盧贊元, 冷齋, 漁隱, 鸚鵡杯, 麒麟閣</vocab>

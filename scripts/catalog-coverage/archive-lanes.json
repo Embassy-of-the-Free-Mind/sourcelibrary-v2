@@ -12,8 +12,13 @@
     "`rate` is LOWER-ONLY (capDomainLimit): a lane takes a share of a host's polite rate, never more.",
     "Hosts other archivers also reach (archive-ocr on main reaches SBB, Gottingen, NB, Vatican,",
     "Heidelberg) get 1/s or less here so the two together stay near the host's existing rate.",
-    "`box: mac` lanes are listed for completeness and started by nothing on the boxes."
+    "`box: mac` lanes are listed for completeness and started by nothing on the boxes.",
+    "",
+    "`live_only: true` (#58, Derek 2026-11-21): every lane gets --live-only and copies only books readers",
+    "can open (visible). Held books wait until they are published; R2 approval for that scope is in",
+    "scripts/lib/r2-storage-ceiling.json. Set it to false to let lanes draw held books again."
   ],
+  "live_only": true,
   "box_page_budget": {
     "main": 4,
     "l7a": 12,

@@ -10,6 +10,9 @@ import path from 'path';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — plain-JS module
 import { REREAD_LANE, CORRECT_LANE, CORRECT_MODEL, LITE_MODELS, parseRereadPerCall, rereadRoute, rereadMode, rereadReadArgs, rereadApplyArgs, correctablePageMatch, liveReaderBooks } from '../../scripts/batch/cli-ocr-lane.mjs';
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore — plain-JS module
+import { AGY_ROUTE } from '../../scripts/lib/agy-bulk-model.mjs';
 
 const SKIP = ['blank', 'plate'];
 const now = Date.parse('2026-11-01T12:00:00Z');
@@ -44,8 +47,10 @@ describe('--reread-per-call (#7853)', () => {
     for (const bad of ['0', '5', '2.5', 'x']) expect(() => parseRereadPerCall(bad)).toThrow(/1 to 4/);
   });
   it('names the router route it serves', () => {
-    expect(rereadRoute(4)).toBe('agy-flash-low@4-read');
-    expect(rereadRoute(1)).toBe('agy-flash-low-read');
+    // the stage names the model that runs (v3 #1472): Hydrogen low since 2026-12-01, flash-low's id for a flash-low run
+    expect(rereadRoute(4)).toBe(`${AGY_ROUTE}@4-read`);
+    expect(rereadRoute(4, 'gemini-3.8-flash-low')).toBe('agy-flash-low@4-read');
+    expect(rereadRoute(1)).toBe(`${AGY_ROUTE}-read`);
   });
   it('runs on the Gemini floor only: no Claude fallback when the pool is empty', () => {
     expect(rereadMode({ buckets: b(0.9), now })).toMatchObject({ mode: 'reread', model: CORRECT_MODEL, lane: REREAD_LANE });

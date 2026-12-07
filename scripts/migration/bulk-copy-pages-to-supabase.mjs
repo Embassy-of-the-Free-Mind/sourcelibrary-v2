@@ -19,7 +19,7 @@
  */
 
 import { MongoClient } from 'mongodb';
-import pg from 'pg';
+import { newPgPool } from '../lib/pg-client.mjs';
 
 const MONGODB_URI = process.env.MONGODB_URI;
 const SUPABASE_DB_URL = process.env.SUPABASE_DB_URL;
@@ -115,7 +115,7 @@ let pgPool = null;
 
 function getPgPool() {
   if (!pgPool) {
-    pgPool = new pg.Pool({ connectionString: SUPABASE_DB_URL, max: 4 });
+    pgPool = newPgPool({ connectionString: SUPABASE_DB_URL, max: 4 });
   }
   return pgPool;
 }

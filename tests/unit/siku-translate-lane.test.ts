@@ -185,17 +185,20 @@ describe('siku lane: the spot check is recorded (#8069)', () => {
     fs.writeFileSync(path.join(dir, 'c0', 'items.json'), JSON.stringify([{ page_id: 'p1', ocr: 'a', english: 'b' }, { page_id: 'p2', ocr: 'c', english: 'd' }]));
     fs.writeFileSync(path.join(dir, 'c0', 'transcript.jsonl'), '{"model":"claude-opus-5-5"}');
     const touched = new Set<string>();
+    const written = new Set<string>();
     const inserted: Record<string, any>[] = [];
     const db = { collection: (c: string) => { touched.add(c); return {
-      find: () => ({ toArray: async () => [{ id: 'p1', book_id: 'b1', page_number: 4, ocr: { data: 'a', model: 'm' }, translation: { data: 'b', model: 'm' } }] }),
+      find: () => ({ toArray: async () => (c === 'books' ? [] : [{ id: 'p1', book_id: 'b1', page_number: 4, ocr: { data: 'a', model: 'm' }, translation: { data: 'b', model: 'm' } }]) }),
       findOne: async () => ({ visible: true, pages_count: 9 }),
-      insertOne: async (r: Record<string, any>) => { inserted.push(r); },
+      insertOne: async (r: Record<string, any>) => { written.add(c); inserted.push(r); },
     }; } };
     const r = await recordSpot(db, dir, { evidence: 'scripts/eval/results/x.json', exposure: 'unrecorded' });
     expect(r).toMatchObject({ inserted: 1, failed: [] });
     expect(inserted[0]).toMatchObject({ method_id: SPOT_METHOD, run_id: 'siku-translate-5600-20261030T1404', pages_read: [4], reader: { model: 'claude-opus-5-5', image_opened: true },
       frame: { selection: 'random', pages_drawn: 2, verdicts_kept: 1 }, exposure: [{ page_number: 4, exposure: 'unrecorded' }] });
     expect(inserted[0].checked_at.toISOString()).toBe('2026-10-30T14:04:00.000Z');
-    expect([...touched].sort()).toEqual(['book_checks', 'pages']);
+    // Reads pages and books (the image provider for frame.page_provenance, #581); writes only book_checks.
+    expect([...touched].sort()).toEqual(['book_checks', 'books', 'pages']);
+    expect([...written]).toEqual(['book_checks']);
   });
 });

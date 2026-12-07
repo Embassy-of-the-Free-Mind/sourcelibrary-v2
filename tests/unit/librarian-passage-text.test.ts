@@ -42,7 +42,11 @@ describe('passageText', () => {
   });
 
   it('falls back to the lane text when Mongo had nothing quotable', () => {
-    expect(passageText({ ...hit, text: '<note>Furnace for distillation</note> F. VI.' }, new Map())).toBe('Furnace for distillation F. VI.');
+    expect(passageText({ ...hit, text: '<margin>Furnace for distillation</margin> F. VI.' }, new Map())).toBe('Furnace for distillation F. VI.');
+  });
+
+  it('a <note> in the lane text is the translator\'s gloss, not the page: it is dropped (#594)', () => {
+    expect(passageText({ ...hit, text: '<note>Furnace for distillation</note> F. VI.' }, new Map())).toBe('F. VI.');
   });
 
   it('returns empty when neither side has words, so the caller can drop the hit', () => {

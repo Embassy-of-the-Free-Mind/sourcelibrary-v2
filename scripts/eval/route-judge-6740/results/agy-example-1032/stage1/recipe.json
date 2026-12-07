@@ -1,0 +1,24 @@
+{
+  "question": "prompt",
+  "issue": 1032,
+  "stage": "ocr",
+  "languages": ["la"],
+  "baseline": "B",
+  "arms": ["B", "F", "F2", "G", "C"],
+  "arm_notes": {
+    "B": "agy gemini-3.8-flash-low, live OCR prompt 19.3 (#1004's kept read)",
+    "F": "agy, live prompt + the whole checked transcription of p.5 appended as a worked example",
+    "F2": "agy, live prompt + ~460-word excerpt of p.5 placed before the rules, END OF EXAMPLE line, x/r numeral rule",
+    "G": "agy, as F + the p.5 scan as a second image (eval-only cli-ocr --example-image)",
+    "C": "Opus 5.5, live prompt (#1004's kept read)"
+  },
+  "batch": { "pages_per_call": 1, "tested": null, "judge_arms_per_call": 5 },
+  "noise_floor": { "repeat_kind": "repeat", "from": "#1004 step 2 judge (3-arm call) on the same B and C reads: 24 repeat rows" },
+  "feeds": "route",
+  "router_evidence": "none — no glossed sub-cell exists in rules.json (#1005); this is a within-book prompt test, not a cell draw",
+  "accept_rule": "main text and commentary present, no loop, invented + wrong numbers <= 9 (1.5 x Opus's #1004 rate)",
+  "waive": {
+    "R1": "the question is within one book (the Speculum, the only book with a checked example page and an answer key); 12 pages of one book, by design of #1032",
+    "R3": "the brief reuses #1004's judge unchanged (all arms in one call); its flags were checked against the scan by eye on p.52 in #1004 and again here (3 per arm, 15/15 printed as the judge says)"
+  }
+}

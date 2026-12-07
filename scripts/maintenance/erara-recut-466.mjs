@@ -32,7 +32,8 @@
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { MongoClient } from 'mongodb';
-import { imageSetVerdict, IMAGE_SET_PAGE_PROJECTION } from '../lib/image-set-gate.mjs';
+import { imageSetVerdict, imageSetWaitReason, IMAGE_SET_PAGE_PROJECTION } from '../lib/image-set-gate.mjs';
+import { fetchMindingErara, eraraStop } from '../lib/erara-fetch.mjs';
 import { hashBuffer } from '../lib/page-alignment.mjs';
 import { unreadRecutRefusal, coverAfterRecut, BOOK_IMAGE_DERIVED_UNSET } from '../lib/erara-recut-plan.mjs';
 import { buildCoverUpdate } from '../lib/cover-write.mjs';
@@ -69,7 +70,7 @@ const loadPages = (bookId) => db.collection('pages').find({ book_id: bookId }).s
 // book comes back aligned.
 if (args.includes('--verify')) {
   const bust = (u) => (u.startsWith('https://images.sourcelibrary.org/') ? `${u}${u.includes('?') ? '&' : '?'}_v=${Date.now()}` : u);
-  const hashUrl = async (u) => { const r = await fetch(bust(u), { signal: AbortSignal.timeout(45_000) }); if (!r.ok) throw new Error(`http ${r.status}`); return hashBuffer(Buffer.from(await r.arrayBuffer())); };
+  const hashUrl = async (u) => { const r = await fetchMindingErara(bust(u), { signal: AbortSignal.timeout(45_000) }, { caller: 'erara-recut-466 --verify' }); if (!r.ok) throw new Error(`http ${r.status}`); return hashBuffer(Buffer.from(await r.arrayBuffer())); };
   let bad = 0;
   for (const id of ids) {
     const pages = await db.collection('pages').find({ book_id: id }, { projection: IMAGE_SET_PAGE_PROJECTION }).toArray();
@@ -86,6 +87,10 @@ let n = 0, stopped = false;
 for (const id of ids) {
   if (n >= LIMIT) break;
   if (done.has(id)) continue;
+  // Every e-rara request goes through scripts/lib/erara-fetch.mjs (v3#466). Its stop latches on two 403/429 in a row;
+  // then no further book is started (the child repair stops at its next book too).
+  const stop = eraraStop();
+  if (stop) { console.log(`STOP: e-rara stop latched at ${stop.at} (until ${stop.until}): ${stop.answers?.map((a) => a.status).join(', ')}. Clear: ${stop.clear ?? `rm ${stop.file}`}`); stopped = true; break; }
   n++;
   const book = await db.collection('books').findOne({ id }, { projection: BOOK_PROJECTION });
   const pages = book ? await loadPages(id) : [];
@@ -95,6 +100,7 @@ for (const id of ids) {
   const refusal = unreadRecutRefusal({ book, pages, events });
   if (refusal) { row({ book_id: id, outcome: 'skipped', why: refusal }); continue; }
   const set = await imageSetVerdict(pages, null);
+  if (set.verdict === 'stopped') { console.log(`STOP: ${imageSetWaitReason(set)}`); stopped = true; break; }
   const votes = set.writers.erara_pdf?.votes;
   if (set.verdict !== 'shifted' || !votes || votes.shift !== votes.checked || votes.checked < 3) { row({ book_id: id, outcome: 'skipped', why: `image set is ${set.verdict} (${JSON.stringify(votes ?? null)}), not shifted on every sampled page` }); continue; }
   const cover = coverAfterRecut(book, pages);
@@ -138,5 +144,5 @@ for (const id of ids) {
   row({ book_id: id, outcome: 'recut', title: (book.title || '').slice(0, 70), ...plan, rerender, log: log.split('\n').slice(-5).join(' | ') });
 }
 await client.close();
-console.log(stopped ? 'STOPPED at a book that did not verify: read its row before running again.' : `done: ${n} book(s) ${APPLY ? 'processed' : 'planned'}`);
+console.log(stopped ? 'STOPPED (a book that did not verify, or the e-rara stop): read the last lines before running again.' : `done: ${n} book(s) ${APPLY ? 'processed' : 'planned'}`);
 process.exit(stopped ? 3 : 0);

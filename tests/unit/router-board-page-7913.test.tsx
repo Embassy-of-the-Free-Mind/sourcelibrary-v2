@@ -5,9 +5,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-const state: { doc: unknown } = { doc: null };
+const state: { doc: unknown; bindsFail: boolean } = { doc: null, bindsFail: false };
 vi.mock('@/lib/mongodb', () => ({ getDb: vi.fn() }));
-vi.mock('@/lib/router-board', async (orig) => ({ ...(await orig<typeof import('@/lib/router-board')>()), getRouterBoard: async () => state.doc }));
+vi.mock('@/lib/router-board', async (orig) => ({ ...(await orig<typeof import('@/lib/router-board')>()), getRouterBoard: async () => state.doc, getRouterBinds: async () => { if (state.bindsFail) throw new Error('binds down'); return []; } }));
 
 const cell = (cell: string, status: string, extra: object = {}) => ({
   cell, title: cell, status, decision: 'keep', decision_label: 'keep (k/n: why)', route: 'lite>opus', table: 't', decided_set: '2026-11-01',
@@ -24,7 +24,7 @@ const cell = (cell: string, status: string, extra: object = {}) => ({
 });
 
 describe('/admin/router page', () => {
-  beforeEach(() => { state.doc = null; });
+  beforeEach(() => { state.doc = null; state.bindsFail = false; });
 
   it('renders decided cells, lanes with box and schedule, and the waiver expiry', async () => {
     state.doc = {
@@ -74,5 +74,18 @@ describe('/admin/router page', () => {
     const html = renderToStaticMarkup(await Page());
     expect(html).toContain('no push yet');
     expect(html).toContain('is down');
+  });
+
+  it('a failed read of the nightly binds (v3 #360) blanks their section, never the board', async () => {
+    state.doc = {
+      _id: 'router-board:latest', type: 'router-board', generated_at: new Date(Date.now() - 5 * 60000), commit: 'abc123', as_of: '2026-11-02',
+      table: 't', pointer_set: '2026-11-01', crontabs: [], tally: {}, routing_tables: [], cells: [cell('german-lite/print', 'waived')],
+    };
+    state.bindsFail = true;
+    const { default: Page } = await import('@/app/admin/router/page');
+    const html = renderToStaticMarkup(await Page());
+    expect(html).toContain('Could not read the nightly binds: binds down');
+    expect(html).toContain('german-lite/print');
+    expect(html).not.toContain('Could not read the router board');
   });
 });

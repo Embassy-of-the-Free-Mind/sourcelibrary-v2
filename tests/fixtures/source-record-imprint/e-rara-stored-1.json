@@ -1,0 +1,37 @@
+{
+ "@id": "https://www.e-rara.ch/i3f/v21/12028281/manifest",
+ "metadata": [
+  {
+   "value": "Littere privilegiorum et libertatum tam per duces quam Karolum ducem Sabaudie modernum jurisdictioni ecclesie episcopatus Gebennensis concessorum",
+   "label": "Titel"
+  },
+  {
+   "value": "Charles III, duc de Savoie",
+   "label": "Autor, Beteiligte"
+  },
+  {
+   "value": "[Cruse, Louis] : [Genève];[Louis Cruse]\", 1513",
+   "label": "Impressum"
+  },
+  {
+   "value": "Placard de 570x424 mm ; In-1°",
+   "label": "Umfang"
+  },
+  {
+   "value": "GLN-5785 ; Besson, Lausanne et Genève, n° 202 ; USTC, n° 451934",
+   "label": "Bibliografische Referenz"
+  },
+  {
+   "value": "Bibliothèque de Genève, AEG P.H. 878 bis",
+   "label": "Besitzende Institution"
+  },
+  {
+   "value": "7.7.2016",
+   "label": "Online seit"
+  },
+  {
+   "value": "https://doi.org/10.3931/e-rara-41184",
+   "label": "DOI"
+  }
+ ]
+}

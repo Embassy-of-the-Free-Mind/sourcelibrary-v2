@@ -13,6 +13,30 @@ import { TurnstileWidget, turnstileConfigured } from '@/components/auth/Turnstil
 import UnifiedSearch from '@/components/search/UnifiedSearch';
 import SiteHeader from '@/components/layout/SiteHeader';
 import { HOME_STRINGS, type HomeLang, type HomeStrings } from '@/lib/home-i18n';
+import { isGoogleMailAddress } from '@/lib/magic-link-recovery';
+import { useResendLink } from '@/components/auth/useResendLink';
+import SignInCodeEntry, { clearPendingCode, readPendingCode, restartPendingCode } from '@/components/auth/SignInCodeEntry';
+
+function HeroGoogleButton({ t, inApp, source }: { t: HomeStrings; inApp: boolean; source: string }) {
+  return (
+    <button
+      onClick={() => {
+        trackEvent('signup_start', { source, method: 'google' });
+        signIn('google', { callbackUrl: '/' });
+      }}
+      style={{ opacity: inApp ? 0.5 : 1 }}
+      className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-white/90 transition-colors"
+    >
+      <svg className="w-4 h-4" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+        <path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+        <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+        <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+      </svg>
+      {t.google}
+    </button>
+  );
+}
 
 /**
  * Inline email/Google sign-up — the hero's primary action. The hero is the
@@ -33,6 +57,22 @@ function HeroSignUp({ t, showGoogle }: { t: HomeStrings; showGoogle: boolean }) 
   // hero signup would 403 the moment Turnstile is switched on in production —
   // a latent tripwire, since turnstileEnabled() is false today.
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  // Turnstile tokens are single-use: remount the widget (new key) after each send.
+  const [turnstileKey, setTurnstileKey] = useState(0);
+  const resendLink = useResendLink({ source: 'hero_check_email' });
+  // A new email replaces the code, so the code field starts over (new key).
+  const [codeKey, setCodeKey] = useState(0);
+  // Back from the mail app to a reloaded page: keep the address and the code
+  // field. Stored only once the server said there is a code (#1757), so with
+  // SIGNIN_CODE_MODE off this never fires.
+  useEffect(() => {
+    const pending = readPendingCode();
+    if (!pending) return;
+    // localStorage exists only after mount; reading it in render would mismatch hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setEmail(pending.email);
+    setSent(true);
+  }, []);
   // Google OAuth is blocked inside Instagram/Facebook/LinkedIn webviews
   // (disallowed_useragent), so the button silently fails there. Detect it and
   // steer the visitor to the email magic link, which always works.
@@ -55,10 +95,17 @@ function HeroSignUp({ t, showGoogle }: { t: HomeStrings; showGoogle: boolean }) 
         'cf-turnstile-response': turnstileToken ?? '',
       });
       if (result?.error) setError(true);
-      else setSent(true);
+      else {
+        setSent(true);
+        restartPendingCode(email);
+        setCodeKey((k) => k + 1);
+        resendLink.startCooldown();
+      }
     } catch {
       setError(true);
     } finally {
+      setTurnstileToken(null);
+      setTurnstileKey((k) => k + 1);
       setLoading(false);
     }
   };
@@ -69,12 +116,54 @@ function HeroSignUp({ t, showGoogle }: { t: HomeStrings; showGoogle: boolean }) 
         <p className="text-white text-lg">
           {t.checkEmail} <strong>{email}</strong>
         </p>
+        {/* Renders only when the server says this address has a code (#1757). */}
+        <SignInCodeEntry key={`code-${codeKey}`} email={email} s={t.signinCode} source="hero_check_email" tone="hero" />
+        <p className="mt-2 text-sm text-white/80">{t.notThere}</p>
+        {/* Renders only when NEXT_PUBLIC_TURNSTILE_SITE_KEY is set. */}
+        <TurnstileWidget key={`turnstile-${turnstileKey}`} onVerify={setTurnstileToken} />
         <button
-          onClick={() => setSent(false)}
-          className="mt-3 text-sm text-white/60 hover:text-white/90 transition-colors underline"
+          type="button"
+          onClick={async () => {
+            if (await resendLink.resend(email, '/', turnstileToken)) {
+              restartPendingCode(email);
+              setCodeKey((k) => k + 1);
+            }
+            setTurnstileToken(null);
+            setTurnstileKey((k) => k + 1);
+          }}
+          disabled={resendLink.sending || resendLink.cooldown > 0 || (turnstileConfigured && !turnstileToken)}
+          className="mt-3 px-5 py-2.5 rounded-lg text-sm font-medium transition-all hover:brightness-110 disabled:opacity-50"
+          style={{ background: 'var(--accent-rust)', color: '#fff' }}
         >
-          {t.differentEmail}
+          {resendLink.sending
+            ? t.sending
+            : resendLink.cooldown > 0
+              ? t.sendAgainIn(resendLink.cooldown)
+              : t.sendAgain}
         </button>
+        <div role="status" aria-live="polite">
+          {resendLink.status === 'sent' && <p className="mt-2 text-sm text-white/80">{t.sentAgain}</p>}
+          {resendLink.status === 'rateLimited' && <p className="mt-2 text-sm text-red-200">{t.rateLimited}</p>}
+          {resendLink.status === 'error' && <p className="mt-2 text-sm text-red-200">{t.emailError}</p>}
+        </div>
+        {/* Two in three addresses that never click their link are gmail.com (#77). */}
+        {showGoogle && isGoogleMailAddress(email) && (
+          <div className="mt-4">
+            <p className="mb-1 text-sm text-white/80">{t.gmailQuicker}</p>
+            <HeroGoogleButton t={t} inApp={inApp} source="hero_check_email" />
+          </div>
+        )}
+        <div>
+          <button
+            onClick={() => {
+              clearPendingCode();
+              setSent(false);
+            }}
+            className="mt-3 text-sm text-white/60 hover:text-white/90 transition-colors underline"
+          >
+            {t.differentEmail}
+          </button>
+        </div>
       </div>
     );
   }
@@ -101,7 +190,7 @@ function HeroSignUp({ t, showGoogle }: { t: HomeStrings; showGoogle: boolean }) 
         </button>
       </form>
       {/* Renders only when NEXT_PUBLIC_TURNSTILE_SITE_KEY is set. */}
-      <TurnstileWidget onVerify={setTurnstileToken} />
+      <TurnstileWidget key={`turnstile-${turnstileKey}`} onVerify={setTurnstileToken} />
       {suggestion && (
         <button
           type="button"
@@ -117,22 +206,7 @@ function HeroSignUp({ t, showGoogle }: { t: HomeStrings; showGoogle: boolean }) 
       <div className="flex items-center gap-4 mt-4">
         {showGoogle && (
           <>
-            <button
-              onClick={() => {
-                trackEvent('signup_start', { source: 'hero', method: 'google' });
-                signIn('google', { callbackUrl: '/' });
-              }}
-              style={{ opacity: inApp ? 0.5 : 1 }}
-              className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-white/90 transition-colors"
-            >
-              <svg className="w-4 h-4" viewBox="0 0 24 24">
-                <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-                <path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-                <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
-                <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
-              </svg>
-              {t.google}
-            </button>
+            <HeroGoogleButton t={t} inApp={inApp} source="hero" />
             <span className="text-white/30">|</span>
           </>
         )}

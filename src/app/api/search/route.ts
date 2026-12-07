@@ -4,6 +4,7 @@ import { serveEnglishOriginalPage } from '@/lib/english-original-text';
 import { getReadDb } from '@/lib/mongodb';
 import { textRoleRank } from '@/lib/text-role';
 import { Book } from '@/lib/types';
+import { readsAs, type TranslationStateSource } from '@/lib/translation-completeness';
 import type { SearchResult, SearchResponse } from '@/lib/api-client/types/search';
 import { buildPageSearchStage, NON_CONTENT_PAGE_TYPES } from '@/lib/atlas-search';
 import { expandNameQuery } from '@/lib/search/name-variants';
@@ -12,6 +13,7 @@ import { searchBookIds } from '@/lib/books-catalog';
 import { stemmedQueryRegex } from '@/lib/search/word-forms';
 import { matchBookMetadata } from '@/lib/search/book-metadata-snapshot';
 import { semanticBookSearch, lexicalPageSearchLang } from '@/lib/semantic-search';
+import { loadRepeatKeepers, foldRepeatHits, mongoFindPagesByIds, REPEAT_HIT_FIELDS } from '@/lib/search/repeat-capture-hits';
 import { conceptPageSearch } from '@/lib/search/concept-search';
 import type { VectorShadowSink } from '@/lib/vector-search';
 import { defaultDiversity, diversify, parseDiversityParam } from '@/lib/search/diversity';
@@ -22,11 +24,11 @@ import { resolveSearchScope, closedScopeResponse } from '@/lib/tenant-search-sco
 import { withApiAuth } from '@/lib/api-auth';
 import { expandLanguages } from '@/lib/language-utils';
 import { logSearchQuery } from '@/lib/search-log';
-import { stripEditorialWrappers } from '@/lib/strip-editorial-wrappers';
+import { pageWordsForSnippet } from '@/lib/strip-editorial-wrappers';
 import { logSearchEvent } from '@/lib/search-event-log';
 import { collapseByWork, type WorkGroupable } from '@/lib/search/work-grouping';
 import { asksForOneVolume, sibuRowForWork } from '@/lib/sibu-catalogue';
-import { fetchTranslatedEditions, namesOneVolume, readabilityTier, TIER_READABLE, type ReadabilitySource } from '@/lib/search/readable-edition';
+import { fetchTranslatedEditions, readabilityTier, readableTakesRow, TIER_READABLE, type ReadabilitySource } from '@/lib/search/readable-edition';
 import { fetchWorkFanouts } from '@/lib/search/work-fanout';
 import { rollupTerms, countMatchingPagesByBook, bestPagePerBook, compareEvidence, ROLLUP_BUCKETS, type BookPageCount } from '@/lib/search/page-rollup';
 import { keywordSearchMode, callKeywordLane, serveKeywordPages, indexOfWord, buildKeywordShadow, liveBookSet, type KeywordLaneParams, type KeywordLaneResult, type KeywordShadow } from '@/lib/keyword-search';
@@ -83,6 +85,10 @@ function attachIdentity(result: SearchResult, book: Record<string, unknown>): vo
   // How readable this edition is (#5975) — decides which edition of a work
   // takes the row, see `betterRepresentative` below.
   r._readability = readabilityTier(book as ReadabilitySource);
+  // What a reader will get from the book (#1777), shown on the row. Kept on
+  // the response; every book projection here carries the two rung keys.
+  const readerGets = readsAs(book as TranslationStateSource);
+  if (readerGets) result.reads_as = readerGets;
 }
 
 /** Read the transients back as the shape `collapseByWork` expects. */
@@ -98,8 +104,10 @@ function identityOf(result: SearchResult): WorkGroupable {
 
 /** Strip XML/HTML tags and clean up OCR artifacts for display */
 function cleanText(text: string): string {
-  return stripEditorialWrappers(text) // drop <meta>/<summary>/<keywords>/<vocab> prose first
-    .replace(/<[^>]+>/g, '')        // strip remaining tags, keep inner body text
+  // Wrapper blocks AND the model's own <note>/<image-desc> commentary out, page
+  // marks and <term> words kept, remaining tags gone (#594: a translator's gloss
+  // read as part of Kepler's sentence).
+  return pageWordsForSnippet(text)
     .replace(/\*\*([^*]+)\*\*/g, '$1') // strip markdown bold
     .replace(/\s+/g, ' ')           // collapse whitespace
     .trim();
@@ -639,7 +647,7 @@ export const GET = withApiAuth(async (request: NextRequest, _ctx, identity) => {
               yearMin, yearMax,
               bookIds: allowedBookIds,
             });
-            return rows.map(r => ({
+            const docs = rows.map(r => ({
               id: r.page_id,
               book_id: r.book_id,
               page_number: r.page_number,
@@ -648,6 +656,23 @@ export const GET = withApiAuth(async (request: NextRequest, _ctx, identity) => {
               translation: { data: r.full_text || r.snippet },
               ocr: { data: '' },
             }));
+            // `page_texts` rows know nothing of repeat captures (#5056): each
+            // hidden one answers as the leaf the reader keeps, in this
+            // edition's text, once (#594). One read by id; the keepers only
+            // when a row is a repeat. A failed read leaves the lane as it was.
+            try {
+              const hitRows = docs.length ? await db.collection('pages')
+                .find({ id: { $in: docs.map(d => d.id) } }, { projection: { _id: 0, ...REPEAT_HIT_FIELDS }, maxTimeMS: 3000 })
+                .toArray() : [];
+              const keepers = await loadRepeatKeepers(mongoFindPagesByIds(db, { [`translations.${textLang}.data`]: 1 }), hitRows);
+              return foldRepeatHits(docs, keepers, d => d.id, d => `${d.book_id}-${d.page_number}`, (d, k) => ({
+                ...d, id: k.id, page_number: k.page_number,
+                translation: { data: String((k.raw.translations as Record<string, { data?: unknown }> | undefined)?.[textLang]?.data ?? '') },
+              }));
+            } catch (err) {
+              console.warn('[search] Localized lane repeat-capture lookup failed:', err instanceof Error ? err.message : String(err));
+              return docs;
+            }
           } catch (err) {
             console.warn('[search] Localized page lane failed:', err instanceof Error ? err.message : String(err));
             degradedLanes.push('page');
@@ -1435,15 +1460,12 @@ export const GET = withApiAuth(async (request: NextRequest, _ctx, identity) => {
         const tier = (r: SearchResult) => (r as any)._readability as number | undefined;
         betterRepresentative = (candidate, primary) => {
           if (candidate.type !== 'book' || primary.type !== 'book') return false;
-          const c = tier(candidate);
-          const p = tier(primary);
-          if (c === undefined || p === undefined || c >= p) return false;
-          // One volume of a set shares the work's id (#3708) and is not the
-          // whole work: it may stand in for another volume, never for a row
-          // that names none.
-          const oneVolume = (r: SearchResult) => namesOneVolume(r.title) || namesOneVolume(r.display_title);
-          if (oneVolume(candidate) && !oneVolume(primary)) return false;
-          return sourceRungs(candidate, primary) <= 0;
+          // The rule is shared with the unified lane (#1755): readable-edition.ts.
+          return readableTakesRow(
+            { tier: tier(candidate), title: candidate.title, display_title: candidate.display_title },
+            { tier: tier(primary), title: primary.title, display_title: primary.display_title },
+            sourceRungs(candidate, primary),
+          );
         };
       }
     }
@@ -1552,6 +1574,10 @@ export const GET = withApiAuth(async (request: NextRequest, _ctx, identity) => {
     const paginatedResults = pageSlice
       .map(r => {
         const { _work_id, _work_id_aliases, _duplicate_of, _text_role, _match_pages, _canon, _readability, ...clean } = r as any;
+        // A localized request (`lang=es`) only returns books that HAVE that
+        // edition, so the English-rung line ("no English yet") would not say
+        // what this reader gets (#1777): the row keeps its counts only.
+        if (isLocalizedSearch) delete clean.reads_as;
         const fanout = fanoutByResultId.get(r.id);
         const translated = r.type === 'book' ? translatedEditions.get(r.book_id) : undefined;
         return {
@@ -1587,6 +1613,7 @@ export const GET = withApiAuth(async (request: NextRequest, _ctx, identity) => {
         }
 
         nearby = nearbyBooks.map(book => bookToResult(book as unknown as Book));
+        if (isLocalizedSearch) for (const r of nearby) delete r.reads_as;
 
         // Sort nearby by year distance from target
         nearby.sort((a, b) => {

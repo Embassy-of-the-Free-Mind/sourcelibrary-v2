@@ -1,0 +1,566 @@
+{
+ "rule": "see the header of glossary-adherence.mjs",
+ "pages": [
+  {
+   "page_id": "6a504ab778825bd7fdd89b30",
+   "book_id": "6a504ab778825bd7fdd899cd",
+   "year": 1484,
+   "stratum": "pre1500",
+   "terms_present": 13,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 12,
+     "missed": [
+      "ratio = reason"
+     ]
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 12,
+     "missed": [
+      "ratio = reason"
+     ]
+    }
+   }
+  },
+  {
+   "page_id": "6a504b4278825bd7fdd8fb8d",
+   "book_id": "6a504b4278825bd7fdd8fa9e",
+   "year": 1497,
+   "stratum": "pre1500",
+   "terms_present": 2,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 1,
+     "missed": [
+      "dictio = diction"
+     ]
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 1,
+     "missed": [
+      "dictio = diction"
+     ]
+    }
+   }
+  },
+  {
+   "page_id": "6a5088f378825bd7fde8beec",
+   "book_id": "6a5088f378825bd7fde8bed9",
+   "year": 1494,
+   "stratum": "pre1500",
+   "terms_present": 7,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 4,
+     "missed": [
+      "iniuria = wrong",
+      "mens = mind",
+      "voluntas = will"
+     ]
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 5,
+     "missed": [
+      "mens = mind",
+      "voluntas = will"
+     ]
+    }
+   }
+  },
+  {
+   "page_id": "6a942890794a02fa75ce0f84",
+   "book_id": "6a942890794a02fa75ce0f53",
+   "year": 1471,
+   "stratum": "pre1500",
+   "terms_present": 6,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 3,
+     "missed": [
+      "sapientia = wisdom",
+      "consilium = counsel",
+      "consensus = consensus"
+     ]
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 5,
+     "missed": [
+      "sapientia = wisdom"
+     ]
+    }
+   }
+  },
+  {
+   "page_id": "6a504b2f78825bd7fdd8ee19",
+   "book_id": "6a504b2f78825bd7fdd8edd0",
+   "year": 1491,
+   "stratum": "pre1500",
+   "terms_present": 1,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 1,
+     "missed": []
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 1,
+     "missed": []
+    }
+   }
+  },
+  {
+   "page_id": "6a425f45744db9e3105a5956",
+   "book_id": "6a425f45744db9e3105a58f6",
+   "year": 1491,
+   "stratum": "pre1500",
+   "terms_present": 5,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 4,
+     "missed": [
+      "animus = soul"
+     ]
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 4,
+     "missed": [
+      "vita contemplativa = contemplative life"
+     ]
+    }
+   }
+  },
+  {
+   "page_id": "6a425fe6dfbbb4d07aa64a44",
+   "book_id": "6a425fe6dfbbb4d07aa649fb",
+   "year": 1533,
+   "stratum": "fill1500-1550",
+   "terms_present": 4,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 2,
+     "missed": [
+      "uirtus = virtue",
+      "purgatio = purgation"
+     ]
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 4,
+     "missed": []
+    }
+   }
+  },
+  {
+   "page_id": "6a26b85161b3857ed05a5a90",
+   "book_id": "6a26b85161b3857ed05a59d0",
+   "year": 1507,
+   "stratum": "fill1500-1550",
+   "terms_present": 6,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 4,
+     "missed": [
+      "animus = soul",
+      "incantatio = incantation"
+     ]
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 3,
+     "missed": [
+      "superstitio = superstition",
+      "animus = soul",
+      "incantatio = incantation"
+     ]
+    }
+   }
+  },
+  {
+   "page_id": "6a5049e578825bd7fdd86a1e",
+   "book_id": "6a5049e578825bd7fdd869f5",
+   "year": 1535,
+   "stratum": "fill1500-1550",
+   "terms_present": 1,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 1,
+     "missed": []
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 1,
+     "missed": []
+    }
+   }
+  },
+  {
+   "page_id": "6a50459878825bd7fdd7ad7d",
+   "book_id": "6a50459878825bd7fdd7acb7",
+   "year": 1517,
+   "stratum": "fill1500-1550",
+   "terms_present": 15,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 13,
+     "missed": [
+      "formido = apprehension",
+      "habitus = disposition"
+     ]
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 15,
+     "missed": []
+    }
+   }
+  },
+  {
+   "page_id": "6a504aa078825bd7fdd887fe",
+   "book_id": "6a504aa078825bd7fdd887db",
+   "year": 1506,
+   "stratum": "fill1500-1550",
+   "terms_present": 8,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 6,
+     "missed": [
+      "scientia = knowledge",
+      "fortitudo = fortitude"
+     ]
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 8,
+     "missed": []
+    }
+   }
+  },
+  {
+   "page_id": "6a26bbded6b178e5aad7f47b",
+   "book_id": "6a26bbded6b178e5aad7f3c4",
+   "year": 1560,
+   "stratum": "post1500",
+   "terms_present": 7,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 5,
+     "missed": [
+      "exaltatio = exaltation",
+      "resolvo = resolve"
+     ]
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 6,
+     "missed": [
+      "exaltatio = exaltation"
+     ]
+    }
+   }
+  },
+  {
+   "page_id": "69b64d2018b87551bfc7b251",
+   "book_id": "69b64d2018b87551bfc7b186",
+   "year": 1544,
+   "stratum": "post1500",
+   "terms_present": 1,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 0,
+     "missed": [
+      "religio = religion"
+     ]
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 0,
+     "missed": [
+      "religio = religion"
+     ]
+    }
+   }
+  },
+  {
+   "page_id": "6a4e377e806e65f390cf08e8",
+   "book_id": "6a4e3773806e65f390cf07d7",
+   "year": 1562,
+   "stratum": "post1500",
+   "terms_present": 6,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 6,
+     "missed": []
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 6,
+     "missed": []
+    }
+   }
+  },
+  {
+   "page_id": "6a50551278825bd7fdda7bba",
+   "book_id": "6a50551278825bd7fdda7b6c",
+   "year": 1535,
+   "stratum": "post1500",
+   "terms_present": 2,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 1,
+     "missed": [
+      "imperium = rule"
+     ]
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 2,
+     "missed": []
+    }
+   }
+  },
+  {
+   "page_id": "6a4a59a29050f0b4342fc27c",
+   "book_id": "6a4a59a29050f0b4342fc0c1",
+   "year": 1619,
+   "stratum": "post1500",
+   "terms_present": 6,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 6,
+     "missed": []
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 6,
+     "missed": []
+    }
+   }
+  },
+  {
+   "page_id": "6a4a597b9050f0b4342f964c",
+   "book_id": "6a4a597b9050f0b4342f95ef",
+   "year": 1630,
+   "stratum": "post1500",
+   "terms_present": 20,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 18,
+     "missed": [
+      "esse = existence",
+      "potentia = potentiality"
+     ]
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 20,
+     "missed": []
+    }
+   }
+  },
+  {
+   "page_id": "6a504ace78825bd7fdd8af5d",
+   "book_id": "6a504ace78825bd7fdd8adbc",
+   "year": 1540,
+   "stratum": "post1500",
+   "terms_present": 17,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 12,
+     "missed": [
+      "intelligentia = intelligence",
+      "intellectio = intellection",
+      "ratio = reason",
+      "species = species",
+      "corpus = body"
+     ]
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 15,
+     "missed": [
+      "ratio = reason",
+      "corpus = body"
+     ]
+    }
+   }
+  },
+  {
+   "page_id": "6a504d2c78825bd7fdd9aa7f",
+   "book_id": "6a504d2c78825bd7fdd9aa62",
+   "year": 1531,
+   "stratum": "post1500",
+   "terms_present": 4,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 3,
+     "missed": [
+      "oratio = oration"
+     ]
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 4,
+     "missed": []
+    }
+   }
+  },
+  {
+   "page_id": "6a26bf910e247ebad6ded67a",
+   "book_id": "6a26bf910e247ebad6ded556",
+   "year": 1607,
+   "stratum": "post1500",
+   "terms_present": 2,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 2,
+     "missed": []
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 2,
+     "missed": []
+    }
+   }
+  },
+  {
+   "page_id": "6a4a598a9050f0b4342fa8a5",
+   "book_id": "6a4a598a9050f0b4342fa85f",
+   "year": 1574,
+   "stratum": "post1500",
+   "terms_present": 10,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 10,
+     "missed": []
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 10,
+     "missed": []
+    }
+   }
+  },
+  {
+   "page_id": "6a504d6678825bd7fdd9bc59",
+   "book_id": "6a504d6678825bd7fdd9bbc8",
+   "year": 1534,
+   "stratum": "post1500",
+   "terms_present": 3,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 2,
+     "missed": [
+      "concupiscentia = concupiscence"
+     ]
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 3,
+     "missed": []
+    }
+   }
+  },
+  {
+   "page_id": "6a504a9278825bd7fdd87eb8",
+   "book_id": "6a504a9178825bd7fdd87cab",
+   "year": 1576,
+   "stratum": "post1500",
+   "terms_present": 9,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 6,
+     "missed": [
+      "mens = mind",
+      "gratia = grace",
+      "prophetia = prophecy"
+     ]
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 7,
+     "missed": [
+      "anima = soul",
+      "gratia = grace"
+     ]
+    }
+   }
+  },
+  {
+   "page_id": "6a4a596a9050f0b4342f83e9",
+   "book_id": "6a4a596a9050f0b4342f83c7",
+   "year": 1578,
+   "stratum": "post1500",
+   "terms_present": 3,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 2,
+     "missed": [
+      "carmen = incantation"
+     ]
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 2,
+     "missed": [
+      "carmen = incantation"
+     ]
+    }
+   }
+  },
+  {
+   "page_id": "6a504b0a78825bd7fdd8d66c",
+   "book_id": "6a504b0a78825bd7fdd8d659",
+   "year": 1510,
+   "stratum": "fill1500-1550",
+   "terms_present": 3,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 1,
+     "missed": [
+      "animus = soul",
+      "oratio = prayer"
+     ]
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 2,
+     "missed": [
+      "oratio = prayer"
+     ]
+    }
+   }
+  },
+  {
+   "page_id": "6a50481f78825bd7fdd82d81",
+   "book_id": "6a50481f78825bd7fdd82c0c",
+   "year": 1549,
+   "stratum": "fill1500-1550",
+   "terms_present": 3,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 2,
+     "missed": [
+      "apostema = aposteme"
+     ]
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 3,
+     "missed": []
+    }
+   }
+  },
+  {
+   "page_id": "6a26bb1317b820d9cae8d52a",
+   "book_id": "6a26bb1317b820d9cae8d4fa",
+   "year": 1536,
+   "stratum": "post1500",
+   "terms_present": 4,
+   "arms": {
+    "latin-cli-agy4": {
+     "used": 4,
+     "missed": []
+    },
+    "latin-cli-agy4+glossary": {
+     "used": 4,
+     "missed": []
+    }
+   }
+  }
+ ],
+ "totals": {
+  "latin-cli-agy4": {
+   "occurrences": 168,
+   "used": 131,
+   "pages_with_terms": 27,
+   "books_all_used": 7,
+   "share": 0.78
+  },
+  "latin-cli-agy4+glossary": {
+   "occurrences": 168,
+   "used": 151,
+   "pages_with_terms": 27,
+   "books_all_used": 15,
+   "share": 0.899
+  }
+ }
+}

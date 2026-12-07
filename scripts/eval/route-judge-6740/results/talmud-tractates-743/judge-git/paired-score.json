@@ -1,0 +1,108 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "route",
+  "issue": "v3#743",
+  "stage": "ocr",
+  "languages": [
+   "Hebrew",
+   "Aramaic"
+  ],
+  "baseline": "Z",
+  "arms": [
+   "Z"
+  ],
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": "scripts/eval/route-judge-6740/results/talmud-print-zoned-736/paired-score.json"
+  },
+  "feeds": "decision",
+  "router_evidence": "none — whole-book zoned Opus reads (claude -p) of four Talmud prints; not a lane route, no Hebrew print cell is bound",
+  "waive": {
+   "R1": "whole books by design (v3#743 brief): the sample is 1 page in 15 of each book, so a book contributes many pages; by-book intervals are reported beside the pooled k/n"
+  }
+ },
+ "judges": {
+  "opus": {
+   "cells": {
+    "talmud-print": {
+     "routes": {
+      "Z": {
+       "n": 16,
+       "books": 1,
+       "unjudged": 0,
+       "accept": "15/16",
+       "accept_wilson": [
+        0.717,
+        0.989
+       ],
+       "accept_by_book": [
+        0.813,
+        1
+       ],
+       "wrong_text_pages": "1/16",
+       "wrong_text_wilson": [
+        0.011,
+        0.283
+       ],
+       "fidelity_mean": 4,
+       "counts": true,
+       "words": 23036,
+       "misleads_per_1k": 0.13,
+       "wrong_text_per_1k": 0.04
+      }
+     },
+     "controls": {
+      "Z": {
+       "n": 1,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 2,
+      "accept_flips": "1/2",
+      "flip_rate": 0.5,
+      "fidelity_abs_diff": 0
+     },
+     "against_baseline": {}
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "WAIVED: whole books by design (v3#743 brief): the sample is 1 page in 15 of each book, so a book contributes many pages; by-book intervals are reported beside the pooled k/n (talmud-print/Z: 1 book(s) with more than one page (6adf6ab9bf12d2ef2059ca12×16))",
+   "waived": true
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque, packet fields carry no arm name",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "controls for all 1 arm(s)",
+   "waived": false
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "noise floor from scripts/eval/route-judge-6740/results/talmud-print-zoned-736/paired-score.json",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

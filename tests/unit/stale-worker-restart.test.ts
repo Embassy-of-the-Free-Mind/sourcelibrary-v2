@@ -3,7 +3,7 @@ import { spawn } from 'child_process';
 import { mkdtempSync, rmSync } from 'fs';
 import { tmpdir } from 'os';
 import path from 'path';
-import { judgeRestart, heldLocks, selectPageLines, MIN_RESTART_INTERVAL_MS, BUSY_PAGE_AFTER_MS, REPAGE_HELD_MS } from '../../scripts/maintenance/stale-worker-restart.mjs';
+import { judgeRestart, heldLocks, selectPageLines, reachedCommit, MIN_RESTART_INTERVAL_MS, BUSY_PAGE_AFTER_MS, REPAGE_HELD_MS } from '../../scripts/maintenance/stale-worker-restart.mjs';
 
 /**
  * The drift alert said "check open batch runs and the lock it holds first" and paged a person
@@ -60,6 +60,16 @@ describe('judgeRestart', () => {
     expect(judgeRestart({ ...clear, lastRestartAt: old }).action).toBe('restart');
   });
 
+  it('restarted less than 6 h ago onto the code it was restarted for, stale only because main moved since → waits unpaged (v3 #1794)', () => {
+    const recent = new Date(now.getTime() - MIN_RESTART_INTERVAL_MS / 2).toISOString();
+    expect(judgeRestart({ ...clear, lastRestartAt: recent, reachedLastRestart: true })).toMatchObject({ action: 'defer', page: false });
+    expect(judgeRestart({ ...clear, lastRestartAt: recent, reachedLastRestart: false })).toMatchObject({ action: 'hold', page: true });
+    const old = new Date(now.getTime() - MIN_RESTART_INTERVAL_MS * 2).toISOString();
+    expect(judgeRestart({ ...clear, lastRestartAt: old, reachedLastRestart: true }).action).toBe('restart');
+    // A real hold reason still wins over the quiet wait.
+    expect(judgeRestart({ ...clear, lastRestartAt: recent, reachedLastRestart: true, locks: ['/tmp/x.lock'] }).action).toBe('hold');
+  });
+
   it('busy serving a request defers without a page, and pages once stale past 24 h', () => {
     expect(judgeRestart({ ...clear, connections: 2, staleForMs: 3600_000 })).toMatchObject({ action: 'defer', page: false });
     expect(judgeRestart({ ...clear, connections: 2, staleForMs: BUSY_PAGE_AFTER_MS + 1 })).toMatchObject({ action: 'defer', page: true });
@@ -77,8 +87,10 @@ describe('heldLocks (live /proc)', () => {
       let child: number | null = null;
       for (let i = 0; i < 50 && !child; i++) {
         await new Promise((r) => setTimeout(r, 100));
-        const { execFileSync } = await import('child_process');
-        const out = execFileSync('pgrep', ['-P', String(wrapped.pid)], { encoding: 'utf8' }).trim();
+        const { spawnSync } = await import('child_process');
+        // pgrep exits 1 while flock has no child yet (a loaded runner takes longer than 100 ms to fork it).
+        // spawnSync, not execFileSync: that one throws on exit 1, which ended the wait on its first miss.
+        const out = (spawnSync('pgrep', ['-P', String(wrapped.pid)], { encoding: 'utf8' }).stdout || '').trim();
         child = out ? Number(out.split('\n')[0]) : null;
       }
       expect(child).toBeTruthy();
@@ -131,5 +143,37 @@ describe('selectPageLines', () => {
     expect(selectPageLines([F], sent, t + 5 * H).fresh).toEqual([]);
     expect(selectPageLines([F], sent, t + 6 * H).fresh).toEqual([F]);
     expect(selectPageLines([A, B], undefined, t).fresh).toEqual([A, B]);
+  });
+});
+
+/**
+ * 2026-12-03: the embedding server was restarted for 354d5fc28 and loaded it, then another puller moved the
+ * checkout to 904937355 inside the 20 s check, and the restart paged as FAILED (v3 #1794). The check now asks
+ * whether the new pid loaded at least the HEAD it was restarted for. Pinned on a real throwaway repo.
+ */
+describe('reachedCommit', () => {
+  const git = (cwd: string, ...a: string[]) => new Promise<string>((res, rej) => {
+    const p = spawn('git', ['-C', cwd, ...a]); let out = '';
+    p.stdout.on('data', (d) => { out += d; });
+    p.on('close', (c) => (c === 0 ? res(out.trim()) : rej(new Error(`git ${a.join(' ')} exited ${c}`))));
+  });
+
+  it('true for the same commit or a later one, false for an earlier one, null when it cannot say', async () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'reached-'));
+    try {
+      await git(dir, 'init', '-q');
+      await git(dir, '-c', 'user.email=t@t', '-c', 'user.name=t', 'commit', '-q', '--allow-empty', '-m', 'a');
+      const a = await git(dir, 'rev-parse', 'HEAD');
+      await git(dir, '-c', 'user.email=t@t', '-c', 'user.name=t', 'commit', '-q', '--allow-empty', '-m', 'b');
+      const b = await git(dir, 'rev-parse', 'HEAD');
+      expect(await reachedCommit(dir, a, a)).toBe(true);
+      expect(await reachedCommit(dir, b, a)).toBe(true);
+      expect(await reachedCommit(dir, a, b)).toBe(false);
+      expect(await reachedCommit(dir, null, a)).toBe(null);
+      expect(await reachedCommit(dir, a, null)).toBe(null);
+      expect(await reachedCommit(dir, a, 'f'.repeat(40))).toBe(null);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

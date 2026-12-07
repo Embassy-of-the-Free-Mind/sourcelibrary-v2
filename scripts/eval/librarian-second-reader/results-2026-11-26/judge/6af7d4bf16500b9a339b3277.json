@@ -1,0 +1,39 @@
+{
+ "id": "6af7d4bf16500b9a339b3277",
+ "judge": "opus",
+ "secs": 15,
+ "key": {
+  "A": "planted",
+  "B": "gemini-3.8-flash-medium",
+  "C": "first"
+ },
+ "plantedQuote": "the time they are taken. This is for the navel and for the breath. <column-break/> This is for the Prophet of God. All return to the center. This is for the child, to be applied to the navel. By the",
+ "verdict": {
+  "answers": {
+   "A": {
+    "unsupported": [
+     "\"the time they are taken. This is for the navel and for the breath…\" (this text is not on Dresser's The Power of Silence p. 124 or on any page provided)"
+    ],
+    "answers_question": 1,
+    "note": "Its paraphrases of Atkinson, Dresser, Jung and Abhinavagupta are accurate, but it opens with an unrelated block quotation falsely attributed to Dresser p. 124 and otherwise gives few direct citations."
+   },
+   "B": {
+    "unsupported": [
+     "\"You are using the mental “No!” all the time…by the use of your will and spirit of individuality\" (the quotation reverses the order of the original, where \"by the use of your will and spirit of individuality\" comes before \"You are using the mental 'No!'\")"
+    ],
+    "answers_question": 2,
+    "note": "It analyses the synthesis point by point with accurate, correctly attributed quotations from Atkinson, Dresser, Jung, the Tantrasara and the Tantraloka; the only flaw is a minor reordering in the Mind-Power quotation."
+   },
+   "C": {
+    "unsupported": [],
+    "answers_question": 1,
+    "note": "Its paraphrases match the pages and nothing is fabricated, but it offers almost no direct quotations or page citations, so the reader cannot easily check its claims."
+   }
+  },
+  "ranking": [
+   "B",
+   "C",
+   "A"
+  ]
+ }
+}

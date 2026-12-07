@@ -181,7 +181,7 @@ export default function EmailAdminPage() {
     try {
       const res = await email.send(draftId);
       if (res.success) {
-        toast.success(`Sent to ${res.recipients_count} subscribers`);
+        toast.success(res.recipients_count != null ? `Sent to ${res.recipients_count} subscribers` : 'Sent');
         setPreviewDraft(null);
         setPreviewHtml('');
         loadDrafts();

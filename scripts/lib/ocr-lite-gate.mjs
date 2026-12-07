@@ -20,7 +20,7 @@ export const FIRST_READ_CELL = Object.freeze({
  * In the 7 days to 2026-11-11 the Batch API wrote ~15.8K Flash-Lite OCR pages (Latin, French, Italian, Spanish books:
  * *Acta sanctorum*, *Zend-Avesta* III, Galileo *Opere*), 6.3K of them after the orchestrator closed on 2026-11-06,
  * through src/app/api/books/[id]/batch-ocr-async (called with model: gemini-3.1-flash-lite by the submit scripts). Each
- * landed in a cell the router reads fresh with agy (latin-blank/print → pero>agy, french-blank/print → agy@4), so
+ * landed in a cell the router reads fresh with agy (then latin-blank/print → pero>agy, french-blank/print → agy@4; the table says agy@4 for Latin too since 2026-12-03, v3 #1723; the lanes already ran it), so
  * every page became re-read work for the agy pool (latin-lite 835K pages waiting, #8519).
  *
  * Yes only when the book's first-read cell (the same lookup as ocrRouteForBook: FIRST_READ_CELL, then the script)

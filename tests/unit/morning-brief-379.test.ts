@@ -67,6 +67,11 @@ describe('LOG SILENT (#379)', () => {
   it('a line with no log file yet, a paused row, a disabled line and a quiet-ok line are not judged', () => {
     const now = new Date('2026-11-15T13:00:00Z');
     expect(logSilent({ cmd: 'x >> l', schedule: '*/10 * * * *' }, { now, logAt: null })).toBeNull();
+    // v3#604: with the row's install date, a log never written is judged from that day.
+    const weekly = { cmd: 'bash f day >> l', schedule: '30 8 * * 3' };
+    expect(logSilent(weekly, { now: new Date('2026-11-26T00:00:00Z'), logAt: null, row: { since: '2026-11-19' } })).toBeNull();
+    expect(logSilent(weekly, { now: new Date('2026-12-04T00:00:00Z'), logAt: null, row: { since: '2026-11-19' } })?.why).toMatch(/never written; the line was installed 2026-11-19/);
+    expect(logSilent({ cmd: 'bash f day', schedule: '30 8 * * 3' }, { now: new Date('2026-12-04T00:00:00Z'), logAt: null, row: { since: '2026-11-19' } })).toBeNull();
     expect(logSilent({ cmd: 'x >> l', schedule: '*/10 * * * *' }, { now, logAt: '2026-11-01T00:00:00Z', row: { status: 'paused' } })).toBeNull();
     expect(logSilent({ cmd: 'x >> l', schedule: '*/10 * * * *', disabled: true }, { now, logAt: '2026-11-01T00:00:00Z' })).toBeNull();
     for (const q of LOG_QUIET_OK as { match: string; reason: string }[]) {
@@ -212,17 +217,17 @@ describe('morning brief (#379)', () => {
   it('fine: yesterday per stage, books where books are the unit, no email address on a public topic', () => {
     const text = formatBrief(briefOf(fixture(), extra));
     const fine = text.split('\n').find((l: string) => l.startsWith('FINE'))!;
-    expect(fine).toContain('FINE 11-15: OCR 145K pages, translated 19K pages, enriched 1,088 books, FT 781 books, QA 0 books (last 11-09), finished +4 books');
+    expect(fine).toContain('FINE 11-15: OCR 145K pages, translated 19K pages, enriched 1,088 books, FT 781 books, QA 0 books (last 11-09), complete +4 books');
     expect(fine).toContain('agy week left: default 28%, james 63%');
     expect(fine).toContain('Claude week used: team 89%');
-    expect(fine).toContain('paid 11-15: $12.24, dial $0/day');
+    expect(fine).toContain('paid 11-15: $12.24, dial closed ($0/day: paid calls only inside envelopes)');
     expect(text).not.toMatch(/@sourcelibrary\.org|@gmail\.com/);
     expect(who('derek@sourcelibrary.org')).toBe('derek');
   });
 
   it('fine: an unread source reads ?, never 0', () => {
     const fine = formatBrief(briefOf(fixture(), { day: '2026-11-15' })).split('\n').find((l: string) => l.startsWith('FINE'))!;
-    expect(fine).toContain('enriched ? books, FT ? books, QA ? books, finished ? books');
+    expect(fine).toContain('enriched ? books, FT ? books, QA ? books, complete ? books');
     expect(fine).toContain('paid spend unread');
   });
 

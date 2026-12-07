@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
+import { withAuth } from '@/lib/auth-helpers';
 
 /**
  * POST /api/gallery/curate — Batch apply curation decisions to gallery images.
@@ -7,9 +8,11 @@ import { getDb } from '@/lib/mongodb';
  *
  * POST Body: { upvoteIds?: string[], downvoteIds?: string[] }
  * PATCH Body: { bookId: string, galleryExclude: boolean }
+ *
+ * Both need an editor (the /gallery/curate page is a staff tool).
  */
 
-export async function PATCH(request: NextRequest) {
+export const PATCH = withAuth(async (request: NextRequest) => {
   try {
     const { bookId, galleryExclude } = await request.json();
     if (!bookId) {
@@ -36,8 +39,9 @@ export async function PATCH(request: NextRequest) {
       { status: 500 }
     );
   }
-}
-export async function POST(request: NextRequest) {
+}, { minRole: 'editor' });
+
+export const POST = withAuth(async (request: NextRequest) => {
   try {
     const body = await request.json();
     const { upvoteIds, downvoteIds, imageIds } = body;
@@ -119,4 +123,4 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     );
   }
-}
+}, { minRole: 'editor' });

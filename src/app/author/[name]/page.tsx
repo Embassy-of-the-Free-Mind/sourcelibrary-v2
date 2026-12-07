@@ -258,6 +258,7 @@ async function loadCanonicalAuthorData(db: any, slug: string): Promise<{ // esli
   canonicalSlug: string;
   nonPerson: NonPersonAuthor | null;
   hanName: string | null;
+  gndIds: string[];
 } | null> {
   const resolved = await resolveCanonicalAuthor(db, slug, BOOK_PROJECTION);
   if (!resolved || resolved.books.length === 0) return null;
@@ -272,6 +273,8 @@ async function loadCanonicalAuthorData(db: any, slug: string): Promise<{ // esli
     // path below has no such record, so it renders as before.
     nonPerson: classifyNonPersonAuthor(resolved.doc),
     hanName: resolved.doc.localized?.zh?.name ?? null,
+    // Published as sameAs links in AuthorSchema; only the thesaurus holds them.
+    gndIds: (resolved.doc.gnd_ids ?? []).filter((g): g is string => typeof g === 'string' && /^[0-9X-]+$/i.test(g)),
   };
 }
 
@@ -328,6 +331,7 @@ export default async function AuthorPage({ params }: AuthorPageProps) {
   let nonPerson: NonPersonAuthor | null = null;
   // /author/ has no /zh twin, so the page carries both names for every reader (#8035).
   let hanName: string | null = null;
+  let gndIds: string[] = [];
   if (authorThesaurusReadpathEnabled()) {
     const canonical = await loadCanonicalAuthorData(db, name);
     if (canonical) {
@@ -337,6 +341,7 @@ export default async function AuthorPage({ params }: AuthorPageProps) {
       data = canonical;
       nonPerson = canonical.nonPerson;
       hanName = canonical.hanName;
+      gndIds = canonical.gndIds;
     }
   }
   if (!data) data = await loadAuthorData(db, name);
@@ -436,6 +441,7 @@ export default async function AuthorPage({ params }: AuthorPageProps) {
         wikipediaUrl={wikipediaUrl}
         wikidataId={entity?.wikidata_id}
         viafId={entity?.viaf_id}
+        gndIds={gndIds}
         portraitUrl={portraitUrl}
         entityType={nonPerson ? nonPerson.schemaEntityType : 'Person'}
         workCount={works.length + artworks.length}

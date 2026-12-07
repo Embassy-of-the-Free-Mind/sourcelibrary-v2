@@ -19,7 +19,7 @@ import IndexCatalogBrowser from '@/components/collections/IndexCatalogBrowser';
 import ExhibitionLayout from '@/components/collections/ExhibitionLayout';
 import SignUpCTA from '@/components/auth/SignUpCTA';
 import { bookUrl, tenantBookUrl } from '@/lib/slugify';
-import { getTenantContextFromRequest } from '@/lib/tenant-context';
+import { getTenantContextFromRequest, tenantPathPrefix } from '@/lib/tenant-context';
 import EmbedNavigationReporter from '@/components/embed/EmbedNavigationReporter';
 import { ART_EXCLUDED_RESOURCE_TYPES, bookTitle, isHighlightMember, sanitizeThumbnail, withTimeout } from '@/lib/collections-utils';
 import { getBookThumbnailUrl, toDisplayVariantUrl } from '@/lib/utils';
@@ -1063,7 +1063,8 @@ export default async function CollectionDetailPage({ params, provider }: Props &
   const redirectTarget = (collectionRedirects as Record<string, string>)[id];
   if (redirectTarget) permanentRedirect(`/collections/${redirectTarget}`);
 
-  const { slug: tenantSlug, id: tenantId } = getTenantContextFromRequest(await headers());
+  const { slug: tenantSlug, id: tenantId, source: tenantSource } = getTenantContextFromRequest(await headers());
+  const tenantLinkPrefix = tenantPathPrefix(tenantSlug, tenantSource);
 
   // Existence check in the shell — returns a real 404 for unknown slugs instead
   // of a soft-404 (HTTP 200 + "Not Found" body). getCollectionDoc throws on DB
@@ -1073,12 +1074,12 @@ export default async function CollectionDetailPage({ params, provider }: Props &
 
   return (
     <Suspense fallback={<CollectionDetailSkeleton />}>
-      <CollectionDetailContent id={id} tenantId={tenantId} tenantSlug={tenantSlug} provider={provider} />
+      <CollectionDetailContent id={id} tenantId={tenantId} tenantSlug={tenantSlug} tenantLinkPrefix={tenantLinkPrefix} provider={provider} />
     </Suspense>
   );
 }
 
-async function CollectionDetailContent({ id, tenantId, tenantSlug, provider }: { id: string; tenantId: string | null; tenantSlug: string | null; provider?: string }) {
+async function CollectionDetailContent({ id, tenantId, tenantSlug, tenantLinkPrefix, provider }: { id: string; tenantId: string | null; tenantSlug: string | null; tenantLinkPrefix: string; provider?: string }) {
   let data;
   try {
     data = await fetchCollectionData(id, tenantId, provider);
@@ -1325,7 +1326,7 @@ async function CollectionDetailContent({ id, tenantId, tenantSlug, provider }: {
 
         <div className="relative max-w-[1500px] mx-auto px-6 pt-8 pb-12 sm:pb-16">
           <Link
-            href={parentCollection ? (tenantSlug ? `/${tenantSlug}/collections/${parentCollection.slug}` : `/collections/${parentCollection.slug}`) : isArtCollection ? '/artwork' : '/#library'}
+            href={parentCollection ? `${tenantLinkPrefix}/collections/${parentCollection.slug}` : isArtCollection ? '/artwork' : '/#library'}
             className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-white/80 transition-colors mb-8"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -1461,7 +1462,7 @@ async function CollectionDetailContent({ id, tenantId, tenantSlug, provider }: {
                 return (
                   <Link
                     key={child.slug}
-                    href={tenantSlug ? `/${tenantSlug}/collections/${child.slug}` : `/collections/${child.slug}`}
+                    href={`${tenantLinkPrefix}/collections/${child.slug}`}
                     className="group relative block overflow-hidden rounded-lg aspect-[4/3]"
                   >
                     {heroUrl ? (
@@ -1631,7 +1632,7 @@ async function CollectionDetailContent({ id, tenantId, tenantSlug, provider }: {
                 Illustrations
               </h2>
               <Link
-                href={galleryCollectionSlug ? (tenantSlug ? `/${tenantSlug}/gallery/collections/${galleryCollectionSlug}` : `/gallery/collections/${galleryCollectionSlug}`) : (tenantSlug ? `/${tenantSlug}/gallery?collection=${id}&maxPerBook=999` : `/gallery?collection=${id}&maxPerBook=999`)}
+                href={galleryCollectionSlug ? `${tenantLinkPrefix}/gallery/collections/${galleryCollectionSlug}` : `${tenantLinkPrefix}/gallery?collection=${id}&maxPerBook=999`}
                 className="text-sm text-muted hover:text-accent-rust transition-colors"
               >
                 Browse all {galleryTotalImages.toLocaleString('en-US')}
@@ -1677,7 +1678,7 @@ async function CollectionDetailContent({ id, tenantId, tenantSlug, provider }: {
               })}
               {galleryTotalImages > diverseGalleryImages.length && (
                 <Link
-                  href={galleryCollectionSlug ? (tenantSlug ? `/${tenantSlug}/gallery/collections/${galleryCollectionSlug}` : `/gallery/collections/${galleryCollectionSlug}`) : (tenantSlug ? `/${tenantSlug}/gallery?collection=${id}&maxPerBook=999` : `/gallery?collection=${id}&maxPerBook=999`)}
+                  href={galleryCollectionSlug ? `${tenantLinkPrefix}/gallery/collections/${galleryCollectionSlug}` : `${tenantLinkPrefix}/gallery?collection=${id}&maxPerBook=999`}
                   className="group relative aspect-square rounded-lg overflow-hidden border border-border-light hover:border-accent-rust/40 transition-all hover:shadow-md bg-cream flex flex-col items-center justify-center gap-2 text-center"
                 >
                   <span className="text-sm font-medium text-muted group-hover:text-accent-rust transition-colors px-3">
@@ -1829,7 +1830,7 @@ async function CollectionDetailContent({ id, tenantId, tenantSlug, provider }: {
               })}
               {artworks.length > 15 && (
                 <Link
-                  href={tenantSlug ? `/${tenantSlug}/search?collection=${id}` : `/search?collection=${id}`}
+                  href={`${tenantLinkPrefix}/search?collection=${id}`}
                   className="flex items-center justify-center rounded-lg border border-dashed border-border-light hover:border-accent-rust/40 hover:bg-warm transition-all aspect-[4/3] text-sm text-muted hover:text-accent-rust"
                 >
                   +{artworks.length - 15} more works

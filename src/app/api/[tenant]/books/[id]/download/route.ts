@@ -8,7 +8,7 @@ import { sessionHasMemberBenefits } from '@/lib/membership-status';
 import { isBookReadable } from '@/lib/book-access';
 import { isInnerCircle } from '@/lib/auth-helpers';
 import { isPremiumFormat, isValidDownloadFormat } from '@/lib/download-formats';
-import { checkAndRecordDownload } from '@/lib/download-cap';
+import { checkAndRecordDownload, DAILY_FREE_BOOK_CAP, recordUncappedDownload } from '@/lib/download-cap';
 import { ANON_EMBED_DAILY_BOOK_CAP } from '@/lib/partner-embed-download';
 import { anonymousDownloadCapKey, ANON_EMBED_LIMIT_MESSAGE, isPartnerEmbedDownload } from '@/lib/partner-embed-download-server';
 import type { Book, Page, TranslationEdition } from '@/lib/types';
@@ -31,7 +31,7 @@ import { buildFlowText, pageToText } from '@/lib/export-flow-text';
 import { buildFlowEpub, renderFlowEpub, FLOW_EPUB_CSS } from '@/lib/export-flow-epub';
 import { languageToBcp47 } from '@/lib/language-code';
 import type { Db } from 'mongodb';
-import { servesTranscriptionInsteadOfTranslation } from '@/lib/english-original-text';
+import { withholdRewordedEnglishForExport } from '@/lib/english-original-text';
 import {
   fetchAndCompressImage,
   pageExportImageUrl,
@@ -2121,7 +2121,7 @@ async function generateScholarlyEpubDownload(
     <p>English translation prepared by Source Library</p>
     <p>&#160;</p>
     <p><strong>License:</strong> ${edition?.license || 'CC-BY-NC-SA-4.0'}${(edition?.license || 'CC-BY-NC-SA-4.0') === 'CC-BY-NC-SA-4.0' ? ' (Creative Commons Attribution-NonCommercial-ShareAlike)' : ''}</p>
-    <p>You are free to share and adapt this material for any purpose, provided you give appropriate credit and distribute under the same license.</p>
+    <p>${(edition?.license || 'CC-BY-NC-SA-4.0') === 'CC-BY-NC-SA-4.0' ? 'You are free to share and adapt this material for non-commercial purposes, provided you give appropriate credit and distribute under the same license. For other uses, see https://sourcelibrary.org/terms.' : 'See the license above for what it allows, and https://sourcelibrary.org/terms.'}</p>
     ${edition?.doi ? `<p>&#160;</p><p><strong>Permanent Identifier:</strong> <a href="https://doi.org/${edition.doi}">https://doi.org/${edition.doi}</a></p>` : ''}
     <p>&#160;</p>
     <p><strong>Contributors:</strong></p>
@@ -2493,7 +2493,10 @@ async function downloadGET(request: NextRequest, { params }: RouteParams) {
     // Member-or-purchased gate applies ONLY to premium formats (#3290). NC-free
     // image formats bypass this too (charging for an NC scan would cross the
     // commercial line).
-    if (isPremiumFormat(format) && downloadChargesEnabled() && imageAccess !== 'nc-free') {
+    // A premium format skips the free cap below only when the user actually passed
+    // this paid gate; otherwise it is free and counts toward the cap (#1470).
+    const paidGateRan = isPremiumFormat(format) && downloadChargesEnabled() && imageAccess !== 'nc-free';
+    if (paidGateRan) {
       const allowed = await canDownload(userId, 'book', id);
       if (!allowed) {
         return NextResponse.json(
@@ -2509,16 +2512,16 @@ async function downloadGET(request: NextRequest, { params }: RouteParams) {
     // editor/admin sessions are exempt. Runs after the sign-in/402/403 gates
     // and before any expensive generation work below.
     if (anonCapKey) {
-      const cap = await checkAndRecordDownload(anonCapKey, id, ANON_EMBED_DAILY_BOOK_CAP);
+      const cap = await checkAndRecordDownload(anonCapKey, id, ANON_EMBED_DAILY_BOOK_CAP, format);
       if (!cap.allowed) {
         return NextResponse.json({ error: ANON_EMBED_LIMIT_MESSAGE, limit_reached: true }, { status: 429 });
       }
-    } else if (userId && !isPremiumFormat(format)) {
+    } else if (userId && !paidGateRan) {
       const isMember = sessionHasMemberBenefits(session?.user);
       const isExemptEditor = await isInnerCircle();
       const isPurchased = isMember || isExemptEditor ? false : await hasPurchased(userId, 'book', id);
       if (!isMember && !isExemptEditor && !isPurchased) {
-        const cap = await checkAndRecordDownload(userId, id);
+        const cap = await checkAndRecordDownload(userId, id, DAILY_FREE_BOOK_CAP, format);
         if (!cap.allowed) {
           return NextResponse.json(
             {
@@ -2528,7 +2531,12 @@ async function downloadGET(request: NextRequest, { params }: RouteParams) {
             { status: 429 },
           );
         }
+      } else {
+        await recordUncappedDownload(userId, id, format);
       }
+    } else if (userId) {
+      // A format the user paid for: no cap, but still counted, with its format (#732).
+      await recordUncappedDownload(userId, id, format);
     }
 
     const db = await getDb();
@@ -2554,7 +2562,7 @@ async function downloadGET(request: NextRequest, { params }: RouteParams) {
     // is a model's rewording, not the author's words; the `ocr` formats carry
     // the author's text. Mirrors the global twin.
     for (const p of pages) {
-      if (servesTranscriptionInsteadOfTranslation(p, book)) delete p.translation;
+      withholdRewordedEnglishForExport(p, book, format);
     }
 
     // Create safe filename base

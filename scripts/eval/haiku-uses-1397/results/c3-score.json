@@ -1,0 +1,42 @@
+{
+ "judge_list_usd": 29.48,
+ "engines": {
+  "agy": {
+   "drawn": 45,
+   "written": 45,
+   "failed": 0,
+   "judged": 45,
+   "usable": 40,
+   "usable_of_drawn": "40/45",
+   "list_cost_usd": 0,
+   "agy_requests": 45
+  },
+  "haiku": {
+   "drawn": 45,
+   "written": 45,
+   "failed": 0,
+   "judged": 45,
+   "usable": 34,
+   "usable_of_drawn": "34/45",
+   "list_cost_usd": 0.3072
+  }
+ },
+ "controls": {
+  "agy": {
+   "wrong_book_rejected": "2/2",
+   "planted_rejected": "3/3",
+   "repeats_same": "3/3"
+  },
+  "haiku": {
+   "wrong_book_rejected": "2/2",
+   "planted_rejected": "3/3",
+   "repeats_same": "3/3"
+  }
+ },
+ "paired": {
+  "both_usable": 32,
+  "haiku_only": 2,
+  "agy_only": 8
+ }
+}
+

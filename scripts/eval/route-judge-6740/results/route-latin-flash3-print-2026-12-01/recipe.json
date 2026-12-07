@@ -1,0 +1,14 @@
+{
+  "question": "route",
+  "issue": 1409,
+  "stage": "ocr",
+  "languages": ["Latin"],
+  "about": "v3#1409 spare-route test of router cell latin-flash3/print (job spare-route-20261201-main). Pages: the Monday repair queue's no-route pages of the cell (flagged by the QA streams; queue built 2026-11-30), one a book, most-read books first, 30 books. Replicates v2#8632 cell-test-flash3's print arms: the stored 3 Flash read; agy correcting it (one page a call, the fc template 0601ef30e816f7a7 behind the cell's judged agy evidence, since fc-prompt.mjs refuses on the moved live prompt); the Opus correction (correct.mjs, the live route). The agy corrector is gemini-4-hydrogen-low, not 3.8 Flash low: Google withdrew flash-low on 2026-12-01 and the lanes now run Hydrogen low (#1472), so the route this measures is 3flash>agy-h4-low, the form 3flash>agy-flash-low now runs. No block-of-4 read arm (not a candidate the brief named). Judge: Opus through agy-opus, blind, one output a call, the image open.",
+  "baseline": "3flash",
+  "arms": ["3flash", "3flash>hydrogen-low", "3flash>opus-correct"],
+  "batch": { "pages_per_call": 1, "tested": null },
+  "noise_floor": { "repeat_kind": "repeat", "from": null },
+  "feeds": "route",
+  "router_evidence": ["latin-flash3"],
+  "waive": {}
+}

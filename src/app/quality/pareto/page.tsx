@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import ContentPageLayout from '@/components/layout/ContentPageLayout';
 import SiteHeader from '@/components/layout/SiteHeader';
-import { ChartLegend, GradeRules, NotEnoughEvidence, OCR, ParetoPresentation, RosterTable, SmallMultiples, TRANSLATION } from '../ParetoCharts';
+import { ChartLegend, GradeRules, NotEnoughEvidence, OCR, ParetoPresentation, RosterTable, SmallMultiples, TRANSLATION, USABLE } from '../ParetoCharts';
 
 // Quality against price or time, per script (OCR) and per language (translation) (#5983, rebuilt in #6386, laid out
 // around the decision in #6524, drawn as model-comparison scatters in #6776). The reader: someone at a desk choosing
@@ -42,7 +42,7 @@ export default function ParetoPage() {
           </p>
           <p className="text-base text-stone-600 mt-3">
             <a href="#ocr" className={LINK}>Transcription (OCR)</a> {'·'} <a href="#translation" className={LINK}>Translation</a>{' '}
-            {'·'} <a href="#roster" className={LINK}>What we can run today</a> {'·'} <a href="#method" className={LINK}>Method and grades</a>
+            {USABLE.charts.length > 0 && <><a href="#usable" className={LINK}>Usable share per task</a> {'·'} </>}<a href="#roster" className={LINK}>What we can run today</a> {'·'} <a href="#method" className={LINK}>Method and grades</a>
           </p>
         </header>
 
@@ -79,6 +79,20 @@ export default function ParetoPage() {
           <ParetoPresentation m={TRANSLATION} />
           <NotEnoughEvidence m={TRANSLATION} />
         </section>
+
+        {USABLE.charts.length > 0 && (
+          <section id="usable" className="mt-14 scroll-mt-16">
+            <h2 className="font-serif text-3xl md:text-4xl text-stone-900">Usable share per task, on the subscription</h2>
+            <p className="text-lg text-stone-700 mt-2 max-w-3xl">
+              A different measure from the charts above: the share of items that clear a bar (a page read within its
+              character-error bar, an English page or a picture record a blind judge accepts), against dollars per
+              1,000 usable items. Every engine ran on the same items; every run is on a subscription and bills nothing, so
+              the dollar price is the share of a plan-week an item uses at the plan&rsquo;s fee (#1380, #1476).
+            </p>
+            <div className="mt-3"><ChartLegend m={USABLE} /></div>
+            <ParetoPresentation m={USABLE} />
+          </section>
+        )}
 
         <details id="method" className="max-w-3xl mt-14 text-stone-700 leading-relaxed scroll-mt-16">
           <summary className="cursor-pointer font-serif text-3xl text-stone-900 hover:text-amber-800">How these are measured</summary>

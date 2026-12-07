@@ -24,7 +24,7 @@ cd /root/sourcelibrary || { echo "[sync-crontab] repo missing"; exit 1; }
 
 CRONTAB_FILE="scripts/workers/crontab.production"
 NOT_LIVE_STATE="/var/lib/sourcelibrary/crontab-not-live.sha"
-NTFY_TOPIC="https://ntfy.sh/sourcelibrary-uptime"
+for NTFY_LIB in "$(cd "$(dirname "$0")" 2>/dev/null && pwd)/../lib/ntfy.sh" /root/sourcelibrary/scripts/lib/ntfy.sh /data/scratch/sl/sourcelibrary/scripts/lib/ntfy.sh; do [ -f "$NTFY_LIB" ] && break; done  # alarm topic + token (#444)
 
 # Compare ignoring blank lines (crontab -l can vary trailing whitespace).
 if diff -q \
@@ -55,7 +55,7 @@ if [ "$SHA" != "$(cat "$NOT_LIVE_STATE" 2>/dev/null)" ]; then
   COUNT=$(printf '%s\n' "$NOT_LIVE" | wc -l)
   if printf '%s cron line(s) are in crontab.production but not running on this box:\n%s\nInstall them, or take them out of the repo. Merging does not install a cron (#6323).' \
     "$COUNT" "$(printf '%s' "$NOT_LIVE" | cut -c1-120 | head -5)" \
-    | curl -fsS --max-time 20 -H "Title: Merged cron not running: $COUNT" -H "Priority: high" --data-binary @- "$NTFY_TOPIC" > /dev/null; then
+    | bash "$NTFY_LIB" -fsS --max-time 20 -H "Title: Merged cron not running: $COUNT" -H "Priority: high" --data-binary @- > /dev/null; then
     mkdir -p "$(dirname "$NOT_LIVE_STATE")" && printf '%s' "$SHA" > "$NOT_LIVE_STATE"
   fi
 fi

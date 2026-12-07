@@ -1,0 +1,174 @@
+{
+ "verified": {
+  "dutch / not_found / translated / record_ok": 1,
+  "dutch / not_found / uncertain / record_not": 3,
+  "dutch / not_found / untranslated / record_not": 1,
+  "french / not_found / translated / record_ok": 2,
+  "french / not_found / untranslated / record_not": 2,
+  "german / not_found / uncertain / record_not": 1,
+  "german / not_found / untranslated / record_not": 2,
+  "italian / not_found / translated / record_ok": 1,
+  "italian / not_found / untranslated / record_not": 3,
+  "latin / not_found / translated / record_not": 1,
+  "latin / not_found / translated / record_ok": 7,
+  "latin / not_found / untranslated / record_not": 2,
+  "spanish / not_found / translated / record_ok": 1,
+  "spanish / not_found / untranslated / record_not": 2
+ },
+ "judge_precision": {
+  "seeded_read": 40,
+  "record_confirmed": 38
+ },
+ "it_coverage": {
+  "latin_by_stratum": {
+   "translated": {
+    "works_with_1979_2009_edition": 75,
+    "of_which_in_IT": 41
+   },
+   "gap": {
+    "works_with_1979_2009_edition": 15,
+    "of_which_in_IT": 8
+   }
+  },
+  "weighted_share_in_IT": 0.5377520003481918,
+  "n": 90,
+  "k": 49
+ },
+ "ft_overlap": {
+  "works_with_sl_book": 149,
+  "with_attempts": 20,
+  "found_by_any_attempt": 12,
+  "ft_none_found": 11,
+  "ft_none_but_final_translated": 0,
+  "ft_none_and_final_not_found": 11,
+  "ft_found": 9,
+  "ft_found_and_final_translated": 9,
+  "ft_found_and_A": 6,
+  "ft_found_and_B": 9,
+  "ft_found_and_C": 6,
+  "ft_found_and_none_of_ABC": 0
+ },
+ "capture_by_source_on_positives": {
+  "german": {
+   "positives": 29,
+   "ol": 9,
+   "lcw": 8,
+   "hathi": 4,
+   "tc-other": 4
+  },
+  "french": {
+   "positives": 96,
+   "ol": 24,
+   "lcw": 19,
+   "hathi": 14,
+   "wd": 3,
+   "tc-other": 9,
+   "IT": 2
+  },
+  "italian": {
+   "positives": 43,
+   "tc-other": 10,
+   "lcw": 17,
+   "ol": 14,
+   "hathi": 13,
+   "IT": 7
+  },
+  "spanish": {
+   "positives": 39,
+   "IT": 2,
+   "ol": 13,
+   "tc-other": 6,
+   "lcw": 11,
+   "hathi": 5,
+   "wd": 1
+  },
+  "dutch": {
+   "positives": 73,
+   "ol": 18,
+   "lcw": 14,
+   "hathi": 8,
+   "IT": 4,
+   "tc-other": 3,
+   "wd": 1
+  },
+  "chinese": {
+   "positives": 27,
+   "lcw": 7,
+   "ol": 3
+  },
+  "latin": {
+   "positives": 256,
+   "ol": 94,
+   "hathi": 53,
+   "IT": 75,
+   "tc-other": 69,
+   "lcw": 69,
+   "wd": 8
+  }
+ },
+ "ft_found_keys": [
+  {
+   "key": "GE502",
+   "final": "translated",
+   "A": true,
+   "B": true,
+   "C": true
+  },
+  {
+   "key": "GE736",
+   "final": "translated",
+   "A": false,
+   "B": true,
+   "C": false
+  },
+  {
+   "key": "FR467",
+   "final": "translated",
+   "A": false,
+   "B": true,
+   "C": false
+  },
+  {
+   "key": "FR551",
+   "final": "translated",
+   "A": true,
+   "B": true,
+   "C": true
+  },
+  {
+   "key": "FR724",
+   "final": "translated",
+   "A": true,
+   "B": true,
+   "C": false
+  },
+  {
+   "key": "FR924",
+   "final": "translated",
+   "A": true,
+   "B": true,
+   "C": true
+  },
+  {
+   "key": "IT024",
+   "final": "translated",
+   "A": false,
+   "B": true,
+   "C": true
+  },
+  {
+   "key": "IT723",
+   "final": "translated",
+   "A": true,
+   "B": true,
+   "C": true
+  },
+  {
+   "key": "DU399",
+   "final": "translated",
+   "A": true,
+   "B": true,
+   "C": true
+  }
+ ]
+}

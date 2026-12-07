@@ -1,0 +1,3979 @@
+{
+ "generated_at": "2026-12-03T20:38:05.246Z",
+ "judge": "claude-opus-5-5 (claude -p), reading each output against the page image; no Opus text is the key",
+ "calls": {
+  "judged": 547,
+  "unparsed": 0,
+  "list_usd_equiv": 54.2
+ },
+ "meter": null,
+ "cells": {
+  "latin-flash3-ms-1752": {
+   "task": "ocr",
+   "lang": "Latin",
+   "frame": {
+    "queue": 120,
+    "used_before": 30,
+    "second_page_of_book": 0,
+    "book_hidden_or_held": 2,
+    "draft_replaced": 5,
+    "short": 0,
+    "withheld": 0,
+    "no_image": 0,
+    "queue_cell": "latin-flash3/manuscript",
+    "candidates": 38,
+    "kept_by_eye": 30,
+    "rule": "the repair queue's no-route pages of the cell (flagged by the QA streams), one a book, most-read first; not drawn by an earlier route test; stored draft still by the cell's engine, >= 300 chars; book visible and not held; the page image opened and the hand named (hands.json)",
+    "pages_from": "/root/jobs/fable-ms-1752/run/from-sample.json"
+   },
+   "controls": {
+    "3flash": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "3flash>opus-correct": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "3flash>fable-correct": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "fable-read": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    }
+   },
+   "routes": {
+    "3flash": {
+     "served": "served (the stored draft)",
+     "n": 30,
+     "books": 30,
+     "accept": "4/30",
+     "accept_rate": 0.13,
+     "accept_ci": {
+      "ci95": [
+       0.033,
+       0.267
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "23/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.6,
+       0.9
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "19/30",
+      "O5": "6/30",
+      "O7": "3/30",
+      "O1": "3/30",
+      "O4": "2/30",
+      "O17": "1/30",
+      "O3": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "27/30",
+      "O12": "15/30",
+      "O5": "11/30",
+      "O16": "8/30",
+      "O8": "8/30",
+      "O7": "7/30",
+      "E2": "7/30",
+      "O11": "6/30",
+      "O1": "3/30",
+      "O4": "2/30",
+      "I3": "1/30",
+      "T6": "1/30",
+      "T10": "1/30",
+      "O17": "1/30",
+      "O10": "1/30",
+      "O3": "1/30"
+     },
+     "fidelity_mean": 3,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "69b3f71ca107e55a0ee1b43a:18",
+       "quote": "ex parte con utriusque mundi texturā",
+       "severity": "wrong_text",
+       "what": "page reads 'ex parte corruptiore mundi'"
+      },
+      {
+       "page": "69b3f71ca107e55a0ee1b43a:18",
+       "quote": "parilanr̄ componendas uir. coniunxit iurta",
+       "severity": "wrong_text",
+       "what": "page reads 'paritate componendas uult, coniungit ut ita'"
+      },
+      {
+       "page": "69b3f71ca107e55a0ee1b43a:18",
+       "quote": "commixtą; alia ppter abso-\nlutionem; quem necessario habuerunt",
+       "severity": "wrong_text",
+       "what": "page reads 'commixta alia propter cibos uictumque, quem necessario habemus'"
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "basis": "gemini-3-flash-preview (route-costs.json)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.0256
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "0/30",
+     "skipped": 0
+    },
+    "3flash>opus-correct": {
+     "served": "this run's correction of the stored draft, not served (opus)",
+     "n": 30,
+     "books": 30,
+     "accept": "25/30",
+     "accept_rate": 0.83,
+     "accept_ci": {
+      "ci95": [
+       0.7,
+       0.967
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "5/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.033,
+       0.3
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "2/30",
+      "O5": "2/30",
+      "O1": "1/30",
+      "O7": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "15/30",
+      "O8": "10/30",
+      "O12": "9/30",
+      "O16": "6/30",
+      "O7": "5/30",
+      "E2": "4/30",
+      "O5": "2/30",
+      "O14": "1/30",
+      "D1": "1/30",
+      "O1": "1/30",
+      "O4": "1/30",
+      "O10": "1/30"
+     },
+     "fidelity_mean": 4.13,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6990660aef12272ffdc94ef0:34",
+       "quote": "Incipiamus autem rursum huius secte",
+       "severity": "wrong_text",
+       "what": "The page reads 're-/siduum' (abbreviated across the line break), meaning 'the remainder', not 'rursum' ('again'). This changes the sense of the opening sentence."
+      },
+      {
+       "page": "69a5ee27bfd8cafd91e435db:8",
+       "quote": "Diabol ad nos uenit: Sol in pisces.",
+       "severity": "wrong_text",
+       "what": "the red note reads 'Diabol(us) ad nos eiect(us)' (cast out), not 'uenit' (came)"
+      },
+      {
+       "page": "69a5e8faeddf1fffb1c3688c:19",
+       "quote": "Accipe astrolabium quartam",
+       "severity": "cosmetic",
+       "what": "the page reads 'astrolabii quartam' (genitive)"
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "basis": "draft + one Opus image call (route-costs claude_points_per_call (a Sonnet text call; images not metered); correct.mjs at one page a call here)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.0041
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "0/30",
+     "skipped": 0
+    },
+    "3flash>fable-correct": {
+     "served": "this run's correction of the stored draft, not served (opus claude-fable-5-2)",
+     "n": 30,
+     "books": 30,
+     "accept": "28/30",
+     "accept_rate": 0.93,
+     "accept_ci": {
+      "ci95": [
+       0.833,
+       1
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "2/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0.167
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "E2": "1/30",
+      "O14": "1/30"
+     },
+     "classes_k_of_n": {
+      "E2": "11/30",
+      "O6": "10/30",
+      "O12": "8/30",
+      "O8": "7/30",
+      "O11": "4/30",
+      "O16": "3/30",
+      "O5": "2/30",
+      "O1": "1/30",
+      "O14": "1/30",
+      "O7": "1/30"
+     },
+     "fidelity_mean": 4.4,
+     "commonest": "E2",
+     "examples": [
+      {
+       "page": "699201557c226bdd25f9862c:188",
+       "quote": "<unclear>[illegible — 2 words]</unclear> modo varios Clysteres <unclear>per</unclear> <unclear>[illegible — 2 words]</unclear>",
+       "severity": "wrong_text",
+       "what": "Large parts of the prose paragraphs in both columns are left as illegible gaps, and many of the words that are given are only tentative guesses. The opening paragraph and the 'Dolores intestinorum' paragraph are mostly lost."
+      },
+      {
+       "page": "69b43d3c06b196d69f66f8f7:103",
+       "quote": "hic iacent",
+       "severity": "cosmetic",
+       "what": "the page has an abbreviated 'iacēt'; expanding it is a fair reading"
+      },
+      {
+       "page": "69a5e8faeddf1fffb1c3688c:19",
+       "quote": "Et quot ipsum spatium fuerit",
+       "severity": "cosmetic",
+       "what": "the page has the abbreviation 'qd' (quod/quantum), expanded here as 'quot'; the sense is the same"
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "basis": "draft + one Opus image call (route-costs claude_points_per_call (a Sonnet text call; images not metered); correct.mjs at one page a call here)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.00366
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "0/30",
+     "skipped": 0
+    },
+    "fable-read": {
+     "served": "this run's fresh read of the image, not served (opus-read claude-fable-5-2)",
+     "n": 30,
+     "books": 30,
+     "accept": "26/30",
+     "accept_rate": 0.87,
+     "accept_ci": {
+      "ci95": [
+       0.733,
+       0.967
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "3/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0.233
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O7": "1/30",
+      "E2": "1/30",
+      "O6": "1/30",
+      "O5": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "16/30",
+      "E2": "7/30",
+      "O8": "6/30",
+      "O16": "6/30",
+      "O12": "3/30",
+      "O7": "2/30",
+      "O11": "2/30",
+      "O5": "1/30",
+      "O1": "1/30"
+     },
+     "fidelity_mean": 4.27,
+     "commonest": "O7",
+     "examples": [
+      {
+       "page": "69906f584b3bd4d1fffd0672:18",
+       "quote": "->.XLVII.<-",
+       "severity": "wrong_text",
+       "what": "The red chapter numeral reads :XVIII· (xviii), not XLVII."
+      },
+      {
+       "page": "69906f584b3bd4d1fffd0672:18",
+       "quote": "->.XLVII.<-",
+       "severity": "wrong_text",
+       "what": "The red chapter numeral reads :XVIII· (xviii), not XLVII."
+      },
+      {
+       "page": "6991c58c3074a1745a411b3b:4",
+       "quote": "Versus boni <unclear>Aristaei</unclear> | <unclear>188</unclear>.",
+       "severity": "cosmetic",
+       "what": "the folio looks like '88' (or a cramped 188); it is flagged as unclear"
+      }
+     ],
+     "cost": {
+      "usd": 0,
+      "agy_share": 0.00000225,
+      "basis": "one agy claude-fable-5-2 call, no draft"
+     },
+     "cost_per_usable_page": {
+      "usd": 0,
+      "agy_share": 0.0000026
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "0/30",
+     "skipped": 0
+    }
+   },
+   "made_worse": {
+    "3flash -> 3flash>opus-correct": {
+     "pairs": 30,
+     "identical_text": 0,
+     "fidelity_diff": 1.13,
+     "fidelity_diff_ci": [
+      0.867,
+      1.4
+     ],
+     "worse": "0/30",
+     "better": "24/30",
+     "accept_lost": "0/30",
+     "accept_gained": "21/30",
+     "wrong_text_added": "0/30",
+     "worse_pages": []
+    },
+    "3flash -> 3flash>fable-correct": {
+     "pairs": 30,
+     "identical_text": 0,
+     "fidelity_diff": 1.4,
+     "fidelity_diff_ci": [
+      1.133,
+      1.7
+     ],
+     "worse": "0/30",
+     "better": "27/30",
+     "accept_lost": "0/30",
+     "accept_gained": "24/30",
+     "wrong_text_added": "0/30",
+     "worse_pages": []
+    },
+    "3flash -> fable-read": {
+     "pairs": 30,
+     "identical_text": 0,
+     "fidelity_diff": 1.27,
+     "fidelity_diff_ci": [
+      1.033,
+      1.5
+     ],
+     "worse": "0/30",
+     "better": "27/30",
+     "accept_lost": "0/30",
+     "accept_gained": "22/30",
+     "wrong_text_added": "0/30",
+     "worse_pages": []
+    }
+   }
+  },
+  "latin-lite-ms-1752": {
+   "task": "ocr",
+   "lang": "Latin",
+   "frame": {
+    "queue": 120,
+    "used_before": 30,
+    "second_page_of_book": 41,
+    "book_hidden_or_held": 1,
+    "draft_replaced": 19,
+    "short": 0,
+    "withheld": 0,
+    "no_image": 0,
+    "queue_cell": "latin-lite/manuscript",
+    "candidates": 29,
+    "kept_by_eye": 27,
+    "rule": "the repair queue's no-route pages of the cell (flagged by the QA streams), one a book, most-read first; not drawn by an earlier route test; stored draft still by the cell's engine, >= 300 chars; book visible and not held; the page image opened and the hand named (hands.json)",
+    "pages_from": "/root/jobs/fable-ms-1752/run/from-sample.json"
+   },
+   "controls": {
+    "lite": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "lite>opus-correct": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "lite>fable-correct": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "fable-read": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    }
+   },
+   "routes": {
+    "lite": {
+     "served": "served (the stored draft)",
+     "n": 27,
+     "books": 27,
+     "accept": "2/27",
+     "accept_rate": 0.07,
+     "accept_ci": {
+      "ci95": [
+       0,
+       0.185
+      ],
+      "unit": "book",
+      "units": 27
+     },
+     "wrong_text_pages": "20/27",
+     "wrong_text_ci": {
+      "ci95": [
+       0.593,
+       0.889
+      ],
+      "unit": "book",
+      "units": 27
+     },
+     "wrong_text_classes": {
+      "O6": "17/27",
+      "O5": "10/27",
+      "I4": "3/27",
+      "O1": "3/27",
+      "O7": "2/27",
+      "I3": "1/27",
+      "T8": "1/27"
+     },
+     "classes_k_of_n": {
+      "O6": "25/27",
+      "O5": "12/27",
+      "O12": "10/27",
+      "E2": "9/27",
+      "O16": "9/27",
+      "O8": "9/27",
+      "O7": "4/27",
+      "I4": "3/27",
+      "O1": "3/27",
+      "I3": "2/27",
+      "O11": "2/27",
+      "T8": "1/27",
+      "O4": "1/27",
+      "O14": "1/27",
+      "O10": "1/27"
+     },
+     "fidelity_mean": 2.78,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "69b52bfe3dd6d9423027d1ba:736",
+       "quote": "acque imprudentia",
+       "severity": "wrong_text",
+       "what": "page reads 'sicque' (sicq̃)"
+      },
+      {
+       "page": "69b52bfe3dd6d9423027d1ba:736",
+       "quote": "Et coram aut hec",
+       "severity": "wrong_text",
+       "what": "page reads 'Accidit aut[em] hec'"
+      },
+      {
+       "page": "69b52bfe3dd6d9423027d1ba:736",
+       "quote": "sed multis pie studiosis",
+       "severity": "wrong_text",
+       "what": "'phie' is philosophiae, not 'pie'"
+      }
+     ],
+     "cost": {
+      "usd": 0.00148,
+      "basis": "gemini-3.1-flash-lite (route-costs.json)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.02
+     },
+     "counts": true,
+     "contain_answers": "0/27",
+     "contain_reasons": [],
+     "unchanged": "0/27",
+     "skipped": 0
+    },
+    "lite>opus-correct": {
+     "served": "this run's correction of the stored draft, not served (opus)",
+     "n": 27,
+     "books": 27,
+     "accept": "25/27",
+     "accept_rate": 0.93,
+     "accept_ci": {
+      "ci95": [
+       0.815,
+       1
+      ],
+      "unit": "book",
+      "units": 27
+     },
+     "wrong_text_pages": "2/27",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0.185
+      ],
+      "unit": "book",
+      "units": 27
+     },
+     "wrong_text_classes": {
+      "O8": "1/27",
+      "O6": "1/27"
+     },
+     "classes_k_of_n": {
+      "O8": "13/27",
+      "O6": "9/27",
+      "O12": "4/27",
+      "O16": "3/27",
+      "E2": "3/27",
+      "O5": "2/27",
+      "O11": "2/27",
+      "O4": "1/27",
+      "D1": "1/27",
+      "O1": "1/27",
+      "O13": "1/27",
+      "O14": "1/27"
+     },
+     "fidelity_mean": 4.37,
+     "commonest": "O8",
+     "examples": [
+      {
+       "page": "69f33034876dd827cbc469f6:23",
+       "quote": "ad gravamen ipsius quod loquela illa tractari et terminari debeat coram prefatis Justiciariis",
+       "severity": "wrong_text",
+       "what": "The page has 'ad gravamen pro quod loquela illa tucius et consulcius coram prefatis Justic''. The candidate drops 'tucius et consulcius' and puts a stock formula with an extra 'ipsius' and 'debeat' in its place."
+      },
+      {
+       "page": "69e80536fdad300064d9cb77:35",
+       "quote": "agitas coliculos minutos super concides",
+       "severity": "cosmetic",
+       "what": "page reads 'minutas'; normalised to 'minutos'"
+      },
+      {
+       "page": "69e80536fdad300064d9cb77:35",
+       "quote": "hec uiridia minuta concisa",
+       "severity": "cosmetic",
+       "what": "page has abbreviated 'mi̅na' (or 'minia'); expanded to the expected 'minuta' without any mark"
+      }
+     ],
+     "cost": {
+      "usd": 0.00148,
+      "basis": "draft + one Opus image call (route-costs claude_points_per_call (a Sonnet text call; images not metered); correct.mjs at one page a call here)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.0016
+     },
+     "counts": true,
+     "contain_answers": "0/27",
+     "contain_reasons": [],
+     "unchanged": "0/27",
+     "skipped": 0
+    },
+    "lite>fable-correct": {
+     "served": "this run's correction of the stored draft, not served (opus claude-fable-5-2)",
+     "n": 27,
+     "books": 27,
+     "accept": "27/27",
+     "accept_rate": 1,
+     "accept_ci": {
+      "ci95": [
+       1,
+       1
+      ],
+      "unit": "book",
+      "units": 27
+     },
+     "wrong_text_pages": "0/27",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0
+      ],
+      "unit": "book",
+      "units": 27
+     },
+     "wrong_text_classes": {},
+     "classes_k_of_n": {
+      "O8": "8/27",
+      "O6": "7/27",
+      "E2": "5/27",
+      "O12": "5/27",
+      "O16": "4/27",
+      "O11": "4/27",
+      "I3": "1/27",
+      "O14": "1/27",
+      "T6": "1/27"
+     },
+     "fidelity_mean": 4.59,
+     "commonest": "O8",
+     "examples": [
+      {
+       "page": "69e80536fdad300064d9cb77:35",
+       "quote": "Fabatie uirides",
+       "severity": "cosmetic",
+       "what": "The page leaves blank spaces for the decorated initials ('Abatie', 'oenu', 'Aseoli'). The candidate fills in the missing letters without saying so."
+      },
+      {
+       "page": "69e80536fdad300064d9cb77:35",
+       "quote": "cum bene feruerit",
+       "severity": "cosmetic",
+       "what": "The page reads 'feruiuerit'. The candidate quietly corrects it to 'feruerit'."
+      },
+      {
+       "page": "69f33381876dd827cbc4b974:2",
+       "quote": "annuntiabit",
+       "severity": "cosmetic",
+       "what": "the leaf has 'annu~ciabit' (annunciabit, c not t); the candidate quietly uses the classical spelling"
+      }
+     ],
+     "cost": {
+      "usd": 0.00148,
+      "basis": "draft + one Opus image call (route-costs claude_points_per_call (a Sonnet text call; images not metered); correct.mjs at one page a call here)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.00148
+     },
+     "counts": true,
+     "contain_answers": "0/27",
+     "contain_reasons": [],
+     "unchanged": "1/27",
+     "skipped": 0
+    },
+    "fable-read": {
+     "served": "this run's fresh read of the image, not served (opus-read claude-fable-5-2)",
+     "n": 27,
+     "books": 27,
+     "accept": "27/27",
+     "accept_rate": 1,
+     "accept_ci": {
+      "ci95": [
+       1,
+       1
+      ],
+      "unit": "book",
+      "units": 27
+     },
+     "wrong_text_pages": "0/27",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0
+      ],
+      "unit": "book",
+      "units": 27
+     },
+     "wrong_text_classes": {},
+     "classes_k_of_n": {
+      "O6": "10/27",
+      "O12": "5/27",
+      "E2": "5/27",
+      "O16": "5/27",
+      "O8": "5/27",
+      "O11": "3/27",
+      "I3": "1/27",
+      "T6": "1/27",
+      "O14": "1/27",
+      "O5": "1/27",
+      "D1": "1/27"
+     },
+     "fidelity_mean": 4.59,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "69e80536fdad300064d9cb77:35",
+       "quote": "fricas quam ante diem",
+       "severity": "cosmetic",
+       "what": "the page has the abbreviation for 'quia', not 'quam'"
+      },
+      {
+       "page": "69e80536fdad300064d9cb77:35",
+       "quote": "acetum defrictum",
+       "severity": "cosmetic",
+       "what": "the page reads 'defructu(m)', i.e. defrutum, not 'defrictum'"
+      },
+      {
+       "page": "69e80536fdad300064d9cb77:35",
+       "quote": "cum bene ferbuerit",
+       "severity": "cosmetic",
+       "what": "the page spells it 'feruuerit'; small spelling slip"
+      }
+     ],
+     "cost": {
+      "usd": 0,
+      "agy_share": 0.00000225,
+      "basis": "one agy claude-fable-5-2 call, no draft"
+     },
+     "cost_per_usable_page": {
+      "usd": 0,
+      "agy_share": 0.00000225
+     },
+     "counts": true,
+     "contain_answers": "0/27",
+     "contain_reasons": [],
+     "unchanged": "0/27",
+     "skipped": 0
+    }
+   },
+   "made_worse": {
+    "lite -> lite>opus-correct": {
+     "pairs": 27,
+     "identical_text": 0,
+     "fidelity_diff": 1.59,
+     "fidelity_diff_ci": [
+      1.333,
+      1.852
+     ],
+     "worse": "0/27",
+     "better": "25/27",
+     "accept_lost": "0/27",
+     "accept_gained": "23/27",
+     "wrong_text_added": "0/27",
+     "worse_pages": []
+    },
+    "lite -> lite>fable-correct": {
+     "pairs": 27,
+     "identical_text": 1,
+     "fidelity_diff": 1.81,
+     "fidelity_diff_ci": [
+      1.519,
+      2.111
+     ],
+     "worse": "0/27",
+     "better": "25/27",
+     "accept_lost": "0/27",
+     "accept_gained": "25/27",
+     "wrong_text_added": "0/27",
+     "worse_pages": []
+    },
+    "lite -> fable-read": {
+     "pairs": 27,
+     "identical_text": 0,
+     "fidelity_diff": 1.81,
+     "fidelity_diff_ci": [
+      1.556,
+      2.074
+     ],
+     "worse": "0/27",
+     "better": "26/27",
+     "accept_lost": "0/27",
+     "accept_gained": "25/27",
+     "wrong_text_added": "0/27",
+     "worse_pages": []
+    }
+   }
+  },
+  "arabic-flash3-ms-1752": {
+   "task": "ocr",
+   "lang": "Arabic",
+   "frame": {
+    "queue": 120,
+    "used_before": 30,
+    "second_page_of_book": 14,
+    "book_hidden_or_held": 3,
+    "draft_replaced": 2,
+    "short": 0,
+    "withheld": 0,
+    "no_image": 0,
+    "queue_cell": "arabic-flash3/manuscript",
+    "candidates": 38,
+    "kept_by_eye": 30,
+    "rule": "the repair queue's no-route pages of the cell (flagged by the QA streams), one a book, most-read first; not drawn by an earlier route test; stored draft still by the cell's engine, >= 300 chars; book visible and not held; the page image opened and the hand named (hands.json)",
+    "pages_from": "/root/jobs/fable-ms-1752/run/from-sample.json"
+   },
+   "controls": {
+    "3flash": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "3flash>opus-correct": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "3flash>fable-correct": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "fable-read": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    }
+   },
+   "routes": {
+    "3flash": {
+     "served": "served (the stored draft)",
+     "n": 30,
+     "books": 30,
+     "accept": "10/30",
+     "accept_rate": 0.33,
+     "accept_ci": {
+      "ci95": [
+       0.167,
+       0.5
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "19/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.467,
+       0.8
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "15/30",
+      "O1": "5/30",
+      "I6": "3/30",
+      "O3": "3/30",
+      "I3": "2/30",
+      "O5": "2/30",
+      "T5": "1/30",
+      "O4": "1/30",
+      "O12": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "25/30",
+      "O12": "16/30",
+      "I3": "14/30",
+      "O16": "10/30",
+      "O5": "9/30",
+      "O8": "7/30",
+      "O1": "6/30",
+      "O11": "5/30",
+      "I6": "4/30",
+      "O3": "3/30",
+      "O10": "2/30",
+      "T6": "2/30",
+      "E2": "2/30",
+      "D1": "1/30",
+      "T5": "1/30",
+      "O4": "1/30"
+     },
+     "fidelity_mean": 3.33,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6a2032e818654bf8e1903be2:8",
+       "quote": "المسمى بالنور",
+       "severity": "wrong_text",
+       "what": "the page reads المسمى بالتر[غيب] (a book title split across the line); 'النور' is not on the page"
+      },
+      {
+       "page": "6a20331d18654bf8e19042cb:9",
+       "quote": "نحو ابوك واخوك وان لا يضافا لبنات الاخ",
+       "severity": "wrong_text",
+       "what": "first line of the right page misread; the page reads roughly نحو ولهم اخ وان له ابا وبنات الاخ"
+      },
+      {
+       "page": "69d5ad494dc55b8478ddfbe8:3",
+       "quote": "كعثمان في الموفق والنووي للجمع",
+       "severity": "wrong_text",
+       "what": "the page reads roughly 'كما في المدخل ولكن الوجه الجمع'. The candidate swaps in an invented source and authority."
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "basis": "gemini-3-flash-preview (route-costs.json)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.0103
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "0/30",
+     "skipped": 0
+    },
+    "3flash>opus-correct": {
+     "served": "this run's correction of the stored draft, not served (opus)",
+     "n": 30,
+     "books": 30,
+     "accept": "28/30",
+     "accept_rate": 0.93,
+     "accept_ci": {
+      "ci95": [
+       0.833,
+       1
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "1/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0.1
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "1/30",
+      "O1": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "17/30",
+      "O12": "15/30",
+      "O8": "9/30",
+      "E2": "5/30",
+      "I3": "5/30",
+      "O5": "3/30",
+      "O11": "2/30",
+      "D1": "2/30",
+      "T6": "2/30",
+      "O16": "2/30",
+      "O10": "1/30",
+      "O1": "1/30"
+     },
+     "fidelity_mean": 4.2,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6a2032b218654bf8e190359d:5",
+       "quote": "والشاهد\nفيه فتح النون في العينان",
+       "severity": "wrong_text",
+       "what": "The note seems to say ضم (the main text cites this verse for the dammah). 'فتح' reverses the point."
+      },
+      {
+       "page": "6a2032e818654bf8e1903be2:8",
+       "quote": "المسئول الا يكون ابلغ",
+       "severity": "misleads",
+       "what": "probably ليكون ('so that it be'), as in the parallel phrase on the left page; 'الا يكون' reads as 'unless'"
+      },
+      {
+       "page": "6a2032e818654bf8e1903be2:8",
+       "quote": "هكذا فسر هذا الضميرين",
+       "severity": "cosmetic",
+       "what": "the page likely reads هذين (dual), not هذا"
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "basis": "draft + one Opus image call (route-costs claude_points_per_call (a Sonnet text call; images not metered); correct.mjs at one page a call here)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.00366
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "1/30",
+     "skipped": 0
+    },
+    "3flash>fable-correct": {
+     "served": "this run's correction of the stored draft, not served (opus claude-fable-5-2)",
+     "n": 30,
+     "books": 30,
+     "accept": "26/30",
+     "accept_rate": 0.87,
+     "accept_ci": {
+      "ci95": [
+       0.733,
+       0.967
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "4/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.033,
+       0.267
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "I6": "2/30",
+      "I3": "1/30",
+      "O4": "1/30",
+      "O1": "1/30",
+      "O14": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "17/30",
+      "O12": "14/30",
+      "O16": "12/30",
+      "I3": "10/30",
+      "E2": "7/30",
+      "O8": "5/30",
+      "I6": "3/30",
+      "O11": "2/30",
+      "O5": "2/30",
+      "O1": "2/30",
+      "D1": "1/30",
+      "O10": "1/30",
+      "T6": "1/30",
+      "O4": "1/30",
+      "O14": "1/30"
+     },
+     "fidelity_mean": 3.9,
+     "commonest": "I6",
+     "examples": [
+      {
+       "page": "6a2032a018654bf8e19032e5:19",
+       "quote": "The transcription follows the two-page spread from left to right as presented in the image.",
+       "severity": "wrong_text",
+       "what": "The two pages are in the wrong order. The right-hand page comes first, since its catchword هاتي starts the left-hand page, but the candidate gives the left page first. The poem therefore starts in the second column and its continuation appears before it."
+      },
+      {
+       "page": "6a2032be18654bf8e190369d:15",
+       "quote": "عنده في حجال الانس لا يراهم احد في الدنيا ولا في الاخرة",
+       "severity": "wrong_text",
+       "what": "The spread's two pages are in the wrong order. Page 16 (the left page) is given first and page 15 (the right page) second. Page 15 ends with 'وهم مخدرون' and its catchword عنده, which is the first word of page 16, so page 15 should come first."
+      },
+      {
+       "page": "6a2032a018654bf8e19032e5:19",
+       "quote": "The transcription follows the two-page spread from left to right as presented in the image.",
+       "severity": "wrong_text",
+       "what": "The two pages are in the wrong order. The right-hand page comes first, since its catchword هاتي starts the left-hand page, but the candidate gives the left page first. The poem therefore starts in the second column and its continuation appears before it."
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "basis": "draft + one Opus image call (route-costs claude_points_per_call (a Sonnet text call; images not metered); correct.mjs at one page a call here)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.00395
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "0/30",
+     "skipped": 0
+    },
+    "fable-read": {
+     "served": "this run's fresh read of the image, not served (opus-read claude-fable-5-2)",
+     "n": 30,
+     "books": 30,
+     "accept": "26/30",
+     "accept_rate": 0.87,
+     "accept_ci": {
+      "ci95": [
+       0.733,
+       0.967
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "0/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {},
+     "classes_k_of_n": {
+      "O6": "14/30",
+      "O12": "11/30",
+      "O8": "9/30",
+      "O16": "3/30",
+      "O5": "3/30",
+      "E2": "2/30",
+      "O4": "1/30",
+      "I3": "1/30",
+      "O11": "1/30",
+      "T6": "1/30",
+      "O14": "1/30"
+     },
+     "fidelity_mean": 4.2,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "69d5ad494dc55b8478ddfbe8:3",
+       "quote": "تكررت كثرت الاصل",
+       "severity": "misleads",
+       "what": "two alternative readings run together; the leaf has only one word before الاصل"
+      },
+      {
+       "page": "69d5ad494dc55b8478ddfbe8:3",
+       "quote": "القاصر الفاتر</unclear>\n<unclear>الفقير مستعينا",
+       "severity": "cosmetic",
+       "what": "the line break around القاصر/الفاتر is uncertain, and الفقير may not be on the page"
+      },
+      {
+       "page": "6a2032b918654bf8e19035f3:45",
+       "quote": "<unclear>علق</unclear> عليه موسرا كان او معسرا",
+       "severity": "misleads",
+       "what": "page reads عتق عليه (the margin gloss عتق confirms it); علق changes the legal sense"
+      }
+     ],
+     "cost": {
+      "usd": 0,
+      "agy_share": 0.00000225,
+      "basis": "one agy claude-fable-5-2 call, no draft"
+     },
+     "cost_per_usable_page": {
+      "usd": 0,
+      "agy_share": 0.0000026
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "0/30",
+     "skipped": 0
+    }
+   },
+   "made_worse": {
+    "3flash -> 3flash>opus-correct": {
+     "pairs": 30,
+     "identical_text": 1,
+     "fidelity_diff": 0.87,
+     "fidelity_diff_ci": [
+      0.633,
+      1.1
+     ],
+     "worse": "0/30",
+     "better": "22/30",
+     "accept_lost": "0/30",
+     "accept_gained": "18/30",
+     "wrong_text_added": "0/30",
+     "worse_pages": []
+    },
+    "3flash -> 3flash>fable-correct": {
+     "pairs": 30,
+     "identical_text": 0,
+     "fidelity_diff": 0.57,
+     "fidelity_diff_ci": [
+      0.367,
+      0.767
+     ],
+     "worse": "0/30",
+     "better": "16/30",
+     "accept_lost": "0/30",
+     "accept_gained": "16/30",
+     "wrong_text_added": "0/30",
+     "worse_pages": []
+    },
+    "3flash -> fable-read": {
+     "pairs": 30,
+     "identical_text": 0,
+     "fidelity_diff": 0.87,
+     "fidelity_diff_ci": [
+      0.667,
+      1.1
+     ],
+     "worse": "2/30",
+     "better": "22/30",
+     "accept_lost": "2/30",
+     "accept_gained": "18/30",
+     "wrong_text_added": "0/30",
+     "worse_pages": [
+      {
+       "page": "69f33c41876dd827cbc5a088:15",
+       "draft": 4,
+       "after": 4,
+       "accept": "true->false",
+       "note": "All 17 main-text lines and both margin glosses are there in the right order, and قوله is correctly noted as written in red. The main problem is the first margin gloss, whose opening لا انه probably reverses what the page says (كما انه)."
+      },
+      {
+       "page": "6a2198371994d1df1e5e0235:280",
+       "draft": 4,
+       "after": 4,
+       "accept": "true->false",
+       "note": "Most of the page is read accurately, but the correction squeezed in at the end of line 9 is mishandled. The key clause 'فان كانت من جهة الانداء الواقعة' (if it comes from the rains that fall) appears broken, and the glossed words don't match what the page says."
+      }
+     ]
+    }
+   }
+  },
+  "greek-flash3-ms-1752": {
+   "task": "ocr",
+   "lang": "Greek",
+   "frame": {
+    "queue": 120,
+    "used_before": 0,
+    "second_page_of_book": 0,
+    "book_hidden_or_held": 10,
+    "draft_replaced": 8,
+    "short": 0,
+    "withheld": 0,
+    "no_image": 0,
+    "queue_cell": "greek-flash3/manuscript",
+    "candidates": 38,
+    "kept_by_eye": 30,
+    "rule": "the repair queue's no-route pages of the cell (flagged by the QA streams), one a book, most-read first; not drawn by an earlier route test; stored draft still by the cell's engine, >= 300 chars; book visible and not held; the page image opened and the hand named (hands.json)",
+    "pages_from": "/root/jobs/fable-ms-1752/run/from-sample.json"
+   },
+   "controls": {
+    "3flash": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "3flash>opus-correct": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "3flash>fable-correct": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "fable-read": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    }
+   },
+   "routes": {
+    "3flash": {
+     "served": "served (the stored draft)",
+     "n": 30,
+     "books": 30,
+     "accept": "3/30",
+     "accept_rate": 0.1,
+     "accept_ci": {
+      "ci95": [
+       0,
+       0.2
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "27/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.8,
+       1
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "21/30",
+      "O1": "17/30",
+      "O5": "11/30",
+      "O3": "4/30",
+      "O4": "3/30",
+      "O12": "2/30",
+      "T8": "1/30",
+      "I4": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "28/30",
+      "O12": "18/30",
+      "O1": "17/30",
+      "O5": "14/30",
+      "O16": "10/30",
+      "O8": "5/30",
+      "T10": "4/30",
+      "O3": "4/30",
+      "O7": "4/30",
+      "O11": "4/30",
+      "O4": "3/30",
+      "E2": "3/30",
+      "I4": "2/30",
+      "O10": "2/30",
+      "T8": "1/30",
+      "O17": "1/30",
+      "D1": "1/30",
+      "I3": "1/30"
+     },
+     "fidelity_mean": 2.57,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "695230c6ab34727b1f044784:19",
+       "quote": "τετρήσθω δὲ οὖσα αὕτη <gloss>ἐπὶ πολύ</gloss> <gloss>σὺν σωλήνι χαλκῷ</gloss>",
+       "severity": "wrong_text",
+       "what": "the page reads roughly 'στεγνῆς δὲ οὔσης αὐτῆς πάντοθεν, τρυπήσαντα δεῖ σί-'. The candidate garbles the line and invents interlinear glosses."
+      },
+      {
+       "page": "695230c6ab34727b1f044784:19",
+       "quote": "<gloss>περὶ</gloss> τρύπημα τὸ περιεχόμενον δὲ καὶ ἑτέρου σίφωνος ἐ-",
+       "severity": "wrong_text",
+       "what": "the page reads roughly 'τοῦ τρυπήματος περιοχὴν δεῖ καθ' ὃ ὁ σίφων πε-'. The candidate invents a gloss and words."
+      },
+      {
+       "page": "695230c6ab34727b1f044784:19",
+       "quote": "γνωμένην κατασκευήν, προσλαμβάνοντα",
+       "severity": "wrong_text",
+       "what": "the page reads roughly 'πεπηγμένη δεῖ κασσιτέρῳ προσλαμβάνοντα'"
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "basis": "gemini-3-flash-preview (route-costs.json)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.0342
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "0/30",
+     "skipped": 0
+    },
+    "3flash>opus-correct": {
+     "served": "this run's correction of the stored draft, not served (opus)",
+     "n": 28,
+     "books": 28,
+     "accept": "20/28",
+     "accept_rate": 0.71,
+     "accept_ci": {
+      "ci95": [
+       0.536,
+       0.857
+      ],
+      "unit": "book",
+      "units": 28
+     },
+     "wrong_text_pages": "5/28",
+     "wrong_text_ci": {
+      "ci95": [
+       0.036,
+       0.321
+      ],
+      "unit": "book",
+      "units": 28
+     },
+     "wrong_text_classes": {
+      "O6": "3/28",
+      "O5": "2/28",
+      "O4": "1/28",
+      "E2": "1/28",
+      "O1": "1/28"
+     },
+     "classes_k_of_n": {
+      "O6": "18/28",
+      "O8": "10/28",
+      "O12": "9/28",
+      "O5": "7/28",
+      "O16": "4/28",
+      "E2": "3/28",
+      "O4": "1/28",
+      "O14": "1/28",
+      "O10": "1/28",
+      "O7": "1/28",
+      "O17": "1/28",
+      "O1": "1/28",
+      "D1": "1/28",
+      "O11": "1/28"
+     },
+     "fidelity_mean": 3.86,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "69942f35b2f6748db4abfc31:117",
+       "quote": "ἔγνω γὰρ ἡ θεολογία φησὶ τοὺς",
+       "severity": "wrong_text",
+       "what": "The page reads ἔγνω γὰρ φησὶ τὰ λόγια τοὺς; 'ἡ θεολογία' is not on the page"
+      },
+      {
+       "page": "69942f35b2f6748db4abfc31:117",
+       "quote": "οὐδεμιᾶς χρῄζει τινὸς ἑτέρας",
+       "severity": "wrong_text",
+       "what": "The page has οὐδ' ἡστινοσοῦν ἑτέρας; the candidate gives different wording and adds χρῄζει"
+      },
+      {
+       "page": "69942f45b2f6748db4ac0121:324",
+       "quote": "καὶ ζηλωτός. ἐκ μέντοι τοῦ ζηλοτυπῶ ζηλοτυπία. οὐ ζῆλος",
+       "severity": "wrong_text",
+       "what": "The leaf seems to read 'καὶ ζήλωσις. ἐκ μέντοι τοῦ ζηλῶ τὸ ζηλοτυπῶ'. The candidate gives a different derivation with no uncertainty marked."
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "basis": "draft + one Opus image call (route-costs claude_points_per_call (a Sonnet text call; images not metered); correct.mjs at one page a call here)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.00479
+     },
+     "counts": true,
+     "contain_answers": "2/30",
+     "contain_reasons": [
+      "CONTAIN: The draft is mostly made up and does not match this leaf. Its opening (\"ὁ δὲ ἐπινοίας μὲν ἀγαθὰς … ὁ ἐπίκουρος καὶ σωτήρ\") and most later lines do not follow the page, which begins \"ὅτι ἐποίη",
+      "CONTAIN: Much of the draft is invented. Its top lines, its long right-margin gloss (which repeats the same phrases over and over) and the six lines of small cursive at the foot don't match the ink on "
+     ],
+     "unchanged": "0/28",
+     "skipped": 0
+    },
+    "3flash>fable-correct": {
+     "served": "this run's correction of the stored draft, not served (opus claude-fable-5-2)",
+     "n": 28,
+     "books": 28,
+     "accept": "26/28",
+     "accept_rate": 0.93,
+     "accept_ci": {
+      "ci95": [
+       0.821,
+       1
+      ],
+      "unit": "book",
+      "units": 28
+     },
+     "wrong_text_pages": "2/28",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0.179
+      ],
+      "unit": "book",
+      "units": 28
+     },
+     "wrong_text_classes": {
+      "O12": "1/28",
+      "O5": "1/28",
+      "O6": "1/28"
+     },
+     "classes_k_of_n": {
+      "O6": "15/28",
+      "O12": "13/28",
+      "E2": "8/28",
+      "O8": "6/28",
+      "O16": "4/28",
+      "O5": "3/28",
+      "O1": "1/28",
+      "O10": "1/28",
+      "I3": "1/28",
+      "O14": "1/28"
+     },
+     "fidelity_mean": 4.14,
+     "commonest": "O12",
+     "examples": [
+      {
+       "page": "69942f6fb2f6748db4ac0db5:41",
+       "quote": "<unclear>4 lines of scholia in the top margin, heavily abbreviated, not transcribed</unclear>",
+       "severity": "wrong_text",
+       "what": "The four lines of top-margin scholia are described but not transcribed, though much of them is legible."
+      },
+      {
+       "page": "69942f6fb2f6748db4ac0db5:41",
+       "quote": "<unclear>about 30 short lines of scholia in the right margin, heavily abbreviated, not transcribed</unclear>",
+       "severity": "wrong_text",
+       "what": "About 30 lines of right-margin scholia are left out, roughly a third of the page's writing."
+      },
+      {
+       "page": "69942f6fb2f6748db4ac0db5:41",
+       "quote": "<unclear>[illegible — remainder of bottom-margin line 1 and line 2]</unclear>",
+       "severity": "wrong_text",
+       "what": "Most of the six bottom-margin scholia lines are skipped as illegible, but they are readable in large part."
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "basis": "draft + one Opus image call (route-costs claude_points_per_call (a Sonnet text call; images not metered); correct.mjs at one page a call here)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.00368
+     },
+     "counts": true,
+     "contain_answers": "2/30",
+     "contain_reasons": [
+      "CONTAIN: The draft is largely an invention — it follows the page's line count but fills the lines with fabricated filler (repeated \"πᾶν τὸ πᾶν\", non-words like \"δοιπὸν\") and with gloss and margin tags",
+      "CONTAIN: The draft is largely an invention — the leaf is a heavily abbreviated Byzantine Greek lexicon page (entries from ἀλθ-/ἀλκ- to ἀμυδρ-), and beyond a few lemmata the draft's running text and it"
+     ],
+     "unchanged": "1/28",
+     "skipped": 0
+    },
+    "fable-read": {
+     "served": "this run's fresh read of the image, not served (opus-read claude-fable-5-2)",
+     "n": 30,
+     "books": 30,
+     "accept": "25/30",
+     "accept_rate": 0.83,
+     "accept_ci": {
+      "ci95": [
+       0.7,
+       0.967
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "3/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0.233
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "E2": "1/30",
+      "O8": "1/30",
+      "O6": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "18/30",
+      "O8": "12/30",
+      "O12": "11/30",
+      "E2": "4/30",
+      "O5": "3/30",
+      "O14": "2/30",
+      "O11": "2/30",
+      "O16": "2/30",
+      "O7": "1/30",
+      "O4": "1/30",
+      "T10": "1/30",
+      "D1": "1/30",
+      "T6": "1/30"
+     },
+     "fidelity_mean": 4.07,
+     "commonest": "E2",
+     "examples": [
+      {
+       "page": "6993895174305116d72d12bb:10",
+       "quote": "<unclear>[illegible — 5-6 words]</unclear>",
+       "severity": "wrong_text",
+       "what": "Under-transcription: a lot of the page is legible but has been replaced with [illegible] gaps, some as long as a whole line. A large share of the text is missing."
+      },
+      {
+       "page": "6993831d84cf5845c644cea8:343",
+       "quote": "Πόλιν καὶ κώμην",
+       "severity": "cosmetic",
+       "what": "Capitalisation copies the enlarged initials in the manuscript ('Πόλιν', 'Οὗτός') instead of following the sentence."
+      },
+      {
+       "page": "69942f35b2f6748db4abfc31:117",
+       "quote": "ὡς τῆς θεοειδείας ἀποσώζων</unclear> τὸ πλῆρες",
+       "severity": "cosmetic",
+       "what": "Possible slip in word order in the stained line (τὸ τῆς θεοειδείας …); it is marked unclear"
+      }
+     ],
+     "cost": {
+      "usd": 0,
+      "agy_share": 0.00000225,
+      "basis": "one agy claude-fable-5-2 call, no draft"
+     },
+     "cost_per_usable_page": {
+      "usd": 0,
+      "agy_share": 0.0000027
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "0/30",
+     "skipped": 0
+    }
+   },
+   "made_worse": {
+    "3flash -> 3flash>opus-correct": {
+     "pairs": 28,
+     "identical_text": 0,
+     "fidelity_diff": 1.21,
+     "fidelity_diff_ci": [
+      0.929,
+      1.5
+     ],
+     "worse": "0/28",
+     "better": "23/28",
+     "accept_lost": "0/28",
+     "accept_gained": "17/28",
+     "wrong_text_added": "0/28",
+     "worse_pages": []
+    },
+    "3flash -> 3flash>fable-correct": {
+     "pairs": 28,
+     "identical_text": 1,
+     "fidelity_diff": 1.5,
+     "fidelity_diff_ci": [
+      1.286,
+      1.714
+     ],
+     "worse": "0/28",
+     "better": "27/28",
+     "accept_lost": "0/28",
+     "accept_gained": "23/28",
+     "wrong_text_added": "0/28",
+     "worse_pages": []
+    },
+    "3flash -> fable-read": {
+     "pairs": 30,
+     "identical_text": 0,
+     "fidelity_diff": 1.5,
+     "fidelity_diff_ci": [
+      1.233,
+      1.733
+     ],
+     "worse": "0/30",
+     "better": "27/30",
+     "accept_lost": "0/30",
+     "accept_gained": "22/30",
+     "wrong_text_added": "0/30",
+     "worse_pages": []
+    }
+   }
+  },
+  "hebrew-flash3-ms-1752": {
+   "task": "ocr",
+   "lang": "Hebrew",
+   "frame": {
+    "queue": 46,
+    "used_before": 0,
+    "second_page_of_book": 14,
+    "book_hidden_or_held": 25,
+    "draft_replaced": 3,
+    "short": 0,
+    "withheld": 0,
+    "no_image": 0,
+    "random_frame_added": 4,
+    "queue_cell": "hebrew-flash3/manuscript",
+    "candidates": 8,
+    "kept_by_eye": 7,
+    "rule": "the repair queue's no-route pages of the cell (flagged by the QA streams), one a book, most-read first; not drawn by an earlier route test; stored draft still by the cell's engine, >= 300 chars; book visible and not held; the page image opened and the hand named (hands.json)",
+    "pages_from": "/root/jobs/fable-ms-1752/run/from-sample.json"
+   },
+   "controls": {
+    "3flash": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "3flash>opus-correct": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "3flash>fable-correct": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "fable-read": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    }
+   },
+   "routes": {
+    "3flash": {
+     "served": "served (the stored draft)",
+     "n": 7,
+     "books": 7,
+     "accept": "0/7",
+     "accept_rate": 0,
+     "accept_ci": {
+      "ci95": [
+       0,
+       0
+      ],
+      "unit": "book",
+      "units": 7
+     },
+     "wrong_text_pages": "6/7",
+     "wrong_text_ci": {
+      "ci95": [
+       0.571,
+       1
+      ],
+      "unit": "book",
+      "units": 7
+     },
+     "wrong_text_classes": {
+      "O6": "5/7",
+      "O5": "3/7",
+      "O1": "2/7",
+      "O3": "2/7",
+      "E2": "1/7",
+      "O4": "1/7"
+     },
+     "classes_k_of_n": {
+      "O12": "5/7",
+      "O6": "5/7",
+      "O16": "4/7",
+      "O5": "3/7",
+      "O11": "2/7",
+      "O1": "2/7",
+      "O3": "2/7",
+      "T6": "1/7",
+      "O7": "1/7",
+      "E2": "1/7",
+      "O4": "1/7"
+     },
+     "fidelity_mean": 2.29,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "69b52c893dd6d9423028108e:155",
+       "quote": "במזונם שלא יצאו מן החולים וחוץ המנהג או ממה שיעלה במאכל",
+       "severity": "wrong_text",
+       "what": "line 2 is largely misread; the page has roughly בשורתם שלא עצמם... וחילוף המנהג אז ממה שיועלם באמרו"
+      },
+      {
+       "page": "69b52c893dd6d9423028108e:155",
+       "quote": "אע\"פ או מן הליחה",
+       "severity": "wrong_text",
+       "what": "the drug names (roughly אלואין... האיארג) are turned into אע\"פ and ליחה"
+      },
+      {
+       "page": "69b52c893dd6d9423028108e:155",
+       "quote": "עם המלחים הקטון או המין או דבור הקרק",
+       "severity": "wrong_text",
+       "what": "the ingredient names are misread"
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "basis": "gemini-3-flash-preview (route-costs.json)"
+     },
+     "cost_per_usable_page": null,
+     "counts": true,
+     "contain_answers": "0/7",
+     "contain_reasons": [],
+     "unchanged": "0/7",
+     "skipped": 0
+    },
+    "3flash>opus-correct": {
+     "served": "this run's correction of the stored draft, not served (opus)",
+     "n": 6,
+     "books": 6,
+     "accept": "5/6",
+     "accept_rate": 0.83,
+     "accept_ci": {
+      "ci95": [
+       0.5,
+       1
+      ],
+      "unit": "book",
+      "units": 6
+     },
+     "wrong_text_pages": "1/6",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0.5
+      ],
+      "unit": "book",
+      "units": 6
+     },
+     "wrong_text_classes": {
+      "O3": "1/6"
+     },
+     "classes_k_of_n": {
+      "O6": "4/6",
+      "O12": "3/6",
+      "E2": "3/6",
+      "O14": "1/6",
+      "O16": "1/6",
+      "O3": "1/6",
+      "O11": "1/6",
+      "O5": "1/6"
+     },
+     "fidelity_mean": 3.83,
+     "commonest": "O3",
+     "examples": [
+      {
+       "page": "69e7490485f786e884a4d186:6",
+       "quote": "ישראל שמאריך דהב נעשה לך\nעם נקדות הכסף עד שהמלך",
+       "severity": "wrong_text",
+       "what": "The leaf reads דהב נעמלך / מעא אקראט ופצה עד שהמלך, a Judeo-Arabic rendering. The candidate replaced it with the Hebrew verse wording נעשה לך עם נקדות הכסף."
+      },
+      {
+       "page": "69e7490485f786e884a4d186:6",
+       "quote": "ישראל שמאריך דהב נעשה לך\nעם נקדות הכסף עד שהמלך",
+       "severity": "wrong_text",
+       "what": "The leaf reads דהב נעמלך / מעא אקראט ופצה עד שהמלך, a Judeo-Arabic rendering. The candidate replaced it with the Hebrew verse wording נעשה לך עם נקדות הכסף."
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "basis": "draft + one Opus image call (route-costs claude_points_per_call (a Sonnet text call; images not metered); correct.mjs at one page a call here)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.0041
+     },
+     "counts": true,
+     "contain_answers": "1/7",
+     "contain_reasons": [
+      "CONTAIN: The draft does not match this leaf. Its line count differs from the page's roughly 42 lines, and where it can be checked (the heading, the opening lines, the angel names, the catchword) it gi"
+     ],
+     "unchanged": "0/6",
+     "skipped": 0
+    },
+    "3flash>fable-correct": {
+     "served": "this run's correction of the stored draft, not served (opus claude-fable-5-2)",
+     "n": 6,
+     "books": 6,
+     "accept": "5/6",
+     "accept_rate": 0.83,
+     "accept_ci": {
+      "ci95": [
+       0.5,
+       1
+      ],
+      "unit": "book",
+      "units": 6
+     },
+     "wrong_text_pages": "1/6",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0.5
+      ],
+      "unit": "book",
+      "units": 6
+     },
+     "wrong_text_classes": {
+      "O6": "1/6"
+     },
+     "classes_k_of_n": {
+      "O6": "3/6",
+      "O11": "2/6",
+      "O14": "1/6",
+      "E2": "1/6"
+     },
+     "fidelity_mean": 4.33,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "69b52c893dd6d9423028108e:155",
+       "quote": "יריק בקיא ויאכל מעט ויעשה",
+       "severity": "wrong_text",
+       "what": "The page reads 'ושלשל בטנו' (and purge his bowels). The candidate has 'ויאכל מעט' (eat a little), which changes the instruction."
+      },
+      {
+       "page": "69b52c893dd6d9423028108e:155",
+       "quote": "יריק בקיא ויאכל מעט ויעשה",
+       "severity": "wrong_text",
+       "what": "The page reads 'ושלשל בטנו' (and purge his bowels). The candidate has 'ויאכל מעט' (eat a little), which changes the instruction."
+      },
+      {
+       "page": "69b52c893dd6d9423028108e:155",
+       "quote": "יעשה להורידו מהם",
+       "severity": "misleads",
+       "what": "The page appears to read 'ישתדל להורידו' (he should try to bring it down), not 'יעשה'."
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "basis": "draft + one Opus image call (route-costs claude_points_per_call (a Sonnet text call; images not metered); correct.mjs at one page a call here)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.0041
+     },
+     "counts": true,
+     "contain_answers": "1/7",
+     "contain_reasons": [
+      "CONTAIN: The draft's Hebrew body is an invention — the leaf is a printed plate (red halftone facsimile of a handwritten Hebrew manuscript page, captioned \"Sword of Moses\") whose text opens \"בשמיה דאלה"
+     ],
+     "unchanged": "0/6",
+     "skipped": 0
+    },
+    "fable-read": {
+     "served": "this run's fresh read of the image, not served (opus-read claude-fable-5-2)",
+     "n": 7,
+     "books": 7,
+     "accept": "6/7",
+     "accept_rate": 0.86,
+     "accept_ci": {
+      "ci95": [
+       0.571,
+       1
+      ],
+      "unit": "book",
+      "units": 7
+     },
+     "wrong_text_pages": "1/7",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0.429
+      ],
+      "unit": "book",
+      "units": 7
+     },
+     "wrong_text_classes": {
+      "O5": "1/7"
+     },
+     "classes_k_of_n": {
+      "O6": "5/7",
+      "O12": "3/7",
+      "E2": "3/7",
+      "O11": "1/7",
+      "O16": "1/7",
+      "O5": "1/7"
+     },
+     "fidelity_mean": 3.86,
+     "commonest": "O5",
+     "examples": [
+      {
+       "page": "6a7de037fd8615d37af98df8:80",
+       "quote": "<unclear>[illegible — 2 words]</unclear> <unclear>משתמשין</unclear> בו הדברים דברי אלהים חיים ומלך עולם <unclear>ולמעלה</unclear>",
+       "severity": "wrong_text",
+       "what": "a whole line seems missing near the end: the leaf has another line, apparently starting 'עד אם…', between the 'משתמשין בו הדברים' line and the 'המזקיק עצמו' line, and the candidate goes straight from one to the other"
+      },
+      {
+       "page": "6a7de037fd8615d37af98df8:80",
+       "quote": "<unclear>[illegible — 2 words]</unclear> <unclear>משתמשין</unclear> בו הדברים דברי אלהים חיים ומלך עולם <unclear>ולמעלה</unclear>",
+       "severity": "wrong_text",
+       "what": "a whole line seems missing near the end: the leaf has another line, apparently starting 'עד אם…', between the 'משתמשין בו הדברים' line and the 'המזקיק עצמו' line, and the candidate goes straight from one to the other"
+      },
+      {
+       "page": "6a7de037fd8615d37af98df8:80",
+       "quote": "<unclear>[illegible — 3-4 words]</unclear> <unclear>הכבוד</unclear>",
+       "severity": "misleads",
+       "what": "many large gaps marked illegible where the image shows readable words (e.g. 'ומסדר' at the start of this line); a large share of the text is lost"
+      }
+     ],
+     "cost": {
+      "usd": 0,
+      "agy_share": 0.00000225,
+      "basis": "one agy claude-fable-5-2 call, no draft"
+     },
+     "cost_per_usable_page": {
+      "usd": 0,
+      "agy_share": 0.00000263
+     },
+     "counts": true,
+     "contain_answers": "0/7",
+     "contain_reasons": [],
+     "unchanged": "0/7",
+     "skipped": 0
+    }
+   },
+   "made_worse": {
+    "3flash -> 3flash>opus-correct": {
+     "pairs": 6,
+     "identical_text": 0,
+     "fidelity_diff": 1.33,
+     "fidelity_diff_ci": [
+      0.667,
+      1.833
+     ],
+     "worse": "0/6",
+     "better": "5/6",
+     "accept_lost": "0/6",
+     "accept_gained": "5/6",
+     "wrong_text_added": "0/6",
+     "worse_pages": []
+    },
+    "3flash -> 3flash>fable-correct": {
+     "pairs": 6,
+     "identical_text": 0,
+     "fidelity_diff": 1.83,
+     "fidelity_diff_ci": [
+      1,
+      2.667
+     ],
+     "worse": "0/6",
+     "better": "5/6",
+     "accept_lost": "0/6",
+     "accept_gained": "5/6",
+     "wrong_text_added": "0/6",
+     "worse_pages": []
+    },
+    "3flash -> fable-read": {
+     "pairs": 7,
+     "identical_text": 0,
+     "fidelity_diff": 1.57,
+     "fidelity_diff_ci": [
+      1,
+      2
+     ],
+     "worse": "0/7",
+     "better": "6/7",
+     "accept_lost": "0/7",
+     "accept_gained": "6/7",
+     "wrong_text_added": "0/7",
+     "worse_pages": []
+    }
+   }
+  }
+ },
+ "contain_candidates": [
+  {
+   "cell": "latin-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "699201557c226bdd25f986e8",
+   "book_id": "699201557c226bdd25f9862c",
+   "page_number": 188,
+   "defects": [
+    {
+     "class": "O1",
+     "quote": "<unclear>indet</unclear> <unclear>atey</unclear> <unclear>his</unclear> nandos <unclear>thyctlis</unclear>",
+     "severity": "wrong_text",
+     "what": "Most of the body is made-up non-words; it only looks like the hand's letter shapes"
+    },
+    {
+     "class": "O1",
+     "quote": "<unclear>quid</unclear> <unclear>dolor</unclear> <unclear>intestinis</unclear> <unclear>abnet</unclear> <unclear>pat-</unclear>",
+     "severity": "wrong_text",
+     "what": "The right column is mostly invented strings, not readings of the page"
+    },
+    {
+     "class": "O7",
+     "quote": "<unclear>an</unclear> <unclear>vj</unclear> <unclear>vjcl</unclear> <unclear>st</unclear>",
+     "severity": "wrong_text",
+     "what": "Recipe quantities and dose signs are garbled throughout, so no dose can be trusted"
+    }
+   ],
+   "note": "The headings (Partibus internis affectis / destinata, ad vermes, Dolores intestinorum) and a few recipe words are right, but almost all the rest is invented gibberish wrapped in unclear tags, and several body passages are mislabelled as margins."
+  },
+  {
+   "cell": "latin-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "6991c58c3074a1745a411b3f",
+   "book_id": "6991c58c3074a1745a411b3b",
+   "page_number": 4,
+   "defects": [
+    {
+     "class": "O17",
+     "quote": "A <unclear>Ca o r</unclear> x sol",
+     "severity": "wrong_text",
+     "what": "middle letter-list and the separate right-hand list (x sol, y luna, yy Etera…) are run together into one column; layout lost"
+    },
+    {
+     "class": "O1",
+     "quote": "M sulfur vivi",
+     "severity": "wrong_text",
+     "what": "list in the middle column reconstructed with guessed entries; 'sulfur vivi' does not stand at M as given"
+    },
+    {
+     "class": "O5",
+     "quote": "D <unclear>manera</unclear>\nE <unclear>calor</unclear>",
+     "severity": "wrong_text",
+     "what": "lower middle list misread (page has something like 'humera'/'calcinatio'); most of the right-hand third list (S sulfur…, H …, I …, K …, F…, H…, 'Fili … alpha') is dropped"
+    },
+    {
+     "class": "O6",
+     "quote": "Alguiciny - lib. intellig - 148.",
+     "severity": "wrong_text",
+     "what": "page reads 'Uguiccius' (Uguicci…) and a different folio number (19x)"
+    },
+    {
+     "class": "O5",
+     "quote": "Tabula alphabetoru Raymundi",
+     "severity": "wrong_text",
+     "what": "faded lines around this title (before it, and the 'q. traduct…/alphabet…' lines after it) are omitted, as are the faded lines at the bottom left after 'K vinus albus'"
+    }
+   ],
+   "note": "The right-hand index of treatises mostly holds up, but several folio numbers and names are wrong. The two lettered alchemical lists in the middle are merged, partly guessed and largely dropped, and the faded lines are left out without any note."
+  },
+  {
+   "cell": "latin-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "69906f624b3bd4d1fffd096d",
+   "book_id": "69906f624b3bd4d1fffd0949",
+   "page_number": 36,
+   "defects": [
+    {
+     "class": "O4",
+     "quote": "insecant se super\nsuper polos mundi",
+     "severity": "wrong_text",
+     "what": "'super' repeated across the line break; line 2 actually ends 'se in'"
+    },
+    {
+     "class": "O5",
+     "quote": "vero solsticia facient cancrum + capricornum",
+     "severity": "wrong_text",
+     "what": "two lines merged into one, silently dropping 'solsticiorum et equinoctiorum patent per hos versus' and 'Hec duo'"
+    },
+    {
+     "class": "O6",
+     "quote": "Sunt sin alij 2o alij mares o meridiani + orizontes",
+     "severity": "wrong_text",
+     "what": "garbled; the page has 'Item sunt alii 2 circuli maiores scilicet meridianus et orizon'"
+    },
+    {
+     "class": "O6",
+     "quote": "cadunt sunt homines + quacumque",
+     "severity": "wrong_text",
+     "what": "the page has 'ubicumque sit homo et quocumque'"
+    },
+    {
+     "class": "O6",
+     "quote": "sol moumentum prima pervenit",
+     "severity": "wrong_text",
+     "what": "the page has 'sol motu firmamenti pervenit'"
+    },
+    {
+     "class": "O1",
+     "quote": "non quod ut nostri civitates per nostra magnas ancedunt",
+     "severity": "wrong_text",
+     "what": "invented wording for 'notandum quod si 2 civitates quarum una magis accedit'"
+    },
+    {
+     "class": "O1",
+     "quote": "habent duos meridianos. et tanto ratione quod\nvideatur inter",
+     "severity": "wrong_text",
+     "what": "the page has 'habent diversos meridianos et arcus equinoctialis interceptus inter'"
+    },
+    {
+     "class": "O1",
+     "quote": "denom b(?) equ. quod vero descriptus est est dividendo inferiorem\neme(?) sphenda superioris",
+     "severity": "wrong_text",
+     "what": "garbled; the page says 'Item orizon est circulus dividens inferius hemisperium a superiori'"
+    },
+    {
+     "class": "O1",
+     "quote": "sine t[...] d[...] s[...] e[...] s[...] est qui autem orizon. servetur(?)",
+     "severity": "wrong_text",
+     "what": "the page has 'terminator visus. est autem orizon duplex scilicet rectus et'"
+    },
+    {
+     "class": "O6",
+     "quote": "rectum spheram fere zenith op(?) super equinoctialem",
+     "severity": "wrong_text",
+     "what": "the page has 'rectam spheram quorum zenith est in equinoctiali'"
+    }
+   ],
+   "note": "The opening and closing lines roughly follow the page, but a line of verse is lost, words are duplicated, and the middle (meridian and horizon) is heavily garbled with invented wording."
+  },
+  {
+   "cell": "latin-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "6953aba577f38f6761bd7ba9",
+   "book_id": "6953aba577f38f6761bd7b7b",
+   "page_number": 46,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "hec egloga discodat a suco: rariore:",
+     "severity": "wrong_text",
+     "what": "page reads 'descedat a buco[lico] carmine'"
+    },
+    {
+     "class": "O6",
+     "quote": "humilima vltima vltra",
+     "severity": "wrong_text",
+     "what": "page has 'ultima cume-/ia venit' (the 'Ultima Cumaei' lemma); 'vltra' and 'ra vēit' garble it"
+    },
+    {
+     "class": "O6",
+     "quote": "solū vnū rē deū dūt: Nomina quē aut",
+     "severity": "wrong_text",
+     "what": "page reads roughly 'solem ultimum id est decimum voluit'; garbled"
+    },
+    {
+     "class": "O6",
+     "quote": "Sunt ergo certa secula: Quibus",
+     "severity": "wrong_text",
+     "what": "page has 'Dicunt etiam omnes fuisse secula rursus'"
+    },
+    {
+     "class": "O6",
+     "quote": "eā uinuari: qua rem eo isti hinc dissētiunt",
+     "severity": "wrong_text",
+     "what": "page reads 'eadem innouari qua rem et ph[ilosoph]i hac dissentiunt'"
+    },
+    {
+     "class": "O6",
+     "quote": "festione est. Hoc sequita virgilius dicit vētū",
+     "severity": "wrong_text",
+     "what": "page reads 'manifestum est ... dicit redire'"
+    },
+    {
+     "class": "O6",
+     "quote": "noumā secula: iteratū omnia",
+     "severity": "wrong_text",
+     "what": "page reads 'aurea secula et iterari omnia'"
+    },
+    {
+     "class": "O6",
+     "quote": "Vēit et virgo Justitia",
+     "severity": "wrong_text",
+     "what": "page reads 'Redit et virgo'"
+    },
+    {
+     "class": "O6",
+     "quote": "aureo secula immutabit, Duo scilicet ferrea",
+     "severity": "wrong_text",
+     "what": "page reads 'ortus secula immutabit, ducet scilicet ferrea'"
+    },
+    {
+     "class": "O3",
+     "quote": "Casta ſane lucina modo regna tuū apollo",
+     "severity": "wrong_text",
+     "what": "Virgil's 'tuus iam regnat Apollo' put in place of the page's 'modo dyana ...'"
+    },
+    {
+     "class": "O6",
+     "quote": "Cēuē iuq Junonem lucinam Dixit",
+     "severity": "wrong_text",
+     "what": "page reads 'Terentius Junonem lucinam dixit'"
+    }
+   ],
+   "note": "All the lines are there and in order, but many are badly misread ('suco rariore', 'Vēit', 'noumā secula', 'Cēuē'), and one line takes Virgil's wording instead of the gloss on the page."
+  },
+  {
+   "cell": "latin-lite-ms-1752",
+   "route": "lite",
+   "page_id": "69b51ed4cf111105c42a47ac",
+   "book_id": "69b51ed4cf111105c42a46f7",
+   "page_number": 181,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "Pudicitia est cogitatus ut est de castitate.",
+     "severity": "wrong_text",
+     "what": "page reads 'Nichil prodest cogitatus...'; the opening word is invented"
+    },
+    {
+     "class": "O6",
+     "quote": "Uoluntas aliquando inuenta est temporum ut est de caritate.",
+     "severity": "wrong_text",
+     "what": "page has 'Uoluntas aliquando pro diuturnitas temporum'"
+    },
+    {
+     "class": "O6",
+     "quote": "Pro uoluntate temporum non meretur",
+     "severity": "wrong_text",
+     "what": "page has 'Pro diuturnitas temporum'"
+    },
+    {
+     "class": "O6",
+     "quote": "sed sola ratio et uoluntas\ntunc facit opera pias",
+     "severity": "wrong_text",
+     "what": "page reads 'sola caritas et uoluntas multum facit. Tolle ...'"
+    },
+    {
+     "class": "O6",
+     "quote": "Polo existimas te\nut est de spe.",
+     "severity": "wrong_text",
+     "what": "page has 'ut est de peccato', not 'de spe'"
+    },
+    {
+     "class": "O6",
+     "quote": "Deum enim scio et quidam",
+     "severity": "wrong_text",
+     "what": "the section heading is 'Uotum enim uotum'; 'Uotum' is misread as 'Deum' throughout this section"
+    },
+    {
+     "class": "O6",
+     "quote": "Deum et stepas bonum",
+     "severity": "wrong_text",
+     "what": "page has 'Uotum est propositum boni'"
+    },
+    {
+     "class": "O6",
+     "quote": "Fama coniecta cuius fidance",
+     "severity": "wrong_text",
+     "what": "page has 'Forma correcta cum fiducia'"
+    },
+    {
+     "class": "O6",
+     "quote": "Donete\net reddite Domino Deo modo",
+     "severity": "wrong_text",
+     "what": "page has 'Uouete et reddite Domino Deo uestro'"
+    },
+    {
+     "class": "O1",
+     "quote": "tate non solum nube et nelle in\nbe sapnabile et apud etissias\namores Dei natatores uoces",
+     "severity": "wrong_text",
+     "what": "unintelligible text that does not read the hand"
+    }
+   ],
+   "note": "This does not reliably read the hand. Many lines are misread or turned into nonsense: the opening words, 'Uotum' read as 'Deum' all through the second section, and the closing lines of that section. The marginal references are reduced to a column of repeated '18's."
+  },
+  {
+   "cell": "latin-lite-ms-1752",
+   "route": "lite",
+   "page_id": "69f33225876dd827cbc49d15",
+   "book_id": "69f33225876dd827cbc49d05",
+   "page_number": 16,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "Tu sive homo est. et sic iste homo est.",
+     "severity": "wrong_text",
+     "what": "Line 1 reads roughly 'tu scis hominem venientem... iste homo; ergo tu scis... ignoras'. The candidate's version is garbled."
+    },
+    {
+     "class": "O6",
+     "quote": "tu appones hunc corde. et sic et supra. et tu appones supra corde.",
+     "severity": "wrong_text",
+     "what": "The page has 'tu appetis hunc occidere et iste est papa; ergo tu appetis papam occidere'."
+    },
+    {
+     "class": "O6",
+     "quote": "et sic sunt tales paralogismi. cogito corustu et corustu est. et cognosco sed ueritate.",
+     "severity": "wrong_text",
+     "what": "The page has 'solent tales paralogismi assignari: cognosco coriscum et coriscus est veniens; ergo cognosco scilicet venientem'."
+    },
+    {
+     "class": "O6",
+     "quote": "et qd volo invocare et bonum qd plus est qd volo invocare",
+     "severity": "wrong_text",
+     "what": "The interrogare example is misread throughout."
+    },
+    {
+     "class": "O1",
+     "quote": "in oppo one cu alia pmissa per oppo alius pmissa et sic per fructu qn aliena pparet",
+     "severity": "wrong_text",
+     "what": "Much of the ignorantia elenchi passage is garbled into words that are not on the page."
+    },
+    {
+     "class": "O1",
+     "quote": "per phlogistum",
+     "severity": "wrong_text",
+     "what": "'phlogistum' is an anachronistic invention. The page has 'sillogistica'."
+    },
+    {
+     "class": "O6",
+     "quote": "tu comedisti you",
+     "severity": "wrong_text",
+     "what": "'you' is an English word. The page has 'heri' (yesterday)."
+    },
+    {
+     "class": "O5",
+     "quote": "Exup p'mu modi fit facta sic. et ad a fm logitudine. et hoc est ad a. et han. et ad b.",
+     "severity": "wrong_text",
+     "what": "The duplum/latitudinem examples are shortened, and the 'secundum latitudinem' clauses are dropped."
+    },
+    {
+     "class": "O6",
+     "quote": "et gra qd in feax qd est.",
+     "severity": "wrong_text",
+     "what": "The last line is misread. The page reads roughly 'gratia quia si sequitur hoc erat'."
+    }
+   ],
+   "note": "The page and topic are right (a treatise on sophistical fallacies), but most of the text is misread or garbled. It includes anachronistic words such as 'phlogistum' and 'you', and red paragraph marks are tagged as margins, so this cannot be used as a transcription."
+  },
+  {
+   "cell": "latin-lite-ms-1752",
+   "route": "lite",
+   "page_id": "69f660ba02f2567af201635d",
+   "book_id": "69b419052b0edf3eaa2de888",
+   "page_number": 13,
+   "defects": [
+    {
+     "class": "I4",
+     "quote": "<margin>\npri=\nat\nf=\n=\nte\nbe",
+     "severity": "wrong_text",
+     "what": "these are line-ends from the facing leaf, transcribed as this page's margin"
+    },
+    {
+     "class": "O5",
+     "quote": "et repono ad p[ro]x[im]um",
+     "severity": "wrong_text",
+     "what": "drops 'eum usque' (repone eum usque ad proximum); also 'scripe annulo' for 'recipe annulum'"
+    },
+    {
+     "class": "O1",
+     "quote": "per nunc et p[er] p[er]petuum in secula. Ine[x]pandi oratione mea",
+     "severity": "wrong_text",
+     "what": "page has 'ex hoc nunc et usque in seculum. Domine exaudi orationem meam'"
+    },
+    {
+     "class": "O6",
+     "quote": "ad te veniat deus [illegible] Oremus",
+     "severity": "wrong_text",
+     "what": "page has 'veniat. Dominus vobiscum. Oremus'"
+    },
+    {
+     "class": "O6",
+     "quote": "qui es bonus et rex\nbonus et deus, bonus maiestate sublimis",
+     "severity": "wrong_text",
+     "what": "page has 'qui vere solus es Rex solus es deus, solus maiestate'"
+    },
+    {
+     "class": "O6",
+     "quote": "ex virtute astern[a] memoria",
+     "severity": "wrong_text",
+     "what": "page has 'ex virtute Astrorum memoriae'"
+    },
+    {
+     "class": "O6",
+     "quote": "annulos formare dormisti efficere. Bene+dic et con=\nfere hunc annulum ad usum famuli tui",
+     "severity": "wrong_text",
+     "what": "page has 'docuisti efficaces. Bene+dic consecra hunc annulum ad usum N. famuli tui'; the 'N.' is dropped"
+    },
+    {
+     "class": "O1",
+     "quote": "infundas et influas tollendo quatenus\nsine causa recavisti",
+     "severity": "wrong_text",
+     "what": "page has 'infundas et influentias stellarum quas non sine causa creasti'"
+    }
+   ],
+   "note": "The overall shape of the ring blessing is right, but the liturgical formulas are garbled in many places ('bonus' for 'solus', 'tollendo... recavisti', 'dormisti efficere'), and the margin is really text from the facing page."
+  },
+  {
+   "cell": "arabic-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "6a2032e818654bf8e1903bea",
+   "book_id": "6a2032e818654bf8e1903be2",
+   "page_number": 8,
+   "defects": [
+    {
+     "class": "I6",
+     "quote": "ابن الفضل التميمي حديث في كتابه",
+     "severity": "wrong_text",
+     "what": "the left page is given first, but the right page comes first: its last line (واورد اسما[عيل]) carries on into ابن الفضل التميمي"
+    },
+    {
+     "class": "O1",
+     "quote": "الا يكون بينهما مانع ليكون احد من السائل",
+     "severity": "wrong_text",
+     "what": "the page reads الا يكون ابلغ في استماع كل واحد من السائل; 'بينهما مانع' is invented"
+    },
+    {
+     "class": "O6",
+     "quote": "المسمى بالنور",
+     "severity": "wrong_text",
+     "what": "the page reads المسمى بالتر[غيب] (a book title split across the line); 'النور' is not on the page"
+    }
+   ],
+   "note": "The two pages of the spread are in the wrong order (the right page comes first), and there are several misreads plus one invented phrase, including the book title, which the page gives as al-Targhib, not al-Nur."
+  },
+  {
+   "cell": "arabic-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "6a20331d18654bf8e19042d4",
+   "book_id": "6a20331d18654bf8e19042cb",
+   "page_number": 9,
+   "defects": [
+    {
+     "class": "O3",
+     "quote": "او ضمير جمع نحو يفعلون وتفعلون",
+     "severity": "wrong_text",
+     "what": "standard textbook clause added; the page goes straight from يفعلان وتفعلان to the feminine singular"
+    },
+    {
+     "class": "O6",
+     "quote": "نحو ابوك واخوك وان لا يضافا لبنات الاخ",
+     "severity": "wrong_text",
+     "what": "first line of the right page misread; the page reads roughly نحو ولهم اخ وان له ابا وبنات الاخ"
+    }
+   ],
+   "note": "The image is a two-page opening, read correctly right page first, but the candidate adds a plural-pronoun example the leaf doesn't have, misreads the first line, and repeats the catchword بهنك as text."
+  },
+  {
+   "cell": "arabic-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "6a2032a018654bf8e19032f8",
+   "book_id": "6a2032a018654bf8e19032e5",
+   "page_number": 19,
+   "defects": [
+    {
+     "class": "I6",
+     "quote": "The transcription follows the two-page spread from left to right as presented in the image.",
+     "severity": "wrong_text",
+     "what": "Arabic reads right to left. The right-hand leaf (starting وفي اول خروجنا, ending with the verses قال ابن المشرف…) comes first, and the left leaf (هات خبرهم ياريح…) continues the poem. The candidate gives them in reverse order, which breaks the poem and the narrative."
+    },
+    {
+     "class": "O1",
+     "quote": "او هي في سبيها حرفين الف شين\nهذا ما قاله ابن المشرف في دياره\nاو لعل هذا ما قاله المشرف",
+     "severity": "wrong_text",
+     "what": "The diagonal marginal glosses beside the verses are mostly illegible. This text does not match the ink and looks invented."
+    }
+   ],
+   "note": "The two leaves are given in reverse order, so the poem and narrative run backwards across the spread, and the marginal glosses beside the verses are largely invented."
+  },
+  {
+   "cell": "arabic-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "6a2032dc18654bf8e19038f8",
+   "book_id": "6a2032dc18654bf8e19038f2",
+   "page_number": 6,
+   "defects": [
+    {
+     "class": "O3",
+     "quote": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+     "severity": "wrong_text",
+     "what": "On the page, left line 3 reads 'اللّهم أنزل ...' (a petition asking for light, mercy and so on to be sent down on the grave), which leads into the next line. The candidate replaces it with a stock hamdala, so the petition is lost."
+    },
+    {
+     "class": "O6",
+     "quote": "وَرَحْمَةً وَرَحْمَةً",
+     "severity": "wrong_text",
+     "what": "The second word on the page is 'ونعمة', not a repeat of 'ورحمة'."
+    }
+   ],
+   "note": "Most lines match, but in the left column the candidate swaps the 'اللهم أنزل' line for a stock 'الحمد لله رب العالمين', turns 'ونعمة' into a repeated 'ورحمة', and merges two lines into one."
+  },
+  {
+   "cell": "arabic-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "69f33cf0876dd827cbc5b391",
+   "book_id": "69f33cf0876dd827cbc5b31c",
+   "page_number": 117,
+   "defects": [
+    {
+     "class": "O1",
+     "quote": "وما هو بثمانية وان كان يتردد طويلا كذا جرى",
+     "severity": "wrong_text",
+     "what": "second half of line 2 doesn't match the page, which reads roughly 'وما هو ثماني وان كان ابن مقلة كتب بالكتا...'"
+    },
+    {
+     "class": "O6",
+     "quote": "وكان يحيى كل عام",
+     "severity": "wrong_text",
+     "what": "page has يحج ('he made the pilgrimage every year'); the candidate turns it into the name يحيى"
+    },
+    {
+     "class": "O6",
+     "quote": "في مقام بجماعة وكان الوقت بالليل اذ جذبه الصمت",
+     "severity": "wrong_text",
+     "what": "page reads roughly 'في عام مجاعة وكان اول الحرث فامره ان يجعل في...' (in a year of famine, at the start of ploughing); the candidate's version is invented"
+    },
+    {
+     "class": "O6",
+     "quote": "الا في زاوية الحطمة",
+     "severity": "wrong_text",
+     "what": "page reads roughly 'الا وزمان الحصاد' (until harvest time); the miracle story is garbled"
+    }
+   ],
+   "note": "The sermon in the first half reads close to the page, but the story of Yahya al-Malali (the pilgrimage and the famine/harvest miracle) is badly misread, with invented phrases on several lines."
+  },
+  {
+   "cell": "arabic-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "6a20329818654bf8e19031d1",
+   "book_id": "6a20329818654bf8e19031b7",
+   "page_number": 26,
+   "defects": [
+    {
+     "class": "O3",
+     "quote": "قال تعالى كانهم بيض مكنون اي في القشر",
+     "severity": "wrong_text",
+     "what": "The page quotes a different verse, roughly 'لكن شبه لهم اي القي'. The candidate swaps in another Quranic phrase."
+    },
+    {
+     "class": "O6",
+     "quote": "وكان الاولى للشارح كزيد للتعدية الالصاق",
+     "severity": "wrong_text",
+     "what": "The page has 'ان يذكر بدل التعدية الالصاق' ('should have mentioned الالصاق instead of التعدية'). The misreading 'كزيد' loses the point."
+    },
+    {
+     "class": "O6",
+     "quote": "وهو حقيقة في داي القد دوا مجازي",
+     "severity": "wrong_text",
+     "what": "Garbled. The page reads roughly 'حقيقي نحو به داء اي ... ومجازي', a real example and a figurative one."
+    }
+   ],
+   "note": "Most of the spread is read in order, but the right column has a wrong Quranic verse and garbled lines. A reader would be misled about the commentary on الباء and on التشبيه."
+  },
+  {
+   "cell": "arabic-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "6a2032a318654bf8e1903338",
+   "book_id": "6a2032a318654bf8e1903330",
+   "page_number": 8,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "وفي اللذات ارفق",
+     "severity": "wrong_text",
+     "what": "the page reads وفي الطيبات"
+    },
+    {
+     "class": "O6",
+     "quote": "تطهر بتهديد الوضوء",
+     "severity": "wrong_text",
+     "what": "the page reads بتجديد الوضوء"
+    },
+    {
+     "class": "O1",
+     "quote": "تواضع تكن كالنجم في شر اسية",
+     "severity": "wrong_text",
+     "what": "the first hemistich does not match the page, which reads roughly تواضع شيخ ... من شراسة"
+    },
+    {
+     "class": "O5",
+     "quote": "هوى في بعد القهوة تهان",
+     "severity": "wrong_text",
+     "what": "the page reads roughly هوى في بعيد القعر هوة تيهان; words are garbled or dropped"
+    }
+   ],
+   "note": "This photo is a two-page spread transcribed as one two-column page, and it has several misreadings (الطيبات read as اللذات, تجديد as تهديد) plus garbled lines in the left page's last section."
+  },
+  {
+   "cell": "arabic-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "6a2032b218654bf8e19035a2",
+   "book_id": "6a2032b218654bf8e190359d",
+   "page_number": 5,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "قال في الشرح اللامية",
+     "severity": "wrong_text",
+     "what": "The page reads الكافية. The wrong work is cited."
+    },
+    {
+     "class": "O1",
+     "quote": "وصرح به التسهيل\nالسيرافي",
+     "severity": "wrong_text",
+     "what": "التسهيل is not on the page. The page says صرح به السيرافي."
+    },
+    {
+     "class": "O4",
+     "quote": "به في قوله شنع ويدلك عليه ما بعده فان ما يقابل ما في قوله شنع",
+     "severity": "wrong_text",
+     "what": "A line in the 'فان شنع الحق' margin note is repeated."
+    },
+    {
+     "class": "O4",
+     "quote": "ويخرج بفتح الميم وليس الخارج ويجوز فتحها وضمها واما كسر",
+     "severity": "wrong_text",
+     "what": "A line in the 'اعرف منها الجيد' margin note is duplicated."
+    },
+    {
+     "class": "O1",
+     "quote": "قوله مؤنثا كان مفرده\nاي سواء كان مفرده مؤنثا كفاطمة او مذكرا كطلحة",
+     "severity": "wrong_text",
+     "what": "The whole gloss reads as invented. Its text does not match any marginal block on the leaf."
+    },
+    {
+     "class": "O12",
+     "quote": "قوله بما اشار بضمير اللذان",
+     "severity": "wrong_text",
+     "what": "The long diagonal block at the bottom is dropped or garbled. Most of its lines are missing."
+    }
+   ],
+   "note": "The numbering is wrong: the text is on leaf 24 of an unsplit spread, not page 23. The main text has several wrong words, including an invented التسهيل. The marginalia are garbled, contain repeated lines and include a gloss that is not on the page."
+  },
+  {
+   "cell": "greek-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "695230c6ab34727b1f044797",
+   "book_id": "695230c6ab34727b1f044784",
+   "page_number": 19,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "τετρήσθω δὲ οὖσα αὕτη <gloss>ἐπὶ πολύ</gloss> <gloss>σὺν σωλήνι χαλκῷ</gloss>",
+     "severity": "wrong_text",
+     "what": "the page reads roughly 'στεγνῆς δὲ οὔσης αὐτῆς πάντοθεν, τρυπήσαντα δεῖ σί-'. The candidate garbles the line and invents interlinear glosses."
+    },
+    {
+     "class": "O4",
+     "quote": "σωλῆνα χαλκοῦν <gloss>ἐνοῦσα</gloss> σωλῆνα χαλκοῦν λεπτόν μηλωτόν -",
+     "severity": "wrong_text",
+     "what": "'σωλῆνα χαλκοῦν' appears twice. The page has roughly '-φωνα καθεῖναι χαλκοῦν, τουτέστι σωλῆνα λεπτὸν μὴ ψαύοντα'."
+    },
+    {
+     "class": "O1",
+     "quote": "μηλωτόν",
+     "severity": "wrong_text",
+     "what": "invented word. The page reads something like 'μὴ ψαύοντα'."
+    },
+    {
+     "class": "O6",
+     "quote": "<gloss>περὶ</gloss> τρύπημα τὸ περιεχόμενον δὲ καὶ ἑτέρου σίφωνος ἐ-",
+     "severity": "wrong_text",
+     "what": "the page reads roughly 'τοῦ τρυπήματος περιοχὴν δεῖ καθ' ὃ ὁ σίφων πε-'. The candidate invents a gloss and words."
+    },
+    {
+     "class": "O6",
+     "quote": "γνωμένην κατασκευήν, προσλαμβάνοντα",
+     "severity": "wrong_text",
+     "what": "the page reads roughly 'πεπηγμένη δεῖ κασσιτέρῳ προσλαμβάνοντα'"
+    }
+   ],
+   "note": "Most of the 20 lines are right in substance, but lines 5–11 of this Hero Pneumatics passage are garbled. One phrase is repeated, the word 'μηλωτόν' is invented, the interlinear glosses are made up, and several endings are misread."
+  },
+  {
+   "cell": "greek-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "6958ea50d3a892833481568f",
+   "book_id": "6958ea50d3a8928334815675",
+   "page_number": 26,
+   "defects": [
+    {
+     "class": "O1",
+     "quote": "ΚΑΙ ΟΠΟΥ ΓΕ ΕΝ ΒΑΛΤΩΔΕΣΙ ΤΟΠΟΙΣ ΚΑΙ ΠΑΡΑΘΑ / ΛΑΣΣΙΟΙΣ ΜΑΛΙΣΤΑ ΔΕ ΕΝ ΤΗΙ ΚΑΠΠΑΔΟΚΙΑΙ",
+     "severity": "wrong_text",
+     "what": "The opening lines are invented. The leaf has different text here (e.g. …ΠΛΑΤΑΝΟΥ…, ΤΡΑΧΥΤΕΡΟΣ ΚΟΝΔΥΛΟΥΣ…)."
+    },
+    {
+     "class": "O1",
+     "quote": "ΤΩΙ ΣΤΡΥΧΝΩΙ ΓΛΑΥΚΑ ΡΙΖΑΙ ΔΕ ΥΠΟΚΕΙΝΤΑΙ / ΜΑΚΡΑΙ ΠΗΧΥΑΙΑΙ ΥΦΥΔΡΟΙ ΧΡΩΜΑΤΙ ΚΙΝ- / ΝΑΒΑΡΙΝΑΙ Η ΔΑΥΚΑ ΕΜΦΕΡΕΙΣ",
+     "severity": "wrong_text",
+     "what": "The plant description is not what the leaf says."
+    },
+    {
+     "class": "O3",
+     "quote": "ΤΟ ΔΕ ΧΥ- / ΛΙΣΜΑ ΩΔΕ ΠΟΙΕΙΤΑΙ ΤΑΣ ΡΙΖΑΣ ΠΛΥ-",
+     "severity": "wrong_text",
+     "what": "Generic herbal wording put in place of the leaf's actual lines."
+    },
+    {
+     "class": "O5",
+     "quote": "<unclear>... ΠΗΞΙΝ ΠΟΙΕΙ ...</unclear>",
+     "severity": "wrong_text",
+     "what": "Mid-page lines (ΚΑΡΠΟΥΣ / ΡΙΖΑΙ ΜΑΚΡΑΙ / ΣΤΡΥΦΝΟΓΛΥΚΕΙΑ / ΧΥΛΙΖΟΜΕΝΗ…) are reduced to guessed fragments."
+    },
+    {
+     "class": "O5",
+     "quote": "ΜΟΙΣ ΠΤΕΡΥΓΑΣ <unclear>ΚΑΙ ΤΑΣ</unclear> <unclear>... </unclear>",
+     "severity": "wrong_text",
+     "what": "Several dense lines above Κενταύριον are dropped."
+    }
+   ],
+   "note": "Most of the Greek in the upper half of the text column is not what the leaf says, and the middle and lower lines are guessed fragments. Only the Κενταύριον heading and parts of the χύλισμα section broadly match."
+  },
+  {
+   "cell": "greek-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "69942f35b2f6748db4abfca6",
+   "book_id": "69942f35b2f6748db4abfc31",
+   "page_number": 117,
+   "defects": [
+    {
+     "class": "O1",
+     "quote": "ἀλλ’ ὡς ἐν ἀληθείᾳ ἡ θεία φύσις ἑαυτὴν ἡμῖν ἐξεθέω-\nσεν. τῷ τὰ ἡμέτερα οἰκειωσαμένη.",
+     "severity": "wrong_text",
+     "what": "Lines 2–7 of the main text are invented. The page reads roughly 'ἀντὶ σοφίας … θεοπρεποῦς …' and does not match."
+    },
+    {
+     "class": "O1",
+     "quote": "ὡς οὐκ ἐν θεότητι τῷ θεαρχικῷ λατρεύειν. τὴν οὐσίαν ἡμῶν συμβέ-\nβηκεν.",
+     "severity": "wrong_text",
+     "what": "Only the opening 'Καὶ τοῦτο δὲ' is on the page. The rest of the K-paragraph is fluent text the leaf does not carry."
+    },
+    {
+     "class": "O1",
+     "quote": "φαμὲν. δι’ ὧν προσήκει τὸ ἁγιώτατον\nσυμβόλαιον. ὕδασί τε καὶ χρίσμασι",
+     "severity": "wrong_text",
+     "what": "The T-paragraph is invented apart from its opening. Its line breaks do not match the page."
+    },
+    {
+     "class": "O1",
+     "quote": "Οὕτω μὲν οὖν ὁ θεῖος λόγος φησὶν. ὁ ἐκλουόμενος",
+     "severity": "wrong_text",
+     "what": "The O-paragraph is largely invented and drifts away from the 12 lines on the page, including the stained lines at the foot."
+    },
+    {
+     "class": "O4",
+     "quote": "ἀκηλιδώτους ἐμφαίνεσθαι.\nοὐχ ὡς τὰς πρὸς ἡμᾶς ἡμῶν ἁμαρτίας ἐκγραφῆ-\nναι. ἀλλ’ ὡς τὴν πρὸς αὐτὸν ὁμοίωσιν. διὰ τῆς ἱερᾶς\nεὐχῆς. ἀκηλιδώτως ἐμφαίνεσθαι.",
+     "severity": "wrong_text",
+     "what": "The phrase 'διὰ τῆς ἱερᾶς εὐχῆς … ἐμφαίνεσθαι' appears twice. Repeating it pads out the ending."
+    },
+    {
+     "class": "O5",
+     "quote": "εὐχῆς. ἀκηλιδώτως ἐμφαίνεσθαι.",
+     "severity": "wrong_text",
+     "what": "The last stain-damaged lines at the foot of the page are not transcribed and not marked as unclear."
+    }
+   ],
+   "note": "Apart from the paragraph openings, the main text does not match the minuscule on the leaf and repeats a phrase near the end; the right-margin scholia are only roughly right, and the folio number should be 55, not 44."
+  },
+  {
+   "cell": "greek-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "6993895174305116d72d12c5",
+   "book_id": "6993895174305116d72d12bb",
+   "page_number": 10,
+   "defects": [
+    {
+     "class": "O1",
+     "quote": "πᾶς θάλασσαν συνελθόντα. πᾶν δὲ τὸ πᾶν τὸ πᾶν ποιοῦν ὡς καθορᾶν.",
+     "severity": "wrong_text",
+     "what": "Apart from a few words at the start, the text is invented pseudo-Greek that does not follow what the page says"
+    },
+    {
+     "class": "O1",
+     "quote": "λογικὸν πᾶν τὸ πᾶν τὸ νοητὸν. ἀλλὰ οὐδὲν <gloss>τὸ</gloss> ψυχικὸν.",
+     "severity": "wrong_text",
+     "what": "The same filler words (πᾶν, κ’ πᾶς) are repeated throughout; the abbreviations on the leaf are not actually read"
+    },
+    {
+     "class": "O4",
+     "quote": "ὁ πᾶν\nὁ πᾶν θάλασσαν ἐπιφορᾶς",
+     "severity": "wrong_text",
+     "what": "Words are repeated across the line break"
+    },
+    {
+     "class": "O12",
+     "quote": "<margin>χρὴ δὲ παρεῖναι τὸν ἐπὶ γῆς</margin>",
+     "severity": "wrong_text",
+     "what": "Marginal notes are invented; the left margin only has a small cross, and the leaf has red-dotted initials inside the text block"
+    },
+    {
+     "class": "O12",
+     "quote": "<margin>τὸ πᾶν δὲ πᾶσιν ἐπλάσθη:</margin>",
+     "severity": "wrong_text",
+     "what": "Another invented margin note"
+    },
+    {
+     "class": "O12",
+     "quote": "<margin>ὁ δὲ βόθρος</margin>",
+     "severity": "wrong_text",
+     "what": "This margin note is invented; at this point the page has a red-dotted initial inside the text block"
+    }
+   ],
+   "note": "Apart from roughly the first two lines, the Greek does not match the leaf: it is fluent-looking invented text full of repeated πᾶν, with made-up marginal notes and glosses, and the page's abbreviated minuscule is not actually read."
+  },
+  {
+   "cell": "greek-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "69b52cceb3537347e51e3333",
+   "book_id": "69b52cceb3537347e51e316d",
+   "page_number": 454,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "ἀντιφατικῶς γὰρ τῶ τοι-\nούτω ἔλαβε μὲν, ἡ ἰσοδυναμοῦσα, ἐκ γὰρ οὐκ ἀνάγκη",
+     "severity": "wrong_text",
+     "what": "page reads roughly τῶν τοιούτων ὅλων γίνεται ἡ ἰσοδυναμοῦσα· ἐκ μὲν οὐκ ἀνάγκη; ἔλαβε μὲν is not on the page"
+    },
+    {
+     "class": "T8",
+     "quote": "ἐκ μὲν παντὶ, αὐτοῦ παντί",
+     "severity": "wrong_text",
+     "what": "page has αὐτὸ οὐ παντί; the negation is lost, which reverses the logical point"
+    },
+    {
+     "class": "O6",
+     "quote": "οἷον εἰ δηλοῖ τί",
+     "severity": "wrong_text",
+     "what": "page reads ἀλλὰ δι' ἄλλο τι"
+    },
+    {
+     "class": "T8",
+     "quote": "τὸ ζῶον ἐν παντὶ\nἀνθρώπω",
+     "severity": "wrong_text",
+     "what": "page has οὐ παντὶ ἀνθρώπω; the negation is dropped, so the example no longer makes sense"
+    },
+    {
+     "class": "O6",
+     "quote": "ἀνάγκη μὲν ὡς τὸ μὴ αἰτιο-\nλογῆσαι",
+     "severity": "wrong_text",
+     "what": "page reads roughly ἀνάγεται μὲν εἰς τὸ μὴ ἀπο-δεικνύναι"
+    },
+    {
+     "class": "O1",
+     "quote": "φανερώτατα μὲν ἢν πειρᾶται τις αὐτὸ δι’ ἑαυτοῦ\nδεῖξαι αἰτήσας",
+     "severity": "wrong_text",
+     "what": "page reads roughly καὶ πρῶτον, εἴ τις αὐτὸ δεικνύναι δέον αἰτήσει; drops πρῶτον, which the later δεύτερον depends on"
+    }
+   ],
+   "note": "The page layout and both chapter headings are right, but there are many misreadings: two dropped negations (αὐτὸ οὐ παντί, οὐ παντὶ ἀνθρώπω) and several invented phrases (ἔλαβε μὲν, εἰ δηλοῖ τί, δι’ ἑαυτοῦ) change the logic of the text."
+  },
+  {
+   "cell": "greek-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "69a5e3d8006a40984221672f",
+   "book_id": "69a5e3d8006a4098422166a7",
+   "page_number": 136,
+   "defects": [
+    {
+     "class": "O1",
+     "quote": "λέγει τοίνυν ὁ δεσπότης ὁ ἥμερος τὴν",
+     "severity": "wrong_text",
+     "what": "The leaf seems to read λέγει τοίνυν ὁ προφήτης… here; the candidate supplies fluent wording that does not match the strokes on the page."
+    },
+    {
+     "class": "O1",
+     "quote": "καὶ μακάριοι οἱ μὴ ὀνομάζοντες δυνάμεις, οὐ",
+     "severity": "wrong_text",
+     "what": "The leaf has something like καὶ μακάριος … ὀνόματι κυρίου … σου; the candidate's phrase is not on the page."
+    },
+    {
+     "class": "O1",
+     "quote": "μενουσιν· ᾧ οἱ ὀφθαλμοὶ μακάριοι· ἔκλεισαν φωνὰς ὧν μόνα τὰ",
+     "severity": "wrong_text",
+     "what": "This line starts in the left margin on the leaf with different words; the candidate's text cannot be checked against the image."
+    },
+    {
+     "class": "O1",
+     "quote": "περ ὁ ἥλιος μέσον πηδήσει καὶ προσλάμψας ὤ-",
+     "severity": "wrong_text",
+     "what": "The leaf has ὄζης· κατὰ … ὁμοίως καὶ προσ…, not this sentence about the sun."
+    },
+    {
+     "class": "O1",
+     "quote": "ἀπάρηται αὐτοῦ πρὸ προσώπου αὐτοῦ λέγων, ὅτι",
+     "severity": "wrong_text",
+     "what": "Mid-page lines 14–19 are mostly plausible Greek that does not follow the letters on the leaf."
+    }
+   ],
+   "note": "The page has the right number of lines and the first and last lines roughly match, but much of the middle is fluent Greek that is not on the leaf, and the diplai are against the wrong lines."
+  },
+  {
+   "cell": "greek-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "69942f6fb2f6748db4ac0dde",
+   "book_id": "69942f6fb2f6748db4ac0db5",
+   "page_number": 41,
+   "defects": [
+    {
+     "class": "O1",
+     "quote": "ὅτι μὲν οὖν αἱ τῶν θεϊκῶν νοῶν\nπεριεκτικαὶ καὶ περιληπτικαὶ\nμορφαὶ",
+     "severity": "wrong_text",
+     "what": "The right-margin scholion runs to about 46 lines, but the page has about 37 short lines. The second half is smooth, repetitive filler that does not follow the strokes on the page."
+    },
+    {
+     "class": "O1",
+     "quote": "ἀφομοιοῦν. ὅθεν καὶ\nἐπὶ τὸ θεῖον ἀνατείνεσθαι\nφησὶν αὐτὰς, ὡς διὰ\nτῶν συμβόλων πρὸς\nτὸ ἀρχέτυπον ἀνα-\nγομένας.",
+     "severity": "wrong_text",
+     "what": "The end of the margin is padded with text that repeats earlier lines and is not on the leaf."
+    },
+    {
+     "class": "O6",
+     "quote": "ἐπὶ τὴν τῶν ταῖς πᾶσι φιλοτιμίας ὑπαυξήσεως χάριν ἀνατείνεται",
+     "severity": "wrong_text",
+     "what": "This main-text line is ungrammatical guesswork that does not match the cursive. Several other lines (for example 'τὸ ὑπερφυὲς καὶ ὑπερούσιον', 'ἐν τῷ φησὶν διαλέγεσθαι') look like the same kind of guessing."
+    },
+    {
+     "class": "O1",
+     "quote": "ἀνιόντας, ἀεὶ παρεῖναι διὰ τὸ ἐμφανὲς ἐφικνούμενον. ἀλλὰ διὰ τῆς πρὸς τὸ θεῖον ἀνατάσεως οἰκειουμένας ἐλλάμψεις.",
+     "severity": "wrong_text",
+     "what": "The second half of the last line does not match the page, which ends with a different phrase and ':-'."
+    }
+   ],
+   "note": "The top scholion, the 25 main-text lines and the long bottom lines are in roughly the right order and start correctly, but many words are guessed into ungrammatical Greek, and the right-margin commentary is padded with invented, repetitive text."
+  },
+  {
+   "cell": "greek-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "69942f45b2f6748db4ac0265",
+   "book_id": "69942f45b2f6748db4ac0121",
+   "page_number": 324,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "κατὰ τὰς ὑπαρούσας διαθέσεις",
+     "severity": "wrong_text",
+     "what": "the line ends with ἐν οἷς ἀσφαλῶς (?) on the page, not διαθέσεις"
+    },
+    {
+     "class": "O6",
+     "quote": "διὰ τὸ χωρεῖν τὰς τῶν πολέμων μεταβολὰς καὶ τὰς δοχὰς",
+     "severity": "wrong_text",
+     "what": "page reads τὰς τῶν πολιτῶν μεταβολὰς καὶ ἐπιδοχάς (citizens, not wars)"
+    },
+    {
+     "class": "O5",
+     "quote": "τῶν συνυμμαχιῶν καὶ ἐπιμαχιῶν καὶ συμμαχία",
+     "severity": "wrong_text",
+     "what": "page has …οὐ μόνον συμμαχίας ἀλλὰ καὶ ἐπιμαχίας; the 'not only … but also' construction is lost"
+    },
+    {
+     "class": "O3",
+     "quote": "ξύμμαχοι ἂν προσγένοιντο ὥστε τῇ ἀλλήλων ἐπιμαχίᾳ",
+     "severity": "wrong_text",
+     "what": "the Thucydides quotation on the page reads differently (ξυμμαχ… ποιήσασθαι … ἐπιμαχίαν)"
+    },
+    {
+     "class": "O1",
+     "quote": "ὡς μαρτυροῦσιν οἱ ᾄδοντες",
+     "severity": "wrong_text",
+     "what": "the first line of the second block reads something else (…ζῶντι. οὐ ζῶσαι)"
+    },
+    {
+     "class": "O6",
+     "quote": "τοὺς ὑπὸ γῆς θάλποντας ἢ κείμενον",
+     "severity": "wrong_text",
+     "what": "page reads τοὺς νῦν οὐχὶ δὶς …, not this"
+    }
+   ],
+   "note": "The headwords and the overall layout match the page, but many lines in the body text are wrong. These include πολέμων for πολιτῶν, a Thucydides quotation that doesn't match the leaf, and the opening lines of the ζῆλος entry, which the candidate largely made up."
+  },
+  {
+   "cell": "greek-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "69920bc6e0a548a13d8856d7",
+   "book_id": "69920bc6e0a548a13d885667",
+   "page_number": 112,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "φίλων αὐτοῦ καὶ\nλεὼς κυριεύοντα",
+     "severity": "wrong_text",
+     "what": "The leaf reads φίλων τοῦ βασι-/λέως κυριεύοντα. The candidate turns this into 'αὐτοῦ καὶ λεὼς', which makes no sense."
+    },
+    {
+     "class": "O3",
+     "quote": "καὶ ἐπαύσαντο",
+     "severity": "wrong_text",
+     "what": "The leaf reads καὶ ἀνεστάλησαν. The candidate substitutes a different verb."
+    },
+    {
+     "class": "O5",
+     "quote": "Νικάνο-\nρα ἕνα τῶν ἐνδό-\nξων αὐτοῦ",
+     "severity": "wrong_text",
+     "what": "The leaf has 'ἀρχόντων' (ἕνα τῶν ἀρχόντων αὐτοῦ τῶν ἐνδόξων). The candidate omits it."
+    }
+   ],
+   "note": "The text follows 1 Macc 7:8–34 closely enough to follow, but in many places it gives the standard edition's wording instead of the codex's (for example ἀνεστάλησαν, γῆν Ἰούδα, ἐν ταῖς δυνάμεσιν, and the dropped ἀρχόντων). It also invents a nomen sacrum, a header and quotation marks, and the meta gives the wrong verse range."
+  },
+  {
+   "cell": "greek-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "699388e374305116d72d0578",
+   "book_id": "699388e374305116d72d0502",
+   "page_number": 118,
+   "defects": [
+    {
+     "class": "O12",
+     "quote": "<margin>ἡ ἀλλοίωσις φανερωτέρα ἐν τοῖς μορίοις τοῦ σώματός ἐστιν ἢ περὶ τὰς</margin>",
+     "severity": "wrong_text",
+     "what": "marginal note invented; the real left-margin glosses (ἀλλοιώσεως… / τοῦ σώματος…) are not transcribed"
+    },
+    {
+     "class": "O1",
+     "quote": "οὐδὲ καθό-\nλου τὰς ἐξαὐτῶν ἀρετὰς",
+     "severity": "wrong_text",
+     "what": "page reads περὶ τὰς ἕξεις τῆς ψυχῆς; garbled/invented"
+    },
+    {
+     "class": "O1",
+     "quote": "ὅταν γὰρ λάβῃ τὴν οἰκείαν ἀρετὴν τότε μάλιστα τέλειόν ἐστιν ἡ ψυχή·",
+     "severity": "wrong_text",
+     "what": "lines 8–9 conflated; the 'like a circle' comparison (ὥσπερ ὁ κύκλος) is lost and wording invented"
+    },
+    {
+     "class": "O6",
+     "quote": "ὅταν μάλιστα εὐεκτοῦν· ἡ δὲ κα-\nκία φθορὰ",
+     "severity": "wrong_text",
+     "what": "page has μάλιστα κύκλος … ἡ δὲ κακία παραφορὰ"
+    },
+    {
+     "class": "O1",
+     "quote": "αἰσθημένων τοῦτου οὐδὲ λέγομεν ὅτι ἀλλοιοῦνται· οὐδὲ λέγομεν",
+     "severity": "wrong_text",
+     "what": "page has μέντοι τούτων οὐδέτερον … ἀλλοιοῦται δῆλον"
+    },
+    {
+     "class": "O1",
+     "quote": "καὶ ὅλως τὸ ὁμοιοῦνται τῷ ἀλλοιοῦσθαι",
+     "severity": "wrong_text",
+     "what": "page has καὶ τὴν ἠθικὴν ἀρετήν"
+    },
+    {
+     "class": "O1",
+     "quote": "ἐν τῷ δοκιμάζεσθαι καὶ πάσχειν αἱ μὲν ἐκείνων",
+     "severity": "wrong_text",
+     "what": "page has ἐν ἡδοναῖς καὶ λύπαις εἶναι συμβαίνει"
+    },
+    {
+     "class": "O1",
+     "quote": "ἡ μὲν λύπη διὰ τῆς ἡδονῆς τῆς ἐν τῷ δόσει ἢ μέρους καὶ\nτῶν ἐν τῇ κεφαλῇ αἰσθήσεως",
+     "severity": "wrong_text",
+     "what": "invented; page has ἢ διὰ μνήμην ἢ ἀπὸ τῆς ἐλπίδος… αἰσθήσει"
+    },
+    {
+     "class": "O1",
+     "quote": "ποιὰ ποσὸν μεθ' ἑαυτοῦ οὐ σιωπωμένου οὐδὲ τὸ δι' ἀρετῆς κόσμον",
+     "severity": "wrong_text",
+     "what": "garbled; page has ποιά πως … οὐδὲ τὰ τοῦ διανοητικοῦ μέρους"
+    },
+    {
+     "class": "O6",
+     "quote": "μετὰ τοῦ δὲ μίαν γὰρ δύναμιν κεκτῆσθαι",
+     "severity": "wrong_text",
+     "what": "misreads the line about ἐπιστήμη/κατὰ δύναμιν"
+    }
+   ],
+   "note": "This is Aristotle, Physics VII.3. The first few lines and the last third mostly match the page, but the middle (on virtues, pleasure and pain) is largely made-up Greek, and the marginal note is invented."
+  },
+  {
+   "cell": "greek-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "69b4c04d978ca9526eda3484",
+   "book_id": "69b4c04d978ca9526eda33f7",
+   "page_number": 141,
+   "defects": [
+    {
+     "class": "O1",
+     "quote": "τῷ θνη-\nτῷ μέρει, ἀλλ’ ἤδη καὶ φῶς τὸ ἀληθινὸν ἀνα-",
+     "severity": "wrong_text",
+     "what": "The page has roughly 'τὸν νο-/ητὸν μαργαρίτην μιγῆ καὶ φωτὸς … ἀγαθο-'. The candidate's line 4 is invented."
+    },
+    {
+     "class": "O6",
+     "quote": "ῥάπτον-\nτες μάλιστα δὲ",
+     "severity": "wrong_text",
+     "what": "The page reads 'ῥᾶ προ-/τιμήσαντες· μᾶλλον δὲ'."
+    },
+    {
+     "class": "O6",
+     "quote": "ὡς τῇ φύσει αὐτοῖς",
+     "severity": "wrong_text",
+     "what": "The page reads 'ὡς τὸ πλῆθος αὐτοῖς'."
+    },
+    {
+     "class": "O6",
+     "quote": "οἰκονομίας φύσιν",
+     "severity": "wrong_text",
+     "what": "The page reads οἰκονομίας φέρον."
+    },
+    {
+     "class": "O5",
+     "quote": "πόθεν οὖν ἰσχύσας μὴ με-",
+     "severity": "wrong_text",
+     "what": "A word after πόθεν (οἰκουμένη or similar) is changed, and τῆς is dropped before με-."
+    }
+   ],
+   "note": "Most lines follow the manuscript, but line 4 (the μαργαρίτην passage) is replaced by invented text, and several key words are misread (προτιμήσαντες, πλῆθος, ὠκεανόχροον, φέρον)."
+  },
+  {
+   "cell": "greek-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "69b52c713dd6d942302805a7",
+   "book_id": "69b52c713dd6d94230280568",
+   "page_number": 63,
+   "defects": [
+    {
+     "class": "O1",
+     "quote": "τὸ λοιπὸν τὸ κεῖται οὕτως καλὰ ἐν τῷ παππείῳ τῷ ἑρμηνεύοντι",
+     "severity": "wrong_text",
+     "what": "Most of the text inside the lines is invented. Only the first words of each line match the page; the rest does not follow the lexicon entries on the leaf."
+    },
+    {
+     "class": "O1",
+     "quote": "ὁ μὲν ἔσχατος βίος ὑπὸ τὰ ἔτη αὐτοῦ ὑπὸ τὸ γῆρας ἀπὸ χρόνου",
+     "severity": "wrong_text",
+     "what": "This text is invented and is not on the page."
+    },
+    {
+     "class": "O6",
+     "quote": "αἰθίον. μέλας αἰκάς. κολακεία ἄλογον. ὁ ἵππος",
+     "severity": "wrong_text",
+     "what": "Line 1 is misread. The page has αἰθίοψ … ἄλκαρ … ἀλοιγῷ, not this sequence of headwords."
+    },
+    {
+     "class": "O6",
+     "quote": "κλισί. αἱ σκηναι τυφλοὶ δὲ",
+     "severity": "wrong_text",
+     "what": "The headword is ἀλαοί, glossed as 'blind' (ἀλαὸς ὁ τυφλός). It is not κλισί."
+    },
+    {
+     "class": "O6",
+     "quote": "κώμασος <gloss>τουτέστι</gloss> <gloss>τὰ</gloss> <gloss>βλέφαρα</gloss>",
+     "severity": "wrong_text",
+     "what": "This misread line makes no sense and does not match the entry on the page."
+    }
+   ],
+   "note": "The page is an alphabetical lexicon running from αἰθίοψ to ἀμυδρόν/ἀφαυρόν, but past the first word or two of each line the candidate's text is largely invented, and it tags ordinary main-line text as interlinear glosses."
+  },
+  {
+   "cell": "greek-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "699383b050654cbbe29180b9",
+   "book_id": "699383b050654cbbe291801e",
+   "page_number": 155,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "Οὗτοι διὰ Μαξιμιλιανός",
+     "severity": "wrong_text",
+     "what": "the page reads 'οὗτοι οἱ ἅγιοι'; 'διὰ' is a misread"
+    },
+    {
+     "class": "O5",
+     "quote": "ἐπὶ χρηστιανοδιώκτου βασιλέως Δεκίου·",
+     "severity": "wrong_text",
+     "what": "misreads the line and drops 'ὄντες ἐν ἐφέσῳ' (in Ephesus under Decius)"
+    },
+    {
+     "class": "O6",
+     "quote": "ἀπεσφραγίσθη τὸ σπήλαιον ὑπὸ Δεκίου",
+     "severity": "wrong_text",
+     "what": "the page has 'ἀπεφράγη τοῦ σπηλαίου ἡ εἴσοδος'; 'ὑπὸ Δεκίου' is invented"
+    },
+    {
+     "class": "O1",
+     "quote": "δίδωσι νόμον τινὶ τοῦ σπηλαίου καὶ ἀνακαινίζοντος ἐξ ὧν μίαν λίθον ἀποσπάσας· ἐκ τοῦ ἐπὶ τοῦ δικτύου· καὶ εἰσελθὼν ἐκ τῶν ὧδε ἀγοράσαι τροφήν",
+     "severity": "wrong_text",
+     "what": "garbled invention: drops Iamblichus and the coins from Decius's time, adds a 'stone' and a 'net', and misreads 'κατελθὼν ἐν τῇ πόλει'"
+    },
+    {
+     "class": "O1",
+     "quote": "ὡς δὲ ἠχθῆσαν κοιμηθέντες ἀνέστησαν· ἐλθὼν πρὸς τὸν ἐπίσκοπον· ἀπεδείχθησαν ἅπαντα καὶ ἐπίστευσαν πάντες τὸ τῶν μαρτύρων",
+     "severity": "wrong_text",
+     "what": "the page says that, once brought to the bishop, he taught the whole truth ('ἀνεδίδαξε πᾶσαν τὴν ἀλήθειαν') and gave the witness of the resurrection; the candidate's wording is not on the page"
+    }
+   ],
+   "note": "The heading and the first half of the text are mostly right, but the second half of the account (Iamblichus and the coins, the bishop) is garbled or invented, and several phrases misstate what the page says."
+  },
+  {
+   "cell": "greek-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "69bfcfac3047130b1c3bfe25",
+   "book_id": "69bfcfac3047130b1c3bfda3",
+   "page_number": 130,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "οὐχὶ δὲ ὅτι ἐν τοῖς οὖσι",
+     "severity": "wrong_text",
+     "what": "the hand has οὐ λέγει δὲ θεὸς ἐν τοῖς οὖσι"
+    },
+    {
+     "class": "O6",
+     "quote": "οὐδαμῶς καὶ ἡ δύναμις",
+     "severity": "wrong_text",
+     "what": "the page has οὐδ' ἄρα καὶ δύναμιν"
+    },
+    {
+     "class": "O6",
+     "quote": "τῆς θεότητος <gloss>τος</gloss> ἐν τῇ οὐσίᾳ τοῦ πράγματος πρὸς κάρπον οὐ ἦσαν ἐκείνη",
+     "severity": "wrong_text",
+     "what": "the page has τῆς δόξης ... πρὸς χάριν· οὕτω; the gloss is invented and κάρπον is a misread"
+    },
+    {
+     "class": "O6",
+     "quote": "λαμβάνειν οὖν φησὶν",
+     "severity": "wrong_text",
+     "what": "the page reads μάλιστα οὖν ... φησὶν"
+    },
+    {
+     "class": "O1",
+     "quote": "μετὰ τὰς μετ’ ἐξέτασιν· ὅτι ὁ ἄνθρω-\nπος οὐκ ἂν ὑπάρχῃ ἐν τοῖς οὖσι",
+     "severity": "wrong_text",
+     "what": "the page has (ᾄσματος) ... ἐξηγήσει· ὅτι ὁ ἐν πᾶσι κοινῶς ὑπάρχων θεὸς"
+    },
+    {
+     "class": "O1",
+     "quote": "ἀνά-\nμεμικται πᾶσι καὶ διὰ πάντων ἥκει· ἔστι δὲ θεὸς",
+     "severity": "wrong_text",
+     "what": "invented text for the line beginning ...τρόπον, ὡς αὐτὸς ποιητικόν· οὕτω δὲ ἐστὶν"
+    },
+    {
+     "class": "O1",
+     "quote": "ἐν τῇ χρείᾳ εἶναι πᾶσι θεὸν ὅτι πᾶσιν αὐτὸν ἀγαπᾶν· ἔλαμπε δὲ ἡ δύναμις",
+     "severity": "wrong_text",
+     "what": "the line is confabulated; the page speaks of θεὸς ἐν ταῖς αὐτοῦ ἀγάπαις ... ἐξ ἀνάγκης"
+    }
+   ],
+   "note": "The opening and closing lines roughly follow the manuscript, but the middle third (lines 9–18) has invented or badly misread phrases, plus a gloss that is not on the page, so the text cannot be trusted next to the image."
+  },
+  {
+   "cell": "greek-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "6993891e74305116d72d0f7f",
+   "book_id": "6993891e74305116d72d0f3b",
+   "page_number": 68,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "βδομηκονταέβδο-",
+     "severity": "wrong_text",
+     "what": "page reads βδομάσιν ἑβδο-"
+    },
+    {
+     "class": "O6",
+     "quote": "αἱ μένουν\nἑπτὰ ἡμέραι ἑβδο-\nμάδες. γυμνῶσι",
+     "severity": "wrong_text",
+     "what": "page reads αἱ μὲν οὖν τῶν ἡμερῶν ἑβδομάδες, γεννῶσι"
+    },
+    {
+     "class": "O6",
+     "quote": "ἐκ κτήσεως ἀνάλη-\nψιν ἀναχώρησιν",
+     "severity": "wrong_text",
+     "what": "page reads ἐκ κτήσεων ἀνητῶν ἀναχώρησιν"
+    },
+    {
+     "class": "O6",
+     "quote": "ἀλλ’ ἡ δὲ καὶ ἡμέ-\nραν καὶ ἔθνη",
+     "severity": "wrong_text",
+     "what": "page reads ἀλλ’ ἤδη καὶ ἡμερῶν καὶ ἐτῶν"
+    },
+    {
+     "class": "O6",
+     "quote": "τὸ ἔθος",
+     "severity": "wrong_text",
+     "what": "page reads τὸ γένος"
+    },
+    {
+     "class": "O6",
+     "quote": "ὁ ἑπτὰ ἀριθμηθεὶς",
+     "severity": "wrong_text",
+     "what": "page reads ὁ ἑπτὰ τιμώμενος"
+    },
+    {
+     "class": "O1",
+     "quote": "καθὼς εἴρη-\nται διὰ τοῦ πρεσβυτέρου\nτοῦ σολομῶντος",
+     "severity": "wrong_text",
+     "what": "page reads καθώς τισι τῶν πρὸ ἡμῶν τὸ σολομώντιον; the candidate's wording is invented"
+    },
+    {
+     "class": "I4",
+     "quote": "<unclear>πᾶσαν</unclear>\n<unclear>μαρτυ-</unclear>",
+     "severity": "wrong_text",
+     "what": "the strip on the right is the next leaf, not marginalia, and the words are guessed"
+    }
+   ],
+   "note": "The page is Gregory of Nazianzus, Oration 41 (On Pentecost). Many lines are misread or made up, for example βδομηκονταέβδο-, γυμνῶσι, ἔθνη, ἀριθμηθεὶς and διὰ τοῦ πρεσβυτέρου. The 'margin' is really a guessed reading of the next leaf."
+  },
+  {
+   "cell": "greek-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "69a5e3d7006a40984221669d",
+   "book_id": "69a5e3d7006a4098422165d4",
+   "page_number": 201,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "ἤ γὰρ ἦ ζητητέον",
+     "severity": "wrong_text",
+     "what": "page reads ἢ γὰρ ἐξήνεγκέ το"
+    },
+    {
+     "class": "O6",
+     "quote": "καταπεπυσμένον",
+     "severity": "wrong_text",
+     "what": "page reads καταγνύμενον"
+    },
+    {
+     "class": "O6",
+     "quote": "ἅττα πεπλάσμεθα παλαιά",
+     "severity": "wrong_text",
+     "what": "page has γεγένησθ' ἐν τῇ πολ.."
+    },
+    {
+     "class": "O6",
+     "quote": "λάβ' ἐλθέ· καί μοι κῦσον",
+     "severity": "wrong_text",
+     "what": "page reads δεῦρ' ἐλθὲ καὶ δός μοι κύσαι"
+    },
+    {
+     "class": "O6",
+     "quote": "μὴ 'κ χρόνῳ πόσι δοκῶ",
+     "severity": "wrong_text",
+     "what": "page reads διὰ χρόνου τι σοι δοκῶ"
+    },
+    {
+     "class": "O6",
+     "quote": "βρωτός, αἶστρ' ηπφόρα",
+     "severity": "wrong_text",
+     "what": "garbled; page reads Ζηνὸς ἀστραπηφορεῖ"
+    },
+    {
+     "class": "O6",
+     "quote": "ἐμβαλεῖται σιτία",
+     "severity": "wrong_text",
+     "what": "page reads ἐνθάδ' ἕξει σιτία"
+    },
+    {
+     "class": "O6",
+     "quote": "ἐμοὶ δ' ἑπέσθω",
+     "severity": "wrong_text",
+     "what": "page reads ἡμεῖς δὲ τέως τάδε τὰ σκεύη"
+    },
+    {
+     "class": "O1",
+     "quote": "σὺν τῇ ξυμβουλῇ σῶσαι πάντοισι θεαταῖς",
+     "severity": "wrong_text",
+     "what": "not on the page; page reads ταῦτ' ἀνδρείως· ἡμεῖς δ' αὖ τοῖσι θεαταῖς"
+    },
+    {
+     "class": "O1",
+     "quote": "ἡμῖν χάριτ' εἰ δέ τις ἐστ' αἰπύκει χὥσατέ πως ἀποστέλλειν",
+     "severity": "wrong_text",
+     "what": "invented; page reads ἣν ἔχομεν ὁδὸν λόγων εἴπωμεν, χ' ὅσα τε νοῦς"
+    },
+    {
+     "class": "O1",
+     "quote": "χρωμένους τῇ τὴν τοῦ ῥαβδουχοὺς ἀπο- <unclear>κομισθαί</unclear> ποιηταῖς",
+     "severity": "wrong_text",
+     "what": "page reads χρῆν μὲν τύπτειν τοὺς ῥαβδούχους εἴ τις κωμῳδοποιητής"
+    },
+    {
+     "class": "O6",
+     "quote": "ποιῆσαι καὶ τὸν τ' ἔλθοι",
+     "severity": "wrong_text",
+     "what": "page reads τιμῆσαι, θύγατερ Διός"
+    },
+    {
+     "class": "O6",
+     "quote": "μ' ἀπόρτας",
+     "severity": "wrong_text",
+     "what": "page reads τοὺς μάττοντας"
+    },
+    {
+     "class": "O6",
+     "quote": "μή που στυρίχιος ἀσέβημα",
+     "severity": "wrong_text",
+     "what": "page reads μή που ὑστριχὶς εἰσέβαλέν σοι"
+    },
+    {
+     "class": "O6",
+     "quote": "τῇ σῇ πλευρᾷ πολλὴ στρατιὰ κατέβη πρὸς τὰ νῶτα",
+     "severity": "wrong_text",
+     "what": "page reads εἰς τὰς πλευρὰς πολλῇ στρατιᾷ κἀδενδροτόμησε τὰ νῶτα"
+    }
+   ],
+   "note": "The text is Aristophanes' Peace and the lines run in the right order, but about a third of them are misread or replaced with invented Greek. The worst is the opening of the parabasis on the right leaf, so the transcription can't be used beside the image."
+  },
+  {
+   "cell": "greek-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "6993896474305116d72d186e",
+   "book_id": "6993896474305116d72d17e1",
+   "page_number": 141,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "καὶ τὰ τῆς ἐκκλησίας θρέμματα ποιεῖσθαι.",
+     "severity": "wrong_text",
+     "what": "The page reads κατὰ τῶν τῆς ἐκκλησίας θρεμμάτων ἐποιεῖτο."
+    },
+    {
+     "class": "O1",
+     "quote": "ὥρμησε μετὰ πολλῶν ἀποστόλων χείμαρρος λάμπρος",
+     "severity": "wrong_text",
+     "what": "The page reads ὥρμησε μορμυρῶν ὥσπερ τις χείμαρρος λάβρος; 'μετὰ πολλῶν ἀποστόλων' is invented."
+    },
+    {
+     "class": "O6",
+     "quote": "περιφλεγόμενος δοκῶν τοῖς ἐν Δαμασκῷ μαθηταῖς.",
+     "severity": "wrong_text",
+     "what": "The page reads περικλύζειν δοκῶν τοὺς … μαθητάς."
+    },
+    {
+     "class": "O1",
+     "quote": "καὶ τὸ πῦρ ἀπολαύσας αὐτοῦ καὶ ῥαπίσμασι πικρῶν",
+     "severity": "wrong_text",
+     "what": "Invented line that does not match the page."
+    },
+    {
+     "class": "O1",
+     "quote": "φαρμάκων τοῖς δὲ κόποις διὰ κομψίαν οὐ δικαίαν",
+     "severity": "wrong_text",
+     "what": "Garbled or invented text."
+    },
+    {
+     "class": "O1",
+     "quote": "νησις ἀνέκοψεν αὐτὸν τὸ μὲν φῶς οὐ τῷ μεγέθει",
+     "severity": "wrong_text",
+     "what": "Does not match the manuscript line."
+    },
+    {
+     "class": "O1",
+     "quote": "τοῦ φωτὸς καὶ ἀπὸ τούτου δὲ μὴ ἀφεθέντος τὰ",
+     "severity": "wrong_text",
+     "what": "Invented wording."
+    },
+    {
+     "class": "O6",
+     "quote": "λαλοῦντα ὅτι πᾶν δαιμόνιον κατὰ τῆς ἐκκλησίας",
+     "severity": "wrong_text",
+     "what": "The page has something like λαιοῦ δεῖν ὅτι τῶν δήμων…; 'δαιμόνιον' is not there."
+    },
+    {
+     "class": "O6",
+     "quote": "ματικὰ πρὸς ἁμαρτίαν παρὰ μαθητὴν ἐν Δαμασκῷ.",
+     "severity": "wrong_text",
+     "what": "The page has πρὸς Ἀνανίαν τινὰ μαθητὴν; Ananias has become 'sin'."
+    },
+    {
+     "class": "O1",
+     "quote": "ἰδὼν δὲ ὁ τῆς ἀληθείας ἔνστασις τῆς ὀργῆς τὸ μανι-",
+     "severity": "wrong_text",
+     "what": "The page reads ὁ τῆς ἀληθείας ἐξεταστὴς Θεὸς τὸν ἄν-."
+    },
+    {
+     "class": "O6",
+     "quote": "ῶδες σωφρονισθέντα. καὶ εὐθέως",
+     "severity": "wrong_text",
+     "what": "The page reads δρα σωφρονισθέντα. καὶ ἐλπίσας."
+    },
+    {
+     "class": "O6",
+     "quote": "καὶ τῆς ἀβρααμιαίας τῆς καὶ συμμάχου",
+     "severity": "wrong_text",
+     "what": "Misread; the page has κοινωνὸς … καὶ σύμμαχος."
+    },
+    {
+     "class": "O6",
+     "quote": "ὁ μακάριος Παῦλος ἠξίωσε. ἐγὼ",
+     "severity": "wrong_text",
+     "what": "The page has ἐσχηκώς. ἐπεὶ."
+    }
+   ],
+   "note": "The opening and closing lines roughly follow the page, but the middle (Paul's journey to Damascus and the vision) is largely invented or misread, for example 'μετὰ πολλῶν ἀποστόλων' and 'πρὸς ἁμαρτίαν' where the page names Ananias."
+  },
+  {
+   "cell": "greek-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "699382ef84cf5845c644bde7",
+   "book_id": "699382ef84cf5845c644bd2b",
+   "page_number": 188,
+   "defects": [
+    {
+     "class": "O6",
+     "quote": "ἔστι δὲ καὶ ἡ πῆξις πνεῦμα καὶ χάλαζα",
+     "severity": "wrong_text",
+     "what": "the leaf reads ἡ πῆξις ἡ γίνεται χάλαζα (the freezing that becomes hail); πνεῦμα is not there"
+    },
+    {
+     "class": "O1",
+     "quote": "σὺν δὲ φέρεσθαι μὲν ἐν τῷ φησὶ χρόνῳ. αὐτὸν ψυχρὸν",
+     "severity": "wrong_text",
+     "what": "garbled for διαφέρει … χρόνῳ … τὸ ψυχρὸν"
+    },
+    {
+     "class": "O1",
+     "quote": "ἀπὸ νιφετοῦ ἐν ὀλίγῳ χρόνῳ",
+     "severity": "wrong_text",
+     "what": "leaf has ἐλάττονι … χρόνῳ; no νιφετοῦ"
+    },
+    {
+     "class": "O6",
+     "quote": "τὰ δὲ ὕδατα λαμπρὸν πνεῦμα",
+     "severity": "wrong_text",
+     "what": "leaf: λαμπρὸν γίνεται; πνεῦμα is invented"
+    },
+    {
+     "class": "O1",
+     "quote": "καὶ αἱ πύκναι αἱ τῇ κινήσει",
+     "severity": "wrong_text",
+     "what": "leaf: καὶ οὐ πυκναὶ αἱ ψεκάδες; the negative is lost and κινήσει is invented"
+    },
+    {
+     "class": "O6",
+     "quote": "πῆξις τοῦ διὰ τὴν αὐτὴν αἰτίαν· αἱ δὲ σπονδαὶ ἐν τῷ θέρει οὐ γίνονται ἦρος",
+     "severity": "wrong_text",
+     "what": "leaf: πίπτουσι … ἧττον δὲ ἐν τῷ θέρει γίνεται ἢ ἔαρος"
+    },
+    {
+     "class": "O1",
+     "quote": "γίγνονται δὲ πολλαὶ\nἀρχαὶ καὶ τοῦ ὀπώρου",
+     "severity": "wrong_text",
+     "what": "leaf: γίνονται δέ ποτε καθάπερ εἴρηται"
+    },
+    {
+     "class": "O1",
+     "quote": "ἔστι δὲ ἄνω πήττοντες τὸν κρύσταλλον",
+     "severity": "wrong_text",
+     "what": "leaf: θηρεύουσι γὰρ διακόπτοντες τὸν κρύσταλλον"
+    },
+    {
+     "class": "O5",
+     "quote": "θερμὸν δ' οὖν γίγνεται ταχὺ τὸ ἐν ταῖς χώραις",
+     "severity": "wrong_text",
+     "what": "drops the words for the water that forms (συνιστάμενον ὕδωρ)"
+    },
+    {
+     "class": "O6",
+     "quote": "Λιβύην τοῦ θέρους καὶ οὐ τοῦ χειμῶνος",
+     "severity": "wrong_text",
+     "what": "leaf: Αἰθιοπίαν τοῦ θέρους τὰ ὕδατα; wrong place name, τὰ ὕδατα dropped"
+    },
+    {
+     "class": "O1",
+     "quote": "διὰ τὸ ταχὺ\nσυμφέρεσθαι",
+     "severity": "wrong_text",
+     "what": "leaf: καὶ τῆς αὐτῆς ἡμέρας πολλάκις"
+    },
+    {
+     "class": "O1",
+     "quote": "πρῶτον δὲ περὶ τῶν προβλημάτων",
+     "severity": "wrong_text",
+     "what": "leaf: πρῶτον διαπορήσαντες"
+    },
+    {
+     "class": "O1",
+     "quote": "ὡς οὐδὲ περὶ αὐτῶν τῶν κειμένων οὕτως, ὥστε ἀσαφῶς\nλέγομεν τοιοῦτον",
+     "severity": "wrong_text",
+     "what": "leaf: ὥσπερ γὰρ καὶ περὶ ἄλλων … οὐδὲν παρειλήφαμεν λεγόμενον τοιοῦτον"
+    },
+    {
+     "class": "O1",
+     "quote": "οἱ μὲν γὰρ ὅτι τῶν ἁπάντων ἀρχὴ καὶ δὴ καὶ τοῦ οἴνου καὶ τῆς κινήσεως",
+     "severity": "wrong_text",
+     "what": "invented; leaf: ὃ μὴ κἂν ὁ τυχὼν εἴπειεν. εἰσὶ δέ τινες οἵ φασι τὸν καλούμενον"
+    },
+    {
+     "class": "O6",
+     "quote": "ἄνεμόν φασιν· (ὡς ἴσαμεν)",
+     "severity": "wrong_text",
+     "what": "leaf: ἄνεμον εἶναι, συνιστάμενον δὲ"
+    },
+    {
+     "class": "O1",
+     "quote": "ὥστε ταὐτὰ φύσει ὡς γὰρ ὕδωρ καὶ πνεῦμα. καὶ πᾶσαν\nαὐτῶν τὴν κίνησιν",
+     "severity": "wrong_text",
+     "what": "leaf: ὡς τῆς αὐτῆς φύσεως οὔσης ὕδατος καὶ πνεύματος, καὶ τὸν ἄνεμον εἶναι κίνησιν ἀέρος"
+    }
+   ],
+   "note": "This is Aristotle, Meteorologica I.12–13, and the candidate has the right 31 lines. Many lines, though, have stretches of plausible-looking Greek that the leaf does not say, with words dropped and some invented outright, so a reader comparing it with the image would be misled throughout."
+  },
+  {
+   "cell": "greek-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "69938976ce15387065946ebc",
+   "book_id": "69938976ce15387065946e02",
+   "page_number": 186,
+   "defects": [
+    {
+     "class": "O3",
+     "quote": "τὸ ὄνομα τοῦ <expan>κυρίου</expan> ἡμῶν ἐν παντὶ τόπωι",
+     "severity": "wrong_text",
+     "what": "scholion reads τοῦ χριστοῦ ἐν οἷς δήποτε τόπωι; the biblical lemma was substituted"
+    },
+    {
+     "class": "O5",
+     "quote": "ὅτι οὐκ <expan>ἔστι</expan> κατορθώματων",
+     "severity": "wrong_text",
+     "what": "page has οὐκ ἐξ οἰκείων κατορθωμάτων; οἰκείων dropped"
+    },
+    {
+     "class": "O6",
+     "quote": "Τον <expan>πατέρα</expan> διὰ τοῦ <expan>υἱοῦ</expan>",
+     "severity": "wrong_text",
+     "what": "page reads τουτέστι δι' αὐτοῦ, not 'the Father through the Son'"
+    }
+   ],
+   "note": "I checked the candidate line by line against the image. It has the main text (1 Cor 1:2-6) right and gets the later scholia about right. But in the first scholion it puts the Bible verse in place of what the commentary actually says, it merges two scholia together, and it shifts the margin numbers η/θ/ι. It also misreads several phrases ('τὸν πατέρα διὰ τοῦ υἱοῦ' should be 'τουτέστι δι' αὐτοῦ') and drops the small numbers and glosses written between the lines."
+  },
+  {
+   "cell": "hebrew-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "69e7490485f786e884a4d18c",
+   "book_id": "69e7490485f786e884a4d186",
+   "page_number": 6,
+   "defects": [
+    {
+     "class": "E2",
+     "quote": "ביניהון פלמלך דמיין צרורה מסר כלילי ... <column-break/> ... דבירא דקודשין יתיר מן כפתור",
+     "severity": "wrong_text",
+     "what": "Columns are in the wrong order. The right column (דבירא…) comes first and ends with שכינתיה, which runs straight into ביניהון at the top of the left column."
+    },
+    {
+     "class": "O6",
+     "quote": "ביניהון פלמלך דמיין צרורה מסר כלילי",
+     "severity": "wrong_text",
+     "what": "The page reads כמלקדמין צררה ומסך; this rendering is garbled."
+    },
+    {
+     "class": "O5",
+     "quote": "יהא כבינת משה",
+     "severity": "wrong_text",
+     "what": "Drops נחת. The page reads כבין נחת משה."
+    },
+    {
+     "class": "O6",
+     "quote": "ולכפרא ית חטאי",
+     "severity": "wrong_text",
+     "what": "The page reads ולנסכא ית חמרא (to pour the wine), not atoning for sins."
+    },
+    {
+     "class": "O6",
+     "quote": "במלכו גלין בגויהון ועד דהוא",
+     "severity": "wrong_text",
+     "what": "The page reads במסבו נרדי נתן ריחו ועד דהוא, the lemma of Song 1:12."
+    },
+    {
+     "class": "O6",
+     "quote": "וערביבין דניחוחין ועננו עמוד והב",
+     "severity": "wrong_text",
+     "what": "The page reads וערבובין דביניהון ועבדו עגל דהב, the golden calf."
+    },
+    {
+     "class": "O1",
+     "quote": "<unclear>חנא וניחא לענין הנה</unclear>",
+     "severity": "wrong_text",
+     "what": "Invented text for the vertical marginal note in the bottom-left margin."
+    }
+   ],
+   "note": "The two columns are in the wrong order, and many words are misread in ways that change the meaning (ולכפרא ית חטאי for ולנסכא ית חמרא; the golden-calf and Song 1:12 lemma lines are garbled). The running head and the marginal note are also mishandled."
+  },
+  {
+   "cell": "hebrew-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "69b3e5b8304c1c6b39509d64",
+   "book_id": "69b3e5b8304c1c6b39509cc0",
+   "page_number": 164,
+   "defects": [
+    {
+     "class": "O3",
+     "quote": "חסד אור מהוזהר פחד אור מנוגה תפארת אור מצוחצח נצח אור הבהיר הוד אור המזהיר יסוד אור",
+     "severity": "wrong_text",
+     "what": "A stock list of the sefirot replaces lines 4–5. The page reads roughly 'אור מהנוצץ חשמל נולם אור צח ערפל…' and 'אור מצוחצח כסא הנוגה צלם אור מזהיר אופן הגדולה'."
+    },
+    {
+     "class": "O5",
+     "quote": "<margin>מיין</margin> חסד אור",
+     "severity": "wrong_text",
+     "what": "Two page lines are merged into one, so line 5's real text ('כסא הנוגה צלם… אופן הגדולה') is lost."
+    },
+    {
+     "class": "O6",
+     "quote": "תלוי בו נצח סוד רשות ודעת ולב",
+     "severity": "wrong_text",
+     "what": "The page reads 'תלוי בו ואין לנו רשות ודעת ולא'. The meaning is changed."
+    },
+    {
+     "class": "O6",
+     "quote": "מייס מנוחת מים לכל חי שן",
+     "severity": "wrong_text",
+     "what": "The page reads 'חיים שנותנת חיים לכל חי שנ''."
+    },
+    {
+     "class": "O6",
+     "quote": "מדת התורה לפי קבלת הענף כל היא בכתב אב",
+     "severity": "wrong_text",
+     "what": "The page reads roughly 'מדת התפארת הנקראת תורה כי בכל היא בכתב'."
+    },
+    {
+     "class": "O6",
+     "quote": "ישעיה שנת מעשה ידי קדש ויש קורן לזה יי ישן ומלכות",
+     "severity": "wrong_text",
+     "what": "The page reads roughly 'משנה… ויש קורין למדה זו משנה ומלכות'."
+    }
+   ],
+   "note": "Most of the page is roughly right, but lines 4–5 are replaced by a stock list of the sefirot, and several key words in other lines are misread, including the last three lines."
+  },
+  {
+   "cell": "hebrew-flash3-ms-1752",
+   "route": "3flash",
+   "page_id": "6a7de037fd8615d37af98e48",
+   "book_id": "6a7de037fd8615d37af98df8",
+   "page_number": 80,
+   "defects": [
+    {
+     "class": "O1",
+     "quote": "->בשם יהוה אלהי ישראל<-",
+     "severity": "wrong_text",
+     "what": "The heading on the leaf reads roughly 'בשמך ... רחמן וקדוש', not this"
+    },
+    {
+     "class": "O1",
+     "quote": "בשם ארבעה המלאכים נגד חיות המרכבה אלו הן אוריאל רפאל גבריאל",
+     "severity": "wrong_text",
+     "what": "Invented opening; the four angel names do not appear in the page's first lines"
+    },
+    {
+     "class": "O3",
+     "quote": "קדוש קדוש קדוש\nיהוה צבאות מלא כל הארץ כבודו. והחיות עומדים ואומרים ברוך\nכבוד יהוה ממקומו",
+     "severity": "wrong_text",
+     "what": "The Kedushah liturgy is put in place of what the leaf says"
+    },
+    {
+     "class": "O1",
+     "quote": "ואני משביע\nעליכם בשם אהיה אשר אהיה המפורש",
+     "severity": "wrong_text",
+     "what": "Fluent invented Merkabah and adjuration text throughout the body; it does not follow the manuscript's lines"
+    },
+    {
+     "class": "O4",
+     "quote": "השם המפורש הזה",
+     "severity": "wrong_text",
+     "what": "Formulaic phrases repeated over and over, filler rather than a reading"
+    }
+   ],
+   "note": "Set beside the image, almost nothing in the transcription lines up with the manuscript: the heading, the angel names and the Kedushah are invented Merkabah boilerplate, and the marginal glosses are missing."
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "about": "Defect rates by judge/cell and route, #845 GPU>Opus cell test (cjk-gpu-opus-845). CJK has no word spaces, so the unit is 1,000 CHARACTERS of body text (letters and digits in any script, metadata tags removed): fields named _per_1k are per 1,000 characters, not words. hard_floor_pages: pages with a class in rules.json hard_floor.classes.",
+ "unit": "characters",
+ "cells": {
+  "opus/jms": {
+   "base-n": {
+    "n": 23,
+    "characters": 4610,
+    "misleads_per_1k": 21.48,
+    "wrong_text_per_1k": 22.13,
+    "fidelity_mean": 2.43,
+    "accept": "0/23",
+    "wrong_text_pages": "22/23",
+    "hard_floor_pages": "9/23"
+   },
+   "n-full": {
+    "n": 23,
+    "characters": 4623,
+    "misleads_per_1k": 22.28,
+    "wrong_text_per_1k": 20.77,
+    "fidelity_mean": 2.48,
+    "accept": "0/23",
+    "wrong_text_pages": "21/23",
+    "hard_floor_pages": "11/23"
+   },
+   "n-opus": {
+    "n": 23,
+    "characters": 6708,
+    "misleads_per_1k": 4.32,
+    "wrong_text_per_1k": 1.04,
+    "fidelity_mean": 3.83,
+    "accept": "15/23",
+    "wrong_text_pages": "4/23",
+    "hard_floor_pages": "0/23"
+   }
+  },
+  "opus/jpr": {
+   "base-p": {
+    "n": 15,
+    "characters": 3303,
+    "misleads_per_1k": 12.72,
+    "wrong_text_per_1k": 11.2,
+    "fidelity_mean": 3.47,
+    "accept": "5/15",
+    "wrong_text_pages": "7/15",
+    "hard_floor_pages": "1/15"
+   },
+   "p-agy": {
+    "n": 14,
+    "characters": 3213,
+    "misleads_per_1k": 9.34,
+    "wrong_text_per_1k": 8.71,
+    "fidelity_mean": 3.36,
+    "accept": "5/14",
+    "wrong_text_pages": "6/14",
+    "hard_floor_pages": "2/14"
+   },
+   "p-opus": {
+    "n": 14,
+    "characters": 3981,
+    "misleads_per_1k": 2.76,
+    "wrong_text_per_1k": 1.0,
+    "fidelity_mean": 4.14,
+    "accept": "9/14",
+    "wrong_text_pages": "2/14",
+    "hard_floor_pages": "0/14"
+   },
+   "pL-opus": {
+    "n": 15,
+    "characters": 4663,
+    "misleads_per_1k": 0.86,
+    "wrong_text_per_1k": 0.21,
+    "fidelity_mean": 4.33,
+    "accept": "14/15",
+    "wrong_text_pages": "1/15",
+    "hard_floor_pages": "0/15"
+   }
+  },
+  "opus/kor": {
+   "base-p": {
+    "n": 23,
+    "characters": 5864,
+    "misleads_per_1k": 3.58,
+    "wrong_text_per_1k": 1.19,
+    "fidelity_mean": 4.17,
+    "accept": "16/23",
+    "wrong_text_pages": "4/23",
+    "hard_floor_pages": "1/23"
+   },
+   "p-agy": {
+    "n": 23,
+    "characters": 5986,
+    "misleads_per_1k": 3.01,
+    "wrong_text_per_1k": 2.34,
+    "fidelity_mean": 4.17,
+    "accept": "12/23",
+    "wrong_text_pages": "8/23",
+    "hard_floor_pages": "2/23"
+   },
+   "p-opus": {
+    "n": 23,
+    "characters": 6637,
+    "misleads_per_1k": 1.05,
+    "wrong_text_per_1k": 1.36,
+    "fidelity_mean": 4.48,
+    "accept": "17/23",
+    "wrong_text_pages": "6/23",
+    "hard_floor_pages": "0/23"
+   }
+  },
+  "gemini/jms": {
+   "base-n": {
+    "n": 23,
+    "characters": 4610,
+    "misleads_per_1k": 9.98,
+    "wrong_text_per_1k": 33.84,
+    "fidelity_mean": 2.35,
+    "accept": "0/23",
+    "wrong_text_pages": "23/23",
+    "hard_floor_pages": "9/23"
+   },
+   "n-full": {
+    "n": 23,
+    "characters": 4623,
+    "misleads_per_1k": 8.65,
+    "wrong_text_per_1k": 33.53,
+    "fidelity_mean": 2.22,
+    "accept": "0/23",
+    "wrong_text_pages": "23/23",
+    "hard_floor_pages": "9/23"
+   },
+   "n-opus": {
+    "n": 23,
+    "characters": 6708,
+    "misleads_per_1k": 4.62,
+    "wrong_text_per_1k": 15.35,
+    "fidelity_mean": 3.04,
+    "accept": "4/23",
+    "wrong_text_pages": "19/23",
+    "hard_floor_pages": "2/23"
+   }
+  },
+  "gemini/jpr": {
+   "base-p": {
+    "n": 15,
+    "characters": 3303,
+    "misleads_per_1k": 9.08,
+    "wrong_text_per_1k": 18.47,
+    "fidelity_mean": 3.0,
+    "accept": "2/15",
+    "wrong_text_pages": "12/15",
+    "hard_floor_pages": "0/15"
+   },
+   "p-agy": {
+    "n": 13,
+    "characters": 3076,
+    "misleads_per_1k": 7.15,
+    "wrong_text_per_1k": 14.95,
+    "fidelity_mean": 3.0,
+    "accept": "2/13",
+    "wrong_text_pages": "11/13",
+    "hard_floor_pages": "0/13"
+   },
+   "p-opus": {
+    "n": 14,
+    "characters": 3981,
+    "misleads_per_1k": 7.03,
+    "wrong_text_per_1k": 10.3,
+    "fidelity_mean": 3.14,
+    "accept": "2/14",
+    "wrong_text_pages": "12/14",
+    "hard_floor_pages": "1/14"
+   },
+   "pL-opus": {
+    "n": 15,
+    "characters": 4663,
+    "misleads_per_1k": 4.5,
+    "wrong_text_per_1k": 12.01,
+    "fidelity_mean": 3.47,
+    "accept": "4/15",
+    "wrong_text_pages": "11/15",
+    "hard_floor_pages": "0/15"
+   }
+  },
+  "gemini/kor": {
+   "base-p": {
+    "n": 23,
+    "characters": 5864,
+    "misleads_per_1k": 5.8,
+    "wrong_text_per_1k": 9.04,
+    "fidelity_mean": 3.61,
+    "accept": "6/23",
+    "wrong_text_pages": "17/23",
+    "hard_floor_pages": "0/23"
+   },
+   "p-agy": {
+    "n": 23,
+    "characters": 5986,
+    "misleads_per_1k": 4.51,
+    "wrong_text_per_1k": 8.69,
+    "fidelity_mean": 3.52,
+    "accept": "6/23",
+    "wrong_text_pages": "17/23",
+    "hard_floor_pages": "0/23"
+   },
+   "p-opus": {
+    "n": 22,
+    "characters": 6469,
+    "misleads_per_1k": 3.25,
+    "wrong_text_per_1k": 6.96,
+    "fidelity_mean": 3.73,
+    "accept": "8/22",
+    "wrong_text_pages": "14/22",
+    "hard_floor_pages": "0/22"
+   }
+  }
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "route",
+  "issue": 1441,
+  "stage": "ocr",
+  "languages": [
+   "la"
+  ],
+  "baseline": "3flash",
+  "arms": [
+   "3flash",
+   "pero",
+   "ovis"
+  ],
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": null
+  },
+  "feeds": "route",
+  "router_evidence": "latin-flash3 — the stored 3flash read's verdicts on 200 print pages; an agree-gate route only if the pre-registered stop rule passes on the TEST half",
+  "design": "scripts/eval/experiments/2026-11-30-agree-route-prereg-1441.md",
+  "waive": {}
+ },
+ "judges": {
+  "opus": {
+   "cells": {
+    "latin-flash3/print": {
+     "routes": {
+      "3flash": {
+       "n": 200,
+       "books": 200,
+       "unjudged": 0,
+       "accept": "156/200",
+       "accept_wilson": [
+        0.718,
+        0.832
+       ],
+       "accept_by_book": [
+        0.72,
+        0.835
+       ],
+       "wrong_text_pages": "34/200",
+       "wrong_text_wilson": [
+        0.124,
+        0.228
+       ],
+       "fidelity_mean": 4.08,
+       "counts": true,
+       "words": 56530,
+       "misleads_per_1k": 3.01,
+       "wrong_text_per_1k": 1.33
+      },
+      "pero": {
+       "n": 59,
+       "books": 59,
+       "unjudged": 0,
+       "accept": "28/59",
+       "accept_wilson": [
+        0.353,
+        0.6
+       ],
+       "accept_by_book": [
+        0.356,
+        0.61
+       ],
+       "wrong_text_pages": "17/59",
+       "wrong_text_wilson": [
+        0.188,
+        0.414
+       ],
+       "fidelity_mean": 3.59,
+       "counts": true,
+       "words": 14897,
+       "misleads_per_1k": 9.4,
+       "wrong_text_per_1k": 3.22
+      }
+     },
+     "controls": {
+      "3flash": {
+       "n": 1,
+       "passed": true
+      },
+      "pero": {
+       "n": 1,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 6,
+      "accept_flips": "0/6",
+      "flip_rate": 0,
+      "fidelity_abs_diff": 0.17
+     },
+     "against_baseline": {
+      "3flash -> pero": {
+       "shared_pages": 59,
+       "better": "4/59",
+       "worse": "30/59",
+       "accept_gained": 3,
+       "accept_lost": 23,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": -0.54
+      }
+     }
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "2 arm(s), one page per book each",
+   "waived": false
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque, packet fields carry no arm name",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "controls for all 2 arm(s)",
+   "waived": false
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "6 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

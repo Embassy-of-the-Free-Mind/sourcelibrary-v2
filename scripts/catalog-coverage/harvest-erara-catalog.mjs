@@ -6,6 +6,7 @@
  */
 import { MongoClient } from 'mongodb';
 import fs from 'fs';
+import { fetchMindingErara, isEraraStopped } from '../lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 const STATE = 'scripts/output/erara-harvest-state.json';
 const PROG = 'scripts/output/erara-harvest.log';
@@ -38,8 +39,8 @@ fs.appendFileSync(PROG, `\n=== harvest start ${new Date().toISOString()} (resume
 for (;;) {
   const url = token ? `${BASE}?verb=ListRecords&resumptionToken=${encodeURIComponent(token)}` : `${BASE}?verb=ListRecords&metadataPrefix=mods`;
   let xml;
-  try { const r = await fetch(url, { signal: AbortSignal.timeout(40000) }); xml = await r.text(); }
-  catch (e) { fs.appendFileSync(PROG, `fetch error p${page}: ${e.message} — retry in 10s\n`); await new Promise(r => setTimeout(r, 10000)); continue; }
+  try { const r = await fetchMindingErara(url, { signal: AbortSignal.timeout(40000) }, { caller: 'harvest-erara-catalog' }); if (r.status === 403 || r.status === 429) { fs.appendFileSync(PROG, `e-rara answered ${r.status} on p${page}: stopping, not retrying (v3#466)\n`); process.exit(4); } xml = await r.text(); }
+  catch (e) { if (isEraraStopped(e)) { fs.appendFileSync(PROG, `${e.message}\n`); process.exit(4); } fs.appendFileSync(PROG, `fetch error p${page}: ${e.message} — retry in 10s\n`); await new Promise(r => setTimeout(r, 10000)); continue; }
   const recs = parseRecords(xml);
   if (recs.length) {
     const ops = recs.map(r => ({ updateOne: { filter: { id: r.id }, update: { $set: r }, upsert: true } }));

@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-13",
+  "kind": "new",
+  "topic": "explore",
+  "highlight": true,
+  "title": "The Philosophers' Hall",
+  "text": "Fifteen philosophers argue, lecture and write in a pixel-art library. Each is built from a few pages of their own books here, and every line names the page it rests on and opens it. Claude writes every line; none of it is quotation.",
+  "href": "/philosophers",
+  "linkLabel": "Enter the Hall",
+  "pr": 234
+}

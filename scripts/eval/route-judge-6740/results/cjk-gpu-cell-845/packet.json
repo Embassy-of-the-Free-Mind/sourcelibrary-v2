@@ -1,0 +1,536 @@
+{
+ "items": [
+  {
+   "id": "j3a17897366",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570787a83ff96322f3a16-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>toc</page-type>\n<sig>卄八</sig>\n\n夏日雨晴詩序\n\n說\n\n秋宇澄清說\n\n晴鳶搏風說\n\n堯湯水旱說\n\n黃河說\n\n良馬說\n\n生擒虎說\n\n牛搏虎說\n\n僧道衡說\n\n<vocab>夏日雨晴詩序, 說, 秋宇澄清, 晴鳶搏風, 堯湯水旱, 黃河, 良馬, 生擒虎, 牛搏虎, 僧道衡</vocab>"
+  },
+  {
+   "id": "j3d0b6e7271",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b058e03d43a6fb69fb81910-S.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n\n### 金州韋指揮宅畫鷹走筆\n\n坐客咨嗟看畫鷹風霜滿壁欲揚翎君王羽獵\n鍾山下賤介何時獻海青\n\n### 聞角\n\n畫角吹殘入渺茫髙空過鴈亦回翔一聲半夜\n梅花弄斷盡遼東壯士膓\n\n### 安市城懷古\n\n黃金殿上坐垂衣百戰雄心不自持想見太宗\n親駕日宛如馮婦下車時\n\n### 揚子江\n\n<vocab>金州, 韋指揮, 畫鷹, 鍾山, 海青, 聞角, 梅花弄, 安市城, 太宗, 馮婦, 揚子江</vocab>"
+  },
+  {
+   "id": "j1013058e95",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b05701b7a83ff96322f3092-R.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\nなかき\nことはり江にはまの山のあさましや人の心を見てこめやまぬ\nあるましやと云心はわか君のはては此山のもゆるやうにうち\n歎やさはあるともかく思めつる人の心得見すしてはやま\nしとなり\nいわ\n弐時間なからの橋もつくる也今はわか身をなにゝたとへむ\n此集の序に立所はなからの橋も作もつる也此哥は安心\n類也と云所非せなりよみ人しらす\nまめなれと何そはよけくかるかやのみたれておれとあしけくもなし\n世上の人の理や大な人の人には実事やうもれとものおほせは\n我は実なるとやかく実るなとも何か曲あると也見えたれは\n何も又等しくはこよりとや裏住たゝ天然のことなれはいつれ\nをもさのみおもくしとや\nおき目\nるにかなの名に大に門事の□からんしりて□□ふはいとりい\nあか悪名のたい井からんせりてまわふは我ひとりかは"
+  },
+  {
+   "id": "j4ad464f2a2",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b05705f7a83ff96322f3708-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Japanese</language>\n<script>printed</script>\n<page-type>text</page-type>\n\n年\n辛\n巳\n三井寺立○帝始讀\n論語及周易○十一年\n己\n丑\n始撰貞觀格十二卷\n七百五十四年\n元慶\n八元\n丁\n酉\n△\n五\n七\n陽成即\n位治八年\n七百三十六年\n仁和\n四元\n乙\n巳\n△\n五\n八\n光孝踐\n祚治三年○四年\n戊\n申\n△\n五\n九\n宇多即位治十年\n七百二十八年\n<vocab>三井寺, 論語, 周易, 貞觀格, 元慶, 陽成天皇, 仁和, 光孝天皇, 宇多天皇</vocab>"
+  },
+  {
+   "id": "j982299e328",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570297a83ff96322f329b-L.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\n茶過テ又棚ヲ床へ上テ小持ノ又々ヘキ近所ニ水サシテモ水口ヲ\n水覆ニテモ一ヽ鬮一\nテモ\n棚\n茶入\n水覆\n柄杓\n天目台\n蓋軍\n釜"
+  },
+  {
+   "id": "j3046c5739e",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b05705f7a83ff96322f3708-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Japanese</language>\n<script>printed</script>\n<page-type>text</page-type>\n\n年\n辛\n巳\n三井寺立○帝始讀\n論語及周易○十一年\n己\n丑\n始撰貞觀格十二卷\n七百五十四年\n元慶\n八元\n丁\n酉\n△\n五\n七\n陽成即\n位治八年\n七百三十六年\n仁和\n四元\n乙\n巳\n△\n五\n八\n光孝踐\n祚治三年○四年\n戊\n申\n△\n五\n九\n宇多即位治十年\n七百二十八年\n<vocab>三井寺, 論語, 周易, 貞觀格, 元慶, 陽海天皇, 仁和, 光孝天皇, 宇多天皇</vocab>"
+  },
+  {
+   "id": "j841c1cd657",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b058e0ed43a6fb69fb81dad-S.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>宣宗</header>\n\n官必校歲月謂名器不可私近臣\n鄭光節度猶易以統軍之職\n癸酉帝舅光歷平盧河東二鎮入朝\n與論政極鄙淺上不悅留爲統軍\n惜章服則當時重緋紫之榮\n甲戌牛叢刺睦州賜紫遽日且賜\n緋甞具緋紫數襲備賞賜或半歲\n不用其一故當\n時以緋紫爲榮\n惠小民則罷常貢以代下戸租稅\n乙亥罷淮南宣歙浙西冬至\n元日常貢以代下戸租稅\n均差役則據貧富輕重置簿輪差\n乙亥詔州縣役不均自今據人\n貧富役輕重作役冊送刺史押\n訖鎖縣廳有\n役據簿輪差\n欲知州土風物及諸利害則纂次一書號處分語\n乙亥密令韋澳纂後鄧州刺史薛\n弘宗入謝出謂澳曰上處分本\n<vocab>宣宗, 鄭光, 統軍, 章服, 緋紫, 牛叢, 常貢, 差役, 役冊, 韋澳, 薛弘宗, 處分語</vocab>"
+  },
+  {
+   "id": "j683a697fe1",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0571bc9bfa8b36b93fe03b-S.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>diagram</page-type>\n\n# 周天三辰之圖\n\n<image-desc size=\"large\" type=\"diagram\" significance=\"high\">A complex cosmological and astronomical circular diagram (volvelle-style chart) titled 周天三辰之圖 depicting the celestial spheres, the twenty-eight lunar mansions (二十八宿), the twelve earthly branches/zodiac divisions (十二辰), seasonal indications (春分, 夏至, 秋分, 冬至), solar and lunar intersections, and degree demarcations (e.g. 十三度, 各十三度, 月行一日所次).</image-desc>\n\n二十八宿環於外者天之體也十二辰次於內者日月所㑹及地之方也內一輪旋轉者象天之行也又其內一輪象日月之行也此二輪皆以二十八宿環之者使易知其舎次也\n\n天体二十八宿圓周之外各以十三度分為二十八次者月行一日之所次也天行一日一周而進一度日行一日一周而還舊次月行一日不及天十三度有奇二十八日歷二十八宿又其明日而後与日㑹故二十九日有奇而日月与日㑹\n\n<vocab>周天三辰圖, 二十八宿, 十二辰, 舎次, 月行一日所次, 日月所㑹</vocab>"
+  },
+  {
+   "id": "j71f38b2e9c",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570057a83ff96322f2f16-R.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\n百光遍照尊事\n答爾等ノ廿五ノ五字ニ敬八修行奔先然ル\n一文字ニカチテ反積ル之百光へ照ト共也アリスルトナリ字記\n云甲州住々塵字ハ下モ不海腹ニ至而不失去腹フクレク\n候事盛尋云三内談不同よろ御答智広様為御座候間\n字以来□□□旧伝請或人へ喉転歯屑等何無相違と\n尋兵衛等字ヲ如何男女ニ分ツヽ答れ字母ニ見シ○老字巻\n且大抵有二四種習ノ事一ヲ老字本源二二木丸字切能上ハ直ニ\n一享和四亥年ノ音五月十九日五才才第一変字ノ本源者慶元\n具シテ土役羅城摩寧トニ此云浄行也切初光天下二人間以可\n十七壱ツ伝二化シテ人間ニ一大笠ノ人皆承習之名二敷種ト一其ノ所\n用字云先字ト又黄経之世間文字皆是払色ニ記ス以本是"
+  },
+  {
+   "id": "jae587fc5c7",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570937a83ff96322f3d71-L.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n<sig>晦庵先生朱文公文集卷三十二 三十二</sig>\n必反以激成其勢而益堅其說或遂真爲道學之害亦\n不爲難此尤不可不慮耳當時與王信伯<gloss>王蘋字信伯見諸行錄</gloss>\n辨者恐亦尚是近道理人故得以此言屈之若在今日\n彼豈有憚於此耶\n伏蒙開喻印書利病敬悉雅意然愚意本爲所著未成\n次第每經繙閱必有脩改是於中心實未有自得處不\n可流傳以誤後學加以此道年來方爲羣小厠目竊味\n聖賢垂戒欲知進退存亡而不失其正之指只合杜門\n却掃陰與同志深究力行以俟道之將行不當如此用\n官錢刻私書故觸其所不欲聞者使其有所指以爲病\n而其禍且上流於此學使天下鉗口結舌莫敢信鄉是\n則欲道之行而反以扼之此稷下甘陵所以基坑焚黨\n<vocab>道學, 王信伯, 羣小, 坑焚黨</vocab>"
+  },
+  {
+   "id": "j34812ab39a",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570507a83ff96322f3607-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Japanese</language>\n<script>printed</script>\n<page-type>text</page-type>\n<warning>Kuzushiji / cursive Japanese woodblock print</warning>\n\nりくしをこゝろありそと開らきの\nとくよその目にあへそ同つ角りも\n多ふ八坪邊そよ五六ふうろりわ\nある升一つ寸斗かつあるを見し\n人情も嶧よ八二字のやうにてる\n妹背をも選八國次のことくのこと\nこと道ふして節やうふりそしる\n事も自然ゑそと又命をつの\n\n<vocab>坪邊, 國次, 妹背, 節やう</vocab>"
+  },
+  {
+   "id": "j8a91dacafc",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b05703e7a83ff96322f3473-L.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\nナドツテチノミゴノワラウベノ如ニアナドヅテセラレタソ幽王ノコトソ毛タマハ用\n二タヽ又ト云テチイサイ三ツアナドツテナアリキヤウスル如二セラレタソタヽイ\n一吾モ年ヨリタラバ人ガアナドルコトサウアラウソノチニサウワラウズコトヲ\nシラレヌソ反為ーカエツテトヨミサウナガカエシテト点シタソ竜駒若\n非し信按仙普六ノ列侍ノ第二十四ニ陸機カ伝アリソノ中ニ陸雲モ\nアリ雲ガウサアイ時ニ広陵ノ関鴻ガミテ奇特ガツテホメテ云タリ此児\n若シ非シテ駒ニ当ルニ是風雛ト云夕体ノタネノコマデナクハ定テ風鳥ノヒナ\nデアラウト云タノコヽニ陸税侍トシタソ税ヲ云タニ似タソ統ガ件ノ中ニ身ノ\n雲ガ何アリソレニヨルソ白駒岐三郎新白イ八日ナリ彼ハアキカ也トヨウ\n日ノ明ナコトソ毛詩ノドノ篇ヤラ○人生如くし過陸人間ニイキテ年月\n日ノハヤウ立コトハコノ道ヲカケテトラル如ナソハヤイ心ツ人魂弱伝ニアリ\nニ記ス日影ヲシノカゲノヨリスグルコトソ白駒スコトハ張良カ伝ニモ兄ツ素約ヲ以テ"
+  },
+  {
+   "id": "je842bf2f74",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0583f719926f67739f612f-L.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\n続後撰和歌集巻第十\n釈教哥\n天平廿一年いこまの山の麓にてをはりとり侍\nける遺戒哥大僧正行基\nかり所めの宿かる我そ今更に物るおもひそ仏とをなれ\n天古大師のし日によみ侍ける\n大僧正慈恵\nそのみのいもゐの庭にあまれりし草の筵も今日やしくらん\n僧正遍昭につかはし計る\n僧正静親"
+  },
+  {
+   "id": "j1047d23a0b",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b05841e19926f67739f6381-L.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\n四\nうらかれてゆく野へつつほう\n筆にけり時雨は袖に秋かけて\nいひしはかりをまへとせしまゝ\n霜かれはうことも見えす草の原\nくよれ。刃とはまし秋のなみや\nしたもへに思消なんけふりたに\nたなき雲のはてそ照しき\n夢かとは人しおもかけも契しも\nわすれすなから人ゝならねは\n新房宮内に\nかきくらし猶故郷の雪のために\n跡よそ見えね雲来にけり"
+  },
+  {
+   "id": "j489ca3095d",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570707a83ff96322f394c-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n疇昔苦長飢·投耒去學仕·將養不得節·凍\n餒固纒己·是時向立年·志意多所恥·遂盡\n介然分·終死歸田里·冉冉星氣流·亭亭復\n一紀·世路廓悠悠·楊朱所以止·雖無揮金\n事·濁酒聊可恃·\n其二十\n羲農去我久·舉世少復真·汲汲魯中叟·弥\n縫使其淳·鳳鳥雖不至·禮樂暫得新·洙泗\n輟微響·漂流逮狂秦·詩書復何罪·一朝成\n灰塵·區區諸老翁·為事誠殷勤·如何絕世\n<vocab>楊朱, 洙泗, 狂秦, 詩書, 羲農</vocab>"
+  },
+  {
+   "id": "jdd9fea7398",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570557a83ff96322f365c-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Japanese</language>\n<script>printed</script>\n<page-type>text</page-type>\n<columns>2</columns>\n<header>大平音義</header>\n<page-num>二十四</page-num>\n\n一混\nヒタスラ\n\n一旅屯\nリヨヲタムロニス\n\n一神崎\nカンサキ\n\n一打出宿\nウチテノシユク\n\n一渚\nナキサ\n\n一除目\nヂモク\n\n一千束\nチヅカ\n\n一等閑\nナホサリ\n\n一改補\nカイフ\n\n<column-break/>\n\n一童體\nトウタイ\n\n一豐嶋\nテシマ\n\n一殿馳\nヲクレハセ\n\n一小清水\nコシミヅ\n\n一乗殿\nノリタクルヽ\n\n一袖濡\nソデヲヌラシ\n\n一萱\nワスレクサ\n\n一關守\nセキモリ\n\n一丑三\nウシミツ\n\n一聖女\nシヤウニヨ\n\n<vocab>大平音義, 混, 旅屯, 神崎, 打出宿, 渚, 除目, 千束, 等閑, 改補, 童體, 豐嶋, 殿馳, 小清水, 乗殿, 袖濡, 萱, 關守, 丑三, 聖女</vocab>"
+  },
+  {
+   "id": "j921be5b668",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b058e01d43a6fb69fb8186d-S.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>象外句</header>\n\n唐僧多佳句，其琢句法比物以意而不指言一物，謂之象外句。如無可上人詩曰：「聽雨寒更盡，開門落葉深。」是落葉比雨聲也。又曰：「微陽下喬木，逺燒入秋山。」是微陽比逺燒也。用事琢句，妙在言其用而不言其名耳。<note>冷齋</note>\n\n### 折句\n\n六一居士詩云：「靜愛竹時來野寺，獨尋春偶過溪橋。」俗謂之折句。盧賛元雪詩云：「想行客過梅橋滑，免老農憂麥壠乾。」效此格也。余亦甞云：「鸚鵡杯且酌清濁，麒麟閣懶畫丹青。」<note>漁隱</note>\n\n<meta>佳句</meta>\n<vocab>象外句, 折句, 無可上人, 六一居士, 盧賛元, 冷齋, 漁隱</vocab>"
+  },
+  {
+   "id": "j7a03034e00",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570337a83ff96322f32f1-L.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\nタマシツメノ\n鎮魏祭\nニイ十文ノマツリ\n新甞会\nコレノマヽロミ\n御前試\n長台試\n荷前\nフラヤウ\n童女御覧\n御仏名\n道御食祭\n同臨時篇\nシヤヤウサ\n衰立又孫位有節会\n二日\n即位御\n御書始\n入内\n脱履\n臨時\nシユセン\n受禅\n無別義有譲位者\n州有此称矣\n御襖\n有行幸河原是大\n御元服\n掌会事也\n親王春宮天皇皆\n依代相替不一順也\n行幸\n□□\n御幸\n晴御し熱いし\n直物\n六表\n□□\n之時有\n不売位之\n此号上\n夕り三マウエ\n大堂舎\n以上謂三ヶ之\n重事\nチヤウマ\n御着袴\n行啓\n謂春宮皇后等\n御出シ也\n同参司式号臨時\n使議\n於陣有之"
+  },
+  {
+   "id": "jbab7d00f92",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570527a83ff96322f362a-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Classical Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>禮儀 八</header>\n\n一大臣候座者大納言以下隨氣色可着座\n殿上人起座以敬屈上北面可蹲踞\n一逢大納言禮事\n中納言以下請益荐座殿上人白地群居\n所過其前者可起座上北面深磬折\n一逢中納言禮事\n同逢大納言\n一參議逢中納言禮事\n\n<vocab>大臣, 大納言, 中納言, 參議, 殿上人, 蹲踞, 磬折, 禮儀</vocab>"
+  },
+  {
+   "id": "j00f1a20d4d",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570057a83ff96322f2f16-R.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\n百光遍照尊事\n答爾等ノ廿五ノ五字ニ敬八修行奔先然ル\n一文字ニカチテ反積ル之百光へ照ト共也アリスルトナリ字記\n云甲州住々塵字ハ下モ不失腹ニ至而不失去腹フクレク\n候事盛尋云三内談不同よろ御答智広様為御座候間\n字以来□□□旧伝請或人へ喉転歯屑等何無相違と\n尋兵衛等字ヲ如何男女ニ分ツヽ答れ字母ニ見シ○老字巻\n且大抵有二四種習ノ事一ヲ老字本源二二木丸字切能上ハ直ニ\n一享和四亥年ノ音五月十九日五才才第一変字ノ本源者慶元\n具シテ土役羅城摩寧トニ此云浄行也切初光天下二人間以可\n十七壱ツ伝二化シテ人間ニ一大笠ノ人皆承習之名二敷種ト一其ノ所\n用字云先字ト又黄経之世間文字皆是払色ニ記ス以本是"
+  },
+  {
+   "id": "j7e0fd08130",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0583b519926f67739f5c89-L.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\n依成郷家に十首哥よみ侍りけるに歳暮の心を\n仮恵法師\nなけきつゝことしもくれぬ露の命いけるはかりを思てにして\n百首哥たてまつかし時小侍従\n思やれやそちのとしのくれなれはいかはかりかはりのはかなしき\nたへしらす西行法師\nむかしおもふにはにうきゝをいみをきてみしよにもにぬ年の御\n摂政太政大臣\nいそのかみふるのゝをさゝしもをへてひとよはかりにのこるとしかな\n前大僧正慈同"
+  },
+  {
+   "id": "j85cbfd6426",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0571ad9bfa8b36b93fde4b-S.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n\n家只在門庭迎待了去則又不離門庭以主送\n客如是雖日有迎送何害於家計不然東西南\n北客至紛然自家輒離出門庭遠迎近接奔走\n不息去而追送亦復如是自家屋舎却無人主\n管被冠賊縱橫打破蕪沒終身不肯回頭來豈\n不爲大哀也耶\n平居無事是涵養本原地頭外儼若思中心主\n一惺惺然時也一念之萌但遏其邪而存其理\n爾一切排遣不得盖無事時固當靜以存養然\n如有所當思而思能主一無走作是乃靜中之\n\n<vocab>門庭, 涵養, 惺惺, 主一, 存養</vocab>"
+  },
+  {
+   "id": "ja67fc000dd",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570357a83ff96322f3320-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>mixed</script>\n<page-type>text</page-type>\n\n<margin>\n美也各本等皆\n比訓ハ\n正症ナルカ\nコノ二音ハ\n今ケミカルニ\n多クハ処何可政\n</margin>\n切擲也又擠也\n又掌民切至也\n捎<gloss>云音</gloss>余專切\n<gloss>スツル</gloss>棄也\n扣<gloss>コウ音</gloss>枯後切擊也又音\n<gloss>ウツ</gloss>\n<gloss>冬夕</gloss>寇又牽禺也或作\n敂通\n挍<gloss>カウ</gloss>\n<gloss>ケウ音</gloss>古效切報也比挍也又\n<gloss>タクラフ</gloss>\n<gloss>トル</gloss>\n<gloss>ムカフ</gloss>\n<gloss>カンガフ</gloss>檢也計量也今通作校\n抑<gloss>ヨク</gloss>\n<gloss>ラウ音</gloss>\n於陟切美也意也\n<gloss>フサク</gloss>\n<gloss>ソモク</gloss>\n<gloss>ソコナフ</gloss>\n冤也疑辭也損也\n捧<gloss>ホウ</gloss>\n<gloss>ブ音</gloss>孚勇切\n<gloss>サゝク</gloss>兩手持\n振<gloss>云音</gloss>之仁切又之\n<gloss>フルフ</gloss>刃切動也\n拆<gloss>ヒラク</gloss>\n<gloss>ワカツ</gloss>耻格切開也本作抪今作拔\n抆<gloss>ハジ音</gloss>蒲八切擢也\n<gloss>又蒲未切</gloss>\n<gloss>ヌク</gloss>\n摑<gloss>クワク音</gloss>\n<gloss>ウツ</gloss>折或作牌又齒隻切擊也\n古獲切批也又打也或作搋\n<gloss>タタクトヨム</gloss>\n又<gloss>カウ</gloss>音\n<gloss>クラフ</gloss>\n亦作敂又郭獲切或作敋攝\n攝<gloss>セフ音</gloss>\n<gloss>ステテ</gloss>\n<gloss>カチテ</gloss>\n<gloss>ヲサム</gloss>\n<gloss>エスキトール</gloss>\n<gloss>ソフカリ</gloss>\n失涉切引持也又揔也録也又兼也一日假也又收\n<gloss>デフ音</gloss>\n<gloss>スモツ</gloss>\n<gloss>エタカ</gloss>\n<gloss>ヤスシ</gloss>也又追也捕也又飭整也一日龜名又諾協切持也\n一日攝然安\n也又靜謚也\n拘<gloss>ク音</gloss>矩娛切執也\n<gloss>トル</gloss>\n<gloss>トゞム</gloss>止也拘檢也\n搯<gloss>言公音</gloss>丁甘切\n<gloss>ニナフ</gloss>負也\n揉<gloss>ジヨウ音</gloss>\n<gloss>ミヅル</gloss>\n\n<vocab>捎, 扣, 挍, 抑, 捧, 振, 拆, 抆, 摑, 攝, 拘, 搯, 揉</vocab>"
+  },
+  {
+   "id": "j900a7747e6",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0571b49bfa8b36b93fdf72-S.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>十六</page-num>\n\n復次須菩提若善男子善女人受持讀誦此經若爲人\n輕賤是人先世罪業應墮海道以今世人輕賤故先世\n罪業則爲消滅當得阿耨多羅三藐三菩提\n不因一事不長一智頌曰讃不及毀不及若了\n一萬事畢無欠無餘若大虛爲君題作波羅蜜\n須菩提我念過去無量阿僧祇劫於燃燈佛前得值八\n百四千萬億那由他諸佛悉皆供養承事無空過者若\n復有人於後末世能受持讀誦此經所得功德於我所\n供養諸佛功德百分不及一千萬億分乃至算數譬\n喻所不能及功不浪施頌曰億千供佛福無邊\n\n<vocab>須菩提, 阿耨多羅三藐三菩提, 波羅蜜, 阿僧祇劫, 燃燈佛, 那由他</vocab>"
+  },
+  {
+   "id": "jb1fa75455a",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570337a83ff96322f32f1-L.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\nタマシツメノ\n鎮魏祭\nニイ十文ノマツリ\n新甞会\nコレノマヽロミ\n御前試\n長台試\n荷前\nフラヤウ\n童女御覧\n御仏名\n道御食祭\n同臨時篇\nシヤヤウサ\n衰立又孫位有節会\n二日\n即位御\n御書始\n入内\n脱履\n臨時\nシユセン\n受禅\n無別義有譲位者\n州有此称矣\n御襖\n有行幸河原是大\n御元服\n掌会事也\n親王春宮天皇皆\n依代相替不一順也\n行幸\n□□\n御幸\n晴御し熱いし\n直物\n六表\n□□\n之時有\n不売位之\n此号上\n夕り三マウエ\n大堂舎\n以上謂三ヶ之\n重事\nチヤウマ\n御着袴\n行啓\n謂春宮皇后等\n御出シ也\n同参司式号臨時\n使議\n於陣有之"
+  },
+  {
+   "id": "jcee09dc8d0",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570457a83ff96322f352d-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>八十三萬六千 二十二年 異三十七</header>\n<page-num>二十四</page-num>\n\n| 癸卯 | 甲辰 | 乙巳 | 丙午 | 丁未 | 戊申 | 己酉 | 庚戌 | 辛亥 | 壬子 | 癸丑 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| 四 | 五 | 元 | 二 | 三 | 四 | 五 | 六 | 七 | 八 | 九 |\n\n| 晉 | 秦 | 周 | 秦 | 蔡 | 鄭 | 楚 | 曹 | 衛 |\n|---|---|---|---|---|---|---|---|---|\n| 武公 元<lb/>諸侯伐鄭<lb/>秦奔雍初以人從之 | 德公 元 | 惠王 闢<lb/>十五 釐王王子 治<lb/>晉 獻公 元 詭諸<lb/>楚 杜敖 元 艱 | 宜公 元<lb/>燕與宋衛共伐帝 帝奔温 立弟頹 為周王 尊執燕仲父 内惠王於周 | 穆侯 肸 元 | 文公 捷 元<lb/>晉伐驪戎 得姬<lb/>陳人殺其太子禦寇 陳公子完奔齊 齊使為卿 辭 乃使為工正 啟姓為田 田常始于此 | 成王 惲 殺兄杜敖自立 元 | 僖公 元 | 懿公 赤 元<lb/>晉始城絳 都焉 |\n\n<vocab>晉, 秦, 惠王, 僖公, 懿公, 杜敖, 成王, 齊</vocab>"
+  },
+  {
+   "id": "jfac7ee01d5",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0583ec19926f67739f60d7-R.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\n天衆地祇倍増法楽行尼神等\n離業得道天下泰平国土豊饒\n信心法王息炎延命福利増長\n家門繁昌子孫栄花乃至江界\n□□□"
+  },
+  {
+   "id": "j692b2f47f2",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b05719d9bfa8b36b93fdd06-S.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Classical Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n<sig>卷之二十七 天性人心之善</sig>\n\n義卽天之秋生意凝實而萬寶得遂其性也吾之所以貞固有守者足以根本萬事\n卽天之冬生意潛藏而造化所由以出也<gloss>貞固所以爲智者惟知之明故守之固智所以配冬者義發于外而智藏于中也</gloss>\n人之與天其果二乎哉而況人君有天之德又居天之位則善端萌動者元也善端\n發達者亨也推而澤物俾各獲所者利也心旣溥物還復寂然者貞也雖一日之頃\n一念之微四者無乎不在然德雖固有非剛健則不能行夫惟自强不息與天同運\n人欲不得以閒之然後終始萬物與天同功矣義理之源莫大於此惟\n聖明玩心焉\n中庸曰天命之謂性率性之謂道修道之謂敎\n朱熹曰命猶令也性卽理也天以陰陽五行化生萬物氣以成形而理亦賦焉猶命令\n也於是人物之生因各得其所賦之理以爲健順五常之德所謂性也率循也道猶路\n也人物各循其性之自然則其日用事物之間莫不各有當行之路是則所謂道也修\n品節之也性道雖同而氣稟或異故不能無過不及之差聖人因人物之所當行者而\n品節之以爲法於天下則謂之敎若禮樂刑政之屬是也葢人之所以爲人道之所以\n爲道聖人之所以爲敎原其所自無一不本於天而備於我學者知之則其於學知所\n用力而自不能已矣\n臣按人之五常本於天之五行五行運於天而人得之以爲性木仁火禮金義水智\n土信各有攸本故自昔言性者曰五常而已熹乃益之以健順何邪葢陽之性健木\n火屬焉在人則爲仁禮陰之性順金水屬焉在人則爲義智而土則二氣之沖和信\n亦兼乎健順故周敦頤曰五行一陰陽也陰陽不在五行之外健順亦豈在五常之\n外乎\n\n<vocab>中庸, 天命之謂性, 朱熹, 五常, 健順, 五行, 周敦頤</vocab>"
+  },
+  {
+   "id": "jb7885affb0",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570527a83ff96322f362a-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Classical Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n<margin>\n還俗僧惠便\n吾日本度公民\n以善信尼為始\n善信弟子二人\n合稱三尼\n</margin>\n鞍部村主司馬達等池邊直氷田使於四方訪\n覓修行者於是唯於播磨國得僧還俗者名高\n麗惠便大臣乃以為師令度司馬達等女嶋曰\n善信尼<gloss>年十<lb/>一歲</gloss>又度善信尼弟子二人其一漢人\n夜善之女豐女名曰禪藏尼其二錦織壺之女\n石女名曰惠善尼<gloss>壺此云<lb/>部符</gloss>馬子猶依佛法崇敬\n三尼乃以三尼付氷田直與達等令供衣食經\n營佛殿於宅東方安置弥勒石像屈請三尼大\n<vocab>司馬達等, 池邊直氷田, 播磨國, 惠便, 善信尼, 禪藏尼, 惠善尼, 弥勒石像</vocab>"
+  },
+  {
+   "id": "je489562718",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0571ba9bfa8b36b93fdfb5-S.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Classical Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n<sig>三</sig>\n\n榮太和充塞天地中仰觀俯察敬授時人政豈有先\n於農可憐彼氓不在田南北徭役方連延鞭朴狼籍\n筭家口誰肯念及天之天斂烝乃欲迎天休術數異\n端吾懵然閶闔九門既契闊雖有管見難強聒閑居\n亦畏謗讒興屏跡閉口圖苟活漫憑盃酒等唐虞時\n與兒童詠風月詩成自笑技止此潤色須將待東里\n喜公筆端風雨快萬斛泉源深窮已驪江乞退果有\n成我亦潁川歸洗耳\n\n### 為門生設酌邀牧隱先生\n\n東風習習扇微和設酌南樓賞歲華雜錯盤中無玉\n食婆娑帽上欠絲花光榮賴是髙軒過談笑從他北\n斗斜更喜水輪十分滿免教列炬散林鴉\n\n<vocab>牧隱先生, 潁川, 驪江, 東里</vocab>"
+  },
+  {
+   "id": "jb582f0e5a6",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b05706a7a83ff96322f3875-L.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n\n而附勢兮紛變化其難推全純愚以靖處兮將與彼而\n異宜欲奔走以及事兮顧初心而自非朝騁騖乎書林\n兮夕翱翔乎藝苑諒却步以囿前兮不浸近而逾遠哀\n白日之不與吾謀兮至今十年其猶初豈不登名於一\n科兮曾不補其遺餘進旣不獲其志願兮退將遁而窮\n居排國門而東出兮慨余行之舒舒時憑高以廻顧兮\n涕泣下之交如戾洛師而悵望兮聊浮遊以躊躇假大\n龜以視兆兮求幽貞之所廬甘潜伏以老死兮不顯著\n其名譽非夫子之洵美兮吾何爲乎浚之都小人之懷\n惠兮猶知獻其至愚固余異於牛馬兮寧止乎飲水而\n求芻伏門下之默默兮竟歲年以康娯時乘間以獲進\n\n<vocab>附勢, 藝苑, 洛師, 幽貞, 洵美</vocab>"
+  },
+  {
+   "id": "j8095621993",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b05705a7a83ff96322f36c2-R.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\n有つの心ちこそすれ盃の日かけもそひて出ぬともへは\n山付山水\n代黒色廻臨倉海上泉察遥路白雲中\n勝地本来無定主大都山属愛心\nサムミ\n夜転眠移る松月吉暁罷飛落使煙寒\n納府枕来青袋上度罹惟天部運保以\n衆頼暁与林頂走群注暮叮谷心実に\nアヽキラゆナリ"
+  },
+  {
+   "id": "j0f55b8876d",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b05705d7a83ff96322f36f0-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Classical Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>禮儀 八</header>\n\n一大臣候座者大納言以下隨氣色可着座\n殿上人起座以敬屈上北面可蹲踞\n一逢大納言禮事\n中納言以下請益荐座殿上人白地群居\n所過其前者可起座上北面深磬折\n一逢中納言禮事\n同逢大納言\n一參議逢中納言禮事\n\n<vocab>大臣, 大納言, 中納言, 參議, 殿上人, 蹲踞, 磬折, 禮儀</vocab>"
+  },
+  {
+   "id": "j30fdae3e12",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b056fd44f6cb182c990c05d-L.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\n戌巳一人又々ニ篠ノハイサヤノ霜夜ヒナリ\nレハカナシヨト談リサヤウイカサムシト三心ナリ\n中原通時カ娘ノ奇也アウイノ哥ハツカトハワツカ\nナリト云心ナリ其ヲ廿日ト云ソ人タリ\n歌虚シノ吉野トツヽクルコト五台山ノ未申ノスミカ\n付テ日切ニ来テ今ノ吉野山トナレリ此歌ハ\n己コロシノ大同\n真如親王ノ歌也雲ハし又ノ奇浅間ノ山ハ\n信濃国ニアリコノ山ハ常ニシテ煙ノ立也一又\nナレトノ哥一文ナシトハ一コトナル義也ヨケクトハタ\nラク心也アシケクモナシトハアシクモサシト云心也\n平ノ元規ノ奇屎ト原ノ造か娘七ヨソナカラノ\n知我身ニイトノラルトハ我故ニ人ノタルト云心ナリ"
+  },
+  {
+   "id": "j8d960247cb",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570107a83ff96322f2f8a-R.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\n豊よさのうらしひのかたになみつれて\nますかくあまの袖のけしまに\nよさのうらとは丹後にあり塩干の\nかたはあまのつれてすなうをかけはます\nといふ貝をかに出してとる也恰子のやう\nにてすかたはあれ共はたのあしきなり\n其を見てよめり\n四十四八かはろ枕のかみの\n天ニふ弐尺"
+  },
+  {
+   "id": "jbb38c942a7",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0571a89bfa8b36b93fddd3-S.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>專治要訣</header>\n<page-num>二十四</page-num>\n高下曲折在隨時節中亦不必拘於此\n例但常以自卑尊人底意思存諸胸中\n可也詩曰温温恭人惟德之基\n人有毀謗我者則必反而自省若我實\n有可毀之行則自責内訟不憚改過若\n我過甚微而増衍附益則彼言雖過而\n我實有受謗之苗脉亦當刻鋤前愆不\n留毫末若我本無過而捏造虛言則此\n不過妄人而已與妄人何足計較虛實\n<vocab>温温恭人, 惟德之基, 毀謗, 内訟, 苗脉, 前愆</vocab>"
+  },
+  {
+   "id": "jf454f861e9",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b058e09d43a6fb69fb81bed-S.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n若日用應縁不失故步雖未得因地一下臘月三十\n日閻家老子亦須拱手歸降况一念相應耶妙喜老\n漢雖未目擊觀其行事小大折中無過不及只此便\n是道所合處到遮裏不用作塵勞想亦不用作佛法\n想佛法塵勞都是外事然亦不得作外事想但迴光\n返照作如是想者從甚麼處得來所作所爲時有何\n形段所作旣辨隨我心意無不周旋無有少剩正當\n恁麼時承誰恩力如此做工夫日久月深如人學射\n自然中的矣衆生顛倒迷己逐物耽少欲味甘心受\n無量苦逐日未開眼時未下牀時半惺半覺時心識\n已紛飛隨妄想流蕩矣作善作惡雖未發露未下牀\n<vocab>應縁, 因地, 妙喜, 佛法, 塵勞, 迴光返照, 功夫, 中的, 顛倒, 妄想</vocab>"
+  },
+  {
+   "id": "j232abf86d3",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570557a83ff96322f365c-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Japanese</language>\n<script>printed</script>\n<page-type>text</page-type>\n<columns>2</columns>\n<header>大平音義</header>\n<page-num>二十四</page-num>\n\n一混\nヒタスラ\n\n一旅屯\nリヨヲタムロニス\n\n一神崎\nカンサキ\n\n一打出宿\nウチテノシユク\n\n一渚\nナキサ\n\n一除目\nヂモク\n\n一千束\nチヅカ\n\n一等閑\nナホサリ\n\n一改補\nカイフ\n\n<column-break/>\n\n一童體\nトウタイ\n\n一豐嶋\nテシマ\n\n一殿馳\nヲクレハセ\n\n一小清水\nコシミヅ\n\n一乗殿\nノリタクルヽ\n\n一袖濡\nソデヲヌラシ\n\n一萱\nワスレクサ\n\n一關守\nセキモリ\n\n一丑三\nウシミツ\n\n一聖女\nシヤウニヨ\n\n<vocab>大平音義, 混, 旅屯, 神崎, 打出宿, 渚, 除目, 千束, 等閑, 改補, 童體, 豐嶋, 殿馳, 小清水, 乗殿, 袖濡, 萱, 關守, 丑三, 聖女</vocab>"
+  },
+  {
+   "id": "j355af11b95",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b05703e7a83ff96322f3473-L.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\nナドツテチノミゴノワラウベノ如ニアナドヅテセラレタソ幽王ノコトソ毛タマハ用\n二タヽ又ト云テチイサイ三ツアナドツテナアリキヤウスル如二セラレタソタヽイ\n一吾モ年ヨリタラバ人ガアナドルコトサウアラウソノチニサウワラウズコトヲ\nシラレヌソ反為ーカエツテトヨミサウナガカエシテト点シタソ竜駒若\n非し信按仙普六ノ列侍ノ第二十四ニ陸機カ伝アリソノ中ニ陸雲モ\nアリ雲ガウサアイ時ニ広陵ノ関鴻ガミテ奇特ガツテホメテ云タリ此児\n若シ非シテ駒ニ当ルニ是風雛ト云夕体ノタネノコマデナクハ定テ風鳥ノヒナ\nデアラウト云タノコヽニ陸税侍トシタソ税ヲ云タニ似タソ統ガ件ノ中ニ身ノ\n雲ガ何アリソレニヨルソ白駒岐三郎新白イ八日ナリ彼ハアキカ也トヨウ\n日ノ明ナコトソ毛詩ノドノ篇ヤラ○人生如くし過陸人間ニイキテ年月\n日ノハヤウ立コトハコノ道ヲカケテトラル如ナソハヤイ心ツ人魂弱伝ニアリ\nニ記ス日影ヲシノカゲノヨリスグルコトソ白駒スコトハ張良カ伝ニモ兄ツ素約ヲ以テ"
+  },
+  {
+   "id": "j04ef8fd25d",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b056fe27a83ff96322f2c85-L.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\n後藤利八郎方へ被仰付候ニ付当時ニ付従三郎相渡置之\n往古偏殿上人所役也而延喜年中侍臣久足之時行事蔵\n人奏事由以雑色以下令役之者近代殿上人四相加勤此役\n但自小板敷運之如旧記者雖飯上人猶自青増門可運説\n如此事可依当時之会釈也供申後於藩下有残致無御評\n之時無此儀\nもつて\n廿七日相撲召合事戌用廿八九日云々\n□□□\n先前日一両日有内取事於中殿東庭有此事引庭僧数\n重刻限主上御簾中大将并中少将之外全以不参入推賢\n物之輩頗以有興違事務力々之可用心召合儀於寺殿被\n行之出御之後雲客着階下座無別所役供服御膳之間勤\n同十一日\n役送許也諸来る装束如節会事し有勝負舞\n廿八日本ニ見相撲事"
+  },
+  {
+   "id": "j757ef2fa04",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570787a83ff96322f3a16-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>toc</page-type>\n<sig>卄八</sig>\n\n夏日雨晴詩序\n\n說\n\n秋宇澄清說\n\n晴鳶搏風說\n\n堯湯水旱說\n\n黃河說\n\n良馬說\n\n生擒虎說\n\n牛搏虎說\n\n僧道衡說\n\n<vocab>夏日雨晴詩序, 說, 秋宇澄清, 晴鳶搏風, 堯海水旱, 黃河, 良馬, 生擒虎, 牛搏虎, 僧道衡</vocab>"
+  },
+  {
+   "id": "jdec40b2916",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570657a83ff96322f37b6-L.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n\n厥以人祭纛常取阿咤部落用之射摩即斬阿咤\n至暮還海神女報射摩曰尓手斬人血氣腥穢因\n縁絶矣\n突厥事秋神无祠廟刻氈為形盛於皮袋行動之\n處以脂蘇塗之或繫之竿上四時祀之\n堅昆部落恭狼種其先所生之窟在曲漫山地自\n謂上代有神与特牛交於此窟其人髮黃目緑赤\n髭髯其髭髯俱黑者漢將李陵及其兵衆之胤也\n西屠俗染齒令黑\n獠在牂柯其婦人七月生子死則竪棺埋之\n\n<vocab>纛, 阿咤, 射摩, 海神女, 突厥, 秋神, 堅昆, 恭狼, 曲漫山, 李陵, 西屠, 獠, 牂柯</vocab>"
+  },
+  {
+   "id": "jb76a379b0a",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b05707b7a83ff96322f3a52-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>□□孝子圖</header>\n\n生員韓逑廣州人五歲父歿及長喪母合葬父墓居廬六\n年不脫絰帶疏食水飲不食菜菓躬執奠饌與人言未嘗\n啓齒泣血終喪一不到家正統中事聞旌閭\n詩\n五歲孤兒長益悲前喪追稅後喪時六年泣血居廬\n者千百人中僅有之更堪扶柩合先塋血淚三年一\n倍并菜果辟來過半紀只將疏食取延生\n\n<vocab>韓逑, 廣州, 居廬, 旌閭</vocab>"
+  },
+  {
+   "id": "j604a8941fa",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570767a83ff96322f39c9-L.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n\n其好\n勝也\n# 象曰不勝而徃咎也\n[傳]人之行必度其事可爲然後·决之則无過矣\n理不能勝而且徃其咎可知凡行而有咎者皆\n决之過也\n中溪張氏曰陰居高位而初欲决之\n徃必不勝徒取咎爾知其不勝而且\n徃焉能无咎乎〇誠齋楊氏曰勝在徃先\n者勝徃在勝先者負况不勝在徃先者\n乎故周公言\n\n<vocab>象曰, 决, 中溪張氏, 誠齋楊氏</vocab>"
+  },
+  {
+   "id": "jc04e8cae41",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570977a83ff96322f3da7-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n\n駕無底舩隨流得妙廣度人天俱登覺岸同\n證金仙\n\n### 示覺悟禪人法語<gloss>普濟尊者</gloss>\n\n念起念滅謂之生死當生死之際須盡力提\n起話頭話頭純一起滅即盡起滅即盡處謂\n之寂寂中無話頭謂之無記寂中不昧話頭\n謂之靈即此空寂靈知無壞無雜如是用功\n不日成之\n\n<vocab>覺悟禪人, 法語, 普濟尊者, 生死, 話頭, 空寂, 靈知</vocab>"
+  },
+  {
+   "id": "j678b79e454",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570a47a83ff96322f3efe-R.jpg",
+   "text": "<scan-quality>fair</scan-quality>\n<language>Classical Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n<warning>Block print with significant ink bleed-through, rubbing, and surface wear; commentary printed in double-column interlinear gloss form.</warning>\n\n看書須要見二帝三王之道<gloss>讀者必須從來究竟要如二典即求堯</gloss>所以治民<gloss>常須之道如看堯典則當究竟欽明文思之道看舜</gloss>舜所以事君<gloss>典則當究竟舜事君之道如明德協于邦之類</gloss>\n中庸之書是孔門傳授<gloss>傳授於孔門記</gloss>成於子思<gloss>至子思而做其書</gloss>孟子其書雖是雜記<gloss>孟子雜記孟子之言</gloss>更不分精粗<gloss>更不分精粗而言一容說了</gloss>却混同\n今人語道<gloss>今世之人言道</gloss>多說高<gloss>說高便說遠却卑便卑</gloss>而遺却末<gloss>便於末者不復推究殊不知中庸子思所造而傳之孟子者也其言大命之性其本也惟之修道之教則末矣言中和者其本也極而至於位天地育萬物則末矣言政則其粗也而本於道得志行乎天下則精也言治天下國家其粗也合之於誠則其精也精粗一貫元不相離說本而遺末則陷於空而不適於用遺本而談末則陷於事而不明於理天下之理本末精粗</gloss>一貫元不相離\n伊川先生答張閎中書曰易傳未傳<gloss>吾所著易傳尚未傳於世</gloss>自量精力未衰<gloss>自意氣力尚未衰</gloss>尚覬有少進爾<gloss>猶望能有進</gloss>來書言易之義不起於數<gloss>來書且言易由數而起非也</gloss>非也<gloss>恐未必然</gloss>有理而後有象<gloss>易有太極乃形而上之理也是生兩儀</gloss>有象而後有數<gloss>所有象則由一而二而三而四而八八而十六而三十二而六十四而</gloss>\n\n<vocab>二帝三王, 堯典, 舜典, 中庸, 孔門, 子思, 孟子, 精粗, 治天下國家, 伊川先生, 張閎中, 易傳, 太極, 象, 數</vocab>"
+  },
+  {
+   "id": "j7f055de0d7",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570917a83ff96322f3d17-L.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Classical Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>徵事事録要上</header>\n<page-num>四十二</page-num>\n負役足見忠勇准給兵賞賚仍傳諭國王\n著嚴督各道將領力圖恢復無負中國拯\n援之意〇先是寧夏賊劉東暘與孛承恩\n據城叛帝遣李如松蕩平仍復遣征倭\n至是遼東都司差通事桂聯芳齎捧蕩平\n劉東暘等詔書到國開讀〇遣韓準奏\n平壤收復兼賀年寧夏仍請善後兵部奉\n聖旨許留劉綎兵五千〇全羅道觀察使\n權慄領兵數千屯幸州山城諸賊圍攻終\n日死傷不記其數退遁還京城〇賊沈惟敬\n入龍山與賊將行長約和賊許留京城米\n糧二萬石到釜山解還兩王子四月十\n九日悉衆渡漢江提督李如松入京城休\n軍南下踰鳥嶺沈惟敬在倭營請回兵完\n事提督遂駐京城〇遣鄭澈柳根等奉表\n謝三京收復〇賊酋以年前遣兵見挫於\n晉州悉力攻夷其城相戰八日城陷城中\n將士倡義使金千鎰兵使崔慶會黃進李\n宗仁等數十人皆死之軍民死者六萬〇\n賊遣還二王子及隨行宰臣金黃榮等\n<vocab>劉東暘, 孛承恩, 李如松, 桂聯芳, 韓準, 平壤, 劉綎, 權慄, 幸州山城, 沈惟敬, 小西行長, 鄭澈, 柳根, 晉州, 金千鎰, 崔慶會, 黃進, 李宗仁, 金黃榮</vocab>"
+  },
+  {
+   "id": "j2eee792491",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570657a83ff96322f37b6-L.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n\n厥以人祭纛常取阿咤部落用之射摩即斬阿咤\n至暮還海神女報射摩曰尓手斬人血氣腥穢因\n縁絶矣\n突厥事秋神无祠廟刻氈為形盛於皮袋行動之\n處以脂蘇塗之或繫之竿上四時祀之\n堅昆部落恭狼種其先所生之窟在曲漫山地自\n謂上代有神与特牛交於此窟其人髮黃目緑赤\n髭髯其髭髯俱黑者漢將李陵及其兵衆之胤也\n西屠俗染齒令黑\n獠在牂柯其婦人七月生子死則竪棺埋之\n\n<vocab>纛, 阿咤, 射摩, 海神女, 突厥, 秋神, 堅昆, 恭狼, 曲漫山, 李陵, 西屠, 獠, 牂柯</vocab>"
+  },
+  {
+   "id": "j1aebdc6b0b",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570457a83ff96322f352d-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>八十三萬六千 二十二年 異三十七</header>\n<page-num>二十四</page-num>\n\n| 癸卯 | 甲辰 | 乙巳 | 丙午 | 丁未 | 戊海 | 己酉 | 庚戌 | 辛亥 | 壬子 | 癸丑 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| 四 | 五 | 元 | 二 | 三 | 四 | 五 | 六 | 七 | 八 | 九 |\n\n| 晉 | 秦 | 周 | 秦 | 蔡 | 鄭 | 楚 | 曹 | 衛 |\n|---|---|---|---|---|---|---|---|---|\n| 武公 元<lb/>諸侯伐鄭<lb/>秦奔雍初以人從之 | 德公 元 | 惠王 闢<lb/>十五 釐王王子 治<lb/>晉 獻公 元 詭諸<lb/>楚 杜敖 元 艱 | 宜公 元<lb/>燕與宋衛共伐帝 帝奔温 立弟頹 為周王 尊執燕仲父 内惠王於周 | 穆侯 肸 元 | 文公 捷 元<lb/>晉伐驪戎 得姬<lb/>陳人殺其太子禦寇 陳公子完奔齊 齊使為卿 辭 乃使為工正 啟姓為田 田常始于此 | 成王 惲 殺兄杜敖自立 元 | 僖公 元 | 懿公 赤 元<lb/>晉始城絳 都焉 |\n\n<vocab>晉, 秦, 惠王, 僖公, 懿公, 杜敖, 成王, 齊</vocab>"
+  },
+  {
+   "id": "jb79f92a68d",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b05701e7a83ff96322f3175-R.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\n十二\nけう\n○\nレラ\n入シ\nヘシ\nせう\n春\n橋\n文\n米司や\n事\nノ高鳴声\nナリ\n田ノ根し葵シ愁しミ月日\n十三\n諏訪大し\nフク人ヒサコ\n抄し又\nコズい\n当月\nウラ\n木名"
+  },
+  {
+   "id": "ja9e8b9fd99",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b056fe57a83ff96322f2cc9-L.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\n人にものちを\n右参議基綱\nうき中に伊かゝたへまし思ふには\nなさけたにこそあたとなりけれ\n見しめひくきふねの神のまもるあらは\nけちね玉ちるよはのおもひを\n六十七番\nゆふきりのはれぬ思ひきゝわひぬ\nくもみのかりのこゑをへたては"
+  },
+  {
+   "id": "j0342732d75",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b05702e7a83ff96322f32c0-L.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\n十一日\n□□\n□□\n□□□\n諸証稍験後\n一五味功能\n東ニ而\n酸収飲\n目人発\n上行而\n成止而\n歌\n薬味多\n苦人世\n直行而\n辛人散\n横行而\n一五病禁味\n気虚\n二八\n血虚\nニハ\n由塞\nニ八\n筋乾筆\n二八\n骨腰\n四月\nコトニハ\n禁辛\n禁\n禁\n禁苦\n禁聴\n渓和斉"
+  },
+  {
+   "id": "j129170bd3a",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0571b29bfa8b36b93fdf1c-S.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n長幼朋友遠而即於天地萬物莫不各有其道\n爲人在天地之間不能一日離物而獨立是以\n凡吾所以處事接物者亦當各盡其道而不可\n或有所差謬也此吾儒之學所以自心而身而\n人而物各盡其性而無不通也盖道雖不雜於\n器亦不離於器者也彼佛氏於道雖無所得以\n其用心積力之久髣髴若有見處然如管窺天\n一向直上去不能四通八達其所見必陷於一\n偏見其道不雜於器者則以道與器歧而二之\n乃曰凡所有相皆是虚妄若見諸相非相即見\n<vocab>吾儒之學, 道, 器, 佛氏, 虛妄</vocab>"
+  },
+  {
+   "id": "je0636760d2",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b05704b7a83ff96322f35ac-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Japanese</language>\n<script>printed</script>\n<page-type>text</page-type>\n\nタル九重ノ内ノ御住居モ不定荒ノミ増ル浪ノ上ニ船\n流シタル海士ノ心地シ寄ル方モナキ御思ノ上ニ打添テ\n君ハ西海ノ歸ラヌ波ニ浮沉シ泪無隙御袖ノ氣色ト承\nリシカバ空傾思於萬里之曉月宮ハ又南山ノ道ナキ雲\nヲ蹈迷ハせ給テ狂浮タル御住居ト聞ユレト難訖書於\n三春ノ暮鴈云彼云此一方ナラヌ御歎ニ青絲ノ髪踈\nニイツノ間ニ老ハ來ヌラント被怪紅玉膚消テ今日ヲ\n限ノ命共カナト思召タル御悲ノ遣方ナサ二年來ノ御祈\nノ師トテ御誦經御撫物ナント奉リケル北野ノ社僧ノ\n坊ニ御坐シテ一七日叅籠ノ御志アル由ヲ被仰ケレハ\n此折節武家ノ聞モ無憚ニハ非ストモ日來ノ御恩モ重\nク今程ノ御有様モ御痛ハケシカハ無情ハ如何ト思テ拜\n\n<vocab>九重, 西海, 南山, 北野, 社僧, 叅籠, 武家</vocab>"
+  },
+  {
+   "id": "j4ee18bf2c9",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b05846119926f67739f66ed-R.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\nてる光ちかきまもりとは左近衛の番長にて天子のちか\nきまもりなりし事也\n誰かは秋のくる方に其後右衛門府生に任す随身なれは\n随分の昇進なれとも外未なる事をかなしむ也君に\n遠き心也右衛門を秋のくる方と思へり左は春に属し\n右は秋をつかさとる義也\nあさむきいてゝとはいつはりける心也御抄に蓮葉の歌の注に\n見たり\n誰かはたはかるやうにして外衛の官になしつらんとお\nほめくよし也\nおさしくもおもほえすおさしくはおとなしき心也\n昇進をもおさしくも思はすと也\n九かさねのなかにてはし禁中にてもことに君にちかき\n心也近衛なりし時の事也"
+  },
+  {
+   "id": "j03403338c4",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570087a83ff96322f2f30-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Japanese</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>十六</page-num>\n\n一 承久兵亂時沒收地事\n右致京方合戰之由依聞食及被沒\n收所帶之輩無其過之旨證據分明\n者宛給其替於當給人可返給本主\n也是則於當給人者有勳功奉公之\n故也次關東御恩輩之中交京方之\n合戰事罪科殊重仍即被誅其身被\n\n<vocab>承久兵亂, 沒收地, 京方, 合戰, 宛給, 當給人, 本主, 勳功, 奉公, 關東御恩, 罪科</vocab>"
+  },
+  {
+   "id": "jbee7dd8e3e",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570397a83ff96322f3373-L.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\n同十一日\nたる也雲のかくしたる程は精も\n物ふかゝりしなり\n花にさくらそまれになり行巴\n木々のはも咲かくしたる花の\n散て諸木あらはに見ゆる也\nいつくにか春より後は飛こ蝶同\n花にさきし比はなれしこてふ\nの稀になりたると也\n雨あらかりしみきりかすめり北"
+  },
+  {
+   "id": "j38c2c91744",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0583e219926f67739f603a-R.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\n碑自帝東至太甲四旬悉不解訪之出ニ而言此斗建午\n七権在南へ有是之祥無位聖人当出草蓋以下卒不可\n当山郡小田田畑亡\n証書破万巻必有所拠或入蜀見此碑而用\n来時宝久に生春色美\n嘉永四年尚又志華善方六星四六申分陰陽而配散\n候大甲恐是六甲一星之名然未有攻証以一往之遂於星\n暦張知公段何古之弾見間向猶未知未姑閑疑以\n多権当郡諸会時揚子耕之乱亡宝三人男拾死役役者共ハ勿論致\n信博識六月□白謡也言服図不得成也総而美発行故略\n○山縣し\n浅州在北今時浅州亦在南方有之未詳\n持持\n坂人拾店也\n遠誰\n唐為浅州使君今謫在南芸世多違言此別也\n春夜淡州し鷹津亭在城州大照三年七月朔日\n諸公結船諸公権の橋楽相送り\n已同言暮夜之口安至斗転更深已上竪也下黄也\n多酒白髪愁非し不忘之\n明星上北斗正定中夜望此辰也至此之已是暁也借字可知\n雲雨談用湯其主事上牢下牢皆地名也\n○都寄族才庵\n族計曽祖公\nヨウ"
+  },
+  {
+   "id": "j5e89092538",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b05703b7a83ff96322f3432-L.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\n為レ君此レ其縁也高胸此云二多歌一御按二歌頗領也\n此云歌予志\n第二\n一書曰天神遺経津主海武甕槌神使平定葦原\n中国時二神曰・天有二悪神一名曰天津變星亦如天\n香ハ背男請先誅此神然後下樹葦原中国是時\n斎主神号斉之大人此神今在于東国域取之地\n也而二神降致出雲五十田狹之小汀而同大\n己貴神曰安将以此国奉天神耶也不対曰疑汝"
+  },
+  {
+   "id": "j9a819514ab",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0583cc19926f67739f5ea8-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n\n<margin>\n維摩經七天女曰\n舎利弗吾止此室\n十有二年初不聞\n說聲聞辟支仏\n法但聞菩薩\n大慈大悲不可\n思議諸仏之法\n肇注曰全言實\n年以明所著之\n不雜也私舎利\n弗上問止此室\n久否故荅之也又\n薩子五年土年\n并逸注曰年精\n粗也\n土年土入也\n</margin>\n<margin>\n達磨悟性論曰\n</margin>\n<margin>\n三業一身口意三業也身三口四意三謂是十悪\n</margin>\n<margin>\n古人云香嚴寺閑禪師誘道頌云的心無事對独運何依軺路逢達道人不將語哩對\n忠國師云說法有所得曰野干鳴無所得若師子吼\n</margin>\n非天下排斥三藏敎罵辱諸小兒尚逆順中覓人所\n以我於十二年中求一箇業性如芥子許不可得若\n似新婦子嬋師便卽怕趁出院不與飯喫不安不樂\n自古先輩到處人不信被摝出始知是貴若到處人\n盡肯與他作麼所以師子一吼野干腦裂道流諸方\n說有道可修有法可證你說證何法修何道你今用\n處欠少什麼物修補何處後生小禪師不會便卽信\n這般野狐精魅許佗說事繫縛佗人言道理行相應\n護惜三業始得成佛如此說者如春細雨古人云路\n逢達道人第一莫向道所以言若人修道道不行萬\n般邪境競頭生智劒出來無一物明頭來顯暗頭明\n<margin>\n明暗不立次半正明大覺不勝\n也\n辞生嗚\n呼\n也\n</margin>\n<margin>\n达磨悟性論曰若世俗言即有男女貴賤以道言之即無男女貴賤以是\n</margin>\n<vocab>三藏敎, 業性, 師子吼, 野干, 三業, 達道人, 智劒, 達磨悟性論, 維摩經</vocab>"
+  },
+  {
+   "id": "j33b986dfb9",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b056fee7a83ff96322f2d96-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>mixed</script>\n<page-type>text</page-type>\n<columns>2</columns>\n<warning>Mixed print and manuscript; woodblock printed Chinese rime/character dictionary with handwritten Japanese reading glosses (kanbun kundoku/rubi) and top/side commentary notes</warning>\n\n<margin>\n口凌人詩\n平去二音\n旬令\n又上声銑韵\n口来鵬唐昭宗時人也\n見才子伝八\n我\n口司兵也詩如\n無皿切叶音\n乗又乗句\n口孫権弾縄大成州\n口息齊駿馬名府\n口熊曲肱洋非自連姓\n夢見東句\n口憐憎之\n微在乳母安之\n</margin>\n\n乾\n凌陵水\n氷麦\n塍田畦\n棚閣\n滕国名\n澠水名又\n檜巢也\n氣朋党\n鵬大\n儈師\n鷹俊\n丞佐也\n烝衆也\n民\n蠅青\n支\n瞢曾池\n肱\n態\n能\n侁凡也皮\n謚切又\n應相\n又\n器\n\n<column-break/>\n\n<margin>\n口鳥生憎白髪逢春惟有睡向啼風亦生憤古詩\n</margin>\n\n態拯救也\n肯可也\n虚\n鄧国名\n磴小坂\n等濬也\n複\n能\n膺同\n又\n殕欲\n死也\n瞪直視\n弩懷\n云\n勝\n送女\n從嫁\n憎問也\n贈玩也\n物而\n認識\n證驗也\n瞢目不\n明又\n乗車\n鐙鞍\n兜古史考曰黄\n帝姬作\n登也\n罛詠\n光然\n熟也\n虚\n懼憎之\n召也\n徵召也\n癥腹病\n陛\n增軌也\n耳通也\n絰急乗\n同\n凝又半凌\n切又\n\n<margin>\n口車乗ハ\n平去二音\n在旬合\n</margin>\n<vocab>乾, 凌, 態, 肯, 鄧, 朋, 丞, 贈, 證, 乘, 鐙</vocab>"
+  },
+  {
+   "id": "j30a4bca8e7",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b05843019926f67739f64d0-L.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Japanese</language>\n<script>printed</script>\n<page-type>text</page-type>\n\n<gloss>エ</gloss>荏名神社\n<gloss>アラキノ</gloss>荒城郡五座 <gloss>並</gloss>小\n<gloss>オホツノ</gloss>大津神社\n<gloss>タカタノ</gloss>高田神社\n<gloss>クリハラノ</gloss>栗原神社\n<gloss>アラキノ</gloss>荒城神社\n<gloss>アタユタノ</gloss>阿多由太神社\n信濃國四十八座 大七座 小四十一座\n伊那郡二座 <gloss>並小</gloss>\n<gloss>オホヤマタノ</gloss>大山田神社\n<gloss>アチノ</gloss>阿智神社\n\n<vocab>荏名神社, 荒城郡, 大津神社, 高田神社, 栗原神社, 荒城神社, 阿多由太神社, 信濃國, 伊那郡, 大山田神社, 阿智神社</vocab>"
+  },
+  {
+   "id": "j4fb1309ce3",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b056fe07a83ff96322f2c41-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n\n獒 犬高四尺\n髦 俊\n鰲 魚名\n\n糟 殘\n支\n膏 脂也 又\n\n毫 長毛\n毛 髮\n尻 脽也\n\n鰲 尾 犛同\n態\n漕 水運曰 又\n\n操 持 又\n翱 翔\n敖 游 送同\n\n曹 逢\n檮 杌\n陶 器\n\n騷 愁也\n搔 皰也\n繰 繰同 又\n\n臊 腥\n饕 貪財曰\n撓 攪也\n\n勞 倦\n豪 俠\n號 呼\n\n---\n\n早 晨\n燠 熱也\n号 今號同 又\n\n梟\n獠 夷名 獵同\n誥 告也\n\n嫂 兄妻\n蚤 蚤同\n差 差\n\n皁 隸\n媼 老女 桶又\n毛 披耶 菜名 又曹木運穀 也又\n\n嗥 大 赤 明也\n支\n悼 傷\n禱 請也\n\n腦 頭\n態\n告 報\n傲 慢也\n\n抱 持\n老 春\n媚 夫妬 婦\n俗物\n\n討 誅\n惱 懊\n勞 倦 志櫟\n操 持也 志又\n\n倒 仆也\n禱 請也\n慥 言行\n報 告\n\n<vocab>獒, 髦, 鰲, 糟, 膏, 毫, 尻, 漕, 操, 翱, 檮, 陶, 騷, 搔, 繰, 臊, 饕, 撓, 勞, 豪, 號, 燠, 梟, 獠, 誥, 嫂, 蚤, 皁, 媼, 嗥, 悼, 禱, 腦, 告, 傲, 抱, 媚, 討, 惱, 倒, 慥, 報</vocab>"
+  },
+  {
+   "id": "jc2cc3d5f76",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b05709d7a83ff96322f3e43-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n\n<gloss>塔</gloss>晴來獨自登林下聽經秋苑<gloss>一作院</gloss>鹿溪邊掃葉夕陽僧\n吟餘却起雙峯念<gloss>雙峯黄梅也</gloss>曾看庵西瀑布氷<insert>續註</insert><gloss>貞觀二年玄奘法師往五印度取經十九年至京師得如來舍利一百五十粒梵夾六百五十七部始居洪福寺翻譯及慈恩寺成玄奘居之乃於寺西院造博𡎎浮圖塔藏梵本諸經〇宋明帝紀魏王建鹿野浮圖於苑中西山與禪師居苑鹿聽經〇釋氏要覽如來涅槃雙峯即拘尸林也又韶州曹溪在雙峯寺下其寺即晉武帝時曹叔良宅</gloss>\n<insert>已前共九首</insert>\n都城蕭員外寄海棠花<gloss>按詩中語海棠花恐是曲名</gloss><insert>增註</insert><gloss>唐李贊皇集花本以海爲名者悉從海上來海棠是也</gloss>\n羊士諤\n珠履行臺擁附蟬<gloss>史記趙平原君使人於春申君趙使刀劍室皆飾珠玉春申君客三千人皆躡珠履見趙使趙使大慚漢儀侍中冠惠文冠如金璫附蟬烏文貂尾爲飾</gloss>外郎髙步似神仙東\n詞今見唐風盛從事遙瞻魏國賢<gloss>獻帝以十郡爲魏國封曹操時文帝爲五官將</gloss>\n\n<vocab>玄奘, 洪福寺, 慈恩寺, 浮圖, 雙峯, 羊士諤, 海棠花, 春申君, 附蟬</vocab>"
+  },
+  {
+   "id": "jf2a85b6f3a",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b056fe27a83ff96322f2c85-L.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\n碑自帝東至太甲四旬悉不解訪之出ニ而言此斗建午\n七権在南へ有是之祥無位聖人当出草蓋以下卒不可\n当山郡小田田畑亡\n証書破万巻必有所拠或入蜀見此碑而用\n来時宝久に生春色美\n嘉永四年尚又志華善方六星四六申分陰陽而配散\n候大甲恐是六甲一星之名然未有攻証以一往之遂於星\n暦張知公段何古之弾見間向猶未知未姑閑疑以\n多権当郡諸会時揚子耕之乱亡宝三人男拾死役役者共ハ勿論致\n信博識六月□白謡也言服図不得成也総而美発行故略\n○山縣し\n浅州在北今時浅州亦在南方有之未詳\n持持\n坂人拾店也\n遠誰\n唐為浅州使君今謫在南芸世多違言此別也\n春夜淡州し鷹津亭在城州大照三年七月朔日\n諸公結船諸公権の橋楽相送り\n已同言暮夜之口安至斗転更深已上竪也下黄也\n多酒白髪愁非し不忘之\n明星上北斗正定中夜望此辰也至此之已是暁也借字可知\n雲雨談用湯其主事上牢下牢皆地名也\n○都寄族才庵\n族計曽祖公\nヨウ"
+  },
+  {
+   "id": "j47b3ba84e0",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570087a83ff96322f2f30-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Japanese</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>十六</page-num>\n\n一 承久兵亂時沒收地事\n右致京方合戰之由依聞食及被沒\n收所帶之輩無其過之旨證據分明\n者宛給其替於當給人可返給本主\n也是則於當給人者有勳功奉公之\n故也次關東御恩輩之中交京方之\n合戰事罪科殊重仍即被誅其身被\n\n<vocab>承久兵亂, 沒收地, 京方, 合戰, 宛給, 當給人, 本主, 勳功, 奉公, 關東御恩, 罪科</vocab>"
+  },
+  {
+   "id": "jb002f470ef",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570577a83ff96322f3679-L.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\nし申せとてもんしやうじやうににはんせられ\n右京大夫にへあかりて宮中のましかり\nばやうむかくになりたまふ果報の程の\n同三十一\nゆくしさよ\nそときロンキ\n鎌足たひのひとりねとこもさひしきこ\nとなれは爰にて日をやかさねけんいね"
+  },
+  {
+   "id": "j7708eda98a",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570247a83ff96322f3213-R.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\n第廿四可知至占事\n第廿五可知稽方事\n第廿六可知書等事\n第廿七可勤文事\n第廿八可知弓射事\nナウシノ\n無解怠\n遺誡并日中行事遣次可張九條殿え\n住天暦御宇説也\n先起稱属星名字七遍察者次取続見面見暦智吉山次取揚\n枝向西洗干次誦佛名及可下念尋常所ハ尊重神社次記昨日\n事中山名古次服粥次梳頭\n二ヶ日一度可流\n之日候不拘\n次除手足甲\n七日降午甲寅\n日除足甲\n次澤日沐浴五ケ日\n沐浴吉右衛門\n黄帝伝曰凡毎月一日沐浴延命八日誠浴命長十一日\n目明十八日逢盗賊午日矢愛敬我日見恥云々度無\n日不可浴其悪日寅\n辰午戌下食日等〆\n次有可出仕事即服衣冠不可懈緩貪人言語\n莫多語又莫言人之行事唯陳其所思兼継事不可言人言ノ也今\n究出自口努ス損之候文付公事可レ見文書ノ必留精可見次朝\n暮膳如常勿多喰又不待時刻不可食之詩云戦候博々日慎\n同四百石来川口麦寿□□某迄原也享和文長須賀之寺"
+  },
+  {
+   "id": "j1e7d9a561a",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0571ad9bfa8b36b93fde4b-S.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n\n家只在門庭迎待了去則又不離門庭以主送\n客如是雖日有迎送何害於家計不然東西南\n北客至紛然自家輒離出門庭遠迎近接奔走\n不息去而追送亦復如是自家屋舎却無人主\n管被冠賊縱橫打破蕪沒終身不肯回頭來豈\n不爲大哀也耶\n平居無事是涵養本原地頭外儼若思中心主\n一惺惺然時也一念之萌但遏其邪而存其理\n爾一切排遣不得盖無事時固當靜以存養然\n如有所當思而思能主一無走作是乃靜中之\n\n<vocab>門庭, 涵養, 惺惺, 主一, 存養</vocab>"
+  },
+  {
+   "id": "j323f88616a",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570027a83ff96322f2ecc-L.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\n弐両たし\n風あらき河辺の月の夕わたり\n日もくれかたの月のさるゝさ\n舟とむる入みの日かし月出て\nこゝろそしるへいにしへの道\n船さしてとはらや月の夜半の丈\nわかさかたえ山そまれなる\nゆふなみにあし屋の興の月出て\nぬきをくきぬの人のおもる\n月すめるよこのうら風秋ふけて"
+  },
+  {
+   "id": "jdb2c5c6dc3",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0571b49bfa8b36b93fdf72-S.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>十六</page-num>\n\n復次須菩提若善男子善女人受持讀誦此經若爲人\n輕賤是人先世罪業應墮惡道以今世人輕賤故先世\n罪業則爲消滅當得阿耨多羅三藐三菩提\n不因一事不長一智頌曰讃不及毀不及若了\n一萬事畢無欠無餘若大虛爲君題作波羅蜜\n須菩提我念過去無量阿僧祇劫於燃燈佛前得值八\n百四千萬億那由他諸佛悉皆供養承事無空過者若\n復有人於後末世能受持讀誦此經所得功德於我所\n供養諸佛功德百分不及一千萬億分乃至算數譬\n喻所不能及功不浪施頌曰億千供佛福無邊\n\n<vocab>須菩提, 阿耨多羅三藐三菩提, 波羅蜜, 阿僧祇劫, 燃燈佛, 那由他</vocab>"
+  },
+  {
+   "id": "jef355183da",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570487a83ff96322f356c-L.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Japanese</language>\n<script>handwritten</script>\n<page-type>text</page-type>\n<warning>Handwritten Japanese cursive script (kuzushiji)</warning>\n\n軍忠状一軍様之高名也能く可\n致用之也次武具事随見告教\n唯紫糸萠黄糸綴卯花威黒糸\n鎧赤革黄糸褄取唐綾小櫻黒\n草摺大荒同筒丸楢繩同紺糸\n威腋當星白龍以四白甲冑一\n\n<vocab>軍忠状, 武具, 鎧, 卯花威, 褄取, 筒丸, 楢繩, 腋當, 甲冑</vocab>"
+  },
+  {
+   "id": "j415adb2f9e",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570767a83ff96322f39c9-L.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n\n<gloss>塔</gloss>晴來獨自登林下聽經秋苑<gloss>一作院</gloss>鹿溪邊掃葉夕陽僧\n吟餘却起雙峯念<gloss>雙峯黄梅也</gloss>曾看庵西瀑布氷<insert>續註</insert><gloss>貞觀二年玄奘法師往五印度取經十九年至京師得如來舍利一百五十粒梵夾六百五十七部始居洪福寺翻譯及慈恩寺成玄奘居之乃於寺西院造博𡎎浮圖塔藏梵本諸經〇宋明帝紀魏王建鹿野浮圖於苑中西山與禪師居苑鹿聽經〇釋氏要覽如來涅槃雙峯即拘尸林也又韶州曹溪在雙峯寺下其寺即晉武帝時曹叔良宅</gloss>\n<insert>已前共九首</insert>\n都城蕭員外寄海棠花<gloss>按詩中語海棠花恐是曲名</gloss><insert>增註</insert><gloss>唐李贊皇集花本以海爲名者悉從海上來海棠是也</gloss>\n羊士諤\n珠履行臺擁附蟬<gloss>史記趙平原君使人於春申君趙使刀劍室皆飾珠玉春申君客三千人皆躡珠履見趙使趙使大慚漢儀侍中冠惠文冠如金璫附蟬烏文貂尾爲飾</gloss>外郎髙步似神仙東\n詞今見唐風盛從事遙瞻魏國賢<gloss>獻帝以十郡爲魏國封曹操時文帝爲五官將</gloss>\n\n<vocab>玄奘, 洪福寺, 慈恩寺, 浮圖, 雙峯, 羊士諤, 海棠花, 春申君, 附蟬</vocab>"
+  },
+  {
+   "id": "jcb0a5ab01f",
+   "task": "ocr",
+   "lang": "Korean (books printed in Korea before 1600 are mostly in literary Chinese, hanmun, sometimes with hangul)",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b0570897a83ff96322f3be4-R.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n\n人世事游魚亦有是非心\n\n### 寄汝南塘韻\n\n和風淡淡日舒舒一笑慈顏獻酒初半畝南塘名不泯鄉閭題作老萊居\n\n對策當年屈仲舒南歸掬水月生初爭知池上三間屋絶勝潭潭府裏居\n\n### 題大樹所藏石慶畫八幅\n\n敗葦枯荷秋色微一雙白鷺晚相依閑情最在窺魚處人道無心亦有機\n\n->鷺<-\n\n昨夜前溪風雨忙殘蘆一葉卧寒塘愁鴻相對\n\n<vocab>南塘, 老萊居, 仲舒, 石慶, 白鷺</vocab>"
+  },
+  {
+   "id": "jc77ce76bfa",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b05844d19926f67739f65b4-L.jpg",
+   "text": "<scan-quality>good</scan-quality>\n<language>Chinese</language>\n<script>printed</script>\n<page-type>text</page-type>\n<sig>十三</sig>\n\n緊句\n若叶彼道\n他\n若得其術\n平\n\n傍字\n即\n\n緊句\n改形改髪\n平\n延命延壽\n他\n\n同\n死籍數削\n他\n生葉久長\n平\n\n八字\n長句\n上則跨蒼蒼而翺翔\n十陽韻\n\n下則躡倒景而優徉\n平\n\n<vocab>緊句, 傍字, 八字, 長句, 十陽韻</vocab>"
+  },
+  {
+   "id": "j06a72f9f2f",
+   "task": "ocr",
+   "lang": "Japanese",
+   "image_file": "/root/jobs/cjk-gpu-cell-845/cell/leaves/6b05703b7a83ff96322f3432-L.jpg",
+   "text": "<language>Japanese</language>\n<script>handwritten</script>\n\n為レ君此レ其縁也高胸此云二多歌一御按二歌頗領也\n此云歌予志\n第二\n一書曰天神遺経津主神武甕槌神使平定葦原\n中国時二神曰・天有二悪神一名曰天津變星亦如天\n香ハ背男請先誅此神然後下樹葦原中国是時\n斎主神号斉之大人此神今在于東国域取之地\n也而二神降致出雲五十田狹之小汀而同大\n己貴神曰安将以此国奉天神耶也不対曰疑汝"
+  }
+ ]
+}

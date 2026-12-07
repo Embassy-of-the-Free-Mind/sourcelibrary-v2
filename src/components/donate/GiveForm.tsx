@@ -92,21 +92,29 @@ const COPY: Record<'en' | 'es', Copy> = {
 
 export default function GiveForm({
   defaultRoute,
+  defaultFrequency = 'once',
   locale = 'en',
   surface = 'give',
   contactEmail = 'team@sourcelibrary.org',
 }: {
   /** Resolved server-side from the request country so the common case needs no choice. */
   defaultRoute: GiveRoute;
+  /** 'monthly' when the visitor arrived by a "give monthly" link (/give?frequency=monthly). */
+  defaultFrequency?: GiveFrequency;
   locale?: 'en' | 'es';
   /** Distinguishes the /give mount from the /support mount in analytics. */
   surface?: string;
   contactEmail?: string;
 }) {
   const t = COPY[locale];
-  const [route, setRoute] = useState<GiveRoute>(defaultRoute);
-  const [frequency, setFrequency] = useState<GiveFrequency>('once');
-  const [amount, setAmount] = useState<number>(GIVE_DEFAULT_AMOUNT.once);
+  // Opening on monthly follows the same rule as pressing Monthly (pickFrequency):
+  // a route that cannot take a monthly gift hands over to the one that can, and
+  // the note under the button says so.
+  const [route, setRoute] = useState<GiveRoute>(
+    supportsFrequency(defaultRoute, defaultFrequency) ? defaultRoute : 'us',
+  );
+  const [frequency, setFrequency] = useState<GiveFrequency>(defaultFrequency);
+  const [amount, setAmount] = useState<number>(GIVE_DEFAULT_AMOUNT[defaultFrequency]);
   // Empty string is a real state here, distinct from 0: it means "the donor is
   // mid-typing", and showing a validation error at that moment is hostile.
   const [customText, setCustomText] = useState('');

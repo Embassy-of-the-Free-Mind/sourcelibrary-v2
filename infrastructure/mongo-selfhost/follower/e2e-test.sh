@@ -1,6 +1,6 @@
 #!/bin/bash
 # PRIOR ART: none — the follower is new (lib.mjs); tests/mongo-selfhost-follower.test.ts covers the pure planning, this covers the real servers.
-# Run on the database box: bash /opt/sl-follower/e2e-test.sh   (uses ports 27118/27119 and /var/tmp/sl-e2e; touches nothing else)
+# Run on the database box: bash /opt/sl-follower/e2e-test.sh   (CODE_DIR=<dir> to test another copy; uses ports 27118/27119 and /var/tmp/sl-e2e; touches nothing else)
 # End-to-end follower test on scratch instances (source :27118 plays Atlas, target :27119). Throwaway; removes itself.
 set -uo pipefail
 B=/var/tmp/sl-e2e; rm -rf $B; mkdir -p $B/src $B/dst $B/journal $B/state
@@ -15,7 +15,7 @@ printf 'e2e' > $B/pw; printf 'mongodb://127.0.0.1:27118/?replicaSet=rs_src&direc
 mongosh --quiet --port 27118 --eval 'const b=db.getSiblingDB("bookstore"); b.pages.insertMany([{_id:1,t:"a"},{_id:2,t:"b"},{_id:3,t:"c"}]); b.books.createIndex({slug:1},{unique:true}); b.books.insertMany([{_id:"x",slug:"s1"},{_id:"y",slug:"s2"}]); b.ttl.insertOne({_id:1,at:new Date()}); b.ttl.createIndex({at:1},{expireAfterSeconds:100000});' >/dev/null
 START=$(date -u -d '-5 seconds' +%FT%TZ)
 mongodump --quiet --port 27118 --db bookstore --archive=$B/seed.archive && mongorestore --quiet --port 27119 --archive=$B/seed.archive
-cd /opt/sl-follower
+cd "${CODE_DIR:-/opt/sl-follower}"
 ENV="ATLAS_URI_FILE=$B/uri JOURNAL_DIR=$B/journal STATE_DIR=$B/state LOCAL_PW_FILE=$B/pw LOCAL_HOST=127.0.0.1:27119"
 env $ENV START_AT=$START node record.mjs > $B/record.log 2>&1 & RP=$!
 env $ENV node apply.mjs > $B/apply.log 2>&1 & AP=$!

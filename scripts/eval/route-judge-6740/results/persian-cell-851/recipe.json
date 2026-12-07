@@ -1,0 +1,28 @@
+{
+ "question": "route",
+ "issue": 851,
+ "stage": "ocr",
+ "languages": [
+  "fa"
+ ],
+ "baseline": "agy",
+ "arms": [
+  "agy",
+  "opus-read"
+ ],
+ "batch": {
+  "pages_per_call": 1,
+  "tested": null
+ },
+ "noise_floor": {
+  "repeat_kind": "repeat",
+  "from": null
+ },
+ "feeds": "route",
+ "router_evidence": [
+  "persian-print",
+  "persian-manuscript"
+ ],
+ "waive": {},
+ "design": "Two cells (print: 23 lithograph + 7 typeset, all IA; manuscript: 17 Panjab Univ IA, 6 Vatican, 7 Manchester), 30 pages each, one page per book, from the 277 held Persian books with no OCR (#851). Both arms are fresh reads on the live OCR prompt, one page a call. agy is the baseline because the OCR router sends an untested cell to agy. Judge: Opus via claude -p, blind, one output per call, image attached; second judge Gemini 3.8 Flash-low via agy on every item (opus self-preference on manuscripts)."
+}

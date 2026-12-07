@@ -32,6 +32,7 @@ import { joinSignals } from '../../eval/seams-6742/census.mjs';
 import { PROMPT, LABELS, validRepair } from '../../eval/seams-6742/opus-reference.mjs';
 import { JUDGE, applyRepair } from '../../eval/seams-6742/judge-repairs.mjs';
 import { claudeCall, extractJson, pool, shuffle, sentences } from '../../eval/seams-6742/lib.mjs';
+import { claudeEnv } from '../../lib/claude-cli-env.mjs';  // allowlist, not a strip (#636)
 import { PLACEHOLDER, HUMAN, SAME_LANGUAGE } from '../../eval/seams-6742/break-frame.mjs';
 import { sourceProse, translationProse, TR_WRAPPERS } from '../../lib/block-drift.mjs';
 import { makeRng } from '../../eval/lib/paired-stats.mjs';
@@ -329,9 +330,10 @@ export function verdicts(out, arm) {
 // ── image check: the same blind verifier with both page images to read ───────
 function claudeWithImages(prompt, dir) {
   return new Promise((resolve) => {
-    const env = { ...process.env }; for (const k of Object.keys(env)) if (/^ANTHROPIC_|^CLAUDE_CODE_USE_|^OPENROUTER/.test(k)) delete env[k];
+    const env = claudeEnv();
     const t0 = Date.now();
-    const child = spawn(CLI, ['-p', '--model', 'opus', '--tools', 'Read', '--allowedTools', 'Read', '--strict-mcp-config', '--no-session-persistence', '--output-format', 'json'], { cwd: dir, stdio: ['pipe', 'pipe', 'pipe'], env });
+    // --restricted confines Read to this call's folder: without it Read reached /etc/hostname in a 2026-11-20 test (#636).
+    const child = spawn(CLI, ['-p', '--model', 'opus', '--restricted', '--tools', 'Read', '--allowedTools', 'Read', '--strict-mcp-config', '--no-session-persistence', '--output-format', 'json'], { cwd: dir, stdio: ['pipe', 'pipe', 'pipe'], env });
     let o = '', e = '';
     child.stdout.on('data', d => { o += d; }); child.stderr.on('data', d => { e += d; });
     child.stdin.end(prompt);

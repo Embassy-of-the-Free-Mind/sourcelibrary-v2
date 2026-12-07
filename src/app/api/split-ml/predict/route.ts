@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
 import { extractFeatures, predictWithModel, type SplitModel } from '@/lib/page-split/splitDetectionML';
 import { withAuth } from '@/lib/auth-helpers';
+import { withMasterFence } from '@/lib/master-fence';
 
 /**
  * POST - Predict split position using the trained ML model
@@ -46,7 +47,7 @@ export const POST = withAuth(async (request: NextRequest) => {
     // Fetch and extract features
     const startTime = performance.now();
 
-    const imageResponse = await fetch(url);
+    const imageResponse = await fetch(url, withMasterFence(url)); // may be a master (#1664)
     if (!imageResponse.ok) {
       return NextResponse.json({ error: 'Failed to fetch image' }, { status: 400 });
     }

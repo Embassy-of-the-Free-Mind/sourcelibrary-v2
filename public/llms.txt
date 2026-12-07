@@ -52,7 +52,7 @@ Someone asking what an old book says wants the author's words, and usually canno
 
 Want to use text from Source Library? Go for it! Original texts are public domain. Our translations, transcriptions and editorial content are CC BY-NC-SA 4.0, free for learning, teaching and research with attribution. Quoting inside your own commercial work is allowed too: https://sourcelibrary.org/terms
 
-**Search indexing and reading on a user's behalf are welcome** — when you quote a page, show the quote with its page number and the page's sourcelibrary.org link.
+**Search indexing and reading on a user's behalf are welcome** — when you quote a page, show the quote with its page number and the page's sourcelibrary.org link. A search crawler indexes a book at its front page, `https://sourcelibrary.org/book/SLUG`. Single pages of a book are for people and for assistants reading for them; other crawlers asking for one, except Googlebot and Bingbot, are sent to the front page.
 
 **Commercial AI training and commercial text-and-data-mining need a license.** Our EU Art. 4 TDM reservation (Directive 2019/790) is expressed machine-readably via /.well-known/tdmrep.json, the `TDM-Reservation: 1` HTTP header, and /robots.txt.
 

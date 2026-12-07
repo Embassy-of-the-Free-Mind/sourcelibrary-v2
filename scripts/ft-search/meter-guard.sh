@@ -42,9 +42,10 @@ read_meter() {
   EMAIL="$EMAIL" python3 -c "import json,os,sys;d=[a for a in json.load(open(sys.argv[1])) if a.get('email')==os.environ['EMAIL'] and a.get('ok')][0];l={x['key']:x['percent'] for x in d['limits']};print(l.get('session:all',0),l['weekly_all:all'])" "$CACHE" 2>/dev/null
 }
 
-NTFY=${NTFY:-https://ntfy.sh/sourcelibrary-uptime}
+NTFY=${NTFY:-}
+for NTFY_LIB in "$(cd "$(dirname "$0")" 2>/dev/null && pwd)/../lib/ntfy.sh" /root/sourcelibrary/scripts/lib/ntfy.sh /data/scratch/sl/sourcelibrary/scripts/lib/ntfy.sh; do [ -f "$NTFY_LIB" ] && break; done  # alarm topic + token (#444)
 NAME=$(basename "$DIR")
-page() { curl -s -m 10 -H "Title: $1" -d "$2" "$NTFY" >/dev/null || true; }
+page() { bash "$NTFY_LIB" ${NTFY:+"--url=$NTFY"} -s -m 10 -H "Title: $1" -d "$2" >/dev/null || true; }
 # A blind meter still stops the batch (never search with an unread meter), but it is loud: STOP carries the reason
 # and ntfy is paged. A silent stop locked ~6,400 unsearched ids for ten days (#8482).
 blind_stop() {

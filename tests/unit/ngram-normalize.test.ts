@@ -12,8 +12,8 @@ import { describe, it, expect } from 'vitest';
 
 import * as mjs from '../../scripts/lib/ngram-normalize.mjs';
 import * as ts from '../../src/lib/ngram-normalize';
-import { stripEditorialWrappers as stripMjs } from '../../scripts/lib/strip-editorial-wrappers.mjs';
-import { stripEditorialWrappers as stripTs } from '../../src/lib/strip-editorial-wrappers';
+import { stripEditorialWrappers as stripMjs, pageWordsForSnippet as snippetMjs } from '../../scripts/lib/strip-editorial-wrappers.mjs';
+import { stripEditorialWrappers as stripTs, pageWordsForSnippet as snippetTs } from '../../src/lib/strip-editorial-wrappers';
 import { buildSeries, buildDocSeries, smoothSeries, MIN_YEAR_TOKENS } from '../../src/lib/ngram-series';
 
 const CORPORA = ['en', 'la', 'el', 'de', 'fr'];
@@ -30,6 +30,8 @@ const TOKENIZE_FIXTURES = [
 ];
 
 const STRIP_FIXTURES = [
+  // #594: the translator's gloss inside a sentence, a page mark, a term chip, an image description.
+  'even the aphelion <note>the point in an orbit furthest from the sun</note> of Mars is present <margin>Mars</margin> <term>harmonia</term> <image-desc size="small">a diagram</image-desc>',
   // Layout HTML (#7118): <br>, <center>, <italic>, a stray closer, and a <br> inside a table row.
   'Hour of <br> Meridian <center>P.</center> called <italic>laas</italic> for the students.</t> <note>kept</note>',
   '| Midpoint <br> ω | Equal |\n|---|---|\n| 6 | 51 |',
@@ -87,6 +89,12 @@ describe('wrapper-stripper parity (mjs twin vs src/lib original)', () => {
   it('stripEditorialWrappers agrees on every fixture', () => {
     for (const text of STRIP_FIXTURES) {
       expect(stripMjs(text)).toEqual(stripTs(text));
+    }
+  });
+
+  it('pageWordsForSnippet agrees on every fixture (#594)', () => {
+    for (const text of STRIP_FIXTURES) {
+      expect(snippetMjs(text)).toEqual(snippetTs(text));
     }
   });
 });

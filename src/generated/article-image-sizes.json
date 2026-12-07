@@ -142,6 +142,91 @@
   "h": 657,
   "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAoAA4BaJQBOgCPtz5qyVvgA/urltg0J1070eclGgTztg/VMcve1K/q0s/ZdZmzDW6wjAcFb6PoaNQn1aAAA"
  },
+ "/articles/first-thanksgiving-ceres-horn-of-plenty/godeys-1863-p276.jpg": {
+  "w": 900,
+  "h": 1730,
+  "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACQAwCdASoQAB8APu1iqU2ppaOiMAgBMB2JaQAAW+oDM7F0HWIAAP7npDoqTpO63jnokhsckJvweaHKLZHsbh1YKmK1I2F7fR+CaBWRzOA3X3NrYNs3YH4uh+s8wtHX47BAAA=="
+ },
+ "/articles/first-thanksgiving-ceres-horn-of-plenty/harpers-1858-thanksgiving-dinner.jpg": {
+  "w": 1600,
+  "h": 1310,
+  "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAQCdASoQAA0AA4BaJZwAApr8htWAAP7nbrgo4viwwv5TR0HZWhBggmC9Z0TgHNzrXOvhTGvDxq7Mw55hFIwp+vfitg89dkAAAA=="
+ },
+ "/articles/first-thanksgiving-ceres-horn-of-plenty/love-1895-p71.jpg": {
+  "w": 929,
+  "h": 1500,
+  "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAwAwCdASoQABoAPu1iqU2ppaOiMAgBMB2JZV2AADc7q+MAAP7rKDAHgCzdhu/zIYTf277udvnGKJGsIT9RHLX2PiWgIAAA"
+ },
+ "/articles/first-thanksgiving-ceres-horn-of-plenty/mourt-1622-p32-jcb.jpg": {
+  "w": 1150,
+  "h": 1500,
+  "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACQAwCdASoQABUAPu1kqU2ppaQiMAgBMB2JQBOgA9IyBcmvnZmgAP6Ncb4qFYNWoRRzJn5koKIbEIiYaWEpJYzwxXUJ8hpSwAA="
+ },
+ "/articles/first-thanksgiving-ceres-horn-of-plenty/mourt-1622-p37-jcb.jpg": {
+  "w": 1093,
+  "h": 1500,
+  "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAwCdASoQABYAPu1iqU2ppaQiMAgBMB2JZQC/OCP9aMhUkp9QvgAA/pCdfUdJ6zUnhzG5SZqQSiCfuao+2A2VGVdAAA=="
+ },
+ "/articles/first-thanksgiving-ceres-horn-of-plenty/mourt-1622-p61-jcb.jpg": {
+  "w": 1093,
+  "h": 1500,
+  "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQBACdASoQABYAPu1iqk2ppaQiMAgBMB2JYwC7ACHwzeeZoka/GGACAAD+kJ17uB7PSHCWepwEf1BCMqAGhF5jrVcNHAAA"
+ },
+ "/articles/first-thanksgiving-ceres-horn-of-plenty/northwood-1827-p109.jpg": {
+  "w": 843,
+  "h": 1500,
+  "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoQABwAPu1iqU2ppaOiMAgBMB2JaQAAXKUwf3dQEcKYUsAA/vH01H0NcNoIHtwVTx7RXgubrfgEqKKfyFdviq20e23MeqDUOzl6zCfkeLussrB8cTSAAAAA"
+ },
+ "/articles/first-thanksgiving-ceres-horn-of-plenty/q-feast.jpg": {
+  "w": 800,
+  "h": 600,
+  "blur": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAADwAQCdASoQAAwAA4BaJZQCdAD2OxafrQAA/tXnjyU1Hk7ZcyQrS+EoAAA="
+ },
+ "/articles/first-thanksgiving-ceres-horn-of-plenty/q-guests.jpg": {
+  "w": 800,
+  "h": 600,
+  "blur": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAACwAQCdASoQAAwAA4BaJZQAAudFv4EAAP7egtFIjtDOqb1o3IES/3vYDgA="
+ },
+ "/articles/first-thanksgiving-ceres-horn-of-plenty/q-harvest.jpg": {
+  "w": 800,
+  "h": 600,
+  "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAQCdASoQAAwAA4BaJYwCdABvn/pAAP6Qs27KznsyzqOVsRarOy/w6iPnHELF+xH333pgejYpExmW2PYaaJ/bBOIw0ZyWQAA="
+ },
+ "/articles/first-thanksgiving-ceres-horn-of-plenty/q-horn.jpg": {
+  "w": 800,
+  "h": 600,
+  "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAQCdASoQAAwAA4BaJYwC7ADNoatuoAD+yO3K+a1xEynw8VaZCe6J/WYQ/WEIz9+G5FYgkiK2Wj1wLTnn64EK1JNnxhn2EQ6qyOQCRklKNI6mERhnicAA"
+ },
+ "/articles/first-thanksgiving-ceres-horn-of-plenty/q-name.jpg": {
+  "w": 800,
+  "h": 600,
+  "blur": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACQAQCdASoQAAwAA4BaJYl/2RgAiwAA/vEG6kET5kWBxJGbTqqnr8LGoPAAAA=="
+ },
+ "/articles/first-thanksgiving-ceres-horn-of-plenty/q-national.jpg": {
+  "w": 800,
+  "h": 600,
+  "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoQAAwAA4BaJaQAAp0iuCngAP7wSSDNE6A8Onl/MU4kiRvsw0xjzmTyMnfw+Av/JUAAAA=="
+ },
+ "/articles/first-thanksgiving-ceres-horn-of-plenty/q-thanksgiving-day.jpg": {
+  "w": 800,
+  "h": 600,
+  "blur": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAABwAQCdASoQAAwAA4BaJY12AAGIAAD+7YdZIhNQbqdj5pAggj9IA6D9B8V8AAAA"
+ },
+ "/articles/first-thanksgiving-ceres-horn-of-plenty/q-turkey.jpg": {
+  "w": 800,
+  "h": 600,
+  "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAQAgCdASoQAAwAA4BaJaQAETrlmmxnRdMgAP7uNKvNN4uES1ybAd20o86+46di4kFhI4/3aQ2hTB17uAAAAA=="
+ },
+ "/articles/first-thanksgiving-ceres-horn-of-plenty/q-wampanoag.jpg": {
+  "w": 800,
+  "h": 600,
+  "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACQAQCdASoQAAwAA4BaJaQAAp1EDYAA4mr/mbV2+fYkdWxmawt/jDbVtzmghGY1XUS9DU4T6FUKBhvMQDwLF1aQxTTNrV4P/AAAAA=="
+ },
+ "/articles/first-thanksgiving-ceres-horn-of-plenty/young-1841-p231.jpg": {
+  "w": 883,
+  "h": 1500,
+  "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABwAwCdASoQABsAPu1iqU2ppaOiMAgBMB2JTGfIwAJxYyvGi8AA/u9uiYibqFe5aKGz/nP6jtGvePlbOj6fJodmf32g1jwAAAA="
+ },
  "/articles/four-commentaries-on-nothing/eck-1519-greek-column.jpg": {
   "w": 484,
   "h": 490,
@@ -847,6 +932,11 @@
   "h": 600,
   "blur": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBACdASoQABUAPu1iqU2ppaOiMAgBMB2JZQC3uB+ULhkKXiVA53ZdGeAA/ucti3Axk4jC4TKXXDPPGipxGhHMf17Zc7yy98YrCtxn85lZZOpSpeq72ixuXfCZPsJ1t/lZfH6nn2YhYo8Vq/fPD7tOK7HSn8f9rOtGhBmFtO4QaGWdADAAAA=="
  },
+ "https://archive.org/download/historyplymouth00bradgoog/page/n135_w1200.jpg": {
+  "w": 4475,
+  "h": 6059,
+  "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAwCdASoQABYAPu1oqk6ppiQiMAgBMB2JaQAAW+qy9meA9+6JUAD+8dDRdvHX4HkFwNAF1BSJEDbk0Hncw+LgAAA="
+ },
  "https://cdli.earth/dl/photo/P273210.jpg": {
   "w": 2677,
   "h": 5061,
@@ -871,6 +961,26 @@
   "w": 600,
   "h": 992,
   "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAwCdASoQABoAPu1iqk2ppaQiMAgBMB2JY2iTS0eT1wAA/u8jkpudS+vGE0ksDlKKTI1j+1IwEREmjo+DHAAA"
+ },
+ "https://iiif.archive.org/image/iiif/3/bim_early-english-books-1475-1640_good-newes-from-new-engl_winslow-edward_1624%2Fbim_early-english-books-1475-1640_good-newes-from-new-engl_winslow-edward_1624_jp2.zip%2Fbim_early-english-books-1475-1640_good-newes-from-new-engl_winslow-edward_1624_jp2%2Fbim_early-english-books-1475-1640_good-newes-from-new-engl_winslow-edward_1624_0057.jp2/full/1200,/0/default.jpg": {
+  "w": 1201,
+  "h": 1735,
+  "blur": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADQAwCdASoQABcAPu1iqU2ppaOiMAgBMB2JaQAAW+woNkZ7CAw8ewAA/P+wbc6HcQ2wRAAFcxfkm51tw9S0Tf05+05L1qPcjEvBJCJOyrtPL5/L/kNPBKdXuG66Aqn0jA53uMGJvpr49Wsl+dHQAAAA"
+ },
+ "https://iiif.archive.org/image/iiif/3/bim_early-english-books-1475-1640_good-newes-from-new-engl_winslow-edward_1624%2Fbim_early-english-books-1475-1640_good-newes-from-new-engl_winslow-edward_1624_jp2.zip%2Fbim_early-english-books-1475-1640_good-newes-from-new-engl_winslow-edward_1624_jp2%2Fbim_early-english-books-1475-1640_good-newes-from-new-engl_winslow-edward_1624_0059.jp2/full/1200,/0/default.jpg": {
+  "w": 1201,
+  "h": 1735,
+  "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACwAwCdASoQABcAPu1iqU2ppaOiMAgBMB2JaQAAW+jEcu5yhcYgAAD8/9a0ab2GWUZHgG6r/+qDHi+iuTYWeyTtFPlHDm3DGy88AemakN/onvbIH3a4qjn7/yJxu63ca9IT2hQ7OsPazF2wUL1tI+A9cE4AAAAA"
+ },
+ "https://iiif.archive.org/image/iiif/3/bim_early-english-books-1475-1640_good-newes-from-new-engl_winslow-edward_1624%2Fbim_early-english-books-1475-1640_good-newes-from-new-engl_winslow-edward_1624_jp2.zip%2Fbim_early-english-books-1475-1640_good-newes-from-new-engl_winslow-edward_1624_jp2%2Fbim_early-english-books-1475-1640_good-newes-from-new-engl_winslow-edward_1624_0060.jp2/full/1200,/0/default.jpg": {
+  "w": 1201,
+  "h": 1735,
+  "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABwAwCdASoQABcAPu1iqU2ppaQiMAgBMB2JaQAAW6X/2pdYxSAA/lv+ezw2CtDykK7UYXkspEAUdkAFVjXARtJtCMMHsxXBtYAJauj4LkAkCl8sV3Ky2SBO3CtsqhhCg5/gTkt4Ahqk1XLHc9LEfSR29G7CjoAA"
+ },
+ "https://iiif.archive.org/image/iiif/3/bim_early-english-books-1475-1640_new-english-canaan-or-ne_morton-thomas-of-cliff_1637%2Fbim_early-english-books-1475-1640_new-english-canaan-or-ne_morton-thomas-of-cliff_1637_jp2.zip%2Fbim_early-english-books-1475-1640_new-english-canaan-or-ne_morton-thomas-of-cliff_1637_jp2%2Fbim_early-english-books-1475-1640_new-english-canaan-or-ne_morton-thomas-of-cliff_1637_0049.jp2/full/1200,/0/default.jpg": {
+  "w": 1201,
+  "h": 1490,
+  "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JaQAAW+ny7u5w3necgAD5Yd3Le2TOCsDkg1aW9kMTHIkP1i7CLIilZt76amwh9166SNXeMkkoQ7WSWfuAAAAA"
  },
  "https://images.eap.bl.uk/EAP039/EAP039_1_4_100/5.jp2/full/800,/0/default.jpg": {
   "w": 800,
@@ -1136,6 +1246,11 @@
   "h": 4672,
   "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAwCdASoQABEAPu1kqU2ppaQiMAgBMB2JZQCdACKlouCZ24jiSgAA/ctD/Jh/wn7vXka0Y2xNeL4M7CqYAA=="
  },
+ "https://images.sourcelibrary.org/archived/699050547d19f3f2aac1e087/29.jpg": {
+  "w": 2242,
+  "h": 3224,
+  "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoQABcAPu1iqU2ppaOiMAgBMB2JZQAAQxZBlYw16/b1kAAA/sTf45bvmXtdzlNchJ9fUia6Ozzh1Ty42lVka4C1ii6h/QfGVzERbfE1yxJc3Az+lJy+h+oAAAA="
+ },
  "https://images.sourcelibrary.org/archived/69905808172958904413516a/111.jpg": {
   "w": 1998,
   "h": 2476,
@@ -1386,6 +1501,11 @@
   "h": 6601,
   "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACwAwCdASoQABUAPu1mqk2ppaQiMAgBMB2JQBOgBDvd0Cg8FMi5gAD+YCqwGrzaGHM2TfzJKdEykQvPoPizXrdD+n4YrE6P+kFGO7Ew2BvGogdzgrAa9+sJyx6Ii6MdPXwAAA=="
  },
+ "https://images.sourcelibrary.org/archived/69b3005fa1a4246ddb45c60f/43.jpg": {
+  "w": 4959,
+  "h": 6601,
+  "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAwAwCdASoQABUALrV2u12jqampiYC0SzgABcgBLu6w3BDQAPzjSxG3tVtwp4UP/STN96ZTf1G2+gnqHV5XN2STREy3hoL1HAA="
+ },
  "https://images.sourcelibrary.org/archived/69b43d3c06b196d69f66f8f7/409.jpg": {
   "w": 3702,
   "h": 5065,
@@ -1491,6 +1611,16 @@
   "h": 6096,
   "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQABAAA4BaJQBOgBsbZcoAAP6vjkHUkEPlxR0LMDKAbazgrpa1SYl9OIl0ONSogP94wmknMoon4AAA"
  },
+ "https://images.sourcelibrary.org/archived/69dfeba8090ad7d5c33b0f36/33.jpg": {
+  "w": 5346,
+  "h": 7615,
+  "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASoQABcAPu1iqU2ppaOiMAgBMB2JYwCdACHfJ1UmRCi40VD2AAD5O3JsdktrhJ+Y4zkv2NVrzDf688Y1ldx5fmKTPTWp1BBSdrryyku/9z1bXaQ9Nd+nck+P4p+QoSlFReEm2IZTuKQAAA=="
+ },
+ "https://images.sourcelibrary.org/archived/69e7833a0fc6fc955e36317c/159.jpg": {
+  "w": 2357,
+  "h": 3000,
+  "blur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JaQAAW4h5427pF77BewAA/fB4TuyUDVziQZsowyQ/uTfr1u7mI3o1isMrT3AC14s0GgBSeL8REKVVuaQxJoULNZE77IWQE+SVa6Yf9v/4/2/SJZxMzc4G4d7xH2taT0PQAAAA"
+ },
  "https://images.sourcelibrary.org/archived/69e7928980b52390feb16323/11.jpg": {
   "w": 1536,
   "h": 1024,
@@ -1540,6 +1670,11 @@
   "w": 1857,
   "h": 3000,
   "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwAwCdASoQABoAPu1kqU2ppaQiMAgBMB2JaQAAW+wk3VzTuxOcAAD2v1Y8QWQHdtxTuxgTC9EmOVqmNj8gsqhHNSthki+VEN4n/1FCUojV4rqpgN/9Zl/C6VHANDLLaIYmZwAA"
+ },
+ "https://images.sourcelibrary.org/archived/69ee475f6dd925d126f421de/476.jpg": {
+  "w": 1703,
+  "h": 2158,
+  "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADwAgCdASoQABQAPu1iqU2tJaOiMAgBoB2JZQC/ODLBAAD+7jjKDzEYZ4iq3uXQWvOiLn1he/QAAA=="
  },
  "https://images.sourcelibrary.org/archived/69ee93b9f2c6312502f6a526/252.jpg": {
   "w": 2472,
@@ -1600,6 +1735,11 @@
   "w": 3304,
   "h": 4344,
   "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAwCdASoQABUAPu1kqU4ppaOiMAgBMB2JQBWAA3M6XcMKbWU9DgAA/rVC6tsvm71d4HRdzG6GGrBTfpM/lSGeEvhSz0vNE+SZ1pj21wpeTG+oAAA="
+ },
+ "https://images.sourcelibrary.org/archived/6a0850ea15c643eb1af4913f/199.jpg": {
+  "w": 5335,
+  "h": 7716,
+  "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACQAwCdASoQABcAPu1iqU2ppaOiMAgBMB2JYwCdACHe7k7goBiYAP6x8YyH7J5vJ43m5H9WoX2YU8K0h2QQmAN68GG609jspc2NK38LRj4QPHvjPtk7N1TEZ0nJr8FAAAA="
  },
  "https://images.sourcelibrary.org/archived/6a09ff94fa20006dbaba9ecb/160.jpg": {
   "w": 1925,
@@ -1791,10 +1931,20 @@
   "h": 850,
   "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQAwCdASoQABkAPu1iqU2ppaOiMAgBMB2JYwCdB3gAi5SN1iPOvqAA/sTMatgYAAg7bCCHRN1Kej9RsYhD8rnHEYQggwZK2J2NX2l8gg+LNecZ1SOvK7KirRoTvPWFRhWMExFvfTCVmywxpYp/p0JCmm+i//fiNhpitXf4QAA="
  },
+ "https://images.sourcelibrary.org/artwork/art-goltzius-ceres-bacchus-venus-en-ceres-serietitel.jpg": {
+  "w": 2000,
+  "h": 2677,
+  "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JZQC/OCHwyphqvk2klVJ/i0wAAP62n6Ybqg/LAAQ6TAYgGXo1A+ai0YTGwtQRNDV3KaSE+4xgtug/wpEtoOgUwR+DGHWj1Qy6bvyAEiU4Ss4GyevD5BhGbiIDK1oXZdxsBtLpAAA="
+ },
  "https://images.sourcelibrary.org/artwork/art-goltzius-print-satirical-print.jpg": {
   "w": 1600,
   "h": 1175,
   "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQAgCdASoQAAwAA4BaJZACdAYr7J5QE5To58AA8Dw9bJgv6YIvBmop8s09VmH1v6AW1sXKL8zn4D0M/p7bo9rgv+y+2MZ+fX6WIQZmdVjdzwAchZePKAxZdDrbmwwnJMcwKsAA"
+ },
+ "https://images.sourcelibrary.org/artwork/art-goltzius-the-cult-of-ceres.jpg": {
+  "w": 2000,
+  "h": 2720,
+  "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoQABYAPu1iqU2ppaOiMAgBMB2JZQCdACGHsO/0j7GjZNQZnQAA/lWn+agI5hRPF6Eki7gyhM9Fa3j+tnj4pRPmz2cSeOTSlbGXu9eRnNGUmET56/GsTi9dd0j5x0VRAiHlSnZeS12VL9SkVIK4CtIk0TtAAA=="
  },
  "https://images.sourcelibrary.org/artwork/art-kircher-tree-of-life.jpg": {
   "w": 1128,

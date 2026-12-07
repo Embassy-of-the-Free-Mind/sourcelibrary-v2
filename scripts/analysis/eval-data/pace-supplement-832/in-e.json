@@ -1,0 +1,20 @@
+{
+  "L0076": {"in_E": true, "E_row": "E0565", "note": "ITRL On Human Worth and Excellence (Copenhaver) = E0565, same work key; E row not counted"},
+  "L0186": {"in_E": false, "E_row": null, "note": "Bruno De imaginum compositione (Doria/Higgins 1991, Willis Locker & Owens): no E row; E has only Bruno's Italian dialogues"},
+  "L0236": {"in_E": true, "E_row": "E0204", "note": "CWE 41 (Sider 2019) prints Ratio and Paraclesis = E0204 (work key erasmus::paraclesis); E row not counted"},
+  "L0485": {"in_E": false, "E_row": null, "note": "Macropedius, Lindeman 1983 (de Graaf): publisher not enumerated, no E row"},
+  "L0536": {"in_E": false, "E_row": null, "note": "riddle sheet translated inside Schiltz 2015 monograph (CUP): not a series volume, no E row"},
+  "L0615": {"in_E": false, "E_row": null, "note": "More's letter to Brixius in Yale CW 3/2 (1984): Yale CW not enumerated; E has only Utopia"},
+  "L0621": {"in_E": false, "E_row": null, "note": "Schottenius Confabulationes (Macardle 2007): no E row"},
+  "L0800": {"in_E": true, "E_row": "E0680", "note": "Farmer 1998 Syncretism in the West (MRTS) = E0680, counted 1998"},
+  "L0982": {"in_E": true, "E_row": "E0493", "note": "ITRL Short Epics (Putnam 2004) contains the Antoniad = E0493; E row stratum latin_out, not counted"},
+  "L1123": {"in_E": false, "E_row": null, "note": "Gambara Caprarola (Gwynne & Owens 2025): no E row (E has only Veronica Gambara)"},
+  "L1169": {"in_E": false, "E_row": null, "note": "Ficino De religione christiana (Attrell, Bartlett, Porreca 2022): no E row among 15 Ficino rows"},
+  "L1288": {"in_E": false, "E_row": null, "note": "Chemnitz Loci theologici (Preus 1989, Concordia): Concordia not enumerated"},
+  "L1600": {"in_E": true, "E_row": "E0494", "note": "ITRL Silvae (Fantazzi 2004) = E0494, counted 2004"},
+  "L1950": {"in_E": false, "E_row": null, "note": "Chytraeus Catechesis (Dinda 1994, Repristination Press): no E row"},
+  "GES0053": {"in_E": false, "E_row": null, "note": "Mueller Africanische Reise-beschreibung in Jones 1983 source anthology: no E row"},
+  "GES0167": {"in_E": false, "E_row": null, "note": "German Brandan in Barron & Burgess 2002 anthology: no E row"},
+  "GES0318": {"in_E": false, "E_row": null, "note": "Luther's Works vol. 61 (Concordia 2021): Luther's Works not enumerated"},
+  "ITS0039": {"in_E": false, "E_row": null, "note": "Stradella Santa Pelagia libretto translation (2017, recording booklet): no E row"}
+}

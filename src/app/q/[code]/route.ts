@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getReadDb } from '@/lib/mongodb';
 import { decodeShortlink } from '@/lib/shortlinks';
-import { mintCitationToken } from '@/lib/citation-token';
-import { meteredReaderEnabled } from '@/lib/free-preview';
+import { citationMintAllowed, mintCitationToken } from '@/lib/citation-token';
+import { freeMaxPage, meteredReaderEnabled } from '@/lib/free-preview';
+import { getClientIp } from '@/lib/rate-limit';
 import { logShortlinkVisit } from '@/lib/shortlink-visit-log';
 import { Page } from '@/lib/types';
 import { publicUrl } from '@/lib/public-origin';
@@ -56,7 +57,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
         // reader to `/es/book/…` for a book with no Spanish pages costs them a
         // second redirect back to English (i18n.md, "an /es URL is a promise"),
         // so check here rather than hand off a URL that will bounce.
-        { projection: { _id: 0, id: 1, slug: 1, ...(lang ? { [`pages_translated_${lang}`]: 1 } : {}) } },
+        { projection: { _id: 0, id: 1, slug: 1, pages_count: 1, ...(lang ? { [`pages_translated_${lang}`]: 1 } : {}) } },
       ),
     ]);
     const page: Pick<Page, 'id'> | null = redirect?.page_id && redirect.book_id === bookId ? { id: redirect.page_id } : found;
@@ -88,7 +89,16 @@ export async function GET(request: NextRequest, context: RouteContext) {
     // page-content API honors for exactly this page (citation-token.ts).
     // Only minted while metering is on — with the flag off the param would
     // be inert noise on every shared URL.
-    const cite = meteredReaderEnabled() ? mintCitationToken(page.id) : null;
+    // Inside the free sample the page needs no token. Past it, minting is
+    // capped per address and per book (#1470): codes are stateless, so without
+    // a cap a script could mint a token for every page of a book.
+    let cite: string | null = null;
+    if (meteredReaderEnabled()) {
+      const pastSample = pageNumber > freeMaxPage(Number(book?.pages_count) || 0);
+      if (!pastSample || await citationMintAllowed(getClientIp(request), bookId)) {
+        cite = mintCitationToken(page.id);
+      }
+    }
     const citeSuffix = cite ? `?cite=${cite}` : '';
 
     // Redirect to the full page URL

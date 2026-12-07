@@ -1,0 +1,4517 @@
+{
+ "controls": [
+  {
+   "id": "6a42dd84e76baa13aa861bd3",
+   "n": 37,
+   "reading": "sides",
+   "picked": 3094344,
+   "want": 3094344,
+   "pass": true
+  },
+  {
+   "id": "6a42dd84e76baa13aa861bd3",
+   "n": 37,
+   "reading": "openings",
+   "picked": null,
+   "want": 3094344,
+   "pass": false
+  },
+  {
+   "id": "6ac5047b4ba7223afefbcc1f",
+   "n": 985,
+   "reading": "sides",
+   "picked": 4285,
+   "want": 4285,
+   "pass": true
+  },
+  {
+   "id": "6ac5047b4ba7223afefbcc1f",
+   "n": 985,
+   "reading": "openings",
+   "picked": null,
+   "want": 4285,
+   "pass": false
+  }
+ ],
+ "known_sides": {
+  "fit": 213,
+  "nofit": 24,
+  "nocount": 14,
+  "uniqueRight": 124,
+  "uniqueOther": 1,
+  "undecided": 126,
+  "otherPreferred": [
+   {
+    "book_id": "6a426d81175f31ca3ec548f3",
+    "n": 228,
+    "chosen": [
+     1004724,
+     "pp. [12] 212 [4]; [12] 188 [8]"
+    ],
+    "picked": [
+     1004725,
+     "pp. [12] 188 [8]"
+    ]
+   }
+  ]
+ },
+ "known_openings": {
+  "fit": 82,
+  "nofit": 155,
+  "nocount": 14,
+  "uniqueRight": 35,
+  "uniqueOther": 7,
+  "undecided": 209,
+  "otherPreferred": [
+   {
+    "book_id": "6a438f3257a09c2c0fccf3a8",
+    "n": 56,
+    "chosen": [
+     863426,
+     "ff. 28"
+    ],
+    "picked": [
+     408795,
+     "ff. [48]"
+    ]
+   },
+   {
+    "book_id": "6a425b16744db9e3105a1e66",
+    "n": 100,
+    "chosen": [
+     2695191,
+     "pp. [4] 89 [1]"
+    ],
+    "picked": [
+     2590842,
+     "pp. [48] 130"
+    ]
+   },
+   {
+    "book_id": "6a4a05c674ee818c62e256c9",
+    "n": 28,
+    "chosen": [
+     2666700,
+     "pp. [2] 21"
+    ],
+    "picked": [
+     2597595,
+     "pp. [2] 32 [2]"
+    ]
+   },
+   {
+    "book_id": "6a4b7b85998fdd30218fbe76",
+    "n": 108,
+    "chosen": [
+     2053327,
+     "pp., [4], 101"
+    ],
+    "picked": [
+     2118674,
+     "pp. 191, [2]"
+    ]
+   },
+   {
+    "book_id": "6a439b78c3ccb765a9841724",
+    "n": 40,
+    "chosen": [
+     2669880,
+     "ff. [20]"
+    ],
+    "picked": [
+     2612788,
+     "pp. [2] 46"
+    ]
+   },
+   {
+    "book_id": "6a42c7fee76baa13aa8475e7",
+    "n": 44,
+    "chosen": [
+     2710672,
+     "ff. [22]"
+    ],
+    "picked": [
+     2541404,
+     "ff. [28]"
+    ]
+   },
+   {
+    "book_id": "6a4c1f2c6831c6094ae55b0b",
+    "n": 36,
+    "chosen": [
+     2615929,
+     "pp. 28"
+    ],
+    "picked": [
+     2711741,
+     "pp. [4] 52"
+    ]
+   }
+  ]
+ },
+ "twin": {
+  "one_fits": 2,
+  "several_fit": 12,
+  "none_fit": 0,
+  "no_count": 0,
+  "no_candidates": 0,
+  "agrees_with_judge": 0,
+  "differs_from_judge": 2,
+  "rows": [
+   {
+    "book_id": "6a4959b202fc7ff012c24f5c",
+    "n": 22,
+    "judge_sn": 687465,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 687465,
+      "year": 1558,
+      "pag": "ff. [6]",
+      "sides": 12
+     },
+     {
+      "sn": 687464,
+      "year": 1558,
+      "pag": "ff. [6]",
+      "sides": 12
+     }
+    ]
+   },
+   {
+    "book_id": "6ac506d64ba7223afefd6287",
+    "n": 637,
+    "judge_sn": 68006,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 68006,
+      "year": 1598,
+      "pag": "pp. [32] 594 [2]",
+      "sides": 628
+     },
+     {
+      "sn": 60893,
+      "year": 1598,
+      "pag": "pp. [32] 594 [2]",
+      "sides": 628
+     }
+    ]
+   },
+   {
+    "book_id": "6a4c200e6831c6094ae55c68",
+    "n": 28,
+    "judge_sn": 2573867,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2573867,
+      "year": 1686,
+      "pag": "pp. [2] 26",
+      "sides": 28
+     },
+     {
+      "sn": 2700848,
+      "year": 1686,
+      "pag": "pp. [2] 26",
+      "sides": 28
+     }
+    ]
+   },
+   {
+    "book_id": "6a4942c43c715f5afcd52d88",
+    "n": 32,
+    "judge_sn": 2656695,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2656695,
+      "year": 1681,
+      "pag": "ff. [16] [2]",
+      "sides": 36
+     },
+     {
+      "sn": 2698163,
+      "year": 1681,
+      "pag": "ff. [17]",
+      "sides": 34
+     }
+    ]
+   },
+   {
+    "book_id": "6a4a3f4ffefbe1f07f9decdd",
+    "n": 33,
+    "judge_sn": 2616786,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2616786,
+      "year": 1670,
+      "pag": "ff. [16]",
+      "sides": 32
+     },
+     {
+      "sn": 2685379,
+      "year": 1670,
+      "pag": "ff. [10]",
+      "sides": 20
+     }
+    ]
+   },
+   {
+    "book_id": "6a42b06e466deeb51e55f41c",
+    "n": 24,
+    "judge_sn": 2047342,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2047342,
+      "year": 1630,
+      "pag": "pp. [4], 12, [2]",
+      "sides": 18
+     },
+     {
+      "sn": 2047445,
+      "year": 1630,
+      "pag": "pp. [4], 12, [4]",
+      "sides": 20
+     }
+    ]
+   },
+   {
+    "book_id": "6a26c52caad44c98627d4dc2",
+    "n": 352,
+    "judge_sn": 2584178,
+    "picked": 2695043,
+    "why": "one_fits",
+    "cands": [
+     {
+      "sn": 2584178,
+      "year": 1674,
+      "pag": "ff. [16] 303 [4]",
+      "sides": 646
+     },
+     {
+      "sn": 2695043,
+      "year": 1674,
+      "pag": "pp. [32] 303 [4]",
+      "sides": 339
+     }
+    ]
+   },
+   {
+    "book_id": "6a43aeec3c91e2a63d4da67a",
+    "n": 46,
+    "judge_sn": 2600750,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2600750,
+      "year": 1685,
+      "pag": "pp. [2] 44",
+      "sides": 46
+     },
+     {
+      "sn": 2613302,
+      "year": 1685,
+      "pag": "pp. [4] 44",
+      "sides": 48
+     },
+     {
+      "sn": 2710472,
+      "year": 1685,
+      "pag": "pp. [4] 44",
+      "sides": 48
+     }
+    ]
+   },
+   {
+    "book_id": "6a4efe0a1a64e53b6a0a49aa",
+    "n": 1,
+    "judge_sn": 2205348,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2205348,
+      "year": 1634,
+      "pag": "ff. [1]",
+      "sides": 2
+     },
+     {
+      "sn": 2523323,
+      "year": 1634,
+      "pag": "ff. [1]",
+      "sides": 2
+     }
+    ]
+   },
+   {
+    "book_id": "6a4b75ba998fdd30218fb206",
+    "n": 18,
+    "judge_sn": 2613034,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2613034,
+      "year": 1692,
+      "pag": "ff. [8]",
+      "sides": 16
+     },
+     {
+      "sn": 2629252,
+      "year": 1692,
+      "pag": "ff. [6]",
+      "sides": 12
+     }
+    ]
+   },
+   {
+    "book_id": "6a425da0dfbbb4d07aa62310",
+    "n": 113,
+    "judge_sn": 2648555,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2648555,
+      "year": 1679,
+      "pag": "pp. [6] 3 - 101 [2]",
+      "sides": 109
+     },
+     {
+      "sn": 2550432,
+      "year": 1679,
+      "pag": "pp. [4] 101 [2]",
+      "sides": 107
+     }
+    ]
+   },
+   {
+    "book_id": "6a4c424f22a2c197c67219ac",
+    "n": 58,
+    "judge_sn": 2599259,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2599259,
+      "year": 1692,
+      "pag": "pp. 52 [4]",
+      "sides": 56
+     },
+     {
+      "sn": 2634025,
+      "year": 1692,
+      "pag": "pp. 52 [4]",
+      "sides": 56
+     }
+    ]
+   },
+   {
+    "book_id": "6a26c156aad44c98627bffdc",
+    "n": 26,
+    "judge_sn": 2031632,
+    "picked": 2083880,
+    "why": "one_fits",
+    "cands": [
+     {
+      "sn": 2031632,
+      "year": 1620,
+      "pag": "ff. [20]",
+      "sides": 40
+     },
+     {
+      "sn": 2083880,
+      "year": 1620,
+      "pag": "ff. [12]",
+      "sides": 24
+     }
+    ]
+   },
+   {
+    "book_id": "6a43978fc3ccb765a9840a7a",
+    "n": 16,
+    "judge_sn": 2663744,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2663744,
+      "year": 1665,
+      "pag": "ff. [8]",
+      "sides": 16
+     },
+     {
+      "sn": 2562452,
+      "year": 1665,
+      "pag": "ff. [10]",
+      "sides": 20
+     }
+    ]
+   }
+  ]
+ },
+ "unsure": {
+  "one_fits": 2,
+  "several_fit": 29,
+  "none_fit": 7,
+  "no_count": 17,
+  "no_candidates": 0,
+  "agrees_with_judge": 0,
+  "differs_from_judge": 0,
+  "rows": [
+   {
+    "book_id": "6a4a62523a479d44b00377ad",
+    "n": 22,
+    "judge_sn": 2537536,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2537536,
+      "year": 1673,
+      "pag": "ff. [10] [1]",
+      "sides": 22
+     },
+     {
+      "sn": 2600197,
+      "year": 1673,
+      "pag": "ff. [12] [1]",
+      "sides": 26
+     }
+    ]
+   },
+   {
+    "book_id": "6a42cdafe76baa13aa851228",
+    "n": 28,
+    "judge_sn": 6029011,
+    "picked": null,
+    "why": "no_count",
+    "cands": [
+     {
+      "sn": 6029011,
+      "year": 1636,
+      "pag": "pp. 27 [1]",
+      "sides": 28
+     },
+     {
+      "sn": 1019628,
+      "year": 1636,
+      "pag": null,
+      "sides": null
+     },
+     {
+      "sn": 2522978,
+      "year": 1636,
+      "pag": "pp. 26 [2]",
+      "sides": 28
+     },
+     {
+      "sn": 257626,
+      "year": 1636,
+      "pag": "pp. 26 [2]",
+      "sides": 28
+     },
+     {
+      "sn": 1922820,
+      "year": 1636,
+      "pag": null,
+      "sides": null
+     }
+    ]
+   },
+   {
+    "book_id": "6ac4fc864ba7223afef74045",
+    "n": 411,
+    "judge_sn": null,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 6024,
+      "year": 1574,
+      "pag": "pp. [40] 159 [1] [Part II] pp. 192",
+      "sides": 394
+     },
+     {
+      "sn": 9687,
+      "year": 1574,
+      "pag": "pp. [40] 159 [1]; 192",
+      "sides": 392
+     },
+     {
+      "sn": 6615,
+      "year": 1574,
+      "pag": "pp. [40] 159 [1]; 192",
+      "sides": 392
+     },
+     {
+      "sn": 690993,
+      "year": 1575,
+      "pag": "ff. [124]",
+      "sides": 248
+     },
+     {
+      "sn": 690994,
+      "year": 1575,
+      "pag": "ff. [112]",
+      "sides": 224
+     }
+    ]
+   },
+   {
+    "book_id": "6ac4fee44ba7223afef8b30d",
+    "n": 32,
+    "judge_sn": 642806,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 642806,
+      "year": 1588,
+      "pag": "pp. [8] xij [12]",
+      "sides": 20
+     },
+     {
+      "sn": 647623,
+      "year": 1588,
+      "pag": "pp. [8] XII [12]",
+      "sides": 32
+     },
+     {
+      "sn": 672108,
+      "year": 1588,
+      "pag": "pp. 32 [4]",
+      "sides": 36
+     },
+     {
+      "sn": 672107,
+      "year": 1588,
+      "pag": "pp. 32 [4]",
+      "sides": 36
+     },
+     {
+      "sn": 640505,
+      "year": 1588,
+      "pag": "pp. xix [1] [4]",
+      "sides": 24
+     }
+    ]
+   },
+   {
+    "book_id": "6a26c4edaad44c98627d350a",
+    "n": 30,
+    "judge_sn": 2633852,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2633852,
+      "year": 1669,
+      "pag": "ff. [12]",
+      "sides": 24
+     },
+     {
+      "sn": 2656915,
+      "year": 1669,
+      "pag": "ff. [13]",
+      "sides": 26
+     },
+     {
+      "sn": 2587213,
+      "year": 1668,
+      "pag": "ff. [13]",
+      "sides": 26
+     },
+     {
+      "sn": 2615424,
+      "year": 1670,
+      "pag": "ff. [13]",
+      "sides": 26
+     },
+     {
+      "sn": 2696188,
+      "year": 1669,
+      "pag": "ff. [13]",
+      "sides": 26
+     }
+    ]
+   },
+   {
+    "book_id": "6ac510bc4ba7223afe04f965",
+    "n": 173,
+    "judge_sn": null,
+    "picked": null,
+    "why": "no_count",
+    "cands": [
+     {
+      "sn": 703247,
+      "year": 1543,
+      "pag": null,
+      "sides": null
+     },
+     {
+      "sn": 703248,
+      "year": 1543,
+      "pag": null,
+      "sides": null
+     }
+    ]
+   },
+   {
+    "book_id": "6a4bdecd913003fb726ad3b1",
+    "n": 30,
+    "judge_sn": null,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2590810,
+      "year": 1669,
+      "pag": "ff. [15]",
+      "sides": 30
+     },
+     {
+      "sn": 2658226,
+      "year": 1669,
+      "pag": "ff. [14]",
+      "sides": 28
+     },
+     {
+      "sn": 2602753,
+      "year": 1669,
+      "pag": "ff. [2]",
+      "sides": 4
+     },
+     {
+      "sn": 2709390,
+      "year": 1669,
+      "pag": "ff. [12]",
+      "sides": 24
+     },
+     {
+      "sn": 2684082,
+      "year": 1669,
+      "pag": "ff. [2]",
+      "sides": 4
+     }
+    ]
+   },
+   {
+    "book_id": "6a4c437522a2c197c6721ab9",
+    "n": 28,
+    "judge_sn": 2636505,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2713091,
+      "year": 1656,
+      "pag": "ff. [14]",
+      "sides": 28
+     },
+     {
+      "sn": 2636505,
+      "year": 1656,
+      "pag": "ff. [14]",
+      "sides": 28
+     },
+     {
+      "sn": 2588012,
+      "year": 1656,
+      "pag": "ff. [14]",
+      "sides": 28
+     },
+     {
+      "sn": 2684401,
+      "year": 1656,
+      "pag": "ff. [8]",
+      "sides": 16
+     }
+    ]
+   },
+   {
+    "book_id": "69ef2b4685daccce30f2e066",
+    "n": 1156,
+    "judge_sn": null,
+    "picked": null,
+    "why": "none_fit",
+    "cands": [
+     {
+      "sn": 2132460,
+      "year": 1614,
+      "pag": "ff. [12]",
+      "sides": 24
+     },
+     {
+      "sn": 2137218,
+      "year": 1614,
+      "pag": "ff. [12]",
+      "sides": 24
+     },
+     {
+      "sn": 2136153,
+      "year": 1614,
+      "pag": "ff. [10]",
+      "sides": 20
+     }
+    ]
+   },
+   {
+    "book_id": "6ac5009f4ba7223afef95329",
+    "n": 164,
+    "judge_sn": null,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 844416,
+      "year": 1546,
+      "pag": "ff. [80]",
+      "sides": 160
+     },
+     {
+      "sn": 844418,
+      "year": 1547,
+      "pag": "ff. 139 [1]",
+      "sides": 280
+     },
+     {
+      "sn": 699249,
+      "year": 1546,
+      "pag": "ff. [80]  ",
+      "sides": 160
+     }
+    ]
+   },
+   {
+    "book_id": "69c718aada9771c71631663b",
+    "n": 1012,
+    "judge_sn": 2024861,
+    "picked": null,
+    "why": "no_count",
+    "cands": [
+     {
+      "sn": 2024861,
+      "year": 1647,
+      "pag": "pp. [24], 975, [8]",
+      "sides": 1007
+     },
+     {
+      "sn": 2024892,
+      "year": 1647,
+      "pag": "pp. [24], 975, [10]",
+      "sides": 1009
+     },
+     {
+      "sn": 2514072,
+      "year": 1646,
+      "pag": null,
+      "sides": null
+     },
+     {
+      "sn": 2102758,
+      "year": 1646,
+      "pag": null,
+      "sides": null
+     },
+     {
+      "sn": 2076808,
+      "year": 1646,
+      "pag": "pp. 544",
+      "sides": 544
+     }
+    ]
+   },
+   {
+    "book_id": "6aa35c197f027d0fa96d886c",
+    "n": 211,
+    "judge_sn": 3003948,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 3003948,
+      "year": 1609,
+      "pag": "pp. [18], 193, [5]",
+      "sides": 216
+     },
+     {
+      "sn": 3003949,
+      "year": 1609,
+      "pag": "pp. [18], 193, [5]",
+      "sides": 216
+     },
+     {
+      "sn": 3003692,
+      "year": 1609,
+      "pag": "pp. [8], 469, [3]",
+      "sides": 480
+     },
+     {
+      "sn": 3003695,
+      "year": 1609,
+      "pag": "pp. [8], 174, [4], p. 1, [3], 87, [3]",
+      "sides": 280
+     },
+     {
+      "sn": 6016555,
+      "year": 1609,
+      "pag": "ff. 39",
+      "sides": 78
+     }
+    ]
+   },
+   {
+    "book_id": "6a908669aed90b04dadd7b2d",
+    "n": 32,
+    "judge_sn": 2673064,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2673064,
+      "year": 1689,
+      "pag": "pp. [2] 26 [4]",
+      "sides": 32
+     },
+     {
+      "sn": 2696020,
+      "year": 1689,
+      "pag": "pp. [2] 26 [4]",
+      "sides": 32
+     },
+     {
+      "sn": 2706904,
+      "year": 1689,
+      "pag": "pp. [2] 122 [4]",
+      "sides": 128
+     },
+     {
+      "sn": 2608561,
+      "year": 1689,
+      "pag": "pp. [2] 78",
+      "sides": 80
+     },
+     {
+      "sn": 2602055,
+      "year": 1689,
+      "pag": "pp. [2] 46",
+      "sides": 48
+     }
+    ]
+   },
+   {
+    "book_id": "6a4a089c10ffca60cb7cc83c",
+    "n": 16,
+    "judge_sn": 2679955,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2679955,
+      "year": 1669,
+      "pag": "ff. [8]",
+      "sides": 16
+     },
+     {
+      "sn": 2640080,
+      "year": 1669,
+      "pag": "ff. [8]",
+      "sides": 16
+     },
+     {
+      "sn": 2701588,
+      "year": 1669,
+      "pag": "ff. [16]",
+      "sides": 32
+     },
+     {
+      "sn": 2668593,
+      "year": 1669,
+      "pag": "ff. [16]",
+      "sides": 32
+     },
+     {
+      "sn": 2560413,
+      "year": 1669,
+      "pag": "ff. [19]",
+      "sides": 38
+     }
+    ]
+   },
+   {
+    "book_id": "6ac4f9f44ba7223afef6b892",
+    "n": 12,
+    "judge_sn": 658343,
+    "picked": null,
+    "why": "no_count",
+    "cands": [
+     {
+      "sn": 658343,
+      "year": 1588,
+      "pag": null,
+      "sides": null
+     },
+     {
+      "sn": 658344,
+      "year": 1588,
+      "pag": null,
+      "sides": null
+     }
+    ]
+   },
+   {
+    "book_id": "6a42569e2c7e112824a641f8",
+    "n": 120,
+    "judge_sn": 604114,
+    "picked": null,
+    "why": "none_fit",
+    "cands": [
+     {
+      "sn": 604116,
+      "year": 1563,
+      "pag": "pp. 82 [6]",
+      "sides": 88
+     },
+     {
+      "sn": 604114,
+      "year": 1563,
+      "pag": "pp. [24] 113 (=77) [1] ",
+      "sides": 102
+     }
+    ]
+   },
+   {
+    "book_id": "6a940e09a9a7a5ee9c06befd",
+    "n": 369,
+    "judge_sn": null,
+    "picked": null,
+    "why": "no_count",
+    "cands": [
+     {
+      "sn": 171431,
+      "year": 1578,
+      "pag": "ff. XII 171",
+      "sides": 366
+     },
+     {
+      "sn": 170445,
+      "year": 1578,
+      "pag": "ff. [12] 165 [7]",
+      "sides": 368
+     },
+     {
+      "sn": 162084,
+      "year": 1578,
+      "pag": null,
+      "sides": null
+     },
+     {
+      "sn": 839002,
+      "year": 1578,
+      "pag": "2 v.",
+      "sides": null
+     }
+    ]
+   },
+   {
+    "book_id": "6a42532b343d756d34e351a4",
+    "n": 52,
+    "judge_sn": 2536783,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2145423,
+      "year": 1614,
+      "pag": "pp. 39, [1]",
+      "sides": 40
+     },
+     {
+      "sn": 2536783,
+      "year": 1614,
+      "pag": "pp. 39",
+      "sides": 39
+     },
+     {
+      "sn": 2536796,
+      "year": 1614,
+      "pag": "pp. 31",
+      "sides": 31
+     },
+     {
+      "sn": 2016648,
+      "year": 1614,
+      "pag": "pp. 36, 594, [2], [4]",
+      "sides": 636
+     },
+     {
+      "sn": 2029582,
+      "year": 1614,
+      "pag": "pp. [4] 27 [5]",
+      "sides": 36
+     }
+    ]
+   },
+   {
+    "book_id": "69dbc9471040d1d5e20a1a80",
+    "n": 124,
+    "judge_sn": 699349,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 744006,
+      "year": 1505,
+      "pag": "ff. [62]",
+      "sides": 124
+     },
+     {
+      "sn": 699349,
+      "year": 1505,
+      "pag": "ff. [62]",
+      "sides": 124
+     },
+     {
+      "sn": 807828,
+      "year": 1505,
+      "pag": "pp. 142 (=140) col. 172 pp. [68]",
+      "sides": 294
+     },
+     {
+      "sn": 671474,
+      "year": 1504,
+      "pag": "ff. [10]",
+      "sides": 20
+     },
+     {
+      "sn": 810862,
+      "year": 1504,
+      "pag": "ff. 12 [16] 273 [1]",
+      "sides": 604
+     }
+    ]
+   },
+   {
+    "book_id": "6a4a5a470673e7922c995464",
+    "n": 20,
+    "judge_sn": 669144,
+    "picked": null,
+    "why": "no_count",
+    "cands": [
+     {
+      "sn": 669144,
+      "year": 1507,
+      "pag": "ff. [8]  ",
+      "sides": 16
+     },
+     {
+      "sn": 743536,
+      "year": 1507,
+      "pag": null,
+      "sides": null
+     },
+     {
+      "sn": 666884,
+      "year": 1508,
+      "pag": "ff. [9]  ",
+      "sides": 18
+     },
+     {
+      "sn": 669145,
+      "year": 1508,
+      "pag": "ff. [7]  ",
+      "sides": 14
+     },
+     {
+      "sn": 2212893,
+      "year": 1508,
+      "pag": "ff. [9]",
+      "sides": 18
+     }
+    ]
+   },
+   {
+    "book_id": "69c646465dec4c2fa41d36ac",
+    "n": 150,
+    "judge_sn": null,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2062633,
+      "year": 1640,
+      "pag": "pp. 146",
+      "sides": 146
+     },
+     {
+      "sn": 2049627,
+      "year": 1640,
+      "pag": "pp. 146",
+      "sides": 146
+     }
+    ]
+   },
+   {
+    "book_id": "6a4e14a9c11ae2afdb8416ca",
+    "n": 36,
+    "judge_sn": null,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 613543,
+      "year": 1557,
+      "pag": "ff. [16]  ",
+      "sides": 32
+     },
+     {
+      "sn": 608932,
+      "year": 1557,
+      "pag": "ff. [16]  ",
+      "sides": 32
+     },
+     {
+      "sn": 816808,
+      "year": 1557,
+      "pag": "ff. [30]",
+      "sides": 60
+     }
+    ]
+   },
+   {
+    "book_id": "6a50f0b8c39423579e0ce2fc",
+    "n": 32,
+    "judge_sn": 2704252,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2630478,
+      "year": 1672,
+      "pag": "ff. [16]",
+      "sides": 32
+     },
+     {
+      "sn": 2704252,
+      "year": 1672,
+      "pag": "ff. [16]",
+      "sides": 32
+     },
+     {
+      "sn": 2696411,
+      "year": 1671,
+      "pag": "ff. [16]",
+      "sides": 32
+     },
+     {
+      "sn": 2673486,
+      "year": 1672,
+      "pag": "ff. [16]",
+      "sides": 32
+     },
+     {
+      "sn": 2619604,
+      "year": 1671,
+      "pag": "ff. [4]",
+      "sides": 8
+     }
+    ]
+   },
+   {
+    "book_id": "695203a5ab34727b1f041c53",
+    "n": 882,
+    "judge_sn": null,
+    "picked": null,
+    "why": "no_count",
+    "cands": [
+     {
+      "sn": 2566621,
+      "year": 1678,
+      "pag": "pp. [12] 863 [8]",
+      "sides": 883
+     },
+     {
+      "sn": 2582114,
+      "year": 1678,
+      "pag": "pp. [12] 863 [8]",
+      "sides": 883
+     },
+     {
+      "sn": 1557425,
+      "year": 1678,
+      "pag": null,
+      "sides": null
+     }
+    ]
+   },
+   {
+    "book_id": "6a26bb34d0703667a50f6dd2",
+    "n": 336,
+    "judge_sn": 679557,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 679557,
+      "year": 1536,
+      "pag": "pp. 304 [24]",
+      "sides": 328
+     },
+     {
+      "sn": 209941,
+      "year": 1536,
+      "pag": "ff. 115",
+      "sides": 230
+     },
+     {
+      "sn": 147129,
+      "year": 1536,
+      "pag": "pp. 303 [25]",
+      "sides": 328
+     },
+     {
+      "sn": 185638,
+      "year": 1536,
+      "pag": "ff. 115",
+      "sides": 230
+     },
+     {
+      "sn": 209940,
+      "year": 1536,
+      "pag": "ff. 115",
+      "sides": 230
+     }
+    ]
+   },
+   {
+    "book_id": "6adf3f0abf12d2ef205850c5",
+    "n": 7,
+    "judge_sn": 3055040,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 3055035,
+      "year": 1649,
+      "pag": "pp. [2], 5, [1]",
+      "sides": 8
+     },
+     {
+      "sn": 3055040,
+      "year": 1649,
+      "pag": "pp. [2], 5, [1]",
+      "sides": 8
+     },
+     {
+      "sn": 3055944,
+      "year": 1649,
+      "pag": "pp. [2], 5, [1]",
+      "sides": 8
+     },
+     {
+      "sn": 3056229,
+      "year": 1648,
+      "pag": "pp. [2], 5, [1]",
+      "sides": 8
+     }
+    ]
+   },
+   {
+    "book_id": "6a4ee0e1d5c834174f815d99",
+    "n": 8,
+    "judge_sn": 2118927,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2066807,
+      "year": 1608,
+      "pag": "ff. [4]",
+      "sides": 8
+     },
+     {
+      "sn": 2118927,
+      "year": 1608,
+      "pag": "ff. [4]",
+      "sides": 8
+     }
+    ]
+   },
+   {
+    "book_id": "6a425d01dfbbb4d07aa60abf",
+    "n": 85,
+    "judge_sn": 2573941,
+    "picked": null,
+    "why": "none_fit",
+    "cands": [
+     {
+      "sn": 2573941,
+      "year": 1667,
+      "pag": "pp. [4] 64",
+      "sides": 68
+     },
+     {
+      "sn": 2586794,
+      "year": 1667,
+      "pag": "pp. [4] 64",
+      "sides": 68
+     },
+     {
+      "sn": 2649616,
+      "year": 1667,
+      "pag": "pp. [4] 64",
+      "sides": 68
+     },
+     {
+      "sn": 2626501,
+      "year": 1667,
+      "pag": "pp. [2] 64",
+      "sides": 66
+     },
+     {
+      "sn": 2640192,
+      "year": 1667,
+      "pag": "ff. [10]",
+      "sides": 20
+     }
+    ]
+   },
+   {
+    "book_id": "6a196ca99de7420f24fb09d8",
+    "n": 288,
+    "judge_sn": null,
+    "picked": null,
+    "why": "none_fit",
+    "cands": [
+     {
+      "sn": 256411,
+      "year": 1650,
+      "pag": "pp. [24] 549 [103]",
+      "sides": 676
+     }
+    ]
+   },
+   {
+    "book_id": "6a9063ab35fb94ebaecbca31",
+    "n": 80,
+    "judge_sn": 241239,
+    "picked": null,
+    "why": "no_count",
+    "cands": [
+     {
+      "sn": 241239,
+      "year": 1541,
+      "pag": null,
+      "sides": null
+     },
+     {
+      "sn": 654769,
+      "year": 1541,
+      "pag": null,
+      "sides": null
+     },
+     {
+      "sn": 199395,
+      "year": 1541,
+      "pag": "ff. 244",
+      "sides": 488
+     },
+     {
+      "sn": 199396,
+      "year": 1541,
+      "pag": "ff. 244",
+      "sides": 488
+     },
+     {
+      "sn": 665667,
+      "year": 1541,
+      "pag": "ff. 418",
+      "sides": 836
+     }
+    ]
+   },
+   {
+    "book_id": "6a42a85b831988adcb7760e7",
+    "n": 16,
+    "judge_sn": null,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2618543,
+      "year": 1668,
+      "pag": "ff. [8]",
+      "sides": 16
+     },
+     {
+      "sn": 2706472,
+      "year": 1668,
+      "pag": "ff. [8]",
+      "sides": 16
+     },
+     {
+      "sn": 2551065,
+      "year": 1668,
+      "pag": "ff. [8]",
+      "sides": 16
+     },
+     {
+      "sn": 2633899,
+      "year": 1669,
+      "pag": "ff. [14]",
+      "sides": 28
+     },
+     {
+      "sn": 2686676,
+      "year": 1669,
+      "pag": "ff. [14]",
+      "sides": 28
+     }
+    ]
+   },
+   {
+    "book_id": "6a941297e57f7f0dad73f69f",
+    "n": 230,
+    "judge_sn": null,
+    "picked": null,
+    "why": "no_count",
+    "cands": [
+     {
+      "sn": 1020616,
+      "year": 1645,
+      "pag": null,
+      "sides": null
+     },
+     {
+      "sn": 6036734,
+      "year": 1645,
+      "pag": "pp. [ ] 152",
+      "sides": 152
+     },
+     {
+      "sn": 6035952,
+      "year": 1645,
+      "pag": "pp. [24] 209 [3]",
+      "sides": 236
+     },
+     {
+      "sn": 6035582,
+      "year": 1644,
+      "pag": "pp. [ ] 210",
+      "sides": 210
+     }
+    ]
+   },
+   {
+    "book_id": "6a26bab861b3857ed05b0b7b",
+    "n": 28,
+    "judge_sn": null,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 685525,
+      "year": 1529,
+      "pag": "ff. [6]",
+      "sides": 12
+     },
+     {
+      "sn": 685526,
+      "year": 1529,
+      "pag": "ff. [8]",
+      "sides": 16
+     },
+     {
+      "sn": 685528,
+      "year": 1529,
+      "pag": "ff. [6]",
+      "sides": 12
+     },
+     {
+      "sn": 685529,
+      "year": 1530,
+      "pag": "ff. [6]",
+      "sides": 12
+     },
+     {
+      "sn": 685530,
+      "year": 1530,
+      "pag": "ff. [6]  ",
+      "sides": 12
+     }
+    ]
+   },
+   {
+    "book_id": "6a4e0c86755fb8b765ca824c",
+    "n": 36,
+    "judge_sn": null,
+    "picked": null,
+    "why": "no_count",
+    "cands": [
+     {
+      "sn": 616008,
+      "year": 1553,
+      "pag": "ff. [8]  ",
+      "sides": 16
+     },
+     {
+      "sn": 2216810,
+      "year": 1553,
+      "pag": "ff. [8]",
+      "sides": 16
+     },
+     {
+      "sn": 504744,
+      "year": 1552,
+      "pag": "pp. [616]",
+      "sides": 616
+     },
+     {
+      "sn": 628966,
+      "year": 1553,
+      "pag": "pp. [24] 126 [2] ",
+      "sides": 152
+     },
+     {
+      "sn": 428216,
+      "year": 1553,
+      "pag": null,
+      "sides": null
+     }
+    ]
+   },
+   {
+    "book_id": "69b51e65768235dc65992a36",
+    "n": 38,
+    "judge_sn": null,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2514152,
+      "year": 1647,
+      "pag": "ff. [18]",
+      "sides": 36
+     },
+     {
+      "sn": 2011780,
+      "year": 1647,
+      "pag": "ff. [16]",
+      "sides": 32
+     }
+    ]
+   },
+   {
+    "book_id": "6a42bcef97284560a2b05c72",
+    "n": 55,
+    "judge_sn": 3003663,
+    "picked": null,
+    "why": "no_count",
+    "cands": [
+     {
+      "sn": 1119938,
+      "year": 1609,
+      "pag": null,
+      "sides": null
+     },
+     {
+      "sn": 1119939,
+      "year": 1609,
+      "pag": null,
+      "sides": null
+     },
+     {
+      "sn": 3003663,
+      "year": 1609,
+      "pag": "pp. 40, [8]",
+      "sides": 48
+     },
+     {
+      "sn": 1119946,
+      "year": 1610,
+      "pag": null,
+      "sides": null
+     },
+     {
+      "sn": 3003662,
+      "year": 1609,
+      "pag": "pp. 44",
+      "sides": 44
+     }
+    ]
+   },
+   {
+    "book_id": "6a4b56f5619ab78551a731ec",
+    "n": 16,
+    "judge_sn": 2642973,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2642973,
+      "year": 1689,
+      "pag": "ff. [8]",
+      "sides": 16
+     },
+     {
+      "sn": 2587637,
+      "year": 1689,
+      "pag": "ff. [8]",
+      "sides": 16
+     },
+     {
+      "sn": 2631846,
+      "year": 1689,
+      "pag": "ff. [8]",
+      "sides": 16
+     },
+     {
+      "sn": 2537560,
+      "year": 1688,
+      "pag": "ff. [8]",
+      "sides": 16
+     },
+     {
+      "sn": 2653244,
+      "year": 1688,
+      "pag": "ff. [8]",
+      "sides": 16
+     }
+    ]
+   },
+   {
+    "book_id": "6a4bffd54f392afd49e42edb",
+    "n": 20,
+    "judge_sn": 2695239,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2695239,
+      "year": 1685,
+      "pag": "ff. [10]",
+      "sides": 20
+     },
+     {
+      "sn": 2556090,
+      "year": 1685,
+      "pag": "ff. [10]",
+      "sides": 20
+     }
+    ]
+   },
+   {
+    "book_id": "6ac510234ba7223afe0480f7",
+    "n": 500,
+    "judge_sn": 654357,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 654357,
+      "year": 1580,
+      "pag": "ff. [20] 227",
+      "sides": 494
+     },
+     {
+      "sn": 654358,
+      "year": 1580,
+      "pag": "ff. [20] 227",
+      "sides": 494
+     },
+     {
+      "sn": 643068,
+      "year": 1580,
+      "pag": "ff. [34]",
+      "sides": 68
+     }
+    ]
+   },
+   {
+    "book_id": "6a0b2c18620b66ad8f2343fb",
+    "n": 243,
+    "judge_sn": null,
+    "picked": null,
+    "why": "none_fit",
+    "cands": [
+     {
+      "sn": 812222,
+      "year": 1568,
+      "pag": "pp. 195 [12]",
+      "sides": 207
+     },
+     {
+      "sn": 812221,
+      "year": 1568,
+      "pag": "pp. 195 [12]",
+      "sides": 207
+     },
+     {
+      "sn": 812217,
+      "year": 1569,
+      "pag": "pp. 195 [13]",
+      "sides": 208
+     },
+     {
+      "sn": 812223,
+      "year": 1569,
+      "pag": "pp. 195 [13]",
+      "sides": 208
+     }
+    ]
+   },
+   {
+    "book_id": "6ac512504ba7223afe05b7fd",
+    "n": 16,
+    "judge_sn": null,
+    "picked": null,
+    "why": "no_count",
+    "cands": [
+     {
+      "sn": 637359,
+      "year": 1520,
+      "pag": "ff. [8]  ",
+      "sides": 16
+     },
+     {
+      "sn": 637407,
+      "year": 1520,
+      "pag": null,
+      "sides": null
+     }
+    ]
+   },
+   {
+    "book_id": "69dbca671040d1d5e20abef9",
+    "n": 85,
+    "judge_sn": null,
+    "picked": 745910,
+    "why": "one_fits",
+    "cands": [
+     {
+      "sn": 745909,
+      "year": 1473,
+      "pag": "ff. [48]",
+      "sides": 96
+     },
+     {
+      "sn": 745908,
+      "year": 1473,
+      "pag": "ff. [80]",
+      "sides": 160
+     },
+     {
+      "sn": 745910,
+      "year": 1474,
+      "pag": "ff. [36]",
+      "sides": 72
+     }
+    ]
+   },
+   {
+    "book_id": "6a4a60043f0b4659d1bc3256",
+    "n": 12,
+    "judge_sn": 2534405,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2142954,
+      "year": 1615,
+      "pag": "ff. [4]",
+      "sides": 8
+     },
+     {
+      "sn": 2534405,
+      "year": 1615,
+      "pag": "ff. [4]",
+      "sides": 8
+     }
+    ]
+   },
+   {
+    "book_id": "6ac4fe114ba7223afef82f00",
+    "n": 215,
+    "judge_sn": 645385,
+    "picked": null,
+    "why": "no_count",
+    "cands": [
+     {
+      "sn": 645385,
+      "year": 1521,
+      "pag": null,
+      "sides": null
+     },
+     {
+      "sn": 645386,
+      "year": 1521,
+      "pag": null,
+      "sides": null
+     },
+     {
+      "sn": 650320,
+      "year": 1521,
+      "pag": null,
+      "sides": null
+     },
+     {
+      "sn": 650319,
+      "year": 1520,
+      "pag": null,
+      "sides": null
+     },
+     {
+      "sn": 637404,
+      "year": 1521,
+      "pag": null,
+      "sides": null
+     }
+    ]
+   },
+   {
+    "book_id": "6a085a9949638a50931c9c45",
+    "n": 420,
+    "judge_sn": 819499,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 819499,
+      "year": 1541,
+      "pag": "ff. [5] 195",
+      "sides": 400
+     },
+     {
+      "sn": 819501,
+      "year": 1541,
+      "pag": "ff. [5] 195",
+      "sides": 400
+     },
+     {
+      "sn": 819500,
+      "year": 1541,
+      "pag": "ff. [13] CXCV",
+      "sides": 416
+     }
+    ]
+   },
+   {
+    "book_id": "6a4930c31bbf4176e1e9017c",
+    "n": 94,
+    "judge_sn": null,
+    "picked": null,
+    "why": "no_count",
+    "cands": [
+     {
+      "sn": 182628,
+      "year": 1505,
+      "pag": "ff. [54]",
+      "sides": 108
+     },
+     {
+      "sn": 182627,
+      "year": 1505,
+      "pag": null,
+      "sides": null
+     }
+    ]
+   },
+   {
+    "book_id": "6ac5088a4ba7223afefe7988",
+    "n": 164,
+    "judge_sn": null,
+    "picked": null,
+    "why": "none_fit",
+    "cands": [
+     {
+      "sn": 670562,
+      "year": 1590,
+      "pag": "pp. [12] 131",
+      "sides": 143
+     },
+     {
+      "sn": 670561,
+      "year": 1590,
+      "pag": "pp. [12] 131",
+      "sides": 143
+     }
+    ]
+   },
+   {
+    "book_id": "6a9059137f6818cc17cd7ea9",
+    "n": 196,
+    "judge_sn": null,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 663272,
+      "year": 1578,
+      "pag": "pp. [12] 156 [24]",
+      "sides": 192
+     },
+     {
+      "sn": 663279,
+      "year": 1578,
+      "pag": "pp. [12] 156 (=158) [24] ",
+      "sides": 194
+     }
+    ]
+   },
+   {
+    "book_id": "6a4b7f2dc0fa233644e300d2",
+    "n": 24,
+    "judge_sn": 2686262,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 2686262,
+      "year": 1693,
+      "pag": "ff. [10]",
+      "sides": 20
+     },
+     {
+      "sn": 2574022,
+      "year": 1693,
+      "pag": "ff. [10]",
+      "sides": 20
+     },
+     {
+      "sn": 2691255,
+      "year": 1693,
+      "pag": "ff. [10]",
+      "sides": 20
+     },
+     {
+      "sn": 2544824,
+      "year": 1693,
+      "pag": "ff. [12] [8]",
+      "sides": 40
+     },
+     {
+      "sn": 2606518,
+      "year": 1694,
+      "pag": "ff. [16]",
+      "sides": 32
+     }
+    ]
+   },
+   {
+    "book_id": "6ac4fece4ba7223afef8ac8d",
+    "n": 500,
+    "judge_sn": 661546,
+    "picked": null,
+    "why": "none_fit",
+    "cands": [
+     {
+      "sn": 661545,
+      "year": 1528,
+      "pag": "ff. [10] clxxj [3]",
+      "sides": 26
+     },
+     {
+      "sn": 661546,
+      "year": 1528,
+      "pag": "ff. [8] CCXXXIIII [4]",
+      "sides": 24
+     },
+     {
+      "sn": 661547,
+      "year": 1528,
+      "pag": "ff. [8] CCXXXIIII [4]",
+      "sides": 24
+     },
+     {
+      "sn": 661548,
+      "year": 1528,
+      "pag": "ff. [10] CCLXV [7]",
+      "sides": 564
+     }
+    ]
+   },
+   {
+    "book_id": "6ac508214ba7223afefe2c5a",
+    "n": 156,
+    "judge_sn": 848335,
+    "picked": null,
+    "why": "several_fit",
+    "cands": [
+     {
+      "sn": 848335,
+      "year": 1563,
+      "pag": "ff. [10] 63 [1]",
+      "sides": 148
+     },
+     {
+      "sn": 848334,
+      "year": 1563,
+      "pag": "ff. [10] 63 [1]",
+      "sides": 148
+     }
+    ]
+   },
+   {
+    "book_id": "6ac504074ba7223afefb8fa2",
+    "n": 430,
+    "judge_sn": 20281,
+    "picked": null,
+    "why": "no_count",
+    "cands": [
+     {
+      "sn": 2815826,
+      "year": 1589,
+      "pag": null,
+      "sides": null
+     },
+     {
+      "sn": 62539,
+      "year": 1589,
+      "pag": "ff. 32",
+      "sides": 64
+     },
+     {
+      "sn": 20281,
+      "year": 1589,
+      "pag": "pp. 184 (=384) [32]",
+      "sides": 416
+     },
+     {
+      "sn": 62536,
+      "year": 1589,
+      "pag": "ff. [6] 286 [14]",
+      "sides": 612
+     },
+     {
+      "sn": 63607,
+      "year": 1589,
+      "pag": "pp. 184 (=384) [32]",
+      "sides": 416
+     }
+    ]
+   },
+   {
+    "book_id": "6ac5094f4ba7223afeff2d99",
+    "n": 210,
+    "judge_sn": null,
+    "picked": null,
+    "why": "no_count",
+    "cands": [
+     {
+      "sn": 450096,
+      "year": 1560,
+      "pag": null,
+      "sides": null
+     },
+     {
+      "sn": 804053,
+      "year": 1560,
+      "pag": "ff. [104]",
+      "sides": 208
+     },
+     {
+      "sn": 804054,
+      "year": 1560,
+      "pag": "pp. [18] 382",
+      "sides": 400
+     },
+     {
+      "sn": 452231,
+      "year": 1560,
+      "pag": null,
+      "sides": null
+     },
+     {
+      "sn": 863650,
+      "year": 1561,
+      "pag": "ff. [10] 159 [1]",
+      "sides": 340
+     }
+    ]
+   },
+   {
+    "book_id": "69dbc9ec1040d1d5e20a7d5f",
+    "n": 25,
+    "judge_sn": 744765,
+    "picked": null,
+    "why": "no_count",
+    "cands": [
+     {
+      "sn": 744770,
+      "year": 1498,
+      "pag": "ff. 10",
+      "sides": 20
+     },
+     {
+      "sn": 744771,
+      "year": 1498,
+      "pag": null,
+      "sides": null
+     },
+     {
+      "sn": 744766,
+      "year": 1497,
+      "pag": null,
+      "sides": null
+     },
+     {
+      "sn": 744765,
+      "year": 1497,
+      "pag": "ff. 10",
+      "sides": 20
+     },
+     {
+      "sn": 744769,
+      "year": 1497,
+      "pag": "ff. 8",
+      "sides": 16
+     }
+    ]
+   },
+   {
+    "book_id": "6a42ad2e5207af7c42f4e8a9",
+    "n": 43,
+    "judge_sn": null,
+    "picked": 2057224,
+    "why": "one_fits",
+    "cands": [
+     {
+      "sn": 2532663,
+      "year": 1619,
+      "pag": "ff. [12]",
+      "sides": 24
+     },
+     {
+      "sn": 2057224,
+      "year": 1619,
+      "pag": "ff. [14]",
+      "sides": 28
+     },
+     {
+      "sn": 2057032,
+      "year": 1619,
+      "pag": "pp. 36, [28], 87",
+      "sides": 151
+     },
+     {
+      "sn": 4041372,
+      "year": 1619,
+      "pag": "ff. [4]",
+      "sides": 8
+     },
+     {
+      "sn": 2109378,
+      "year": 1619,
+      "pag": "ff. [12]",
+      "sides": 24
+     }
+    ]
+   }
+  ]
+ },
+ "step4": {
+  "real": [
+   {
+    "book_id": "6ac50cb94ba7223afe01a9d5",
+    "sn": 608576,
+    "imprint": "[Zürich, Christoph Froschauer (I), 1528]",
+    "cls": "whole_bracket",
+    "pass": true,
+    "fail": [],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 12,
+    "pag": "ff. [6]  "
+   },
+   {
+    "book_id": "6ac4ffbb4ba7223afef911de",
+    "sn": 10420,
+    "imprint": "s.l. (France), s.n., 1599",
+    "cls": "sl_sn",
+    "pass": true,
+    "fail": [],
+    "ic": {
+     "year": "agrees",
+     "year_text": "M. D. XCIX",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 749,
+    "pag": "pp. [16] 723 [1]"
+   },
+   {
+    "book_id": "6a26c10e0e247ebad6df32af",
+    "sn": 2070159,
+    "imprint": "s.l. (Germany), s.n., 1619",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "im Jahr/ 1619.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 28,
+    "pag": "ff. [11]"
+   },
+   {
+    "book_id": "6ac4fe3a4ba7223afef83788",
+    "sn": 640729,
+    "imprint": "[Zürich, Hans Hager, 1526]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 12,
+    "pag": "ff. [6]"
+   },
+   {
+    "book_id": "6a267ec86c1f37c9c4f3cbed",
+    "sn": 2087047,
+    "imprint": "s.l. (Germany), s.n., 1632",
+    "cls": "sl_sn",
+    "pass": true,
+    "fail": [],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Gedruckt im Jahr nach Christi Jesu Geburt / M. DC. XXXII.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 8,
+    "pag": "ff. [4]"
+   },
+   {
+    "book_id": "6ac4fc6c4ba7223afef73e3a",
+    "sn": 691753,
+    "imprint": "[Zürich, Christoph Froschauer (I), 1527]",
+    "cls": "whole_bracket",
+    "pass": true,
+    "fail": [],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 93,
+    "pag": "ff. [44]  "
+   },
+   {
+    "book_id": "6a267ed76c1f37c9c4f3cc7d",
+    "sn": 2133977,
+    "imprint": "s.l. (Germany), s.n., 1621",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Gedruckt im Jahr 1621.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 8,
+    "pag": "ff. [4]"
+   },
+   {
+    "book_id": "6ac4f9f84ba7223afef6b902",
+    "sn": 678491,
+    "imprint": "[Basel, Pamphilus Gengenbach, 1523]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "2_page_prints_imprint_or_no_title_page",
+     "4_title"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "unknown",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 39,
+    "pag": "ff. [18]"
+   },
+   {
+    "book_id": "6ac512fe4ba7223afe060fb5",
+    "sn": 636675,
+    "imprint": "[Luzern, Thomas Murner, 1527]",
+    "cls": "whole_bracket",
+    "pass": true,
+    "fail": [],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 12,
+    "pag": "ff. [4]  "
+   },
+   {
+    "book_id": "6a425368343d756d34e35532",
+    "sn": 663463,
+    "imprint": "[Wittenberg, excudebant Johann Krafft (I) (heirs of), 1585]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "2_page_prints_imprint_or_no_title_page",
+     "6_count"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Anno M. D. LXXXV",
+     "title": "same",
+     "place": "agrees",
+     "printer": "agrees"
+    },
+    "n": 160,
+    "pag": null
+   },
+   {
+    "book_id": "6a267e946c1f37c9c4f3c86f",
+    "sn": 2073796,
+    "imprint": "s.l. (Germany), s.n., 1631",
+    "cls": "sl_sn",
+    "pass": true,
+    "fail": [],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Gedruckt im Jahr M. DC. XXXI.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 8,
+    "pag": "ff. [4]"
+   },
+   {
+    "book_id": "6a267b936c1f37c9c4f32987",
+    "sn": 613442,
+    "imprint": "[S.l. : s.n.], 1594.",
+    "cls": "sl_sn",
+    "pass": true,
+    "fail": [],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Anno M. D. XCIV.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 467,
+    "pag": "pp. [16] 440 [8] "
+   },
+   {
+    "book_id": "6a4a5b2c3f0b4659d1bc13b0",
+    "sn": 679190,
+    "imprint": "s.l. (Germany), s.n., 1595",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "3_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 22,
+    "pag": null
+   },
+   {
+    "book_id": "6a4d5c954e92e8691bc1a906",
+    "sn": 625823,
+    "imprint": "s.l. (Germany), s.n., 1508",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "2_page_prints_imprint_or_no_title_page",
+     "3_year",
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "unknown",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 28,
+    "pag": null
+   },
+   {
+    "book_id": "6a4d8d2e9af8d45d310d5e5e",
+    "sn": 668480,
+    "imprint": "[Augsburg, Simprecht Ruff, 1524]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 22,
+    "pag": "ff. [8]"
+   },
+   {
+    "book_id": "69dbc7bf1040d1d5e2093a53",
+    "sn": 742411,
+    "imprint": "[Augsburg, Johann Froschauer, about 1505]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 74,
+    "pag": "ff. [34]"
+   },
+   {
+    "book_id": "6a49140bae20621d947e4c13",
+    "sn": 2214838,
+    "imprint": "[Augsburg, Heinrich Steiner von Augsburg, 1529]",
+    "cls": "whole_bracket",
+    "pass": true,
+    "fail": [],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 22,
+    "pag": "ff. [12]"
+   },
+   {
+    "book_id": "6985ca74a480a17bd2c4c109",
+    "sn": 2528898,
+    "imprint": "[S.l.], s.n., 1622",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "ANNO 1622.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 121,
+    "pag": "pp. 99"
+   },
+   {
+    "book_id": "6a26c156aad44c98627bffdc",
+    "sn": 2031632,
+    "imprint": "s.l. (Germany), s.n., 1620",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Gedruckt im Jahr/ M. DC. XX.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 26,
+    "pag": "ff. [20]"
+   },
+   {
+    "book_id": "6a243d410f0e4f405e62fcd2",
+    "sn": 625662,
+    "imprint": "[Strasbourg, apud Johann Grüninger, 1509]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "2_page_prints_imprint_or_no_title_page"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "agrees",
+     "printer": "agrees"
+    },
+    "n": 78,
+    "pag": "ff. [32]"
+   },
+   {
+    "book_id": "6a42e82b06e6ead3ac53d15c",
+    "sn": 655514,
+    "imprint": "s.l. (Germany), s.n., 1588",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "6_count"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Anno Domini, MDLXXXVIII.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 48,
+    "pag": null
+   },
+   {
+    "book_id": "6a4ad54702f968641aca254c",
+    "sn": 2000591,
+    "imprint": "s.l. (Germany), s.n., 1603",
+    "cls": "sl_sn",
+    "pass": true,
+    "fail": [],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Anno, 1603.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 18,
+    "pag": "ff. [4]"
+   },
+   {
+    "book_id": "6a42b3155207af7c42f5a541",
+    "sn": 743443,
+    "imprint": "[Basel, Johann Amerbach, not after 1490]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 186,
+    "pag": "ff. 66"
+   },
+   {
+    "book_id": "6ac4fdac4ba7223afef7f294",
+    "sn": 702521,
+    "imprint": "[Zürich, Christoph Froschauer (I), 1557]",
+    "cls": "whole_bracket",
+    "pass": true,
+    "fail": [],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 116,
+    "pag": "ff. 55"
+   },
+   {
+    "book_id": "6ac50f3a4ba7223afe0347f6",
+    "sn": 621199,
+    "imprint": "[Freiburg im Breisgau, Johann Wörlin, 1526]",
+    "cls": "whole_bracket",
+    "pass": true,
+    "fail": [],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 92,
+    "pag": "ff. [43]"
+   },
+   {
+    "book_id": "6ac50af04ba7223afe006b71",
+    "sn": 671589,
+    "imprint": "[Zürich, by Christoph Froschauer (II), 1567]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 150,
+    "pag": "ff. [32]"
+   }
+  ],
+  "plain": [
+   {
+    "book_id": "6ac50cb94ba7223afe01a9d5",
+    "sn": 404765,
+    "imprint": "Zurich (=Antwerpen), Jacobus Mazochius [=Merten de Keyser], 1528",
+    "cls": "partial",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "3_year",
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 12,
+    "pag": "ff. [37] 391"
+   },
+   {
+    "book_id": "6ac4ffbb4ba7223afef911de",
+    "sn": 3186,
+    "imprint": "s.l. (France), s.n., 1598",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "3_year",
+     "4_title",
+     "5_not_only_in_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "differs",
+     "year_text": "M. D. XCIX",
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 749,
+    "pag": "pp. [16] 835 (=831) [1]"
+   },
+   {
+    "book_id": "6ac4ffbb4ba7223afef911de",
+    "sn": 4458,
+    "imprint": "s.l. (France), s.n., [1598]",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "3_year",
+     "4_title",
+     "5_not_only_in_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "differs",
+     "year_text": "M. D. XCIX",
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 749,
+    "pag": null
+   },
+   {
+    "book_id": "6ac4ffbb4ba7223afef911de",
+    "sn": 39876,
+    "imprint": "s.l. (France), T. A., [1599]",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "M. D. XCIX",
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 749,
+    "pag": "ff. [4]"
+   },
+   {
+    "book_id": "6ac4ffbb4ba7223afef911de",
+    "sn": 47760,
+    "imprint": "s.l. (France), s.n., 1598",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "3_year",
+     "4_title",
+     "5_not_only_in_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "differs",
+     "year_text": "M. D. XCIX",
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 749,
+    "pag": "pp. [16] 835 (=831) [1]"
+   },
+   {
+    "book_id": "6a26c10e0e247ebad6df32af",
+    "sn": 2030962,
+    "imprint": "s.l. (Germany), in Verlegung deß Paul Nagel, 1619",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "im Jahr/ 1619.",
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 28,
+    "pag": "ff. [32]"
+   },
+   {
+    "book_id": "6ac4fe3a4ba7223afef83788",
+    "sn": 636602,
+    "imprint": "[Ulm, Hans Gruner, 1526]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 12,
+    "pag": "ff. [6]"
+   },
+   {
+    "book_id": "6ac4fe3a4ba7223afef83788",
+    "sn": 636603,
+    "imprint": "[Augsburg, Philipp Ulhart (I), 1526]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 12,
+    "pag": "ff. [6]  "
+   },
+   {
+    "book_id": "6ac4fe3a4ba7223afef83788",
+    "sn": 636604,
+    "imprint": "[Augsburg, Philipp Ulhart (I), 1526]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 12,
+    "pag": "ff. [6]  "
+   },
+   {
+    "book_id": "6ac4fe3a4ba7223afef83788",
+    "sn": 636605,
+    "imprint": "[Strasbourg, Johann Knobloch (I), 1526]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 12,
+    "pag": "ff. [6]  "
+   },
+   {
+    "book_id": "6ac4fe3a4ba7223afef83788",
+    "sn": 701000,
+    "imprint": "[Zürich, Christoph Froschauer (I), 1526]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 12,
+    "pag": "ff. [19]  "
+   },
+   {
+    "book_id": "6a267ec86c1f37c9c4f3cbed",
+    "sn": 2034550,
+    "imprint": "s.l. (Germany), s.n., 1631",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "3_year",
+     "4_title",
+     "5_not_only_in_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "differs",
+     "year_text": "Gedruckt im Jahr nach Christi Jesu Geburt / M. DC. XXXII.",
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 8,
+    "pag": "ff. [10]"
+   },
+   {
+    "book_id": "6a267ec86c1f37c9c4f3cbed",
+    "sn": 2073985,
+    "imprint": "s.l. (Germany), Christianus Scholophilus, 1632",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Gedruckt im Jahr nach Christi Jesu Geburt / M. DC. XXXII.",
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 8,
+    "pag": "ff. [8]"
+   },
+   {
+    "book_id": "6a267ec86c1f37c9c4f3cbed",
+    "sn": 2086814,
+    "imprint": "s.l. (Germany), s.n., 1631",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "3_year",
+     "4_title"
+    ],
+    "ic": {
+     "year": "differs",
+     "year_text": "Gedruckt im Jahr nach Christi Jesu Geburt / M. DC. XXXII.",
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 8,
+    "pag": "ff. [4]"
+   },
+   {
+    "book_id": "6a267ec86c1f37c9c4f3cbed",
+    "sn": 2112851,
+    "imprint": "s.l. (Germany), s.n., 1631",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "3_year",
+     "4_title",
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "differs",
+     "year_text": "Gedruckt im Jahr nach Christi Jesu Geburt / M. DC. XXXII.",
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 8,
+    "pag": "ff. [4]"
+   },
+   {
+    "book_id": "6ac4fc6c4ba7223afef73e3a",
+    "sn": 616129,
+    "imprint": "[Zürich, Hans Hager, 1527]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 93,
+    "pag": "ff. [4]  "
+   },
+   {
+    "book_id": "6ac4fc6c4ba7223afef73e3a",
+    "sn": 669492,
+    "imprint": "Zürich, durch Christoph Froschauer (I), [1526]",
+    "cls": "partial",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 93,
+    "pag": "ff. [96]"
+   },
+   {
+    "book_id": "6a267ed76c1f37c9c4f3cc7d",
+    "sn": 2131973,
+    "imprint": "s.l. (Germany), Paul Math, 1621",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Gedruckt im Jahr 1621.",
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 8,
+    "pag": "ff. [159]"
+   },
+   {
+    "book_id": "6a267ed76c1f37c9c4f3cc7d",
+    "sn": 2133269,
+    "imprint": "Augsburg, bey Sara Mang, 1621",
+    "cls": "full",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Gedruckt im Jahr 1621.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 8,
+    "pag": "ff. [5]"
+   },
+   {
+    "book_id": "6a267ed76c1f37c9c4f3cc7d",
+    "sn": 2133978,
+    "imprint": "Nürnberg, Ludwig Lochner, 1621",
+    "cls": "full",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "5_not_only_in_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Gedruckt im Jahr 1621.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 8,
+    "pag": "pp. 15"
+   },
+   {
+    "book_id": "6a267ed76c1f37c9c4f3cc7d",
+    "sn": 2134836,
+    "imprint": "Augsburg, bey Sara Mang, 1621",
+    "cls": "full",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "5_not_only_in_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Gedruckt im Jahr 1621.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 8,
+    "pag": "pp. 24"
+   },
+   {
+    "book_id": "6ac4f9f84ba7223afef6b902",
+    "sn": 701273,
+    "imprint": "Basel, [Adam Petri], 1523",
+    "cls": "partial",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "2_page_prints_imprint_or_no_title_page",
+     "3_year",
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "unknown",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 39,
+    "pag": "ff. [72]"
+   },
+   {
+    "book_id": "6ac512fe4ba7223afe060fb5",
+    "sn": 612655,
+    "imprint": "[Luzern, Thomas Murner, 1528]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 12,
+    "pag": "ff. [10]  "
+   },
+   {
+    "book_id": "6a425368343d756d34e35532",
+    "sn": 664075,
+    "imprint": "Wittenberg, ex typographia Simon Gronenberg, 1585",
+    "cls": "full",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "2_page_prints_imprint_or_no_title_page",
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Anno M. D. LXXXV",
+     "title": "other",
+     "place": "agrees",
+     "printer": "differs"
+    },
+    "n": 160,
+    "pag": null
+   },
+   {
+    "book_id": "6a267e946c1f37c9c4f3c86f",
+    "sn": 2060649,
+    "imprint": "s.l. (Germany), prostat apud Levin Fischer, [1631]",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Gedruckt im Jahr M. DC. XXXI.",
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 8,
+    "pag": "pp. [2], 34"
+   },
+   {
+    "book_id": "6a267b936c1f37c9c4f32987",
+    "sn": 622815,
+    "imprint": "Herborn, excudebat Christoph Rab, 1594",
+    "cls": "full",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Anno M. D. XCIV.",
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 467,
+    "pag": "pp. 260 [22]"
+   },
+   {
+    "book_id": "6a4a5b2c3f0b4659d1bc13b0",
+    "sn": 680939,
+    "imprint": "Amberg, typis Michael Forster, 1595",
+    "cls": "full",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "3_year",
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 22,
+    "pag": "pp. [4] 37 "
+   },
+   {
+    "book_id": "6a4a5b2c3f0b4659d1bc13b0",
+    "sn": 689875,
+    "imprint": "[London], excudebat Gerardus Pessus, 1595",
+    "cls": "partial",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "3_year",
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 22,
+    "pag": "pp. [64] 155 [3] "
+   },
+   {
+    "book_id": "6a4d8d2e9af8d45d310d5e5e",
+    "sn": 610272,
+    "imprint": "[Augsburg, Heinrich von Augsburg Steiner], 1524",
+    "cls": "partial",
+    "pass": false,
+    "fail": [
+     "3_year",
+     "4_title"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 22,
+    "pag": "ff. [4]"
+   },
+   {
+    "book_id": "6a4d8d2e9af8d45d310d5e5e",
+    "sn": 668448,
+    "imprint": "[Hagenau, Johann Setzer, 1524]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 22,
+    "pag": null
+   },
+   {
+    "book_id": "6a4d8d2e9af8d45d310d5e5e",
+    "sn": 668449,
+    "imprint": "[Strasbourg, Johann Prüß (II), 1525]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 22,
+    "pag": null
+   },
+   {
+    "book_id": "69dbc7bf1040d1d5e2093a53",
+    "sn": 143083,
+    "imprint": "[Paris], Denis Roce, 1505",
+    "cls": "partial",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "3_year",
+     "5_not_only_in_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 74,
+    "pag": null
+   },
+   {
+    "book_id": "69dbc7bf1040d1d5e2093a53",
+    "sn": 662925,
+    "imprint": "[Augsburg, Johann Otmar, 1505]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 74,
+    "pag": "ff. [6]  "
+   },
+   {
+    "book_id": "69dbc7bf1040d1d5e2093a53",
+    "sn": 760061,
+    "imprint": "[Paris], for Denis Roce, [about 1505]",
+    "cls": "partial",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 74,
+    "pag": "ff. [1]"
+   },
+   {
+    "book_id": "69dbc7bf1040d1d5e2093a53",
+    "sn": 768011,
+    "imprint": "[Antwerpen], Govaert Bac, [about 1505]",
+    "cls": "partial",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 74,
+    "pag": "ff. [36]"
+   },
+   {
+    "book_id": "69dbc7bf1040d1d5e2093a53",
+    "sn": 768012,
+    "imprint": "[Antwerpen], Govaert Bac, [about 1505]",
+    "cls": "partial",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 74,
+    "pag": null
+   },
+   {
+    "book_id": "6a49140bae20621d947e4c13",
+    "sn": 673729,
+    "imprint": "[Augsburg, ex officina Alexander Weißenhorn (I), 1529]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "4_title"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 22,
+    "pag": "ff. [8]"
+   },
+   {
+    "book_id": "6a49140bae20621d947e4c13",
+    "sn": 685844,
+    "imprint": "[Augsburg, Heinrich von Augsburg Steiner, 1530]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "4_title",
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 22,
+    "pag": "ff. [12]"
+   },
+   {
+    "book_id": "6a49140bae20621d947e4c13",
+    "sn": 685868,
+    "imprint": "Augsburg, Philipp Ulhart (I), 1530",
+    "cls": "full",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "3_year",
+     "4_title",
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 22,
+    "pag": "ff. [8]"
+   },
+   {
+    "book_id": "6a49140bae20621d947e4c13",
+    "sn": 685870,
+    "imprint": "s.l. (Germany), s.n., 1530",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "3_year",
+     "4_title",
+     "5_not_only_in_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 22,
+    "pag": null
+   },
+   {
+    "book_id": "6a49140bae20621d947e4c13",
+    "sn": 2215710,
+    "imprint": "(Colophon, gedruckt zu Wien, durch Hieronymum Vietor, [1530])",
+    "cls": "partial",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "4_title",
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 22,
+    "pag": "ff. [8]"
+   },
+   {
+    "book_id": "6985ca74a480a17bd2c4c109",
+    "sn": 1508628,
+    "imprint": "s.l. (Northern Netherlands), s.n., 1622",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "ANNO 1622.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 121,
+    "pag": "pp. 76"
+   },
+   {
+    "book_id": "6985ca74a480a17bd2c4c109",
+    "sn": 2058401,
+    "imprint": "Berlin, Georg Runge, s.l. (Germany), Author Joachim Thuringus, 1622",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "4_title"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "ANNO 1622.",
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 121,
+    "pag": "pp. [116], [4]"
+   },
+   {
+    "book_id": "6a26c156aad44c98627bffdc",
+    "sn": 2031591,
+    "imprint": "Coburg, impensis Johann Matthäus Meyfart, s.l. (Germany), typis Ducalibus, per Andreas Forckel, 1620",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Gedruckt im Jahr/ M. DC. XX.",
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 26,
+    "pag": "pp. [8], 152"
+   },
+   {
+    "book_id": "6a26c156aad44c98627bffdc",
+    "sn": 2133904,
+    "imprint": "Güstrow, s.n., 1620",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Gedruckt im Jahr/ M. DC. XX.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 26,
+    "pag": "ff. [10]"
+   },
+   {
+    "book_id": "6a243d410f0e4f405e62fcd2",
+    "sn": 625663,
+    "imprint": "s.l. (Germany), s.n., 1510",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "2_page_prints_imprint_or_no_title_page",
+     "3_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "differs",
+     "printer": "differs"
+    },
+    "n": 78,
+    "pag": null
+   },
+   {
+    "book_id": "6a243d410f0e4f405e62fcd2",
+    "sn": 668942,
+    "imprint": "[Strasbourg, durch Johann Prüß (I), 1509]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "2_page_prints_imprint_or_no_title_page",
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "agrees",
+     "printer": "differs"
+    },
+    "n": 78,
+    "pag": "ff. [173]"
+   },
+   {
+    "book_id": "6a42e82b06e6ead3ac53d15c",
+    "sn": 677076,
+    "imprint": "s.l. (Germany), gedruckt durch Matthias von Rode, 1588",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Anno Domini, MDLXXXVIII.",
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 48,
+    "pag": null
+   },
+   {
+    "book_id": "6a4ad54702f968641aca254c",
+    "sn": 2078746,
+    "imprint": "Frankfurt am Main, in verlag des authoris Sebastian Brenner, s.l. (Germany), bey dem Brachfeldischer Buchladen, 1603",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Anno, 1603.",
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 18,
+    "pag": "pp. [8], 53, [4]"
+   },
+   {
+    "book_id": "6a42b3155207af7c42f5a541",
+    "sn": 743440,
+    "imprint": "[Köln, Ulrich Zel, about 1488]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 186,
+    "pag": "ff. [122]"
+   },
+   {
+    "book_id": "6a42b3155207af7c42f5a541",
+    "sn": 743441,
+    "imprint": "Augsburg, Anton Sorg,1489",
+    "cls": "full",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "3_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 186,
+    "pag": "ff. [114]"
+   },
+   {
+    "book_id": "6a42b3155207af7c42f5a541",
+    "sn": 743442,
+    "imprint": "Nürnberg, Friedrich Creussner, 11 May 1489",
+    "cls": "full",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "3_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 186,
+    "pag": "ff. 104"
+   },
+   {
+    "book_id": "6a42b3155207af7c42f5a541",
+    "sn": 743444,
+    "imprint": "Köln, Johann Landen, [about 1498]",
+    "cls": "partial",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 186,
+    "pag": "ff. 66"
+   },
+   {
+    "book_id": "6a42b3155207af7c42f5a541",
+    "sn": 743446,
+    "imprint": "Kirchheim in Elsass, [Marcus Reinhart, about 1491]",
+    "cls": "partial",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 186,
+    "pag": "ff. [234]"
+   },
+   {
+    "book_id": "6a42b3155207af7c42f5a541",
+    "sn": 744390,
+    "imprint": "[Basel, Michael Furter, about 1490]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 186,
+    "pag": "ff. 32"
+   },
+   {
+    "book_id": "6ac4fdac4ba7223afef7f294",
+    "sn": 671185,
+    "imprint": "[Augsburg, bey Hans Gegler], 1557",
+    "cls": "partial",
+    "pass": false,
+    "fail": [
+     "3_year",
+     "4_title",
+     "5_not_only_in_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 116,
+    "pag": "ff. 127 [1]  "
+   },
+   {
+    "book_id": "6ac4fdac4ba7223afef7f294",
+    "sn": 671227,
+    "imprint": "Tübingen, bey Ulrich Morhart, 1557",
+    "cls": "full",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "3_year",
+     "4_title",
+     "5_not_only_in_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 116,
+    "pag": "ff. lxxv  "
+   },
+   {
+    "book_id": "6ac4fdac4ba7223afef7f294",
+    "sn": 671228,
+    "imprint": "Pforzheim, bey Georg Rab (I), 1557",
+    "cls": "full",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "3_year",
+     "4_title",
+     "5_not_only_in_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 116,
+    "pag": "ff. cix (=107)"
+   },
+   {
+    "book_id": "6ac4fdac4ba7223afef7f294",
+    "sn": 683625,
+    "imprint": "Zürich, apud Andreas Geßner [et Rudolf Wyssenbach], 1557",
+    "cls": "partial",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "3_year",
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 116,
+    "pag": "pp. [32] 259 [61] "
+   },
+   {
+    "book_id": "6ac4fdac4ba7223afef7f294",
+    "sn": 701004,
+    "imprint": "Zürich, by Andreas Geßner, 1557",
+    "cls": "full",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "3_year",
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 116,
+    "pag": "pp. 270"
+   },
+   {
+    "book_id": "6ac50af04ba7223afe006b71",
+    "sn": 78245,
+    "imprint": "Zürich, Christoph Froschauer, 1567",
+    "cls": "full",
+    "pass": false,
+    "fail": [
+     "1_ustc_prints_imprint",
+     "3_year",
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 150,
+    "pag": "ff. [104]"
+   },
+   {
+    "book_id": "6ac50af04ba7223afe006b71",
+    "sn": 671586,
+    "imprint": "[Zürich, by Christoph Froschauer (II), 1564]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 150,
+    "pag": "ff. [32]"
+   },
+   {
+    "book_id": "6ac50af04ba7223afe006b71",
+    "sn": 671587,
+    "imprint": "[Zürich, by Christoph Froschauer (II), 1565]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 150,
+    "pag": "ff. [32]"
+   },
+   {
+    "book_id": "6ac50af04ba7223afe006b71",
+    "sn": 671588,
+    "imprint": "[Zürich, Christoph Froschauer (II), 1566]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 150,
+    "pag": "ff. [32]"
+   }
+  ],
+  "lookalike": [
+   {
+    "book_id": "6ac4ffbb4ba7223afef911de",
+    "sn": 64412,
+    "imprint": "s.l. (France), s.n., 1599",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "M. D. XCIX",
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 749,
+    "pag": null
+   },
+   {
+    "book_id": "6a26c10e0e247ebad6df32af",
+    "sn": 2057141,
+    "imprint": "s.l. (Germany), s.n., 1619",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "im Jahr/ 1619.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 28,
+    "pag": "ff. [11]"
+   },
+   {
+    "book_id": "6a26c10e0e247ebad6df32af",
+    "sn": 2083229,
+    "imprint": "s.l. (Germany), s.n., 1619",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "im Jahr/ 1619.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 28,
+    "pag": "ff. [11]"
+   },
+   {
+    "book_id": "6a267ec86c1f37c9c4f3cbed",
+    "sn": 2047952,
+    "imprint": "s.l. (Germany), s.n., 1632",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "4_title"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Gedruckt im Jahr nach Christi Jesu Geburt / M. DC. XXXII.",
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 8,
+    "pag": "pp. 8"
+   },
+   {
+    "book_id": "6a267ed76c1f37c9c4f3cc7d",
+    "sn": 2133976,
+    "imprint": "s.l. (Germany), s.n., 1621",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Gedruckt im Jahr 1621.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 8,
+    "pag": "ff. [4]"
+   },
+   {
+    "book_id": "6a267ed76c1f37c9c4f3cc7d",
+    "sn": 2138320,
+    "imprint": "s.l. (Germany), s.n., 1621",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Gedruckt im Jahr 1621.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 8,
+    "pag": "ff. [2]"
+   },
+   {
+    "book_id": "6ac512fe4ba7223afe060fb5",
+    "sn": 636547,
+    "imprint": "[Luzern, durch Thomas Murner, 1527]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 12,
+    "pag": null
+   },
+   {
+    "book_id": "6985ca74a480a17bd2c4c109",
+    "sn": 2006275,
+    "imprint": "s.l. (Germany), s.n., 1622",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "ANNO 1622.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 121,
+    "pag": "pp. 56"
+   },
+   {
+    "book_id": "6985ca74a480a17bd2c4c109",
+    "sn": 2032259,
+    "imprint": "s.l. (Germany), s.n., 1622",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "ANNO 1622.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 121,
+    "pag": "pp. 50 [=80]"
+   },
+   {
+    "book_id": "6985ca74a480a17bd2c4c109",
+    "sn": 2097332,
+    "imprint": "s.l. (Germany), s.n., 1622",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "ANNO 1622.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 121,
+    "pag": "pp. 75, [2]"
+   },
+   {
+    "book_id": "6985ca74a480a17bd2c4c109",
+    "sn": 2110300,
+    "imprint": "s.l. (Germany), s.n., 1622",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year",
+     "6_count"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "ANNO 1622.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 121,
+    "pag": "pp. 72"
+   },
+   {
+    "book_id": "6a26c156aad44c98627bffdc",
+    "sn": 2031648,
+    "imprint": "s.l. (Germany), s.n., 1620",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Gedruckt im Jahr/ M. DC. XX.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 26,
+    "pag": "ff. [11]"
+   },
+   {
+    "book_id": "6a26c156aad44c98627bffdc",
+    "sn": 2083753,
+    "imprint": "s.l. (Germany), s.n., 1620",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Gedruckt im Jahr/ M. DC. XX.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 26,
+    "pag": "ff. [9]"
+   },
+   {
+    "book_id": "6a26c156aad44c98627bffdc",
+    "sn": 2083880,
+    "imprint": "s.l. (Germany), s.n., 1620",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Gedruckt im Jahr/ M. DC. XX.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 26,
+    "pag": "ff. [12]"
+   },
+   {
+    "book_id": "6a26c156aad44c98627bffdc",
+    "sn": 2526985,
+    "imprint": "[S.l.], s.n., [c. 1620]",
+    "cls": "sl_sn",
+    "pass": false,
+    "fail": [
+     "5_not_only_in_year"
+    ],
+    "ic": {
+     "year": "agrees",
+     "year_text": "Gedruckt im Jahr/ M. DC. XX.",
+     "title": "same",
+     "place": "not_printed",
+     "printer": "not_printed"
+    },
+    "n": 26,
+    "pag": "ff. [8]"
+   },
+   {
+    "book_id": "6a243d410f0e4f405e62fcd2",
+    "sn": 659915,
+    "imprint": "[Strasbourg, Johann Grüninger, 1509]",
+    "cls": "whole_bracket",
+    "pass": false,
+    "fail": [
+     "2_page_prints_imprint_or_no_title_page",
+     "4_title",
+     "6_count"
+    ],
+    "ic": {
+     "year": "not_printed",
+     "year_text": null,
+     "title": "other",
+     "place": "agrees",
+     "printer": "agrees"
+    },
+    "n": 78,
+    "pag": "ff. [14]"
+   }
+  ]
+ },
+ "wrongYears": [
+  {
+   "source": "ocr",
+   "book_id": "6a4c52a4337431dba34fef3d",
+   "title": "De Natura Politices, sive, ut vulgo vocatur, Philosophiae Pr",
+   "stored": 1668,
+   "printed": 1679,
+   "printed_text": "M DC LXXIX",
+   "leaf": 1,
+   "sn": 2646940,
+   "ustc_year": 1668,
+   "verdict": "same_edition",
+   "imprint_read": "agrees/agrees"
+  },
+  {
+   "source": "ocr",
+   "book_id": "6a4eab0551c8b82b11e89c70",
+   "title": "Positiones legales disputationis VII. De procuratoribus et s",
+   "stored": 1593,
+   "printed": 1592,
+   "printed_text": "1592",
+   "leaf": 1,
+   "sn": 638772,
+   "ustc_year": 1593,
+   "verdict": "same_edition",
+   "imprint_read": "agrees/agrees"
+  },
+  {
+   "source": "ocr",
+   "book_id": "69b221d008069e96e843147d",
+   "title": "Institutionum Grammaticarum Libri Quatuor (Aldine Press)",
+   "stored": 1514,
+   "printed": 1507,
+   "printed_text": "M. D. VII",
+   "leaf": 18,
+   "sn": 840311,
+   "ustc_year": 1514,
+   "verdict": "same_edition",
+   "imprint_read": "agrees/not_on_page"
+  },
+  {
+   "source": "ocr",
+   "book_id": "6a517a3b7b27c8e8d57f2167",
+   "title": "Institutiones succincte in rite faciendam ex vera penitentia",
+   "stored": 1516,
+   "printed": 1517,
+   "printed_text": "M.D.XVII",
+   "leaf": 5,
+   "sn": 669128,
+   "ustc_year": 1517,
+   "verdict": "same_edition",
+   "imprint_read": "unconfirmed/unconfirmed"
+  },
+  {
+   "source": "ocr",
+   "book_id": "6a455cf789beae48d3af8f54",
+   "title": "Formula vivendi canonicorum",
+   "stored": 1496,
+   "printed": 1497,
+   "printed_text": "M.CCCC.xcvii",
+   "leaf": 33,
+   "sn": 436456,
+   "ustc_year": 1496,
+   "verdict": "same_edition",
+   "imprint_read": "agrees/not_on_page"
+  },
+  {
+   "source": "ocr",
+   "book_id": "6a26c3c4aad44c98627cb68c",
+   "title": "New vnd Alter SchreibCalender, mit den Aspecten deß Monds, v",
+   "stored": 1650,
+   "printed": 1651,
+   "printed_text": "M. DC. LI.",
+   "leaf": 5,
+   "sn": 2025930,
+   "ustc_year": 1650,
+   "verdict": "same_edition",
+   "imprint_read": "agrees/agrees"
+  },
+  {
+   "source": "ocr",
+   "book_id": "6a4a799bd1c07a59a751404e",
+   "title": "Hymnus natalitius de Christo servatore et immanvele nostro, ",
+   "stored": 1594,
+   "printed": 1593,
+   "printed_text": "M. D. XCIII",
+   "leaf": 5,
+   "sn": 662944,
+   "ustc_year": 1594,
+   "verdict": "same_edition",
+   "imprint_read": "agrees/agrees"
+  },
+  {
+   "source": "ocr",
+   "book_id": "6ac4fed94ba7223afef8afe8",
+   "title": "Auss Glareani Musick ein usszug : mit verwillung und hilff G",
+   "stored": 1559,
+   "printed": 1554,
+   "printed_text": "M. D. Liiij.",
+   "leaf": 161,
+   "sn": 614333,
+   "ustc_year": 1559,
+   "verdict": "other_edition",
+   "imprint_read": "agrees/agrees"
+  },
+  {
+   "source": "ocr",
+   "book_id": "6a26c37baad44c98627ca1c0",
+   "title": "New und Alter SchreibCalender mit den Aspecten deß Monds und",
+   "stored": 1654,
+   "printed": 1655,
+   "printed_text": "M. DC. LV.",
+   "leaf": 1,
+   "sn": 2547298,
+   "ustc_year": 1654,
+   "verdict": "same_edition",
+   "imprint_read": "agrees/agrees"
+  },
+  {
+   "source": "ocr",
+   "book_id": "6a084fc215c643eb1af45b1d",
+   "title": "M. Fabii Quintiliani Institutionum oratoriarum libri XII",
+   "stored": 1522,
+   "printed": 1521,
+   "printed_text": "M. D. XXI.",
+   "leaf": 475,
+   "sn": 851769,
+   "ustc_year": 1522,
+   "verdict": "other_edition",
+   "imprint_read": "agrees/differs"
+  },
+  {
+   "source": "ocr",
+   "book_id": "bb7bfc2d-b703-4c8e-8fdf-99040bf4db4b",
+   "title": "De Praestigiis Daemonum",
+   "stored": 1563,
+   "printed": 1568,
+   "printed_text": "1568",
+   "leaf": 5,
+   "sn": 606281,
+   "ustc_year": 1564,
+   "verdict": "other_edition",
+   "imprint_read": "agrees/agrees"
+  },
+  {
+   "source": "ocr",
+   "book_id": "6a4c60344f9f1be4c86c09df",
+   "title": "Ernesti Bensheim Philos. & Medicinae Doctoris Tractatus De H",
+   "stored": 1699,
+   "printed": 1689,
+   "printed_text": "ANNO M DC LXXXIX",
+   "leaf": 1,
+   "sn": 2552409,
+   "ustc_year": 1699,
+   "verdict": "same_edition",
+   "imprint_read": "agrees/agrees"
+  },
+  {
+   "source": "image",
+   "book_id": "6a50914c11d0aadb172014a8",
+   "title": "I. Preces. II. Grammaticalia quædam. III. Rhetorica brevis.",
+   "stored": 1616,
+   "printed": 1676,
+   "printed_text": "1676",
+   "leaf": 1,
+   "sn": 3007221,
+   "ustc_year": 1616,
+   "verdict": "same_edition"
+  }
+ ]
+}

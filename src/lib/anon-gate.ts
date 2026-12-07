@@ -17,6 +17,7 @@ import { auth } from '@/lib/auth';
 import { checkRateLimitShared, getClientIp } from '@/lib/rate-limit';
 import { getDb } from '@/lib/mongodb';
 import { anonymizeIp } from '@/lib/anonymize-ip';
+import { classifyHeaders, verdictFields } from '@/lib/analytics-ingest';
 import { clientCountry } from '@/lib/client-ip';
 import { isWarmPing } from '@/lib/warm-ping';
 
@@ -31,11 +32,16 @@ function logGateHit(request: Request, feature: string): void {
   try {
     const country = clientCountry(request.headers) || 'Unknown';
     const ip = anonymizeIp(getClientIp(request) || 'unknown');
+    // rateCapped: false, so a wall hit is not also counted against the event cap.
+    const classified = classifyHeaders(request.headers, { rateCapped: false });
     Promise.race([
       (async () => {
         const db = await getDb();
         await db.collection('analytics_events').insertOne({
           event: 'gate_hit', feature, country, ip,
+          // Class, signals and visit key, as on every analytics row (#850). These rows had
+          // none, so a crawler at the wall and a reader at the wall read the same.
+          ...(await verdictFields(request.headers, classified)),
           timestamp: new Date(), created_at: new Date(),
         });
       })(),

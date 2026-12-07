@@ -1,0 +1,38 @@
+{
+  "question": "prompt",
+  "issue": 1032,
+  "stage": "ocr",
+  "languages": [
+    "la"
+  ],
+  "baseline": "A",
+  "arms": [
+    "S",
+    "A",
+    "X",
+    "O"
+  ],
+  "arm_notes": {
+    "S": "the stored read (gemini-3 flash / 3.1 flash-lite batch, 2026-03/04)",
+    "A": "agy gemini-3.8-flash-low, glossed prompt (scripts/eval/glossed-layout-1005/candidate-ocr-prompt.md) alone",
+    "X": "agy, glossed prompt + the 2 checked Opus pages of this book (pp. 200, 797) before the rules, END OF EXAMPLES line",
+    "O": "Opus 5.5, glossed prompt, one page a call"
+  },
+  "batch": {
+    "pages_per_call": 1,
+    "tested": null,
+    "judge_arms_per_call": 4
+  },
+  "noise_floor": {
+    "repeat_kind": "repeat",
+    "from": "scripts/eval/route-judge-6740/results/agy-example-1032/stage1/key.json",
+    "note": "#1032 stage 1: the same judge prompt on the Speculum, 24 repeat rows (B,C re-judged against #1004), mean |diff| 4 errors a page, accept flips 5/24"
+  },
+  "feeds": "route",
+  "router_evidence": "none — no glossed sub-cell exists in rules.json (#1005); within-book prompt test",
+  "accept_rule": "main text and commentary present, no loop, invented + wrong numbers <= 9",
+  "waive": {
+    "R1": "within-book question by design (#1032 stage 2: examples made from two pages of THIS book, tested on 10 other pages of it)",
+    "R3": "the brief reuses #1004's judge unchanged (all arms in one call, blind, shuffled); flags spot-checked by eye, 3 per arm"
+  }
+}

@@ -61,6 +61,7 @@ import { generateDisplayVariants, displayKeyFor } from '../workers/lib/display-i
 import { getPageSource, isUsableImageUrl } from '../lib/page-image-url.mjs';
 import { repairIiifV3Size } from '../lib/iiif-utils.mjs';
 import { writeCronRun } from '../lib/cron-run.mjs';
+import { fetchMindingErara } from '../lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 const args = process.argv.slice(2);
 const getArg = (name) => args.find(a => a.startsWith(`--${name}=`))?.split('=')[1];
@@ -146,7 +147,7 @@ async function downloadFromR2(url) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 45_000);
   try {
-    const res = await fetch(url, { signal: controller.signal });
+    const res = await fetchMindingErara(url, { signal: controller.signal });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return Buffer.from(await res.arrayBuffer());
   } finally {

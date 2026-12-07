@@ -1,0 +1,12 @@
+[Unit]
+Description=pgBackRest verify, first Wednesday of the month, 04:10 UTC, on the replica (v3 #632)
+
+[Timer]
+# monthly, first Wednesday: each run reads the whole repository (~100 GB of bucket egress; 75 GB a month
+# are free at Scaleway, then EUR 0.01/GB, so weekly would cost ~EUR 3.6 a month more)
+OnCalendar=Wed *-*-01..07 04:10:00 UTC
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

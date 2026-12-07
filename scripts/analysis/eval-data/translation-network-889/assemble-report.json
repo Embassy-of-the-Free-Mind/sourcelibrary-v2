@@ -1,0 +1,41 @@
+{
+ "generated": "2026-11-24T19:12:54.875Z",
+ "edges": {
+  "title_check_added": 4996,
+  "hi": 10536,
+  "borderline": 23249,
+  "borderline_judged": 23249,
+  "borderline_accepted": 12588,
+  "used": 28120
+ },
+ "components": {
+  "components": 11322,
+  "rule": {
+   "earliest": 5045,
+   "statement": 1052,
+   "agy": 4289,
+   "composition": 936
+  },
+  "review_reason": {},
+  "versions": 12869
+ },
+ "filtered": {
+  "title_language": 722,
+  "same_title": 471,
+  "editions_same_title": 826,
+  "serial_annual": 89,
+  "statement_title_language": 168,
+  "editions_set_aside_title_language": 3728
+ },
+ "statement_only": {
+  "relations": 4139,
+  "target_only_statements_unplaced": 2389
+ },
+ "review_queue": 0,
+ "author_queue": 5,
+ "relations": {
+  "total": 17008,
+  "matched": 12869,
+  "statement_only": 4139
+ }
+}

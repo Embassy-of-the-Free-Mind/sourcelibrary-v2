@@ -37,6 +37,7 @@ import { MongoClient } from 'mongodb';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { purgeUrls } from '../lib/cloudflare-purge.mjs';
 
 const args = process.argv.slice(2);
 const flag = (n, d) => { const i = args.indexOf(`--${n}`); return i === -1 ? d : args[i + 1]; };
@@ -151,16 +152,10 @@ async function purge(bookId, imagePages, db) {
   // Hetzner's env has no CLOUDFLARE_ZONE_ID / CLOUDFLARE_API_TOKEN (checked 2026-10-08): revalidate-book
   // re-renders the book and purges its landing URLs; per-file purges are recorded as not done.
   if (!process.env.CLOUDFLARE_ZONE_ID || !process.env.CLOUDFLARE_API_TOKEN) { res.cf = ['skipped: no Cloudflare purge credentials on this box']; res.urls = urls.length; return res; }
-  for (let i = 0; i < urls.length; i += 30) {
-    try {
-      const r = await fetch(`https://api.cloudflare.com/client/v4/zones/${process.env.CLOUDFLARE_ZONE_ID}/purge_cache`, {
-        method: 'POST', headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ files: urls.slice(i, i + 30) }),
-      });
-      const j = await r.json().catch(() => ({}));
-      res.cf.push(j.success === true ? 'ok' : `fail ${JSON.stringify(j.errors || r.status).slice(0, 120)}`);
-    } catch (e) { res.cf.push('error ' + e.message); }
-  }
-  res.urls = urls.length;
+  // purgeUrls() also names the web-origin Worker's box copy of the /book URL (#904 item 8).
+  const p = await purgeUrls(urls);
+  res.cf = p.failed ? p.errors.map((e) => `fail ${e.slice(0, 120)}`) : ['ok'];
+  res.urls = p.requested;
   return res;
 }
 

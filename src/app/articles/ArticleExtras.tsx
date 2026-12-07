@@ -7,6 +7,7 @@ import HorizontalSlider from '@/components/HorizontalSlider';
 import BlogPostSchema from '@/components/seo/BlogPostSchema';
 import { BASE_URL } from '@/components/seo/schema-utils';
 import revisions from '@/generated/blog-revisions.json';
+import { rankRelated } from '@/lib/article-links';
 import ArticleBooks from './ArticleBooks';
 import { ArticleCard } from './BlogIndex';
 import { posts, listedPosts, LINKED_PAGES, type BlogPost } from './posts';
@@ -31,14 +32,9 @@ function isoDate(date: string) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-const newestFirst = (a: BlogPost, b: BlogPost) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0);
-
-// Same category first, newest first, then the newest from the others.
+// Most shared books first, then same category, then newest (src/lib/article-links.ts).
 function relatedTo(post: BlogPost): BlogPost[] {
-  const pool = [...listedPosts, ...LINKED_PAGES].filter((p) => p.slug !== post.slug).sort(newestFirst);
-  const same = pool.filter((p) => p.kind === post.kind);
-  const rest = pool.filter((p) => p.kind !== post.kind);
-  return [...same, ...rest].slice(0, RELATED_COUNT);
+  return rankRelated(post, [...listedPosts, ...LINKED_PAGES]).slice(0, RELATED_COUNT);
 }
 
 function useListedPost(): BlogPost | undefined {
@@ -84,7 +80,7 @@ export default function ArticleExtras() {
                 <h2 id="related-articles" className="font-serif text-3xl text-primary">
                   Related articles
                 </h2>
-                <p className="text-secondary font-body mt-2">More from the same category first, then the newest articles.</p>
+                <p className="text-secondary font-body mt-2">Articles that quote the same books come first, then the same category, then the newest.</p>
               </>
             }
             action={

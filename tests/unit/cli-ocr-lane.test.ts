@@ -10,7 +10,7 @@ import fs from 'fs';
 import path from 'path';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — plain-JS module
-import { spreadReason, byQueueOrder, CLI_MODEL_FOR, perCallFor, quotaFloor, isInterior, lastPageNumber, correctMode, FALLBACK, CORRECT_MODEL, parseAgyHome, claimLive, claimBook, releaseBookClaim, liveReaderBooks, bookShard, parseShard, firstReadSkip, manuscriptReason, byFirstReadOrder, firstReadLanguage, FIRST_READ_BOOKS, FIRST_READ_HOLDS, FIRST_READ_LANE, FIRST_READ_MODEL, FIRST_READ_CORRECT_LANE } from '../../scripts/batch/cli-ocr-lane.mjs';
+import { spreadReason, byQueueOrder, CLI_MODEL_FOR, perCallFor, quotaFloor, isInterior, lastPageNumber, correctMode, FALLBACK, CORRECT_MODEL, parseAgyHome, claimLive, claimBook, releaseBookClaim, liveReaderBooks, bookShard, parseShard, firstReadSkip, finishReadSkip, firstReadFrame, manuscriptReason, byFirstReadOrder, firstReadLanguage, FIRST_READ_BOOKS, FIRST_READ_HOLDS, FIRST_READ_LANE, FIRST_READ_MODEL, FIRST_READ_CORRECT_LANE } from '../../scripts/batch/cli-ocr-lane.mjs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — plain-JS module
 import { isApiOcrModel } from '../../scripts/lib/ocr-routing.mjs';
@@ -18,6 +18,7 @@ import { isApiOcrModel } from '../../scripts/lib/ocr-routing.mjs';
 // @ts-ignore — plain-JS module
 import { quotaBuckets, parseQuota, agyEnv, choosePool, LANE_RESERVES } from '../../scripts/lib/agy-pools.mjs';
 import os from 'os';
+import { AGY_BULK_DEFAULT, AGY_ROUTE } from '../../scripts/lib/agy-bulk-model.mjs';
 
 describe('spreadReason', () => {
   const cropped = [{ crop: { x: 0 } }, { cropped_photo: 'https://x/1.jpg' }];
@@ -271,9 +272,37 @@ describe('the first-read cohort (#7701)', () => {
     expect(manuscriptReason(held({ image_source: { provider: 'vatican' } }))).toMatch(/vatican/);
     expect(manuscriptReason(held({ title: 'Peshitta Gospels (Vat.sir.622)' }))).toMatch(/title/);
     expect(manuscriptReason(held({ title: 'Cod. Pal. germ. 329' }))).toMatch(/title/);
+    expect(manuscriptReason(held({ title: 'Logica (Aristotelis) minor et maior - BSB Clm 27741' }))).toMatch(/title/);
+    expect(manuscriptReason(held({ title: 'Clementis Alexandrini opera' }))).toBeNull();
     expect(manuscriptReason(held({ published: '1298' }))).toMatch(/before print/);
     expect(manuscriptReason(held())).toBeNull();
-    expect(firstReadSkip(held({ image_source: { provider: 'heidelberg' } }))).toBe('manuscript');
+    expect(firstReadSkip(held({ image_source: { provider: 'vatican' } }))).toBe('manuscript');
+  });
+  it('Heidelberg separates digitized prints from manuscripts by shelfmark, slug, and date (#1407)', () => {
+    const heid = (overrides: Record<string, unknown> = {}) => held({
+      language: 'Greek',
+      published: '1665',
+      title: 'Epicedia Beatis Manibus Sacra',
+      image_source: {
+        provider: 'heidelberg',
+        source_url: 'https://digi.ub.uni-heidelberg.de/diglit/iiif/schneuber1665b/manifest.json',
+      },
+      ...overrides,
+    });
+    // Digitized Heidelberg prints pass manuscriptReason and reach Greek 1600+ first-read
+    expect(manuscriptReason(heid())).toBeNull();
+    expect(firstReadSkip(heid(), { languages: ['grc'] })).toBeNull();
+    expect(manuscriptReason(heid({ title: 'Opera, griech.', published: '1496', image_source: { provider: 'heidelberg', source_url: 'https://digi.ub.uni-heidelberg.de/diglit/iiif/il00320000/manifest.json' } }))).toBeNull();
+    expect(manuscriptReason(heid({ language: 'Latin', published: '1724', title: 'Novus Thesaurus Antiquitatum Romanarum', image_source: { provider: 'heidelberg', source_url: 'https://digi.ub.uni-heidelberg.de/diglit/iiif/sallengre1724bd3/manifest.json' } }))).toBeNull();
+    // Heidelberg manuscripts, partner Hs. collections, and charters are still skipped
+    expect(manuscriptReason(heid({ title: 'Historiae (Cod. Pal. graec. 252)', published: 'Ende 9. Jh.', image_source: { provider: 'heidelberg', source_url: 'https://digi.ub.uni-heidelberg.de/diglit/iiif/cpgraec252/manifest.json' } }))).toMatch(/title|heidelberg/);
+    expect(manuscriptReason(heid({ title: 'Evangelia, griechisch (Heid. Hs. 1617)', published: '12./13. Jh.', image_source: { provider: 'heidelberg', source_url: 'https://digi.ub.uni-heidelberg.de/diglit/iiif/heidhs1617/manifest.json' } }))).toMatch(/title|heidelberg/);
+    expect(manuscriptReason(heid({ title: 'Unnamed Palatinus', published: '1550', image_source: { provider: 'heidelberg', source_url: 'https://digi.ub.uni-heidelberg.de/diglit/iiif/cpgraec47/manifest.json' } }))).toMatch(/heidelberg: cpgraec47/);
+    expect(manuscriptReason(heid({ title: 'Annales monasterii Schutterenses', published: '1542', image_source: { provider: 'heidelberg', source_url: 'https://digi.ub.uni-heidelberg.de/diglit/iiif/osaw_hs_weiss221_fol103-134/manifest.json' } }))).toMatch(/heidelberg: osaw_hs/);
+    expect(manuscriptReason(heid({ title: '[Urkunde] (Universitätsarchiv Heidelberg, XII,2 Nr. 96)', published: '1560 August 10', image_source: { provider: 'heidelberg', source_url: 'https://digi.ub.uni-heidelberg.de/diglit/iiif/uah_xii2_96/manifest.json' } }))).toMatch(/title|heidelberg/);
+    expect(manuscriptReason(heid({ title: 'Lorsch Annals', published: '1500', image_source: { provider: 'heidelberg', source_url: 'https://archivum-laureshamense-digital.de/view/cod1' } }))).toMatch(/archivum-laureshamense/);
+    expect(manuscriptReason(heid({ title: 'Kräuterbuch, deutsch', published: '15. Jh.', image_source: { provider: 'heidelberg', source_url: 'https://digi.ub.uni-heidelberg.de/diglit/iiif/mzstb_hs_i_525/manifest.json' } }))).toMatch(/heidelberg/);
+    expect(firstReadSkip(heid({ title: 'Historiae (Cod. Pal. graec. 252)', published: 'Ende 9. Jh.', image_source: { provider: 'heidelberg', source_url: 'https://digi.ub.uni-heidelberg.de/diglit/iiif/cpgraec252/manifest.json' } }))).toBe('manuscript');
   });
   it('an unsplit spread book is skipped; a split one is read', () => {
     expect(firstReadSkip(held({ needs_splitting: true }))).toMatch(/unsplit spread/);
@@ -288,6 +317,34 @@ describe('the first-read cohort (#7701)', () => {
     expect(firstReadLanguage(held({ language: 'Latin' }))).toBe('lat');
     expect(firstReadSkip(held({ language: 'English' }), { languages: ['lat', 'deu', 'fra'] })).toMatch(/language/);
     expect(firstReadSkip(held({ language: 'French' }), { languages: ['lat', 'deu', 'fra'] })).toBeNull();
+  });
+  it('Greek print is read from 1450 on (#1026 Option A, 2026-12-03): pre-1450 or undated Greek stays out', () => {
+    const grc = ['grc'];
+    expect(firstReadSkip(held({ language: 'Greek', published: '1742' }), { languages: grc })).toBeNull();
+    expect(firstReadSkip(held({ language: 'Greek', published: '1600' }), { languages: grc })).toBeNull();
+    expect(firstReadSkip(held({ language: 'Greek', published: '1599' }), { languages: grc })).toBeNull();
+    expect(firstReadSkip(held({ language: 'Greek', published: '1450' }), { languages: grc })).toBeNull();
+    expect(firstReadSkip(held({ language: 'Greek', published: '1449' }), { languages: grc })).toMatch(/manuscript|Greek before 1450/);
+    expect(firstReadSkip(held({ language: 'Greek', published: '' }), { languages: grc })).toMatch(/Greek with no year/);
+    expect(finishReadSkip(held({ language: 'Greek', published: '' }))).toMatch(/Greek with no year|translated/);
+    // other languages are untouched by the Greek rule
+    expect(firstReadSkip(held({ language: 'Latin', published: '1520' }))).toBeNull();
+  });
+  it('--shard=K/N on a run keeps only shard K, so two boxes reading one cohort never share a book (#70)', () => {
+    const rows = Array.from({ length: 60 }, (_, i) => held({ id: `6a${i.toString(16).padStart(22, '0')}`, language: i % 2 ? 'German' : 'French' }));
+    const all = firstReadFrame(rows, { languages: ['deu', 'fra'] });
+    const s0 = firstReadFrame(rows, { languages: ['deu', 'fra'], shard: { k: 0, n: 2 } });
+    const s1 = firstReadFrame(rows, { languages: ['deu', 'fra'], shard: { k: 1, n: 2 } });
+    expect(all).toHaveLength(60);
+    expect(s0.length).toBeGreaterThan(10);
+    expect(s1.length).toBeGreaterThan(10);
+    expect(s0.length + s1.length).toBe(60);
+    const ids0 = new Set(s0.map((b) => b.id));
+    expect(s1.filter((b) => ids0.has(b.id))).toEqual([]);
+    for (const b of s1) expect(bookShard(b.id, 2)).toBe(1);
+    // the other filters still hold inside a shard
+    expect(firstReadFrame(rows, { languages: ['lat'], shard: { k: 1, n: 2 } })).toEqual([]);
+    expect(firstReadFrame(rows, { shard: { k: 1, n: 2 }, skippedBooks: new Set(s1.map((b) => b.id)) })).toEqual([]);
   });
   it('no OCR first, then Latin and German, then priority, then the fewest pages read', () => {
     const books = [
@@ -308,7 +365,7 @@ describe('the first-read cohort (#7701)', () => {
     expect(body).not.toMatch(/updateOne|updateMany|insertOne/);
     expect(FIRST_READ_LANE).toBe('agy-first-read-7701');
     // every read is agy Flash-low (never flash-lite, Derek 2026-10-29); the second pass is the correction lane's call
-    expect(FIRST_READ_MODEL).toBe('gemini-3.8-flash-low');
+    expect(FIRST_READ_MODEL).toBe(AGY_BULK_DEFAULT);   // the agy bulk model (Hydrogen low since v3 #1472; moved by the #1599 swap)
     expect([...body.matchAll(/--model=\$\{(\w+)\}/g)].map((m) => m[1])).toEqual(['FIRST_READ_MODEL', 'FIRST_READ_MODEL']);
     expect(body).toContain('--correct-prompt=${TPL}');
     expect(body).toContain('--lane=${FIRST_READ_CORRECT_LANE}');
@@ -362,8 +419,8 @@ describe('Latin re-read (#7263)', () => {
   });
   it('the crontab audit reads a latin-first line as the Latin and German/French re-read', () => {
     const served = servedByCrontab('35 * * * * f=/root/sourcelibrary/scripts/batch/cli-ocr-lane.mjs; node $f latin-first --agy-home=/root/.agy-milo --max-pages=3000 --apply');
-    expect(served).toContainEqual({ lane: 'reread', cell: 'latin-lite/print', route: 'agy-flash-low@4-read' });
-    expect(served).toContainEqual(expect.objectContaining({ lane: 'reread', cell: 'french-lite/print', route: 'agy-flash-low@4-read' }));
+    expect(served).toContainEqual({ lane: 'reread', cell: 'latin-lite/print', route: `${AGY_ROUTE}@4-read` });
+    expect(served).toContainEqual(expect.objectContaining({ lane: 'reread', cell: 'french-lite/print', route: `${AGY_ROUTE}@4-read` }));
     expect(served.some((x) => x.lane === 'correct')).toBe(false);
   });
   it('stale selects the lane\'s pages with a stale flag, never a human edit, and the reader takes the run\'s per-call', () => {

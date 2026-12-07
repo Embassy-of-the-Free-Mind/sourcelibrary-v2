@@ -1,0 +1,20 @@
+{
+  "question": "route",
+  "issue": 1441,
+  "stage": "ocr",
+  "languages": ["la"],
+  "baseline": "3flash",
+  "arms": ["3flash", "pero", "ovis"],
+  "batch": {
+    "pages_per_call": 1,
+    "tested": null
+  },
+  "noise_floor": {
+    "repeat_kind": "repeat",
+    "from": null
+  },
+  "feeds": "route",
+  "router_evidence": "latin-flash3 — the stored 3flash read's verdicts on 200 print pages; an agree-gate route only if the pre-registered stop rule passes on the TEST half",
+  "design": "scripts/eval/experiments/2026-11-30-agree-route-prereg-1441.md",
+  "waive": {}
+}

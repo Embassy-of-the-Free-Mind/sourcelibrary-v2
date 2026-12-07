@@ -17,6 +17,9 @@ import { LANES } from '../../scripts/eval/lane-judge-sampler.mjs';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — plain-JS module
 import { correctionDiffs, applyDiffVerdicts } from '../../scripts/lib/correction-diff-guard.mjs';
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore — plain-JS module
+import { AGY_ROUTE } from '../../scripts/lib/agy-bulk-model.mjs';
 
 describe('armcDraftText (E2 draftText)', () => {
   it('drops markdown fences and keeps plain text', () => {
@@ -57,8 +60,8 @@ describe('lane-judge sampler registration', () => {
     expect(L.enabled).toBe(true);
     expect(L.stamp).toEqual({ 'ocr.pipeline': ARMC_LANE });
     expect(L.reason.test(`${ARMC_REASON}: PERO draft`)).toBe(true);
-    expect(L.route('Latin')).toBe('pero>agy-flash-low');
-    expect(L.route('Italian')).toBe('lighton>agy-flash-low');
+    expect(L.route('Latin')).toBe(`pero>${AGY_ROUTE}`);   // the model that runs (v3 #1472)
+    expect(L.route('Italian')).toBe(`lighton>${AGY_ROUTE}`);
     expect(L.cell('Latin')).toBe('latin-lite');
     expect(L.cell('Italian')).toBe('italian-lite');
     expect(L.cell('German')).toBeNull();
@@ -107,7 +110,7 @@ describe('euro frame (#6871): 1800-1929 Spanish and French print with page recor
   const book = (o: Record<string, unknown> = {}) => ({ id: 'b1', title: 'Historia de las Indias', language: 'Spanish', year: 1875, visible: true, pages_count: 500, pages_ocr: 26, pipeline_auto: { status: 'held', hold: { reason: 'scans-only-publish-7270' } }, ...o });
   it('has the two cells that passed, on LightOnOCR > agy, stamped as the cell test', () => {
     expect(Object.keys(ARMC_EURO_CELLS).filter((c) => ['es19', 'fr19'].includes(c))).toEqual(['es19', 'fr19']);
-    expect(ARMC_EURO_CELLS.es19.route).toBe('lighton>agy-flash-low');
+    expect(ARMC_EURO_CELLS.es19.route).toBe(`lighton>${AGY_ROUTE}`);
     expect(ARMC_EURO_LANE).toBe('gpu-agy-first-read-euro-6871');
   });
   it('takes an unheld book and a scans-only one, and keeps every other hold out', () => {
@@ -189,7 +192,7 @@ describe('euro frame cells en19 and fr19r (#6871 widening)', () => {
     expect(armcEuroLane('en19')).toBe('gpu-agy-first-read-en-6871');
     expect(armcEuroLane('fr19r')).toBe('gpu-agy-first-read-fr-refusal-6871');
     expect(armcEuroLane('es19')).toBe(ARMC_EURO_LANE);
-    expect(ARMC_EURO_CELLS.en19.route).toBe('lighton>agy-flash-low');
+    expect(ARMC_EURO_CELLS.en19.route).toBe(`lighton>${AGY_ROUTE}`);
     expect(ARMC_EURO_CELLS.fr19r.importOnly).toBe(true);
   });
   it('en19 takes English 1800-1929 books the pipeline has finished with, or held scans-only', () => {

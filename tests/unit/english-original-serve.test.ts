@@ -191,6 +191,14 @@ describe('quote — /api/books/[id]/quote and the Librarian (resolveQuoteText)',
     expect(stripMarks(body.quote.original)).toContain(HALL_OCR_WORDS);
     expect(body.quote.translation).toBeUndefined();
     expect(JSON.stringify(body)).not.toContain(HALL_REWORDING);
+    // v3#594: the quotable text is running words; the page's marks are served beside it, labelled.
+    expect(body.quote.original).not.toMatch(/<page-num>|<margin>/);
+    expect(body.quote.page_marks).toEqual([
+      { kind: 'page_number', text: '21', after: null },
+      { kind: 'margin', text: 'p. 21', after: null },
+    ]);
+    expect(body.quote.page_marks_note).toMatch(/Do not join them into a sentence/);
+    expect(body.quote.contains_marginalia).toBe(true);
   });
 });
 
@@ -235,6 +243,27 @@ describe('exports and the embedding snippet (scripts-side twin)', () => {
     // A mixed declaration defers to frequency on both sides.
     const mixed = HALL_P40.ocr.data.replace('<language>English</language>', '<language>English, Latin</language>');
     expect(mjs.isEnglishOriginalPage(mixed)).toBe(tsPage.isEnglishOriginalPage(mixed));
+  });
+
+  it('a single-lane export carries the transcription; a both-lane export drops the rewording (v3#1021)', async () => {
+    const { withholdRewordedEnglishForExport } = await import('@/lib/english-original-text');
+    // Single-lane: the English leaf is not left blank (Pistis Sophia exported 119 words).
+    for (const format of ['translation', 'epub-translation', 'pdf-translation', 'epub-facsimile']) {
+      const page = structuredClone(HALL_P40) as Record<string, unknown> & typeof HALL_P40;
+      expect(withholdRewordedEnglishForExport(page, HALL_BOOK, format)).toBe(true);
+      expect(page.translation?.data).toContain(HALL_OCR_WORDS);
+      expect(page.translation?.data).not.toContain(HALL_REWORDING);
+    }
+    // Both-lane: the original column already holds the transcription.
+    for (const format of ['both', 'epub-both', 'epub-bilingual', 'epub-parallel']) {
+      const page = structuredClone(HALL_P40) as Record<string, unknown>;
+      expect(withholdRewordedEnglishForExport(page, HALL_BOOK, format)).toBe(true);
+      expect(page.translation).toBeUndefined();
+    }
+    // A Latin leaf of a Loeb keeps its real translation in every format.
+    const loeb = structuredClone(LOEB_P276) as Record<string, unknown> & typeof LOEB_P276;
+    expect(withholdRewordedEnglishForExport(loeb, LOEB_BOOK, 'epub-translation')).toBe(false);
+    expect(loeb.translation?.data).toBe(LOEB_P276.translation.data);
   });
 
   it('pageEmbeddingInput embeds the OCR with an empty translation column', async () => {

@@ -1,5 +1,5 @@
 // Shared helpers for the universal works catalog ingests (#2453).
-import pg from 'pg';
+import { newPgClient } from '../lib/pg-client.mjs';
 
 export function pgClient() {
   const url = process.env.SUPABASE_DB_URL;
@@ -7,7 +7,7 @@ export function pgClient() {
     console.error('SUPABASE_DB_URL required (Hetzner-only — run there or tunnel)');
     process.exit(1);
   }
-  return new pg.Client({ connectionString: url, statement_timeout: 0 });
+  return newPgClient({ connectionString: url, statement_timeout: 0 });
 }
 
 // CJK variant-glyph normalization. Wikidata zh labels, Kanripo titles, and

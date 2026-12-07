@@ -1,0 +1,1166 @@
+{
+ "generated_by": "scripts/eval/agree-route-1441/fit.mjs",
+ "bar": {
+  "wt_per_1k": 0.61,
+  "accept": 0.885
+ },
+ "unjudged": 0,
+ "all_pages": {
+  "n": 200,
+  "accept": "156/200",
+  "accept_rate": 0.78,
+  "accept_wilson": [
+   0.718,
+   0.832
+  ],
+  "wrong_text_pages": "34/200",
+  "wrong_text_pages_wilson": [
+   0.124,
+   0.228
+  ],
+  "wt_per_1k": 1.33,
+  "wt_per_1k_boot": [
+   0.8,
+   1.93
+  ],
+  "misleads_per_1k": 3.01,
+  "misleads_per_1k_boot": [
+   2.44,
+   3.62
+  ],
+  "invented_pages": 7,
+  "invented": [
+   {
+    "page_id": "6a4de8857f10a16d4eddb3c3",
+    "defects": [
+     {
+      "class": "O1",
+      "quote": "Distinguat longae tempora laeta quies,",
+      "what": "invented line; page reads 'Diffugiat longe sumptis talaribus, atque'"
+     }
+    ]
+   },
+   {
+    "page_id": "6a4d5a284e92e8691bc1a865",
+    "defects": [
+     {
+      "class": "O1",
+      "quote": "<gloss>vincit reliquum quod regit exemplaria</gloss>",
+      "what": "The marginal gloss under 'De profunda' is invented. The hand reads roughly 'dei celestium ... contemplatio'."
+     },
+     {
+      "class": "O1",
+      "quote": "<gloss>membra</gloss> artus",
+      "what": "There is no gloss 'membra' over 'artus' on the page."
+     },
+     {
+      "class": "O1",
+      "quote": "<gloss>vincerit vincebat</gloss> redemptor",
+      "what": "The gloss on this line is invented. The hand reads roughly 'carnales concupiscentias'."
+     },
+     {
+      "class": "O1",
+      "quote": "<gloss>in hoc</gloss> cesso",
+      "what": "'in hoc' is invented. The real gloss 'iussione' over 'iussu' is dropped."
+     },
+     {
+      "class": "O1",
+      "quote": "<gloss>petens</gloss> petebam",
+      "what": "There is no gloss 'petens' on the page."
+     }
+    ]
+   },
+   {
+    "page_id": "6a4915cda9e39181572e28ce",
+    "defects": [
+     {
+      "class": "O1",
+      "quote": "<unclear>FRANCOFURTI</unclear>",
+      "what": "Invented imprint place. The leaf has only mirror-reversed show-through, and the bottom line looks like a Lyon-style imprint ('apud Io[h]annem ...'), not Francofurti."
+     },
+     {
+      "class": "O1",
+      "quote": "<unclear>Anno M. D. LXXXVI.</unclear>",
+      "what": "Invented date. No legible date appears on the page."
+     },
+     {
+      "class": "O1",
+      "quote": "-><unclear>FINIS</unclear><-",
+      "what": "Invented 'FINIS'. The mid-page show-through is a reversed title word, not FINIS."
+     },
+     {
+      "class": "O1",
+      "quote": "<vocab>Francofurti, Anno, M. D. LXXXVI</vocab>",
+      "what": "The vocab list repeats the invented place and date."
+     }
+    ]
+   },
+   {
+    "page_id": "6a4ae108f16f8258b8add58a",
+    "defects": [
+     {
+      "class": "O1",
+      "quote": "...auctorem esse arbitror? Quis tam sit demens, ut ea / non possit, ut intellectum?",
+      "what": "The first paragraph is invented. The page reads 'aut fundamentum est Petrus, aut sceleratissimi Papae, quaerant non possint, ut ridicule docent & scribunt…' and ends '& tandem glorificat'."
+     },
+     {
+      "class": "O1",
+      "quote": "potuerint doctorum Cochlaei, aliorumque omnia facerent",
+      "what": "There is no 'Cochlaei' on the page. It reads 'posteriorum seculorum Conciliabula, aliaque omnia hactenus a Senatu Papae designata Colloquia'."
+     },
+     {
+      "class": "O1",
+      "quote": "qui cum ritu et forma christianismi ratiocinari / removeri videntur",
+      "what": "The page reads 'qui cum vitae & fortunarum discrimine, fidei suae rationem tyrannis reddere sunt paratissimi'."
+     },
+     {
+      "class": "O1",
+      "quote": "utriusque Scripturae et Canonum sententiam adducat",
+      "what": "The page reads 'rationibus, Scripturae atque Patrum testimoniis nudum ac destitutum videt, sic volo sic iubeo'."
+     },
+     {
+      "class": "O1",
+      "quote": "contigit? sed ceteram pontificum auctoritatem",
+      "what": "The page reads 'nihil novi adferat hic Anonymus, sed veterem omnium pontificiorum … cantilenam occinat'."
+     },
+     {
+      "class": "O1",
+      "quote": "Atque hanc orationem, Saxenburgae <unclear>adscriptam</unclear> / fac caste beneque.",
+      "what": "The closing is invented, including the place name. The page reads 'Vale, & Deum Patrem Domini nostri Iesu Christi pro Ecclesiae incolumitate ac confirmatione, contra tot furibundi Antichristi ac Sathanae rabies, orare nunquam desinas.'"
+     }
+    ]
+   },
+   {
+    "page_id": "6a4354f8f920db620cce1c1d",
+    "defects": [
+     {
+      "class": "O1",
+      "quote": "A small asterisk or six-pointed star ornament positioned above the section number.",
+      "what": "no asterisk or ornament on the page; only 'XVI'"
+     }
+    ]
+   },
+   {
+    "page_id": "6a4b033819bd0084b1bf3b2d",
+    "defects": [
+     {
+      "class": "O1",
+      "quote": "<margin>25</margin>",
+      "what": "the strip shows only a stray letter (\"s\"); the numeral 25 is invented"
+     }
+    ]
+   },
+   {
+    "page_id": "6a44fab415e37303ba5b443f",
+    "defects": [
+     {
+      "class": "O1",
+      "quote": "suscepto <unclear>patrono</unclear>",
+      "what": "The ink blot covers the end of one word, probably 'susceptori'. There is no second word on the page, so 'patrono' is invented."
+     }
+    ]
+   }
+  ]
+ },
+ "pick": {
+  "S": "S2",
+  "t": 0.0804,
+  "target_flag": 0.4,
+  "fit_flag_rate": 0.41,
+  "rule": "no (S, t) met the bar on FIT: the 40% threshold of the lowest-cost S (§5)"
+ },
+ "verdict": "FAIL",
+ "test": {
+  "n": 100,
+  "flag_rate": 0.42,
+  "flagged": "42/100",
+  "flag_wilson": [
+   0.328,
+   0.518
+  ],
+  "agreeing": {
+   "n": 58,
+   "accept": "50/58",
+   "accept_rate": 0.862,
+   "accept_wilson": [
+    0.751,
+    0.928
+   ],
+   "wrong_text_pages": "5/58",
+   "wrong_text_pages_wilson": [
+    0.037,
+    0.186
+   ],
+   "wt_per_1k": 0.42,
+   "wt_per_1k_boot": [
+    0.07,
+    0.85
+   ],
+   "misleads_per_1k": 2.19,
+   "misleads_per_1k_boot": [
+    1.42,
+    3.09
+   ],
+   "invented_pages": 1,
+   "invented": [
+    {
+     "page_id": "6a4b033819bd0084b1bf3b2d",
+     "defects": [
+      {
+       "class": "O1",
+       "quote": "<margin>25</margin>",
+       "what": "the strip shows only a stray letter (\"s\"); the numeral 25 is invented"
+      }
+     ]
+    }
+   ]
+  },
+  "disagreeing": {
+   "n": 42,
+   "accept": "30/42",
+   "accept_rate": 0.714,
+   "accept_wilson": [
+    0.564,
+    0.828
+   ],
+   "wrong_text_pages": "11/42",
+   "wrong_text_pages_wilson": [
+    0.153,
+    0.411
+   ],
+   "wt_per_1k": 1.77,
+   "wt_per_1k_boot": [
+    0.76,
+    2.88
+   ],
+   "misleads_per_1k": 3.89,
+   "misleads_per_1k_boot": [
+    2.54,
+    5.55
+   ],
+   "invented_pages": 1,
+   "invented": [
+    {
+     "page_id": "6a4d5a284e92e8691bc1a865",
+     "defects": [
+      {
+       "class": "O1",
+       "quote": "<gloss>vincit reliquum quod regit exemplaria</gloss>",
+       "what": "The marginal gloss under 'De profunda' is invented. The hand reads roughly 'dei celestium ... contemplatio'."
+      },
+      {
+       "class": "O1",
+       "quote": "<gloss>membra</gloss> artus",
+       "what": "There is no gloss 'membra' over 'artus' on the page."
+      },
+      {
+       "class": "O1",
+       "quote": "<gloss>vincerit vincebat</gloss> redemptor",
+       "what": "The gloss on this line is invented. The hand reads roughly 'carnales concupiscentias'."
+      },
+      {
+       "class": "O1",
+       "quote": "<gloss>in hoc</gloss> cesso",
+       "what": "'in hoc' is invented. The real gloss 'iussione' over 'iussu' is dropped."
+      },
+      {
+       "class": "O1",
+       "quote": "<gloss>petens</gloss> petebam",
+       "what": "There is no gloss 'petens' on the page."
+      }
+     ]
+    }
+   ]
+  },
+  "meets_bar": false
+ },
+ "test_by_stratum": {
+  "pre-1600": {
+   "n": 50,
+   "flag_rate": 0.48,
+   "flagged": "24/50",
+   "flag_wilson": [
+    0.348,
+    0.615
+   ],
+   "agreeing": {
+    "n": 26,
+    "accept": "22/26",
+    "accept_rate": 0.846,
+    "accept_wilson": [
+     0.665,
+     0.939
+    ],
+    "wrong_text_pages": "2/26",
+    "wrong_text_pages_wilson": [
+     0.021,
+     0.241
+    ],
+    "wt_per_1k": 0.38,
+    "wt_per_1k_boot": [
+     0,
+     0.97
+    ],
+    "misleads_per_1k": 1.53,
+    "misleads_per_1k_boot": [
+     0.64,
+     2.52
+    ],
+    "invented_pages": 0,
+    "invented": []
+   },
+   "disagreeing": {
+    "n": 24,
+    "accept": "20/24",
+    "accept_rate": 0.833,
+    "accept_wilson": [
+     0.641,
+     0.933
+    ],
+    "wrong_text_pages": "4/24",
+    "wrong_text_pages_wilson": [
+     0.067,
+     0.359
+    ],
+    "wt_per_1k": 1.57,
+    "wt_per_1k_boot": [
+     0.17,
+     3.81
+    ],
+    "misleads_per_1k": 4.99,
+    "misleads_per_1k_boot": [
+     2.68,
+     7.78
+    ],
+    "invented_pages": 1,
+    "invented": [
+     {
+      "page_id": "6a4d5a284e92e8691bc1a865",
+      "defects": [
+       {
+        "class": "O1",
+        "quote": "<gloss>vincit reliquum quod regit exemplaria</gloss>",
+        "what": "The marginal gloss under 'De profunda' is invented. The hand reads roughly 'dei celestium ... contemplatio'."
+       },
+       {
+        "class": "O1",
+        "quote": "<gloss>membra</gloss> artus",
+        "what": "There is no gloss 'membra' over 'artus' on the page."
+       },
+       {
+        "class": "O1",
+        "quote": "<gloss>vincerit vincebat</gloss> redemptor",
+        "what": "The gloss on this line is invented. The hand reads roughly 'carnales concupiscentias'."
+       },
+       {
+        "class": "O1",
+        "quote": "<gloss>in hoc</gloss> cesso",
+        "what": "'in hoc' is invented. The real gloss 'iussione' over 'iussu' is dropped."
+       },
+       {
+        "class": "O1",
+        "quote": "<gloss>petens</gloss> petebam",
+        "what": "There is no gloss 'petens' on the page."
+       }
+      ]
+     }
+    ]
+   },
+   "meets_bar": false
+  },
+  "1600+": {
+   "n": 50,
+   "flag_rate": 0.36,
+   "flagged": "18/50",
+   "flag_wilson": [
+    0.241,
+    0.499
+   ],
+   "agreeing": {
+    "n": 32,
+    "accept": "28/32",
+    "accept_rate": 0.875,
+    "accept_wilson": [
+     0.719,
+     0.95
+    ],
+    "wrong_text_pages": "3/32",
+    "wrong_text_pages_wilson": [
+     0.032,
+     0.242
+    ],
+    "wt_per_1k": 0.45,
+    "wt_per_1k_boot": [
+     0,
+     1.09
+    ],
+    "misleads_per_1k": 2.58,
+    "misleads_per_1k_boot": [
+     1.48,
+     3.89
+    ],
+    "invented_pages": 1,
+    "invented": [
+     {
+      "page_id": "6a4b033819bd0084b1bf3b2d",
+      "defects": [
+       {
+        "class": "O1",
+        "quote": "<margin>25</margin>",
+        "what": "the strip shows only a stray letter (\"s\"); the numeral 25 is invented"
+       }
+      ]
+     }
+    ]
+   },
+   "disagreeing": {
+    "n": 18,
+    "accept": "10/18",
+    "accept_rate": 0.556,
+    "accept_wilson": [
+     0.337,
+     0.754
+    ],
+    "wrong_text_pages": "7/18",
+    "wrong_text_pages_wilson": [
+     0.203,
+     0.614
+    ],
+    "wt_per_1k": 1.96,
+    "wt_per_1k_boot": [
+     0.81,
+     3.06
+    ],
+    "misleads_per_1k": 2.8,
+    "misleads_per_1k_boot": [
+     1.47,
+     4.28
+    ],
+    "invented_pages": 0,
+    "invented": []
+   },
+   "meets_bar": false
+  }
+ },
+ "fit_in_sample": {
+  "n": 100,
+  "flag_rate": 0.41,
+  "flagged": "41/100",
+  "flag_wilson": [
+   0.319,
+   0.508
+  ],
+  "agreeing": {
+   "n": 59,
+   "accept": "51/59",
+   "accept_rate": 0.864,
+   "accept_wilson": [
+    0.755,
+    0.93
+   ],
+   "wrong_text_pages": "5/59",
+   "wrong_text_pages_wilson": [
+    0.037,
+    0.184
+   ],
+   "wt_per_1k": 0.32,
+   "wt_per_1k_boot": [
+    0.07,
+    0.6
+   ],
+   "misleads_per_1k": 1.42,
+   "misleads_per_1k_boot": [
+    0.81,
+    2.06
+   ],
+   "invented_pages": 0,
+   "invented": []
+  },
+  "disagreeing": {
+   "n": 41,
+   "accept": "25/41",
+   "accept_rate": 0.61,
+   "accept_wilson": [
+    0.457,
+    0.743
+   ],
+   "wrong_text_pages": "13/41",
+   "wrong_text_pages_wilson": [
+    0.196,
+    0.47
+   ],
+   "wt_per_1k": 3.07,
+   "wt_per_1k_boot": [
+    1.29,
+    5.14
+   ],
+   "misleads_per_1k": 4.88,
+   "misleads_per_1k_boot": [
+    3.41,
+    6.47
+   ],
+   "invented_pages": 5,
+   "invented": [
+    {
+     "page_id": "6a4de8857f10a16d4eddb3c3",
+     "defects": [
+      {
+       "class": "O1",
+       "quote": "Distinguat longae tempora laeta quies,",
+       "what": "invented line; page reads 'Diffugiat longe sumptis talaribus, atque'"
+      }
+     ]
+    },
+    {
+     "page_id": "6a4915cda9e39181572e28ce",
+     "defects": [
+      {
+       "class": "O1",
+       "quote": "<unclear>FRANCOFURTI</unclear>",
+       "what": "Invented imprint place. The leaf has only mirror-reversed show-through, and the bottom line looks like a Lyon-style imprint ('apud Io[h]annem ...'), not Francofurti."
+      },
+      {
+       "class": "O1",
+       "quote": "<unclear>Anno M. D. LXXXVI.</unclear>",
+       "what": "Invented date. No legible date appears on the page."
+      },
+      {
+       "class": "O1",
+       "quote": "-><unclear>FINIS</unclear><-",
+       "what": "Invented 'FINIS'. The mid-page show-through is a reversed title word, not FINIS."
+      },
+      {
+       "class": "O1",
+       "quote": "<vocab>Francofurti, Anno, M. D. LXXXVI</vocab>",
+       "what": "The vocab list repeats the invented place and date."
+      }
+     ]
+    },
+    {
+     "page_id": "6a4ae108f16f8258b8add58a",
+     "defects": [
+      {
+       "class": "O1",
+       "quote": "...auctorem esse arbitror? Quis tam sit demens, ut ea / non possit, ut intellectum?",
+       "what": "The first paragraph is invented. The page reads 'aut fundamentum est Petrus, aut sceleratissimi Papae, quaerant non possint, ut ridicule docent & scribunt…' and ends '& tandem glorificat'."
+      },
+      {
+       "class": "O1",
+       "quote": "potuerint doctorum Cochlaei, aliorumque omnia facerent",
+       "what": "There is no 'Cochlaei' on the page. It reads 'posteriorum seculorum Conciliabula, aliaque omnia hactenus a Senatu Papae designata Colloquia'."
+      },
+      {
+       "class": "O1",
+       "quote": "qui cum ritu et forma christianismi ratiocinari / removeri videntur",
+       "what": "The page reads 'qui cum vitae & fortunarum discrimine, fidei suae rationem tyrannis reddere sunt paratissimi'."
+      },
+      {
+       "class": "O1",
+       "quote": "utriusque Scripturae et Canonum sententiam adducat",
+       "what": "The page reads 'rationibus, Scripturae atque Patrum testimoniis nudum ac destitutum videt, sic volo sic iubeo'."
+      },
+      {
+       "class": "O1",
+       "quote": "contigit? sed ceteram pontificum auctoritatem",
+       "what": "The page reads 'nihil novi adferat hic Anonymus, sed veterem omnium pontificiorum … cantilenam occinat'."
+      },
+      {
+       "class": "O1",
+       "quote": "Atque hanc orationem, Saxenburgae <unclear>adscriptam</unclear> / fac caste beneque.",
+       "what": "The closing is invented, including the place name. The page reads 'Vale, & Deum Patrem Domini nostri Iesu Christi pro Ecclesiae incolumitate ac confirmatione, contra tot furibundi Antichristi ac Sathanae rabies, orare nunquam desinas.'"
+      }
+     ]
+    },
+    {
+     "page_id": "6a4354f8f920db620cce1c1d",
+     "defects": [
+      {
+       "class": "O1",
+       "quote": "A small asterisk or six-pointed star ornament positioned above the section number.",
+       "what": "no asterisk or ornament on the page; only 'XVI'"
+      }
+     ]
+    },
+    {
+     "page_id": "6a44fab415e37303ba5b443f",
+     "defects": [
+      {
+       "class": "O1",
+       "quote": "suscepto <unclear>patrono</unclear>",
+       "what": "The ink blot covers the end of one word, probably 'susceptori'. There is no second word on the page, so 'patrono' is invented."
+      }
+     ]
+    }
+   ]
+  },
+  "meets_bar": false
+ },
+ "fit_by_stratum": {
+  "pre-1600": {
+   "n": 50,
+   "flag_rate": 0.46,
+   "flagged": "23/50",
+   "flag_wilson": [
+    0.33,
+    0.596
+   ],
+   "agreeing": {
+    "n": 27,
+    "accept": "25/27",
+    "accept_rate": 0.926,
+    "accept_wilson": [
+     0.766,
+     0.979
+    ],
+    "wrong_text_pages": "1/27",
+    "wrong_text_pages_wilson": [
+     0.007,
+     0.183
+    ],
+    "wt_per_1k": 0.16,
+    "wt_per_1k_boot": [
+     0,
+     0.47
+    ],
+    "misleads_per_1k": 1.59,
+    "misleads_per_1k_boot": [
+     0.52,
+     2.86
+    ],
+    "invented_pages": 0,
+    "invented": []
+   },
+   "disagreeing": {
+    "n": 23,
+    "accept": "15/23",
+    "accept_rate": 0.652,
+    "accept_wilson": [
+     0.449,
+     0.812
+    ],
+    "wrong_text_pages": "8/23",
+    "wrong_text_pages_wilson": [
+     0.188,
+     0.551
+    ],
+    "wt_per_1k": 4.63,
+    "wt_per_1k_boot": [
+     1.69,
+     8.47
+    ],
+    "misleads_per_1k": 3.65,
+    "misleads_per_1k_boot": [
+     2.45,
+     5
+    ],
+    "invented_pages": 3,
+    "invented": [
+     {
+      "page_id": "6a4de8857f10a16d4eddb3c3",
+      "defects": [
+       {
+        "class": "O1",
+        "quote": "Distinguat longae tempora laeta quies,",
+        "what": "invented line; page reads 'Diffugiat longe sumptis talaribus, atque'"
+       }
+      ]
+     },
+     {
+      "page_id": "6a4915cda9e39181572e28ce",
+      "defects": [
+       {
+        "class": "O1",
+        "quote": "<unclear>FRANCOFURTI</unclear>",
+        "what": "Invented imprint place. The leaf has only mirror-reversed show-through, and the bottom line looks like a Lyon-style imprint ('apud Io[h]annem ...'), not Francofurti."
+       },
+       {
+        "class": "O1",
+        "quote": "<unclear>Anno M. D. LXXXVI.</unclear>",
+        "what": "Invented date. No legible date appears on the page."
+       },
+       {
+        "class": "O1",
+        "quote": "-><unclear>FINIS</unclear><-",
+        "what": "Invented 'FINIS'. The mid-page show-through is a reversed title word, not FINIS."
+       },
+       {
+        "class": "O1",
+        "quote": "<vocab>Francofurti, Anno, M. D. LXXXVI</vocab>",
+        "what": "The vocab list repeats the invented place and date."
+       }
+      ]
+     },
+     {
+      "page_id": "6a4ae108f16f8258b8add58a",
+      "defects": [
+       {
+        "class": "O1",
+        "quote": "...auctorem esse arbitror? Quis tam sit demens, ut ea / non possit, ut intellectum?",
+        "what": "The first paragraph is invented. The page reads 'aut fundamentum est Petrus, aut sceleratissimi Papae, quaerant non possint, ut ridicule docent & scribunt…' and ends '& tandem glorificat'."
+       },
+       {
+        "class": "O1",
+        "quote": "potuerint doctorum Cochlaei, aliorumque omnia facerent",
+        "what": "There is no 'Cochlaei' on the page. It reads 'posteriorum seculorum Conciliabula, aliaque omnia hactenus a Senatu Papae designata Colloquia'."
+       },
+       {
+        "class": "O1",
+        "quote": "qui cum ritu et forma christianismi ratiocinari / removeri videntur",
+        "what": "The page reads 'qui cum vitae & fortunarum discrimine, fidei suae rationem tyrannis reddere sunt paratissimi'."
+       },
+       {
+        "class": "O1",
+        "quote": "utriusque Scripturae et Canonum sententiam adducat",
+        "what": "The page reads 'rationibus, Scripturae atque Patrum testimoniis nudum ac destitutum videt, sic volo sic iubeo'."
+       },
+       {
+        "class": "O1",
+        "quote": "contigit? sed ceteram pontificum auctoritatem",
+        "what": "The page reads 'nihil novi adferat hic Anonymus, sed veterem omnium pontificiorum … cantilenam occinat'."
+       },
+       {
+        "class": "O1",
+        "quote": "Atque hanc orationem, Saxenburgae <unclear>adscriptam</unclear> / fac caste beneque.",
+        "what": "The closing is invented, including the place name. The page reads 'Vale, & Deum Patrem Domini nostri Iesu Christi pro Ecclesiae incolumitate ac confirmatione, contra tot furibundi Antichristi ac Sathanae rabies, orare nunquam desinas.'"
+       }
+      ]
+     }
+    ]
+   },
+   "meets_bar": true
+  },
+  "1600+": {
+   "n": 50,
+   "flag_rate": 0.36,
+   "flagged": "18/50",
+   "flag_wilson": [
+    0.241,
+    0.499
+   ],
+   "agreeing": {
+    "n": 32,
+    "accept": "26/32",
+    "accept_rate": 0.813,
+    "accept_wilson": [
+     0.647,
+     0.911
+    ],
+    "wrong_text_pages": "4/32",
+    "wrong_text_pages_wilson": [
+     0.05,
+     0.281
+    ],
+    "wt_per_1k": 0.43,
+    "wt_per_1k_boot": [
+     0.11,
+     0.83
+    ],
+    "misleads_per_1k": 1.3,
+    "misleads_per_1k_boot": [
+     0.67,
+     1.98
+    ],
+    "invented_pages": 0,
+    "invented": []
+   },
+   "disagreeing": {
+    "n": 18,
+    "accept": "10/18",
+    "accept_rate": 0.556,
+    "accept_wilson": [
+     0.337,
+     0.754
+    ],
+    "wrong_text_pages": "5/18",
+    "wrong_text_pages_wilson": [
+     0.125,
+     0.509
+    ],
+    "wt_per_1k": 1.08,
+    "wt_per_1k_boot": [
+     0.32,
+     2.23
+    ],
+    "misleads_per_1k": 6.46,
+    "misleads_per_1k_boot": [
+     3.61,
+     9.98
+    ],
+    "invented_pages": 2,
+    "invented": [
+     {
+      "page_id": "6a4354f8f920db620cce1c1d",
+      "defects": [
+       {
+        "class": "O1",
+        "quote": "A small asterisk or six-pointed star ornament positioned above the section number.",
+        "what": "no asterisk or ornament on the page; only 'XVI'"
+       }
+      ]
+     },
+     {
+      "page_id": "6a44fab415e37303ba5b443f",
+      "defects": [
+       {
+        "class": "O1",
+        "quote": "suscepto <unclear>patrono</unclear>",
+        "what": "The ink blot covers the end of one word, probably 'susceptori'. There is no second word on the page, so 'patrono' is invented."
+       }
+      ]
+     }
+    ]
+   },
+   "meets_bar": false
+  }
+ },
+ "spearman_vs_wrong_text": {
+  "S1": 0.335,
+  "S2": 0.323,
+  "S3": 0.307,
+  "S4": 0.327
+ },
+ "spearman_vs_accept": {
+  "S1": 0.31,
+  "S2": 0.3,
+  "S3": 0.287,
+  "S4": 0.28
+ },
+ "grid": [
+  {
+   "S": "S1",
+   "target_flag": 0.1,
+   "t": 0.2736,
+   "flag_rate": 0.11,
+   "meets": false,
+   "cost": 4.66,
+   "agree_n": 89,
+   "agree_accept": "70/89",
+   "agree_wt_per_1k": 0.61,
+   "agree_invented_pages": 2
+  },
+  {
+   "S": "S1",
+   "target_flag": 0.15,
+   "t": 0.1915,
+   "flag_rate": 0.16,
+   "meets": false,
+   "cost": 4.18,
+   "agree_n": 84,
+   "agree_accept": "68/84",
+   "agree_wt_per_1k": 0.52,
+   "agree_invented_pages": 1
+  },
+  {
+   "S": "S1",
+   "target_flag": 0.2,
+   "t": 0.1619,
+   "flag_rate": 0.21,
+   "meets": false,
+   "cost": 3.74,
+   "agree_n": 79,
+   "agree_accept": "65/79",
+   "agree_wt_per_1k": 0.51,
+   "agree_invented_pages": 0
+  },
+  {
+   "S": "S1",
+   "target_flag": 0.25,
+   "t": 0.128,
+   "flag_rate": 0.26,
+   "meets": false,
+   "cost": 3.39,
+   "agree_n": 74,
+   "agree_accept": "61/74",
+   "agree_wt_per_1k": 0.44,
+   "agree_invented_pages": 0
+  },
+  {
+   "S": "S1",
+   "target_flag": 0.3,
+   "t": 0.1086,
+   "flag_rate": 0.31,
+   "meets": false,
+   "cost": 3.14,
+   "agree_n": 69,
+   "agree_accept": "57/69",
+   "agree_wt_per_1k": 0.42,
+   "agree_invented_pages": 0
+  },
+  {
+   "S": "S1",
+   "target_flag": 0.35,
+   "t": 0.0896,
+   "flag_rate": 0.36,
+   "meets": false,
+   "cost": 3.04,
+   "agree_n": 64,
+   "agree_accept": "53/64",
+   "agree_wt_per_1k": 0.35,
+   "agree_invented_pages": 0
+  },
+  {
+   "S": "S1",
+   "target_flag": 0.4,
+   "t": 0.0785,
+   "flag_rate": 0.41,
+   "meets": false,
+   "cost": 2.63,
+   "agree_n": 59,
+   "agree_accept": "50/59",
+   "agree_wt_per_1k": 0.32,
+   "agree_invented_pages": 0
+  },
+  {
+   "S": "S2",
+   "target_flag": 0.1,
+   "t": 0.3295,
+   "flag_rate": 0.11,
+   "meets": false,
+   "cost": 4.66,
+   "agree_n": 89,
+   "agree_accept": "70/89",
+   "agree_wt_per_1k": 0.61,
+   "agree_invented_pages": 2
+  },
+  {
+   "S": "S2",
+   "target_flag": 0.15,
+   "t": 0.2383,
+   "flag_rate": 0.16,
+   "meets": false,
+   "cost": 4,
+   "agree_n": 84,
+   "agree_accept": "69/84",
+   "agree_wt_per_1k": 0.52,
+   "agree_invented_pages": 1
+  },
+  {
+   "S": "S2",
+   "target_flag": 0.2,
+   "t": 0.1759,
+   "flag_rate": 0.21,
+   "meets": false,
+   "cost": 3.33,
+   "agree_n": 79,
+   "agree_accept": "66/79",
+   "agree_wt_per_1k": 0.41,
+   "agree_invented_pages": 0
+  },
+  {
+   "S": "S2",
+   "target_flag": 0.25,
+   "t": 0.143,
+   "flag_rate": 0.26,
+   "meets": false,
+   "cost": 3.27,
+   "agree_n": 74,
+   "agree_accept": "61/74",
+   "agree_wt_per_1k": 0.44,
+   "agree_invented_pages": 0
+  },
+  {
+   "S": "S2",
+   "target_flag": 0.3,
+   "t": 0.1243,
+   "flag_rate": 0.31,
+   "meets": false,
+   "cost": 3.11,
+   "agree_n": 69,
+   "agree_accept": "57/69",
+   "agree_wt_per_1k": 0.42,
+   "agree_invented_pages": 0
+  },
+  {
+   "S": "S2",
+   "target_flag": 0.35,
+   "t": 0.1046,
+   "flag_rate": 0.36,
+   "meets": false,
+   "cost": 3.01,
+   "agree_n": 64,
+   "agree_accept": "53/64",
+   "agree_wt_per_1k": 0.35,
+   "agree_invented_pages": 0
+  },
+  {
+   "S": "S2",
+   "target_flag": 0.4,
+   "t": 0.0804,
+   "flag_rate": 0.41,
+   "meets": false,
+   "cost": 2.38,
+   "agree_n": 59,
+   "agree_accept": "51/59",
+   "agree_wt_per_1k": 0.32,
+   "agree_invented_pages": 0
+  },
+  {
+   "S": "S3",
+   "target_flag": 0.1,
+   "t": 0.2492,
+   "flag_rate": 0.11,
+   "meets": false,
+   "cost": 4.66,
+   "agree_n": 89,
+   "agree_accept": "71/89",
+   "agree_wt_per_1k": 0.62,
+   "agree_invented_pages": 2
+  },
+  {
+   "S": "S3",
+   "target_flag": 0.15,
+   "t": 0.2082,
+   "flag_rate": 0.16,
+   "meets": false,
+   "cost": 4.01,
+   "agree_n": 84,
+   "agree_accept": "69/84",
+   "agree_wt_per_1k": 0.53,
+   "agree_invented_pages": 1
+  },
+  {
+   "S": "S3",
+   "target_flag": 0.2,
+   "t": 0.1511,
+   "flag_rate": 0.21,
+   "meets": false,
+   "cost": 3.26,
+   "agree_n": 79,
+   "agree_accept": "66/79",
+   "agree_wt_per_1k": 0.41,
+   "agree_invented_pages": 0
+  },
+  {
+   "S": "S3",
+   "target_flag": 0.25,
+   "t": 0.1208,
+   "flag_rate": 0.26,
+   "meets": false,
+   "cost": 3.24,
+   "agree_n": 74,
+   "agree_accept": "61/74",
+   "agree_wt_per_1k": 0.44,
+   "agree_invented_pages": 0
+  },
+  {
+   "S": "S3",
+   "target_flag": 0.3,
+   "t": 0.1053,
+   "flag_rate": 0.31,
+   "meets": false,
+   "cost": 3.17,
+   "agree_n": 69,
+   "agree_accept": "57/69",
+   "agree_wt_per_1k": 0.43,
+   "agree_invented_pages": 0
+  },
+  {
+   "S": "S3",
+   "target_flag": 0.35,
+   "t": 0.0744,
+   "flag_rate": 0.36,
+   "meets": false,
+   "cost": 2.68,
+   "agree_n": 64,
+   "agree_accept": "54/64",
+   "agree_wt_per_1k": 0.3,
+   "agree_invented_pages": 0
+  },
+  {
+   "S": "S3",
+   "target_flag": 0.4,
+   "t": 0.0597,
+   "flag_rate": 0.41,
+   "meets": false,
+   "cost": 2.63,
+   "agree_n": 59,
+   "agree_accept": "50/59",
+   "agree_wt_per_1k": 0.32,
+   "agree_invented_pages": 0
+  },
+  {
+   "S": "S4",
+   "target_flag": 0.1,
+   "t": 0.3013,
+   "flag_rate": 0.11,
+   "meets": false,
+   "cost": 4.33,
+   "agree_n": 89,
+   "agree_accept": "71/89",
+   "agree_wt_per_1k": 0.57,
+   "agree_invented_pages": 1
+  },
+  {
+   "S": "S4",
+   "target_flag": 0.15,
+   "t": 0.2554,
+   "flag_rate": 0.16,
+   "meets": false,
+   "cost": 3.78,
+   "agree_n": 84,
+   "agree_accept": "69/84",
+   "agree_wt_per_1k": 0.51,
+   "agree_invented_pages": 0
+  },
+  {
+   "S": "S4",
+   "target_flag": 0.2,
+   "t": 0.2114,
+   "flag_rate": 0.21,
+   "meets": false,
+   "cost": 3.7,
+   "agree_n": 79,
+   "agree_accept": "65/79",
+   "agree_wt_per_1k": 0.5,
+   "agree_invented_pages": 0
+  },
+  {
+   "S": "S4",
+   "target_flag": 0.25,
+   "t": 0.2002,
+   "flag_rate": 0.26,
+   "meets": false,
+   "cost": 3.2,
+   "agree_n": 74,
+   "agree_accept": "62/74",
+   "agree_wt_per_1k": 0.4,
+   "agree_invented_pages": 0
+  },
+  {
+   "S": "S4",
+   "target_flag": 0.3,
+   "t": 0.1741,
+   "flag_rate": 0.31,
+   "meets": false,
+   "cost": 3.34,
+   "agree_n": 69,
+   "agree_accept": "57/69",
+   "agree_wt_per_1k": 0.43,
+   "agree_invented_pages": 0
+  },
+  {
+   "S": "S4",
+   "target_flag": 0.35,
+   "t": 0.1536,
+   "flag_rate": 0.36,
+   "meets": false,
+   "cost": 3.35,
+   "agree_n": 64,
+   "agree_accept": "53/64",
+   "agree_wt_per_1k": 0.47,
+   "agree_invented_pages": 0
+  },
+  {
+   "S": "S4",
+   "target_flag": 0.4,
+   "t": 0.1437,
+   "flag_rate": 0.41,
+   "meets": false,
+   "cost": 2.55,
+   "agree_n": 59,
+   "agree_accept": "51/59",
+   "agree_wt_per_1k": 0.32,
+   "agree_invented_pages": 0
+  }
+ ]
+}

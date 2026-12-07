@@ -56,6 +56,15 @@ export default function ApiKeyUsagePage() {
   const [days, setDays] = useState(30);
   const [loading, setLoading] = useState(true);
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
+  const [flags, setFlags] = useState<string[] | null>(null);
+
+  // The "needs a look" report is always the last 7 days, whatever the table's window.
+  useEffect(() => {
+    fetch('/api/admin/api-keys/report?days=7')
+      .then(r => (r.ok ? r.json() : null))
+      .then(j => setFlags(j?.flags ?? null))
+      .catch(() => setFlags(null));
+  }, []);
 
   const fetchData = useCallback(async () => {
     setLoading(true);
@@ -108,6 +117,20 @@ export default function ApiKeyUsagePage() {
         <p className="text-stone-400">Failed to load usage data</p>
       ) : (
         <>
+          {/* Needs a look: both directions (readers refused, copies possible) */}
+          {flags && (
+            <div className="bg-white rounded-xl border border-stone-200 p-5 mb-8">
+              <h2 className="text-lg font-semibold text-stone-900 mb-2">Needs a look</h2>
+              {flags.length === 0 ? (
+                <p className="text-sm text-stone-500">Nothing needs a decision this week.</p>
+              ) : (
+                <ul className="list-disc pl-5 space-y-1 text-sm text-stone-700">
+                  {flags.map((f, i) => <li key={i}>{f}</li>)}
+                </ul>
+              )}
+            </div>
+          )}
+
           {/* Summary cards */}
           <div className="grid grid-cols-4 gap-4 mb-8">
             {[

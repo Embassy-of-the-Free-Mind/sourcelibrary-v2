@@ -29,6 +29,8 @@ import { agyCall, installToolGate, CLI_SAFE_ARGS } from '../lib/agy-cli.mjs';
 import { splitLayer, windowLang } from '../lib/leaf-shift.mjs';
 import { priceFor, BATCH_MULTIPLIER } from '../lib/model-pricing.mjs';
 import { createThenDeleteInput } from '../lib/gemini-batch-input-file.mjs';
+import { claudeEnv } from '../lib/claude-cli-env.mjs';  // allowlist, not a strip (#636)
+import { AGY_BULK_MODEL } from '../lib/agy-bulk-model.mjs';
 
 const argv = process.argv.slice(2);
 const MODE = argv[0];
@@ -233,8 +235,7 @@ async function collect() {
 }
 
 const USAGE_LIMIT = /usage limit|limit reached|hit your (?:usage )?limit|out of extra usage|rate.?limit|\b429\b|resets? (?:at )?\d/i;
-// `claude -p` prefers an API key over the subscription login, and node --env-file loads one: strip it (#6553).
-function claudeEnv() { const e = { ...process.env }; for (const k of Object.keys(e)) if (/^ANTHROPIC_|^CLAUDE_CODE_USE_|^OPENROUTER/.test(k)) delete e[k]; return e; }
+// The child env is an allowlist (scripts/lib/claude-cli-env.mjs): no API key (#6553), no production setting (#636).
 /** This box's Claude login's weekly percent from the climits poll, or null. The poll's `claude_code_account` is the
  *  POLLING box's login (main), not this box's: read the login from ~/.claude.json (2026-11-03, l7a ≠ main). */
 export function boxWeekly() {
@@ -296,7 +297,7 @@ async function claude() {
 }
 
 async function agy() {
-  const model = arg('model', 'gemini-3.8-flash-low');
+  const model = arg('model', AGY_BULK_MODEL);
   const reqs = readJsonl(F('requests.jsonl'));
   const ansF = F(`answers-agy-${model}.jsonl`);
   const done = new Set(readJsonl(ansF).filter((a) => a.answer).map((a) => a.key));

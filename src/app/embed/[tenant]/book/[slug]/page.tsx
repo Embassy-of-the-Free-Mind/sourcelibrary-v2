@@ -11,8 +11,14 @@ import BookDetailPage, { generateMetadata as parentGenerateMetadata } from '@/ap
 // BookDetailPage downstream sees `isEmbedded` and applies the lockdown UI.
 
 export async function generateMetadata({ params }: { params: Promise<{ tenant: string; slug: string }> }): Promise<Metadata> {
-    const { slug } = await params;
-    return parentGenerateMetadata({ params: Promise.resolve({ id: slug }) });
+    const { tenant, slug } = await params;
+    const meta = await parentGenerateMetadata({ params: Promise.resolve({ id: slug }) });
+    // The parent's canonical is relative, so it resolves against sourcelibrary.org, which
+    // now 308s BPH books back here: a canonical loop. BPH books are canonical on their own host.
+    if (tenant === 'bph' && meta.alternates?.canonical) {
+      return { ...meta, alternates: { ...meta.alternates, canonical: `https://bph.sourcelibrary.org/book/${slug}`, languages: undefined } };
+    }
+    return meta;
 }
 
 export const preferredRegion = 'fra1';

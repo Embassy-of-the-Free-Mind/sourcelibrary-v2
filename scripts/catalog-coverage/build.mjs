@@ -16,7 +16,7 @@
  */
 
 import { MongoClient } from 'mongodb';
-import pg from 'pg';
+import { newPgClient } from '../lib/pg-client.mjs';
 
 const SUPABASE_URL = 'https://ykhxaecbbxaaqlujuzde.supabase.co';
 const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY;
@@ -709,7 +709,7 @@ async function main() {
   await client.connect();
   const db = client.db('bookstore');
 
-  const pgClient = new pg.Client(pgUrl);
+  const pgClient = newPgClient({ connectionString: pgUrl });
   await pgClient.connect();
   console.log('Connected to Supabase Postgres');
 

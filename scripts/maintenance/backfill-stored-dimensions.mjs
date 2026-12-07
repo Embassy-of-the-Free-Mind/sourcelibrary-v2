@@ -43,6 +43,7 @@
  */
 import { MongoClient } from 'mongodb';
 import { S3Client, GetObjectCommand } from '@aws-sdk/client-s3';
+import { readMaster } from '../lib/master-read.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > -1 ? process.argv[i + 1] : d; };
 const has = (k) => process.argv.includes(k);
@@ -122,7 +123,15 @@ const toBuf = async (body) => {
  */
 async function probeR2Dimensions(key) {
   for (const range of ['bytes=0-12287', 'bytes=0-196607']) {
-    const o = await s3.send(new GetObjectCommand({ Bucket: BUCKET, Key: key, Range: range }));
+    let o;
+    try {
+      o = await s3.send(new GetObjectCommand({ Bucket: BUCKET, Key: key, Range: range }));
+    } catch (e) {
+      if (e?.$metadata?.httpStatusCode !== 404 && e?.name !== 'NoSuchKey') throw e;
+      // Not in R2: a master that left R2 is read whole from the Storage Box or e2 (#1637). A miss everywhere throws
+      // (counted as failed here and in master-read's day count; it pages when the folder is recorded as moved).
+      return imageDims((await readMaster(key, { skipR2: 'absent (ranged GET 404)' })).bytes);
+    }
     const dims = imageDims(await toBuf(o.Body));
     if (dims) return dims;
   }

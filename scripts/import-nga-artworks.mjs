@@ -29,6 +29,9 @@ import sharp from 'sharp';
 import { createReadStream } from 'fs';
 import { createInterface } from 'readline';
 import { makeBookDoc } from './lib/book-docs.mjs';
+import { artworkBirth, insertArtwork } from './lib/artwork-import.mjs';
+
+const SCRIPT = 'scripts/import-nga-artworks.mjs';
 
 const UA = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
 const R2_PREFIX = 'artwork';
@@ -281,7 +284,7 @@ async function main() {
         }
       }
 
-      const doc = makeBookDoc({
+      const birth = await artworkBirth({ provider: 'nga', identifier: String(obj.objectid), record: { row: obj, image_row: null, csv: 'NGA opendata objects.csv (via the importer\'s JSONL)' }, fetched_by: SCRIPT, fields: {
         id: generateId(),
         slug,
         title,
@@ -299,7 +302,6 @@ async function main() {
         pages_translated: 0,
         status: 'published',
         visible: true,
-        categories: [`Visual Art — ${resourceType.charAt(0).toUpperCase() + resourceType.slice(1)}`],
         created_at: new Date(),
         updated_at: new Date(),
         commons_width: width,
@@ -328,10 +330,11 @@ async function main() {
         // Wikidata cross-reference if available
         ...(obj.wikidataid && { wikidata_id: obj.wikidataid }),
         harvested_at: new Date(),
-      });
+      } });
+      const doc = makeBookDoc(birth.doc);
 
       try {
-        await books.insertOne(doc);
+        await insertArtwork(db, doc, birth.sourceDoc);
         return { status: 'imported', slug, artist, title: title.substring(0, 50), date: obj.displaydate };
       } catch (err) {
         if (err.code === 11000) return { status: 'skip' };

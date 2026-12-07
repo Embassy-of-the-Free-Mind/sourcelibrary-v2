@@ -34,6 +34,7 @@
  */
 
 import { MongoClient } from 'mongodb';
+import { fetchMindingErara } from '../lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 const args = process.argv.slice(2);
 const DRY_RUN = !args.includes('--apply');
@@ -232,7 +233,7 @@ async function fetchIaMetadata(identifier) {
 }
 
 async function fetchIiifManifest(url) {
-  const r = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+  const r = await fetchMindingErara(url, { signal: AbortSignal.timeout(30_000) });
   if (!r.ok) throw new Error(`IIIF ${url}: ${r.status}`);
   return r.json();
 }

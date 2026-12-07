@@ -1,0 +1,178 @@
+{
+ "conversion": {
+  "measured": 20.801402771666655,
+  "lo": 17.829773804285704,
+  "hi": 24.961683325999985,
+  "points": 6,
+  "from": "2026-11-29T23:41:57.401Z",
+  "to": "2026-11-30T02:34:12.529Z",
+  "list_usd": {
+   "writers": 26.66,
+   "judges": 76.23,
+   "session": 21.92
+  },
+  "used": {
+   "lo": 13.4,
+   "mid": 20.801402771666655,
+   "hi": 24.961683325999985
+  },
+  "history": {
+   "lo": 13.4,
+   "hi": 17.7,
+   "src": "ops costs/subscription 2026-W45..W48 \"Calibration $/point\", all models, full-coverage weeks"
+  }
+ },
+ "agy": {
+  "weekly_drop": 0.0011951550841331482,
+  "requests": 239.9999999999994,
+  "tokens": 2510378.999999988,
+  "share_per_request": 0.000004979812850554796,
+  "from": "2026-11-29T23:42:00.858Z",
+  "to": "2026-11-30T02:32:42.094Z"
+ },
+ "controls": {
+  "translation": {
+   "wrong_page": {
+    "n": 20,
+    "caught": 20
+   },
+   "repeats": {
+    "n": 8,
+    "same": 7
+   }
+  },
+  "picture": {
+   "wrong_context": {
+    "n": 40,
+    "caught": 40
+   },
+   "planted": {
+    "n": 8,
+    "caught": 8
+   },
+   "repeats": {
+    "n": 6,
+    "same": 6
+   }
+  },
+  "categorize": {
+   "agy": {
+    "planted": {
+     "n": 60,
+     "wrong": 57,
+     "right": 0,
+     "cannot_tell": 3,
+     "caught_share": 95
+    },
+    "repeat_agreement": {
+     "same": 66,
+     "pairs": 66,
+     "share": 100
+    }
+   },
+   "haiku": {
+    "planted": {
+     "n": 60,
+     "wrong": 58,
+     "right": 1,
+     "cannot_tell": 1,
+     "caught_share": 96.7
+    },
+    "repeat_agreement": {
+     "same": 56,
+     "pairs": 58,
+     "share": 96.6
+    }
+   },
+   "sonnet": {
+    "planted": {
+     "n": 60,
+     "wrong": 56,
+     "right": 0,
+     "cannot_tell": 4,
+     "caught_share": 93.3
+    },
+    "repeat_agreement": {
+     "same": 65,
+     "pairs": 66,
+     "share": 98.5
+    }
+   },
+   "opus": {
+    "planted": {
+     "n": 60,
+     "wrong": 60,
+     "right": 0,
+     "cannot_tell": 0,
+     "caught_share": 100
+    },
+    "repeat_agreement": {
+     "same": 70,
+     "pairs": 74,
+     "share": 94.6
+    }
+   }
+  },
+  "summary": {
+   "wrong_book": {
+    "n": 3,
+    "caught": 3
+   },
+   "repeats": {
+    "n": 3,
+    "same": 3
+   }
+  }
+ }
+}
+ocr                  agy      40/57  0.702  pts/item 5.42e-4  usable/wk 129555 [54908,148556]  $/1k 0.36 [0.31,0.84]
+ocr                  haiku    40/57  0.702  pts/item 1.43e-4  usable/wk 490051 [257924,674308]  $/1k 0.09 [0.07,0.18]
+ocr                  sonnet   38/57  0.667  pts/item 1.64e-3  usable/wk 40602 [21077,56644]  $/1k 1.14 [0.81,2.19]
+ocr                  opus     37/57  0.649  pts/item 3.63e-3  usable/wk 17858 [9205,25090]  $/1k 2.58 [1.84,5.01]
+ocr:image-matches-reference agy      35/45  0.778  pts/item 5.42e-4  usable/wk 143590 [61032,161457]  $/1k 0.32 [0.29,0.76]
+ocr:image-matches-reference haiku    37/45  0.822  pts/item 1.43e-4  usable/wk 574176 [308912,760102]  $/1k 0.08 [0.06,0.15]
+ocr:image-matches-reference sonnet   33/45  0.733  pts/item 1.64e-3  usable/wk 44662 [23132,61416]  $/1k 1.03 [0.75,2]
+ocr:image-matches-reference opus     35/45  0.778  pts/item 3.63e-3  usable/wk 21398 [11295,28872]  $/1k 2.16 [1.6,4.09]
+translation          agy      49/70  0.7    pts/item 4.98e-4  usable/wk 140568 [60891,236007]  $/1k 0.33 [0.2,0.76]
+translation          haiku    28/70  0.4    pts/item 1.34e-4  usable/wk 299025 [141264,463845]  $/1k 0.15 [0.1,0.33]
+translation          sonnet   49/70  0.7    pts/item 1.71e-3  usable/wk 40819 [21958,55605]  $/1k 1.13 [0.83,2.1]
+translation          opus     57/70  0.814  pts/item 3.51e-3  usable/wk 23205 [12992,30371]  $/1k 1.99 [1.52,3.55]
+picture              agy      50/80  0.625  pts/item 4.98e-4  usable/wk 125507 [53696,155349]  $/1k 0.37 [0.3,0.86]
+picture              haiku    45/80  0.563  pts/item 1.08e-4  usable/wk 520996 [270530,740079]  $/1k 0.09 [0.06,0.17]
+picture              sonnet   50/80  0.625  pts/item 1.61e-3  usable/wk 38782 [20605,53840]  $/1k 1.19 [0.86,2.24]
+picture              opus     53/80  0.662  pts/item 3.39e-3  usable/wk 19542 [10519,26779]  $/1k 2.36 [1.72,4.39]
+categorize           agy      36/60  0.6    pts/item 1.99e-5  usable/wk 3012161 [1233485,4135240]  $/1k 0.02 [0.01,0.04]
+categorize           haiku    44/60  0.733  pts/item 1.27e-5  usable/wk 5797055 [3105877,7860887]  $/1k 0.01 [0.01,0.01]
+categorize           sonnet   44/60  0.733  pts/item 1.19e-4  usable/wk 617476 [330824,837306]  $/1k 0.07 [0.06,0.14]
+categorize           opus     35/60  0.583  pts/item 2.57e-4  usable/wk 226711 [114485,326165]  $/1k 0.2 [0.14,0.4]
+summary              agy      13/15  0.867  pts/item 4.98e-4  usable/wk 174036 [64706,193308]  $/1k 0.27 [0.24,0.71]
+summary              haiku    11/15  0.733  pts/item 4.45e-4  usable/wk 164842 [69577,240347]  $/1k 0.28 [0.19,0.66]
+summary              sonnet   13/15  0.867  pts/item 6.09e-3  usable/wk 14234 [6572,18973]  $/1k 3.24 [2.43,7.02]
+translation:Pali     agy       5/10  0.5    pts/item 4.98e-4  usable/wk 100405 [24645,226733]  $/1k 0.46 [0.2,1.87]
+translation:Pali     haiku     4/10  0.4    pts/item 1.34e-4  usable/wk 299025 [80989,616586]  $/1k 0.15 [0.07,0.57]
+translation:Pali     sonnet    7/10  0.7    pts/item 1.71e-3  usable/wk 40819 [14904,62433]  $/1k 1.13 [0.74,3.1]
+translation:Pali     opus      5/10  0.5    pts/item 3.51e-3  usable/wk 14248 [4343,26106]  $/1k 3.24 [1.77,10.63]
+translation:French   agy       9/10  0.9    pts/item 4.98e-4  usable/wk 180730 [62067,291691]  $/1k 0.26 [0.16,0.74]
+translation:French   haiku     7/10  0.7    pts/item 1.34e-4  usable/wk 523293 [191074,800379]  $/1k 0.09 [0.06,0.24]
+translation:French   sonnet    9/10  0.9    pts/item 1.71e-3  usable/wk 52481 [22382,68724]  $/1k 0.88 [0.67,2.06]
+translation:French   opus     10/10  1      pts/item 3.51e-3  usable/wk 28497 [13262,34196]  $/1k 1.62 [1.35,3.48]
+translation:German   agy      10/15  0.667  pts/item 4.98e-4  usable/wk 133874 [43451,251927]  $/1k 0.34 [0.18,1.06]
+translation:German   haiku     6/15  0.4    pts/item 1.34e-4  usable/wk 299025 [95467,576402]  $/1k 0.15 [0.08,0.48]
+translation:German   sonnet   12/15  0.8    pts/item 1.71e-3  usable/wk 46650 [20591,65044]  $/1k 0.99 [0.71,2.24]
+translation:German   opus     14/15  0.933  pts/item 3.51e-3  usable/wk 26597 [12884,33790]  $/1k 1.74 [1.37,3.58]
+translation:Latin    agy       9/15  0.6    pts/item 4.98e-4  usable/wk 120486 [37236,238122]  $/1k 0.38 [0.19,1.24]
+translation:Latin    haiku     4/15  0.267  pts/item 1.34e-4  usable/wk 199350 [52478,466038]  $/1k 0.23 [0.1,0.88]
+translation:Latin    sonnet    7/15  0.467  pts/item 1.71e-3  usable/wk 27213 [9319,48901]  $/1k 1.7 [0.94,4.95]
+translation:Latin    opus     13/15  0.867  pts/item 3.51e-3  usable/wk 24697 [11403,32919]  $/1k 1.87 [1.4,4.05]
+translation:Italian  agy      10/10  1      pts/item 4.98e-4  usable/wk 200811 [75256,297000]  $/1k 0.23 [0.16,0.61]
+translation:Italian  haiku     5/10  0.5    pts/item 1.34e-4  usable/wk 373781 [113934,684836]  $/1k 0.12 [0.07,0.41]
+translation:Italian  sonnet    8/10  0.8    pts/item 1.71e-3  usable/wk 46650 [18412,66009]  $/1k 0.99 [0.7,2.51]
+translation:Italian  opus      9/10  0.9    pts/item 3.51e-3  usable/wk 25647 [10938,33585]  $/1k 1.8 [1.37,4.22]
+translation:Spanish  agy       3/5   0.6    pts/item 4.98e-4  usable/wk 120486 [24033,262068]  $/1k 0.38 [0.18,1.92]
+translation:Spanish  haiku     2/5   0.4    pts/item 1.34e-4  usable/wk 299025 [56641,690101]  $/1k 0.15 [0.07,0.81]
+translation:Spanish  sonnet    3/5   0.6    pts/item 1.71e-3  usable/wk 34988 [8667,61745]  $/1k 1.32 [0.75,5.32]
+translation:Spanish  opus      3/5   0.6    pts/item 3.51e-3  usable/wk 17098 [4235,30174]  $/1k 2.7 [1.53,10.9]
+translation:Greek    agy       3/5   0.6    pts/item 4.98e-4  usable/wk 120486 [24033,262068]  $/1k 0.38 [0.18,1.92]
+translation:Greek    haiku     0/5   0      pts/item 1.34e-4  usable/wk 0 [0,389771]  $/1k null [0.12,]
+translation:Greek    sonnet    3/5   0.6    pts/item 1.71e-3  usable/wk 34988 [8667,61745]  $/1k 1.32 [0.75,5.32]
+translation:Greek    opus      3/5   0.6    pts/item 3.51e-3  usable/wk 17098 [4235,30174]  $/1k 2.7 [1.53,10.9]

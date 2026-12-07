@@ -52,11 +52,24 @@ batches that wrote no page)
 Gemini **billed minus metered** (Σ `gemini_days[].unmetered_usd`) is reported separately as "unmetered". It is not waste: it means we
 cannot see it. Vendors marked not readable are named as such, never counted as $0.
 
+## Throughput and cost per unit (say it the same way every week)
+`throughput` holds four 7-day windows, this week first. Per window: `pages` = OCR + translation pages
+written by every engine (re-reads included), `readable_added` = books that became readable in English.
+- **$ per 1,000 pages** = line 1's paid total / (`throughput[0].pages` / 1000). **$ per book made readable**
+  = paid total / `throughput[0].readable_added`. Both use the same paid total as line 1, so the vendors
+  that are not readable are left out of both; say "excl. Atlas, Cloudflare, Hetzner" once.
+- For the earlier weeks give pages and books only (their paid totals are in the earlier comments on
+  #5743; read the last one in step 3 and repeat its $ per 1,000 pages as "last week").
+- A null field is "not stored", never 0. If `readable_added` is null, write "not measured".
+- Never put "recommended default" on the throughput line; it is not a decision.
+
 ## The comment, exactly this shape
 ```
 **Week <window>: paid ≈ $<total> (Gemini billed $<g>, Vercel $<v>, Scaleway €<s> this month so far; Atlas, Cloudflare, Hetzner not readable) — $<w> (<p>%) bought nothing measurable.** Unmetered Gemini: $<u>.
 
 Daily checks: <PASS n · WARN n · FAIL n · UNKNOWN n> — <the one recurring reason, if any>.
+
+Throughput: <pages>K pages written (<ocr>K OCR, <tr>K translation), <readable_added> books made readable in English — $<x> per 1,000 pages, $<y> per book (last week $<x'> per 1,000 pages). Weeks before: <pages>K / <books> · <pages>K / <books> · <pages>K / <books>.
 
 1. <what to cut> — <$ or €/month at stake> — <evidence: numbers + the issue's verdict line> — recommended default: <yes|no|close|keep|tag>
 2. …

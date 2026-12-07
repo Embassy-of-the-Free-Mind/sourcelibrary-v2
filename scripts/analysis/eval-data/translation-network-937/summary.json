@@ -1,0 +1,968 @@
+{
+ "generated": "2026-11-24T23:32:39.690Z",
+ "relations": 16164,
+ "in_frame_1450_1700": 16164,
+ "by_kind": [
+  [
+   "matched",
+   11977
+  ],
+  [
+   "statement_only",
+   4187
+  ]
+ ],
+ "by_rule": [
+  [
+   "statement",
+   6219
+  ],
+  [
+   "earliest",
+   4214
+  ],
+  [
+   "agy",
+   3941
+  ],
+  [
+   "ancient",
+   1608
+  ],
+  [
+   "composition",
+   182
+  ]
+ ],
+ "top_flows": [
+  [
+   "Latin→German",
+   1186
+  ],
+  [
+   "Latin→French",
+   1148
+  ],
+  [
+   "Latin→Italian",
+   960
+  ],
+  [
+   "French→English",
+   944
+  ],
+  [
+   "Greek→Latin",
+   820
+  ],
+  [
+   "Latin→English",
+   746
+  ],
+  [
+   "French→Italian",
+   661
+  ],
+  [
+   "French→Latin",
+   524
+  ],
+  [
+   "French→German",
+   517
+  ],
+  [
+   "Latin→Dutch",
+   512
+  ],
+  [
+   "German→Latin",
+   508
+  ],
+  [
+   "Italian→French",
+   503
+  ],
+  [
+   "Italian→Latin",
+   470
+  ],
+  [
+   "Spanish→Italian",
+   462
+  ],
+  [
+   "French→Dutch",
+   439
+  ],
+  [
+   "Latin→Spanish",
+   311
+  ],
+  [
+   "Spanish→French",
+   278
+  ],
+  [
+   "Italian→German",
+   227
+  ],
+  [
+   "English→Dutch",
+   222
+  ],
+  [
+   "Dutch→German",
+   222
+  ],
+  [
+   "Greek→French",
+   220
+  ],
+  [
+   "English→French",
+   219
+  ],
+  [
+   "Spanish→Latin",
+   203
+  ],
+  [
+   "Italian→Spanish",
+   197
+  ],
+  [
+   "English→Latin",
+   185
+  ],
+  [
+   "Dutch→English",
+   176
+  ],
+  [
+   "Italian→English",
+   174
+  ],
+  [
+   "German→Dutch",
+   171
+  ],
+  [
+   "Greek→Italian",
+   165
+  ],
+  [
+   "English→German",
+   144
+  ],
+  [
+   "Dutch→Latin",
+   136
+  ],
+  [
+   "Dutch→French",
+   133
+  ],
+  [
+   "Latin→Greek",
+   126
+  ],
+  [
+   "German→French",
+   125
+  ],
+  [
+   "Greek→English",
+   104
+  ],
+  [
+   "Spanish→English",
+   103
+  ],
+  [
+   "Hebrew→Latin",
+   83
+  ],
+  [
+   "French→Spanish",
+   77
+  ],
+  [
+   "Spanish→German",
+   74
+  ],
+  [
+   "Latin→Czech",
+   66
+  ]
+ ],
+ "vernacular_to_latin_share_of_all": {
+  "k": 2123,
+  "n": 16164,
+  "p": 0.13134125216530562,
+  "lo": 0.1262214993304507,
+  "hi": 0.1366361971477236
+ },
+ "into_latin_share_of_all": {
+  "k": 3081,
+  "n": 16164,
+  "p": 0.19060876020786935,
+  "lo": 0.18462729353748877,
+  "hi": 0.19673725422007957
+ },
+ "by_period": [
+  {
+   "period": "1450-1474",
+   "translations": 72,
+   "into_latin": 44,
+   "vernacular_to_latin": 5,
+   "from_latin": 25,
+   "into_english": 1,
+   "share_into_latin": {
+    "k": 44,
+    "n": 72,
+    "p": 0.6111111111111112,
+    "lo": 0.4956214320752605,
+    "hi": 0.7153445812999848
+   },
+   "from_vernacular": 7,
+   "share_vernacular_into_latin": {
+    "k": 5,
+    "n": 7,
+    "p": 0.7142857142857143,
+    "lo": 0.35892909014821267,
+    "hi": 0.9177828342909844
+   }
+  },
+  {
+   "period": "1475-1499",
+   "translations": 458,
+   "into_latin": 102,
+   "vernacular_to_latin": 34,
+   "from_latin": 271,
+   "into_english": 29,
+   "share_into_latin": {
+    "k": 102,
+    "n": 458,
+    "p": 0.22270742358078602,
+    "lo": 0.1869976338635561,
+    "hi": 0.2630302544860425
+   },
+   "from_vernacular": 96,
+   "share_vernacular_into_latin": {
+    "k": 34,
+    "n": 96,
+    "p": 0.3541666666666667,
+    "lo": 0.265796935097103,
+    "hi": 0.4537588412526351
+   }
+  },
+  {
+   "period": "1500-1524",
+   "translations": 609,
+   "into_latin": 218,
+   "vernacular_to_latin": 68,
+   "from_latin": 302,
+   "into_english": 24,
+   "share_into_latin": {
+    "k": 218,
+    "n": 609,
+    "p": 0.3579638752052545,
+    "lo": 0.3208877138616323,
+    "hi": 0.3968207445719989
+   },
+   "from_vernacular": 138,
+   "share_vernacular_into_latin": {
+    "k": 68,
+    "n": 138,
+    "p": 0.4927536231884058,
+    "lo": 0.4106726096746112,
+    "hi": 0.575227154569447
+   }
+  },
+  {
+   "period": "1525-1549",
+   "translations": 1198,
+   "into_latin": 355,
+   "vernacular_to_latin": 143,
+   "from_latin": 536,
+   "into_english": 82,
+   "share_into_latin": {
+    "k": 355,
+    "n": 1198,
+    "p": 0.29632721202003337,
+    "lo": 0.2711531594565303,
+    "hi": 0.3228033153401484
+   },
+   "from_vernacular": 335,
+   "share_vernacular_into_latin": {
+    "k": 143,
+    "n": 335,
+    "p": 0.42686567164179107,
+    "lo": 0.3750221563218094,
+    "hi": 0.480367500674262
+   }
+  },
+  {
+   "period": "1550-1574",
+   "translations": 1703,
+   "into_latin": 438,
+   "vernacular_to_latin": 252,
+   "from_latin": 641,
+   "into_english": 149,
+   "share_into_latin": {
+    "k": 438,
+    "n": 1703,
+    "p": 0.2571931884908984,
+    "lo": 0.23699637298143497,
+    "hi": 0.27848297788510123
+   },
+   "from_vernacular": 720,
+   "share_vernacular_into_latin": {
+    "k": 252,
+    "n": 720,
+    "p": 0.35,
+    "lo": 0.316039352483693,
+    "hi": 0.38555281906323097
+   }
+  },
+  {
+   "period": "1575-1599",
+   "translations": 1787,
+   "into_latin": 369,
+   "vernacular_to_latin": 263,
+   "from_latin": 642,
+   "into_english": 279,
+   "share_into_latin": {
+    "k": 369,
+    "n": 1787,
+    "p": 0.20649132624510352,
+    "lo": 0.18836240403946197,
+    "hi": 0.22587948089329812
+   },
+   "from_vernacular": 971,
+   "share_vernacular_into_latin": {
+    "k": 263,
+    "n": 971,
+    "p": 0.2708547888774459,
+    "lo": 0.24384574277902304,
+    "hi": 0.2996698396499583
+   }
+  },
+  {
+   "period": "1600-1624",
+   "translations": 2734,
+   "into_latin": 523,
+   "vernacular_to_latin": 442,
+   "from_latin": 854,
+   "into_english": 453,
+   "share_into_latin": {
+    "k": 523,
+    "n": 2734,
+    "p": 0.19129480614484273,
+    "lo": 0.17698834744561442,
+    "hi": 0.206467583679108
+   },
+   "from_vernacular": 1691,
+   "share_vernacular_into_latin": {
+    "k": 442,
+    "n": 1691,
+    "p": 0.2613837965700769,
+    "lo": 0.24099869524577666,
+    "hi": 0.282850613149769
+   }
+  },
+  {
+   "period": "1625-1649",
+   "translations": 2077,
+   "into_latin": 316,
+   "vernacular_to_latin": 273,
+   "from_latin": 637,
+   "into_english": 305,
+   "share_into_latin": {
+    "k": 316,
+    "n": 2077,
+    "p": 0.15214251324025035,
+    "lo": 0.13733932447621863,
+    "hi": 0.16823011435084054
+   },
+   "from_vernacular": 1317,
+   "share_vernacular_into_latin": {
+    "k": 273,
+    "n": 1317,
+    "p": 0.2072892938496583,
+    "lo": 0.1862627316997994,
+    "hi": 0.2300185241298171
+   }
+  },
+  {
+   "period": "1650-1674",
+   "translations": 2662,
+   "into_latin": 416,
+   "vernacular_to_latin": 363,
+   "from_latin": 773,
+   "into_english": 397,
+   "share_into_latin": {
+    "k": 416,
+    "n": 2662,
+    "p": 0.1562734785875282,
+    "lo": 0.14297568136935526,
+    "hi": 0.17056192716672583
+   },
+   "from_vernacular": 1757,
+   "share_vernacular_into_latin": {
+    "k": 363,
+    "n": 1757,
+    "p": 0.20660216277746157,
+    "lo": 0.1883206791736451,
+    "hi": 0.22616384913372783
+   }
+  },
+  {
+   "period": "1675-1699",
+   "translations": 2753,
+   "into_latin": 293,
+   "vernacular_to_latin": 274,
+   "from_latin": 618,
+   "into_english": 574,
+   "share_into_latin": {
+    "k": 293,
+    "n": 2753,
+    "p": 0.10642934980021794,
+    "lo": 0.09545287051381174,
+    "hi": 0.11850269370866665
+   },
+   "from_vernacular": 2024,
+   "share_vernacular_into_latin": {
+    "k": 274,
+    "n": 2024,
+    "p": 0.13537549407114624,
+    "lo": 0.12115927095667789,
+    "hi": 0.15097322696623683
+   }
+  },
+  {
+   "period": "1700-1724",
+   "translations": 111,
+   "into_latin": 7,
+   "vernacular_to_latin": 6,
+   "from_latin": 21,
+   "into_english": 29,
+   "share_into_latin": {
+    "k": 7,
+    "n": 111,
+    "p": 0.06306306306306306,
+    "lo": 0.03088026451475212,
+    "hi": 0.12447807253384349
+   },
+   "from_vernacular": 88,
+   "share_vernacular_into_latin": {
+    "k": 6,
+    "n": 88,
+    "p": 0.06818181818181818,
+    "lo": 0.031620497305043585,
+    "hi": 0.14086778687119028
+   }
+  }
+ ],
+ "lag_matched": {
+  "n": 10019,
+  "median": 9,
+  "p25": 2,
+  "p75": 28
+ },
+ "precision": {
+  "generated": "2026-11-24T23:31:53.352Z",
+  "drawn": 100,
+  "read": 100,
+  "match": {
+   "all": {
+    "k": 81,
+    "n": 89,
+    "p": 0.9101123595505618,
+    "lo": 0.8325373339659181,
+    "hi": 0.9537481242769386
+   },
+   "matched": {
+    "k": 55,
+    "n": 58,
+    "p": 0.9482758620689655,
+    "lo": 0.8586037466498081,
+    "hi": 0.9822541871682043
+   },
+   "statement_only": {
+    "k": 26,
+    "n": 31,
+    "p": 0.8387096774193549,
+    "lo": 0.6736529727502113,
+    "hi": 0.9290748009456006
+   },
+   "rule:statement": {
+    "k": 37,
+    "n": 42,
+    "p": 0.8809523809523809,
+    "lo": 0.7499931819289246,
+    "hi": 0.9480627323498091
+   },
+   "rule:earliest": {
+    "k": 16,
+    "n": 17,
+    "p": 0.9411764705882353,
+    "lo": 0.730174547964372,
+    "hi": 0.9895398693548358
+   },
+   "rule:agy": {
+    "k": 19,
+    "n": 20,
+    "p": 0.95,
+    "lo": 0.7638641064874331,
+    "hi": 0.9911187805671268
+   },
+   "rule:ancient": {
+    "k": 9,
+    "n": 10,
+    "p": 0.9,
+    "lo": 0.5958436145024278,
+    "hi": 0.9821242504842788
+   }
+  },
+  "direction_given_match": {
+   "all": {
+    "k": 79,
+    "n": 81,
+    "p": 0.9753086419753086,
+    "lo": 0.9143710880286573,
+    "hi": 0.9932025550898129
+   },
+   "matched": {
+    "k": 53,
+    "n": 55,
+    "p": 0.9636363636363636,
+    "lo": 0.8767630702509827,
+    "hi": 0.989970669144275
+   },
+   "statement_only": {
+    "k": 26,
+    "n": 26,
+    "p": 1,
+    "lo": 0.8712669561953784,
+    "hi": 1
+   },
+   "rule:statement": {
+    "k": 37,
+    "n": 37,
+    "p": 1,
+    "lo": 0.9059390425448564,
+    "hi": 1
+   },
+   "rule:earliest": {
+    "k": 14,
+    "n": 16,
+    "p": 0.875,
+    "lo": 0.6397666856325173,
+    "hi": 0.9650232506629428
+   },
+   "rule:agy": {
+    "k": 19,
+    "n": 19,
+    "p": 1,
+    "lo": 0.8318156346315496,
+    "hi": 1
+   },
+   "rule:ancient": {
+    "k": 9,
+    "n": 9,
+    "p": 1,
+    "lo": 0.7008472464490407,
+    "hi": 1
+   }
+  },
+  "both": {
+   "all": {
+    "k": 79,
+    "n": 89,
+    "p": 0.8876404494382022,
+    "lo": 0.8053880872134394,
+    "hi": 0.9378132363311784
+   },
+   "matched": {
+    "k": 53,
+    "n": 58,
+    "p": 0.9137931034482759,
+    "lo": 0.8135613862273433,
+    "hi": 0.9626151680662066
+   },
+   "statement_only": {
+    "k": 26,
+    "n": 31,
+    "p": 0.8387096774193549,
+    "lo": 0.6736529727502113,
+    "hi": 0.9290748009456006
+   },
+   "rule:statement": {
+    "k": 37,
+    "n": 42,
+    "p": 0.8809523809523809,
+    "lo": 0.7499931819289246,
+    "hi": 0.9480627323498091
+   },
+   "rule:earliest": {
+    "k": 14,
+    "n": 17,
+    "p": 0.8235294117647058,
+    "lo": 0.5897007098262422,
+    "hi": 0.9380898628745101
+   },
+   "rule:agy": {
+    "k": 19,
+    "n": 20,
+    "p": 0.95,
+    "lo": 0.7638641064874331,
+    "hi": 0.9911187805671268
+   },
+   "rule:ancient": {
+    "k": 9,
+    "n": 10,
+    "p": 0.9,
+    "lo": 0.5958436145024278,
+    "hi": 0.9821242504842788
+   }
+  },
+  "unsure": {
+   "all": 11,
+   "matched": 8,
+   "statement_only": 3,
+   "rule:statement": 4,
+   "rule:earliest": 4,
+   "rule:agy": 2,
+   "rule:ancient": 1
+  },
+  "direction_errors": [
+   {
+    "id": "S019",
+    "claimed": "Dutch",
+    "true_source": "Latin",
+    "rule": "earliest"
+   },
+   {
+    "id": "S082",
+    "claimed": "Latin",
+    "true_source": "Greek",
+    "rule": "earliest"
+   }
+  ]
+ },
+ "flow_precision": {
+  "generated": "2026-11-24T23:31:53.409Z",
+  "drawn": 100,
+  "read": 100,
+  "match": {
+   "all": {
+    "k": 63,
+    "n": 81,
+    "p": 0.7777777777777778,
+    "lo": 0.6758450977587792,
+    "hi": 0.8545550832844825
+   },
+   "matched": {
+    "k": 48,
+    "n": 63,
+    "p": 0.7619047619047619,
+    "lo": 0.6436410519607181,
+    "hi": 0.8500634673805303
+   },
+   "statement_only": {
+    "k": 15,
+    "n": 18,
+    "p": 0.8333333333333334,
+    "lo": 0.6077750036164076,
+    "hi": 0.9416352959953425
+   },
+   "rule:statement": {
+    "k": 25,
+    "n": 28,
+    "p": 0.8928571428571429,
+    "lo": 0.7280377463234293,
+    "hi": 0.9628823079452005
+   },
+   "rule:earliest": {
+    "k": 15,
+    "n": 22,
+    "p": 0.6818181818181818,
+    "lo": 0.47318222782839336,
+    "hi": 0.8363961264530752
+   },
+   "rule:agy": {
+    "k": 22,
+    "n": 29,
+    "p": 0.7586206896551724,
+    "lo": 0.578920477816713,
+    "hi": 0.8778173181493787
+   },
+   "rule:composition": {
+    "k": 1,
+    "n": 2,
+    "p": 0.5,
+    "lo": 0.09452865480086614,
+    "hi": 0.9054713451991339
+   }
+  },
+  "direction_given_match": {
+   "all": {
+    "k": 57,
+    "n": 63,
+    "p": 0.9047619047619048,
+    "lo": 0.807380773471272,
+    "hi": 0.9556171200561122
+   },
+   "matched": {
+    "k": 43,
+    "n": 48,
+    "p": 0.8958333333333334,
+    "lo": 0.7783231187385907,
+    "hi": 0.9546789490988218
+   },
+   "statement_only": {
+    "k": 14,
+    "n": 15,
+    "p": 0.9333333333333333,
+    "lo": 0.7018292244757601,
+    "hi": 0.9881334113938051
+   },
+   "rule:statement": {
+    "k": 23,
+    "n": 25,
+    "p": 0.92,
+    "lo": 0.7503348787704218,
+    "hi": 0.977780066308908
+   },
+   "rule:earliest": {
+    "k": 15,
+    "n": 15,
+    "p": 1,
+    "lo": 0.7961107336956521,
+    "hi": 1
+   },
+   "rule:agy": {
+    "k": 18,
+    "n": 22,
+    "p": 0.8181818181818182,
+    "lo": 0.6148297802336213,
+    "hi": 0.9269323397589488
+   },
+   "rule:composition": {
+    "k": 1,
+    "n": 1,
+    "p": 1,
+    "lo": 0.20654329147389294,
+    "hi": 1
+   }
+  },
+  "both": {
+   "all": {
+    "k": 57,
+    "n": 81,
+    "p": 0.7037037037037037,
+    "lo": 0.5968782993287417,
+    "hi": 0.792081833436317
+   },
+   "matched": {
+    "k": 43,
+    "n": 63,
+    "p": 0.6825396825396826,
+    "lo": 0.559962360918752,
+    "hi": 0.7841347283190879
+   },
+   "statement_only": {
+    "k": 14,
+    "n": 18,
+    "p": 0.7777777777777778,
+    "lo": 0.5478497354769452,
+    "hi": 0.90999218086618
+   },
+   "rule:statement": {
+    "k": 23,
+    "n": 28,
+    "p": 0.8214285714285714,
+    "lo": 0.644082084514089,
+    "hi": 0.9212161417056989
+   },
+   "rule:earliest": {
+    "k": 15,
+    "n": 22,
+    "p": 0.6818181818181818,
+    "lo": 0.47318222782839336,
+    "hi": 0.8363961264530752
+   },
+   "rule:agy": {
+    "k": 18,
+    "n": 29,
+    "p": 0.6206896551724138,
+    "lo": 0.4400222620928496,
+    "hi": 0.7731220426913266
+   },
+   "rule:composition": {
+    "k": 1,
+    "n": 2,
+    "p": 0.5,
+    "lo": 0.09452865480086614,
+    "hi": 0.9054713451991339
+   }
+  },
+  "unsure": {
+   "all": 19,
+   "matched": 17,
+   "statement_only": 2,
+   "rule:statement": 2,
+   "rule:earliest": 5,
+   "rule:agy": 12,
+   "rule:composition": 0
+  },
+  "direction_errors": [
+   {
+    "id": "T029",
+    "claimed": "German",
+    "true_source": "Greek",
+    "rule": "statement"
+   },
+   {
+    "id": "T051",
+    "claimed": "French",
+    "true_source": "Greek",
+    "rule": "statement"
+   },
+   {
+    "id": "T052",
+    "claimed": "French",
+    "true_source": null,
+    "rule": "agy"
+   },
+   {
+    "id": "T057",
+    "claimed": "German",
+    "true_source": null,
+    "rule": "agy"
+   },
+   {
+    "id": "T065",
+    "claimed": "French",
+    "true_source": null,
+    "rule": "agy"
+   },
+   {
+    "id": "T066",
+    "claimed": "Dutch",
+    "true_source": null,
+    "rule": "agy"
+   }
+  ]
+ },
+ "vernacular_to_latin_adjusted": {
+  "raw": 2123,
+  "adjusted": 1492.746031746039,
+  "adjusted_lo": 1183.2403971527744,
+  "adjusted_hi": 1722.4865989404382,
+  "share_of_all": 0.10629517126602844,
+  "by_period": [
+   {
+    "period": "1450-1474",
+    "raw": 5,
+    "adjusted": 3.412698412698413,
+    "adjusted_lo": 2.7998118045937597,
+    "adjusted_hi": 3.9206736415954397,
+    "from_vernacular_adjusted": 5.2402846195949655,
+    "share_vernacular_into_latin_adjusted": 0.6512429496553164
+   },
+   {
+    "period": "1475-1499",
+    "raw": 34,
+    "adjusted": 23.492063492063497,
+    "adjusted_lo": 19.002382394912143,
+    "adjusted_hi": 27.038153120490275,
+    "from_vernacular_adjusted": 80.07215247982768,
+    "share_vernacular_into_latin_adjusted": 0.29338618688915324
+   },
+   {
+    "period": "1500-1524",
+    "raw": 68,
+    "adjusted": 47.07936507936512,
+    "adjusted_lo": 37.99265216438251,
+    "adjusted_hi": 54.20216369352767,
+    "from_vernacular_adjusted": 110.06879778236843,
+    "share_vernacular_into_latin_adjusted": 0.42772671300046317
+   },
+   {
+    "period": "1525-1549",
+    "raw": 143,
+    "adjusted": 101.22222222222206,
+    "adjusted_lo": 79.61433784459294,
+    "adjusted_hi": 116.91384934641924,
+    "from_vernacular_adjusted": 274.86849585959624,
+    "share_vernacular_into_latin_adjusted": 0.36825690738281885
+   },
+   {
+    "period": "1550-1574",
+    "raw": 252,
+    "adjusted": 178.5714285714283,
+    "adjusted_lo": 140.27474379604047,
+    "adjusted_hi": 206.28611576215883,
+    "from_vernacular_adjusted": 598.9435086604186,
+    "share_vernacular_into_latin_adjusted": 0.2981440252534275
+   },
+   {
+    "period": "1575-1599",
+    "raw": 263,
+    "adjusted": 186.65079365079333,
+    "adjusted_lo": 146.36165401349587,
+    "adjusted_hi": 215.6667424889513,
+    "from_vernacular_adjusted": 821.0022953193179,
+    "share_vernacular_into_latin_adjusted": 0.2273450326691206
+   },
+   {
+    "period": "1600-1624",
+    "raw": 442,
+    "adjusted": 310.92063492063244,
+    "adjusted_lo": 246.32843885823178,
+    "adjusted_hi": 358.7957228141066,
+    "from_vernacular_adjusted": 1417.3344280240397,
+    "share_vernacular_into_latin_adjusted": 0.21936998690852294
+   },
+   {
+    "period": "1625-1649",
+    "raw": 273,
+    "adjusted": 192.0476190476185,
+    "adjusted_lo": 152.14296700431035,
+    "adjusted_hi": 221.62022798393596,
+    "from_vernacular_adjusted": 1121.0448381799793,
+    "share_vernacular_into_latin_adjusted": 0.1713112736502213
+   },
+   {
+    "period": "1650-1674",
+    "raw": 363,
+    "adjusted": 253.38095238095065,
+    "adjusted_lo": 202.5516921124393,
+    "adjusted_hi": 292.066496080108,
+    "from_vernacular_adjusted": 1497.1751681762419,
+    "share_vernacular_into_latin_adjusted": 0.1692393500552125
+   },
+   {
+    "period": "1675-1699",
+    "raw": 274,
+    "adjusted": 191.87301587301525,
+    "adjusted_lo": 152.8119429942053,
+    "adjusted_hi": 221.27164563933133,
+    "from_vernacular_adjusted": 1748.8891449052367,
+    "share_vernacular_into_latin_adjusted": 0.10971136531550252
+   },
+   {
+    "period": "1700-1724",
+    "raw": 6,
+    "adjusted": 4.095238095238096,
+    "adjusted_lo": 3.3597741655125115,
+    "adjusted_hi": 4.704808369914527,
+    "from_vernacular_adjusted": 77.90002118756306,
+    "share_vernacular_into_latin_adjusted": 0.05257043621821134
+   }
+  ]
+ }
+}

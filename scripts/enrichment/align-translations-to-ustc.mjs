@@ -37,7 +37,7 @@
  *   node scripts/enrichment/align-translations-to-ustc.mjs --dry-run     # report counts only
  */
 
-import pg from 'pg';
+import { newPgClient } from '../lib/pg-client.mjs';
 import fs from 'fs';
 
 function loadEnv() {
@@ -67,7 +67,7 @@ const BATCH_INSERT = 100;
 const dryRun = process.argv.includes('--dry-run');
 
 async function withClient(cb) {
-  const c = new pg.Client({ connectionString: env.SUPABASE_DB_URL });
+  const c = newPgClient({ connectionString: env.SUPABASE_DB_URL });
   await c.connect();
   await c.query('SET statement_timeout = 60000');
   try { return await cb(c); } finally { await c.end(); }

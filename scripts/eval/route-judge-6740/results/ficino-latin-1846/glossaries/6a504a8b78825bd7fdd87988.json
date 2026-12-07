@@ -1,0 +1,139 @@
+{
+ "book_id": "6a504a8b78825bd7fdd87988",
+ "page_id": "6a504a8b78825bd7fdd87a44",
+ "title": "Iamblichu Chalkideōs ... peri mystēriōn logos :praemittitur epistola Porphyrii ad Anebonem Aegyptium, eodem argumento = Iamblichi ... de mysteriis liber",
+ "author": "Iamblichus <Chalcidensis>",
+ "year": 1678,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 0,
+  "chars": 9333,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "disciplina",
+   "concept": "instruction"
+  },
+  {
+   "la": "anima",
+   "concept": "soul"
+  },
+  {
+   "la": "daemones",
+   "concept": "daimōn"
+  },
+  {
+   "la": "consonantia",
+   "concept": "consonance"
+  },
+  {
+   "la": "sympathia",
+   "concept": "sympathy"
+  }
+ ],
+ "terms": [
+  {
+   "la": "daemon",
+   "en": "daimōn"
+  },
+  {
+   "la": "anima",
+   "en": "soul"
+  },
+  {
+   "la": "vaticinium",
+   "en": "divination"
+  },
+  {
+   "la": "sympathia",
+   "en": "sympathy"
+  },
+  {
+   "la": "disciplina",
+   "en": "instruction"
+  },
+  {
+   "la": "materia",
+   "en": "matter"
+  },
+  {
+   "la": "passio",
+   "en": "passion"
+  },
+  {
+   "la": "praecognitio",
+   "en": "foreknowledge"
+  },
+  {
+   "la": "generatio",
+   "en": "generation"
+  },
+  {
+   "la": "invocatio",
+   "en": "invocation"
+  },
+  {
+   "la": "numen",
+   "en": "deity"
+  },
+  {
+   "la": "operatio",
+   "en": "operation"
+  },
+  {
+   "la": "consensio",
+   "en": "harmony"
+  },
+  {
+   "la": "consonantia",
+   "en": "consonance"
+  },
+  {
+   "la": "habitudo",
+   "en": "relation"
+  },
+  {
+   "la": "habitus",
+   "en": "disposition"
+  },
+  {
+   "la": "privatio",
+   "en": "privation"
+  },
+  {
+   "la": "potentia",
+   "en": "potency"
+  },
+  {
+   "la": "organum",
+   "en": "instrument"
+  },
+  {
+   "la": "corruptio",
+   "en": "corruption"
+  },
+  {
+   "la": "cognatio",
+   "en": "affinity"
+  },
+  {
+   "la": "cultus",
+   "en": "worship"
+  },
+  {
+   "la": "cadaver",
+   "en": "corpse"
+  },
+  {
+   "la": "morticinium",
+   "en": "carcass"
+  },
+  {
+   "la": "victima",
+   "en": "sacrificial victim"
+  }
+ ],
+ "at": "2026-12-04T02:05:29.096Z"
+}

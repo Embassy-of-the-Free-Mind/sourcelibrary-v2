@@ -1,0 +1,29 @@
+{
+ "question": "route",
+ "issue": 383,
+ "stage": "ocr",
+ "languages": [
+  "la"
+ ],
+ "baseline": "lite",
+ "arms": [
+  "lite",
+  "agy"
+ ],
+ "batch": {
+  "pages_per_call": 1,
+  "tested": null
+ },
+ "noise_floor": {
+  "repeat_kind": "repeat",
+  "from": null
+ },
+ "feeds": "route",
+ "router_evidence": [
+  "latin-lite/print"
+ ],
+ "waive": {
+  "R3": "latin-targeted is a side cell judged by the same judge, prompt and session as latin-blanket, whose 10+10 wrong-page controls stand for it"
+ },
+ "note": "arm lite = the stored Flash-Lite text the blanket re-read replaced (newest page_revisions row, reason '#7263 Latin re-read lane'); arm agy = the current text written by that lane (agy-flash-low@4-read). Judge: Opus via claude -p, one output a call, image attached. latin-targeted is a side cell: pages re-read one a call by the #5021/#5026/#5274 screens."
+}

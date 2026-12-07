@@ -11,6 +11,7 @@ import { isHiddenBook } from '@/lib/book-access';
 import { getTranscriptionsForPage } from '@/lib/music-transcriptions';
 import { jsonLdHtml } from '@/lib/json-ld';
 import { buildPageJsonLd } from '@/lib/page-json-ld';
+import { readerPageIndexable } from '@/lib/single-page-crawlers';
 import { generateCitations } from '@/lib/citation';
 import { markPageForReader } from '@/lib/provenance';
 import { serveEnglishOriginalPage } from '@/lib/english-original-text';
@@ -33,12 +34,13 @@ import { readerPageListFilter, isReaderListedPage, resolveRepeatKeepers, mapChap
 // ISR: 24h background revalidation. Pipeline also calls /api/admin/revalidate-book for immediate updates.
 export const revalidate = 86400;
 
-// robots and canonical come from this route's layout.tsx generateMetadata.
-// Since #8536 every reader page is `index, follow` and names its book's front
-// page (/book/<slug>) as canonical: reader URLs outnumber book URLs ~100:1 and
-// Google crawls only ~150-250 HTML pages a day here, so the book is the URL
-// that should rank, while links and text on the leaf still count toward it.
-// `seo_indexable` no longer affects metadata (#3755, #78).
+// robots and canonical come from this route's layout.tsx generateMetadata, which
+// asks readerPageSeo (src/lib/single-page-crawlers.ts). Since 2026-12-03 no search
+// engine keeps single pages (SEARCH_ENGINES_KEPT_ON_PAGES is empty): a highlight page
+// (#1158) is `index, follow` and names itself; every other reader page is `noindex,
+// follow` and names its book's front page (/book/<slug>). Reader URLs outnumber book
+// URLs ~100:1 and Google crawls only ~150-250 HTML pages a day here.
+// `seo_indexable` does not affect metadata (#3755, #78).
 
 interface PageProps {
   params: Promise<{ id: string; pageId: string }>;
@@ -203,6 +205,8 @@ export default async function PageEditorPage({ params, allowHidden = false, lang
     serializedPage,
     `https://sourcelibrary.org${localePath(`/book/${bookPath}/page/${pageId}`, lang)}`,
     `https://sourcelibrary.org${localePath(`/book/${bookPath}`, lang)}`,
+    // Same answer as the layout's robots (#1158): no JSON-LD on a page search engines may not index.
+    readerPageIndexable({ lang, tenant: !!ctx, pageId: (serializedPage as unknown as { id?: string }).id }),
   );
 
   // Metered reader (#4357): beyond the free sample, the ISR HTML carries the

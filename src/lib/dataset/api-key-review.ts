@@ -12,6 +12,7 @@ import { ObjectId, type Db } from 'mongodb';
 import { generateApiKey } from './api-keys';
 import { DATASET_TIERS, type DatasetTier } from './types';
 import { sendApiKeyEmail } from '@/lib/membership-email';
+import { DEFAULT_EXPIRY_DAYS } from './key-grant';
 
 export const KEY_REQUESTS_COLLECTION = 'api_key_requests';
 
@@ -64,9 +65,16 @@ export async function reviewKeyRequest(
   if (!claim.modifiedCount) return { ok: false, code: 404, error: 'Request not found or already reviewed' };
 
   const name = pending.organization ? `${pending.name} · ${pending.organization}` : pending.name;
+  const expiresAt = new Date(Date.now() + DEFAULT_EXPIRY_DAYS * 24 * 3600 * 1000);
   let minted;
   try {
-    minted = await generateApiKey(pending.email, tier, name, { termsVersion: pending.terms_version });
+    minted = await generateApiKey(pending.email, tier, name, {
+      termsVersion: pending.terms_version,
+      // An approved request is a hand-made key, so it expires like one (#828;
+      // Derek, 2026-11-24). Before, this button minted a key with no end date.
+      expiresAt,
+      purpose: typeof pending.use_case === 'string' ? pending.use_case.trim().slice(0, 500) || undefined : undefined,
+    });
   } catch (e) {
     await col.updateOne({ _id, status: 'approving' }, { $set: { status: 'pending' } });
     throw e;
@@ -85,7 +93,7 @@ export async function reviewKeyRequest(
   // email is reported to the reviewer rather than swallowed.
   let emailed = Boolean(process.env.RESEND_API_KEY);
   if (emailed) {
-    await sendApiKeyEmail(pending.email, pending.name, minted.key, DATASET_TIERS[tier].name).catch((err) => {
+    await sendApiKeyEmail(pending.email, pending.name, minted.key, DATASET_TIERS[tier].name, expiresAt).catch((err) => {
       console.error('[api-keys] Failed to send key email:', err);
       emailed = false;
     });

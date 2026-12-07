@@ -14,7 +14,7 @@
 //   `engineOf` are imported from ground-truth-5935/lib.mjs. #5126's builder (job-local) confirmed <pb>
 //   congruence on one page per book by eye; here it is computed for every page.
 //
-//   node --env-file=/root/sourcelibrary/.env.production.local scripts/eval/typed-refs-6012/align.mjs --source=dta|camena|eebo-tcp [--limit=N]
+//   node --env-file=/root/sourcelibrary/.env.production.local scripts/eval/typed-refs-6012/align.mjs --source=dta|camena|eebo-tcp|ecco-tcp|evans-tcp [--limit=N] [--sample-ocr-pages]
 // Writes <work>/<dir>/pairs.jsonl (one row per candidate pair) and <work>/<dir>/aligned-pages.jsonl.
 
 import fs from 'node:fs';
@@ -34,7 +34,8 @@ const SEED = 6012;
 const SOURCE = argOf('source');
 const WORK = argOf('work', '/data/scratch/sl/typed-refs-6012');
 const LIMIT = Number(argOf('limit', '0'));
-const dirOf = { dta: 'dta', camena: 'camena', 'eebo-tcp': 'eebo' }[SOURCE];
+const OCR_SAMPLE = process.argv.includes('--sample-ocr-pages');
+const dirOf = { dta: 'dta', camena: 'camena', 'eebo-tcp': 'eebo', 'ecco-tcp': 'ecco', 'evans-tcp': 'evans' }[SOURCE];   // ecco/evans: #1043 (typed-refs-1043/build-work.mjs)
 const DIR = path.join(WORK, dirOf);
 const readJsonl = (f) => fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
 
@@ -156,10 +157,16 @@ for (const c of cands) {
   if (ref.L.length < 2000) { fs.appendFileSync(pairsFile, JSON.stringify({ ...base, kind: null, verdict: 'no-text', ref_letters: ref.L.length }) + '\n'); continue; }
   // 3b. the sample. Books with stored OCR on the first leaves only are sampled over those leaves.
   const span0 = (book?.pages_ocr || 0) < 0.5 * (book?.pages_count || 0) ? Math.max(book?.pages_ocr || 0, 12) : book?.pages_count || 0;
-  const sample = await samplePages(c.book_id, Math.min(span0, book?.pages_count || span0));
+  let sample = await samplePages(c.book_id, Math.min(span0, book?.pages_count || span0)), sampleRule = 'spread';
+  // --sample-ocr-pages (#1043): a book whose stored OCR sits on scattered leaves, or whose pages_ocr counter is
+  // stale, yields under 2 sampled pages; it is re-sampled from the pages that do carry OCR, 12 spread over them.
+  if (sample.length < 2 && OCR_SAMPLE) {
+    const all = (await ourPages(c.book_id));
+    if (all.length >= 2) { const st = all.length / Math.min(12, all.length); sample = Array.from({ length: Math.min(12, all.length) }, (_, i) => all[Math.floor(i * st)]); sampleRule = 'ocr-pages'; }
+  }
   const hits = sample.map((p) => locate(p.q, ref.L, { grams: 24 })).filter(located);
   if (hits.length < 2) {
-    fs.appendFileSync(pairsFile, JSON.stringify({ ...base, kind: null, verdict: sample.length < 2 ? 'no-text' : 'text-not-found', sampled: sample.length, located: hits.length }) + '\n');
+    fs.appendFileSync(pairsFile, JSON.stringify({ ...base, kind: null, verdict: sample.length < 2 ? 'no-text' : 'text-not-found', sampled: sample.length, sample_rule: sampleRule, located: hits.length }) + '\n');
     continue;
   }
   const ours = await ourPages(c.book_id);
@@ -195,7 +202,7 @@ for (const c of cands) {
   const kind = good.length < 2 || monotone < 0.8 ? null : cong / good.length >= 0.6 ? 'same-edition' : 'same-work-other-edition';
   const period = periodOf(book?.published);
   const confidence = !kind ? null : kind === 'same-edition' ? (cong / good.length >= 0.8 && good.length >= 10 ? 'high' : 'medium') : (coverBook >= 0.5 ? 'high' : coverBook >= 0.15 ? 'medium' : 'low');
-  fs.appendFileSync(pairsFile, JSON.stringify({ ...base, kind, verdict: kind ? 'text-found' : 'text-found-but-inconsistent', confidence, sampled: sample.length, located: hits.length, our_pages: ours.length, aligned_pages: good.length, located_pages: rows.length,
+  fs.appendFileSync(pairsFile, JSON.stringify({ ...base, kind, verdict: kind ? 'text-found' : 'text-found-but-inconsistent', confidence, sampled: sample.length, sample_rule: sampleRule, located: hits.length, our_pages: ours.length, aligned_pages: good.length, located_pages: rows.length,
     congruent_pages: cong, congruent_share: good.length ? Math.round((cong / good.length) * 1000) / 1000 : 0, monotone: Math.round(monotone * 1000) / 1000, cover_book: Math.round(coverBook * 1000) / 1000, cover_ref: Math.round(coverRef * 1000) / 1000,
     median_overlap: good.length ? [...good.map((r) => r.overlap)].sort((a, b) => a - b)[good.length >> 1] : null, language: book?.language || null, period, visible: !!book?.visible,
     why: kind ? `${c.reason}; ${hits.length}/${sample.length} sampled pages found; ${good.length} pages aligned (median overlap ${good.length ? [...good.map((r) => r.overlap)].sort((a, b) => a - b)[good.length >> 1] : 0}); ${cong} start and end on the typed text's page breaks` : null }) + '\n');

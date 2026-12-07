@@ -92,7 +92,11 @@ const FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: 'Does it work with ChatGPT?',
-    a: 'Yes, on ChatGPT Plus, Pro, Business, Enterprise and Edu. Turn on Developer mode under Settings → Apps & Connectors → Advanced settings, then create a connector with the address https://sourcelibrary.org/api/mcp and authentication set to None. The free ChatGPT tier does not support connectors.',
+    a: 'Yes, on ChatGPT Plus, Pro, Business, Enterprise and Edu. Open chatgpt.com/plugins, click Add, choose "Add custom MCP server", and enter the address https://sourcelibrary.org/api/mcp with Authentication set to "No authentication". The free ChatGPT tier does not support custom servers.',
+  },
+  {
+    q: 'Does it work with Gemini?',
+    a: `Yes, in the Gemini web app, for the accounts Google allows: a personal Google account, aged 18 or over, in the United States, with Gemini in English. Open gemini.google.com/apps, click Custom, paste the address ${MCP_URL}, and agree to Google's notices. Work and school Google accounts cannot add a custom app yet.`,
   },
   {
     q: 'What can Claude do once it is connected?',
@@ -167,9 +171,12 @@ function SectionTitle({ id, children, lede }: { id?: string; children: ReactNode
 
 /** One tutorial step: big number, short title, one sentence, then the picture at full width. */
 function StepCard({
-  n, title, image, alt, width, height, children,
+  n, title, image, alt, width, height, phoneImage, children,
 }: {
-  n: number; title: string; image?: string; alt?: string; width?: number; height?: number; children: ReactNode;
+  n: number; title: string; image?: string; alt?: string; width?: number; height?: number;
+  /** A capture of the same screen at phone width, shown on small screens instead of `image`. */
+  phoneImage?: { src: string; width: number; height: number };
+  children: ReactNode;
 }) {
   return (
     <li className="bg-white rounded-2xl border border-border-light shadow-sm overflow-hidden">
@@ -192,8 +199,18 @@ function StepCard({
             width={width ?? 1200}
             height={height ?? 584}
             sizes="(min-width: 1024px) 960px, 100vw"
-            className="w-full h-auto rounded-xl border border-border-light"
+            className={`w-full h-auto rounded-xl border border-border-light ${phoneImage ? 'hidden md:block' : ''}`}
           />
+          {phoneImage && (
+            <Image
+              src={phoneImage.src}
+              alt={alt ?? ''}
+              width={phoneImage.width}
+              height={phoneImage.height}
+              sizes="100vw"
+              className="w-full h-auto rounded-xl border border-border-light md:hidden"
+            />
+          )}
         </div>
       )}
     </li>
@@ -201,18 +218,52 @@ function StepCard({
 }
 
 /** The one-click route: the Claude directory listing, where one more click connects it. */
-function AddToClaudeButton({ children }: { children: ReactNode }) {
+function AddToClaudeButton({ children, size = 'normal' }: { children: ReactNode; size?: 'normal' | 'large' }) {
+  const sizeClass = size === 'large' ? 'px-8 py-4 text-xl font-semibold shadow-lg' : 'px-6 py-3 font-medium';
   return (
     <a
       href={DIRECTORY_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-block px-6 py-3 bg-accent-rust text-white rounded-full font-medium hover:opacity-90 transition-opacity whitespace-nowrap text-center"
+      className={`inline-block ${sizeClass} bg-accent-rust text-white rounded-full hover:opacity-90 transition-opacity whitespace-nowrap text-center`}
     >
       {children}
     </a>
   );
 }
+
+// What a visitor sees after pressing the button, in order. Pictures 1 and 2 are
+// captures of claude.ai taken 2026-11-18, each at desktop and at phone width (1: signed
+// out; 2: after adding, with the private sidebar cropped off). Picture 3 is a frame of the 2026-09 recording, cut to the answer.
+const AFTER_THE_CLICK = [
+  {
+    title: 'Claude opens on our listing',
+    text: 'Press the black button. It reads “Sign in to add” until you are signed in to Claude; the free account is enough.',
+    image: '/connect/expect-1-listing.jpg',
+    alt: 'The Source Library listing in the Claude directory with the black Sign in to add button circled',
+    width: 1600,
+    height: 631,
+    phoneImage: { src: '/connect/expect-1-listing-phone.jpg', width: 1080, height: 1191 },
+  },
+  {
+    title: 'It says Added',
+    text: 'That is the whole setup. You do not need an account with us.',
+    image: '/connect/expect-2-added.jpg',
+    alt: 'The same listing after adding, showing Added at the top and Connected beside Source Library',
+    width: 1600,
+    height: 817,
+    phoneImage: { src: '/connect/expect-2-added-phone.jpg', width: 1080, height: 1034 },
+  },
+  {
+    title: 'Ask the books',
+    text: 'Start a new chat and ask. Claude answers from the original books and shows the pages and pictures it found.',
+    image: '/connect/step-5-answer.jpg',
+    alt: 'Claude showing a row of alchemical engravings returned by the Source Library connector',
+    width: 945,
+    height: 499,
+    phoneImage: { src: '/connect/step-5-answer-phone.jpg', width: 636, height: 482 },
+  },
+] as const;
 
 function UrlBox() {
   return (
@@ -231,21 +282,45 @@ export default function ConnectPage() {
           subtitle="Free, no account, about a minute. Then ask it anything about alchemy, Hermetica, early science, theology and the rest of pre-modern thought, and it answers from the original books, with a link to every page."
           actions={
             <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
-              <AddToClaudeButton>Add Source Library to Claude &rarr;</AddToClaudeButton>
+              <AddToClaudeButton size="large">Add Source Library to Claude &rarr;</AddToClaudeButton>
               <p className="text-stone-300 max-w-sm">
                 Opens our listing in Claude. Add it there and you are done.{' '}
-                <a href="#chatgpt" className="underline hover:text-white">Using ChatGPT?</a>
+                Using{' '}
+                <a href="#chatgpt" className="underline hover:text-white">ChatGPT</a> or{' '}
+                <a href="#gemini" className="underline hover:text-white">Gemini</a>?
               </p>
             </div>
           }
           image={HERO_IMAGE}
           imageAlt="Ouroboros dragon, engraving by Matthäus Merian from the Musaeum Hermeticum, 1678"
           heightClass="min-h-[340px] md:min-h-[460px]"
+          scrim
         />
       }
       bg="bg-cream"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd()) }} />
+
+      {/* ── What happens when you press the button ── */}
+      <section className="mb-20">
+        <SectionTitle id="after-the-click">What you will see when you press it</SectionTitle>
+        <ol className="space-y-8 list-none">
+          {AFTER_THE_CLICK.map((step, i) => (
+            <StepCard
+              key={step.title}
+              n={i + 1}
+              title={step.title}
+              image={step.image}
+              alt={step.alt}
+              width={step.width}
+              height={step.height}
+              phoneImage={step.phoneImage}
+            >
+              <p>{step.text}</p>
+            </StepCard>
+          ))}
+        </ol>
+      </section>
 
       {/* ── What it feels like ── */}
       <section className="mb-20">
@@ -357,9 +432,11 @@ export default function ConnectPage() {
           <StepCard
             n={5}
             title="Ask"
-            image="/connect/step-5-result.jpg"
-            alt="Claude showing a grid of alchemical engravings returned by the Source Library connector"
-            height={1100}
+            image="/connect/step-5-answer.jpg"
+            alt="Claude showing a row of alchemical engravings returned by the Source Library connector"
+            width={945}
+            height={499}
+            phoneImage={{ src: '/connect/step-5-answer-phone.jpg', width: 636, height: 482 }}
           >
             <p>
               Start a new chat and ask about any old book, author or image. Claude searches the library on its own.
@@ -403,43 +480,113 @@ export default function ConnectPage() {
         </div>
       </section>
 
-      {/* ── ChatGPT ── */}
+      {/* ── ChatGPT ──
+          Menu names read by eye on 2026-11-18 in a ChatGPT workspace account: chatgpt.com/plugins,
+          Add, "Add custom MCP server", then the form fields named below. The last click
+          ("Create as a plugin") and the plan list were NOT re-tested that day. Source Library is
+          not yet in ChatGPT's directory (#485); when it is, a listing button replaces these steps. */}
       <section className="mb-20">
         <SectionTitle
           id="chatgpt"
-          lede="ChatGPT can use the library too, on a paid plan (Plus, Pro, Business, Enterprise or Edu). It keeps this behind a switch called Developer mode, so there is one extra step and one address to paste."
+          lede="ChatGPT can use the library too, on a paid plan (Plus, Pro, Business, Enterprise or Edu). We are not in ChatGPT's own directory yet, so you add the library by its address: one page to open and one address to paste."
         >
           Using ChatGPT instead?
         </SectionTitle>
         <ol className="space-y-6 list-none">
-          <StepCard n={1} title="Turn on Developer mode">
+          <StepCard n={1} title="Open Plugins and click Add">
             <p>
-              Click your profile picture &rarr; <strong>Settings</strong> &rarr; <strong>Apps &amp; Connectors</strong>{' '}
-              &rarr; <strong>Advanced settings</strong> &rarr; switch on <strong>Developer mode</strong>. (Some versions
-              keep the switch under <strong>Security and login</strong>.)
+              Go to{' '}
+              <a href="https://chatgpt.com/plugins" className="text-accent-rust hover:underline" target="_blank" rel="noopener noreferrer">chatgpt.com/plugins</a>.
+              Click the black <strong>Add</strong> button at the top right and choose{' '}
+              <strong>Add custom MCP server</strong>.
             </p>
           </StepCard>
-          <StepCard n={2} title="Create the connector">
+          <StepCard n={2} title="Paste the address">
             <p>
-              Back in <strong>Apps &amp; Connectors</strong>, click <strong>Create</strong>. Name it{' '}
-              <strong>Source Library</strong>, paste this address, and set <strong>Authentication</strong> to{' '}
-              <strong>None</strong>:
+              Name it <strong>Source Library</strong>. Under <strong>Connection</strong>, paste this address as the{' '}
+              <strong>Server URL</strong>, and set <strong>Authentication</strong> to <strong>No authentication</strong>:
             </p>
             <UrlBox />
-            <p>Tick the acknowledgement box and click <strong>Create</strong>.</p>
+            <p>
+              Tick <strong>I understand and want to continue</strong> and click <strong>Create as a plugin</strong>.
+            </p>
           </StepCard>
           <StepCard n={3} title="Ask">
             <p>
-              In a new chat, click <strong>+</strong> beside the message box, choose <strong>Source Library</strong>, and
-              ask. Naming it helps: &ldquo;Use Source Library to find what Paracelsus wrote about the philosopher&apos;s stone.&rdquo;
+              Start a new chat and ask. Naming it helps: &ldquo;Use Source Library to find what Paracelsus wrote about
+              the philosopher&apos;s stone.&rdquo;
             </p>
           </StepCard>
         </ol>
         <p className="text-muted text-sm mt-4">
-          OpenAI moves these menus around. If a label differs, look for the same words nearby, or see their{' '}
-          <a href="https://developers.openai.com/api/docs/guides/developer-mode" className="underline hover:text-secondary" target="_blank" rel="noopener noreferrer">
-            Developer mode guide
-          </a>.
+          OpenAI moves these menus around. If you do not see <strong>Add custom MCP server</strong>, your plan or
+          workspace may not allow custom servers, or your version may still keep it behind{' '}
+          <strong>Developer mode</strong> in Settings. Their{' '}
+          <a href="https://developers.openai.com/apps-sdk/deploy/connect-chatgpt" className="underline hover:text-secondary" target="_blank" rel="noopener noreferrer">
+            connection guide
+          </a>{' '}
+          has the current steps.
+        </p>
+      </section>
+
+      {/* ── Gemini ──
+          Followed to the end by eye on 2026-11-19 in a personal Google account on a paid Google AI
+          plan (#530): Settings, Connected Apps (gemini.google.com/apps redirects there), Custom,
+          the three screens named below, then a question answered with quotations and
+          sourcelibrary.org/q/ links. Gemini named the app "Source Library" by itself and listed 22
+          actions. NOT tested: a free Google account, an account outside the US, the mobile app.
+          Who may add a custom app is Google's rule, read from their help page the same day.
+          Source Library is not in Gemini's own list; Google's listing console is a preview that
+          takes applications (#530). */}
+      <section className="mb-20">
+        <SectionTitle
+          id="gemini"
+          lede="Google's Gemini app can use the library too. Google offers this to personal Google accounts, aged 18 or over, in the United States, with Gemini in English; work and school accounts cannot add a custom app yet. We are not in Gemini's own list, so you add the library by its address."
+        >
+          Using Gemini instead?
+        </SectionTitle>
+        <ol className="space-y-6 list-none">
+          <StepCard n={1} title="Open Connected Apps and click Custom">
+            <p>
+              On a computer, go to{' '}
+              <a href="https://gemini.google.com/apps" className="text-accent-rust hover:underline" target="_blank" rel="noopener noreferrer">gemini.google.com/apps</a>{' '}
+              (or open <strong>Settings</strong> at the bottom of the side menu and choose{' '}
+              <strong>Connected Apps</strong>). Click <strong>Custom</strong> beside the search box.
+            </p>
+          </StepCard>
+          <StepCard n={2} title="Paste the address">
+            <p>
+              Paste this address under <strong>MCP Server URL</strong> and click <strong>Next</strong>. Leave{' '}
+              <strong>Additional settings</strong> empty; the library needs no sign-in.
+            </p>
+            <UrlBox />
+          </StepCard>
+          <StepCard n={3} title="Agree to Google's notices">
+            <p>
+              Tick <strong>I understand and accept the security and privacy risks of connecting this custom app</strong>{' '}
+              and click <strong>Connect</strong>. On the next screen, scroll to the bottom and click{' '}
+              <strong>Agree and continue</strong>. Gemini then shows the name <strong>Source Library</strong> and
+              what it can do; click <strong>Connect</strong> once more.
+            </p>
+            <p>
+              Google shows these warnings for every app it has not reviewed. Source Library receives only the
+              searches and page requests Gemini makes for you, and has no accounts of its own.
+            </p>
+          </StepCard>
+          <StepCard n={4} title="Ask">
+            <p>
+              Start a new chat and ask. Naming it helps: &ldquo;Use Source Library to find what Paracelsus wrote about
+              the philosopher&apos;s stone.&rdquo; An answer that quotes several books can take a few minutes.
+            </p>
+          </StepCard>
+        </ol>
+        <p className="text-muted text-sm mt-4">
+          Google moves these menus around too, and decides who can add a custom app. Their{' '}
+          <a href="https://support.google.com/gemini/answer/17209137" className="underline hover:text-secondary" target="_blank" rel="noopener noreferrer">
+            help page
+          </a>{' '}
+          has the current steps. To remove the library, open Connected Apps again and use the menu beside{' '}
+          <strong>Source Library</strong> under <strong>Custom apps</strong>.
         </p>
       </section>
 
@@ -456,6 +603,10 @@ export default function ConnectPage() {
             </details>
           ))}
         </div>
+        <p className="text-secondary mt-6">
+          Still stuck, or something not working? Write to{' '}
+          <a href="mailto:team@sourcelibrary.org" className="text-accent-rust hover:underline">team@sourcelibrary.org</a>.
+        </p>
       </section>
 
       {/* ── Developers and other tools ── */}

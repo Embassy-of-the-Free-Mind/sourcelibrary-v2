@@ -23,6 +23,14 @@
 # the root disk has < 10 G (OCR text is small: 24,602 Paddle pages ≈ 100 MB; page images are deleted as read). A route is skipped when $ST/<route>.DISABLED exists, which the filler writes (and pages)
 # after 3 chunks in a row fail. A chunk that finds the card busy waits up to an hour, then exits 75 with
 # OCR-FILLER-SKIP in its log: a recorded skip, not a failure. Every chunk appends a row to $ST/runs.jsonl.
+# ONE CHUNK AHEAD (#663): while a filler chunk (zy-ocr-*) RUNS and nothing else is pending, the filler queues the next
+# chunk at once, so gpu-queue.sh starts it the moment the first ends. Before, it queued only into an empty queue: the
+# next chunk waited for the following */10 tick and the card sat empty ~14 min after each 186-min chunk (59 gaps, 11.8
+# GPU-hours in 7 days). Never two pending (the pending test below is unchanged); never two running (gpu-queue.sh runs one
+# task at a time). Priority is the queue's name order (ls | head -1): a hand-queued task (digit-prefixed, or any name
+# sorting before "zy-") queued while the filler chunk is pending runs next, ahead of it; zz-siglip2 sorts after it.
+# While a filler chunk runs, the lock/guest/VRAM tests are skipped (the chunk itself holds the lock and the card). If
+# anything else is running (a hand job), the old rule holds: queue nothing.
 # Chunks are named zy-ocr-<route>-cNNN: after every digit-prefixed (hand-queued) task, before the zz-siglip2 chunks.
 # Nothing here writes to Mongo; each route's own task applies its reads (see the routes file's downstream column).
 #
@@ -44,12 +52,14 @@
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROUTES=${OCR_FILLER_ROUTES:-$HERE/ocr-filler-routes.tsv}
+GPU_QUEUE_BIN=${GPU_QUEUE_BIN:-/root/bin/gpu-queue.sh}; GPU_LOCK=${GPU_LOCK:-/root/gpu.lock}
 Q=${GPU_QUEUE_DIR:-/root/gpu-queue}; OUT=${GPU_QUEUE_OUT:-/root/jobs/gpu-queue}; ST=${OCR_FILLER_STATE:-$Q/ocr-filler}
 CODE=${CODE_DIR:-/root/sourcelibrary}; ENV_FILE=${ENV_FILE:-/root/sourcelibrary/.env.production.local}
-TOPIC=${NTFY_TOPIC:-https://ntfy.sh/sourcelibrary-uptime}
+TOPIC=${NTFY_TOPIC:-}
+for NTFY_LIB in "$(cd "$(dirname "$0")" 2>/dev/null && pwd)/../lib/ntfy.sh" /root/sourcelibrary/scripts/lib/ntfy.sh /data/scratch/sl/sourcelibrary/scripts/lib/ntfy.sh; do [ -f "$NTFY_LIB" ] && break; done  # alarm topic + token (#444)
 mkdir -p "$ST"
 now() { date -u +%Y-%m-%dT%H:%M:%SZ; }
-page() { curl -fsS -m 15 -H "Title: $1" -H "Priority: ${3:-high}" -H "Tags: gpu" -d "$2" "$TOPIC" >/dev/null 2>&1 || true; }
+page() { bash "$NTFY_LIB" ${TOPIC:+"--url=$TOPIC"} -fsS -m 15 -H "Title: $1" -H "Priority: ${3:-high}" -H "Tags: gpu" -d "$2" >/dev/null 2>&1 || true; }
 GUEST_IDLE_MIB=${GUEST_IDLE_MIB:-1500}
 JOBS=${CLAUDE_JOBS_DIR:-/root/claude-jobs}; CLAUDE_JOB=${CLAUDE_JOB:-/root/bin/claude-job.sh}
 RESCUE_BRIEF=${RESCUE_BRIEF:-$HERE/gpu-rescue-brief.txt}; [ -f "$RESCUE_BRIEF" ] || RESCUE_BRIEF=$CODE/scripts/gpu/gpu-rescue-brief.txt
@@ -154,7 +164,9 @@ case "${1:-run}" in
       printf '%-24s %-10s %8s %6s  %s (#%s)\n' "$route" "$kind" "$p" "$b" "$s" "$issue"
     done ;;
   run)
-    exec 9>/tmp/ocr-filler.lock; flock -n 9 || exit 0
+    # OCR_FILLER_LOCK is for the test: on gex45 the default file is root's, a test runner (user gha) cannot open it,
+    # and the run then ended here, before queueing, on every gex45 runner
+    exec 9>"${OCR_FILLER_LOCK:-/tmp/ocr-filler.lock}"; flock -n 9 || exit 0
     [ -e "$ST/PAUSE" ] && exit 0
     [ "$(ls -1 "$Q"/pending "$Q"/running 2>/dev/null | grep -c '\.sh$')" -gt 0 ] && rm -f "$ST/IDLE-SINCE"
     # a task that sits in pending/ for 2 h with nothing running: the queue itself is stuck (a held lock, a dead cron)
@@ -169,21 +181,27 @@ case "${1:-run}" in
     fi
     # backfill chunks (zz-siglip2-*) do not block OCR: an OCR chunk sorts ahead of them
     [ "$(ls -1 "$Q"/pending | grep '\.sh$' | grep -vc '^zz-siglip2-')" -gt 0 ] && exit 0
-    [ "$(ls -1 "$Q"/running | grep '\.sh$' | grep -vc '^zz-siglip2-')" -gt 0 ] && exit 0
+    # one filler chunk running and nothing pending: queue the next one now (#663). Any other running task: wait as before.
+    ahead=0
+    run_other=$(ls -1 "$Q"/running | grep '\.sh$' | grep -vc '^zz-siglip2-'); run_zy=$(ls -1 "$Q"/running | grep -c '^zy-ocr-')
+    if [ "$run_other" -gt 0 ]; then
+      [ "$run_other" -eq 1 ] && [ "$run_zy" -eq 1 ] || exit 0
+      ahead=1
+    fi
     backfill_running=$(ls -1 "$Q"/running | grep -c '^zz-siglip2-')
     # a job outside the queue that takes the lock (e.g. an eval's drafting arms) owns the card until it lets go
     # (a running backfill chunk holds the lock through gpu-queue.sh; it yields to whatever is queued, so it does not count)
-    if [ "$backfill_running" -eq 0 ]; then
-      if ! flock -n /root/gpu.lock true; then
+    if [ "$backfill_running" -eq 0 ] && [ "$ahead" -eq 0 ]; then
+      if ! flock -n "$GPU_LOCK" true; then
         echo "$(now) /root/gpu.lock is held outside the queue: queueing nothing"
         # a holder that uses no card is either between an eval's arms or orphaned workers keeping the fd (10-29): after 2 h, rescue
-        [ -z "$(guests)" ] && idle_check "/root/gpu.lock is held by pid(s) $(lsof -t /root/gpu.lock 2>/dev/null | tr '\n' ' ')outside the queue, and no process uses the card"
+        [ -z "$(guests)" ] && idle_check "/root/gpu.lock is held by pid(s) $(lsof -t "$GPU_LOCK" 2>/dev/null | tr '\n' ' ')outside the queue, and no process uses the card"
         exit 0
       fi
     fi
     vram=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits 2>/dev/null | head -1)
     case "$vram" in ''|*[!0-9]*) echo "$(now) nvidia-smi unreadable: queueing nothing"; exit 0 ;; esac
-    if [ "$backfill_running" -eq 0 ]; then
+    if [ "$backfill_running" -eq 0 ] && [ "$ahead" -eq 0 ]; then
       busy=$(guests)
       if [ -n "$busy" ]; then
         # a guest using the card is work, not idleness: the idle clock restarts when it lets go
@@ -303,7 +321,7 @@ EOF
         ;;
         *) echo "$(now) $route: unknown kind $kind, skipped"; rm -f "$tmp"; continue ;;
       esac
-      /root/bin/gpu-queue.sh add "$tmp" "$name"; rm -f "$tmp"
+      "$GPU_QUEUE_BIN" add "$tmp" "$name"; rm -f "$tmp"
       # queueing is work: restart the idle clock here. A short chunk (queued :20, run :25-:27) is gone before the next
       # filler run, so the pending/running checks never see it; without this the clock ran on through 4 chunks and
       # started a needless rescue at "169 min idle" three minutes after the card drafted 45 pages (2026-11-11, #6871).
@@ -312,6 +330,7 @@ EOF
       exit 0
     done < <(routes)
     echo "$(now) nothing to queue: no enabled route has pages left"
+    [ "$ahead" -eq 1 ] && exit 0   # a chunk is still running: the next tick, after it ends, decides on the backfill and the idle check
     BACKFILL=${BACKFILL:-/root/jobs/siglip2-6871/code-full/siglip2-requeue.sh}
     if [ ! -e "$ST/BACKFILL-OFF" ] && [ -x "$BACKFILL" ]; then
       "$BACKFILL" 2>&1 | sed "s/^/$(now) backfill: /"

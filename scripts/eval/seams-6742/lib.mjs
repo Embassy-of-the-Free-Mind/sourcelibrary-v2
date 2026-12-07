@@ -7,6 +7,7 @@ import os from 'os';
 import path from 'path';
 import { spawn, spawnSync } from 'node:child_process';
 import { claudeBlocked, noteLimitHit, waitWhileBlocked } from '../../lib/model-limits.mjs';
+import { claudeEnv } from '../../lib/claude-cli-env.mjs';  // allowlist, not a strip (#636)
 
 // The first claude CLI that has --restricted (the seal). A stale ~/.local/bin/claude (2.1.31 on main, 2026-10-16) lacks
 // it and failed every call in 2 s with "unknown option"; /usr/bin/claude is the current one there.
@@ -17,7 +18,6 @@ export const CLI = [process.env.CLAUDE_BIN, '/root/.local/bin/claude', '/usr/bin
 // has no tool either way.
 export const SEAL_ARGS = /--restricted/.test(spawnSync(CLI, ['--help'], { encoding: 'utf8', timeout: 30e3 }).stdout || '') ? ['--restricted'] : ['--setting-sources', 'local', '--disable-slash-commands'];
 const USAGE_LIMIT = /usage limit|limit reached|hit your (?:usage )?limit|out of extra usage|rate.?limit|\b429\b|resets? (?:at )?\d/i;
-function claudeEnv() { const e = { ...process.env }; for (const k of Object.keys(e)) if (/^ANTHROPIC_|^CLAUDE_CODE_USE_|^OPENROUTER/.test(k)) delete e[k]; return e; }
 
 /** One sealed text-only `claude -p` call, the prompt on stdin. Resolves {text, model, usage, code, cls, err, secs}. */
 export function claudeCall(prompt, model = 'opus') {

@@ -41,6 +41,8 @@ export interface ReplayableAnswer {
   threadId: ObjectId;
   content: string;
   sources: SourceCard[];
+  /** The tool-returned addresses saved with the answer (v3#636); absent on older answers. */
+  allowedUrls?: string[];
 }
 
 interface StoredSource {
@@ -94,7 +96,7 @@ export async function findReplayableAnswer(
       ),
       db.collection('embassy_messages').findOne(
         { threadId: t._id, authorType: 'ai' },
-        { projection: { content: 1, sources: 1, cachedFrom: 1 }, sort: { createdAt: 1 } },
+        { projection: { content: 1, sources: 1, cachedFrom: 1, allowedUrls: 1 }, sort: { createdAt: 1 } },
       ),
     ]);
     // The title is a prefix; confirm the whole first message matches.
@@ -108,6 +110,7 @@ export async function findReplayableAnswer(
       messageId: ai._id,
       threadId: t._id,
       content,
+      ...(Array.isArray(ai.allowedUrls) ? { allowedUrls: (ai.allowedUrls as unknown[]).filter((u): u is string => typeof u === 'string') } : {}),
       sources: sources.map(s => ({
         book_id: s.bookId,
         bookTitle: s.bookTitle,

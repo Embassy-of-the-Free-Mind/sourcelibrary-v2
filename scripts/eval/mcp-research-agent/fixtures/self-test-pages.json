@@ -1,0 +1,61 @@
+{
+ "pages": [
+  {
+   "note": "Real get_quote response (context: true) from production, 2026-11-20, server 4.13.0; trimmed to the fields the scorer reads. Fludd, Utriusque cosmi, scan 219 = printed 217.",
+   "book_id": "6952dac977f38f6761bc6cb0",
+   "page": 219,
+   "response": {
+    "short_url": "https://sourcelibrary.org/q/BekMFWOLaxCok1zerwB",
+    "quote": {
+     "page": 219,
+     "book_id": "6952dac977f38f6761bc6cb0",
+     "printed_page": "217",
+     "text_source": "translation",
+     "translation": "DE TRIPL. ANIM. IN CORP. VISION. 217\n\n[Top Diagram: Mundus Intellectualis]\nIntellectual World.\nGOD\nSon Father\nOnly-begotten Only-begetter\nHoly Spirit.\nProceeding from both\nSeraphim. Cherubim.\nThrones\nDominions Powers.\nVirtues. Principalities Archangels.\nAngels\nWhose keenness the Soul penetrates to.\n\n[Middle Left Diagram: Mundus imaginabilis]\nImaginable World.\nShadow of Earth\nShadow of Water\nShadow of gross Air:\nShadow of subtle Air\nShadow of Fire\n\n[Bottom Left Diagram: Mundus sensibilis]\nSensible World.\nEarth\nWater\nGross Air\nSubtle Air\nLight or Fire.\n\n[Inside the Head - Frontal Section]\nSensitive. Imaginative.\nYou will perceive the elements and things composed of elements of the World as they are.\nCapturing images of the elements and things composed of elements of the World.\nHere is the Soul\n\n[Inside the Head - Middle Section]\nMind.\nIntellect.\nReason\nCogitative. Estimative.\nHere is the Soul\nWorm\n\n[Inside the Head - Posterior Section]\nMemorative. Motive.\nHere is the Soul\nFor it is the Guardian of Visions\n[Inside the circle:]\nMemory.\nSensible.\nIntelligible.\nImaginable.\nOf the World.\n\n[Senses and Neck]\nSight\nSmell.\nHearing.\nTaste.\nTouch.\nAnd this faculty is founded in the outermost part of the Brain and in the Spinal marrow.\n\n[Bottom Right]\nEe"
+    },
+    "citation": {
+     "locator": "p. 217 [scan 219]",
+     "printed_page": "217",
+     "short_url": "https://sourcelibrary.org/q/BekMFWOLaxCok1zerwB"
+    },
+    "context": {
+     "previous_page": "216          T R A C T. I. S E C T. I. L I B. X.\nknows, because, as Mercury Trismegistus testifies, light and life is God and Father, from whom\nman is born. The spirit therefore, perceiving itself composed of life and light, will transcend\nagain to life and light. May God grant us such happiness, that by true and spiritual means we\nmay faithfully return to Him and into Him, from whom we originally proceeded. Amen.\n\nA most clear demonstration of the three kinds of vision of the Soul in the Microcosm,\nand of their regions, objects, and methods of discernment.\n\n                                                                                                                                  Here",
+     "next_page": "218              T R A C T. I.    S E C T. I.    L I B. X.\n\nHere are demonstrated three visions of the soul, namely insofar as it is sense,\ninsofar as imagination, & insofar as reason, intellect & mind. When it is sense,\nit sees, hears, smells, tastes & touches bodies & visible things as they are, that is,\nit perceives all those things immediately in their composition through the exterior senses.\nTherefore, the soul is more deeply engaged in the multitude of things, while it claims the appellation of sense,\n& consequently, it is more remote from the contemplation of divine & spiritual things.\nHence it happens that sense perceives only the mere chest or rind of things, or\nthe covering & veil of truth; and it cannot discern truth itself hidden in the center,\nnor perceive it with the organs of the exterior senses. Therefore, the corporeal & visible\nworld is presented to the sensitive soul, to whose earthy portion Touch corresponds,\nto the watery Taste, to the gross & mixed airy Smell, to the simple & subtle airy Hearing,\n& to fire with aether Sight. Furthermore, the soul residing in the anterior part of the inner\nmountain or Microcosmic head is called imaginative,\nor phantasy itself & imagination; because it perceives not indeed true images,\nbut similitudes & as it were shadows of corporeal & sensible things. Hence it\nspeculates on the ideas & icons of the world & worldly things, insofar as it is imagination &\nthings in the abstract, but it does not apprehend real things, or things in the concrete,\n& as they are. In the center of the brain, however, the soul neither sees in a fantastic manner,\nnor considers bodies with sensible regard, but contemplates intellectual things with the spirit\nof reason & the light of the mind, which were neither in sense, nor are comprehended by\nphantasy alone, but are held & esteemed as true things by reason itself. For never\ndid the secrets of intelligences fall under sense, nor the ineffable mystery of the triune Essence.\nMoreover, imagination cannot even comprehend their ideas;\nsince reason itself & the acuteness of human intellect can scarcely ever attain such grace,\n& only by immense illumination of the mind. Hence it happens that reason itself,\nthrough divine speculation, first rises to the intellect, & then from the intellect raises itself\nwith a light leap into the sphere of the mind, so that in its light it may behold spiritual things\nfrom afar, & through this kind of vision be, as it were, raptured with immense joy,\n& behold Jehovah, according to the Prophet Isaiah, sitting in heaven, & elevated on the highest\nthrone, & placed above the mundane palace, where His throne is heaven, & His palace\nmost full of glory, light itself, so that it always, as if in ecstasy, beholds supercelestial things,\nneglecting inferior ones; let it cling, I say, to the contemplation of things so noble,\nabstracted from vile sense. Finally, in the last part of the brain, the soul is called\nmemorative & motive: for in that part it stores, guards, & recalls the objects of visions,\nboth of the sensible, as well as the imaginary & intellectual world. Similarly, it is called motive,\ninasmuch as through the spinal cord it gives & sends down motion to every member of the lesser world.\n\n*Another demonstration showing how the soul ascends by a spiral ascent from the things\nof the sensible world to unity through 22 degrees of the world; beginning\nfrom earth, and ascending upwards to God, that is,\nfrom multitude to unity.*"
+    },
+    "continuity": {
+     "continues_from_previous": false,
+     "continues_on_next": true,
+     "hyphen_split_at_end": false
+    }
+   }
+  },
+  {
+   "note": "SYNTHETIC page, not from the library: a sentence running across the page break, and an editorial note whose gloss a snippet would fuse into the text (#594 section 2). Opens with \"(Answer) No;\", a quotation shape that once read as a citation line (baseline q6).",
+   "book_id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+   "page": 14,
+   "response": {
+    "quote": {
+     "page": 14,
+     "printed_page": "12",
+     "text_source": "translation",
+     "translation": "(Answer) No; Thus the ancients spoke of the harmony of the spheres, and they held that in this way the motions of the planets are measured",
+     "editorial_notes": [
+      {
+       "type": "original",
+       "anchor": "the harmony of the spheres",
+       "body": "original: musica mundana"
+      }
+     ]
+    },
+    "citation": {
+     "locator": "p. 12 [scan 14]",
+     "printed_page": "12"
+    },
+    "context": {
+     "previous_page": "The previous leaf says nothing quoted here.",
+     "next_page": "by the ratios of the strings, as Pythagoras taught in the schools."
+    }
+   }
+  }
+ ]
+}

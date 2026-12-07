@@ -3,6 +3,7 @@ import { getReadDb } from '@/lib/mongodb';
 import { getTenantContextFromRequest } from '@/lib/tenant-context';
 import { Document } from 'mongodb';
 import { dcRightsForBook } from '@/lib/license-info';
+import { citableUstcUrl } from '@/lib/ustc-citation';
 
 /**
  * OAI-PMH 2.0 endpoint — exposes Source Library catalog for harvesting
@@ -93,7 +94,12 @@ function bookToOaiDc(book: Document): string {
   if (book.dublin_core?.dc_identifier) {
     for (const id of book.dublin_core.dc_identifier) add('identifier', id);
   }
-  if (book.ustc_sn) add('identifier', `USTC:${book.ustc_sn}`);
+  // The edition's USTC record, as a resolvable URI. The field is `ustc_id`
+  // (books-known-fields.json); an earlier `ustc_sn` read matched no live book.
+  // Emitted only when verified as THIS edition (#1685): an unverified number
+  // names another printing or another work in about a third of cases.
+  const ustcUrl = citableUstcUrl(book);
+  if (ustcUrl) add('identifier', ustcUrl);
   if (book.doi) add('identifier', `doi:${book.doi}`);
 
   // Contributors

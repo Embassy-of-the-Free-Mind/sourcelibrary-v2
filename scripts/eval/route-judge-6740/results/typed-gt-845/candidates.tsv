@@ -1,0 +1,122 @@
+cell	book_id	page_id	page	title	work	source	url	licence	status	draw
+kor	6b0570757a83ff96322f39a0	6b0570767a83ff96322f39c9	40	周易傳義大全 24卷首1卷	KR1a0091 周易傳義大全-明-胡廣 juan 21	Kanripo	https://github.com/kanripo/KR1a0091/blob/master/KR1a0091_021.txt	CC BY-SA (Kanripo; version not stated)	span-cut	
+kor	6b0570657a83ff96322f377c	6b0570657a83ff96322f37b6	57	唐段少卿酉陽雜俎 20卷	酉陽雜爼 (四庫全書本)/卷04	zh.wikisource	https://zh.wikisource.org/wiki/%E9%85%89%E9%99%BD%E9%9B%9C%E7%88%BC%20%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B704	Public domain text (Wikisource; CC BY-SA 4.0 site terms)	span-cut	
+kor	6b0571ad9bfa8b36b93fde05	6b0571ad9bfa8b36b93fde4b	69	Toegye Sonsaeng chasongnok	退溪先生文集/卷之二十八	zh.wikisource	https://zh.wikisource.org/wiki/%E9%80%80%E6%BA%AA%E5%85%88%E7%94%9F%E6%96%87%E9%9B%86/%E5%8D%B7%E4%B9%8B%E4%BA%8C%E5%8D%81%E5%85%AB	Public domain text (Wikisource; CC BY-SA 4.0 site terms)	span-cut	
+kor	6b0570787a83ff96322f39ff	6b0570787a83ff96322f3a16	22	御製文集 20卷					no-edition: 御製文集 (Joseon royal collection, 1546): no typed edition found; Kanripo's 御製文集 are Qing emperors'	
+kor	6b0571b49bfa8b36b93fdf4b	6b0571b49bfa8b36b93fdf72	38	Chonno kumganggyong	金剛般若波羅蜜經 (鳩摩羅什)	zh.wikisource	https://zh.wikisource.org/wiki/%E9%87%91%E5%89%9B%E8%88%AC%E8%8B%A5%E6%B3%A2%E7%BE%85%E8%9C%9C%E7%B6%93%20%28%E9%B3%A9%E6%91%A9%E7%BE%85%E4%BB%80%29	Public domain text (Wikisource; CC BY-SA 4.0 site terms)	rejected by eye: Sutra text boundaries match (復次 ... 所不能及), but about a quarter of the page is commentary/verses the edition lacks, so CER would measure the edition, not the OCR.	
+kor	6b0570967a83ff96322f3d8f	6b0570977a83ff96322f3da7	23	誡初心學人文	B0170 juan 3 朝鮮佛教通史	CBETA	https://cbetaonline.dila.edu.tw/B0170_003	CC BY-NC-SA 3.0 TW (cbeta.org/copyright)	rejected by eye: The edition is a secondary history (朝鮮佛教通史) that quotes only this 法語: about 2 of 9 columns (~20%) of the page are missing from it, and it adds a note the page lacks, so CER would mostly measure edition differences. If kept, the head should move back to 示覺悟禪.	
+kor	6b05706a7a83ff96322f3841	6b05706a7a83ff96322f3875	51	楚辭辯證 2卷 後語6卷	復志賦	zh.wikisource	https://zh.wikisource.org/wiki/%E5%BE%A9%E5%BF%97%E8%B3%A6	Public domain text (Wikisource; CC BY-SA 4.0 site terms)	span-cut	
+kor	6b0571b29bfa8b36b93fdeff	6b0571b29bfa8b36b93fdf1c	28	Sambong Sonsaeng pulssi chappyon	삼봉집(三峯集) 三峯集卷之九 佛氏昧於道器之辨	ITKC 한국문집총간	https://db.itkc.or.kr/dir/item?itemId=MO#/dir/node?dataId=ITKC_MO_0024A_0120_010_0060	ITKC (공공누리; check per item)	span-cut	
+kor	6b05707b7a83ff96322f3a40	6b05707b7a83ff96322f3a52	17	續三綱行實圖 3卷					no-edition found in the searched sources	
+kor	6b0570a47a83ff96322f3ed6	6b0570a47a83ff96322f3efe	39	新編音點性理羣書句解					no-edition: 性理羣書句解: Kanripo KR3a0067 is a different recension (新編音點 commentary does not align, overlap 0.01)	
+kor	6b0571bc9bfa8b36b93fdfe3	6b0571bc9bfa8b36b93fe03b	87	Iphak tosol					no-edition: 入學圖說 (權近): not in ITKC 문집총간 search results or Wikisource	
+kor	6b05709d7a83ff96322f3de0	6b05709d7a83ff96322f3e43	98	増註唐賢絶句三體詩法 3卷	KR4h0055 三體唐詩-宋-周弼 juan 4	Kanripo	https://github.com/kanripo/KR4h0055/blob/master/KR4h0055_004.txt	CC BY-SA (Kanripo; version not stated)	no-span: page interleaves the 增註 commentary, which the Kanripo 三體唐詩 does not carry (whole-read CER 0.67)	
+kor	6b0570707a83ff96322f3926	6b0570707a83ff96322f394c	37	須溪校本陶淵明詩集 3卷	飲酒二十首	zh.wikisource	https://zh.wikisource.org/wiki/%E9%A3%B2%E9%85%92%E4%BA%8C%E5%8D%81%E9%A6%96	Public domain text (Wikisource; CC BY-SA 4.0 site terms)	span-cut	
+kor	6b0571ba9bfa8b36b93fdf91	6b0571ba9bfa8b36b93fdfb5	35	Yuhang sonsaeng sijip	柳巷先生詩集	zh.wikisource	https://zh.wikisource.org/wiki/%E6%9F%B3%E5%B7%B7%E5%85%88%E7%94%9F%E8%A9%A9%E9%9B%86	Public domain text (Wikisource; CC BY-SA 4.0 site terms)	span-cut	
+kor	6b05719d9bfa8b36b93fdcce	6b05719d9bfa8b36b93fdd06	55	Chin Sŏsan toksŏgi ŭlchip sang taehak yŏnŭi (vol. 1)	KR3a0058 大學衍義-宋-眞德秀 juan 5	Kanripo	https://github.com/kanripo/KR3a0058/blob/master/KR3a0058_005.txt	CC BY-SA (Kanripo; version not stated)	span-cut	
+kor	6b058e0ed43a6fb69fb81d7b	6b058e0ed43a6fb69fb81dad	49	十七史纂古今通要	KR2o0017 十七史纂古今通要-元-胡一桂 juan 16	Kanripo	https://github.com/kanripo/KR2o0017/blob/master/KR2o0017_016.txt	CC BY-SA (Kanripo; version not stated)	span-cut	
+kor	6b0570917a83ff96322f3ce6	6b0570917a83ff96322f3d17	48	攷事撮要3卷附録1卷					no-edition found in the searched sources	
+kor	6b058e03d43a6fb69fb818be	6b058e03d43a6fb69fb81910	81	圃隱詩藁	圃隱集/卷一	zh.wikisource	https://zh.wikisource.org/wiki/%E5%9C%83%E9%9A%B1%E9%9B%86/%E5%8D%B7%E4%B8%80	Public domain text (Wikisource; CC BY-SA 4.0 site terms)	span-cut	
+kor	6b0570897a83ff96322f3bb3	6b0570897a83ff96322f3be4	48	十省堂集 2卷					no-edition found in the searched sources	
+kor	6b058e01d43a6fb69fb81813	6b058e01d43a6fb69fb8186d	89	詩人玉屑	KR4i0036 詩人玉屑-宋-魏慶之 juan 3	Kanripo	https://github.com/kanripo/KR4i0036/blob/master/KR4i0036_003.txt	CC BY-SA (Kanripo; version not stated)	span-cut	
+kor	6b0571a89bfa8b36b93fdd9a	6b0571a89bfa8b36b93fddd3	56	Kyongmong yogyol	栗谷先生全書/卷二十七	zh.wikisource	https://zh.wikisource.org/wiki/%E6%A0%97%E8%B0%B7%E5%85%88%E7%94%9F%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C%E5%8D%81%E4%B8%83	Public domain text (Wikisource; CC BY-SA 4.0 site terms)	span-cut	
+kor	6b0570937a83ff96322f3d35	6b0570937a83ff96322f3d71	59	朱子書節要 15卷					no-edition found in the searched sources	reserve
+kor	6b058e09d43a6fb69fb81b9b	6b058e09d43a6fb69fb81bed	81	大慧普覺禪師書	T1998A juan 27 大慧普覺禪師語錄	CBETA	https://cbetaonline.dila.edu.tw/T1998A_027	CC BY-NC-SA 3.0 TW (cbeta.org/copyright)	span-cut	reserve
+jms	6b056fe27a83ff96322f2c6d	6b056fe27a83ff96322f2c85	23	非職事雲客所役秘抄 [1]					no-edition found in the searched sources	
+jms	6b0570337a83ff96322f32ea	6b0570337a83ff96322f32f1	6	名目鈔					no-edition found in the searched sources	
+jms	6b05703e7a83ff96322f344f	6b05703e7a83ff96322f3473	35	玉塵抄 [10]					no-edition found in the searched sources	
+jms	6b05703b7a83ff96322f33fe	6b05703b7a83ff96322f3432	51	日本書紀神代巻 2巻					no-edition: 日本書紀 typed editions exist (国史大系) but ja.wikisource holds only index pages; SAT/J-Texts not machine-searchable from here	
+jms	6b0570027a83ff96322f2eae	6b0570027a83ff96322f2ecc	29	萱草					no-edition found in the searched sources	
+jms	6b0570057a83ff96322f2f08	6b0570057a83ff96322f2f16	13	悉曇私見聞					no-edition found in the searched sources	
+jms	6b05701b7a83ff96322f3025	6b05701b7a83ff96322f3092	108	古今和歌集[注] 20巻					no-edition: 古今和歌集 commentary: the page is the commentary, not the base poems	
+jms	6b05705a7a83ff96322f368a	6b05705a7a83ff96322f36c2	55	和漢朗詠集 2巻					no-edition: 和漢朗詠集 is on ja.wikisource; the manuscript's kana orthography differs too much for a span (overlap 0.19)	
+jms	6b0570577a83ff96322f366f	6b0570577a83ff96322f3679	9	小舞本					no-edition found in the searched sources	
+jms	6b056fd34f6cb182c990c032	6b056fd44f6cb182c990c05d	42	古今和歌集注 巻第[11]-20					no-edition: 古今和歌集 commentary (as 2f3092)	
+jms	6b056fe57a83ff96322f2ca1	6b056fe57a83ff96322f2cc9	39	将軍家百番歌合					no-edition found in the searched sources	
+jms	6b0583da19926f67739f5fd9	6b0583e219926f67739f603a	96	續臆断					no-edition found in the searched sources	
+jms	6b0570247a83ff96322f31f4	6b0570247a83ff96322f3213	30	略要抄 3巻 [3]					no-edition found in the searched sources	
+jms	6b05841719926f67739f6377	6b05841e19926f67739f6381	9	自讃歌	新古今和歌集/巻第十四	ja.wikisource	https://ja.wikisource.org/wiki/%E6%96%B0%E5%8F%A4%E4%BB%8A%E5%92%8C%E6%AD%8C%E9%9B%86/%E5%B7%BB%E7%AC%AC%E5%8D%81%E5%9B%9B	Public domain text (Wikisource; CC BY-SA 4.0 site terms)	no-span: weak match (6 anchors, overlap 0.05): only stray phrases of 新古今 巻十四	
+jms	6b05701e7a83ff96322f30f1	6b05701e7a83ff96322f3175	131	聚分韵略 5巻					no-edition found in the searched sources	
+jms	6b0583b519926f67739f5c26	6b0583b519926f67739f5c89	98	新古今和歌集	新古今和歌集/巻第六	ja.wikisource	https://ja.wikisource.org/wiki/%E6%96%B0%E5%8F%A4%E4%BB%8A%E5%92%8C%E6%AD%8C%E9%9B%86/%E5%B7%BB%E7%AC%AC%E5%85%AD	Public domain text (Wikisource; CC BY-SA 4.0 site terms)	no-span: 新古今和歌集 巻六 on ja.wikisource is the right poems, but the manuscript's kana/kanji spelling (思やれ / おもひやれ) differs on most words; CER would measure orthography (0.59)	
+jms	6b0570107a83ff96322f2f6a	6b0570107a83ff96322f2f8a	31	祕藏抄 3巻					no-edition found in the searched sources	
+jms	6b0583e419926f67739f60cf	6b0583ec19926f67739f60d7	7	仁王経法則開白作法並同結願作法					no-edition found in the searched sources	
+jms	6b0570297a83ff96322f3293	6b0570297a83ff96322f329b	7	数奇厳之図					no-edition found in the searched sources	
+jms	6b05845a19926f67739f6649	6b05846119926f67739f66ed	163	古今和歌集［聞書］					no-edition: 古今和歌集 聞書 commentary (as 2f3092)	
+jms	6b0570387a83ff96322f3331	6b0570397a83ff96322f3373	65	兩吟千句[注]					no-edition found in the searched sources	reserve
+jms	6b0583f019926f67739f60dd	6b0583f719926f67739f612f	81	続後撰和歌集					no-edition found in the searched sources	reserve
+jms	6b05702e7a83ff96322f32b9	6b05702e7a83ff96322f32c0	6	雲陣夜話					no-edition found in the searched sources	reserve
+jpr	6b0570527a83ff96322f361c	6b0570527a83ff96322f362a	13	日本書紀 30巻 [10]					no-edition: 日本書紀 as 2f3432	
+jpr	6b0570557a83ff96322f363c	6b0570557a83ff96322f365c	31	太平記音義 上巻					no-edition found in the searched sources	
+jpr	6b0570087a83ff96322f2f20	6b0570087a83ff96322f2f30	15	御成敗式目					no-edition: 御成敗式目 is on ja.wikisource in kanbun; this print is a kundoku (kana-mixed) version: overlap 0.08, not the same text	
+jpr	6b05705f7a83ff96322f36f9	6b05705f7a83ff96322f3708	14	年代紀畧					no-edition found in the searched sources	
+jpr	6b0570457a83ff96322f3502	6b0570457a83ff96322f352d	42	重撰倭漢皇統編年合運圖 2巻 [1]					no-edition found in the searched sources	
+jpr	6b0570507a83ff96322f35ec	6b0570507a83ff96322f3607	26	解紛記 3巻 [1]					no-edition found in the searched sources	
+jpr	6b0570357a83ff96322f3301	6b0570357a83ff96322f3320	30	浄土三部経音義 : 2巻 [1]					no-edition found in the searched sources	
+jpr	6b05705c7a83ff96322f36e5	6b05705d7a83ff96322f36f0	10	書札禮事					no-edition found in the searched sources	
+jpr	6b056fed7a83ff96322f2d58	6b056fee7a83ff96322f2d96	61	聚分韻略 5巻					no-edition found in the searched sources	
+jpr	6b056fdf7a83ff96322f2c07	6b056fe07a83ff96322f2c41	57	聚分韻略 5巻					no-edition found in the searched sources	
+jpr	6b0583c419926f67739f5e89	6b0583cc19926f67739f5ea8	30	臨済慧照禅師語録	X1315 juan 4 古尊宿語錄	CBETA	https://cbetaonline.dila.edu.tw/X1315_004	CC BY-NC-SA 3.0 TW (cbeta.org/copyright)	span-cut	
+jpr	6b0570487a83ff96322f354e	6b0570487a83ff96322f356c	29	庭訓往来					no-edition: 庭訓往来: no open typed edition found	
+jpr	6b05842919926f67739f645a	6b05843019926f67739f64d0	117	神名記					no-edition found in the searched sources	
+jpr	6b05704b7a83ff96322f3594	6b05704b7a83ff96322f35ac	23	太平記 40巻 [3]	太平記/巻第六	ja.wikisource	https://ja.wikisource.org/wiki/%E5%A4%AA%E5%B9%B3%E8%A8%98/%E5%B7%BB%E7%AC%AC%E5%85%AD	Public domain text (Wikisource; CC BY-SA 4.0 site terms)	span-cut	
+jpr	6b05844619926f67739f6586	6b05844d19926f67739f65b4	45	三教指帰文筆解知鈔					no-edition: 三教指帰 commentary: the page is the commentary	
+print	6af72da9b8763c82dfc91ce9	6af72da9b8763c82dfc91e86	411	The Muntakhab-Al-Lubab, Part I. (Bibliotheca Indica: A Collection of Oriental Works)					no-edition: Muntakhab al-Lubab: no machine-readable typed edition found (only scan OCR)	
+print	6af73068b8763c82dfca5370	6af73068b8763c82dfca54a6	308	Persian Text					no-edition found in the searched sources	
+print	6af7317ab8763c82dfcab82f	6af7317ab8763c82dfcab8ec	187	Sharh-i-guhstam					no-edition found in the searched sources	
+print	6af72f94b8763c82dfc9fc5d	6af72f95b8763c82dfc9fcb3	84	Kanz-i-farsi					no-edition found in the searched sources	
+print	6af73071b8763c82dfca5ad4	6af73071b8763c82dfca5c2f	345	Mathir-i-alamgiri					no-edition: Maasir-i Alamgiri: no machine-readable typed edition found	
+print	6af730a0b8763c82dfca71ac	6af730a1b8763c82dfca71c8	26	Nadir-ul-tartib Ma Farhang					no-edition found in the searched sources	
+print	6af72d12b8763c82dfc8c959	6af72d12b8763c82dfc8ca14	185	Masnawi-i-zulali Vol. 1					no-edition found in the searched sources	
+print	6af72ea3b8763c82dfc9982e	6af72ea3b8763c82dfc99882	82	Diwan-i-bedil Ma-nakat	بیدل دهلوی » غزلیات » غزل شمارهٔ ۴۵۸ + بیدل دهلوی » غزلیات » غزل شمارهٔ ۴۵۹	Ganjoor	https://ganjoor.net/bidel/ghazalbi/sh458	Ganjoor (public-domain poetry; site text not under an open licence)	no-span: Bedil ghazal 458 matches only part of the page (first half 0.34, whole 0.55); the rest is not in Ganjoor's 458/459	
+print	6af72e54b8763c82dfc97b28	6af72e54b8763c82dfc97b70	70	Sharhu-l-aqaidu-n-nasafiyya					no-edition found in the searched sources	
+print	6af73029b8763c82dfca4581	6af73029b8763c82dfca45c6	67	Miyar-ul-ashar-o-mizam					no-edition found in the searched sources	
+print	6af72e61b8763c82dfc97fed	6af72e61b8763c82dfc980b1	194	Sharh-qasaid-i-urfi					no-edition: Urfi qasaid commentary: the page is the commentary	
+print	6af72d37b8763c82dfc8dff8	6af72d38b8763c82dfc8e05f	101	Magamat-i-hamidi	حمیدالدین بلخی » مقامات حمیدی » المقامة السادسة عشر - فی حکومة الزوجین	Ganjoor	https://ganjoor.net/hamid/maghamat/sh17	Ganjoor (public-domain poetry; site text not under an open licence)	span-cut	
+print	6af72e39b8763c82dfc96cc1	6af72e39b8763c82dfc96d54	145	Al-mughnam-ul-barid Lil Sadir Walwarid	رضاقلی خان هدایت » تذکرهٔ ریاض العارفین » روضهٔ دوم در ذکر فضلا و محقّقین حکما » بخش ۳۱ - خیام نیشابوری	Ganjoor	https://ganjoor.net/rhedayat/riazolarefin/rowze2/sh31	Ganjoor (public-domain poetry; site text not under an open licence)	no-span: weak match (16 four-word anchors, overlap 0.08): quoted verses in a tazkira, not this work	
+print	6af73160b8763c82dfcab52e	6af73160b8763c82dfcab561	49	Insha-i-tahir-wahid	اثیر اخسیکتی » دیوان اشعار » قصاید » شمارهٔ ۲۴ - تسلیت از درگذشت مادر سلطان ارسلان بن طغرل	Ganjoor	https://ganjoor.net/akhsikati/divan/ghaside/sh24	Ganjoor (public-domain poetry; site text not under an open licence)	no-span: spurious match (1 anchor, overlap 0.01)	
+print	6af73422b8763c82dfcb92aa	6af73423b8763c82dfcb9395	233	Muntakhabu Al-Tawarikh, Vol. III (Bibliotheca Indica: A Collection of Oriental Works)					no-edition: Muntakhab al-Tawarikh: no machine-readable typed edition found	
+print	6af72df9b8763c82dfc94cdb	6af72df9b8763c82dfc94ef8	539	Maasiru-l-umara Vol. 2					no-edition: Maasir al-Umara: no machine-readable typed edition found	
+print	6af72f4bb8763c82dfc9e177	6af72f4bb8763c82dfc9e27c	259	Anwar-i-suhaili	سیدای نسفی » دیوان اشعار » قصاید » شمارهٔ  ۱۱ - بهاریات	Ganjoor	https://ganjoor.net/nasafi/divan/ghaside/sh11	Ganjoor (public-domain poetry; site text not under an open licence)	no-span: spurious match (1 anchor, overlap 0.03); Anwar-i Suhaili is not on Ganjoor	
+print	6af72e6fb8763c82dfc98668	6af72e6fb8763c82dfc987f1	391	Muntahab-ul-lubab					no-edition: Muntakhab al-Lubab (as c91e86)	
+print	6af72e8ab8763c82dfc9930b	6af72e8ab8763c82dfc993aa	157	Tulfatul Iraqain					no-edition: Tuhfat al-Iraqayn (Khaqani): not on Ganjoor; no typed edition found	
+print	6af72e27b8763c82dfc960b9	6af72e27b8763c82dfc960fa	63	Khayaban Sharh-i-gulistan	عطار » تذکرة الأولیاء » بخش  ۱۴ - ذکر بایزید بسطامی رحمة الله علیه	Ganjoor	https://ganjoor.net/attar/tazkerat-ol-ouliya/sh14	Ganjoor (public-domain poetry; site text not under an open licence)	no-span: spurious match (1 anchor); Khayaban is a Gulistan commentary	
+print	6af72dd6b8763c82dfc93a98	6af72dd6b8763c82dfc93ac9	47	Maktub-i-awwal-o-duw					no-edition found in the searched sources	
+print	6af72d72b8763c82dfc8fbfd	6af72d72b8763c82dfc8fc88	137	A History Of India From The Early Musalman Invasions To The Thirty-sixth Year Of The Reign					no-edition found in the searched sources	
+print	6af731b2b8763c82dfcacde6	6af731b2b8763c82dfcace7b	147	Sharh-i-sikandur Nama					no-edition: Sikandar Nama commentary: the page is the commentary	
+print	6af72fd9b8763c82dfca1b7b	6af72fd9b8763c82dfca1d13	406	Ghunyat-ul-talebin					no-edition found in the searched sources	
+print	6af764182464ad3ddc89980e	6af764182464ad3ddc89984e	62	Shah Alam Nama 1912 Persian Royal Asiatic Society The Late Harinath SKM Book No 2526					no-edition found in the searched sources	
+print	6af72d55b8763c82dfc8f1b5	6af72d55b8763c82dfc8f1d2	27	Khulasa-i-tawarikh					no-edition found in the searched sources	
+print	69b925033ef5a8d26942c3e2	69b925033ef5a8d26942c4b3	209	Masnavi	مولانا » مثنوی معنوی » دفتر چهارم » بخش ۸ - گفتن زن کی او در بند جهاز نیست مراد او ستر و صلاحست و جواب گفتن صوفی این را سرپوشیده + مولانا » مثنوی معنوی » دفتر چهارم » بخش ۹ - غرض از سمیع و بصیر گفتن خدا را + مولانا » مثنوی معنوی » دفتر چهارم » بخش ۱۰ - مثال دنیا چون گولخن و تقوی چون حمام + مولانا » مثنوی معنوی » دفتر چهارم » بخش ۱۱ - قصهٔ آن دباغ کی در بازار عطاران از بوی عطر و مشک بیهوش و رنجور شد	Ganjoor	https://ganjoor.net/moulavi/masnavi/daftar4/sh8	Ganjoor (public-domain poetry; site text not under an open licence)	no-span: page is the Masnavi (daftar 4, sections 8-9) on its top half and an Ottoman Turkish verse translation on the bottom half; the reads' Persian half aligns at 0.05, the Turkish half has no edition	
+print	6af72efab8763c82dfc9c83d	6af72efbb8763c82dfc9c8b7	120	Takshifi-i-hikmat					no-edition found in the searched sources	
+print	6af75cb52464ad3ddc86eb20	6af75cb52464ad3ddc86ebbd	155	Sikandar Nama By Nizami Ganjavi Persian Mathnavi 1848 Matba Mohammadi	نظامی » خمسه » اسکندرنامه - بخش اول: شرف‌نامه » بخش ۳۰ - به پادشاهی نشستن اسکندر در اصطخر	Ganjoor	https://ganjoor.net/nezami/5ganj/sharafname/sh30	Ganjoor (public-domain poetry; site text not under an open licence)	span-cut	
+print	6af72ca2b8763c82dfc88eab	6af72ca2b8763c82dfc88f32	133	Imtehanul Alba					no-edition found in the searched sources	
+manuscript	6af74b572464ad3ddc81cabb	6af74b572464ad3ddc81cbd7	282	Mss No 625 Persian Panjab Uni					no-edition found in the searched sources	
+manuscript	6af74a192464ad3ddc816cdf	6af74a192464ad3ddc816d53	114	Majma Alzamah Mss No 579 Persian Panjab Uni					no-edition found in the searched sources	
+manuscript	6af74b332464ad3ddc81c0a8	6af74b332464ad3ddc81c0e9	63	Mss No 572 Persian Panjab Uni	هلالی جغتایی » غزلیات » شمارهٔ  ۱۴۹ + هلالی جغتایی » غزلیات » شمارهٔ  ۱۵۰	Ganjoor	https://ganjoor.net/helali/ghazalh/sh149	Ganjoor (public-domain poetry; site text not under an open licence)	rejected by eye: The span runs into ghazal 150, which the page does not have. Even with the tail cut at ghazal 149, 5 of the page's 12 couplets come from a poem the edition lacks (~42%).	
+manuscript	6ac509456d65b81ede1d1aa0	6ac509466d65b81ede1d1ad8	54	Vat.pers.121	عطار » وصلت نامه » بخش ۱۹ - المقالة سراج وهاج شیخ منصور حلاج قدس سره و شرح شهادت آن بزرگوار + عطار » وصلت نامه » بخش ۲۰ - در مناجات کردن شیخ منصور قدس سره در زندان + عطار » وصلت نامه » بخش ۲۱ - در غوغاکردن اهل بغداد بر شیخ منصور رحمةالله و پند دادن مشایخ او را	Ganjoor	https://ganjoor.net/attar/vaslatname/sh19	Ganjoor (public-domain poetry; site text not under an open licence)	rejected by eye: Same ʿAṭṭār passage, and the boundaries are right apart from the head starting mid-word ('ان گفتند'). But about 8 of 50 couplets are added or missing and several more are reordered (≈20%), so CER would mostly measure the edition differences.	
+manuscript	6ac5091f6d65b81ede1cfe42	6ac509206d65b81ede1cfed6	146	Vat.pers.41					no-edition found in the searched sources	
+manuscript	69c1b9728522835be8450f33	69c1b9728522835be84510d8	421	Taz̲kirat al-shuʻarāʼ (Persian MS 309)					no-edition found in the searched sources	
+manuscript	6af74b522464ad3ddc81ca29	6af74b522464ad3ddc81ca45	26	Mss No 624 Persian Panjab Uni					no-edition found in the searched sources	
+manuscript	69c1b9f98522835be84555ff	69c1b9f98522835be8455615	22	Jung-i Rubāʿīyāt (Persian MS 645)					no-edition found in the searched sources	
+manuscript	6abe3efadbb76766e36be18c	6abe3efcdbb76766e36be251	195	Borg.pers.12					no-edition found in the searched sources	
+manuscript	69c1b95b8522835be8450425	69c1b95b8522835be8450495	112	Laylā va Majnūn (Persian MS 266)					no-edition: Layla va Majnun MS 266: the page's verses not found on Ganjoor (not Nizami's text)	
+manuscript	6af74b092464ad3ddc81b64f	6af74b0a2464ad3ddc81b6d2	129	Mss No 543 Persian Panjab Uni	محتشم کاشانی » دیوان اشعار » غزلیات » شمارهٔ  ۳۷۶	Ganjoor	https://ganjoor.net/mohtasham/divan-moh/ghazal-moh/sh376	Ganjoor (public-domain poetry; site text not under an open licence)	no-span: Mohtasham ghazal 376 matches only part of the page (first half 0.30, whole 0.54)	
+manuscript	69c1b94b8522835be8450347	69c1b94b8522835be84503c0	121	Dīvān-i Amīr Shāhī (Persian MS 249)	امیر شاهی » دیوان اشعار » غزلیات » شمارهٔ ۴۶ + امیر شاهی » دیوان اشعار » غزلیات » شمارهٔ ۴۷	Ganjoor	https://ganjoor.net/shahi/divan/ghazal/sh46	Ganjoor (public-domain poetry; site text not under an open licence)	rejected by eye: Only the first 5 hemistichs match. The span's tail is wrong, and 2 of the page's 7 lines come from a poem the edition lacks (~29%).	
+manuscript	69c1b8e28522835be844c517	69c1b8e28522835be844c56a	83	Bahāristān-i Jāmī (Persian MS 27)	جامی » بهارستان » روضهٔ چهارم (در ذکر بخشندگان) » بخش ۱۰ + جامی » بهارستان » روضهٔ چهارم (در ذکر بخشندگان) » بخش ۱۱	Ganjoor	https://ganjoor.net/jami/baharestan/rowze4/sh10	Ganjoor (public-domain poetry; site text not under an open licence)	span-cut	
+manuscript	69c1b9388522835be844f2e9	69c1b9388522835be844f31d	52	Tales of the Genii (Persian MS 203)					no-edition found in the searched sources	
+manuscript	6af754af2464ad3ddc846f20	6af754af2464ad3ddc846f4a	40	Ti Alaqleen Mss No 553 Persian Panjab Uni					no-edition found in the searched sources	
+manuscript	6af74ad82464ad3ddc81a71a	6af74ad82464ad3ddc81a759	61	Mss No 476 Persian Panjab Uni	عطار » پندنامه » بخش ۱۲ - در بیان نیک بختی + عطار » پندنامه » بخش ۱۳ - در بیان سبب عافیت	Ganjoor	https://ganjoor.net/attar/pandname/sh12	Ganjoor (public-domain poetry; site text not under an open licence)	no-span: weak match (7 anchors, overlap 0.06) to Attar's Pandnama: stray couplets	
+manuscript	6af74b252464ad3ddc81bc8e	6af74b252464ad3ddc81bcb7	39	Mss No 559 Persian Panjab Uni					no-edition found in the searched sources	
+manuscript	6af74af72464ad3ddc81b2f5	6af74af72464ad3ddc81b351	90	Mss No 533 Persian Panjab Uni					no-edition found in the searched sources	
+manuscript	6abe3ef9dbb76766e36be122	6abe3efadbb76766e36be15a	54	Borg.pers.9	اوحدی مراغه‌ای » منطق‌العشاق » بخش ۱۰ - آگاه شدن معشوق از حال عاشق + اوحدی مراغه‌ای » منطق‌العشاق » بخش ۱۱ - خلاصهٔ سخن + اوحدی مراغه‌ای » منطق‌العشاق » بخش ۱۲ - حکایت	Ganjoor	https://ganjoor.net/ouhadi/mantegholoshagh/sh10	Ganjoor (public-domain poetry; site text not under an open licence)	span-cut	
+manuscript	6ac509576d65b81ede1d20d3	6ac509596d65b81ede1d2160	139	Vat.pers.155	نظامی » خمسه » لیلی و مجنون » بخش ۲۲ - جنگ کردن نوفل با قبیلهٔ لیلی	Ganjoor	https://ganjoor.net/nezami/5ganj/leyli-majnoon/sh22	Ganjoor (public-domain poetry; site text not under an open licence)	span-cut	
+manuscript	6af74b3f2464ad3ddc81c3dc	6af74b3f2464ad3ddc81c406	40	Mss No 595 Persian Panjab Uni					no-edition found in the searched sources	
+manuscript	6af74b5f2464ad3ddc81ce4b	6af74b5f2464ad3ddc81cec9	124	Mss No 634 Persian Panjab Uni					no-edition found in the searched sources	
+manuscript	6af74b622464ad3ddc81cfb4	6af74b622464ad3ddc81cfda	36	Mss No 637 Persian Panjab Uni					no-edition found in the searched sources	
+manuscript	6af754d42464ad3ddc84773f	6af754d42464ad3ddc847804	195	Tutinameh Mss No 449 Persian Panjab Uni					no-edition found in the searched sources	
+manuscript	6af74b4a2464ad3ddc81c739	6af74b4b2464ad3ddc81c74d	18	Mss No 621 Persian Panjab Uni					no-edition found in the searched sources	
+manuscript	6af74aeb2464ad3ddc81af03	6af74aeb2464ad3ddc81af66	97	Mss No 525 Persian Panjab Uni					no-edition found in the searched sources	
+manuscript	6af74b6d2464ad3ddc81d19d	6af74b6d2464ad3ddc81d1c1	34	Mss No 652 Persian Panjab Uni	عین‌القضات همدانی » لوایح » فصل ۱۸۶	Ganjoor	https://ganjoor.net/eynolghozat/lavayeh/sh186	Ganjoor (public-domain poetry; site text not under an open licence)	no-span: spurious match (1 anchor)	
+manuscript	69c1b99e8522835be8452f5f	69c1b99e8522835be8452fa3	68	Two Persian texts on musicology, the second illustrated. (Persian MS 346)					no-edition found in the searched sources	
+manuscript	6ac509196d65b81ede1cfb6d	6ac5091b6d65b81ede1cfb90	33	Vat.pers.32	نظامی » خمسه » مخزن الاسرار » بخش ۵۶ - مقالت نوزدهم در استقبال آخرت	Ganjoor	https://ganjoor.net/nezami/5ganj/makhzanolasrar/sh56	Ganjoor (public-domain poetry; site text not under an open licence)	rejected by eye: The first and last couplets match the span, but about 20% of the edition's couplets are not on the page, so CER would be dominated by missing edition lines.	
+manuscript	6af74b132464ad3ddc81b96b	6af74b142464ad3ddc81b999	44	Mss No 547 Persian Panjab Uni					no-edition found in the searched sources	

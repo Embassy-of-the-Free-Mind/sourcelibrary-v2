@@ -1,0 +1,159 @@
+{
+ "book_id": "6a4a598a9050f0b4342fa85f",
+ "page_id": "6a4a598a9050f0b4342fa8a5",
+ "title": "Mercvrij Trismegisti Pimandras :Vtraqve Lingva Restitvtvs, D. Francisci Flvssatis Candallae Indvstria [Holzschn.-Vign.]",
+ "author": "Hermes <Trismegistus>",
+ "year": 1574,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 0,
+  "chars": 9539,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "anima",
+   "concept": "soul"
+  },
+  {
+   "la": "animae",
+   "concept": "soul"
+  },
+  {
+   "la": "animam",
+   "concept": "soul"
+  },
+  {
+   "la": "virtutem",
+   "concept": "virtue"
+  },
+  {
+   "la": "mens",
+   "concept": "mind"
+  },
+  {
+   "la": "mentem",
+   "concept": "mind"
+  },
+  {
+   "la": "daemon",
+   "concept": "daimōn"
+  }
+ ],
+ "terms": [
+  {
+   "la": "mens",
+   "en": "mind"
+  },
+  {
+   "la": "anima",
+   "en": "soul"
+  },
+  {
+   "la": "spiritus",
+   "en": "spirit"
+  },
+  {
+   "la": "corpus",
+   "en": "body"
+  },
+  {
+   "la": "Deus",
+   "en": "God"
+  },
+  {
+   "la": "daemon",
+   "en": "daimōn"
+  },
+  {
+   "la": "mundus",
+   "en": "world"
+  },
+  {
+   "la": "opifex",
+   "en": "demiurge"
+  },
+  {
+   "la": "pietas",
+   "en": "piety"
+  },
+  {
+   "la": "impietas",
+   "en": "impiety"
+  },
+  {
+   "la": "natura",
+   "en": "nature"
+  },
+  {
+   "la": "virtus",
+   "en": "virtue"
+  },
+  {
+   "la": "essentia",
+   "en": "essence"
+  },
+  {
+   "la": "efficacia",
+   "en": "activity"
+  },
+  {
+   "la": "elementum",
+   "en": "element"
+  },
+  {
+   "la": "intelligentia",
+   "en": "thought"
+  },
+  {
+   "la": "notitia",
+   "en": "knowledge"
+  },
+  {
+   "la": "scientia",
+   "en": "science"
+  },
+  {
+   "la": "ars",
+   "en": "art"
+  },
+  {
+   "la": "immortalitas",
+   "en": "immortality"
+  },
+  {
+   "la": "animal",
+   "en": "living being"
+  },
+  {
+   "la": "dispensatio",
+   "en": "ordering"
+  },
+  {
+   "la": "principium",
+   "en": "principle"
+  },
+  {
+   "la": "potestas",
+   "en": "power"
+  },
+  {
+   "la": "iudicium",
+   "en": "judgment"
+  },
+  {
+   "la": "poena",
+   "en": "punishment"
+  },
+  {
+   "la": "contumelia",
+   "en": "outrage"
+  },
+  {
+   "la": "sermo",
+   "en": "discourse"
+  }
+ ],
+ "at": "2026-12-04T02:06:30.507Z"
+}

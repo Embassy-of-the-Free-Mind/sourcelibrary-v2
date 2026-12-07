@@ -1,0 +1,25 @@
+# /etc/systemd/system/cirunners.slice on sl-web-4 (v3#1121), installed by scripts/workers/ci-runner/install.sh files
+# when the box's drop-in (infrastructure/systemd/ci-runner/<box>.conf) says Slice=cirunners.slice. No dash in the name:
+# a dash means nesting, and the parent's limit would silently cap this one (search.slice, #6852).
+# The CI runners' own group, so PR builds cannot take the memory the box's other work needs. The arithmetic, measured
+# on sl-web-4 on 2026-11-26 (sar, 10-minute samples; /proc/meminfo):
+#   RAM 30.5 GiB (MemTotal 32,020,520 kB), no swap. Idle box: 0.2 GB used.
+#   Restore test (sl-restore-test.timer, Wed and Sun 03:30 UTC, scratch mongod with a 2 GB cache): 4.2 GB used at its
+#   peak on 2026-11-25. PITR drill (sl-pitr-drill.timer, quarterly): 6.3 GB at its peak on 2026-11-25.
+#   Two runners at MemoryMax=11.5G each (sl-web-4.conf) = 23G, so both can build at once inside the slice:
+#   one next-build peaks at 10.7 GB plus the runner's ~0.3 GB (measured on cloudlayer 2026-11-25).
+#   30.5 - 23 = 7.5 GiB stays outside the slice: the 6.3 GB drill plus the system fits, the 4.2 GB restore test easily.
+# A third runner does not fit: 3 x 11.5G is 34.5G, more than the box; three runners in a smaller slice is what made
+# cloudlayer thrash (#952). When sl-web-4 becomes a web box, stop and remove these runners first.
+[Unit]
+Description=GitHub Actions runners on sl-web-4 (v3#1121)
+Before=slices.target
+
+[Slice]
+MemoryAccounting=yes
+MemoryHigh=22G
+MemoryMax=23G
+MemorySwapMax=0
+CPUAccounting=yes
+# The restore test runs at Nice=10 outside this slice; under contention it gets the larger CPU share.
+CPUWeight=50

@@ -4,8 +4,8 @@
 // stage, not yesterday's work). None says, per facet, what moved yesterday against the week and who moved it (v3#460).
 /**
  * The daily pipeline mail by facet (v3#460), pure: every number comes from a document another job already writes
- * (the nightly corpus report pipeline-now:corpus, the 04:15 stage snapshot, pipeline_next_daily, book_checks, books
- * created) and the readers in scripts/workers/pipeline-health-alert.mjs pass them in. A facet whose source is missing
+ * (the nightly corpus report pipeline-now:corpus, the 04:15 stage snapshot, the daily reader-state counts,
+ * pipeline_next_daily for the queue, book_checks, books created) and the readers in scripts/workers/pipeline-health-alert.mjs pass them in. A facet whose source is missing
  * says "not measured"; none is invented.
  *
  * State, per facet, from yesterday (one UTC day) against the average of the days before it in the source (up to 7):
@@ -16,6 +16,7 @@
  *   not measured  no source for yesterday
  */
 import { GPU_DRAFT_LANE_RE } from './hand-off-stalls.mjs';
+import { completeSeries, readerStateLines, READER_STATE_LABELS, changeText } from './reader-state.mjs';
 
 export const AVG_DAYS = 7;
 export const SLOW_SHARE = 0.5;
@@ -86,17 +87,6 @@ export function snapshotSeries(snaps, stage, unit) {
   return out;
 }
 
-/** Books at step `done` (live), report to report, as the previous day's net change. */
-export function doneSeries(nextDaily) {
-  const xs = [...(nextDaily ?? [])].filter((d) => d?.day).sort((a, b) => a.day.localeCompare(b.day));
-  const doneOf = (d) => d.steps?.find((x) => x.step === 'done')?.live?.books ?? null;
-  const out = {};
-  for (let i = 1; i < xs.length; i++) {
-    const a = doneOf(xs[i - 1]), b = doneOf(xs[i]);
-    if (a != null && b != null && addDay(xs[i - 1].day, 1) === xs[i].day) out[xs[i - 1].day] = { books: b - a };
-  }
-  return out;
-}
 
 /** The corpus report's hand-off counts (books) for one key, by day. */
 export function handoffSeries(corpus, key) {
@@ -144,11 +134,11 @@ export function facetRow({ key, label, unit, series, day, note = null, whoFixed 
  * Every facet for `day` (YYYY-MM-DD, yesterday UTC). Inputs are the raw documents; any may be null.
  *   corpus      ops_reports pipeline-now:corpus
  *   snapshots   stage_coverage_snapshots, the last ~9
- *   nextDaily   pipeline_next_daily, the last ~9
+ *   readerStates ops_reports reader_states_daily (v3#461), the last ~9 daily counts
  *   checks      [{ day, books, rows, methods: { id: books } }] from book_checks
  *   imports     [{ day, books, pages, providers: { name: books } }] from books.created_at
  */
-export function facetsOf({ corpus = null, snapshots = null, nextDaily = null, checks = null, imports = null }, day) {
+export function facetsOf({ corpus = null, snapshots = null, readerStates = null, checks = null, imports = null }, day) {
   const ocr = corpusWork(corpus, 'ocr'), tr = corpusWork(corpus, 'translation');
   const since = corpus?.since ? String(corpus.since).slice(0, 10) : null;
   const split = (w, f, kind) => (w ? workSeries(w.rows, f, kind) : null);
@@ -164,12 +154,53 @@ export function facetsOf({ corpus = null, snapshots = null, nextDaily = null, ch
     facetRow({ key: 'ocr_reread', label: 'OCR: re-reads and corrections', unit: 'pages', series: split(ocr, 'ocr', 'reread'), day, partialBefore: since, note: inexact(ocr) }),
     facetRow({ key: 'translate', label: 'Translation', unit: 'pages', series: split(tr, 'translation', 'translate'), day, partialBefore: since, note: 'first translation, re-translation and finishing a book are not told apart: a page\'s translation does not record whether it replaced one' }),
     facetRow({ key: 'seam', label: 'Translation: seam repairs', unit: 'pages', series: split(tr, 'translation', 'seam'), day, partialBefore: since }),
-    facetRow({ key: 'enrich', label: 'Enrichment (books summarised)', unit: 'books', series: snapshots ? snapshotSeries(snapshots, 'summaries', 'books') : null, day, absentIsZero: false, whoFixed: [{ name: 'enrich lanes (nightly count, net)' }] }),
+    // Summaries WRITTEN on the day (summary.generated_at, artwork left out; v3#600), not the net change in books with one.
+    facetRow({ key: 'enrich', label: 'Enrichment (summaries written)', unit: 'books', series: corpus ? handoffSeries(corpus, 'enrich_books') : null, day, partialBefore: since, whoFixed: [{ name: 'enrich lanes (summary.generated_at)' }] }),
     facetRow({ key: 'ft', label: 'First-translation search', unit: 'books', series: corpus ? handoffSeries(corpus, 'ft_search') : null, day, partialBefore: since, whoFixed: [{ name: 'ft nightly (first_translation_attempts)' }] }),
     facetRow({ key: 'pictures', label: 'Pictures (pages with pictures)', unit: 'pages', series: snapshots ? snapshotSeries(snapshots, 'images', 'pages') : null, day, absentIsZero: false, whoFixed: [{ name: 'picture extraction (nightly count, net)' }] }),
     facetRow({ key: 'qa', label: 'QA (books checked)', unit: 'books', series: chk, day, whoFixed: top(chk?.[day]?.who), note: 'book_checks rows: paired-fifths and reader reports' }),
-    facetRow({ key: 'done', label: 'Books finished (net, live)', unit: 'books', series: nextDaily ? doneSeries(nextDaily) : null, day, absentIsZero: false, whoFixed: [{ name: 'pipeline_next_daily, step done' }] }),
+    completeFacet(readerStates, day),
   ];
+}
+
+/**
+ * Books finished = the net change in Complete (v3#461), from the daily reader-state counts. Replaces "books finished"
+ * from pipeline_next_daily step done, which needed the picture stamp no working lane writes.
+ */
+function completeFacet(readerStates, day) {
+  const series = readerStates ? completeSeries(readerStates) : null;
+  const f = facetRow({ key: 'complete', label: 'Books complete (net, live)', unit: 'books', series, day, absentIsZero: false, whoFixed: [{ name: 'the daily reader-state count' }] });
+  const y = series?.[day];
+  if (y) f.note = `${y.entered.toLocaleString('en-US')} entered Complete, ${y.left.toLocaleString('en-US')} left it`;
+  return f;
+}
+
+/** The enrichment stages of the nightly snapshot, three ways each (v3#600): have, written on the day, out of date. */
+export const ENRICH_STEP_LABELS = Object.freeze({ summaries: 'Summary', chapters: 'Chapters', index: 'Index', taxonomy: 'Subject cluster', related: 'Related books' });
+
+/** Pure: one row per enrichment stage from the newest snapshot that has them; null when none does. */
+export function enrichStepsOf(snapshots) {
+  const snap = [...(snapshots ?? [])].sort((a, b) => String(b.timestamp instanceof Date ? b.timestamp.toISOString() : b.timestamp).localeCompare(String(a.timestamp instanceof Date ? a.timestamp.toISOString() : a.timestamp)))
+    .find((x) => (x.stages ?? []).some((st) => st.stage === 'index'));
+  if (!snap) return null;
+  return Object.entries(ENRICH_STEP_LABELS).map(([stage, label]) => {
+    const st = snap.stages.find((x) => x.stage === stage);
+    if (!st || st.status !== 'ok') return { stage, label, have: null, total: null, written: null, day: null, stale: null, staleWhy: 'probe broken' };
+    return { stage, label, have: st.covered, total: st.total, written: st.per_day?.n ?? null, day: st.per_day?.day ?? null, stale: st.stale?.n ?? null, staleWhy: st.stale?.n == null ? (st.stale?.why ?? 'not measured') : null };
+  });
+}
+
+/** Pure: one plain line per enrichment stage. */
+export function enrichStepLines(rows, { indent = '  ' } = {}) {
+  if (!rows) return ['Enrichment, three ways: not measured (no stage snapshot with the v3#600 rows yet)'];
+  const L = ['Enrichment, three ways (have / written yesterday / out of date):'];
+  for (const r of rows) {
+    if (r.have == null) { L.push(`${indent}${r.label}: not measured (${r.staleWhy})`); continue; }
+    const w = r.written == null ? 'written: no stamp' : `${kilo(r.written)} written ${r.day ?? ''}`.trim();
+    const o = r.stale == null ? `out of date: not known (${r.staleWhy})` : `${kilo(r.stale)} out of date`;
+    L.push(`${indent}${r.label}: ${kilo(r.have)} of ${kilo(r.total)} · ${w} · ${o}`);
+  }
+  return L;
 }
 
 /** Where live books wait, from the newest pipeline_next_daily, in line order. */
@@ -214,7 +245,7 @@ export function subjectOf({ day, facets, stale, critical = [] }) {
 const STALE_SHOW = 5;
 
 /** Plain text: the sample posted on the issue, and the mail's text part. */
-export function formatText({ day, facets, queue, stale, staleLabel, boardAge = null, alerts = [], retired = [] }) {
+export function formatText({ day, facets, states = null, enrich = null, queue, stale, staleLabel, boardAge = null, alerts = [], retired = [] }) {
   const L = [`Pipeline, ${day} (UTC day), by facet`, ''];
   for (const f of facets) {
     L.push(`${f.label}: ${f.state.toUpperCase()}`);
@@ -224,6 +255,8 @@ export function formatText({ day, facets, queue, stale, staleLabel, boardAge = n
     if (f.note && f.state !== 'not measured') L.push(`  (${f.note})`);
   }
   L.push('');
+  L.push(...readerStateLines(states), '');
+  L.push(...enrichStepLines(enrich), '');
   if (queue) {
     L.push(`Next in the queue (live books, ${queue.day}): ${queue.steps.map((s) => `${s.step} ${kilo(s.books)} books / ${kilo(s.pages)} pages`).join('; ')}`);
   } else L.push('Next in the queue: not measured (no pipeline_next_daily report)');
@@ -251,8 +284,18 @@ export function formatText({ day, facets, queue, stale, staleLabel, boardAge = n
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const TONE = { moving: '#15803d', slow: '#b45309', stopped: '#b91c1c', idle: '#57534e', 'not measured': '#78716c' };
 
+/** The reader states (v3#461) as a short block. */
+function statesHtml(st) {
+  const head = '<h3 style="font-size:16px;margin:16px 0 6px">Reader states</h3>';
+  if (!st?.states) return `${head}<p style="margin:0">not counted</p>`;
+  const n = (v) => Number(v ?? 0).toLocaleString('en-US');
+  const row = (k) => `${esc(READER_STATE_LABELS[k])}: <b>${n(st.states[k]?.books)}</b>${st.states[k]?.held ? ` <span style="color:#78716c">(${n(st.states[k].held)} held)</span>` : ''}`;
+  return `${head}<p style="margin:0">${n(st.total)} live books, counted ${esc(st.day)}<br>${row('complete')}<br>`
+    + `<span style="color:#57534e">Complete today: ${esc(changeText(st))}</span><br>${row('readable')}<br>${row('original')}<br>${row('scans')}<br>${row('no_pages')}</p>`;
+}
+
 /** HTML for a phone: one block per facet, no wide tables. */
-export function formatHtml({ day, facets, queue, stale, staleLabel, boardAge = null, alerts = [], retired = [] }) {
+export function formatHtml({ day, facets, states = null, enrich = null, queue, stale, staleLabel, boardAge = null, alerts = [], retired = [] }) {
   const H = ['<div style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.4;color:#1c1917;max-width:640px">'];
   H.push(`<h2 style="font-size:18px;margin:0 0 12px">Pipeline, ${esc(day)} (UTC day)</h2>`);
   for (const f of facets) {
@@ -263,6 +306,9 @@ export function formatHtml({ day, facets, queue, stale, staleLabel, boardAge = n
       + (f.note && f.state !== 'not measured' ? `<br><span style="color:#78716c;font-size:12px">${esc(f.note)}</span>` : '')
       + '</div>');
   }
+  H.push(statesHtml(states));
+  const [eh, ...erows] = enrichStepLines(enrich, { indent: '' });
+  H.push(`<h3 style="font-size:16px;margin:16px 0 6px">${esc(eh.replace(/:$/, ''))}</h3><p style="margin:0">${erows.map(esc).join('<br>') || ''}</p>`);
   H.push('<h3 style="font-size:16px;margin:16px 0 6px">Next in the queue</h3>');
   H.push(queue
     ? `<p style="margin:0">Live books by next step (${esc(queue.day)}):<br>${queue.steps.map((s) => `${esc(s.step)}: ${kilo(s.books)} books, ${kilo(s.pages)} pages`).join('<br>')}</p>`

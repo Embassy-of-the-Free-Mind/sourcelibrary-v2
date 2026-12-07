@@ -1,0 +1,15 @@
+{
+  "question": "route",
+  "issue": 1752,
+  "stage": "ocr",
+  "languages": ["Latin", "Arabic", "Greek", "Hebrew"],
+  "about": "v3#1752 (job fable-ms-1752): Fable 5.2 as corrector and as bare reader against the Opus correction the router names, on the manuscript columns of latin-flash3, latin-lite, arabic-flash3, greek-flash3 and hebrew-flash3. Pages: the repair queue's no-route pages of each cell (flagged by the QA streams), one a book, most-read books first, not pages the 2026-12-01/12-02 manuscript tests drew, the stored text still the cell engine's draft; every drawn page's image was opened and its hand labelled (hands.json) and print or blank leaves dropped. Hebrew has 7 pages: 25 of its queue books are held (#751). Arms: the stored draft (what readers see), draft>opus-correct (the row's route, fc template, default effort), draft>fable-correct (same prompt, claude-fable-5-2), fable-read (Fable reads the image, no draft). Judges: Opus and Fable, both through claude -p, same prompt, blind, one output a call, the image open. Positive control for the judge-family question: #6544/#92 Set A (expert transcriptions), 27 medieval-Latin and non-Latin pages x 4 arms, judged by both judges and scored by CER (results: control/). No Gemini judge: every agy pool was under the lane reserves on 2026-12-03. Repeats: 4 a cell (add-repeats.mjs, seeded).",
+  "baseline": "3flash",
+  "baseline_note": "latin-lite-ms-1752's baseline is lite (its stored draft); paired-arm.mjs takes one name, so that cell's comparison against the stored draft is in analysis.json (analyze.py).",
+  "arms": ["3flash", "lite", "3flash>opus-correct", "lite>opus-correct", "3flash>fable-correct", "lite>fable-correct", "fable-read"],
+  "batch": { "pages_per_call": 1, "tested": null },
+  "noise_floor": { "repeat_kind": "repeat", "from": null },
+  "feeds": "route",
+  "router_evidence": ["latin-flash3", "latin-lite", "arabic-flash3", "greek-flash3", "hebrew-flash3"],
+  "waive": {}
+}

@@ -1,0 +1,217 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "prompt",
+  "issue": 1032,
+  "stage": "ocr",
+  "languages": [
+   "la"
+  ],
+  "baseline": "A",
+  "arms": [
+   "S",
+   "A",
+   "X",
+   "O"
+  ],
+  "arm_notes": {
+   "S": "the stored read (gemini-3 flash / 3.1 flash-lite batch, 2026-03/04)",
+   "A": "agy gemini-3.8-flash-low, glossed prompt (scripts/eval/glossed-layout-1005/candidate-ocr-prompt.md) alone",
+   "X": "agy, glossed prompt + the 2 checked Opus pages of this book (pp. 200, 797) before the rules, END OF EXAMPLES line",
+   "O": "Opus 5.5, glossed prompt, one page a call"
+  },
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null,
+   "judge_arms_per_call": 4
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": "scripts/eval/route-judge-6740/results/agy-example-1032/stage1/key.json",
+   "note": "#1032 stage 1: the same judge prompt on the Speculum, 24 repeat rows (B,C re-judged against #1004), mean |diff| 4 errors a page, accept flips 5/24"
+  },
+  "feeds": "route",
+  "router_evidence": "none — no glossed sub-cell exists in rules.json (#1005); within-book prompt test",
+  "accept_rule": "main text and commentary present, no loop, invented + wrong numbers <= 9",
+  "waive": {
+   "R1": "within-book question by design (#1032 stage 2: examples made from two pages of THIS book, tested on 10 other pages of it)",
+   "R3": "the brief reuses #1004's judge unchanged (all arms in one call, blind, shuffled); flags spot-checked by eye, 3 per arm"
+  }
+ },
+ "judges": {
+  "opus": {
+   "cells": {
+    "latin-glossed-print": {
+     "routes": {
+      "A": {
+       "n": 10,
+       "books": 1,
+       "unjudged": 0,
+       "accept": "1/10",
+       "accept_wilson": [
+        0.018,
+        0.404
+       ],
+       "accept_by_book": [
+        0,
+        0.3
+       ],
+       "wrong_text_pages": "2/10",
+       "wrong_text_wilson": [
+        0.057,
+        0.51
+       ],
+       "fidelity_mean": -18.6,
+       "counts": false
+      },
+      "X": {
+       "n": 10,
+       "books": 1,
+       "unjudged": 0,
+       "accept": "3/10",
+       "accept_wilson": [
+        0.108,
+        0.603
+       ],
+       "accept_by_book": [
+        0,
+        0.6
+       ],
+       "wrong_text_pages": "0/10",
+       "wrong_text_wilson": [
+        0,
+        0.278
+       ],
+       "fidelity_mean": -15.1,
+       "counts": false
+      },
+      "O": {
+       "n": 10,
+       "books": 1,
+       "unjudged": 0,
+       "accept": "8/10",
+       "accept_wilson": [
+        0.49,
+        0.943
+       ],
+       "accept_by_book": [
+        0.5,
+        1
+       ],
+       "wrong_text_pages": "0/10",
+       "wrong_text_wilson": [
+        0,
+        0.278
+       ],
+       "fidelity_mean": -4.7,
+       "counts": false
+      },
+      "S": {
+       "n": 10,
+       "books": 1,
+       "unjudged": 0,
+       "accept": "3/10",
+       "accept_wilson": [
+        0.108,
+        0.603
+       ],
+       "accept_by_book": [
+        0,
+        0.6
+       ],
+       "wrong_text_pages": "4/10",
+       "wrong_text_wilson": [
+        0.168,
+        0.687
+       ],
+       "fidelity_mean": -5.6,
+       "counts": false
+      }
+     },
+     "controls": {
+      "A": {
+       "n": 0,
+       "passed": false
+      },
+      "X": {
+       "n": 0,
+       "passed": false
+      },
+      "O": {
+       "n": 0,
+       "passed": false
+      },
+      "S": {
+       "n": 0,
+       "passed": false
+      }
+     },
+     "noise_floor": {
+      "from": "scripts/eval/route-judge-6740/results/agy-example-1032/stage1/key.json"
+     },
+     "against_baseline": {
+      "A -> X": {
+       "shared_pages": 10,
+       "better": "5/10",
+       "worse": "3/10",
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "accept_sign_test_p": 0.5,
+       "fidelity_diff": 3.5
+      },
+      "A -> O": {
+       "shared_pages": 10,
+       "better": "9/10",
+       "worse": "1/10",
+       "accept_gained": 8,
+       "accept_lost": 1,
+       "accept_sign_test_p": 0.04,
+       "fidelity_diff": 13.9
+      },
+      "A -> S": {
+       "shared_pages": 10,
+       "better": "9/10",
+       "worse": "1/10",
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "accept_sign_test_p": 0.5,
+       "fidelity_diff": 13
+      }
+     }
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "WAIVED: within-book question by design (#1032 stage 2: examples made from two pages of THIS book, tested on 10 other pages of it) (latin-glossed-print/A: 1 book(s) with more than one page (69b300cb5545150b61b4d64f×10); latin-glossed-print/X: 1 book(s) with more than one page (69b300cb5545150b61b4d64f×10); latin-glossed-print/O: 1 book(s) with more than one page (69b300cb5545150b61b4d64f×10); latin-glossed-print/S: 1 book(s) with more than one page (69b300cb5545150b61b4d64f×10))",
+   "waived": true
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque (no packet.json kept; ids only)",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "WAIVED: the brief reuses #1004's judge unchanged (all arms in one call, blind, shuffled); flags spot-checked by eye, 3 per arm (no wrong_page control for latin-glossed-print/A, latin-glossed-print/X, latin-glossed-print/O, latin-glossed-print/S)",
+   "waived": true
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "noise floor from scripts/eval/route-judge-6740/results/agy-example-1032/stage1/key.json",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

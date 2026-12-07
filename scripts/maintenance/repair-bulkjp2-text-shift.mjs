@@ -69,6 +69,7 @@ import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
 import { checkAlignment, hashBuffer, readerVisibleShift } from '../lib/page-alignment.mjs';
 import { computeTextShiftMoves, SHIFT_FIELDS } from '../lib/text-shift.mjs';
+import { fetchMindingErara } from '../lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../..');
@@ -105,7 +106,7 @@ const IA_LEAF_RE = /\/page\/n\d+/;
 const thumbnail = u => String(u).replace(/\/full\/pct:\d+\//, '/full/pct:12/');
 
 async function hashUrl(url) {
-  const r = await fetch(url, { signal: AbortSignal.timeout(45_000) });
+  const r = await fetchMindingErara(url, { signal: AbortSignal.timeout(45_000) });
   if (!r.ok) throw new Error(`http ${r.status}`);
   return hashBuffer(Buffer.from(await r.arrayBuffer()));
 }

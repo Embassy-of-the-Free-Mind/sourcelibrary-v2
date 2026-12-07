@@ -1,4 +1,5 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import { verifyCronAuth } from '@/lib/cron-auth';
 import { getDb } from '@/lib/mongodb';
 import { isHighlightMember } from '@/lib/collections-utils';
 
@@ -7,9 +8,12 @@ export const maxDuration = 60;
 /**
  * Nightly collection health scorer.
  * Writes health_score, health_tier, health_issues to each visible collection.
- * Triggered by Vercel cron or manual GET.
+ * Triggered by Vercel cron, or by hand with `Authorization: Bearer $CRON_SECRET`.
  */
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const authError = verifyCronAuth(request);
+  if (authError) return authError;
+
   const db = await getDb();
   const collections = await db.collection('collections').find({ visible: true }).toArray();
   const drafts = await db.collection('curation_drafts')

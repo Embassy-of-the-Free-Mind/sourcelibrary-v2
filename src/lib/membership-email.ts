@@ -1,3 +1,4 @@
+import { formatKeyExpiry } from '@/lib/dataset/key-grant';
 import { Resend } from 'resend';
 
 /**
@@ -8,6 +9,8 @@ export async function sendApiKeyEmail(
   name: string,
   apiKey: string,
   tier: string,
+  /** When the key stops working. The email names the date, so the end is not a surprise. */
+  expiresAt?: Date | null,
 ): Promise<void> {
   if (!process.env.RESEND_API_KEY) return;
 
@@ -40,7 +43,8 @@ export async function sendApiKeyEmail(
         </div>
 
         <div style="line-height: 1.8; font-size: 15px; color: #1a1612;">
-          <p style="margin: 0 0 8px;"><strong>Tier:</strong> ${tier}</p>
+          <p style="margin: 0 0 8px;"><strong>Tier:</strong> ${tier}</p>${expiresAt ? `
+          <p style="margin: 0 0 8px;"><strong>Valid until:</strong> ${formatKeyExpiry(expiresAt)}. To renew it, write to team@sourcelibrary.org.</p>` : ''}
           <p>
             Include your key in the <code style="background: #f5f0e8; padding: 2px 6px; border-radius: 4px; font-size: 13px;">Authorization</code>
             header as a Bearer token. Full documentation is at

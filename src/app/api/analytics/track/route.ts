@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
-import { classifyRequest, recordDroppedEvent } from '@/lib/analytics-ingest';
+import { classifyRequest, recordDroppedEvent, verdictFields } from '@/lib/analytics-ingest';
 
 /**
  * Track analytics events (book reads, page reads, page edits)
@@ -52,7 +52,8 @@ export async function POST(request: NextRequest) {
 
     // Classify at write time. The IP is anonymized (last octet zeroed) and also
     // serves as the dedup key.
-    const { cls, isHuman, userAgent, ip, host } = classifyRequest(request);
+    const classified = classifyRequest(request);
+    const { cls, isHuman, userAgent, ip, host } = classified;
 
     // Race all DB work against a short timeout
     const dbWork = (async () => {
@@ -67,6 +68,9 @@ export async function POST(request: NextRequest) {
         await recordDroppedEvent(db, host, cls, event);
         return { deduplicated: false, dropped: true };
       }
+
+      // The class, any signals and the visit key: one shape on every stored row (#850).
+      const verdict = await verdictFields(request.headers, classified);
 
       // For reads, use atomic upsert to prevent race condition duplicates
       if (event === 'book_read' || event === 'page_read') {
@@ -90,7 +94,7 @@ export async function POST(request: NextRequest) {
               page_id: page_id || null,
               ip,
               user_agent: userAgent,
-              traffic_class: cls,
+              ...verdict,
               host,
               timestamp: now,
               created_at: new Date(),
@@ -107,7 +111,7 @@ export async function POST(request: NextRequest) {
           page_id: page_id || null,
           ip,
           user_agent: userAgent,
-          traffic_class: cls,
+          ...verdict,
           host,
           timestamp: now,
           created_at: new Date(),

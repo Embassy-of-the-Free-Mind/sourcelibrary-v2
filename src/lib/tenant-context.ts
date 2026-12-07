@@ -21,6 +21,17 @@ export interface TenantContext {
 export type TenantSource = 'subdomain' | 'path' | 'header' | 'query' | 'api-segment' | 'referer' | 'embed-path';
 
 /**
+ * The path prefix for a link to a tenant's own collection, gallery or search
+ * page: `/bph` where the room is served by path, nothing where the host itself
+ * is the room. On bph.sourcelibrary.org nothing strips `/bph`, so a prefixed
+ * link there was a 404 (#102); the proxy now rescues such links, and this keeps
+ * pages from writing new ones. `tenantBookUrl` takes no prefix on any host.
+ */
+export function tenantPathPrefix(slug: string | null | undefined, source: TenantSource | null | undefined): string {
+  return slug && source !== 'subdomain' ? `/${slug}` : '';
+}
+
+/**
  * Read the tenant ID injected by the proxy middleware.
  * Throws if the request was not routed through a tenant path.
  */

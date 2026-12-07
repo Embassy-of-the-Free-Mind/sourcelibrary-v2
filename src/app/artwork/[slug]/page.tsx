@@ -8,6 +8,7 @@ import { isHiddenBook, findVisibleDuplicateKeeper, findDeletedDuplicateKeeper } 
 import { pickArtworkRecord } from '@/lib/artwork-slug';
 import { resolveTitle, titleProvenanceNote } from '@/lib/title-provenance';
 import { jsonLdHtml } from '@/lib/json-ld';
+import { libraryRightsUri } from '@/lib/types/image-source';
 import { BASE_URL, PUBLIC_DOMAIN_MARK_URL, getLicenseUrl } from '@/components/seo/schema-utils';
 
 // Must be a finite number — `false` would cache a bad-render fallback forever
@@ -182,8 +183,15 @@ export default async function ArtworkPage({ params }: PageProps) {
   const artTitle = resolveTitle(art);
   const artImage = (art as any).archived_full_url || (art as any).commons_full_url || art.thumbnail_blob || art.thumbnail;
   const artUrl = `${BASE_URL}/artwork/${art.slug || slug}`;
+  // The source's stated rights URI wins (#1344); `null` means it stated terms with no standard URI,
+  // which must not fall back to a public-domain claim.
+  const statedUri = libraryRightsUri((art as any).image_source);
   const artLicense = (art as any).commons_license as string | undefined;
-  const artLicenseMapped = artLicense && (/public domain/i.test(artLicense) ? PUBLIC_DOMAIN_MARK_URL : getLicenseUrl(artLicense));
+  const artLicenseMapped = statedUri
+    // Stated, but no standard URI (a licence name as text): map the words, never to public domain.
+    ?? (statedUri === null
+      ? (artLicense && !/public domain/i.test(artLicense) ? getLicenseUrl(artLicense) : undefined)
+      : artLicense && (/public domain/i.test(artLicense) ? PUBLIC_DOMAIN_MARK_URL : getLicenseUrl(artLicense)));
   const artLicenseUrl = artLicenseMapped && /^https?:/.test(artLicenseMapped) ? artLicenseMapped : undefined;
   const hasAuthor = art.author && !/^\s*(various|unknown|anonymous)\s*$/i.test(art.author);
   const imageObject = {

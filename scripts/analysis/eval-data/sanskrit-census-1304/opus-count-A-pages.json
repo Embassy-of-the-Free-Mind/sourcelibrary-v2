@@ -1,0 +1,62 @@
+{
+ "21": {
+  "entries": 47,
+  "W": 32,
+  "A": 15,
+  "unsure": "Ajñānabodhinī ('a C: on the Ātmabodha, by Çankarācārya') author=false: Çankara read as author of the base text. Ajayapāla×2 and Aḍavīla/Atirātra-type headwords standing alone with work lists counted as A. Ajaya ('Abridged from Ajayapāla') counted W."
+ },
+ "70": {
+  "entries": 63,
+  "W": 61,
+  "A": 2,
+  "unsure": "'— and vivṛti by Bhaṭṭācārya' (Āçaucasaṃgraha) marked comm=true. Āçārka ('See Āçāditya') counted A."
+ },
+ "287": {
+  "entries": 64,
+  "W": 47,
+  "A": 17,
+  "unsure": "'— undertaken under the superintendance of Forster' counted W, author=false. Dhīraṇandin Çarman ('beginning of this century') dated=true."
+ },
+ "300": {
+  "entries": 55,
+  "W": 40,
+  "A": 15,
+  "unsure": "Nāthamalla entry dated=true only via '(Vyavahāracamatkāra 1715)' of a descendant's work. Nānāpāṭhaka ('See Udayakara Pāṭhaka') counted A. Two short headwords (Bik. 708; '(?). Paris (B 195)') could not be read with certainty, counted W."
+ },
+ "318": {
+  "entries": 38,
+  "W": 0,
+  "A": 38,
+  "unsure": "Whole page is Nṛsiṃha author entries (all A); col 2 top belongs to the 'astronomer' entry begun at foot of col 1."
+ },
+ "330": {
+  "entries": 46,
+  "W": 46,
+  "A": 0,
+  "unsure": "Pañcapakshīṭīkā and its three dash lines marked comm=true from title. Pañcapādikā ('a gloss on...') comm=true; its long indented C: list not counted."
+ },
+ "335": {
+  "entries": 39,
+  "W": 39,
+  "A": 0,
+  "unsure": "Padārthakaumudī 'another name of the Amarakoçapañjikā' left comm=false (pañjikā is a commentary genre but not stated). '— or Āyurvedarasāyana by Hemādri' under Padārthacandrikā (Ashṭāṅgahṛdayaṭīkā) marked comm=true."
+ },
+ "382": {
+  "entries": 55,
+  "W": 18,
+  "A": 37,
+  "unsure": "Balabhadra col-2 headwords standing alone with single work beneath counted as separate A entries (each has its own Devanagari headword at margin)."
+ },
+ "422": {
+  "entries": 54,
+  "W": 46,
+  "A": 8,
+  "unsure": "Bhārgava (on dharma) counted A."
+ },
+ "482": {
+  "entries": 41,
+  "W": 30,
+  "A": 11,
+  "unsure": "Indented '— Ṛshitarpaṇa' etc. under Maitrāyaṇīyaçākhā and indented '— by Çaṅkarācārya' etc. under Maitrāyaṇīyopanishad not counted (indented, not at margin). Headwords 'Poona 602' and 'Oppert II, 2848' read uncertainly, counted W."
+ }
+}

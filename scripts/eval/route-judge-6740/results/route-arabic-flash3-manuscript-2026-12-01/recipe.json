@@ -1,0 +1,14 @@
+{
+  "question": "route",
+  "issue": 1409,
+  "stage": "ocr",
+  "languages": ["Arabic"],
+  "about": "v3#1409 spare-route test of router cell arabic-flash3/manuscript (job spare-route-20261201-gex45). Pages: the Monday repair queue's no-route pages of the cell (flagged by the QA streams; queue built 2026-11-30), one a book, most-read books first, 30 books; held/contained books, title pages, human-edited pages and pages rewritten since the queue dropped. Replicates the cell's earlier test (router-tests-2026-10-28, arabic-flash3: the stored 3 Flash read and agy correcting it, one page a call, the fc template) and the latin-flash3/print spare-route test of the same day (route-latin-flash3-print-2026-12-01), now on manuscript pages, which the 2026-10-28 draw excluded. Arms: the stored 3 Flash read; agy correcting it (fc template copied from the latin run, since fc-prompt.mjs refuses on the moved live prompt); the Opus correction (correct.mjs, the live route's shape). The agy corrector is gemini-4-hydrogen-low, not 3.8 Flash low: flash-low was withdrawn from the agy lanes on 2026-12-01 (#1472), so the route this measures is 3flash>agy-h4-low, the form 3flash>agy-flash-low now runs. Judge: Opus through agy-opus, blind, one output a call, the image open.",
+  "baseline": "3flash",
+  "arms": ["3flash", "3flash>hydrogen-low", "3flash>opus-correct"],
+  "batch": { "pages_per_call": 1, "tested": null },
+  "noise_floor": { "repeat_kind": "repeat", "from": null },
+  "feeds": "route",
+  "router_evidence": ["arabic-flash3"],
+  "waive": {}
+}

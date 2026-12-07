@@ -25,7 +25,7 @@
  *
  * Output: <out-dir>/<YYYY-MM-DD>.jsonl, one line per flagged pair, and a summary line on stdout. A pair is NEW when
  * its key (book, pages, hash of the receiving page's English) is in no earlier file in out-dir. One ntfy line to
- * sourcelibrary-uptime when any new pair appears, naming book, pages, lane (translation.engine.call_site) and model.
+ * the ntfy alarm topic when any new pair appears, naming book, pages, lane (translation.engine.call_site) and model.
  * Silent at zero, except Mondays: "checked N books, 0 leaks", so silence is visibly not breakage. A crash pages too.
  *
  * Read-only. No model calls.
@@ -40,10 +40,10 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { MongoClient } from 'mongodb';
 import { sharedRun, leakNorm, neighbourVerdict, bookLengthRatioK, LEAK_MIN_CHARS } from '../lib/neighbour-guard.mjs';
-import { ntfyPost } from '../lib/ntfy-send.mjs';
+import { ntfyPost, ntfyUrl } from '../lib/ntfy-send.mjs';
 
 export const RUN_MIN = 500;
-export const NTFY_URL = 'https://ntfy.sh/sourcelibrary-uptime';
+export const NTFY_URL = ntfyUrl();
 const DEFAULT_OUT = '/data/scratch/sl/new-translation-leaks';
 
 const enOf = (p) => (typeof p?.translation?.data === 'string' ? p.translation.data : '');

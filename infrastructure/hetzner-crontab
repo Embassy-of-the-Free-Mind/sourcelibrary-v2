@@ -71,8 +71,6 @@
 
 # ── Vercel cron proxies (called from Hetzner to avoid Vercel cold starts) ──
 
-0 */3 * * * cd /root/sourcelibrary && flock -n /tmp/sl-social-post.lock bash -c "set -a; source .env.production.local; set +a; node scripts/workers/cron-caller.mjs social-post" >> /var/log/sourcelibrary/cron-caller.log 2>&1
-0 0 * * * cd /root/sourcelibrary && bash -c "set -a; source .env.production.local; set +a; node scripts/workers/cron-caller.mjs social-reset" >> /var/log/sourcelibrary/cron-caller.log 2>&1
 0 6 * * * cd /root/sourcelibrary && bash -c "set -a; source .env.production.local; set +a; node scripts/workers/cron-caller.mjs daily-pipeline-report" >> /var/log/sourcelibrary/cron-caller.log 2>&1
 
 # ── Snapshots ──
@@ -116,7 +114,7 @@
 # New-translation leak check (#5026): did any translation written in the last 24 h (25 h window, overlap deduplicated) put a neighbouring page's English
 # on a page? The third layer after the write-time neighbourGate (#8401) and no previous-page English (#8410). Mongo
 # reads only, $0, ~1 min. 03:20 UTC = after the translation lanes' 00-02 UTC peak. JSONL per day in
-# /data/scratch/sl/new-translation-leaks/; ntfy sourcelibrary-uptime on any NEW pair, and on Mondays a "0 leaks" line.
+# /data/scratch/sl/new-translation-leaks/; the ntfy alarm topic on any NEW pair, and on Mondays a "0 leaks" line.
 20 3 * * * cd /root/sourcelibrary && [ -f scripts/audit/new-translation-leaks.mjs ] && flock -n /tmp/sl-new-translation-leaks.lock bash -c "set -a; source .env.production.local; set +a; timeout 1800 node scripts/audit/new-translation-leaks.mjs" >> /var/log/sourcelibrary/new-translation-leaks.log 2>&1
 
 # Printed page numbers (#4291): refit pages.printed_page on every book whose OCR changed in
@@ -142,7 +140,7 @@
 # which /admin/quality renders. Reads pages/books/ops_reports; writes ops_reports only. No model call ($0).
 # Runs after paid-vs-got (05:00, ~20 min), whose rows it copies. The monthly re-run (series 1b) is by hand, not here.
 30 6 * * * cd /root/sourcelibrary && [ -f scripts/eval/quality-dashboard/trends.mjs ] && flock -n /tmp/sl-quality-dashboard.lock bash -c "set -a; source .env.production.local; set +a; node scripts/eval/quality-dashboard/build.mjs --push" >> /var/log/sourcelibrary/quality-dashboard.log 2>&1
-# Morning ntfy digest (#6181): the ONE default-priority message of the day — jobs landed / not landed on both boxes,
+# Morning ntfy digest (#6181), SILENT (priority min) since #1431: the 07:23 brief is the one morning message with sound. Jobs landed / not landed on both boxes,
 # yesterday's spend vs the dial + envelopes near cap, decisions waiting, stuck jobs, tier:hold count. Read-only.
 # 06:00 UTC = 08:00 Europe/Amsterdam in summer (CEST). After the clocks go back (last Sunday of October) it arrives
 # at 07:00 CET — move it to 07:00 UTC for winter if Derek wants 08:00 local year-round. Crontab here is UTC.
@@ -155,7 +153,7 @@
 # fires when the newest >= 2 production builds are Error/Canceled-with-src-changes, or production
 # is > 60 min behind main's oldest unshipped build-input commit (prod froze 8 h on 2026-10-02,
 # unnoticed). Reads the Vercel REST API (VERCEL_TOKEN) + origin/main. Files ONE deduped issue,
-# closes it on the next clean run; pages ntfy sourcelibrary-uptime on each ok/fail/unknown change.
+# closes it on the next clean run; pages the ntfy alarm topic on each ok/fail/unknown change.
 # Exit 1 = fired, 2 = could not measure. Never redeploys.
 7,22,37,52 * * * * cd /root/sourcelibrary && [ -f scripts/audit/vercel-prod-watch.mjs ] && flock -n /tmp/sl-vercel-prod-watch.lock bash -c "set -a; source .env.production.local; set +a; node scripts/audit/vercel-prod-watch.mjs" >> /var/log/sourcelibrary/vercel-prod-watch.log 2>&1
 # /about/models page counts (#5601): which engine's text every page carries, from page provenance.
@@ -231,11 +229,13 @@
 41 5 * * * cd /root/sourcelibrary && flock -n /tmp/sl-edge-stops.lock bash -c "set -a; source .env.production.local; set +a; node scripts/workers/edge-stops-daily.mjs" >> /var/log/sourcelibrary/edge-stops.log 2>&1
 # Attack canary (weekly, Mon 06:43, #4476): ~24 requests playing each blocked scraper trick and each visitor that must pass, on every host we answer on; ntfy only when an answer changed. 30 min after the crawl canary, whose 70 loads leave this box's address challenged for 10 minutes. See scripts/workers/attack-canary.mjs.
 43 6 * * 1 cd /root/sourcelibrary && node scripts/workers/attack-canary.mjs >> /var/log/sourcelibrary/attack-canary.log 2>&1
+# Bot scorecard (weekly, Mon 09:10, #1700): four numbers for the #1681 decisions (walls shown to likely-human readers, bot requests that reach an origin, search clicks, arrivals from assistants), each beside last week's, posted as a comment on v3 #1681. Reads Cloudflare and Mongo, writes nothing but the comment. Needs CLOUDFLARE_API_TOKEN_READ and gh on PATH. See scripts/workers/bot-scorecard.mjs.
+10 9 * * 1 export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin; cd /root/sourcelibrary && [ -f scripts/workers/bot-scorecard.mjs ] && flock -n /tmp/sl-bot-scorecard.lock bash -c "set -a; source .env.production.local; set +a; node scripts/workers/bot-scorecard.mjs --post 1681" >> /var/log/sourcelibrary/bot-scorecard.log 2>&1
 # agy (Gemini CLI) SQLite WAL checkpoint, hourly (#6223). The WAL reached 20 GB on 2026-10-16 and filled root. Source: scripts/workers/agy-wal-checkpoint.py, copied to /root/bin.
 17 * * * * python3 /root/bin/agy-wal-checkpoint.py >> /var/log/sourcelibrary/agy-wal-checkpoint.log 2>&1 # agy WAL hit 20G and filled root (#6223)
 
 # Synthetic search probe (#2049, eval check 6): 10 fixed queries through /api/search, /api/search/semantic?level=page and MCP
-# search_library / search_concept; JSONL log /var/log/sourcelibrary/search-probe.jsonl; ntfy sourcelibrary-uptime when a surface p90 > 2x its
+# search_library / search_concept; JSONL log /var/log/sourcelibrary/search-probe.jsonl; the ntfy alarm topic when a surface p90 > 2x its
 # trailing 24 h or on 3 failing runs in a row. No model call of its own (fixed queries); ~3,840 Vercel invocations/day. Until the PR merges, the
 # copy in the search-evals job scratch runs; the repo copy wins as soon as /root/sourcelibrary has it.
 4,19,34,49 * * * * cd /root/sourcelibrary && P=scripts/audit/search-probe.mjs && { [ -f "$P" ] || P=/mnt/HC_Volume_105839809/jobs/search-evals/probe/search-probe.mjs; } && flock -n /tmp/sl-search-probe.lock timeout 600 node "$P" >> /var/log/sourcelibrary/search-probe.log 2>&1
@@ -273,3 +273,6 @@
 5 0 * * * f=/root/sourcelibrary/scripts/workers/atlas-egress-meter.sh; [ -x $f ] || f=/root/bin/atlas-egress-meter.sh; [ -x $f ] && $f report
 # Hourly attribution sample (#5189, 2026-11-09): ~55 min of per-process socket bytes, read by the 00:05 report.
 1 * * * * f=/root/sourcelibrary/scripts/workers/atlas-egress-meter.sh; [ -x $f ] || f=/root/bin/atlas-egress-meter.sh; [ -x $f ] && $f sample
+# Social desk snapshot (#1225): ops_reports/social-desk, rendered at /analytics/social. Reads analytics_pageviews (63 days),
+# analytics_events, users, volunteers; writes one ops_reports row. ~20 s, no model call ($0). After the 05:15 library counts.
+10 6 * * * cd /root/sourcelibrary && [ -f scripts/analytics/social-desk.ts ] && flock -n /tmp/sl-social-desk.lock bash -c "set -a; source .env.production.local; set +a; timeout 900 node_modules/.bin/tsx scripts/analytics/social-desk.ts --apply" >> /var/log/sourcelibrary/social-desk.log 2>&1

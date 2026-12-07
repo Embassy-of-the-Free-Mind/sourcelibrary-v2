@@ -7,7 +7,7 @@
 #   disk-steward.sh                  # dry run: lists every candidate and what it would do
 #   disk-steward.sh --apply          # does it
 #   disk-steward.sh --apply --agy-only   # only the Antigravity CLI steps (1a, 1b, 1c, 1d)
-#   disk-steward.sh restore <dir>.IN-R2.txt   # bring an archived folder back from R2
+#   disk-steward.sh restore <dir>.IN-R2.txt   # bring an archived folder back from the cold store it names
 #
 # Why: every box sat between 80% and 95% with alarms (Derek 2026-10-29: "There must be a better way to manage
 # storage than always from 80-95% full with warnings"). The old step 2 moved idle /root folders to main's
@@ -16,12 +16,18 @@
 #
 #   1. Reaps job worktrees whose PR is merged or closed (reap-worktrees.mjs --merged-only; branches kept), and at
 #      REAP_ALL_PCT (default 85) every unoccupied worktree with no uncommitted work, PR or not.
-#   1a. Antigravity CLI: rotate its call history (database + .pb) past AGY_HISTORY_MAX_MB; trim old conversations.
+#   1a. Antigravity CLI: rotate its call history (database + .pb) past AGY_HISTORY_MAX_MB; remove conversations
+#       older than AGY_CONV_KEEP_HOURS (default 6).
 #   1b/1c/1d. Antigravity CLI: checkpoint its SQLite WAL, remove orphaned .tmp files, trim debug logs to 2 days.
 #   1e. Removes the test databases (/tmp/mongo-mem-*) that killed CI runs leave behind.
 #   1f. Resets an idle CI runner's checkout once its .git passes RUNNER_GIT_CAP_GB (the next job re-clones).
 #   1h. Removes the runner account's idle entries in /tmp (CI install leftovers; #393).
 #   1g. Moves Claude Code transcript folders idle 12 h to the job disk, leaving a link (boxes with a second disk; #367).
+#   1i. Counts every transcript into the claude-usage ledger (claude-usage-ledger.mjs: one row per day, account, model,
+#       lane, project and session, read by /admin/tokens and spend-vs-output instead of the raw files), then adds
+#       FINISHED jobs' transcript folders to step 3's list once the ledger has counted them, they are idle
+#       TRANSCRIPT_R2_DAYS (1; 16 for a folder the ledger has not counted) and the nightly restic backup holds them
+#       (the second copy), so they are archived to the cold store while a disk is above the band (#367).
 #   2. CACHE: trims the Hugging Face hub cache to HF_CACHE_CAP_GB, least recently accessed revision first
 #      (huggingface_hub's scan-cache / delete-revisions). Models are re-downloadable. A revision with a blob
 #      open by any process, or read in the last HF_KEEP_RECENT_H hours, is never touched. Runs every time.
@@ -30,19 +36,24 @@
 #      sat idle a day while image models filled the cache, and every euro/JCB/gpu-print chunk failed after it.
 #   3. COLD ARCHIVE, only while a disk is above BAND% (default 70), oldest-idle first, stopping at <= BAND%
 #      (idle = IDLE_DAYS, or PRESSURE_IDLE_DAYS while the folder's disk is at PRESSURE_PCT or more):
-#      an idle folder is tarred with zstd and streamed to R2 (private bucket sl-corpus-snapshots,
-#      key cold/<box>/<path-slug>-<date>.tar.zst), read back in full and checked (bytes, sha256, and the
+#      an idle folder first loses its copies of library page images (drop-image-copies.py: reader ws-* workspaces,
+#      <page_id>.jpg fetches, base64 images in transcripts; each listed in IMAGE-COPIES-DROPPED.tsv, #1586), then
+#      is tarred with zstd and streamed to the cold store (key cold/<box>/<path-slug>-<date>.tar.zst),
+#      read back in full and checked (bytes, sha256, and the
 #      archive's entry count against the folder's, sockets aside), and only then removed, leaving <dir>.IN-R2.txt with the
 #      key, sha256, size and a one-line restore command. Any failure keeps the original (and removes the
-#      partial object). Approved standing cost: R2 at $0.015/GB-month (Derek 2026-10-29, ~$3-5/month).
+#      partial object). The cold store (COLD_STORE in cold-r2.mjs) is Hetzner Object Storage since 2026-12-02: the
+#      bucket that already holds the restic repo, prefix cold/ (Derek: "keep this ALL on Hetzner", #367); about
+#      EUR 5/TB-month past the 1 TB the base price includes. Until then it was R2 (sl-corpus-snapshots, $0.015/GB-month,
+#      approved 2026-10-29); those archives stay in R2, and their pointers (no store= line) restore from there.
 #      Candidates: each folder in /root/jobs, each FOLDER in /root/claude-jobs (its job files are files and
 #      are never candidates; old jobs kept their scratch there, 8.1 GB on main on 2026-11-12, #90), /root/moved-from-*, the volume's jobs/ and root-moved/,
-#      /data/scratch/sl/jobs and /data/scratch/moved-from-*, and, on main and gex45 only, each top-level /root
+#      /data/scratch/sl/jobs, /data/scratch/moved-from-* and each day folder of a lane under /data/scratch/sl (#1586), and, on main and gex45 only, each top-level /root
 #      folder, and each day folder (YYYY-MM-DD) inside a jobs folder; all of at least MIN_MB. Not /root on cloudlayer or l7a: those boxes are guests of a live public
 #      service whose own folders sit there (DISK_STEWARD_TOP=1 overrides). Idle means ALL of: nothing written for IDLE_DAYS days; no tmux session named for it; no open
 #      file or working directory inside it; any git checkout inside has no uncommitted or unpushed work.
-#      Never: the live checkout, bin, claude-jobs itself (only its idle folders), worktrees, dot folders (tool homes: .claude*, .agy*,
-#      .cache: HF is step 2; transcripts in .claude*/projects are moved by step 1g), or a top-level folder holding a Python environment (a tool such as /root/pz,
+#      Never: the live checkout, bin, models (weights a lane reads, never writes), claude-jobs itself (only its idle folders), worktrees, dot folders (tool homes: .claude*, .agy*,
+#      .cache: HF is step 2; transcripts in .claude*/projects are moved by step 1g and, for finished jobs, archived via step 1i), or a top-level folder holding a Python environment (a tool such as /root/pz,
 #      not scratch).
 #   The last --apply run's end state goes to $STATE; disk-alarm.sh reads it and pages only when the steward
 #   could not bring a disk under 85% (and says what it could not archive, and why).
@@ -62,6 +73,17 @@ here=$(cd "$(dirname "$0")" && pwd)
 SL=${DISK_STEWARD_SL:-/root/sourcelibrary}; export DISK_STEWARD_SL=$SL
 ROOT=${DISK_STEWARD_ROOT:-/root}
 VOL=${DISK_STEWARD_VOL:-/mnt/HC_Volume_105839809}
+# The job disk of l7a and cloudlayer. Settable so a test never walks the real one: until 2026-11-21 it was written
+# out in steps 1g and 3, and a CI test on the cloudlayer runner copied 5 real job folders into its fake store and
+# then tried to remove them; only root ownership of the folders stopped the rm -rf (#367).
+SCRATCH=${DISK_STEWARD_SCRATCH:-/data/scratch}
+# Only root runs the steward for real (cron). Anyone else (a CI runner user) sees only its own processes, so the
+# open-file and tmux checks hold nothing back: --apply as non-root is refused unless every real root is overridden.
+if [ -n "$APPLY" ] && [ "$(id -u)" != 0 ] && [ "$MODE" = run ] && \
+   { [ -z "${DISK_STEWARD_ROOT:-}" ] || [ -z "${DISK_STEWARD_SCRATCH:-}" ] || [ -z "${DISK_STEWARD_VOL:-}" ]; }; then
+  echo "disk-steward: refusing --apply as $(id -un): set DISK_STEWARD_ROOT, DISK_STEWARD_SCRATCH and DISK_STEWARD_VOL, or run as root (#367)" >&2
+  exit 3
+fi
 # Smallest folder worth an archive, in MB. It was 1 GB until 2026-11-15, when 46 idle job folders under 1 GB held
 # about 15 GB of gex45's root disk that no rule would ever reach (#393). A lane's day folder is often 100-600 MB.
 MIN_MB=${DISK_STEWARD_MIN_MB:-$(( ${DISK_STEWARD_MIN_GB:-0} * 1024 ))}; [ "$MIN_MB" -gt 0 ] || MIN_MB=200
@@ -87,10 +109,14 @@ RUNNER_USER=${DISK_STEWARD_RUNNER_USER:-gha}             # step 1h: the CI runne
 RUNNER_TMP_IDLE_MIN=${DISK_STEWARD_RUNNER_TMP_IDLE_MIN:-120}
 STATE=${DISK_STEWARD_STATE:-/var/lib/sourcelibrary/disk-steward.state}
 ENVF=${DISK_STEWARD_ENV:-$SL/.env.production.local}
-COLD="node --env-file=$ENVF $here/cold-r2.mjs"
+COLD_STORE=${DISK_STEWARD_COLD_STORE:-hetzner}   # where NEW archives go; a pointer names the store it restores from
+COLD=${DISK_STEWARD_COLD:-env COLD_STORE=$COLD_STORE node --env-file=$ENVF $here/cold-r2.mjs}
 # Top-level /root folders that are never archived. Containers (jobs, moved-from-*, root-moved) are handled
 # folder by folder below; dot folders are skipped by rule.
-KEEP=" sourcelibrary bin claude-jobs claude-pace snap go worktrees jobs root-moved gpu-queue lost+found "
+# models: fitted weights a scheduled GPU task READS and never writes, so "nothing written for N days" says nothing
+# about use. On 2026-11-28 11:25Z the steward archived /root/models (0.2 GB, "written 3 d ago") mid-run, and every
+# #5122 page_class chunk after c024 failed with "no probe model" (41 chunks, #6871).
+KEEP=" sourcelibrary bin claude-jobs claude-pace claude-transcripts-in-r2 snap go worktrees jobs root-moved gpu-queue models lost+found "
 case "$(hostname)" in clawdbot) BOX=main ;; earthai-live) BOX=cloudlayer ;; earthai-l7a) BOX=l7a ;; gex45-1) BOX=gex45 ;; *) BOX=$(hostname -s) ;; esac
 case "$BOX" in main|gex45) TOP=${DISK_STEWARD_TOP:-1} ;; *) TOP=${DISK_STEWARD_TOP:-} ;; esac
 now() { date -u +%FT%TZ; }
@@ -102,9 +128,22 @@ gb() { awk -v k="$1" 'BEGIN{printf "%.1f", k / 1048576}'; }
 if [ "$MODE" = restore ]; then
   [ -f "$POINTER" ] || { echo "no pointer file $POINTER"; exit 2; }
   val() { sed -n "s/^$1=//p" "$POINTER" | head -1; }
-  P=$(val path); KEY=$(val key); SHA=$(val sha256); BYTES=$(val bytes)
+  P=$(val path); KEY=$(val key); SHA=$(val sha256); BYTES=$(val bytes); LINK=$(val link)
+  PSTORE=$(val store); PSTORE=${PSTORE:-r2}   # pointers written before 2026-12-02 have no store= line: R2
+  COLD=${DISK_STEWARD_COLD:-env COLD_STORE=$PSTORE node --env-file=$ENVF $here/cold-r2.mjs}
   [ -n "$P" ] && [ -n "$KEY" ] && [ -n "$SHA" ] || { echo "pointer $POINTER lacks path/key/sha256"; exit 2; }
   [ -e "$P" ] && { echo "REFUSED: $P exists; move it aside first"; exit 3; }
+  # cold-slim.sh (#1586) rewrote old archives without their page-image copies, under a new key in the Hetzner store,
+  # and left a record at cold/SLIMMED/<old key>.json there. A pointer it could not reach (one archived inside another
+  # folder, say) still names the old key; when that key is gone, the record says where the archive is now.
+  if [ -z "${DISK_STEWARD_COLD:-}" ] && ! $COLD head "$KEY" >/dev/null 2>&1; then
+    rec=$(env COLD_STORE=hetzner node --env-file="$ENVF" "$here/cold-r2.mjs" get "cold/SLIMMED/${KEY#cold/}.json" 2>/dev/null)
+    if [ -n "$rec" ]; then
+      read -r PSTORE KEY SHA BYTES < <(python3 -c 'import json,sys; d=json.loads(sys.stdin.read()); print(d["new_store"], d["new_key"], d["sha256"], d["bytes"])' <<< "$rec")
+      COLD="env COLD_STORE=$PSTORE node --env-file=$ENVF $here/cold-r2.mjs"
+      echo "note: the archive was slimmed (page-image copies removed, #1586); restoring $PSTORE:$KEY"
+    fi
+  fi
   parent=$(dirname "$P"); name=$(basename "$P"); tmp="$parent/.restoring-$name-$$"; sum=$(mktemp)
   need=$((BYTES / 1024 * 3)); avail=$(df -k --output=avail "$parent" | tail -1 | tr -dc '0-9')
   [ "$avail" -gt "$need" ] || echo "WARNING: $(gb "$avail") GB free at $parent; the archive is $(gb $((BYTES / 1024))) GB compressed"
@@ -118,15 +157,21 @@ if [ "$MODE" = restore ]; then
   fi
   mv "$tmp/$name" "$P" && rmdir "$tmp" && rm -f "$sum"
   # tar restores the old mtimes, so mark the folder as written now: it is not idle again for IDLE_DAYS.
-  date -u +%FT%TZ > "$P/.restored-from-r2"
+  date -u +%FT%TZ > "$P/.restored-from-cold"
+  # A transcript folder step 1g had moved to the job disk was reached through a link in projects/; put it back.
+  if [ -n "$LINK" ]; then
+    if [ -e "$LINK" ] || [ -L "$LINK" ]; then echo "NOTE: $LINK exists (a newer session made it); not linked to $P"
+    else mkdir -p "$(dirname "$LINK")" && ln -s "$P" "$LINK" && echo "$(now) linked $LINK -> $P"; fi
+  fi
   mv "$POINTER" "${POINTER%.IN-R2.txt}.RESTORED-$(date -u +%F).txt"
-  echo "$(now) restored $P (sha256 verified). The R2 object stays: $KEY"
+  echo "$(now) restored $P (sha256 verified). The $PSTORE object stays: $KEY"
   exit 0
 fi
 
 # One run at a time: an archive pass can outlast the hour.
 # (The 2>/dev/null stays inside the braces: on a bare `exec` it would silence stderr for the whole run.)
-{ exec 9>/run/lock/disk-steward.lock; } 2>/dev/null || exec 9>/tmp/disk-steward.lock
+if [ -n "${DISK_STEWARD_LOCK:-}" ]; then exec 9>"$DISK_STEWARD_LOCK"
+else { exec 9>/run/lock/disk-steward.lock; } 2>/dev/null || exec 9>/tmp/disk-steward.lock; fi
 flock -n 9 || { echo "$(now) disk-steward: another run holds the lock; skipping"; exit 0; }
 echo "$(now) disk-steward $([ -n "$APPLY" ] && echo --apply || echo --dry-run) box=$BOX band=${BAND}% root: $(df -h --output=used,avail,pcent / | tail -1)"
 
@@ -148,8 +193,20 @@ fi
 #     stays. So once the database passes AGY_HISTORY_MAX_MB, take agy-guard's drain lock (new calls wait, up to
 #     135 s), wait for the calls holding the database to finish, and move the database and .pb to
 #     $ROOT/agy-history-aside/<login>-<time>/ (removed after 2 days). If calls still hold it after 100 s, release
-#     the lock and try next hour. conversations/ and brain/ entries older than 2 days are removed too.
+#     the lock and try next hour.
+#     conversations/ and brain/ entries older than AGY_CONV_KEEP_HOURS are removed too. The limit was 2 days
+#     (`-mtime +2`, which is three full days) until 2026-11-24. From 2026-11-23 04:00Z agy on gex45 saved every
+#     call's conversation, page image included: about 3 GB an hour across three logins, 87 GB in 29 hours, and the
+#     root disk went from 71% to 91% with no entry yet old enough to remove (#868). The only reader of a
+#     conversation is a nudge, which resumes it seconds after the first call (cli-ocr.mjs, `--conversation`); the
+#     text a call returns is stored by its lane. Six hours leaves about 18 GB at that rate.
+#     Two hours since 2026-12-02 (#1586): the nudge reads its conversation within seconds, and six hours held
+#     17 GB on gex45 and 13 GB on main's 91% root disk. The steward runs hourly, so an entry lives 2-3 hours.
 AGY_HISTORY_MAX_MB=${AGY_HISTORY_MAX_MB:-50}
+AGY_CONV_KEEP_HOURS=${AGY_CONV_KEEP_HOURS:-2}
+# A zero or a typo here would remove conversations that calls are still writing: fall back to the default.
+case "$AGY_CONV_KEEP_HOURS" in ''|*[!0-9]*|0) AGY_CONV_KEEP_HOURS=2 ;; esac
+AGY_CONV_KEEP_MIN=$((AGY_CONV_KEEP_HOURS * 60))
 ASIDE="$ROOT/agy-history-aside"
 for D in "$ROOT"/.gemini/antigravity-cli "$ROOT"/.agy-*/.gemini/antigravity-cli; do
   DB="$D/conversation_summaries.db"; [ -f "$DB" ] || continue
@@ -176,10 +233,10 @@ for D in "$ROOT"/.gemini/antigravity-cli "$ROOT"/.agy-*/.gemini/antigravity-cli;
   fi
   for sub in conversations brain; do
     [ -d "$D/$sub" ] || continue
-    n=$(find "$D/$sub" -mindepth 1 -maxdepth 1 -mtime +2 | wc -l)
+    n=$(find "$D/$sub" -mindepth 1 -maxdepth 1 -mmin +"$AGY_CONV_KEEP_MIN" | wc -l)
     [ "$n" -gt 0 ] || continue
-    echo "  $([ -n "$APPLY" ] && echo removed || echo would remove) $n $acct agy $sub entries older than 2 days"
-    [ -n "$APPLY" ] && find "$D/$sub" -mindepth 1 -maxdepth 1 -mtime +2 -exec rm -rf {} +
+    echo "  $([ -n "$APPLY" ] && echo removed || echo would remove) $n $acct agy $sub entries older than $AGY_CONV_KEEP_HOURS hours"
+    [ -n "$APPLY" ] && find "$D/$sub" -mindepth 1 -maxdepth 1 -mmin +"$AGY_CONV_KEEP_MIN" -exec rm -rf {} +
   done
 done
 [ -n "$APPLY" ] && [ -d "$ASIDE" ] && find "$ASIDE" -mindepth 1 -maxdepth 1 -type d -mtime +2 -exec rm -rf {} +
@@ -312,7 +369,7 @@ fi
 TRANSCRIPT_IDLE_H=${DISK_STEWARD_TRANSCRIPT_IDLE_H:-12}
 TDEST=${DISK_STEWARD_TRANSCRIPT_DEST:-}
 if [ -z "$TDEST" ]; then
-  for c in "$VOL" /data/scratch/sl; do
+  for c in "$VOL" "$SCRATCH"/sl; do
     [ -d "$c" ] && [ "$(mnt "$c")" != "$(mnt "$ROOT")" ] && { TDEST="$c/claude-projects"; break; }
   done
 fi
@@ -368,7 +425,7 @@ print(f'  HF cache: {"trimmed" if apply else "would trim"} {freed / 1e9:.1f} GB 
 PY
 fi
 
-# 3. Cold archive to R2, oldest-idle first, only on a disk above the band.
+# 3. Cold archive, oldest-idle first, only on a disk above the band.
 CANDS=$(mktemp); KEPT=$(mktemp)
 sessions=$(tmux ls -F '#{session_name}' 2>/dev/null)
 named_by_session() {  # $1 folder name: a live tmux session names it (job-<name>, lane-<name>, or the name itself)
@@ -391,9 +448,17 @@ git_busy() {  # $1 folder: prints why a git checkout inside it may not be archiv
     # the archive keeps its working tree as it is; only our own checkouts are held for uncommitted or unpushed work.
     url=$(git -C "$d" remote get-url origin 2>/dev/null)
     case "$url" in ""|*Embassy-of-the-Free-Mind*|*sourcelibrary*|/*) ;; *) continue ;; esac
+    # A `git init` with no commit and no remote (a test's fixture repo in a job's tmp/) has nothing to push, and the
+    # archive keeps its files as they are. One such fixture (196 KB, five staged .mjs files) held finished job
+    # kor-release-845 (22 GB, idle since 11-26) on gex45 at 78% (2026-12-02, #367).
+    [ -z "$(git -C "$d" remote 2>/dev/null)" ] && ! git -C "$d" rev-parse -q --verify HEAD >/dev/null 2>&1 && continue
     [ -n "$(git -C "$d" status --porcelain 2>/dev/null | head -1)" ] && { echo "uncommitted work in $d"; return; }
     [ -n "$(git -C "$d" log --branches --not --remotes -1 --format=%h 2>/dev/null)" ] && { echo "unpushed commits in $d"; return; }
-  done < <(find "$1" -maxdepth 4 -name .git 2>/dev/null)
+  # Package-manager caches (uv's sdists-v10/git-v0, pip, npm) hold git checkouts of THEIR sources, not our work, and
+  # some have no work tree, so `git status` fails on them. Counting them held persian-makhzan-851 (28.5 GB, idle a week)
+  # on gex45 as "git checkout .../uvcache/sdists-v10 unreadable" while the box sat at 91% (2026-12-02).
+  done < <(find "$1" -maxdepth 4 \( -name uvcache -o -name .cache -o -name node_modules -o -name site-packages \) -prune \
+             -o -name .git -print 2>/dev/null)
 }
 consider() {  # $1 folder, $2 top|child. Appends "newest kb path" to CANDS, or "kb path reason" to KEPT.
   local S=$1 n kb newest age reason idle=$IDLE_DAYS
@@ -403,7 +468,10 @@ consider() {  # $1 folder, $2 top|child. Appends "newest kb path" to CANDS, or "
   kb=$(du -sk "$S" 2>/dev/null | cut -f1)
   [ "${kb:-0}" -ge $((MIN_MB * 1024)) ] || return
   # The newest FILE: a directory's mtime moves when anything inside it is removed or locked, which is not work (#393).
-  newest=$(find "$S" -xdev ! -type d -printf '%T@\n' 2>/dev/null | sort -n | tail -1); newest=${newest%.*}
+  # Nor a checkout's .git/index: any `git status` without GIT_OPTIONAL_LOCKS refreshes it, and staged work is held by
+  # git_busy anyway. On 2026-12-02 one such refresh at 15:06 (not ours) kept finished job kor-release-845 (22 GB, idle
+  # since 11-26) "written 0 d ago" on gex45 at 76% (#367).
+  newest=$(find "$S" -xdev ! -type d ! -path '*/.git/index' -printf '%T@\n' 2>/dev/null | sort -n | tail -1); newest=${newest%.*}
   age=$(( ($(date +%s) - ${newest:-0}) / 86400 ))
   [ "$(pct "$S")" -ge "$PRESSURE_PCT" ] && [ "$PRESSURE_IDLE_DAYS" -lt "$idle" ] && idle=$PRESSURE_IDLE_DAYS
   reason=""
@@ -415,7 +483,7 @@ consider() {  # $1 folder, $2 top|child. Appends "newest kb path" to CANDS, or "
   if [ -n "$reason" ]; then echo "$kb $S $reason" >> "$KEPT"; else echo "${newest:-0} $kb $S" >> "$CANDS"; fi
 }
 PARENTS=""
-for P in "$ROOT"/jobs "$ROOT"/claude-jobs "$ROOT"/moved-from-* "$VOL"/jobs "$VOL"/root-moved "$VOL"/moved-from-* /data/scratch/sl/jobs /data/scratch/moved-from-*; do
+for P in "$ROOT"/jobs "$ROOT"/claude-jobs "$ROOT"/moved-from-* "$VOL"/jobs "$VOL"/root-moved "$VOL"/moved-from-* "$SCRATCH"/sl/jobs "$SCRATCH"/moved-from-*; do
   [ -d "$P" ] || continue
   r=$(readlink -f "$P"); case " $PARENTS " in *" $r "*) continue ;; esac; PARENTS="$PARENTS $r"
 done
@@ -427,6 +495,15 @@ for P in $PARENTS; do for S in "$P"/*; do consider "$S" child; done; done
 for P in $PARENTS; do
   for S in "$P"/*/20[0-9][0-9]-[01][0-9]-[0-3][0-9]; do [ -d "$S" ] && consider "$S" day; done
 done
+# Lanes that write straight under $SCRATCH/sl (cli-ocr-lane, reader-request-lane) keep the same day folders, but no
+# rule reached them: on 2026-12-02 main's /data/scratch/sl/cli-ocr-lane held 41 GB on a root disk at 91%, 28 GB of it
+# in day folders untouched for 3 days or more (#1586). Only their day folders are candidates; the lane folders, the
+# checkout and the logs beside them are not. $SCRATCH/sl/jobs is a parent above, so its day folders are not listed twice.
+for S in "$SCRATCH"/sl/*/20[0-9][0-9]-[01][0-9]-[0-3][0-9]; do
+  [ -d "$S" ] || continue
+  case " $PARENTS " in *" $(readlink -f "$(dirname "$S")") "*) continue ;; esac
+  consider "$S" day
+done
 for S in "$ROOT"/*; do
   [ -n "$TOP" ] || break
   n=$(basename "$S")
@@ -436,17 +513,57 @@ for S in "$ROOT"/*; do
   consider "$S" top
 done
 
+# 1i. Finished jobs' transcript folders join the list (#367; Derek 2026-11-21: "Yes, all boxes, with the backup kept as
+#     the second copy"). 1g only moves them, and only where a second disk exists; l7a and gex45 have none, and main's
+#     volume fills in turn (2.7-7.8 GB a day). transcripts-to-r2.py picks the folders of jobs with a .done file, idle
+#     TRANSCRIPT_R2_DAYS, no open file, at least TRANSCRIPT_R2_MIN_MB, and already in a restic `transcripts` snapshot
+#     taken after their last write: the restic copy stays the second copy, never pruned. They are then archived
+#     exactly like any other cold folder, only while their disk is above the band.
+#     The window was 16 days until 2026-12-02 only because /admin/tokens and spend-vs-output re-read 15 days of raw
+#     transcripts (Derek: "Can't the count happen when each job is done?"). Now the claude-usage ledger counts each
+#     transcript first (every hour here, and at each job's end in claude-job.sh), and a folder whose every file it
+#     has counted waits only TRANSCRIPT_R2_DAYS (1): in practice the nightly restic snapshot is what it waits for. A
+#     folder the ledger has not counted (no ledger on the box, a run in progress) keeps the 16-day rule.
+#     The pointer goes to $TPTR/<home>/<folder>.IN-R2.txt (not inside projects/, which Claude Code lists), and the
+#     link 1g left is removed with the folder; `disk-steward.sh restore <pointer>` brings both back.
+LEDGER=${DISK_STEWARD_LEDGER_DIR:-/var/log/sourcelibrary/claude-usage}
+# Counting writes only the ledger (append-only rows; nothing deleted), so it runs on --apply, as root, on the real
+# homes; a test (DISK_STEWARD_ROOT set) passes its own state through DISK_STEWARD_LEDGER_DIR and is not counted.
+if [ -n "$APPLY" ] && [ -z "${DISK_STEWARD_ROOT:-}" ] && [ -f "$here/claude-usage-ledger.mjs" ]; then
+  timeout 1800 nice -n 19 env CLAUDE_USAGE_LEDGER_DIR="$LEDGER" node "$here/claude-usage-ledger.mjs" --quiet 2>&1 | tail -3 | sed 's/^/  /'
+fi
+TRANSCRIPT_R2_DAYS=${DISK_STEWARD_TRANSCRIPT_R2_DAYS:-1}
+TRANSCRIPT_R2_UNCOUNTED_DAYS=${DISK_STEWARD_TRANSCRIPT_R2_UNCOUNTED_DAYS:-16}
+TRANSCRIPT_R2_MIN_MB=${DISK_STEWARD_TRANSCRIPT_R2_MIN_MB:-50}
+TPTR=${DISK_STEWARD_TRANSCRIPT_POINTERS:-$ROOT/claude-transcripts-in-r2}
+CJ=${DISK_STEWARD_JOBS_DIR:-$ROOT/claude-jobs}
+if [ -n "$TPROJ" ] && [ -d "$CJ" ] && [ "${TRANSCRIPT_R2_DAYS}" != off ]; then
+  # shellcheck disable=SC2086
+  python3 "$here/transcripts-to-r2.py" --jobs-dir "$CJ" --counted-idle-days "$TRANSCRIPT_R2_DAYS" \
+    --idle-days "$TRANSCRIPT_R2_UNCOUNTED_DAYS" --ledger-state "$LEDGER/state.json" --min-mb "$TRANSCRIPT_R2_MIN_MB" \
+    --open-list "$OPEN" --pointer-dir "$TPTR" ${DISK_STEWARD_RESTIC_ENV:+--restic-env "$DISK_STEWARD_RESTIC_ENV"} \
+    ${DISK_STEWARD_SNAPSHOTS_JSON:+--snapshots-json "$DISK_STEWARD_SNAPSHOTS_JSON"} $TPROJ >> "$CANDS"
+fi
+
 slug() { echo "${1#/}" | sed 's#/#__#g; s#[^A-Za-z0-9._~-]#_#g'; }
-archive_one() {  # $1 folder, $2 kb, $3 newest-write epoch. Returns 0 only when the folder is in R2 and gone.
+archive_one() {  # $1 folder, $2 kb, $3 newest-write epoch, [$4 pointer file, $5 link to remove]. 0 only when in the cold store and gone.
   local S=$1 parent name key out sumf stamp entries back st put_sha put_bytes get_sha get_bytes
+  local ptr=${4:-$S.IN-R2.txt} link=${5:--}; [ "$link" = - ] && link=""
   parent=$(dirname "$S"); name=$(basename "$S")
   key="cold/$BOX/$(slug "$S")-$(date -u +%F).tar.zst"
+  # Copies of library page images are not archived (#1586): 95-99% of an archive's bytes were reader workspaces and
+  # <page_id>.jpg fetches, and transcripts carried the same pages as base64. drop-image-copies.py removes them, keeps
+  # mtimes, and lists each one (path, bytes, sha256) in IMAGE-COPIES-DROPPED.tsv, which is archived with the folder.
+  # Before the stamp below, so its own writes are not "written during the archive". A failure drops nothing more.
+  if [ -z "${DISK_STEWARD_KEEP_IMAGE_COPIES:-}" ]; then
+    python3 "$here/drop-image-copies.py" folder "$S" 2>&1 | sed 's/^/  image copies: /'
+  fi
   out=$(mktemp); sumf=$(mktemp); stamp=$(mktemp)
   # tar never archives a unix socket ("socket ignored", exit 0), so a socket must not be counted either. A job's
   # tmp/ keeps the sockets of processes long gone, and with them counted the check failed on every run: the
   # folder stayed, and was uploaded again each hour (yig-vllm-6871, 7.5 GB, 42 sockets, 68648 against 68690).
   entries=$(find "$S" ! -type s 2>/dev/null | wc -l)
-  tar --use-compress-program='zstd -T4 -3 -q' -C "$parent" -cf - "$name" 2>"$out.err" | $COLD put "$key" > "$out" 2>"$out.uerr"
+  tar --use-compress-program='zstd -T4 -3 -q' -C "$parent" -cf - "./$name" 2>"$out.err" | $COLD put "$key" > "$out" 2>"$out.uerr"
   st=("${PIPESTATUS[@]}")
   if [ "${st[0]}" != 0 ] || [ "${st[1]}" != 0 ]; then
     echo "  FAILED $S: tar=${st[0]} upload=${st[1]} $(cat "$out.err" "$out.uerr" | grep -v '^ *at ' | head -c 400); original kept"
@@ -461,16 +578,19 @@ archive_one() {  # $1 folder, $2 kb, $3 newest-write epoch. Returns 0 only when 
   [ -z "$why" ] && [ -n "$(find "$S" -newer "$stamp" -print -quit 2>/dev/null)" ] && why="written during the archive"
   [ -z "$why" ] && lsof +D "$S" >/dev/null 2>&1 && why="a file was opened during the archive"
   if [ -n "$why" ]; then
-    echo "  FAILED $S: $why; original kept, R2 object removed"
+    echo "  FAILED $S: $why; original kept, cold object removed"
     $COLD rm "$key" 2>/dev/null; rm -f "$out" "$out.err" "$out.uerr" "$sumf" "$stamp"; return 1
   fi
-  local ptr="$S.IN-R2.txt" restore_cmd="$here/disk-steward.sh restore $S.IN-R2.txt"
+  local restore_cmd="$here/disk-steward.sh restore $ptr"
+  mkdir -p "$(dirname "$ptr")"
   cat > "$ptr" <<P
-# $S was archived to Cloudflare R2 by disk-steward.sh (#6223) after it went idle, and removed here.
+# $S was archived to the cold store ($COLD_STORE, bucket $COLD_BUCKET) by disk-steward.sh (#6223) after it went idle,
+# and removed here.
 # Restore: $restore_cmd
 path=$S
 host=$BOX
-bucket=sl-corpus-snapshots
+store=$COLD_STORE
+bucket=$COLD_BUCKET
 key=$key
 sha256=$put_sha
 bytes=$put_bytes
@@ -478,26 +598,34 @@ source_kb=$2
 entries=$entries
 newest_write=$(date -u -d "@$3" +%FT%TZ)
 archived=$(now)
+${link:+link=$link}
 P
   $COLD put-json "$key.json" "$(python3 -c 'import json,sys; print(json.dumps(dict(l.split("=",1) for l in open(sys.argv[1]).read().splitlines() if "=" in l and not l.startswith("#"))))' "$ptr")" 2>/dev/null \
     || echo "  (manifest $key.json not written; the pointer file has everything)"
   rm -rf "$S"
+  # The link step 1g left in projects/ would now point at nothing; the pointer records it, and restore puts it back.
+  # Only a link left dangling by this removal goes; a link someone re-pointed elsewhere stays.
+  [ -n "$link" ] && [ -L "$link" ] && [ ! -e "$link" ] && rm -f "$link"
   rm -f "$out" "$out.err" "$out.uerr" "$sumf" "$stamp"
   [ -e "$S" ] && { echo "  $S: removal incomplete (pointer written; archive verified)"; return 1; }
-  echo "  archived $S ($(gb "$2") GB → $(gb $((put_bytes / 1024))) GB in R2, sha256 ${put_sha:0:12}) → $key"
+  echo "  archived $S ($(gb "$2") GB → $(gb $((put_bytes / 1024))) GB in $COLD_STORE, sha256 ${put_sha:0:12}) → $key"
   ARCHIVED_KB=$((ARCHIVED_KB + $2)); R2_BYTES=$((R2_BYTES + put_bytes))
 }
 
 ARCHIVED_KB=0; R2_BYTES=0
+COLD_BUCKET=$($COLD where 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["bucket"])' 2>/dev/null)
+COLD_BUCKET=${COLD_BUCKET:-unknown}
 declare -A SIM  # dry run: projected used kb per mount
 sort -n "$CANDS" -o "$CANDS"
-while read -r -u 3 newest kb S; do  # fd 3: nothing the archive runs can eat the list from stdin
+while IFS=$'\t' read -r -u 3 head ptr link; do  # fd 3: nothing the archive runs can eat the list from stdin
+  # "newest kb path" (a path may hold spaces), plus "\tpointer\tlink" on step 1i's transcript lines.
+  read -r newest kb S <<< "$head"
   [ -d "$S" ] || continue  # a day folder whose lane folder was archived before it
   m=$(mnt "$S")
   if [ -n "$APPLY" ]; then
     p=$(pct "$m")
     if [ "$p" -le "$BAND" ]; then echo "$kb $S eligible; $m at ${p}% is within the band" >> "$KEPT"; continue; fi
-    archive_one "$S" "$kb" "$newest" || echo "$kb $S archive failed (see log)" >> "$KEPT"
+    archive_one "$S" "$kb" "$newest" "$ptr" "$link" || echo "$kb $S archive failed (see log)" >> "$KEPT"
   else
     read -r used avail < <(df -k --output=used,avail "$m" | tail -1)
     u=${SIM[$m]:-$used}; p=$(( (u * 100 + used + avail - 1) / (used + avail) ))
@@ -507,7 +635,7 @@ while read -r -u 3 newest kb S; do  # fd 3: nothing the archive runs can eat the
   fi
 done 3< "$CANDS"
 sort -rn "$KEPT" | while read -r kb S why; do echo "  keep $S ($(gb "$kb") GB): $why"; done
-[ -n "$APPLY" ] && [ "$ARCHIVED_KB" -gt 0 ] && echo "  archived $(gb $ARCHIVED_KB) GB this run, $(awk -v b=$R2_BYTES 'BEGIN{printf "%.1f", b/1e9}') GB in R2 (\$$(awk -v b=$R2_BYTES 'BEGIN{printf "%.2f", b/1e9*0.015}')/month)"
+[ -n "$APPLY" ] && [ "$ARCHIVED_KB" -gt 0 ] && echo "  archived $(gb $ARCHIVED_KB) GB this run, $(awk -v b=$R2_BYTES 'BEGIN{printf "%.1f", b/1e9}') GB in $COLD_STORE"
 
 # State for disk-alarm.sh: each mount's percent after this run, and what could not be archived on it.
 if [ -n "$APPLY" ]; then

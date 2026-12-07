@@ -18,6 +18,9 @@ import { MongoClient } from 'mongodb';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import sharp from 'sharp';
 import { makeBookDoc } from './lib/book-docs.mjs';
+import { artworkBirth, insertArtwork, ArtworkSourceError } from './lib/artwork-import.mjs';
+
+const SCRIPT = 'scripts/import-cleveland-artworks.mjs';
 
 const CMA_API = 'https://openaccess-api.clevelandart.org/api/artworks';
 const UA = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
@@ -179,7 +182,7 @@ async function uploadToR2(s3, imageUrl, key) {
   };
 }
 
-function buildDoc(obj, slug, resourceType, displayUrl, thumbUrl, width, height) {
+async function buildDoc(obj, slug, resourceType, displayUrl, thumbUrl, width, height) {
   const accession = obj.accession_number || '';
   const title = obj.title || `Cleveland Object ${accession}`;
   const artist = obj.creators?.map(c => c.description || c.name)?.join('; ')
@@ -192,7 +195,8 @@ function buildDoc(obj, slug, resourceType, displayUrl, thumbUrl, width, height) 
     ? String(obj.creation_date_earliest)
     : yearMatch?.[0] || '';
 
-  return makeBookDoc({
+  // Stage A + B (#1362): the CMA record by accession, stored verbatim; title/artist/date from it, stamped.
+  return artworkBirth({ provider: 'cleveland', identifier: accession, record: null, fetched_by: SCRIPT, fields: {
     id: generateId(),
     slug,
     title,
@@ -210,7 +214,6 @@ function buildDoc(obj, slug, resourceType, displayUrl, thumbUrl, width, height) 
     pages_translated: 0,
     status: 'published',
     visible: true,
-    categories: [`Visual Art — ${resourceType.charAt(0).toUpperCase() + resourceType.slice(1)}`],
     created_at: new Date(),
     updated_at: new Date(),
     // Cleveland-specific metadata (using commons_* fields for consistency)
@@ -239,7 +242,7 @@ function buildDoc(obj, slug, resourceType, displayUrl, thumbUrl, width, height) 
       access_date: new Date().toISOString(),
     },
     harvested_at: new Date(),
-  });
+  } });
 }
 
 // ─── Main ────────────────────────────────────────────────────────────────────
@@ -370,8 +373,18 @@ async function main() {
       }
     }
 
-    const doc = buildDoc(obj, slug, resourceType, displayUrl, thumbUrl, width, height);
-    await books.insertOne(doc);
+    let birth;
+    try {
+      birth = await buildDoc(obj, slug, resourceType, displayUrl, thumbUrl, width, height);
+    } catch (err) {
+      // No stored provider record, no row (#1362): skip this object, keep the run going.
+      if (!(err instanceof ArtworkSourceError)) throw err;
+      console.error(`  ✗ ${err.message}`);
+      totalErrors++;
+      continue;
+    }
+    const doc = makeBookDoc(birth.doc);
+    await insertArtwork(db, doc, birth.sourceDoc);
     console.log(`  + ${slug} — ${artistName} — ${title.substring(0, 50)} (${obj.creation_date || '?'})`);
     totalImported++;
   }

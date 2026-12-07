@@ -1,0 +1,41 @@
+{
+ "@id": "https://manifests.sub.uni-goettingen.de/iiif/presentation/PPN814427022/manifest",
+ "metadata": [
+  {
+   "label": "Autor",
+   "value": [
+    "<a href=\"https://gdz.sub.uni-goettingen.de/suche?filter%5B0%5D%5Bfacet_creator_personal%5D=Phasian,%20Heinrich\">Phasian, Heinrich</a>"
+   ]
+  },
+  {
+   "label": "Ort",
+   "value": [
+    "Gissae"
+   ]
+  },
+  {
+   "label": "Jahr",
+   "value": "1672"
+  },
+  {
+   "label": "Verlag",
+   "value": [
+    "<a href=\"https://gdz.sub.uni-goettingen.de/suche?filter%5B0%5D%5Bfacet_publisher%5D=Karger\">Karger</a>"
+   ]
+  },
+  {
+   "label": "Sprache",
+   "value": [
+    "Latein"
+   ]
+  },
+  {
+   "label": "Signatur",
+   "value": "8 POL III, 8038 (20a)"
+  },
+  {
+   "label": "PURL",
+   "value": "http://resolver.sub.uni-goettingen.de/purl?PPN814427022"
+  }
+ ]
+}

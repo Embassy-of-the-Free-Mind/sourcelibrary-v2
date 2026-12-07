@@ -1,0 +1,409 @@
+{
+  "built_at": "2026-11-25T12:03:59.490Z",
+  "split": "2026-11-20",
+  "m": 10,
+  "checks": 2751,
+  "strata": {
+    "uniform": 1739,
+    "risk": 1012
+  },
+  "engine_known": 2041,
+  "old_table_values": [
+    "0.322",
+    "0.349",
+    "0.409",
+    "0.443",
+    "0.459"
+  ],
+  "old_overall": {
+    "k": 62,
+    "n": 184,
+    "source": "scripts/eval/experiments/2026-10-13-served-text-audit-by-lane-6691.md, report.json (strata summed), measured 2026-10-13, served books: 62 of 184 (34%), all lanes"
+  },
+  "old_rates_keys": [
+    "form:ms",
+    "form:print",
+    "script:cjk",
+    "script:greek",
+    "script:cyrillic",
+    "script:indic",
+    "script:latin",
+    "script:tibetan",
+    "ocr:gem-3flash",
+    "ocr:gem-lite",
+    "ocr:paddle",
+    "lang:non-english"
+  ],
+  "fit_all": {
+    "Japanese/print": {
+      "books": 67,
+      "rate": 0.918
+    },
+    "Greek/ms": {
+      "books": 66,
+      "rate": 0.88
+    },
+    "Chinese/print": {
+      "books": 193,
+      "rate": 0.867
+    },
+    "Hebrew/print": {
+      "books": 67,
+      "rate": 0.859
+    },
+    "Persian/print": {
+      "books": 24,
+      "rate": 0.855
+    },
+    "Korean/print": {
+      "books": 68,
+      "rate": 0.852
+    },
+    "Latin/ms": {
+      "books": 68,
+      "rate": 0.848
+    },
+    "Arabic/ms": {
+      "books": 25,
+      "rate": 0.833
+    },
+    "Hebrew/ms": {
+      "books": 19,
+      "rate": 0.833
+    },
+    "other/ms": {
+      "books": 69,
+      "rate": 0.831
+    },
+    "German/ms": {
+      "books": 25,
+      "rate": 0.787
+    },
+    "Arabic/print": {
+      "books": 67,
+      "rate": 0.763
+    },
+    "Sanskrit/print": {
+      "books": 69,
+      "rate": 0.753
+    },
+    "Greek/print": {
+      "books": 69,
+      "rate": 0.744
+    },
+    "Sumerian/print": {
+      "books": 1,
+      "rate": 0.672
+    },
+    "Spanish/print": {
+      "books": 24,
+      "rate": 0.638
+    },
+    "Tibetan/print": {
+      "books": 87,
+      "rate": 0.632
+    },
+    "other/print": {
+      "books": 87,
+      "rate": 0.614
+    },
+    "Dutch/print": {
+      "books": 68,
+      "rate": 0.561
+    },
+    "Italian/print": {
+      "books": 68,
+      "rate": 0.559
+    },
+    "German/print": {
+      "books": 105,
+      "rate": 0.556
+    },
+    "Latin/print": {
+      "books": 179,
+      "rate": 0.451
+    },
+    "Russian/print": {
+      "books": 67,
+      "rate": 0.443
+    },
+    "French/print": {
+      "books": 68,
+      "rate": 0.436
+    },
+    "English/print": {
+      "books": 89,
+      "rate": 0.302
+    }
+  },
+  "fit_table": {
+    "Japanese/print": {
+      "books": 31,
+      "rate": 0.926
+    },
+    "Chinese/print": {
+      "books": 49,
+      "rate": 0.918
+    },
+    "Greek/ms": {
+      "books": 32,
+      "rate": 0.884
+    },
+    "other/ms": {
+      "books": 32,
+      "rate": 0.882
+    },
+    "Persian/print": {
+      "books": 24,
+      "rate": 0.876
+    },
+    "Hebrew/print": {
+      "books": 32,
+      "rate": 0.876
+    },
+    "Hebrew/ms": {
+      "books": 19,
+      "rate": 0.858
+    },
+    "Latin/ms": {
+      "books": 32,
+      "rate": 0.855
+    },
+    "Arabic/ms": {
+      "books": 25,
+      "rate": 0.854
+    },
+    "Korean/print": {
+      "books": 31,
+      "rate": 0.85
+    },
+    "German/ms": {
+      "books": 25,
+      "rate": 0.808
+    },
+    "Sanskrit/print": {
+      "books": 32,
+      "rate": 0.802
+    },
+    "Arabic/print": {
+      "books": 32,
+      "rate": 0.793
+    },
+    "Tibetan/print": {
+      "books": 31,
+      "rate": 0.774
+    },
+    "Greek/print": {
+      "books": 31,
+      "rate": 0.764
+    },
+    "Sumerian/print": {
+      "books": 1,
+      "rate": 0.737
+    },
+    "German/print": {
+      "books": 32,
+      "rate": 0.718
+    },
+    "other/print": {
+      "books": 31,
+      "rate": 0.696
+    },
+    "Latin/print": {
+      "books": 48,
+      "rate": 0.666
+    },
+    "Spanish/print": {
+      "books": 24,
+      "rate": 0.659
+    },
+    "Italian/print": {
+      "books": 32,
+      "rate": 0.593
+    },
+    "Dutch/print": {
+      "books": 31,
+      "rate": 0.581
+    },
+    "French/print": {
+      "books": 31,
+      "rate": 0.546
+    },
+    "Russian/print": {
+      "books": 32,
+      "rate": 0.492
+    },
+    "English/print": {
+      "books": 33,
+      "rate": 0.405
+    }
+  },
+  "stratum_rate": {
+    "uniform": 0.6795339531599388,
+    "risk": 0.5707376058041113
+  },
+  "mix": {
+    "uniform": [
+      [
+        "Chinese/print",
+        195
+      ],
+      [
+        "Latin/print",
+        179
+      ],
+      [
+        "German/print",
+        105
+      ],
+      [
+        "English/print",
+        89
+      ],
+      [
+        "Tibetan/print",
+        87
+      ],
+      [
+        "other/print",
+        79
+      ],
+      [
+        "Greek/print",
+        69
+      ],
+      [
+        "Latin/ms",
+        69
+      ]
+    ],
+    "risk": [
+      [
+        "Latin/print",
+        317
+      ],
+      [
+        "English/print",
+        162
+      ],
+      [
+        "German/print",
+        116
+      ],
+      [
+        "French/print",
+        57
+      ],
+      [
+        "Greek/print",
+        57
+      ],
+      [
+        "other/print",
+        56
+      ],
+      [
+        "Latin/ms",
+        49
+      ],
+      [
+        "Greek/ms",
+        38
+      ]
+    ]
+  },
+  "reads_median": {
+    "uniform": 0,
+    "risk": 8
+  },
+  "results": [
+    {
+      "label": "temporal: eval all strata",
+      "books": 1542,
+      "pages": 15078,
+      "rate": 0.5750099482690012,
+      "auc_old": 0.6813031432739065,
+      "auc_new": 0.7148117909130312,
+      "auc_reads_only": 0.44367142355216305,
+      "auc_draw_old": 0.5092424028067568,
+      "auc_draw_new": 0.5304546958314794,
+      "top10_old": 0.7960526315789473,
+      "top10_new": 0.8581699346405228,
+      "top10_draw_old": 0.6230263157894737,
+      "top10_draw_new": 0.686429512516469,
+      "harm10_draw_old": 2.1919900842338502,
+      "harm10_draw_new": 2.3449261709221974,
+      "harm10_reads_only": 2.1303882623299057,
+      "auc_diff_ci": [
+        0.016615452000547037,
+        0.050495308564751595
+      ],
+      "top10_draw_diff_ci": [
+        -0.008634330925352596,
+        0.10991113396004704
+      ]
+    },
+    {
+      "label": "temporal: eval risk stratum only",
+      "books": 575,
+      "pages": 5624,
+      "rate": 0.49235419630156474,
+      "auc_old": 0.6166989543349278,
+      "auc_new": 0.6290353102493899,
+      "auc_reads_only": 0.4959771652502468,
+      "auc_draw_old": 0.5938065231841902,
+      "auc_draw_new": 0.5970571735229736,
+      "top10_old": 0.6875,
+      "top10_new": 0.7318339100346021,
+      "top10_draw_old": 0.5347222222222222,
+      "top10_draw_new": 0.6487889273356401,
+      "harm10_draw_old": 1.8014257816813573,
+      "harm10_draw_new": 2.109630042515619,
+      "harm10_reads_only": 1.8254261184135323,
+      "auc_diff_ci": [
+        -0.025736502644781556,
+        0.05777169454133657
+      ],
+      "top10_draw_diff_ci": [
+        0.0033282735280943943,
+        0.19364343958487773
+      ]
+    },
+    {
+      "label": "temporal: eval uniform stratum only",
+      "books": 967,
+      "pages": 9454,
+      "rate": 0.6241802411677597,
+      "auc_old": 0.7100582063948193,
+      "auc_new": 0.7469770826480058,
+      "auc_reads_only": 0.49912626257061765,
+      "auc_draw_old": 0.6080339677289976,
+      "auc_draw_new": 0.6357198398779219,
+      "top10_old": 0.8441422594142259,
+      "top10_new": 0.8898128898128899,
+      "top10_draw_old": 0.6953781512605042,
+      "top10_draw_new": 0.7405857740585774,
+      "harm10_draw_old": 2.3341617912147457,
+      "harm10_draw_new": 2.437298922092435,
+      "harm10_reads_only": 2.2164055604107222,
+      "auc_diff_ci": [
+        0.021072291610970684,
+        0.05425887411815555
+      ],
+      "top10_draw_diff_ci": [
+        -0.0031446540880503138,
+        0.08631578947368423
+      ]
+    },
+    {
+      "label": "cross-fit: uniform, 5 book folds",
+      "books": 1739,
+      "pages": 16994,
+      "rate": 0.6795339531599388,
+      "auc_old": 0.6948466370261106,
+      "auc_new": 0.754552689497578,
+      "top10_old": 0.8833528722157092,
+      "top10_new": 0.8997668997668997
+    }
+  ]
+}

@@ -84,7 +84,7 @@ const MODEL = arg('model') ?? 'gemini-3.1-flash-lite';
  * 2026-08/09 transcripts: gemini-3-flash-preview averaged ~16 search queries per book
  * ($0.22) plus ~$0.003 of tokens. flash-lite is not a cheaper substitute — it answers
  * this prompt WITHOUT searching (0 queries on all 825 v1 calls; see
- * .claude/docs/invariants/measurement-instruments.md), so its rows are ungrounded.
+ * .claude/docs/invariants/ai-models.md), so its rows are ungrounded.
  */
 const EST_USD_PER_BOOK = /flash-lite/.test(MODEL) ? 0.003 : 0.22;
 /**

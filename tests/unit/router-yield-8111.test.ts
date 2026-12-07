@@ -9,6 +9,9 @@ import { testWriteShare, ledgerYield, checkYield, betaQuantile } from '../../scr
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore — plain-JS module
 import { ledgersByCrontab, yieldFindings } from '../../scripts/maintenance/router-board-push.mjs';
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore — plain-JS module
+import { AGY_ROUTE } from '../../scripts/lib/agy-bulk-model.mjs';
 
 const RULES = JSON.parse(fs.readFileSync('scripts/eval/estimator/router-table/rules.json', 'utf8'));
 const ledger = (written: number, refused: number, lang = 'la') => [
@@ -58,13 +61,15 @@ describe('ledgersByCrontab / yieldFindings', () => {
     const cron = [ARMC, '50 * * * * node scripts/batch/cli-ocr-lane.mjs run --cohort=visible-unread --languages=deu --per-call=4 --out=/data/fr/out --apply',
       '10 * * * * node scripts/batch/cli-ocr-lane.mjs correct --out=/x --apply'].join('\n');
     expect(ledgersByCrontab(cron)).toEqual([
-      { lane: 'armc-first-read', cell: 'latin-blank/print', route: 'pero>agy-flash-low-written', ledger: '/root/jobs/euro-armc-7567/armc-ledger.jsonl', lang: 'la', mixed: false },
-      { lane: 'first-read', cell: 'german-blank/print', route: 'agy-flash-low@8-written', ledger: '/data/fr/first-read-ledger.jsonl', lang: null, mixed: false },
+      { lane: 'armc-first-read', cell: 'latin-blank/print', route: `pero>${AGY_ROUTE}-written`, ledger: '/root/jobs/euro-armc-7567/armc-ledger.jsonl', lang: 'la', mixed: false },
+      { lane: 'first-read', cell: 'german-blank/print', route: `${AGY_ROUTE}@4-written`, ledger: '/data/fr/first-read-ledger.jsonl', lang: null, mixed: false },
     ]);
   });
   it('the arm C line is flagged from its ledger; a missing ledger says so', () => {
     const [f] = yieldFindings(ARMC, RULES, () => ledger(4708, 28104 - 4708));
     expect([f.status, f.test, f.prod]).toEqual(['yield-low', '18/30', '4708/28104']);
+    // the lane runs Hydrogen low (v3 #1472): no tests of its own yet, so it is held to the flash-low route it replaced
+    expect(f).toMatchObject({ route: `pero>${AGY_ROUTE}-written`, test_route: 'pero>agy-flash-low-written' });
     expect(yieldFindings(ARMC, RULES, () => null)[0].status).toBe('no-ledger');
   });
 });

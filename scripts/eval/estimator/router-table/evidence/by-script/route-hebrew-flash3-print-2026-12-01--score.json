@@ -1,0 +1,374 @@
+{
+ "_about": "v3#1409 spare-route test of hebrew-flash3/print (job spare-route-20261201-l7a, 2026-12-01): judge.mjs score of scripts/eval/route-judge-6740/results/route-hebrew-flash3-print-2026-12-01 (blind Opus image judge through agy-opus). Every page was drawn from the cell hebrew-flash3/print (the repair queue's script type print on all 30), so the draw is carried under print only.",
+ "source": "scripts/eval/route-judge-6740/results/route-hebrew-flash3-print-2026-12-01/score.json",
+ "cells": {
+  "hebrew-flash3|print": {
+   "task": "ocr",
+   "lang": "Hebrew",
+   "frame": {
+    "rule": "repair-queue:no-route cell hebrew-flash3/print (queue built 2026-11-30T06:00Z, router table 2026-11-01-validated-7263), spare-route-test.mjs pages --n=120: one a book, most-read first; dropped: human-edited, OCR rewritten since the queue, not 3 Flash, < 300 chars",
+    "pages_from": "spare-route-test.mjs pages --cell=hebrew-flash3/print --n=120",
+    "dropped": []
+   },
+   "controls": {
+    "3flash": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "3flash>opus-correct": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "3flash>hydrogen-low": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    }
+   },
+   "routes": {
+    "3flash": {
+     "served": "served (the stored draft)",
+     "n": 30,
+     "books": 30,
+     "accept": "1/30",
+     "accept_rate": 0.03,
+     "accept_ci": {
+      "ci95": [
+       0,
+       0.1
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "26/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.733,
+       0.967
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "21/30",
+      "O5": "10/30",
+      "O1": "7/30",
+      "O3": "7/30",
+      "O8": "4/30",
+      "O7": "3/30",
+      "O4": "3/30",
+      "E2": "1/30",
+      "O14": "1/30",
+      "T8": "1/30",
+      "T4": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "26/30",
+      "O5": "15/30",
+      "O7": "14/30",
+      "O12": "12/30",
+      "O11": "12/30",
+      "O8": "10/30",
+      "O16": "9/30",
+      "E2": "7/30",
+      "O1": "7/30",
+      "O3": "7/30",
+      "T6": "6/30",
+      "O4": "4/30",
+      "I3": "3/30",
+      "O15": "1/30",
+      "O10": "1/30",
+      "O14": "1/30",
+      "T8": "1/30",
+      "T5": "1/30",
+      "O13": "1/30",
+      "I6": "1/30",
+      "T4": "1/30"
+     },
+     "fidelity_mean": 2.5,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6985ca7194b042cd03912166:11",
+       "quote": "ובידו ספיר",
+       "severity": "wrong_text",
+       "what": "page reads ספר (book), not ספיר (sapphire)"
+      },
+      {
+       "page": "6984e8507eb10d325a7aac61:65",
+       "quote": "קודם לקרבם את עצמן וללקט את כפם",
+       "severity": "wrong_text",
+       "what": "page: קודם לפרכס את עצמן ולקשט את נפשם"
+      },
+      {
+       "page": "6984e8507eb10d325a7aac61:65",
+       "quote": "מכות ומעטים טובים",
+       "severity": "wrong_text",
+       "what": "page: מדות ומעשים טובים; 'plagues' instead of 'virtues'"
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "basis": "gemini-3-flash-preview (route-costs.json)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.103
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "0/30",
+     "skipped": 0
+    },
+    "3flash>opus-correct": {
+     "served": "this run's correction of the stored draft, not served (opus)",
+     "n": 30,
+     "books": 30,
+     "accept": "18/30",
+     "accept_rate": 0.6,
+     "accept_ci": {
+      "ci95": [
+       0.433,
+       0.767
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "8/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.1,
+       0.433
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "4/30",
+      "O3": "2/30",
+      "O4": "1/30",
+      "O5": "1/30",
+      "E2": "1/30",
+      "O1": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "20/30",
+      "E2": "11/30",
+      "O8": "8/30",
+      "O16": "4/30",
+      "O12": "3/30",
+      "O7": "3/30",
+      "O5": "3/30",
+      "O3": "2/30",
+      "I3": "2/30",
+      "O11": "2/30",
+      "O10": "1/30",
+      "O4": "1/30",
+      "O15": "1/30",
+      "O1": "1/30",
+      "T11": "1/30",
+      "O17": "1/30"
+     },
+     "fidelity_mean": 3.73,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6976db51097b3607ee4be2f9:85",
+       "quote": "להיותה רשומה בו והיה למזון ההשכלה הנכספת",
+       "severity": "wrong_text",
+       "what": "The page reads 'והיא דמיון ההשכלה', so circumcision is a likeness of intellection, not 'food' for it"
+      },
+      {
+       "page": "69b3e675304c1c6b3950b1fa:29",
+       "quote": "ולקח לשמה משום דהיא קרובה לקב\"ה",
+       "severity": "wrong_text",
+       "what": "page reads צדקה (charity), not לשמה"
+      },
+      {
+       "page": "69b3e675304c1c6b3950b1fa:29",
+       "quote": "<unclear>לשמת בני ישראל",
+       "severity": "wrong_text",
+       "what": "page reads צדקת בני ישראל"
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "basis": "draft + one Opus image call (route-costs claude_points_per_call (a Sonnet text call; images not metered); correct.mjs at one page a call here)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.0057
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "0/30",
+     "skipped": 0
+    },
+    "3flash>hydrogen-low": {
+     "served": "this run's correction of the stored draft, not served (agy gemini-4-hydrogen-low)",
+     "n": 30,
+     "books": 30,
+     "accept": "3/30",
+     "accept_rate": 0.1,
+     "accept_ci": {
+      "ci95": [
+       0,
+       0.2
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "23/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.6,
+       0.9
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "18/30",
+      "O1": "8/30",
+      "O7": "4/30",
+      "O5": "4/30",
+      "O8": "3/30",
+      "T8": "2/30",
+      "E2": "1/30",
+      "O14": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "27/30",
+      "O7": "14/30",
+      "E2": "8/30",
+      "O1": "8/30",
+      "O5": "7/30",
+      "O12": "7/30",
+      "O16": "7/30",
+      "O8": "6/30",
+      "O11": "6/30",
+      "T6": "5/30",
+      "O4": "3/30",
+      "T8": "2/30",
+      "I3": "2/30",
+      "O15": "1/30",
+      "O14": "1/30"
+     },
+     "fidelity_mean": 3,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6984e8507eb10d325a7aac61:65",
+       "quote": "לא כשאר האומות שנותנין להם זמן",
+       "severity": "wrong_text",
+       "what": "page reads כשאר הכלות שמתנין (like other brides), not 'nations'"
+      },
+      {
+       "page": "6984e8507eb10d325a7aac61:65",
+       "quote": "אין לבוא אל העליון בלבוש מנוול",
+       "severity": "wrong_text",
+       "what": "page reads אל בעליהן בלכלוך וניוול (to their husbands, in filth); 'the Most High' changes the sense"
+      },
+      {
+       "page": "6984e8507eb10d325a7aac61:65",
+       "quote": "ומגודל חבתו וה' לא פנה אל החבים ומטי טוב אשר בם",
+       "severity": "wrong_text",
+       "what": "page reads חבתו אותם וה' לא פנה אל רהבים ושטי כזב (Ps 40:5); אותם dropped and the verse garbled into 'ומטי טוב'"
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "agy_share": 0.00000225,
+      "basis": "draft + one agy gemini-4-hydrogen-low call"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.0342,
+      "agy_share": 0.0000225
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "3/30",
+     "skipped": 0
+    }
+   },
+   "made_worse": {
+    "3flash -> 3flash>opus-correct": {
+     "pairs": 30,
+     "identical_text": 0,
+     "fidelity_diff": 1.23,
+     "fidelity_diff_ci": [
+      0.967,
+      1.5
+     ],
+     "worse": "1/30",
+     "better": "27/30",
+     "accept_lost": "0/30",
+     "accept_gained": "17/30",
+     "wrong_text_added": "0/30",
+     "worse_pages": [
+      {
+       "page": "69b525932379d2fed6c29089:22",
+       "draft": 4,
+       "after": 3,
+       "accept": "false->false",
+       "note": "The lines are all there and in order, but the Zohar quotations have several garbled or misread words (for example בשמך for בשמחה, וחנה for והנה, and קכה/ולאתבפא), and the י' needed for the Divine-Name explanation is missing."
+      }
+     ]
+    },
+    "3flash -> 3flash>hydrogen-low": {
+     "pairs": 30,
+     "identical_text": 3,
+     "fidelity_diff": 0.5,
+     "fidelity_diff_ci": [
+      0.3,
+      0.7
+     ],
+     "worse": "1/30",
+     "better": "14/30",
+     "accept_lost": "1/30",
+     "accept_gained": "3/30",
+     "wrong_text_added": "0/30",
+     "worse_pages": [
+      {
+       "page": "6952e4bc77f38f6761bc7db1:216",
+       "draft": 4,
+       "after": 4,
+       "accept": "true->false",
+       "note": "The Hebrew text of Lev 6:5–22 is complete and accurate, but the bottom apparatus has misread witness numbers, a few gloss letters sit on the wrong words, and one marginal reference is wrong (c. 1, 6 for c. 2, 6)."
+      }
+     ]
+    }
+   }
+  }
+ }
+}

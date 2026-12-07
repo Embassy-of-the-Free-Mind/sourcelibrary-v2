@@ -18,6 +18,7 @@ import {
 import { isHeldSurname } from '../../../../../../../scripts/lib/shared-surname-hold.mjs';
 import { declinedRegion } from '../../../../../../../scripts/lib/declined-region.mjs';
 import { spreadAcrossBook } from '../../../../../../../scripts/lib/spread-across-book.mjs';
+import { loadLayerKeywords } from '../../../../../../../scripts/lib/layer-keywords.mjs';
 import { entityCounters, type EntityBookRef } from '@/lib/entity-books';
 import { getGeminiClient } from '@/lib/gemini-client';
 
@@ -333,7 +334,8 @@ async function processAllBatches(
 // Build concept index from batch extractions (new approach)
 function buildConceptIndexFromBatches(
   batches: BatchExtraction[],
-  pages: PageData[]
+  pages: PageData[],
+  layerKeywords: Map<string, string[]> = new Map()
 ): {
   vocabulary: ConceptEntry[];
   keywords: ConceptEntry[];
@@ -408,7 +410,9 @@ function buildConceptIndexFromBatches(
     }
 
     if (page.translation?.data) {
-      const keywords = extractTerms(page.translation.data, 'keywords');
+      // A page translated with no inline apparatus (PLAIN, #1434) has no <keywords>: its terms are its notes' anchors.
+      const own = extractTerms(page.translation.data, 'keywords');
+      const keywords = own.length ? own : (layerKeywords.get(page.id) || []);
       for (const term of keywords) {
         if (!keywordMap.has(term)) keywordMap.set(term, []);
         keywordMap.get(term)!.push(pageNum);
@@ -1279,7 +1283,7 @@ export async function GET(
     const researchContext = await researchPromise;
 
     // Build concept index from batch extractions
-    const conceptIndex = buildConceptIndexFromBatches(batchExtractions, pages);
+    const conceptIndex = buildConceptIndexFromBatches(batchExtractions, pages, await loadLayerKeywords(db, pages));
 
     // Build page summaries from batch extractions (for backward compatibility)
     const pageSummaries = batchExtractions.flatMap(batch =>

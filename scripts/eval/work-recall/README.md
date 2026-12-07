@@ -42,3 +42,11 @@ is a catalogue judgement, not a by-eye one. Result:
 **The other direction, over-merging (#8291).** `overmerge-audit.mjs` samples live clusters per way they were
 made, plants known errors (`overmerge-planted-8291.jsonl`) as the gate, and scores a route-blind second read. Result:
 `../experiments/2026-11-07-work-id-overmerge-audit-8291.md`; the list is `overmerge-confirmed-8291.jsonl`.
+
+**Wikidata work matching for author-anchored Latin works (#1704, for #1689).** Dry run only, no writes.
+`wikidata-pilot-frame.mjs` draws the frame (seed 1704), `../../analysis/resolve-work-clusters-wikidata.mjs` proposes a
+Wikidata work per cluster with `../../lib/wikidata-work-match.mjs` (name arms en → +la → +alias → +P1476, negative
+control = shuffled author, positive control = clusters that already carry a QID), `wikidata-judge.mjs` runs the blind
+Opus judge (`prep`, `run`), and `wikidata-pilot-score.mjs` scores yield, controls, would_merge, precision and the gate.
+Data: `wikidata-pilot-1704/`; the judge packets, key and verdicts (they carry page text) are in
+`../results/wikidata-work-pilot-1704/`. The proposals are not a write list (HIGH judged 67% right). Result: `../experiments/2026-12-03-wikidata-work-pilot-1704.md`.

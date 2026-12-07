@@ -1,24 +1,38 @@
-# Reader-origin box (#8384). Caddy is the only thing that listens beyond loopback.
+# Reader-origin box (#8384). Caddy is the only thing the Worker talks to on the box.
 #
-# Who may talk to it: only the Cloudflare Worker (workers/web-origin), proven by the shared
-# secret header X-SL-Origin-Secret, arriving from Cloudflare's ranges (firewall.sh). A
-# request without the secret gets a bare 403 and never reaches Next.
+# Who may talk to it: only the Cloudflare Worker (workers/web-origin), through a Cloudflare
+# Tunnel (cloudflared on the box) and the Worker's VPC service binding for this box (#919),
+# proven by the shared secret header X-SL-Origin-Secret. A request without the secret gets a
+# bare 403 and never reaches Next.
 #
-# What it serves: /book/* (the reader routes the Worker sends) and /_box/_next/static/*
+# What it serves: /book/* and the localized twins /es|la|nl|zh/book/* (the reader routes the
+# Worker sends; #1315), the API slice's read-only GET routes (@api, #1539), /api/image (@image, #1561), the page families
+# outside /book (@family, #1538) and /_box/_next/static/*
 # (the box's own CSS and JS, trap 1). Everything else is 404, including every tenant host:
 # the upstream Host is pinned to sourcelibrary.org, so a partner subdomain can never be
 # rendered here (tenant-lockdown.md).
 #
 # Environment (from /etc/sl-web/caddy.env):
 #   SL_BOX_SECRET   the shared secret, the same value as the Worker's BOX_SECRET
-#   SL_BOX_SITE     the site address, e.g. "box1.sourcelibrary.org" (the Worker's BOX_ORIGIN
-#                   host) or ":8443" for the loopback stage-0 check
-#   SL_BOX_TLS      "/etc/sl-web/origin.pem /etc/sl-web/origin.key" (a Cloudflare Origin CA
-#                   certificate, needs Derek) or "internal" (self-signed, loopback checks)
-#   SL_BOX_BIND     listen addresses; default all interfaces
+#   SL_BOX_SITE     the site address: the host of this box's entry in the Worker's BOX_BINDINGS
+#                   and the VPC service's port, "box1.sourcelibrary.org:8443" on both boxes. The
+#                   Worker sends that host as Host and SNI; it needs no DNS record.
+#   SL_BOX_TLS      "internal" (Caddy's own CA; the VPC service does not verify it: the hop is loopback, #920)
+#   SL_BOX_BIND     listen addresses: "127.0.0.1 ::1" (cloudflared connects on loopback)
 {
 	admin localhost:2019
 	auto_https disable_redirects
+	# Error lines (http.log.error, e.g. a reverse_proxy 502) go to the default logger, stderr → journald, with the
+	# incoming request's headers. The site's access-log filter does not reach them, so the secret is filtered here
+	# too (#904 review 909-2; measured with a dummy value on a throwaway Caddy: present without this, absent with it).
+	log default {
+		output stderr
+		format filter {
+			request>headers>X-Sl-Origin-Secret delete
+			request>headers>X-Sl-Operator-Pass delete
+			wrap json
+		}
+	}
 	servers {
 		# Peers are Cloudflare; the client's address arrives in X-SL-Client-IP from the
 		# Worker, never from a client-writable header.
@@ -36,7 +50,13 @@
 			roll_size 100MiB
 			roll_keep 5
 		}
-		format json
+		# The shared secret must never reach a log (#886: the plain json format wrote it on every line).
+		# Nor the edge's operator pass: the Worker drops it before a box (#834), and this is the second lock.
+		format filter {
+			request>headers>X-Sl-Origin-Secret delete
+			request>headers>X-Sl-Operator-Pass delete
+			wrap json
+		}
 	}
 
 	@nosecret not header X-SL-Origin-Secret {$SL_BOX_SECRET}
@@ -47,6 +67,10 @@
 	# The box's build assets, from the cumulative folder deploy.sh keeps (current release
 	# plus the last 7 days of releases, so an open tab's chunks never 404).
 	handle_path /_box/* {
+		# Proof of origin for assets, as header_down gives pages (#917, #904 review 914-6): the Worker can then
+		# refuse an asset answer that did not come from past this box's secret check. On the whole branch, so the
+		# 404 for an unknown asset (the Worker then tries the other box) carries it too.
+		header X-SL-Origin box
 		@static path /_next/static/*
 		handle @static {
 			root * /srv/sl-web/static
@@ -56,14 +80,31 @@
 		respond 404
 	}
 
-	@reader path /book /book/*
+	# /book and its localized twins (#1315). The Worker sends only the twin shapes that exist
+	# (workers/web-origin isLocaleBookPath()); Next answers anything else here with its own 404.
+	# A test fails when a locale in workers/web-origin LOCALE_PREFIXES is missing from this line.
+	@reader path /book /book/* /es/book/* /la/book/* /nl/book/* /zh/book/*
 	handle @reader {
 		reverse_proxy localhost:3101 localhost:3102 localhost:3103 localhost:3104 {
-			lb_policy least_conn
+			# A failed request is tried ONCE more, on the next process, and never counted against a process (#1233).
+			# Before: least_conn, a 2 s retry budget and passive health (fail_duration 10s, one failure marks a process
+			# down). One request that fails INSIDE Next (an /opengraph-image whose cover fetch the guard refuses: the
+			# socket closes with no answer, Caddy logs "EOF") was retried for 2 s on all four processes, marked each one
+			# down for 10 s, and every reader in those 10 s got "no upstreams available" (503), on both boxes in turn.
+			# Now a process is out only when the active check below says so; a request cannot take the box down.
+			# The one retry is still needed: `next start` exits on SIGTERM without draining (exit 143), so a GET in
+			# flight when deploy.sh restarts a process is cut, and a refused dial to a restarting process is retried
+			# too. round_robin, not least_conn, so the retry goes to a different process: least_conn would pick the
+			# restarting one again, since it has the fewest connections.
+			lb_policy round_robin
+			lb_retries 1
 			lb_try_duration 2s
-			fail_duration 10s
+			# Two failed checks 5 s apart take a process out; one pass brings it back. Not tighter: box pages take
+			# up to 4.8 s (p99.9 3.7 to 3.9 s, 25 to 27 Nov), and a busy process must not be flapped out of the pool.
 			health_uri /favicon.ico
-			health_interval 10s
+			health_interval 5s
+			health_timeout 5s
+			health_fails 2
 			health_headers {
 				Host sourcelibrary.org
 			}
@@ -74,6 +115,132 @@
 			header_up -X-SL-Origin-Secret
 			# Client identity (trap 2). Only the Worker's values survive: every header a
 			# client could write to claim an address or a country is replaced or dropped.
+			header_up CF-Connecting-IP {http.request.header.X-SL-Client-IP}
+			header_up CF-IPCountry {http.request.header.X-SL-Client-Country}
+			header_up X-Forwarded-For {http.request.header.X-SL-Client-IP}
+			header_up -X-Real-IP
+			header_up -True-Client-IP
+			header_up -X-Vercel-Forwarded-For
+			header_up -X-Vercel-IP-Country
+			header_up -X-Vercel-IP-Country-Region
+			header_up -X-Vercel-IP-City
+			header_up -X-Vercel-IP-Latitude
+			header_up -X-Vercel-IP-Longitude
+			header_up -X-SL-Client-IP
+			header_up -X-SL-Client-Country
+			header_down X-SL-Origin box
+		}
+	}
+
+	# The API slice (#1539): GET routes that only read and need no sign-in. The Worker sends only
+	# these exact shapes (workers/web-origin isApiSlicePath()), only with API_PERCENT above 0, and
+	# never a request with a session cookie or an Authorization header (every API key stays on
+	# Vercel). The proxy block is the reader block's, line for line: a test fails if they differ.
+	@api path /api/likes /api/presence/count /api/prompts /api/books/* /api/gallery/image/* /api/analytics/stats /api/access /api/gallery/stats /api/gallery/collections
+	handle @api {
+		reverse_proxy localhost:3101 localhost:3102 localhost:3103 localhost:3104 {
+			lb_policy round_robin
+			lb_retries 1
+			lb_try_duration 2s
+			health_uri /favicon.ico
+			health_interval 5s
+			health_timeout 5s
+			health_fails 2
+			health_headers {
+				Host sourcelibrary.org
+			}
+			header_up Host sourcelibrary.org
+			header_up X-Forwarded-Host sourcelibrary.org
+			header_up X-Forwarded-Proto https
+			header_up -X-SL-Origin-Secret
+			header_up CF-Connecting-IP {http.request.header.X-SL-Client-IP}
+			header_up CF-IPCountry {http.request.header.X-SL-Client-Country}
+			header_up X-Forwarded-For {http.request.header.X-SL-Client-IP}
+			header_up -X-Real-IP
+			header_up -True-Client-IP
+			header_up -X-Vercel-Forwarded-For
+			header_up -X-Vercel-IP-Country
+			header_up -X-Vercel-IP-Country-Region
+			header_up -X-Vercel-IP-City
+			header_up -X-Vercel-IP-Latitude
+			header_up -X-Vercel-IP-Longitude
+			header_up -X-SL-Client-IP
+			header_up -X-SL-Client-Country
+			header_down X-SL-Origin box
+		}
+	}
+
+	# The image slice (#1561): /api/image only. The Worker sends it only with IMAGE_PERCENT above 0, only an anonymous,
+	# key-less GET whose source is images.sourcelibrary.org, the one outside host the box's guard lets Next fetch
+	# (guard.cjs IMAGE_HOSTS). Install the guard BEFORE this block reaches a box, or every call here is a 500 the
+	# Worker then covers with Vercel. The proxy block is the reader block, line for line: a test fails if they differ.
+	@image path /api/image
+	handle @image {
+		reverse_proxy localhost:3101 localhost:3102 localhost:3103 localhost:3104 {
+			lb_policy round_robin
+			lb_retries 1
+			lb_try_duration 2s
+			health_uri /favicon.ico
+			health_interval 5s
+			health_timeout 5s
+			health_fails 2
+			health_headers {
+				Host sourcelibrary.org
+			}
+			header_up Host sourcelibrary.org
+			header_up X-Forwarded-Host sourcelibrary.org
+			header_up X-Forwarded-Proto https
+			header_up -X-SL-Origin-Secret
+			header_up CF-Connecting-IP {http.request.header.X-SL-Client-IP}
+			header_up CF-IPCountry {http.request.header.X-SL-Client-Country}
+			header_up X-Forwarded-For {http.request.header.X-SL-Client-IP}
+			header_up -X-Real-IP
+			header_up -True-Client-IP
+			header_up -X-Vercel-Forwarded-For
+			header_up -X-Vercel-IP-Country
+			header_up -X-Vercel-IP-Country-Region
+			header_up -X-Vercel-IP-City
+			header_up -X-Vercel-IP-Latitude
+			header_up -X-Vercel-IP-Longitude
+			header_up -X-SL-Client-IP
+			header_up -X-SL-Client-Country
+			header_down X-SL-Origin box
+		}
+	}
+
+	# The page families outside /book (#1538). The Worker decides which pages come here and when
+	# (workers/web-origin pageFamily(), FAMILY_PERCENT, default empty: 0 for every family); this list only
+	# lets them through. A test fails when a path pageFamily() names is not matched here, and when the
+	# proxy block below is not the reader block, line for line.
+	@family {
+		path / /es /la /nl /zh
+		path /collections /collections/* /es/collections /es/collections/* /zh/collections /zh/collections/*
+		path /gallery /gallery/* /artwork /artwork/* /artist/*
+		path /articles /articles/* /es/articles /es/articles/* /es/blog /es/blog/*
+		path /encyclopedia /encyclopedia/* /author/* /library /browse /browse/* /explore /explore/*
+		path /works /work/* /search /es/search /la/search /zh/search
+		path /about /about/* /es/about /es/about/* /la/about /la/about/* /nl/about /nl/about/* /zh/about /zh/about/*
+		path /ai-partners /for-researchers /privacy /terms /licensing /dmca /sponsors /developers /developers/pipeline
+		path /brand /connect /identify /curated /volunteers /librarian /es/librarian /zh/librarian
+		path /support /support/business /es/support /contribute /contribute/* /quality /quality/* /updates /updates/* /lists /lists/*
+		path /give /pledge
+	}
+	handle @family {
+		reverse_proxy localhost:3101 localhost:3102 localhost:3103 localhost:3104 {
+			lb_policy round_robin
+			lb_retries 1
+			lb_try_duration 2s
+			health_uri /favicon.ico
+			health_interval 5s
+			health_timeout 5s
+			health_fails 2
+			health_headers {
+				Host sourcelibrary.org
+			}
+			header_up Host sourcelibrary.org
+			header_up X-Forwarded-Host sourcelibrary.org
+			header_up X-Forwarded-Proto https
+			header_up -X-SL-Origin-Secret
 			header_up CF-Connecting-IP {http.request.header.X-SL-Client-IP}
 			header_up CF-IPCountry {http.request.header.X-SL-Client-Country}
 			header_up X-Forwarded-For {http.request.header.X-SL-Client-IP}

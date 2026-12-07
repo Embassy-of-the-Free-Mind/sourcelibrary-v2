@@ -1,0 +1,89 @@
+{
+  "_comment": "Uses of Vercel-only headers, VERCEL_* variables and @vercel/* runtime helpers in app code (src/, next.config), per file per token (#1559 item e). A list to SHRINK: tests/unit/vercel-only-ratchet.test.ts fails on any rise and says what to use instead. Regenerate after removing a use: VERCEL_RATCHET_WRITE=1 npx vitest run tests/unit/vercel-only-ratchet.test.ts",
+  "uses": {
+    "src/app/api/[tenant]/books/[id]/pipeline/step/route.ts": {
+      "VERCEL_URL": 2
+    },
+    "src/app/api/admin/cache-probe/route.ts": {
+      "x-vercel-cache": 1
+    },
+    "src/app/api/books/[id]/pipeline/step/route.ts": {
+      "VERCEL_URL": 2
+    },
+    "src/app/api/cron/warm/route.ts": {
+      "VERCEL_URL": 2
+    },
+    "src/app/api/deploy-warm/route.ts": {
+      "x-vercel-cache": 1,
+      "x-vercel-signature": 1
+    },
+    "src/app/api/embassy/chat/route.ts": {
+      "x-vercel-oidc-token": 1
+    },
+    "src/app/api/errors/route.ts": {
+      "VERCEL_GIT_COMMIT_SHA": 1
+    },
+    "src/app/api/import/e-rara/route.ts": {
+      "VERCEL_URL": 2
+    },
+    "src/app/api/import/gallica/route.ts": {
+      "VERCEL_URL": 2
+    },
+    "src/app/api/import/google-books/route.ts": {
+      "VERCEL_URL": 2
+    },
+    "src/app/api/import/ia/route.ts": {
+      "VERCEL_URL": 2
+    },
+    "src/app/api/import/loc/route.ts": {
+      "VERCEL_URL": 2
+    },
+    "src/app/api/import/mdz/route.ts": {
+      "VERCEL_URL": 2
+    },
+    "src/app/api/import/museumsofindia/route.ts": {
+      "VERCEL_URL": 2
+    },
+    "src/app/api/import/wellcome/route.ts": {
+      "VERCEL_URL": 2
+    },
+    "src/app/api/status/route.ts": {
+      "VERCEL_GIT_COMMIT_SHA": 2
+    },
+    "src/lib/auth.ts": {
+      "VERCEL_ENV": 1
+    },
+    "src/lib/client-ip.ts": {
+      "x-vercel-ip-country": 1
+    },
+    "src/lib/import-utils.ts": {
+      "VERCEL_URL": 2
+    },
+    "src/lib/partner-access.ts": {
+      "VERCEL_URL": 1
+    },
+    "src/lib/revalidate.ts": {
+      "VERCEL_URL": 2
+    },
+    "src/lib/search/question-search.ts": {
+      "@vercel/request-context": 1,
+      "VERCEL_OIDC_TOKEN": 1,
+      "x-vercel-oidc-token": 1
+    },
+    "src/lib/self-call.ts": {
+      "VERCEL_AUTOMATION_BYPASS_SECRET": 1,
+      "VERCEL_URL": 1,
+      "x-vercel-protection-bypass": 1
+    },
+    "src/lib/write-provenance.ts": {
+      "VERCEL_GIT_COMMIT_SHA": 1,
+      "VERCEL_REGION": 2
+    },
+    "src/workers/ocr-processor-logic.ts": {
+      "VERCEL_GIT_COMMIT_SHA": 1
+    },
+    "src/workers/translation-processor-logic.ts": {
+      "VERCEL_GIT_COMMIT_SHA": 1
+    }
+  }
+}

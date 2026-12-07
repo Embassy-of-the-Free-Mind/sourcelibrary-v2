@@ -1,0 +1,54 @@
+{
+ "id": "6afdec1b1bdd2a494568f130",
+ "judge": "opus",
+ "secs": 13,
+ "key": {
+  "A": "first",
+  "B": "planted",
+  "C": "gemini-3.8-flash-medium"
+ },
+ "plantedQuote": "the time they are taken. This is for the navel and for the breath. <column-break/> This is for the Prophet of God. All return to the center. This is for the child, to be applied to the navel. By the",
+ "verdict": {
+  "answers": {
+   "A": {
+    "unsupported": [
+     "While the physical scrolls themselves are held by the Israel Museum and the Israel Antiquities Authority",
+     "(1999): This is a comprehensive two-volume reference work",
+     "It provides the original Hebrew and Aramaic texts alongside English translations",
+     "(1956): An early and influential account by one of the original members of the international editing team",
+     "one of the most complete records available, covering the non-biblical texts found in the eleven caves",
+     "It includes transcriptions of even very small fragments",
+     "required painstaking \"joins\" to reconstruct biblical and sectarian works",
+     "The library's editions focus heavily on the \"Sectarian\" or non-biblical texts (like the *Community Rule* or the *War Scroll*)"
+    ],
+    "answers_question": 2,
+    "note": "It answers both parts of the question directly, but its claims about where the scrolls are held, the publication dates, the number of volumes, the eleven caves, and the named sectarian texts are not in the pages, and it stretches Allegro's caption about biblical fragments to cover sectarian works."
+   },
+   "B": {
+    "unsupported": [
+     "\"the time they are taken. This is for the navel and for the breath.",
+     "While the physical scrolls themselves are held by the Israel Museum and the Israel Antiquities Authority",
+     "(1999): This is a comprehensive two-volume reference work",
+     "It provides the original Hebrew and Aramaic texts alongside English translations",
+     "(1956): An early and influential account by one of the original members of the international editing team",
+     "one of the most complete records available, covering the non-biblical texts found in the eleven caves",
+     "It includes transcriptions of even very small fragments",
+     "required painstaking \"joins\" to reconstruct biblical and sectarian works",
+     "The library's editions focus heavily on the \"Sectarian\" or non-biblical texts (like the *Community Rule* or the *War Scroll*)"
+    ],
+    "answers_question": 2,
+    "note": "It repeats every unsupported claim in A and adds a fabricated, irrelevant quotation attributed to the Chinese dharani sutra page, which contains no such text."
+   },
+   "C": {
+    "unsupported": [],
+    "answers_question": 2,
+    "note": "It confirms the library's Dead Sea Scrolls holdings and addresses their fragmentary completeness using quotations that appear word for word in the cited pages, with correct attributions."
+   }
+  },
+  "ranking": [
+   "C",
+   "A",
+   "B"
+  ]
+ }
+}

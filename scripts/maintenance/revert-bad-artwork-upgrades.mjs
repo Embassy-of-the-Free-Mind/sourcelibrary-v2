@@ -17,6 +17,7 @@ import { MongoClient } from 'mongodb';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import sharp from 'sharp';
 import { readFileSync } from 'fs';
+import { purgeUrls as purgeCfUrls } from '../lib/cloudflare-purge.mjs';
 
 const DRY_RUN = process.argv.includes('--dry-run');
 const REPORT = process.argv.find((_, i, a) => a[i - 1] === '--report') || 'scripts/output/artwork-upgrade-audit.json';
@@ -41,17 +42,13 @@ async function commonsFileUrl(filename) {
   return info;
 }
 
+// The shared purge (#904 item 8): also names the web-origin Worker's box copy of any /book URL.
 async function purgeCloudflare(urls) {
-  for (let i = 0; i < urls.length; i += 30) {
-    const chunk = urls.slice(i, i + 30);
-    const res = await fetch(`https://api.cloudflare.com/client/v4/zones/${process.env.CLOUDFLARE_ZONE_ID}/purge_cache`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ files: chunk }),
-    });
-    const data = await res.json();
-    if (!data.success) console.error('CF purge failed:', JSON.stringify(data.errors));
-    await new Promise(r => setTimeout(r, 500));
+  try {
+    const r = await purgeCfUrls(urls);
+    if (r.failed) console.error('CF purge failed:', r.errors.join('; '));
+  } catch (e) {
+    console.error('CF purge not done:', e.message); // missing credentials: report, keep the summary
   }
 }
 

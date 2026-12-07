@@ -1,0 +1,111 @@
+{
+ "book_id": "6a50551278825bd7fdda7b6c",
+ "page_id": "6a50551278825bd7fdda7bba",
+ "title": "Orationes X. : Ejusdem de duplici coronatione Caroli V. Caesaris apud Bononiam historiola. Ejusdem ac aliorum doctorum virorum epigrammata",
+ "author": "Agrippa von Nettesheim, Heinrich Cornelius",
+ "year": 1535,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 0,
+  "chars": 6657,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "virtute",
+   "concept": "virtue"
+  },
+  {
+   "la": "uirtus",
+   "concept": "virtue"
+  },
+  {
+   "la": "sapientia",
+   "concept": "wisdom"
+  }
+ ],
+ "terms": [
+  {
+   "la": "virtus",
+   "en": "virtue"
+  },
+  {
+   "la": "sapientia",
+   "en": "wisdom"
+  },
+  {
+   "la": "prudentia",
+   "en": "prudence"
+  },
+  {
+   "la": "iustitia",
+   "en": "justice"
+  },
+  {
+   "la": "aequitas",
+   "en": "equity"
+  },
+  {
+   "la": "clementia",
+   "en": "clemency"
+  },
+  {
+   "la": "fortuna",
+   "en": "fortune"
+  },
+  {
+   "la": "fatum",
+   "en": "fate"
+  },
+  {
+   "la": "animus",
+   "en": "spirit"
+  },
+  {
+   "la": "consilium",
+   "en": "counsel"
+  },
+  {
+   "la": "auctoritas",
+   "en": "authority"
+  },
+  {
+   "la": "maiestas",
+   "en": "majesty"
+  },
+  {
+   "la": "religio",
+   "en": "religion"
+  },
+  {
+   "la": "sanctitas",
+   "en": "sanctity"
+  },
+  {
+   "la": "honestas",
+   "en": "integrity"
+  },
+  {
+   "la": "mansuetudo",
+   "en": "gentleness"
+  },
+  {
+   "la": "fides",
+   "en": "trust"
+  },
+  {
+   "la": "imperium",
+   "en": "rule"
+  },
+  {
+   "la": "ditio",
+   "en": "dominion"
+  },
+  {
+   "la": "regimen",
+   "en": "governance"
+  }
+ ],
+ "at": "2026-12-04T02:05:19.020Z"
+}

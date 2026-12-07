@@ -24,9 +24,10 @@ REPO=$(cd "$HERE/../.." && pwd)
 CFG=$1; EMAIL=$2; N=${3:-1000}
 [ -n "$CFG" ] && [ -n "$EMAIL" ] || { echo "usage: nightly.sh <claude-config-dir> <account-email> <n>"; exit 1; }
 ROOT=${FT_BATCHES:-$HOME/ft-batches}
-NTFY=${NTFY:-https://ntfy.sh/sourcelibrary-uptime}
+NTFY=${NTFY:-}
+for NTFY_LIB in "$(cd "$(dirname "$0")" 2>/dev/null && pwd)/../lib/ntfy.sh" /root/sourcelibrary/scripts/lib/ntfy.sh /data/scratch/sl/sourcelibrary/scripts/lib/ntfy.sh; do [ -f "$NTFY_LIB" ] && break; done  # alarm topic + token (#444)
 mkdir -p "$ROOT"
-page() { curl -s -m 10 -H "Title: $1" -d "$2" "$NTFY" >/dev/null || true; }
+page() { bash "$NTFY_LIB" ${NTFY:+"--url=$NTFY"} -s -m 10 -H "Title: $1" -d "$2" >/dev/null || true; }
 
 # Which account is this really? A CLI's login is often not the account you think.
 WHO=$(CLAUDE_CONFIG_DIR="$CFG" claude auth status 2>/dev/null | grep -i '"email"' | head -1)

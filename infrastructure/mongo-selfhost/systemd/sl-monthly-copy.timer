@@ -1,0 +1,11 @@
+[Unit]
+Description=Monthly copy of the newest fallback dump to monthly/, kept 13 months (v3 #942)
+
+[Timer]
+# the 1st of each month, after that night's 22:30 UTC dump (about an hour); the script waits while it still runs
+OnCalendar=*-*-01 23:00:00 UTC
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

@@ -13,7 +13,7 @@
  *   node scripts/migration/backfill-artwork-embeddings.mjs [--incremental] [--dry-run] [--limit=100]
  */
 import { MongoClient } from 'mongodb';
-import pg from 'pg';
+import { newPgClient } from '../lib/pg-client.mjs';
 import { newEmbedUsage, addEmbedUsage, logEmbeddingUsage, usdForTokens } from '../lib/embedding-usage.mjs';
 
 const INCREMENTAL = process.argv.includes('--incremental');
@@ -112,7 +112,7 @@ async function main() {
   await mongo.connect();
   const db = mongo.db('bookstore');
 
-  const pgClient = new pg.Client({ connectionString: SUPABASE_DB_URL });
+  const pgClient = newPgClient({ connectionString: SUPABASE_DB_URL });
   await pgClient.connect();
 
   // Get artworks

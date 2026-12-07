@@ -17,6 +17,7 @@
  *   stock      stage_coverage_snapshots (scripts/workers/stage-coverage-snapshot.mjs, nightly)
  *   waiting    ops_reports pipeline_next_daily (scripts/audit/pipeline-next-step-audit.mjs, daily)
  *   yesterday  ops_reports pipeline-now:corpus (pages per lane per day, hand-offs) and brief:latest
+ *   complete   ops_reports reader-states:latest (the daily reader-state count, scripts/lib/reader-state.mjs, v3#461)
  *   runners    ops_reports pipeline-now:<box> (each box's live crontab, hourly) and cron_runs (the scheduler's log)
  *
  * buildLine() is pure; getLineInputs() does the reads (small collections, one indexed 24 h window on cron_runs).
@@ -42,14 +43,30 @@ export interface CoverageStage {
   stall_watch?: boolean;
   /** A sampled stage (#428): when the sample was drawn. `total` is then the sample size, and the figure is not differenced. */
   sampled_at?: string;
+  /** Out of date (v3#600): books whose output was written before a material change to its input. n null = not known. */
+  stale?: StaleFigure | null;
   detail?: Record<string, number | string | null>;
 }
+/** `n` of `of` books are out of date; `why` says why `n` is null; `at` is when the staleness report was written. */
+export interface StaleFigure { n: number | null; of: number; at: string | null; also?: { label: string; n: number }[]; why?: string; means?: string }
 export interface CoverageSnapshot { timestamp: Date | string; stages: CoverageStage[]; stalled?: string[] }
 
 /** The "fine" part of the morning brief (scripts/maintenance/situation.mjs --brief --push, v3#404). All optional. */
 export interface BriefFine { day?: string; qa_books?: number; qa_last?: string; done_books?: number; done_delta?: number }
 
 /** One scheduler or worker name in cron_runs over the last 24 h, by outcome. */
+/**
+ * The daily reader-state count (ops_reports reader-states:latest, v3#461): the one meaning of finished. `change` is the
+ * movement in Complete since the previous day's count.
+ */
+export interface ReaderStatesDoc {
+  day: string;
+  generated_at?: Date | string | null;
+  total: number;
+  states: Partial<Record<'no_pages' | 'scans' | 'original' | 'readable' | 'complete', { books: number; held: number; free: number }>>;
+  change?: { from_day: string; entered: number; left: number; net: number } | null;
+}
+
 export interface RunLog { cron: string; runs: number; skipped: number; failed: number; last: Date | string | null; last_summary: string | null }
 
 export interface LineInputs {
@@ -58,8 +75,10 @@ export interface LineInputs {
   next: PipelineNextReport | null;
   now: PipelineNow | null;
   fine: BriefFine | null;
-  /** When brief:latest was pushed: the books checked and books finished figures are that old. */
+  /** When brief:latest was pushed: the books checked figure is that old. */
   briefAt?: Date | string | null;
+  /** The newest daily reader-state count; null before the first one. */
+  readerStates?: ReaderStatesDoc | null;
   runs: RunLog[];
 }
 
@@ -83,6 +102,8 @@ export interface LineRow {
   yesterday: { n: number; unit: string; when: string; parts: { label: string; n: number }[] } | null;
   /** Change in `done.covered` since the oldest readable snapshot in the window. */
   week: { n: number; since: string } | null;
+  /** Of the books that have it, those whose output is out of date (v3#600); null for a stage without the figure. */
+  stale: StaleFigure | null;
   runners: LineRunner[];
   /** Scheduler workers that serve this stage, from cron_runs (they are not cron lines, so no box reports them). */
   runs: RunLog[];
@@ -135,6 +156,10 @@ interface StageSpec {
   onRequest?: boolean;
   /** Said in place of a stock figure when nothing stored measures the stage. */
   unmeasured?: string;
+  /** What "out of date" means for this stage, when the snapshot carries the figure (v3#600). */
+  stale?: string;
+  /** Written in the same run as another row, whose waiting column counts its books: none is counted here. */
+  waitsWith?: string;
   more: { href: string; label: string }[];
 }
 
@@ -200,14 +225,14 @@ export const LINE_STAGES: StageSpec[] = [
   { key: 'catalogue', label: 'Catalogue details', what: 'Language, display title, subjects and dates are read from the title page and checked against the printed-book catalogues.',
     runNames: [ORCHESTRATOR],
     coverage: { stage: 'catalogue', unit: 'books', of: 'visible books' },
-    inside: 'Orchestrator phase 1.6. It is a paid model call, refused while the spend dial is shut.',
+    inside: 'Orchestrator phase 1.6 (a paid model call, refused while the spend dial is shut) for new books at archive_complete, and catalogue-agy-lane.mjs on gex45 hourly (agy, no API cost) for every live book with OCR and no catalogue record, whatever its status, English titles first (#494).',
     more: [NOW, COVERAGE] },
   { key: 'ocr', label: 'OCR', what: 'Each page image is read into text in its own language, on the route its router cell names.',
     coverage: { stage: 'ocr', unit: 'pages', of: 'all pages, hidden books included' },
     next: { step: 'ocr', pages: 'ocr_pages' },
     lines: (_s, l) => l.stage === 'ocr', more: [NOW, LEFT, { href: '/admin/router', label: 'router' }] },
   { key: 'ft', label: 'First-translation search', what: 'A search for an earlier English translation, so a book is called a first translation only with evidence.',
-    coverage: { stage: 'ft_search', unit: 'books', of: 'visible books' },
+    coverage: { stage: 'ft_search', unit: 'books', of: 'visible books translated from a language other than English' },
     lines: (s, l) => l.stage === 'research' || FT_EVIDENCE.test(s), more: [NOW, COVERAGE] },
   { key: 'translate', label: 'Translation', what: 'Pages that are not English get an English translation.',
     coverage: { stage: 'translated', unit: 'pages', of: 'all pages that are not blank' },
@@ -217,11 +242,23 @@ export const LINE_STAGES: StageSpec[] = [
     coverage: { stage: 'seams', unit: 'pages', of: 'pages whose page-turn edge was repaired on the day. Joins checked and left alone are not stored' },
     inside: 'A pass inside the translation lane (cli-translate-lane.mjs), for the routes whose routing-table row carries seam_pass: Latin, German and French on 2026-11-16. Each repair leaves a book_events row, translation_seam_repaired.',
     more: [NOW, { href: '/admin/router', label: 'router' }, COVERAGE] },
-  { key: 'enrich', label: 'Enrichment', what: 'A summary, chapters and an index are written from the translated text.',
+  { key: 'enrich', label: 'Summary', what: 'A summary of the book is written from its English. The index and the chapter list below are written in the same call.',
     coverage: { stage: 'summaries', unit: 'books', of: 'visible books' },
     next: { step: 'enrich', pages: null },
     lines: (s, l) => l.stage === 'enrich' && ENRICH_WORKER.test(s) && !isScoring(l),
-    runNames: ['hetzner-enrich-worker', 'hetzner-enrich-worker-batch', 'hetzner-enrich-agy'], more: [NOW, LEFT] },
+    runNames: ['hetzner-enrich-worker', 'hetzner-enrich-worker-batch', 'hetzner-enrich-agy'],
+    stale: 'Out of date: written before a material share of the English changed (re-translated or newly translated pages, not seam edits). The agy lane writes these again after the books with no summary.',
+    more: [NOW, LEFT] },
+  { key: 'chapters', label: 'Chapters', what: 'The chapter list, with the page each chapter starts on, read from the English. Books under 10 pages get none.',
+    coverage: { stage: 'chapters', unit: 'books', of: 'visible books' },
+    inside: 'Written with the summary, by the same enrichment run (enrich-worker phase 7; the agy lane asks for both in one call).',
+    stale: 'Out of date: extracted before a material share of the English changed.',
+    waitsWith: 'enrich', more: [COVERAGE] },
+  { key: 'index', label: 'Index', what: 'The people, places and concepts in the book, each with the pages it is on, for the book index and the encyclopedia.',
+    coverage: { stage: 'index', unit: 'books', of: 'visible books' },
+    inside: 'Written with the summary, by the same enrichment run (enrich-worker phase 6).',
+    stale: 'Out of date: built before a material share of the English changed, so its page numbers may point at old text.',
+    more: [COVERAGE] },
   { key: 'score', label: 'Quality score and collections', what: 'Each book gets a quality score and is placed in the collections it belongs to.',
     lines: (s, l) => ENRICH_WORKER.test(s) && isScoring(l), runNames: ['hetzner-enrich-scoring', 'hetzner-enrich-collections'],
     coverage: { stage: 'quality_score', unit: 'books', of: 'visible books' },
@@ -231,17 +268,25 @@ export const LINE_STAGES: StageSpec[] = [
     coverage: { stage: 'image_books', unit: 'books', of: 'visible books whose pages were searched for pictures',
       alsoFrom: { stage: 'images', label: 'pictures cut out for the gallery, of pictures found' } },
     next: { step: 'images', pages: null },
-    lines: (s) => PICTURES.test(s), runNames: ['image-extract-worker'],
-    inside: 'The scheduler\'s image-extract-worker, and orchestrator phase 8 on the Batch API (whose run log does not say which phase worked, so it is not counted here). Both are paid model calls, refused while the spend dial is shut.',
+    lines: (s) => PICTURES.test(s), runNames: ['image-extract-worker', 'images-agy-queue'],
+    inside: 'The subscription lane images-agy-queue (hourly on cloudlayer, Gemini 3.8 Flash low through agy), which runs image-extract-worker on the books waiting. The scheduler\'s own image-extract-worker runs and orchestrator phase 8 on the Batch API are paid model calls, refused while the spend dial is shut.',
     more: [LEFT, COVERAGE] },
   { key: 'cover', label: 'Cover', what: 'The cover page is picked from the first pages, scanner notice pages are hidden, and the small cover the book grids load is made.',
     lines: (s, l) => COVER.test(s) || isFinalize(s, l), runNames: [ORCHESTRATOR],
     coverage: { stage: 'cover', unit: 'books', of: 'visible books' },
-    inside: 'Orchestrator phase 8.9, which runs with the finalize line and makes no model call. The small grid cover is made by the nightly backfill-cover-cards.mjs line.',
+    inside: 'Orchestrator phase 8.9, which runs with the finalize line and makes no model call. Scanner notice pages are found by their exact wording in sync-worker, every two hours, for every book read since its last run, whichever lane read it. The small grid cover is made by the nightly backfill-cover-cards.mjs line.',
     more: [NOW, COVERAGE] },
   { key: 'embed', label: 'Embeddings', what: 'Books, pages and pictures get the vectors that search by meaning uses.',
     coverage: { stage: 'embeddings', unit: 'books', of: 'visible books' },
     lines: (_s, l) => l.stage === 'embed', more: [NOW, COVERAGE] },
+  { key: 'taxonomy', label: 'Subject cluster', what: 'Each book is placed in a subject cluster from its embedding, for the maps of the library.',
+    coverage: { stage: 'taxonomy', unit: 'books', of: 'visible books' },
+    inside: 'No scheduled writer: placed by hand with the scripts in scripts/analysis (apply-fresh-taxonomy.mjs, apply-taxonomy-expansion.mjs). Nothing stored says when a book was placed.',
+    more: [COVERAGE] },
+  { key: 'related', label: 'Related books', what: 'Each book gets a list of the books that share its author, subjects or people.',
+    coverage: { stage: 'related', unit: 'books', of: 'visible books' },
+    inside: 'No scheduled writer: computed by hand with scripts/backfill-related-books.mjs.',
+    more: [COVERAGE] },
   { key: 'identity', label: 'Identity', what: 'Each book is tied to its work and its edition, so copies and translations of one text meet.',
     coverage: { stage: 'identity', unit: 'books', of: 'visible books' },
     lines: (s) => /identity-worker|mint-local-work-ids|assign-work-slugs/.test(s), runNames: ['identity-worker'], more: [COVERAGE] },
@@ -249,7 +294,7 @@ export const LINE_STAGES: StageSpec[] = [
     coverage: { stage: 'places', unit: 'books', of: 'visible books' },
     lines: (s, l) => l.stage === 'enrich' && !ENRICH_WORKER.test(s), more: [NOW, COVERAGE] },
   { key: 'qa', label: 'Quality checks', what: 'Samples of served pages are read against the page image; stale or wrong text is marked and withheld.',
-    coverage: { stage: 'book_checks', unit: 'books', of: 'visible books' },
+    coverage: { stage: 'book_checks', unit: 'books', of: 'visible books with OCR text' },
     lines: (s, l) => l.stage === 'qc' && QA_READS.test(s),
     more: [{ href: '/admin/quality', label: 'quality' }, COVERAGE] },
   { key: 'search', label: 'Search copy', what: 'Page text and page counts are copied to the search database, so new text can be found and quoted.',
@@ -260,8 +305,10 @@ export const LINE_STAGES: StageSpec[] = [
     coverage: { stage: 'published', unit: 'books', of: 'books made public through the publication writer on the day; a writer that sets visible directly is not counted' },
     inside: 'By hand, after checking (import-workflow.md step 6), through the publication writer. A scheduled case: orchestrator phase 1 shows a book again when it was hidden only because its page images were not yet archived.',
     more: [COVERAGE] },
-  { key: 'done', label: 'Finished', what: 'Every step is done: the book is readable in English with its summary and pictures.',
-    next: { step: 'done', pages: null }, more: [LEFT] },
+  // The reader state Complete (v3#461), not pipeline_next "done": that one also needs the picture stamp, which no working
+  // lane writes, and stopped at 1,543 books. Pictures are not required here.
+  { key: 'complete', label: 'Complete', what: 'English on every page that carries text, a summary and a chapter list, and no open "fix" from a book check. Pictures are not required.',
+    more: [LEFT] },
   { key: 'translit', label: 'Transliteration', onRequest: true, what: 'A page in a script other than Latin gets a reading in Latin letters.',
     runNames: [ORCHESTRATOR],
     inside: 'Made for one page when a reader asks for it (/api/pages/[id]/transliterate). Orchestrator phase 3.7 would make it for every non-Latin book; it is a paid model call, refused while the spend dial is shut.',
@@ -333,17 +380,31 @@ export function buildLine(input: LineInputs): Line {
         if (base && was != null && !cov.sampled_at) week = { n: cov.covered - was, since: dayOf(new Date(base.timestamp)) };
         if (latest?.stalled?.includes(cov.stage)) flags.push({ flag: 'STALLED', why: 'Work is waiting and the count did not move last night.' });
       }
-    } else if (spec.next?.step === 'done' && input.next) {
-      const d = step('done');
-      if (d) { done = { covered: d.live.books, total: input.next.denominator.live, unit: 'books', of: 'visible books', also: [] }; doneNote = null; }
+    } else if (spec.key === 'complete' && !input.readerStates?.states) {
+      doneNote = 'No daily reader-state count is stored yet (ops_reports reader-states:latest).';
+    } else if (spec.key === 'complete' && input.readerStates?.states) {
+      const rs = input.readerStates;
+      const n = (k: keyof ReaderStatesDoc['states']) => rs.states[k]?.books ?? 0;
+      done = {
+        covered: n('complete'), total: rs.total, unit: 'books', of: `visible books with pages (counted ${rs.day})`,
+        also: [
+          { label: 'readable in English, short of complete', n: n('readable') },
+          { label: 'original text only', n: n('original') },
+          { label: 'scans only', n: n('scans') },
+        ],
+      };
+      doneNote = null;
     }
+
+    // out of date (v3#600): only where the stage has an input clock; elsewhere the snapshot's `why` says so
+    const stale: LineRow['stale'] = cov?.status === 'ok' && cov.stale ? { ...cov.stale, ...(spec.stale ? { means: spec.stale } : {}) } : null;
 
     // waiting
     let waiting: LineRow['waiting'] = null;
-    if (spec.next && spec.next.step !== 'done') {
+    if (spec.next) {
       const s = step(spec.next.step);
       if (s) waiting = { books: s.live.books, pages: spec.next.pages ? s.live[spec.next.pages] : null, allBooks: s.all.books };
-    } else if (cov?.status === 'ok' && cov.queue_depth != null && !spec.next && spec.coverage) {
+    } else if (cov?.status === 'ok' && cov.queue_depth != null && !spec.next && spec.coverage && !spec.waitsWith) {
       // A queue that counts hidden books says how many of them are visible; the column counts visible books.
       waiting = { books: cov.queue_visible ?? cov.queue_depth, pages: null, allBooks: cov.queue_depth };
     }
@@ -362,8 +423,9 @@ export function buildLine(input: LineInputs): Line {
       if (h && corpusDay) moved = { n: h.ft_ingest, unit: 'books searched', when: corpusDay, parts: [] };
     } else if (spec.key === 'qa') {
       if (input.fine?.qa_books != null) moved = { n: input.fine.qa_books, unit: 'books checked', when: input.fine.day ?? 'yesterday', parts: [] };
-    } else if (spec.key === 'done') {
-      if (input.fine?.done_delta != null) moved = { n: input.fine.done_delta, unit: 'books', when: input.fine.day ?? 'yesterday', parts: [] };
+    } else if (spec.key === 'complete') {
+      const c = input.readerStates?.change;
+      if (c) moved = { n: c.net, unit: 'books, net', when: c.from_day, parts: [{ label: 'entered Complete', n: c.entered }, { label: 'left it', n: c.left }] };
     } else if (cov?.status === 'ok' && cov.per_day) {
       moved = { n: cov.per_day.n, unit: spec.coverage!.unit, when: cov.per_day.day, parts: cov.per_day.parts ?? [] };
     } else if (cov?.status === 'ok' && cov.delta != null && !cov.sampled_at) {
@@ -392,13 +454,13 @@ export function buildLine(input: LineInputs): Line {
       else flags.push({ flag: 'RUNS, DOES NOTHING', why: `${why}.` });
     }
     // Only when every box reported: a missing report is an unread crontab, not an empty one.
-    if (runnersRead && waiting && waiting.books > 0 && liveRunners === 0 && !working && spec.key !== 'done') {
+    if (runnersRead && waiting && waiting.books > 0 && liveRunners === 0 && !working && spec.key !== 'complete') {
       flags.push({ flag: 'NOTHING SCHEDULED', why: 'Work is waiting and no cron line or scheduler worker on any box serves this stage.' });
     }
     // A step made on request is owed to no book, so having no count is not a gap.
     if (!done && !waiting && !moved && !spec.onRequest) flags.push({ flag: 'NOT MEASURED', why: doneNote ?? 'Nothing stored measures this stage.' });
 
-    return { key: spec.key, label: spec.label, what: spec.what, done, doneNote, waiting, yesterday: moved, week, runners, runs, inside: spec.inside ?? null, onRequest: !!spec.onRequest, flags, idle, more: spec.more };
+    return { key: spec.key, label: spec.label, what: spec.what, done, doneNote, waiting, yesterday: moved, week, stale, runners, runs, inside: spec.inside ?? null, onRequest: !!spec.onRequest, flags, idle, more: spec.more };
   });
 
   const blocked = input.next?.step_reasons.find(r => r.step === 'blocked' && r.reason === 'held') ?? null;
@@ -414,7 +476,8 @@ export function buildLine(input: LineInputs): Line {
       { label: 'pages per day', at: iso(input.now?.corpus?.generated_at), staleAfterMin: 26 * 60 },
       // The oldest box report: one silent box must show.
       { label: 'cron lines', at: boxAt.length && boxAt.every(Boolean) ? [...boxAt as string[]].sort()[0] : null, staleAfterMin: 150 },
-      // The two cells it feeds (books checked, books finished). Pushed by situation.mjs --brief --push; until PR #412's
+      { label: 'reader states', at: iso(input.readerStates?.generated_at), staleAfterMin: 26 * 60 },
+      // The cell it feeds (books checked). Pushed by situation.mjs --brief --push; until PR #412's
       // hourly line is installed on main nothing pushes it on a schedule, so the bound is a day's, not an hour's (v3#452).
       { label: 'morning brief', at: iso(input.briefAt), staleAfterMin: BRIEF_STALE_MIN },
     ],
@@ -422,7 +485,7 @@ export function buildLine(input: LineInputs): Line {
 }
 
 export type HeadlineTone = 'bad' | 'warn' | 'ok' | 'info';
-export interface HeadlineItem { key: 'held' | 'finished' | 'stopped' | 'pace' | 'unmeasured'; tone: HeadlineTone; label: string; text: string }
+export interface HeadlineItem { key: 'held' | 'complete' | 'stopped' | 'pace' | 'unmeasured'; tone: HeadlineTone; label: string; text: string }
 
 /** Flags that mean a stage is not doing its work. */
 const STOPPED: LineFlag[] = ['STALLED', 'NOTHING SCHEDULED', 'RUNS, DOES NOTHING'];
@@ -455,18 +518,19 @@ export function buildHeadline(line: Line): HeadlineItem[] {
       text: `${n0(line.held.books)} of ${n0(line.held.of)} visible books (${share(line.held.books, line.held.of)}) are kept out of every lane by a hold (${n0(line.held.allBooks)} with hidden books). No stage below touches them, and they are not in its waiting column.` });
   }
 
-  const done = byKey('done');
+  const done = byKey('complete');
   if (done?.done && done.done.total != null) {
-    const { covered, total } = done.done;
-    let text = `${n0(covered)} of ${n0(total)} visible books (${share(covered, total)}) have every step done.`;
+    const { covered, total, also } = done.done;
+    let text = `${n0(covered)} of ${n0(total)} visible books (${share(covered, total)}) are complete: English on every page with text, a summary and chapters.`;
+    if (also.length) text += ` Of the rest, ${also.map(a => `${n0(a.n)} ${a.label}`).join(', ')}.`;
     const y = done.yesterday;
     if (y) {
       const rest = total - covered;
       text += y.n > 0
-        ? ` ${n0(y.n)} finished on ${y.when}; at that one day's pace the other ${n0(rest)} take ${span(rest / y.n)}.`
-        : ` None finished on ${y.when}.`;
+        ? ` ${n0(y.n)} more became complete on ${y.when} (net); at that one day's pace the other ${n0(rest)} take ${span(rest / y.n)}.`
+        : ` None more on ${y.when} (net ${n0(y.n)}).`;
     }
-    out.push({ key: 'finished', tone: 'info', label: 'Finished', text });
+    out.push({ key: 'complete', tone: 'info', label: 'Complete', text });
   }
 
   const named = (flagSet: LineFlag[]) => steps.filter(r => r.flags.some(f => flagSet.includes(f.flag))).map((r) => {
@@ -518,11 +582,12 @@ const COVERAGE_WINDOW = 9;
 export async function getLineInputs(next: PipelineNextReport | null): Promise<LineInputs> {
   const db = await getDb();
   const since = new Date(Date.now() - 24 * 3600_000);
-  const [coverage, now, brief, runRows] = await Promise.all([
+  const [coverage, now, brief, readerStates, runRows] = await Promise.all([
     // 37 documents on 2026-11-16, one a night: a sort without an index is cheap here.
     db.collection('stage_coverage_snapshots').find({}, { projection: { timestamp: 1, stages: 1, stalled: 1 } }).sort({ timestamp: -1 }).limit(COVERAGE_WINDOW).toArray(),
     getPipelineNow().catch(() => null),
     db.collection('ops_reports').findOne({ _id: 'brief:latest' as never }, { projection: { fine: 1, generated_at: 1 } }).catch(() => null),
+    db.collection('ops_reports').findOne({ _id: 'reader-states:latest' as never }, { projection: { day: 1, generated_at: 1, total: 1, states: 1, change: 1 } }).catch(() => null),
     db.collection('cron_runs').aggregate([
       { $match: { timestamp: { $gte: since } } },
       { $sort: { timestamp: 1 } },
@@ -539,6 +604,7 @@ export async function getLineInputs(next: PipelineNextReport | null): Promise<Li
     now,
     fine: (brief?.fine as BriefFine | undefined) ?? null,
     briefAt: (brief?.generated_at as Date | string | undefined) ?? null,
+    readerStates: (readerStates as unknown as ReaderStatesDoc | null) ?? null,
     runs: runRows.map(r => ({ cron: String(r._id), runs: r.runs, skipped: r.skipped, failed: r.failed, last: r.last ?? null, last_summary: r.last_summary ?? null })),
   };
 }

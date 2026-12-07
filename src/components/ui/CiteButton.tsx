@@ -156,9 +156,10 @@ function generateBibtex(props: CiteButtonProps, origin: string): string {
   ];
   if (year) lines.push(`  year = {${year}},`);
   // Original imprint: address = place of publication, publisher = source printer.
-  // Falls back to Source Library as publisher only when no original is known.
+  // With no printer recorded the field is left out: Source Library is not the
+  // publisher of the original (#8570).
   if (placePublished) lines.push(`  address = {${placePublished}},`);
-  lines.push(`  publisher = {${publisher || 'Source Library'}},`);
+  if (publisher) lines.push(`  publisher = {${publisher}},`);
   if (editionVersion) lines.push(`  edition = {${editionVersion}},`);
   if (language) lines.push(`  language = {${language}},`);
   if (doi) lines.push(`  doi = {${doi}},`);

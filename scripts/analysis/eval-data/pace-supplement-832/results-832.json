@@ -1,0 +1,564 @@
+{
+ "generated": "2026-11-24",
+ "status": {
+  "latin": {
+   "drawn": 2000,
+   "read": 2000,
+   "no_agy": 0,
+   "unresolved": 0,
+   "unresolved_keys": [],
+   "well_posed": 1918,
+   "agy_flagged": 255,
+   "agy_negatives": 1745,
+   "probed_negatives_read": 189,
+   "confirmed_N_translated": 124,
+   "confirmed_N_agy_missed_probe": 1,
+   "confirmed_any_translated": 183,
+   "opus_rejected_X": 74,
+   "recents": [
+    {
+     "key": "L0076",
+     "year": 2018,
+     "unit": 1,
+     "k": 1,
+     "probe_only": false,
+     "in_E": true,
+     "E_row": "E0565",
+     "note": "ITRL On Human Worth and Excellence (Copenhaver) = E0565, same work key; E row not counted",
+     "author": "Manettus, Iannotius",
+     "title": "Clarissimi viri ianocii de manectis, equitis ac jureconsulti Florentini, ad incl",
+     "first_english": "Brian P. Copenhaver (ed. and trans.), On Human Worth and Excellence, Cambridge, MA: Harvard University Press (I Tatti Renaissance Library 85), 2018. This is the first complete translation. Murchland's 1966 'Two Views of Man' is earlier but appears to be a partial translation; I did not verify its contents.",
+     "first_english_source": "https://www.bu.uni.wroc.pl/en/node/11322"
+    },
+    {
+     "key": "L0186",
+     "year": 1991,
+     "unit": 1,
+     "k": 1,
+     "probe_only": false,
+     "in_E": false,
+     "E_row": null,
+     "note": "Bruno De imaginum compositione (Doria/Higgins 1991, Willis Locker & Owens): no E row; E has only Bruno's Italian dialogues",
+     "author": "Bruno, Giordano",
+     "title": "Iordani bruni nolani de imaginum, signorum, et idearum eompositione. Ad omnia in",
+     "first_english": "Charles Doria (trans.), Dick Higgins (ed.), On the Composition of Images, Signs & Ideas, New York: Willis, Locker & Owens, 1991",
+     "first_english_source": "https://openlibrary.org/books/OL1539074M.json"
+    },
+    {
+     "key": "L0236",
+     "year": 2019,
+     "unit": 0.25,
+     "k": 4,
+     "probe_only": false,
+     "in_E": true,
+     "E_row": "E0204",
+     "note": "CWE 41 (Sider 2019) prints Ratio and Paraclesis = E0204 (work key erasmus::paraclesis); E row not counted",
+     "author": "Erasmus, Desiderius",
+     "title": "Ratio seu methodus compendio perveniendi ad veram theologiam. Paraclesis, id est",
+     "first_english": "Robert D. Sider (ed. and trans.), with Ann Dalzell for the Paraclesis, Collected Works of Erasmus vol. 41: The New Testament Scholarship of Erasmus, Toronto: University of Toronto Press, 2019. The Paraclesis on its own was already in English as 'An exhortation to the diligent studye of scripture', Antwerp, 1529, attributed to William Roye.",
+     "first_english_source": "https://www.schweitzer-online.de/en/buch/Erasmus/Collected-Works-Erasmus/9780802092229/A45750496/"
+    },
+    {
+     "key": "L0485",
+     "year": 1983,
+     "unit": 0.5,
+     "k": 2,
+     "probe_only": false,
+     "in_E": false,
+     "E_row": null,
+     "note": "Macropedius, Lindeman 1983 (de Graaf): publisher not enumerated, no E row",
+     "author": "Macropedius, Georgius",
+     "title": "Fabula festivissima",
+     "first_english": "Yehudi Lindeman (ed. & tr.), Two Comedies: Rebelles (The Rebels), Bassarus, Nieuwkoop: B. de Graaf, 1983",
+     "first_english_source": "https://archive.org/details/twocomediesrebel0000macr"
+    },
+    {
+     "key": "L0536",
+     "year": 2015,
+     "unit": 1,
+     "k": 1,
+     "probe_only": false,
+     "in_E": false,
+     "E_row": null,
+     "note": "riddle sheet translated inside Schiltz 2015 monograph (CUP): not a series volume, no E row",
+     "author": "unknown",
+     "title": "Miraris: mundum dorso consistere cacri",
+     "first_english": "Katelijne Schiltz, Music and Riddle Culture in the Renaissance (Cambridge: Cambridge University Press, 2015), p. 294",
+     "first_english_source": "https://pdfcoffee.com/katelijne-schiltz-music-and-riddle-culture-in-the-renaissance-cambridge-university-press-2015-pdf-free.html"
+    },
+    {
+     "key": "L0615",
+     "year": 1984,
+     "unit": 1,
+     "k": 1,
+     "probe_only": false,
+     "in_E": false,
+     "E_row": null,
+     "note": "More's letter to Brixius in Yale CW 3/2 (1984): Yale CW not enumerated; E has only Utopia",
+     "author": "More, Thomas",
+     "title": "Epistola ad Germanum Brixium qui quum Morus in libellum eius, quo contumeliosis ",
+     "first_english": "Daniel Kinney (ed. and trans.), 'Appendix C: More's Letter to Brixius', in Latin Poems, CW 3/2, New Haven: Yale University Press, 1984",
+     "first_english_source": "https://extra.shu.ac.uk/emls/iemls/work/chapters/morebib1.html"
+    },
+    {
+     "key": "L0621",
+     "year": 2007,
+     "unit": 0.25,
+     "k": 4,
+     "probe_only": false,
+     "in_E": false,
+     "E_row": null,
+     "note": "Schottenius Confabulationes (Macardle 2007): no E row",
+     "author": "Schottenius Hessus., Hermann",
+     "title": "Confabulationes tironum literariorum ad amussim colloquiorum Erasmi Roterodami.",
+     "first_english": "Peter Macardle, Confabulationes tironum litterariorum (Cologne, 1525): Hermannus Schottennius Hessus, Latin text with English translation, Durham: Durham University (Durham Modern Languages Series), 2007",
+     "first_english_source": "https://www.bibliotheek.nl/catalogus/titel.309952565.html/confabulationes-tironum-litterariorum"
+    },
+    {
+     "key": "L0800",
+     "year": 1998,
+     "unit": 1,
+     "k": 1,
+     "probe_only": false,
+     "in_E": true,
+     "E_row": "E0680",
+     "note": "Farmer 1998 Syncretism in the West (MRTS) = E0680, counted 1998",
+     "author": "Pico della Mirandola, Giovanni",
+     "title": "Conclusiones DCCCC publice disputandae",
+     "first_english": "S. A. Farmer, Syncretism in the West: Pico's 900 Theses (1486): The Evolution of Traditional Religious and Philosophical Systems, with Text, Translation, and Commentary, Tempe, AZ: Medieval and Renaissance Texts and Studies, 1998",
+     "first_english_source": "https://bactra.org/reviews/messianic-revolution/pico-note.html"
+    },
+    {
+     "key": "L0982",
+     "year": 2004,
+     "unit": 0.5,
+     "k": 2,
+     "probe_only": false,
+     "in_E": true,
+     "E_row": "E0493",
+     "note": "ITRL Short Epics (Putnam 2004) contains the Antoniad = E0493; E row stratum latin_out, not counted",
+     "author": "Vegio, Maffeo",
+     "title": "Vita divi Antonii",
+     "first_english": "Michael C. J. Putnam (with James Hankins), Maffeo Vegio, Short Epics (includes the Antoniad), Cambridge, Mass.: Harvard University Press, I Tatti Renaissance Library 15, 2004",
+     "first_english_source": "https://itatti.harvard.edu/node/601"
+    },
+    {
+     "key": "L1123",
+     "year": 2025,
+     "unit": 1,
+     "k": 1,
+     "probe_only": false,
+     "in_E": false,
+     "E_row": null,
+     "note": "Gambara Caprarola (Gwynne & Owens 2025): no E row (E has only Veronica Gambara)",
+     "author": "Gambara, Lorenzo",
+     "title": "Caprarola",
+     "first_english": "Paul G. Gwynne and Patrick M. Owens, Lorenzo Gambara's Caprarola and On Poetic Composition: Text, Translation and Commentary, Leiden; Boston: Brill, 2025",
+     "first_english_source": "https://library.arce.org/portal/Record/61083/Description"
+    },
+    {
+     "key": "L1169",
+     "year": 2022,
+     "unit": 0.16666666666666666,
+     "k": 6,
+     "probe_only": false,
+     "in_E": false,
+     "E_row": null,
+     "note": "Ficino De religione christiana (Attrell, Bartlett, Porreca 2022): no E row among 15 Ficino rows",
+     "author": "Ficino, Marsilio",
+     "title": "De religione christiana opus plane divinum, et huic nostro seculo pernecessarium",
+     "first_english": "Dan Attrell, Brett Bartlett, and David Porreca (trans.), On the Christian Religion, Toronto: University of Toronto Press, 2022",
+     "first_english_source": "https://muse.jhu.edu/book/109054"
+    },
+    {
+     "key": "L1288",
+     "year": 1989,
+     "unit": 0.1111111111111111,
+     "k": 9,
+     "probe_only": false,
+     "in_E": false,
+     "E_row": null,
+     "note": "Chemnitz Loci theologici (Preus 1989, Concordia): Concordia not enumerated",
+     "author": "Chemnitz, Martin",
+     "title": "Loci theologici D. Martini chemnitii, sacrae theologiae doctoris, atque ecclesia",
+     "first_english": "J. A. O. Preus (trans.), Loci Theologici, 2 vols, St. Louis: Concordia Publishing House, 1989",
+     "first_english_source": "https://en.wikipedia.org/wiki/Martin_Chemnitz"
+    },
+    {
+     "key": "L1600",
+     "year": 2004,
+     "unit": 0.1111111111111111,
+     "k": 9,
+     "probe_only": false,
+     "in_E": true,
+     "E_row": "E0494",
+     "note": "ITRL Silvae (Fantazzi 2004) = E0494, counted 2004",
+     "author": "Poliziano, Angelo",
+     "title": "Sylva cui titulus rusticus",
+     "first_english": "Charles Fantazzi (ed. and trans.), Angelo Poliziano: Silvae, I Tatti Renaissance Library 14, Cambridge, MA: Harvard University Press, 2004",
+     "first_english_source": "https://openlibrary.org/isbn/0674014804.json"
+    },
+    {
+     "key": "L1950",
+     "year": 1994,
+     "unit": 0.5,
+     "k": 2,
+     "probe_only": false,
+     "in_E": false,
+     "E_row": null,
+     "note": "Chytraeus Catechesis (Dinda 1994, Repristination Press): no E row",
+     "author": "Chytraeus, David",
+     "title": "Catechesis Davidis Chytraei postremò recognita",
+     "first_english": "Richard Dinda (tr.), A Summary of the Christian Faith (1568), Decatur, IN: Repristination Press, 1994 (first-edition year and place not confirmed on any page opened; a paperback reprint of 2011, ISBN 9781891469442, is confirmed)",
+     "first_english_source": "https://www.abebooks.com/book-search/author/chytraeus-david/"
+    }
+   ]
+  },
+  "german": {
+   "drawn": 346,
+   "read": 346,
+   "no_agy": 0,
+   "unresolved": 0,
+   "unresolved_keys": [],
+   "well_posed": 343,
+   "agy_flagged": 16,
+   "agy_negatives": 330,
+   "probed_negatives_read": 37,
+   "confirmed_N_translated": 6,
+   "confirmed_N_agy_missed_probe": 0,
+   "confirmed_any_translated": 13,
+   "opus_rejected_X": 3,
+   "recents": [
+    {
+     "key": "GES0053",
+     "year": 1983,
+     "unit": 1,
+     "k": 1,
+     "probe_only": false,
+     "in_E": false,
+     "E_row": null,
+     "note": "Mueller Africanische Reise-beschreibung in Jones 1983 source anthology: no E row",
+     "author": "Müller, Wilhelm Johann",
+     "title": "Africanische Reise-beschreibung, Worinnen viele merckwürdige Seltzamkeiten von M",
+     "first_english": "Adam Jones (ed. and trans.), German Sources for West African History 1599–1669, Studien zur Kulturkunde 66, Wiesbaden: Franz Steiner, 1983. It includes Müller's Fetu account in English.",
+     "first_english_source": "https://cambridge.org/core/journals/journal-of-african-history/article/abs/german-sources-for-west-african-history-15991669-by-adam-jones-wiesbaden-franz-steiner-1983-studien-zur-kulturkunde-66-pp-x-417-dm-76/C0845F99EFD071661B13565782FEE8E6"
+    },
+    {
+     "key": "GES0167",
+     "year": 2002,
+     "unit": 1,
+     "k": 1,
+     "probe_only": false,
+     "in_E": false,
+     "E_row": null,
+     "note": "German Brandan in Barron & Burgess 2002 anthology: no E row",
+     "author": "",
+     "title": "Sant Brandon leben: was wunders er neün jar lang uff dem moere erfaren hat.",
+     "first_english": "Willem P. Gerritsen and Clara Strijbosch, 'The German version', in W. R. J. Barron and Glyn S. Burgess (eds.), The Voyage of Saint Brendan: Representative Versions of the Legend in English Translation, Exeter: University of Exeter Press, 2002, pp. 131–153",
+     "first_english_source": "https://arlima.net/uz/voyage_de_saint_brendan/de_brandans_meerfahrt_version_en_prose.html"
+    },
+    {
+     "key": "GES0318",
+     "year": 2021,
+     "unit": 1,
+     "k": 1,
+     "probe_only": false,
+     "in_E": false,
+     "E_row": null,
+     "note": "Luther's Works vol. 61 (Concordia 2021): Luther's Works not enumerated",
+     "author": "Luther, Martin",
+     "title": "Ein wedderrop vam vegevuer",
+     "first_english": "John A. Maxfield, 'A Recantation of Purgatory', in Luther's Works vol. 61: Theological and Polemical Works, St. Louis: Concordia Publishing House, 2021, pp. 217-244",
+     "first_english_source": "https://concordia.ab.ca/faculty-arts/departments/philosophy-religious-studies/faculty/full-time-faculty/john-maxfield/"
+    }
+   ]
+  },
+  "french": {
+   "drawn": 242,
+   "read": 242,
+   "no_agy": 0,
+   "unresolved": 0,
+   "unresolved_keys": [],
+   "well_posed": 239,
+   "agy_flagged": 14,
+   "agy_negatives": 228,
+   "probed_negatives_read": 22,
+   "confirmed_N_translated": 3,
+   "confirmed_N_agy_missed_probe": 0,
+   "confirmed_any_translated": 12,
+   "opus_rejected_X": 2,
+   "recents": []
+  },
+  "italian": {
+   "drawn": 156,
+   "read": 156,
+   "no_agy": 0,
+   "unresolved": 0,
+   "unresolved_keys": [],
+   "well_posed": 155,
+   "agy_flagged": 7,
+   "agy_negatives": 149,
+   "probed_negatives_read": 14,
+   "confirmed_N_translated": 4,
+   "confirmed_N_agy_missed_probe": 0,
+   "confirmed_any_translated": 6,
+   "opus_rejected_X": 1,
+   "recents": [
+    {
+     "key": "ITS0039",
+     "year": 2017,
+     "unit": 1,
+     "k": 1,
+     "probe_only": false,
+     "in_E": false,
+     "E_row": null,
+     "note": "Stradella Santa Pelagia libretto translation (2017, recording booklet): no E row",
+     "author": "Stradella, Alessandro",
+     "title": "Santa Pelagia oratorio musica d'Allesandro Stradella",
+     "first_english": "Unnamed translator (possibly Kate Singleton, unverified), English translation of the libretto in the booklet of Stradella: Santa Pelagia, Ensemble Mare Nostrum / Andrea De Carlo, Arcana A431, Paris, 2017. An earlier 2008 Stradivarius CD (STR 33792) might also have printed an English text, but I could not confirm that.",
+     "first_english_source": "https://swisscollections.ch/Record/991072997449705501"
+    }
+   ]
+  },
+  "spanish": {
+   "drawn": 135,
+   "read": 135,
+   "no_agy": 0,
+   "unresolved": 0,
+   "unresolved_keys": [],
+   "well_posed": 133,
+   "agy_flagged": 4,
+   "agy_negatives": 131,
+   "probed_negatives_read": 13,
+   "confirmed_N_translated": 2,
+   "confirmed_N_agy_missed_probe": 0,
+   "confirmed_any_translated": 3,
+   "opus_rejected_X": 1,
+   "recents": []
+  },
+  "dutch": {
+   "drawn": 121,
+   "read": 121,
+   "no_agy": 0,
+   "unresolved": 0,
+   "unresolved_keys": [],
+   "well_posed": 120,
+   "agy_flagged": 11,
+   "agy_negatives": 110,
+   "probed_negatives_read": 11,
+   "confirmed_N_translated": 2,
+   "confirmed_N_agy_missed_probe": 0,
+   "confirmed_any_translated": 10,
+   "opus_rejected_X": 1,
+   "recents": []
+  }
+ },
+ "strata": {
+  "latin": {
+   "before": {
+    "label": "#787",
+    "E_events": 82,
+    "per_year": 22.627429951690825,
+    "per_year_ci": [
+     9.62709972394755,
+     39.506785024154595
+    ],
+    "ci_width": 29.879685300207043,
+    "untranslated": 105616,
+    "years_to_finish": 4667.609190504108,
+    "years_to_finish_ci": [
+     2673.3635737614686,
+     10970.697616986212
+    ],
+    "scenario_g3": 167.42763684464583,
+    "scenario_g5": 111.84520042763995
+   },
+   "after": {
+    "label": "#832",
+    "E_events": 82,
+    "per_year": 14.93113155624569,
+    "per_year_ci": [
+     7.432148766390615,
+     24.168289164941335
+    ],
+    "ci_width": 16.73614039855072,
+    "untranslated": 105616,
+    "years_to_finish": 7073.542926210495,
+    "years_to_finish_ci": [
+     4370.0238473316185,
+     14210.695092328175
+    ],
+    "scenario_g3": 181.40992792838352,
+    "scenario_g5": 120.33589205144328,
+    "sample_not_in_E_per_year": 13.148522860593516,
+    "coverage": 0.13168755404283392
+   },
+   "composite": {
+    "label": "composite",
+    "E_events": 82,
+    "per_year": 16.92646817728702,
+    "per_year_ci": [
+     10.09642053906909,
+     24.611952610996088
+    ],
+    "ci_width": 14.515532071926998,
+    "untranslated": 105616,
+    "years_to_finish": 6239.695067735516,
+    "years_to_finish_ci": [
+     4291.248308060412,
+     10460.737009845076
+    ],
+    "scenario_g3": 177.18771469417425,
+    "scenario_g5": 117.77280474349044
+   }
+  },
+  "vernacular": {
+   "before": {
+    "label": "#787",
+    "E_events": 76,
+    "per_year": 26.466270389417645,
+    "per_year_ci": [
+     11.1677806231012,
+     44.2990702651987
+    ],
+    "ci_width": 33.1312896420975,
+    "untranslated": 540271,
+    "years_to_finish": 20413.567610796556,
+    "years_to_finish_ci": [
+     12195.989594491248,
+     48377.65158839333
+    ],
+    "scenario_g3": 217.1613266714501,
+    "scenario_g5": 142.02046955670463
+   },
+   "after": {
+    "label": "#832",
+    "E_events": 76,
+    "per_year": 31.924583388697023,
+    "per_year_ci": [
+     16.667947510900266,
+     49.75154585435193
+    ],
+    "ci_width": 33.08359834345167,
+    "untranslated": 540271,
+    "years_to_finish": 16923.3531859114,
+    "years_to_finish_ci": [
+     10859.381165394296,
+     32413.768980654713
+    ],
+    "scenario_g3": 210.82923359635703,
+    "scenario_g5": 138.18151126752056,
+    "sample_not_in_E_per_year": 30.272409475653543,
+    "coverage": 0.1563317830777547
+   }
+  },
+  "chinese": {
+   "before": {
+    "label": "#787",
+    "E_events": 12,
+    "per_year": 3.8454009176316366,
+    "per_year_ci": [
+     2.277168450950404,
+     5.637666593838762
+    ],
+    "ci_width": 3.3604981428883574,
+    "untranslated": 9968,
+    "years_to_finish": 2592.1874502852206,
+    "years_to_finish_ci": [
+     1768.1073958672425,
+     4377.366108264732
+    ],
+    "scenario_g3": 147.72170455711966,
+    "scenario_g5": 99.86051619724121
+   },
+   "after": {
+    "label": "#832",
+    "E_events": 12,
+    "per_year": 3.8454009176316366,
+    "per_year_ci": [
+     2.277168450950404,
+     5.637666593838762
+    ],
+    "ci_width": 3.3604981428883574,
+    "untranslated": 9968,
+    "years_to_finish": 2592.1874502852206,
+    "years_to_finish_ci": [
+     1768.1073958672425,
+     4377.366108264732
+    ],
+    "scenario_g3": 147.72170455711966,
+    "scenario_g5": 99.86051619724121,
+    "sample_not_in_E_per_year": 3.5845313524142455,
+    "coverage": 0.05882352941176469
+   }
+  }
+ },
+ "ren_share": {
+  "june_n": 846,
+  "new_n": 1918,
+  "section5": {
+   "clusters": 0.0672,
+   "works": 0.0395
+  },
+  "any_origin": {
+   "n3000": {
+    "clusters": 0.03617546685641276,
+    "works": 0.022748196041231617,
+    "works_ren": 114527.4326458033,
+    "works_ren_untranslated": 111922.14015587763,
+    "clusters_ci": [
+     0.02765663888942915,
+     0.04525854823388092
+    ],
+    "works_ci": [
+     0.01619633348677101,
+     0.029813241825766522
+    ]
+   },
+   "new_only": {
+    "clusters": 0.03577926015767242,
+    "works": 0.022565037036590296,
+    "works_ren": 114061.79672978204,
+    "works_ren_untranslated": 111487.98806211448,
+    "clusters_ci": [
+     0.027173913043479127,
+     0.04512195121951353
+    ],
+    "works_ci": [
+     0.015842136038722674,
+     0.0299772578635877
+    ]
+   }
+  },
+  "origin_N": {
+   "n3000": {
+    "clusters": 0.029534577646577388,
+    "works": 0.017606533432194885,
+    "works_ren": 114527.4326458033,
+    "works_ren_untranslated": 112511.00157402152,
+    "clusters_ci": [
+     0.021634010737327923,
+     0.0381299416273983
+    ],
+    "works_ci": [
+     0.011749679160201885,
+     0.024301924756947632
+    ]
+   },
+   "new_only": {
+    "clusters": 0.02910855063675047,
+    "works": 0.017402384553226905,
+    "works_ren": 114061.79672978204,
+    "works_ren_untranslated": 112076.84948025837,
+    "clusters_ci": [
+     0.021263669501823273,
+     0.03765690376569154
+    ],
+    "works_ci": [
+     0.011476241000317602,
+     0.024195268102080558
+    ]
+   }
+  }
+ }
+}

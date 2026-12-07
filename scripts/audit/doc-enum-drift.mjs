@@ -40,7 +40,7 @@
  * writer that has not fired is not a documentation defect.
  *
  * EXIT CONTRACT (under --fail-on-findings), per
- * `.claude/docs/invariants/measurement-instruments.md`:
+ * `.claude/docs/invariants/detectors-that-file-issues.md`:
  *
  *   0  ran, clean
  *   1  ran, FOUND something — file the finding
@@ -352,5 +352,5 @@ async function main() {
 
 // An uncaught throw is an INSTRUMENT failure (exit 2), never a finding (exit 1):
 // a connection that dies mid-scan measured nothing, and filing that as a corpus
-// finding is precisely the mistake in measurement-instruments.md.
+// finding is precisely the mistake in detectors-that-file-issues.md.
 main().catch(e => { console.error(e); process.exitCode = 2; });

@@ -1,0 +1,4 @@
+[
+ {"run": "spare-route-20261203-gex45-ocr", "field": "ocr", "written": 27, "skipped": {}, "by": "scripts/batch/cli-ocr.mjs apply --only --by-eye (21 Opus correction reads from correct.mjs, 6 Hydrogen low fresh reads; by-eye rows = the blind Opus judge's acceptance, byeye-written.jsonl; no guard refused a page)", "mark_stale": "spare-route-1409", "undo": "scripts/maintenance/revert-run.mjs --run-id spare-route-20261203-gex45-ocr"},
+ {"run": "spare-route-20261203-gex45", "field": "translation", "written": 25, "skipped": {"refused by the door: runaway": 1, "refused by the door: absorbs-neighbour": 1}, "by": "scripts/batch/cli-translate.mjs read+apply, gemini-4-hydrogen-low through agy, the live row everything-cli-agy (27 pages); the 2 refused pages were read again fresh and refused again, and keep translation_stale (lane spare-route-1409)", "undo": "scripts/maintenance/revert-run.mjs --run-id spare-route-20261203-gex45"}
+]

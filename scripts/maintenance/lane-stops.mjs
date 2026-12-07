@@ -7,7 +7,7 @@
 //   stop      write a STOP and open its ticket — the way a PERSON stops a lane (instead of `touch …/STOP`)
 //   register  give an existing STOP file (written before #7912, or by hand) a ticket and a registry row;
 //             the file is not touched
-//   check     daily: page ntfy sourcelibrary-uptime once per standing STOP; mark removed ones released
+//   check     daily: page the ntfy alarm topic once per standing STOP; mark removed ones released
 //   list      print the registry
 //
 //   node scripts/maintenance/lane-stops.mjs stop --lane=<name> --stop=<path> --reason="…" [--kind=containment|quality|ops]

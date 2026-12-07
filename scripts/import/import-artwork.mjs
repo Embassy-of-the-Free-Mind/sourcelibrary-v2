@@ -23,6 +23,10 @@
 import { MongoClient, ObjectId } from 'mongodb';
 import fs from 'fs';
 import { makeBookDoc } from '../lib/book-docs.mjs';
+import { artworkBirth, insertArtwork } from '../lib/artwork-import.mjs';
+import { commonsCreationDate } from '../lib/artwork-date.mjs';
+
+const SCRIPT = 'scripts/import/import-artwork.mjs';
 
 const MONGODB_URI = process.env.MONGODB_URI;
 if (!MONGODB_URI) { console.error('MONGODB_URI not set'); process.exit(1); }
@@ -102,7 +106,8 @@ async function fetchWikimediaCategory(category) {
       const ext = info.extmetadata || {};
       const objectName = stripHtml(ext.ObjectName?.value || '');
       const artist = stripHtml(ext.Artist?.value || '');
-      const dateStr = stripHtml(ext.DateTimeOriginal?.value || ext.DateTime?.value || '');
+      // Never ext.DateTime (the file's own timestamp) and never a camera date (#1344).
+      const dateStr = commonsCreationDate(ext, stripHtml).published || '';
       const description = stripHtml(ext.ImageDescription?.value || '');
       const licenseShort = ext.LicenseShortName?.value || '';
       const licenseUrl = ext.LicenseUrl?.value || '';
@@ -163,7 +168,8 @@ async function fetchWikimediaFiles(fileTitles) {
       const ext = info.extmetadata || {};
       const objectName = stripHtml(ext.ObjectName?.value || '');
       const artist = stripHtml(ext.Artist?.value || '');
-      const dateStr = stripHtml(ext.DateTimeOriginal?.value || ext.DateTime?.value || '');
+      // Never ext.DateTime (the file's own timestamp) and never a camera date (#1344).
+      const dateStr = commonsCreationDate(ext, stripHtml).published || '';
       const description = stripHtml(ext.ImageDescription?.value || '');
       const licenseShort = ext.LicenseShortName?.value || '';
       const licenseUrl = ext.LicenseUrl?.value || '';
@@ -387,7 +393,16 @@ async function createArtworkDoc(db, artwork, entry) {
     if (yearMatch) year = parseInt(yearMatch[1], 10);
   }
 
-  const bookDoc = makeBookDoc({
+  // Stage A + B (#1362): an artwork is born from its provider record. direct_urls rows are hand-typed metadata with
+  // no provider record, so they are refused here rather than inserted unsourced.
+  const [laneProvider, laneId] = source === 'wikimedia_commons' ? ['commons', artwork.commons_page_title]
+    : source === 'met_openaccess' ? ['met', artwork.met_object_id]
+    : source === 'rijksmuseum' ? ['rijksmuseum', artwork.rijksmuseum_id]
+    : [null, null];
+  if (!laneProvider || !laneId) {
+    return { status: 'skip', reason: `no provider record for a ${source} entry (#1362: artworks need a stage-A source record)` };
+  }
+  const birth = await artworkBirth({ provider: laneProvider, identifier: String(laneId), record: null, fetched_by: SCRIPT, fields: {
     _id: bookId,
     id: bookIdStr,
     slug,
@@ -409,7 +424,6 @@ async function createArtworkDoc(db, artwork, entry) {
     status: 'live',
     hidden: false,
     visible: true,
-    categories: entry.categories || ['visual-art'],
     ...(entry.collections?.length ? { collections: entry.collections } : {}),
     image_source: {
       provider,
@@ -445,9 +459,10 @@ async function createArtworkDoc(db, artwork, entry) {
     normalized_author: normAuthor,
     created_at: new Date(),
     updated_at: new Date(),
-  });
+  } });
+  const bookDoc = makeBookDoc(birth.doc);
 
-  await db.collection('books').insertOne(bookDoc);
+  await insertArtwork(db, bookDoc, birth.sourceDoc);
   return { status: 'ok', id: bookIdStr, title: artwork.title };
 }
 

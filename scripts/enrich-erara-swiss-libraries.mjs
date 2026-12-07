@@ -11,6 +11,7 @@
  *   DRY_RUN=1 node scripts/enrich-erara-swiss-libraries.mjs
  */
 import { MongoClient } from 'mongodb';
+import { fetchMindingErara } from './lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 const DRY_RUN = process.env.DRY_RUN === '1';
 
@@ -70,16 +71,16 @@ async function main() {
   for (let i = 0; i < books.length; i++) {
     const book = books[i];
     try {
-      const resp = await fetch(book.image_source.iiif_manifest, {
+      const resp = await fetchMindingErara(book.image_source.iiif_manifest, {
         signal: AbortSignal.timeout(15000),
         headers: { 'Accept': 'application/json' },
       });
 
-      if (resp.status === 429 || resp.status === 503) {
+      if (resp.status === 503) {   // a 429 is never retried (v3#466)
         // Rate limited — wait 30s and retry once
         console.log(`  [${i}] Rate limited (${resp.status}), waiting 30s...`);
         await new Promise(r => setTimeout(r, 30000));
-        const retry = await fetch(book.image_source.iiif_manifest, {
+        const retry = await fetchMindingErara(book.image_source.iiif_manifest, {
           signal: AbortSignal.timeout(15000),
           headers: { 'Accept': 'application/json' },
         });

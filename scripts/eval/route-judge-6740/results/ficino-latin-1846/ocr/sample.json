@@ -1,0 +1,21 @@
+{
+ "drawn_at": "2026-12-04T00:00:00Z",
+ "n": 29,
+ "_note": "Written for judge.mjs score (router evidence). The draw itself is ../sample.json (draw.mjs).",
+ "cells": {
+  "latin-blank": {
+   "task": "ocr",
+   "lang": "Latin",
+   "frame": {
+    "rule": "#1846 Ficino-circle Latin cell test: visible Latin books matched by shelvesOf() to hermeticism or florentine-neoplatonism (PR #1843 shelves), one scan per work_id, no work with a visible English-readable edition, most-read first; one interior page with no OCR per book; 7 printed before 1500 (all that qualified), 7 printed 1500-1550 (fill), 15 printed 1500-1699; manuscripts excluded",
+    "candidates": 200,
+    "eligible": 29
+   },
+   "routes": ["agy-h4-low", "pero>agy-h4-low"],
+   "served": {
+    "agy-h4-low": "this run's read, written where chosen (run ficino-1846-ocr)",
+    "pero>agy-h4-low": "this run's read, written where chosen (run ficino-1846-ocr)"
+   }
+  }
+ }
+}

@@ -222,6 +222,11 @@ export interface ReaderStrings {
     readingLens: string;
     readingLensOff: string;
     readingLensUnavailable: string;
+    /** Zoom/Scroll switch in the scan header: what the wheel does over the scan (#1336). */
+    wheelZoom: string;
+    wheelScroll: string;
+    wheelZoomHint: string;
+    wheelScrollHint: string;
 
     notes: string;
     showNotes: string;
@@ -334,6 +339,17 @@ export interface ReaderStrings {
     noMatches: string;
     /** The search itself failed (rate limited, offline), as opposed to finding nothing. */
     failed: string;
+    /**
+     * Under an empty result: what is known about the book's text (#990), one per
+     * note of emptySearchNotes(). Counts are plain digits: a grouped number reads
+     * differently in each locale. "Translated" is the English translation, which
+     * is what the search reads in every reader language.
+     */
+    notTranscribed: string;
+    partlyTranscribed: (ocr: number, whole: number) => string;
+    notTranslated: string;
+    partlyTranslated: (translated: number, translatable: number) => string;
+    goToPage: (n: number) => string;
     /** `${total} pages match` / singular */
     pagesMatch: (total: number) => string;
     pageLabel: (n: number) => string;
@@ -439,6 +455,8 @@ export interface ReaderStrings {
     /** Follows qualityBook: the kinds of serious error that check found most often, commonest first (at most two). */
     /** Ends the book line (#7082, a reader asked "how serious really?"): what "serious" means. */
     qualitySeeReview: string;
+    /** The book line when the newest review has findings but its verdict is not `fix` (#1259): the review is named, no page share. */
+    qualityReviewed: (o: { ai: boolean; image: boolean; read: number; date: string }) => string;
     /** The book line when the newest review found no serious error on the pages it read (#7896). */
     qualityChecked: (o: { ai: boolean; image: boolean; read: number; date: string }) => string;
     qualityDetectorLink: string;
@@ -486,6 +504,8 @@ export interface ReaderStrings {
     translationWithheld: string;
     translationWithheldBody: string;
     blankPage: string;
+    /** The image-only view of a page with a scan and no text yet (#1056): one line under the scan header. */
+    scanOnlyNotTranscribed: string;
     /** A non-blank page the pipeline marked "no translatable content" (#5903).
      *  Takes the page type, already labelled. */
     noTextPage: (pageTypeLabel: string) => string;
@@ -687,6 +707,8 @@ export interface ReaderStrings {
     typefaceSerif: string;
     typefaceSans: string;
     lineHeight: string;
+    /** Switch: scrolling one pane scrolls the others with it (#1282). */
+    linkScrolling: string;
   };
 
   /** Reader account/menu panel (library links, account, site language). */
@@ -907,6 +929,10 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       readingLens: 'Reading lens: magnify the spot under the pointer',
       readingLensOff: 'Turn the reading lens off',
       readingLensUnavailable: 'Reading lens (available at 100%)',
+      wheelZoom: 'Zoom',
+      wheelScroll: 'Scroll',
+      wheelZoomHint: 'Scrolling over the scan zooms it. Click to make scrolling move the page instead',
+      wheelScrollHint: 'Scrolling over the scan moves the page. Click to make scrolling zoom instead',
 
       notes: 'Notes',
       showNotes: 'Show inline notes and glosses',
@@ -981,6 +1007,11 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       inputAria: 'Search this book',
       noMatches: 'No matches in this book',
       failed: 'Search is unavailable right now. Try again in a moment.',
+      notTranscribed: 'This book has not been transcribed yet, so its text cannot be searched.',
+      partlyTranscribed: (ocr, whole) => `${ocr} of ${whole} pages are transcribed so far. The search reads only those pages.`,
+      notTranslated: 'This book is transcribed but not yet translated. The search reads the original text, so try a word in the language of the book.',
+      partlyTranslated: (translated, translatable) => `${translated} of ${translatable} pages are translated into English so far. On the other pages the search reads only the original text.`,
+      goToPage: (n) => `Go to page ${n}`,
       pagesMatch: (total) => `${total} ${total === 1 ? 'page matches' : 'pages match'}`,
       pageLabel: (n) => `Page ${n}`,
     },
@@ -1043,8 +1074,8 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       transcriptChipCorpus: (shortName) => `Corpus: ${shortName}`,
       transcriptChipTextSource: (shortName, license) => `Text: ${shortName}, ${license}`,
       textSourceTranscript: (name, license, version) => `Text: ${name}${version ? ` (${version})` : ''}, ${license}`,
-      machineDraftNotice: 'AI translation, not yet reviewed by a scholar.',
-      machineDraftNoticeDated: (month) => `AI translation, ${month}, not yet reviewed by a scholar.`,
+      machineDraftNotice: 'Translated by Source Library.',
+      machineDraftNoticeDated: (month) => `Translated ${month} by Source Library.`,
       producedMonth: (date) => `${['January','February','March','April','May','June','July','August','September','October','November','December'][date.getUTCMonth()]} ${date.getUTCFullYear()}`,
       producedLabel: (label, month) => `${label}, ${month}`,
       missingPages: (first, last) => (last ? `Pages ${first}–${last} are missing from this scan.` : `Page ${first} is missing from this scan.`),
@@ -1072,12 +1103,13 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
         `${ai ? 'An AI reviewer' : 'A reviewer'} reading this page ${image ? 'against the scan' : 'as text, without the scan,'} found that ${findings} (${date}).`,
       qualityPageDetector: (date) => `Flagged by an automated check, not yet read by a person (${date}).`,
       qualityBook: ({ ai, image, read, serious, date }) => {
-        const start = `A check by ${ai ? 'an AI reviewer' : 'a reviewer'} read ${read} ${read === 1 ? 'page' : 'pages'} of this book${image ? (read === 1 ? ' against the scan' : ' against the scans') : ''} on ${date}`;
+        const start = `${ai ? 'An AI reviewer' : 'A reviewer'} read ${read} ${read === 1 ? 'page' : 'pages'} of this book${image ? (read === 1 ? ' against the scan' : ' against the scans') : ''} on ${date}`;
         if (serious === null) return `${start} and found serious errors.`;
         if (read === 1) return `${start} and found serious errors on it.`;
         return `${start} and found serious errors on ${serious} of them${read > serious ? (read - serious === 1 ? '; the other page had none' : `; the other ${read - serious} had none`) : ''}.`;
       },
       qualitySeeReview: 'See the review',
+      qualityReviewed: ({ ai, image, read, date }) => `${ai ? 'An AI reviewer' : 'A reviewer'} read ${read} ${read === 1 ? 'page' : 'pages'} of this book${image ? (read === 1 ? ' against the scan' : ' against the scans') : ''} on ${date}.`,
       qualityChecked: ({ ai, image, read, date }) => `${ai ? 'An AI reviewer' : 'A reviewer'} checked ${read} ${read === 1 ? 'page' : 'pages'} of this book${image ? (read === 1 ? ' against the scan' : ' against the scans') : ''} on ${date} and found no serious errors.`,
       qualityDetectorLink: 'What the check looks for',
       licenceLink: 'licence',
@@ -1098,13 +1130,14 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       email: 'Email',
     },
     paneEmpty: {
-      notTranscribed: 'Not transcribed yet',
+      notTranscribed: 'Not yet transcribed',
       notTranscribedBody: 'The scan is here and free to read, but this page has no transcription yet, so there is nothing to translate from.',
       notReliablyLegible: 'Not reliably legible',
       notReliablyLegibleBody: 'We attempted to transcribe this page but could not produce a reading we trust, so we are not showing one. The scan beside this is the authoritative source.',
       translationWithheld: 'Translation withdrawn',
       translationWithheldBody: 'This page has just been re-transcribed, and the English we had was made from the older, less accurate reading. We have taken it down rather than leave a translation of text that is no longer here. A new one will follow.',
       blankPage: 'Blank page.',
+      scanOnlyNotTranscribed: 'Not yet transcribed. Only the scan of this page is available.',
       noTextPage: (pageTypeLabel: string) => `${pageTypeLabel} page. No text to translate.`,
       readyToTranslate: 'Ready to translate',
       readyToTranslateBody: 'OCR is complete for this page. It has not been translated into English yet.',
@@ -1236,6 +1269,7 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       typefaceSerif: 'Serif',
       typefaceSans: 'Sans',
       lineHeight: 'Line height',
+      linkScrolling: 'Link scrolling',
     },
     accountMenu: {
       library: 'Library',
@@ -1415,6 +1449,10 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       readingLens: 'Lupa de lectura: amplía la zona bajo el puntero',
       readingLensOff: 'Desactivar la lupa de lectura',
       readingLensUnavailable: 'Lupa de lectura (disponible al 100%)',
+      wheelZoom: 'Zoom',
+      wheelScroll: 'Desplazar',
+      wheelZoomHint: 'Desplazarse sobre la imagen la amplía. Pulse para que el desplazamiento mueva la página',
+      wheelScrollHint: 'Desplazarse sobre la imagen mueve la página. Pulse para que el desplazamiento la amplíe',
 
       notes: 'Notas',
       showNotes: 'Mostrar notas y glosas en el texto',
@@ -1494,6 +1532,11 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       inputAria: 'Buscar en este libro',
       noMatches: 'Sin resultados en este libro',
       failed: 'La búsqueda no está disponible ahora mismo. Inténtalo de nuevo en un momento.',
+      notTranscribed: 'Este libro aún no está transcrito, así que no se puede buscar en su texto.',
+      partlyTranscribed: (ocr, whole) => `Por ahora están transcritas ${ocr} de ${whole} páginas. La búsqueda solo lee esas páginas.`,
+      notTranslated: 'Este libro está transcrito, pero aún no traducido. La búsqueda lee el texto original: prueba con una palabra en la lengua del libro.',
+      partlyTranslated: (translated, translatable) => `Por ahora están traducidas al inglés ${translated} de ${translatable} páginas. En las demás, la búsqueda solo lee el texto original.`,
+      goToPage: (n) => `Ir a la página ${n}`,
       pagesMatch: (total) => `${total} ${total === 1 ? 'página coincide' : 'páginas coinciden'}`,
       pageLabel: (n) => `Página ${n}`,
     },
@@ -1556,8 +1599,8 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       transcriptChipCorpus: (shortName) => `Corpus: ${shortName}`,
       transcriptChipTextSource: (shortName, license) => `Texto: ${shortName}, ${license === 'public domain' ? 'dominio público' : license}`,
       textSourceTranscript: (name, license, version) => `Texto: ${name}${version ? ` (${version})` : ''}, ${license === 'public domain' ? 'dominio público' : license}`,
-      machineDraftNotice: 'Traducción por IA, aún no revisada por un especialista.',
-      machineDraftNoticeDated: (month) => `Traducción por IA, ${month}, aún no revisada por un especialista.`,
+      machineDraftNotice: 'Traducido por Source Library.',
+      machineDraftNoticeDated: (month) => `Traducido en ${month} por Source Library.`,
       producedMonth: (date) => `${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][date.getUTCMonth()]} de ${date.getUTCFullYear()}`,
       producedLabel: (label, month) => `${label}, ${month}`,
       missingPages: (first, last) => (last ? `Faltan en este escaneo las páginas ${first}–${last}.` : `Falta en este escaneo la página ${first}.`),
@@ -1585,12 +1628,13 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
         `${ai ? 'Un revisor de IA' : 'Un revisor'}, al leer esta página ${image ? 'junto a la imagen' : 'solo como texto, sin la imagen'}, encontró que ${findings} (${date}).`,
       qualityPageDetector: (date) => `Señalada por una comprobación automática; aún no la ha leído una persona (${date}).`,
       qualityBook: ({ ai, image, read, serious, date }) => {
-        const start = `Una revisión hecha por ${ai ? 'un revisor de IA' : 'un revisor'} leyó ${read} ${read === 1 ? 'página' : 'páginas'} de este libro${image ? (read === 1 ? ' junto a la imagen' : ' junto a las imágenes') : ''} el ${date}`;
+        const start = `${ai ? 'Un revisor de IA' : 'Un revisor'} leyó ${read} ${read === 1 ? 'página' : 'páginas'} de este libro${image ? (read === 1 ? ' junto a la imagen' : ' junto a las imágenes') : ''} el ${date}`;
         if (serious === null) return `${start} y encontró errores graves.`;
         if (read === 1) return `${start} y encontró errores graves en ella.`;
         return `${start} y encontró errores graves en ${serious} de ellas${read > serious ? (read - serious === 1 ? '; la otra no tenía ninguno' : `; las otras ${read - serious} no tenían ninguno`) : ''}.`;
       },
       qualitySeeReview: 'Ver la revisión',
+      qualityReviewed: ({ ai, image, read, date }) => `${ai ? 'Un revisor de IA' : 'Un revisor'} leyó ${read} ${read === 1 ? 'página' : 'páginas'} de este libro${image ? (read === 1 ? ' junto a la imagen' : ' junto a las imágenes') : ''} el ${date}.`,
       qualityChecked: ({ ai, image, read, date }) => `${ai ? 'Un revisor de IA' : 'Un revisor'} revisó ${read} ${read === 1 ? 'página' : 'páginas'} de este libro${image ? (read === 1 ? ' junto a la imagen' : ' junto a las imágenes') : ''} el ${date} y no encontró errores graves.`,
       qualityDetectorLink: 'Qué busca la comprobación',
       licenceLink: 'licencia',
@@ -1618,6 +1662,7 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       translationWithheld: 'Traducción retirada',
       translationWithheldBody: 'Acabamos de volver a transcribir esta página, y la traducción al inglés que teníamos se hizo a partir de la lectura anterior, menos exacta. La hemos retirado en lugar de dejar una traducción de un texto que ya no está aquí. Pronto habrá una nueva.',
       blankPage: 'Página en blanco.',
+      scanOnlyNotTranscribed: 'Aún sin transcribir. De esta página solo está disponible la imagen escaneada.',
       noTextPage: (pageTypeLabel: string) => `Página de ${pageTypeLabel.toLowerCase()}. No hay texto que traducir.`,
       readyToTranslate: 'Lista para traducir',
       readyToTranslateBody: 'La transcripción de esta página está completa. Todavía no se ha traducido al inglés.',
@@ -1775,6 +1820,7 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       typefaceSerif: 'Con remates',
       typefaceSans: 'De palo seco',
       lineHeight: 'Interlineado',
+      linkScrolling: 'Desplazamiento enlazado',
     },
     accountMenu: {
       library: 'Biblioteca',
@@ -1958,6 +2004,10 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       readingLens: 'Vitrum legendi: locum sub indice auge',
       readingLensOff: 'Vitrum legendi tolle',
       readingLensUnavailable: 'Vitrum legendi (in magnitudine 100% praesto)',
+      wheelZoom: 'Auge',
+      wheelScroll: 'Move',
+      wheelZoomHint: 'Rota super imaginem eam auget. Preme ut rota paginam moveat',
+      wheelScrollHint: 'Rota super imaginem paginam movet. Preme ut rota eam augeat',
 
       notes: 'Notae',
       showNotes: 'Notas et glossas in textu ostende',
@@ -2032,6 +2082,11 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       inputAria: 'In hoc libro quaere',
       noMatches: 'Nihil in hoc libro repertum',
       failed: 'Quaerere nunc non licet. Paulo post iterum tempta.',
+      notTranscribed: 'Hic liber nondum transcriptus est; in textu igitur quaeri non potest.',
+      partlyTranscribed: (ocr, whole) => `Paginae ${ocr} ex ${whole} adhuc transcriptae sunt. In his solis quaeritur.`,
+      notTranslated: 'Hic liber transcriptus est, nondum versus. In textu ipso quaeritur: verbum lingua libri tempta.',
+      partlyTranslated: (translated, translatable) => `Paginae ${translated} ex ${translatable} adhuc in Anglicum versae sunt. In ceteris in textu ipso tantum quaeritur.`,
+      goToPage: (n) => `Ad paginam ${n}`,
       pagesMatch: (total) => `${total} ${total === 1 ? 'pagina congruit' : 'paginae congruunt'}`,
       pageLabel: (n) => `Pagina ${n}`,
     },
@@ -2094,8 +2149,8 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       transcriptChipCorpus: (shortName) => `Corpus: ${shortName}`,
       transcriptChipTextSource: (shortName, license) => `Textus: ${shortName}, ${license}`,
       textSourceTranscript: (name, license, version) => `Textus: ${name}${version ? ` (${version})` : ''}, ${license}`,
-      machineDraftNotice: 'Conversio intellegentiae artificialis, a docto nondum recensita.',
-      machineDraftNoticeDated: (month) => `Conversio intellegentiae artificialis, ${month}, a docto nondum recensita.`,
+      machineDraftNotice: 'A Source Library conversum.',
+      machineDraftNoticeDated: (month) => `A Source Library conversum, ${month}.`,
       producedMonth: (date) => `mense ${['Ianuario','Februario','Martio','Aprili','Maio','Iunio','Iulio','Augusto','Septembri','Octobri','Novembri','Decembri'][date.getUTCMonth()]} ${date.getUTCFullYear()}`,
       producedLabel: (label, month) => `${label}, ${month}`,
       missingPages: (first, last) => (last ? `Paginae ${first}–${last} in hac imagine desunt.` : `Pagina ${first} in hac imagine deest.`),
@@ -2131,6 +2186,7 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
         return `${start} et menda gravia in ${serious} earum invenit${read > serious ? (read - serious === 1 ? '; reliqua nullum habet' : `; reliquae ${read - serious} nulla habent`) : ''}.`;
       },
       qualitySeeReview: 'Recensionem vide',
+      qualityReviewed: ({ ai, image, read, date }) => `${ai ? 'Recensor artificialis' : 'Recensor'} ${read} ${read === 1 ? 'paginam' : 'paginas'} huius libri ${image ? (read === 1 ? 'cum imagine collatam ' : 'cum imaginibus collatas ') : ''}legit (${date}).`,
       qualityChecked: ({ ai, image, read, date }) => `${ai ? 'Recensor artificialis' : 'Recensor'} ${read} ${read === 1 ? 'paginam' : 'paginas'} huius libri ${image ? (read === 1 ? 'cum imagine collatam ' : 'cum imaginibus collatas ') : ''}legit (${date}) nec menda gravia invenit.`,
       qualityDetectorLink: 'Quid probatio quaerat',
       licenceLink: 'licentia',
@@ -2158,6 +2214,7 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       translationWithheld: 'Conversio retracta',
       translationWithheldBody: 'Haec pagina modo denuo transcripta est, et conversio Anglica quam habebamus ex lectione priore, minus accurata, facta erat. Eam sustulimus, ne conversio textus qui iam non adest relinqueretur. Nova sequetur.',
       blankPage: 'Pagina vacua.',
+      scanOnlyNotTranscribed: 'Nondum transcripta. Huius paginae sola imago praesto est.',
       noTextPage: (pageTypeLabel: string) => `Pagina: ${pageTypeLabel}. Nihil vertendum.`,
       readyToTranslate: 'Ad convertendum parata',
       readyToTranslateBody: 'Haec pagina iam machina lecta est. Anglice nondum conversa est.',
@@ -2297,6 +2354,7 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       typefaceSerif: 'Serif',
       typefaceSans: 'Sans',
       lineHeight: 'Intervallum versuum',
+      linkScrolling: 'Paginae simul volvuntur',
     },
     accountMenu: {
       library: 'Bibliotheca',
@@ -2479,6 +2537,10 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       readingLens: 'Leesloep: vergroot de plek onder de aanwijzer',
       readingLensOff: 'Leesloep uitzetten',
       readingLensUnavailable: 'Leesloep (beschikbaar op 100%)',
+      wheelZoom: 'Zoomen',
+      wheelScroll: 'Scrollen',
+      wheelZoomHint: 'Scrollen op de scan zoomt in en uit. Klik om met scrollen de pagina te verschuiven',
+      wheelScrollHint: 'Scrollen op de scan verschuift de pagina. Klik om met scrollen te zoomen',
 
       notes: 'Noten',
       showNotes: 'Noten en verklaringen in de tekst tonen',
@@ -2553,6 +2615,11 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       inputAria: 'Zoeken in dit boek',
       noMatches: 'Niets gevonden in dit boek',
       failed: 'Zoeken is nu niet beschikbaar. Probeer het zo nog eens.',
+      notTranscribed: 'Dit boek is nog niet getranscribeerd, dus de tekst kan niet worden doorzocht.',
+      partlyTranscribed: (ocr, whole) => `Tot nu toe zijn ${ocr} van de ${whole} pagina’s getranscribeerd. Alleen die pagina’s worden doorzocht.`,
+      notTranslated: 'Dit boek is getranscribeerd, maar nog niet vertaald. Er wordt in de oorspronkelijke tekst gezocht: probeer een woord in de taal van het boek.',
+      partlyTranslated: (translated, translatable) => `Tot nu toe zijn ${translated} van de ${translatable} pagina’s in het Engels vertaald. Op de andere pagina’s wordt alleen in de oorspronkelijke tekst gezocht.`,
+      goToPage: (n) => `Ga naar pagina ${n}`,
       pagesMatch: (total) => `${total} ${total === 1 ? 'pagina gevonden' : 'pagina’s gevonden'}`,
       pageLabel: (n) => `Pagina ${n}`,
     },
@@ -2615,8 +2682,8 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       transcriptChipCorpus: (shortName) => `Corpus: ${shortName}`,
       transcriptChipTextSource: (shortName, license) => `Tekst: ${shortName}, ${license}`,
       textSourceTranscript: (name, license, version) => `Tekst: ${name}${version ? ` (${version})` : ''}, ${license}`,
-      machineDraftNotice: 'AI-vertaling, nog niet door een wetenschapper nagekeken.',
-      machineDraftNoticeDated: (month) => `AI-vertaling, ${month}, nog niet door een wetenschapper nagekeken.`,
+      machineDraftNotice: 'Vertaald door Source Library.',
+      machineDraftNoticeDated: (month) => `Vertaald in ${month} door Source Library.`,
       producedMonth: (date) => `${['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'][date.getUTCMonth()]} ${date.getUTCFullYear()}`,
       producedLabel: (label, month) => `${label}, ${month}`,
       missingPages: (first, last) => (last ? `Pagina's ${first}–${last} ontbreken in deze scan.` : `Pagina ${first} ontbreekt in deze scan.`),
@@ -2651,6 +2718,7 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
         return `${start} en vond ernstige fouten op ${serious} daarvan${read > serious ? (read - serious === 1 ? '; de andere had er geen' : `; de andere ${read - serious} hadden er geen`) : ''}.`;
       },
       qualitySeeReview: 'Bekijk de beoordeling',
+      qualityReviewed: ({ ai, image, read, date }) => `Bij een controle op ${date} las ${ai ? 'een AI-beoordelaar' : 'een beoordelaar'} ${read} ${read === 1 ? 'pagina' : 'pagina’s'} van dit boek${image ? (read === 1 ? ' naast de scan' : ' naast de scans') : ''}.`,
       qualityChecked: ({ ai, image, read, date }) => `Bij een controle op ${date} las ${ai ? 'een AI-beoordelaar' : 'een beoordelaar'} ${read} ${read === 1 ? 'pagina' : 'pagina’s'} van dit boek${image ? (read === 1 ? ' naast de scan' : ' naast de scans') : ''} en vond geen ernstige fouten.`,
       qualityDetectorLink: 'Waar de controle op let',
       licenceLink: 'licentie',
@@ -2678,6 +2746,7 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       translationWithheld: 'Vertaling ingetrokken',
       translationWithheldBody: 'Deze pagina is net opnieuw getranscribeerd, en het Engels dat we hadden was gemaakt op basis van de oudere, minder nauwkeurige lezing. We hebben het weggehaald in plaats van een vertaling te laten staan van tekst die er niet meer is. Er komt een nieuwe.',
       blankPage: 'Lege pagina.',
+      scanOnlyNotTranscribed: 'Nog niet getranscribeerd. Van deze pagina is alleen de scan beschikbaar.',
       noTextPage: (pageTypeLabel: string) => `Pagina: ${pageTypeLabel}. Geen tekst om te vertalen.`,
       readyToTranslate: 'Klaar om te vertalen',
       readyToTranslateBody: 'De OCR van deze pagina is klaar. Ze is nog niet in het Engels vertaald.',
@@ -2810,6 +2879,7 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       typefaceSerif: 'Schreef',
       typefaceSans: 'Schreefloos',
       lineHeight: 'Regelafstand',
+      linkScrolling: 'Gekoppeld scrollen',
     },
     accountMenu: {
       library: 'Bibliotheek',
@@ -2995,6 +3065,10 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       readingLens: '阅读放大镜：放大指针下的位置',
       readingLensOff: '关闭阅读放大镜',
       readingLensUnavailable: '阅读放大镜（在 100% 时可用）',
+      wheelZoom: '缩放',
+      wheelScroll: '滚动',
+      wheelZoomHint: '在扫描图上滚动即缩放。点击改为滚动移动页面',
+      wheelScrollHint: '在扫描图上滚动即移动页面。点击改为滚动缩放',
 
       notes: '注释',
       showNotes: '显示行内注释和释义',
@@ -3069,6 +3143,11 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       inputAria: '在本书中搜索',
       noMatches: '本书中没有匹配结果',
       failed: '搜索暂时不可用，请稍后再试。',
+      notTranscribed: '本书尚未转录，因此无法搜索其文字。',
+      partlyTranscribed: (ocr, whole) => `目前已转录 ${ocr} / ${whole} 页，搜索只读取这些页。`,
+      notTranslated: '本书已转录，但尚未翻译。搜索读取的是原文，请试用本书语言中的词语。',
+      partlyTranslated: (translated, translatable) => `目前已有 ${translated} / ${translatable} 页译成英文，其余页面只搜索原文。`,
+      goToPage: (n) => `前往第 ${n} 页`,
       pagesMatch: (total) => `${total} 页匹配`,
       pageLabel: (n) => `第 ${n} 页`,
     },
@@ -3131,8 +3210,8 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       transcriptChipCorpus: (shortName) => `语料库：${shortName}`,
       transcriptChipTextSource: (shortName, license) => `文本：${shortName}，${license}`,
       textSourceTranscript: (name, license, version) => `文本：${name}${version ? `（${version}）` : ''}，${license}`,
-      machineDraftNotice: 'AI 译文，尚未经学者审校。',
-      machineDraftNoticeDated: (month) => `AI 译文（${month}），尚未经学者审校。`,
+      machineDraftNotice: 'Source Library 翻译。',
+      machineDraftNoticeDated: (month) => `Source Library 翻译（${month}）。`,
       producedMonth: (date) => `${date.getUTCFullYear()}年${date.getUTCMonth() + 1}月`,
       producedLabel: (label, month) => `${label}（${month}）`,
       missingPages: (first, last) => (last ? `本扫描件缺第 ${first}–${last} 页。` : `本扫描件缺第 ${first} 页。`),
@@ -3166,6 +3245,7 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
         return `${start}，发现其中 ${serious} 页有严重错误${read > serious ? `，其余 ${read - serious} 页没有` : ''}。`;
       },
       qualitySeeReview: '查看审校记录',
+      qualityReviewed: ({ ai, image, read, date }) => `${ai ? 'AI 审校员' : '审校员'}于 ${date} ${image ? '对照扫描图' : ''}审读了本书 ${read} 页。`,
       qualityChecked: ({ ai, image, read, date }) => `${ai ? 'AI 审校员' : '审校员'}于 ${date} ${image ? '对照扫描图' : ''}审读了本书 ${read} 页，未发现严重错误。`,
       qualityDetectorLink: '这项检查查什么',
       licenceLink: '许可',
@@ -3193,6 +3273,7 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       translationWithheld: '译文已撤下',
       translationWithheldBody: '本页刚刚重新转录，而原有的英文是根据较早、较不准确的读法译出的。我们把它撤了下来，以免留下一份所译文字已不存在的译文。新的译文随后会补上。',
       blankPage: '空白页。',
+      scanOnlyNotTranscribed: '尚未转录。此页目前只有扫描图像。',
       noTextPage: (pageTypeLabel: string) => `本页类型：${pageTypeLabel}。无可翻译的文字。`,
       readyToTranslate: '可以翻译',
       readyToTranslateBody: '本页已完成 OCR，尚未译成英文。',
@@ -3325,6 +3406,7 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       typefaceSerif: '衬线',
       typefaceSans: '无衬线',
       lineHeight: '行距',
+      linkScrolling: '联动滚动',
     },
     accountMenu: {
       library: '图书馆',

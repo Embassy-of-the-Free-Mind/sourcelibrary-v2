@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import HighlightedText from '@/components/search/HighlightedText';
 import { tenantBookUrl } from '@/lib/slugify';
+import BookSearchEmptyNote from '@/components/search/BookSearchEmptyNote';
+import type { BookTextState } from '@/lib/book-search-empty';
 
 interface SearchMatch {
   field: 'ocr' | 'translation';
@@ -25,6 +27,10 @@ interface SearchResponse {
   ocrPages: number;
   translationPages: number;
   results: SearchResult[];
+  /** No page prints the words; any `results` are drift by meaning and are not shown (#1034). */
+  absent?: boolean;
+  /** Sent only when absent: how much of the book has text (#990). */
+  text_state?: BookTextState;
 }
 
 type FieldFilter = 'all' | 'ocr' | 'translation';
@@ -48,25 +54,39 @@ export default function BookSearchResults({ bookId, bookTitle, backUrl, initialQ
   const [ocrPages, setOcrPages] = useState(0);
   const [translationPages, setTranslationPages] = useState(0);
   const [fieldFilter, setFieldFilter] = useState<FieldFilter>('all');
+  // The words the last answer was for, and what the book's text state was. The empty result
+  // quotes these; it used to quote the address bar's first query for every later search.
+  const [answered, setAnswered] = useState<{ query: string; textState: BookTextState | null } | null>(null);
+  const [failed, setFailed] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const doSearch = useCallback(async (searchQuery: string) => {
     if (!searchQuery.trim()) return;
     setIsSearching(true);
     setHasSearched(true);
+    setFailed(false);
     try {
       const response = await fetch(
         `/api/books/${bookId}/search?q=${encodeURIComponent(searchQuery.trim())}`
       );
       if (response.ok) {
         const data: SearchResponse = await response.json();
-        setResults(data.results);
-        setTotalResults(data.total);
+        // `absent`: no page prints the words and the pages sent are only the nearest by
+        // meaning, under the drift line. To a reader that is an empty result (#1034).
+        setResults(data.absent ? [] : data.results);
+        setTotalResults(data.absent ? 0 : data.total);
         setOcrPages(data.ocrPages);
         setTranslationPages(data.translationPages);
+        setAnswered({ query: data.query, textState: data.text_state ?? null });
+      } else {
+        // Rate limited or down. An empty list here read as "No results".
+        setResults([]);
+        setFailed(true);
       }
     } catch (error) {
       console.error('Search error:', error);
+      setResults([]);
+      setFailed(true);
     } finally {
       setIsSearching(false);
     }
@@ -192,10 +212,17 @@ export default function BookSearchResults({ bookId, bookTitle, backUrl, initialQ
           <Loader2 className="w-6 h-6 animate-spin mx-auto mb-3" />
           Searching...
         </div>
-      ) : hasSearched && results.length === 0 ? (
-        <div className="py-16 text-center text-stone-500">
-          No results for &ldquo;{initialQuery || query}&rdquo;
+      ) : failed ? (
+        <div className="py-16 text-center text-stone-500" role="status">
+          The search did not finish. Please try again in a moment.
         </div>
+      ) : hasSearched && results.length === 0 ? (
+        <BookSearchEmptyNote
+          bookId={bookId}
+          query={answered?.query ?? query.trim()}
+          textState={answered?.textState}
+          className="py-16"
+        />
       ) : (
         <div className="space-y-3">
           {filteredResults.map((result) => (

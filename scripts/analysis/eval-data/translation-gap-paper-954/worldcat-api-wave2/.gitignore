@@ -1,0 +1,3 @@
+# The unpacked fetch (17 MB and 18 MB). The .gz copies are committed; `gunzip -k` them to work.
+/queries.jsonl
+/search.jsonl

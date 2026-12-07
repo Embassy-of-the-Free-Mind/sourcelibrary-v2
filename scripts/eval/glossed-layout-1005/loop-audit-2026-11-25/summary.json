@@ -1,0 +1,1354 @@
+{
+ "bands": {
+  "loop": 22141,
+  "partial": 1564,
+  "below_reps": 256
+ },
+ "loop_pages": 22141,
+ "loop_books": 1779,
+ "en_pages": 206,
+ "en_books": 136,
+ "models": {
+  "gemini-3.1-flash-lite": 1487,
+  "gemini-3-flash-preview": 3005,
+  "claude-opus-5-5": 1,
+  "gemini-3.1-flash-lite-preview": 17624,
+  "gemini-2.5-flash": 22,
+  "lightonai/LightOnOCR-3-1B": 2
+ },
+ "books_scanned": 53991,
+ "run": "2026-11-25, scripts/audit/ocr-loop-corpus.mjs on Atlas, 32 chunks, band=loop (loopVerdict share>=0.5)",
+ "enBooks": [
+  {
+   "id": "69dbc9ca1040d1d5e20a6c60",
+   "title": "Speculum judiciale. With the additions of Johannes Andreae and Baldus ",
+   "loops": 25,
+   "en": 9,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 25
+   }
+  },
+  {
+   "id": "69dbc8601040d1d5e2098bb7",
+   "title": "Canon medicinae [Latin] (Lib. I-V) (Tr: Gerardus Cremonensis). Ed: Pet",
+   "loops": 121,
+   "en": 9,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 121
+   }
+  },
+  {
+   "id": "69c7978d6a0f3d112fafa0cf",
+   "title": "[Greek: Kata haireseon oudoekonta ... Panarion Contra octoginta haeres",
+   "loops": 226,
+   "en": 5,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 226
+   }
+  },
+  {
+   "id": "69d66beb4da4f8dce52f2434",
+   "title": "Treatise on Alchemy (Armenian, 1680)",
+   "loops": 118,
+   "en": 5,
+   "models": {
+    "gemini-3-flash-preview": 118
+   }
+  },
+  {
+   "id": "69dbc9cd1040d1d5e20a6e64",
+   "title": "Speculum judiciale. With the additions of Johannes Andreae and Baldus ",
+   "loops": 19,
+   "en": 4,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 19
+   }
+  },
+  {
+   "id": "69dbccd80f8c5edf20f4eb5b",
+   "title": "Speculum morale",
+   "loops": 11,
+   "en": 4,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 11
+   }
+  },
+  {
+   "id": "6993897b0f04c37dcfa614b9",
+   "title": "Aeschylus and Sophocles, Tragedies (Medicean MS)",
+   "loops": 3,
+   "en": 3,
+   "models": {
+    "gemini-3.1-flash-lite": 3
+   }
+  },
+  {
+   "id": "69b51ed4cf111105c42a46f7",
+   "title": "Alphabetarius (Abstinentia - Zelus). Fol. 89 De B. Maria. Fol. 96 Quad",
+   "loops": 19,
+   "en": 3,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 19
+   }
+  },
+  {
+   "id": "69dbcc200f8c5edf20f46057",
+   "title": "Super secundo libro Sententiarum Petri Lombardi. Ed: Cornelius Sambucu",
+   "loops": 12,
+   "en": 3,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 12
+   }
+  },
+  {
+   "id": "69c1bb688522835be845f7d9",
+   "title": "Kitāb al-lamḥa",
+   "loops": 17,
+   "en": 3,
+   "models": {
+    "gemini-3-flash-preview": 17
+   }
+  },
+  {
+   "id": "69c1baee8522835be845b7b6",
+   "title": "Festival prayer book",
+   "loops": 9,
+   "en": 3,
+   "models": {
+    "gemini-3-flash-preview": 2,
+    "gemini-3.1-flash-lite-preview": 7
+   }
+  },
+  {
+   "id": "69c7b45e25ec2ba5ccd7f5be",
+   "title": "[Hebrew: Sefer shiv'im tikunei ha-zohar]",
+   "loops": 315,
+   "en": 3,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 301,
+    "gemini-3.1-flash-lite": 14
+   }
+  },
+  {
+   "id": "69dbc97a1040d1d5e20a3681",
+   "title": "Tusculanae disputationes",
+   "loops": 15,
+   "en": 3,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 15
+   }
+  },
+  {
+   "id": "69b4c06386a5921d5bc4362d",
+   "title": "Theonis Smyrnaei de mathematicis utilibus ad Platonis lectionem",
+   "loops": 33,
+   "en": 3,
+   "models": {
+    "gemini-3-flash-preview": 3,
+    "gemini-3.1-flash-lite-preview": 30
+   }
+  },
+  {
+   "id": "69dbccd20f8c5edf20f4e011",
+   "title": "Speculum historiale",
+   "loops": 40,
+   "en": 3,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 40
+   }
+  },
+  {
+   "id": "69c7ff506c6f3cc53c843b2c",
+   "title": "[Greek: Panoplia dogmatike]",
+   "loops": 9,
+   "en": 3,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 9
+   }
+  },
+  {
+   "id": "69e8b1a22ff2a8dc09e764f9",
+   "title": "Γεωγραφικά (Geographica)",
+   "loops": 6,
+   "en": 2,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 6
+   }
+  },
+  {
+   "id": "69d5ad004dc55b8478dde8b5",
+   "title": "Torah Mikraot Gedolot",
+   "loops": 1360,
+   "en": 2,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 1360
+   }
+  },
+  {
+   "id": "69906e648a353648e1ecf7df",
+   "title": "Astronomy and Astrology: Oxford Scientific Compendium",
+   "loops": 60,
+   "en": 2,
+   "models": {
+    "gemini-3-flash-preview": 10,
+    "gemini-3.1-flash-lite-preview": 50
+   }
+  },
+  {
+   "id": "6993895dce15387065946a95",
+   "title": "Strategicon; De velitatione bellica; Apparatus bellicus",
+   "loops": 3,
+   "en": 2,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 3
+   }
+  },
+  {
+   "id": "69c64545b463eebe7caaca49",
+   "title": "Volkomene Nederlandsche concordantie",
+   "loops": 164,
+   "en": 2,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 164
+   }
+  },
+  {
+   "id": "69bd9581d9007d72ade0c407",
+   "title": "Der Bundehesh",
+   "loops": 30,
+   "en": 2,
+   "models": {
+    "gemini-3-flash-preview": 30
+   }
+  },
+  {
+   "id": "69f3296eaeeee0fa38c658ea",
+   "title": "Sinjong Hwangjye kuchʻyŏp mundap",
+   "loops": 5,
+   "en": 2,
+   "models": {
+    "gemini-3.1-flash-lite": 5
+   }
+  },
+  {
+   "id": "69dbc8b91040d1d5e209beca",
+   "title": "De consolatione philosophiae. Comm: Pseudo- Thomas Aquinas. Add: Compe",
+   "loops": 7,
+   "en": 2,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 7
+   }
+  },
+  {
+   "id": "69dbcbc81040d1d5e20bac9c",
+   "title": "Epistolae ad Lucilium",
+   "loops": 3,
+   "en": 2,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 3
+   }
+  },
+  {
+   "id": "69c1bae38522835be845b324",
+   "title": "Karaite Bible in Karaim translation",
+   "loops": 44,
+   "en": 2,
+   "models": {
+    "gemini-3-flash-preview": 29,
+    "gemini-3.1-flash-lite-preview": 15
+   }
+  },
+  {
+   "id": "69938985ce1538706594752c",
+   "title": "Plato, Opera Omnia",
+   "loops": 160,
+   "en": 2,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 160
+   }
+  },
+  {
+   "id": "69bfcf293047130b1c3beced",
+   "title": "Bodleian Library MS. Auct. E. 1. 6",
+   "loops": 3,
+   "en": 2,
+   "models": {
+    "gemini-3-flash-preview": 3
+   }
+  },
+  {
+   "id": "69dbc8bc1040d1d5e209c12f",
+   "title": "De consolatione philosophiae (with commentary ascribed in the text to ",
+   "loops": 3,
+   "en": 2,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 3
+   }
+  },
+  {
+   "id": "6993881874305116d72cf0ab",
+   "title": "Ptolemy, Almagest (Syntaxis Mathematica)",
+   "loops": 131,
+   "en": 2,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 131
+   }
+  },
+  {
+   "id": "69ef2f3455d5fee247f6c924",
+   "title": "Canon Medicinae (Liber Canonis)",
+   "loops": 17,
+   "en": 2,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 17
+   }
+  },
+  {
+   "id": "69d66bdb4da4f8dce52f2047",
+   "title": "Thomas Aquinas, De Sacramentis Ecclesiae (Armenian, 1415)",
+   "loops": 200,
+   "en": 2,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 200
+   }
+  },
+  {
+   "id": "69dbcc260f8c5edf20f46951",
+   "title": "Super quarto libro Sententiarum Petri Lombardi",
+   "loops": 28,
+   "en": 2,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 28
+   }
+  },
+  {
+   "id": "699382f184cf5845c644befb",
+   "title": "Aristotle, Ethical Works (MS)",
+   "loops": 42,
+   "en": 2,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 42
+   }
+  },
+  {
+   "id": "69b3f736a107e55a0ee1c0b0",
+   "title": "Kniha dokonalého vmění Chymického: Czech Alchemical Collection (VCF 3)",
+   "loops": 69,
+   "en": 2,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 51,
+    "gemini-3-flash-preview": 18
+   }
+  },
+  {
+   "id": "69c7f5406c6f3cc53c841b77",
+   "title": "[Greek] Omnia quae extant opera",
+   "loops": 132,
+   "en": 2,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 132
+   }
+  },
+  {
+   "id": "6993883274305116d72cfe49",
+   "title": "Strabo, Geography",
+   "loops": 44,
+   "en": 1,
+   "models": {
+    "gemini-3-flash-preview": 1,
+    "gemini-3.1-flash-lite-preview": 43
+   }
+  },
+  {
+   "id": "69c86a4c6c6f3cc53c8569b3",
+   "title": "Arithmetica",
+   "loops": 1,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 1
+   }
+  },
+  {
+   "id": "69dbcc1e1040d1d5e20bd3ee",
+   "title": "Super primo libro Sententiarum Petri Lombardi. Ed: Cornelius Sambucus",
+   "loops": 11,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 11
+   }
+  },
+  {
+   "id": "6a08550049638a50931c1056",
+   "title": "Libro dell'arte della guerra di Nicolo Machiauelli cittadino, et secre",
+   "loops": 2,
+   "en": 1,
+   "models": {
+    "gemini-3-flash-preview": 2
+   }
+  },
+  {
+   "id": "6a202fba57ce5678e302472d",
+   "title": "F.m.V.VAR.16 (Reductorium morale (naturale))",
+   "loops": 9,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite": 9
+   }
+  },
+  {
+   "id": "6a267ba96c1f37c9c4f33294",
+   "title": "Medizinische Sammelhandschrift mit einigen alchemischen Texten, lat. u",
+   "loops": 12,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite": 12
+   }
+  },
+  {
+   "id": "69aec0dd1f4011b58bb53a41",
+   "title": "Novo teatro di machine et edificii (New Theater of Machines and Buildi",
+   "loops": 1,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 1
+   }
+  },
+  {
+   "id": "69a5f3f51cf742c360413ba7",
+   "title": "Apocrypha Syriaca: Protevangelium Jacobi et Transitus Mariae",
+   "loops": 1,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 1
+   }
+  },
+  {
+   "id": "69c1bac78522835be845a486",
+   "title": "Composite manuscript: parts of the work Shaʿar Dan by Rabbi David Niet",
+   "loops": 26,
+   "en": 1,
+   "models": {
+    "gemini-3-flash-preview": 26
+   }
+  },
+  {
+   "id": "6a0acab14d80f9c1594971ea",
+   "title": "Resshi 列子: Japanese kanbun edition of the Liezi with Zhang Zhan commen",
+   "loops": 8,
+   "en": 1,
+   "models": {
+    "gemini-3-flash-preview": 8
+   }
+  },
+  {
+   "id": "699388f374305116d72d08a6",
+   "title": "Maximus of Tyre, Dissertations; Alcinous, Didaskalikos",
+   "loops": 23,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 23
+   }
+  },
+  {
+   "id": "69aea7fad9729ce38747ee57",
+   "title": "Speculum Historiale (Mirror of History)",
+   "loops": 1,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 1
+   }
+  },
+  {
+   "id": "69b52c133dd6d9423027d89c",
+   "title": "Aelianus De proprietate animalium",
+   "loops": 109,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 105,
+    "gemini-3-flash-preview": 4
+   }
+  },
+  {
+   "id": "69b52c5c3dd6d9423027f9f2",
+   "title": "Galeni Anatomicae aggressiones",
+   "loops": 13,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 13
+   }
+  },
+  {
+   "id": "69d5abe44dc55b8478ddd44f",
+   "title": "Commentary on Matthew (Georgian)",
+   "loops": 210,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 210
+   }
+  },
+  {
+   "id": "69dbc8271040d1d5e2097634",
+   "title": "Articella seu Opus artis medicinae. Ed: Franciscus Argilagnes. Con: Jo",
+   "loops": 7,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 7
+   }
+  },
+  {
+   "id": "69f325ae52a77bb28fdb58e9",
+   "title": "Yŏja sanghaeng pʻyŏn",
+   "loops": 29,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite": 29
+   }
+  },
+  {
+   "id": "6a08fd429c1b82475e15c49d",
+   "title": "Hanjung mallok (한중만록), kwon 3: Memoirs of Crown Princess Hyegyŏng (19t",
+   "loops": 11,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite": 11
+   }
+  },
+  {
+   "id": "69b52ce965eba8acdb9c949f",
+   "title": "Aliud exemplar Dantis Comoedia",
+   "loops": 10,
+   "en": 1,
+   "models": {
+    "gemini-3-flash-preview": 8,
+    "gemini-3.1-flash-lite-preview": 2
+   }
+  },
+  {
+   "id": "69dbca991040d1d5e20ad0e7",
+   "title": "Quaestiones super libros De anima Aristotelis",
+   "loops": 1,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 1
+   }
+  },
+  {
+   "id": "69dbcb211040d1d5e20b2a23",
+   "title": "Conciliator differentiarum philosophorum et medicorum. Ed: Franciscus ",
+   "loops": 8,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 8
+   }
+  },
+  {
+   "id": "69dbcbe21040d1d5e20bb21b",
+   "title": "De quattuor virtutibus cardinalibus, sive De formula honestae vitae, c",
+   "loops": 4,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 4
+   }
+  },
+  {
+   "id": "69dbcc600f8c5edf20f4aaca",
+   "title": "Catena aurea super quattuor evangelistas",
+   "loops": 8,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 8
+   }
+  },
+  {
+   "id": "69de2014124ad24b67c44764",
+   "title": "Textus abbreviatus in cursum totius physices et metaphysicorum Aristot",
+   "loops": 14,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 14
+   }
+  },
+  {
+   "id": "69b304361d880408995dfc8e",
+   "title": "Novus Orbis (Dutch: Nieuwe Wereldt)",
+   "loops": 5,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 5
+   }
+  },
+  {
+   "id": "69f33a90876dd827cbc57f75",
+   "title": "Account book",
+   "loops": 2,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite": 2
+   }
+  },
+  {
+   "id": "69c7b2da25ec2ba5ccd7f49a",
+   "title": "[Hebrew: Sefer eshel Avraham]",
+   "loops": 353,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 350,
+    "gemini-2.5-flash": 3
+   }
+  },
+  {
+   "id": "69e72cb6a409200ea79f54bc",
+   "title": "Kalilah and Dimnah (Syriac text)",
+   "loops": 1,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 1
+   }
+  },
+  {
+   "id": "69f32a53e174846a67c4da63",
+   "title": "Chŏnun",
+   "loops": 10,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite": 10
+   }
+  },
+  {
+   "id": "6953ab9577f38f6761bd786e",
+   "title": "Ars Magna (with tables and wheels)",
+   "loops": 2,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 2
+   }
+  },
+  {
+   "id": "69b52c323dd6d9423027e830",
+   "title": "Oribasii Libri medicinales IX",
+   "loops": 8,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 6,
+    "gemini-3-flash-preview": 2
+   }
+  },
+  {
+   "id": "69dbc8291040d1d5e20977ea",
+   "title": "Articella seu Opus artis medicinae. Ed: (with marginalia) Gregorius a ",
+   "loops": 27,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 27
+   }
+  },
+  {
+   "id": "69dbc9c91040d1d5e20a6b2e",
+   "title": "Speculum judiciale. Add: Johannes Andreae and Baldus de Ubaldis; Beren",
+   "loops": 5,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 5
+   }
+  },
+  {
+   "id": "69dbcad21040d1d5e20af0e1",
+   "title": "Quaestiones super totum cursum logicae Porphyrii et Philosophi cum exp",
+   "loops": 6,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 6
+   }
+  },
+  {
+   "id": "69dbcbdb1040d1d5e20bb0c1",
+   "title": "Proverbia",
+   "loops": 1,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 1
+   }
+  },
+  {
+   "id": "69dbcc590f8c5edf20f4a43a",
+   "title": "Summa theologiae: Pars tertia, cum additionibus",
+   "loops": 20,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 20
+   }
+  },
+  {
+   "id": "6a08527915c643eb1af4d06d",
+   "title": "Erodotou logoi ennea, oiper epikalountai Mousai. Herodoti libri nouem ",
+   "loops": 8,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 8
+   }
+  },
+  {
+   "id": "6a16b4bf410dd8afcae61e05",
+   "title": "Livre de la chasse",
+   "loops": 1,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite": 1
+   }
+  },
+  {
+   "id": "69c774ad6a0f3d112faf9347",
+   "title": "Bibliotheca Fratrum Polonorum quos Unitarios vocant instructa operibus",
+   "loops": 9,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 9
+   }
+  },
+  {
+   "id": "69c81f916c6f3cc53c84a5d1",
+   "title": "Archidoxa. Von heymligkeyten der Natur. Zehen Bücher",
+   "loops": 1,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 1
+   }
+  },
+  {
+   "id": "69d5ad22d0bd3547a5656168",
+   "title": "Old Testament (Ge'ez)",
+   "loops": 452,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 452
+   }
+  },
+  {
+   "id": "69f33aa6876dd827cbc58197",
+   "title": "Reports of law cases, 1585",
+   "loops": 4,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite": 4
+   }
+  },
+  {
+   "id": "6953dd5b77f38f6761be743b",
+   "title": "Meister Eckhart - Complete Works",
+   "loops": 1,
+   "en": 1,
+   "models": {
+    "gemini-3-flash-preview": 1
+   }
+  },
+  {
+   "id": "69c1bac58522835be845a39c",
+   "title": "Reshit ḥokhmah ascribed to Abraham ibn Ezra",
+   "loops": 5,
+   "en": 1,
+   "models": {
+    "gemini-3-flash-preview": 5
+   }
+  },
+  {
+   "id": "69d5ae334dc55b8478de12e6",
+   "title": "Testament of the Patriarchs",
+   "loops": 19,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 19
+   }
+  },
+  {
+   "id": "69f328089e1cab5867a34dce",
+   "title": "Myogye kamju",
+   "loops": 36,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite": 36
+   }
+  },
+  {
+   "id": "6993890274305116d72d0a1c",
+   "title": "Hippocrates, Twenty-Seven Treatises",
+   "loops": 23,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 19,
+    "gemini-3-flash-preview": 4
+   }
+  },
+  {
+   "id": "69b300e7e28f56bd74942c48",
+   "title": "Biblia cum Glossa Ordinaria (with Nicholas of Lyra)",
+   "loops": 71,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 71
+   }
+  },
+  {
+   "id": "69bfcc9f8ab50eb88e8c5846",
+   "title": "Bodleian Library MS. Barocci 240",
+   "loops": 2,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 2
+   }
+  },
+  {
+   "id": "69dbc83e1040d1d5e2098016",
+   "title": "Auctoritates Aristotelis et aliorum philosophorum. With title: Proposi",
+   "loops": 1,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 1
+   }
+  },
+  {
+   "id": "69dbc8a21040d1d5e209af07",
+   "title": "De consolatione philosophiae. Comm: Pseudo- Thomas Aquinas",
+   "loops": 5,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 5
+   }
+  },
+  {
+   "id": "69dbc9471040d1d5e20a1a80",
+   "title": "De natura deorum",
+   "loops": 18,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 18
+   }
+  },
+  {
+   "id": "69dbc9c31040d1d5e20a636c",
+   "title": "Speculum judiciale. Add: Johannes Andreae: Additiones ad Duranti Specu",
+   "loops": 2,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 2
+   }
+  },
+  {
+   "id": "69dbcad11040d1d5e20af04d",
+   "title": "Quaestiones super totum cursum logicae Porphyrii et Philosophi cum exp",
+   "loops": 7,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 7
+   }
+  },
+  {
+   "id": "69dbcc241040d1d5e20bdabf",
+   "title": "Super quarto libro Sententiarum Petri Lombardi",
+   "loops": 13,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 13
+   }
+  },
+  {
+   "id": "69dbcc410f8c5edf20f487dc",
+   "title": "Summa theologiae: Pars prima",
+   "loops": 13,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 13
+   }
+  },
+  {
+   "id": "69dbcc520f8c5edf20f49ce8",
+   "title": "Summa theologiae: Pars secunda: secunda pars",
+   "loops": 17,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 17
+   }
+  },
+  {
+   "id": "69bd9f1cf6d63c919747f65e",
+   "title": "Reconditorium ac reclusorium opulentiae sapientiaeque numinis mundi ma",
+   "loops": 1,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 1
+   }
+  },
+  {
+   "id": "69aff9e23f1fcb29634ce545",
+   "title": "Autolyci De Sphaera et De Ortibus (Hultsch 1885)",
+   "loops": 1,
+   "en": 1,
+   "models": {
+    "gemini-3-flash-preview": 1
+   }
+  },
+  {
+   "id": "69c1bc0b8522835be84613b7",
+   "title": "Homilies and novellae",
+   "loops": 91,
+   "en": 1,
+   "models": {
+    "gemini-3-flash-preview": 91
+   }
+  },
+  {
+   "id": "69ea3eb8300d991d0f1d4152",
+   "title": "The Finding of Wineland the Good (Vinland Sagas)",
+   "loops": 1,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite": 1
+   }
+  },
+  {
+   "id": "69d5abdc4dc55b8478ddd24d",
+   "title": "Four Gospels (Georgian)",
+   "loops": 115,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 115
+   }
+  },
+  {
+   "id": "69dbcb9b1040d1d5e20b8f18",
+   "title": "Vocabularius breviloquus. Add: Guarinus Veronensis: Ars diphthongandi;",
+   "loops": 5,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 5
+   }
+  },
+  {
+   "id": "69dbcc211040d1d5e20bd693",
+   "title": "Super tertio libro Sententiarum Petri Lombardi",
+   "loops": 3,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 3
+   }
+  },
+  {
+   "id": "69dbcc480f8c5edf20f48f46",
+   "title": "Summa theologiae: Pars secunda: secunda pars",
+   "loops": 28,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 28
+   }
+  },
+  {
+   "id": "69dbcc690f8c5edf20f4b3e7",
+   "title": "Commentarius in librum Aristotelis De anima. Add: Dominicus de Flandri",
+   "loops": 4,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 4
+   }
+  },
+  {
+   "id": "69b51d56261c58d6366495c5",
+   "title": "Viridarium Marianum",
+   "loops": 1,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 1
+   }
+  },
+  {
+   "id": "69b51e1fcf111105c42975fb",
+   "title": "Divinvs Pymander Hermetis Mercvrii Trismegisti : Opvs Vere Avrevm Reco",
+   "loops": 1,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 1
+   }
+  },
+  {
+   "id": "69d5ac5f4dc55b8478ddd6b5",
+   "title": "Talmud Bavli",
+   "loops": 267,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 267
+   }
+  },
+  {
+   "id": "6a504eb478825bd7fdd9e519",
+   "title": "Exercitia Spiritualia S. P. Ignatii Loiolae",
+   "loops": 1,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite": 1
+   }
+  },
+  {
+   "id": "69b6316c1c1c21a373807498",
+   "title": "[Iustiniani Institutiones] : ; [mit der Glossa ordinaria des Franciscu",
+   "loops": 8,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 8
+   }
+  },
+  {
+   "id": "69b631d81c1c21a37380b2b9",
+   "title": "[Decretales]",
+   "loops": 15,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 15
+   }
+  },
+  {
+   "id": "69c1baf58522835be845bc31",
+   "title": "Mgical, medical and kabbalistic texts, biblical commmentaries, and hom",
+   "loops": 9,
+   "en": 1,
+   "models": {
+    "gemini-3-flash-preview": 9
+   }
+  },
+  {
+   "id": "69f32fa1876dd827cbc45b89",
+   "title": "Year book reports, 1346-1348",
+   "loops": 6,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite": 6
+   }
+  },
+  {
+   "id": "69b419152b0edf3eaa2deba7",
+   "title": "Le devoilement des tableaux mistiques de l'antiquité: Guillaume de Par",
+   "loops": 2,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 2
+   }
+  },
+  {
+   "id": "69c7e5c5fb10016c3f389ba4",
+   "title": "Adversus Valentini, & similium gnosticorum haereses, libri quinque",
+   "loops": 8,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 8
+   }
+  },
+  {
+   "id": "6992543159cdabeb78f1cb4e",
+   "title": "Sumerian Liturgical Texts",
+   "loops": 7,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 7
+   }
+  },
+  {
+   "id": "69a5e9ec787d6e9b8d42e8a7",
+   "title": "The Doctrine of Addai the Apostle",
+   "loops": 8,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 8
+   }
+  },
+  {
+   "id": "6993838c50654cbbe29170c5",
+   "title": "Aristotle, Organon (MS, 13th c.)",
+   "loops": 241,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 239,
+    "gemini-3-flash-preview": 2
+   }
+  },
+  {
+   "id": "6993898ace15387065947977",
+   "title": "Proclus, Commentary on Plato Republic",
+   "loops": 12,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 12
+   }
+  },
+  {
+   "id": "69b52c2b3dd6d9423027e41a",
+   "title": "Avicennae Canon",
+   "loops": 90,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 81,
+    "gemini-3-flash-preview": 9
+   }
+  },
+  {
+   "id": "69bd9c706120d54bd036eeb7",
+   "title": "Opera Dionysii veteris et nove translationis etiam novissime ipsius Ma",
+   "loops": 4,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 4
+   }
+  },
+  {
+   "id": "69c7433a6a0f3d112faf7eb8",
+   "title": "[Biblia]. Quincuplex psalterium",
+   "loops": 2,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 2
+   }
+  },
+  {
+   "id": "69c88c2e6c6f3cc53c85ab59",
+   "title": "Theologia naturalis",
+   "loops": 4,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 4
+   }
+  },
+  {
+   "id": "69d5ae22d0bd3547a5656c4d",
+   "title": "Gadla Hawaryat",
+   "loops": 69,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 69
+   }
+  },
+  {
+   "id": "69d66592daca889caf92725b",
+   "title": "Kitab al-Majisti",
+   "loops": 12,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 12
+   }
+  },
+  {
+   "id": "69dbc59637db7bc4b2eb2a6d",
+   "title": "Mariale (ISTC ia00272000)",
+   "loops": 2,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 2
+   }
+  },
+  {
+   "id": "69dbc9961040d1d5e20a49be",
+   "title": "De oratore (Comm: Omnibonus Leonicenus). Add: Topica; Partitiones orat",
+   "loops": 9,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 9
+   }
+  },
+  {
+   "id": "69dbca0a1040d1d5e20a8b96",
+   "title": "Opera. Ed: Diomedes Bonardus",
+   "loops": 12,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 12
+   }
+  },
+  {
+   "id": "69dbca0b1040d1d5e20a8d6e",
+   "title": "Therapeutica [Greek]",
+   "loops": 50,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 50
+   }
+  },
+  {
+   "id": "69dbcaf31040d1d5e20afec8",
+   "title": "Copulata super tres libros Aristotelis De anima iuxta doctrinam Thomae",
+   "loops": 1,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 1
+   }
+  },
+  {
+   "id": "69f32c9e34076d2bddeb376c",
+   "title": "Sermones vulgares",
+   "loops": 19,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite": 19
+   }
+  },
+  {
+   "id": "69b2f33d21208ea9dc277e2a",
+   "title": "Medicae artis principes post Hippocratem et Galenum",
+   "loops": 1,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 1
+   }
+  },
+  {
+   "id": "69b65be418b87551bfd0f72c",
+   "title": "Propositiones medicae",
+   "loops": 1,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 1
+   }
+  },
+  {
+   "id": "69c80aee6c6f3cc53c8465ce",
+   "title": "Dante con l'espositione di Christoforo Landino et di Alessandro Vellut",
+   "loops": 6,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 6
+   }
+  },
+  {
+   "id": "69d66bc14da4f8dce52f197e",
+   "title": "Elements of Theology",
+   "loops": 5,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite-preview": 5
+   }
+  },
+  {
+   "id": "69c1bd6e8522835be846a10f",
+   "title": "Samaritan liturgical hymns",
+   "loops": 5,
+   "en": 1,
+   "models": {
+    "gemini-3-flash-preview": 5
+   }
+  },
+  {
+   "id": "69f326a1876dcf55533d6f86",
+   "title": "Kŭmsŏkchon, [10-kwŏn]",
+   "loops": 3,
+   "en": 1,
+   "models": {
+    "gemini-3.1-flash-lite": 3
+   }
+  },
+  {
+   "id": "6a19526a3e125aa8d6dfe297",
+   "title": "Babad Tanah Djawi",
+   "loops": 83,
+   "en": 1,
+   "models": {
+    "gemini-3-flash-preview": 83
+   }
+  },
+  {
+   "id": "6a3cec108642f0445b1594d6",
+   "title": "琴譜合璧·卷六 (vol 6)",
+   "loops": 3,
+   "en": 1,
+   "models": {
+    "gemini-3-flash-preview": 2,
+    "gemini-3.1-flash-lite": 1
+   }
+  }
+ ],
+ "topLoopBooks": [
+  {
+   "id": "69d5ad584dc55b8478ddfc4b",
+   "title": "Krestos Gospels (Illuminated)",
+   "loops": 1954,
+   "en": 0
+  },
+  {
+   "id": "69d5ad004dc55b8478dde8b5",
+   "title": "Torah Mikraot Gedolot",
+   "loops": 1360,
+   "en": 2
+  },
+  {
+   "id": "69e010c0c47b5c9f88213cee",
+   "title": "De Boeken des Ouden Verbonds (Old Testament in Javanese)",
+   "loops": 696,
+   "en": 0
+  },
+  {
+   "id": "69d5ad22d0bd3547a5656168",
+   "title": "Old Testament (Ge'ez)",
+   "loops": 452,
+   "en": 1
+  },
+  {
+   "id": "69c89d196c6f3cc53c85d762",
+   "title": "Codex Nasaraeus, liber Adami appellatus, Syriace transcriptu",
+   "loops": 413,
+   "en": 0
+  },
+  {
+   "id": "69c7d4dc25ec2ba5ccd80510",
+   "title": "Liber Sohar",
+   "loops": 367,
+   "en": 0
+  },
+  {
+   "id": "69c7b2da25ec2ba5ccd7f49a",
+   "title": "[Hebrew: Sefer eshel Avraham]",
+   "loops": 353,
+   "en": 1
+  },
+  {
+   "id": "69c7b45e25ec2ba5ccd7f5be",
+   "title": "[Hebrew: Sefer shiv'im tikunei ha-zohar]",
+   "loops": 315,
+   "en": 3
+  },
+  {
+   "id": "69dfee7ace6bb8619e07eac9",
+   "title": "Śatasāhasrikā Prajñāpāramitā (100,000-line Perfection of Wis",
+   "loops": 278,
+   "en": 0
+  },
+  {
+   "id": "69d5ac5f4dc55b8478ddd6b5",
+   "title": "Talmud Bavli",
+   "loops": 267,
+   "en": 1
+  },
+  {
+   "id": "6993838c50654cbbe29170c5",
+   "title": "Aristotle, Organon (MS, 13th c.)",
+   "loops": 241,
+   "en": 1
+  },
+  {
+   "id": "69c736b46a0f3d112faf76b0",
+   "title": "Jesuitici templi stupenda",
+   "loops": 232,
+   "en": 0
+  },
+  {
+   "id": "69c7978d6a0f3d112fafa0cf",
+   "title": "[Greek: Kata haireseon oudoekonta ... Panarion Contra octogi",
+   "loops": 226,
+   "en": 5
+  },
+  {
+   "id": "69e012854e6773d0608565b7",
+   "title": "Book of the Dead: Egyptian Hieroglyphic Text, Vol. 3",
+   "loops": 220,
+   "en": 0
+  },
+  {
+   "id": "69938f985d28b693146d1099",
+   "title": "Miscellany of Greek Classical and Byzantine Texts",
+   "loops": 216,
+   "en": 0
+  }
+ ]
+}

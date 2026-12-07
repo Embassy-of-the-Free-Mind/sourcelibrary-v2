@@ -1,0 +1,70 @@
+{
+ "by": "scripts/batch/cli-ocr.mjs apply --only --by-eye --mark-stale=fable-ms-1752 (13 calls, one per cell and arm; 2026-12-03 ~20:45Z, job fable-ms-1752-mv)",
+ "written_total": 101,
+ "by_model": {
+  "claude-fable-5-2": 75,
+  "claude-opus-5-5": 26
+ },
+ "selected": 103,
+ "not_written": {
+  "by-eye mismatch (dropped word), greek 69938976ce15387065946ebc": 1,
+  "image-set gate v3#466, hebrew p.6": 1
+ },
+ "review": "claude-job.sh reader, no blocking objection (reads/20261203T203131Z-699987.txt on box main)",
+ "runs": [
+  {
+   "run": "fable-ms-1752-latin-flash3-ocr",
+   "field": "ocr",
+   "written": 26,
+   "book_checks_run": "fable-ms-1752-latin-flash3",
+   "undo": "scripts/maintenance/revert-run.mjs --run-id fable-ms-1752-latin-flash3-ocr (OCR text only: the translation_stale stamp, page tags and picture boxes lifted from the read are not put back)"
+  },
+  {
+   "run": "fable-ms-1752-latin-lite-ocr",
+   "field": "ocr",
+   "written": 26,
+   "book_checks_run": "fable-ms-1752-latin-lite",
+   "undo": "scripts/maintenance/revert-run.mjs --run-id fable-ms-1752-latin-lite-ocr (OCR text only: the translation_stale stamp, page tags and picture boxes lifted from the read are not put back)"
+  },
+  {
+   "run": "fable-ms-1752-arabic-flash3-ocr",
+   "field": "ocr",
+   "written": 23,
+   "book_checks_run": "fable-ms-1752-arabic-flash3",
+   "undo": "scripts/maintenance/revert-run.mjs --run-id fable-ms-1752-arabic-flash3-ocr (OCR text only: the translation_stale stamp, page tags and picture boxes lifted from the read are not put back)"
+  },
+  {
+   "run": "fable-ms-1752-greek-flash3-ocr",
+   "field": "ocr",
+   "written": 23,
+   "book_checks_run": "fable-ms-1752-greek-flash3",
+   "undo": "scripts/maintenance/revert-run.mjs --run-id fable-ms-1752-greek-flash3-ocr (OCR text only: the translation_stale stamp, page tags and picture boxes lifted from the read are not put back)"
+  },
+  {
+   "run": "fable-ms-1752-hebrew-flash3-ocr",
+   "field": "ocr",
+   "written": 3,
+   "book_checks_run": "fable-ms-1752-hebrew-flash3",
+   "undo": "scripts/maintenance/revert-run.mjs --run-id fable-ms-1752-hebrew-flash3-ocr (OCR text only: the translation_stale stamp, page tags and picture boxes lifted from the read are not put back)"
+  }
+ ],
+ "containment": {
+  "issue": 1774,
+  "held": [
+   "6a7de037fd8615d37af98df8",
+   "69942f6fb2f6748db4ac0db5"
+  ],
+  "hold_reason": "invented-ms-page-1774",
+  "withheld": [
+   {
+    "book": "6a7de037fd8615d37af98df8",
+    "page": 80
+   },
+   {
+    "book": "69942f6fb2f6748db4ac0db5",
+    "page": 41
+   }
+  ],
+  "undo": "restore-withheld-translation.mjs --book=<id> --reason=invented_by_eye ; hold-pipeline-books.mjs --release-held --reason invented-ms-page-1774 --apply"
+ }
+}

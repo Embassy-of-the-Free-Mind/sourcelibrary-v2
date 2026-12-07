@@ -1,0 +1,1268 @@
+{
+ "6b0571ad9bfa8b36b93fde4b": {
+  "cell": "kor",
+  "title": "Toegye Sonsaeng chasongnok",
+  "source": "zh.wikisource",
+  "doc": "退溪先生文集/卷之二十八",
+  "url": "https://zh.wikisource.org/wiki/%E9%80%80%E6%BA%AA%E5%85%88%E7%94%9F%E6%96%87%E9%9B%86/%E5%8D%B7%E4%B9%8B%E4%BA%8C%E5%8D%81%E5%85%AB",
+  "licence": "Public domain text (Wikisource; CC BY-SA 4.0 site terms)",
+  "doc_sha256": "e09de00beca0a791c8b58e5dc305ccee2e27ced6b082c3ad8d3d9d85869906e0",
+  "char_from": 9526,
+  "char_to": 9725,
+  "letters": 168,
+  "span_sha256": "c933c82b72f6baf89a95e76268a56bd128216cfe806096102359c2e2b87467b6",
+  "reads_used": [
+   [
+    "arm-p",
+    7854,
+    8022,
+    0.012
+   ],
+   [
+    "base-p",
+    7854,
+    8022,
+    0.012
+   ],
+   [
+    "p-opus",
+    7854,
+    8022,
+    0.03
+   ],
+   [
+    "p-agy",
+    7854,
+    8022,
+    0.012
+   ]
+  ],
+  "manual": false,
+  "eye": {
+   "verdict": "accept",
+   "reason": "Span begins at 家只在門庭 and ends at 是乃靜中之 exactly as the page's first and last columns; same passage.",
+   "diffs": "variant chars only (寇/冦, 卻/却, 回/囬, 蓋/盖); no running head/gloss in main block"
+  },
+  "rejected": false
+ },
+ "6b0571b49bfa8b36b93fdf72": {
+  "cell": "kor",
+  "title": "Chonno kumganggyong",
+  "source": "zh.wikisource",
+  "doc": "金剛般若波羅蜜經 (鳩摩羅什)",
+  "url": "https://zh.wikisource.org/wiki/%E9%87%91%E5%89%9B%E8%88%AC%E8%8B%A5%E6%B3%A2%E7%BE%85%E8%9C%9C%E7%B6%93%20%28%E9%B3%A9%E6%91%A9%E7%BE%85%E4%BB%80%29",
+  "licence": "Public domain text (Wikisource; CC BY-SA 4.0 site terms)",
+  "doc_sha256": "350962f222ed4d0d2e258d0672dfdf53c9d704067842ada9ed43466d4f0a105d",
+  "char_from": 4806,
+  "char_to": 4985,
+  "letters": 146,
+  "span_sha256": "8472d8266bf46fe289ea56c9cb7e716bd832dabf0dfc3b483d724342c31dce8e",
+  "reads_used": [
+   [
+    "arm-p",
+    3331,
+    3477,
+    0.342
+   ],
+   [
+    "base-p",
+    3331,
+    3477,
+    0.342
+   ],
+   [
+    "p-opus",
+    3331,
+    3477,
+    0.363
+   ],
+   [
+    "p-agy",
+    3331,
+    3477,
+    0.349
+   ]
+  ],
+  "manual": false,
+  "eye": {
+   "verdict": "reject",
+   "reason": "Sutra text boundaries match (復次 ... 所不能及), but about a quarter of the page is commentary/verses the edition lacks, so CER would measure the edition, not the OCR.",
+   "diffs": "page prints interpolated commentary/verse (不因一事不長一智 頌曰讚不及毀不及... 爲君題作波羅蜜; 功不浪施 頌曰億千供佛福無邊) absent from edition; kugyol reading marks; pasted hangul slips"
+  },
+  "rejected": true
+ },
+ "6b058e01d43a6fb69fb8186d": {
+  "cell": "kor",
+  "title": "詩人玉屑",
+  "source": "Kanripo",
+  "doc": "KR4i0036 詩人玉屑-宋-魏慶之 juan 3",
+  "url": "https://github.com/kanripo/KR4i0036/blob/master/KR4i0036_003.txt",
+  "licence": "CC BY-SA (Kanripo; version not stated)",
+  "doc_sha256": "39f10d9a2e5cdc15252cf001d85faffb7bcb73146c540a078722076d3c7f03a4",
+  "char_from": 401,
+  "char_to": 592,
+  "letters": 158,
+  "span_sha256": "0c8301e8da3b8a04118da9ed009ba2e90988fb8c0cc3bdb70197fa12dc209025",
+  "reads_used": [
+   [
+    "arm-p",
+    317,
+    470,
+    0.02
+   ],
+   [
+    "base-p",
+    317,
+    470,
+    0.02
+   ],
+   [
+    "p-opus",
+    314,
+    472,
+    0.032
+   ],
+   [
+    "p-agy",
+    317,
+    470,
+    0.026
+   ]
+  ],
+  "manual": false,
+  "eye": {
+   "verdict": "accept",
+   "reason": "Page begins with heading 象外句 and ends with heading 佳句, matching span start and end; same text.",
+   "diffs": "page prints source note 冷齋 after 名耳 (edition omits); 杯/盃, 賛/贊, 甞/嘗 variants"
+  },
+  "rejected": false
+ },
+ "6b0570767a83ff96322f39c9": {
+  "cell": "kor",
+  "title": "周易傳義大全 24卷首1卷",
+  "source": "Kanripo",
+  "doc": "KR1a0091 周易傳義大全-明-胡廣 juan 21",
+  "url": "https://github.com/kanripo/KR1a0091/blob/master/KR1a0091_021.txt",
+  "licence": "CC BY-SA (Kanripo; version not stated)",
+  "doc_sha256": "959586f6f4e6397d1851baf9b8189e4a01f8fe9d26ff07728fea566b712c1e20",
+  "char_from": 20958,
+  "char_to": 21096,
+  "letters": 115,
+  "span_sha256": "5d54b3e1d1a1cae0329dccd9fea95b24bb1fc5d1fb0262de5a9e125258e1c26b",
+  "reads_used": [
+   [
+    "arm-p",
+    17626,
+    17741,
+    0.017
+   ],
+   [
+    "base-p",
+    17626,
+    17741,
+    0.017
+   ],
+   [
+    "p-opus",
+    17628,
+    17741,
+    0.009
+   ],
+   [
+    "p-agy",
+    17628,
+    17741,
+    0.0
+   ]
+  ],
+  "manual": false,
+  "eye": {
+   "verdict": "accept",
+   "reason": "Page opens with the double-column tail 其好勝也 and ends 故周公言, exactly the span boundaries.",
+   "diffs": "傳 printed as circled mark; 徃/往, 决/決, 隂/陰 variants; small-character commentary present in both"
+  },
+  "rejected": false
+ },
+ "6b0570657a83ff96322f37b6": {
+  "cell": "kor",
+  "title": "唐段少卿酉陽雜俎 20卷",
+  "source": "zh.wikisource",
+  "doc": "酉陽雜爼 (四庫全書本)/卷04",
+  "url": "https://zh.wikisource.org/wiki/%E9%85%89%E9%99%BD%E9%9B%9C%E7%88%BC%20%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B704",
+  "licence": "Public domain text (Wikisource; CC BY-SA 4.0 site terms)",
+  "doc_sha256": "57529375b3aa4b8eed64460645c99e370b2129171f6bad22105c0fa782dd91c2",
+  "char_from": 574,
+  "char_to": 795,
+  "letters": 152,
+  "span_sha256": "1821c4bc5f55e51121571a677616f93a2d1093fa990a5fc12582f654c0efa297",
+  "reads_used": [
+   [
+    "arm-p",
+    379,
+    531,
+    0.092
+   ],
+   [
+    "base-p",
+    379,
+    531,
+    0.092
+   ],
+   [
+    "p-opus",
+    379,
+    531,
+    0.079
+   ],
+   [
+    "p-agy",
+    379,
+    531,
+    0.099
+   ]
+  ],
+  "manual": false,
+  "eye": {
+   "verdict": "accept",
+   "reason": "Span starts at 厥以人祭纛 and ends at 豎棺埋之 as on the page; same passage with variant/placeholder characters.",
+   "diffs": "edition uses {{SKchar}} placeholders for 咊/腥穢 chars; 即/既, 曰/白, 非 vs 恭-like form, 牸 variant, 胤 for SKchar"
+  },
+  "rejected": false
+ },
+ "6b05706a7a83ff96322f3875": {
+  "cell": "kor",
+  "title": "楚辭辯證 2卷 後語6卷",
+  "source": "zh.wikisource",
+  "doc": "復志賦",
+  "url": "https://zh.wikisource.org/wiki/%E5%BE%A9%E5%BF%97%E8%B3%A6",
+  "licence": "Public domain text (Wikisource; CC BY-SA 4.0 site terms)",
+  "doc_sha256": "697dcb3abace07d54b7bd6333dd95aa96821ff60da51a98697fe3db6859355b1",
+  "char_from": 535,
+  "char_to": 800,
+  "letters": 231,
+  "span_sha256": "9c2f37f5cda823e762b9c28acfa5c966f23cfe15725c569f8d20e020750340bc",
+  "reads_used": [
+   [
+    "arm-p",
+    334,
+    565,
+    0.026
+   ],
+   [
+    "base-p",
+    334,
+    565,
+    0.026
+   ],
+   [
+    "p-opus",
+    334,
+    565,
+    0.039
+   ],
+   [
+    "p-agy",
+    334,
+    565,
+    0.035
+   ]
+  ],
+  "manual": false,
+  "eye": {
+   "verdict": "accept",
+   "reason": "Page's first and last columns match span start 而附勢兮 and end 時乘間以獲進; same text.",
+   "diffs": "page 伏門下之默默 vs edition 伏門下而默默; 遺餘/遺余; 逾/愈; 囿/圖; punctuation absent on page"
+  },
+  "rejected": false
+ },
+ "6b0571b29bfa8b36b93fdf1c": {
+  "cell": "kor",
+  "title": "Sambong Sonsaeng pulssi chappyon",
+  "source": "ITKC 한국문집총간",
+  "doc": "삼봉집(三峯集) 三峯集卷之九 佛氏昧於道器之辨",
+  "url": "https://db.itkc.or.kr/dir/item?itemId=MO#/dir/node?dataId=ITKC_MO_0024A_0120_010_0060",
+  "licence": "ITKC (공공누리; check per item)",
+  "doc_sha256": "79b1368eaeebc144152deec70be1c28817b9cca54563ee47791b5ad87826538f",
+  "char_from": 218,
+  "char_to": 425,
+  "letters": 180,
+  "span_sha256": "d18d9dfad3974cd7c4aee54c5d84f2c501a9577946f9728b8aab98d7c8657821",
+  "reads_used": [
+   [
+    "arm-p",
+    66,
+    246,
+    0.006
+   ],
+   [
+    "base-p",
+    66,
+    246,
+    0.006
+   ],
+   [
+    "p-opus",
+    66,
+    246,
+    0.006
+   ],
+   [
+    "p-agy",
+    66,
+    246,
+    0.006
+   ]
+  ],
+  "manual": false,
+  "eye": {
+   "verdict": "accept",
+   "reason": "Span begins at 長幼朋友 and ends at 卽見 matching the page's first and last columns.",
+   "diffs": "variant chars only (盖/蓋, 乆/久, 虚/虛, 即/卽)"
+  },
+  "rejected": false
+ },
+ "6b0570707a83ff96322f394c": {
+  "cell": "kor",
+  "title": "須溪校本陶淵明詩集 3卷",
+  "source": "zh.wikisource",
+  "doc": "飲酒二十首",
+  "url": "https://zh.wikisource.org/wiki/%E9%A3%B2%E9%85%92%E4%BA%8C%E5%8D%81%E9%A6%96",
+  "licence": "Public domain text (Wikisource; CC BY-SA 4.0 site terms)",
+  "doc_sha256": "bd4912bc701c370d247f3f7d0ef655ec11c66ca5b4846d5e854009c90461d06d",
+  "char_from": 1902,
+  "char_to": 2105,
+  "letters": 137,
+  "span_sha256": "79ed25b8fb0df59d881a9a3baa17a7103bb73b9f39948675799a6a889018d261",
+  "reads_used": [
+   [
+    "arm-p",
+    1058,
+    1195,
+    0.007
+   ],
+   [
+    "base-p",
+    1058,
+    1195,
+    0.007
+   ],
+   [
+    "p-opus",
+    1058,
+    1195,
+    0.015
+   ],
+   [
+    "p-agy",
+    1058,
+    1195,
+    0.015
+   ]
+  ],
+  "manual": false,
+  "eye": {
+   "verdict": "accept",
+   "reason": "Page starts at 疇昔苦長飢 (poem 19) and ends at 如何絕世, exactly the span boundaries.",
+   "diffs": "page section label 其二十 (edition ===其二十=== markup); 恥/耻, 弥/彌, 纒/纏 variants; punctuation dots on page"
+  },
+  "rejected": false
+ },
+ "6b0571a89bfa8b36b93fddd3": {
+  "cell": "kor",
+  "title": "Kyongmong yogyol",
+  "source": "zh.wikisource",
+  "doc": "栗谷先生全書/卷二十七",
+  "url": "https://zh.wikisource.org/wiki/%E6%A0%97%E8%B0%B7%E5%85%88%E7%94%9F%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C%E5%8D%81%E4%B8%83",
+  "licence": "Public domain text (Wikisource; CC BY-SA 4.0 site terms)",
+  "doc_sha256": "9e9b52dfad695b5b9634b69eaeab77b99e7481273e0baf6c63e0626b460cbea6",
+  "char_from": 7800,
+  "char_to": 7956,
+  "letters": 132,
+  "span_sha256": "e5822dc5f1996cc461764c8c16791abaa1ff2d3fb892befb1a84fb64c6513128",
+  "reads_used": [
+   [
+    "arm-p",
+    6136,
+    6268,
+    0.008
+   ],
+   [
+    "base-p",
+    6136,
+    6268,
+    0.008
+   ],
+   [
+    "p-opus",
+    6136,
+    6268,
+    0.015
+   ],
+   [
+    "p-agy",
+    6136,
+    6268,
+    0.015
+   ]
+  ],
+  "manual": false,
+  "eye": {
+   "verdict": "accept",
+   "reason": "Span begins at 高下曲折 and ends at 計較虛實, exactly the page's first and last main-text characters; same passage of 擊蒙要訣 接人章.",
+   "diffs": "fold-margin title 擊蒙要訣 and leaf no. 二十四 not in edition; edition punctuation; minor variants (胸/胷, 剗/刻, 捏/揑, 溫/温)"
+  },
+  "rejected": false
+ },
+ "6b0583cc19926f67739f5ea8": {
+  "cell": "jpr",
+  "title": "臨済慧照禅師語録",
+  "source": "CBETA",
+  "doc": "X1315 juan 4 古尊宿語錄",
+  "url": "https://cbetaonline.dila.edu.tw/X1315_004",
+  "licence": "CC BY-NC-SA 3.0 TW (cbeta.org/copyright)",
+  "doc_sha256": "e0f29b5c20a782d35b6cadf3462c13b7b098072dfa21f739bc255a2199db919d",
+  "char_from": 9453,
+  "char_to": 9885,
+  "letters": 220,
+  "span_sha256": "bd64011a3c5d49321ad7e84b41e4662de335059f59c70c92e300db7a96c148ed",
+  "reads_used": [
+   [
+    "arm-p",
+    4468,
+    4688,
+    0.055
+   ],
+   [
+    "base-p",
+    4468,
+    4688,
+    0.055
+   ],
+   [
+    "pL-opus",
+    4468,
+    4688,
+    0.023
+   ]
+  ],
+  "manual": false,
+  "eye": {
+   "verdict": "accept",
+   "reason": "The boxed main text begins at 非天下 and ends at 明頭未顯暗頭明, which is the span exactly. The commentary around it sits outside the frame and the reads transcribe only the main block, so CER can be scored on the box.",
+   "diffs": "page main block (boxed, 11 cols) matches span exactly; page also prints heavy headnote commentary above the box, commentary columns on the left and notes below (edition lacks), kunten/okurigana and red marks interlinear; variants 敎/教, 卽/即, 覓/覔, 趁/趂, 他/佗"
+  },
+  "rejected": false
+ },
+ "69c1b8e28522835be844c56a": {
+  "cell": "manuscript",
+  "title": "Bahāristān-i Jāmī (Persian MS 27)",
+  "source": "Ganjoor",
+  "doc": "جامی » بهارستان » روضهٔ چهارم (در ذکر بخشندگان) » بخش ۱۰ + جامی » بهارستان » روضهٔ چهارم (در ذکر بخشندگان) » بخش ۱۱",
+  "url": "https://ganjoor.net/jami/baharestan/rowze4/sh10",
+  "licence": "Ganjoor (public-domain poetry; site text not under an open licence)",
+  "doc_sha256": "0c9e77baf7933c81c2c826d27de98d81742785319df6a72b1a89501b2d33cd11",
+  "char_from": 2016,
+  "char_to": 2658,
+  "letters": 491,
+  "span_sha256": "edc7827cdeb0f5d57098ea97b4f624057370a9d853569a001fa67ec976280247",
+  "reads_used": [
+   [
+    "agy",
+    1529,
+    2020,
+    0.108
+   ],
+   [
+    "opus-read",
+    1529,
+    2020,
+    0.094
+   ],
+   [
+    "strips",
+    1529,
+    2020,
+    0.098
+   ],
+   [
+    "two-read",
+    1529,
+    2020,
+    0.098
+   ],
+   [
+    "makhzan",
+    1564,
+    2017,
+    0.34
+   ],
+   [
+    "makhzan>opus",
+    1529,
+    2020,
+    0.112
+   ]
+  ],
+  "manual": false,
+  "poem_ids": [
+   83756,
+   83757
+  ],
+  "eye": {
+   "verdict": "accept",
+   "reason": "Same Bahāristān passage; the span starts at the opening couplet and ends at '...داد و رقعه' exactly as the page does. Differences are minor scribal variants.",
+   "diffs": "MS adds red rubric 'حکایت'; MS 'نیاز' for 'ساز'; MS adds 'وبسوختند'; MS lacks 'جماعتی را'; small word-order variants ('من از کشتن گفت')"
+  },
+  "rejected": false
+ },
+ "6ac509466d65b81ede1d1ad8": {
+  "cell": "manuscript",
+  "title": "Vat.pers.121",
+  "source": "Ganjoor",
+  "doc": "عطار » وصلت نامه » بخش ۱۹ - المقالة سراج وهاج شیخ منصور حلاج قدس سره و شرح شهادت آن بزرگوار + عطار » وصلت نامه » بخش ۲۰ - در مناجات کردن شیخ منصور قدس سره در زندان + عطار » وصلت نامه » بخش ۲۱ - در غوغاکردن اهل بغداد بر شیخ منصور رحمةالله و پند دادن مشایخ او را",
+  "url": "https://ganjoor.net/attar/vaslatname/sh19",
+  "licence": "Ganjoor (public-domain poetry; site text not under an open licence)",
+  "doc_sha256": "48afec34e275a4b61e7d73432e668a81daee74f01d3b38364e8e14f0119217ee",
+  "char_from": 2016,
+  "char_to": 4685,
+  "letters": 1992,
+  "span_sha256": "7f5959d05a0603f7285a71616c960e1835bd1811314d816084b5df595536d2f5",
+  "reads_used": [
+   [
+    "agy",
+    1505,
+    3496,
+    0.373
+   ],
+   [
+    "opus-read",
+    1504,
+    3496,
+    0.329
+   ],
+   [
+    "strips",
+    1504,
+    3496,
+    0.328
+   ],
+   [
+    "two-read",
+    1504,
+    3496,
+    0.328
+   ],
+   [
+    "makhzan>opus",
+    1504,
+    3496,
+    0.317
+   ]
+  ],
+  "manual": false,
+  "poem_ids": [
+   37126,
+   37127,
+   37128
+  ],
+  "eye": {
+   "verdict": "reject",
+   "reason": "Same ʿAṭṭār passage, and the boundaries are right apart from the head starting mid-word ('ان گفتند'). But about 8 of 50 couplets are added or missing and several more are reordered (≈20%), so CER would mostly measure the edition differences.",
+   "diffs": "MS has 'در دمان' for 'آن کسان'; MS lacks the heading 'در مناجات کردن…' and the couplets 'هر دم به لونی', 'عارفان بشناخته' and 'آب و خاک'; MS adds 4 couplets the edition lacks ('انبیا را جو انکار', 'انبیا و اولیا/صوفیان', 'عاشقان عارفان/نه نهان نه عیان', 'عالمان و عابدان/صالحان و صادقان'); several hemistichs are reordered or recombined (روشنایی جهان, صاحبدلان, مشتاقان/عشاقان); many hemistich variants"
+  },
+  "rejected": true
+ },
+ "69c1b94b8522835be84503c0": {
+  "cell": "manuscript",
+  "title": "Dīvān-i Amīr Shāhī (Persian MS 249)",
+  "source": "Ganjoor",
+  "doc": "امیر شاهی » دیوان اشعار » غزلیات » شمارهٔ ۴۶ + امیر شاهی » دیوان اشعار » غزلیات » شمارهٔ ۴۷",
+  "url": "https://ganjoor.net/shahi/divan/ghazal/sh46",
+  "licence": "Ganjoor (public-domain poetry; site text not under an open licence)",
+  "doc_sha256": "27f264f122fd04e0d9e6dd3c39a58b4818fe206eb5045e606253a4c410af89b5",
+  "char_from": 123,
+  "char_to": 302,
+  "letters": 132,
+  "span_sha256": "d7cb7eec2782f6658212d0ad4f009bf1b2ee518ed6304bc0260b5bb3faae5229",
+  "reads_used": [
+   [
+    "agy",
+    92,
+    224,
+    0.333
+   ],
+   [
+    "opus-read",
+    92,
+    224,
+    0.318
+   ],
+   [
+    "strips",
+    92,
+    224,
+    0.318
+   ],
+   [
+    "two-read",
+    92,
+    224,
+    0.326
+   ],
+   [
+    "makhzan>opus",
+    92,
+    224,
+    0.326
+   ]
+  ],
+  "manual": false,
+  "poem_ids": [
+   91967,
+   91968
+  ],
+  "eye": {
+   "verdict": "reject",
+   "reason": "Only the first 5 hemistichs match. The span's tail is wrong, and 2 of the page's 7 lines come from a poem the edition lacks (~29%).",
+   "diffs": "page ends ghazal 46 (5 hemistichs), then a smeared red rubric panel, then the opening couplet of a different ghazal ('خاک من باد از پی کوی تو گر بیرون برد / … ز سر بیرون برد') that is not ghazal 47; the span's ghazal-47 lines ('تا دل ز کف اختیار ننهاد…') are not on the page; MS 'ز کوی' for 'بکوی'"
+  },
+  "rejected": true
+ },
+ "6ac509596d65b81ede1d2160": {
+  "cell": "manuscript",
+  "title": "Vat.pers.155",
+  "source": "Ganjoor",
+  "doc": "نظامی » خمسه » لیلی و مجنون » بخش ۲۲ - جنگ کردن نوفل با قبیلهٔ لیلی",
+  "url": "https://ganjoor.net/nezami/5ganj/leyli-majnoon/sh22",
+  "licence": "Ganjoor (public-domain poetry; site text not under an open licence)",
+  "doc_sha256": "33a212d857f8dcf3eacabbc1f1ae8f0cdaaa543de399dec8cd5ae7de64e8e9b1",
+  "char_from": 1306,
+  "char_to": 1832,
+  "letters": 395,
+  "span_sha256": "cb476f0dd3cca4acd3e12c20acb502a4bd25920be2ed59d444e17a3cce5ebd89",
+  "reads_used": [
+   [
+    "agy",
+    961,
+    1356,
+    0.258
+   ],
+   [
+    "strips",
+    961,
+    1356,
+    0.253
+   ],
+   [
+    "two-read",
+    961,
+    1356,
+    0.261
+   ],
+   [
+    "makhzan>opus",
+    961,
+    1356,
+    0.256
+   ]
+  ],
+  "manual": false,
+  "poem_ids": [
+   9024
+  ],
+  "eye": {
+   "verdict": "accept",
+   "reason": "The span starts and ends exactly at the page's first and last hemistichs (13 couplets on the page, 11 in the span). The 2 extra couplets (~15%) are borderline but tolerable.",
+   "diffs": "MS adds 2 couplets the edition lacks ('گشته زمین از درم چو دریا / سنگ آبه روی چون ثریا', 'هر شیر سیاهی ایستاده / چون مار سیه دهن گشاده'); 'چو عاشقان' for 'چو حاجیان'; 'رانده/خوانده' for 'می راند/می خواند'; 'بسنگ در نمی رست'"
+  },
+  "rejected": false
+ },
+ "6af72d38b8763c82dfc8e05f": {
+  "cell": "print",
+  "title": "Magamat-i-hamidi",
+  "source": "Ganjoor",
+  "doc": "حمیدالدین بلخی » مقامات حمیدی » المقامة السادسة عشر - فی حکومة الزوجین",
+  "url": "https://ganjoor.net/hamid/maghamat/sh17",
+  "licence": "Ganjoor (public-domain poetry; site text not under an open licence)",
+  "doc_sha256": "fea8ae43ab8135d3b177859dc8ea858dc25f455a2ce4cbcc279d0093df041be8",
+  "char_from": 1469,
+  "char_to": 3322,
+  "letters": 1434,
+  "span_sha256": "c77dc8aa5d94ee78f8b2fc0b2d06aab1673f59d1b7e83b1fe43cf01bc6c679b5",
+  "reads_used": [
+   [
+    "agy",
+    1120,
+    2558,
+    0.278
+   ],
+   [
+    "opus-read",
+    1120,
+    2585,
+    0.274
+   ],
+   [
+    "strips",
+    1120,
+    2585,
+    0.266
+   ],
+   [
+    "two-read",
+    1120,
+    2585,
+    0.273
+   ],
+   [
+    "makhzan",
+    1097,
+    2580,
+    0.473
+   ],
+   [
+    "makhzan>opus",
+    1120,
+    2585,
+    0.254
+   ]
+  ],
+  "manual": true,
+  "poem_ids": [
+   125431
+  ],
+  "eye": {
+   "verdict": "adjust",
+   "reason": "Same passage of Maqamat-i Hamidi but the boundaries were off: the page starts at چون کأس شراب and ends at the man's opening words ان امری اشد. Word-level recension differences are present but well under the reject threshold.",
+   "diffs": "span started too early (page opens at چون کاس شراب, the preceding 'ه کردم و روی عزیمت براه آوردم' is on the previous page); span ran past the page end (و خصمی الد الجمهور ... شعار کربت is next page); recension variants (e.g. extra phrases 'صد لطف می افزود', 'جدال و مجال'); Arabic verse set in a boxed رباعی panel with an extra hemistich; dense marginal glosses all round the frame, page number 96 and a section heading below the frame"
+  },
+  "rejected": false
+ },
+ "6b0571ba9bfa8b36b93fdfb5": {
+  "cell": "kor",
+  "title": "Yuhang sonsaeng sijip",
+  "source": "zh.wikisource",
+  "doc": "柳巷先生詩集",
+  "url": "https://zh.wikisource.org/wiki/%E6%9F%B3%E5%B7%B7%E5%85%88%E7%94%9F%E8%A9%A9%E9%9B%86",
+  "licence": "Public domain text (Wikisource; CC BY-SA 4.0 site terms)",
+  "doc_sha256": "4aeed63c599d1b910567a864d76797cbba0730fabff1a492eb24dda102281307",
+  "char_from": 7130,
+  "char_to": 7382,
+  "letters": 214,
+  "span_sha256": "e90a6bc8740bcb77a974c34c01206abad9fc66d8bcab45b51f82d47becc7d58e",
+  "reads_used": [
+   [
+    "arm-p",
+    5465,
+    5679,
+    0.051
+   ],
+   [
+    "base-p",
+    5465,
+    5679,
+    0.051
+   ],
+   [
+    "p-opus",
+    5465,
+    5679,
+    0.061
+   ],
+   [
+    "p-agy",
+    5465,
+    5679,
+    0.051
+   ]
+  ],
+  "manual": false,
+  "eye": {
+   "verdict": "accept",
+   "reason": "Span starts at 榮 and ends at 散林鴉, matching the page's first and last characters; same poems, only character-level edition variants.",
+   "diffs": "edition 大地 vs page 天地; 鑄 vs page 籌; 枝止 vs 技止; 婆婆 vs 婆娑; 氷 vs 水/冰; wiki == title markup and punctuation; fold-margin title/leaf no. not in edition"
+  },
+  "rejected": false
+ },
+ "6b058e03d43a6fb69fb81910": {
+  "cell": "kor",
+  "title": "圃隱詩藁",
+  "source": "zh.wikisource",
+  "doc": "圃隱集/卷一",
+  "url": "https://zh.wikisource.org/wiki/%E5%9C%83%E9%9A%B1%E9%9B%86/%E5%8D%B7%E4%B8%80",
+  "licence": "Public domain text (Wikisource; CC BY-SA 4.0 site terms)",
+  "doc_sha256": "0c71fdc7498b06106e57d0a1b5396834c07f2651780bd9086e95588b1d7a225a",
+  "char_from": 5286,
+  "char_to": 5425,
+  "letters": 104,
+  "span_sha256": "c550c67e7cd21e1263bae4185b3e2267c79723e94e88713383865bfa308ae1b6",
+  "reads_used": [
+   [
+    "arm-p",
+    3912,
+    4016,
+    0.029
+   ],
+   [
+    "base-p",
+    3912,
+    4016,
+    0.029
+   ],
+   [
+    "p-opus",
+    3912,
+    4016,
+    0.01
+   ],
+   [
+    "p-agy",
+    3912,
+    4016,
+    0.029
+   ]
+  ],
+  "manual": false,
+  "eye": {
+   "verdict": "accept",
+   "reason": "Span runs from the title 金州韋指揮宅畫鷹 to the next title 楊子江, exactly the page's first and last columns.",
+   "diffs": "wiki == heading markup and punctuation in edition; 海靑/海青, 膓/腸 variants; page prints title 揚/楊子江 as last column with its poem on next leaf"
+  },
+  "rejected": false
+ },
+ "6b05719d9bfa8b36b93fdd06": {
+  "cell": "kor",
+  "title": "Chin Sŏsan toksŏgi ŭlchip sang taehak yŏnŭi (vol. 1)",
+  "source": "Kanripo",
+  "doc": "KR3a0058 大學衍義-宋-眞德秀 juan 5",
+  "url": "https://github.com/kanripo/KR3a0058/blob/master/KR3a0058_005.txt",
+  "licence": "CC BY-SA (Kanripo; version not stated)",
+  "doc_sha256": "75393b303fec0e2a4560b66b5d976ba9606ab515fc0f775d05602a20e8570382",
+  "char_from": 2183,
+  "char_to": 2860,
+  "letters": 560,
+  "span_sha256": "eab867738836a364b97e46e80a48c9c8ebe45917f807b26525f81e64081be574",
+  "reads_used": [
+   [
+    "arm-p",
+    1745,
+    2305,
+    0.005
+   ],
+   [
+    "base-p",
+    1745,
+    2305,
+    0.005
+   ],
+   [
+    "p-opus",
+    1745,
+    2305,
+    0.011
+   ],
+   [
+    "p-agy",
+    1745,
+    2305,
+    0.011
+   ]
+  ],
+  "manual": false,
+  "eye": {
+   "verdict": "accept",
+   "reason": "Span begins 義卽天之秋 and ends 五常之外乎, matching the page's first and last main-text characters; the interlinear commentary is in the edition too.",
+   "diffs": "edition ¶ line markers and blank page-break lines; interlinear small-character note (貞固所以爲智…) present in both but edition splits it with '/' and parens; page 人物之所當行者 vs edition 人物之當行者; 爲/為, 葢/蓋 variants; fold-margin 天性人心之善 and leaf no. not in edition"
+  },
+  "rejected": false
+ },
+ "6b058e09d43a6fb69fb81bed": {
+  "cell": "kor",
+  "title": "大慧普覺禪師書",
+  "source": "CBETA",
+  "doc": "T1998A juan 27 大慧普覺禪師語錄",
+  "url": "https://cbetaonline.dila.edu.tw/T1998A_027",
+  "licence": "CC BY-NC-SA 3.0 TW (cbeta.org/copyright)",
+  "doc_sha256": "fb8106cacf783603943af7b47dec4a004f3a2a19ea2364864105aa84287b5f8d",
+  "char_from": 7156,
+  "char_to": 7633,
+  "letters": 219,
+  "span_sha256": "a8c06f3b54037d15b3ec8d8c4dfc738ad87b963e0c6c733c0bdfcafbadafd4ae",
+  "reads_used": [
+   [
+    "arm-p",
+    3177,
+    3396,
+    0.018
+   ],
+   [
+    "base-p",
+    3177,
+    3396,
+    0.018
+   ],
+   [
+    "p-opus",
+    3177,
+    3396,
+    0.023
+   ],
+   [
+    "p-agy",
+    3177,
+    3396,
+    0.014
+   ]
+  ],
+  "manual": false,
+  "eye": {
+   "verdict": "accept",
+   "reason": "Span runs 若日用應緣 … 雖未發露未下床, exactly the page's first and last main-text characters; same passage of 答張提刑暘叔.",
+   "diffs": "page has hand-added 口訣 (hangul/kugyol reading marks) between characters; CBETA line ids embedded in edition; 這裏 vs page 遮裏; page adds 當 in 正當恁麼時; 床/牀, 回/迴, 㘞地 vs 因地 variants"
+  },
+  "rejected": false
+ },
+ "6af74b332464ad3ddc81c0e9": {
+  "cell": "manuscript",
+  "title": "Mss No 572 Persian Panjab Uni",
+  "source": "Ganjoor",
+  "doc": "هلالی جغتایی » غزلیات » شمارهٔ  ۱۴۹ + هلالی جغتایی » غزلیات » شمارهٔ  ۱۵۰",
+  "url": "https://ganjoor.net/helali/ghazalh/sh149",
+  "licence": "Ganjoor (public-domain poetry; site text not under an open licence)",
+  "doc_sha256": "1a0e052d0cd2f7c24961b545a63fd2d5df614e625ab413e688a9fedd235b6560",
+  "char_from": 0,
+  "char_to": 698,
+  "letters": 526,
+  "span_sha256": "1a440d40fb9784de808fcb0e6046400de1ca14e45586ec64531bfbae82b5b6b3",
+  "reads_used": [
+   [
+    "opus-read",
+    0,
+    526,
+    0.386
+   ],
+   [
+    "strips",
+    0,
+    526,
+    0.39
+   ],
+   [
+    "two-read",
+    0,
+    526,
+    0.394
+   ],
+   [
+    "makhzan>opus",
+    0,
+    526,
+    0.386
+   ]
+  ],
+  "manual": false,
+  "poem_ids": [
+   68505,
+   68506
+  ],
+  "eye": {
+   "verdict": "reject",
+   "reason": "The span runs into ghazal 150, which the page does not have. Even with the tail cut at ghazal 149, 5 of the page's 12 couplets come from a poem the edition lacks (~42%).",
+   "diffs": "page has ghazal 149 (7 couplets), then a 5-couplet ghazal 'چو لاله سینهٔ من کاوش پاره پاره کنید … مرا شمار کنید' that is not in the edition; the span's ghazal 150 ('کاکل ز چه بگذاشته ای…') is not on the page; MS 'تیغ ستم', 'رسم دلازاری', 'غیرت' for 'عزت'"
+  },
+  "rejected": true
+ },
+ "6abe3efadbb76766e36be15a": {
+  "cell": "manuscript",
+  "title": "Borg.pers.9",
+  "source": "Ganjoor",
+  "doc": "اوحدی مراغه‌ای » منطق‌العشاق » بخش ۱۰ - آگاه شدن معشوق از حال عاشق + اوحدی مراغه‌ای » منطق‌العشاق » بخش ۱۱ - خلاصهٔ سخن + اوحدی مراغه‌ای » منطق‌العشاق » بخش ۱۲ - حکایت",
+  "url": "https://ganjoor.net/ouhadi/mantegholoshagh/sh10",
+  "licence": "Ganjoor (public-domain poetry; site text not under an open licence)",
+  "doc_sha256": "5998657a9fc0726297ae5d5fe66de39ddc62808f8557a333adc538e24eb0dda7",
+  "char_from": 0,
+  "char_to": 586,
+  "letters": 442,
+  "span_sha256": "b9bf0fe6171789a8c2dec176c27322bd5f27576028b9c05c2e7b05e2b6f44fe2",
+  "reads_used": [
+   [
+    "agy",
+    0,
+    442,
+    0.104
+   ],
+   [
+    "opus-read",
+    0,
+    442,
+    0.115
+   ],
+   [
+    "strips",
+    0,
+    442,
+    0.14
+   ],
+   [
+    "two-read",
+    0,
+    442,
+    0.145
+   ],
+   [
+    "makhzan>opus",
+    0,
+    444,
+    0.158
+   ]
+  ],
+  "manual": true,
+  "poem_ids": [
+   18080,
+   18081,
+   18082
+  ],
+  "eye": {
+   "verdict": "adjust",
+   "reason": "Same text, and the head is right. The span's tail runs 2 characters into the next couplet ('چن'), which the page shows only as a catchword below the frame, so it ends at 'آید به کاری'.",
+   "diffs": "edition has a trailing 'چن' (start of the next couplet, which is only the page's catchword 'چنین' outside the frame); MS headings carry 'شه' ornaments; MS 'یکی کو' for 'کسی کو', 'دوستان' for 'دوستداری', 'نه پیش دست یاری', 'گر کار افتدت'"
+  },
+  "rejected": false
+ },
+ "6b058e0ed43a6fb69fb81dad": {
+  "cell": "kor",
+  "title": "十七史纂古今通要",
+  "source": "Kanripo",
+  "doc": "KR2o0017 十七史纂古今通要-元-胡一桂 juan 16",
+  "url": "https://github.com/kanripo/KR2o0017/blob/master/KR2o0017_016.txt",
+  "licence": "CC BY-SA (Kanripo; version not stated)",
+  "doc_sha256": "44a0030bc8e6f562c48a35490ab18d80b1556fd63ae4eabac484883e56a2f52c",
+  "char_from": 10952,
+  "char_to": 11221,
+  "letters": 226,
+  "span_sha256": "38fadaee3c7b401a040adfc92b78378507e1cf9bc121426de2b1153733687f02",
+  "reads_used": [
+   [
+    "arm-p",
+    9274,
+    9499,
+    0.036
+   ],
+   [
+    "base-p",
+    9274,
+    9499,
+    0.036
+   ],
+   [
+    "p-opus",
+    9274,
+    9500,
+    0.044
+   ],
+   [
+    "p-agy",
+    9274,
+    9499,
+    0.049
+   ]
+  ],
+  "manual": false,
+  "eye": {
+   "verdict": "accept",
+   "reason": "Span starts at the note 官必校歲月 and ends at 處分本州, matching the page's first and last characters; notes are in the edition as on the page.",
+   "diffs": "large heading 宣宗 in the upper margin not in edition; double-column interlinear notes linearised with '/' and parens in edition; ¶ markers; 謂 vs page 請; 改 vs page 政; 宻/密, 𢎞/弘, 㕔/廳 variants"
+  },
+  "rejected": false
+ },
+ "6b05704b7a83ff96322f35ac": {
+  "cell": "jpr",
+  "title": "太平記 40巻 [3]",
+  "source": "ja.wikisource",
+  "doc": "太平記/巻第六",
+  "url": "https://ja.wikisource.org/wiki/%E5%A4%AA%E5%B9%B3%E8%A8%98/%E5%B7%BB%E7%AC%AC%E5%85%AD",
+  "licence": "Public domain text (Wikisource; CC BY-SA 4.0 site terms)",
+  "doc_sha256": "7ada7ee3124f9880b2cb3a14b17a3c4e6c33e5abe006ef3a95a49dfbbe130374",
+  "char_from": 451,
+  "char_to": 755,
+  "letters": 280,
+  "span_sha256": "e2dc3356f9f0522305624a5e5b9e5cb64564d6925135ee6d8463f0e64124fd27",
+  "reads_used": [
+   [
+    "arm-p",
+    259,
+    539,
+    0.068
+   ],
+   [
+    "base-p",
+    259,
+    539,
+    0.068
+   ],
+   [
+    "p-opus",
+    259,
+    539,
+    0.179
+   ],
+   [
+    "pL-opus",
+    259,
+    539,
+    0.1
+   ],
+   [
+    "p-agy",
+    261,
+    539,
+    0.108
+   ]
+  ],
+  "manual": false,
+  "eye": {
+   "verdict": "accept",
+   "reason": "The page runs from タル九重ノ内 to 思テ拜, exactly the span's たる九重の内 … 思て拝. The text is the same apart from the kana script and old character forms.",
+   "diffs": "page uses katakana okurigana throughout where the edition uses hiragana (normalise kana class before CER); kyujitai vs shinjitai (歸/帰, 萬/万, 參/参, 來/来); furigana and kaeriten marks; running head in the margin"
+  },
+  "rejected": false
+ },
+ "6b0570977a83ff96322f3da7": {
+  "cell": "kor",
+  "title": "誡初心學人文",
+  "source": "CBETA",
+  "doc": "B0170 juan 3 朝鮮佛教通史",
+  "url": "https://cbetaonline.dila.edu.tw/B0170_003",
+  "licence": "CC BY-NC-SA 3.0 TW (cbeta.org/copyright)",
+  "doc_sha256": "eeb95781686adbd820cd44be46071a8cac4d594f7b2d4155c7f1d6df77fd5839",
+  "char_from": 612127,
+  "char_to": 612288,
+  "letters": 90,
+  "span_sha256": "911a77c2803433f6e1a6a840e832dbe1fc4c6420d69a8df736d6b2c0efebd60f",
+  "reads_used": [
+   [
+    "arm-p",
+    351288,
+    351378,
+    0.344
+   ],
+   [
+    "base-p",
+    351288,
+    351378,
+    0.344
+   ],
+   [
+    "p-opus",
+    351288,
+    351378,
+    0.344
+   ],
+   [
+    "p-agy",
+    351288,
+    351378,
+    0.344
+   ]
+  ],
+  "manual": false,
+  "eye": {
+   "verdict": "reject",
+   "reason": "The edition is a secondary history (朝鮮佛教通史) that quotes only this 法語: about 2 of 9 columns (~20%) of the page are missing from it, and it adds a note the page lacks, so CER would mostly measure edition differences. If kept, the head should move back to 示覺悟禪.",
+   "diffs": "page's first two columns (駕無底舩…俱登覺岸同證金仙, end of the preceding 法語) are absent from the edition, which quotes a different text before it; edition adds an editorial note （普濟尊者者。即懶翁和尚也。） not on the page; span also starts mid-title (人法語), cutting off 示覺悟禪; page has kugyol reading marks"
+  },
+  "rejected": true
+ },
+ "6ac5091b6d65b81ede1cfb90": {
+  "cell": "manuscript",
+  "title": "Vat.pers.32",
+  "source": "Ganjoor",
+  "doc": "نظامی » خمسه » مخزن الاسرار » بخش ۵۶ - مقالت نوزدهم در استقبال آخرت",
+  "url": "https://ganjoor.net/nezami/5ganj/makhzanolasrar/sh56",
+  "licence": "Ganjoor (public-domain poetry; site text not under an open licence)",
+  "doc_sha256": "214b1290d7c389548b001a4115990ed0f2333a40e332e1505714839239e611f0",
+  "char_from": 388,
+  "char_to": 2955,
+  "letters": 1870,
+  "span_sha256": "3b928c0b2b5502dafd0ac48ccfa7553382a2381375e35855a03d4cf58c1b3132",
+  "reads_used": [
+   [
+    "strips",
+    293,
+    2163,
+    0.418
+   ],
+   [
+    "two-read",
+    293,
+    2163,
+    0.411
+   ],
+   [
+    "makhzan>opus",
+    293,
+    2163,
+    0.426
+   ]
+  ],
+  "manual": false,
+  "poem_ids": [
+   9318
+  ],
+  "eye": {
+   "verdict": "reject",
+   "reason": "The first and last couplets match the span, but about 20% of the edition's couplets are not on the page, so CER would be dominated by missing edition lines.",
+   "diffs": "page has 38 couplets (4 columns × 19 rows) against 48 in the span; the MS lacks 9-10 edition couplets ('شرع نسیمی است', 'شرع ترا ساخته ریحان', 'بر در هر کس چو صبا', 'این همه چون سایه', 'گر به تو بر قصه کند', 'چشم تو گر پرده', 'نیک و بد آنان', 'خار بود نام گل', 'رجم کن این لعبت'); MS variants 'خرد مبین گرچه بود خرد کین', 'غارت ازین خانه…', 'جغد نه' → 'چشمه نه'"
+  },
+  "rejected": true
+ },
+ "6af75cb52464ad3ddc86ebbd": {
+  "cell": "print",
+  "title": "Sikandar Nama By Nizami Ganjavi Persian Mathnavi 1848 Matba Mohammadi",
+  "source": "Ganjoor",
+  "doc": "نظامی » خمسه » اسکندرنامه - بخش اول: شرف‌نامه » بخش ۳۰ - به پادشاهی نشستن اسکندر در اصطخر",
+  "url": "https://ganjoor.net/nezami/5ganj/sharafname/sh30",
+  "licence": "Ganjoor (public-domain poetry; site text not under an open licence)",
+  "doc_sha256": "94801f3f428ce512a80ea264fa2dd6c4bfa16f13461b3cad0b400eec510c7e8e",
+  "char_from": 3342,
+  "char_to": 4458,
+  "letters": 836,
+  "span_sha256": "604b9aa5438128e8e969859e622349c465fb547d2d85feffeabd1907bf714e6e",
+  "reads_used": [
+   [
+    "opus-read",
+    2465,
+    3300,
+    0.109
+   ],
+   [
+    "strips",
+    2464,
+    3300,
+    0.096
+   ],
+   [
+    "two-read",
+    2464,
+    3300,
+    0.094
+   ],
+   [
+    "makhzan>opus",
+    2464,
+    3300,
+    0.086
+   ]
+  ],
+  "manual": false,
+  "poem_ids": [
+   9179
+  ],
+  "eye": {
+   "verdict": "accept",
+   "reason": "The framed verse block begins with فرشته کنم دیو هر خانه را / برآرایم از گنج ویرانه را and ends with دو حاجت نمودی … / یکی کم ز من دیگری از تو بیش, which is exactly the span. The commentary sits outside the frame.",
+   "diffs": "two-column verse (right column = first hemistich, left = second), 21 couplets matching the span; heavy marginal commentary on the left, top and bottom outside the frame and small interlinear glosses (edition lacks); minor variants (گوسپند/گوسفند, یکدرم/یک درم)"
+  },
+  "rejected": false
+ }
+}

@@ -1,0 +1,388 @@
+{
+ "@id": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00101239/manifest",
+ "metadata": [
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Title"
+    },
+    {
+     "@language": "de",
+     "@value": "Titel"
+    },
+    {
+     "@language": "zh",
+     "@value": "題名"
+    }
+   ],
+   "value": "De statura Christi epistula ad senatum Romanum"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "By"
+    },
+    {
+     "@language": "de",
+     "@value": "Von"
+    },
+    {
+     "@language": "zh",
+     "@value": "作者"
+    }
+   ],
+   "value": "Lentulus 〈Pseudo-〉"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Creator"
+    },
+    {
+     "@language": "de",
+     "@value": "Urheber"
+    },
+    {
+     "@language": "zh",
+     "@value": "創作者"
+    }
+   ],
+   "value": "Pseudo-Lentulus, Fiktive Gestalt, ca. 1. Jh. -- (GND: <a href=\"https://d-nb.info/gnd/1034857967\">1034857967</a>)"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Published"
+    },
+    {
+     "@language": "de",
+     "@value": "Erschienen"
+    },
+    {
+     "@language": "zh",
+     "@value": "出版資訊"
+    }
+   ],
+   "value": "[Rom] : [Adam Rot]"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Date"
+    },
+    {
+     "@language": "de",
+     "@value": "Zeit"
+    },
+    {
+     "@language": "zh",
+     "@value": "時間"
+    }
+   ],
+   "value": "[ca. 1471/74]"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Extent"
+    },
+    {
+     "@language": "de",
+     "@value": "Umfang"
+    },
+    {
+     "@language": "zh",
+     "@value": "數量"
+    }
+   ],
+   "value": "1 Bl."
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Dimensions"
+    },
+    {
+     "@language": "de",
+     "@value": "Maße"
+    },
+    {
+     "@language": "zh",
+     "@value": "尺寸"
+    }
+   ],
+   "value": "4"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Language"
+    },
+    {
+     "@language": "de",
+     "@value": "Sprache"
+    },
+    {
+     "@language": "zh",
+     "@value": "作品語文"
+    }
+   ],
+   "value": [
+    {
+     "@language": "en",
+     "@value": "Latin"
+    },
+    {
+     "@language": "de",
+     "@value": "Latein"
+    },
+    {
+     "@language": "zh",
+     "@value": "拉丁语"
+    }
+   ]
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Note"
+    },
+    {
+     "@language": "de",
+     "@value": "Anmerkung"
+    },
+    {
+     "@language": "zh",
+     "@value": "註記"
+    }
+   ],
+   "value": "Bibliogr. Nachweis: Zu Lentulus vgl. Stegmüller, Repertorium 158,1"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Media type"
+    },
+    {
+     "@language": "de",
+     "@value": "Medienart"
+    },
+    {
+     "@language": "zh",
+     "@value": "媒體類型"
+    }
+   ],
+   "value": [
+    {
+     "@language": "en",
+     "@value": "Book"
+    },
+    {
+     "@language": "de",
+     "@value": "Buch"
+    },
+    {
+     "@language": "zh",
+     "@value": "圖書"
+    }
+   ]
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Identifier"
+    },
+    {
+     "@language": "de",
+     "@value": "Identifikator"
+    },
+    {
+     "@language": "zh",
+     "@value": "識別碼"
+    }
+   ],
+   "value": "BSB-ID 991003842059707356"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Identifier"
+    },
+    {
+     "@language": "de",
+     "@value": "Identifikator"
+    },
+    {
+     "@language": "zh",
+     "@value": "識別碼"
+    }
+   ],
+   "value": "BV035075973"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Identifier"
+    },
+    {
+     "@language": "de",
+     "@value": "Identifikator"
+    },
+    {
+     "@language": "zh",
+     "@value": "識別碼"
+    }
+   ],
+   "value": "<span><a href='https://search.worldcat.org/title/643784482'>WorldCat: 643784482</a></span>"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Identifier"
+    },
+    {
+     "@language": "de",
+     "@value": "Identifikator"
+    },
+    {
+     "@language": "zh",
+     "@value": "識別碼"
+    }
+   ],
+   "value": "<span><a href='https://inkunabeln.digitale-sammlungen.de/Ausgabe_L-96.html'>BSB-Ink L-96</a></span>"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Identifier"
+    },
+    {
+     "@language": "de",
+     "@value": "Identifikator"
+    },
+    {
+     "@language": "zh",
+     "@value": "識別碼"
+    }
+   ],
+   "value": "<span><a href='https://gesamtkatalogderwiegendrucke.de/docs/M1778410.htm'>GW M1778410</a></span>"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Holding institution"
+    },
+    {
+     "@language": "de",
+     "@value": "Besitzende Institution"
+    },
+    {
+     "@language": "zh",
+     "@value": "典藏機構"
+    }
+   ],
+   "value": "München, Bayerische Staatsbibliothek"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Call number"
+    },
+    {
+     "@language": "de",
+     "@value": "Signatur"
+    },
+    {
+     "@language": "zh",
+     "@value": "索書號"
+    }
+   ],
+   "value": "Einbl. VIII,7 m"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Subject"
+    },
+    {
+     "@language": "de",
+     "@value": "Thema"
+    },
+    {
+     "@language": "zh",
+     "@value": "主題"
+    }
+   ],
+   "value": "Einblattdruck"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Subject"
+    },
+    {
+     "@language": "de",
+     "@value": "Thema"
+    },
+    {
+     "@language": "zh",
+     "@value": "主題"
+    }
+   ],
+   "value": "Inkunabel"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "URN"
+    },
+    {
+     "@language": "de",
+     "@value": "URN"
+    },
+    {
+     "@language": "zh",
+     "@value": "URN (統一資源名稱)"
+    }
+   ],
+   "value": "<a href=\"https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb00101239-3\">urn:nbn:de:bvb:12-bsb00101239-3</a>"
+  },
+  {
+   "label": [
+    {
+     "@language": "en",
+     "@value": "Digital Object Identifier"
+    },
+    {
+     "@language": "de",
+     "@value": "Identifikator des digitalen Objekts"
+    },
+    {
+     "@language": "zh",
+     "@value": "數位物件識別碼"
+    }
+   ],
+   "value": "bsb00101239"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+<<<BEGIN>>>
+<scan-quality>good</scan-quality>
+<language>Literary Chinese (hanmun)</language>
+<script>printed</script>
+<page-type>text</page-type>
+<header>擊蒙要訣</header>
+<page-num>二十四</page-num>
+高下曲折在随時節中亦不必拘於此
+例但常以自卑尊人底意思存諸胷中
+可也詩曰温温恭人惟德之基
+人有毁謗我者則必反而自省若我實
+有可毁之行則自責内訟不單改過若
+我過甚微而增行附益則彼言雖過而
+我實有受謗之苗脉亦當剗鋤前愆不
+留毫末若我本無過而揑造虛言則此
+不過妄人而已與妄人何足計較虛實
+<vocab>擊蒙要訣, 自卑尊人, 毁謗, 自省, 自責, 内訟, 改過, 苗脉, 前愆, 妄人, 計較, 詩曰温温恭人惟德之基</vocab>
+<<<END>>>

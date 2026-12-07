@@ -27,6 +27,8 @@
  *        split-before-read guard holds it and split-spreads-agy.mjs (propose --sheets → judge → apply) can split it.
  *   ... --revert [--apply]
  *        Undoes both, for exactly the books this sweep changed and only while they are still unsplit.
+ *   ... --sweep NAME   (any mode) record and revert under NAME instead of split-check-unread-7605: a later screen of
+ *        other books (#1026, Greek: scripts/eval/greek-cer-1026/spread-screen.mjs) keeps its own undo.
  *
  * Dry run unless --apply. Each change writes a sweep_log row (sweep 'split-check-unread-7605').
  * ACTUATION: split_checked lets the hourly first-read cron read the book at its next run (agy subscription quota, no
@@ -43,7 +45,8 @@ const APPLY = args.includes('--apply');
 const REVERT = args.includes('--revert');
 const FLAG = args.includes('--flag-two-page');
 const SCREEN = arg('--screen', null);
-const SWEEP = 'split-check-unread-7605';
+// --sweep NAME: another screen's writes under its own sweep_log name, so its --revert undoes only those (#1026 Greek).
+const SWEEP = arg('--sweep', 'split-check-unread-7605');
 const CROPPED = { $or: [{ crop: { $exists: true, $ne: null } }, { cropped_photo: { $exists: true, $nin: [null, ''] } }, { split_from_spread: { $exists: true } }] };
 
 /** The judge's answer for one sheet: {B1: {two_page, unclear}, …}, or null when it is not JSON. */

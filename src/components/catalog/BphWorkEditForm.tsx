@@ -46,7 +46,7 @@ interface Props {
 // can map their mental model 1:1.
 const SECTIONS: Array<{
   title: string;
-  fields: Array<{ name: string; label: string; type?: 'text' | 'number' | 'textarea'; hidden?: boolean; editorOnly?: boolean }>;
+  fields: Array<{ name: string; label: string; type?: 'text' | 'number' | 'textarea'; hidden?: boolean; editorOnly?: boolean; help?: string }>;
 }> = [
   {
     title: 'Title',
@@ -83,7 +83,14 @@ const SECTIONS: Array<{
     title: 'Imprint',
     fields: [
       { name: 'place', label: 'Place of publication' },
-      { name: 'year', label: 'Year of publication', type: 'number' },
+      // Free text, as catalogued: a number field refused "1903-1912" outright
+      // (José Bouman, 2026-11-18). The integer `year` that sorting and the
+      // year filter use is derived on save (src/lib/bph-year.ts).
+      {
+        name: 'year_raw',
+        label: 'Year of publication',
+        help: 'As catalogued: 1578, [1737], [ca. 1650], 1903-1912 or n.d. The first four-digit year is used for sorting and the year filter.',
+      },
       { name: 'printer', label: 'Printer' },
       { name: 'variant_printer', label: 'Printer (variant)' },
       { name: 'publisher', label: 'Publisher' },
@@ -139,6 +146,13 @@ const SECTIONS: Array<{
     fields: [
       { name: 'ustc_sn', label: 'USTC serial number', type: 'number' },
       { name: 'ia_identifier', label: 'Internet Archive identifier' },
+      // A copy at another library's site (José B., 2026-11-19). The record page
+      // shows it as "Digital copy at <site>"; the API refuses anything but a web address.
+      {
+        name: 'digital_copy_url',
+        label: 'Digital copy elsewhere (link)',
+        help: 'The web address of a digitized copy at another library, e.g. Google Books, Gallica, MDZ or e-rara. Internet Archive copies go in the field above. Shown to readers on this record.',
+      },
     ],
   },
 ];
@@ -252,15 +266,24 @@ export default function BphWorkEditForm({ ubn, tenant, initial, editorEmail: _ed
 
   // Form state — one entry per editable field, all strings (number-typed
   // fields are coerced at submit time so users can clear them by deleting).
+  // A record imported without `year_raw` still shows its year in the form, and
+  // saving it unchanged is not an edit.
+  const base = useMemo<Record<string, unknown>>(
+    () => ({
+      ...initial,
+      year_raw: initial.year_raw ?? (initial.year !== null && initial.year !== undefined ? String(initial.year) : null),
+    }),
+    [initial],
+  );
   const initialFormValues = useMemo(() => {
     const v: Record<string, string> = {};
     for (const section of SECTIONS) {
       for (const field of section.fields) {
-        v[field.name] = toFormValue(initial[field.name]);
+        v[field.name] = toFormValue(base[field.name]);
       }
     }
     return v;
-  }, [initial]);
+  }, [base]);
 
   const [values, setValues] = useState<Record<string, string>>(initialFormValues);
   const initialContributors = useMemo(() => parseContributors(initial.contributors), [initial]);
@@ -304,13 +327,13 @@ export default function BphWorkEditForm({ ubn, tenant, initial, editorEmail: _ed
     for (const section of SECTIONS) {
       for (const field of section.fields) {
         const next = fromFormValue(field.name, values[field.name] || '', field.type);
-        if (!isUnchanged(initial[field.name], next)) {
+        if (!isUnchanged(base[field.name], next)) {
           changed.push(field.name);
         }
       }
     }
     return changed;
-  }, [values, initial]);
+  }, [values, base]);
 
   const recordTypeChanged = recordType !== initialRecordType;
 
@@ -651,9 +674,12 @@ export default function BphWorkEditForm({ ubn, tenant, initial, editorEmail: _ed
                   label={field.label}
                   changed={isChanged}
                   hint={
-                    provenance?.source
-                      ? `Last source: ${provenance.source}${provenance.edited_by ? ` · ${provenance.edited_by}` : ''}`
-                      : undefined
+                    [
+                      field.help,
+                      provenance?.source
+                        ? `Last source: ${provenance.source}${provenance.edited_by ? ` · ${provenance.edited_by}` : ''}`
+                        : null,
+                    ].filter(Boolean).join(' ') || undefined
                   }
                 >
                   {field.type === 'textarea' ? (

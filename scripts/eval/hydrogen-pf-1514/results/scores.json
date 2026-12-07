@@ -1,0 +1,83 @@
+{
+ "from": "2026-12-01T14:05:00Z",
+ "to": "2026-12-02T14:05:00Z",
+ "fee_week": 46.15,
+ "source": "v3 #1514 Part B (usage-bins.mjs fit + lanes)",
+ "tasks": {
+  "ocr": {
+   "n_items": 57,
+   "arms": {
+    "gemini-4-hydrogen-low-production": {
+     "k": 43,
+     "n": 57,
+     "wilson": [
+      0.6289770366095616,
+      0.8476716258852038
+     ],
+     "paired_vs_flash": {
+      "arm_only": 4,
+      "flash_only": 1,
+      "p": 0.375
+     },
+     "median_cer": 0.0821,
+     "pct_week_per_page": 0.0007347988207930459,
+     "usd_per_1000_usable": {
+      "lo": 0.42634280652356227,
+      "hi": 0.4717193834870766
+     },
+     "how": "priced from live lanes (2026-12-01T14:05Z to 2026-12-02T14:05Z, 4 boxes, 4 pools): 7.35e-4% of an account-week per first-read page written, at one pooled rate (pool burn / tokens); quality from typed-reference CER on the same pages (#1514 Part A)"
+    }
+   }
+  },
+  "translation": {
+   "n_items": 70,
+   "arms": {
+    "gemini-4-hydrogen-low-production": {
+     "k": 59,
+     "n": 70,
+     "wilson": [
+      0.7401175333019485,
+      0.9099237947975207
+     ],
+     "paired_vs_flash": {
+      "arm_only": 6,
+      "flash_only": 2,
+      "p": 0.289
+     },
+     "median_cer": null,
+     "pct_week_per_page": 0.0005147094518847879,
+     "usd_per_1000_usable": {
+      "lo": 0.26729587759560897,
+      "hi": 0.2957447496679397
+     },
+     "how": "priced from live lanes (2026-12-01T14:05Z to 2026-12-02T14:05Z, 4 boxes, 4 pools): 5.15e-4% of an account-week per page written, at one pooled rate (pool burn / tokens); quality from the #1476 bench arm (bench, not production pages)"
+    }
+   }
+  },
+  "picture": {
+   "n_items": 80,
+   "arms": {
+    "gemini-4-hydrogen-low-production": {
+     "k": 50,
+     "n": 80,
+     "wilson": [
+      0.5154872537617013,
+      0.7230582136819926
+     ],
+     "paired_vs_flash": {
+      "arm_only": 11,
+      "flash_only": 14,
+      "p": 0.69
+     },
+     "median_cer": null,
+     "pct_week_per_page": 0.0020763080110580705,
+     "usd_per_1000_usable": {
+      "lo": 1.4541052794112677,
+      "hi": 1.6088688150324821
+     },
+     "how": "priced from live lanes (2026-12-01T14:05Z to 2026-12-02T14:05Z, 4 boxes, 4 pools): 2.08e-3% of an account-week per page written, at one pooled rate (pool burn / tokens); quality from the #1476 bench arm (bench, not production pages)"
+    }
+   }
+  }
+ }
+}

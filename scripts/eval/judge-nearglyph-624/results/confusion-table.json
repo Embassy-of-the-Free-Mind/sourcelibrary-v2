@@ -1,0 +1,633 @@
+{
+ "note": "Letter-shape confusions (folded: case, long s = s, u/v, i/j, accents ignored), undirected, as the differing middle of two words of up to 2 letters a side. Sources: churro-opus / churro-gemini = a model read against the CHURRO-DS human transcription on the #7263 print pages (one-word-against-one-word substitutions on body lines, not orthographic, not abbreviation); rival-578 = the two engines' readings at #578's hard sites. A pair is used for NEAR plants when seen 2+ times or named in the brief (weight max(n,1)), except a spelling convention (c|k). No word pairs are committed.",
+ "min_count": 2,
+ "log": {
+  "churro_pages": 80,
+  "churro_subs": 264,
+  "churro_pairs": 104,
+  "rival_pairs": 42
+ },
+ "weights": {
+  "c|e": 2,
+  "e|o": 3,
+  "|e": 6,
+  "|n": 7,
+  "u|w": 2,
+  "r|ss": 2,
+  "b|u": 4,
+  "|r": 3,
+  "f|s": 48,
+  "l|t": 2,
+  "m|n": 2,
+  "n|u": 6,
+  "|er": 2,
+  "a|u": 3,
+  "|s": 2,
+  "|l": 3,
+  "ss|tz": 5,
+  "a|n": 2,
+  "|m": 3,
+  "|i": 2,
+  "l|s": 1,
+  "m|rn": 1
+ },
+ "rows": [
+  {
+   "pair": "f|s",
+   "n": 48,
+   "by": {
+    "churro-gemini": 33,
+    "churro-opus": 5,
+    "rival-578": 10
+   },
+   "named": true,
+   "used": true,
+   "convention": false
+  },
+  {
+   "pair": "|n",
+   "n": 7,
+   "by": {
+    "churro-opus": 1,
+    "churro-gemini": 1,
+    "rival-578": 5
+   },
+   "named": false,
+   "used": true,
+   "convention": false
+  },
+  {
+   "pair": "|e",
+   "n": 6,
+   "by": {
+    "churro-gemini": 3,
+    "churro-opus": 1,
+    "rival-578": 2
+   },
+   "named": false,
+   "used": true,
+   "convention": false
+  },
+  {
+   "pair": "n|u",
+   "n": 6,
+   "by": {
+    "churro-opus": 1,
+    "churro-gemini": 5
+   },
+   "named": true,
+   "used": true,
+   "convention": false
+  },
+  {
+   "pair": "ss|tz",
+   "n": 5,
+   "by": {
+    "churro-opus": 4,
+    "rival-578": 1
+   },
+   "named": false,
+   "used": true,
+   "convention": false
+  },
+  {
+   "pair": "b|u",
+   "n": 4,
+   "by": {
+    "churro-opus": 3,
+    "churro-gemini": 1
+   },
+   "named": false,
+   "used": true,
+   "convention": false
+  },
+  {
+   "pair": "e|o",
+   "n": 3,
+   "by": {
+    "churro-gemini": 1,
+    "churro-opus": 1,
+    "rival-578": 1
+   },
+   "named": false,
+   "used": true,
+   "convention": false
+  },
+  {
+   "pair": "|r",
+   "n": 3,
+   "by": {
+    "churro-opus": 2,
+    "churro-gemini": 1
+   },
+   "named": false,
+   "used": true,
+   "convention": false
+  },
+  {
+   "pair": "a|u",
+   "n": 3,
+   "by": {
+    "churro-opus": 1,
+    "churro-gemini": 1,
+    "rival-578": 1
+   },
+   "named": false,
+   "used": true,
+   "convention": false
+  },
+  {
+   "pair": "|l",
+   "n": 3,
+   "by": {
+    "churro-opus": 1,
+    "churro-gemini": 1,
+    "rival-578": 1
+   },
+   "named": false,
+   "used": true,
+   "convention": false
+  },
+  {
+   "pair": "|m",
+   "n": 3,
+   "by": {
+    "rival-578": 3
+   },
+   "named": false,
+   "used": true,
+   "convention": false
+  },
+  {
+   "pair": "c|e",
+   "n": 2,
+   "by": {
+    "churro-gemini": 1,
+    "rival-578": 1
+   },
+   "named": true,
+   "used": true,
+   "convention": false
+  },
+  {
+   "pair": "u|w",
+   "n": 2,
+   "by": {
+    "churro-opus": 1,
+    "rival-578": 1
+   },
+   "named": false,
+   "used": true,
+   "convention": false
+  },
+  {
+   "pair": "r|ss",
+   "n": 2,
+   "by": {
+    "churro-opus": 1,
+    "churro-gemini": 1
+   },
+   "named": false,
+   "used": true,
+   "convention": false
+  },
+  {
+   "pair": "l|t",
+   "n": 2,
+   "by": {
+    "churro-gemini": 1,
+    "churro-opus": 1
+   },
+   "named": false,
+   "used": true,
+   "convention": false
+  },
+  {
+   "pair": "m|n",
+   "n": 2,
+   "by": {
+    "churro-opus": 1,
+    "rival-578": 1
+   },
+   "named": false,
+   "used": true,
+   "convention": false
+  },
+  {
+   "pair": "|er",
+   "n": 2,
+   "by": {
+    "churro-opus": 1,
+    "rival-578": 1
+   },
+   "named": false,
+   "used": true,
+   "convention": false
+  },
+  {
+   "pair": "|s",
+   "n": 2,
+   "by": {
+    "churro-opus": 1,
+    "rival-578": 1
+   },
+   "named": false,
+   "used": true,
+   "convention": false
+  },
+  {
+   "pair": "a|n",
+   "n": 2,
+   "by": {
+    "churro-gemini": 2
+   },
+   "named": false,
+   "used": true,
+   "convention": false
+  },
+  {
+   "pair": "c|k",
+   "n": 2,
+   "by": {
+    "churro-gemini": 2
+   },
+   "named": false,
+   "used": false,
+   "convention": true
+  },
+  {
+   "pair": "|i",
+   "n": 2,
+   "by": {
+    "rival-578": 2
+   },
+   "named": false,
+   "used": true,
+   "convention": false
+  },
+  {
+   "pair": "b|ck",
+   "n": 1,
+   "by": {
+    "churro-opus": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "|t",
+   "n": 1,
+   "by": {
+    "churro-opus": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "h|y",
+   "n": 1,
+   "by": {
+    "churro-opus": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "r|u",
+   "n": 1,
+   "by": {
+    "churro-opus": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "b|w",
+   "n": 1,
+   "by": {
+    "churro-opus": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "ll|tt",
+   "n": 1,
+   "by": {
+    "churro-gemini": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "h|n",
+   "n": 1,
+   "by": {
+    "churro-gemini": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "i|t",
+   "n": 1,
+   "by": {
+    "churro-gemini": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "r|s",
+   "n": 1,
+   "by": {
+    "churro-gemini": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "d|m",
+   "n": 1,
+   "by": {
+    "churro-gemini": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "a|o",
+   "n": 1,
+   "by": {
+    "churro-opus": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "|un",
+   "n": 1,
+   "by": {
+    "churro-gemini": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "e|s",
+   "n": 1,
+   "by": {
+    "churro-gemini": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "b|d",
+   "n": 1,
+   "by": {
+    "churro-opus": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "g|s",
+   "n": 1,
+   "by": {
+    "churro-opus": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "|tz",
+   "n": 1,
+   "by": {
+    "churro-opus": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "e|r",
+   "n": 1,
+   "by": {
+    "churro-gemini": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "s|z",
+   "n": 1,
+   "by": {
+    "churro-gemini": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "|d",
+   "n": 1,
+   "by": {
+    "churro-gemini": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "em|xx",
+   "n": 1,
+   "by": {
+    "churro-gemini": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "b|h",
+   "n": 1,
+   "by": {
+    "churro-gemini": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "e|w",
+   "n": 1,
+   "by": {
+    "churro-gemini": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "d|u",
+   "n": 1,
+   "by": {
+    "churro-opus": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "k|lr",
+   "n": 1,
+   "by": {
+    "churro-opus": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "h|tz",
+   "n": 1,
+   "by": {
+    "rival-578": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "|it",
+   "n": 1,
+   "by": {
+    "rival-578": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "n|r",
+   "n": 1,
+   "by": {
+    "rival-578": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "|f",
+   "n": 1,
+   "by": {
+    "rival-578": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "ei|ie",
+   "n": 1,
+   "by": {
+    "rival-578": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "|ti",
+   "n": 1,
+   "by": {
+    "rival-578": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "|ge",
+   "n": 1,
+   "by": {
+    "rival-578": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "o|u",
+   "n": 1,
+   "by": {
+    "rival-578": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "|b",
+   "n": 1,
+   "by": {
+    "rival-578": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "e|i",
+   "n": 1,
+   "by": {
+    "rival-578": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "|c",
+   "n": 1,
+   "by": {
+    "rival-578": 1
+   },
+   "named": false,
+   "used": false,
+   "convention": false
+  },
+  {
+   "pair": "l|s",
+   "n": 0,
+   "by": {},
+   "named": true,
+   "used": true
+  },
+  {
+   "pair": "m|rn",
+   "n": 0,
+   "by": {},
+   "named": true,
+   "used": true
+  }
+ ]
+}

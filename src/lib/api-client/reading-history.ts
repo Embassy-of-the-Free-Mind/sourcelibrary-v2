@@ -1,4 +1,5 @@
 import { apiClient } from './client';
+import { markerSaysSignedOut } from '@/lib/auth-marker';
 
 export interface ReadingHistoryEntry {
   book_id: string;
@@ -45,10 +46,14 @@ const BASE = '/api/reading-history';
 export const readingHistory = {
   /**
    * Record a page view (fire-and-forget via sendBeacon)
-   * Server silently no-ops for anonymous users.
+   * Server silently no-ops for anonymous users, so a browser the server has
+   * already said is signed out (the `sl_auth=0` marker, src/lib/auth-marker.ts)
+   * does not send it: one function call per page turn saved, nothing recorded
+   * differently (#1802). No marker, or any other value, sends as before.
    */
   record: (bookId: string, pageId: string, pageNumber: number, referrer?: string) => {
     if (typeof navigator === 'undefined' || !navigator.sendBeacon) return;
+    if (typeof document !== 'undefined' && markerSaysSignedOut(document.cookie)) return;
 
     const payload = JSON.stringify({
       book_id: bookId,

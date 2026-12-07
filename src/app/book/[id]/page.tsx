@@ -22,7 +22,7 @@ import { READER_UI_STRINGS } from '@/lib/reader-strings';
 import { artworkRedirectSlug } from '@/lib/artwork-slug';
 import { bookAssistantGuide } from '@/lib/assistant-guide';
 import { deduplicateByDHash } from '@/lib/dhash';
-import { getBookDetail, browseBooks, type CatalogBook } from '@/lib/books-catalog';
+import { getBookDetail, holderShelf, type CatalogBook } from '@/lib/books-catalog';
 import { Calendar, Globe, FileText, BookMarked, Images, BookOpen, Paintbrush, Eye } from 'lucide-react';
 import ArtworkInfo from '@/components/artwork/ArtworkInfo';
 import TextReader from '@/components/text/TextReader';
@@ -47,13 +47,17 @@ import TranslatedSiblingNotice from '@/components/book/TranslatedSiblingNotice';
 import RelatedEditions from '@/components/book/RelatedEditions';
 import VolumeSetStrip from '@/components/book/VolumeSetStrip';
 import BookOpeningPassage from '@/components/book/BookOpeningPassage';
-import { loadOpeningPassageCandidates, pickOpeningPassage, type OpeningPassageBook } from '@/lib/book-opening-passage';
+import { authorTextChapterPage, loadOpeningPassageCandidates, pickBookPassages, type OpeningPassageBook, type PassageChapter } from '@/lib/book-opening-passage';
+import { loadBookHighlights, rankHighlights, rankModelPicks } from '@/lib/book-highlights';
+import { loadChapterGate, selectChapterPages, type ChapterBook } from '@/lib/chapter-pages';
 import IndexCatalogChip from '@/components/book/IndexCatalogChip';
 import RelatedBooks from '@/components/book/RelatedBooks';
+import BookArticles from '@/components/book/BookArticles';
 import AuthorCrossReference from '@/components/book/AuthorCrossReference';
 import PublishEditionButton from '@/components/editions/PublishEditionButton';
 import EditionsPanel from '@/components/editions/EditionsPanel';
-import SchemaOrgMetadata from '@/components/seo/SchemaOrgMetadata';
+import SchemaOrgMetadata, { schemaQuotationsFromPassages } from '@/components/seo/SchemaOrgMetadata';
+import { BASE_URL } from '@/components/seo/schema-utils';
 import DublinCoreMeta from '@/components/seo/DublinCoreMeta';
 import FeedbackWidget from '@/components/feedback/FeedbackWidget';
 import ExpandableGuide from '@/components/book/ExpandableGuide';
@@ -68,6 +72,7 @@ import { BookShare } from '@/components/ui/ShareButton';
 import { AuthCheck } from '@/components/auth/AuthCheck';
 import EmbedNavigationReporter from '@/components/embed/EmbedNavigationReporter';
 import SignUpCTA from '@/components/auth/SignUpCTA';
+import GivingNote from '@/components/donate/GivingNote';
 import { authorUrl } from '@/lib/slugify';
 import FirstTranslationEvidence from '@/components/book/FirstTranslationEvidence';
 import TranslationSearchNotice, { FRESH_SEARCH_METHOD, translationSearchNoticeKind, type FreshSearch } from '@/components/book/TranslationSearchNotice';
@@ -89,9 +94,11 @@ import PlusToggle from '@/components/book/PlusToggle';
 import BookLibrarySection, { type LibrarySectionData } from '@/components/book/BookLibrarySection';
 import { getPartnerByProvider, getProviderKeys } from '@/lib/library-partners';
 import { resolveBookProvenance, provenanceSentence, type ProvenanceSource } from '@/lib/book-provenance';
-import { getRelatedBooks } from '@/lib/related-books';
+import { getRelatedBooks, relatedPoolInputs, relatedPoolsKey, relatedYearOf, startRelatedPools, type RelatedPools } from '@/lib/related-books';
+import { getIndexCatalogStatusOnce } from '@/lib/index-catalog-status';
 import BookSlider, { type MiniBook } from '@/components/BookSlider';
 import { formatAuthor, getBookThumbnailUrl } from '@/lib/utils';
+import { bookIsIndexable } from '@/lib/book-indexable';
 import { buildSeoTitle, buildSeoDescription } from '@/lib/book-seo';
 import { getPageImageUrl } from '@/lib/page-image-url';
 import { galleryFilter, galleryHref, type GalleryScope } from '@/lib/gallery-scope';
@@ -114,6 +121,8 @@ import { markPageForReader } from '@/lib/provenance';
 import { serveEnglishOriginalPage } from '@/lib/english-original-text';
 import { resolvePageIdsByNumber, pageNumberHref } from '@/lib/page-number-resolve';
 import { getBookIndexFields, type BookIndexProjectionField } from '@/lib/book-index';
+import { citableUstcId } from '@/lib/ustc-citation';
+import { getPrintersForBook, type PrinterLink } from '@/lib/printers';
 
 /**
  * What this page reads off `book.index` (#5184, starvation check per #4603):
@@ -213,6 +222,36 @@ const getCachedBookLookup = cache(async (id: string): Promise<{
   if (!result) return null;
   return { book: result.book as Record<string, unknown>, matchedBySlug: result.matchedBySlug, fromCatalog: false };
 });
+
+// The related rail's five catalogue queries, once per request per set of inputs. BookDetailPage
+// starts them from the catalogue row as soon as it has it; BookInfo picks them up only when the
+// full book gives the same inputs (relatedPoolsKey), so the rail is the one the full book asks
+// for. Measured 2026-11-28 (#929): the queries waited 110-125 ms on getBook's Mongo reads.
+const relatedPoolsOnce = cache((key: string): Promise<RelatedPools> => {
+  const [author, category, collection, language, year] = JSON.parse(key);
+  return startRelatedPools({ author, category, collection, language, year });
+});
+
+function relatedPoolsSeedKey(book: Record<string, unknown>): string {
+  return relatedPoolsKey(relatedPoolInputs({
+    author: book.author as string | null | undefined,
+    categories: book.categories as string[] | null | undefined,
+    collections: book.collections as string[] | null | undefined,
+    language: book.language as string | null | undefined,
+    year: relatedYearOf(book),
+  }));
+}
+
+/** The pools for this book's inputs, started now or picked up; null when the inputs cannot be read
+ *  (getRelatedBooks then asks, and fails, exactly as it did before). Never throws. */
+function relatedPoolsFor(book: Record<string, unknown>): { key: string; pools: Promise<RelatedPools> } | null {
+  try {
+    const key = relatedPoolsSeedKey(book);
+    return { key, pools: relatedPoolsOnce(key) };
+  } catch {
+    return null;
+  }
+}
 
 // Lightweight book fetch for metadata — reuses cached lookup
 async function getBookForMetadata(id: string, tenantId?: string | null, tenantSlug?: string): Promise<Book | null> {
@@ -327,9 +366,9 @@ export async function generateMetadata({ params, lang = 'en' }: PageProps): Prom
   const displayYear = displayPublished(book.published);
 
   // SEO/AI-O title + description rules — see src/lib/book-seo.ts.
-  // Lead with the original-language title (book.title, the catalogue/citation
-  // standard); byline is already life-date-stripped by formatAuthor.
-  const seoTitle = buildSeoTitle({ originalTitle: book.title, authorLabel: bylineLabel, year: displayYear });
+  // Lead with the English title when the book has one (book.display_title), then
+  // the original-language title (book.title, the catalogue/citation standard); byline is already life-date-stripped by formatAuthor.
+  const seoTitle = buildSeoTitle({ originalTitle: book.title, englishTitle: book.display_title, authorLabel: bylineLabel, year: displayYear });
   const ogTitle = seoTitle;
   // Unique description from the real per-book summary, with an HONEST translation
   // claim (never the old blanket "English translation" that mislabelled originals).
@@ -387,6 +426,7 @@ export async function generateMetadata({ params, lang = 'en' }: PageProps): Prom
 
   const description = buildSeoDescription({
     originalTitle: book.title,
+    englishTitle: book.display_title,
     authorLabel: bylineLabel,
     year: displayYear,
     language: book.language,
@@ -470,19 +510,10 @@ export async function generateMetadata({ params, lang = 'en' }: PageProps): Prom
   if (book.publisher) scholarMeta['citation_publisher'] = book.publisher;
   if (book.doi) scholarMeta['citation_doi'] = book.doi;
 
-  // Don't index books with no meaningful content for search engines:
-  // - 0 OCR pages, or
-  // - Very thin (1-3 OCR pages) with no translation
-  //
-  // Default to indexable when pages_ocr is null/undefined: the Supabase
-  // catalog mirror doesn't have OCR counts for some external-source imports
-  // (ETCSL, CDLI, etc.), and `null ?? 0` falsely flagged them as 0-page
-  // shells. Only noindex when we *know* the book is thin.
-  const pagesOcr = book.pages_ocr;
-  const pagesTranslated = book.pages_translated;
-  const shouldIndex = pagesOcr == null
-    || pagesOcr > 3
-    || (pagesOcr > 0 && (pagesTranslated ?? 0) > 0);
+  // Don't index books with no meaningful content for search engines. The rule
+  // (and why an unknown OCR count stays indexable) lives in book-indexable.ts,
+  // shared with the book sitemap so the two cannot drift.
+  const shouldIndex = bookIsIndexable(book);
 
   // On the localized twin the page IS a different document: its own canonical,
   // hreflang pair, title and description. The Google Scholar `citation_*` block
@@ -1150,16 +1181,57 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
     // What a stored quality check found in this book (#6199). One indexed read; never throws.
     // Promise only; awaited together with the related-books / shelf / entity lookups below (#7057).
     const bookWarningP = getReadDb().then(wdb => getQualityWarnings(wdb, [book.id]));
-    // A short passage of the book's own words (#103): candidate pages from the free sample. English
-    // page of the main site only; an English edition has no translation to quote. One indexed range
-    // read, awaited with the lookups below. A failed read shows no passage and is retried at the next
+    // Passages of the book's own words (#103, #96): candidate pages from the free sample. English
+    // page of the main site only; an English edition quotes its own transcription. Two indexed page
+    // reads, awaited with the lookups below. A failed read shows no passage and is retried at the next
     // revalidation (this page has a numeric `revalidate`), the same contract as the warning above.
-    const showOpeningPassage = lang === 'en' && !isEmbedded && !tenantSlug && !englishOriginalHere && !previewProposed;
+    const showOpeningPassage = lang === 'en' && !isEmbedded && !tenantSlug && !previewProposed;
     const openingPassageBook = book as unknown as OpeningPassageBook;
-    const openingCandidatesP: Promise<Page[]> = showOpeningPassage
+    const passageChapterPages = ((book.chapters as { pageNumber?: number }[] | undefined) ?? [])
+      .map(c => c?.pageNumber)
+      .filter((n): n is number => typeof n === 'number');
+    const passageChapters = ((book.chapters as PassageChapter[] | undefined) ?? []);
+    // Pages readers look for or that are quoted come first (#1187): one indexed read of
+    // book_highlights, then their pages are loaded with the others. A failed read of the evidence
+    // shows the positional passages alone. The same read gives a model's picks (#1196), which come
+    // after the evidenced passages and before position, and are never labelled as evidence.
+    const highlightDocsP = showOpeningPassage
       ? getReadDb()
-        .then(pdb => loadOpeningPassageCandidates(pdb, openingPassageBook, (book.chapters as { pageNumber?: number }[] | undefined)?.[0]?.pageNumber))
+        .then(hdb => loadBookHighlights(hdb, book.id))
+        .catch((err) => { console.error(`[opening-passage] could not read highlights for ${book.id}:`, (err as Error).message); return []; })
+      : Promise.resolve([]);
+    const highlightsP = highlightDocsP.then(rankHighlights);
+    const picksP = highlightDocsP.then(rankModelPicks);
+    const openingCandidatesP: Promise<Page[]> = showOpeningPassage
+      ? Promise.all([getReadDb(), highlightsP, picksP])
+        .then(([pdb, highlights, picks]) => loadOpeningPassageCandidates(pdb, openingPassageBook, passageChapterPages, {
+          startChapterPage: authorTextChapterPage(openingPassageBook, passageChapters),
+          highlightPages: highlights.map(h => h.pageNumber),
+          pickPages: picks.map(k => k.pageNumber),
+        }))
         .catch((err) => { console.error(`[opening-passage] could not read pages for ${book.id}:`, (err as Error).message); return []; })
+      : Promise.resolve([]);
+    // The "Banned by the Index" chip renders inside the content that waits for the batch below, so
+    // its catalogue request used to start only after it (60-100 ms, #929). Start it now; the chip
+    // picks up the same request (getIndexCatalogStatusOnce is once per request per book).
+    if (embedPolicy.showIndexCatalogStatus) {
+      void getIndexCatalogStatusOnce(
+        [(book as unknown as { _id?: string })._id, book.id],
+        (book as unknown as { author_entity_id?: string }).author_entity_id ?? null,
+      ).catch(() => null);
+    }
+    // Chapter pages (#1096): the contents list links each chapter that has its own page. English page
+    // of the main site only (chapter pages are not localized, and a partner room keeps its own links).
+    // The gate read supplies the hold and tenant fields the catalogue-mirror document may lack;
+    // it never throws and fails closed (no links).
+    const chapterGateP = lang === 'en' && !isEmbedded && !tenantSlug && Array.isArray(book.chapters) && book.chapters.length
+      ? getReadDb().then(gdb => loadChapterGate(gdb, book.id)).catch(() => null)
+      : Promise.resolve(null);
+    // Printer link (#1870): the USTC printer heading(s) for a book whose USTC number is verified as
+    // this edition. One indexed read of `printers`; never throws (no link). Not in a partner room:
+    // /printer is a corpus-wide surface refused on tenant hosts.
+    const printersP: Promise<PrinterLink[]> = !isEmbedded && !tenantSlug && embedPolicy.showRelatedEditions && citableUstcId(book)
+      ? getReadDb().then(pdb => getPrintersForBook(pdb, book.id)).catch(() => [])
       : Promise.resolve([]);
     const qualityStrings = READER_UI_STRINGS[lang].info;
     const heroByline = getEffectiveByline(book);
@@ -1266,9 +1338,7 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
     // Related books: a weighted, multi-signal recommender — author + subject +
     // location × time-period lead, a shared collection is only a minor nudge
     // (it used to dominate). See src/lib/related-books.ts.
-    const relatedYear = Number(String(book.published ?? '').match(/\d{3,4}/)?.[0])
-      || (book as unknown as { year?: number }).year
-      || null;
+    const relatedYear = relatedYearOf(book as unknown as { published?: unknown; year?: unknown });
     const tagRelatedP: Promise<CatalogBook[]> = embedPolicy.showBookRelatedBooks
       ? getRelatedBooks({
           id: book.id,
@@ -1278,7 +1348,7 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
           language: book.language,
           year: relatedYear,
           place: resolveImprintPlace(book)?.display, // family resolver, #4043
-        }, renderableCover, 12).catch(() => [] as CatalogBook[])
+        }, renderableCover, 12, relatedPoolsFor(book as unknown as Record<string, unknown>)).catch(() => [] as CatalogBook[])
       : Promise.resolve([] as CatalogBook[]);
 
     // Provenance section: who holds the original, who digitised it, what Source
@@ -1313,10 +1383,12 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
         ? { provider: getProviderKeys(shelfPartner) }
         : prov.holderKey ? { holder: prov.holderKey } : null;
       // Timeout-guarded: a slow catalogue query degrades the shelf, never the section.
+      // The query itself is cached a day per holder (holderShelf, #929); the guard stays
+      // out here so an empty fallback is never the cached answer.
       const guard = <T,>(p: Promise<T>, fallback: T): Promise<T> =>
         Promise.race([p, new Promise<T>((res) => setTimeout(() => res(fallback), 3500))]).catch(() => fallback);
       const shelf = shelfQuery && hasScans
-        ? await guard(browseBooks({ ...shelfQuery, sort: 'popular', limit: 24, exactCount: true }), { books: [] as CatalogBook[], total: 0 })
+        ? await guard(holderShelf(shelfQuery), { books: [] as CatalogBook[], total: 0 })
         : { books: [] as CatalogBook[], total: 0 };
       // First cover we host ourselves: the card variant, archived blob or thumbnail
       // (e-rara books keep an e-rara thumbnail but have an archived card).
@@ -1350,14 +1422,22 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
     // The four lookups above are independent (entity terms, quality warning,
     // related books, holder shelf): run them concurrently instead of one after
     // another. Only synchronous code sits between their creation and this await.
-    const [summaryEntities, qualityWarnings, tagRelated, librarySection, openingCandidates] = await Promise.all([
-      summaryEntitiesP, bookWarningP, tagRelatedP, librarySectionP, openingCandidatesP,
+    const [summaryEntities, qualityWarnings, tagRelated, librarySection, openingCandidates, chapterGate, passageHighlights, passagePicks, printers] = await Promise.all([
+      summaryEntitiesP, bookWarningP, tagRelatedP, librarySectionP, openingCandidatesP, chapterGateP, highlightsP, picksP, printersP,
     ]);
+    const chapterHrefs: Record<number, string> = {};
+    if (chapterGate) {
+      const gated = { ...(book as unknown as ChapterBook), tenantId: chapterGate.tenantId, pipeline_auto: chapterGate.held ? { hold: true } : null };
+      for (const e of selectChapterPages(gated)) chapterHrefs[e.n - 1] = e.path;
+    }
     const { book: bookWarning, checked: bookChecked } = qualityWarnings;
     // No passage from a book a stored check found serious errors in, nor from a page with a warning.
-    const openingPassage = showOpeningPassage && !bookWarning
-      ? pickOpeningPassage(openingCandidates, openingPassageBook, { warnedPages: qualityWarnings.pages })
-      : null;
+    const bookPassages = showOpeningPassage
+      ? pickBookPassages(openingCandidates, openingPassageBook, {
+        bookWarned: !!bookWarning, warnedPages: qualityWarnings.pages, chapterPages: passageChapterPages,
+        chapters: passageChapters, highlights: passageHighlights, picks: passagePicks,
+      })
+      : [];
     const hasRelated = tagRelated.length > 0;
 
     // Publisher / place only — the DATE is surfaced separately as a labelled
@@ -1401,7 +1481,9 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
         // comp.author can be a romanised 宮夢仁 beside a Han byline, so `sameAuthor` misses it
         // and the date ran twice: here, and in the chip below.
         const alreadyInChip = !comp.author && heroDate?.value === localizeDateDisplay(comp.date_display, lang);
-        if (!sameAuthor && !alreadyInChip) parts.push(`${comp.author || ''} ${localizeDateDisplay(comp.date_display, lang)}`.trim());
+        // With no author to say whose date it is, the bare date sat beside the printer and read as the printing
+        // date ("Jena: … Bielckens · c. 1620–1700" over "Published 1706"); it says "written" instead.
+        if (!sameAuthor && !alreadyInChip) parts.push(`${comp.author?.trim() || t.written.toLocaleLowerCase()} ${localizeDateDisplay(comp.date_display, lang)}`.trim());
       } else if (trans) {
         parts.push(`${trans.author || ''} ${translatedAbbr(lang)} ${localizeDateDisplay(trans.date_display, lang)}`.trim());
       }
@@ -1660,8 +1742,13 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
             locale={lang}
           /></Suspense>
         )}
-        {openingPassage && (
-          <BookOpeningPassage passage={openingPassage} href={`/book/${bookSlug}/page/${openingPassage.pageId}`} />
+        {bookPassages.length > 0 && (
+          <BookOpeningPassage
+            passages={bookPassages}
+            hrefFor={(p) => `/book/${bookSlug}/page/${p.pageId}`}
+            originalLanguage={typeof book.language === 'string' ? book.language : null}
+            originalLanguageName={typeof book.language === 'string' && book.language ? languageName(book.language, lang) : undefined}
+          />
         )}
         {hasReadingGuide && (
           <AISection kind="reading-guide" className="card reveal-in">
@@ -1706,10 +1793,23 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
             })()}
 
             {book.chapters?.length ? (
+              // Every row links once or twice; opening Contents used to prefetch them all, one box
+              // render each, almost none clicked (#1258). prefetch={false}: a click still navigates.
               <div className="border-t" style={{ borderColor: '#e6e0d3' }}>
-                {(book.chapters as Array<{ title: string; titleEn?: string; pageNumber?: number; level?: number }>).map((ch, i) => (
+                {(book.chapters as Array<{ title: string; titleEn?: string; pageNumber?: number; level?: number }>).map((ch, i) => chapterHrefs[i] && typeof ch.pageNumber === 'number' ? (
+                  // A chapter with its own page (#1096): the title opens it, the page number opens the reader.
+                  <div
+                    key={i}
+                    className="flex items-baseline justify-between gap-4 py-2 border-b transition-colors hover:bg-[#f4efe6]"
+                    style={{ borderColor: '#ece6da', paddingLeft: `${(ch.level || 0) * 14}px` }}
+                  >
+                    <Link href={chapterHrefs[i]} prefetch={false} className="font-body text-[14.5px] leading-snug hover:underline" style={{ color: '#4a443b' }}>{ch.titleEn || ch.title}</Link>
+                    <Link href={lpv(pageNumberHref(bookSlug, ch.pageNumber, pageIdByNumber))} prefetch={false} className="font-mono text-[12px] whitespace-nowrap hover:underline" style={{ color: '#a09884' }}>{t.pageAbbrev(ch.pageNumber)}</Link>
+                  </div>
+                ) : (
                   <Link
                     key={i}
+                    prefetch={false}
                     href={lpv(typeof ch.pageNumber === 'number' ? pageNumberHref(bookSlug, ch.pageNumber, pageIdByNumber) : `/book/${bookSlug}`)}
                     className="flex items-baseline justify-between gap-4 py-2 border-b transition-colors hover:bg-[#f4efe6]"
                     style={{ borderColor: '#ece6da', paddingLeft: `${(ch.level || 0) * 14}px` }}
@@ -1765,7 +1865,7 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
               && !['English', 'english', 'en', 'eng'].includes(book.language)
               && <TranslationHistoryUnresearched />
             )}
-            <BookBiblioPanel book={book} pagesCount={totalPages} showExternalLinks={embedPolicy.showExternalLinks} lang={lang} />
+            <BookBiblioPanel book={book} pagesCount={totalPages} showExternalLinks={embedPolicy.showExternalLinks} lang={lang} printers={printers} />
             {embedPolicy.showRelatedEditions && (book as unknown as { work_id?: string }).work_id && (
               <Suspense fallback={null}><RelatedEditions
                 bookId={book.id}
@@ -1802,7 +1902,30 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
     return (
       <>
         <EmbedNavigationReporter book={book.slug || book.id} />
-        <SchemaOrgMetadata book={book} pageCount={totalPages} translatedCount={translatedCount} currentEdition={currentEdition} />
+        <SchemaOrgMetadata
+          book={book}
+          pageCount={totalPages}
+          translatedCount={translatedCount}
+          currentEdition={currentEdition}
+          // What a crawler needs to quote and cite the book without reading the prose (#1329): the
+          // summary, the contents with their addresses, and the quoted passages with their pages.
+          // English addresses: the JSON-LD names the English page whatever the locale.
+          abstract={summaryText}
+          contents={((book.chapters as Array<{ title?: string; titleEn?: string; pageNumber?: number }> | undefined) ?? [])
+            // Index before filtering: chapterHrefs is keyed by the row's place in book.chapters.
+            .map((ch, i) => ({
+              name: (ch?.titleEn || ch?.title || '') as string,
+              originalName: ch?.title,
+              pageNumber: typeof ch?.pageNumber === 'number' ? ch.pageNumber : undefined,
+              url: chapterHrefs[i]
+                ? `${BASE_URL}${chapterHrefs[i]}`
+                : typeof ch?.pageNumber === 'number'
+                  ? `${BASE_URL}${pageNumberHref(bookSlug, ch.pageNumber, pageIdByNumber)}`
+                  : undefined,
+            }))
+            .filter((c) => !!c.name)}
+          quotations={schemaQuotationsFromPassages(bookPassages, (p) => `/book/${bookSlug}/page/${p.pageId}`)}
+        />
         <DublinCoreMeta
           title={book.title}
           displayTitle={book.display_title}
@@ -1830,6 +1953,9 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
         {/* ===================== HERO ===================== */}
         <HeroVariants
           pageThumbs={heroPageThumbs}
+          /* The giving note, in the empty right of the panel when the title leaves room.
+             English copy only; it renders nothing until the browser has checked its rules. */
+          aside={lang === 'en' ? <GivingNote placement="hero" /> : undefined}
           /* Warmed books point straight at the cached R2 URL (fast CDN hit).
              Only un-warmed books go through the API route, which lazily
              composites + caches on first view. This skips a Vercel-function +
@@ -1845,14 +1971,14 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
                is pushed into the last 1/3 so it lines up under the cover. */
             <div className="flex items-center">
               {embedPolicy.showBookReadCta && readHref && (
-                <Link href={readHref} className="inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-semibold text-white transition-colors hover:brightness-110" style={{ background: '#a5503d' }}>
+                <Link href={readHref} data-track-event="read_book_click" data-track-source="hero_phone" data-track-book={book.id} className="inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-semibold text-white transition-colors hover:brightness-110" style={{ background: '#a5503d' }}>
                   <BookOpen className="w-4 h-4" />{readLabel}
                 </Link>
               )}
               {/* SaveToListButton renders nothing in an embed (no account inside a partner frame), so the bar drops its cell. */}
               <div className={`w-1/3 flex-shrink-0 ml-auto grid ${isEmbedded ? 'grid-cols-3' : 'grid-cols-4'} rounded overflow-hidden divide-x [&_svg]:!w-[15px] [&_svg]:!h-[15px] [&_button]:!p-0 [&_button]:!w-full [&_button]:!h-full [&_button]:!justify-center [&_button]:!rounded-none`} style={{ border: '1px solid rgba(245,240,232,0.2)', borderColor: 'rgba(245,240,232,0.2)' }}>
                 {[
-                  <CiteButton key="cite" bookId={book.slug || book.id} title={book.title} displayTitle={book.display_title} author={book.author} year={shownPublished} publisher={book.publisher} placePublished={resolveImprintPlace(book)?.display} format={book.format} ustcId={book.ustc_id} language={book.language} doi={book.doi} holdingLibrary={book.image_source?.contributing_library} shelfmark={book.image_source?.shelfmark} editionVersion={currentEdition?.version} tenantSlug={tenantSlug || undefined} className="!text-stone-100" iconOnly />,
+                  <CiteButton key="cite" bookId={book.slug || book.id} title={book.title} displayTitle={book.display_title} author={book.author} year={shownPublished} publisher={book.publisher} placePublished={resolveImprintPlace(book)?.display} format={book.format} ustcId={citableUstcId(book) ?? undefined} language={book.language} doi={book.doi} holdingLibrary={book.image_source?.contributing_library} shelfmark={book.image_source?.shelfmark} editionVersion={currentEdition?.version} tenantSlug={tenantSlug || undefined} className="!text-stone-100" iconOnly />,
                   <DownloadButton key="dl" bookId={book.id} bookTitle={book.display_title || book.title} hasTranslations={hasTranslations} hasOcr={hasOcr} hasImages={pages.length > 0} imageRestricted={imageRestricted} imageAccess={imageAccess} bookTenantId={book.tenantId} variant="header" iconOnly />,
                   ...(isEmbedded ? [] : [<SaveToListButton key="save" targetType="book" targetId={book.id} size="sm" className="!text-stone-100" />]),
                   <LikeButton key="like" targetType="book" targetId={book.id} size="sm" showCount={false} className="!text-stone-100" />,
@@ -2024,14 +2150,24 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
               )}
 
               {/* Quality warning (#6199): what a stored check found, with its n and
-                  date, linked to the record. Shown instead of hiding the book. */}
-              {bookWarning && (
+                  date, linked to the record. Shown instead of hiding the book. Only a check
+                  whose own verdict is `fix` warns here (#1259). */}
+              {bookWarning && bookWarning.verdict === 'fix' && (
                 <p role="note" data-quality-warning="book" className="mt-3 max-w-xl text-[12px] md:text-[13.5px] leading-snug" style={{ color: '#e0b46a' }}>
                   {qualityStrings.qualityBook({
                     ai: bookWarning.reader !== 'human', image: bookWarning.imageOpened, read: bookWarning.pagesRead,
                     serious: bookWarning.pagesSerious, date: qualityDate(bookWarning.date, lang),
                   })}
                   {/* The checks record has no embed route: the warning stands on its own inside a partner frame. */}
+                  {!isEmbedded && <>{' '}<Link href={`/book/${book.slug || book.id}/checks#${bookWarning.anchor}`} className="underline underline-offset-2">{qualityStrings.qualitySeeReview}</Link></>}
+                </p>
+              )}
+
+              {/* A check with findings whose verdict is not `fix` (#1259): the review is named and linked, in
+                  the calm style of the line below. The reader still notes each flagged page beside its text. */}
+              {bookWarning && bookWarning.verdict !== 'fix' && (
+                <p role="note" data-quality-check="reviewed" className="mt-3 max-w-xl text-[12px] md:text-[13.5px] leading-snug" style={{ color: 'rgba(245,240,232,0.6)' }}>
+                  {qualityStrings.qualityReviewed({ ai: bookWarning.reader !== 'human', image: bookWarning.imageOpened, read: bookWarning.pagesRead, date: qualityDate(bookWarning.date, lang) })}
                   {!isEmbedded && <>{' '}<Link href={`/book/${book.slug || book.id}/checks#${bookWarning.anchor}`} className="underline underline-offset-2">{qualityStrings.qualitySeeReview}</Link></>}
                 </p>
               )}
@@ -2060,7 +2196,7 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
                   foot via the `actions` prop). */}
               <div className="hidden md:flex flex-wrap items-center gap-2.5 mt-6">
                 {embedPolicy.showBookReadCta && readHref && (
-                  <Link href={readHref} className="inline-flex items-center gap-2.5 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:brightness-110" style={{ background: '#a5503d' }}>
+                  <Link href={readHref} data-track-event="read_book_click" data-track-source="hero" data-track-book={book.id} className="inline-flex items-center gap-2.5 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:brightness-110" style={{ background: '#a5503d' }}>
                     <BookOpen className="w-[18px] h-[18px]" />{readLabel}
                   </Link>
                 )}
@@ -2072,7 +2208,7 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
                       <span className="flex items-center gap-1.5 px-3 py-1.5 cursor-not-allowed text-[13px]" style={{ color: 'rgba(245,240,232,0.4)' }} title="Complete OCR, translation & summary first"><BookMarked className="w-4 h-4" />Publish</span>
                     )}
                   </AuthCheck>
-                  <CiteButton bookId={book.slug || book.id} title={book.title} displayTitle={book.display_title} author={book.author} year={shownPublished} publisher={book.publisher} placePublished={resolveImprintPlace(book)?.display} format={book.format} ustcId={book.ustc_id} language={book.language} doi={book.doi} holdingLibrary={book.image_source?.contributing_library} shelfmark={book.image_source?.shelfmark} editionVersion={currentEdition?.version} tenantSlug={tenantSlug || undefined} className="!text-stone-100 hover:!text-white hover:!bg-white/15" />
+                  <CiteButton bookId={book.slug || book.id} title={book.title} displayTitle={book.display_title} author={book.author} year={shownPublished} publisher={book.publisher} placePublished={resolveImprintPlace(book)?.display} format={book.format} ustcId={citableUstcId(book) ?? undefined} language={book.language} doi={book.doi} holdingLibrary={book.image_source?.contributing_library} shelfmark={book.image_source?.shelfmark} editionVersion={currentEdition?.version} tenantSlug={tenantSlug || undefined} className="!text-stone-100 hover:!text-white hover:!bg-white/15" />
                   <DownloadButton bookId={book.id} bookTitle={book.display_title || book.title} hasTranslations={hasTranslations} hasOcr={hasOcr} hasImages={pages.length > 0} imageRestricted={imageRestricted} imageAccess={imageAccess} bookTenantId={book.tenantId} variant="header" />
                   {/* Cover maker (concepts, admin only): sourcelibrary.org only, never on a partner embed or tenant room. */}
                   {!isEmbedded && !tenantSlug && pages.length > 0 && (
@@ -2131,6 +2267,10 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
             plates={galleryImages.map(p => ({ id: p.id, thumbnail_url: p.thumbnail_url, extracted_url: p.extracted_url, image_url: p.image_url, description: p.description }))}
           />
         </div>
+
+        {/* Giving note, where the hero had no room for it (every phone, a long title).
+            English copy only. */}
+        {lang === 'en' && <GivingNote placement="page" />}
 
         {/* ===================== PAGES ===================== */}
         <section id="pages" style={{ background: 'linear-gradient(180deg, #fdfcf9 0%, #f8f2ea 100%)' }} className="pt-14 pb-16 scroll-mt-4">
@@ -2210,6 +2350,10 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
             </div>
           </section>
         )}
+
+        {/* ===================== ARTICLES THAT QUOTE THIS BOOK ===================== */}
+        {/* /articles is a global surface, refused on tenant hosts (tenant-global-paths.ts): same gate as the encyclopedia links */}
+        {embedPolicy.showEncyclopediaLinks && !isEmbedded && <BookArticles refs={[book.id, book.slug, ...(((book as unknown as { slug_aliases?: string[] }).slug_aliases) || [])]} />}
       </>
     );
   }
@@ -2511,6 +2655,7 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
                     <div className="mt-5">
                       <Link
                         href={lpRead(pageNumberHref(bookSlug, firstChapterPageNumber, pageIdByNumber))}
+                        data-track-event="read_book_click" data-track-source="front_text" data-track-book={book.id}
                         className="inline-flex items-center gap-2.5 px-6 py-3 bg-accent-rust hover:bg-accent-rust/90 text-white font-medium rounded-lg transition-colors text-base"
                       >
                         <BookOpen className="w-5 h-5" />
@@ -2526,6 +2671,7 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
                   <div className="mt-5">
                     <Link
                       href={lpRead(`/book/${bookSlug}/page/${readPage.id}`)}
+                      data-track-event="read_book_click" data-track-source="front_text" data-track-book={book.id}
                       className="inline-flex items-center gap-2.5 px-6 py-3 bg-accent-rust hover:bg-accent-rust/90 text-white font-medium rounded-lg transition-colors text-base"
                     >
                       <BookOpen className="w-5 h-5" />
@@ -2567,7 +2713,7 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
                       publisher={book.publisher}
                       placePublished={resolveImprintPlace(book)?.display}
                       format={book.format}
-                      ustcId={book.ustc_id}
+                      ustcId={citableUstcId(book) ?? undefined}
                       language={book.language}
                       doi={book.doi}
                       holdingLibrary={book.image_source?.contributing_library}
@@ -3065,6 +3211,18 @@ export default async function BookDetailPage({ params, tenantContext, previewPro
       if (canonicalSlug && id !== canonicalSlug && /^[a-z0-9][a-z0-9._~-]*$/i.test(canonicalSlug)) {
         permanentRedirect(`/book/${canonicalSlug}`);
       }
+    }
+  }
+
+  // Start the related rail's catalogue queries now, from the catalogue row, instead of after
+  // BookInfo's Mongo reads (#929). Only where BookInfo renders the rail: printed books and
+  // manuscripts with pages, with the rail on (text editions and artworks return before it).
+  // BookInfo keeps them only if the full book gives the same inputs.
+  {
+    const b = earlyBook as unknown as { content_type?: string; resource_type?: string; pages_count?: number };
+    const visualArt = b.resource_type && b.resource_type !== 'printed_book' && b.resource_type !== 'manuscript';
+    if (embedPolicy.showBookRelatedBooks && b.content_type !== 'text' && !visualArt && (b.pages_count ?? 0) > 0) {
+      relatedPoolsFor(earlyBook as unknown as Record<string, unknown>);
     }
   }
 

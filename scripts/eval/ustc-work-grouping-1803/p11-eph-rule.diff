@@ -1,0 +1,32 @@
+--- scripts/translation-layer/11-work-graph.mjs	2026-12-03 21:33:18.881631086 +0000
++++ /root/jobs/ustc-work-grouping-1803/p11/scripts/translation-layer/11-work-graph.mjs	2026-12-03 21:48:06.939966150 +0000
+@@ -366,6 +366,13 @@
+   // holds, and corpus-wide IDF is too strict for one-word titles ("principe" is
+   // in 1,481 Italian editions, idf 4.31, below MID).
+   let xIdx = null; // stem|token → every clustered node, over every head token (built once, for the x pass)
++  // #1803 what-if (scratch only): ephemera classes merge only on near-identical full titles
++  const EPH = new Set(['University Publications', 'Funeral Orations', 'Wedding Pamphlets', 'Ordinances and Edicts', 'Commemorative Events', 'News Books']);
++  const EPH_FULL = Number(process.env.WG_EPH_FULL || 0);
++  const isEph = (n) => n.k === 'u' && EPH.has(n.ref.classification_1);
++  for (const n of nodes) { n.fset = new Set(n.toks); n.fw = n.toks.reduce((s2, t) => s2 + idf(t), 0); }
++  const fullCover = (x, y) => { let sh = 0; for (const t of x.fset) if (y.fset.has(t)) sh += idf(t); return sh / Math.max(x.fw, y.fw, 1e-9); };
++  let ephBlocked = 0;
+   function bestLeader(a, xMode = false) {
+     let best = -1, bestScore = 0, bestSw = 0;
+     const seen = new Set();
+@@ -382,6 +389,7 @@
+         const specific = nS >= 1 || nM >= 2 || (xMode && score >= 0.999 && sw >= X_FULL_IDF);
+         if (!specific) continue;
+         if (score < CONTAIN) continue;
++        if (EPH_FULL && !xMode && a.k === "u" && l.k === "u" && (isEph(a) || isEph(l)) && fullCover(a, l) < EPH_FULL) { ephBlocked++; continue; }
+         // x pass: on a tie, a USTC edition beats an SL book (an SL "Il principe" left
+         // outside the USTC work would otherwise swallow every external Prince)
+         const tie = Math.abs(score - bestScore) < 1e-9;
+@@ -425,6 +433,7 @@
+     if (L < 0) { xUnmatched.no_leader++; return; }
+     union(i, L); xJoined++;
+   });
++  console.log(`eph-blocked leader candidates: ${ephBlocked}`);
+   console.log(`direct ${direct} | anon nodes ${anon} | leaders ${leaders} | joins ${joins} | x joined ${xJoined} ${JSON.stringify(xUnmatched)} | leader comparisons ${scored}`);
+   const root = (i) => find(i);
+ 

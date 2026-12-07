@@ -40,6 +40,7 @@
 // the NO-GO brake: counting the window is an 18 s scan of translate_batch_runs, too slow for every tick.
 
 import { kindOfClass, kindProblems, exposureProblems } from './review-vocabulary.mjs';
+import { ntfyAuthHeaders, ntfyUrl } from './ntfy-send.mjs';
 
 export const GATE_STEPS = Object.freeze(['ocr', 'translate']);
 export const DUE_BOOKS = 300;
@@ -48,7 +49,6 @@ export const GRACE_BOOKS = 100;
 export const SAMPLE_BOOKS = 10;
 export const RUN_PAGES = 3;
 export const GATES_COLLECTION = 'quality_gates';
-export const NTFY_TOPIC = 'https://ntfy.sh/sourcelibrary-uptime';
 
 /** A drill step: `test-<name>`. Never a real lane; lets the NO-GO path be exercised end to end. */
 export const isTestStep = (step) => typeof step === 'string' && /^test-[a-z0-9-]{1,40}$/.test(step);
@@ -235,9 +235,9 @@ export function driverGate({ state, enrol_paused: paused }) {
 }
 
 /** POST one ntfy message. Never throws; returns { ok, status?, error? }. */
-export async function pushNtfy({ title, body, priority = 'default', tags = '', topic = NTFY_TOPIC, fetchImpl = globalThis.fetch }) {
+export async function pushNtfy({ title, body, priority = 'default', tags = '', topic = ntfyUrl(), fetchImpl = globalThis.fetch }) {
   try {
-    const res = await fetchImpl(topic, { method: 'POST', headers: { Title: title, Priority: priority, ...(tags ? { Tags: tags } : {}) }, body });
+    const res = await fetchImpl(topic, { method: 'POST', headers: { Title: title, Priority: priority, ...(tags ? { Tags: tags } : {}), ...ntfyAuthHeaders(topic) }, body });
     return { ok: !!res?.ok, status: res?.status };
   } catch (e) {
     return { ok: false, error: e.message };

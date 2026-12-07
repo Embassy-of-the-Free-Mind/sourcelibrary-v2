@@ -1,0 +1,2015 @@
+{
+ "generated_for": "#1782",
+ "strata": {
+  "T|ocr": {
+   "items": 5091,
+   "one_per_text": 5037,
+   "accept": {
+    "cell": 0.08316120699194524,
+    "book": 0.058881427431344203,
+    "within": 0.09657836644591611,
+    "mean": 0.6110780226325193,
+    "N": 5037,
+    "books": 4886,
+    "cells": 345,
+    "distinct_books": 2019,
+    "ci90": {
+     "cell": [
+      0.08427,
+      0.09577
+     ],
+     "book": [
+      0.02048,
+      0.08289
+     ],
+     "within": [
+      0.06544,
+      0.12855
+     ]
+    }
+   },
+   "defects_per_1000w": {
+    "cell": 21135.59031556048,
+    "book": 52468.07278832712,
+    "within": 2948.7359933008674,
+    "mean": 109.45892999015456,
+    "N": 3723,
+    "books": 3589,
+    "cells": 218,
+    "distinct_books": 1235,
+    "ci90": {
+     "cell": [
+      18061.60279,
+      33515.16667
+     ],
+     "book": [
+      30226.34719,
+      72333.91355
+     ],
+     "within": [
+      1568.57768,
+      4464.11694
+     ]
+    }
+   },
+   "log1p_defects_per_1000w": {
+    "cell": 1.6719288366243736,
+    "book": 1.5309387497036773,
+    "within": 0.9454231363756934,
+    "mean": 2.888054116354751,
+    "N": 3723,
+    "books": 3589,
+    "cells": 218,
+    "distinct_books": 1235,
+    "ci90": {
+     "cell": [
+      1.62724,
+      1.90877
+     ],
+     "book": [
+      1.1072,
+      1.76594
+     ],
+     "within": [
+      0.6445,
+      1.23552
+     ]
+    }
+   },
+   "accept_print": {
+    "cell": 0.06812903094248746,
+    "book": 0.05929917806452436,
+    "within": 0.09722222222222221,
+    "mean": 0.6632426429761243,
+    "N": 3602,
+    "books": 3452,
+    "cells": 187,
+    "distinct_books": 1253,
+    "ci90": {
+     "cell": [
+      0.06769,
+      0.0801
+     ],
+     "book": [
+      0.01998,
+      0.08546
+     ],
+     "within": [
+      0.06691,
+      0.12953
+     ]
+    }
+   },
+   "repeat": {
+    "groups": 54,
+    "sigma2": 0.018518518518518517,
+    "ci90": [
+     0.0,
+     0.0463
+    ],
+    "disagree_share": 0.037037037037037035
+   },
+   "repeat_any_instrument": {
+    "groups": 54,
+    "sigma2": 0.018518518518518517,
+    "disagree_share": 0.037037037037037035
+   },
+   "engine_run": {
+    "pairs": 50,
+    "half_msd": 0.08,
+    "ci90": [
+     0.04,
+     0.12
+    ]
+   },
+   "route_interaction_report": {
+    "all_pairs": {
+     "rb": 0.00796120803917306,
+     "rp_meas": 0.10227272727272729,
+     "total": 0.11023388428795537,
+     "pages": 7940,
+     "books": 7819,
+     "pages_per_book": 1.0154751246962528,
+     "distinct_books": 1042,
+     "distinct_pages": 1072,
+     "ci90": {
+      "rb": [
+       -0.04048,
+       0.05547
+      ],
+      "rp_meas": [
+       0.05471,
+       0.15148
+      ],
+      "total": [
+       0.10418,
+       0.11622
+      ]
+     },
+     "pairs": 192
+    },
+    "one_pair_per_page": {
+     "rb": -0.003412844984733036,
+     "rp_meas": 0.09375,
+     "total": 0.0903372025764106,
+     "pages": 1072,
+     "books": 1064,
+     "pages_per_book": 1.0075187969924813,
+     "distinct_books": 1042,
+     "distinct_pages": 1072,
+     "ci90": {
+      "rb": [
+       -0.08072,
+       0.06466
+      ],
+      "rp_meas": [
+       0.02778,
+       0.16667
+      ],
+      "total": [
+       0.08273,
+       0.09806
+      ]
+     },
+     "pairs": 127
+    },
+    "distinct_pages": 1072,
+    "distinct_books": 1042,
+    "by_test": {
+     "mixed": {
+      "rb": 0.009188880621391662,
+      "rp_meas": 0.08333333333333333,
+      "pages": 274,
+      "distinct_books": 253,
+      "ci90": {
+       "rb": [
+        -0.09537,
+        0.09348
+       ],
+       "rp_meas": [
+        0.0,
+        0.1875
+       ],
+       "total": [
+        0.07652,
+        0.10526
+       ]
+      }
+     },
+     "route-judge:pilot-2026-10-26": {
+      "rb": 0.06329123761096547,
+      "rp_meas": 0.049603174603174593,
+      "pages": 90,
+      "distinct_books": 69,
+      "ci90": {
+       "rb": [
+        0.01048,
+        0.10248
+       ],
+       "rp_meas": [
+        0.01273,
+        0.0947
+       ],
+       "total": [
+        0.09105,
+        0.1282
+       ]
+      }
+     }
+    },
+    "pair_share_by_test": {
+     "mixed": 0.411,
+     "zh-siku-route-matrix-7263": 0.112,
+     "zh-reocr-cheap-arms-7263": 0.111,
+     "route-judge:flash3-cell-tests-8632-2026-11-13": 0.108,
+     "route-panel-1-7263": 0.051,
+     "route-judge:router-tests-2026-10-26": 0.041,
+     "route-judge:hydrogen-218": 0.033,
+     "zh-gemini-reocr-7263": 0.029
+    }
+   },
+   "route_interaction": {
+    "rb": -0.003412844984733036,
+    "rp_meas": 0.09375,
+    "total": 0.0903372025764106,
+    "pages": 1072,
+    "books": 1064,
+    "pages_per_book": 1.0075187969924813,
+    "distinct_books": 1042,
+    "distinct_pages": 1072,
+    "ci90": {
+     "rb": [
+      -0.08072,
+      0.06466
+     ],
+     "rp_meas": [
+      0.02778,
+      0.16667
+     ],
+     "total": [
+      0.08273,
+      0.09806
+     ]
+    },
+    "pairs": 127
+   }
+  },
+  "T|translation": {
+   "items": 1079,
+   "one_per_text": 1049,
+   "accept": {
+    "cell": 0.028599829446642192,
+    "book": 0.10548211692811409,
+    "within": 0.10843373493975904,
+    "mean": 0.5986653956148713,
+    "N": 1049,
+    "books": 966,
+    "cells": 52,
+    "distinct_books": 339,
+    "ci90": {
+     "cell": [
+      0.02463,
+      0.04569
+     ],
+     "book": [
+      0.06178,
+      0.13388
+     ],
+     "within": [
+      0.07143,
+      0.14671
+     ]
+    }
+   },
+   "defects_per_1000w": {
+    "cell": 6152.542320614813,
+    "book": 10891.763085409972,
+    "within": 1248.496357565743,
+    "mean": 82.26740468702042,
+    "N": 487,
+    "books": 456,
+    "cells": 19,
+    "distinct_books": 207,
+    "ci90": {
+     "cell": [
+      1167.7968,
+      14738.88276
+     ],
+     "book": [
+      6274.00894,
+      15818.79022
+     ],
+     "within": [
+      541.43662,
+      2040.08075
+     ]
+    }
+   },
+   "log1p_defects_per_1000w": {
+    "cell": 0.1625878098865573,
+    "book": 0.731332162390683,
+    "within": 1.2567929235140105,
+    "mean": 3.5157708588100895,
+    "N": 487,
+    "books": 456,
+    "cells": 19,
+    "distinct_books": 207,
+    "ci90": {
+     "cell": [
+      0.11007,
+      0.33647
+     ],
+     "book": [
+      -0.09588,
+      1.40461
+     ],
+     "within": [
+      0.55257,
+      2.05332
+     ]
+    }
+   },
+   "accept_print": {
+    "cell": 0.027524632194304274,
+    "book": 0.11154384466467714,
+    "within": 0.10493827160493827,
+    "mean": 0.5923236514522822,
+    "N": 964,
+    "books": 883,
+    "cells": 27,
+    "distinct_books": 300,
+    "ci90": {
+     "cell": [
+      0.02117,
+      0.04264
+     ],
+     "book": [
+      0.07226,
+      0.14325
+     ],
+     "within": [
+      0.06575,
+      0.14201
+     ]
+    }
+   },
+   "repeat": {
+    "groups": 30,
+    "sigma2": 0.03333333333333333,
+    "ci90": [
+     0.0,
+     0.06667
+    ],
+    "disagree_share": 0.06666666666666667
+   },
+   "repeat_any_instrument": {
+    "groups": 30,
+    "sigma2": 0.03333333333333333,
+    "disagree_share": 0.06666666666666667
+   },
+   "engine_run": {
+    "pairs": 30,
+    "half_msd": 0.11666666666666667,
+    "ci90": [
+     0.05,
+     0.18333
+    ]
+   },
+   "route_interaction_report": {
+    "all_pairs": {
+     "rb": 0.08645859973759444,
+     "rp_meas": 0.05357142857142857,
+     "total": 0.1400273538935249,
+     "pages": 1346,
+     "books": 1318,
+     "pages_per_book": 1.0212443095599393,
+     "distinct_books": 278,
+     "distinct_pages": 308,
+     "ci90": {
+      "rb": [
+       0.05036,
+       0.11881
+      ],
+      "rp_meas": [
+       0.02381,
+       0.08929
+      ],
+      "total": [
+       0.12404,
+       0.15699
+      ]
+     },
+     "pairs": 25
+    },
+    "one_pair_per_page": {
+     "rb": 0.050586557671953226,
+     "rp_meas": 0.05357142857142857,
+     "total": 0.10412802677777803,
+     "pages": 308,
+     "books": 280,
+     "pages_per_book": 1.1,
+     "distinct_books": 278,
+     "distinct_pages": 308,
+     "ci90": {
+      "rb": [
+       0.01782,
+       0.08224
+      ],
+      "rp_meas": [
+       0.02204,
+       0.08932
+      ],
+      "total": [
+       0.08842,
+       0.12114
+      ]
+     },
+     "pairs": 24
+    },
+    "distinct_pages": 308,
+    "distinct_books": 278,
+    "by_test": {
+     "pp:pp-1381-v1:translation": {
+      "rb": -0.008937050603717269,
+      "rp_meas": 0.05357142857142857,
+      "pages": 62,
+      "distinct_books": 34,
+      "ci90": {
+       "rb": [
+        -0.01917,
+        -0.00239
+       ],
+       "rp_meas": [
+        0.02586,
+        0.08333
+       ],
+       "total": [
+        0.01989,
+        0.07098
+       ]
+      }
+     }
+    },
+    "pair_share_by_test": {
+     "zh-siku-route-matrix-7263": 0.669,
+     "route-panel-1-7263": 0.221,
+     "pp:pp-1381-v1:translation": 0.046,
+     "route-judge:pilot-2026-10-26": 0.022,
+     "route-judge:router-tests-2026-10-26": 0.022,
+     "route-judge:agy-opus-7545-2026-10-28": 0.019
+    }
+   },
+   "route_interaction": {
+    "rb": 0.050586557671953226,
+    "rp_meas": 0.05357142857142857,
+    "total": 0.10412802677777803,
+    "pages": 308,
+    "books": 280,
+    "pages_per_book": 1.1,
+    "distinct_books": 278,
+    "distinct_pages": 308,
+    "ci90": {
+     "rb": [
+      0.01782,
+      0.08224
+     ],
+     "rp_meas": [
+      0.02204,
+      0.08932
+     ],
+     "total": [
+      0.08842,
+      0.12114
+     ]
+    },
+    "pairs": 24
+   }
+  },
+  "Q|ocr": {
+   "items": 34977,
+   "one_per_text": 31768,
+   "accept": {
+    "cell": 0.07826119982958973,
+    "book": 0.052865896087714775,
+    "within": 0.09372552983217608,
+    "mean": 0.6649143792495593,
+    "N": 31768,
+    "books": 5016,
+    "cells": 401,
+    "distinct_books": 3673,
+    "ci90": {
+     "cell": [
+      0.07727,
+      0.08554
+     ],
+     "book": [
+      0.04679,
+      0.05284
+     ],
+     "within": [
+      0.0908,
+      0.09671
+     ]
+    }
+   },
+   "defects_per_1000w": {
+    "cell": 17270.58202491528,
+    "book": 16500.251530561593,
+    "within": 31432.23781657708,
+    "mean": 135.96218404100816,
+    "N": 15460,
+    "books": 2516,
+    "cells": 80,
+    "distinct_books": 1969,
+    "ci90": {
+     "cell": [
+      15551.42067,
+      20859.00095
+     ],
+     "book": [
+      13021.72091,
+      18926.11019
+     ],
+     "within": [
+      23844.80272,
+      41774.99714
+     ]
+    }
+   },
+   "log1p_defects_per_1000w": {
+    "cell": 1.4470020279104066,
+    "book": 0.9690621037540312,
+    "within": 1.3330472517267282,
+    "mean": 3.5016595258908505,
+    "N": 15460,
+    "books": 2516,
+    "cells": 80,
+    "distinct_books": 1969,
+    "ci90": {
+     "cell": [
+      1.38278,
+      1.58119
+     ],
+     "book": [
+      0.87084,
+      1.00863
+     ],
+     "within": [
+      1.28789,
+      1.38225
+     ]
+    }
+   },
+   "accept_print": {
+    "cell": 0.050386222442947486,
+    "book": 0.0498036585267007,
+    "within": 0.09593271714107482,
+    "mean": 0.7379294154472181,
+    "N": 12779,
+    "books": 2513,
+    "cells": 167,
+    "distinct_books": 1961,
+    "ci90": {
+     "cell": [
+      0.04777,
+      0.06008
+     ],
+     "book": [
+      0.04179,
+      0.05145
+     ],
+     "within": [
+      0.09113,
+      0.10076
+     ]
+    }
+   },
+   "accept_manuscript": {
+    "cell": 0.10074712799803795,
+    "book": 0.05240389388853289,
+    "within": 0.10629260683368458,
+    "mean": 0.4390949088623507,
+    "N": 7955,
+    "books": 1163,
+    "cells": 112,
+    "distinct_books": 971,
+    "ci90": {
+     "cell": [
+      0.09488,
+      0.11511
+     ],
+     "book": [
+      0.04323,
+      0.05494
+     ],
+     "within": [
+      0.10004,
+      0.11226
+     ]
+    }
+   },
+   "repeat": {
+    "groups": 1588,
+    "sigma2": 0.032829554995801855,
+    "ci90": [
+     0.02781,
+     0.03797
+    ],
+    "disagree_share": 0.07241813602015114
+   },
+   "repeat_any_instrument": {
+    "groups": 2129,
+    "sigma2": 0.05188664474714264,
+    "disagree_share": 0.1113198684828558
+   },
+   "judge_pair": {
+    "pages": 300,
+    "half_msd": 0.02666666666666667,
+    "kappa": 0.8856053384175405,
+    "agree": 0.9466666666666667,
+    "opus_minus_high": 0.006666666666666599,
+    "half_msd_ci90": [
+     0.01667,
+     0.03667
+    ]
+   },
+   "engine_run": {
+    "pairs": 14,
+    "half_msd": 0.32142857142857145,
+    "ci90": [
+     0.21429,
+     0.42857
+    ]
+   },
+   "route_interaction_report": {
+    "all_pairs": {
+     "rb": 0.014423744608392696,
+     "rp_meas": 0.007978723404255319,
+     "total": 0.021306818181818184,
+     "pages": 65,
+     "books": 18,
+     "pages_per_book": 3.611111111111111,
+     "distinct_books": 16,
+     "distinct_pages": 65,
+     "ci90": {
+      "rb": [
+       0.00518,
+       0.02406
+      ],
+      "rp_meas": [
+       0.0,
+       0.025
+      ],
+      "total": [
+       0.00762,
+       0.03977
+      ]
+     },
+     "pairs": 6
+    },
+    "one_pair_per_page": {
+     "rb": 0.014423744608392694,
+     "rp_meas": 0.007978723404255319,
+     "total": 0.021306818181818184,
+     "pages": 65,
+     "books": 18,
+     "pages_per_book": 3.611111111111111,
+     "distinct_books": 16,
+     "distinct_pages": 65,
+     "ci90": {
+      "rb": [
+       0.0051,
+       0.02416
+      ],
+      "rp_meas": [
+       0.0,
+       0.02586
+      ],
+      "total": [
+       0.00713,
+       0.0409
+      ]
+     },
+     "pairs": 6
+    },
+    "distinct_pages": 65,
+    "distinct_books": 16,
+    "by_test": {
+     "mixed": {
+      "rb": 0.014423744608392694,
+      "rp_meas": 0.007978723404255319,
+      "pages": 65,
+      "distinct_books": 16,
+      "ci90": {
+       "rb": [
+        0.00565,
+        0.02526
+       ],
+       "rp_meas": [
+        0.0,
+        0.02816
+       ],
+       "total": [
+        0.00775,
+        0.04142
+       ]
+      }
+     }
+    },
+    "pair_share_by_test": {
+     "mixed": 1.0
+    }
+   },
+   "route_interaction": {
+    "rb": 0.014423744608392694,
+    "rp_meas": 0.007978723404255319,
+    "total": 0.021306818181818184,
+    "pages": 65,
+    "books": 18,
+    "pages_per_book": 3.611111111111111,
+    "distinct_books": 16,
+    "distinct_pages": 65,
+    "ci90": {
+     "rb": [
+      0.0051,
+      0.02416
+     ],
+     "rp_meas": [
+      0.0,
+      0.02586
+     ],
+     "total": [
+      0.00713,
+      0.0409
+     ]
+    },
+    "pairs": 6
+   }
+  },
+  "Q|translation": {
+   "items": 34785,
+   "one_per_text": 24941,
+   "accept": {
+    "cell": 0.05529679690306951,
+    "book": 0.039930973500724894,
+    "within": 0.15598442967398818,
+    "mean": 0.4998195741951004,
+    "N": 24941,
+    "books": 3536,
+    "cells": 300,
+    "distinct_books": 2931,
+    "ci90": {
+     "cell": [
+      0.05485,
+      0.06203
+     ],
+     "book": [
+      0.03401,
+      0.03943
+     ],
+     "within": [
+      0.1527,
+      0.15923
+     ]
+    }
+   },
+   "accept_print": {
+    "cell": 0.039475196584579125,
+    "book": 0.04051108205030113,
+    "within": 0.17050689825080068,
+    "mean": 0.5427145144579448,
+    "N": 10617,
+    "books": 1597,
+    "cells": 109,
+    "distinct_books": 1408,
+    "ci90": {
+     "cell": [
+      0.03784,
+      0.04798
+     ],
+     "book": [
+      0.03338,
+      0.0417
+     ],
+     "within": [
+      0.1655,
+      0.17526
+     ]
+    }
+   },
+   "accept_manuscript": {
+    "cell": 0.03999285556813644,
+    "book": 0.0338121894961971,
+    "within": 0.10785009445950025,
+    "mean": 0.23353573096683794,
+    "N": 4282,
+    "books": 731,
+    "cells": 83,
+    "distinct_books": 695,
+    "ci90": {
+     "cell": [
+      0.03547,
+      0.05294
+     ],
+     "book": [
+      0.02499,
+      0.03526
+     ],
+     "within": [
+      0.10008,
+      0.11709
+     ]
+    }
+   },
+   "repeat": {
+    "groups": 1625,
+    "sigma2": 0.0381948717948718,
+    "ci90": [
+     0.03274,
+     0.04316
+    ],
+    "disagree_share": 0.08553846153846154
+   },
+   "repeat_any_instrument": {
+    "groups": 2160,
+    "sigma2": 0.04007716049382716,
+    "disagree_share": 0.08842592592592592
+   },
+   "judge_pair": {
+    "pages": 300,
+    "half_msd": 0.023333333333333334,
+    "kappa": 0.9059645351961312,
+    "agree": 0.9533333333333334,
+    "opus_minus_high": -0.00666666666666671,
+    "half_msd_ci90": [
+     0.01333,
+     0.03333
+    ]
+   },
+   "route_interaction_report": null,
+   "route_interaction": null
+  },
+  "Q-uniform|ocr": {
+   "items": 19879,
+   "one_per_text": 19155,
+   "accept": {
+    "cell": 0.08225323159952268,
+    "book": 0.05225622968801359,
+    "within": 0.09360176278557329,
+    "mean": 0.6562777342730357,
+    "N": 19155,
+    "books": 2774,
+    "cells": 284,
+    "distinct_books": 1960,
+    "ci90": {
+     "cell": [
+      0.08082,
+      0.09172
+     ],
+     "book": [
+      0.04443,
+      0.05238
+     ],
+     "within": [
+      0.09007,
+      0.09732
+     ]
+    }
+   },
+   "defects_per_1000w": {
+    "cell": 18205.6549780507,
+    "book": 19805.62040409785,
+    "within": 32113.511982231215,
+    "mean": 146.40024867506173,
+    "N": 8181,
+    "books": 1264,
+    "cells": 74,
+    "distinct_books": 968,
+    "ci90": {
+     "cell": [
+      15825.47953,
+      23857.05657
+     ],
+     "book": [
+      13658.55289,
+      23586.39528
+     ],
+     "within": [
+      24903.62993,
+      40258.88065
+     ]
+    }
+   },
+   "log1p_defects_per_1000w": {
+    "cell": 1.5175438569601636,
+    "book": 1.0050567910332266,
+    "within": 1.339523115114206,
+    "mean": 3.572626880915193,
+    "N": 8181,
+    "books": 1264,
+    "cells": 74,
+    "distinct_books": 968,
+    "ci90": {
+     "cell": [
+      1.43127,
+      1.72374
+     ],
+     "book": [
+      0.84611,
+      1.05162
+     ],
+     "within": [
+      1.27246,
+      1.40474
+     ]
+    }
+   },
+   "accept_print": {
+    "cell": 0.05493442539614916,
+    "book": 0.048798483764755936,
+    "within": 0.09148814884705009,
+    "mean": 0.7393771277266423,
+    "N": 7931,
+    "books": 1269,
+    "cells": 118,
+    "distinct_books": 965,
+    "ci90": {
+     "cell": [
+      0.0511,
+      0.06724
+     ],
+     "book": [
+      0.03845,
+      0.05085
+     ],
+     "within": [
+      0.08607,
+      0.09703
+     ]
+    }
+   },
+   "accept_manuscript": {
+    "cell": 0.11381438343882352,
+    "book": 0.052258156552554565,
+    "within": 0.10618269468634432,
+    "mean": 0.5035532994923858,
+    "N": 5910,
+    "books": 841,
+    "cells": 84,
+    "distinct_books": 714,
+    "ci90": {
+     "cell": [
+      0.1068,
+      0.12904
+     ],
+     "book": [
+      0.04164,
+      0.0564
+     ],
+     "within": [
+      0.09923,
+      0.11376
+     ]
+    }
+   },
+   "repeat": {
+    "groups": 10,
+    "sigma2": 0.15,
+    "ci90": [
+     0.05,
+     0.3
+    ],
+    "disagree_share": 0.3
+   },
+   "repeat_any_instrument": {
+    "groups": 404,
+    "sigma2": 0.1311881188118812,
+    "disagree_share": 0.2623762376237624
+   },
+   "judge_pair": {
+    "pages": 300,
+    "half_msd": 0.02666666666666667,
+    "kappa": 0.8856053384175405,
+    "agree": 0.9466666666666667,
+    "opus_minus_high": 0.006666666666666599,
+    "half_msd_ci90": [
+     0.01667,
+     0.03833
+    ]
+   },
+   "route_interaction_report": null,
+   "route_interaction": null
+  },
+  "Q-uniform|translation": {
+   "items": 19879,
+   "one_per_text": 13756,
+   "accept": {
+    "cell": 0.05480984015373738,
+    "book": 0.03562717898004604,
+    "within": 0.16056545949469206,
+    "mean": 0.48342541436464087,
+    "N": 13756,
+    "books": 1872,
+    "cells": 211,
+    "distinct_books": 1539,
+    "ci90": {
+     "cell": [
+      0.05478,
+      0.06387
+     ],
+     "book": [
+      0.02767,
+      0.03463
+     ],
+     "within": [
+      0.1561,
+      0.16483
+     ]
+    }
+   },
+   "accept_print": {
+    "cell": 0.04319142346989933,
+    "book": 0.03605343841512761,
+    "within": 0.1719614633581164,
+    "mean": 0.541692402717727,
+    "N": 6476,
+    "books": 859,
+    "cells": 75,
+    "distinct_books": 787,
+    "ci90": {
+     "cell": [
+      0.04103,
+      0.05426
+     ],
+     "book": [
+      0.02694,
+      0.03789
+     ],
+     "within": [
+      0.16508,
+      0.1776
+     ]
+    }
+   },
+   "accept_manuscript": {
+    "cell": 0.04233331940960495,
+    "book": 0.03486058632824443,
+    "within": 0.11663618138227513,
+    "mean": 0.2565312046444122,
+    "N": 2756,
+    "books": 452,
+    "cells": 62,
+    "distinct_books": 423,
+    "ci90": {
+     "cell": [
+      0.03511,
+      0.05884
+     ],
+     "book": [
+      0.02302,
+      0.03653
+     ],
+     "within": [
+      0.10717,
+      0.12701
+     ]
+    }
+   },
+   "repeat": {
+    "groups": 10,
+    "sigma2": 0.05,
+    "ci90": [
+     0.0,
+     0.15
+    ],
+    "disagree_share": 0.1
+   },
+   "repeat_any_instrument": {
+    "groups": 394,
+    "sigma2": 0.04314720812182741,
+    "disagree_share": 0.08629441624365482
+   },
+   "judge_pair": {
+    "pages": 300,
+    "half_msd": 0.023333333333333334,
+    "kappa": 0.9059645351961312,
+    "agree": 0.9533333333333334,
+    "opus_minus_high": -0.00666666666666671,
+    "half_msd_ci90": [
+     0.01333,
+     0.03333
+    ]
+   },
+   "route_interaction_report": null,
+   "route_interaction": null
+  },
+  "L|ocr": {
+   "items": 1355,
+   "one_per_text": 1355,
+   "accept": {
+    "cell": 0.058840564815763635,
+    "book": 0.051901823798561786,
+    "within": 0.11905393457117595,
+    "mean": 0.6560885608856089,
+    "N": 1355,
+    "books": 601,
+    "cells": 79,
+    "distinct_books": 324,
+    "ci90": {
+     "cell": [
+      0.05736,
+      0.08204
+     ],
+     "book": [
+      0.02845,
+      0.05573
+     ],
+     "within": [
+      0.10489,
+      0.13243
+     ]
+    }
+   },
+   "defects_per_1000w": {
+    "cell": 27621.251092368933,
+    "book": 19157.513396022914,
+    "within": 38963.11104993447,
+    "mean": 112.35715531833044,
+    "N": 814,
+    "books": 270,
+    "cells": 39,
+    "distinct_books": 239,
+    "ci90": {
+     "cell": [
+      10566.1659,
+      62907.45413
+     ],
+     "book": [
+      1995.03326,
+      32172.57287
+     ],
+     "within": [
+      19395.40155,
+      66789.26868
+     ]
+    }
+   },
+   "log1p_defects_per_1000w": {
+    "cell": 1.0879558617257923,
+    "book": 0.7926671309309309,
+    "within": 1.5989914748693954,
+    "mean": 3.087165089372898,
+    "N": 814,
+    "books": 270,
+    "cells": 39,
+    "distinct_books": 239,
+    "ci90": {
+     "cell": [
+      0.91077,
+      1.63756
+     ],
+     "book": [
+      0.36383,
+      0.93965
+     ],
+     "within": [
+      1.38723,
+      1.81029
+     ]
+    }
+   },
+   "accept_print": {
+    "cell": 0.06791919345854619,
+    "book": 0.045117922487484405,
+    "within": 0.11075837742504409,
+    "mean": 0.673963133640553,
+    "N": 868,
+    "books": 490,
+    "cells": 51,
+    "distinct_books": 238,
+    "ci90": {
+     "cell": [
+      0.06295,
+      0.09279
+     ],
+     "book": [
+      0.01832,
+      0.05515
+     ],
+     "within": [
+      0.09053,
+      0.13112
+     ]
+    }
+   },
+   "route_interaction_report": {
+    "all_pairs": null,
+    "one_pair_per_page": null,
+    "distinct_pages": 61,
+    "distinct_books": 61,
+    "by_test": {},
+    "pair_share_by_test": {
+     "zh-print-arms-7263": 0.99,
+     "mixed": 0.01
+    }
+   },
+   "route_interaction": null
+  }
+ },
+ "measurement": {
+  "rep_sigma2": 0.035244161358811046,
+  "rep_groups": 3297,
+  "rep_disagree": 0.07825295723384895,
+  "judge_sigma2": 0.0,
+  "judge_pages": 600,
+  "judge_kappa": 0.8992432045139044,
+  "judge_raw_half_msd": 0.025
+ },
+ "check_7866": {
+  "cell": 0.042896515675007595,
+  "book": 0.06431010643410691,
+  "within": 0.13014541387024608,
+  "mean": 0.63875,
+  "N": 800,
+  "books": 204,
+  "cells": 52,
+  "distinct_books": 160
+ },
+ "logit": {
+  "T|ocr": {
+   "sigma": {
+    "cell": 6.481088886164106,
+    "book": 5.262267581219322,
+    "page": 3.356781307607345
+   },
+   "sigma_ci90": {
+    "cell": [
+     3.996334485671004,
+     10.510760123049895
+    ],
+    "book": [
+     3.029905536463563,
+     9.139380671475553
+    ],
+    "page": [
+     1.7662784611695235,
+     6.379504135288553
+    ]
+   },
+   "latent_share": {
+    "cell": 0.4985472716809214,
+    "book": 0.3286671084718675,
+    "page": 0.13373851135262493,
+    "residual (incl. repeat)": 0.03904710849458609
+   },
+   "mu": -1.0107025423936644,
+   "nll": 2657.0958430628107,
+   "converged": true,
+   "cells": 345,
+   "books": 4886,
+   "pages": 4987
+  },
+  "Q|ocr": {
+   "sigma": {
+    "cell": 2.5804186326056446,
+    "book": 2.091117999563052,
+    "page": 5.945062702007847e-27
+   },
+   "sigma_ci90": {
+    "cell": [
+     NaN,
+     NaN
+    ],
+    "book": [
+     NaN,
+     NaN
+    ],
+    "page": [
+     NaN,
+     NaN
+    ]
+   },
+   "latent_share": {
+    "cell": 0.4649442052315437,
+    "book": 0.3053356974286592,
+    "page": 2.4679330832538086e-54,
+    "residual (incl. repeat)": 0.22972009733979706
+   },
+   "mu": -0.05833634532706286,
+   "nll": 13462.077998815355,
+   "converged": true,
+   "cells": 401,
+   "books": 5016,
+   "pages": 31754
+  },
+  "Q|translation": {
+   "sigma": {
+    "cell": 5.154833179124857,
+    "book": 4.61969348966045,
+    "page": 5.869672486748247
+   },
+   "sigma_ci90": {
+    "cell": [
+     4.638121794092256,
+     5.729108954933565
+    ],
+    "book": [
+     4.13678672790465,
+     5.1589722512045
+    ],
+    "page": [
+     5.295784531419044,
+     6.50575092269802
+    ]
+   },
+   "latent_share": {
+    "cell": 0.3102182927580042,
+    "book": 0.24915206808630053,
+    "page": 0.40222208392792713,
+    "residual (incl. repeat)": 0.038407555227768
+   },
+   "mu": -3.1892332515638757,
+   "nll": 14247.489791754462,
+   "converged": true,
+   "cells": 300,
+   "books": 3536,
+   "pages": 24941
+  },
+  "T|translation": {
+   "sigma": {
+    "cell": 1.8108984829377706,
+    "book": 0.6901776478985766,
+    "page": 3.261538245969833
+   },
+   "sigma_ci90": {
+    "cell": [
+     1.3348532497835377,
+     2.4567144860591266
+    ],
+    "book": [
+     0.6901776478985766,
+     0.6901776478985766
+    ],
+    "page": [
+     2.1777121985266032,
+     4.884773909574087
+    ]
+   },
+   "latent_share": {
+    "cell": 0.18545023631227514,
+    "book": 0.026937727883401943,
+    "page": 0.601567177525296,
+    "residual (incl. repeat)": 0.18604485827902711
+   },
+   "mu": 1.9120038597914073,
+   "nll": 671.5061189850768,
+   "converged": true,
+   "cells": 52,
+   "books": 966,
+   "pages": 1019
+  }
+ },
+ "dstudy": {
+  "T|ocr": {
+   "components": {
+    "rb": 0.0,
+    "rp": 0.058505838641188954,
+    "judge": 0.0,
+    "rep": 0.035244161358811046,
+    "book": 0.058881427431344203,
+    "page": 0.06133420508710506
+   },
+   "interaction_from": "own",
+   "paired": {
+    "10pt": {
+     "books": 147,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 294,
+     "usd": 40.28,
+     "se_points": 3.57
+    },
+    "5pt": {
+     "books": 588,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 1176,
+     "usd": 161.11,
+     "se_points": 1.79
+    }
+   },
+   "paired_upper_rb": {
+    "10pt": {
+     "books": 157,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 314,
+     "usd": 43.02,
+     "se_points": 3.57
+    },
+    "5pt": {
+     "books": 627,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 1254,
+     "usd": 171.8,
+     "se_points": 1.79
+    }
+   },
+   "paired_total_ci90": {
+    "10pt": [
+     {
+      "books": 130,
+      "pages_per_book": 1,
+      "judges": 1,
+      "repeats": 1,
+      "judged_pages": 260,
+      "usd": 35.62,
+      "se_points": 3.57
+     },
+     {
+      "books": 154,
+      "pages_per_book": 1,
+      "judges": 1,
+      "repeats": 1,
+      "judged_pages": 308,
+      "usd": 42.2,
+      "se_points": 3.57
+     }
+    ],
+    "5pt": [
+     {
+      "books": 519,
+      "pages_per_book": 1,
+      "judges": 1,
+      "repeats": 1,
+      "judged_pages": 1038,
+      "usd": 142.21,
+      "se_points": 1.79
+     },
+     {
+      "books": 616,
+      "pages_per_book": 1,
+      "judges": 1,
+      "repeats": 1,
+      "judged_pages": 1232,
+      "usd": 168.78,
+      "se_points": 1.78
+     }
+    ]
+   },
+   "paired_all_pairs_total": {
+    "10pt": {
+     "books": 173,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 346,
+     "usd": 47.4,
+     "se_points": 3.57
+    },
+    "5pt": {
+     "books": 692,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 1384,
+     "usd": 189.61,
+     "se_points": 1.78
+    }
+   },
+   "paired_book_overhead": {
+    "10pt": {
+     "books": 15,
+     "pages_per_book": 10,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 300,
+     "usd": 44.61,
+     "se_points": 3.54
+    },
+    "5pt": {
+     "books": 59,
+     "pages_per_book": 10,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 1180,
+     "usd": 175.47,
+     "se_points": 1.78
+    }
+   },
+   "unpaired": {
+    "10pt": {
+     "books": 336,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 672,
+     "usd": 92.06,
+     "se_points": 3.57
+    },
+    "5pt": {
+     "books": 1342,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 2684,
+     "usd": 367.71,
+     "se_points": 1.79
+    }
+   },
+   "habit_30x1_paired": {
+    "books": 30,
+    "pages_per_book": 1,
+    "se_points": 7.91,
+    "detectable_points": 22.1
+   },
+   "habit_30x1_unpaired": {
+    "books": 30,
+    "pages_per_book": 1,
+    "se_points": 11.94,
+    "detectable_points": 33.4
+   }
+  },
+  "T|translation": {
+   "components": {
+    "rb": 0.050586557671953226,
+    "rp": 0.018327267212617522,
+    "judge": 0.0,
+    "rep": 0.035244161358811046,
+    "book": 0.10548211692811409,
+    "page": 0.07318957358094799
+   },
+   "interaction_from": "own",
+   "paired": {
+    "10pt": {
+     "books": 164,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 328,
+     "usd": 44.94,
+     "se_points": 3.56
+    },
+    "5pt": {
+     "books": 654,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 1308,
+     "usd": 179.2,
+     "se_points": 1.78
+    }
+   },
+   "paired_upper_rb": {
+    "10pt": {
+     "books": 185,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 370,
+     "usd": 50.69,
+     "se_points": 3.56
+    },
+    "5pt": {
+     "books": 737,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 1474,
+     "usd": 201.94,
+     "se_points": 1.79
+    }
+   },
+   "paired_total_ci90": {
+    "10pt": [
+     {
+      "books": 139,
+      "pages_per_book": 1,
+      "judges": 1,
+      "repeats": 1,
+      "judged_pages": 278,
+      "usd": 38.09,
+      "se_points": 3.57
+     },
+     {
+      "books": 190,
+      "pages_per_book": 1,
+      "judges": 1,
+      "repeats": 1,
+      "judged_pages": 380,
+      "usd": 52.06,
+      "se_points": 3.57
+     }
+    ],
+    "5pt": [
+     {
+      "books": 555,
+      "pages_per_book": 1,
+      "judges": 1,
+      "repeats": 1,
+      "judged_pages": 1110,
+      "usd": 152.07,
+      "se_points": 1.79
+     },
+     {
+      "books": 760,
+      "pages_per_book": 1,
+      "judges": 1,
+      "repeats": 1,
+      "judged_pages": 1520,
+      "usd": 208.24,
+      "se_points": 1.79
+     }
+    ]
+   },
+   "paired_all_pairs_total": {
+    "10pt": {
+     "books": 220,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 440,
+     "usd": 60.28,
+     "se_points": 3.57
+    },
+    "5pt": {
+     "books": 879,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 1758,
+     "usd": 240.85,
+     "se_points": 1.78
+    }
+   },
+   "paired_book_overhead": {
+    "10pt": {
+     "books": 164,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 328,
+     "usd": 83.31,
+     "se_points": 3.56
+    },
+    "5pt": {
+     "books": 654,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 1308,
+     "usd": 332.23,
+     "se_points": 1.78
+    }
+   },
+   "unpaired": {
+    "10pt": {
+     "books": 444,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 888,
+     "usd": 121.66,
+     "se_points": 3.57
+    },
+    "5pt": {
+     "books": 1774,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 3548,
+     "usd": 486.08,
+     "se_points": 1.79
+    }
+   },
+   "habit_30x1_paired": {
+    "books": 30,
+    "pages_per_book": 1,
+    "se_points": 8.33,
+    "detectable_points": 23.3
+   },
+   "habit_30x1_unpaired": {
+    "books": 30,
+    "pages_per_book": 1,
+    "se_points": 13.73,
+    "detectable_points": 38.4
+   }
+  },
+  "Q|ocr": {
+   "components": {
+    "rb": 0.014423744608392694,
+    "rp": 0.0,
+    "judge": 0.0,
+    "rep": 0.035244161358811046,
+    "book": 0.052865896087714775,
+    "page": 0.058481368473365034
+   },
+   "interaction_from": "own",
+   "paired": {
+    "10pt": {
+     "books": 78,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 156,
+     "usd": 21.37,
+     "se_points": 3.57
+    },
+    "5pt": {
+     "books": 312,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 624,
+     "usd": 85.49,
+     "se_points": 1.78
+    }
+   },
+   "paired_upper_rb": {
+    "10pt": {
+     "books": 94,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 188,
+     "usd": 25.76,
+     "se_points": 3.56
+    },
+    "5pt": {
+     "books": 373,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 746,
+     "usd": 102.2,
+     "se_points": 1.78
+    }
+   },
+   "paired_total_ci90": {
+    "10pt": [
+     {
+      "books": 14,
+      "pages_per_book": 1,
+      "judges": 2,
+      "repeats": 2,
+      "judged_pages": 112,
+      "usd": 13.66,
+      "se_points": 3.55
+     },
+     {
+      "books": 65,
+      "pages_per_book": 1,
+      "judges": 1,
+      "repeats": 1,
+      "judged_pages": 130,
+      "usd": 17.81,
+      "se_points": 3.55
+     }
+    ],
+    "5pt": [
+     {
+      "books": 56,
+      "pages_per_book": 1,
+      "judges": 2,
+      "repeats": 2,
+      "judged_pages": 448,
+      "usd": 54.66,
+      "se_points": 1.77
+     },
+     {
+      "books": 257,
+      "pages_per_book": 1,
+      "judges": 1,
+      "repeats": 1,
+      "judged_pages": 514,
+      "usd": 70.42,
+      "se_points": 1.78
+     }
+    ]
+   },
+   "paired_all_pairs_total": {
+    "10pt": {
+     "books": 14,
+     "pages_per_book": 1,
+     "judges": 2,
+     "repeats": 2,
+     "judged_pages": 112,
+     "usd": 13.66,
+     "se_points": 3.55
+    },
+    "5pt": {
+     "books": 56,
+     "pages_per_book": 1,
+     "judges": 2,
+     "repeats": 2,
+     "judged_pages": 448,
+     "usd": 54.66,
+     "se_points": 1.77
+    }
+   },
+   "paired_book_overhead": {
+    "10pt": {
+     "books": 51,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 2,
+     "judged_pages": 204,
+     "usd": 37.84,
+     "se_points": 3.54
+    },
+    "5pt": {
+     "books": 201,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 2,
+     "judged_pages": 804,
+     "usd": 149.14,
+     "se_points": 1.79
+    }
+   },
+   "unpaired": {
+    "10pt": {
+     "books": 253,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 506,
+     "usd": 69.32,
+     "se_points": 3.57
+    },
+    "5pt": {
+     "books": 1010,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 2020,
+     "usd": 276.74,
+     "se_points": 1.79
+    }
+   },
+   "habit_30x1_paired": {
+    "books": 30,
+    "pages_per_book": 1,
+    "se_points": 5.75,
+    "detectable_points": 16.1
+   },
+   "habit_30x1_unpaired": {
+    "books": 30,
+    "pages_per_book": 1,
+    "se_points": 10.36,
+    "detectable_points": 29.0
+   }
+  },
+  "Q|translation": {
+   "components": {
+    "rb": 0.0,
+    "rp": 0.058505838641188954,
+    "judge": 0.0,
+    "rep": 0.035244161358811046,
+    "book": 0.039930973500724894,
+    "page": 0.12074026831517713
+   },
+   "interaction_from": "T|ocr",
+   "paired": {
+    "10pt": {
+     "books": 147,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 294,
+     "usd": 40.28,
+     "se_points": 3.57
+    },
+    "5pt": {
+     "books": 588,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 1176,
+     "usd": 161.11,
+     "se_points": 1.79
+    }
+   },
+   "paired_upper_rb": {
+    "10pt": {
+     "books": 157,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 314,
+     "usd": 43.02,
+     "se_points": 3.57
+    },
+    "5pt": {
+     "books": 627,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 1254,
+     "usd": 171.8,
+     "se_points": 1.79
+    }
+   },
+   "paired_total_ci90": {
+    "10pt": [
+     {
+      "books": 130,
+      "pages_per_book": 1,
+      "judges": 1,
+      "repeats": 1,
+      "judged_pages": 260,
+      "usd": 35.62,
+      "se_points": 3.57
+     },
+     {
+      "books": 154,
+      "pages_per_book": 1,
+      "judges": 1,
+      "repeats": 1,
+      "judged_pages": 308,
+      "usd": 42.2,
+      "se_points": 3.57
+     }
+    ],
+    "5pt": [
+     {
+      "books": 519,
+      "pages_per_book": 1,
+      "judges": 1,
+      "repeats": 1,
+      "judged_pages": 1038,
+      "usd": 142.21,
+      "se_points": 1.79
+     },
+     {
+      "books": 616,
+      "pages_per_book": 1,
+      "judges": 1,
+      "repeats": 1,
+      "judged_pages": 1232,
+      "usd": 168.78,
+      "se_points": 1.78
+     }
+    ]
+   },
+   "paired_all_pairs_total": null,
+   "paired_book_overhead": {
+    "10pt": {
+     "books": 15,
+     "pages_per_book": 10,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 300,
+     "usd": 44.61,
+     "se_points": 3.54
+    },
+    "5pt": {
+     "books": 59,
+     "pages_per_book": 10,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 1180,
+     "usd": 175.47,
+     "se_points": 1.78
+    }
+   },
+   "unpaired": {
+    "10pt": {
+     "books": 399,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 798,
+     "usd": 109.33,
+     "se_points": 3.57
+    },
+    "5pt": {
+     "books": 1596,
+     "pages_per_book": 1,
+     "judges": 1,
+     "repeats": 1,
+     "judged_pages": 3192,
+     "usd": 437.3,
+     "se_points": 1.79
+    }
+   },
+   "habit_30x1_paired": {
+    "books": 30,
+    "pages_per_book": 1,
+    "se_points": 7.91,
+    "detectable_points": 22.1
+   },
+   "habit_30x1_unpaired": {
+    "books": 30,
+    "pages_per_book": 1,
+    "se_points": 13.02,
+    "detectable_points": 36.5
+   }
+  }
+ }
+}

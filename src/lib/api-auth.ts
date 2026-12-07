@@ -22,6 +22,8 @@ import { provableClaimIn, verifyCrawlerClaim } from '@/lib/crawler-verify';
 import { logApiUsage } from '@/lib/api-usage';
 import { verifiedAssistantFetcher, type AssistantOperator } from '@/lib/assistant-fetchers';
 import type { ApiKeyDoc } from '@/lib/dataset/types';
+import { apiKeyIdentity, mcpAccountIdentity } from '@/lib/api-limits';
+import { mcpAccountSigninEnabled, mcpAccountTokenFromHeader, verifyMcpAccountToken } from '@/lib/oauth/mcp-account-token';
 
 export type ApiIdentityKind = 'session' | 'apikey' | 'bot' | 'anon';
 
@@ -30,9 +32,23 @@ export interface ApiIdentity {
   userId?: string;
   apiKeyId?: string;
   apiKeyTier?: string;
+  /**
+   * The key's own stored daily page cap (`rate_limit.pages_per_day`), 0 or absent
+   * when it has none. pickLimit (src/lib/api-budget.ts) reads it, so a cap set on
+   * one key holds at every door that charges pages (#828).
+   */
+  apiKeyPagesPerDay?: number;
+  /** Collection slugs a scoped key covers; absent on a key that covers every book (#828). */
+  apiKeyCollections?: string[];
   bot?: string;
   /** An assistant reading for a person, proven by name and published address (#8161). */
   assistantFetcher?: AssistantOperator;
+  /**
+   * A `session` identity that came from a connector account token on /api/mcp
+   * (#1699), not from the site's cookie. Same page pool; but partner-protected
+   * text treats it as an anonymous connector call (partnerTextAccess).
+   */
+  viaConnectorToken?: true;
 }
 
 export interface ApiAuthDecision {
@@ -98,8 +114,17 @@ export function isSiteBrowserRequest(request: NextRequest): boolean {
   return sameOrigin(request) || request.headers.get('sec-fetch-site') === 'same-origin';
 }
 
+export interface RequireApiAccessOptions {
+  /**
+   * Honour a connector account token (`Bearer sl_acct_...`, #1699). Only the
+   * MCP route sets it, and only while MCP_ACCOUNT_SIGNIN=1. A token that does
+   * not verify falls through to the rungs below unchanged: never an error.
+   */
+  mcpAccountToken?: boolean;
+}
+
 /** Resolve the request's identity and decide whether it gets through the gate. */
-export async function requireApiAccess(request: NextRequest): Promise<ApiAuthDecision> {
+export async function requireApiAccess(request: NextRequest, opts: RequireApiAccessOptions = {}): Promise<ApiAuthDecision> {
   // 1) NextAuth session cookie — best identity, generous limit.
   try {
     const session = await auth();
@@ -124,8 +149,26 @@ export async function requireApiAccess(request: NextRequest): Promise<ApiAuthDec
     // auth() can throw in edge contexts — fall through, treat as anonymous.
   }
 
-  // 2) Bearer API key. validateApiKey already updates last_used_at atomically.
   const authHeader = request.headers.get('authorization');
+
+  // 1b) Connector account token (#1699): the OAuth connect of a browser signed
+  // in to the site. Same identity and rate bucket as the session cookie above.
+  if (opts.mcpAccountToken && mcpAccountSigninEnabled()) {
+    const userId = verifyMcpAccountToken(mcpAccountTokenFromHeader(authHeader));
+    if (userId) {
+      const identity = mcpAccountIdentity(userId);
+      const rl = checkRateLimit(
+        { name: 'api:session', limit: SESSION_LIMIT_PER_HOUR, windowSeconds: 3600 },
+        `${userId}:${getClientIp(request)}`,
+      );
+      if (!rl.allowed) {
+        return { allowed: false, status: 429, retryAfter: rl.retryAfter, identity, reason: 'session_rate_limit' };
+      }
+      return { allowed: true, status: 200, identity };
+    }
+  }
+
+  // 2) Bearer API key. validateApiKey already updates last_used_at atomically.
   if (authHeader) {
     const { doc: keyDoc, termsRequired } = await resolveApiKey(authHeader);
     if (keyDoc && termsRequired) {
@@ -134,17 +177,12 @@ export async function requireApiAccess(request: NextRequest): Promise<ApiAuthDec
       return {
         allowed: false,
         status: 403,
-        identity: { kind: 'apikey', apiKeyId: String((keyDoc as ApiKeyDoc)._id), userId: keyDoc.user_id, apiKeyTier: keyDoc.tier },
+        identity: apiKeyIdentity(keyDoc as ApiKeyDoc),
         reason: 'terms_required',
       };
     }
     if (keyDoc) {
-      const identity: ApiIdentity = {
-        kind: 'apikey',
-        apiKeyId: String((keyDoc as ApiKeyDoc)._id),
-        userId: keyDoc.user_id,
-        apiKeyTier: keyDoc.tier,
-      };
+      const identity = apiKeyIdentity(keyDoc as ApiKeyDoc);
       // Per-key requests/minute — the number every key carries and displays
       // (#4366: previously written and shown but enforced nowhere).
       const rpm = checkKeyRequestRate(keyDoc as ApiKeyDoc);
@@ -299,6 +337,8 @@ export interface WithApiAuthOptions {
    *    expect that shape and will swallow plain HTTP error bodies.
    */
   errorFormat?: 'http' | 'jsonrpc';
+  /** Honour a connector account token on this route (#1699; MCP route only). */
+  mcpAccountToken?: boolean;
 }
 
 type RateLimitBody = ReturnType<typeof buildAnonRateLimitBody>
@@ -332,7 +372,7 @@ export function withApiAuth<C = unknown>(
 
   const gated = async (request: NextRequest, ctx: C): Promise<Response> => {
     const start = Date.now();
-    const decision = await requireApiAccess(request);
+    const decision = await requireApiAccess(request, { mcpAccountToken: opts.mcpAccountToken });
 
     if (!decision.allowed && (enforce || decision.reason === 'terms_required')) {
       const httpBody =

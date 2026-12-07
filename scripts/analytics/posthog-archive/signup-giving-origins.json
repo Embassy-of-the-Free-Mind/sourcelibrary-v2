@@ -1,0 +1,1206 @@
+{
+ "source": "PostHog EU project 148667 (second round, #822)",
+ "exported": "2026-11-24",
+ "range": {
+  "from": "2026-06-01",
+  "to": "2026-11-24"
+ },
+ "note": "What came before sign-in and before the giving pages. posthog_*: 2026-09-01 to 2026-11-23 for sign-in, 2026-06-01 to 2026-11-23 for giving; a count is loads. mongo_*: analytics_events with traffic_class human, 2026-09-01 to 2026-11-23, rows. The site has /give, /support, /sponsors and /pledge; there is no /donate page.",
+ "posthog_signin_controls": {
+  "query": "select multiIf(match(properties.$pathname,'^(/[a-z]{2})?/book/[^/]+/?$'),'book front page', match(properties.$pathname,'^(/[a-z]{2})?/book/[^/]+/page/'),'reader page', match(properties.$pathname,'^(/[a-z]{2})?/book/'),'other book page', match(properties.$pathname,'^(/[a-z]{2})?/collections'),'collection', match(properties.$pathname,'^(/[a-z]{2})?/?$'),'homepage', match(properties.$pathname,'^(/[a-z]{2})?/search'),'search', match(properties.$pathname,'^(/[a-z]{2})?/(gallery|artwork|image)'),'gallery or image', match(properties.$pathname,'^(/[a-z]{2})?/auth/'),'auth pages', match(properties.$pathname,'^(/[a-z]{2})?/(give|support)'),'giving pages','other') on_page, coalesce(properties.$el_text,'') label, count() clicks, uniq(properties.$session_id) loads, countIf(properties.$device_type='Mobile') phone from events where event='$autocapture' and properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp>='2026-09-01' and timestamp<'2026-11-24' and (elements_chain like '%attr__href=\"/auth/signin%' or elements_chain like '%attr__href=\"/es/auth/signin%' or properties.$el_text ilike 'Sign in%' or properties.$el_text ilike 'Join%' or properties.$el_text ilike 'Create%account%' or properties.$el_text ilike 'Continue with%') and not match(properties.$pathname,'/auth/') group by on_page, label having loads>=15 order by loads desc limit 40",
+  "rows": [
+   {
+    "on_page": "homepage",
+    "label": "Join us",
+    "clicks": 1381,
+    "loads": 1247,
+    "phone": 946
+   },
+   {
+    "on_page": "book front page",
+    "label": "Sign in to download",
+    "clicks": 525,
+    "loads": 510,
+    "phone": 211
+   },
+   {
+    "on_page": "book front page",
+    "label": "Sign in",
+    "clicks": 526,
+    "loads": 506,
+    "phone": 231
+   },
+   {
+    "on_page": "homepage",
+    "label": "Sign in",
+    "clicks": 502,
+    "loads": 471,
+    "phone": 142
+   },
+   {
+    "on_page": "reader page",
+    "label": "Sign in to download",
+    "clicks": 207,
+    "loads": 201,
+    "phone": 101
+   },
+   {
+    "on_page": "reader page",
+    "label": "Sign in (it’s free)",
+    "clicks": 193,
+    "loads": 181,
+    "phone": 58
+   },
+   {
+    "on_page": "other",
+    "label": "Sign in",
+    "clicks": 128,
+    "loads": 120,
+    "phone": 46
+   },
+   {
+    "on_page": "homepage",
+    "label": "Already have an account?",
+    "clicks": 86,
+    "loads": 81,
+    "phone": 60
+   },
+   {
+    "on_page": "collection",
+    "label": "Sign in",
+    "clicks": 53,
+    "loads": 52,
+    "phone": 17
+   },
+   {
+    "on_page": "homepage",
+    "label": "Iniciar sesión",
+    "clicks": 61,
+    "loads": 51,
+    "phone": 31
+   },
+   {
+    "on_page": "book front page",
+    "label": "Create free account",
+    "clicks": 35,
+    "loads": 32,
+    "phone": 25
+   },
+   {
+    "on_page": "reader page",
+    "label": "Sign in",
+    "clicks": 30,
+    "loads": 30,
+    "phone": 15
+   },
+   {
+    "on_page": "homepage",
+    "label": "",
+    "clicks": 23,
+    "loads": 22,
+    "phone": 6
+   },
+   {
+    "on_page": "reader page",
+    "label": "",
+    "clicks": 22,
+    "loads": 21,
+    "phone": 14
+   },
+   {
+    "on_page": "other",
+    "label": "Sign in to get a key",
+    "clicks": 20,
+    "loads": 20,
+    "phone": 3
+   },
+   {
+    "on_page": "reader page",
+    "label": "Войдите в систему (это бесплатно)",
+    "clicks": 19,
+    "loads": 19,
+    "phone": 13
+   },
+   {
+    "on_page": "reader page",
+    "label": "Saved pages",
+    "clicks": 17,
+    "loads": 17,
+    "phone": 12
+   },
+   {
+    "on_page": "reader page",
+    "label": "Sign in to keep them everywhere",
+    "clicks": 16,
+    "loads": 15,
+    "phone": 10
+   },
+   {
+    "on_page": "gallery or image",
+    "label": "Sign in",
+    "clicks": 15,
+    "loads": 15,
+    "phone": 6
+   },
+   {
+    "on_page": "collection",
+    "label": "Iniciar sesión",
+    "clicks": 15,
+    "loads": 15,
+    "phone": 13
+   }
+  ]
+ },
+ "posthog_signin_page_came_from": {
+  "query": "select multiIf(match(replaceRegexpOne(coalesce(properties.$referrer,''),'^https?://[^/]+',''),'^(/[a-z]{2})?/book/[^/]+/?$'),'book front page', match(replaceRegexpOne(coalesce(properties.$referrer,''),'^https?://[^/]+',''),'^(/[a-z]{2})?/book/[^/]+/page/'),'reader page', match(replaceRegexpOne(coalesce(properties.$referrer,''),'^https?://[^/]+',''),'^(/[a-z]{2})?/book/'),'other book page', match(replaceRegexpOne(coalesce(properties.$referrer,''),'^https?://[^/]+',''),'^(/[a-z]{2})?/collections'),'collection', match(replaceRegexpOne(coalesce(properties.$referrer,''),'^https?://[^/]+',''),'^(/[a-z]{2})?/?$'),'homepage', match(replaceRegexpOne(coalesce(properties.$referrer,''),'^https?://[^/]+',''),'^(/[a-z]{2})?/search'),'search', match(replaceRegexpOne(coalesce(properties.$referrer,''),'^https?://[^/]+',''),'^(/[a-z]{2})?/(gallery|artwork|image)'),'gallery or image', match(replaceRegexpOne(coalesce(properties.$referrer,''),'^https?://[^/]+',''),'^(/[a-z]{2})?/auth/'),'auth pages', match(replaceRegexpOne(coalesce(properties.$referrer,''),'^https?://[^/]+',''),'^(/[a-z]{2})?/(give|support)'),'giving pages','other') came_from, if(properties.$referring_domain in ('sourcelibrary.org','www.sourcelibrary.org'),'our site', if(properties.$referring_domain='$direct','no referrer','another site')) ref, properties.$device_type dev, count() loads, countIf(properties.$session_id in (select properties.$session_id from events where event='$autocapture' and timestamp>='2026-09-01' and timestamp<'2026-11-24')) clicked from events where event='$pageview' and properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp>='2026-09-01' and timestamp<'2026-11-24' and match(properties.$pathname,'^(/[a-z]{2})?/auth/signin') group by came_from, ref, dev order by loads desc limit 30",
+  "rows": [
+   {
+    "came_from": "other",
+    "ref": "no referrer",
+    "dev": "Desktop",
+    "loads": 1166,
+    "clicked": 179
+   },
+   {
+    "came_from": "book front page",
+    "ref": "our site",
+    "dev": "Desktop",
+    "loads": 534,
+    "clicked": 454
+   },
+   {
+    "came_from": "other",
+    "ref": "no referrer",
+    "dev": "Mobile",
+    "loads": 471,
+    "clicked": 397
+   },
+   {
+    "came_from": "book front page",
+    "ref": "our site",
+    "dev": "Mobile",
+    "loads": 328,
+    "clicked": 266
+   },
+   {
+    "came_from": "reader page",
+    "ref": "our site",
+    "dev": "Desktop",
+    "loads": 236,
+    "clicked": 181
+   },
+   {
+    "came_from": "homepage",
+    "ref": "another site",
+    "dev": "Mobile",
+    "loads": 180,
+    "clicked": 137
+   },
+   {
+    "came_from": "homepage",
+    "ref": "another site",
+    "dev": "Desktop",
+    "loads": 160,
+    "clicked": 114
+   },
+   {
+    "came_from": "reader page",
+    "ref": "our site",
+    "dev": "Mobile",
+    "loads": 73,
+    "clicked": 57
+   },
+   {
+    "came_from": "homepage",
+    "ref": "our site",
+    "dev": "Desktop",
+    "loads": 42,
+    "clicked": 24
+   },
+   {
+    "came_from": "auth pages",
+    "ref": "our site",
+    "dev": "Mobile",
+    "loads": 32,
+    "clicked": 15
+   },
+   {
+    "came_from": "homepage",
+    "ref": "our site",
+    "dev": "Mobile",
+    "loads": 23,
+    "clicked": 14
+   },
+   {
+    "came_from": "auth pages",
+    "ref": "our site",
+    "dev": "Desktop",
+    "loads": 16,
+    "clicked": 5
+   },
+   {
+    "came_from": "book front page",
+    "ref": "our site",
+    "dev": "Tablet",
+    "loads": 15,
+    "clicked": 12
+   },
+   {
+    "came_from": "other",
+    "ref": "no referrer",
+    "dev": "Tablet",
+    "loads": 15,
+    "clicked": 10
+   },
+   {
+    "came_from": "other",
+    "ref": "our site",
+    "dev": "Desktop",
+    "loads": 12,
+    "clicked": 9
+   },
+   {
+    "came_from": "homepage",
+    "ref": "another site",
+    "dev": "Tablet",
+    "loads": 10,
+    "clicked": 9
+   },
+   {
+    "came_from": "collection",
+    "ref": "our site",
+    "dev": "Desktop",
+    "loads": 8,
+    "clicked": 7
+   },
+   {
+    "came_from": "reader page",
+    "ref": "our site",
+    "dev": "Tablet",
+    "loads": 4,
+    "clicked": 3
+   },
+   {
+    "came_from": "other",
+    "ref": "another site",
+    "dev": "Mobile",
+    "loads": 3,
+    "clicked": 3
+   },
+   {
+    "came_from": "search",
+    "ref": "our site",
+    "dev": "Desktop",
+    "loads": 2,
+    "clicked": 2
+   },
+   {
+    "came_from": "other",
+    "ref": "our site",
+    "dev": "Mobile",
+    "loads": 2,
+    "clicked": 0
+   },
+   {
+    "came_from": "collection",
+    "ref": "our site",
+    "dev": "Mobile",
+    "loads": 1,
+    "clicked": 1
+   },
+   {
+    "came_from": "other book page",
+    "ref": "our site",
+    "dev": "Desktop",
+    "loads": 1,
+    "clicked": 1
+   },
+   {
+    "came_from": "other",
+    "ref": "another site",
+    "dev": "Desktop",
+    "loads": 1,
+    "clicked": 1
+   },
+   {
+    "came_from": "gallery or image",
+    "ref": "our site",
+    "dev": "Desktop",
+    "loads": 1,
+    "clicked": 1
+   },
+   {
+    "came_from": "search",
+    "ref": "our site",
+    "dev": "Mobile",
+    "loads": 1,
+    "clicked": 1
+   },
+   {
+    "came_from": "other book page",
+    "ref": "our site",
+    "dev": "Mobile",
+    "loads": 1,
+    "clicked": 1
+   },
+   {
+    "came_from": "auth pages",
+    "ref": "our site",
+    "dev": "Tablet",
+    "loads": 1,
+    "clicked": 0
+   }
+  ]
+ },
+ "posthog_signin_page_returns_to": {
+  "query": "select multiIf(match(decodeURLComponent(extract(properties.$current_url,'callbackUrl=([^&]+)')),'^(/[a-z]{2})?/book/[^/]+/?$'),'book front page', match(decodeURLComponent(extract(properties.$current_url,'callbackUrl=([^&]+)')),'^(/[a-z]{2})?/book/[^/]+/page/'),'reader page', match(decodeURLComponent(extract(properties.$current_url,'callbackUrl=([^&]+)')),'^(/[a-z]{2})?/book/'),'other book page', match(decodeURLComponent(extract(properties.$current_url,'callbackUrl=([^&]+)')),'^(/[a-z]{2})?/collections'),'collection', match(decodeURLComponent(extract(properties.$current_url,'callbackUrl=([^&]+)')),'^(/[a-z]{2})?/?$'),'homepage', match(decodeURLComponent(extract(properties.$current_url,'callbackUrl=([^&]+)')),'^(/[a-z]{2})?/search'),'search', match(decodeURLComponent(extract(properties.$current_url,'callbackUrl=([^&]+)')),'^(/[a-z]{2})?/(gallery|artwork|image)'),'gallery or image', match(decodeURLComponent(extract(properties.$current_url,'callbackUrl=([^&]+)')),'^(/[a-z]{2})?/auth/'),'auth pages', match(decodeURLComponent(extract(properties.$current_url,'callbackUrl=([^&]+)')),'^(/[a-z]{2})?/(give|support)'),'giving pages','other') return_to, properties.$device_type dev, count() loads from events where event='$pageview' and properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp>='2026-09-01' and timestamp<'2026-11-24' and match(properties.$pathname,'^(/[a-z]{2})?/auth/signin') and properties.$session_id in (select properties.$session_id from events where event='$autocapture' and timestamp>='2026-09-01' and timestamp<'2026-11-24') group by return_to, dev order by loads desc limit 20",
+  "rows": [
+   {
+    "return_to": "book front page",
+    "dev": "Desktop",
+    "loads": 513
+   },
+   {
+    "return_to": "book front page",
+    "dev": "Mobile",
+    "loads": 487
+   },
+   {
+    "return_to": "reader page",
+    "dev": "Desktop",
+    "loads": 286
+   },
+   {
+    "return_to": "reader page",
+    "dev": "Mobile",
+    "loads": 249
+   },
+   {
+    "return_to": "homepage",
+    "dev": "Desktop",
+    "loads": 171
+   },
+   {
+    "return_to": "homepage",
+    "dev": "Mobile",
+    "loads": 139
+   },
+   {
+    "return_to": "book front page",
+    "dev": "Tablet",
+    "loads": 19
+   },
+   {
+    "return_to": "other",
+    "dev": "Mobile",
+    "loads": 16
+   },
+   {
+    "return_to": "reader page",
+    "dev": "Tablet",
+    "loads": 9
+   },
+   {
+    "return_to": "other",
+    "dev": "Desktop",
+    "loads": 8
+   },
+   {
+    "return_to": "homepage",
+    "dev": "Tablet",
+    "loads": 6
+   },
+   {
+    "return_to": "gallery or image",
+    "dev": "Mobile",
+    "loads": 1
+   }
+  ]
+ },
+ "posthog_giving_page_came_from": {
+  "query": "select properties.$pathname p, multiIf(match(replaceRegexpOne(coalesce(properties.$referrer,''),'^https?://[^/]+',''),'^(/[a-z]{2})?/book/[^/]+/?$'),'book front page', match(replaceRegexpOne(coalesce(properties.$referrer,''),'^https?://[^/]+',''),'^(/[a-z]{2})?/book/[^/]+/page/'),'reader page', match(replaceRegexpOne(coalesce(properties.$referrer,''),'^https?://[^/]+',''),'^(/[a-z]{2})?/book/'),'other book page', match(replaceRegexpOne(coalesce(properties.$referrer,''),'^https?://[^/]+',''),'^(/[a-z]{2})?/collections'),'collection', match(replaceRegexpOne(coalesce(properties.$referrer,''),'^https?://[^/]+',''),'^(/[a-z]{2})?/?$'),'homepage', match(replaceRegexpOne(coalesce(properties.$referrer,''),'^https?://[^/]+',''),'^(/[a-z]{2})?/search'),'search', match(replaceRegexpOne(coalesce(properties.$referrer,''),'^https?://[^/]+',''),'^(/[a-z]{2})?/(gallery|artwork|image)'),'gallery or image', match(replaceRegexpOne(coalesce(properties.$referrer,''),'^https?://[^/]+',''),'^(/[a-z]{2})?/auth/'),'auth pages', match(replaceRegexpOne(coalesce(properties.$referrer,''),'^https?://[^/]+',''),'^(/[a-z]{2})?/(give|support)'),'giving pages','other') came_from, properties.$referring_domain ref, extract(properties.$current_url, '[?&]utm_source=([A-Za-z0-9_.-]+)') utm, count() loads from events where event='$pageview' and properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp>='2026-06-01' and timestamp<'2026-11-24' and match(properties.$pathname,'^(/[a-z]{2})?/(give|support|donate|pledge|sponsors)') group by p, came_from, ref, utm order by loads desc limit 30",
+  "rows": [
+   {
+    "p": "/give",
+    "came_from": "other",
+    "ref": "$direct",
+    "utm": "",
+    "loads": 50
+   },
+   {
+    "p": "/support",
+    "came_from": "other",
+    "ref": "$direct",
+    "utm": "",
+    "loads": 42
+   },
+   {
+    "p": "/sponsors",
+    "came_from": "other",
+    "ref": "$direct",
+    "utm": "",
+    "loads": 21
+   },
+   {
+    "p": "/support/business",
+    "came_from": "other",
+    "ref": "$direct",
+    "utm": "",
+    "loads": 13
+   },
+   {
+    "p": "/support",
+    "came_from": "homepage",
+    "ref": "yandex.ru",
+    "utm": "",
+    "loads": 13
+   },
+   {
+    "p": "/support",
+    "came_from": "other",
+    "ref": "sourcelibrary.org",
+    "utm": "",
+    "loads": 7
+   },
+   {
+    "p": "/support",
+    "came_from": "homepage",
+    "ref": "www.google.com",
+    "utm": "",
+    "loads": 4
+   },
+   {
+    "p": "/support",
+    "came_from": "homepage",
+    "ref": "accounts.google.com",
+    "utm": "",
+    "loads": 4
+   },
+   {
+    "p": "/give",
+    "came_from": "homepage",
+    "ref": "www.google.com",
+    "utm": "",
+    "loads": 4
+   },
+   {
+    "p": "/support",
+    "came_from": "homepage",
+    "ref": "sourcelibrary.org",
+    "utm": "",
+    "loads": 3
+   },
+   {
+    "p": "/es/support",
+    "came_from": "other",
+    "ref": "$direct",
+    "utm": "",
+    "loads": 3
+   },
+   {
+    "p": "/es/support/business",
+    "came_from": "other",
+    "ref": "$direct",
+    "utm": "",
+    "loads": 3
+   }
+  ]
+ },
+ "posthog_giving_controls": {
+  "query": "select multiIf(match(properties.$pathname,'^(/[a-z]{2})?/book/[^/]+/?$'),'book front page', match(properties.$pathname,'^(/[a-z]{2})?/book/[^/]+/page/'),'reader page', match(properties.$pathname,'^(/[a-z]{2})?/book/'),'other book page', match(properties.$pathname,'^(/[a-z]{2})?/collections'),'collection', match(properties.$pathname,'^(/[a-z]{2})?/?$'),'homepage', match(properties.$pathname,'^(/[a-z]{2})?/search'),'search', match(properties.$pathname,'^(/[a-z]{2})?/(gallery|artwork|image)'),'gallery or image', match(properties.$pathname,'^(/[a-z]{2})?/auth/'),'auth pages', match(properties.$pathname,'^(/[a-z]{2})?/(give|support)'),'giving pages','other') on_page, coalesce(properties.$el_text,'') label, uniq(properties.$session_id) loads from events where event='$autocapture' and properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') and timestamp>='2026-06-01' and timestamp<'2026-11-24' and (elements_chain like '%attr__href=\"/give%' or elements_chain like '%attr__href=\"/support%' or properties.$el_text ilike '%Donate%' or properties.$el_text ilike 'Give%' or properties.$el_text ilike '%Pledge%' or properties.$el_text ilike 'Support%') group by on_page, label having loads>=5 order by loads desc limit 30",
+  "rows": [
+   {
+    "on_page": "homepage",
+    "label": "Support",
+    "loads": 96
+   },
+   {
+    "on_page": "reader page",
+    "label": "Give Feedback",
+    "loads": 69
+   },
+   {
+    "on_page": "homepage",
+    "label": "Donate",
+    "loads": 64
+   },
+   {
+    "on_page": "other",
+    "label": "Give Feedback",
+    "loads": 45
+   },
+   {
+    "on_page": "other",
+    "label": "Support",
+    "loads": 36
+   },
+   {
+    "on_page": "book front page",
+    "label": "Give Feedback",
+    "loads": 34
+   },
+   {
+    "on_page": "gallery or image",
+    "label": "Give Feedback",
+    "loads": 33
+   },
+   {
+    "on_page": "book front page",
+    "label": "Donate",
+    "loads": 28
+   },
+   {
+    "on_page": "auth pages",
+    "label": "Give Feedback",
+    "loads": 28
+   },
+   {
+    "on_page": "other",
+    "label": "Donate",
+    "loads": 27
+   },
+   {
+    "on_page": "collection",
+    "label": "Support",
+    "loads": 27
+   },
+   {
+    "on_page": "book front page",
+    "label": "Support",
+    "loads": 25
+   },
+   {
+    "on_page": "collection",
+    "label": "Give Feedback",
+    "loads": 23
+   },
+   {
+    "on_page": "homepage",
+    "label": "",
+    "loads": 22
+   },
+   {
+    "on_page": "homepage",
+    "label": "How to Support?",
+    "loads": 21
+   },
+   {
+    "on_page": "other",
+    "label": "Help fund the digitization and translation of ancient texts",
+    "loads": 16
+   },
+   {
+    "on_page": "other",
+    "label": "Become a member",
+    "loads": 15
+   },
+   {
+    "on_page": "homepage",
+    "label": "Give Feedback",
+    "loads": 14
+   },
+   {
+    "on_page": "homepage",
+    "label": "Donar",
+    "loads": 13
+   },
+   {
+    "on_page": "reader page",
+    "label": "Make a pledge",
+    "loads": 12
+   },
+   {
+    "on_page": "homepage",
+    "label": "Support Donate",
+    "loads": 11
+   },
+   {
+    "on_page": "giving pages",
+    "label": "Donate",
+    "loads": 11
+   },
+   {
+    "on_page": "search",
+    "label": "Give Feedback",
+    "loads": 10
+   },
+   {
+    "on_page": "gallery or image",
+    "label": "Support",
+    "loads": 9
+   },
+   {
+    "on_page": "giving pages",
+    "label": "Español",
+    "loads": 9
+   },
+   {
+    "on_page": "other",
+    "label": "Support Donate",
+    "loads": 8
+   },
+   {
+    "on_page": "giving pages",
+    "label": "Support",
+    "loads": 8
+   },
+   {
+    "on_page": "homepage",
+    "label": "Apoyo",
+    "loads": 7
+   },
+   {
+    "on_page": "collection",
+    "label": "Donate",
+    "loads": 7
+   },
+   {
+    "on_page": "other",
+    "label": "Make a gift",
+    "loads": 6
+   }
+  ]
+ },
+ "mongo": {
+  "signin_view": [
+   {
+    "reason": "direct",
+    "from": "homepage",
+    "n": 2794
+   },
+   {
+    "reason": "direct",
+    "from": "reader page",
+    "n": 1971
+   },
+   {
+    "reason": "direct",
+    "from": "book front page",
+    "n": 1481
+   },
+   {
+    "reason": "direct",
+    "from": "other",
+    "n": 124
+   },
+   {
+    "reason": "limit",
+    "from": "search",
+    "n": 13
+   },
+   {
+    "reason": "limit",
+    "from": "other",
+    "n": 11
+   },
+   {
+    "reason": "direct",
+    "from": "account pages",
+    "n": 5
+   },
+   {
+    "reason": "direct",
+    "from": "gallery or image",
+    "n": 1
+   }
+  ],
+  "signin_view_other_paths": [
+   {
+    "p": "es",
+    "n": 80
+   },
+   {
+    "p": "developers",
+    "n": 36
+   },
+   {
+    "p": "welcome",
+    "n": 35
+   },
+   {
+    "p": "la",
+    "n": 32
+   },
+   {
+    "p": "zh",
+    "n": 19
+   },
+   {
+    "p": "librarian",
+    "n": 19
+   },
+   {
+    "p": "account",
+    "n": 5
+   }
+  ],
+  "signup_start": [
+   {
+    "source": "signin_page",
+    "method": "google",
+    "n": 2246
+   },
+   {
+    "source": "signin_page",
+    "method": "email",
+    "n": 1668
+   },
+   {
+    "source": "hero",
+    "method": "email",
+    "n": 1503
+   },
+   {
+    "source": "hero",
+    "method": "google",
+    "n": 791
+   },
+   {
+    "source": "auth_prompt",
+    "method": "email",
+    "n": 3
+   }
+  ],
+  "welcome_save": [
+   {
+    "source": "gate",
+    "n": 2575
+   },
+   {
+    "source": "direct",
+    "n": 12
+   }
+  ],
+  "download": [
+   {
+    "format": "pdf-facsimile",
+    "n": 1802
+   },
+   {
+    "format": "pdf-translation",
+    "n": 1215
+   },
+   {
+    "format": "images-zip",
+    "n": 811
+   },
+   {
+    "format": "ocr",
+    "n": 747
+   },
+   {
+    "format": "both",
+    "n": 713
+   },
+   {
+    "format": "translation",
+    "n": 683
+   },
+   {
+    "format": "epub-ocr",
+    "n": 289
+   },
+   {
+    "format": "epub-both",
+    "n": 228
+   },
+   {
+    "format": "epub-translation",
+    "n": 210
+   },
+   {
+    "format": "epub-bilingual",
+    "n": 190
+   },
+   {
+    "format": "epub-facsimile",
+    "n": 97
+   },
+   {
+    "format": "epub-scholarly",
+    "n": 61
+   }
+  ],
+  "give_nav_click": [
+   {
+    "source": "header_mobile",
+    "n": 224
+   },
+   {
+    "source": "header",
+    "n": 213
+   },
+   {
+    "source": "footer",
+    "n": 19
+   },
+   {
+    "source": "book_banner",
+    "variant": "gifts",
+    "n": 8
+   },
+   {
+    "source": "book_banner",
+    "variant": "free",
+    "n": 7
+   },
+   {
+    "source": "book_banner",
+    "variant": "waiting",
+    "n": 6
+   },
+   {
+    "source": "book_banner",
+    "variant": "renaissance",
+    "n": 6
+   },
+   {
+    "source": "book_front_note",
+    "n": 5
+   },
+   {
+    "source": "book_banner",
+    "variant": "untranslated",
+    "n": 4
+   },
+   {
+    "source": "book_banner",
+    "variant": "scan",
+    "n": 1
+   },
+   {
+    "source": "book_banner",
+    "n": 1
+   },
+   {
+    "source": "book_banner_preview",
+    "variant": "keep_free",
+    "n": 1
+   }
+  ],
+  "donate_click": [
+   {
+    "surface": "give",
+    "channel": "naf_donorperfect",
+    "n": 9
+   },
+   {
+    "surface": "give",
+    "channel": "efm_stripe",
+    "n": 9
+   },
+   {
+    "surface": "support",
+    "channel": "efm_stripe",
+    "n": 6
+   },
+   {
+    "surface": "support",
+    "channel": "naf_donorperfect",
+    "n": 3
+   },
+   {
+    "surface": "give",
+    "channel": "email",
+    "n": 2
+   }
+  ],
+  "pledge_submit": [
+   {
+    "variant": "keep_free",
+    "n": 1
+   },
+   {
+    "n": 1
+   }
+  ],
+  "giving_banner_view": [
+   {
+    "source": "book_banner",
+    "variant": "renaissance",
+    "n": 130
+   },
+   {
+    "source": "book_banner",
+    "variant": "untranslated",
+    "n": 127
+   },
+   {
+    "source": "book_banner",
+    "variant": "gifts",
+    "n": 122
+   },
+   {
+    "source": "book_banner",
+    "variant": "free",
+    "n": 115
+   },
+   {
+    "source": "book_banner",
+    "variant": "waiting",
+    "n": 108
+   },
+   {
+    "source": "book_banner",
+    "variant": "scan",
+    "n": 104
+   },
+   {
+    "source": "book_banner",
+    "variant": "keep_free",
+    "n": 89
+   },
+   {
+    "source": "book_banner_preview",
+    "variant": "renaissance",
+    "n": 5
+   },
+   {
+    "source": "book_banner_preview",
+    "variant": "keep_free",
+    "n": 4
+   },
+   {
+    "source": "book_banner_preview",
+    "variant": "free",
+    "n": 2
+   },
+   {
+    "source": "book_banner_preview",
+    "variant": "waiting",
+    "n": 2
+   },
+   {
+    "source": "book_banner",
+    "n": 2
+   },
+   {
+    "source": "book_banner_preview",
+    "variant": "scan",
+    "n": 1
+   }
+  ],
+  "giving_banner_held": [
+   {
+    "source": "book_banner",
+    "n": 1425
+   }
+  ],
+  "giving_banner_dismiss": [
+   {
+    "source": "book_banner",
+    "variant": "renaissance",
+    "n": 94
+   },
+   {
+    "source": "book_banner",
+    "variant": "gifts",
+    "n": 93
+   },
+   {
+    "source": "book_banner",
+    "variant": "untranslated",
+    "n": 90
+   },
+   {
+    "source": "book_banner",
+    "variant": "free",
+    "n": 90
+   },
+   {
+    "source": "book_banner",
+    "variant": "waiting",
+    "n": 74
+   },
+   {
+    "source": "book_banner",
+    "variant": "scan",
+    "n": 69
+   },
+   {
+    "source": "book_banner",
+    "variant": "keep_free",
+    "n": 66
+   }
+  ],
+  "inquiry_click": [
+   {
+    "surface": "sponsors_stewards_circle",
+    "channel": "email",
+    "n": 3
+   },
+   {
+    "surface": "sponsors_stewardship",
+    "channel": "email",
+    "n": 2
+   },
+   {
+    "surface": "sponsors_founding_steward",
+    "channel": "email",
+    "n": 1
+   },
+   {
+    "surface": "sponsors_hero",
+    "channel": "email",
+    "n": 1
+   }
+  ],
+  "counts": [
+   {
+    "e": "confirm_click",
+    "m": "2026-09",
+    "n": 482
+   },
+   {
+    "e": "confirm_click",
+    "m": "2026-10",
+    "n": 554
+   },
+   {
+    "e": "confirm_click",
+    "m": "2026-11",
+    "n": 1549
+   },
+   {
+    "e": "confirm_view",
+    "m": "2026-09",
+    "n": 531
+   },
+   {
+    "e": "confirm_view",
+    "m": "2026-10",
+    "n": 669
+   },
+   {
+    "e": "confirm_view",
+    "m": "2026-11",
+    "n": 1834
+   },
+   {
+    "e": "donate_click",
+    "m": "2026-09",
+    "n": 4
+   },
+   {
+    "e": "donate_click",
+    "m": "2026-10",
+    "n": 4
+   },
+   {
+    "e": "donate_click",
+    "m": "2026-11",
+    "n": 21
+   },
+   {
+    "e": "download",
+    "m": "2026-09",
+    "n": 1296
+   },
+   {
+    "e": "download",
+    "m": "2026-10",
+    "n": 2346
+   },
+   {
+    "e": "download",
+    "m": "2026-11",
+    "n": 3404
+   },
+   {
+    "e": "give_nav_click",
+    "m": "2026-09",
+    "n": 73
+   },
+   {
+    "e": "give_nav_click",
+    "m": "2026-10",
+    "n": 119
+   },
+   {
+    "e": "give_nav_click",
+    "m": "2026-11",
+    "n": 303
+   },
+   {
+    "e": "pledge_submit",
+    "m": "2026-11",
+    "n": 2
+   },
+   {
+    "e": "signin_view",
+    "m": "2026-09",
+    "n": 1893
+   },
+   {
+    "e": "signin_view",
+    "m": "2026-10",
+    "n": 1678
+   },
+   {
+    "e": "signin_view",
+    "m": "2026-11",
+    "n": 2829
+   },
+   {
+    "e": "signup_start",
+    "m": "2026-09",
+    "n": 1038
+   },
+   {
+    "e": "signup_start",
+    "m": "2026-10",
+    "n": 1477
+   },
+   {
+    "e": "signup_start",
+    "m": "2026-11",
+    "n": 3696
+   },
+   {
+    "e": "welcome_save",
+    "m": "2026-09",
+    "n": 416
+   },
+   {
+    "e": "welcome_save",
+    "m": "2026-10",
+    "n": 609
+   },
+   {
+    "e": "welcome_save",
+    "m": "2026-11",
+    "n": 1562
+   },
+   {
+    "e": "welcome_skip",
+    "m": "2026-09",
+    "n": 109
+   },
+   {
+    "e": "welcome_skip",
+    "m": "2026-10",
+    "n": 244
+   },
+   {
+    "e": "welcome_skip",
+    "m": "2026-11",
+    "n": 462
+   },
+   {
+    "e": "welcome_view",
+    "m": "2026-09",
+    "n": 931
+   },
+   {
+    "e": "welcome_view",
+    "m": "2026-10",
+    "n": 1386
+   },
+   {
+    "e": "welcome_view",
+    "m": "2026-11",
+    "n": 3503
+   }
+  ]
+ }
+}

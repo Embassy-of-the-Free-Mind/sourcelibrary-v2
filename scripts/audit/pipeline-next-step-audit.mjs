@@ -27,6 +27,23 @@
  *                   translate_selector_empty step translate, but by counters every OCR'd non-blank page is
  *                                            already translated (ocr − blank − translated ≤ 0): the lane's
  *                                            page selector finds nothing (#5325/#5326). Counter proxy.
+ *                   transitional_overdue     status is a move in progress (queued, archiving, …_submitted,
+ *                                            enriching, chapters) and pipeline_auto.last_updated is more than
+ *                                            TRANSITIONAL_OVERDUE_DAYS old: the worker that owns the move is
+ *                                            not moving it (#1061: 125 Patrologia Graeca volumes sat at
+ *                                            `archiving` 3½ months, silently). Reported by status×provider
+ *                                            with pages; FAILS on any live book.
+ *   1b. FLOW (#1078) two checks that a stage is MOVING, not just that each book's stamp is right; corpus scope only:
+ *                   split_check_stalled      no book got pipeline_auto.split_checked_at for FLOW_STALL_DAYS while
+ *                                            archive_complete books wait unchecked (not counting the wide ones
+ *                                            stamped waiting_on_dial: those wait on Derek's dial, by design).
+ *                                            Phase 1.25 marked 0 books for weeks while ~92 unresolvable books
+ *                                            held its window, and nothing said so.
+ *                   cli_hold_stalled         no ocr-flash-cli-7075 hold placed (newest hold.held_at among books
+ *                                            held for the CLI lane) for FLOW_STALL_DAYS while split-checked books
+ *                                            the router sends to the CLI lane wait at archive_complete. Phase 2 was
+ *                                            skipped whole at a $0 dial and placed none after 2026-11-21.
+ *                                            Both FAIL.
  *                   step_with_no_lane        not measured until the lane registry (scripts/lib/lanes.mjs,
  *                                            #5480) exists; reported as null, never as 0
  *   2. SNAPSHOT   counts and pages remaining per step and step:reason, live and all, per language, the held
@@ -45,9 +62,10 @@
  * disagreements count toward the 1% FAIL.
  *
  * FAIL (exit 1): stale disagreements > 1% of the denominator; any live book in step_with_no_lane (once
- * measured); any stored blocked book without recheck_at; `needs_human` > 100 live books.
+ * measured); any live book transitional_overdue; any stored blocked book without recheck_at; `needs_human` > 100 live books;
+ * split_check_stalled or cli_hold_stalled (corpus scope).
  * Exit 2 = could not measure (Mongo unreachable, positive control did not fire, a throw). 0 = ran, clean.
- * Never branch on != 0 (measurement-instruments.md).
+ * Never branch on != 0 (detectors-that-file-issues.md).
  *
  * WRITES. With --apply only: one ops_reports document, and on FAIL one GitHub issue deduped by title (a
  * later FAIL comments on it, a later PASS closes it). READ-ONLY on books and pages, always.
@@ -61,6 +79,8 @@
 import { execFileSync } from 'node:child_process';
 import { MongoClient, ObjectId } from 'mongodb';
 import { NEXT_STEP_PROJECTION, nextStep, resolveOpenJobs } from '../lib/pipeline-next-step.mjs';
+import { ocrLaneForBook, CLI_FLASH_OCR_HOLD } from '../lib/ocr-routing.mjs';
+import { WAITING_ON_DIAL } from '../workers/lib/closed-dial-flow.mjs';
 
 export const REPORT_TYPE = 'pipeline_next_daily';
 export const DENOMINATOR = { pages_count: { $gt: 0 } };
@@ -80,10 +100,68 @@ export const SELECTED_STATUS_STEP = {
   translate_partial: 'translate', translate_complete: 'enrich', summary_indexed: 'enrich', chapters_complete: 'images',
 };
 
+/**
+ * Statuses that mean a move is under way: a worker owns the book and should take it to the next status.
+ * A book does not legitimately sit in one for weeks. archive_complete / ocr_complete are NOT here: the
+ * subscription and GPU lanes read those books without changing the status, so their age says nothing.
+ */
+export const TRANSITIONAL_STATUSES = new Set(['queued', 'archiving', 'ocr_submitted', 'translate_submitted', 'enriching', 'chapters', 'images_submitted']);
+export const TRANSITIONAL_OVERDUE_DAYS = 14;
+
+/** When the book entered its current status, best known: last_updated is stamped by setPipelineStatus. */
+export function statusSince(book) {
+  const pa = book.pipeline_auto ?? {};
+  for (const d of [pa.last_updated, pa.updated_at, pa.started_at, pa.queued_at]) if (Number.isFinite(ms(d))) return ms(d);
+  return NaN;
+}
+
+/** Days a stage may go without moving while it has work before the flow checks fail (#1078). */
+export const FLOW_STALL_DAYS = 2;
+
+/**
+ * The flow checks (#1078). Pure over the scanned rows. A stamp that is absent everywhere (split_checked_at is new
+ * with #1078) reads as "never recorded", which is a stall: nothing has shown the stage moving.
+ */
+export function flowCheck(rows, { now, laneFor = ocrLaneForBook }) {
+  let lastSplitMark = null, lastCliHold = null, splitWaiting = 0, splitDialWait = 0, cliWaiting = 0, cliWaitingPages = 0;
+  for (const b of rows) {
+    const pa = b.pipeline_auto ?? {};
+    const t = ms(pa.split_checked_at);
+    if (Number.isFinite(t) && (lastSplitMark == null || t > lastSplitMark)) lastSplitMark = t;
+    if (pa.hold?.reason === CLI_FLASH_OCR_HOLD.reason) {
+      const h = ms(pa.hold.held_at);
+      if (Number.isFinite(h) && (lastCliHold == null || h > lastCliHold)) lastCliHold = h;
+    }
+    if (pa.status !== 'archive_complete') continue;
+    if (pa.split_checked !== true) {
+      if (pa.split_check_wait?.reason === WAITING_ON_DIAL) splitDialWait++; else splitWaiting++;
+      continue;
+    }
+    if (b.needs_splitting === true && b.split_completed !== true) continue; // Phase 1.3 splits it first
+    if (laneFor(b).channel === 'cli') { cliWaiting++; cliWaitingPages += Math.max(0, (b.pages_count ?? 0) - (b.pages_ocr ?? 0)); }
+  }
+  const limit = now.getTime() - FLOW_STALL_DAYS * 86400e3;
+  const day = (x) => (x == null ? 'never recorded' : new Date(x).toISOString().slice(0, 16) + 'Z');
+  const fails = [];
+  const split = { waiting: splitWaiting, waiting_on_dial: splitDialWait, last_mark_at: lastSplitMark == null ? null : new Date(lastSplitMark), stalled: false };
+  const cli = { waiting: cliWaiting, waiting_pages: cliWaitingPages, last_hold_at: lastCliHold == null ? null : new Date(lastCliHold), stalled: false };
+  if (splitWaiting > 0 && (lastSplitMark == null || lastSplitMark < limit)) {
+    split.stalled = true;
+    fails.push(`split_check_stalled: Phase 1.25 has split-checked no book since ${day(lastSplitMark)} (> ${FLOW_STALL_DAYS} d) while ${splitWaiting} archive_complete books wait unchecked (#1078)`);
+  }
+  if (cliWaiting > 0 && (lastCliHold == null || lastCliHold < limit)) {
+    cli.stalled = true;
+    fails.push(`cli_hold_stalled: no ${CLI_FLASH_OCR_HOLD.reason} hold placed since ${day(lastCliHold)} (> ${FLOW_STALL_DAYS} d) while ${cliWaiting} split-checked books (${cliWaitingPages} unread pages) routed to the CLI lane wait at archive_complete (#1078)`);
+  }
+  return { days: FLOW_STALL_DAYS, split, cli, fails };
+}
+
 const AUDIT_PROJECTION = {
   ...NEXT_STEP_PROJECTION,
-  visible: 1, language: 1, pages_blank: 1, updated_at: 1,
+  visible: 1, language: 1, script_type: 1, pages_blank: 1, pages_ocr: 1, updated_at: 1, needs_splitting: 1, split_completed: 1,
+  'pipeline_auto.split_checked': 1, 'pipeline_auto.split_checked_at': 1, 'pipeline_auto.split_check_wait.reason': 1,
   'pipeline_auto.status': 1, 'pipeline_auto.updated_at': 1, 'pipeline_auto.last_updated': 1,
+  'pipeline_auto.started_at': 1, 'pipeline_auto.queued_at': 1, 'image_source.provider': 1,
 };
 
 const ms = (d) => (d ? new Date(d).getTime() : NaN);
@@ -134,6 +212,10 @@ export function classify(book, { now, openJob, freshSince }) {
   if (stored?.in_flight && !openJob) shapes.push('in_flight_without_job');
   if (stored?.step === 'blocked' && !stored.recheck_at) shapes.push('blocked_without_recheck');
   if (stored?.step === 'blocked' && stored.recheck_at && ms(stored.recheck_at) < now.getTime()) shapes.push('recheck_overdue');
+  if (TRANSITIONAL_STATUSES.has(status)) {
+    const since = statusSince(book);
+    if (!Number.isFinite(since) || now.getTime() - since > TRANSITIONAL_OVERDUE_DAYS * 86400e3) shapes.push('transitional_overdue');
+  }
   if (fresh.step === 'translate') {
     const ts = book.translation_state ?? {};
     if ((ts.ocr ?? 0) - (book.pages_blank ?? 0) - (ts.translated ?? 0) <= 0) shapes.push('translate_selector_empty');
@@ -153,8 +235,9 @@ export function positiveControl(sample, opts) {
   return { ok: c.disagree === true, book_id: sample.id ?? String(sample._id), stored_step: sample.pipeline_next.step, perturbed_to: wrong };
 }
 
-export function verdict({ denominator, staleDisagree, noLaneLive, blockedNoRecheck, needsHumanLive, positiveOk }) {
-  const fails = [];
+export function verdict({ denominator, staleDisagree, noLaneLive, blockedNoRecheck, needsHumanLive, positiveOk, overdueLive = 0, flowFails = [] }) {
+  const fails = [...flowFails];
+  if (overdueLive > 0) fails.push(`${overdueLive} live books have sat in a transitional status (${[...TRANSITIONAL_STATUSES].join(', ')}) for more than ${TRANSITIONAL_OVERDUE_DAYS} days`);
   if (pct(staleDisagree, denominator) > DISAGREE_FAIL_PCT) fails.push(`stored step disagrees with the recompute for ${staleDisagree} books (${pct(staleDisagree, denominator)}% > ${DISAGREE_FAIL_PCT}%) outside the freshness bound`);
   if (noLaneLive != null && noLaneLive > 0) fails.push(`${noLaneLive} live books at a step no registered lane serves`);
   if (blockedNoRecheck > 0) fails.push(`${blockedNoRecheck} blocked books have no recheck_at`);
@@ -164,7 +247,7 @@ export function verdict({ denominator, staleDisagree, noLaneLive, blockedNoReche
 }
 
 /** Fold the scan into the report. Pure over the rows, so it is unit-testable without Mongo. */
-export function buildReport(rows, { now, openJobs, scope = 'corpus' }) {
+export function buildReport(rows, { now, openJobs, scope = 'corpus', laneFor }) {
   let lastStampRun = null;
   for (const b of rows) {
     const t = ms(b.pipeline_next?.computed_at);
@@ -175,6 +258,8 @@ export function buildReport(rows, { now, openJobs, scope = 'corpus' }) {
 
   const byStep = new Map(), byStepReason = new Map(), held = new Map(), statusStep = new Map();
   const byStepLang = new Map();
+  const overdue = new Map();
+  let overdueLive = 0;
   const shapeCounts = {};
   const shapeSamples = {};
   const agreement = { compared: 0, disagree: 0, fresh: 0, stale: 0, unstored: 0, transitions: {}, samples: [] };
@@ -201,6 +286,16 @@ export function buildReport(rows, { now, openJobs, scope = 'corpus' }) {
       bump(held, `${h.reason ?? '(no reason)'}|${h.issue ?? ''}`, isLive, r);
     }
     if (step === 'blocked' && c.fresh.reason === 'needs_human' && isLive) needsHumanLive++;
+    if (c.shapes.includes('transitional_overdue')) {
+      if (isLive) overdueLive++;
+      const k = `${c.status}|${b.image_source?.provider ?? '(none)'}`;
+      const e = overdue.get(k) ?? { status: c.status, provider: b.image_source?.provider ?? null, books: 0, live: 0, pages: 0, archive_pages: 0, oldest: null, sample_ids: [] };
+      e.books++; if (isLive) e.live++; e.pages += r.pages; e.archive_pages += r.archive_pages;
+      const since = statusSince(b);
+      if (Number.isFinite(since) && (e.oldest == null || since < e.oldest)) e.oldest = since;
+      if (e.sample_ids.length < 5) e.sample_ids.push(id);
+      overdue.set(k, e);
+    }
     for (const s of c.shapes) {
       shapeCounts[s] ??= { all: 0, live: 0 };
       shapeCounts[s].all++; if (isLive) shapeCounts[s].live++;
@@ -221,15 +316,21 @@ export function buildReport(rows, { now, openJobs, scope = 'corpus' }) {
 
   const positive = positiveControl(sample, { ...opts, openJob: sample ? (openJobs.get(sample.id ?? String(sample._id)) ?? null) : null });
   const denominator = rows.length;
-  const v = verdict({ denominator, staleDisagree: agreement.stale, noLaneLive: null, blockedNoRecheck, needsHumanLive, positiveOk: positive.ok });
+  // Flow is a corpus question: one book's scope cannot say whether a stage is moving.
+  const flow = scope === 'corpus' ? flowCheck(rows, { now, ...(laneFor ? { laneFor } : {}) }) : null;
+  const v = verdict({ denominator, staleDisagree: agreement.stale, noLaneLive: null, blockedNoRecheck, needsHumanLive, positiveOk: positive.ok, overdueLive, flowFails: flow?.fails ?? [] });
 
   const table = (m) => [...m.entries()].map(([key, e]) => ({ key, ...e })).sort((a, b) => b.all.books - a.all.books);
   const shapes = {};
-  for (const s of ['terminal_but_actionable', 'selected_but_done', 'in_flight_without_job', 'blocked_without_recheck', 'recheck_overdue', 'translate_selector_empty']) {
+  for (const s of ['terminal_but_actionable', 'selected_but_done', 'in_flight_without_job', 'blocked_without_recheck', 'recheck_overdue', 'translate_selector_empty', 'transitional_overdue']) {
     shapes[s] = { ...(shapeCounts[s] ?? { all: 0, live: 0 }), sample_ids: shapeSamples[s] ?? [] };
   }
   shapes.step_with_no_lane = { all: null, live: null, note: 'not measured: the lane registry (scripts/lib/lanes.mjs) lands in #5480' };
   shapes.needs_human = { live: needsHumanLive, max_live: NEEDS_HUMAN_MAX_LIVE };
+  shapes.transitional_overdue.days = TRANSITIONAL_OVERDUE_DAYS;
+  shapes.transitional_overdue.by_status_provider = [...overdue.values()]
+    .sort((a, b) => b.pages - a.pages)
+    .map((e) => ({ ...e, oldest: e.oldest == null ? null : new Date(e.oldest) }));
 
   agreement.stale_pct = pct(agreement.stale, denominator);
   agreement.last_stamp_run = lastStampRun == null ? null : new Date(lastStampRun);
@@ -247,6 +348,7 @@ export function buildReport(rows, { now, openJobs, scope = 'corpus' }) {
     held: table(held).map(({ key, ...e }) => { const [reason, issue] = key.split('|'); return { reason, issue: issue ? Number(issue) : null, ...e }; }),
     status_x_step: table(statusStep).map(({ key, ...e }) => { const [status, step] = key.split('→'); return { status, step, all: e.all.books, live: e.live.books }; }),
     shapes,
+    flow,
     agreement,
     controls: { positive },
   };
@@ -265,6 +367,21 @@ function renderText(rep) {
   for (const [k, v] of Object.entries(rep.shapes)) {
     if (k === 'needs_human') L.push(`${k.padEnd(25)} ${'—'.padStart(6)}  ${String(v.live).padStart(8)}  (max ${v.max_live})`);
     else L.push(`${k.padEnd(25)} ${String(v.all ?? 'n/m').padStart(6)}  ${String(v.live ?? 'n/m').padStart(8)}${v.note ? `  (${v.note})` : ''}`);
+  }
+  const od = rep.shapes.transitional_overdue?.by_status_provider ?? [];
+  if (od.length) {
+    L.push('');
+    L.push(`transitional_overdue (> ${rep.shapes.transitional_overdue.days} d in status), top 15 by pages:`);
+    L.push('  books   live      pages  to archive  status / provider  (oldest)');
+    for (const e of od.slice(0, 15)) L.push(`  ${String(e.books).padStart(5)}  ${String(e.live).padStart(5)}  ${String(e.pages).padStart(9)}  ${String(e.archive_pages).padStart(10)}  ${e.status} / ${e.provider ?? '(none)'}  (${e.oldest ? new Date(e.oldest).toISOString().slice(0, 10) : '?'})`);
+  }
+  if (rep.flow) {
+    const f = rep.flow;
+    const at = (d) => (d ? new Date(d).toISOString().slice(0, 16) + 'Z' : 'never recorded');
+    L.push('');
+    L.push(`flow (#1078, stall after ${f.days} d):`);
+    L.push(`  split check  last mark ${at(f.split.last_mark_at)}; ${f.split.waiting} unchecked waiting, ${f.split.waiting_on_dial} wide books waiting on the dial${f.split.stalled ? '  STALLED' : ''}`);
+    L.push(`  CLI holds    last hold ${at(f.cli.last_hold_at)}; ${f.cli.waiting} CLI-routed books (${f.cli.waiting_pages} pages) waiting at archive_complete${f.cli.stalled ? '  STALLED' : ''}`);
   }
   const a = rep.agreement;
   L.push('');
@@ -331,7 +448,8 @@ async function main() {
       rep.agreement.stale = rep.agreement.disagree; rep.agreement.fresh = 0;
       rep.agreement.stale_pct = pct(rep.agreement.stale, rows.length);
       rep.verdict = verdict({ denominator: rows.length, staleDisagree: rep.agreement.stale, noLaneLive: null,
-        blockedNoRecheck: rep.shapes.blocked_without_recheck.all, needsHumanLive: rep.shapes.needs_human.live, positiveOk: true });
+        blockedNoRecheck: rep.shapes.blocked_without_recheck.all, needsHumanLive: rep.shapes.needs_human.live, positiveOk: true,
+        overdueLive: rep.shapes.transitional_overdue.live });
     }
     const report = { _id: `pipeline-next-${day}`, type: REPORT_TYPE, day, generated_by: 'scripts/audit/pipeline-next-step-audit.mjs', scan_ms: Date.now() - t0, ...rep };
     const text = renderText(report);

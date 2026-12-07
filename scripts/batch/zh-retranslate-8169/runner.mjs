@@ -27,7 +27,7 @@
  * 2 wrong-page controls), recorded to book_checks. STOP on its rule or when no check ran. After the FIRST check passes the
  * run stops until RUN_DIR/gate1-by-eye.json exists (a person or session opened >= 5 written pages with the image).
  * STOP FILE: RUN_DIR/STOP stops the run at the next book. Reports: a comment on #8169 every --report-hours, ntfy
- * sourcelibrary-uptime + a final comment when it ends (done or stopped).
+ * the ntfy alarm topic + a final comment when it ends (done or stopped).
  * WAVES (the prose wave, 2026-11-04): --kind keeps one kind of the frame; --spread orders books round-robin by work family
  * (title before its volume mark) and sends a book with pages left to the back of the queue, so the first check's 30 pages
  * come from 30 families, not the first work in the frame; --job names the run (ledger tags, check run_id, reports);
@@ -43,6 +43,7 @@ import { agyEnv, readPools, choosePool, poolName, quotaBuckets, readQuotaStdout 
 import { quotaFloor } from '../cli-ocr-lane.mjs';
 import { contentHash } from '../../lib/write-provenance.mjs';
 import { familyOf } from './check.mjs';
+import { ntfyCurlSync } from '../../lib/ntfy-send.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../../..');
@@ -202,7 +203,7 @@ function progress() {
 }
 const fmt = (p) => `frame ${p.frame} pages; **written ${p.written}** (${Object.entries(p.written_by_kind).map(([k, v]) => `${k} ${v}`).join(', ') || '-'}); left ${p.left}.\n\n\`\`\`\n${JSON.stringify(p.by_state, null, 1)}\n\`\`\`\nCalls: ${p.calls} for ${p.pages_sent} pages sent (${p.calls_per_1000_pages ?? '-'} per 1,000).${p.checks.length ? `\n\nChecks:\n${p.checks.map((c) => `- at ${c.at_written}: ${c.summary}`).join('\n')}` : ''}${p.sleeping_until ? `\n\nSleeping to a pool reset: ${p.sleeping_until}.` : ''}`;
 function comment(body) { spawnSync('gh', ['issue', 'comment', String(ISSUE), '--body', body], { cwd: ROOT, encoding: 'utf8' }); }
-function ntfy(title, msg) { spawnSync('curl', ['-s', '-m', '20', '-H', `Title: ${title}`, '-d', msg, 'https://ntfy.sh/sourcelibrary-uptime']); }
+function ntfy(title, msg) { ntfyCurlSync({ headers: { Title: title }, body: msg }); }
 async function maybeReport() { if (!NOTIFY || Date.now() - lastReport < REPORT_MS) return; lastReport = Date.now(); comment(`**${JOB} runner, 6-hourly progress** (${new Date().toISOString().slice(0, 16)}Z, box ${process.env.HOSTNAME || ''})\n\n${fmt(progress())}`); }
 
 // ── main ──

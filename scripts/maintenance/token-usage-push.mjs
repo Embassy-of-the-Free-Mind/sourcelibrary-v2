@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
  * Token usage pusher (/admin/tokens, #8201): what the Claude CLI used on this machine, from its
- * local transcripts, as one `ops_reports` document per machine. $0: it calls no model.
+ * claude-usage ledger (scripts/workers/claude-usage-ledger.mjs, v3 #367; counted once at the source, so transcripts
+ * can leave the box) and from raw transcripts only for days before the ledger began, as one `ops_reports`
+ * document per machine. $0: it calls no model.
  *
  * PRIOR ART: ~/tools/claude-limits/usage_report.py + per_session.py (private, laptop-driven) write a
  * weekly markdown file by ssh; a page cannot read that, and it lost a whole box silently in W45.
@@ -9,7 +11,7 @@
  * renders it, no deploy to refresh) but it records job state, not tokens. The pricing and the
  * deduplication here deliberately match per_session.py, so the two can check each other.
  *
- *   node --env-file=.env.production.local scripts/maintenance/token-usage-push.mjs --box main [--meter] [--dry-run]
+ *   node --env-file=.env.production.local scripts/maintenance/token-usage-push.mjs --box main [--meter] [--dry-run] [--raw]
  *
  * --meter also pushes this machine's ~/.claude-limits history and latest reading (main and the laptop poll
  * separately; a login can lapse on either, so the page takes each account's freshest).
@@ -120,6 +122,7 @@ function countRequest(r, d, m, ms, ctx, fileState) {
   if (!u || !m.id || m.model === '<synthetic>' || r.seen.has(m.id)) return;
   r.seen.add(m.id);
   if (!(ms >= ctx.since)) return;
+  if (ctx.until != null && !(ms < ctx.until)) return; // the claude-usage ledger's days (v3 #367)
 
   const { parts, cost, context } = priceUsage(u, m.model);
   const fam = modelFamily(m.model);
@@ -163,6 +166,47 @@ function countRequest(r, d, m, ms, ctx, fileState) {
   }
 }
 
+/**
+ * Feed one claude-usage ledger row (scripts/workers/claude-usage-ledger.mjs, v3 #367): the same request counted at
+ * the source, once, when it was written. The row carries what countRequest would have added for its requests.
+ */
+export function feedRow(r, x) {
+  const { parts } = priceUsage({ input_tokens: x.input, output_tokens: x.output, cache_read_input_tokens: x.cache_read, cache_creation: { ephemeral_1h_input_tokens: x.cw1, ephemeral_5m_input_tokens: x.cw5 } }, x.model);
+  const cost = parts.input + parts.write + parts.read + parts.output;
+  const fam = modelFamily(x.model);
+  const account = x.account;
+  const dk = `${x.day}|${account}|${fam}`;
+  let dr = r.days.get(dk);
+  if (!dr) r.days.set(dk, dr = { day: x.day, account, model: fam, cost: 0, req: 0, parts: emptyParts() });
+  dr.cost += cost; dr.req += x.req; addParts(dr.parts, parts);
+  for (const [h, c] of Object.entries(x.hours || {})) {
+    const hk = `${x.day}T${h}|${account}`;
+    r.hours.set(hk, (r.hours.get(hk) || 0) + c);
+  }
+  const label = jobLabel(x.project);
+  const jk = `${account}|${label}`;
+  let j = r.jobs.get(jk);
+  if (!j) r.jobs.set(jk, j = { job: label, account, cost: 0, req: 0, ctx_sum: 0, max_ctx: 0, big: 0, sub: 0, sub_opus: 0, polls: 0, poll_cost: 0, sessions: new Set(), first: x.first, last: x.last, parts: emptyParts() });
+  j.cost += cost; j.req += x.req; j.ctx_sum += x.ctx_sum; j.max_ctx = Math.max(j.max_ctx, x.max_ctx); j.sessions.add(x.session);
+  addParts(j.parts, parts);
+  if (x.first < j.first) j.first = x.first;
+  if (x.last > j.last) j.last = x.last;
+  j.big += x.big; j.polls += x.polls; j.poll_cost += x.poll_cost;
+  const s = signalDay(r, x.day);
+  s.cost += cost; s.big += x.big; s.huge += x.huge; s.polls += x.polls; s.poll_cost += x.poll_cost;
+  if (x.sub) {
+    s.sub += cost; j.sub += cost;
+    if (fam === 'opus') { s.sub_opus += cost; j.sub_opus += cost; }
+  } else {
+    let ss = r.sessions.get(x.session);
+    if (!ss) r.sessions.set(x.session, ss = { day: x.day, cost: 0, req: 0, boot: x.boot, first: x.first });
+    if (x.first < ss.first) { ss.first = x.first; ss.day = x.day; ss.boot = x.boot; }
+    ss.cost += cost; ss.req += x.req;
+  }
+  r.transcripts ??= new Set();
+  r.transcripts.add(`${x.home}|${x.project}|${x.session}|${x.sub}`);
+}
+
 export function finishRollup(r, { estimates = new Map(), maxJobs = MAX_JOBS } = {}) {
   for (const ss of r.sessions.values()) {
     if (ss.req <= SHORT_SESSION && ss.boot >= FAT_BOOT) {
@@ -192,7 +236,7 @@ export function finishRollup(r, { estimates = new Map(), maxJobs = MAX_JOBS } = 
   };
 }
 
-function homes() {
+export function claudeHomes() {
   const h = os.homedir();
   const out = [path.join(h, '.claude')];
   for (const e of fs.readdirSync(h)) if (e.startsWith('.claude-')) out.push(path.join(h, e));
@@ -200,7 +244,7 @@ function homes() {
 }
 
 /** The stored login, with no network call. `claude auth status` can rotate the token. */
-function accountOf(home) {
+export function accountOf(home) {
   const f = home === path.join(os.homedir(), '.claude') ? path.join(os.homedir(), '.claude.json') : path.join(home, '.claude.json');
   try { return JSON.parse(fs.readFileSync(f, 'utf8')).oauthAccount.emailAddress; } catch { return 'unknown'; }
 }
@@ -230,7 +274,7 @@ export function loginAt(timeline, ms) {
   return found;
 }
 
-function readLoginTimeline() {
+export function readLoginTimeline() {
   try { return parseLoginTimeline(fs.readFileSync(path.join(os.homedir(), '.claude-limits', 'login-history.jsonl'), 'utf8')); } catch { return []; }
 }
 
@@ -246,20 +290,44 @@ function* transcripts(dir, sinceMs) {
   }
 }
 
-async function scan(sinceMs) {
+/**
+ * Ledger first (v3 #367): the claude-usage ledger is brought up to date and its rows read for every day from
+ * covers_from on; raw transcripts are read only for the days before it (none, once the ledger is 15 days old).
+ * The window is then whole UTC days, from the day the 15 days start in. --raw reads every day from transcripts.
+ */
+async function scan(sinceMs, { raw = false } = {}) {
   const r = newRollup();
   const scanned = [];
   let files = 0;
+  let untilMs = null;
+  let ledger = null;
+  if (!raw) {
+    // A machine that cannot keep a ledger (the laptop: no /var/log/sourcelibrary) reads raw transcripts, as before.
+    try {
+      const L = await import('../workers/claude-usage-ledger.mjs');
+      const up = await L.updateLedger({ waitMs: 10 * 60e3 });
+      if (!up) console.error('claude-usage ledger busy (another run holds its lock): reading it as it stands');
+      ledger = L.readLedger({ since: new Date(sinceMs).toISOString().slice(0, 10) });
+    } catch (e) {
+      console.error(`claude-usage ledger unusable here (${String(e?.message || e).slice(0, 160)}): reading raw transcripts`);
+      ledger = null;
+    }
+    if (ledger) {
+      for (const row of ledger.rows) feedRow(r, row);
+      untilMs = Date.parse(`${ledger.covers_from}T00:00:00Z`);
+    }
+  }
   const timeline = readLoginTimeline();
-  for (const home of homes()) {
+  for (const home of claudeHomes()) {
     const account = accountOf(home);
     scanned.push(account);
     // Only the default home follows /login. A named home (~/.claude-team) stays on its own account.
     const accountAt = timeline.length && home === path.join(os.homedir(), '.claude') ? ms => loginAt(timeline, ms) : null;
     const root = path.join(home, 'projects');
+    if (untilMs != null && untilMs <= sinceMs) continue; // the ledger covers the whole window
     for (const f of transcripts(root, sinceMs)) {
       const rel = path.relative(root, f).split(path.sep);
-      const ctx = { account, accountAt, label: jobLabel(rel[0]), session: (rel[1] || '').replace('.jsonl', ''), isSub: f.includes(`${path.sep}subagents${path.sep}`), since: sinceMs };
+      const ctx = { account, accountAt, label: jobLabel(rel[0]), session: (rel[1] || '').replace('.jsonl', ''), isSub: f.includes(`${path.sep}subagents${path.sep}`), since: sinceMs, until: untilMs };
       const fileState = { afterSleep: false };
       let stream;
       try { stream = fs.createReadStream(f, 'utf8'); } catch { continue; }
@@ -270,7 +338,7 @@ async function scan(sinceMs) {
       files += 1;
     }
   }
-  return { r, files, scanned: [...new Set(scanned)] };
+  return { r, files: files + (r.transcripts?.size || 0), scanned: [...new Set(scanned)], ledger: ledger ? { rows: ledger.rows.length, covers_from: ledger.covers_from, last_run_at: ledger.last_run_at } : null };
 }
 
 function readEstimates(labels) {
@@ -321,10 +389,10 @@ async function main() {
   const started = Date.now();
   const sinceMs = started - WINDOW_DAYS * 86400e3;
 
-  const { r, files, scanned } = await scan(sinceMs);
+  const { r, files, scanned, ledger } = await scan(sinceMs, { raw: args.includes('--raw') });
   const estimates = readEstimates(new Set([...r.jobs.values()].map(j => j.job)));
   const roll = finishRollup(r, { estimates });
-  const doc = { _id: `token-usage:${box}`, type: 'token-usage', box, generated_at: new Date().toISOString(), window_days: WINDOW_DAYS, files, accounts: scanned, scan_seconds: Math.round((Date.now() - started) / 1000), ...roll };
+  const doc = { _id: `token-usage:${box}`, type: 'token-usage', box, generated_at: new Date().toISOString(), window_days: WINDOW_DAYS, files, source: ledger ? 'claude-usage-ledger' : 'transcripts', ledger, accounts: scanned, scan_seconds: Math.round((Date.now() - started) / 1000), ...roll };
 
   let meter = null;
   if (args.includes('--meter')) {

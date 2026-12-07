@@ -1,0 +1,16 @@
+[
+ {
+  "cell": "print",
+  "route": "agy",
+  "page_id": "6af72ca2b8763c82dfc88f32",
+  "book_id": "6af72ca2b8763c82dfc88eab",
+  "why": "reply cut before <<<END>>>"
+ },
+ {
+  "cell": "manuscript",
+  "route": "agy",
+  "page_id": "6af74b142464ad3ddc81b999",
+  "book_id": "6af74b132464ad3ddc81b96b",
+  "why": "reply cut before <<<END>>>"
+ }
+]

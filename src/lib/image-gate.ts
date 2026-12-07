@@ -2,7 +2,8 @@
  * Access gate for the image proxy (`/api/image`, `/api/crop-image`).
  *
  * Policy (mirrors the /text budget and the funnel-not-wall posture of
- * .claude/docs/invariants/crawler-access-gate.md): readers, our own pipeline,
+ * .claude/docs/invariants/crawler-access-gate.md; the image budget is in
+ * api-budgets.md): readers, our own pipeline,
  * search crawlers, social-card scrapers, and user-initiated assistant fetches
  * are never gated. Bulk extraction by anonymous scripts is budgeted per IP per
  * rolling 24h; API keys lift the budget per their tier (paid tiers unlimited,
@@ -14,7 +15,10 @@
  *
  *   1. browser-shaped  — Sec-Fetch-Dest of a browser subresource load, or a
  *                        Referer from one of our own properties. This is the
- *                        hot reader path: NO auth resolution, NO DB, NO log.
+ *                        hot reader path: NO auth resolution, NO DB, NO log,
+ *                        at or under reading size. A high-res ask (/api/image
+ *                        w > READING_MAX_PX) from a signed-in browser goes
+ *                        through rung 5's session budget (#1470).
  *   2. internal (itk)  — HMAC-signed URL from our own server-side consumers
  *                        (exports, OCR crops, MCP thumbnails). See
  *                        src/lib/image-proxy-auth.ts.
@@ -46,6 +50,7 @@ import { auth } from '@/lib/auth';
 import { validateApiKey } from '@/lib/dataset/api-keys';
 import type { ApiKeyDoc } from '@/lib/dataset/types';
 import type { ApiIdentity } from '@/lib/api-auth';
+import { apiKeyIdentity } from '@/lib/api-limits';
 import { pickLimit } from '@/lib/api-budget';
 import { getPagesServedLast24h } from '@/lib/api-usage';
 import { isTrustedBot } from '@/lib/bot-gate';
@@ -62,6 +67,59 @@ const IMAGE_ROUTE = 'image';
 // observed bulk puller did 3,000+). Env-overridable for instant tuning.
 const IMAGE_ANON_PER_DAY = Number(process.env.IMAGE_ANON_PAGES_PER_DAY || API_LIMITS.anon.imagesPerDay);
 const IMAGE_SESSION_PER_DAY = Number(process.env.IMAGE_SESSION_PAGES_PER_DAY || API_LIMITS.session.imagesPerDay);
+
+/**
+ * Resolution policy (Derek, 2026-12-01, v3 #1464): page images at reading
+ * size for everyone; high-res, visibly marked, for a signed-in reader and for
+ * a BPH visitor who has passed Cloudflare's challenge; unmarked masters for
+ * no one. Before this, `w` was uncapped, so `/api/image?url=<master>&w=99999`
+ * handed any script the full master behind one forgeable header.
+ */
+export const READING_MAX_PX = 1600;
+export const HIRES_MAX_PX = 4000;
+
+/**
+ * Hosts whose every GET is behind Cloudflare's managed challenge (rule
+ * 204695c8, the BPH clause). The clause exempts only requests that say they
+ * are same-origin and NOT a navigation, so a request that says it IS a
+ * navigation (a download link a person clicked) reached us through the
+ * challenge, or carries the clearance it earned. Our job boxes skip the rule
+ * by address; they are ours. Adding a host here without a challenge clause
+ * for it gives every script high-res.
+ */
+const CHALLENGED_NAVIGATION_HOSTS = new Set(['bph.sourcelibrary.org']);
+
+export function isChallengedNavigation(request: NextRequest): boolean {
+  const host = (request.headers.get('host') || '').toLowerCase().split(':')[0];
+  return CHALLENGED_NAVIGATION_HOSTS.has(host)
+    && request.method === 'GET'
+    && request.headers.get('sec-fetch-mode') === 'navigate';
+}
+
+/**
+ * The widest image this caller may receive. Cheap when the request is at or
+ * under reading size (no auth lookup); only a high-res request resolves the
+ * session. Clean-capable keys and our own signed (itk) callers are uncapped;
+ * any other key, a signed-in reader and a challenged BPH navigation get
+ * HIRES_MAX_PX; everyone else READING_MAX_PX.
+ */
+export async function maxImageWidth(
+  request: NextRequest,
+  access: ImageAccessDecision,
+  requested: number,
+): Promise<number> {
+  if (access.clean || access.identity.kind === 'internal') return Infinity;
+  if (requested <= READING_MAX_PX) return READING_MAX_PX;
+  if (access.identity.kind === 'apikey' || access.identity.kind === 'session') return HIRES_MAX_PX;
+  if (isChallengedNavigation(request)) return HIRES_MAX_PX;
+  try {
+    const session = await auth();
+    if (session?.user?.id) return HIRES_MAX_PX;
+  } catch {
+    /* treat as anonymous */
+  }
+  return READING_MAX_PX;
+}
 
 // Sec-Fetch-Dest values a real browser uses for subresource/navigation image
 // loads. 'empty' (fetch/XHR) is deliberately absent — the site's own client JS
@@ -153,7 +211,41 @@ export interface ImageAccessDecision {
 
 const enforceImageGate = () => process.env.IMAGE_GATE_ENFORCE !== '0';
 
-export async function checkImageAccess(request: NextRequest): Promise<ImageAccessDecision> {
+/**
+ * A signed-in caller's image decision: the session's daily image budget,
+ * logged. Null when there is no session (or auth() fails), so the caller
+ * falls through to the anonymous rungs.
+ */
+async function sessionImageAccess(request: NextRequest): Promise<ImageAccessDecision | null> {
+  try {
+    const session = await auth();
+    if (!session?.user?.id) return null;
+    const identity: ApiIdentity = { kind: 'session', userId: session.user.id };
+    const used = await getPagesServedLast24h({ identity, request, route: IMAGE_ROUTE });
+    if (used >= IMAGE_SESSION_PER_DAY && enforceImageGate()) {
+      return {
+        allowed: false, status: 429, identity, shouldLog: true,
+        reason: 'image_budget_session', used, limit: IMAGE_SESSION_PER_DAY,
+      };
+    }
+    return { allowed: true, status: 200, identity, shouldLog: true };
+  } catch {
+    /* auth() can throw in edge contexts — treat as anonymous */
+    return null;
+  }
+}
+
+export interface ImageAccessOptions {
+  /** Output width in px the caller asked for (`/api/image` `w`). Above
+   *  READING_MAX_PX, a browser-shaped request's session is metered. Routes
+   *  that never serve above reading size (`/api/crop-image`) leave it unset. */
+  requestedWidth?: number;
+}
+
+export async function checkImageAccess(
+  request: NextRequest,
+  opts: ImageAccessOptions = {},
+): Promise<ImageAccessDecision> {
   // 0) ?clean=1 — unmarked serving. Handled BEFORE every other rung, and the
   // only way through is a clean-capable key: a marked fallback here would be
   // CDN-cached under the clean URL and poison it for the paying caller, so an
@@ -166,18 +258,13 @@ export async function checkImageAccess(request: NextRequest): Promise<ImageAcces
       return {
         allowed: false, status: 403,
         identity: keyDoc
-          ? { kind: 'apikey', apiKeyId: String((keyDoc as ApiKeyDoc)._id), userId: keyDoc.user_id, apiKeyTier: keyDoc.tier }
+          ? apiKeyIdentity(keyDoc as ApiKeyDoc)
           : { kind: 'anon' },
         shouldLog: true,
         reason: 'clean_requires_capability',
       };
     }
-    const identity: ApiIdentity = {
-      kind: 'apikey',
-      apiKeyId: String((keyDoc as ApiKeyDoc)._id),
-      userId: keyDoc.user_id,
-      apiKeyTier: keyDoc.tier,
-    };
+    const identity: ApiIdentity = apiKeyIdentity(keyDoc as ApiKeyDoc);
     const rpm = checkKeyRequestRate(keyDoc as ApiKeyDoc);
     if (!rpm.allowed && enforceImageGate()) {
       return { allowed: false, status: 429, identity, shouldLog: true, reason: 'key_rate_limit' };
@@ -195,8 +282,17 @@ export async function checkImageAccess(request: NextRequest): Promise<ImageAcces
     return { allowed: true, status: 200, identity, shouldLog: true, clean: true };
   }
 
-  // 1) Browser subresource loads — the hot path. Nothing else runs.
+  // 1) Browser subresource loads — the hot path. Nothing else runs, at or
+  // under reading size. Above it, a signed-in caller is metered like any
+  // session (red team round 1, v3 #1470): the browser headers are forgeable,
+  // so without this one free account could pull high-res (HIRES_MAX_PX,
+  // marked) without limit and without a log row. An anonymous high-res ask
+  // still passes untouched here; maxImageWidth clamps it to reading size.
   if (isBrowserShapedImageRequest(request)) {
+    if ((opts.requestedWidth ?? 0) > READING_MAX_PX) {
+      const metered = await sessionImageAccess(request);
+      if (metered) return metered;
+    }
     return { allowed: true, status: 200, identity: { kind: 'anon' }, shouldLog: false };
   }
 
@@ -212,12 +308,7 @@ export async function checkImageAccess(request: NextRequest): Promise<ImageAcces
   if (authHeader) {
     const keyDoc = await validateApiKey(authHeader);
     if (keyDoc) {
-      const identity: ApiIdentity = {
-        kind: 'apikey',
-        apiKeyId: String((keyDoc as ApiKeyDoc)._id),
-        userId: keyDoc.user_id,
-        apiKeyTier: keyDoc.tier,
-      };
+      const identity: ApiIdentity = apiKeyIdentity(keyDoc as ApiKeyDoc);
       // Per-key requests/minute applies here too (same rule as the text APIs).
       const rpm = checkKeyRequestRate(keyDoc as ApiKeyDoc);
       if (!rpm.allowed && enforceImageGate()) {
@@ -251,22 +342,8 @@ export async function checkImageAccess(request: NextRequest): Promise<ImageAcces
   }
 
   // 5) Signed-in caller without browser headers (credentialed scripts).
-  try {
-    const session = await auth();
-    if (session?.user?.id) {
-      const identity: ApiIdentity = { kind: 'session', userId: session.user.id };
-      const used = await getPagesServedLast24h({ identity, request, route: IMAGE_ROUTE });
-      if (used >= IMAGE_SESSION_PER_DAY && enforceImageGate()) {
-        return {
-          allowed: false, status: 429, identity, shouldLog: true,
-          reason: 'image_budget_session', used, limit: IMAGE_SESSION_PER_DAY,
-        };
-      }
-      return { allowed: true, status: 200, identity, shouldLog: true };
-    }
-  } catch {
-    /* auth() can throw in edge contexts — treat as anonymous */
-  }
+  const metered = await sessionImageAccess(request);
+  if (metered) return metered;
 
   // 6) Anonymous non-browser traffic — per-IP daily budget.
   const identity: ApiIdentity = { kind: 'anon' };

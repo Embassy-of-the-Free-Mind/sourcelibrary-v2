@@ -37,6 +37,8 @@ import { loadCurrentTable, checkBinding, boundRoute, servedByFirstRead, servedBy
 import { FIRST_READ_PER_CALL_LANGUAGES, FIRST_READ_PER_CALL_BY_LANGUAGE, CORRECT_LANGUAGES } from '../batch/cli-ocr-lane.mjs';
 import { toLanguageCodes } from '../lib/language-normalize.mjs';
 import { staleRoutes } from '../lib/stale-routes.mjs';
+import { parseTable, TABLE_PATH, OFF } from '../workers/lanes-crontab.mjs';
+import { AGY_FLASH_LOW, routeForModel } from '../lib/agy-bulk-model.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const COLLECTION = 'ops_reports';
@@ -95,7 +97,11 @@ export function yieldFindings(text, rules, read, { sinceIso = null } = {}) {
   return ledgersByCrontab(text).map((s) => {
     const raw = s.ledger ? read(s.ledger) : null;
     if (raw == null) return { ...s, status: 'no-ledger' };
-    return { ...s, ...checkYield(testWriteShare(rules, s.cell, s.route), ledgerYield(raw, { lang: s.lang, sinceIso })) };
+    // A route the lane runs on Gemini 4 Hydrogen low has no tests of its own yet (v3 #1472): its yield is held to the
+    // flash-low form's tests, the route it replaced, and the finding names that route (test_route).
+    const own = testWriteShare(rules, s.cell, s.route), was = routeForModel(s.route, AGY_FLASH_LOW);
+    const test = own ?? (was !== s.route ? testWriteShare(rules, s.cell, was) : null);
+    return { ...s, ...(test && !own && { test_route: was }), ...checkYield(test, ledgerYield(raw, { lang: s.lang, sinceIso })) };
   });
 }
 
@@ -104,13 +110,31 @@ export function describeYield(f) {
   if (f.status === 'no-ledger') return `${what}: no ledger (${f.ledger ?? 'no --out / --lane-dir on the line'})`;
   if (f.status === 'no-test-share') return `${what}: no test write share in rules.json (written_of_drawn); lane wrote ${f.prod.written}/${f.prod.tried}`;
   const pct = f.prod_share == null ? '—' : `${(100 * f.prod_share).toFixed(1)}%`;
-  return `${what}: ${f.status.toUpperCase()}; the lane wrote ${f.prod} pages tried (${pct}), its tests ${f.test} (floor ${(100 * f.floor).toFixed(1)}%)${f.mixed ? '; ledger mixes this line\'s languages' : ''}`;
+  return `${what}: ${f.status.toUpperCase()}; the lane wrote ${f.prod} pages tried (${pct}), its tests ${f.test}${f.test_route ? ` (of ${f.test_route}, the route it replaced)` : ''} (floor ${(100 * f.floor).toFixed(1)}%)${f.mixed ? '; ledger mixes this line\'s languages' : ''}`;
 }
 
 export function defaultCrontabs(root = ROOT) {
   const infra = path.join(root, 'infrastructure');
   return [...fs.readdirSync(infra).filter((f) => f.endsWith('-crontab')).map((f) => `infrastructure/${f}`), 'scripts/workers/crontab.production']
     .filter((f) => fs.existsSync(path.join(root, f)));
+}
+
+/**
+ * Every cron line the repo says a box runs, keyed by where it is written: each crontab snapshot (defaultCrontabs), and
+ * the lane table's rows (#70) as one pseudo-crontab a box, `infrastructure/lanes.tsv:<box>`. A lane moved from a hand
+ * line into the table stays on the board; a malformed table adds nothing (lanes-crontab refuses it too).
+ */
+export function repoCrontabs(root = ROOT, files = defaultCrontabs(root)) {
+  const out = Object.fromEntries(files.map((f) => [f, fs.readFileSync(path.isAbsolute(f) ? f : path.join(root, f), 'utf8')]));
+  const tsv = path.join(root, TABLE_PATH);
+  if (!fs.existsSync(tsv)) return out;
+  const { rows, errors } = parseTable(fs.readFileSync(tsv, 'utf8'));
+  if (errors.length) return out;
+  for (const r of rows.filter((x) => x.box !== OFF)) {
+    const k = `${TABLE_PATH}:${r.box}`;
+    out[k] = `${out[k] ?? ''}${r.schedule} ${r.command}\n`;
+  }
+  return out;
 }
 
 const days = (a, b) => (a && b ? Math.round((Date.parse(b) - Date.parse(a)) / 864e5) : null);
@@ -174,7 +198,7 @@ export function driftMarkdown(r) {
 /** Read the inputs from a checkout and build the report. */
 export function driftFromRepo({ root = ROOT, crontabFiles = null, today } = {}) {
   const table = loadCurrentTable();
-  const crontabs = Object.fromEntries((crontabFiles || defaultCrontabs(root)).map((f) => [f, fs.readFileSync(path.isAbsolute(f) ? f : path.join(root, f), 'utf8')]));
+  const crontabs = crontabFiles ? repoCrontabs(root, crontabFiles) : repoCrontabs(root);
   const routingTables = Object.fromEntries(ROUTING_TABLES.map((f) => {
     const text = fs.readFileSync(path.join(root, f), 'utf8');
     return [f, { text, as_of: JSON.parse(text).as_of ?? null, changed: lastCommitDate(f, root) }];
@@ -320,7 +344,7 @@ async function main() {
   const dry = argv.includes('--dry-run');
   const table = loadCurrentTable();
   const drift = driftFromRepo();
-  const crontabs = Object.fromEntries(defaultCrontabs(ROOT).map((f) => [f, fs.readFileSync(path.join(ROOT, f), 'utf8')]));
+  const crontabs = repoCrontabs(ROOT);
   let commit = null;
   try { commit = execFileSync('git', ['-C', ROOT, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { /* not a checkout */ }
   const builds = newerBuilds(table.pointer?.set);

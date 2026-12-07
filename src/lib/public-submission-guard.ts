@@ -29,7 +29,8 @@ export type PublicSubmissionRoute =
   | 'feedback-upload'
   | 'share-findings'
   | 'collection-proposals'
-  | 'page-corrections';
+  | 'page-corrections'
+  | 'pledge';
 
 const LIMITS: Record<PublicSubmissionRoute, number> = {
   // A reader flagging translation issues page by page is doing exactly what we
@@ -49,6 +50,9 @@ const LIMITS: Record<PublicSubmissionRoute, number> = {
   // never touch `pages`. Note: calls arriving through the MCP server reach this
   // route from the server's own address, so MCP volunteers share one window.
   'page-corrections': 30,
+  // A pledge from /pledge. Each one rings a phone and asks a person to write a letter,
+  // so more than a few an hour from one address is not a donor.
+  pledge: 5,
 };
 
 const WINDOW_SECONDS = 3600;

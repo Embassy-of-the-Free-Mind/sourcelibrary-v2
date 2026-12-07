@@ -23,7 +23,7 @@
  *   terminal_while_alive       Gemini PENDING/RUNNING; every record we hold says it is over, so
  *                              nothing will collect it when it finishes.
  * A key that cannot be listed (or a window whose order breaks) makes the section UNKNOWN —
- * never clear (measurement-instruments.md).
+ * never clear (detectors-that-file-issues.md).
  *
  * Three rules added 2026-10-09 (#6333), each from a finding that misled or went quiet:
  *   - A finding does not age out. It was demoted to WARN 48 h after Gemini ended the job, and it

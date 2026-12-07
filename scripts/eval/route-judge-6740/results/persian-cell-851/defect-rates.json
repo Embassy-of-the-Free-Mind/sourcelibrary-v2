@@ -1,0 +1,85 @@
+{
+ "about": "Defect rates per 1,000 words by cell and route, from paired-score.json (#851 persian-cell). Opus judge and the Gemini 3.8 Flash-low second judge, both on every item.",
+ "cells": {
+  "gemini/print": {
+   "agy": {
+    "n": 29,
+    "words": 14136,
+    "misleads_per_1k": 3.4,
+    "wrong_text_per_1k": 16.2,
+    "fidelity_mean": 3.21,
+    "accept": "9/29",
+    "wrong_text_pages": "20/29"
+   },
+   "opus-read": {
+    "n": 30,
+    "words": 13583,
+    "misleads_per_1k": 3.83,
+    "wrong_text_per_1k": 9.35,
+    "fidelity_mean": 3.27,
+    "accept": "7/30",
+    "wrong_text_pages": "23/30"
+   }
+  },
+  "gemini/manuscript": {
+   "agy": {
+    "n": 29,
+    "words": 7404,
+    "misleads_per_1k": 8.51,
+    "wrong_text_per_1k": 28.5,
+    "fidelity_mean": 2.69,
+    "accept": "2/29",
+    "wrong_text_pages": "27/29"
+   },
+   "opus-read": {
+    "n": 30,
+    "words": 9582,
+    "misleads_per_1k": 6.99,
+    "wrong_text_per_1k": 16.07,
+    "fidelity_mean": 3.23,
+    "accept": "8/30",
+    "wrong_text_pages": "23/30"
+   }
+  },
+  "opus/print": {
+   "agy": {
+    "n": 29,
+    "words": 14136,
+    "misleads_per_1k": 9.27,
+    "wrong_text_per_1k": 8.84,
+    "fidelity_mean": 3.1,
+    "accept": "4/29",
+    "wrong_text_pages": "22/29"
+   },
+   "opus-read": {
+    "n": 30,
+    "words": 13583,
+    "misleads_per_1k": 3.09,
+    "wrong_text_per_1k": 1.25,
+    "fidelity_mean": 3.93,
+    "accept": "18/30",
+    "wrong_text_pages": "10/30"
+   }
+  },
+  "opus/manuscript": {
+   "agy": {
+    "n": 29,
+    "words": 7404,
+    "misleads_per_1k": 15.94,
+    "wrong_text_per_1k": 19.72,
+    "fidelity_mean": 2.76,
+    "accept": "1/29",
+    "wrong_text_pages": "28/29"
+   },
+   "opus-read": {
+    "n": 30,
+    "words": 9582,
+    "misleads_per_1k": 4.7,
+    "wrong_text_per_1k": 0.83,
+    "fidelity_mean": 4,
+    "accept": "17/30",
+    "wrong_text_pages": "8/30"
+   }
+  }
+ }
+}

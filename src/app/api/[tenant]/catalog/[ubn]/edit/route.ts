@@ -10,6 +10,7 @@ import { ROLE_LEVEL, type Role } from '@/lib/auth';
 import { getDb } from '@/lib/mongodb';
 import { supabaseAdmin } from '@/lib/supabase';
 import { catalogKeyColumn } from '@/lib/bph-catalog-key';
+import { normalizeDigitalCopyUrl } from '@/lib/bph-digital-copy';
 
 /**
  * POST /api/[tenant]/catalog/[ubn]/edit
@@ -135,6 +136,17 @@ export const POST = withAuth(
           ? { evidence: (change as { evidence: string }).evidence }
           : {}),
       };
+    }
+
+    // A digital copy link must be a web address: it is shown as a link on the
+    // public record. Checked here so a contributor's bad link is refused now,
+    // not queued and refused at approval.
+    if (fieldChanges.digital_copy_url) {
+      try {
+        fieldChanges.digital_copy_url.to = normalizeDigitalCopyUrl(fieldChanges.digital_copy_url.to);
+      } catch (err) {
+        return NextResponse.json({ error: (err as Error).message }, { status: 400 });
+      }
     }
 
     // Decide whether to apply directly or queue for review.

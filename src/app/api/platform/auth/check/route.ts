@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
+import { checkRateLimitShared, getClientIp } from '@/lib/rate-limit';
+
+// Called by the platform sign-in form before a session exists, so it cannot ask
+// for one. A per-IP limit well above what one person signing in needs.
+const PER_MINUTE = { name: 'platform-auth-check', limit: 10, windowSeconds: 60 };
 
 /**
  * Validates that an email may access the platform before the magic link is sent.
@@ -10,6 +15,14 @@ import { getDb } from '@/lib/mongodb';
  *    — covers platform admins invited via the dashboard
  */
 export async function POST(req: NextRequest) {
+  const rl = await checkRateLimitShared(PER_MINUTE, getClientIp(req));
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: 'Too many sign-in attempts. Wait a minute and try again.' },
+      { status: 429, headers: { 'Retry-After': String(rl.retryAfter) } },
+    );
+  }
+
   const { email } = await req.json();
 
   if (!email || typeof email !== 'string') {

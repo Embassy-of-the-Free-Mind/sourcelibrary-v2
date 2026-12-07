@@ -75,6 +75,8 @@ export default function SearchV2Page() {
 
   // Librarian state
   const [librarianContent, setLibrarianContent] = useState('');
+  // Off-site addresses the tools returned this turn (v3#636).
+  const [librarianAllowedUrls, setLibrarianAllowedUrls] = useState<string[]>([]);
   const [librarianThinking, setLibrarianThinking] = useState('');
   const [librarianSteps, setLibrarianSteps] = useState<SearchStep[]>([]);
   const [librarianSources, setLibrarianSources] = useState<SourceCard[]>([]);
@@ -113,6 +115,7 @@ export default function SearchV2Page() {
     abortRef.current = abort;
 
     setLibrarianContent('');
+    setLibrarianAllowedUrls([]);
     setLibrarianThinking('');
     setLibrarianSteps([]);
     setLibrarianSources([]);
@@ -166,6 +169,9 @@ export default function SearchV2Page() {
                       ? { ...s, status: 'done', summary: event.summary, found: event.found }
                       : s
                   ));
+                  break;
+                case 'allowed_urls':
+                  setLibrarianAllowedUrls(prev => [...prev, ...(event.urls || [])]);
                   break;
                 case 'chunk':
                   contentAccum += event.text || '';
@@ -396,7 +402,7 @@ export default function SearchV2Page() {
               {/* Response bubble */}
               {librarianContent && (
                 <div className="bg-white text-[#1a1612] rounded-2xl rounded-bl-sm px-4 py-3 border border-[#e8e4dc]">
-                  <LibrarianMessageBody content={librarianContent} variant="thread" />
+                  <LibrarianMessageBody content={librarianContent} variant="thread" allowedUrls={librarianAllowedUrls} streaming={librarianStreaming} />
                   {librarianStreaming && (
                     <span className="inline-block w-1.5 h-4 bg-[#c9a86c] animate-pulse ml-0.5 align-text-bottom" />
                   )}

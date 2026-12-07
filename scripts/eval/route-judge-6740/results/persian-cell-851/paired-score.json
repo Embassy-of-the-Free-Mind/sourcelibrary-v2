@@ -1,0 +1,389 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "route",
+  "issue": 851,
+  "stage": "ocr",
+  "languages": [
+   "fa"
+  ],
+  "baseline": "agy",
+  "arms": [
+   "agy",
+   "opus-read"
+  ],
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": null
+  },
+  "feeds": "route",
+  "router_evidence": [
+   "persian-print",
+   "persian-manuscript"
+  ],
+  "waive": {},
+  "design": "Two cells (print: 23 lithograph + 7 typeset, all IA; manuscript: 17 Panjab Univ IA, 6 Vatican, 7 Manchester), 30 pages each, one page per book, from the 277 held Persian books with no OCR (#851). Both arms are fresh reads on the live OCR prompt, one page a call. agy is the baseline because the OCR router sends an untested cell to agy. Judge: Opus via claude -p, blind, one output per call, image attached; second judge Gemini 3.8 Flash-low via agy on every item (opus self-preference on manuscripts)."
+ },
+ "judges": {
+  "gemini": {
+   "cells": {
+    "print": {
+     "routes": {
+      "agy": {
+       "n": 29,
+       "books": 29,
+       "unjudged": 0,
+       "accept": "9/29",
+       "accept_wilson": [
+        0.173,
+        0.492
+       ],
+       "accept_by_book": [
+        0.138,
+        0.483
+       ],
+       "wrong_text_pages": "20/29",
+       "wrong_text_wilson": [
+        0.508,
+        0.827
+       ],
+       "fidelity_mean": 3.21,
+       "counts": true,
+       "words": 14136,
+       "misleads_per_1k": 3.4,
+       "wrong_text_per_1k": 16.2
+      },
+      "opus-read": {
+       "n": 30,
+       "books": 30,
+       "unjudged": 0,
+       "accept": "7/30",
+       "accept_wilson": [
+        0.118,
+        0.409
+       ],
+       "accept_by_book": [
+        0.1,
+        0.4
+       ],
+       "wrong_text_pages": "23/30",
+       "wrong_text_wilson": [
+        0.591,
+        0.882
+       ],
+       "fidelity_mean": 3.27,
+       "counts": true,
+       "words": 13583,
+       "misleads_per_1k": 3.83,
+       "wrong_text_per_1k": 9.35
+      }
+     },
+     "controls": {
+      "agy": {
+       "n": 1,
+       "passed": true
+      },
+      "opus-read": {
+       "n": 1,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 6,
+      "accept_flips": "0/6",
+      "flip_rate": 0,
+      "fidelity_abs_diff": 0
+     },
+     "against_baseline": {
+      "agy -> opus-read": {
+       "shared_pages": 29,
+       "better": "8/29",
+       "worse": "4/29",
+       "accept_gained": 1,
+       "accept_lost": 4,
+       "accept_sign_test_p": 0.38,
+       "fidelity_diff": 0
+      }
+     }
+    },
+    "manuscript": {
+     "routes": {
+      "agy": {
+       "n": 29,
+       "books": 29,
+       "unjudged": 0,
+       "accept": "2/29",
+       "accept_wilson": [
+        0.019,
+        0.22
+       ],
+       "accept_by_book": [
+        0,
+        0.172
+       ],
+       "wrong_text_pages": "27/29",
+       "wrong_text_wilson": [
+        0.78,
+        0.981
+       ],
+       "fidelity_mean": 2.69,
+       "counts": true,
+       "words": 7404,
+       "misleads_per_1k": 8.51,
+       "wrong_text_per_1k": 28.5
+      },
+      "opus-read": {
+       "n": 30,
+       "books": 30,
+       "unjudged": 0,
+       "accept": "8/30",
+       "accept_wilson": [
+        0.142,
+        0.444
+       ],
+       "accept_by_book": [
+        0.1,
+        0.433
+       ],
+       "wrong_text_pages": "23/30",
+       "wrong_text_wilson": [
+        0.591,
+        0.882
+       ],
+       "fidelity_mean": 3.23,
+       "counts": true,
+       "words": 9582,
+       "misleads_per_1k": 6.99,
+       "wrong_text_per_1k": 16.07
+      }
+     },
+     "controls": {
+      "agy": {
+       "n": 1,
+       "passed": true
+      },
+      "opus-read": {
+       "n": 1,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 6,
+      "accept_flips": "0/6",
+      "flip_rate": 0,
+      "fidelity_abs_diff": 0
+     },
+     "against_baseline": {
+      "agy -> opus-read": {
+       "shared_pages": 29,
+       "better": "16/29",
+       "worse": "2/29",
+       "accept_gained": 7,
+       "accept_lost": 1,
+       "accept_sign_test_p": 0.07,
+       "fidelity_diff": 0.55
+      }
+     }
+    }
+   }
+  },
+  "opus": {
+   "cells": {
+    "print": {
+     "routes": {
+      "agy": {
+       "n": 29,
+       "books": 29,
+       "unjudged": 0,
+       "accept": "4/29",
+       "accept_wilson": [
+        0.055,
+        0.306
+       ],
+       "accept_by_book": [
+        0.034,
+        0.276
+       ],
+       "wrong_text_pages": "22/29",
+       "wrong_text_wilson": [
+        0.579,
+        0.878
+       ],
+       "fidelity_mean": 3.1,
+       "counts": true,
+       "words": 14136,
+       "misleads_per_1k": 9.27,
+       "wrong_text_per_1k": 8.84
+      },
+      "opus-read": {
+       "n": 30,
+       "books": 30,
+       "unjudged": 0,
+       "accept": "18/30",
+       "accept_wilson": [
+        0.423,
+        0.754
+       ],
+       "accept_by_book": [
+        0.433,
+        0.767
+       ],
+       "wrong_text_pages": "10/30",
+       "wrong_text_wilson": [
+        0.192,
+        0.512
+       ],
+       "fidelity_mean": 3.93,
+       "counts": true,
+       "words": 13583,
+       "misleads_per_1k": 3.09,
+       "wrong_text_per_1k": 1.25
+      }
+     },
+     "controls": {
+      "agy": {
+       "n": 1,
+       "passed": true
+      },
+      "opus-read": {
+       "n": 1,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 6,
+      "accept_flips": "1/6",
+      "flip_rate": 0.17,
+      "fidelity_abs_diff": 0.17
+     },
+     "against_baseline": {
+      "agy -> opus-read": {
+       "shared_pages": 29,
+       "better": "19/29",
+       "worse": "0/29",
+       "accept_gained": 14,
+       "accept_lost": 1,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": 0.79
+      }
+     }
+    },
+    "manuscript": {
+     "routes": {
+      "agy": {
+       "n": 29,
+       "books": 29,
+       "unjudged": 0,
+       "accept": "1/29",
+       "accept_wilson": [
+        0.006,
+        0.172
+       ],
+       "accept_by_book": [
+        0,
+        0.103
+       ],
+       "wrong_text_pages": "28/29",
+       "wrong_text_wilson": [
+        0.828,
+        0.994
+       ],
+       "fidelity_mean": 2.76,
+       "counts": true,
+       "words": 7404,
+       "misleads_per_1k": 15.94,
+       "wrong_text_per_1k": 19.72
+      },
+      "opus-read": {
+       "n": 30,
+       "books": 30,
+       "unjudged": 0,
+       "accept": "17/30",
+       "accept_wilson": [
+        0.392,
+        0.726
+       ],
+       "accept_by_book": [
+        0.4,
+        0.733
+       ],
+       "wrong_text_pages": "8/30",
+       "wrong_text_wilson": [
+        0.142,
+        0.444
+       ],
+       "fidelity_mean": 4,
+       "counts": true,
+       "words": 9582,
+       "misleads_per_1k": 4.7,
+       "wrong_text_per_1k": 0.83
+      }
+     },
+     "controls": {
+      "agy": {
+       "n": 1,
+       "passed": true
+      },
+      "opus-read": {
+       "n": 1,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 6,
+      "accept_flips": "2/6",
+      "flip_rate": 0.33,
+      "fidelity_abs_diff": 0.17
+     },
+     "against_baseline": {
+      "agy -> opus-read": {
+       "shared_pages": 29,
+       "better": "26/29",
+       "worse": "0/29",
+       "accept_gained": 15,
+       "accept_lost": 0,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": 1.24
+      }
+     }
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "4 arm(s), one page per book each",
+   "waived": false
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque, packet fields carry no arm name",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "controls for all 4 arm(s)",
+   "waived": false
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "12 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

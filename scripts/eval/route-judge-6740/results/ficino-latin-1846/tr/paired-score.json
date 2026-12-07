@@ -1,0 +1,154 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "prompt",
+  "issue": 1846,
+  "stage": "translation",
+  "languages": [
+   "la"
+  ],
+  "baseline": "latin-cli-agy4",
+  "arms": [
+   "latin-cli-agy4",
+   "latin-cli-agy4+glossary"
+  ],
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": null
+  },
+  "feeds": "route",
+  "router_evidence": "none — the translation row latin-cli-agy4 is hand-set (translation-routing-table.json); a glossary is a prompt addition, not a route",
+  "waive": {}
+ },
+ "judges": {
+  "opus": {
+   "cells": {
+    "latin-tr-first": {
+     "routes": {
+      "latin-cli-agy4": {
+       "n": 27,
+       "books": 27,
+       "unjudged": 0,
+       "accept": "26/27",
+       "accept_wilson": [
+        0.817,
+        0.993
+       ],
+       "accept_by_book": [
+        0.889,
+        1
+       ],
+       "wrong_text_pages": "1/27",
+       "wrong_text_wilson": [
+        0.007,
+        0.183
+       ],
+       "fidelity_mean": 4.56,
+       "counts": true,
+       "words": 15928,
+       "misleads_per_1k": 0.5,
+       "wrong_text_per_1k": 0.06
+      },
+      "latin-cli-agy4+glossary": {
+       "n": 27,
+       "books": 27,
+       "unjudged": 0,
+       "accept": "26/27",
+       "accept_wilson": [
+        0.817,
+        0.993
+       ],
+       "accept_by_book": [
+        0.889,
+        1
+       ],
+       "wrong_text_pages": "1/27",
+       "wrong_text_wilson": [
+        0.007,
+        0.183
+       ],
+       "fidelity_mean": 4.41,
+       "counts": true,
+       "words": 15725,
+       "misleads_per_1k": 0.57,
+       "wrong_text_per_1k": 0.06
+      }
+     },
+     "controls": {
+      "latin-cli-agy4": {
+       "n": 2,
+       "passed": true
+      },
+      "latin-cli-agy4+glossary": {
+       "n": 2,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 6,
+      "accept_flips": "0/6",
+      "flip_rate": 0,
+      "fidelity_abs_diff": 0.17
+     },
+     "against_baseline": {
+      "latin-cli-agy4 -> latin-cli-agy4+glossary": {
+       "shared_pages": 27,
+       "better": "3/27",
+       "worse": "7/27",
+       "accept_gained": 1,
+       "accept_lost": 1,
+       "accept_sign_test_p": 1,
+       "fidelity_diff": -0.15,
+       "within_margin": {
+        "diff_points": 0,
+        "ci95_points": [
+         -10.27,
+         10.27
+        ],
+        "p_within": 0.83,
+        "margin_points": 5,
+        "verdict": "stop-pass"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "2 arm(s), one page per book each",
+   "waived": false
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque, packet fields carry no arm name",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "controls for all 2 arm(s)",
+   "waived": false
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "6 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

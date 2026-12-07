@@ -10,8 +10,10 @@ interface Tier { tier: number; key: string; label: string; books: number | null;
 interface HeadRow { rank: number; key: string; id: string; title: string | null; language: string | null; reason: string }
 interface HeldRow { reason: string; books: number; owed: number; unread: number; owner: string; derek: boolean }
 interface Bucket { ocr: number; translation: number; total: number; share: number }
+interface BlockedRequest { feedback_id: string; book_id: string | null; title: string | null; page: number | null; hours: number; verdict: string | null; blocker: string | null }
+interface Requests { open: number; oldest_wait_hours: number | null; workable: number; answered: number; blocked: BlockedRequest[] }
 export interface PriorityQueueReport {
-  generated_at: string; window: { from: string; to: string; hours: number }; order: string; queued: number; tiers: Tier[]; head: HeadRow[];
+  requests?: Requests; generated_at: string; window: { from: string; to: string; hours: number }; order: string; queued: number; tiers: Tier[]; head: HeadRow[];
   held: { books: number; derek_books: number; by_reason: HeldRow[] }; share: { total: number; buckets: Record<string, Bucket> };
 }
 
@@ -25,7 +27,7 @@ const days = (v: number | null) => (v == null ? 'no pace' : v < 1 ? 'under a day
 const pct = (v: number) => `${(100 * v).toFixed(v < 0.1 ? 1 : 0)}%`;
 const muted = { color: 'var(--text-muted)' };
 const faint = { color: 'var(--text-faint)' };
-const BUCKETS: [string, string][] = [['finish', '1 finish'], ['first', '2 first'], ['reread', '3 re-read'], ['held', 'held books'], ['other', 'other']];
+const BUCKETS: [string, string][] = [['asked', '0 asked for'], ['finish', '1 finish'], ['first', '2 first'], ['reread', '3 re-read'], ['held', 'held books'], ['other', 'other']];
 
 export function PriorityQueue({ report, error }: { report: PriorityQueueReport | null; error?: string | null }) {
   return (
@@ -39,6 +41,24 @@ export function PriorityQueue({ report, error }: { report: PriorityQueueReport |
             Order: {report.order}. {n(report.queued)} visible books queued; computed {report.generated_at.slice(0, 16).replace('T', ' ')} UTC;
             done = agy pages {report.window.from.slice(5, 16).replace('T', ' ')} to {report.window.to.slice(5, 16).replace('T', ' ')} UTC.
           </p>
+          {report.requests && (
+            <div className="text-xs mb-3">
+              <p style={muted}>
+                Reader requests: {n(report.requests.open)} open, the oldest waiting {report.requests.oldest_wait_hours == null ? '–' : `${n(report.requests.oldest_wait_hours)} h`};
+                {' '}{n(report.requests.workable)} in tier 0, {n(report.requests.answered)} with English (the reader-request lane mails them), {n(report.requests.blocked.length)} blocked.
+              </p>
+              {report.requests.blocked.length > 0 && (
+                <ul className="mt-1 space-y-0.5">
+                  {report.requests.blocked.map((b) => (
+                    <li key={b.feedback_id}>
+                      {b.book_id ? <a href={`/book/${b.book_id}`} className="underline">{(b.title ?? b.book_id).slice(0, 60)}</a> : <span>{b.feedback_id}</span>}
+                      <span style={faint}> p{b.page ?? '?'}, {n(b.hours)} h: {b.verdict}: {b.blocker}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead style={muted}><tr>

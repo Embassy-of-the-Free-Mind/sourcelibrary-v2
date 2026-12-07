@@ -8,8 +8,8 @@
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org)
-[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-green)](https://www.mongodb.com/cloud/atlas)
-[![Postgres Supabase](https://img.shields.io/badge/Supabase-green)](https://supabase.com)
+[![MongoDB](https://img.shields.io/badge/MongoDB-green)](https://www.mongodb.com)
+[![Postgres](https://img.shields.io/badge/Postgres-pgvector-green)](https://www.postgresql.org)
 [![Gemini API](https://img.shields.io/badge/AI-Google%20Gemini-red)](https://ai.google.dev)
 
 [🌐 Visit Library](https://sourcelibrary.org) • [📖 Docs](./docs) • [🗺️ System Map](./.claude/docs/system-map.md) • [🤝 Contribute](#contributing)
@@ -61,7 +61,7 @@ cd sourcelibrary-v2
 npm install
 
 # ⚙️ Configure environment (see .env.example for required variables)
-# Must include: MongoDB Atlas connection, Google Gemini API key, Vercel Blob token
+# Must include: MongoDB connection, Google Gemini API key, Vercel Blob token
 
 # ▶️ Start dev server
 npm run dev
@@ -84,7 +84,7 @@ Open [http://localhost:3000](http://localhost:3000)
 </tr>
 <tr>
   <td><strong>💾 Database</strong></td>
-  <td>MongoDB Atlas (primary), Supabase (embeddings)</td>
+  <td>MongoDB (primary), Postgres with pgvector (search, embeddings; reached through the supabase-js client)</td>
 </tr>
 <tr>
   <td><strong>🤖 AI/ML</strong></td>
@@ -108,7 +108,7 @@ Open [http://localhost:3000](http://localhost:3000)
 </tr>
 <tr>
   <td><strong>🔎 Search</strong></td>
-  <td>PostgreSQL FTS + semantic search via Supabase</td>
+  <td>PostgreSQL FTS + semantic search (pgvector)</td>
 </tr>
 </table>
 
@@ -440,17 +440,17 @@ npm run test:watch
 
 ### 🔄 Staging (Preview)
 
-Every pushed branch auto-deploys to Vercel preview:
+Previews are opt-in. Label the PR `preview`, or run `npm run preview` from the branch:
 
 ```bash
-git push origin feat/my-feature
-# ↓ Vercel builds and deploys
+npm run preview
+# ↓ pushes to preview/<branch>; Vercel builds only `release` and `preview/**`
 # ↓ Preview URL in GitHub PR
 ```
 
 ### 🌍 Production
 
-Merge to `main` via PR → automatic Vercel deploy to [sourcelibrary.org](https://sourcelibrary.org)
+Merge to `main` via PR. Merging does not deploy: production is the `release` branch, which a workflow moves up to `main` at 07:00, 13:00 and 19:00 UTC, and that release deploys to [sourcelibrary.org](https://sourcelibrary.org)
 
 **✅ Pre-deployment checklist:**
 - [ ] Tests pass (`npm run test`)

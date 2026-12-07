@@ -53,6 +53,7 @@
  *   node --env-file=.env.production.local scripts/maintenance/cold-copy-r2.mjs --group efm-archive --estimate
  *   … --group efm-books --dry-run --limit 3 --out /root/jobs/cold-copy/dry   (writes tars locally, no AWS)
  *   … --group efm-archive --apply [--concurrency 4] [--limit N] [--units archive/<id>/,…]
+ *   … --group rest --apply --units-file topup.txt   (one `archived/<id>/` per line; a top-up, #1660)
  * Flags: --ledger <jsonl> (default /root/jobs/cold-copy/ledger.jsonl)
  *        --concurrency N (units in parallel, default 4) --prefetch N (GETs ahead per unit, default 16)
  *        --target scw|aws  default scw for every group (Derek, 2026-11-04).
@@ -67,7 +68,7 @@
  * Read-only on R2, Mongo, Supabase and the restic repo. Writes only to the cold
  * bucket, the ledger, and --out.
  */
-import { S3Client, ListObjectsV2Command, GetObjectCommand, PutObjectCommand, HeadObjectCommand,
+import { S3Client, GetObjectCommand, PutObjectCommand, HeadObjectCommand,
   CreateMultipartUploadCommand, UploadPartCommand, CompleteMultipartUploadCommand,
   AbortMultipartUploadCommand } from '@aws-sdk/client-s3';
 import { MongoClient } from 'mongodb';
@@ -77,6 +78,8 @@ import { createReadStream, createWriteStream, existsSync, mkdirSync, readFileSyn
 import { dirname, join, relative } from 'path';
 import { execFileSync } from 'child_process';
 import { tmpdir } from 'os';
+// Moved to a lib unchanged so copy-r2-to-e2.mjs can share them (v2#5989).
+import { readEnvFile, listAll, pushAll, fingerprintOf, pool } from '../lib/object-copy-helpers.mjs';
 
 // ── args ─────────────────────────────────────────────────────────────────────
 const argv = process.argv.slice(2);
@@ -87,6 +90,12 @@ const MODE = has('--apply') ? 'apply' : has('--dry-run') ? 'dry-run' : has('--es
 const LIMIT = parseInt(arg('--limit', '0')) || 0;
 const CONC = parseInt(arg('--concurrency', MODE === 'estimate' ? '24' : '4')) || 4;
 const ONLY_UNITS = arg('--units') ? new Set(arg('--units').split(',')) : null;
+// --units-file <path>: one R2 book-folder unit per line (`archived/<id>/`). The units are built
+// directly, with the same id/dest/list as unitsUnder() gives them, instead of walking the group's
+// prefixes; a top-up of a few thousand folders (#1660) does not need the whole bucket enumerated,
+// and one argv string caps at 128 KB, which --units cannot carry. archive/ is refused: those tars
+// are the EFM masters under compliance lock (v2#7708), and a top-up never writes beside them.
+const UNITS_FILE = arg('--units-file');
 const LEDGER = arg('--ledger', '/root/jobs/cold-copy/ledger.jsonl');
 const OUT = arg('--out', '/root/jobs/cold-copy/dry');
 // Where each group goes (Derek, #7708, 2026-11-04): everything to Scaleway Glacier.
@@ -110,14 +119,6 @@ function targetFor(group) {
 }
 
 // ── clients ──────────────────────────────────────────────────────────────────
-function readEnvFile(file) {
-  const out = {};
-  for (const line of readFileSync(file, 'utf8').split('\n')) {
-    const m = line.match(/^\s*(?:export\s+)?([A-Z0-9_]+)=(.*)$/);
-    if (m) out[m[1]] = m[2].trim().replace(/^(['"])(.*)\1$/, '$2');
-  }
-  return out;
-}
 const R2 = {
   label: 'r2',
   bucket: process.env.R2_BUCKET_NAME,
@@ -165,20 +166,6 @@ function coldDest() {
 }
 
 // ── listing ──────────────────────────────────────────────────────────────────
-async function listAll(src, prefix, delimiter) {
-  const objects = [], prefixes = [];
-  let token;
-  do {
-    const r = await src.client.send(new ListObjectsV2Command({ Bucket: src.bucket, Prefix: prefix, Delimiter: delimiter, ContinuationToken: token }));
-    for (const o of r.Contents || []) objects.push({ key: o.Key, size: o.Size, etag: o.ETag, last_modified: o.LastModified?.toISOString() });
-    for (const p of r.CommonPrefixes || []) prefixes.push(p.Prefix);
-    token = r.IsTruncated ? r.NextContinuationToken : undefined;
-  } while (token);
-  return { objects, prefixes };
-}
-
-// Array.push(...xs) overflows the stack past ~100K items (archived/ has ~500K book folders).
-const pushAll = (arr, xs) => { for (const x of xs) arr.push(x); return arr; };
 const shardOf = (key) => (parseInt(createHash('md5').update(key).digest('hex').slice(0, 2), 16) % 64).toString(16).padStart(2, '0');
 
 /**
@@ -296,6 +283,14 @@ async function unitsFor(group) {
   throw new Error(`unknown group ${group}`);
 }
 
+/** --units-file: `<prefix>/<folder>/` per line → the unit unitsUnder(R2, '<prefix>/') would give it. */
+function unitsFromFile(file) {
+  const ids = [...new Set(readFileSync(file, 'utf8').split('\n').map((s) => s.trim()).filter(Boolean))];
+  const bad = ids.filter((id) => !/^[A-Za-z0-9._-]+\/[^/]+\/$/.test(id) || EFM_PREFIXES.includes(id.slice(0, id.indexOf('/') + 1)));
+  if (bad.length) throw new Error(`--units-file: ${bad.length} line(s) are not '<prefix>/<folder>/' or name an EFM prefix, e.g. ${bad.slice(0, 3).join(', ')}`);
+  return ids.map((id) => ({ id, src: R2, dest: `r2/${id.replace(/\/$/, '')}.tar`, list: async () => (await listAll(R2, id)).objects }));
+}
+
 // ── tar (POSIX ustar + pax for long names / big sizes) ───────────────────────
 function octal(n, len) { return n.toString(8).padStart(len - 1, '0') + '\0'; }
 function rawHeader(name, size, mtime, type) {
@@ -366,7 +361,6 @@ class S3Sink {
 }
 
 // ── one unit ─────────────────────────────────────────────────────────────────
-const fingerprintOf = (objs) => createHash('sha256').update(objs.map((o) => `${o.key} ${o.size} ${o.etag}`).join('\n')).digest('hex');
 
 async function openObject(unit, o) {
   if (unit.local) return createReadStream(o.path);
@@ -481,16 +475,12 @@ function record(entry) {
 }
 
 // ── run ──────────────────────────────────────────────────────────────────────
-async function pool(items, n, fn) {
-  let i = 0;
-  await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { while (i < items.length) { const k = i++; await fn(items[k], k); } }));
-}
 const gb = (b) => (b / 1e9).toFixed(2);
 
 async function runGroup(group) {
   const t0 = Date.now();
   TARGET = targetFor(group);
-  let units = await unitsFor(group);
+  let units = UNITS_FILE ? unitsFromFile(UNITS_FILE) : await unitsFor(group);
   if (ONLY_UNITS) units = units.filter((u) => ONLY_UNITS.has(u.id));
   if (TARGET !== 'scw') {
     // `masters` and `rest` walk whole prefixes, which include BPH books' folders.

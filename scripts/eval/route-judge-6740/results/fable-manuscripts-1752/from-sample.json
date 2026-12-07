@@ -1,0 +1,1336 @@
+{
+ "drawn_at": "2026-12-03T16:22:13.536Z",
+ "cells": {
+  "latin-flash3-ms-1752": {
+   "pages": [
+    {
+     "page_id": "69b3f71ca107e55a0ee1b44c",
+     "book_id": "69b3f71ca107e55a0ee1b43a",
+     "page_number": 18,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "c2659900bb0adc45",
+     "script": "manuscript",
+     "hand": "caroline",
+     "title": "Asclepius (RUH 13)"
+    },
+    {
+     "page_id": "699066482ec9f7db57179efd",
+     "book_id": "699066472ec9f7db57179ee2",
+     "page_number": 27,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "67b2b3cdf3e31f6a",
+     "script": "manuscript",
+     "hand": "gothic-cursive",
+     "title": "Aurora Consurgens"
+    },
+    {
+     "page_id": "69b43d3c06b196d69f66f95e",
+     "book_id": "69b43d3c06b196d69f66f8f7",
+     "page_number": 103,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "e437a5ec84dcf944",
+     "script": "manuscript",
+     "hand": "humanist",
+     "title": "Platonis Opera Marsilio Ficino interprete"
+    },
+    {
+     "page_id": "69a5e8faeddf1fffb1c3689f",
+     "book_id": "69a5e8faeddf1fffb1c3688c",
+     "page_number": 19,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "f90f164f0a8e1f4c",
+     "script": "manuscript",
+     "hand": "caroline",
+     "title": "Rithmomachia treatise (earliest known rules, c. 1030)"
+    },
+    {
+     "page_id": "6955739df63a7571091720da",
+     "book_id": "6955739df63a7571091720cf",
+     "page_number": 11,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "d603fa20a9832e68",
+     "script": "manuscript",
+     "hand": "humanist",
+     "title": "De institutione musica (15th c. MS)"
+    },
+    {
+     "page_id": "6991bf73734f402cad48a1d0",
+     "book_id": "6991bf73734f402cad48a0ae",
+     "page_number": 290,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "e9358af7747c4847",
+     "script": "manuscript",
+     "hand": "caroline",
+     "title": "Medical Compendium: Hippocrates, Galen, Medicina Plinii (Royal MS 12 E XX)"
+    },
+    {
+     "page_id": "6990660aef12272ffdc94f12",
+     "book_id": "6990660aef12272ffdc94ef0",
+     "page_number": 34,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "a2200a37de6c3237",
+     "script": "manuscript",
+     "hand": "humanist",
+     "title": "Marsilio Ficino, Latin translations and commentaries"
+    },
+    {
+     "page_id": "6991bf5f734f402cad489b4a",
+     "book_id": "6991bf5f734f402cad489a10",
+     "page_number": 314,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "3452db0e6725640c",
+     "script": "manuscript",
+     "hand": "caroline",
+     "title": "Astronomical Texts: Cicero, Macrobius, Isidore, Pliny (Cotton MS Tiberius C I)"
+    },
+    {
+     "page_id": "696926374fa3b04c6de874fa",
+     "book_id": "696926374fa3b04c6de874c4",
+     "page_number": 54,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "13721a328cb749f6",
+     "script": "manuscript",
+     "hand": "humanist",
+     "title": "De triplici vita (Pre-editio princeps MS, 1489)"
+    },
+    {
+     "page_id": "6991bf6d734f402cad489d6b",
+     "book_id": "6991bf6d734f402cad489d18",
+     "page_number": 83,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "605f7b7276b81c75",
+     "script": "manuscript",
+     "hand": "textualis",
+     "title": "Illustrated Bestiary with 106 Miniatures (Harley MS 4751)"
+    },
+    {
+     "page_id": "69906f594b3bd4d1fffd0684",
+     "book_id": "69906f584b3bd4d1fffd0672",
+     "page_number": 18,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "b2de99e5e8c9ea00",
+     "script": "manuscript",
+     "hand": "caroline",
+     "title": "Herbarium / Liber medicinae ex animalibus"
+    },
+    {
+     "page_id": "699201557c226bdd25f986e8",
+     "book_id": "699201557c226bdd25f9862c",
+     "page_number": 188,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "57b7c494665adc33",
+     "script": "manuscript",
+     "hand": "early-modern-cursive",
+     "title": "Liber chimico-medicus (manuscript)"
+    },
+    {
+     "page_id": "69b3e5cf304c1c6b3950a4a5",
+     "book_id": "69b3e5cf304c1c6b3950a490",
+     "page_number": 21,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "add5aad2e8bda48e",
+     "script": "manuscript",
+     "hand": "caroline",
+     "title": "Timaeus (MS. Digby 23)"
+    },
+    {
+     "page_id": "6991c58c3074a1745a411b3f",
+     "book_id": "6991c58c3074a1745a411b3b",
+     "page_number": 4,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "f38787a9986719a7",
+     "script": "manuscript",
+     "hand": "gothic-cursive",
+     "title": "Alchemical Miscellany: Franciscan Alchemy (Rylands MS Latin 65)"
+    },
+    {
+     "page_id": "69906f624b3bd4d1fffd096d",
+     "book_id": "69906f624b3bd4d1fffd0949",
+     "page_number": 36,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "0f8c356e1e21701a",
+     "script": "manuscript",
+     "hand": "gothic-cursive",
+     "title": "Astronomical Texts (Sacrobosco, Albumasar, Alcabitius, Messahala, Al-Kindi)"
+    },
+    {
+     "page_id": "69b52beb3dd6d9423027cb6d",
+     "book_id": "69b52beb3dd6d9423027cb60",
+     "page_number": 13,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "70492587eb0d2f3a",
+     "script": "manuscript",
+     "hand": "humanist",
+     "title": "Ficini De triplici vita"
+    },
+    {
+     "page_id": "699065b03dc2ed39a49f25f3",
+     "book_id": "699065b03dc2ed39a49f25b8",
+     "page_number": 59,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "3d5c9453f4eef779",
+     "script": "manuscript",
+     "hand": "gothic-cursive",
+     "title": "Liber de Angelis (Book of Angels, Rings, and Images of the Planets)"
+    },
+    {
+     "page_id": "699067dd249ce014347d43b3",
+     "book_id": "699067dd249ce014347d4345",
+     "page_number": 110,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "801d081728b6e54d",
+     "script": "manuscript",
+     "hand": "gothic-cursive",
+     "title": "Collection of Alchemical Works"
+    },
+    {
+     "page_id": "69b43d3206b196d69f66f283",
+     "book_id": "69b43d3206b196d69f66f21d",
+     "page_number": 102,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "014b3e27c7860be5",
+     "script": "manuscript",
+     "hand": "humanist",
+     "title": "Plotinus, Vita Plotini et eius Libri IV a Marsilio Ficino traducti"
+    },
+    {
+     "page_id": "6953ab5777f38f6761bd6f45",
+     "book_id": "6953ab5777f38f6761bd6f1d",
+     "page_number": 40,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "edaa900dfc4265d7",
+     "script": "manuscript",
+     "hand": "early-modern-cursive",
+     "title": "Twelve Gates of Alchemy (XII Portarum liber)"
+    },
+    {
+     "page_id": "69a5e3e7006a409842216b0c",
+     "book_id": "69a5e3e7006a409842216ac8",
+     "page_number": 68,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "d047ad615756471f",
+     "script": "manuscript",
+     "hand": "capitals",
+     "title": "Vergilius Vaticanus (Virgil Vatican MS)"
+    },
+    {
+     "page_id": "69a5ee27bfd8cafd91e435e3",
+     "book_id": "69a5ee27bfd8cafd91e435db",
+     "page_number": 8,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "b67c6d7f57fe6a72",
+     "script": "manuscript",
+     "hand": "caroline",
+     "title": "Codex Einsidlensis 319 (Versus de Scachis)"
+    },
+    {
+     "page_id": "6953aba577f38f6761bd7ba9",
+     "book_id": "6953aba577f38f6761bd7b7b",
+     "page_number": 46,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "0169fc1b7f0179e3",
+     "script": "manuscript",
+     "hand": "gothic-cursive",
+     "title": "Asclepius (Hermes Trismegistus)"
+    },
+    {
+     "page_id": "69b52bf33dd6d9423027ce3e",
+     "book_id": "69b52bf33dd6d9423027cd90",
+     "page_number": 174,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "377589be5655c3f9",
+     "script": "manuscript",
+     "hand": "humanist",
+     "title": "Marsilii Ficini De immortalitate animorum"
+    },
+    {
+     "page_id": "69b52c9c3dd6d9423028164b",
+     "book_id": "69b52c9c3dd6d942302815f0",
+     "page_number": 91,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "d18676994f0599f7",
+     "script": "manuscript",
+     "hand": "humanist",
+     "title": "Vitruvii de architectura libri X"
+    },
+    {
+     "page_id": "69af0d172705dcc541045760",
+     "book_id": "69af0d172705dcc541045751",
+     "page_number": 15,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "3d93ac2d8d09ab63",
+     "script": "manuscript",
+     "hand": "early-modern-cursive",
+     "title": "Traites et Notes d'Alchimie (al-Kindi Alchemy MSS)"
+    },
+    {
+     "page_id": "69b52c083dd6d9423027d723",
+     "book_id": "69b52c083dd6d9423027d716",
+     "page_number": 13,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "31d420b8f9d8758d",
+     "script": "manuscript",
+     "hand": "humanist",
+     "title": "Marsilius Ficinus de christiana religione"
+    },
+    {
+     "page_id": "6a4f0f39ce720e255f3bf8be",
+     "book_id": "6a4f0f39ce720e255f3bf771",
+     "page_number": 21,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "a2f133d72f1c1b16",
+     "script": "manuscript",
+     "hand": "early-modern-cursive",
+     "title": "Andreae Argoli D. Marci ... de diebus criticis et aegrorum decubitu libri duo ab autore de"
+    },
+    {
+     "page_id": "6991c55a3074a1745a410f50",
+     "book_id": "6991c55a3074a1745a410ec0",
+     "page_number": 144,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "e6da4d74f7855d01",
+     "script": "manuscript",
+     "hand": "gothic-cursive",
+     "title": "Medical Alchemy (Pharmazie-Historisches Museum Basel, H 045)"
+    },
+    {
+     "page_id": "69b4c08586a5921d5bc44297",
+     "book_id": "69b4c08586a5921d5bc4427f",
+     "page_number": 24,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "1198e79991f19e41",
+     "script": "manuscript",
+     "hand": "humanist",
+     "title": "Mercurius Trimegistus Ficino interprete. varia Marsilii Ficini opera"
+    }
+   ],
+   "frame": {
+    "queue": 120,
+    "used_before": 30,
+    "second_page_of_book": 0,
+    "book_hidden_or_held": 2,
+    "draft_replaced": 5,
+    "short": 0,
+    "withheld": 0,
+    "no_image": 0,
+    "queue_cell": "latin-flash3/manuscript",
+    "candidates": 38,
+    "kept_by_eye": 30,
+    "rule": "the repair queue's no-route pages of the cell (flagged by the QA streams), one a book, most-read first; not drawn by an earlier route test; stored draft still by the cell's engine, >= 300 chars; book visible and not held; the page image opened and the hand named (hands.json)"
+   }
+  },
+  "latin-lite-ms-1752": {
+   "pages": [
+    {
+     "page_id": "69b52bfe3dd6d9423027d49a",
+     "book_id": "69b52bfe3dd6d9423027d1ba",
+     "page_number": 736,
+     "draft_model": "gemini-3.1-flash-lite",
+     "draft_sha": "737d33f99e33c4e5",
+     "script": "manuscript",
+     "hand": "humanist",
+     "title": "Marsilii Ficini Epistolae (Plut.90 sup.43)"
+    },
+    {
+     "page_id": "69e80536fdad300064d9cb9a",
+     "book_id": "69e80536fdad300064d9cb77",
+     "page_number": 35,
+     "draft_model": "gemini-3.1-flash-lite-preview",
+     "draft_sha": "5e8656b8beac03c2",
+     "script": "manuscript",
+     "hand": "humanist",
+     "title": "De Re Coquinaria"
+    },
+    {
+     "page_id": "6a16cb110a44cfc867ce2320",
+     "book_id": "6a16cb110a44cfc867ce230a",
+     "page_number": 22,
+     "draft_model": "gemini-3.1-flash-lite",
+     "draft_sha": "dff53addee04db29",
+     "script": "manuscript",
+     "hand": "textualis",
+     "title": "Fountains Abbey Bestiary"
+    },
+    {
+     "page_id": "69f33381876dd827cbc4b976",
+     "book_id": "69f33381876dd827cbc4b974",
+     "page_number": 2,
+     "draft_model": "gemini-3.1-flash-lite",
+     "draft_sha": "e2bba1da35a9f20c",
+     "script": "manuscript",
+     "hand": "textualis",
+     "title": "Book of hours, use of Rome"
+    },
+    {
+     "page_id": "69f32b97b6c06ca8a5e75c8a",
+     "book_id": "69f32b97b6c06ca8a5e75c7f",
+     "page_number": 11,
+     "draft_model": "gemini-3.1-flash-lite",
+     "draft_sha": "818816af0c67c8f7",
+     "script": "manuscript",
+     "hand": "caroline",
+     "title": "Homiliary including works of Bede, Augustine, and Gregory"
+    },
+    {
+     "page_id": "69f33034876dd827cbc46a0d",
+     "book_id": "69f33034876dd827cbc469f6",
+     "page_number": 23,
+     "draft_model": "gemini-3.1-flash-lite",
+     "draft_sha": "972845c56683dce7",
+     "script": "manuscript",
+     "hand": "gothic-cursive",
+     "title": "Registrum brevium, ca. 1372"
+    },
+    {
+     "page_id": "69b51e02261c58d63664e197",
+     "book_id": "69b51e02261c58d63664e132",
+     "page_number": 101,
+     "draft_model": "gemini-3.1-flash-lite-preview",
+     "draft_sha": "89ff2cc8edcd5764",
+     "script": "manuscript",
+     "hand": "early-modern-cursive",
+     "title": "Index librorum theutonicorum impressorum & manuscriptorum Romae anno 1806. Libri omnes qui"
+    },
+    {
+     "page_id": "69b51ed4cf111105c42a47ac",
+     "book_id": "69b51ed4cf111105c42a46f7",
+     "page_number": 181,
+     "draft_model": "gemini-3.1-flash-lite-preview",
+     "draft_sha": "ebf30d9a7b41f5c7",
+     "script": "manuscript",
+     "hand": "gothic-cursive",
+     "title": "Alphabetarius (Abstinentia - Zelus). Fol. 89 De B. Maria. Fol. 96 Quadragesimale [u.a.] - "
+    },
+    {
+     "page_id": "69b4c07886a5921d5bc4403c",
+     "book_id": "69b4c07886a5921d5bc43e41",
+     "page_number": 507,
+     "draft_model": "gemini-3.1-flash-lite-preview",
+     "draft_sha": "04e504524e448be0",
+     "script": "manuscript",
+     "hand": "humanist",
+     "title": "Chalcidius In Timaeum Platonis"
+    },
+    {
+     "page_id": "69f32de0876dd827cbc434d4",
+     "book_id": "69f32de0876dd827cbc434c9",
+     "page_number": 11,
+     "draft_model": "gemini-3.1-flash-lite",
+     "draft_sha": "62a92bd511b9ed6a",
+     "script": "manuscript",
+     "hand": "textualis",
+     "title": "Psalter with canticles"
+    },
+    {
+     "page_id": "69f331a6876dd827cbc4928e",
+     "book_id": "69f331a6876dd827cbc4927d",
+     "page_number": 17,
+     "draft_model": "gemini-3.1-flash-lite",
+     "draft_sha": "d6e95a1411f3defc",
+     "script": "manuscript",
+     "hand": "gothic-cursive",
+     "title": "De imitatione Christi et contemptu omnium vanitatum mundi"
+    },
+    {
+     "page_id": "69f33a4e876dd827cbc57c9e",
+     "book_id": "69f33a4e876dd827cbc57c95",
+     "page_number": 9,
+     "draft_model": "gemini-3.1-flash-lite",
+     "draft_sha": "79261af4169a2aee",
+     "script": "manuscript",
+     "hand": "early-modern-cursive",
+     "title": "Oratio ad immortalitatem illustriassimae nec non famigerratissimae laudis"
+    },
+    {
+     "page_id": "69f33225876dd827cbc49d15",
+     "book_id": "69f33225876dd827cbc49d05",
+     "page_number": 16,
+     "draft_model": "gemini-3.1-flash-lite",
+     "draft_sha": "ed7e337a2d9d0f3b",
+     "script": "manuscript",
+     "hand": "gothic-cursive",
+     "title": "Sumula sumularum magistri Johanne Wyclif"
+    },
+    {
+     "page_id": "69f32d85876dd827cbc42ef6",
+     "book_id": "69f32d85876dd827cbc42ef1",
+     "page_number": 5,
+     "draft_model": "gemini-3.1-flash-lite",
+     "draft_sha": "51ff32dec2f7d4cc",
+     "script": "manuscript",
+     "hand": "textualis",
+     "title": "[Chant fragment containing offices for Saint Theobaldus and Saint Judocus]"
+    },
+    {
+     "page_id": "69f68a6d6a62344316bb709f",
+     "book_id": "69b418b22b0edf3eaa2dda8d",
+     "page_number": 171,
+     "draft_model": "gemini-3.1-flash-lite-preview",
+     "draft_sha": "e5d341e1571fedbc",
+     "script": "manuscript",
+     "hand": "early-modern-cursive",
+     "title": "Zecor Beni sive Clavicola Salomonis (PH297)"
+    },
+    {
+     "page_id": "69d38c81b4368876d32ec823",
+     "book_id": "69b418bc2b0edf3eaa2ddc19",
+     "page_number": 20,
+     "draft_model": "gemini-3.1-flash-lite-preview",
+     "draft_sha": "62607821152f5abc",
+     "script": "manuscript",
+     "hand": "early-modern-cursive",
+     "title": "Ars cabalistica & Clavicula Salomonis (PH224)"
+    },
+    {
+     "page_id": "69f68c070d61320f5c7e3a22",
+     "book_id": "69b4190a2b0edf3eaa2de972",
+     "page_number": 23,
+     "draft_model": "gemini-3.1-flash-lite-preview",
+     "draft_sha": "9ed9dcc4f41af0a7",
+     "script": "manuscript",
+     "hand": "early-modern-cursive",
+     "title": "Amphitheatrum Sapientiae Aeternae: Heinrich Khunrath (PH355)"
+    },
+    {
+     "page_id": "69f660ba02f2567af201635d",
+     "book_id": "69b419052b0edf3eaa2de888",
+     "page_number": 13,
+     "draft_model": "gemini-3.1-flash-lite-preview",
+     "draft_sha": "74394a30fdf7d1cc",
+     "script": "manuscript",
+     "hand": "early-modern-cursive",
+     "title": "Liber Experimentorum: Johannes Trithemius (PH206)"
+    },
+    {
+     "page_id": "69d66608bf5afe33937f8c49",
+     "book_id": "69d66608bf5afe33937f8c15",
+     "page_number": 52,
+     "draft_model": "gemini-3.1-flash-lite-preview",
+     "draft_sha": "f9c9380806b29df6",
+     "script": "manuscript",
+     "hand": "early-modern-cursive",
+     "title": "Clavicula Salomonis Regis"
+    },
+    {
+     "page_id": "69d665f8bf5afe33937f8b1f",
+     "book_id": "69d665f8bf5afe33937f8a3f",
+     "page_number": 224,
+     "draft_model": "gemini-3.1-flash-lite-preview",
+     "draft_sha": "0b6ae1df48b678ed",
+     "script": "manuscript",
+     "hand": "early-modern-cursive",
+     "title": "Liber Piccatriciae"
+    },
+    {
+     "page_id": "69e7517810ee9075bcdcda3e",
+     "book_id": "69e7517810ee9075bcdcd959",
+     "page_number": 229,
+     "draft_model": "gemini-3.1-flash-lite-preview",
+     "draft_sha": "39d3588be328a1da",
+     "script": "manuscript",
+     "hand": "textualis",
+     "title": "Liber Scivias"
+    },
+    {
+     "page_id": "69b43d3206b196d69f66f442",
+     "book_id": "69b43d3206b196d69f66f21d",
+     "page_number": 549,
+     "draft_model": "gemini-3.1-flash-lite",
+     "draft_sha": "41ac171fd20a4d14",
+     "script": "manuscript",
+     "hand": "humanist",
+     "title": "Plotinus, Vita Plotini et eius Libri IV a Marsilio Ficino traducti"
+    },
+    {
+     "page_id": "6953ab1077f38f6761bd686b",
+     "book_id": "6953ab1077f38f6761bd67aa",
+     "page_number": 381,
+     "draft_model": "gemini-3.1-flash-lite",
+     "draft_sha": "87fb323084c49be4",
+     "script": "manuscript",
+     "hand": "humanist",
+     "title": "Corpus Hermeticum (Pimander & Asclepius)"
+    },
+    {
+     "page_id": "69b52bf33dd6d9423027cfb2",
+     "book_id": "69b52bf33dd6d9423027cd90",
+     "page_number": 546,
+     "draft_model": "gemini-3.1-flash-lite-preview",
+     "draft_sha": "766c1f9e5662d645",
+     "script": "manuscript",
+     "hand": "humanist",
+     "title": "Marsilii Ficini De immortalitate animorum"
+    },
+    {
+     "page_id": "69af0d172705dcc541045791",
+     "book_id": "69af0d172705dcc541045751",
+     "page_number": 64,
+     "draft_model": "gemini-3.1-flash-lite-preview",
+     "draft_sha": "d84a71df1c17d848",
+     "script": "manuscript",
+     "hand": "early-modern-cursive",
+     "title": "Traites et Notes d'Alchimie (al-Kindi Alchemy MSS)"
+    },
+    {
+     "page_id": "69b51e32ff09e4fe943a9d83",
+     "book_id": "69b51e32ff09e4fe943a9d0b",
+     "page_number": 120,
+     "draft_model": "gemini-3.1-flash-lite-preview",
+     "draft_sha": "1db4b5a19a4d487c",
+     "script": "manuscript",
+     "hand": "gothic-cursive",
+     "title": "Hermetis Trismegisti de dei providentia a L. - BSB Clm 18971(1"
+    },
+    {
+     "page_id": "69b4c0506248be021e01eeae",
+     "book_id": "69b4c0506248be021e01ee6b",
+     "page_number": 67,
+     "draft_model": "gemini-3.1-flash-lite-preview",
+     "draft_sha": "92b97b382438a044",
+     "script": "manuscript",
+     "hand": "early-modern-cursive",
+     "title": "Manly Palmer Hall Box 03"
+    }
+   ],
+   "frame": {
+    "queue": 120,
+    "used_before": 30,
+    "second_page_of_book": 41,
+    "book_hidden_or_held": 1,
+    "draft_replaced": 19,
+    "short": 0,
+    "withheld": 0,
+    "no_image": 0,
+    "queue_cell": "latin-lite/manuscript",
+    "candidates": 29,
+    "kept_by_eye": 27,
+    "rule": "the repair queue's no-route pages of the cell (flagged by the QA streams), one a book, most-read first; not drawn by an earlier route test; stored draft still by the cell's engine, >= 300 chars; book visible and not held; the page image opened and the hand named (hands.json)"
+   }
+  },
+  "arabic-flash3-ms-1752": {
+   "pages": [
+    {
+     "page_id": "6a2032e818654bf8e1903bea",
+     "book_id": "6a2032e818654bf8e1903be2",
+     "page_number": 8,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "56940514745db094",
+     "script": "manuscript",
+     "hand": "naskh",
+     "title": "al- Miftāḥ fī Sharḥ Maʿrifat al-Islām; Commentary on Bāb Maʿrifat al-Islām wal-Īma"
+    },
+    {
+     "page_id": "6a20331d18654bf8e19042d4",
+     "book_id": "6a20331d18654bf8e19042cb",
+     "page_number": 9,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "860e639427bb8a7f",
+     "script": "manuscript",
+     "hand": "naskh",
+     "title": "Muqaddimah fi ʿilm al-ʿArabiyah (mutammimah) li masāʾil al-ajrrūmiyah Or. 8471"
+    },
+    {
+     "page_id": "69d5ad494dc55b8478ddfbeb",
+     "book_id": "69d5ad494dc55b8478ddfbe8",
+     "page_number": 3,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "accc86133054fd16",
+     "script": "manuscript",
+     "hand": "naskh",
+     "title": "Kashf al-Ghummah"
+    },
+    {
+     "page_id": "6a2032a118654bf8e1903301",
+     "book_id": "6a2032a118654bf8e19032fc",
+     "page_number": 5,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "78b312d340a1db44",
+     "script": "manuscript",
+     "hand": "naskh",
+     "title": "Daqāʾiq al-Ḥaqāʾiq Or. 7008"
+    },
+    {
+     "page_id": "6a2032b918654bf8e1903620",
+     "book_id": "6a2032b918654bf8e19035f3",
+     "page_number": 45,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "ebf5603cabdb2c57",
+     "script": "manuscript",
+     "hand": "naskh",
+     "title": "[Taḥrīr al-ʾAsīr; Anonymous Indonesian collection of notes and abstracts on Fiqh] Or. 7"
+    },
+    {
+     "page_id": "6a20331218654bf8e1904135",
+     "book_id": "6a20331218654bf8e190411e",
+     "page_number": 23,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "950e440a92347bed",
+     "script": "manuscript",
+     "hand": "naskh-vocalized",
+     "title": "Duʿāʾ, prayer Or. 8203"
+    },
+    {
+     "page_id": "69f33c41876dd827cbc5a097",
+     "book_id": "69f33c41876dd827cbc5a088",
+     "page_number": 15,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "3a604e94f8cca25a",
+     "script": "manuscript",
+     "hand": "nastaliq",
+     "title": "Ḥawāshin ʻalá fann al-umūr al-ʻāmmah min Sharḥ al-Mawāqif"
+    },
+    {
+     "page_id": "6a2032a018654bf8e19032f8",
+     "book_id": "6a2032a018654bf8e19032e5",
+     "page_number": 19,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "909513413bddcc20",
+     "script": "manuscript",
+     "hand": "naskh",
+     "title": "[Fragmentary texts in prose and poetry about disputes in the Ḥaḍramawt] Or. 7005"
+    },
+    {
+     "page_id": "6a20330d18654bf8e19040a3",
+     "book_id": "6a20330d18654bf8e190409f",
+     "page_number": 4,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "4467293cb834d6b5",
+     "script": "manuscript",
+     "hand": "naskh-vocalized",
+     "title": "Rātib Rifāʿī Or. 7626"
+    },
+    {
+     "page_id": "6a2032dc18654bf8e19038f8",
+     "book_id": "6a2032dc18654bf8e19038f2",
+     "page_number": 6,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "024f6a24689fc9df",
+     "script": "manuscript",
+     "hand": "naskh",
+     "title": "[Duʿāʾ; prayer] Or. 7185"
+    },
+    {
+     "page_id": "69f33cf0876dd827cbc5b391",
+     "book_id": "69f33cf0876dd827cbc5b31c",
+     "page_number": 117,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "2ed846d4ec0b61b6",
+     "script": "manuscript",
+     "hand": "maghrebi",
+     "title": "Hādhā kitāb al-Thaʻālibī al-musammá bi-Riyāḍ al-ṣāliḥīn wa-tuḥfat al-muttaqīn"
+    },
+    {
+     "page_id": "6a20331518654bf8e19041f2",
+     "book_id": "6a20331518654bf8e19041e9",
+     "page_number": 9,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "c8c5207aa528d38a",
+     "script": "manuscript",
+     "hand": "jawi",
+     "title": "Duʿāʾ, prayer Or. 8208"
+    },
+    {
+     "page_id": "6a2032c318654bf8e1903786",
+     "book_id": "6a2032c318654bf8e1903736",
+     "page_number": 80,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "375ec3ea9fc5489e",
+     "script": "manuscript",
+     "hand": "naskh-vocalized",
+     "title": "Wird Or. 7097"
+    },
+    {
+     "page_id": "6a2198371994d1df1e5e034d",
+     "book_id": "6a2198371994d1df1e5e0235",
+     "page_number": 280,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "1b927ea77da19888",
+     "script": "manuscript",
+     "hand": "naskh",
+     "title": "Al-Athar al-Baqiyah 'an al-Qurun al-Khaliyah"
+    },
+    {
+     "page_id": "6a20329918654bf8e1903257",
+     "book_id": "6a20329918654bf8e1903242",
+     "page_number": 21,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "8ea67de5226c141b",
+     "script": "manuscript",
+     "hand": "naskh",
+     "title": "Qaṣīdas Or. 6979"
+    },
+    {
+     "page_id": "6a2032df18654bf8e1903948",
+     "book_id": "6a2032df18654bf8e190393c",
+     "page_number": 12,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "250c71142f326720",
+     "script": "manuscript",
+     "hand": "naskh",
+     "title": "[Munawwir al-Qulūb fī Fatḥ al-Ghuyūb. Anonymous treatise on Dhikr and Tawḥīd] Or. 71"
+    },
+    {
+     "page_id": "6a20331318654bf8e1904198",
+     "book_id": "6a20331318654bf8e1904192",
+     "page_number": 6,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "c1ae7384b5d86065",
+     "script": "manuscript",
+     "hand": "naskh-vocalized",
+     "title": "[A book of prayers and litanies; some parts with Malay interinear translation] Or. 8207"
+    },
+    {
+     "page_id": "6a2032bf18654bf8e19036cf",
+     "book_id": "6a2032bf18654bf8e19036c9",
+     "page_number": 6,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "0455800fc9cf5ac1",
+     "script": "manuscript",
+     "hand": "naskh-vocalized",
+     "title": "[Juzʾ (part) of Qurʾān; from Java] Or. 7092"
+    },
+    {
+     "page_id": "6a2032b118654bf8e1903578",
+     "book_id": "6a2032b118654bf8e1903571",
+     "page_number": 7,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "b99ba41c0ada4d3c",
+     "script": "manuscript",
+     "hand": "naskh-vocalized",
+     "title": "Dhikr Or. 7065"
+    },
+    {
+     "page_id": "6a2032f518654bf8e1903e98",
+     "book_id": "6a2032f518654bf8e1903e92",
+     "page_number": 6,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "51fa15196cea76ef",
+     "script": "manuscript",
+     "hand": "naskh",
+     "title": "Kitāb al-Shamā'il Or. 7207"
+    },
+    {
+     "page_id": "6a20329b18654bf8e1903276",
+     "book_id": "6a20329b18654bf8e190326e",
+     "page_number": 8,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "d9046f7acea0b5d9",
+     "script": "manuscript",
+     "hand": "naskh",
+     "title": "Nubdhah fī ṛadd ahl al-Ṭarīqah fī singgapūrah sanat 1269 Or. 6982"
+    },
+    {
+     "page_id": "6a20329818654bf8e19031d1",
+     "book_id": "6a20329818654bf8e19031b7",
+     "page_number": 26,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "e8bd60445d7c973b",
+     "script": "manuscript",
+     "hand": "naskh",
+     "title": "al- Alfiyah Or. 6978"
+    },
+    {
+     "page_id": "6a2032d818654bf8e19038c7",
+     "book_id": "6a2032d818654bf8e19038c3",
+     "page_number": 4,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "7f920ad8a31d65ba",
+     "script": "manuscript",
+     "hand": "naskh-vocalized",
+     "title": "[Juzʾ (part) of Qurʿān; from Java] Or. 7182"
+    },
+    {
+     "page_id": "69f3283baeeee0fa38c64137",
+     "book_id": "69f3283baeeee0fa38c640e4",
+     "page_number": 83,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "10ab0250e3d666dc",
+     "script": "manuscript",
+     "hand": "nastaliq",
+     "title": "Kitāb Sharḥ al-Birjandī ʻalá al-Tadhkirah al-Ṭūsīyah fī al-hayʼah"
+    },
+    {
+     "page_id": "6a2032af18654bf8e1903564",
+     "book_id": "6a2032af18654bf8e1903556",
+     "page_number": 14,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "fb0ca3b7480a7492",
+     "script": "manuscript",
+     "hand": "naskh-vocalized",
+     "title": "Juzʾ (part) of Qurʾān; from Java. Or. 7064"
+    },
+    {
+     "page_id": "6a2032a318654bf8e1903338",
+     "book_id": "6a2032a318654bf8e1903330",
+     "page_number": 8,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "1ef4c3ad7c10f635",
+     "script": "manuscript",
+     "hand": "naskh",
+     "title": "Naẓm Or. 7013"
+    },
+    {
+     "page_id": "6a2032be18654bf8e19036ac",
+     "book_id": "6a2032be18654bf8e190369d",
+     "page_number": 15,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "d135706d8a742645",
+     "script": "manuscript",
+     "hand": "naskh",
+     "title": "Masʾalat al-Qiblah fīl-Baṭāwī Or. 7091"
+    },
+    {
+     "page_id": "69f328aaaeeee0fa38c64e13",
+     "book_id": "69f328aaaeeee0fa38c64de1",
+     "page_number": 50,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "d34a4a3718e394fb",
+     "script": "manuscript",
+     "hand": "nastaliq",
+     "title": "Ḥāshiyah ʻalá al-ilāhīyāt wa-al-samʻīyāt min Sharḥ al-Maqāṣid"
+    },
+    {
+     "page_id": "6a2032b218654bf8e19035a2",
+     "book_id": "6a2032b218654bf8e190359d",
+     "page_number": 5,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "b6f8137976540d50",
+     "script": "manuscript",
+     "hand": "naskh",
+     "title": "al- Alfiyyah Or. 7070"
+    },
+    {
+     "page_id": "6a2032da18654bf8e19038e5",
+     "book_id": "6a2032da18654bf8e19038d9",
+     "page_number": 12,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "41ed6dd14cb0322b",
+     "script": "manuscript",
+     "hand": "naskh-vocalized",
+     "title": "[Qurʾān, part of the text] Or. 7184"
+    }
+   ],
+   "frame": {
+    "queue": 120,
+    "used_before": 30,
+    "second_page_of_book": 14,
+    "book_hidden_or_held": 3,
+    "draft_replaced": 2,
+    "short": 0,
+    "withheld": 0,
+    "no_image": 0,
+    "queue_cell": "arabic-flash3/manuscript",
+    "candidates": 38,
+    "kept_by_eye": 30,
+    "rule": "the repair queue's no-route pages of the cell (flagged by the QA streams), one a book, most-read first; not drawn by an earlier route test; stored draft still by the cell's engine, >= 300 chars; book visible and not held; the page image opened and the hand named (hands.json)"
+   }
+  },
+  "hebrew-flash3-ms-1752": {
+   "pages": [
+    {
+     "page_id": "69c1ba978522835be84597c6",
+     "book_id": "69c1ba978522835be845973b",
+     "page_number": 139,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "725551c3cea75751",
+     "script": "manuscript",
+     "hand": "square",
+     "title": "Illuminated Hebrew Bible in Sephardi script"
+    },
+    {
+     "page_id": "69b52c893dd6d94230281129",
+     "book_id": "69b52c893dd6d9423028108e",
+     "page_number": 155,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "9423baea46cb559f",
+     "script": "manuscript",
+     "hand": "semi-cursive",
+     "title": "Liber medicinae / De medicina, Mosis filii Abor"
+    },
+    {
+     "page_id": "69e7490485f786e884a4d18c",
+     "book_id": "69e7490485f786e884a4d186",
+     "page_number": 6,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "a487c1a999d26f4d",
+     "script": "manuscript",
+     "hand": "square",
+     "title": "שיר השירים (Shīr ha-Shīrīm / Song of Songs)"
+    },
+    {
+     "page_id": "69b3e675304c1c6b3950b3d8",
+     "book_id": "69b3e675304c1c6b3950b1fa",
+     "page_number": 478,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "701639d4878eb535",
+     "script": "manuscript",
+     "hand": "semi-cursive",
+     "title": "Zohar (Exodus)"
+    },
+    {
+     "page_id": "69b3e5fe304c1c6b3950ab74",
+     "book_id": "69b3e5fe304c1c6b3950aad6",
+     "page_number": 158,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "f1de91d77d603ed2",
+     "script": "manuscript",
+     "hand": "semi-cursive",
+     "title": "Collection of philosophical works by Averroes"
+    },
+    {
+     "page_id": "69b3e5b8304c1c6b39509d64",
+     "book_id": "69b3e5b8304c1c6b39509cc0",
+     "page_number": 164,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "8db274a6c339e3b9",
+     "script": "manuscript",
+     "hand": "semi-cursive",
+     "title": "Collection of kabbalistic texts"
+    },
+    {
+     "page_id": "6a7de037fd8615d37af98e48",
+     "book_id": "6a7de037fd8615d37af98df8",
+     "page_number": 80,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "ce02b010cac913c3",
+     "script": "manuscript",
+     "hand": "cursive",
+     "title": "Studies and Texts in Folklore, Magic, Medieval Romance, Hebrew Apocrypha and Samaritan Arc"
+    }
+   ],
+   "frame": {
+    "queue": 46,
+    "used_before": 0,
+    "second_page_of_book": 14,
+    "book_hidden_or_held": 25,
+    "draft_replaced": 3,
+    "short": 0,
+    "withheld": 0,
+    "no_image": 0,
+    "random_frame_added": 4,
+    "queue_cell": "hebrew-flash3/manuscript",
+    "candidates": 8,
+    "kept_by_eye": 7,
+    "rule": "the repair queue's no-route pages of the cell (flagged by the QA streams), one a book, most-read first; not drawn by an earlier route test; stored draft still by the cell's engine, >= 300 chars; book visible and not held; the page image opened and the hand named (hands.json)"
+   }
+  },
+  "greek-flash3-ms-1752": {
+   "pages": [
+    {
+     "page_id": "695230c6ab34727b1f044797",
+     "book_id": "695230c6ab34727b1f044784",
+     "page_number": 19,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "5e9149b29c976252",
+     "script": "manuscript",
+     "hand": "renaissance",
+     "title": "Corpus Hermeticum (Greek manuscript)"
+    },
+    {
+     "page_id": "6958ea50d3a892833481568f",
+     "book_id": "6958ea50d3a8928334815675",
+     "page_number": 26,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "7bafcb11a12c6c78",
+     "script": "manuscript",
+     "hand": "majuscule",
+     "title": "De materia medica (Greek manuscript Grec 2179)"
+    },
+    {
+     "page_id": "69938fa45d28b693146d1525",
+     "book_id": "69938fa45d28b693146d14dd",
+     "page_number": 72,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "40d6e297edc74748",
+     "script": "manuscript",
+     "hand": "majuscule",
+     "title": "Genesis Fragment (Uncial)"
+    },
+    {
+     "page_id": "6993831d84cf5845c644cfff",
+     "book_id": "6993831d84cf5845c644cea8",
+     "page_number": 343,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "bf7c8584e2cb171f",
+     "script": "manuscript",
+     "hand": "majuscule",
+     "title": "Codex Macedoniensis, Four Gospels (9th c.)"
+    },
+    {
+     "page_id": "6993895d74305116d72d16bc",
+     "book_id": "6993895d74305116d72d1644",
+     "page_number": 120,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "2d7115300e78d9eb",
+     "script": "manuscript",
+     "hand": "majuscule",
+     "title": "Codex Delta: Greek Gospels with Latin Interlinear"
+    },
+    {
+     "page_id": "69942f35b2f6748db4abfca6",
+     "book_id": "69942f35b2f6748db4abfc31",
+     "page_number": 117,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "4ee8af8c81e4e59e",
+     "script": "manuscript",
+     "hand": "minuscule-early",
+     "title": "Pseudo-Dionysius and Maximus Confessor Scholia"
+    },
+    {
+     "page_id": "6993895174305116d72d12c5",
+     "book_id": "6993895174305116d72d12bb",
+     "page_number": 10,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "b78a33e04f7148d9",
+     "script": "manuscript",
+     "hand": "minuscule-late",
+     "title": "Homer, Iliad with Scholia"
+    },
+    {
+     "page_id": "69b52cceb3537347e51e3333",
+     "book_id": "69b52cceb3537347e51e316d",
+     "page_number": 454,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "150573f16942d839",
+     "script": "manuscript",
+     "hand": "minuscule-late",
+     "title": "Scholia Olympiodori in Meteorologica Aristotelis"
+    },
+    {
+     "page_id": "69a5e3d8006a40984221672f",
+     "book_id": "69a5e3d8006a4098422166a7",
+     "page_number": 136,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "97791858a5c5db13",
+     "script": "manuscript",
+     "hand": "minuscule-early",
+     "title": "Cyril of Jerusalem: Catecheses (Ott.gr.86)"
+    },
+    {
+     "page_id": "69b43d48ee0300187dbd17bf",
+     "book_id": "69b43d48ee0300187dbd1792",
+     "page_number": 45,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "6bcfd4be13171003",
+     "script": "manuscript",
+     "hand": "renaissance",
+     "title": "Iamblichi De Mysteriis Aegyptiorum liber"
+    },
+    {
+     "page_id": "69b52cc7b3537347e51e2fea",
+     "book_id": "69b52cc7b3537347e51e2edd",
+     "page_number": 269,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "e326e66ae5d93deb",
+     "script": "manuscript",
+     "hand": "minuscule-late",
+     "title": "Aristotelis Praedicamenta / Ioannis Philoponi In analytica priora"
+    },
+    {
+     "page_id": "69942f6fb2f6748db4ac0dde",
+     "book_id": "69942f6fb2f6748db4ac0db5",
+     "page_number": 41,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "df954d0de382ad82",
+     "script": "manuscript",
+     "hand": "minuscule-late",
+     "title": "Maximus Confessor De Coelesti Hierarchia"
+    },
+    {
+     "page_id": "69942f45b2f6748db4ac0265",
+     "book_id": "69942f45b2f6748db4ac0121",
+     "page_number": 324,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "f87bd6336bc13517",
+     "script": "manuscript",
+     "hand": "minuscule-late",
+     "title": "Pal. gr. 108: Greek lexicon"
+    },
+    {
+     "page_id": "69b52c6d3dd6d94230280406",
+     "book_id": "69b52c6d3dd6d94230280370",
+     "page_number": 150,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "e102642afb7a45b2",
+     "script": "manuscript",
+     "hand": "minuscule-late",
+     "title": "Galeni in Aphorismos Hippocratis commentarius"
+    },
+    {
+     "page_id": "6993831b84cf5845c644cdf6",
+     "book_id": "6993831b84cf5845c644cde3",
+     "page_number": 19,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "a6e18bb65a969fbe",
+     "script": "manuscript",
+     "hand": "renaissance",
+     "title": "Epictetus, Encheiridion and Aesop (MS)"
+    },
+    {
+     "page_id": "69920bc6e0a548a13d8856d7",
+     "book_id": "69920bc6e0a548a13d885667",
+     "page_number": 112,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "8b7354166ef8e307",
+     "script": "manuscript",
+     "hand": "majuscule",
+     "title": "Codex Sinaiticus: Old Testament (Facsimile)"
+    },
+    {
+     "page_id": "69bfcf7f3047130b1c3bf778",
+     "book_id": "69bfcf7f3047130b1c3bf676",
+     "page_number": 258,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "e31df2b6f138cbec",
+     "script": "manuscript",
+     "hand": "minuscule-late",
+     "title": "Bodleian Library MS. Barocci 6"
+    },
+    {
+     "page_id": "699388e374305116d72d0578",
+     "book_id": "699388e374305116d72d0502",
+     "page_number": 118,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "c4e3a85fbb0c8dfa",
+     "script": "manuscript",
+     "hand": "minuscule-late",
+     "title": "Aristotle, Physics, Metaphysics, and Ethics"
+    },
+    {
+     "page_id": "69bfcf133047130b1c3beca0",
+     "book_id": "69bfcf133047130b1c3bec98",
+     "page_number": 8,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "0bd0327b4598ec12",
+     "script": "manuscript",
+     "hand": "renaissance",
+     "title": "Bodleian Library MS. Auct. T. 5. 25"
+    },
+    {
+     "page_id": "69b4c04d978ca9526eda3484",
+     "book_id": "69b4c04d978ca9526eda33f7",
+     "page_number": 141,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "e1cf2d9ea55a5153",
+     "script": "manuscript",
+     "hand": "minuscule-late",
+     "title": "Ars sacra philosophorum"
+    },
+    {
+     "page_id": "69b52c713dd6d942302805a7",
+     "book_id": "69b52c713dd6d94230280568",
+     "page_number": 63,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "49b797fde908a73f",
+     "script": "manuscript",
+     "hand": "minuscule-early",
+     "title": "Galeni Varia"
+    },
+    {
+     "page_id": "69bfcc908ab50eb88e8c545d",
+     "book_id": "69bfcc908ab50eb88e8c5411",
+     "page_number": 76,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "ccfa2b5bddf3c3fc",
+     "script": "manuscript",
+     "hand": "minuscule-early",
+     "title": "Bodleian Library MS. Auct. D. inf. 2. 15"
+    },
+    {
+     "page_id": "699383b050654cbbe29180b9",
+     "book_id": "699383b050654cbbe291801e",
+     "page_number": 155,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "7b1c412a9abcef3f",
+     "script": "manuscript",
+     "hand": "minuscule-early",
+     "title": "Menologion of Basil II (illuminated, 10th c.)"
+    },
+    {
+     "page_id": "69942f72b2f6748db4ac0f57",
+     "book_id": "69942f72b2f6748db4ac0f25",
+     "page_number": 50,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "0c513c0c92186fa5",
+     "script": "manuscript",
+     "hand": "minuscule-late",
+     "title": "Philoponus and Greek Philosophical Miscellany"
+    },
+    {
+     "page_id": "69bfcfac3047130b1c3bfe25",
+     "book_id": "69bfcfac3047130b1c3bfda3",
+     "page_number": 130,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "8622fb24def7ec44",
+     "script": "manuscript",
+     "hand": "minuscule-late",
+     "title": "Bodleian Library MS. Barocci 105"
+    },
+    {
+     "page_id": "6993891e74305116d72d0f7f",
+     "book_id": "6993891e74305116d72d0f3b",
+     "page_number": 68,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "40be5b13d31c6067",
+     "script": "manuscript",
+     "hand": "minuscule-early",
+     "title": "Gregory of Nazianzus, Basil, Chrysostom: Orations"
+    },
+    {
+     "page_id": "69a5e3d7006a40984221669d",
+     "book_id": "69a5e3d7006a4098422165d4",
+     "page_number": 201,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "c89a63a4854b8916",
+     "script": "manuscript",
+     "hand": "minuscule-late",
+     "title": "Comoediae (with scholia)"
+    },
+    {
+     "page_id": "6993896474305116d72d186e",
+     "book_id": "6993896474305116d72d17e1",
+     "page_number": 141,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "f7fac80e8dc802ef",
+     "script": "manuscript",
+     "hand": "minuscule-early",
+     "title": "Praxapostolos: Acts and Epistles (Erasmus, 12th c.)"
+    },
+    {
+     "page_id": "699382ef84cf5845c644bde7",
+     "book_id": "699382ef84cf5845c644bd2b",
+     "page_number": 188,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "dc6717f72e929ee9",
+     "script": "manuscript",
+     "hand": "minuscule-late",
+     "title": "Aristotle, Natural Philosophy (MS)"
+    },
+    {
+     "page_id": "69938976ce15387065946ebc",
+     "book_id": "69938976ce15387065946e02",
+     "page_number": 186,
+     "draft_model": "gemini-3-flash-preview",
+     "draft_sha": "17b8104fdb093cc9",
+     "script": "manuscript",
+     "hand": "minuscule-early",
+     "title": "Epistulae Pauli cum catena (Pauline Epistles, 10th c.)"
+    }
+   ],
+   "frame": {
+    "queue": 120,
+    "used_before": 0,
+    "second_page_of_book": 0,
+    "book_hidden_or_held": 10,
+    "draft_replaced": 8,
+    "short": 0,
+    "withheld": 0,
+    "no_image": 0,
+    "queue_cell": "greek-flash3/manuscript",
+    "candidates": 38,
+    "kept_by_eye": 30,
+    "rule": "the repair queue's no-route pages of the cell (flagged by the QA streams), one a book, most-read first; not drawn by an earlier route test; stored draft still by the cell's engine, >= 300 chars; book visible and not held; the page image opened and the hand named (hands.json)"
+   }
+  }
+ }
+}

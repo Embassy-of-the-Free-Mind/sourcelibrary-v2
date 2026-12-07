@@ -10,6 +10,7 @@ import type { LocalizedBookMap } from '@/lib/localized';
 import { languageName } from '@/lib/book-i18n';
 import { getTranslation } from '@/lib/page-translations';
 import { stripMarkupTags } from '@/lib/strip-markup-tags';
+import { fetchOwnImage, firstOwnImageUrl } from '@/lib/og-own-image';
 
 /**
  * The reader-page share card, in the reader's language.
@@ -65,24 +66,20 @@ function imageDimensions(buf: Buffer): { width: number; height: number } | null 
 }
 
 /**
- * The scan, fetched once: its bytes as a data URL for the renderer (which
- * would otherwise fetch the same file again) and its shape, which decides the
- * card's layout. Null on any failure, and the caller falls back to handing the
- * renderer the URL, so a slow or missing image costs the layout choice and
- * nothing else.
+ * The scan, fetched once and only from our own image host (#1254,
+ * src/lib/og-own-image.ts): its bytes as a data URL for the renderer and its
+ * shape, which decides the card's layout. Null on any failure, and on bytes
+ * whose size cannot be read from their header (only JPEG and PNG can), and the
+ * card draws its placeholder. The renderer is never handed the URL: on a web
+ * box it cannot fetch it, could not measure the image, and the card failed.
  */
-async function loadScan(url: string): Promise<{ src: string; ratio: number | null } | null> {
-  try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(4000) });
-    if (!res.ok) return null;
-    const bytes = Buffer.from(await res.arrayBuffer());
-    const dims = imageDimensions(bytes);
-    const ratio = dims && dims.width && dims.height ? dims.width / dims.height : null;
-    const type = res.headers.get('content-type')?.split(';')[0] || 'image/jpeg';
-    return { src: `data:${type};base64,${bytes.toString('base64')}`, ratio };
-  } catch {
-    return null;
-  }
+async function loadScan(url: string): Promise<{ src: string; ratio: number } | null> {
+  const img = await fetchOwnImage(url, 4000);
+  if (!img) return null;
+  const dims = imageDimensions(img.bytes);
+  if (!dims || !dims.width || !dims.height) return null;
+  const type = img.bytes[0] === 0x89 ? 'image/png' : 'image/jpeg';
+  return { src: `data:${type};base64,${img.bytes.toString('base64')}`, ratio: dims.width / dims.height };
 }
 
 export const PAGE_OG_ALT: Record<Locale, string> = {
@@ -189,10 +186,11 @@ export async function renderPageOgImage(id: string, pageId: string, lang: Locale
   // is one of the most-copied images we emit and should carry its mark.
   // enhanced_photo stays ahead of it — it is a deliberate cover-selection
   // preference and is currently ~0% populated.
-  const imageUrl: string | undefined = (page as any)?.enhanced_photo || page?.compressed_photo
-    || (page as any)?.display_photo || page?.archived_photo || page?.photo;
-  const imageSrc = imageUrl?.replace('/full/full/', '/full/,500/');
-  const scan = imageSrc ? await loadScan(imageSrc) : null;
+  // Only a copy on our own image host (#1254). archived_photo is on nearly
+  // every page; `photo` is usually the source library's server and is skipped.
+  const imageUrl = firstOwnImageUrl((page as any)?.enhanced_photo, page?.compressed_photo,
+    (page as any)?.display_photo, page?.archived_photo, page?.photo);
+  const scan = imageUrl ? await loadScan(imageUrl) : null;
   const wideLeaf = (scan?.ratio ?? 0) >= WIDE_LEAF_RATIO;
 
   // Truncate title if too long
@@ -225,14 +223,18 @@ export async function renderPageOgImage(id: string, pageId: string, lang: Locale
       + (cleanTranslation.length > 220 ? '...' : '')
     : '';
 
+  // The strip beneath a wide leaf is about 170px tall, so its title is set at
+  // the smaller size whether or not there is an excerpt beside it.
+  const compact = Boolean(translationExcerpt) || wideLeaf;
+
   // The scan. Standing in the left slot for a page; lying across the top for a
   // wide leaf, as tall as its shape asks up to a cap that leaves room for the
   // words. The card's inner width is 1200 less the 32px padding each side and
   // the 24px the slot adds.
   const leafHeight = wideLeaf && scan?.ratio ? Math.min(300, Math.round((1200 - 64 - 48) / scan.ratio)) : undefined;
-  const scanImage = imageSrc ? (
+  const scanImage = scan ? (
     <img
-      src={scan?.src ?? imageSrc}
+      src={scan.src}
       alt={`Page ${pageNum}`}
       style={{
         maxWidth: '100%',
@@ -316,14 +318,14 @@ export async function renderPageOgImage(id: string, pageId: string, lang: Locale
         {/* Metadata + translation: beside the page, or beneath the leaf */}
         <div
           style={{
-            width: wideLeaf ? '100%' : '55%',
-            height: wideLeaf ? undefined : '100%',
-            flex: wideLeaf ? 1 : undefined,
+            // Each layout's own keys are spread in, never set to `undefined`:
+            // next/og throws ("reading 'trim'") on any style key whose value
+            // is undefined, and that returned 500 for every card (#625).
+            ...(wideLeaf ? { width: '100%', flex: 1, alignItems: 'center' } : { width: '55%', height: '100%' }),
             display: 'flex',
             // Beneath a leaf there is a strip 200px tall to work with: the
             // title stands on the left and the words run beside it.
             flexDirection: wideLeaf ? 'row' : 'column',
-            alignItems: wideLeaf ? 'center' : undefined,
             justifyContent: 'center',
             // Extra room at the foot so the excerpt box clears the branding
             // line, which sits absolutely at the bottom right.
@@ -334,8 +336,11 @@ export async function renderPageOgImage(id: string, pageId: string, lang: Locale
             style={{
               display: 'flex',
               flexDirection: 'column',
-              width: wideLeaf ? '42%' : '100%',
-              paddingRight: wideLeaf ? 24 : 0,
+              // Beside the excerpt under a leaf; the whole strip when there is
+              // no excerpt, so a long title stays on one line and the badge
+              // clears the scan above it.
+              width: wideLeaf && translationExcerpt ? '42%' : '100%',
+              paddingRight: wideLeaf && translationExcerpt ? 24 : 0,
             }}
           >
           {/* Page number badge */}
@@ -365,7 +370,7 @@ export async function renderPageOgImage(id: string, pageId: string, lang: Locale
           {/* Book title */}
           <div
             style={{
-              fontSize: translationExcerpt ? (title.length > 35 ? 28 : 32) : (title.length > 35 ? 36 : 44),
+              fontSize: compact ? (title.length > 35 ? 28 : 32) : (title.length > 35 ? 36 : 44),
               fontWeight: 400,
               color: '#fdfcf9',
               letterSpacing: '-0.02em',
@@ -380,7 +385,7 @@ export async function renderPageOgImage(id: string, pageId: string, lang: Locale
           {/* Author + Year */}
           <div
             style={{
-              fontSize: translationExcerpt ? 18 : 28,
+              fontSize: translationExcerpt ? 18 : wideLeaf ? 22 : 28,
               color: '#c9a86c',
               marginBottom: translationExcerpt ? 4 : 8,
               display: 'flex',
@@ -391,30 +396,32 @@ export async function renderPageOgImage(id: string, pageId: string, lang: Locale
             {book?.published && <span style={{ color: 'rgba(253, 252, 249, 0.5)' }}>({book.published})</span>}
           </div>
 
-          {/* Decorative line (only when no translation) */}
-          {!translationExcerpt && (
-            <>
-              {(book?.language) && (
-                <div
-                  style={{
-                    fontSize: 20,
-                    color: 'rgba(253, 252, 249, 0.6)',
-                    display: 'flex',
-                    marginTop: 4,
-                  }}
-                >
-                  {languageName(book.language, lang)}
-                </div>
-              )}
-              <div
-                style={{
-                  width: 80,
-                  height: 2,
-                  background: 'linear-gradient(90deg, #c9a86c, transparent)',
-                  marginTop: 24,
-                }}
-              />
-            </>
+          {/* Language, then a decorative line (only when no translation). Two
+              siblings of the column, not one fragment: next/og lays a
+              fragment's children out as a row, which put the line beside the
+              language name instead of beneath it. */}
+          {!translationExcerpt && book?.language && (
+            <div
+              style={{
+                fontSize: 20,
+                color: 'rgba(253, 252, 249, 0.6)',
+                display: 'flex',
+                marginTop: 4,
+              }}
+            >
+              {languageName(book.language, lang)}
+            </div>
+          )}
+          {/* No line under a leaf: the strip there has no height to spare. */}
+          {!translationExcerpt && !wideLeaf && (
+            <div
+              style={{
+                width: 80,
+                height: 2,
+                background: 'linear-gradient(90deg, #c9a86c, transparent)',
+                marginTop: 24,
+              }}
+            />
           )}
           </div>
 
@@ -423,7 +430,7 @@ export async function renderPageOgImage(id: string, pageId: string, lang: Locale
             <div
               style={{
                 marginTop: wideLeaf ? 0 : 16,
-                width: wideLeaf ? '58%' : undefined,
+                ...(wideLeaf ? { width: '58%' } : {}),
                 padding: '14px 18px',
                 background: 'rgba(253, 252, 249, 0.06)',
                 borderLeft: '3px solid rgba(201, 168, 108, 0.5)',

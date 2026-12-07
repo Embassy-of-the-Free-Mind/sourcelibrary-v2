@@ -1,0 +1,342 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "route",
+  "issue": 1395,
+  "stage": "translation",
+  "languages": [
+   "pli"
+  ],
+  "baseline": "opus",
+  "arms": [
+   "opus",
+   "sonnet",
+   "agy",
+   "stored"
+  ],
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": null
+  },
+  "feeds": "route",
+  "router_evidence": "pali-tr (new cell row in rules.json: Pali translation, live pali-cli-opus)",
+  "rule_stated_before_judging": "Recommend a switch away from Opus only if a cheaper arm's usable (accept) share is not lower than Opus's on the same pages (paired, sign test on discordant pages) AND the second-family judge (agy gemini-3.8-flash-low, image open, blind) does not reverse the direction on the pages it read. Otherwise 'keep Opus' or 'no difference shown'. A recommended switch needs a confirming run on books this run did not use; no route changes in this job.",
+  "waive": {
+   "R1": "37 printed Pali books qualify (53 live; 4 have no interior page with OCR, 12 are palm-leaf manuscripts whose OCR is a description or Sinhala prose, not Pali text). To reach ~60 pages, 22 books give a second page at least a fifth of the book away. The book is the unit: every interval is by book (clusterCI), and a one-page-per-book view (first page only, n = 37) is reported beside it."
+  }
+ },
+ "judges": {
+  "agy": {
+   "cells": {
+    "pali-tr": {
+     "routes": {
+      "opus": {
+       "n": 34,
+       "books": 26,
+       "unjudged": 25,
+       "accept": "30/34",
+       "accept_wilson": [
+        0.734,
+        0.953
+       ],
+       "accept_by_book": [
+        0.759,
+        0.972
+       ],
+       "wrong_text_pages": "4/34",
+       "wrong_text_wilson": [
+        0.047,
+        0.266
+       ],
+       "fidelity_mean": 4.71,
+       "counts": true
+      },
+      "agy": {
+       "n": 34,
+       "books": 26,
+       "unjudged": 25,
+       "accept": "29/34",
+       "accept_wilson": [
+        0.699,
+        0.936
+       ],
+       "accept_by_book": [
+        0.737,
+        0.967
+       ],
+       "wrong_text_pages": "3/34",
+       "wrong_text_wilson": [
+        0.03,
+        0.23
+       ],
+       "fidelity_mean": 4.74,
+       "counts": true
+      },
+      "stored": {
+       "n": 0,
+       "books": 0,
+       "unjudged": 57,
+       "accept": "0/0",
+       "accept_wilson": null,
+       "accept_by_book": null,
+       "wrong_text_pages": "0/0",
+       "wrong_text_wilson": null,
+       "fidelity_mean": null,
+       "counts": false
+      },
+      "sonnet": {
+       "n": 34,
+       "books": 25,
+       "unjudged": 25,
+       "accept": "26/34",
+       "accept_wilson": [
+        0.6,
+        0.876
+       ],
+       "accept_by_book": [
+        0.625,
+        0.886
+       ],
+       "wrong_text_pages": "8/34",
+       "wrong_text_wilson": [
+        0.124,
+        0.4
+       ],
+       "fidelity_mean": 4.5,
+       "counts": true
+      }
+     },
+     "controls": {
+      "opus": {
+       "n": 1,
+       "passed": true
+      },
+      "agy": {
+       "n": 1,
+       "passed": true
+      },
+      "stored": {
+       "n": 0,
+       "passed": false
+      },
+      "sonnet": {
+       "n": 1,
+       "passed": true
+      }
+     },
+     "noise_floor": null,
+     "against_baseline": {
+      "opus -> agy": {
+       "shared_pages": 29,
+       "better": "3/29",
+       "worse": "5/29",
+       "accept_gained": 3,
+       "accept_lost": 5,
+       "accept_sign_test_p": 0.73,
+       "fidelity_diff": -0.1
+      },
+      "opus -> stored": {
+       "shared_pages": 0,
+       "better": "0/0",
+       "worse": "0/0",
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "accept_sign_test_p": null,
+       "fidelity_diff": null
+      },
+      "opus -> sonnet": {
+       "shared_pages": 29,
+       "better": "1/29",
+       "worse": "6/29",
+       "accept_gained": 1,
+       "accept_lost": 5,
+       "accept_sign_test_p": 0.22,
+       "fidelity_diff": -0.31
+      }
+     }
+    }
+   }
+  },
+  "opus": {
+   "cells": {
+    "pali-tr": {
+     "routes": {
+      "opus": {
+       "n": 59,
+       "books": 37,
+       "unjudged": 0,
+       "accept": "46/59",
+       "accept_wilson": [
+        0.659,
+        0.866
+       ],
+       "accept_by_book": [
+        0.673,
+        0.879
+       ],
+       "wrong_text_pages": "12/59",
+       "wrong_text_wilson": [
+        0.12,
+        0.323
+       ],
+       "fidelity_mean": 4.12,
+       "counts": true
+      },
+      "agy": {
+       "n": 59,
+       "books": 37,
+       "unjudged": 0,
+       "accept": "42/59",
+       "accept_wilson": [
+        0.586,
+        0.812
+       ],
+       "accept_by_book": [
+        0.617,
+        0.81
+       ],
+       "wrong_text_pages": "13/59",
+       "wrong_text_wilson": [
+        0.134,
+        0.341
+       ],
+       "fidelity_mean": 3.93,
+       "counts": true
+      },
+      "stored": {
+       "n": 57,
+       "books": 35,
+       "unjudged": 0,
+       "accept": "21/57",
+       "accept_wilson": [
+        0.255,
+        0.498
+       ],
+       "accept_by_book": [
+        0.25,
+        0.491
+       ],
+       "wrong_text_pages": "28/57",
+       "wrong_text_wilson": [
+        0.366,
+        0.617
+       ],
+       "fidelity_mean": 3.44,
+       "counts": true
+      },
+      "sonnet": {
+       "n": 59,
+       "books": 37,
+       "unjudged": 0,
+       "accept": "32/59",
+       "accept_wilson": [
+        0.417,
+        0.663
+       ],
+       "accept_by_book": [
+        0.4,
+        0.677
+       ],
+       "wrong_text_pages": "24/59",
+       "wrong_text_wilson": [
+        0.291,
+        0.534
+       ],
+       "fidelity_mean": 3.69,
+       "counts": true
+      }
+     },
+     "controls": {
+      "opus": {
+       "n": 4,
+       "passed": true
+      },
+      "agy": {
+       "n": 4,
+       "passed": true
+      },
+      "stored": {
+       "n": 2,
+       "passed": true
+      },
+      "sonnet": {
+       "n": 4,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 8,
+      "accept_flips": "2/8",
+      "flip_rate": 0.25,
+      "fidelity_abs_diff": 0.25
+     },
+     "against_baseline": {
+      "opus -> agy": {
+       "shared_pages": 59,
+       "better": "7/59",
+       "worse": "17/59",
+       "accept_gained": 6,
+       "accept_lost": 10,
+       "accept_sign_test_p": 0.45,
+       "fidelity_diff": -0.19
+      },
+      "opus -> stored": {
+       "shared_pages": 57,
+       "better": "1/57",
+       "worse": "32/57",
+       "accept_gained": 3,
+       "accept_lost": 27,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": -0.72
+      },
+      "opus -> sonnet": {
+       "shared_pages": 59,
+       "better": "1/59",
+       "worse": "24/59",
+       "accept_gained": 2,
+       "accept_lost": 16,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": -0.42
+      }
+     }
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "WAIVED: 37 printed Pali books qualify (53 live; 4 have no interior page with OCR, 12 are palm-leaf manuscripts whose OCR is a description or Sinhala prose, not Pali text). To reach ~60 pages, 22 books give a second page at least a fifth of the book away. The book is the unit: every interval is by book (clusterCI), and a one-page-per-book view (first page only, n = 37) is reported beside it. (pali-tr/opus: 22 book(s) with more than one page (6a09ff65fa20006dbaba93c1×2, 6a09ff3dfa20006dbaba8b4d×2, 6a30904dd8c6b8a005c7bea9×2); pali-tr/agy: 22 book(s) with more than one page (69b99f111b6f70482c00d17c×2, 69b99d316ed9e04909908baa×2, 6a308280558372a29b371088×2); pali-tr/stored: 22 book(s) with more than one page (6a09ff48fa20006dbaba8ee1×2, 69b99e681f30176bf4d3798a×2, 69b99eae6ed9e0490990a486×2); pali-tr/sonnet: 22 book(s) with more than one page (69b99e8b6ed9e0490990a274×2, 6a09ff43fa20006dbaba8d78×2, 6a308280558372a29b371088×2))",
+   "waived": true
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque (no packet.json kept; ids only)",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "controls for all 4 arm(s)",
+   "waived": false
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "8 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

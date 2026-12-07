@@ -40,7 +40,9 @@
  * --hetzner: a separate hourly pass over the Hetzner Cloud account (HCLOUD_TOKEN, read-only is
  * enough). Leases are server LABELS (lease-until, owner, role=permanent — scripts/lib/infra-lease.mjs).
  * No lease / expired lease / leased but CPU < 5 % over 24 h → FLAG: one email digest per 6 h and
- * the /admin/work board (ops_reports work-board:infra-hetzner), each with €/month, age and CPU.
+ * the /admin/work board. A STANDBY — its infrastructure/machines.json row has a lease date and an owner issue
+ * (v3#1161) — is not judged on CPU: it is flagged when its lease is within 14 days. Flags go to the board
+ * as ops_reports work-board:infra-hetzner, each with €/month, age and CPU.
  * It NEVER powers off or deletes a Hetzner server: a stopped Hetzner server still bills, and
  * deletion destroys data — that is Derek's call. A missing token or a failed API call is flagged
  * the same way: an unreadable provider is not an empty one.
@@ -60,7 +62,8 @@
  */
 import fs from 'node:fs';
 import { idleDecision, parseProgressTag } from '../lib/gpu-idle.mjs';
-import { leaseLabels, leaseVerdict, hetznerMonthlyEur, scalewayMonthlyEur, meanCpuPct, flagLine, IDLE_WINDOW_H } from '../lib/infra-lease.mjs';
+import { leaseLabels, leaseVerdict, standbyOwner, hetznerMonthlyEur, scalewayMonthlyEur, meanCpuPct, flagLine, IDLE_WINDOW_H } from '../lib/infra-lease.mjs';
+import { loadRegistry, rowForServer } from '../lib/machines.mjs';
 import path from 'node:path';
 import os from 'node:os';
 
@@ -154,7 +157,8 @@ let exitCode = 0;
 
 // ── --hetzner: the flag-only pass over the Hetzner Cloud account ─────────────
 if (HETZNER) {
-  const HAPI = 'https://api.hetzner.cloud/v1';
+  // HCLOUD_API_URL: tests/unit/infra-lease.test.ts points the pass at a local fixture server; unset everywhere else.
+  const HAPI = process.env.HCLOUD_API_URL || 'https://api.hetzner.cloud/v1';
   const HTOKEN = process.env.HCLOUD_TOKEN;
   const hcloud = async url => {
     const res = await fetch(HAPI + url, { headers: { Authorization: `Bearer ${HTOKEN}` } });
@@ -187,9 +191,14 @@ if (HETZNER) {
   fs.writeFileSync(path.join(STATE_DIR, 'heartbeat-hetzner'), now.toISOString() + '\n');
   console.log(`${now.toISOString()} ${APPLY ? 'APPLY' : 'DRY RUN'} · hetzner · ${servers.length} servers (flag only — never stopped)`);
 
+  // Which servers are standbys comes from the registry. An unreadable registry is said, and every server is then
+  // judged as before (on CPU), so the pass still runs: the error is a louder line, never a quieter one.
+  let reg = null;
+  try { reg = loadRegistry(); } catch (e) { console.log(`  registry unreadable, every server judged on CPU: ${e.message}`); }
   const flags = [];
   for (const s of servers) {
     const labels = leaseLabels(s.labels);
+    const standbyFor = reg ? standbyOwner(rowForServer(reg, 'hetzner-cloud', { id: String(s.id), name: s.name })) : null;
     const running = s.status === 'running';
     let cpu = null;
     if (running && labels.role !== 'permanent') {
@@ -199,7 +208,7 @@ if (HETZNER) {
         cpu = meanCpuPct(m.metrics?.time_series?.cpu?.values, s.server_type?.cores);
       } catch (e) { console.log(`  metrics failed for ${s.name}: ${e.message}`); }
     }
-    const v = leaseVerdict({ labels, running, since: new Date(s.created), now, cpuPct: cpu });
+    const v = leaseVerdict({ labels, running, since: new Date(s.created), now, cpuPct: cpu, standbyFor });
     const f = {
       provider: 'hetzner', id: String(s.id), name: s.name, type: s.server_type?.name ?? '?',
       location: s.datacenter?.location?.name ?? null, status: s.status, eur_month: hetznerMonthlyEur(s),
@@ -214,6 +223,7 @@ if (HETZNER) {
     'Nothing was stopped: a stopped Hetzner server still bills; delete (after the data is safe) or label it.',
     'Lease it:      hcloud server add-label <name> lease-until=2026-10-31 && hcloud server add-label <name> owner=<issue>',
     'Keep it:       hcloud server add-label <name> role=permanent',
+    'Renew it:      hcloud server add-label --overwrite <name> lease-until=<date>, and the same date in infrastructure/machines.json (one PR)',
     'Board:         https://sourcelibrary.org/admin/work',
   ]);
   await pushBoard('infra-hetzner', flags, 150);

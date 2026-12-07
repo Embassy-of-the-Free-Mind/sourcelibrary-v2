@@ -1,0 +1,14 @@
+{
+  "question": "route",
+  "issue": 1821,
+  "stage": "ocr",
+  "languages": ["Latin"],
+  "about": "v3#1821 latin-flash3/print: the stored 3 Flash text, Opus correcting it (correct.mjs, the route #1753 pinned), Gemini 4 Hydrogen low reading the image fresh 4 pages a call (the live lane's read), and Hydrogen low correcting the stored text one page a call. Random draw, one interior page per book, seed 1548, looks at 90 and 175 books; scored at look 2 (175). Preregistration scripts/eval/latin-flash3-1821/PREREG.md (commit 5866d9f16). Judge: Opus through claude -p, blind, one output a call, the image attached.",
+  "baseline": "3flash>opus",
+  "arms": ["3flash", "3flash>opus", "agy-h4-low@4-read", "3flash>agy-h4-low"],
+  "batch": { "pages_per_call": 1, "tested": "the agy-h4-low@4-read arm reads 4 pages a call as the live lane does (#1548 measured it at 4 a call); the judge reads one output a call" },
+  "noise_floor": { "repeat_kind": "repeat", "from": null },
+  "feeds": "route",
+  "router_evidence": ["latin-flash3"],
+  "waive": {}
+}

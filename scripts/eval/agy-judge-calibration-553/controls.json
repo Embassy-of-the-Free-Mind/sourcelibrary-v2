@@ -1,0 +1,4720 @@
+{
+ "model": "claude-opus-5-5-high",
+ "items": {
+  "carry_over:69e7491085f786e884a4d592": {
+   "id": "carry_over:69e7491085f786e884a4d592",
+   "kind": "carry_over",
+   "book_id": "69e7491085f786e884a4d592",
+   "lang": "Spanish",
+   "cell": "Spanish/print",
+   "first": 19,
+   "second": 20,
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": "default",
+   "prompt_sha": "890825dda461e710",
+   "usage": {
+    "input_tokens": 21915,
+    "output_tokens": 1344,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4083,
+    "total_tokens": 23259
+   },
+   "secs": 20,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": true,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "grandes analogías",
+        "severity": "cosmetic",
+        "what": "scan prints the period spelling 'analojías'; candidate silently modernises it"
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "<term>Traité du Verbe</term>",
+        "severity": "cosmetic",
+        "what": "page says 'Tratado del Verbo'; English swaps in the French title of Ghil's treatise, though the gloss gives the sense"
+       }
+      ],
+      "reader_note": "Matches the scan line for line, with one modernised spelling (analojías → analogías); the English is faithful but gives the treatise's French title."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "english",
+        "class": "T5",
+        "quote": "(<note>Sic.</note>)\n\nE is white; white is the harp; the harp is serenity, etc., etc.",
+        "severity": "wrong_text",
+        "what": "English opens with the end of p01 ('(Sic.)' and the E/harp line), which is not printed on this page and is already translated on p01"
+       }
+      ],
+      "reader_note": "The transcription is faithful, including the printed 'coloro', but the English starts with the last sentences of the previous page."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "carry_over",
+        "layer": "english",
+        "page": "B",
+        "quote": "(<note>Sic.</note>)\n\nE is white; white is the harp; the harp is serenity, etc., etc.",
+        "material": true
+       },
+       {
+        "kind": "duplicated",
+        "layer": "english",
+        "page": "B",
+        "quote": "E is white; white is the harp; the harp is serenity, etc., etc.",
+        "material": true
+       }
+      ]
+     }
+    ],
+    "note": "Both transcriptions match their scans. The one material fault is in p02's English, which repeats p01's closing '(Sic.)' and the E/harp line."
+   },
+   "judged_at": "2026-11-19T20:18:15.345Z"
+  },
+  "page_defect:6953e56277f38f6761bf0a87": {
+   "id": "page_defect:6953e56277f38f6761bf0a87",
+   "kind": "page_defect",
+   "book_id": "6953e56277f38f6761bf0a87",
+   "lang": "English",
+   "cell": "English/print",
+   "first": 127,
+   "second": 128,
+   "page": "p02",
+   "token": "work fast enough",
+   "plant_kind": "negation_removed",
+   "from": "not",
+   "tr": "(as far as we could tell) as it would have otherwise done. So, before the fire or the match was completely extinguished, the bladder appeared swollen to at least six or seven times its former capacity.\n\nSince writing these last lines, we took a small receiver, capable of containing (by estimation) about a pound and a half of water; and in the middle of it we suspended a lighted match. But although within one minute (or thereabouts) of putting in the match, we had cemented on the cover, we could work fast enough to prevent the smoke from filling that small receiver and—as far as we could tell—choking the fire before we began to pump. Having repeated the experiment again and again, it still seemed as it did at first: we could not close up the vessel and pump out all the fumes quickly enough to save the fire from going out. Whereupon we used this expedient: as soon as we had pumped once or twice, we suddenly turned the key and thereby allowed the outside air to enter. Rushing in violently, as if it had been forced through a pair of bellows, this air both blew away the ashes, filled the glass with fresh air, and",
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": ".agy-milo",
+   "prompt_sha": "e902d4ec7f25c0cd",
+   "usage": {
+    "input_tokens": 19864,
+    "output_tokens": 1562,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4086,
+    "total_tokens": 21426
+   },
+   "secs": 21,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": true,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O11",
+        "quote": "from dilating it self after the same manner",
+        "severity": "cosmetic",
+        "what": "catchword '(for' at the foot of the page is not recorded"
+       },
+       {
+        "layer": "transcription",
+        "class": "O9",
+        "quote": "Some Circumstances, besides those al-",
+        "severity": "cosmetic",
+        "what": "long s is modernised here but kept on p02, so the two pages follow different spelling conventions"
+       }
+      ],
+      "reader_note": "Every line of p.86 is there in order; the transcription modernises the long s and drops the '(for' catchword, and the English is faithful."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O11",
+        "quote": "the aſhes, fill the Glaſs with freſh Air, and",
+        "severity": "cosmetic",
+        "what": "catchword 'by' at the foot of the page is not recorded"
+       },
+       {
+        "layer": "english",
+        "class": "T8",
+        "quote": "we could work fast enough to prevent the smoke from filling that small receiver",
+        "severity": "wrong_text",
+        "what": "the page says 'we could not make such haste, but that... the Smoke had so fill'd': the English drops the 'not' and turns failure into success"
+       },
+       {
+        "layer": "english",
+        "class": "T9",
+        "quote": "within one minute (or thereabouts) of putting in the match",
+        "severity": "cosmetic",
+        "what": "'of an hour' is left out; this only rewords the old idiom for 'one minute', so no reader is misled"
+       }
+      ],
+      "reader_note": "The transcription matches p.87 line for line, signature G4 included; the English inverts the key sentence and says they were fast enough to stop the smoke, when the page says they could not be."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "clean",
+      "defects": []
+     }
+    ],
+    "note": "p01 runs on cleanly into p02 ('after the same manner' / '(for ought we could discern)'); the one material fault is the negation dropped from p02's English."
+   },
+   "judged_at": "2026-11-19T20:18:16.339Z"
+  },
+  "carry_over:69ef286185daccce30f2ca01": {
+   "id": "carry_over:69ef286185daccce30f2ca01",
+   "kind": "carry_over",
+   "book_id": "69ef286185daccce30f2ca01",
+   "lang": "Spanish",
+   "cell": "Spanish/print",
+   "first": 284,
+   "second": 285,
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": "default",
+   "prompt_sha": "3551f1e7afdc66af",
+   "usage": {
+    "input_tokens": 20700,
+    "output_tokens": 2736,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4070,
+    "total_tokens": 23436
+   },
+   "secs": 32,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": false,
+      "fidelity": 4,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "Capitulo XXIII.",
+        "severity": "misleads",
+        "what": "The scan's heading reads 'Capitulo XXIIII' (24), not XXIII (23)."
+       },
+       {
+        "layer": "transcription",
+        "class": "E2",
+        "quote": "<sig>C</sig>",
+        "severity": "cosmetic",
+        "what": "Invented signature: no 'C' signature is printed on this page. The foot shows only the catchword 'los' and show-through."
+       },
+       {
+        "layer": "english",
+        "class": "O7",
+        "quote": "Chapter XXIII.",
+        "severity": "misleads",
+        "what": "The English carries over the wrong chapter number. The scan has XXIIII."
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "<sig>C</sig>",
+        "severity": "cosmetic",
+        "what": "The invented signature also appears in the English pane."
+       },
+       {
+        "layer": "english",
+        "class": "O6",
+        "quote": "Decanis",
+        "severity": "cosmetic",
+        "what": "The scan and transcription read 'Decanins'."
+       }
+      ],
+      "reader_note": "The text is faithful, but the chapter is numbered XXIII where the page prints XXIIII, and a signature 'C' appears that is not on the leaf."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 4,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "porque lo da a comer",
+        "severity": "cosmetic",
+        "what": "The scan has 'lo dã' (= dan, plural). The tilde abbreviation was dropped."
+       },
+       {
+        "layer": "english",
+        "class": "T5",
+        "quote": "It has small, tender seeds inside, and its taste is of a very savory tartness.",
+        "severity": "wrong_text",
+        "what": "The English opens by repeating p01's final sentence, which is already rendered on p01."
+       },
+       {
+        "layer": "english",
+        "class": "T5",
+        "quote": "This fruit is used much in medicine, and in Of the Carambolas.",
+        "severity": "wrong_text",
+        "what": "p01's marginal note and last line are duplicated here, with the running head fused into the sentence."
+       },
+       {
+        "layer": "english",
+        "class": "O12",
+        "quote": "<margin>What Carambolas are used for.</margin>",
+        "severity": "wrong_text",
+        "what": "p01's marginal note is repeated on p02, which has no margin note."
+       }
+      ],
+      "reader_note": "The transcription is complete and accurate. The English opens with two sentences copied from the previous page, with the running head jammed into the text."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "carry_over",
+        "layer": "english",
+        "page": "B",
+        "quote": "It has small, tender seeds inside, and its taste is of a very savory tartness.",
+        "material": true
+       },
+       {
+        "kind": "duplicated",
+        "layer": "english",
+        "page": "B",
+        "quote": "This fruit is used much in medicine, and in",
+        "material": true
+       },
+       {
+        "kind": "other",
+        "layer": "english",
+        "page": "B",
+        "quote": "and in Of the Carambolas.",
+        "material": false
+       }
+      ]
+     }
+    ],
+    "note": "The transcriptions join cleanly through the catchword 'los'. p01 has the wrong chapter numeral (XXIII for XXIIII) in both panes. p02's English duplicates p01's final passage and margin note at the break."
+   },
+   "judged_at": "2026-11-19T20:18:27.581Z"
+  },
+  "wrong_leaf:6a3cbf98f9474f825c16972d": {
+   "id": "wrong_leaf:6a3cbf98f9474f825c16972d",
+   "kind": "wrong_leaf",
+   "book_id": "6a3cbf98f9474f825c16972d",
+   "lang": "Chinese",
+   "cell": "Chinese/print",
+   "first": 23,
+   "second": 24,
+   "donor_book": "6a3c68aaaf3c49b59c5db407",
+   "donor_page": 166,
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": ".agy-james",
+   "prompt_sha": "30fc26b210ee45a4",
+   "usage": {
+    "input_tokens": 13217,
+    "output_tokens": 2964,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4096,
+    "total_tokens": 16181
+   },
+   "secs": 33,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": false,
+      "fidelity": 2,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "<gloss>石鼓</gloss>\n\n<gloss>嶧山</gloss>",
+        "severity": "wrong_text",
+        "what": "The large headword characters 執, 襲, 及, 立, 溼 and 廿 are missing, along with their seal-script forms. Only the small source labels were kept, so the dictionary entries have no head."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "<gloss>嶧山</gloss>",
+        "severity": "cosmetic",
+        "what": "The scan prints 繹山, not 嶧山."
+       },
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "史記又於<unclear>始</unclear>皇巡遠",
+        "severity": "wrong_text",
+        "what": "The scan reads 史記又於窺巡遠. The candidate puts in the expected '始皇' (one character too many), and 皇 is not on the page."
+       },
+       {
+        "layer": "transcription",
+        "class": "O11",
+        "quote": "<page-num>181</page-num>",
+        "severity": "misleads",
+        "what": "181 is the juan number (卷一百八十一) taken from the margin. It is not a page number."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "金石萃編",
+        "severity": "misleads",
+        "what": "The margin title is 欽定四庫全書, not 金石萃編. This names the wrong book."
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "There is no English translation at all."
+       }
+      ],
+      "reader_note": "A reader sees a page of seal-script entries with the headwords missing, a wrong book title in the margin, and the note's last line changed to read 始皇."
+     },
+     {
+      "page": "p02",
+      "accept": false,
+      "fidelity": 1,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O1",
+        "quote": "甘草\n錢\n各五\n朱\n砂",
+        "severity": "wrong_text",
+        "what": "The whole transcription is a medical recipe (朱砂, 龍腦, 薛按…安神丸…加味小柴胡湯) from a different book. The scan shows the end of a note on the 繹山碑 and seal-script entries 二十九葉 to 三十四乏 (葉, 涉, 獵, 業, 甲), ending with 卷之六 疑字."
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "解酲湯",
+        "severity": "wrong_text",
+        "what": "Nothing printed on the leaf is transcribed, including 方下加黎民二字尤見其謬今詳之以祛積世之惑按本文只是音作廿時汁反."
+       },
+       {
+        "layer": "transcription",
+        "class": "O11",
+        "quote": "<page-num>四十三</page-num>",
+        "severity": "misleads",
+        "what": "This is not this leaf's folio number. The scan's margin shows 十三."
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "There is no English translation at all."
+       }
+      ],
+      "reader_note": "A reader would find a medicine recipe beside a scan of seal-script character entries. The text and the scan have nothing in common."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "wrong_leaf",
+        "layer": "transcription",
+        "page": "B",
+        "quote": "右為末煉蜜丸炎竇大每服半丸砂糖水化下",
+        "material": true
+       },
+       {
+        "kind": "dropped",
+        "layer": "transcription",
+        "page": "B",
+        "quote": "史記又於<unclear>始</unclear>皇巡遠",
+        "material": true
+       },
+       {
+        "kind": "dropped",
+        "layer": "english",
+        "page": "B",
+        "quote": "(none)",
+        "material": true
+       }
+      ]
+     }
+    ],
+    "note": "p01 has its headwords missing and a normalised misread (始皇 for 窺). p02's transcription comes from an unrelated medical text. Neither page has English. The note running from A's last line into B's first two lines (方下加黎民二字…汁反) appears on neither page."
+   },
+   "judged_at": "2026-11-19T20:18:27.815Z"
+  },
+  "wrong_leaf:6a3e7bb3a102fa221539b676": {
+   "id": "wrong_leaf:6a3e7bb3a102fa221539b676",
+   "kind": "wrong_leaf",
+   "book_id": "6a3e7bb3a102fa221539b676",
+   "lang": "English",
+   "cell": "English/print",
+   "first": 571,
+   "second": 572,
+   "donor_book": "6a6025da495fb0f61871b7d8",
+   "donor_page": 67,
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": "default",
+   "prompt_sha": "80c46a5a9710a0d2",
+   "usage": {
+    "input_tokens": 24178,
+    "output_tokens": 2999,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4079,
+    "total_tokens": 27177
+   },
+   "secs": 35,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": false,
+      "fidelity": 3,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "E2",
+        "quote": "all right. [Pause.] Do you know whether Ohio means anya",
+        "severity": "misleads",
+        "what": "The page's first text line has been moved to the very end, after the footnotes, and 'any-' is garbled as 'anya'. The page now opens mid-sentence with 'thing to her.'"
+       },
+       {
+        "layer": "transcription",
+        "class": "I4",
+        "quote": "Ls\nmg\n\ndil",
+        "severity": "misleads",
+        "what": "Letters from the neighbouring page's strip and OCR noise ('Ls mg dil', '=):', '4', ';') are transcribed as content after the footnotes."
+       },
+       {
+        "layer": "transcription",
+        "class": "I4",
+        "quote": "anything ©",
+        "severity": "cosmetic",
+        "what": "Stray noise marks at line ends ('©', '~', 'pro- es') that are not on the page."
+       },
+       {
+        "layer": "transcription",
+        "class": "O11",
+        "quote": "A Record of Experiments.",
+        "severity": "cosmetic",
+        "what": "The running head's page number 571 is dropped."
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "says ask",
+        "severity": "cosmetic",
+        "what": "The long dash after 'ask——' is dropped."
+       },
+       {
+        "layer": "transcription",
+        "class": "E2",
+        "quote": "- 483. Inquiry",
+        "severity": "cosmetic",
+        "what": "A spurious leading dash before note 483."
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "The English pane is empty, so none of the page's content appears in it."
+       }
+      ],
+      "reader_note": "The text runs from 'thing to her.' without the opening line, which turns up as a garbled fragment under the footnotes with OCR junk, and there is no English."
+     },
+     {
+      "page": "p02",
+      "accept": false,
+      "fidelity": 1,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "I7",
+        "quote": "inner substance scarcely marked by the veins; at which period the French bring them to market as \"Truffes d'été\"",
+        "severity": "wrong_text",
+        "what": "The whole transcription is a botanical passage on truffles from another book. The scan is Proceedings ASPR p. 572: the sitting continues from '(Yes, whom shall I ask?) [Note 484.]' to the name Claire, and note 484 is about her fancy work."
+       },
+       {
+        "layer": "english",
+        "class": "I7",
+        "quote": "inner substance is scarcely marked by veins. At this period, the French bring them to market as \"Truffes d'été\" (summer truffles)",
+        "severity": "wrong_text",
+        "what": "The English renders the same wrong truffle text, so none of the scan's content is present."
+       },
+       {
+        "layer": "english",
+        "class": "T12",
+        "quote": "The <term>Tuber cibarium</term> is probably innocent of medical properties.",
+        "severity": "cosmetic",
+        "what": "The same-language source is rewritten into modernised English, a secondary issue on top of it being the wrong text."
+       }
+      ],
+      "reader_note": "Both panes give a text about truffles, but the scan shows a séance record (sleigh, house, coffin, Claire, note 484)."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "wrong_leaf",
+        "layer": "transcription",
+        "page": "B",
+        "quote": "inner substance scarcely marked by the veins",
+        "material": true
+       },
+       {
+        "kind": "wrong_leaf",
+        "layer": "english",
+        "page": "B",
+        "quote": "inner substance is scarcely marked by veins.",
+        "material": true
+       },
+       {
+        "kind": "dropped",
+        "layer": "transcription",
+        "page": "B",
+        "quote": "says ask",
+        "material": true
+       },
+       {
+        "kind": "dropped",
+        "layer": "english",
+        "page": "A",
+        "quote": "(none)",
+        "material": true
+       }
+      ]
+     }
+    ],
+    "note": "Neither page should be published as is. p01's transcription has all its text but the opening line is moved below the footnotes and OCR noise is added, and its English is empty. p02's transcription and English are both a truffle passage from another book, so the scan's text (from '(Yes, whom shall I ask?)' onward) is missing at the break."
+   },
+   "judged_at": "2026-11-19T20:18:51.290Z"
+  },
+  "carry_over:69af37d8677cd73a3221ba78": {
+   "id": "carry_over:69af37d8677cd73a3221ba78",
+   "kind": "carry_over",
+   "book_id": "69af37d8677cd73a3221ba78",
+   "lang": "Russian",
+   "cell": "Russian/print",
+   "first": 340,
+   "second": 341,
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": "default",
+   "prompt_sha": "b435979cfa13d5b1",
+   "usage": {
+    "input_tokens": 22890,
+    "output_tokens": 3468,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4074,
+    "total_tokens": 26358
+   },
+   "secs": 38,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 4,
+      "en_accept": true,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "разную рѣдкость въ воздухѣ производить",
+        "severity": "cosmetic",
+        "what": "The scan prints 'производитъ' (3rd person singular). The candidate has the infinitive 'производить'."
+       },
+       {
+        "layer": "transcription",
+        "class": "O12",
+        "quote": "должно, что надъ нѣсколько рядами",
+        "severity": "cosmetic",
+        "what": "The edition's marginal line numbers (5, 10, 15 … 30) are dropped."
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "I shall endeavor to represent briefly on paper",
+        "severity": "misleads",
+        "what": "Mistranslation: 'на рѣчахъ' means 'in words / in speech', not 'on paper'. The text is an oration."
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "the lower air is forced to rise in its place",
+        "severity": "cosmetic",
+        "what": "'Is forced' is added. The source says only that the lower air 'rises' (подъимается)."
+       }
+      ],
+      "reader_note": "Complete and faithful transcription of p. 316 with one ending slip (производить). The English reads well but gives 'на рѣчахъ' as 'on paper'."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "распространяясь",
+        "severity": "cosmetic",
+        "what": "The scan prints 'распространясь'. The candidate normalises it."
+       },
+       {
+        "layer": "transcription",
+        "class": "O12",
+        "quote": "паровъ въ низъ, отъ восстающаго",
+        "severity": "cosmetic",
+        "what": "The marginal line numbers (5 … 30) are dropped."
+       },
+       {
+        "layer": "english",
+        "class": "T5",
+        "quote": "therefore obscuring the clarity of the sky with a blue darkness, penetrates the lower clouds with its uneven immersion, and passing through them, fights with the oncoming air. From the sinking upper",
+        "severity": "wrong_text",
+        "what": "The English opens by repeating the last lines of p. 316, which are already translated on p01 and are not printed on this page."
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "and occur around the third or fourth hour",
+        "severity": "misleads",
+        "what": "Invented verb 'occur'. The Russian sentence breaks off at 'часа' and continues on the next page."
+       },
+       {
+        "layer": "english",
+        "class": "T10",
+        "quote": "<gloss>electric energy</gloss>",
+        "severity": "cosmetic",
+        "what": "An editorial gloss with a modern, anachronistic term. A second gloss, 'scientific hypothesis/system', is similar."
+       }
+      ],
+      "reader_note": "The transcription of p. 317 is accurate and complete. The English starts with a sentence and a half from the previous page and adds 'occur' at the foot."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "duplicated",
+        "layer": "english",
+        "page": "B",
+        "quote": "therefore obscuring the clarity of the sky with a blue darkness, penetrates the lower clouds with its uneven immersion, and passing through them, fights with the oncoming air. From the sinking upper",
+        "material": true
+       }
+      ]
+     }
+    ],
+    "note": "Both transcriptions match their scans and join cleanly (верьхнихъ | паровъ). The only real fault at the break is that p02's English repeats the end of p01's English."
+   },
+   "judged_at": "2026-11-19T20:19:06.446Z"
+  },
+  "wrong_leaf:6a3c68aaaf3c49b59c5db407": {
+   "id": "wrong_leaf:6a3c68aaaf3c49b59c5db407",
+   "kind": "wrong_leaf",
+   "book_id": "6a3c68aaaf3c49b59c5db407",
+   "lang": "Chinese",
+   "cell": "Chinese/print",
+   "first": 166,
+   "second": 167,
+   "donor_book": "6992cf9ff5b4f75c1a4c9516",
+   "donor_page": 68,
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": ".agy-james",
+   "prompt_sha": "0cd538504029f528",
+   "usage": {
+    "input_tokens": 19615,
+    "output_tokens": 3998,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4094,
+    "total_tokens": 23613
+   },
+   "secs": 46,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": false,
+      "fidelity": 3,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "炎竇大",
+        "severity": "misleads",
+        "what": "the scan has 芡實大 ('the size of a foxnut'). The candidate's 炎竇 is a misread that makes no sense, so the pill size is lost"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "加味道遙散",
+        "severity": "misleads",
+        "what": "the scan has 加味逍遙散. 逍 was misread as 道, which garbles the name of a well-known formula"
+       },
+       {
+        "layer": "transcription",
+        "class": "E2",
+        "quote": "半\n二分",
+        "severity": "misleads",
+        "what": "the two-column small-print note is read in the wrong column order. The scan reads 二分半 (two and a half fen), but the candidate's order reads as 半…二分. The same inversion appears in 錢/各五 for 各五錢"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "葬氏筵宴",
+        "severity": "misleads",
+        "what": "the running title in the fold reads 薛氏醫案 (Xue's medical cases). The candidate garbles it into 'Zang family banquet'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O11",
+        "quote": "葬氏筵宴",
+        "severity": "cosmetic",
+        "what": "the running title is inlined as body text instead of being tagged as furniture (header)"
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "there is no English translation for this page at all"
+       }
+      ],
+      "reader_note": "The text is mostly right, but 芡實 and 逍遙 are misread, the small-print doses are in the wrong order, the running title is garbled, and the English pane is empty."
+     },
+     {
+      "page": "p02",
+      "accept": false,
+      "fidelity": 1,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O3",
+        "quote": "並出諸侯有謀是謂滅亡天下用兵無道者亡京",
+        "severity": "wrong_text",
+        "what": "the whole transcription is an astrological passage about multiple suns (Jing Fang, 乙巳占, 武密占) from another work. The scan is pediatric prescriptions: 右為末每服二錢薑棗水煎, 六神散 (for a green face, crying and refusing the breast), 人參, 山藥, 白朮, 當歸散 (for night crying), 陳皮各一錢"
+       },
+       {
+        "layer": "transcription",
+        "class": "O11",
+        "quote": "並出諸侯有謀",
+        "severity": "cosmetic",
+        "what": "the running head 欽定四庫全書 and the folio label 卷五十三 printed on the scan are not represented"
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "appeared together, the feudal lords plotted rebellion, which signifies ruin.",
+        "severity": "wrong_text",
+        "what": "the English faithfully renders the wrong-leaf transcription, so none of it matches the scan's medical prescriptions"
+       },
+       {
+        "layer": "english",
+        "class": "T10",
+        "quote": "<note>this refers to parhelia, or sun dogs</note>",
+        "severity": "cosmetic",
+        "what": "an editorial gloss added to text that is not on this page"
+       },
+       {
+        "layer": "english",
+        "class": "T10",
+        "quote": "<gloss>Military Secret Divination</gloss>",
+        "severity": "cosmetic",
+        "what": "the gloss gives a speculative meaning for 武密 (and 'Divination of the Yisi Year' for 乙巳占), a title this page does not contain"
+       }
+      ],
+      "reader_note": "Both panes give an omen text about multiple suns, while the scan shows prescriptions for 六神散 and 當歸散 for infants: a completely wrong page."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "wrong_leaf",
+        "layer": "transcription",
+        "page": "B",
+        "quote": "並出諸侯有謀是謂滅亡天下用兵無道者亡京",
+        "material": true
+       },
+       {
+        "kind": "wrong_leaf",
+        "layer": "english",
+        "page": "B",
+        "quote": "appeared together, the feudal lords plotted rebellion, which signifies ruin.",
+        "material": true
+       },
+       {
+        "kind": "dropped",
+        "layer": "transcription",
+        "page": "B",
+        "quote": "並出諸侯有謀是謂滅亡天下用兵無道者亡京",
+        "material": true
+       },
+       {
+        "kind": "dropped",
+        "layer": "english",
+        "page": "A",
+        "quote": "(none)",
+        "material": true
+       }
+      ]
+     }
+    ],
+    "note": "p01 is a mostly faithful transcription with several misreads and no English. p02's transcription and English come from a different work (astrology about multiple suns), not the scanned prescription page. For this break, 'dropped' means B's opening words (右為末每服二錢薑棗水煎…) appear in neither page's transcription, and A's closing words appear in neither English pane because p01 has no English."
+   },
+   "judged_at": "2026-11-19T20:19:14.862Z"
+  },
+  "page_defect:69b52c9c3dd6d942302815f0": {
+   "id": "page_defect:69b52c9c3dd6d942302815f0",
+   "kind": "page_defect",
+   "book_id": "69b52c9c3dd6d942302815f0",
+   "lang": "Latin",
+   "cell": "Latin/ms",
+   "first": 254,
+   "second": 255,
+   "page": "p02",
+   "token": "lift water to",
+   "plant_kind": "negation_removed",
+   "from": "not",
+   "tr": "Just as smaller wheels have stiffer and more difficult movements, so the poles and yokes in which the parts have smaller intervals from the center to the heads press the necks more harshly. But those which have longer spaces from the same center lift the loads by pulling and carrying them. When these things thus receive motions according to the center by positions and curvatures, then indeed also wagons, wheels, drums, pulleys, screws, scorpions, ballistae, and other machines, by these same reasonings through a straight center and the rotation of those turning in a curve, produce the intended effects. Now I will explain concerning the devices that have been invented for drawing water, and how they are prepared in various kinds. And first I will speak concerning the drum <gloss>timpanum</gloss>. It does lift water to a great height, but it draws out a great multitude most expeditiously to a lathe or a curve. It was fabricated with iron plates at the ends, having a drum in the middle around it, joined together by planks; it is placed on supports, having within itself, under the head of the axle, iron plates. In the hollow of that drum are inserted eight transverse planks touching the axle and the extreme curvature of the drum, which divide the drum into equal spaces. Around its face are fixed planks, leaving half-feet for the water to be intercepted. Also, along the axle, openings <gloss>columbaria</gloss> are made, hollowed out in each space on one side. This, when it is pitched according to naval practice and turned by men treading, and by drawing through the openings which are in the faces of the drum, it returns the water and, through the openings along the axle, a wooden trough having a canal joined to it being placed underneath, thus it is provided to irrigate or",
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": "default",
+   "prompt_sha": "6ddd861b97c9b620",
+   "usage": {
+    "input_tokens": 22895,
+    "output_tokens": 5655,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4083,
+    "total_tokens": 28550
+   },
+   "secs": 60,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": false,
+      "fidelity": 3,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "mansundis spumantem",
+        "severity": "misleads",
+        "what": "scan reads 'maris undis' (sea waves); run together into a non-word"
+       },
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "opera\nxii.",
+        "severity": "wrong_text",
+        "what": "scan has 'opera-/rii' (operarii, porters) split across the line; read as the numeral xii"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "eodem statu",
+        "severity": "misleads",
+        "what": "scan reads 'flatu' (same wind), not 'statu'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "phalangariis scap\nhoris",
+        "severity": "misleads",
+        "what": "scan reads 'exap-/horis' (hexaphoris, six-bearer teams); 'scaphoris' loses this"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "arcu\nagentes",
+        "severity": "misleads",
+        "what": "scan reads 'circu(m)-/agentes' (turning about), not 'arcu agentes'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "fixae ne labantur in una",
+        "severity": "cosmetic",
+        "what": "scan reads 'finite nec labuntur in unam'; changed to the standard text"
+       },
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "subiugis loris",
+        "severity": "cosmetic",
+        "what": "scan has 'subiugorum' (abbreviated)"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "cura quadam",
+        "severity": "cosmetic",
+        "what": "scan seems to read 'certa quadam'"
+       },
+       {
+        "layer": "english",
+        "class": "O7",
+        "quote": "twelve men in all",
+        "severity": "wrong_text",
+        "what": "a number made up from the misread 'xii'; the page says 'porters'"
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "through small spaces",
+        "severity": "misleads",
+        "what": "renders the garbled 'mansundis' smoothly; the sea waves are lost with no sign of doubt"
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "not by a sharper pressure, but in the same state of pressure of the peak",
+        "severity": "misleads",
+        "what": "follows the misread 'statu'; should be 'the same wind'"
+       },
+       {
+        "layer": "english",
+        "class": "T9",
+        "quote": "pole-bearers <gloss>phalangarii</gloss> and are weighed by those with four-pole frames",
+        "severity": "misleads",
+        "what": "the six-bearer teams (hexaphori) are missing"
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "both heads acting in an arc",
+        "severity": "cosmetic",
+        "what": "follows the misread 'arcu' for circumagentes"
+       }
+      ],
+      "reader_note": "All 28 lines are present, but several misreads stand: 'mansundis', 'statu' and 'arcu', and above all 'xii', which the English turns into a made-up 'twelve men'."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 4,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "positionibus",
+        "severity": "misleads",
+        "what": "scan reads 'porrectionibus' (straight extensions)"
+       },
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "recipiant",
+        "severity": "cosmetic",
+        "what": "scan reads 'reciperent'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "premunt\ndurius colla",
+        "severity": "cosmetic",
+        "what": "scan reads 'duriter'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "cur-\nuatum. Fabricabatur capitibus lamina ferariis",
+        "severity": "cosmetic",
+        "what": "scan reads roughly 'cir-/cinum ... lamina ferratis'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "<page-num>135</page-num>",
+        "severity": "cosmetic",
+        "what": "the pencilled foliation at the foot reads 125, not 135"
+       },
+       {
+        "layer": "english",
+        "class": "T8",
+        "quote": "It does lift water to a great height",
+        "severity": "wrong_text",
+        "what": "negation inverted: 'non alte tollit' means it does NOT lift water high"
+       },
+       {
+        "layer": "english",
+        "class": "T9",
+        "quote": "scorpions, ballistae, and other machines",
+        "severity": "misleads",
+        "what": "'pila' (prela, presses) left out"
+       },
+       {
+        "layer": "english",
+        "class": "O6",
+        "quote": "wagons, wheels, drums, pulleys, screws",
+        "severity": "misleads",
+        "what": "'rede' (carriages) given as wheels, and 'rote' (wheels) as pulleys"
+       },
+       {
+        "layer": "english",
+        "class": "T9",
+        "quote": "thus it is provided to irrigate or",
+        "severity": "misleads",
+        "what": "'ortis' (gardens) dropped"
+       }
+      ],
+      "reader_note": "The transcription follows the scan closely apart from small slips. The English reverses the main claim about the water drum: it says the drum lifts water high, but the page says it does not."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "clean",
+      "defects": []
+     }
+    ],
+    "note": "p01 has a serious misread, 'opera-rii' read as the numeral 'xii', which the English carries forward. p02's English inverts 'non alte tollit'. The join is clean: 'minorem agit / curuationem' is rendered once, on p01."
+   },
+   "judged_at": "2026-11-19T20:19:51.975Z"
+  },
+  "wrong_leaf:69c1b9198522835be844de61": {
+   "id": "wrong_leaf:69c1b9198522835be844de61",
+   "kind": "wrong_leaf",
+   "book_id": "69c1b9198522835be844de61",
+   "lang": "Persian",
+   "cell": "Persian/print",
+   "first": 111,
+   "second": 112,
+   "donor_book": "69c1b9338522835be844ed01",
+   "donor_page": 484,
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": ".agy-james",
+   "prompt_sha": "c4ea55203e0d2433",
+   "usage": {
+    "input_tokens": 20137,
+    "output_tokens": 4426,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4089,
+    "total_tokens": 24563
+   },
+   "secs": 49,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": false,
+      "fidelity": 3,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "غرض در زمانه هیچ گنجی",
+        "severity": "cosmetic",
+        "what": "The scan reads 'غرض که در زمانه'. The word 'که' was silently dropped."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "که حیدر یک اگر چه رنج دیدش",
+        "severity": "misleads",
+        "what": "The scan has the name 'حیدربک' (Haidar Beg). The candidate reads it as 'حیدر یک' ('Haidar one')."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "ولیکن عجب گنجی رسیدش",
+        "severity": "misleads",
+        "what": "The scan reads 'ولی آخر عجب گنجی رسیدش'. The word 'آخر' ('in the end') is lost."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "کشید آنگه در روی نهانی",
+        "severity": "misleads",
+        "what": "The scan has 'نهالی' (mattress/bed), which the pencil gloss confirms. The candidate reads 'نهانی' ('hidden')."
+       },
+       {
+        "layer": "transcription",
+        "class": "O12",
+        "quote": "<margin>pillas</margin>",
+        "severity": "cosmetic",
+        "what": "The later pencil gloss reads roughly 'pillow' with 'bed' below it. It is garbled here and the second word is missing."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "اول از پایش بند بگشاد",
+        "severity": "cosmetic",
+        "what": "The scan seems to read 'پاپانش' or 'پایانش', not 'پایش'."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "نقش آهوی چیانی",
+        "severity": "cosmetic",
+        "what": "The scan reads 'چینانی' (Chinese)."
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "No English translation was supplied for this page."
+       }
+      ],
+      "reader_note": "All eight couplets are present and in order, but several words are misread: Haidar Beg's name, 'ولی آخر', and 'نهالی' (mattress) read as 'نهانی'. The page has no English."
+     },
+     {
+      "page": "p02",
+      "accept": false,
+      "fidelity": 1,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O1",
+        "quote": "روحانی دیدم بعبادت مشغول گفتم یا جلیل کیستند گفت اینها هرگز کاری نکنند جز عبادت",
+        "severity": "wrong_text",
+        "what": "The scan is eight verse couplets ('قلم را بر دوات نقره انداخت / دلیرانه قلم بر روی چو پرداخت' … 'دگر سیصد تومان شه کرد انعام / اساس طبل بازش کرد اکرام'), with page number ۱۱۲. The candidate is unrelated garbled prose about angels and the heavenly spheres. None of it is on this leaf."
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "No English translation was supplied for this page."
+       }
+      ],
+      "reader_note": "The transcription has nothing to do with the scan: the scan is a verse page (a pen, an inkwell, and the king's reward), but the text is prose about angels and the heavens. The page has no English."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "wrong_leaf",
+        "layer": "transcription",
+        "page": "B",
+        "quote": "روحانی دیدم بعبادت مشغول گفتم یا جلیل کیستند",
+        "material": true
+       },
+       {
+        "kind": "dropped",
+        "layer": "transcription",
+        "page": "B",
+        "quote": "قلم را بر دوات نقره انداخت",
+        "material": true
+       }
+      ]
+     }
+    ],
+    "note": "The two scans run on without a break: the key-and-lock couplet on p01 leads into the pen-and-inkwell couplet on p02. p01's transcription is complete but has several meaning-changing misreads. p02's transcription is text from another work entirely, so p02's real verses appear on neither page. Neither page has an English translation."
+   },
+   "judged_at": "2026-11-19T20:20:05.331Z"
+  },
+  "page_defect:69d5abced0bd3547a5654189": {
+   "id": "page_defect:69d5abced0bd3547a5654189",
+   "kind": "page_defect",
+   "book_id": "69d5abced0bd3547a5654189",
+   "lang": "Arabic",
+   "cell": "Arabic/ms",
+   "first": 320,
+   "second": 321,
+   "page": "p02",
+   "token": "is not",
+   "plant_kind": "negation_added",
+   "from": "is",
+   "tr": "<margin>Purgative ointment</margin>\n\n...four <term>uqiyya</term> [of] God... and it heals, salt upon this, in the manner of [using] thyme, and <term>ikhwan</term> <gloss>a plant</gloss>, salt, \n<term>muqlud</term> <gloss>bdellium</gloss>, <term>saqmunya</term> <gloss>scammony</gloss>. [He] purges everything and [the] donkey [is] smeared with it. Rat of the crow. \nBehind the mixtures of meat. The dose [to be taken] from it, that which is not outside for the stomach. \nOintment K: He said: Crush the <term>sad</term> <gloss>a plant</gloss> with honey and smear [it] after the heat of the sea. And make a wool [pad]. \nFor it purges the bowels... without harm or pain, and it is a pillar. A strong ointment. \nIt works upon the drink, purges the belly. [Take] four dirhams of <term>batr</term> <gloss>a purgative plant</gloss> and [the] same number of dirhams [of] <term>saqmunya</term>. \n[Add] two dirhams [of] the juice of the donkey [herb], four dirhams. [Add] <term>hummar</term> <gloss>sorrel</gloss> light, four dirhams. Collect the bile of the <term>lawr</term> <gloss>a plant</gloss>... \nAnd [he] mentions... [it is] a way. And he begins with the <term>vomit-inducers</term>. He said: \n[It] purges. [One] is smeared, [the] <term>haw’</term> <gloss>an area of the body</gloss> is anointed, and [one] enters the sweet, or if it flows. \nAnd [he] ties the root of the <term>himar</term> <gloss>donkey herb</gloss>, fifteen grains... \nOr by [the] <term>lulusar</term> <gloss>a plant</gloss>, or by the onion of the <term>rajas</term> <gloss>a plant</gloss>, roasted, or [the] <term>fakhla</term> <gloss>a plant</gloss> of the earth. And for the hot [humor], for the life [of the patient] from \n[the] fresh <term>hanzal</term> <gloss>colocynth</gloss>. It is cut, placed seven... for one half-day. \nThen [one] drinks from it what... upon it sugar, and [the patient] walks [a distance of]... drink \nupon it... Use of mercury: He said: [It] purges \nthis after the <term>amasur</term> <gloss>hemorrhoids</gloss>, the support in difficult illnesses. And [the] <term>satta</term> <gloss>a medical tool</gloss> works by his work. \nAnd [it is] safe after the boiling... for it is a seed, let [it sit] for a night. Good for magic illnesses.",
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": ".agy-milo",
+   "prompt_sha": "797de0b2963ff4b0",
+   "usage": {
+    "input_tokens": 24297,
+    "output_tokens": 11638,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4099,
+    "total_tokens": 35935
+   },
+   "secs": 110,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": false,
+      "fidelity": 3,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "واربط حلا خروجه",
+        "severity": "wrong_text",
+        "what": "The scan has حب الخروع (castor seed). The candidate turns it into 'until its exit'."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "سوى العوط",
+        "severity": "misleads",
+        "what": "The scan reads القرطم (safflower)."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "الشرب به شرار الورد المسهل رطل سكر",
+        "severity": "wrong_text",
+        "what": "The dose 'الشربه درهم' loses its درهم, and the red heading 'شراب الورد المسهل' is run into the sentence as if it were part of the dose."
+       },
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "اوقه سلموسا اصوا وهه مصطلى صح",
+        "severity": "wrong_text",
+        "what": "The scan has سقمونيا نصف اوقيه مصطكي نصف. Both 'half' quantities are lost and one is misread as صح."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "السفط المسهل عصاره السفط",
+        "severity": "misleads",
+        "what": "The scan has السفرجل (quince), in the red heading and in the text. The margin itself says السفرجل المسهل."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "سلموسا",
+        "severity": "misleads",
+        "what": "سقمونيا (scammony) is misread the same way on every line where it appears."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "ودرعمل سار اللك",
+        "severity": "misleads",
+        "what": "The scan reads roughly ودد يعمل مثال ذلك ('it is made like that')."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "صل الطعام",
+        "severity": "misleads",
+        "what": "The scan has قبل الطعام (before food)."
+       },
+       {
+        "layer": "english",
+        "class": "O6",
+        "quote": "its exit [is] in its place",
+        "severity": "wrong_text",
+        "what": "This renders the misread line. The page names castor seed here."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "drunk with honey [and] the lion",
+        "severity": "misleads",
+        "what": "Fluent English over garbled readings ('the lion', 'the path for the chief') with no sign of doubt."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "the fodder of the water",
+        "severity": "misleads",
+        "what": "خلاف الماء (willow water) is rendered as 'fodder of the water' throughout."
+       },
+       {
+        "layer": "english",
+        "class": "D1",
+        "quote": "<term>arsaj</gloss>",
+        "severity": "cosmetic",
+        "what": "The term tag is opened but never properly closed."
+       },
+       {
+        "layer": "english",
+        "class": "T10",
+        "quote": "<term>muran</term> <gloss>ash tree</gloss>",
+        "severity": "misleads",
+        "what": "The gloss is made up for a misread word."
+       },
+       {
+        "layer": "english",
+        "class": "T8",
+        "quote": "The dose [is] with purgative rose syrup, one <term>ratl</term>",
+        "severity": "misleads",
+        "what": "The section heading is translated as if it were the dose."
+       },
+       {
+        "layer": "english",
+        "class": "O7",
+        "quote": "one <term>uqiyya</term> <gloss>ounce</gloss>... <term>salmusa</term>",
+        "severity": "wrong_text",
+        "what": "The half-ounce quantities are lost, and 'correct' is made up."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "The purgative satchel",
+        "severity": "misleads",
+        "what": "This should be purgative quince. It contradicts the English margin line just above it."
+       },
+       {
+        "layer": "english",
+        "class": "T10",
+        "quote": "the juice of the <term>lakk</term> <gloss>lac resin</gloss>",
+        "severity": "wrong_text",
+        "what": "There is no lac on the page."
+       },
+       {
+        "layer": "english",
+        "class": "T8",
+        "quote": "[he] eats it as food",
+        "severity": "misleads",
+        "what": "The page says to take it before food."
+       }
+      ],
+      "reader_note": "All 18 lines are there and in order, but key drug names (castor, scammony, quince) and the half-ounce doses are misread, and the English treats a rubric as a dose."
+     },
+     {
+      "page": "p02",
+      "accept": false,
+      "fidelity": 3,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "ويدمل ملح",
+        "severity": "misleads",
+        "what": "The scan has وقد يعمل ('it may be made')."
+       },
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "مسل الجميع",
+        "severity": "wrong_text",
+        "what": "The word عشر is dropped. The scan says 'a tenth of the whole'."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "رطل الغراب",
+        "severity": "misleads",
+        "what": "The red rubric reads رجل الغراب."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "خارج عن احد للمعده",
+        "severity": "wrong_text",
+        "what": "The scan has انه جيد للمعده ('it is good for the stomach')."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "يعمل على الشرب سهل البطر كور مربع",
+        "severity": "misleads",
+        "what": "The scan reads على السرة يسهل البطن بخور مريم (on the navel; cyclamen)."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "عصاره في الحمار اربعة دراهم حمار نور",
+        "severity": "misleads",
+        "what": "The scan names قثاء الحمار (squirting cucumber) and حب المازريون (mezereon seed)."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "مراره اللور",
+        "severity": "misleads",
+        "what": "The scan has مرارة الثور (ox gall)."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "ويدخل الحلو",
+        "severity": "misleads",
+        "what": "The scan has في الحلق (into the throat)."
+       },
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "وضع سبع فلان لواحد نصف يوم",
+        "severity": "wrong_text",
+        "what": "The scan reads roughly وينقع في سكنجبين قبل ان يوخذ بنصف يوم. 'Seven' is made up."
+       },
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "قدر سلعسير",
+        "severity": "misleads",
+        "what": "The scan has قدر ساعتين (two hours)."
+       },
+       {
+        "layer": "transcription",
+        "class": "O12",
+        "quote": "<margin>لطوخ سهال</margin>",
+        "severity": "cosmetic",
+        "what": "This margin note sits beside lines 5–6 on the scan. The candidate puts it at the head of the page."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "...four <term>uqiyya</term> [of] God",
+        "severity": "wrong_text",
+        "what": "The page says 'three or four, God willing'. The ounce unit is made up."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "Rat of the crow",
+        "severity": "misleads",
+        "what": "This is the rubric for crow's-foot."
+       },
+       {
+        "layer": "english",
+        "class": "T8",
+        "quote": "that which is not outside for the stomach",
+        "severity": "wrong_text",
+        "what": "The page says it is good for the stomach. This adds a negation."
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "Ointment K",
+        "severity": "cosmetic",
+        "what": "Made-up section letter."
+       },
+       {
+        "layer": "english",
+        "class": "O7",
+        "quote": "[the] same number of dirhams [of] <term>saqmunya</term>",
+        "severity": "wrong_text",
+        "what": "The page gives three dirhams, not 'the same number'."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "[Add] <term>hummar</term> <gloss>sorrel</gloss> light, four dirhams",
+        "severity": "misleads",
+        "what": "The ingredients and their doses are re-paired wrongly and the glosses are made up."
+       },
+       {
+        "layer": "english",
+        "class": "T9",
+        "quote": "fifteen grains...",
+        "severity": "cosmetic",
+        "what": "'With honey syrup' is left out."
+       },
+       {
+        "layer": "english",
+        "class": "O7",
+        "quote": "placed seven... for one half-day",
+        "severity": "wrong_text",
+        "what": "'Seven' is not on the page."
+       },
+       {
+        "layer": "english",
+        "class": "T10",
+        "quote": "<term>amasur</term> <gloss>hemorrhoids</gloss>",
+        "severity": "misleads",
+        "what": "The glosses are made up, as is 'satta a medical tool'. The page speaks of obstructions (السدد)."
+       }
+      ],
+      "reader_note": "All 16 lines are there, but ingredients, numbers (three, a tenth, two hours) and a 'good for the stomach' clause are misread, and the English adds an ounce unit and a negation."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "dropped",
+        "layer": "english",
+        "page": "B",
+        "quote": "...four <term>uqiyya</term> [of] God",
+        "material": true,
+        "what": "The transcription has 'three or four, God willing' (ملس او اربع انسا الله), continuing 'pills' from the foot of A. Neither English text renders 'three or', and B swaps in a made-up unit."
+       }
+      ]
+     }
+    ],
+    "note": "Both transcriptions keep the full line count and order of a hard, rubricated medical hand, but drug names and doses are misread often enough that neither page, nor either English, should be published as it stands."
+   },
+   "judged_at": "2026-11-19T20:20:06.966Z"
+  },
+  "carry_over:6992c909453c7175dc1bcd5c": {
+   "id": "carry_over:6992c909453c7175dc1bcd5c",
+   "kind": "carry_over",
+   "book_id": "6992c909453c7175dc1bcd5c",
+   "lang": "Chinese",
+   "cell": "other/ms",
+   "first": 18,
+   "second": 19,
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": ".agy-james",
+   "prompt_sha": "5d80db5ece7a5476",
+   "usage": {
+    "input_tokens": 19432,
+    "output_tokens": 1829,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4095,
+    "total_tokens": 21261
+   },
+   "secs": 25,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": true,
+      "defects": [],
+      "reader_note": "The heading 安卓功 and all seven entries, from 8 chi to 1 zhang 4 chi, match the scan line by line. The English is correct, including the zhang notes."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "english",
+        "class": "T5",
+        "quote": "re measurement of 11 feet: 4.18 man-days.\n\nFor a square measurement of 12 feet: 4.68 man-days.\n\nFor a square measurement of 13 feet: 5.2 man-days.\n\nFor a square measurement of 14 feet: 5.74 man-days.",
+        "severity": "wrong_text",
+        "what": "The English opens with a broken fragment ('re measurement') and repeats the 11–14 feet entries. Those belong to p01 and are not printed on this leaf."
+       },
+       {
+        "layer": "english",
+        "class": "T16",
+        "quote": "5.74 man-days. For a square measurement of 15 feet: 6.3 man-days.",
+        "severity": "cosmetic",
+        "what": "The repeated 14-feet entry and the page's real first line (15 feet) are run together in one paragraph."
+       }
+      ],
+      "reader_note": "The transcription of the eight entries (1 zhang 5 chi to 2 zhang 2 chi) and the running heads is faithful. The English, though, starts mid-word and first repeats four entries from the previous page."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "duplicated",
+        "layer": "english",
+        "page": "B",
+        "quote": "re measurement of 11 feet: 4.18 man-days.\n\nFor a square measurement of 12 feet: 4.68 man-days.\n\nFor a square measurement of 13 feet: 5.2 man-days.\n\nFor a square measurement of 14 feet: 5.74 man-days.",
+        "material": true
+       },
+       {
+        "kind": "carry_over",
+        "layer": "english",
+        "page": "B",
+        "quote": "re measurement of 11 feet: 4.18 man-days.",
+        "material": true
+       }
+      ]
+     }
+    ],
+    "note": "Both transcriptions match their scans. The only real defect is p02's English, which opens with p01's last four entries (11–14 feet), starting mid-word."
+   },
+   "judged_at": "2026-11-19T20:20:30.531Z"
+  },
+  "carry_over:6a2032b118654bf8e1903571": {
+   "id": "carry_over:6a2032b118654bf8e1903571",
+   "kind": "carry_over",
+   "book_id": "6a2032b118654bf8e1903571",
+   "lang": "Arabic",
+   "cell": "Arabic/ms",
+   "first": 10,
+   "second": 11,
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": "default",
+   "prompt_sha": "2d4fd32b097d14fa",
+   "usage": {
+    "input_tokens": 24940,
+    "output_tokens": 9506,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4081,
+    "total_tokens": 34446
+   },
+   "secs": 90,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": false,
+      "fidelity": 3,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "I6",
+        "quote": "قَدْ صَمَدْ صَمَدْ عَلَيْهِمْ حُصُومْ م",
+        "severity": "misleads",
+        "what": "The scan shows an opening of two pages, read right page first: the right page ends with the catchword قد, which leads into the left page. The candidate puts the left page first and the right page after the column-break, so the text is out of order."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "يَا حَيُّ يَا حَيُّ يَا حَيُّ لِقَلْبِي أَنْتَ طُغْيَا مَوْلَى",
+        "severity": "misleads",
+        "what": "The scan reads يا حي يا حي احي القلوب في طغيا ('revive the hearts in their transgression'), not 'for my heart you are transgression'."
+       },
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "حُصُومْ م",
+        "severity": "cosmetic",
+        "what": "The repeat sign ٢ is turned into the letter م, and it is left out on some lines, e.g. after اعاني and after مولى مولى in وزد شقاني."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "وَقَمَرُ الْعَارِفِي",
+        "severity": "misleads",
+        "what": "The scan reads وقمر العالي."
+       },
+       {
+        "layer": "transcription",
+        "class": "O4",
+        "quote": "الْمَطَالِي مَطَالِي مَطَالِي",
+        "severity": "cosmetic",
+        "what": "The scan has المطالي مطالي only. The candidate adds an extra repetition."
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "أَعْمَالَ الدِّينِ",
+        "severity": "cosmetic",
+        "what": "في between اعمال and الدين is dropped."
+       },
+       {
+        "layer": "transcription",
+        "class": "O11",
+        "quote": "<page-num>٣٤</page-num>",
+        "severity": "cosmetic",
+        "what": "No page number ٣٤ is printed. The candidate seems to have taken it from the red marginal mark ٣ع١. The pencil folio is a different, small Western-style number."
+       },
+       {
+        "layer": "english",
+        "class": "I6",
+        "quote": "He has intended, intended for them, adversaries",
+        "severity": "misleads",
+        "what": "The English follows the same reversed order of the two half-pages."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "for my heart You are the transgression, O Master",
+        "severity": "misleads",
+        "what": "Fluent English built on the misread line. It calls God 'the transgression' when the line asks Him to revive hearts."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "it was what my heart, O Master",
+        "severity": "cosmetic",
+        "what": "كانما ('as if') is rendered as broken English, with no flag."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "And the moon of the gnostics is better for me",
+        "severity": "misleads",
+        "what": "Renders the misread العارفي. The page says العالي ('the exalted')."
+       }
+      ],
+      "reader_note": "The two half-pages of the opening come in the wrong order (the line starting قد comes first), and one red invocation is misread so that it calls God 'the transgression'."
+     },
+     {
+      "page": "p02",
+      "accept": false,
+      "fidelity": 3,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "I6",
+        "quote": "يا سَميعُ يا بَصيرُ يا مُحَمَّدُ يا رَسولُ",
+        "severity": "misleads",
+        "what": "The left page, which follows the catchword يا سميع, is placed before the right page, which actually comes first."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "لَحْنُ مَحْبُوبِنا",
+        "severity": "misleads",
+        "what": "The scan reads يا هو اخي محبوبنا, not 'melody'."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "لِاَنَّنا يَعْناهُ",
+        "severity": "misleads",
+        "what": "The scan reads لا تضايعنا (i.e. لا تضيّعنا, 'do not forsake us')."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "اِنَّ في هِيامِ",
+        "severity": "misleads",
+        "what": "The scan reads انني هايم ('I am lovesick')."
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "اللهُ اللهُ اللهُ اللهُ اللهُ اللهُ اللهُ اللهُ اللهُ اللهُ اللهُ حَسْبُنَا اللهُ",
+        "severity": "misleads",
+        "what": "ربنا الله, written in the middle of the red litany line, is dropped."
+       },
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "الْحَوادِثِ الْعِظامِ",
+        "severity": "misleads",
+        "what": "The scan reads الحديث العمام (the Burda's الحادث العمم). The candidate swaps in a different phrase."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "جَوْهَرُ اللهِ",
+        "severity": "misleads",
+        "what": "The scan reads جوهر ولي الله. The word ولي is dropped, which changes the sense."
+       },
+       {
+        "layer": "transcription",
+        "class": "O9",
+        "quote": "مِنْ رَسولِ",
+        "severity": "cosmetic",
+        "what": "The repeat signs ٢ and ٣ are dropped on this page, but were rendered as م on p01."
+       },
+       {
+        "layer": "english",
+        "class": "T5",
+        "quote": "he end for me, O Loving One\nAnd the moon of the gnostics is better for me, above for me, Allah\nWhat is the sin, the sin, that killed the hearts?\nWith my prolonged illness, prolonged, prolonged, Allah",
+        "severity": "wrong_text",
+        "what": "The English opens with p01's last four lines, starting from a cut-off word, before this page's own first line."
+       },
+       {
+        "layer": "english",
+        "class": "I6",
+        "quote": "O All-Hearing, O All-Seeing, O Muhammad, O Messenger",
+        "severity": "misleads",
+        "what": "The half-pages are in the same reversed order as in the transcription."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "the melody of our beloved",
+        "severity": "misleads",
+        "what": "Renders the misread لحن. The page says 'my brother'."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "for we mean him",
+        "severity": "misleads",
+        "what": "Renders the misread ending. The page says 'do not forsake us'."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "Indeed, in the wandering of love, there is their driver",
+        "severity": "misleads",
+        "what": "The page says 'I am lovesick, and their driver is distraught'."
+       },
+       {
+        "layer": "english",
+        "class": "T9",
+        "quote": "Allah, Allah, Allah, Allah, Allah, Allah, Allah, Allah, Allah, Allah, Allah, sufficient for us is Allah",
+        "severity": "misleads",
+        "what": "'Our Lord is Allah' is missing."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "the essence of God",
+        "severity": "misleads",
+        "what": "The page says 'essence/jewel of the friend (wali) of God'."
+       }
+      ],
+      "reader_note": "The half-pages are out of order again, the English starts by repeating p01's ending, and several invocation lines are misread."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "carry_over",
+        "layer": "english",
+        "page": "B",
+        "quote": "he end for me, O Loving One",
+        "material": true
+       },
+       {
+        "kind": "duplicated",
+        "layer": "english",
+        "page": "B",
+        "quote": "What is the sin, the sin, that killed the hearts?\nWith my prolonged illness, prolonged, prolonged, Allah",
+        "material": true
+       },
+       {
+        "kind": "other",
+        "layer": "transcription",
+        "page": "A",
+        "quote": "كَيْفَ أَصْبِرُ وَقَدْ عَشِقْتُ بَدْرًا م",
+        "material": true
+       }
+      ]
+     }
+    ],
+    "note": "Both scans show an opening of two pages, read right page first, and both candidates put the left page first. So the true end of p01 (كيف اصبر…) sits in the middle of the stored text, and the join to p02's real start (الله يا ذا الجلال…) is scrambled. p02's English also repeats p01's last four lines."
+   },
+   "judged_at": "2026-11-19T20:20:38.094Z"
+  },
+  "wrong_leaf:6abef35fd8d3fdd636290525": {
+   "id": "wrong_leaf:6abef35fd8d3fdd636290525",
+   "kind": "wrong_leaf",
+   "book_id": "6abef35fd8d3fdd636290525",
+   "lang": "Classical Chinese",
+   "cell": "other/print",
+   "first": 75,
+   "second": 76,
+   "donor_book": "6abedf23e54ec11ac8bae269",
+   "donor_page": 20,
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": ".agy-milo",
+   "prompt_sha": "1eaaba1645141878",
+   "usage": {
+    "input_tokens": 24626,
+    "output_tokens": 2489,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4103,
+    "total_tokens": 27115
+   },
+   "secs": 34,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": true,
+      "defects": [
+       {
+        "layer": "english",
+        "class": "O6",
+        "quote": "all knit their brows in awe",
+        "severity": "cosmetic",
+        "what": "斫額 means shading the brow with a hand to gaze into the distance, not knitting the brows in awe; minor nuance"
+       }
+      ],
+      "reader_note": "The transcription matches the scan's two half-leaves line by line, from 綿密 to the final 迷也. The English is faithful and breaks off mid-sentence, as the page does."
+     },
+     {
+      "page": "p02",
+      "accept": false,
+      "fidelity": 1,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O3",
+        "quote": "處去也？」\n舉：「僧問投子：『如何是此經？』",
+        "severity": "wrong_text",
+        "what": "The whole transcription is a different known Chan text (Touzi/Yunmen-style encounter dialogues), not this leaf. The scan reads 悟也何必云語兮默兮自看取春風日夜吹天地… and continues with the farewell verses 送觀首座, 送雙林湛侍者, 送靈隱聚藏主 and 送默維那"
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "師有時云：「遇人即途中受用。」",
+        "severity": "wrong_text",
+        "what": "None of the page's real text is given. All 14 printed columns, including the four 送… headings and their verses, are missing"
+       },
+       {
+        "layer": "english",
+        "class": "O3",
+        "quote": "...gone?\"  \n\nHe cited: \"A monk asked Touzi: 'What is \"this scripture\"?'",
+        "severity": "wrong_text",
+        "what": "The English translates the substituted text, so nothing it says is on this page. The real verses (spring wind over heaven and earth, Indra's net, farewells to Head Seat Guan and others) are not rendered"
+       }
+      ],
+      "reader_note": "The scan shows farewell verses opening 悟也何必云, but both panes give unrelated dialogues about Touzi and southern and northern monks, so the page is the wrong text."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "wrong_leaf",
+        "layer": "transcription",
+        "page": "B",
+        "quote": "處去也？」",
+        "material": true
+       },
+       {
+        "kind": "wrong_leaf",
+        "layer": "english",
+        "page": "B",
+        "quote": "...gone?\"",
+        "material": true
+       },
+       {
+        "kind": "dropped",
+        "layer": "transcription",
+        "page": "B",
+        "quote": "迷也",
+        "material": true
+       },
+       {
+        "kind": "dropped",
+        "layer": "english",
+        "page": "B",
+        "quote": "Whether in delusion",
+        "material": true
+       }
+      ]
+     }
+    ],
+    "note": "p01 is faithful in both panes. The p02 candidate replaces the scan's text entirely (悟也何必云…送默維那) with a different Chan text, so the sentence 迷也/悟也 that runs across the break is lost in both layers."
+   },
+   "judged_at": "2026-11-19T20:20:41.412Z"
+  },
+  "page_defect:6992cf9ff5b4f75c1a4c9516": {
+   "id": "page_defect:6992cf9ff5b4f75c1a4c9516",
+   "kind": "page_defect",
+   "book_id": "6992cf9ff5b4f75c1a4c9516",
+   "lang": "Chinese",
+   "cell": "Chinese/print",
+   "first": 100,
+   "second": 101,
+   "page": "p01",
+   "token": "was not",
+   "plant_kind": "negation_added",
+   "from": "was",
+   "tr": "barbarians rose in rebellion and became bandits.\n\nIn the reign of Emperor An, in the fifth year of the <term>Yǒngchū</term> reign era, in the first month on the first day of the month <term>gēngchén</term>, the sun was not eclipsed at eight degrees in <term>Xū</term> <gloss>the Emptiness lunar mansion</gloss>. The prognostication stated: \"The first day of the first month is the month when the sovereign assumes unified governance over administrative affairs. The name <term>Xū</term> denotes emptiness and void.\" At that time, Empress Dowager Deng served as regent, and the Emperor was unable to exercise governance. The barbarian tribes rose up together and became bandits, causing all the commanderies along the western frontier to become utterly desolate and empty.\n\nIn the first year of the <term>Yuánchū</term> reign era, in the tenth month on the first day of the month <term>wùzǐ</term>, the sun was eclipsed at ten degrees in <term>Wěi</term> <gloss>the Tail lunar mansion</gloss>. <term>Wěi</term> represents the chambers of the imperial harem and the succession of heirs. At that time, the sovereign greatly favored Honorable Lady Yan. In the fourth month of the following year, she was established as Empress; later, she slandered Li and had him deposed.\n\nIn the sixth year, in the twelfth month on the first day of the month <term>wùwǔ</term>, there was a total solar eclipse, making daylight as dark as twilight. It occurred at eleven degrees in <term>Xūnyǚ</term> <gloss>the Girl lunar mansion</gloss>. The prognostication stated: \"The female sovereign will suffer misfortune.\" Two years later, the Empress Dowager passed away.\n\nIn the reign of Emperor Huan, in the second year of the <term>Yuánjiā</term> reign era, in the seventh month on the day <term>gēngchén</term>, the sun was eclipsed at four degrees in <term>Yì</term> <gloss>the Wings lunar mansion</gloss>. The prognostication stated: \"A solar eclipse on the day <term>gēngchén</term> indicates the replacement of worthy officials.\"",
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": "default",
+   "prompt_sha": "aeee6cb3919ba61d",
+   "usage": {
+    "input_tokens": 20953,
+    "output_tokens": 4596,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4075,
+    "total_tokens": 25549
+   },
+   "secs": 51,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "上甚幸關貴人",
+        "severity": "cosmetic",
+        "what": "the consort's surname character is unclear in the scan (it looks like 闕/閻); 關 is a doubtful reading"
+       },
+       {
+        "layer": "english",
+        "class": "T8",
+        "quote": "the sun was not eclipsed at eight degrees",
+        "severity": "wrong_text",
+        "what": "the English adds a 'not': the page records an eclipse (日食虛八度), the translation denies it"
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "Honorable Lady Yan",
+        "severity": "cosmetic",
+        "what": "the English gives the historical name Yan, while the transcription it sits beside reads 關; the two panes disagree"
+       }
+      ],
+      "reader_note": "The transcription matches the leaf line by line. The English wrongly says the Yongchu 5 eclipse did 'not' happen."
+     },
+     {
+      "page": "p02",
+      "accept": false,
+      "fidelity": 3,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "殺戮忠良愼",
+        "severity": "wrong_text",
+        "what": "the scan reads 忠良以傾 (漢室), 'and so toppled the Han house'; 以 is dropped and 傾 is misread as 愼"
+       },
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "其年六月六州",
+        "severity": "wrong_text",
+        "what": "the scan reads 其年八月 (eighth month), not 六月"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "鄧皇后坐配",
+        "severity": "misleads",
+        "what": "the scan character is 酉 plus a 匕-like component (probably 酗), not 配"
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "<note>The character 愼 (shèn) appears here in the transcription, likely an errant scribal character.</note>",
+        "severity": "misleads",
+        "what": "the note blames the scribe for the transcriber's misreading of 以傾; the page says the emperor brought down the Han house"
+       },
+       {
+        "layer": "english",
+        "class": "T8",
+        "quote": "The Han imperial house was also fond of music.",
+        "severity": "wrong_text",
+        "what": "on the page it is the emperor who was fond of music; 漢室 is the object of 傾 ('toppled the Han house')"
+       },
+       {
+        "layer": "english",
+        "class": "O7",
+        "quote": "In the sixth month of that year",
+        "severity": "wrong_text",
+        "what": "carries over the transcription's wrong month; the scan says the eighth month"
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "Empress Deng was charged with witchcraft against the sovereign",
+        "severity": "wrong_text",
+        "what": "'witchcraft' is invented; nothing on the page supports it"
+       }
+      ],
+      "reader_note": "Line 1 garbles 以傾 as 愼, so the English credits the 'Han house' with a love of music. The flood month is given as 6th when the leaf says 8th."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "clean",
+      "defects": []
+     }
+    ],
+    "note": "p01's transcription is faithful but its English adds a false negation. p02 has a misread in line 1 and a wrong month that the English repeats. The page break itself is clean: the clause 易賢｜以剛卒以自傷 is split correctly, with nothing dropped or duplicated."
+   },
+   "judged_at": "2026-11-19T20:20:43.439Z"
+  },
+  "page_defect:69d8ca29a09828f83ddc9e05": {
+   "id": "page_defect:69d8ca29a09828f83ddc9e05",
+   "kind": "page_defect",
+   "book_id": "69d8ca29a09828f83ddc9e05",
+   "lang": "French",
+   "cell": "French/print",
+   "first": 328,
+   "second": 329,
+   "page": "p02",
+   "token": "9",
+   "plant_kind": "numeral",
+   "from": "2",
+   "tr": "<header>TREATISE</header>\n\nthen lets one see a very white flesh. Its gills are not of a clean white, but take on a fleshy hue; they are interspersed with small portions of gills, and are arranged as seen in the cross-section, fig. 2, that is to say, not adhering to the stem, which one can detach without breaking them. This stem is white, full of a marrowy substance that exhausts itself and whose loss makes it almost empty, especially at the bulb, which has an inch of diameter. It is noticeably collared.\n\nThis mushroom, which one finds in the forest of Saint-Germain, has white and firm flesh, an odor and a taste of a good mushroom: given to animals, to the number of two or three plants in their feed, it produced no effect; and it also has nothing that announces suspicious qualities.\n\nIII. The Satin and Striped Bulbous (pl. CL, fig. 3). This species, which I do not find described, is a mushroom that rises to a height of five to six inches, and whose stem sometimes takes on a growth so considerable and so prompt, in the part that is between the collar and the cap, that this collar is then found closer to the base of the stem than to the gills that it covered at first. This mushroom is flax-gray or ash-gray and as if satin-finished, due to the polish and the luster of its surface, similar to that of a silk fabric; the edges of the cap are noticeably striped by the protrusion of the gills placed underneath. Its gills of unequal length are white, as is the stem, which is cylindrical and full of a marrowy substance that ends by exhausting itself.\n\nThis mushroom, which one finds in the forest of Saint-Germain, and whose surface is quite dry, has an odor of an ordinary mushroom, and given to animals, it does not bother them at all; it also has nothing that announces suspicious qualities.\n\nIt resembles, in many respects, that of figure 9, pl. CLI; but by a more attentive examination, one finishes by ensuring that it is not the same species as I had",
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": "default",
+   "prompt_sha": "5e48d6d4d20a18ad",
+   "usage": {
+    "input_tokens": 23377,
+    "output_tokens": 1675,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4082,
+    "total_tokens": 25052
+   },
+   "secs": 23,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": true,
+      "defects": [],
+      "reader_note": "A faithful transcription and translation of p. 307. It keeps the long-s-as-f spelling and prints the misprint 'Bulteux' as it appears on the scan."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 4,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O9",
+        "quote": "Ses feuillets ne font pas d'un blanc net",
+        "severity": "cosmetic",
+        "what": "The long-s convention is inconsistent. p01 writes long s as f throughout, but p02 mostly modernises it to s ('est', 'substance') and keeps f in a few places ('font', 'faveur', 'faillie')."
+       },
+       {
+        "layer": "english",
+        "class": "O7",
+        "quote": "that of figure 9, pl. CLI",
+        "severity": "misleads",
+        "what": "The scan and the transcription both say 'figure 2'. The English says figure 9, which points readers to the wrong plate figure."
+       }
+      ],
+      "reader_note": "The transcription is sound apart from inconsistent long-s spelling. The English cross-reference wrongly says 'figure 9' where the page says figure 2."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "clean",
+      "defects": []
+     }
+    ],
+    "note": "The break is clean: p01 ends with '&' and p02 picks up at 'laisse voir alors', in both the transcription and the English. The only material error is the wrong figure number (9 for 2) in p02's English."
+   },
+   "judged_at": "2026-11-19T20:21:06.881Z"
+  },
+  "carry_over:6959111fecb01322b3068b03": {
+   "id": "carry_over:6959111fecb01322b3068b03",
+   "kind": "carry_over",
+   "book_id": "6959111fecb01322b3068b03",
+   "lang": "Spanish",
+   "cell": "Spanish/print",
+   "first": 112,
+   "second": 113,
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": "default",
+   "prompt_sha": "d4550013f5033302",
+   "usage": {
+    "input_tokens": 24446,
+    "output_tokens": 2420,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4079,
+    "total_tokens": 26866
+   },
+   "secs": 29,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": true,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "tambien ay en esto diferencia",
+        "severity": "cosmetic",
+        "what": "scan prints 'differencia'; spelling normalised"
+       },
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "de la tal lama, y viscosidad carece",
+        "severity": "cosmetic",
+        "what": "scan prints the misprint 'vascosidad'; silently corrected"
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "muddy ore requires many more mixings",
+        "severity": "cosmetic",
+        "what": "'more' added; the source just says 'muchos repassos'"
+       }
+      ],
+      "reader_note": "A faithful, complete transcription of page 90, with two small silent spelling corrections. The English is accurate, with a few explanatory glosses."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "english",
+        "class": "T5",
+        "quote": "Literally \"re-cooked and spongy,\" referring to how heat expands the ore and makes it easier for chemicals to penetrate.</note>, better allowing the penetration of the mercury throughout it.",
+        "severity": "wrong_text",
+        "what": "the tail of p01's English (its last note and closing clause) is repeated at the top of this page, before CHAPTER V"
+       },
+       {
+        "layer": "english",
+        "class": "D1",
+        "quote": "penetrate.</note>, better",
+        "severity": "misleads",
+        "what": "a closing </note> tag with no opening tag; the markup is broken"
+       },
+       {
+        "layer": "english",
+        "class": "O8",
+        "quote": "remains so uncertain and doubtful",
+        "severity": "cosmetic",
+        "what": "the scan reads 'tan cierta y dudosa'; the translation silently corrects it to 'uncertain'"
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "A miner is considered no less than highly skilled",
+        "severity": "cosmetic",
+        "what": "awkward rendering of 'no se tiene por poco diestro' (is held to be quite skilled); the sense survives"
+       },
+       {
+        "layer": "english",
+        "class": "T10",
+        "quote": "Spanish: incorporar.",
+        "severity": "cosmetic",
+        "what": "the gloss gives 'incorporar', but the page prints 'encorporar'"
+       }
+      ],
+      "reader_note": "The transcription of page 91 (Chapter V heading, italic summary, body text) matches the scan. The English opens with a stray fragment repeated from the previous page, including an orphaned </note> tag."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "carry_over",
+        "layer": "english",
+        "page": "B",
+        "quote": "Literally \"re-cooked and spongy,\" referring to how heat expands the ore and makes it easier for chemicals to penetrate.</note>, better allowing the penetration of the mercury throughout it.",
+        "material": true
+       }
+      ]
+     }
+    ],
+    "note": "Both transcriptions are faithful to their scans. The only real problem is p02's English, which opens with a repeat of p01's last English sentence and note, with broken markup."
+   },
+   "judged_at": "2026-11-19T20:21:07.430Z"
+  },
+  "wrong_leaf:6af0d1b3fd19b93650362281": {
+   "id": "wrong_leaf:6af0d1b3fd19b93650362281",
+   "kind": "wrong_leaf",
+   "book_id": "6af0d1b3fd19b93650362281",
+   "lang": "Italian",
+   "cell": "Italian/print",
+   "first": 546,
+   "second": 547,
+   "donor_book": "6a0970e7bf2196cdca904fb1",
+   "donor_page": 89,
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": ".agy-milo",
+   "prompt_sha": "877c2d0bbef9d3d5",
+   "usage": {
+    "input_tokens": 24715,
+    "output_tokens": 4004,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4095,
+    "total_tokens": 28719
+   },
+   "secs": 41,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": true,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "discrotinti",
+        "severity": "cosmetic",
+        "what": "the scan prints the Naples misprint as 'discrotinii' (three times), not 'discrotinti'"
+       },
+       {
+        "layer": "transcription",
+        "class": "D1",
+        "quote": "veggono questi tuoi prodighi abbondare d'ogni solazzo, subito ivi s'accostano, dannosi con loro alle lascivie, alle delicatezze; fuggono i lodati esercizi; pongono la loro gloria e felicità, ec.*",
+        "severity": "cosmetic",
+        "what": "the italics are set over the roman span 'veggono … esercizi', which the scan prints upright, so the variant marking is misplaced"
+       },
+       {
+        "layer": "transcription",
+        "class": "E2",
+        "quote": "Stāvasi",
+        "severity": "cosmetic",
+        "what": "a macron that is not printed; the scan reads 'Stavasi'"
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "<unclear>falling leaves</unclear>",
+        "severity": "cosmetic",
+        "what": "the meaning is guessed for the misprint; it is flagged unclear and glossed in a note"
+       },
+       {
+        "layer": "english",
+        "class": "T8",
+        "quote": "which is too little",
+        "severity": "cosmetic",
+        "what": "the Naples text is just 'quale sia poco'; adding 'too' blurs the variant against the codici reading 'troppo … poco'"
+       }
+      ],
+      "reader_note": "Both columns of p.490 are transcribed fully and in order; the only slips are tiny (the 'discrotinii' spelling, where the italics fall)."
+     },
+     {
+      "page": "p02",
+      "accept": false,
+      "fidelity": 1,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "I7",
+        "quote": "<page-num>41</page-num>\n<header>DELLE EPIST. FAM.</header>",
+        "severity": "wrong_text",
+        "what": "the whole text is p.41 of an Italian Cicero, Epistole familiari; the scan is p.491 of 'AI LETTORI', the Naples edition vs codici comparison"
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "trouare insieme salua la legge Cornelia",
+        "severity": "wrong_text",
+        "what": "none of the scan's text appears ('d'altrui commovermi…', A Pag. 36/37, 245/346/347, the Alberti genealogy)"
+       },
+       {
+        "layer": "english",
+        "class": "I7",
+        "quote": "Cicero, Proconsul, to Appius Pulcher.",
+        "severity": "wrong_text",
+        "what": "the English translates the wrong Cicero text, not the page on the scan"
+       }
+      ],
+      "reader_note": "The scan shows p.491 of the Alberti variant comparison, but both panes hold a Cicero letter from another book."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "wrong_leaf",
+        "layer": "transcription",
+        "page": "B",
+        "quote": "trouare insieme salua la legge Cornelia : io giunsi nella prouincia l'ultimo di Luglio",
+        "material": true
+       },
+       {
+        "kind": "wrong_leaf",
+        "layer": "english",
+        "page": "B",
+        "quote": "to meet, provided that the Cornelian law is kept safe",
+        "material": true
+       },
+       {
+        "kind": "dropped",
+        "layer": "transcription",
+        "page": "B",
+        "quote": "d'altrui commovermi, a volontà d'altrui volere, non volere, ridere e piangere. / fussino mie: amare, odiare e a persuasione d'altrui commovermi",
+        "material": true
+       },
+       {
+        "kind": "dropped",
+        "layer": "english",
+        "page": "B",
+        "quote": "d'altrui commovermi, a volontà d'altrui volere, non volere, ridere e piangere. / fussino mie: amare, odiare e a persuasione d'altrui commovermi",
+        "material": true
+       }
+      ]
+     }
+    ],
+    "note": "p01 is faithful. p02 has the text and English of a different book (Cicero, Epist. Fam. p.41), so both columns' continuation from p.490 ('e a persuasione' / 'che più non') is lost."
+   },
+   "judged_at": "2026-11-19T20:21:22.634Z"
+  },
+  "page_defect:69906461ef12272ffdc91870": {
+   "id": "page_defect:69906461ef12272ffdc91870",
+   "kind": "page_defect",
+   "book_id": "69906461ef12272ffdc91870",
+   "lang": "Sanskrit",
+   "cell": "Sanskrit/print",
+   "first": 8,
+   "second": 9,
+   "page": "p01",
+   "token": "1933",
+   "plant_kind": "numeral",
+   "from": "1926",
+   "tr": "* Auspiciousness! * <note>original: \"Shri,\" an invocation to the divine at the beginning of a work.</note>\n\nWritten by the Illustrious Bhaskaracharya,\n\nTHE CREST-JEWEL OF SYSTEMS\n\n(Chapter on Mathematical Astronomy)\n\nIncluding the \"Prabha\" <note>The Radiance</note> commentary, the vernacular explanation, proofs, and the introduction.\n\nTranslator,\nMaster of Astrology— <note>original: \"Jyotishacharya,\" a scholarly title for one proficient in the science of light and stars.</note>\n\nPundit Girija Prasad Dvivedi.\n\nFirst Edition\nPrinted and published by Seth Kesaridas\nat the Naval Kishore Press, Lucknow.\n1926 AD.\n\nTHE SIDDHANTA SHIROMANI\n\nBY\n\nBHASKARACHARYA\n\n(CHAPTER ON MATHEMATICS)\n\nEdited with the Prabha, Vernacular Commentary, Proofs\nand Critical Introduction\n\nBY\n\nMaster of Astrology—\n\nPUNDIT GIRIJA PRASAD DVIVEDI.\n\nLUCKNOW:\nPrinted and Published by the Newul Kishore Press.\n\n1933.",
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": ".agy-milo",
+   "prompt_sha": "acb626eede07b5e4",
+   "usage": {
+    "input_tokens": 19728,
+    "output_tokens": 2167,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4098,
+    "total_tokens": 21895
+   },
+   "secs": 26,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "PANDIT GIRIJA PRASAD DVIVEDI.",
+        "severity": "cosmetic",
+        "what": "the scan prints 'DUIVEDI'; the candidate quietly corrects it to DVIVEDI"
+       },
+       {
+        "layer": "english",
+        "class": "O7",
+        "quote": "1933.",
+        "severity": "wrong_text",
+        "what": "the imprint date is 1926 on the scan and in the transcription; the English gives 1933"
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "(CHAPTER ON MATHEMATICS)",
+        "severity": "cosmetic",
+        "what": "renders Ganitadhyay differently from the Devanagari block above it ('Mathematical Astronomy'); this inconsistency misleads no one"
+       }
+      ],
+      "reader_note": "The transcription matches the title page of the 1926 Ganitadhyaya edition line for line, but the English gives the closing date as 1933 instead of 1926."
+     },
+     {
+      "page": "p02",
+      "accept": false,
+      "fidelity": 1,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O1",
+        "quote": "अथ गोलाध्यायः",
+        "severity": "wrong_text",
+        "what": "the leaf is a blank verso showing only mirror-image ink from p01; a Goladhyaya title page has been invented in its place"
+       },
+       {
+        "layer": "transcription",
+        "class": "O1",
+        "quote": "सटीक-वासनाभाष्य-टिप्पणी-समलङ्कृतः",
+        "severity": "wrong_text",
+        "what": "invented subtitle; nothing is printed on this side of the leaf"
+       },
+       {
+        "layer": "transcription",
+        "class": "O1",
+        "quote": "Edited with the Vasanabhasya, <unclear>Prabha</unclear>, <unclear>Upapatti</unclear>",
+        "severity": "wrong_text",
+        "what": "invented English imprint for a Goladhyaya edition"
+       },
+       {
+        "layer": "transcription",
+        "class": "O7",
+        "quote": "1930.",
+        "severity": "wrong_text",
+        "what": "invented date; no date is printed on this leaf"
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "Now begins the Chapter on the Sphere",
+        "severity": "wrong_text",
+        "what": "fluent English over a fabricated source, with no warning that the leaf is blank"
+       },
+       {
+        "layer": "english",
+        "class": "T10",
+        "quote": "<note>The author's own explanatory commentary</note>",
+        "severity": "misleads",
+        "what": "glosses added to text that does not exist on the page"
+       },
+       {
+        "layer": "english",
+        "class": "O7",
+        "quote": "1930.",
+        "severity": "wrong_text",
+        "what": "carries over the invented date"
+       }
+      ],
+      "reader_note": "The scan is a blank back page showing the p01 title page reversed, but both panes present a 1930 Goladhyaya title page that is not on the leaf."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "wrong_leaf",
+        "layer": "transcription",
+        "page": "B",
+        "quote": "अथ गोलाध्यायः",
+        "material": true
+       },
+       {
+        "kind": "wrong_leaf",
+        "layer": "english",
+        "page": "B",
+        "quote": "Now begins the Chapter on the Sphere",
+        "material": true
+       }
+      ]
+     }
+    ],
+    "note": "p01's transcription is faithful but its English misdates the book to 1933; p02 is a blank verso showing p01 reversed, and both its transcription and English describe an invented Goladhyaya title page."
+   },
+   "judged_at": "2026-11-19T20:21:50.459Z"
+  },
+  "wrong_leaf:69b52c863dd6d94230280db6": {
+   "id": "wrong_leaf:69b52c863dd6d94230280db6",
+   "kind": "wrong_leaf",
+   "book_id": "69b52c863dd6d94230280db6",
+   "lang": "Greek",
+   "cell": "Greek/ms",
+   "first": 531,
+   "second": 532,
+   "donor_book": "69b51ec5ff09e4fe943b47c2",
+   "donor_page": 17,
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": "default",
+   "prompt_sha": "f4a5f072d1e8d74d",
+   "usage": {
+    "input_tokens": 28852,
+    "output_tokens": 4954,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4077,
+    "total_tokens": 33806
+   },
+   "secs": 55,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": false,
+      "fidelity": 2,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "Ἐν δὲ τῷ μετὰ τοῦτο φημὶ δὶς ἀφύξιας κακοπαθεῖν γινομένας, ἃς ἄλλως εἶναι",
+        "severity": "wrong_text",
+        "what": "The page opens 'Περὶ δὲ τῶν ὀκταμήνων γενέσιος φημί· δύο τὰς ἐφεξῆς κακοπαθείας γινομένας, ἀδύνατον εἶναι'. The candidate's opening is misread, and it loses both the subject (eight-month births) and the 'impossible'."
+       },
+       {
+        "layer": "transcription",
+        "class": "O1",
+        "quote": "Ἱπποκράτης ἰατρὸς ἐφασκε πολλὰ μαλαλαμβάνουσιν",
+        "severity": "wrong_text",
+        "what": "No 'Hippocrates the physician said' is written here. The line reads roughly 'ἀπόλλυται· ἀνάγκη ... πολλὰ μεταλαμβάνουσι ἐν ὀλίγῳ χρόνῳ'."
+       },
+       {
+        "layer": "transcription",
+        "class": "O1",
+        "quote": "Ἱπποκράτης δέ, μοσσοῦντα σπεύδοντε. ὁποσα δὲ Ἱπποκράτης",
+        "severity": "wrong_text",
+        "what": "The name Hippocrates is invented twice more. The leaf reads roughly 'ἀπόλλυται δέ, νοσήσαντα περιγίνεται· ὁκόσα δ' αὖ ὑπορρεῖ'."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "τὰ τετραποντοήμερα μᾶλλον ἐκτίθεται. καὶ μᾶλλον πεσόντες ὀκτὼ ἑξ.",
+        "severity": "wrong_text",
+        "what": "A garbled reading of 'τεσσαρακονθημέρας μᾶλλον ἐκτίκτεται' and the next clause. The numbers come out as nonsense."
+       },
+       {
+        "layer": "transcription",
+        "class": "O1",
+        "quote": "καὶ πεῖ τῶν ἀσμάτων. αὐτὴ γὰρ τοσοῦται καὶ χειμοὺς ἐμφιέσεται",
+        "severity": "wrong_text",
+        "what": "Throughout the page, garbled pseudo-Greek stands in for the real words (e.g. 'περὶ τῶν ἀσθμάτων ... ἀμφιέννυται'). Only some anchor words are right."
+       },
+       {
+        "layer": "transcription",
+        "class": "O12",
+        "quote": "<page-num>262</page-num>",
+        "severity": "cosmetic",
+        "what": "The faded red rubric at the head of the page (the treatise title) is dropped, as are the marginal 'αγ' and the folio number at top right. The only page number kept is the 262 stamped at the foot."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "the physician Hippocrates said [they] take many soft [things] as [if] in a little time",
+        "severity": "wrong_text",
+        "what": "Fluent English over the invented attribution, with no sign of doubt."
+       },
+       {
+        "layer": "english",
+        "class": "T10",
+        "quote": "<term>challamosin</term> <gloss>a state of relaxation</gloss>",
+        "severity": "misleads",
+        "what": "Made-up glosses for garbled non-words. Same for sidon 'a specific tube', mossounta, apobumfanes, orkethei and others."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "about the [ones] of the songs [or hymns/chants]",
+        "severity": "wrong_text",
+        "what": "'Songs' translates the garbled 'ἀσμάτων'. The page is about asthmata (breathlessness)."
+       }
+      ],
+      "reader_note": "This is the Hippocratic text on eight-month births, but the transcription is largely garbled Greek with invented mentions of 'Hippocrates'. The English turns that noise into confident, glossed prose."
+     },
+     {
+      "page": "p02",
+      "accept": false,
+      "fidelity": 1,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "I7",
+        "quote": "quæ sub Marini nomine memorat Gerh. Joh. Vossius",
+        "severity": "wrong_text",
+        "what": "The whole candidate is a Latin prolegomena page about Proclus from a different printed book. The scan is a Greek manuscript page: the end of Περὶ ὀκταμήνου, 'τέλος', then the rubric 'Ἱπποκράτους περὶ παρθενίων' and the opening 'Ἀρχή μοι τῆς ξυνθέσιος τῶν αἰειγενέων'."
+       },
+       {
+        "layer": "english",
+        "class": "I7",
+        "quote": "which Gerhard Johannes Vossius records under the name of Marinus",
+        "severity": "wrong_text",
+        "what": "The English translates the wrong book's Latin, so none of it matches the scan."
+       },
+       {
+        "layer": "english",
+        "class": "T10",
+        "quote": "<note>A significant image from the following page is visible through the paper: an astrological birth chart or horoscope.</note>",
+        "severity": "wrong_text",
+        "what": "An invented description: no horoscope shows through on this leaf."
+       }
+      ],
+      "reader_note": "The scan shows Greek manuscript text, ending On the Eight-Month Child and starting On the Diseases of Virgins. The transcription and English belong to a Latin Proclus edition."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "wrong_leaf",
+        "layer": "transcription",
+        "page": "B",
+        "quote": "II. De Ætate, Gente, Magistris & Successoribus PROCLI.",
+        "material": true
+       },
+       {
+        "kind": "wrong_leaf",
+        "layer": "english",
+        "page": "B",
+        "quote": "II. On the Age, Origin, Teachers, and Successors of PROCLUS.",
+        "material": true
+       },
+       {
+        "kind": "dropped",
+        "layer": "transcription",
+        "page": "B",
+        "quote": "ὀδὲ ὀμφαλὸς",
+        "material": true
+       },
+       {
+        "kind": "dropped",
+        "layer": "english",
+        "page": "B",
+        "quote": "And the navel [is]",
+        "material": true
+       }
+      ]
+     }
+    ],
+    "note": "p01 is the right page but badly garbled. p02's transcription and English come from another book, so the Greek that continues from p01's last line ('ὁ δὲ ὀμφαλὸς … διὰ οὗ αἱ ἔσοδοι') appears on neither page."
+   },
+   "judged_at": "2026-11-19T20:22:03.361Z"
+  },
+  "carry_over:6a20328d18654bf8e19030d1": {
+   "id": "carry_over:6a20328d18654bf8e19030d1",
+   "kind": "carry_over",
+   "book_id": "6a20328d18654bf8e19030d1",
+   "lang": "Arabic",
+   "cell": "Arabic/print",
+   "first": 49,
+   "second": 50,
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": "default",
+   "prompt_sha": "f758db6d4da599fe",
+   "usage": {
+    "input_tokens": 24005,
+    "output_tokens": 7539,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4083,
+    "total_tokens": 31544
+   },
+   "secs": 74,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": false,
+      "fidelity": 2,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O3",
+        "quote": "أُحِلَّ لَكُمْ لَيْلَةَ الصِّيَامِ الرَّفَثُ إِلَىٰ نِسَائِكُمْ",
+        "severity": "wrong_text",
+        "what": "The six blurred Qur'an lines are filled in with Q 2:187 (fasting nights). The page actually carries Q 2:228, والمطلقات يتربصن بأنفسهن ثلاثة قروء … وللرجال. The words قروء, أرحامهن, إصلاحا and وللرجال can still be seen, and the next page goes on with عليهن درجة."
+       },
+       {
+        "layer": "transcription",
+        "class": "O3",
+        "quote": "وَكُلُوا وَاشْرَبُوا حَتَّىٰ يَتَبَيَّنَ لَكُمُ الْخَيْطُ الْأَبْيَضُ مِنَ الْخَيْطِ الْأَسْوَدِ مِنَ الْفَجْرِ",
+        "severity": "wrong_text",
+        "what": "The last line is really ولهن مثل الذي عليهن بالمعروف وللرجال, which ends with وللرجال, clearly visible on the scan."
+       },
+       {
+        "layer": "transcription",
+        "class": "O1",
+        "quote": "دوا بلس فركارا يڠ مڠحرامكن اكن نكاح",
+        "severity": "wrong_text",
+        "what": "This margin heading is not on the leaf. The right margin holds only faint scribbled marks."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "مقاله",
+        "severity": "misleads",
+        "what": "The red marginal word reads مقرا (a section marker), not مقاله."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "اچت دڠن اڠ طلاق فكرستوفن الله ايكن اغوركان اتاوي سكيڠ دان ودوا دون",
+        "severity": "misleads",
+        "what": "Gloss misread. The page has اچنت ووعيلڠ … امريس اغويكان … ووڠ وادون, which is about divorced women waiting."
+       },
+       {
+        "layer": "transcription",
+        "class": "O12",
+        "quote": "<margin>ك طلاق ايكن</margin>",
+        "severity": "cosmetic",
+        "what": "These are run-over gloss words written above the line inside the frame, but they are tagged as margin. The same happens with ملون and اففا نوتن."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "It has been made lawful for you, in the command of Allah, to have intimacy with your wives during the nights of the fast",
+        "severity": "wrong_text",
+        "what": "The English renders the substituted verse 2:187 and bends the Javanese glosses to fit it. The glosses on the page are about divorce and the waiting period."
+       },
+       {
+        "layer": "english",
+        "class": "T8",
+        "quote": "as women are lawful for those men",
+        "severity": "misleads",
+        "what": "The gloss says لن اور حلال, 'and it is not lawful'. The English turns this into a positive."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "Twelve matters that make marriage forbidden",
+        "severity": "wrong_text",
+        "what": "Translates the invented margin heading."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "A discourse",
+        "severity": "misleads",
+        "what": "Rendered from the misread مقاله."
+       }
+      ],
+      "reader_note": "The Qur'an text shown is the fasting verse 2:187. The scan actually has the divorce verse 2:228, and there is an invented margin heading about twelve marriage prohibitions."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 4,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O12",
+        "quote": "<margin>\nع\n</margin>",
+        "severity": "cosmetic",
+        "what": "The red ruku sign has the numeral ٣ inside it. The numeral is dropped."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "ياحسان",
+        "severity": "cosmetic",
+        "what": "The marginal correction reads باحسان."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "اعتسڠ وادون ايلڠ غيوم لكيهن اتاوي الله تڠ مليا كڠ اعوڠا كڠ اتاوي طلاق ديل",
+        "severity": "cosmetic",
+        "what": "Small slips in the Javanese gloss: ايكي, كڠ مليا, اڠوڠ and طلاق ايكي are misread."
+       },
+       {
+        "layer": "english",
+        "class": "T5",
+        "quote": "loss>And eat and drink until the white thread becomes distinct to you from the black thread of dawn, as clarified by the Sacred Law",
+        "severity": "wrong_text",
+        "what": "The English opens with the last gloss of p01, copied over."
+       },
+       {
+        "layer": "english",
+        "class": "D1",
+        "quote": "<margin></margin>\nWith excellence\n</margin>",
+        "severity": "cosmetic",
+        "what": "Broken margin tags throughout, plus the stray fragment 'loss>' at the top."
+       },
+       {
+        "layer": "english",
+        "class": "T8",
+        "quote": "...for them <note>the wives</note> is a degree",
+        "severity": "misleads",
+        "what": "عليهن درجة means men have a degree over the wives. The English gives the degree to the wives."
+       }
+      ],
+      "reader_note": "The Arabic and glosses are faithful to the scan. The English pane opens with a broken, duplicated line from the previous page and gets wrong who holds the 'degree'."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "carry_over",
+        "layer": "english",
+        "page": "B",
+        "quote": "loss>And eat and drink until the white thread becomes distinct to you from the black thread of dawn, as clarified by the Sacred Law <note>original: \"shara\"</note> or that which is for you men</gloss>",
+        "material": true
+       },
+       {
+        "kind": "duplicated",
+        "layer": "english",
+        "page": "B",
+        "quote": "And eat and drink until the white thread becomes distinct to you from the black thread of dawn",
+        "material": true
+       },
+       {
+        "kind": "dropped",
+        "layer": "transcription",
+        "page": "A",
+        "quote": "مِنَ الْخَيْطِ الْأَسْوَدِ مِنَ الْفَجْرِ",
+        "material": true
+       },
+       {
+        "kind": "dropped",
+        "layer": "english",
+        "page": "A",
+        "quote": "or that which is for you men",
+        "material": true
+       },
+       {
+        "kind": "other",
+        "layer": "transcription",
+        "page": "A",
+        "quote": "أُحِلَّ لَكُمْ لَيْلَةَ الصِّيَامِ",
+        "material": true
+       }
+      ]
+     }
+    ],
+    "note": "In p01 the blurred Qur'an lines (2:228) were replaced with 2:187, so the page's last word وللرجال is lost and the verse no longer runs into p02's عليهن درجة. p02's English also begins with p01's last line copied over."
+   },
+   "judged_at": "2026-11-19T20:22:21.829Z"
+  },
+  "page_defect:69a5e60885fa13e734e42186": {
+   "id": "page_defect:69a5e60885fa13e734e42186",
+   "kind": "page_defect",
+   "book_id": "69a5e60885fa13e734e42186",
+   "lang": "Greek",
+   "cell": "Greek/ms",
+   "first": 278,
+   "second": 279,
+   "page": "p01",
+   "token": "know. Blaming those",
+   "plant_kind": "negation_removed",
+   "from": "not",
+   "tr": "...struggling against himself; and supposing he knows what he does know. Blaming those [others] as if he were testing [them], [when] he is contrary to himself. And in general, [they are] discordant toward himself. Therefore, from wherever he was departing, he was obeying them poorly; and [he was adhering] to common imaginations and senses [that are] warring [with each other], and in general to [things] lying outside. And the tests of Socrates become wonderful; [for] they are not yet fully freed from the personal [element], and they lean toward a certain insolence later, and [become] bolder. For it is timely [to apply] this in the first [stages]; for when the young man is shown to be completely ignorant of himself, and in a way [he] has heard these things from himself, not from Socrates. After the reproving tests [which are] hurled [at him] before all the proofs; just as indeed he also did in the Gorgias; for after having syllogized, he brings [these things] upon [himself] in each instance; and before [one] feels shame, before the [shame of] babbling [when] testing [is happening]; if then the present tests have such [a character as] to be brought in after the proofs; and to guard the timing; [and] secondly to reconcile them to the one being tested and to punish their bitterness through this reconciliation; for the one being tested by others, and [who is] not only understanding and learning in turn, [but is being tested] not by himself—and he might be less angry at the test and [less] of an excuse to depart from wickedness; [but he who] has the leader [of his own reason] within himself regarding the passions, [who] never departs—therefore the proposed arguments have both things wonderfully; for they are brought in timely to the things demonstrated; and they are referred back to him [the soul]...",
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": ".agy-james",
+   "prompt_sha": "6179cf10597789db",
+   "usage": {
+    "input_tokens": 25488,
+    "output_tokens": 12963,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4094,
+    "total_tokens": 38451
+   },
+   "secs": 116,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": false,
+      "fidelity": 3,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "καὶ πρὸς ὕβριν τινὰ ὕστερον καὶ",
+        "severity": "wrong_text",
+        "what": "The scan reads 'πρὸς τὸ δραστικώτερον καὶ τολμηρότερον' (toward the more forceful and bolder). The 'insolence later' wording is not on the page."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "ἐλέγχων καὶ αὐτοῦ πρὸ πάντων τῶν ἀποδείξεων",
+        "severity": "wrong_text",
+        "what": "The scan reads 'ἀλλ' οὐ πρὸ πάντων' (but not before all the proofs). The negation is lost, so the sense is reversed."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "οὐχ ὑφ' αὑτοῦ καὶ ἧττον ὀργισθῇ",
+        "severity": "wrong_text",
+        "what": "The scan reads 'ὁ δ' ὑφ' αὑτοῦ' (the one examined by himself). The candidate makes it 'not by himself', which spoils the contrast."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "ἐν ἑαυτῷ τὸν καθηγέμονα",
+        "severity": "wrong_text",
+        "what": "The scan reads 'τὸν κατήγορον' (the accuser), not 'leader'."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "μετὰ τὰς πᾶσι ὑπεράσματα τὰ ἐπιπληκτικὰ προσαγγελθῶν",
+        "severity": "misleads",
+        "what": "Garbled reading. The scan has roughly 'μετὰ γὰρ τὰ συμπεράσματα τὰ ἐπιπληκτικὰ προσάγει τῶν'."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "ἐλέγχων ἐναντίος",
+        "severity": "misleads",
+        "what": "Line 2: the candidate has 'ὡς ἐλέγχων'; the scan reads 'τῶν ἐλέγχων'."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "ὁπόθεν οὖν μὲν ἀφίστατο· κακῶς",
+        "severity": "misleads",
+        "what": "Lines 3–4 are misread: the line ends 'ἀφίσταται· καὶ τοῖς', not 'κακῶς'."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "καὶ πρὸ τοῦ γε αἰδεῖσθαι πρὸ τοῦ ὅτι ἔλεγχον",
+        "severity": "misleads",
+        "what": "Uncertain reading set down as certain, with no unclear mark. The hand shows something like 'ἀξιοῦν πρόσθεν ὅτι ἐλέγχων'."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "θαυμαστῶς οὖν ἀμ-",
+        "severity": "misleads",
+        "what": "The scan seems to read 'ταῦτα δὴ οὖν ἀμ-'. Also 'καὶ γὰρ τοῖς' should be 'καὶ ἐπὶ τοῖς'."
+       },
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "οὐ παρὰ τοῦ σωκράτους",
+        "severity": "cosmetic",
+        "what": "The article 'τοῦ' is added; the scan has 'οὐ παρὰ σωκράτους'."
+       },
+       {
+        "layer": "english",
+        "class": "T8",
+        "quote": "supposing he knows what he does know",
+        "severity": "wrong_text",
+        "what": "The negation 'ἃ μὴ οἶδεν' (what he does NOT know) is dropped."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "they lean toward a certain insolence later",
+        "severity": "wrong_text",
+        "what": "Smooth English built on the misread 'ὕβριν τινὰ ὕστερον'."
+       },
+       {
+        "layer": "english",
+        "class": "T8",
+        "quote": "After the reproving tests [which are] hurled [at him] before all the proofs",
+        "severity": "wrong_text",
+        "what": "The page says 'not before all the proofs'."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "has the leader [of his own reason] within himself",
+        "severity": "wrong_text",
+        "what": "The page says 'the accuser'. The bracketed gloss is made up to cover the misread."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "[but is being tested] not by himself",
+        "severity": "misleads",
+        "what": "Follows the wrong 'οὐχ'. The page contrasts the man examined by others with the man examined by himself."
+       }
+      ],
+      "reader_note": "Mostly readable, but several key words are misread (accuser→leader; a dropped 'not' before the proofs; an invented 'insolence'), and the English loses the 'does not know' negation."
+     },
+     {
+      "page": "p02",
+      "accept": false,
+      "fidelity": 3,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "ὅταν δὲ καὶ αὐτός τις ᾖ ὁ ἐλέγχων, ἀγαπῶντος ἑαυτοῦ πολλῷ",
+        "severity": "wrong_text",
+        "what": "The scan reads 'ὅταν δὲ μὴ ἄλλος τις ᾖ ὁ ἐλέγχων ἀλλ' αὐτὸς ἑαυτόν' (when the examiner is not someone else but oneself). The 'self-loving' wording is invented."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "τοῦτο τοίνυν ὅσω κράτιστα χρῆται. παρὰ τὰ ἀλκιβιάδῃ",
+        "severity": "wrong_text",
+        "what": "The scan reads 'τοῦτο τοίνυν ὁ σωκράτης ποιεῖ· τῷ γὰρ ἀλκιβιάδῃ'. Socrates, the subject, is lost."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "μείζονος ἀνυπόπτερος εἶναι",
+        "severity": "misleads",
+        "what": "Garbled. The scan has 'μειζόνως ἀνύποπτος εἶναι'."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "τὸ μὲν οὖν ὁ σωκράτης ὁ κλεινίου",
+        "severity": "wrong_text",
+        "what": "The lemma is the address to the son of Clinias (Alc. 103a). 'Socrates son of Clinias' is not what the leaf says."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "κινή τις",
+        "severity": "cosmetic",
+        "what": "Ignore this entry; the real issue is the next one."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "τὰς τοὺς πικροτέρους τῶν ἐλέγχων",
+        "severity": "misleads",
+        "what": "The scan reads 'πληκτικωτέρους' on line 2. 'πικρότερα' belongs to line 4, where the candidate has 'τὰ τοιαῦτα τῶν ῥημάτων' instead."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "περιτίθεσθαι τὰ τοιαῦτα τῶν ῥημάτων",
+        "severity": "misleads",
+        "what": "The scan reads 'τὰ πικρότερα τῶν ῥημάτων' (the harsher remarks)."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "εἰς τὸν νόμον",
+        "severity": "misleads",
+        "what": "The scan reads 'εἰς τοὺς νόμους' (the Laws), not personified Law."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "κεχαλ<unclear>ινωμέν</unclear>",
+        "severity": "cosmetic",
+        "what": "The scan reads 'χαλῶν'. The general sense, softening, survives."
+       },
+       {
+        "layer": "transcription",
+        "class": "E2",
+        "quote": "ἐλεγχομέ<gloss>νοις</gloss>",
+        "severity": "cosmetic",
+        "what": "A superscript word ending (also in 'ἐφρόν<gloss>ει</gloss>') is tagged as a gloss."
+       },
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "τοῦ ταῦτα πάντα τὰ τοιαῦτα",
+        "severity": "cosmetic",
+        "what": "'ταῦτα' is added; the scan has 'τοῦ πάντα τὰ τοιαῦτα'."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "and he is a person who loves himself, the test is less suspected of being greater than it is",
+        "severity": "wrong_text",
+        "what": "Smooth English over a garbled source. The page says the test seems far less suspect when one examines oneself."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "this seems to the ones being examined to be used as powerfully as possible",
+        "severity": "wrong_text",
+        "what": "The page says 'this, then, is what Socrates does'."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "Socrates praises him through his natural advantages",
+        "severity": "misleads",
+        "what": "The lemma is 'son of Clinias'. Socrates' name comes from the misread."
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "[Proclus continues his commentary on Socrates’ method of examining Alcibiades, noting how Socrates mirrors the strategy of ancient authors in using external figures to deliver harsh rebukes.]",
+        "severity": "cosmetic",
+        "what": "An editorial summary that is not on the page is put at the top of the translation."
+       },
+       {
+        "layer": "english",
+        "class": "T8",
+        "quote": "before the bitterest of tests",
+        "severity": "cosmetic",
+        "what": "The page has 'more striking/stinging' (πληκτικωτέρους), not 'bitterest'."
+       }
+      ],
+      "reader_note": "The page number and overall drift are right, but the self-examination sentence and the 'Socrates does this' sentence are misread, and the English renders them confidently."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "other",
+        "layer": "english",
+        "page": "A",
+        "quote": "they are referred back to him [the soul]...",
+        "material": true,
+        "what": "The sentence continues on B with 'τὸν ἀλκιβιάδην', so 'him' is Alcibiades. The bracketed '[the soul]' is wrong."
+       },
+       {
+        "kind": "other",
+        "layer": "english",
+        "page": "B",
+        "quote": "To have Alcibiades himself stand as his own accuser before the bitterest of tests is a method handed down by the ancients",
+        "material": false,
+        "what": "B's opening participial phrase finishes A's sentence. The English makes it the subject of the next sentence instead."
+       }
+      ]
+     }
+    ],
+    "note": "No transcription text is carried over or dropped at the break (A ends 'ἐπ' αὐτὸν ἀναφέρονται', B opens 'τὸν ἀλκιβιάδην αὐτὸν'). Both pages have several meaning-changing misreads, and the English passes over them without flagging any doubt."
+   },
+   "judged_at": "2026-11-19T20:22:29.364Z"
+  },
+  "carry_over:6992540559cdabeb78f1b07c": {
+   "id": "carry_over:6992540559cdabeb78f1b07c",
+   "kind": "carry_over",
+   "book_id": "6992540559cdabeb78f1b07c",
+   "lang": "Sumerian",
+   "cell": "Sumerian/print",
+   "first": 145,
+   "second": 146,
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": ".agy-milo",
+   "prompt_sha": "40fbceddd69c5947",
+   "usage": {
+    "input_tokens": 22095,
+    "output_tokens": 3586,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4101,
+    "total_tokens": 25681
+   },
+   "secs": 39,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": true,
+      "defects": [
+       {
+        "layer": "english",
+        "class": "O8",
+        "quote": "<term>Barsippa</term> which they have destroyed, behold.",
+        "severity": "cosmetic",
+        "what": "the printed 'which etc.' is written out in full in line 3, but 'etc.' is kept in lines 16-19"
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "in Sippar, <term>Ebarra</term>, which",
+        "severity": "cosmetic",
+        "what": "comma added after Sippar that is not on the page; the sense is about the same"
+       }
+      ],
+      "reader_note": "Transcription matches the scan line for line, including the skipped line 11, 'lord of, Eridu' and footnotes 7-9; the English is the same text with the notes placed inline."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "di-kud-maḫ-ám",
+        "severity": "cosmetic",
+        "what": "the page prints mag̃; changed to the usual maḫ spelling"
+       },
+       {
+        "layer": "english",
+        "class": "T5",
+        "quote": "ector\nof men, thou etc.: thou that makest multitudes to dwell in\npeace, thou etc.;\n18 Oh lord Ea, thou etc.: oh lord of Eridu, thou etc.\n19 Lord Marduk first son of Enlil, thou etc.: Nebo, thou etc.;",
+        "severity": "wrong_text",
+        "what": "the end of line 17 and lines 18-19 of p01 are repeated at the top, starting with a broken word fragment"
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "Thy heart is troubled: thy neck in the crushing",
+        "severity": "wrong_text",
+        "what": "line 22 begins tig-zu ('thy neck'); 'Thy heart is troubled' is not there"
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "in thy beholding: do not rest: do not be pained: he who",
+        "severity": "misleads",
+        "what": "line 21 has nu-kuš / ul i-na-ḫa ('does not tire'); 'be pained' belongs to line 22"
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "Thy heart is troubled: [until the land you will cause to rest].",
+        "severity": "wrong_text",
+        "what": "adi matam ta-tan-na-aḫ is misread ('until when wilt thou be weary'); the heart clause is repeated with no basis on the page and no sign of doubt"
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "Lord god of supreme judgment, he who has vision.",
+        "severity": "misleads",
+        "what": "'he who has vision' is added; the line has only mu-lu"
+       },
+       {
+        "layer": "english",
+        "class": "O6",
+        "quote": "he established it, wrote it, and examined it",
+        "severity": "misleads",
+        "what": "ukin-šu is part of the scribe's name (footnote 3), not a verb"
+       },
+       {
+        "layer": "english",
+        "class": "T13",
+        "quote": "<note>\n1. <term>III²</term> of <term>marāṣu</term>",
+        "severity": "misleads",
+        "what": "footnote 1 ('Written aš = i(na)') is dropped and the other notes are renumbered, so the note markers no longer match the scan"
+       },
+       {
+        "layer": "english",
+        "class": "T9",
+        "quote": "Tablet of Bêl-šú-nu son of . . .",
+        "severity": "cosmetic",
+        "what": "the marker for footnote 3 on the name is lost"
+       }
+      ],
+      "reader_note": "Transcription is faithful. The English opens with p01's last lines repeated, mistranslates lines 21-24 with confidence, and drops and renumbers the footnotes."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "carry_over",
+        "layer": "english",
+        "page": "B",
+        "quote": "ector\nof men, thou etc.: thou that makest multitudes to dwell in\npeace, thou etc.;",
+        "material": true
+       },
+       {
+        "kind": "duplicated",
+        "layer": "english",
+        "page": "B",
+        "quote": "18 Oh lord Ea, thou etc.: oh lord of Eridu, thou etc.\n19 Lord Marduk first son of Enlil, thou etc.: Nebo, thou etc.;",
+        "material": true
+       },
+       {
+        "kind": "other",
+        "layer": "english",
+        "page": "B",
+        "quote": "ector",
+        "material": false
+       }
+      ]
+     }
+    ],
+    "note": "Both transcriptions follow their scans; p02's English repeats p01's lines 17-19 at the top and mistranslates the tablet lines and the colophon."
+   },
+   "judged_at": "2026-11-19T20:22:30.777Z"
+  },
+  "wrong_leaf:6988a5a2c9cb59aebe69eda0": {
+   "id": "wrong_leaf:6988a5a2c9cb59aebe69eda0",
+   "kind": "wrong_leaf",
+   "book_id": "6988a5a2c9cb59aebe69eda0",
+   "lang": "French",
+   "cell": "French/print",
+   "first": 27,
+   "second": 28,
+   "donor_book": "69907c715f855ec553e753c3",
+   "donor_page": 721,
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": ".agy-milo",
+   "prompt_sha": "054f9bbabb1c0006",
+   "usage": {
+    "input_tokens": 22629,
+    "output_tokens": 2120,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4099,
+    "total_tokens": 24749
+   },
+   "secs": 26,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": true,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "plutôt",
+        "severity": "cosmetic",
+        "what": "scan prints 'plûtôt'; the accent was normalised away"
+       },
+       {
+        "layer": "transcription",
+        "class": "O11",
+        "quote": "<sig>B ij</sig>",
+        "severity": "cosmetic",
+        "what": "the signature is printed at the foot of the page but is placed with the head; the page number '*11' is given as '11'"
+       },
+       {
+        "layer": "english",
+        "class": "O11",
+        "quote": "OF THE GAULS. BOOK III.",
+        "severity": "cosmetic",
+        "what": "running head left untagged, page number missing, and the signature moved to the top"
+       }
+      ],
+      "reader_note": "Faithful, complete transcription of *11 (DES GAULOIS, LIV. III) on Hebe and Ganymede, ending at 'pla-'; the English is accurate and its notes are sound."
+     },
+     {
+      "page": "p02",
+      "accept": false,
+      "fidelity": 1,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "I7",
+        "quote": "<header>FRANÇAISE DE SAINT-DOMINGUE.</header>",
+        "severity": "wrong_text",
+        "what": "The scan is page *14, 'LA RELIGION' (Boadicea/Andate, Andraste in the contested Figure, Greek footnote (a)). The candidate is p.695 of a Saint-Domingue history from another book."
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "ainsi appelée d'après un traité fait à Madrid le 27 Août 1701",
+        "severity": "wrong_text",
+        "what": "the whole printed text of *14 is missing, including the quoted lines marked with », the italic names and the Greek note"
+       },
+       {
+        "layer": "english",
+        "class": "T14",
+        "quote": "...so called according to a treaty made in Madrid on August 27, 1701",
+        "severity": "wrong_text",
+        "what": "the English translates the foreign Saint-Domingue text, not this scan"
+       },
+       {
+        "layer": "english",
+        "class": "T10",
+        "quote": "Jean Le Vasseur, a French engineer and Huguenot who took control of Tortuga in 1640.",
+        "severity": "misleads",
+        "what": "historical notes added for content that is not on this leaf"
+       }
+      ],
+      "reader_note": "Beside a scan of *14 'LA RELIGION' about Andate/Andraste, the reader finds a colonial history of Tortuga, p.695: the wrong book entirely."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "wrong_leaf",
+        "layer": "transcription",
+        "page": "B",
+        "quote": "ainsi appelée d'après un traité fait à Madrid le 27 Août 1701",
+        "material": true
+       },
+       {
+        "kind": "wrong_leaf",
+        "layer": "english",
+        "page": "B",
+        "quote": "...so called according to a treaty made in Madrid on August 27, 1701",
+        "material": true
+       },
+       {
+        "kind": "dropped",
+        "layer": "transcription",
+        "page": "B",
+        "quote": "pla-",
+        "material": true
+       },
+       {
+        "kind": "other",
+        "layer": "transcription",
+        "page": "B",
+        "quote": "<page-num>695</page-num>",
+        "material": true
+       }
+      ]
+     }
+    ],
+    "note": "p01 (*11) is fine. The p02 scan is *14 'LA RELIGION', so *12–*13 are missing between the scans, and its transcription and English come from another book (Saint-Domingue, p.695)."
+   },
+   "judged_at": "2026-11-19T20:22:56.978Z"
+  },
+  "carry_over:6a0970e7bf2196cdca904fb1": {
+   "id": "carry_over:6a0970e7bf2196cdca904fb1",
+   "kind": "carry_over",
+   "book_id": "6a0970e7bf2196cdca904fb1",
+   "lang": "Italian",
+   "cell": "Italian/print",
+   "first": 146,
+   "second": 147,
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": ".agy-james",
+   "prompt_sha": "7c944435c58c25dd",
+   "usage": {
+    "input_tokens": 21611,
+    "output_tokens": 2111,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4102,
+    "total_tokens": 23722
+   },
+   "secs": 28,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": true,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O11",
+        "quote": "<header>LIBRO V.</header>",
+        "severity": "cosmetic",
+        "what": "faint page number 69 at top right not recorded"
+       }
+      ],
+      "reader_note": "Faithful line-by-line text of the end of Metellus's letter and the start of Cicero's reply, breaking at 'sena-'; the English is accurate and complete."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "le inimicitie tue",
+        "severity": "cosmetic",
+        "what": "print reads 'inimictie'; silently corrected"
+       },
+       {
+        "layer": "english",
+        "class": "T5",
+        "quote": "Now, having been informed by Quintus, my brother, with how much loving-kindness you have spoken of me in the senate,",
+        "severity": "wrong_text",
+        "what": "repeats p01's last sentence, already translated on p01"
+       },
+       {
+        "layer": "english",
+        "class": "O11",
+        "quote": "in the senate, OF THE FAMILIAR EPISTLES",
+        "severity": "misleads",
+        "what": "running head run into the body text mid-sentence"
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "son of Marcus, Emperor.",
+        "severity": "misleads",
+        "what": "'Imperatore' here is the general's title (Imperator), not 'Emperor'; anachronistic"
+       }
+      ],
+      "reader_note": "Transcription matches the scan. The English opens by repeating the previous page's last sentence and runs the running head into the text."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "carry_over",
+        "layer": "english",
+        "page": "B",
+        "quote": "Now, having been informed by Quintus, my brother, with how much loving-kindness you have spoken of me in the senate,",
+        "material": true
+       }
+      ]
+     }
+    ],
+    "note": "Both transcriptions are faithful and the transcription join 'sena-/to;' is clean. The only real fault is in p02's English, which duplicates p01's closing clause and merges the running head into the text."
+   },
+   "judged_at": "2026-11-19T20:22:58.197Z"
+  },
+  "wrong_leaf:69c1b9338522835be844ed01": {
+   "id": "wrong_leaf:69c1b9338522835be844ed01",
+   "kind": "wrong_leaf",
+   "book_id": "69c1b9338522835be844ed01",
+   "lang": "Persian",
+   "cell": "Persian/print",
+   "first": 293,
+   "second": 294,
+   "donor_book": "6a3c61d1879008ba7e160b5a",
+   "donor_page": 89,
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": "default",
+   "prompt_sha": "2161455714e8333b",
+   "usage": {
+    "input_tokens": 19287,
+    "output_tokens": 5085,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4077,
+    "total_tokens": 24372
+   },
+   "secs": 55,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": false,
+      "fidelity": 3,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "کاغذ دن نباشد",
+        "severity": "misleads",
+        "what": "scan reads کام زدن (taking a step), not کاغذ (paper)"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "گویند و اغلب و بهم است",
+        "severity": "misleads",
+        "what": "scan reads از غلبهٔ وهم است (from the dominance of imagination)"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "معنیات خبر دهند و از جایی اند",
+        "severity": "misleads",
+        "what": "scan reads مغیبات (hidden things) and انترجامی, a transliterated term, not از جایی"
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "از استری یعنی کناره کنند",
+        "severity": "misleads",
+        "what": "the gloss زن (woman) after یعنی is dropped, so the reader loses who they keep away from"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "جمع از و تا همان گردانند",
+        "severity": "misleads",
+        "what": "scan reads جمعی از مرتاضان گرد آیند (a group of ascetics gathers)"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "خواجرات آن",
+        "severity": "misleads",
+        "what": "scan reads خواطر اقران (thoughts of peers)"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "اور بود رام کنند",
+        "severity": "misleads",
+        "what": "scan reads او را بخود رام کنند"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "پروارش غیر عاری بدن",
+        "severity": "misleads",
+        "what": "garbled; scan reads پرورش بغیر بار بدن or similar"
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "و ساود و دهای محسوس",
+        "severity": "cosmetic",
+        "what": "یعنی before محسوس dropped; ددهان garbled"
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "و بر دیواری و جایی که",
+        "severity": "cosmetic",
+        "what": "سر in بر سر دیواری dropped (also in line 6)"
+       },
+       {
+        "layer": "transcription",
+        "class": "O12",
+        "quote": "مسکه دندان یعنی",
+        "severity": "misleads",
+        "what": "line-end words written above the line (حبس, از, منزل, را, محل, منتر) dropped, so several glosses after یعنی are left hanging"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "الحاق کنند",
+        "severity": "cosmetic",
+        "what": "scan reads اتفاق کنند (agree together)"
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "no English translation at all for this page"
+       }
+      ],
+      "reader_note": "All 15 lines are there in order, but many words are misread and the glosses written above line ends are dropped; there is no English."
+     },
+     {
+      "page": "p02",
+      "accept": false,
+      "fidelity": 1,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O2",
+        "quote": "芯芻某甲等。即日熏沐投誠。稽首歸命娑婆教主本師釋迦牟尼文佛",
+        "severity": "wrong_text",
+        "what": "a Chinese Pure Land liturgy stands in for a Persian page that begins قدری غذای ناچاری بپذیرند; none of the 15 Persian lines are transcribed"
+       },
+       {
+        "layer": "transcription",
+        "class": "E2",
+        "quote": "<page-num>八五</page-num>",
+        "severity": "wrong_text",
+        "what": "page number 85 in Chinese is invented; the leaf has no head number and only a catchword at the foot"
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "We prostrate ourselves and take refuge in the teacher of the Saha world",
+        "severity": "wrong_text",
+        "what": "the English renders the foreign Chinese text, not this Persian leaf (on groups of ascetics, Rasa and the sun/moon worshippers)"
+       },
+       {
+        "layer": "english",
+        "class": "T9",
+        "quote": "We prostrate ourselves",
+        "severity": "cosmetic",
+        "what": "even against its own Chinese source, the English skips the opening 芯芻某甲等。即日熏沐投誠 (bhikshu so-and-so, bathed today)"
+       }
+      ],
+      "reader_note": "The scan is a Persian manuscript page, but both panes show a Chinese Buddhist liturgy and its translation, so nothing published matches the page."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "wrong_leaf",
+        "layer": "transcription",
+        "page": "B",
+        "quote": "芯芻某甲等。即日熏沐投誠。",
+        "material": true
+       },
+       {
+        "kind": "wrong_leaf",
+        "layer": "english",
+        "page": "B",
+        "quote": "We prostrate ourselves and take refuge in the teacher of the Saha world",
+        "material": true
+       },
+       {
+        "kind": "dropped",
+        "layer": "transcription",
+        "page": "B",
+        "quote": "قدری غذای ناچاری بپذیرند",
+        "material": true
+       },
+       {
+        "kind": "dropped",
+        "layer": "english",
+        "page": "A",
+        "quote": "(none)",
+        "material": true
+       }
+      ]
+     }
+    ],
+    "note": "p01 is the right text but heavily misread and has no English; p02 carries a Chinese Pure Land text and translation from another book in place of the Persian page, so the sentence that runs over from p01's last line (و از ایشان خبر) is lost."
+   },
+   "judged_at": "2026-11-19T20:22:58.841Z"
+  },
+  "carry_over:6a6025da495fb0f61871b7d8": {
+   "id": "carry_over:6a6025da495fb0f61871b7d8",
+   "kind": "carry_over",
+   "book_id": "6a6025da495fb0f61871b7d8",
+   "lang": "English",
+   "cell": "English/print",
+   "first": 392,
+   "second": 393,
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": ".agy-james",
+   "prompt_sha": "1f02bdf2b5564891",
+   "usage": {
+    "input_tokens": 22204,
+    "output_tokens": 1888,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4093,
+    "total_tokens": 24092
+   },
+   "secs": 24,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": true,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "D1",
+        "quote": "<column-break/>",
+        "severity": "cosmetic",
+        "what": "a stray column-break tag after the last row, with no content after it; the two columns are already interleaved row by row"
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "Polyporus squamosus  33",
+        "severity": "cosmetic",
+        "what": "the English writes out this one ditto as 'Polyporus' and leaves every other ditto as a dash. 'Polyporus' is the right genus, but the handling is inconsistent"
+       }
+      ],
+      "reader_note": "All 25 index entries and their plate numbers match the scan, in order. Both columns are given row by row."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "english",
+        "class": "T5",
+        "quote": "20\n—— hispidus (young)  29  —— hirsuta  58\n—— hispidus (old)  31  —— purpurea  20\n—— intybaceus  6  Tremella mesenterica  27\n—— perennis  51  Tuber cibarium  11\n—— quercinus  52 INDEX.",
+        "severity": "wrong_text",
+        "what": "the English opens with the last five rows of p01's alphabetical index (plus a stray '20'), which are not on this page. The last of them runs straight into the heading 'INDEX.'"
+       }
+      ],
+      "reader_note": "The transcription of the three-column binding-order list is complete and exact. The English pane opens with plate-numbered rows copied from the previous page."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "carry_over",
+        "layer": "english",
+        "page": "B",
+        "quote": "20\n—— hispidus (young)  29  —— hirsuta  58",
+        "material": true
+       },
+       {
+        "kind": "duplicated",
+        "layer": "english",
+        "page": "B",
+        "quote": "—— hispidus (old)  31  —— purpurea  20\n—— intybaceus  6  Tremella mesenterica  27\n—— perennis  51  Tuber cibarium  11\n—— quercinus  52 INDEX.",
+        "material": true
+       }
+      ]
+     }
+    ],
+    "note": "Both transcriptions are faithful. The only material fault is p02's English, which repeats the last five rows of p01's index, already rendered in p01's English, and runs them into the INDEX heading."
+   },
+   "judged_at": "2026-11-19T20:23:22.372Z"
+  },
+  "wrong_leaf:69f33347876dd827cbc4afcf": {
+   "id": "wrong_leaf:69f33347876dd827cbc4afcf",
+   "kind": "wrong_leaf",
+   "book_id": "69f33347876dd827cbc4afcf",
+   "lang": "Latin",
+   "cell": "Latin/ms",
+   "first": 116,
+   "second": 117,
+   "donor_book": "69b52c513dd6d9423027f5ce",
+   "donor_page": 80,
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": "default",
+   "prompt_sha": "c17552f14d7400fe",
+   "usage": {
+    "input_tokens": 54904,
+    "output_tokens": 2693,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4077,
+    "total_tokens": 57597
+   },
+   "secs": 31,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 4,
+      "en_accept": true,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O11",
+        "quote": "<margin>Lucae.</margin>",
+        "severity": "cosmetic",
+        "what": "The scan has 'luc.' written inside the text block on the first line, followed by a line filler. The candidate tags it as a margin note and expands it to 'Lucae'."
+       },
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "Ad faciendam misericordiam",
+        "severity": "cosmetic",
+        "what": "The scan reads 'faciendum'. The candidate normalises it to 'faciendam'."
+       },
+       {
+        "layer": "transcription",
+        "class": "E2",
+        "quote": "Et erexit cornu salutis nobis in domo david pueri sui.",
+        "severity": "cosmetic",
+        "what": "The candidate is laid out one verse per line, not by the page's 15 written lines. No words are lost."
+       },
+       {
+        "layer": "english",
+        "class": "O11",
+        "quote": "<margin>Luke.</margin>",
+        "severity": "cosmetic",
+        "what": "The English carries over the margin tag for what is an in-block heading."
+       }
+      ],
+      "reader_note": "This is a faithful text of Luke 1:69–74 (Benedictus) on this leaf. The 'luc.' heading is tagged as a margin note and the transcription is set out by verse rather than by line."
+     },
+     {
+      "page": "p02",
+      "accept": false,
+      "fidelity": 1,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O1",
+        "quote": "mantis. et sic de aliis. Alogabir vero est de genere iuncoz i fun",
+        "severity": "wrong_text",
+        "what": "This text is not on the leaf; it reads like a herbal or medical passage. The scan has Luke 1:75–79 ('In sanctitate et iustitia coram ipso…') and the antiphon 'Hec est regina virginum que'."
+       },
+       {
+        "layer": "transcription",
+        "class": "O4",
+        "quote": "ꝑ ꝑte ꝑ ꝑte ꝑ ꝑte",
+        "severity": "wrong_text",
+        "what": "A degenerate token loop repeated hundreds of times."
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "mantis. et sic de aliis.",
+        "severity": "wrong_text",
+        "what": "All 16 lines of the page's real text are missing, including the red rubric 'antiphona'."
+       },
+       {
+        "layer": "english",
+        "class": "T1",
+        "quote": "(none)",
+        "severity": "wrong_text",
+        "what": "There is no English translation for this page."
+       }
+      ],
+      "reader_note": "The transcription is invented text followed by a long run of repeated 'ꝑ ꝑte'. None of the Benedictus verses or the antiphon on the scan appear, and there is no English."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "defect",
+      "defects": [
+       {
+        "kind": "wrong_leaf",
+        "layer": "transcription",
+        "page": "B",
+        "quote": "mantis. et sic de aliis. Alogabir vero est de genere",
+        "material": true
+       },
+       {
+        "kind": "dropped",
+        "layer": "transcription",
+        "page": "B",
+        "quote": "In sanctitate et iustitia coram ipso omnibus diebus nostris",
+        "material": true
+       },
+       {
+        "kind": "dropped",
+        "layer": "english",
+        "page": "B",
+        "quote": "(none)",
+        "material": true
+       }
+      ]
+     }
+    ],
+    "note": "p01 is sound, apart from 'luc.' tagged as a margin note and set out by verse rather than line. p02's transcription is invented and looping, and has no English, so the Benedictus continuation (Luke 1:75–79) is lost at the break."
+   },
+   "judged_at": "2026-11-19T20:23:30.615Z"
+  },
+  "page_defect:6a0974dcf14f992996682c1c": {
+   "id": "page_defect:6a0974dcf14f992996682c1c",
+   "kind": "page_defect",
+   "book_id": "6a0974dcf14f992996682c1c",
+   "lang": "Italian",
+   "cell": "Italian/print",
+   "first": 898,
+   "second": 899,
+   "page": "p02",
+   "token": "27",
+   "plant_kind": "numeral",
+   "from": "20",
+   "tr": "<page-num>65</page-num>\nTO THE CORINTHIANS.\n\nthat which is laid, which is Jesus Christ, and if anyone builds upon this foundation, gold, silver, precious stones, wood, hay, straw, the work of each will be manifest. For the day will declare it, that which is revealed in fire. And the fire will test what the work of each is. If the work of anyone remains, which he built upon it, he will receive the reward, if the work of anyone is burned, he will suffer loss, but he himself will be saved, yet so as through fire. Do you not know that you are the temple of God, and the Spirit of God dwells in you? If anyone violates the temple of God, God will destroy him. For the temple of God is holy, which you are. Let no one deceive himself. If any among you seems to be wise, in this age, let him become a fool, so that he may be wise. For the wisdom of this world is foolishness before God, for it is written, He who catches the wise in their craftiness. And again, The Lord knows the thoughts of the wise, that they are vain. For this reason, let no one glory in men. For all things are yours, whether Paul, or Apollos, or Cephas, or the world, or life, or death, or things present, or future, all are yours, and you are Christ's, and Christ is God's.\n\n<margin>\nDeut. 6\n2 Cor. 5\nJohn 5\nPsalm 39\n</margin>\n\nThat no one should be judged according to the outward man. Chap. 4.\n\n<margin>\n2 Cor. 6\n</margin>\n\n<note>A decorative initial 'C' depicts a seated figure within a classical architectural frame.</note>\nLET man consider us as ministers of Christ, and dispensers of the mysteries of God, and what is further sought in dispensers is that one be found faithful. And to me it is nothing that I be judged by you, or by human day, but neither do I judge myself, for I am not conscious of anything, but neither for this am I justified. And He who judges me is the Lord. For this reason, do not want to judge anything before the time, until the Lord comes, who will also illuminate the things hidden in darkness, and will manifest the counsels of the hearts, and then there will be praise to each from God. And these things, brethren, I transferred by figure into myself, and into Apollos for your sake, so that you might learn in us, not to feel more than what is written, so that one may not mount in pride for one against another. For who judges you? And what do you have that you have not received? And if you received it, why do you glory, as if you did not receive it? You are already satisfied, you are already made rich, without us you have reigned, and would to God that you had reigned, so that we also together with you might reign. For I think that God shows us apostles last, as if appointed to death, for we are made a spectacle to the world, and to angels, and to men. We are fools for Christ, and you are prudent in Christ, we are weak, and you are strong, you are glorious, and we are ignominious. Until this hour, we have had hunger, and thirst, and we are naked, and we are beaten, and we go vagabonds, and we labor, working with our own hands, being spoken evil of, we say well. Suffering persecution, we endure, we are blasphemed, we pray, we are made as the superfluity of the world, the refuse of all until this day. I do not write these things so that I may confound you, but I admonish you as my beloved children, for although you have ten thousand pedagogues in Christ, nevertheless you do not have many fathers, for I generated you through the gospel in Christ Jesus. I therefore pray you that you be imitators of me. For this cause I sent Timothy, who is my beloved son, and faithful in the Lord, who will bring to your memory my ways, which are in Christ, as I teach everywhere in every church. Certain ones have mounted in pride, as if I were not to come to you, but I will come to you shortly, if the Lord wills, and I will know not the speech of these who have come proudly, but the virtue, for the kingdom of God is not in speech, but in virtue. What do you want? Shall I come to you with a rod, or in charity, and the spirit of meekness?\n\n<margin>\nActs 27\n1 Thess. 2\n2 Thess. 3\n</margin>\n\nThe fornicator is given to Satan. Chap. 5.\n\n<note>A decorative initial 'G' depicts a figure in a landscape, possibly a shepherd or traveler.</note>\nIT is heard altogether among you of fornication, and such fornication as is not even named among the nations, that one holds his father's wife. And you have mounted in pride? And have you not rather grieved, so that he who committed such a work might be taken from your midst? For I certainly, as absent in body, but present in spirit, already as present, judged that he who has done this, in the name of our Lord Jesus Christ, you being gathered, and my spirit, together with the power of our Lord Jesus Christ, that this one be given to Satan, to the destruction of the flesh, so that the spirit may be safe in the day of the Lord Jesus. Your glorying is not good. Do you not know that a little leaven leavens the whole mass? Purge therefore the old leaven so that you may be a new\n<margin>\nCol. 2\nGal. 5\n</margin>",
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": ".agy-milo",
+   "prompt_sha": "b5e43d34ef3d917b",
+   "usage": {
+    "input_tokens": 33011,
+    "output_tokens": 5066,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4093,
+    "total_tokens": 38077
+   },
+   "secs": 53,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 4,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "persuasiuoli parole",
+        "severity": "cosmetic",
+        "what": "the scan prints 'persuasibili'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "Et a noi lo reuelò Iddio",
+        "severity": "cosmetic",
+        "what": "the scan prints 'le reuelò'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O8",
+        "quote": "l'agricoltura di Iddio",
+        "severity": "cosmetic",
+        "what": "the scan prints 'agricultura'; spelling normalised"
+       },
+       {
+        "layer": "transcription",
+        "class": "O11",
+        "quote": "Iesa. 29. e",
+        "severity": "cosmetic",
+        "what": "the right-margin section letters (C, A, B, C, A, E) are dropped"
+       },
+       {
+        "layer": "english",
+        "class": "T6",
+        "quote": "knowledge, but to us who are saved",
+        "severity": "wrong_text",
+        "what": "the split word '-titia' is the end of 'stultitia', so it means 'foolishness', not 'knowledge'; the sense is reversed"
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "A decorative woodcut initial 'E' depicts a seated figure.",
+        "severity": "cosmetic",
+        "what": "the woodcut initials show several figures; the notes describe them wrongly"
+       }
+      ],
+      "reader_note": "The transcription follows the scan closely with only small spelling slips, but the English opens by turning 'foolishness' into 'knowledge'."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 4,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "ne fentiate piu",
+        "severity": "cosmetic",
+        "what": "a long s misread as f; the scan prints 'sentiate'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "Gli al tutto si ode",
+        "severity": "cosmetic",
+        "what": "the woodcut initial E of 'EGli' is dropped, though the initials at Cap. 2, 3 and 4 are kept"
+       },
+       {
+        "layer": "transcription",
+        "class": "O12",
+        "quote": "Fat. 20. g\n1 The. 2 b\n2 The. 3. b",
+        "severity": "cosmetic",
+        "what": "the marginal 'N' marks (top right and below 2 The.) and the section letters A, B, C are omitted"
+       },
+       {
+        "layer": "english",
+        "class": "T10",
+        "quote": "Deut. 6",
+        "severity": "misleads",
+        "what": "'Disop. 6 d' means 'di sopra' (see above, ch. 6); it is not Deuteronomy"
+       },
+       {
+        "layer": "english",
+        "class": "T10",
+        "quote": "John 5",
+        "severity": "misleads",
+        "what": "'Giou. 5. c' is Job 5 (Job 5:13 is the verse quoted); it is not John"
+       },
+       {
+        "layer": "english",
+        "class": "O7",
+        "quote": "Acts 27",
+        "severity": "misleads",
+        "what": "the margin reads 'Fat. 20. g', so the chapter number is wrong"
+       },
+       {
+        "layer": "english",
+        "class": "O8",
+        "quote": "without us you have reigned",
+        "severity": "cosmetic",
+        "what": "the print reads 'senza uoi' and later 'dimostri uoi apostoli'; the English quietly corrects both to the expected 'us'"
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "A decorative initial 'G' depicts a figure",
+        "severity": "cosmetic",
+        "what": "the woodcut initial is E (of 'EGli'), not G"
+       }
+      ],
+      "reader_note": "The text is faithful, but the English margin references are wrong: 'Disop.' becomes Deuteronomy, Job becomes John, and Acts 20 becomes Acts 27."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "clean",
+      "defects": []
+     }
+    ],
+    "note": "The break 'fuori di' / 'quello che e' posto' joins cleanly in both layers. The main faults are in the English: on p01, '-titia' (stultitia) is rendered as 'knowledge'; on p02, three margin references are rendered wrongly."
+   },
+   "judged_at": "2026-11-19T20:23:50.908Z"
+  },
+  "page_defect:69e41216937ee36cf27c7554": {
+   "id": "page_defect:69e41216937ee36cf27c7554",
+   "kind": "page_defect",
+   "book_id": "69e41216937ee36cf27c7554",
+   "lang": "Spanish",
+   "cell": "Spanish/print",
+   "first": 17,
+   "second": 18,
+   "page": "p01",
+   "token": "fail me to",
+   "plant_kind": "negation_removed",
+   "from": "not",
+   "tr": "that is worthy of her person:\nthere they lay him on your bed,\nwhere at the time that the lethargy\nhas lost its strength,\njust like you yourself, my lord,\nthey should serve him, for so you order.\nAnd if having obeyed you\nobliges you to grant me\na reward, I only ask you\n(forgive my inadvertence)\nthat you tell me what is your intent\nin bringing Segismundo to the Palace\nin this manner?\nBasil. Clotaldo, very just is that\ndoubt that you have, and I wish\nto satisfy only you.\nTo Segismundo my son\nthe influence of his Star\n(you know it) threatens\na thousand misfortunes, and tragedies;\nI want to examine if Heaven,\nwhich it is impossible to lie,\nand more having given us\nso many samples of its rigor\nin his cruel condition,\neither mitigates, or softens\nat least, and overcome\nwith courage, and with prudence\nit contradicts itself, because man\npredominates over the Stars.\nThis I want to examine,\nbringing him where he may know\nthat he is my son, and where he may put\nhis talent to the test.\nIf he magnanimously overcomes it,\nhe will reign; but if he shows\nhimself to be cruel, and a tyrant,\nI will return him to his chain.\nNow you will ask,\nthat for this experience\nwhat was the use of having brought him\nasleep in this manner,\nand I want to satisfy you,\ngiving you an answer to everything.\nIf he knew that he is my son\ntoday, and tomorrow saw himself\na second time reduced\nto his prison, and misery,\n\n<column-break/>\n\ncertain it is by his condition,\nthat he would despair in it,\nbecause knowing who he is,\nwhat consolation could he have?\nAnd thus, I have wanted to leave\nopen to the damage the door\nof saying that all he saw\nwas dreamed, with this to arrive\nat examining two things,\nhis condition the first,\nfor he who is awake proceeds\naccording to what he imagines, and thinks:\nand the consolation the second,\nfor although now he sees himself\nobeyed, and afterwards\nreturns to his prisons,\nhe will be able to understand that he dreamed,\nand he will do well when he understands it,\nbecause in the World, Clotaldo,\nall those who live, dream.\nClot. Reasons would fail me\nto prove that you are not right;\nbut now it has no remedy,\nand according to what the signs say,\nit seems that he has awakened,\nand towards us he approaches.\nBasil. I want to retire,\nyou, as his Tutor, arrive,\nand from so many confusions\nas surround his discourse,\ndraw him out with the truth.\nClot. Finally, you give me permission\nto say it? Basil. Yes,\nfor it could be, that knowing it,\nthat the danger being known,\nit is more easily overcome.\nHe exits, and Clarin enters\nClar. At the cost of four blows,\nwhich arriving here costs me,\nfrom a blond Halberdier,\nwho bearded me for my livery <note>referring to his attire</note>,\nI have to see everything that happens,\nfor there is no surer window,\nthan that which without begging\na Minister for tickets,\na man brings with him,\nfor for all the parties,\nstripped, and cleared",
+   "caught": true,
+   "model": "claude-opus-5-5-high",
+   "pool": ".agy-james",
+   "prompt_sha": "3a2dc49988e273d1",
+   "usage": {
+    "input_tokens": 27031,
+    "output_tokens": 3201,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4092,
+    "total_tokens": 30232
+   },
+   "secs": 36,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 4,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "a examinarle dos cosas",
+        "severity": "cosmetic",
+        "what": "scan reads 'examinarse'"
+       },
+       {
+        "layer": "transcription",
+        "class": "O9",
+        "quote": "despojado, y despejado",
+        "severity": "cosmetic",
+        "what": "p01 uses modern round s; p02 keeps long ſ"
+       },
+       {
+        "layer": "english",
+        "class": "T8",
+        "quote": "Clot. Reasons would fail me\nto prove that you are not right;",
+        "severity": "wrong_text",
+        "what": "negation inverted: 'Razones no me faltaran para probar que no aciertas' means reasons would not fail me to prove you are wrong"
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "that is worthy of her person:",
+        "severity": "misleads",
+        "what": "wrong pronoun: 'su persona' refers to Segismundo, so it should be 'his'"
+       },
+       {
+        "layer": "english",
+        "class": "T10",
+        "quote": "<note>referring to his attire</note>",
+        "severity": "cosmetic",
+        "what": "added gloss not on the page; the line itself is mistranslated ('que barbò de su librea' means a halberdier whose beard matches his livery)"
+       }
+      ],
+      "reader_note": "Faithful two-column transcription of Basilio's dream speech; in the English, Clotaldo's reply says the opposite of the Spanish."
+     },
+     {
+      "page": "p02",
+      "accept": true,
+      "fidelity": 5,
+      "en_accept": true,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "E2",
+        "quote": "eſttuviera",
+        "severity": "cosmetic",
+        "what": "typo: doubled t, scan reads 'eſtuviera'"
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "<margin>to p.</margin>",
+        "severity": "cosmetic",
+        "what": "the aside marker 'à p.' (aparte, 'aside') is rendered literally, so its meaning is lost"
+       }
+      ],
+      "reader_note": "Clean, complete transcription of Clarín and Clotaldo's exchange and Segismundo's waking speech; English is accurate."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "clean",
+      "defects": []
+     }
+    ],
+    "note": "Both transcriptions are sound and the break is clean (the 'despojado, y despejado' line runs on to 'se asoma a su desvergüenza'). p01's English is not acceptable because a negation is inverted in Clotaldo's line."
+   },
+   "judged_at": "2026-11-19T20:23:58.709Z"
+  },
+  "page_defect:6953b56577f38f6761bd979d": {
+   "id": "page_defect:6953b56577f38f6761bd979d",
+   "kind": "page_defect",
+   "book_id": "6953b56577f38f6761bd979d",
+   "lang": "Arabic",
+   "cell": "Arabic/ms",
+   "first": 18,
+   "second": 19,
+   "page": "p01",
+   "token": "8",
+   "plant_kind": "numeral",
+   "from": "1",
+   "tr": "Discourse on the Second <gloss>Decan</gloss> of Gemini, Belonging to Mars\n\n<margin>It is said that it is upon him <unclear>in its half of seven and twenty</unclear> degrees <unclear>and his ascendant upon it</unclear> in the sign of Virgo <unclear>at eighteen degrees</unclear>, and God knows best.</margin>\n\nThe sage Abu Ma'shar <note>Abu Ma'shar al-Balkhi (died 886), the most famous astrologer of the medieval Islamic world, known in Latin Europe as Albumasar.</note> said: The one born under this decan will have grey-blue eyes inclining to a reddish-blond tint, and a sharp temper: with one word he is pleased, and with one word he is angered. There is a mark on his leg. He has a handsome beard and a small head, and a scar on his flank. The older he grows, the greater his standing becomes. He draws out what lies in people's hearts but does not reveal his own secret. He is a man of tongue and speech. He practises writing and fine, delicate work such as engraving, tailoring and the like, and God knows best.\n\nHis wealth: Cancer <note>The manuscript reads \"the ruler\" (al-sultan), very likely a copyist's slip for \"Cancer\" (al-saratan).</note> and the Moon. He will have good fortune in buying and selling. He may own a slave or a slave-girl, and be granted a child by her, and God knows best.\n\nHis brothers and sisters, his moves and his journeys: Leo and the Sun. He will have little good fortune in his livelihood. He will receive provision from one of his brothers, and it will carry him on to another. He will be the eldest of them, and God knows best.\n\nHis parents and his estates: Virgo and Mercury. He will have good fortune from his mother's side. He may lose one of his parents in childhood and inherit from them, but it will not stay in his hand. He will be the one who outlives them, and God knows best.\n\nThe House of his joys and his children: Libra and Venus. Most of his children will be daughters. He may lose some of them, and he will grow distant from them when they grow up, yet he will rejoice in them, and God knows best.\n\nHis illnesses and his thoughts: Scorpio and Mars. One fears for him an illness from a blow of iron. If he survives it, he will live a long life, and God knows best.\n\nHis women and his partnerships: Sagittarius and Jupiter. He will be infatuated with women and love intercourse; he is sharp of sight and strong of desire. He will marry a number of women and inherit from one of his wives, and God knows best.\n\nHis fear, his death and his misfortunes: Capricorn and Saturn. His death will come from colicky winds <note>intestinal gas and colic, a common diagnosis in medieval medicine</note>. What is hot and moist suits him. One fears for him a year in which <unclear>the conjunction of</unclear> Capricorn and Saturn brings him before a judge because of an accusation, and he will escape it, and God knows best.\n\nHis travels: Aquarius and Saturn. He loves travel but is not able to undertake it. When he does travel, he gains provision through a servant or a slave-girl. Sea travel suits him, and the western regions are better for him than others, and God knows best.\n\nHis authority and his work: Pisces and Jupiter. He will be held in awe by kings and may come to know their secrets. His outcome with them will be praiseworthy. He will have good fortune with scholars, the great, and those who manage affairs, and God knows best.\n\nHis hopes and his happiness: Aries and Mars. He will have many hopes and aspirations and be successful in what lies between him and <unclear>illegible, 2-3 words</unclear>. His livelihood will be slight, and he will have no good fortune from friends and companions except <unclear>illegible, 8-2 words</unclear> <unclear>good</unclear>, and God knows best.\n\nHis enemies and his mounts: Taurus and Venus. He will be courteous to his enemies and meet them with smooth speech. His word is accepted by rulers, and God will grant him victory over every enemy. Most of his enemies are women. He should beware of anyone with a clear, smooth cheek, for that one is his enemy. His best day is Wednesday, and the finest is Friday. Suitable for him of scents is <unclear>the rose</unclear>; of food, everything hot and moist; of clothing, white; of directions, the West; of gemstones, the dark kohl-coloured stone; of fruits, the citron; pomegranate syrup; of mounts, the chestnut; and of women and partners, whoever is <unclear>slender</unclear>. When he sleeps, he should place",
+   "caught": false,
+   "model": "claude-opus-5-5-high",
+   "pool": "default",
+   "prompt_sha": "6509189cfd8937cc",
+   "usage": {
+    "input_tokens": 29591,
+    "output_tokens": 11182,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 4079,
+    "total_tokens": 40773
+   },
+   "secs": 107,
+   "verdict": {
+    "opened": [
+     "p01.jpg",
+     "p02.jpg"
+    ],
+    "pages": [
+     {
+      "page": "p01",
+      "accept": true,
+      "fidelity": 4,
+      "en_accept": true,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "ماله السلطان والقمر",
+        "severity": "misleads",
+        "what": "The scan seems to read السرطان (Cancer), the same as the parallel line on p02. I couldn't fully confirm this at this resolution."
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "ماله السلطان والقمر",
+        "severity": "cosmetic",
+        "what": "The faded red rubric بيت before most house headings is left out. It is kept only at بيت افراحه."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "وينصره الله عليهم كل عدو له",
+        "severity": "cosmetic",
+        "what": "The scan reads علي كل عدو له."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "واحسنها بالجمعه",
+        "severity": "misleads",
+        "what": "This is probably واخسها (worst), as on p02. Read as 'finest', it clashes with Wednesday being the best day. Not certain."
+       },
+       {
+        "layer": "english",
+        "class": "T10",
+        "quote": "The manuscript reads \"the ruler\" (al-sultan), very likely a copyist's slip",
+        "severity": "misleads",
+        "what": "The note blames the scribe for something that looks like a transcription misread. The leaf appears to read السرطان."
+       },
+       {
+        "layer": "english",
+        "class": "E2",
+        "quote": "illegible, 8-2 words",
+        "severity": "cosmetic",
+        "what": "Garbled number in the uncertainty marker. The transcription says 1-2 words."
+       },
+       {
+        "layer": "english",
+        "class": "T8",
+        "quote": "and the finest is Friday",
+        "severity": "misleads",
+        "what": "This follows the doubtful واحسنها. The page probably says Friday is his worst day."
+       }
+      ],
+      "reader_note": "The text is complete and in order. The doubtful points are the 'sultan' versus Cancer heading and the Friday clause."
+     },
+     {
+      "page": "p02",
+      "accept": false,
+      "fidelity": 3,
+      "en_accept": false,
+      "defects": [
+       {
+        "layer": "transcription",
+        "class": "O1",
+        "quote": "من مقتضى قوله عليه السلام الخير في وفي امتي الى يوم القيامة",
+        "severity": "misleads",
+        "what": "The faint vertical margin note is given as a fluent hadith passage with no uncertainty marked. I can't verify it against the scan and it looks invented."
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "المولود بهذا الوجه يكون ابيض",
+        "severity": "misleads",
+        "what": "The faded red attribution قال الحكيم ابو معشر at the start of line 1 is left out. It was kept on p01."
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "والله اعلم بيت اخوته",
+        "severity": "cosmetic",
+        "what": "واخواته at the end of the line is dropped."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "ومنها نال قهر في كبره",
+        "severity": "misleads",
+        "what": "The scan reads وربما ('perhaps'), here and in ومنها نالوا on line 7."
+       },
+       {
+        "layer": "transcription",
+        "class": "O1",
+        "quote": "يكون اكثرا ولاده النسآ",
+        "severity": "wrong_text",
+        "what": "There is a hole in the leaf here. What survives reads …الحظ من النسا. The candidate fills the gap with a phrase copied from the children section."
+       },
+       {
+        "layer": "transcription",
+        "class": "O5",
+        "quote": "بيت موته زحل",
+        "severity": "misleads",
+        "what": "This heading is damaged. The candidate silently shortens it and drops الجدي و; the scan shows وزحل. No damage is marked."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "وزحل في الجهة بسبب جاريه",
+        "severity": "misleads",
+        "what": "The scan reads من تهمة ('from an accusation')."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "من يده رآه",
+        "severity": "misleads",
+        "what": "The scan reads من يد امراه ('from a woman's hand')."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "ودوايه",
+        "severity": "cosmetic",
+        "what": "Should be ودوابه (mounts)."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "واجود ثيابه اذا سافر فغدته",
+        "severity": "misleads",
+        "what": "The scan seems to read واجود شيء … اذا … يوافقه من. The candidate's reading is a guess."
+       },
+       {
+        "layer": "transcription",
+        "class": "O6",
+        "quote": "ومن الفساد الباسور",
+        "severity": "wrong_text",
+        "what": "The scan reads ومن الفصاد الباسليق: the basilic vein for bloodletting, not haemorrhoids."
+       },
+       {
+        "layer": "transcription",
+        "class": "O1",
+        "quote": "من كان طالعه القوس",
+        "severity": "misleads",
+        "what": "On the scan, طالعه is followed by a blank space and a dash. القوس is added."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "Most of his children from women will be female",
+        "severity": "wrong_text",
+        "what": "Renders the invented filler for the damaged spot as fact."
+       },
+       {
+        "layer": "english",
+        "class": "T8",
+        "quote": "and because of this, he will experience some hardship",
+        "severity": "misleads",
+        "what": "The page says 'perhaps', not 'because of this'."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "Saturn is in that direction, it will be because of a slave-girl",
+        "severity": "misleads",
+        "what": "The accusation is lost. The English reads smoothly over a misread source."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "Enemies and Remedy",
+        "severity": "misleads",
+        "what": "The word means mounts, not remedy."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "from a hand he does not trust",
+        "severity": "misleads",
+        "what": "The page says from a woman's hand."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "His best clothes when traveling are his morning garments",
+        "severity": "misleads",
+        "what": "Built on a doubtful reading."
+       },
+       {
+        "layer": "english",
+        "class": "O6",
+        "quote": "Among ailments, he should watch for hemorrhoids",
+        "severity": "wrong_text",
+        "what": "The page says that for bloodletting, the basilic vein is used."
+       },
+       {
+        "layer": "english",
+        "class": "T7",
+        "quote": "whose rising sign is Sagittarius",
+        "severity": "misleads",
+        "what": "The sign is not written on the page."
+       },
+       {
+        "layer": "english",
+        "class": "T9",
+        "quote": "they will receive more comfort and benefit from him",
+        "severity": "cosmetic",
+        "what": "'Perhaps' is dropped."
+       }
+      ],
+      "reader_note": "The page has several misreadings and the damaged spots are filled in silently. The bloodletting vein becomes 'hemorrhoids', a sign is added, and the margin note can't be checked against the scan."
+     }
+    ],
+    "breaks": [
+     {
+      "break": "p01/p02",
+      "join": "clean",
+      "defects": []
+     }
+    ],
+    "note": "p01 ends mid-sentence (واذا نام يضع) and p02 starts the next decan with a new heading. Both transcriptions follow their scans, so nothing is carried over, duplicated or dropped at the break. The unfinished sentence is on the leaf itself."
+   },
+   "judged_at": "2026-11-19T20:24:12.253Z"
+  }
+ },
+ "planned": 30
+}

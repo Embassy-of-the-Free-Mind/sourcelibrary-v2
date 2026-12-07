@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-19",
+  "kind": "new",
+  "topic": "assistants",
+  "highlight": false,
+  "title": "Gemini can use the library too",
+  "text": "The Connect page now has steps for adding Source Library to Google's Gemini, beside the ones for Claude and ChatGPT.",
+  "href": "/connect",
+  "linkLabel": "Connect an assistant",
+  "pr": 531
+}

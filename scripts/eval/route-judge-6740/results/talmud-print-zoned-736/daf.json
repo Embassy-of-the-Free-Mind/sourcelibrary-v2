@@ -1,0 +1,202 @@
+[
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "page_id": "48922317f955340c73d66c06",
+  "page_number": 96,
+  "tractate": "Gittin",
+  "daf": "68",
+  "side": "a",
+  "how_read": "folio סח printed",
+  "basis": "printed"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "page_id": "bc6697e1e101bcd97a499f77",
+  "page_number": 95,
+  "tractate": "Gittin",
+  "daf": "68",
+  "side": "b",
+  "how_read": "verso: no folio printed; back of p96 (folio סח printed); scan runs back to front; catchword איתננא on 68a opens this page",
+  "basis": "verso-of-printed-recto"
+ },
+ {
+  "book_id": "6adfbdf016aaa80a976b26b9",
+  "page_id": "55909d462dfe6e862bab5225",
+  "page_number": 115,
+  "tractate": "Sanhedrin",
+  "daf": "65",
+  "side": "b",
+  "how_read": "verso: no folio printed; back of p116 (folio סה printed); recto ends \"מתיב\", this page opens \"מתיב ר׳ זירא\"; holds \"רבא ברא גברא\"",
+  "basis": "verso-of-printed-recto"
+ },
+ {
+  "book_id": "6adf66debf12d2ef2059a61f",
+  "page_id": "1ae01775b5c01476a4e3f3a3",
+  "page_number": 188,
+  "tractate": "Berakhot",
+  "daf": "3",
+  "side": "a",
+  "how_read": "folio ג printed",
+  "basis": "printed"
+ },
+ {
+  "book_id": "69d5ac824dc55b8478dddb9a",
+  "page_id": "69d5ac824dc55b8478dddbba",
+  "page_number": 32,
+  "tractate": "Berakhot",
+  "daf": "3",
+  "side": null,
+  "how_read": "Ein Yaakov running head \"ברכות דף ג\"; Ein Yaakov leaf number ג printed",
+  "basis": "running-head-daf-no-side"
+ },
+ {
+  "book_id": "6af0d36f476821f68cbc5de0",
+  "page_id": "6af0d36f476821f68cbc5e5f",
+  "page_number": 126,
+  "tractate": "Bava Metzia",
+  "daf": "59",
+  "side": "b",
+  "how_read": "Vilna verso: Arabic page number 118 printed (= 59b); #8440 read the same",
+  "basis": "printed"
+ },
+ {
+  "book_id": "69d5ac824dc55b8478dddb9a",
+  "page_id": "69d5ac824dc55b8478dddc1b",
+  "page_number": 129,
+  "tractate": "Berakhot",
+  "daf": "19",
+  "side": null,
+  "how_read": "Ein Yaakov running head \"ברכות דף יט\"; Ein Yaakov leaf number נ printed",
+  "basis": "running-head-daf-no-side"
+ },
+ {
+  "book_id": "69d5ac824dc55b8478dddb9a",
+  "page_id": "69d5ac824dc55b8478dddbb1",
+  "page_number": 23,
+  "tractate": null,
+  "daf": null,
+  "side": null,
+  "how_read": "not a Talmud leaf: Ein Yaakov front matter \"מבוא האגדות\", page XXI printed",
+  "basis": "none"
+ },
+ {
+  "book_id": "69d5ac824dc55b8478dddb9a",
+  "page_id": "69d5ac824dc55b8478dddbfe",
+  "page_number": 100,
+  "tractate": "Berakhot",
+  "daf": "10",
+  "side": null,
+  "how_read": "Ein Yaakov running head \"ברכות דף י\" (cites the Bavli daf, no side); Ein Yaakov leaf number י printed",
+  "basis": "running-head-daf-no-side"
+ },
+ {
+  "book_id": "69d5ac824dc55b8478dddb9a",
+  "page_id": "69d5ac824dc55b8478dddbcf",
+  "page_number": 53,
+  "tractate": "Berakhot",
+  "daf": "5",
+  "side": null,
+  "how_read": "Ein Yaakov running head \"ברכות דף ה\"; Ein Yaakov leaf number יב printed",
+  "basis": "running-head-daf-no-side"
+ },
+ {
+  "book_id": "6ac5110f4ba7223afe053212",
+  "page_id": "6ac511114ba7223afe053620",
+  "page_number": 1036,
+  "tractate": "Shevuot",
+  "daf": "8",
+  "side": "b",
+  "how_read": "verso: no folio printed; between p1035 (folio ח printed, 8a) and p1037 (folio ט printed, 9a), scan in reading order",
+  "basis": "verso-of-printed-recto"
+ },
+ {
+  "book_id": "6ac5110f4ba7223afe053212",
+  "page_id": "6ac511114ba7223afe0532f0",
+  "page_number": 220,
+  "tractate": "Megillah",
+  "daf": "18",
+  "side": "b",
+  "how_read": "verso: no folio printed; between p219 (folio יח printed, 18a) and p221 (folio יט printed, 19a)",
+  "basis": "verso-of-printed-recto"
+ },
+ {
+  "book_id": "6adf6ab9bf12d2ef2059ca12",
+  "page_id": "3efac4f56a34cfa57c314782",
+  "page_number": 128,
+  "tractate": "Gittin",
+  "daf": "57",
+  "side": "a",
+  "how_read": "folio נז printed",
+  "basis": "printed"
+ },
+ {
+  "book_id": "6adf66debf12d2ef2059a61f",
+  "page_id": "59ab56f31938dab9823a40a1",
+  "page_number": 159,
+  "tractate": "Berakhot",
+  "daf": "17",
+  "side": "b",
+  "how_read": "verso: no folio printed; back of p160 (folio יז printed)",
+  "basis": "verso-of-printed-recto"
+ },
+ {
+  "book_id": "6adf66debf12d2ef2059a61f",
+  "page_id": "f7f97713473d5a68c6e15735",
+  "page_number": 180,
+  "tractate": "Berakhot",
+  "daf": "7",
+  "side": "a",
+  "how_read": "folio ז printed",
+  "basis": "printed"
+ },
+ {
+  "book_id": "6adfbdf016aaa80a976b26b9",
+  "page_id": "ca9c6a9ce6f9e4366f70b7f0",
+  "page_number": 160,
+  "tractate": "Sanhedrin",
+  "daf": "43",
+  "side": "a",
+  "how_read": "folio מג printed",
+  "basis": "printed"
+ },
+ {
+  "book_id": "6adfbdf016aaa80a976b26b9",
+  "page_id": "692af6c328b69d27304b35b3",
+  "page_number": 112,
+  "tractate": "Sanhedrin",
+  "daf": "67",
+  "side": "a",
+  "how_read": "folio סז printed",
+  "basis": "printed"
+ },
+ {
+  "book_id": "6adfbdf016aaa80a976b26b9",
+  "page_id": "8e8bffaf59f41109aec76e91",
+  "page_number": 116,
+  "tractate": "Sanhedrin",
+  "daf": "65",
+  "side": "a",
+  "how_read": "folio סה printed",
+  "basis": "printed"
+ },
+ {
+  "book_id": "6adf66debf12d2ef2059a61f",
+  "page_id": "7e891cddbba0bd0a9d95d92d",
+  "page_number": 187,
+  "tractate": "Berakhot",
+  "daf": "3",
+  "side": "b",
+  "how_read": "verso: no folio printed; back of p188 (folio ג printed); recto ends \"בחדתי\", this page opens \"בחרתי\"",
+  "basis": "verso-of-printed-recto"
+ },
+ {
+  "book_id": "6af0d36f476821f68cbc5de0",
+  "page_id": "6af0d36f476821f68cbc5e5e",
+  "page_number": 125,
+  "tractate": "Bava Metzia",
+  "daf": "59",
+  "side": "a",
+  "how_read": "folio נט printed",
+  "basis": "printed"
+ }
+]

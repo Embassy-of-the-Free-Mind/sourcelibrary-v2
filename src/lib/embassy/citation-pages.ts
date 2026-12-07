@@ -28,7 +28,7 @@
  *      ("Emblem XI") loses the number when the image's own record never
  *      carries it.
  *
- * Uncheckable is not unsupported (measurement-instruments.md): a link to a page
+ * Uncheckable is not unsupported (model-as-judge.md): a link to a page
  * whose text was not loaded, a non-Latin quotation, and a router that failed or
  * ran out of time all leave the link as it is.
  *

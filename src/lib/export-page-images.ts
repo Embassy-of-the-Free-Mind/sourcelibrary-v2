@@ -97,6 +97,26 @@ export function pageExportImageUrl(page: Page): string | null {
   return resolved.startsWith('/') ? `${BASE_URL}${resolved}` : resolved;
 }
 
+/**
+ * What a ZIP export writes IN PLACE of a page whose image could not be fetched.
+ *
+ * The PDF and EPUB exports print "[Image unavailable]" on such a page; the ZIPs
+ * used to skip it, so a reader got page-0011.jpg next to page-0013.jpg and no
+ * sign that 12 was ever meant to be there. That matters more once full-size
+ * masters can live outside R2 (#1637): a fetch that fails there must show up in
+ * the download, not vanish from it.
+ */
+export function missingImageNote(pageNumber: number, url: string | null): { name: string; body: string } {
+  const padded = String(pageNumber).padStart(4, '0');
+  return {
+    name: `page-${padded}-image-unavailable.txt`,
+    body:
+      `The image for page ${pageNumber} could not be fetched when this download was made.\n` +
+      (url ? `It was requested from: ${url}\n` : '') +
+      'Try the download again later, or tell us through the Feedback link on sourcelibrary.org.\n',
+  };
+}
+
 /** True when a page has an image any export format can embed. */
 export function hasExportImage(page: Page): boolean {
   return pageExportImageUrl(page) !== null;
@@ -179,6 +199,9 @@ export function generateImagesZipStream(pages: Page[]): ZipArchive {
       if (imageBuffer) {
         const paddedNum = String(validPages[i].page_number).padStart(4, '0');
         archive.append(imageBuffer, { name: `page-${paddedNum}.jpg` });
+      } else {
+        const note = missingImageNote(validPages[i].page_number, pageExportImageUrl(validPages[i]));
+        archive.append(note.body, { name: note.name });
       }
     }
     await archive.finalize();

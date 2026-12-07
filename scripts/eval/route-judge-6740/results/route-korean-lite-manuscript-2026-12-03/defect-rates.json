@@ -1,0 +1,39 @@
+{
+ "about": "Defect rates per 1,000 words by route, Opus judge (claude -p), from paired-score.json (v3#1409 spare-route test of korean-lite/manuscript). The pages are the cell's QA-flagged no-route pages, not a random draw: rates are of flagged pages.",
+ "cells": {
+  "korean-lite-manuscript": {
+   "lite": {
+    "n": 29,
+    "words": 1338,
+    "misleads_per_1k": 69.51,
+    "wrong_text_per_1k": 86.7,
+    "fidelity_mean": 2.66,
+    "accept": "0/29"
+   },
+   "lite>opus-correct": {
+    "n": 29,
+    "words": 1990,
+    "misleads_per_1k": 5.53,
+    "wrong_text_per_1k": 3.02,
+    "fidelity_mean": 4.28,
+    "accept": "21/29"
+   },
+   "lite>hydrogen-low": {
+    "n": 29,
+    "words": 1284,
+    "misleads_per_1k": 41.28,
+    "wrong_text_per_1k": 27.26,
+    "fidelity_mean": 3.62,
+    "accept": "10/29"
+   },
+   "hydrogen-low": {
+    "n": 29,
+    "words": 1257,
+    "misleads_per_1k": 35.8,
+    "wrong_text_per_1k": 11.14,
+    "fidelity_mean": 3.83,
+    "accept": "15/29"
+   }
+  }
+ }
+}

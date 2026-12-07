@@ -42,6 +42,14 @@ export const AGY_SOURCE = path.relative(REPO, path.join(AGY_DIR, agyFile));
 export const AGY = fs.readFileSync(path.join(AGY_DIR, agyFile), 'utf8').split('\n')
   .filter(l => /^[a-z0-9.-]+\t/.test(l)).map(l => l.split('\t')[0]);
 if (!AGY.length) throw new Error(`${AGY_SOURCE}: no models parsed`);
+// #1476: models the CLI offered later than the main record, from agy-models-added-<date>.txt (the Gemini 4 Neon, Carbon
+// and Hydrogen lines only). The main record is not replaced: the newer list no longer offers Gemini 3.8 Flash or Argon.
+for (const f of fs.readdirSync(AGY_DIR).filter(f => /^agy-models-added-\d{4}-\d{2}-\d{2}\.txt$/.test(f)).sort()) {
+  for (const l of fs.readFileSync(path.join(AGY_DIR, f), 'utf8').split('\n')) {
+    const m = l.match(/^(gemini-4-(?:neon|carbon|hydrogen)-[a-z]+)\t/);
+    if (m && !AGY.includes(m[1])) AGY.push(m[1]);
+  }
+}
 export const agyHas = model => AGY.some(m => m === model || m.replace(/-(low|medium|high)$/, '') === model);
 
 // ── the rules' sources, each with a passage that must still be in it ─────────────────────────

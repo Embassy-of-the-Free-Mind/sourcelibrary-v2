@@ -24,7 +24,12 @@
  *   node --env-file=/root/sourcelibrary/.env.production.local scripts/eval/route-judge-6740/judge.mjs refs   --out=DIR
  *   node --env-file=/root/sourcelibrary/.env.production.local scripts/eval/route-judge-6740/judge.mjs translate --out=DIR
  *   node --env-file=/root/sourcelibrary/.env.production.local scripts/eval/route-judge-6740/judge.mjs packet --out=DIR
- *   node scripts/eval/route-judge-6740/judge.mjs judge --out=DIR [--concurrency=3] [--cell=latin] [--routes=a,b] [--limit=N]
+ *   node scripts/eval/route-judge-6740/judge.mjs judge --out=DIR [--concurrency=3] [--cell=latin] [--routes=a,b] [--limit=N] [--judge=claude-p|agy-opus]
+ *        --judge (#1490): claude-p (default) is Opus through `claude -p` behind the weekly ceiling; agy-opus is Opus through
+ *        agy's Claude allowance on every agy account of the box (scripts/lib/agy-opus-judge.mjs: 2 calls at once an account,
+ *        an account under 10% of either Claude bucket takes no more). The same prompt and image; verdicts still go to
+ *        verdicts-opus.jsonl, each row with via (and pool). DIR keeps the judge of its first call (judge-path.json): one
+ *        judge per test, so a later run on the other path is refused.
  *   node scripts/eval/route-judge-6740/judge.mjs score --out=DIR
  * Router tests (below): draw --cells=zh-dice,de-lite,... --out=DIR, then refs (zh-dice), correct [--cell=X], translate
  * (german), packet, derge (tib-kangyur), judge [--reuse=<a verdicts file>], names (zh-dice), score.
@@ -173,6 +178,21 @@ const RT = {
   'fr-lite': { lang: 'French', draft: 'lite', models: LITE, books: '^French', correctors: { 'lite>agy-flash-low': AGY('gemini-3.8-flash-low'), 'agy-flash-low': FRESH('gemini-3.8-flash-low') } },
   // #7517: Latin print, Flash-Lite drafts, one page per book (the pilot's latin cell is 30 pages in 9 books).
   'latin-lite': { lang: 'Latin', draft: 'lite', models: LITE, books: '^Latin', correctors: { 'lite>agy-flash-low': AGY('gemini-3.8-flash-low'), 'agy-flash-low': FRESH('gemini-3.8-flash-low') } },
+  // v3#1409 spare-route test of latin-lite/manuscript (draw --from a sample.json of the repair queue's no-route pages):
+  // the stored Flash-Lite read, its Opus correction, and Hydrogen low (flash-low's replacement since #1472) as a
+  // corrector and as a fresh reader one page a call. Manuscript pages are the point, so the handwritten tag is allowed.
+  'latin-lite-manuscript': { lang: 'Latin', draft: 'lite', models: LITE, books: '^Latin', script: 'manuscript', manuscriptOk: true,
+    correctors: { 'lite>opus-correct': { by: 'opus' }, 'lite>hydrogen-low': AGY('gemini-4-hydrogen-low'), 'hydrogen-low': FRESH('gemini-4-hydrogen-low') } },
+  // v3#1409 spare-route test of korean-lite/manuscript (2026-12-03): the same four arms on Korean manuscript pages.
+  'korean-lite-manuscript': { lang: 'Korean', draft: 'lite', models: LITE, books: '^Korean', script: 'manuscript', manuscriptOk: true,
+    correctors: { 'lite>opus-correct': { by: 'opus' }, 'lite>hydrogen-low': AGY('gemini-4-hydrogen-low'), 'hydrogen-low': FRESH('gemini-4-hydrogen-low') } },
+  // v3#1752: Fable 5.2 in the manuscript route's seats, on new no-route queue pages of five manuscript cells (draw --from
+  // a sample.json built by results/fable-manuscripts-1752/build-sample.mjs). Arms: the stored draft, its Opus correction
+  // (the route the rows name), the same correct.mjs call with --model=claude-fable-5-2, and a fresh Fable read
+  // (claude-ocr.mjs --reread, #92's seat). A corrector's `model` overrides correct.mjs / claude-ocr.mjs's --model=opus.
+  ...Object.fromEntries([['latin', 'Latin', '3flash', FLASH3], ['latin', 'Latin', 'lite', LITE], ['arabic', 'Arabic', '3flash', FLASH3], ['hebrew', 'Hebrew', '3flash', FLASH3], ['greek', 'Greek', '3flash', FLASH3]].map(([k, lang, draft, models]) =>
+    [`${k}-${draft === 'lite' ? 'lite' : 'flash3'}-ms-1752`, { lang, draft, models, books: `^${lang}`, script: 'manuscript', manuscriptOk: true, block: 1,
+      correctors: { [`${draft}>opus-correct`]: { by: 'opus' }, [`${draft}>fable-correct`]: { by: 'opus', model: 'claude-fable-5-2' }, 'fable-read': { by: 'opus-read', fresh: true, model: 'claude-fable-5-2' } } }])),
   // #7263: the cells with no agy Flash-low measurement. zh-frame-6871 is the #6871 guarded Paddle lane's own pages
   // (ocr.pipeline paddle-zh-guarded-2026-10, Paddle's text, not its Flash fallback); its books carry that lane's hold.
   'zh-frame-6871': { lang: 'Chinese', draft: 'paddle', guarded: true, laneHolds: /^(paddle-zh-(5600|6388)-ocr-only|gpu-backlog-5660)$/, correctors: { 'paddle>agy-flash-low': AGY('gemini-3.8-flash-low') } },
@@ -606,7 +626,7 @@ async function correct() {
         if (b) { console.log(`BLOCKED until=${b.until} (${b.reason})`); process.exit(3); }
         fs.writeFileSync(path.join(dir, 'ids.json'), JSON.stringify(ids));
         console.log(`${cell}/${route}: claude-ocr.mjs --reread on ${ids.length} pages`);
-        const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts/batch/claude-ocr.mjs'), `--out=${dir}`, `--page-ids-file=${path.join(dir, 'ids.json')}`, '--reread', '--model=opus', '--per-call=1', '--concurrency=3', `--job=${arg('job') || 'route-judge-6740'}`, '--fresh'],
+        const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts/batch/claude-ocr.mjs'), `--out=${dir}`, `--page-ids-file=${path.join(dir, 'ids.json')}`, '--reread', `--model=${cor.model || 'opus'}`, '--per-call=1', `--concurrency=${arg('concurrency') || 3}`, `--job=${arg('job') || 'route-judge-6740'}`, '--fresh'],
           { stdio: 'inherit', env: { ...process.env, CANDIDATE_READS: 'off' }, cwd: ROOT });
         if (r.status === 3) { console.log('Opus usage limit: stopped'); process.exit(3); }
       } else if (cor.by === 'opus') {
@@ -615,7 +635,7 @@ async function correct() {
         const barIds = cor.firstN ? ids.slice(0, cor.firstN) : ids;   // #8632: the Opus bar on the first N pages of the seeded draw
         fs.writeFileSync(path.join(dir, 'manifest.jsonl'), barIds.map((id) => JSON.stringify({ page_id: id })).join('\n') + '\n');
         console.log(`${cell}/${route}: correct.mjs on ${barIds.length} pages`);
-        const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts/batch/ocr-convergence/correct.mjs'), `--set-dir=${dir}`, '--model=opus', '--per-call=10', '--concurrency=3', '--job=route-judge-6740', '--fresh'],
+        const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts/batch/ocr-convergence/correct.mjs'), `--set-dir=${dir}`, `--model=${cor.model || 'opus'}`, '--per-call=10', `--concurrency=${arg('concurrency') || 3}`, `--job=${arg('job') || 'route-judge-6740'}`, '--fresh'],
           { stdio: 'inherit', env: { ...process.env, CANDIDATE_READS: 'off' }, cwd: ROOT });
         if (r.status === 3) { console.log('Opus usage limit: stopped'); process.exit(3); }
       } else {
@@ -944,12 +964,17 @@ async function judge() {
   }
   // The brief's ceiling: this box's Claude account stays under ROUTE_JUDGE_WEEKLY_MAX of its week.
   const WEEKLY = Number(process.env.ROUTE_JUDGE_WEEKLY_MAX || 85);
+  // One judge per test (#1490): verdicts written before the lock existed were claude-p's.
+  const AJ = await import('../../lib/agy-opus-judge.mjs');   // not J: J is this file's JSON reader (#1409)
+  if (!fs.existsSync(path.join(OUT, AJ.JUDGE_LOCK)) && done.size) AJ.lockJudge(OUT, 'claude-p');
+  const JUDGE = AJ.lockJudge(OUT, arg('judge'));
+  const pool = new AJ.AgyJudgePool({ accounts: JUDGE === 'agy-opus' ? AJ.agyAccounts() : [] });
+  if (JUDGE === 'agy-opus' && !pool.read().length) { console.log('BLOCKED until=null (agy: every account under its Claude floor)'); process.exit(3); }
   let stop = null, calls = 0;
-  const one = async (it) => {
+  const one = async (it, home) => {
     if (stop || calls >= limit) return;
     if (pastStop()) { stop = { until: process.env.ROUTE_JUDGE_STOP_AT, reason: 'ROUTE_JUDGE_STOP_AT' }; return; }
-    const b = limits.claudeBlocked({ weeklyMax: WEEKLY, sessionMax: SESSION_MAX });
-    if (b) { stop = b; return; }
+    if (JUDGE === 'claude-p') { const b = limits.claudeBlocked({ weeklyMax: WEEKLY, sessionMax: SESSION_MAX }); if (b) { stop = b; return; } }
     calls++;
     const ws = fs.mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'rj-opus-'));
     try {
@@ -961,19 +986,37 @@ async function judge() {
         fs.writeFileSync(path.join(ws, 'page.jpg'), Buffer.from(await res.arrayBuffer()));
       }
       const t0 = Date.now();
-      const r = await opusCall(judgePrompt(it, 'the file ./page.jpg in your working directory (open it with Read before you answer)'), ws);
-      if (r.cls === 'quota') { limits.noteLimitHit('claude', { reason: r.text.slice(0, 200) }); stop = { until: limits.claudeUsage()?.sessionReset ?? null, reason: 'quota reply' }; return; }
+      const prompt = judgePrompt(it, 'the file ./page.jpg in your working directory (open it with Read before you answer)');
+      const r = JUDGE === 'agy-opus' ? await AJ.agyJudgeCall(prompt, ws, home, { images: ['page.jpg'] }) : await opusCall(prompt, ws);
+      if (r.cls === 'quota') {
+        // agy: that account is off for the run; the item stays unjudged for another account. claude-p: the run stops.
+        if (JUDGE === 'agy-opus') { calls--; if (!pool.off(home)) stop = { until: null, reason: 'quota on every agy account' }; return 'requeue'; }
+        limits.noteLimitHit('claude', { reason: r.text.slice(0, 200) }); stop = { until: limits.claudeUsage()?.sessionReset ?? null, reason: 'quota reply' }; return;
+      }
       const v = parseVerdict(r.text);
-      fs.appendFileSync(file, JSON.stringify({ id: it.id, judge: 'opus', model: r.model, cls: r.cls, verdict: v, raw: v ? undefined : String(r.text).slice(0, 500), usage: r.usage, list_usd: r.cost, secs: Math.round((Date.now() - t0) / 1000), at: new Date().toISOString() }) + '\n');
+      fs.appendFileSync(file, JSON.stringify({ id: it.id, judge: 'opus', model: r.model, via: JUDGE === 'agy-opus' ? 'agy' : 'claude-p', ...(r.pool && { pool: r.pool }), cls: r.cls, verdict: v, raw: v ? undefined : String(r.text).slice(0, 500), usage: r.usage, list_usd: r.cost, secs: Math.round((Date.now() - t0) / 1000), at: new Date().toISOString() }) + '\n');
       console.log(`  ${it.id}: ${v ? `accept=${v.accept} ${v.fidelity} (${(v.defects || []).length} defects)` : `unparsed ${r.cls ?? ''}`}`);
     } finally { fs.rmSync(ws, { recursive: true, force: true }); }
   };
   // An item that failed to parse three times is left out (and counted by score), not retried forever.
   const todo = pk.filter((it) => !done.has(it.id) && (tries.get(it.id) ?? 0) < 3);
-  console.log(`opus: ${todo.length} of ${pk.length} items to judge`);
+  console.log(`opus (${JUDGE}${JUDGE === 'agy-opus' ? ` on ${pool.live().map(AJ.accountName).join(', ')}` : ''}): ${todo.length} of ${pk.length} items to judge`);
   const conc = Math.max(1, Math.min(4, Number(arg('concurrency') || 3)));
-  let i = 0;
-  await Promise.all(Array.from({ length: conc }, async () => { while (!stop && i < todo.length && calls < limit) await one(todo[i++]); }));
+  // claude-p: `conc` workers. agy-opus: AGY_PER_ACCOUNT workers on each open account, `conc` in all at most; each
+  // account's Claude group is read again every 10 calls, and one under its floor (or that answered quota) takes no more.
+  const workers = JUDGE === 'agy-opus' ? pool.homes(conc) : Array(conc).fill(null);
+  let sinceRead = 0;
+  await Promise.all(workers.map(async (home0) => {
+    let home = home0;
+    while (!stop && todo.length && calls < limit) {
+      if (JUDGE === 'agy-opus') {
+        if (++sinceRead >= 10) { sinceRead = 0; pool.read(); }
+        if (pool.open.get(home) === false) { home = pool.live()[0]; if (home === undefined) { stop ??= { until: null, reason: 'agy: every account under its Claude floor' }; break; } }
+      }
+      const it = todo.shift();
+      if ((await one(it, home)) === 'requeue') todo.unshift(it);
+    }
+  }));
   if (stop) { console.log(`BLOCKED until=${stop.until} (${stop.reason})`); process.exit(3); }
 }
 

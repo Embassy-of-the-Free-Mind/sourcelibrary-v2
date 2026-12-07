@@ -13,6 +13,7 @@
 
 import { MongoClient } from 'mongodb';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
+import { fetchMindingErara } from '../lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 const DRY_RUN = process.argv.includes('--dry-run');
 const LIMIT = (() => {
@@ -97,7 +98,7 @@ async function rehostOne(book) {
     const timeout = setTimeout(() => controller.abort(), 15000);
     let res;
     try {
-      res = await fetch(url, { signal: controller.signal });
+      res = await fetchMindingErara(url, { signal: controller.signal });
     } finally {
       clearTimeout(timeout);
     }

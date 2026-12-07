@@ -33,7 +33,7 @@
  * - CONTROLS BOTH WAYS. Positive controls are pages where the defect is known
  *   present — the metric MUST fire on them, or it is measuring nothing.
  *   Negative controls are clean prose — it must NOT fire. A metric that cannot
- *   fire is not a measurement (see .claude/docs/invariants/measurement-instruments.md).
+ *   fire is not a measurement (see .claude/docs/invariants/ranked-lists-and-counts.md).
  * - PRE-REGISTERED. The outcomes and the decision rule are fixed in this file
  *   BEFORE the run. Redefining the metric after seeing output is fitting the
  *   metric to the answer — which is exactly how the first pass at this went.

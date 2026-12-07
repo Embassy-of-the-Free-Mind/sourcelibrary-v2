@@ -23,6 +23,7 @@ import sharp from 'sharp';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import { computeDHash } from '../lib/dhash.mjs';
 import { getPageSource } from '../lib/page-image-url.mjs';
+import { fetchMindingErara } from '../lib/erara-fetch.mjs';  // every e-rara request through one door (v3#466)
 
 // ── Config ──
 
@@ -77,7 +78,7 @@ if (BOOK_ID) console.log(`  Book: ${BOOK_ID}`);
 const MAX_DIM = 3000;
 
 async function fetchImage(url) {
-  const resp = await fetch(url, { signal: AbortSignal.timeout(30000) });
+  const resp = await fetchMindingErara(url, { signal: AbortSignal.timeout(30000) });
   if (!resp.ok) throw new Error(`HTTP ${resp.status} fetching ${url.substring(0, 80)}`);
   return Buffer.from(await resp.arrayBuffer());
 }
@@ -205,9 +206,12 @@ async function main() {
     detected_images: {
       $elemMatch: {
         bbox: { $exists: true },
+        // '' too (v3#601): 672 detections carried an empty-string URL and no crop, and this filter skipped
+        // them every night (#422).
         $or: [
           { extracted_url: { $exists: false } },
           { extracted_url: null },
+          { extracted_url: '' },
         ],
         detection_source: { $in: ['vision_model', 'manual', 'ocr_tag'] },
         ...(MIN_QUALITY > 0 ? { gallery_quality: { $gte: MIN_QUALITY } } : {}),
@@ -265,6 +269,7 @@ async function main() {
         $or: [
           { 'detected_images.extracted_url': { $exists: false } },
           { 'detected_images.extracted_url': null },
+          { 'detected_images.extracted_url': '' },
         ],
       }},
       { $count: 'total' },

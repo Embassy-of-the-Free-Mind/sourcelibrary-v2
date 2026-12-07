@@ -1,0 +1,92 @@
+{
+ "issue": 1326,
+ "n": 49,
+ "fields": {
+  "script": {
+   "differ": 5,
+   "differ_share": 0.102,
+   "both_decided_differ": 0,
+   "rows": [
+    {
+     "id": "J154413",
+     "sonnet": "unclear",
+     "opus": "japanese"
+    },
+    {
+     "id": "J719725",
+     "sonnet": "kanbun",
+     "opus": "unclear"
+    },
+    {
+     "id": "Jb1acb5",
+     "sonnet": "unclear",
+     "opus": "japanese"
+    },
+    {
+     "id": "Je3d592",
+     "sonnet": "unclear",
+     "opus": "japanese"
+    },
+    {
+     "id": "Jff6263",
+     "sonnet": "unclear",
+     "opus": "japanese"
+    }
+   ]
+  },
+  "ephemeral": {
+   "differ": 6,
+   "differ_share": 0.1224,
+   "both_decided_differ": 0,
+   "rows": [
+    {
+     "id": "J0b2718",
+     "sonnet": "unclear",
+     "opus": "yes"
+    },
+    {
+     "id": "J317fdb",
+     "sonnet": "unclear",
+     "opus": "no"
+    },
+    {
+     "id": "J35b9f2",
+     "sonnet": "unclear",
+     "opus": "no"
+    },
+    {
+     "id": "J48d1a2",
+     "sonnet": "unclear",
+     "opus": "no"
+    },
+    {
+     "id": "J6629ba",
+     "sonnet": "unclear",
+     "opus": "no"
+    },
+    {
+     "id": "Jf64865",
+     "sonnet": "unclear",
+     "opus": "no"
+    }
+   ]
+  },
+  "translation_into": {
+   "differ": 2,
+   "differ_share": 0.0408,
+   "both_decided_differ": 0,
+   "rows": [
+    {
+     "id": "Jdaf81b",
+     "sonnet": "no",
+     "opus": "unclear"
+    },
+    {
+     "id": "Jed7d5d",
+     "sonnet": "unclear",
+     "opus": "no"
+    }
+   ]
+  }
+ }
+}

@@ -1,16 +1,20 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import Link from 'next/link';
 import {
   ago, buildBoard, getWorkBoardDocs, DEAD_WINDOW_H, FINISHED_WINDOW_H, STALE_MIN,
   type Board, type PrRef,
 } from '@/lib/work-board';
 import { getSpendLine, type SpendLine } from '@/lib/spend-check';
+import { briefSections, getBriefDoc, waitingNotInQueue, BRIEF_STALE_MIN, type BriefSections } from '@/lib/morning-brief';
+import { machinesBoard, getMachineDocs, gpuText, type MachinesBoard } from '@/lib/machines-board';
 
 /**
  * /admin/work — work in flight (#5705). Opened for ~30 seconds, often on a phone, to answer one
  * question: is anything waiting on me, and is anything dead? So, top to bottom: decisions waiting on
- * Derek, dead or stuck jobs, running jobs, finished recently. Nothing else, apart from one line on top:
- * the daily spend check (src/lib/spend-check.ts, #5743).
+ * Derek, dead or stuck jobs, running jobs, finished recently. Nothing else, apart from two things on top:
+ * the morning brief's three parts (src/lib/morning-brief.ts, #404) and the daily spend check
+ * (src/lib/spend-check.ts, #5743).
  *
  * Renderer only: the boxes push one ops_reports document each (scripts/maintenance/work-board-push.mjs,
  * cron every 10 min) and src/lib/work-board.ts sorts them into the four sections. Each source shows
@@ -29,11 +33,11 @@ export const revalidate = 0;
 const LINK = 'text-accent-rust hover:underline';
 const FINISHED_SHOWN = 20;
 
-function Section({ title, count, children }: { title: string; count: number; children: ReactNode }) {
+function Section({ title, count, children }: { title: string; count?: number; children: ReactNode }) {
   return (
     <section className="grid gap-2 content-start min-w-0">
       <h2 className="text-xs uppercase tracking-wider text-stone-500">
-        {title} <span className="tabular-nums">({count})</span>
+        {title}{count != null && <> <span className="tabular-nums">({count})</span></>}
       </h2>
       {children}
     </section>
@@ -70,7 +74,7 @@ function prWords(p: PrRef): string {
     .filter(Boolean).join(' · ');
 }
 
-function Sections({ b, now }: { b: Board; now: Date }) {
+function Sections({ b, now, waiting, above }: { b: Board; now: Date; waiting: Board['waiting']; above: number }) {
   const hiddenDead = [
     b.hidden.superseded ? `${b.hidden.superseded} replaced by a later job on the same issue` : null,
     b.hidden.closed ? `${b.hidden.closed} on closed issues` : null,
@@ -80,16 +84,17 @@ function Sections({ b, now }: { b: Board; now: Date }) {
   const infraEur = b.dead.reduce((a, d) => a + (d.kind === 'infra' ? d.eur_month ?? 0 : 0), 0);
   return (
     <>
-      <Section title="Waiting on you" count={b.waiting.length}>
-        {b.waiting.length === 0 ? <Empty>Nothing. No open issue’s last comment asks for a decision.</Empty> : (
+      <Section title="Waiting on you" count={waiting.length}>
+        {waiting.length === 0 ? <Empty>{above ? 'Nothing beyond Needs you above.' : 'Nothing. No open issue’s last comment asks for a decision.'}</Empty> : (
           <List>
-            {b.waiting.map((w, i) => (
+            {waiting.map((w, i) => (
               <Item key={i} head={`#${w.issue.number} ${w.issue.title ?? ''}`}
                 meta={<>{w.default ? <b className="text-stone-700">default: {w.default}</b> : null} {ago(w.at, now)}</>}
                 text={w.line} href={w.url} />
             ))}
           </List>
         )}
+        {above > 0 && <p className="text-xs text-stone-500">{above} more on an issue the queue already names: shown once, under Needs you.</p>}
       </Section>
 
       <Section title="Dead or stuck" count={b.dead.length}>
@@ -146,6 +151,108 @@ function Sections({ b, now }: { b: Board; now: Date }) {
   );
 }
 
+/**
+ * The morning brief (#404): the phone's three parts, every row of each, from the hourly `brief:latest` document.
+ * Needs you = the DECISIONS-PENDING queue; Waiting on you (below) keeps the issue DECISION lines it does not name.
+ */
+function Brief({ s, now }: { s: BriefSections; now: Date }) {
+  if (s.state === 'missing') {
+    return (
+      <Section title="Morning brief">
+        <p className="text-sm text-red-700">{s.why} (situation.mjs --brief --push, hourly on main).</p>
+      </Section>
+    );
+  }
+  return (
+    <section className="grid gap-4 min-w-0">
+      <h2 className="text-xs uppercase tracking-wider text-stone-500">
+        Morning brief{' '}
+        <span className={`normal-case tracking-normal tabular-nums ${s.stale ? 'text-red-700 font-medium' : ''}`}>
+          · {ago(s.generated_at, now)} ago{s.stale ? `: no push in ${BRIEF_STALE_MIN / 60} h, the hourly line on main has stopped` : ''}
+        </span>
+      </h2>
+
+      <Section title="Needs you" count={s.needs?.length ?? 0}>
+        {s.needs === null ? <p className="text-sm text-red-700">Decision queue unread: the ops repo could not be read on main.</p>
+          : s.needs.length === 0 ? <Empty>Nothing in the decision queue.</Empty> : (
+            <List>
+              {s.needs.map((n, i) => (
+                <li key={i} className="px-3 py-2 grid gap-0.5 min-w-0">
+                  <span className="text-sm font-medium text-stone-900 break-words">{n.title}</span>
+                  <span className="text-sm leading-snug break-words text-stone-700">default: {n.default}</span>
+                  {n.ref && (n.href
+                    ? <a href={n.href} className={`text-xs ${LINK}`}>{n.ref}</a>
+                    : <span className="text-xs text-stone-500">{n.ref}</span>)}
+                </li>
+              ))}
+            </List>
+          )}
+        <p className="text-xs text-stone-500">
+          <Link href="/platform/admin/decisions" className={LINK}>Answer in Decisions</Link>
+          {s.job_questions > 0 && <> · {s.job_questions.toLocaleString('en-US')} job questions nobody has marked (<a href="https://github.com/Embassy-of-the-Free-Mind/sourcelibrary-v2/issues/8551" className={LINK}>v2#8551</a>)</>}
+        </p>
+      </Section>
+
+      <Section title="Broke" count={s.broke.length}>
+        {s.broke.length === 0 ? <Empty>Nothing broke.</Empty> : (
+          <List>
+            {s.broke.map((x, i) => (
+              <li key={i} className="px-3 py-2 grid gap-0.5 min-w-0">
+                <span className="text-sm leading-snug break-words text-stone-900">{x.what}</span>
+                {!x.owner ? <span className="text-xs text-red-700 font-medium">NO OWNER</span>
+                  : x.href ? <a href={x.href} className={`text-xs ${LINK}`}>owner {x.owner}</a>
+                  : <span className="text-xs text-stone-500">owner {x.owner}</span>}
+              </li>
+            ))}
+          </List>
+        )}
+      </Section>
+
+      <Section title="Fine">
+        <ul className="grid gap-0.5 text-sm leading-snug text-stone-700">
+          {s.fine.map((l, i) => <li key={i} className="break-words">{l}</li>)}
+        </ul>
+      </Section>
+    </section>
+  );
+}
+
+const PROJECT_SHORT: Record<string, string> = { sourcelibrary: 'SL', earthlove: 'earthlove', makemode: 'MakeMode' };
+const money = (n: number, c: string) => `${c === 'EUR' ? '€' : '$'}${n >= 100 ? Math.round(n) : n.toFixed(2).replace(/\.00$/, '')}`;
+
+/**
+ * Every machine we pay for (v3 #630), cost and use side by side: the same rows as `situation`'s machines table
+ * (src/lib/machines-board.ts → scripts/lib/machines.mjs). One item a machine so it reads at phone width.
+ */
+function Machines({ m, now }: { m: MachinesBoard; now: Date }) {
+  const t = m.truth;
+  return (
+    <Section title="Machines" count={m.rows.length}>
+      <p className="text-xs text-stone-500">
+        ${m.total_usd.toLocaleString('en-US')} a month: {Object.entries(m.cost).map(([p, o]) => `${PROJECT_SHORT[p] ?? p} $${Math.round(o.usd)}`).join(' · ')}
+        {' · '}
+        {t ? <span className={t.ok ? undefined : 'text-red-700 font-medium'}>registry check {ago(t.at, now)} ago: {t.ok ? 'matches the providers' : `does not match (${t.unregistered} unregistered, ${t.gone} gone)`}{t.unverifiable.length ? `; not checkable: ${t.unverifiable.join(', ')}` : ''}</span>
+          : <span className="text-red-700">registry check never run</span>}
+      </p>
+      <List>
+        {m.rows.map(r => {
+          const use = [
+            r.up,
+            r.load_per_core != null ? `load ${r.load_per_core}/core` : null,
+            r.mem_pct != null ? `mem ${r.mem_pct}%` : null,
+            r.disk_pct != null ? `disk ${r.disk_pct}%` : null,
+            r.days_idle != null ? `idle ${r.days_idle}d` : null,
+          ].filter(Boolean).join(' · ');
+          const gpu = r.gpu ? `GPU 24h: ${gpuText(r.gpu)}` : null;
+          const text = [r.role, `${PROJECT_SHORT[r.project] ?? r.project} · ${money(r.monthly, r.currency)}/month · lease ${r.lease}`, gpu, r.flags.length ? r.flags.join(', ') : null, r.up !== 'up' ? r.up_why : null].filter(Boolean).join(' · ');
+          const bad = r.flags.some(f => /^(DOWN|GONE|LEASE PASSED|DISK )/.test(f));
+          return <Item key={r.name} head={r.name} tone={bad ? 'red' : r.flags.length ? 'amber' : undefined} meta={use} text={text} href={null} />;
+        })}
+      </List>
+    </Section>
+  );
+}
+
 /** The daily spend check (#5743): one line; the four checks behind it on tap. */
 function Spend({ s }: { s: SpendLine }) {
   const tone = s.status === 'PASS' ? 'text-stone-700' : s.status === 'WARN' ? 'text-amber-700' : 'text-red-700 font-medium';
@@ -171,10 +278,26 @@ export default async function WorkPage() {
   let board: Board | null = null;
   let spend: SpendLine | null = null;
   let error: string | null = null;
+  let brief: BriefSections;
   try {
     board = buildBoard(await getWorkBoardDocs(), now);
   } catch (e) {
     error = e instanceof Error ? e.message : String(e);
+  }
+  // Its own try: an unreadable brief says so in its block and leaves the rest of the page working.
+  try {
+    brief = briefSections(await getBriefDoc(), now);
+  } catch (e) {
+    brief = { state: 'missing', why: `brief unreadable (${e instanceof Error ? e.message : String(e)})` };
+  }
+  const waiting = board ? waitingNotInQueue(board.waiting, brief) : { rest: [], above: 0 };
+  // Its own try, like the brief: an unreadable machines block says so and leaves the page working.
+  let machines: MachinesBoard | null = null;
+  let machinesError: string | null = null;
+  try {
+    machines = machinesBoard(await getMachineDocs(), now);
+  } catch (e) {
+    machinesError = e instanceof Error ? e.message : String(e);
   }
   try {
     spend = await getSpendLine(now);
@@ -200,9 +323,15 @@ export default async function WorkPage() {
           </p>
         )}
       </header>
+      <Brief s={brief} now={now} />
+      <p className="text-xs text-stone-500">
+        <Link href="/admin/pipeline/now" className={LINK}>Pipeline now</Link> · <Link href="/admin/quality" className={LINK}>Quality</Link> · <Link href="/platform/admin/decisions" className={LINK}>Decisions</Link>
+      </p>
       {spend && <Spend s={spend} />}
+      {machines && <Machines m={machines} now={now} />}
+      {machinesError && <p className="text-sm text-red-700">Could not read the machines table: {machinesError}</p>}
       {error &&<p className="text-sm text-red-700">Could not read the work board: {error}</p>}
-      {board && <Sections b={board} now={now} />}
+      {board && <Sections b={board} now={now} waiting={waiting.rest} above={waiting.above} />}
       {board && board.errors.length > 0 && (
         <p className="text-xs text-stone-500">GitHub read errors: {board.errors.join('; ')}</p>
       )}

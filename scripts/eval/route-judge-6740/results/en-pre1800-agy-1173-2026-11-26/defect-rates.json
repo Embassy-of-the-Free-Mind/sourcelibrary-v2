@@ -1,0 +1,15 @@
+{
+ "generated_by": "inline from score.json rows (job america-wave-1173, #1173): defect counts by severity over the judged written pages' words; no model calls, no prior, no bootstrap (defect-rate.py's gamma-Poisson model not run: one arm, no live route to compare against, the k/n rule already decides)",
+ "study_cells": {
+  "english-blank-pre1800|agy-flash-low-written": {
+   "pages": 25,
+   "words": 6956,
+   "cosmetic": 36,
+   "misleads": 11,
+   "wrong_text": 7,
+   "misleads_per_1k": 1.581,
+   "wrong_text_per_1k": 1.006,
+   "fidelity_mean": 4.24
+  }
+ }
+}

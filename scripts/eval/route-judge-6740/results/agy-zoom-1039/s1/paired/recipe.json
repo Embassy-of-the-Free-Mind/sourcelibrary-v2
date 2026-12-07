@@ -1,0 +1,39 @@
+{
+ "question": "route",
+ "issue": 1039,
+ "stage": "ocr",
+ "languages": [
+  "la"
+ ],
+ "baseline": "B",
+ "arms": [
+  "B",
+  "Z1",
+  "Z2",
+  "C"
+ ],
+ "arm_notes": {
+  "B": "agy gemini-3.8-flash-low, live OCR prompt 19.3, whole leaf, one call (#1004's kept read)",
+  "Z1": "agy gemini-3.8-flash-low, same live prompt + zoom block (prompts/Z1.md): whole leaf + 12 full-resolution tiles (3x4, 10% overlap) in ONE call",
+  "Z2": "agy gemini-3.8-flash-low: each of the 12 tiles read alone (prompts/Z2-tile.md), then one stitch call with the whole leaf + the tile texts (live prompt + prompts/Z2-stitch.md): 13 calls a page",
+  "C": "Opus 5.5, live prompt (#1004's kept read)"
+ },
+ "batch": {
+  "pages_per_call": 1,
+  "tested": null,
+  "judge_arms_per_call": 4
+ },
+ "noise_floor": {
+  "repeat_kind": "repeat",
+  "from": "#1032 stage 1 judge on the same B and C reads: those 24 verdicts enter as repeat rows here",
+  "note": "#1032 measured mean |diff| 4 errors a page, accept flips 5/24 between two judge passes"
+ },
+ "feeds": "route",
+ "router_evidence": "none \u2014 no glossed sub-cell in rules.json (#1005); within-book route test (image size, same model and prompt)",
+ "accept_rule": "main text and commentary present, no loop, invented + wrong numbers <= 9 (as #1032)",
+ "decision_line": "no more than 1.5 x Opus's invented + wrong numbers per page, main text and commentary complete, nothing invented at the seams (#1039)",
+ "waive": {
+  "R1": "within-book question by design: the same pages #1032 judged (12 Speculum, 10 Decretales), so the kept reads are re-judged beside the new arms",
+  "R3": "the brief reuses the #1004/#1032 judge unchanged (all arms in one call, blind, shuffled); no wrong-page control in that design. Instead three judge flags per arm are checked against the leaf by eye"
+ }
+}

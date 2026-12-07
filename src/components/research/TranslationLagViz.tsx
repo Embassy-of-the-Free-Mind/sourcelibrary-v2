@@ -1,22 +1,16 @@
 'use client';
 
-import { useState, useMemo, useCallback, useRef } from 'react';
+import { useState, useMemo, useCallback, useRef, useSyncExternalStore } from 'react';
 import { linearScale, niceTicks } from '@/components/analytics/charts/chart-utils';
-import { isPublishedFirstTranslation } from '@/lib/book';
+import { decodeLagCells, type LagCell, type LagCells } from '@/lib/translation-lag-cells';
 
-interface DataPoint {
-  title: string;
-  author: string;
-  slug: string;
-  year: number;
-  language: string;
-  composed: number;
-  composed_display: string;
-  lag: number;
-  is_first_translation: boolean;
-  pages_translated: number;
-  categories: string[];
-}
+// One dot: every work composed and published in the same two years, in one
+// language (src/lib/translation-lag-cells.ts says why the page sends dots, not books).
+type DataPoint = LagCell;
+
+// False on the server and during hydration, true once the page is live in a browser.
+const noSubscription = () => () => {};
+const useIsClient = () => useSyncExternalStore(noSubscription, () => true, () => false);
 
 // Major language families with distinct colors
 const LANGUAGE_COLORS: Record<string, string> = {
@@ -43,7 +37,7 @@ function getColor(lang: string): string {
 function getLanguages(data: DataPoint[]): string[] {
   const counts: Record<string, number> = {};
   for (const d of data) {
-    counts[d.language] = (counts[d.language] || 0) + 1;
+    counts[d.language] = (counts[d.language] || 0) + d.works;
   }
   return Object.entries(counts)
     .sort((a, b) => b[1] - a[1])
@@ -57,7 +51,13 @@ interface TooltipData {
   point: DataPoint;
 }
 
-export default function TranslationLagViz({ data }: { data: DataPoint[] }) {
+export default function TranslationLagViz({ data: encoded }: { data: LagCells }) {
+  const data = useMemo(() => decodeLagCells(encoded), [encoded]);
+  // The dots are drawn in the browser only. Drawn on the server they were 5.5 MB of
+  // `<circle>` in the page's HTML, a quarter of what took the page over the size
+  // limit that fails a production build (2026-11-25).
+  const isClient = useIsClient();
+  const firstTranslationCount = useMemo(() => data.reduce((n, d) => n + d.firstTranslations, 0), [data]);
   const [highlightLang, setHighlightLang] = useState<string | null>(null);
   const [showFirstOnly, setShowFirstOnly] = useState(false);
   const [tooltip, setTooltip] = useState<TooltipData | null>(null);
@@ -66,7 +66,7 @@ export default function TranslationLagViz({ data }: { data: DataPoint[] }) {
   const languages = useMemo(() => getLanguages(data), [data]);
 
   const filtered = useMemo(
-    () => (showFirstOnly ? data.filter((d) => d.is_first_translation) : data),
+    () => (showFirstOnly ? data.filter((d) => d.firstTranslations > 0) : data),
     [data, showFirstOnly],
   );
 
@@ -123,7 +123,7 @@ export default function TranslationLagViz({ data }: { data: DataPoint[] }) {
   );
 
   const handleClick = useCallback(() => {
-    if (tooltip) {
+    if (tooltip?.point.slug) {
       window.open(`/book/${tooltip.point.slug}`, '_blank');
     }
   }, [tooltip]);
@@ -139,7 +139,7 @@ export default function TranslationLagViz({ data }: { data: DataPoint[] }) {
             onChange={(e) => setShowFirstOnly(e.target.checked)}
             className="rounded"
           />
-          First translations only ({data.filter((d) => d.is_first_translation).length})
+          First translations only ({firstTranslationCount.toLocaleString('en-US')})
         </label>
         <div className="flex flex-wrap gap-1.5">
           {languages.map((lang) => (
@@ -174,7 +174,7 @@ export default function TranslationLagViz({ data }: { data: DataPoint[] }) {
           ref={svgRef}
           viewBox={`0 0 ${width} ${height}`}
           className="w-full max-w-[900px]"
-          style={{ cursor: tooltip ? 'pointer' : 'default' }}
+          style={{ cursor: tooltip?.point.slug ? 'pointer' : 'default' }}
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setTooltip(null)}
           onClick={handleClick}
@@ -214,16 +214,16 @@ export default function TranslationLagViz({ data }: { data: DataPoint[] }) {
             </text>
 
             {/* Data points */}
-            {filtered.map((d, i) => {
+            {isClient && filtered.map((d, i) => {
               const cx = xScale(d.composed);
               const cy = yScale(d.year);
               const color = getColor(d.language);
               const dimmed = highlightLang && d.language !== highlightLang;
               return (
                 <circle
-                  key={`${d.slug}-${i}`}
+                  key={i}
                   cx={cx} cy={cy}
-                  r={d.is_first_translation ? 4 : 3}
+                  r={d.firstTranslations > 0 ? 4 : 3}
                   fill={color}
                   opacity={dimmed ? 0.08 : 0.6}
                   stroke={dimmed ? 'none' : color}
@@ -280,20 +280,31 @@ export default function TranslationLagViz({ data }: { data: DataPoint[] }) {
             top: Math.max(0, tooltip.y - 90),
           }}
         >
-          <div className="font-serif text-sm font-medium">{tooltip.point.title}</div>
-          <div className="text-xs text-[var(--text-muted)] mt-0.5">{tooltip.point.author}</div>
+          {tooltip.point.title && (
+            <div className="font-serif text-sm font-medium">{tooltip.point.title}</div>
+          )}
+          {tooltip.point.author && (
+            <div className="text-xs text-[var(--text-muted)] mt-0.5">{tooltip.point.author}</div>
+          )}
+          {tooltip.point.works > 1 && (
+            <div className="text-xs text-[var(--text-muted)] mt-0.5">
+              {tooltip.point.title
+                ? `and ${(tooltip.point.works - 1).toLocaleString('en-US')} more with these dates`
+                : `${tooltip.point.works.toLocaleString('en-US')} works with these dates`}
+            </div>
+          )}
           <div className="text-xs mt-1">
             <span className="text-[var(--text-secondary)]">Composed:</span>{' '}
-            {tooltip.point.composed_display}
+            {tooltip.point.composedDisplay}
           </div>
           <div className="text-xs">
             <span className="text-[var(--text-secondary)]">Published:</span>{' '}
             {tooltip.point.year} ({tooltip.point.language})
           </div>
           <div className="text-xs font-medium mt-1" style={{ color: 'var(--accent-rust)' }}>
-            {tooltip.point.lag.toLocaleString('en-US')} year lag
+            {(tooltip.point.year - tooltip.point.composed).toLocaleString('en-US')} year lag
           </div>
-          {isPublishedFirstTranslation(tooltip.point) && (
+          {tooltip.point.publishedFirstTranslation && (
             <div className="text-xs text-[var(--accent-gold-dark)] mt-0.5">First English translation</div>
           )}
         </div>

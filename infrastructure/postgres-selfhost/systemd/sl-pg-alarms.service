@@ -1,0 +1,8 @@
+[Unit]
+Description=Self-hosted Postgres alarms (v3 #632)
+After=postgresql@17-main.service network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/sl-postgres/src/postgres-selfhost/alarms/check.sh
+TimeoutStartSec=5min

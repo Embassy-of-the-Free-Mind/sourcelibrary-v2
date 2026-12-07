@@ -1,0 +1,324 @@
+{
+ "works": [
+  {
+   "key": "FA01",
+   "stratum": "famous",
+   "iast": "Bhagavadgītā",
+   "author": "",
+   "subject": "",
+   "description": ""
+  },
+  {
+   "key": "FA02",
+   "stratum": "famous",
+   "iast": "Meghadūta",
+   "author": "Kālidāsa",
+   "subject": "kāvya",
+   "description": ""
+  },
+  {
+   "key": "FA03",
+   "stratum": "famous",
+   "iast": "Arthaśāstra",
+   "author": "Kauṭilya",
+   "subject": "nīti",
+   "description": ""
+  },
+  {
+   "key": "FA04",
+   "stratum": "famous",
+   "iast": "Yogasūtra",
+   "author": "Patañjali",
+   "subject": "yoga",
+   "description": ""
+  },
+  {
+   "key": "FA05",
+   "stratum": "famous",
+   "iast": "Kathāsaritsāgara",
+   "author": "Somadeva",
+   "subject": "kathā",
+   "description": ""
+  },
+  {
+   "key": "FA06",
+   "stratum": "famous",
+   "iast": "Abhijñānaśākuntala",
+   "author": "Kālidāsa",
+   "subject": "nāṭaka",
+   "description": ""
+  },
+  {
+   "key": "FA07",
+   "stratum": "famous",
+   "iast": "Raghuvaṃśa",
+   "author": "Kālidāsa",
+   "subject": "kāvya",
+   "description": ""
+  },
+  {
+   "key": "FA08",
+   "stratum": "famous",
+   "iast": "Gītagovinda",
+   "author": "Jayadeva",
+   "subject": "kāvya",
+   "description": ""
+  },
+  {
+   "key": "FA09",
+   "stratum": "famous",
+   "iast": "Hitopadeśa",
+   "author": "Nārāyaṇa",
+   "subject": "nīti",
+   "description": ""
+  },
+  {
+   "key": "FA10",
+   "stratum": "famous",
+   "iast": "Manusmṛti",
+   "author": "",
+   "subject": "dharma",
+   "description": ""
+  },
+  {
+   "key": "FA11",
+   "stratum": "famous",
+   "iast": "Nyāyasūtra",
+   "author": "Gautama",
+   "subject": "nyāya",
+   "description": ""
+  },
+  {
+   "key": "FA12",
+   "stratum": "famous",
+   "iast": "Sāṃkhyakārikā",
+   "author": "Īśvarakṛṣṇa",
+   "subject": "sāṃkhya",
+   "description": ""
+  },
+  {
+   "key": "FA13",
+   "stratum": "famous",
+   "iast": "Vākyapadīya",
+   "author": "Bhartṛhari",
+   "subject": "vyākaraṇa",
+   "description": ""
+  },
+  {
+   "key": "FA14",
+   "stratum": "famous",
+   "iast": "Kāvyādarśa",
+   "author": "Daṇḍin",
+   "subject": "alaṃkāra",
+   "description": ""
+  },
+  {
+   "key": "FA15",
+   "stratum": "famous",
+   "iast": "Mṛcchakaṭika",
+   "author": "Śūdraka",
+   "subject": "nāṭaka",
+   "description": ""
+  },
+  {
+   "key": "FA16",
+   "stratum": "famous",
+   "iast": "Daśakumāracarita",
+   "author": "Daṇḍin",
+   "subject": "kathā",
+   "description": ""
+  },
+  {
+   "key": "FA17",
+   "stratum": "famous",
+   "iast": "Rājataraṅgiṇī",
+   "author": "Kalhaṇa",
+   "subject": "itihāsa",
+   "description": ""
+  },
+  {
+   "key": "FA18",
+   "stratum": "famous",
+   "iast": "Vedāntasāra",
+   "author": "Sadānanda",
+   "subject": "vedānta",
+   "description": ""
+  },
+  {
+   "key": "FA19",
+   "stratum": "famous",
+   "iast": "Kumārasambhava",
+   "author": "Kālidāsa",
+   "subject": "kāvya",
+   "description": ""
+  },
+  {
+   "key": "FA20",
+   "stratum": "famous",
+   "iast": "Śiśupālavadha",
+   "author": "Māgha",
+   "subject": "kāvya",
+   "description": ""
+  },
+  {
+   "key": "OB01",
+   "stratum": "obscure",
+   "iast": "Gāyatrīpuraścaraṇaprayoga",
+   "author": "Kṛṣṇa Bhaṭṭa, son of Nārāyaṇa Bhaṭṭa",
+   "subject": "",
+   "description": "composed in 1757 by Kṛishṇa Bhaṭṭa, son of Nārāyaṇa Bhaṭṭa. Stein 229."
+  },
+  {
+   "key": "OB02",
+   "stratum": "obscure",
+   "iast": "Veṅkaṭeśamaṅgala",
+   "author": "",
+   "subject": "",
+   "description": "Oppert II, 4164."
+  },
+  {
+   "key": "OB03",
+   "stratum": "obscure",
+   "iast": "Gāyatrīpañcāṅga",
+   "author": "",
+   "subject": "",
+   "description": "Rgb. 211."
+  },
+  {
+   "key": "OB04",
+   "stratum": "obscure",
+   "iast": "Sūktyādarśa",
+   "author": "Kavitāṇḍava",
+   "subject": "bhakti",
+   "description": "bhakti, by Kavitāṇḍava. Oudh VIII, 32."
+  },
+  {
+   "key": "OB05",
+   "stratum": "obscure",
+   "iast": "Nānāśāstra",
+   "author": "",
+   "subject": "med.",
+   "description": "(?) med. Paris (B 107)."
+  },
+  {
+   "key": "OB06",
+   "stratum": "obscure",
+   "iast": "Vaiśvadevaprayoga",
+   "author": "",
+   "subject": "Āśval.",
+   "description": "— Āçval. Burnell 26b."
+  },
+  {
+   "key": "OB07",
+   "stratum": "obscure",
+   "iast": "Sundarīkavaca",
+   "author": "",
+   "subject": "",
+   "description": "from the Rudrayāmala. K. 54."
+  },
+  {
+   "key": "OB08",
+   "stratum": "obscure",
+   "iast": "Baladevāhnika",
+   "author": "",
+   "subject": "dh.",
+   "description": "dh. Burnell 137b."
+  },
+  {
+   "key": "OB09",
+   "stratum": "obscure",
+   "iast": "Rāmaikadaśī kārttikakṛṣṇā",
+   "author": "",
+   "subject": "",
+   "description": "from the Brahmavaivartapurāṇa. Lz. 352, 23."
+  },
+  {
+   "key": "OB10",
+   "stratum": "obscure",
+   "iast": "Śabdānuśāsana",
+   "author": "Pāṇini",
+   "subject": "",
+   "description": "or अष्टाध्यायी (q. v.) by Pāṇini."
+  },
+  {
+   "key": "OB11",
+   "stratum": "obscure",
+   "iast": "Yuddhajayotsava",
+   "author": "Gaṅgārāma",
+   "subject": "",
+   "description": "by Gaṅgārāma. K. 238."
+  },
+  {
+   "key": "OB12",
+   "stratum": "obscure",
+   "iast": "Gayāprayoga",
+   "author": "Vācaspati Miśra",
+   "subject": "dh.",
+   "description": "dh. by Vācaspati Miçra. Oudh XX, 178."
+  },
+  {
+   "key": "OB13",
+   "stratum": "obscure",
+   "iast": "Mīmāṃsābālaprakāśa",
+   "author": "Śaṅkara Bhaṭṭa, son of Nārāyaṇa Bhaṭṭa",
+   "subject": "",
+   "description": "or मीमांसासारसंग्रह by Çaṅkara Bhaṭṭa, son of Nārāyaṇa Bhaṭṭa. CS 3, 207. 210 (inc.). Rep. p. 13 (Mīmāṅsābālabodhinī)."
+  },
+  {
+   "key": "OB14",
+   "stratum": "obscure",
+   "iast": "Apāmārjanastotra",
+   "author": "",
+   "subject": "",
+   "description": "from the Vishṇudharmottara. Fl. 58."
+  },
+  {
+   "key": "OB15",
+   "stratum": "obscure",
+   "iast": "Garbhādhānādisaṃskārāḥ",
+   "author": "",
+   "subject": "Av.",
+   "description": "Av. Rgb. 209."
+  },
+  {
+   "key": "OB16",
+   "stratum": "obscure",
+   "iast": "Aikāhikacāturmāsyapaddhati",
+   "author": "Jagannātha",
+   "subject": "çr.",
+   "description": "çr. by Jagannātha. Bd. 96."
+  },
+  {
+   "key": "OB17",
+   "stratum": "obscure",
+   "iast": "Bhāvadīpikā",
+   "author": "Vijayadhvaja",
+   "subject": "vedānta",
+   "description": "vedānta, by Vijayadhvaja. Oppert 3732."
+  },
+  {
+   "key": "OB18",
+   "stratum": "obscure",
+   "iast": "Auṣadhakalpa",
+   "author": "",
+   "subject": "med.",
+   "description": "med. Bd. 929 (inc.). Peters. 6, 452."
+  },
+  {
+   "key": "OB19",
+   "stratum": "obscure",
+   "iast": "Ekoddiṣṭaśrāddhaprayoga",
+   "author": "",
+   "subject": "Ṛv.",
+   "description": "— Ṛv. CS 2, 420 (inc.)."
+  },
+  {
+   "key": "OB20",
+   "stratum": "obscure",
+   "iast": "Vaiśvānarapathikṛtpūrvakadarśasthālīpākaprayoga",
+   "author": "",
+   "subject": "",
+   "description": "Burnell 26b."
+  }
+ ]
+}

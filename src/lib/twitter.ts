@@ -6,6 +6,7 @@
  */
 
 import { TwitterApi, TweetV2PostTweetResult } from 'twitter-api-v2';
+import { withMasterFence } from '@/lib/master-fence';
 
 // Singleton client instance
 let twitterClient: TwitterApi | null = null;
@@ -65,7 +66,7 @@ export async function postTweetWithMedia(
   const client = getTwitterClient();
 
   // Fetch the image as a buffer
-  const imageResponse = await fetch(imageUrl);
+  const imageResponse = await fetch(imageUrl, withMasterFence(imageUrl)); // may be a master (#1664)
   if (!imageResponse.ok) {
     throw new Error(`Failed to fetch image: ${imageResponse.status} ${imageResponse.statusText}`);
   }

@@ -8,6 +8,44 @@
 
 const BASE_URL = 'https://sourcelibrary.org';
 
+/**
+ * ONE linked-data URI per book and per person, used by every surface that names
+ * them (book page, page reader, author page, encyclopedia, entities API).
+ * Before this, a book was `/book/<slug>#original` on its own page, `/book/<slug>`
+ * on its author's page and `/book/<id>` in the encyclopedia, and a person was
+ * `/encyclopedia/<name>#entity` on book pages but `/author/<slug>#person` on
+ * their own page — five URIs a knowledge graph could not join.
+ *
+ * Books are keyed on `books.id`, not the slug: every surface has the id (the
+ * encyclopedia's book lists carry nothing else), and a slug can be re-minted.
+ * The `url` a node carries stays the readable slug path.
+ */
+export function bookNodeId(bookId: string): string {
+  return `${BASE_URL}/book/${encodeURIComponent(bookId)}#original`;
+}
+
+/** The English translation we serve of that book. */
+export function bookTranslationNodeId(bookId: string): string {
+  return `${BASE_URL}/book/${encodeURIComponent(bookId)}#translation`;
+}
+
+/**
+ * The work an edition is an example of (/work/<key>). `workKey` is the canon slug
+ * when a canon entry owns the edition's work_id, else the work_id itself — the
+ * book page and the work page must both derive it that way.
+ */
+export function workNodeId(workKey: string): string {
+  return `${BASE_URL}/work/${encodeURIComponent(workKey)}#work`;
+}
+
+/**
+ * A person or organisation credited as author, keyed on the author thesaurus slug
+ * (`books.author_id` / `authors.slug`) — the same URI the author page declares.
+ */
+export function personNodeId(authorSlug: string): string {
+  return `${BASE_URL}/author/${authorSlug}#person`;
+}
+
 interface EntityForJsonLd {
   name: string;
   type: 'person' | 'place' | 'concept';
@@ -30,8 +68,10 @@ export function buildSameAsArray(entity: { wikipedia_url?: string; wikidata_id?:
 
   if (entity.wikipedia_url) {
     urls.push(entity.wikipedia_url);
-    // Derive DBpedia URL from Wikipedia URL
-    const match = entity.wikipedia_url.match(/\/wiki\/(.+?)(?:#.*)?$/);
+    // Derive the DBpedia URI — only from ENGLISH Wikipedia: dbpedia.org/resource/
+    // names en.wikipedia titles, so a de.wikipedia "Theophrastus_Paracelsus" would
+    // mint a URI for a different (or no) resource.
+    const match = entity.wikipedia_url.match(/^https?:\/\/en\.(?:m\.)?wikipedia\.org\/wiki\/(.+?)(?:#.*)?$/);
     if (match) {
       urls.push(`https://dbpedia.org/resource/${match[1]}`);
     }
@@ -120,7 +160,8 @@ export function buildEntityJsonLd(entity: EntityForJsonLd, { standalone = true }
   if (entity.books?.length) {
     doc.subjectOf = entity.books.slice(0, 20).map(b => ({
       '@type': 'Book',
-      '@id': `${BASE_URL}/book/${b.book_id}`,
+      '@id': bookNodeId(b.book_id),
+      url: `${BASE_URL}/book/${b.book_id}`,
       name: b.book_title,
     }));
   }

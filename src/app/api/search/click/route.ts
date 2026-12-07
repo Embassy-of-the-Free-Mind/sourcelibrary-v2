@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
+import { classifyRequest, verdictFields } from '@/lib/analytics-ingest';
 
 export const preferredRegion = 'fra1';
 
@@ -21,6 +22,11 @@ export async function POST(request: NextRequest) {
   if (!query) return NextResponse.json({ ok: false }, { status: 400 });
 
   try {
+    // The shared verdict (#850). This route stored the first x-forwarded-for entry as it
+    // came: a full address, and behind Cloudflare usually the edge node's. `ip` is now the
+    // reader's address with the last octet zeroed, as on every other analytics row.
+    const classified = classifyRequest(request);
+    const now = new Date();
     const db = await getDb();
     await db.collection('analytics_events').insertOne({
       event: 'search_result_click',
@@ -31,8 +37,13 @@ export async function POST(request: NextRequest) {
       rank: typeof b?.rank === 'number' ? b.rank : undefined,                   // 1-based position, if known
       view: typeof b?.view === 'string' ? b.view.slice(0, 20) : undefined,      // all | books | index | images
       total: typeof b?.total === 'number' ? b.total : undefined,
-      ip: request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown',
-      created_at: new Date(),
+      ip: classified.ip,
+      user_agent: classified.userAgent,
+      ...(await verdictFields(request.headers, classified)),
+      // `timestamp` as well as `created_at`: every other event has it, and the
+      // (event, timestamp) index is the one reports use.
+      timestamp: now,
+      created_at: now,
     });
   } catch {
     // Telemetry must never break the click — swallow and move on.

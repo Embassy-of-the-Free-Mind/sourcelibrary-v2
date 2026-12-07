@@ -21,6 +21,7 @@
  *   node scripts/regenerate-cover-variants.mjs --scope all-bph-full --apply
  */
 
+import './lib/master-freeze.mjs'; // R2 writes to a page master keep the old bytes in frozen/ first, or are refused (v2#4406)
 import { MongoClient } from 'mongodb';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import sharp from 'sharp';

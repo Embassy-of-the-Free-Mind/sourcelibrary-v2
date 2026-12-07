@@ -37,12 +37,16 @@ export default function BlogPostSchema({
     headline: title,
     description,
     datePublished,
-    ...(dateModified && { dateModified }),
+    // Never absent: an article without a recorded revision was last modified when published.
+    dateModified: dateModified || datePublished,
     ...(image && { image }),
     author: {
       '@type': 'Person',
       name: authorName,
+      ...(authorName === 'Derek Lomas' && { jobTitle: 'Cofounder and Director, Source Library' }),
     },
+    inLanguage: 'en',
+    isAccessibleForFree: true,
     publisher: {
       '@type': 'Organization',
       name: 'Source Library',

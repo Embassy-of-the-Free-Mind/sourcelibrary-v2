@@ -1,0 +1,36 @@
+{
+ "agy-h4-low": {
+  "written": 28,
+  "drawn": 29,
+  "accepted_written": 24,
+  "wrong_text_written": 4,
+  "refused": {
+   "6a942890794a02fa75ce0f84": "reader tags the page <script>handwritten</script>: --print-only"
+  },
+  "refused_but_accepted": 1
+ },
+ "pero>agy-h4-low": {
+  "written": 14,
+  "drawn": 29,
+  "accepted_written": 13,
+  "wrong_text_written": 1,
+  "refused": {
+   "69b64d2018b87551bfc7b251": "a diff-guard flag is not a like-for-like substitution: the put-back cannot be spliced, the page stays unread",
+   "6a26b85161b3857ed05a5a90": "a diff-guard flag is not a like-for-like substitution: the put-back cannot be spliced, the page stays unread",
+   "6a26bbded6b178e5aad7f47b": "a diff-guard flag is not a like-for-like substitution: the put-back cannot be spliced, the page stays unread",
+   "6a26bf910e247ebad6ded67a": "a diff-guard flag spans a tag: the put-back cannot be spliced, the page stays unread",
+   "6a4a598a9050f0b4342fa8a5": "a diff-guard flag spans a tag: the put-back cannot be spliced, the page stays unread",
+   "6a50459878825bd7fdd7ad7d": "a diff-guard flag is not a like-for-like substitution: the put-back cannot be spliced, the page stays unread",
+   "6a504a8b78825bd7fdd87a44": "a diff-guard flag is not a like-for-like substitution: the put-back cannot be spliced, the page stays unread",
+   "6a504a9278825bd7fdd87eb8": "a diff-guard flag is not a like-for-like substitution: the put-back cannot be spliced, the page stays unread",
+   "6a504aa078825bd7fdd887fe": "a diff-guard flag is not a like-for-like substitution: the put-back cannot be spliced, the page stays unread",
+   "6a504ab778825bd7fdd89b30": "only 30% of its words are in the GPU draft: check by eye",
+   "6a504ace78825bd7fdd8af5d": "a diff-guard flag is not a like-for-like substitution: the put-back cannot be spliced, the page stays unread",
+   "6a504b0a78825bd7fdd8d66c": "a diff-guard flag is not a like-for-like substitution: the put-back cannot be spliced, the page stays unread",
+   "6a504d2c78825bd7fdd9aa7f": "a diff-guard flag is not a like-for-like substitution: the put-back cannot be spliced, the page stays unread",
+   "6a504d6678825bd7fdd9bc59": "a diff-guard flag is not a like-for-like substitution: the put-back cannot be spliced, the page stays unread",
+   "6a5088f378825bd7fde8beec": "a diff-guard flag is not a like-for-like substitution: the put-back cannot be spliced, the page stays unread"
+  },
+  "refused_but_accepted": 14
+ }
+}

@@ -26,6 +26,7 @@
  */
 
 import { selfCallHeaders } from '@/lib/self-call';
+import { masterFenceHeaders, masterFenceRedirect } from '@/lib/master-fence';
 
 // Polite User-Agent for external library servers
 const USER_AGENT = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
@@ -74,7 +75,8 @@ async function fetchBuffer(
   try {
     const response = await fetch(url, {
       signal: controller.signal,
-      headers: { 'User-Agent': USER_AGENT, ...selfCallHeaders(url) },
+      headers: { 'User-Agent': USER_AGENT, ...selfCallHeaders(url), ...masterFenceHeaders(url) },
+      redirect: masterFenceRedirect(url), // the key must not follow a redirect off-host (#1664 finding 11)
     });
 
     clearTimeout(timeoutId);
@@ -131,7 +133,8 @@ async function fetchBase64(
   try {
     const response = await fetch(url, {
       signal: controller.signal,
-      headers: { 'User-Agent': USER_AGENT, ...selfCallHeaders(url) },
+      headers: { 'User-Agent': USER_AGENT, ...selfCallHeaders(url), ...masterFenceHeaders(url) },
+      redirect: masterFenceRedirect(url), // the key must not follow a redirect off-host (#1664 finding 11)
     });
 
     clearTimeout(timeoutId);
@@ -196,9 +199,9 @@ async function testAccessibility(url: string, timeout = 10000): Promise<boolean>
 
     const response = await fetch(url, {
       method: 'HEAD',
-      redirect: 'follow',
+      redirect: masterFenceRedirect(url, 'follow'), // not with the key attached (#1664 finding 11)
       signal: controller.signal,
-      headers: { 'User-Agent': USER_AGENT, ...selfCallHeaders(url) },
+      headers: { 'User-Agent': USER_AGENT, ...selfCallHeaders(url), ...masterFenceHeaders(url) },
     });
 
     clearTimeout(timeoutId);
@@ -233,7 +236,7 @@ const ia = {
     const url = `https://archive.org/metadata/${identifier}`;
 
     const response = await fetch(url, {
-      headers: { 'User-Agent': USER_AGENT, ...selfCallHeaders(url) },
+      headers: { 'User-Agent': USER_AGENT, ...selfCallHeaders(url), ...masterFenceHeaders(url) },
     });
 
     if (!response.ok) {
@@ -272,7 +275,7 @@ const ia = {
 
     const url = `https://archive.org/download/${identifier}/${scandataFile.name}`;
     const response = await fetch(url, {
-      headers: { 'User-Agent': USER_AGENT, ...selfCallHeaders(url) },
+      headers: { 'User-Agent': USER_AGENT, ...selfCallHeaders(url), ...masterFenceHeaders(url) },
     });
 
     if (!response.ok) {
@@ -314,10 +317,12 @@ async function fetchBufferWithMimeType(
     // causes AWS to reject the request with "Invalid character in header content".
     const headers = new Headers();
     headers.set('User-Agent', USER_AGENT);
+    for (const [k, v] of Object.entries(masterFenceHeaders(url))) headers.set(k, v);
 
     const response = await fetch(url, {
       signal: controller.signal,
       headers,
+      redirect: masterFenceRedirect(url), // the key must not follow a redirect off-host (#1664 finding 11)
     });
 
     clearTimeout(timeoutId);

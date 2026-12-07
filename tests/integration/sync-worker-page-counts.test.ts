@@ -10,7 +10,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import type { Db } from 'mongodb';
 import { getTestDb, cleanDb } from '../setup';
-import { syncPageCounts, formatCounterTally } from '../../scripts/workers/sync-worker.mjs';
+import { syncPageCounts, formatCounterTally, recountWindowHours } from '../../scripts/workers/sync-worker.mjs';
 
 const T0 = new Date('2026-01-01T00:00:00Z');
 
@@ -152,6 +152,73 @@ describe('sync-worker syncPageCounts (#5326)', () => {
     expect(next.skipped_after_snapshot).toBe(0);
     expect(await book(db, 'N')).toMatchObject(COUNTS(3, 0, 0, 3));
     expect(await book(db, 'R')).toMatchObject(COUNTS(11, 10, 9, 9));
+  });
+
+  // The light pass (v3#1474): every cycle but the daily recount. It must not read `pages` or touch a counter.
+  it('light pass: no counter moves, no page_counts_at, yet the rung and pipeline_next are stamped from stored counters', async () => {
+    const db = getTestDb();
+    const before = await db.collection('books').find({}).sort({ id: 1 }).toArray();
+    const res = await syncPageCounts(db, { dryRun: false, recount: false });
+    expect(res.page_recount).toBe('light');
+    expect(res.counter_mismatches).toEqual({ pages_count: 0, pages_ocr: 0, pages_translated: 0, pages_translatable: 0, pages_blank: 0, pages_archived: 0 });
+    // U is missing pages_translatable and E every counter: left for the recount.
+    expect(res.skipped_uncounted).toBe(2);
+    for (const b of before) {
+      const after = await book(db, b.id);
+      for (const c of ['pages_count', 'pages_ocr', 'pages_translated', 'pages_translatable', 'pages_blank', 'pages_archived', 'page_counts_at']) {
+        expect(after?.[c], `${b.id}.${c}`).toEqual(b[c]);
+      }
+    }
+    // R keeps its stale-high stored pages_translatable (11), so it reads translating (9/11), not complete.
+    const r = await book(db, 'R');
+    expect(r?.translation_state).toMatchObject({ rung: 'translating', translatable: 11 });
+    expect(r?.pipeline_next).toBeDefined();
+    expect(r?.translation_pct).toBeCloseTo(81.82, 2);
+    expect(await book(db, 'E')).not.toHaveProperty('pipeline_next');
+  });
+
+  it('light pass reads no page', async () => {
+    const db = getTestDb();
+    const spy = new Proxy(db, {
+      get(target, prop) {
+        if (prop !== 'collection') return Reflect.get(target, prop);
+        return (name: string) => {
+          if (name === 'pages') throw new Error('the light pass opened pages');
+          return target.collection(name);
+        };
+      },
+    }) as Db;
+    await expect(syncPageCounts(spy, { dryRun: false, recount: false })).resolves.toMatchObject({ page_recount: 'light' });
+    await expect(syncPageCounts(spy, { dryRun: false, recount: true })).rejects.toThrow('the light pass opened pages');
+  });
+
+  it('a following recount still corrects what the light pass left', async () => {
+    const db = getTestDb();
+    await syncPageCounts(db, { dryRun: false, recount: false });
+    const res = await syncPageCounts(db, { dryRun: false, recount: true });
+    expect(res.page_recount).toBe('full');
+    expect(await book(db, 'R')).toMatchObject(COUNTS(11, 10, 9, 9));
+    expect((await book(db, 'R'))?.translation_state).toMatchObject({ rung: 'complete' });
+  });
+
+  it('recounts in the 04:00 UTC cycle unless it ran this morning, in any other only after a missed day (26 h)', () => {
+    expect(recountWindowHours(new Date('2026-12-02T04:00:10Z'))).toBe(6);
+    expect(recountWindowHours(new Date('2026-12-02T04:59:00Z'))).toBe(6);
+    expect(recountWindowHours(new Date('2026-12-02T06:00:10Z'))).toBe(26);
+    expect(recountWindowHours(new Date('2026-12-02T02:00:10Z'))).toBe(26);
+  });
+
+  it('after a missed 04:00 run, the fallback runs once and the next day is back at 04:00', async () => {
+    const db = getTestDb();
+    const { claimWindow } = await import('../../scripts/lib/once-per-window.mjs');
+    const ran: string[] = [];
+    // Day 1 04:00 ran; day 2 04:00 missed (box down); every other 2 h slot runs, through day 4.
+    for (let h = 4; h <= 4 + 72; h += 2) {
+      const now = new Date(Date.UTC(2026, 11, 1, h, 0, 30));
+      if (h === 28) continue;
+      if ((await claimWindow(db, 'sim', recountWindowHours(now), { now })).claimed) ran.push(now.toISOString().slice(5, 13));
+    }
+    expect(ran).toEqual(['12-01T04', '12-02T08', '12-03T04', '12-04T04']);
   });
 
   it('formats the per-counter tally in documented order', () => {

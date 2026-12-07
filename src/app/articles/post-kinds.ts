@@ -90,7 +90,7 @@ export interface ArticleAuthor {
 
 const DEREK_LOMAS: ArticleAuthor = {
   name: 'Derek Lomas',
-  bio: 'Founder, Source Library · Asst. Professor of Positive AI, TU Delft',
+  bio: 'Director and co-founder, Source Library · Asst. Professor of Positive AI, TU Delft',
   photo: '/vision/derek-lomas.webp',
 };
 

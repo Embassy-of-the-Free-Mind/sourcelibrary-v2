@@ -1,0 +1,175 @@
+{
+ "book_id": "6a504ab778825bd7fdd899cd",
+ "page_id": "6a504ab778825bd7fdd89b30",
+ "title": "[Libri Platonis]",
+ "author": "Plato",
+ "year": 1484,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 0,
+  "chars": 18555,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "imaginationem",
+   "concept": "imagination"
+  },
+  {
+   "la": "anima",
+   "concept": "soul"
+  },
+  {
+   "la": "animam",
+   "concept": "soul"
+  },
+  {
+   "la": "intellectus",
+   "concept": "intellect"
+  },
+  {
+   "la": "virtute",
+   "concept": "virtue"
+  },
+  {
+   "la": "virtutem",
+   "concept": "virtue"
+  },
+  {
+   "la": "mens",
+   "concept": "mind"
+  },
+  {
+   "la": "mente",
+   "concept": "mind"
+  },
+  {
+   "la": "mentem",
+   "concept": "mind"
+  }
+ ],
+ "terms": [
+  {
+   "la": "intellectus",
+   "en": "intellect"
+  },
+  {
+   "la": "anima",
+   "en": "soul"
+  },
+  {
+   "la": "mens",
+   "en": "mind"
+  },
+  {
+   "la": "bonum",
+   "en": "good"
+  },
+  {
+   "la": "unum",
+   "en": "one"
+  },
+  {
+   "la": "essentia",
+   "en": "essence"
+  },
+  {
+   "la": "substantia",
+   "en": "substance"
+  },
+  {
+   "la": "materia",
+   "en": "matter"
+  },
+  {
+   "la": "forma",
+   "en": "form"
+  },
+  {
+   "la": "idea",
+   "en": "idea"
+  },
+  {
+   "la": "mundus",
+   "en": "world"
+  },
+  {
+   "la": "ratio",
+   "en": "reason"
+  },
+  {
+   "la": "virtus",
+   "en": "power"
+  },
+  {
+   "la": "potentia",
+   "en": "potentiality"
+  },
+  {
+   "la": "actus",
+   "en": "actuality"
+  },
+  {
+   "la": "causa",
+   "en": "cause"
+  },
+  {
+   "la": "principium",
+   "en": "principle"
+  },
+  {
+   "la": "finis",
+   "en": "end"
+  },
+  {
+   "la": "exemplar",
+   "en": "exemplar"
+  },
+  {
+   "la": "species",
+   "en": "species"
+  },
+  {
+   "la": "accidens",
+   "en": "accident"
+  },
+  {
+   "la": "aeternitas",
+   "en": "eternity"
+  },
+  {
+   "la": "sempiternitas",
+   "en": "sempiternity"
+  },
+  {
+   "la": "tempus",
+   "en": "time"
+  },
+  {
+   "la": "motus",
+   "en": "motion"
+  },
+  {
+   "la": "natura",
+   "en": "nature"
+  },
+  {
+   "la": "imaginatio",
+   "en": "imagination"
+  },
+  {
+   "la": "infinitudo",
+   "en": "infinity"
+  },
+  {
+   "la": "terminus",
+   "en": "limit"
+  },
+  {
+   "la": "intelligibilis",
+   "en": "intelligible"
+  }
+ ],
+ "at": "2026-12-04T02:02:46.161Z"
+}

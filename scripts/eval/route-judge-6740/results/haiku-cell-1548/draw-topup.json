@@ -1,0 +1,67 @@
+{
+ "seed": "1548",
+ "block": 4,
+ "cells": [
+  {
+   "cell": "latin-lite/print",
+   "n": 3,
+   "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-preview"
+   ]
+  },
+  {
+   "cell": "latin-flash3/print",
+   "n": 4,
+   "models": [
+    "gemini-3-flash-preview"
+   ]
+  },
+  {
+   "cell": "english-lite/print",
+   "n": 8,
+   "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-preview"
+   ]
+  }
+ ],
+ "exclude": "/data/scratch/sl/jobs/haiku-cell-1548/run/manifest.jsonl",
+ "frames": {
+  "latin-lite/print": {
+   "frame_books": 8644,
+   "not_manuscript": 8386,
+   "walked": 55,
+   "used_in_other_cell": 60,
+   "no_eligible_page": 52,
+   "short_block": 0,
+   "no_image": 0,
+   "drawn": 3,
+   "rule": "visible Latin books, 20-3000 pages, not artwork, no hold, not manuscript (cli-ocr-lane manuscriptReason); books in seeded order (sha256 seed:book_id), one book per page across all cells; the seeded first page 15-85% into the book whose stored read is gemini-3.1-flash-lite/gemini-3.1-flash-lite-preview, >= 400 characters, page-tagged print (<script> tag or script_type printed|mixed), not a skipped page type, not withheld, no blank/plate/image page-type tag; its block of 4 consecutive scans (page at a seeded position) for the 4-a-call arm"
+  },
+  "latin-flash3/print": {
+   "frame_books": 8644,
+   "not_manuscript": 8386,
+   "walked": 22,
+   "used_in_other_cell": 46,
+   "no_eligible_page": 18,
+   "short_block": 0,
+   "no_image": 0,
+   "drawn": 4,
+   "rule": "visible Latin books, 20-3000 pages, not artwork, no hold, not manuscript (cli-ocr-lane manuscriptReason); books in seeded order (sha256 seed:book_id), one book per page across all cells; the seeded first page 15-85% into the book whose stored read is gemini-3-flash-preview, >= 400 characters, page-tagged print (<script> tag or script_type printed|mixed), not a skipped page type, not withheld, no blank/plate/image page-type tag; its block of 4 consecutive scans (page at a seeded position) for the 4-a-call arm"
+  },
+  "english-lite/print": {
+   "frame_books": 2584,
+   "not_manuscript": 2552,
+   "walked": 71,
+   "used_in_other_cell": 60,
+   "no_eligible_page": 63,
+   "short_block": 0,
+   "no_image": 0,
+   "drawn": 8,
+   "rule": "visible English books, 20-3000 pages, not artwork, no hold, not manuscript (cli-ocr-lane manuscriptReason); books in seeded order (sha256 seed:book_id), one book per page across all cells; the seeded first page 15-85% into the book whose stored read is gemini-3.1-flash-lite/gemini-3.1-flash-lite-preview, >= 400 characters, page-tagged print (<script> tag or script_type printed|mixed), not a skipped page type, not withheld, no blank/plate/image page-type tag; its block of 4 consecutive scans (page at a seeded position) for the 4-a-call arm"
+  }
+ },
+ "drawn": 15,
+ "at": "2026-12-02T07:40:42.218Z"
+}

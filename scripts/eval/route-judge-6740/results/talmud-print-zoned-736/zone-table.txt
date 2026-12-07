@@ -1,0 +1,20 @@
+route type n_zones mean_cov mean_acc(n) pages_w_invented mislabelled out_of_order
+P main 20 85.0 86.9(19) 16 5 2
+P other 1 95.0 85.0(1) 1 0 0
+P rashi 95 50.4 23.2(69) 17 31 19
+Z main 19 99.9 97.9(19) 0 0 0
+Z other 1 100.0 99.0(1) 0 0 0
+Z rashi 105 96.2 92.8(104) 5 3 0
+pages with any invented span: {'P': 19, 'Z': 5} of 20
+accept: {('P', False): 20, ('Z', True): 20}
+fidelity mean: {'P': 1.9, 'Z': 4.0}
+wrong_page Z 96 accept= False fid= 1
+wrong_page P 95 accept= False fid= 1
+wrong_page Z 95 accept= False fid= 1
+wrong_page P 96 accept= False fid= 1
+repeat P 188 accept= False fid= 2
+repeat P 100 accept= False fid= 1
+repeat P 159 accept= False fid= 2
+repeat Z 159 accept= True fid= 4
+repeat Z 100 accept= True fid= 4
+repeat Z 188 accept= True fid= 4

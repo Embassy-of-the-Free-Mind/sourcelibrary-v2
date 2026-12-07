@@ -9,7 +9,7 @@
 # Run as root on the box:  bash setup.sh
 # Then:                    bash deploy.sh            (builds the commit `release` points at)
 #
-# What it installs: Node 22, Caddy, a `slweb` user, /srv/sl-web, the systemd units, the
+# What it installs: Node 22, Caddy, cloudflared, a `slweb` user, /srv/sl-web, the systemd units, the
 # Caddyfile, and the host firewall (firewall.sh). It does NOT write /etc/sl-web/env (the
 # secrets): make-env.mjs does that from a machine that holds them.
 set -euo pipefail
@@ -51,6 +51,8 @@ install -m 0644 "$HERE/sl-web@.service" /etc/systemd/system/sl-web@.service
 install -m 0644 "$HERE/sl-web.slice" /etc/systemd/system/sl-web.slice
 install -m 0644 "$HERE/sl-web-deploy.service" /etc/systemd/system/sl-web-deploy.service
 install -m 0644 "$HERE/sl-web-deploy.timer" /etc/systemd/system/sl-web-deploy.timer
+# daily rotation of next-<port>.log and deploy.log, copytruncate: no process restarts (#1000, README "Logs")
+install -m 0644 "$HERE/logrotate-sl-web" /etc/logrotate.d/sl-web
 systemctl daemon-reload
 
 # --- Caddy ------------------------------------------------------------------
@@ -58,10 +60,30 @@ install -m 0644 "$HERE/Caddyfile" /etc/caddy/Caddyfile
 # Caddy reads SL_BOX_SECRET and the TLS mode from here (see Caddyfile).
 [ -f /etc/sl-web/caddy.env ] || install -m 0640 -o root -g caddy /dev/null /etc/sl-web/caddy.env
 install -d /etc/systemd/system/caddy.service.d
+# The packaged unit starts `caddy run --environ`, which prints the whole environment, SL_BOX_SECRET included, to
+# the journal and syslog at every start (#917: found on both boxes, one line per Caddy start since 11-21). The
+# drop-in starts it without --environ. A reload does not print the environment; a start or restart did.
 cat > /etc/systemd/system/caddy.service.d/sl-web.conf <<'EOF'
 [Service]
 EnvironmentFile=/etc/sl-web/caddy.env
+ExecStart=
+ExecStart=/usr/bin/caddy run --config /etc/caddy/Caddyfile
 EOF
+systemctl daemon-reload
+
+# --- Cloudflare Tunnel (#920) -----------------------------------------------
+# The Worker reaches this box through a tunnel that cloudflared dials out; no port is opened for it. This installs
+# the program (Cloudflare's signed apt repository) and the unit only. The unit is enabled once the box's tunnel
+# token is in /etc/cloudflared/sl-web.token (README, "Reached through a Cloudflare Tunnel").
+if ! command -v cloudflared >/dev/null; then
+  install -d -m 0755 /usr/share/keyrings
+  curl -fsSL https://pkg.cloudflare.com/cloudflare-public-v2.gpg -o /usr/share/keyrings/cloudflare-public-v2.gpg
+  echo "deb [signed-by=/usr/share/keyrings/cloudflare-public-v2.gpg] https://pkg.cloudflare.com/cloudflared any main" > /etc/apt/sources.list.d/cloudflared.list
+  apt-get update -q
+  apt-get install -y -q cloudflared
+fi
+install -d -o root -g root -m 0700 /etc/cloudflared
+install -m 0644 "$HERE/cloudflared-sl-web.service" /etc/systemd/system/cloudflared-sl-web.service
 systemctl daemon-reload
 
 # --- firewall ---------------------------------------------------------------

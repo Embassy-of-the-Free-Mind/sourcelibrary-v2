@@ -1,0 +1,57 @@
+{
+ "page_id": "6b058e01d43a6fb69fb8186d",
+ "cell": "kor",
+ "kind": "corrected",
+ "model": "claude-opus-5-5",
+ "cli": "claude",
+ "exit": 0,
+ "tries": 1,
+ "prompt_file": "kor-opus.txt",
+ "prompt_sha256": "301f152d4bc610e8ef21d1c2fd599bc36f7b1ef8dff2759b3a4c4a05a8fa6ba6",
+ "draft_file": "/root/jobs/typed-gt-845/bandit/drafts/6b058e01d43a6fb69fb8186d.txt",
+ "draft_sha256": "ce94bec2bd880f0404b3efda02650f92784c25e4737b9e47d11e2d0efc33f976",
+ "page_sha256": "86f94d6989bf3bac33a04553c81c5ce9b21e47c448fdf38b4883bbbaa52ae8ac",
+ "tiles_sha256": [
+  "d32bf8308e68b1f98322eb0a9bd8389f5d86b224a7656cd5b148cc9e008b8ca8",
+  "fcde9f236e89ee05b7314bbacf39a13dcd9ed692881b783834ec79df96dceec1",
+  "50b354df50e3ac4a97818f84aea6b0cbc9710fd4c26751131e6817034821a383",
+  "267c242a11de81fbd7a254b67a4b1d33f21477a7ba8785cba53da397329b455d"
+ ],
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 12474,
+  "cache_read_input_tokens": 11797,
+  "output_tokens": 1918,
+  "output_tokens_details": {
+   "thinking_tokens": 1064
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 12474,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1521,
+    "cache_read_input_tokens": 9065,
+    "cache_creation_input_tokens": 6141,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6141
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_usd": 0.1405274,
+ "secs": 19,
+ "at": "2026-11-25T16:16:39.605Z"
+}

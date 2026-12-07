@@ -21,7 +21,7 @@
  *   ... --off    Nobody is asked. This is the rollback.
  *
  * After any change, test with a known-good and a known-bad client, and judge it by
- * traffic: a rule can read "enabled" and never fire (crawler-access-gate.md).
+ * traffic: a rule can read "enabled" and never fire (scraper-fleets.md).
  */
 
 const REF = 'reader_terms_deep_page';

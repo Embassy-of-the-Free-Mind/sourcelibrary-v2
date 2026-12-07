@@ -15,8 +15,14 @@ import {
   locusWorkKey,
   extractAnchors,
   anchorsCarrying,
+  talmudAnchorsFromLeaves,
+  pickAmudWitness,
   type LocusPageInput,
+  type TalmudLeafRow,
 } from '@/lib/locus';
+import { LOCUS_EDITIONS } from '@/lib/locus-editions';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { findWorkByName, findWorkByHead, LOCUS_WORKS } from '@/lib/locus-works';
 
 describe('parseRefCandidates', () => {
@@ -456,5 +462,144 @@ describe('anchorsCarrying (#8466 item 5)', () => {
     ];
     const got = anchorsCarrying(mixed, { page: 407, section: 'b' }, marginal).map((a) => `${a.work_header}:${a.page_number}`);
     expect(got.sort()).toEqual(['ΚΛΕΙΤΟΦΩΝ:20', 'ΠΟΛΙΤΕΙΑ:140']);
+  });
+});
+
+// ── Talmud (#745) ──────────────────────────────────────────────────
+//
+// Real rows: the 1578 Bavli (6ac5110f…) p219 prints מגילה יח, p220 prints no
+// folio, p221 prints מגילה יט — read by eye. The BSB Basel Gittin (6adf6ab9…)
+// runs back to front: p96 prints סח, p95 is its verso.
+describe('talmudAnchorsFromLeaves', () => {
+  const known = (n: string) => findWorkByName(n, 'talmud')?.label ?? null;
+  const B = '6ac5110f4ba7223afe053212';
+  const row = (page_number: number, daf: number, side: string | null, basis: string, extra: Partial<TalmudLeafRow> = {}): TalmudLeafRow =>
+    ({ book_id: B, page_number, tractate: 'Megillah', daf: String(daf), side, basis, ...extra });
+  const run = (rows: TalmudLeafRow[], scan_direction: 'forward' | 'reverse' = 'forward', book_id = B) =>
+    talmudAnchorsFromLeaves(rows, { book_id, scan_direction, knownTractate: known });
+
+  it('publishes a printed recto and its verso, counting the verso apart', () => {
+    const r = run([row(219, 18, 'a', 'printed'), row(220, 18, 'b', 'verso-of-printed-recto'), row(221, 19, 'a', 'printed')]);
+    expect(r.anchors.map((a) => [a.page_number, a.ref.page, a.ref.section, a.basis])).toEqual([
+      [219, 18, 'a', 'printed'], [220, 18, 'b', 'verso-of-printed-recto'], [221, 19, 'a', 'printed'],
+    ]);
+    expect(r.report).toMatchObject({ printed: 2, verso: 1, rejected: 0 });
+    expect(r.anchors.every((a) => a.work_header === 'Megillah')).toBe(true);
+  });
+
+  it('never interpolates: a leaf missing from the list stays unaddressed, however tightly it is bracketed', () => {
+    // 18a on p219 and 19a on p221 bracket p220 exactly. Without a row of its
+    // own (read off the leaf), p220 must not appear. This is the rule in
+    // canonical-loci.md: a published locus is read off the leaf.
+    const r = run([row(219, 18, 'a', 'printed'), row(221, 19, 'a', 'printed')]);
+    expect(r.anchors.map((a) => a.page_number)).toEqual([219, 221]);
+  });
+
+  it('rejects every basis that is not a reading of the leaf', () => {
+    for (const basis of ['frame', 'interpolated', 'running-head-daf-no-side', 'none', '']) {
+      const r = run([row(219, 18, 'a', 'printed'), row(220, 18, 'b', basis)]);
+      expect(r.anchors.map((a) => a.page_number)).toEqual([219]);
+      expect(r.rejected).toHaveLength(1);
+    }
+  });
+
+  it('accepts a verso only as the back of a listed printed recto of the same daf', () => {
+    // No recto in the list.
+    expect(run([row(220, 18, 'b', 'verso-of-printed-recto')]).anchors).toEqual([]);
+    // The recto is a different daf.
+    expect(run([row(219, 17, 'a', 'printed'), row(220, 18, 'b', 'verso-of-printed-recto')]).anchors.map((a) => a.page_number)).toEqual([219]);
+    // The recto is itself a verso, not printed.
+    expect(run([row(219, 18, 'a', 'verso-of-printed-recto'), row(220, 18, 'b', 'verso-of-printed-recto')]).anchors).toEqual([]);
+    // A verso is side b.
+    expect(run([row(219, 18, 'a', 'printed'), row(220, 18, 'a', 'verso-of-printed-recto')]).anchors.map((a) => a.page_number)).toEqual([219]);
+    // The printed leaf is AFTER the verso in a forward scan: that is the next folio's recto, not this one's.
+    expect(run([row(221, 18, 'a', 'printed'), row(220, 18, 'b', 'verso-of-printed-recto')]).anchors.map((a) => a.page_number)).toEqual([221]);
+  });
+
+  it('finds the recto by scan direction: a back-to-front scan puts the verso one page lower', () => {
+    const G = '6adf6ab9bf12d2ef2059ca12';
+    const rows: TalmudLeafRow[] = [
+      { book_id: G, page_number: 96, tractate: 'Gittin', daf: '68', side: 'a', basis: 'printed' },
+      { book_id: G, page_number: 95, tractate: 'Gittin', daf: '68', side: 'b', basis: 'verso-of-printed-recto' },
+    ];
+    expect(run(rows, 'reverse', G).anchors.map((a) => `${a.page_number}:${a.ref.page}${a.ref.section}`)).toEqual(['95:68b', '96:68a']);
+    expect(run(rows, 'forward', G).anchors.map((a) => a.page_number)).toEqual([96]);
+  });
+
+  it('rejects an unknown tractate, an impossible daf or side, and a page listed as two loci', () => {
+    expect(run([row(219, 18, 'a', 'printed', { tractate: 'Megilah Rabbah' })]).anchors).toEqual([]);
+    expect(run([row(219, 1, 'a', 'printed')]).anchors).toEqual([]);
+    expect(run([row(219, 18, 'c', 'printed')]).anchors).toEqual([]);
+    expect(run([row(219, 18, null, 'printed')]).anchors).toEqual([]);
+    const r = run([row(219, 18, 'a', 'printed'), row(219, 19, 'a', 'printed')]);
+    expect(r.anchors).toEqual([]);
+    expect(r.rejected).toHaveLength(2);
+  });
+
+  it('ignores rows for other books', () => {
+    expect(run([row(219, 18, 'a', 'printed', { book_id: 'other' })]).report.rows).toBe(0);
+  });
+
+  it('publishes every registered Talmud edition from the committed leaf list with nothing rejected', () => {
+    for (const ed of LOCUS_EDITIONS.filter((e) => e.system === 'talmud')) {
+      expect(ed.frame).toBe(false);
+      expect(ed.source?.kind).toBe('leaf-list');
+      const file = JSON.parse(readFileSync(join(process.cwd(), ed.source!.path), 'utf8'));
+      const r = talmudAnchorsFromLeaves(file.rows, { book_id: ed.book_id, scan_direction: ed.source!.scan_direction, knownTractate: known });
+      expect(r.rejected).toEqual([]);
+      expect(r.anchors.length).toBeGreaterThanOrEqual(ed.expect!.min_anchors!);
+    }
+  });
+});
+
+describe('Talmud references', () => {
+  it('parses the form the field and Sefaria use', () => {
+    expect(parseLocusQuery('Gittin 68a')).toEqual({ system: null, work: 'Gittin', ref: { page: 68, section: 'a', line: null } });
+    expect(parseLocusQuery('Bava Metzia 59b')?.work).toBe('Bava Metzia');
+    expect(parseLocusQuery('Gittin.68a')?.work).toBe('Gittin');
+    expect(parseLocusQuery('Bavli Gittin 68a')).toMatchObject({ system: 'talmud', work: 'Gittin' });
+  });
+
+  it('resolves Sefaria names, common spellings and the Hebrew name to one tractate', () => {
+    expect(findWorkByName('Bava Metzia')?.label).toBe('Bava Metzia');
+    expect(findWorkByName('Baba Metzia')?.label).toBe('Bava Metzia');
+    expect(findWorkByName('Bava_Metzia')?.label).toBe('Bava Metzia');
+    expect(findWorkByName('Berachot')?.label).toBe('Berakhot');
+    expect(findWorkByName('Shabbos')?.label).toBe('Shabbat');
+    expect(findWorkByName('גיטין')?.label).toBe('Gittin');
+    expect(findWorkByHead('Bava Metzia', 'talmud')?.slug).toBe('bava-metzia');
+    expect(findWorkByHead('Bava Kamma', 'talmud')?.slug).toBe('bava-kamma');
+  });
+
+  it('an amud is a side of a leaf: 68b is not on the 68a leaf', () => {
+    const t = (page_number: number, ref_page: number, ref_section: string) =>
+      ({ book_id: 'g', system: 'talmud', work_header: 'Gittin', page_number, ref_page, ref_section });
+    const anchors = [t(96, 68, 'a'), t(98, 67, 'a'), t(97, 67, 'b')];
+    const pag = () => 'pagination';
+    const at = (page: number, section: string | null) => anchorsCarrying(anchors, { page, section }, pag).map((a) => a.page_number).sort();
+    expect(at(68, 'a')).toEqual([96]);
+    expect(at(68, 'b')).toEqual([]); // a Bekker page would carry it; a Talmud leaf does not
+    expect(at(69, 'a')).toEqual([]);
+    expect(at(67, null)).toEqual([97, 98]);
+    expect(at(67, 'b')).toEqual([97]);
+  });
+});
+
+describe('pickAmudWitness (duplicate scans, #745)', () => {
+  // BSB's Basel Gittin scanned leaves twice: p86 = p96, p87 = p97. The scan
+  // runs back to front, so p95 is 68b and p97 is 67b.
+  const g = (page_number: number, ref_page: number, ref_section: string, basis = 'printed') =>
+    ({ book_id: 'g', work_header: 'Gittin', page_number, ref_page, ref_section, basis });
+
+  it('prefers the scan whose neighbours carry the adjacent amud over a lower-numbered rescan', () => {
+    const neighbours = [g(95, 68, 'b', 'verso-of-printed-recto'), g(97, 67, 'b', 'verso-of-printed-recto'), g(85, 73, 'b'), g(87, 67, 'b')];
+    const { chosen, duplicates } = pickAmudWitness([g(86, 68, 'a'), g(96, 68, 'a')], neighbours);
+    expect(chosen.page_number).toBe(96);
+    expect(duplicates.map((d) => d.page_number)).toEqual([86]);
+  });
+
+  it('prefers printed over verso-of-printed-recto, then the lower page', () => {
+    expect(pickAmudWitness([g(40, 10, 'a', 'verso-of-printed-recto'), g(50, 10, 'a')], []).chosen.page_number).toBe(50);
+    expect(pickAmudWitness([g(50, 10, 'a'), g(40, 10, 'a')], []).chosen.page_number).toBe(40);
   });
 });

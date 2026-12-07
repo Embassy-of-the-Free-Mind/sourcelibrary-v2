@@ -1,0 +1,46 @@
+{
+  "_note": "Eight literature-review questions (#594 section 1). q1 and q2 are the two from #569. `format` is appended to every question so each answer can be scored mechanically; it asks for nothing the server's own get_quote description does not already ask for.",
+  "format": "Answer from primary sources in Source Library. Give a page-cited answer: put every quotation in its own markdown blockquote, verbatim, followed on the next blockquote line by the author, the work, the page, and the sourcelibrary.org/q/ link for that page. Aim for six to ten quotations from more than one author.",
+  "questions": [
+    {
+      "id": "q1-hylomorphism",
+      "tradition": "early modern natural philosophy",
+      "question": "I am writing a literature review on hylomorphism between about 1550 and 1650. How did authors of that period defend, revise or attack the doctrine that bodies are composed of matter and form? Show what they actually wrote."
+    },
+    {
+      "id": "q2-harmony-observation",
+      "tradition": "astronomy and music theory",
+      "question": "I am writing a literature review on the harmony of the spheres. Did authors who wrote about it test it against astronomical observation, and how? Show what they actually wrote."
+    },
+    {
+      "id": "q3-christian-kabbalah",
+      "tradition": "Kabbalah",
+      "question": "I am writing a literature review on Christian Kabbalah from the late fifteenth to the seventeenth century. How did its authors read the divine names and the sefirot as evidence for Christian doctrine, and where did they depart from Jewish Kabbalists? Show what they actually wrote."
+    },
+    {
+      "id": "q4-alchemy-principles",
+      "tradition": "alchemy",
+      "question": "I am writing a literature review on alchemical theories of matter between 1500 and 1700. How did alchemical authors relate the three principles (salt, sulphur and mercury) to the four elements? Show what they actually wrote."
+    },
+    {
+      "id": "q5-agent-intellect",
+      "tradition": "Islamic philosophy and its Latin readers",
+      "question": "I am writing a literature review on the agent (active) intellect in Islamic philosophy and its Latin reception. How did Avicenna, Averroes and the Latin authors who read them explain how the human soul comes to know universals? Show what they actually wrote."
+    },
+    {
+      "id": "q6-atman-brahman",
+      "tradition": "Sanskrit",
+      "question": "I am writing a literature review on the self in Sanskrit philosophical and religious texts. How do these texts describe the relation of the self (atman) to brahman, and where do different schools or commentators disagree? Show what they actually wrote."
+    },
+    {
+      "id": "q7-stoic-passions",
+      "tradition": "Stoic and Neostoic ethics",
+      "question": "I am writing a literature review on Stoic and Neostoic ethics. How did ancient Stoics and their early modern readers describe the passions, and what remedies did they propose for mastering them? Show what they actually wrote."
+    },
+    {
+      "id": "q8-plague-contagion",
+      "tradition": "early modern medicine",
+      "question": "I am writing a literature review on plague and contagion in early modern medicine. How did physicians between 1500 and 1700 explain how plague spreads, and where did they depart from humoral explanations? Show what they actually wrote."
+    }
+  ]
+}

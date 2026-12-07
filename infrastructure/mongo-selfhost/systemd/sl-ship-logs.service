@@ -1,0 +1,11 @@
+[Unit]
+Description=Copy rotated mongod logs to the backup bucket, keep 90 days (v3 #833)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/sl-mongo/backup/ship-logs.sh
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+TimeoutStartSec=1h

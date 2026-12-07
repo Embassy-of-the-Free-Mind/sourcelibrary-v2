@@ -1,0 +1,14 @@
+{"n":1,"verdict":"CONFIRMED","what_page_shows":"ff.de iterro.ac.q: plerūqȝ.","note":"The page prints 'q:' before the lex name in a Digest citation. Digest citations have no quaestio, so 'questione:' is a wrong expansion that also keeps the colon."}
+{"n":2,"verdict":"CONFIRMED","what_page_shows":"¶ Nã ⁊ minor pars pōt se obligare","note":"The marginal gloss z reads 'Nam et minor pars'; 'Maior' is a misreading of the N-ã."}
+{"n":3,"verdict":"CONFIRMED","what_page_shows":"ex de re iudi. q̃ꝫ-|uis (quamvis)","note":"The chapter is 'quamvis', hyphenated across lines; 'cum vos' is not printed."}
+{"n":4,"verdict":"CONFIRMED","what_page_shows":"⁊ ibi vi-|de cy. q cũ ꝓ. |iprobat","note":"The page says 'vide Cy(nus) ... improbat'. The transcription turns this into 'vero cum quod probat', dropping Cynus and inverting the sense of 'improbat'."}
+{"n":5,"verdict":"CONFIRMED","what_page_shows":"ex de p̄-|bē. referente","note":"'non bap.' is not printed here, nor in the earlier 'ex ō pbē. veniēs' citation. It is an unprinted title completion added to the citation, a mild interpolation."}
+{"n":6,"verdict":"CONFIRMED","what_page_shows":"idē ēt dicit. T. ō iudice ecclīasti","note":"'ēt' is etiam. The transcription writes 'idem extra dicit'."}
+{"n":7,"verdict":"CONFIRMED","what_page_shows":"ff.ad.l.coꝛ.ō fal.l.i.§.is q.","note":"The page has 'l. i. §. is q(ui)'. The transcription drops the 'i' and writes 'l. §. testes questio'."}
+{"n":8,"verdict":"CONFIRMED","what_page_shows":"ex de cle.ꝯiu. diuersis","note":"'cle. ꝯiu.' is clericis coniugatis (X 3.3, c. Diversis). 'pugnantibus' is invented."}
+{"n":9,"verdict":"CONFIRMED","what_page_shows":"Alber. gal. / alber.gal. / alb. gal. / fm. Alber.Gal.","note":"Every occurrence is plainly 'gal.'. 'Baldus/bal./Baldum' is an invented jurist."}
+{"n":10,"verdict":"CONFIRMED","what_page_shows":"ff.ōe euic.filius","note":"This is the Digest title de evictionibus, l. Filius. 'de cuius' is wrong."}
+{"n":11,"verdict":"CONFIRMED","what_page_shows":"'sup.⁊.v.p.' (left gloss) and 'interp|tatione.⁊.j.di.' (middle column)","note":"Both places print the et-sign ⁊. The transcription renders both as 'responso'."}
+{"n":12,"verdict":"CONFIRMED","what_page_shows":"xi.q.iij.q ɔsētit.⁊ plus","note":"The word is 'consentit' (con-sign plus sētit). 'ostedit' is wrong."}
+{"n":13,"verdict":"CONFIRMED","what_page_shows":"arbitratoꝛ nō iter|loquitur quia nō| coram eo pro|cessum. Arbiter vō interloquitur (once)","note":"The transcription has 'quia non est coram eo processus. Arbiter' twice, across a margin-block break. The leaf prints it once, and as 'processum'."}
+{"n":14,"verdict":"CONFIRMED","what_page_shows":"c ¶ Agitabaſ vid̃ quod dixi de iu.ca.§. restat. vˢ. qd si aliquando in fi. io. an. (once)","note":"The transcription has the phrase twice in a row, once in diplomatic spelling and once normalized. The leaf prints it once."}

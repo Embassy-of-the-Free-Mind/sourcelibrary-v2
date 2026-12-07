@@ -1,0 +1,95 @@
+{
+ "book_id": "69b300cb5545150b61b4d64f",
+ "seed": 10322,
+ "rule": "page_number>0, stored OCR >= 3000 chars, not p.357 (the #1010 leaf), not human-edited; Fisher-Yates, first 2 = examples, next 10 = test",
+ "pool": 999,
+ "of": 1021,
+ "examples": [
+  {
+   "id": "69b300cb5545150b61b4d717",
+   "page_number": 200,
+   "chars": 6551,
+   "model": "gemini-3-flash-preview",
+   "updated": "2026-03-23T05:50:05.401Z"
+  },
+  {
+   "id": "69b300cb5545150b61b4d96c",
+   "page_number": 797,
+   "chars": 4921,
+   "model": "gemini-3.1-flash-lite-preview",
+   "updated": "2026-04-10T11:02:26.514Z"
+  }
+ ],
+ "test": [
+  {
+   "id": "69b300cb5545150b61b4d7dc",
+   "page_number": 397,
+   "chars": 6400,
+   "model": "gemini-3-flash-preview",
+   "updated": "2026-03-23T05:50:05.516Z"
+  },
+  {
+   "id": "69b300cb5545150b61b4d98d",
+   "page_number": 830,
+   "chars": 6660,
+   "model": "gemini-3.1-flash-lite-preview",
+   "updated": "2026-04-10T11:02:26.424Z"
+  },
+  {
+   "id": "69b300cb5545150b61b4da46",
+   "page_number": 1015,
+   "chars": 6107,
+   "model": "gemini-3.1-flash-lite-preview",
+   "updated": "2026-04-10T11:02:26.467Z"
+  },
+  {
+   "id": "69b300cb5545150b61b4d7f4",
+   "page_number": 421,
+   "chars": 5480,
+   "model": "gemini-3-flash-preview",
+   "updated": "2026-03-23T05:50:05.516Z"
+  },
+  {
+   "id": "69b300cb5545150b61b4da47",
+   "page_number": 1016,
+   "chars": 6155,
+   "model": "gemini-3.1-flash-lite-preview",
+   "updated": "2026-04-10T11:02:26.467Z"
+  },
+  {
+   "id": "69b300cb5545150b61b4d6ab",
+   "page_number": 92,
+   "chars": 6241,
+   "model": "gemini-3-flash-preview",
+   "updated": "2026-03-23T05:50:05.348Z"
+  },
+  {
+   "id": "69b300cb5545150b61b4d7e0",
+   "page_number": 401,
+   "chars": 6868,
+   "model": "gemini-3-flash-preview",
+   "updated": "2026-03-23T05:50:05.516Z"
+  },
+  {
+   "id": "69b300cb5545150b61b4d814",
+   "page_number": 453,
+   "chars": 6776,
+   "model": "gemini-3-flash-preview",
+   "updated": "2026-03-23T05:50:05.516Z"
+  },
+  {
+   "id": "69b300cb5545150b61b4da1e",
+   "page_number": 975,
+   "chars": 5829,
+   "model": "gemini-3.1-flash-lite-preview",
+   "updated": "2026-04-10T11:02:26.467Z"
+  },
+  {
+   "id": "69b300cb5545150b61b4d924",
+   "page_number": 725,
+   "chars": 5109,
+   "model": "gemini-3.1-flash-lite-preview",
+   "updated": "2026-04-10T11:02:26.459Z"
+  }
+ ]
+}

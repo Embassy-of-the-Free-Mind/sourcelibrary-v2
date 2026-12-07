@@ -5,13 +5,21 @@
  * Queries Supabase books_catalog, generates a CSV, and uploads it to R2
  * at a stable public URL: https://images.sourcelibrary.org/exports/catalog.csv
  *
+ * Also writes exports/mixnmatch.tsv (#1653): one line per live book in the shape Wikidata's
+ * Mix'n'match tool imports (id, name, description, url), so volunteers can match our editions to
+ * Wikidata items. The outside ids (Internet Archive, USTC, Wikidata edition item) are not in
+ * books_catalog, so they are read from Mongo `books` in one projected query and added as the last
+ * columns of catalog.csv (appended, so existing readers of the first twelve columns are unaffected).
+ *
  * Run via Hetzner cron (weekly, Sunday 4am):
  *   cd /root/sourcelibrary && flock -n /tmp/sl-catalog-csv.lock bash -c \
  *     'set -a; source .env.production.local; set +a; node scripts/workers/catalog-csv-snapshot.mjs'
+ * Dry run (writes the files locally, uploads nothing): add --out-dir <dir>.
  */
 
 import { createClient } from '@supabase/supabase-js';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
+import { MongoClient } from 'mongodb';
 
 const supabaseUrl = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -40,6 +48,7 @@ const CSV_COLUMNS = [
   'pages_transcribed', 'pages_translated', 'translation_pct',
   'is_first_english_translation',
   'categories', 'collections', 'url',
+  'id', 'ia_identifier', 'ustc_id', 'wikidata_id',
 ];
 
 function csvEscape(val) {
@@ -76,7 +85,48 @@ async function fetchAllBooks() {
   return allRows;
 }
 
-function buildCsv(books) {
+/** book id -> { ia_identifier, ustc_id, wikidata_id } for live books, from Mongo (one query). */
+async function fetchOutsideIds() {
+  if (!process.env.MONGODB_URI) throw new Error('Missing MONGODB_URI');
+  const mc = new MongoClient(process.env.MONGODB_URI);
+  await mc.connect();
+  try {
+    const rows = await mc.db('bookstore').collection('books')
+      .find({ visible: true, pages_count: { $gt: 0 } }, { projection: { _id: 0, id: 1, ia_identifier: 1, ustc_id: 1, 'edition_external_ids.ustc': 1, 'edition_external_ids.ustc_scope': 1, wikidata_id: 1 } })
+      .toArray();
+    const out = new Map();
+    for (const r of rows) if (r.id) out.set(r.id, r);
+    return out;
+  } finally { await mc.close(); }
+}
+
+const tsvField = (v) => String(v ?? '').replace(/[\t\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
+const cleanTitle = (b) => tsvField(b.display_title || b.title || '');
+/**
+ * Only a USTC number the book page also prints: the rule of citableUstcId() in src/lib/ustc-citation.ts
+ * (scope 'edition' and the stamped number equal to ustc_id). An `unverified` number can name another
+ * printing or another work (#1685); this file is a public export (#1804).
+ */
+const citableUstc = (ids) => {
+  const id = String(ids?.ustc_id ?? '').trim(), ext = ids?.edition_external_ids;
+  return /^\d+$/.test(id) && ext?.ustc_scope === 'edition' && String(ext.ustc ?? '').trim() === id ? id : '';
+};
+/** Only an id the book page also renders (see editionSameAs in SchemaOrgMetadata.tsx). */
+const editionQid = (ids) => (ids?.wikidata_id && /^Q\d+$/.test(ids.wikidata_id) ? ids.wikidata_id : '');
+
+/** Mix'n'match "import from file" shape: id, name, description, url — tab-separated, no header. */
+function buildMixnmatch(books) {
+  const lines = [];
+  for (const b of books) {
+    const name = cleanTitle(b);
+    if (!b.id || !name) continue;
+    const desc = [b.author, b.year, b.language].map(tsvField).filter(Boolean).join(', ');
+    lines.push([b.id, name, desc, `https://sourcelibrary.org/book/${b.slug || b.id}`].map(tsvField).join('\t'));
+  }
+  return lines.join('\n') + '\n';
+}
+
+function buildCsv(books, outsideIds = new Map()) {
   const lines = [CSV_COLUMNS.join(',')];
 
   for (const book of books) {
@@ -104,19 +154,32 @@ function buildCsv(books) {
       csvEscape((book.categories || []).join('; ')),
       csvEscape((book.collections || []).join('; ')),
       csvEscape(url),
+      csvEscape(book.id || ''),
+      csvEscape(outsideIds.get(book.id)?.ia_identifier || ''),
+      csvEscape(citableUstc(outsideIds.get(book.id))),
+      editionQid(outsideIds.get(book.id)),
     ].join(','));
   }
 
   return lines.join('\n');
 }
 
-async function uploadToR2(csv, key) {
+// --out-dir <dir>: write the files there instead of uploading (a dry run you can read).
+const OUT_DIR = (() => { const i = process.argv.indexOf('--out-dir'); return i >= 0 ? process.argv[i + 1] : ''; })();
+
+async function uploadToR2(csv, key, { contentType = 'text/csv; charset=utf-8', filename = 'sourcelibrary-catalog.csv' } = {}) {
+  if (OUT_DIR) {
+    const { writeFileSync } = await import('node:fs');
+    const path = `${OUT_DIR}/${key.split('/').pop()}`;
+    writeFileSync(path, csv);
+    return path;
+  }
   await r2.send(new PutObjectCommand({
     Bucket: BUCKET,
     Key: key,
     Body: Buffer.from(csv, 'utf-8'),
-    ContentType: 'text/csv; charset=utf-8',
-    ContentDisposition: 'attachment; filename="sourcelibrary-catalog.csv"',
+    ContentType: contentType,
+    ContentDisposition: `attachment; filename="${filename}"`,
     CacheControl: 'public, max-age=604800',
   }));
   return `${PUBLIC_URL}/${key}`;
@@ -127,7 +190,11 @@ async function main() {
   const books = await fetchAllBooks();
   console.log(`[catalog-csv] ${books.length} books fetched`);
 
-  const csv = buildCsv(books);
+  const outsideIds = await fetchOutsideIds();
+  const withWd = books.filter((b) => editionQid(outsideIds.get(b.id))).length;
+  console.log(`[catalog-csv] outside ids for ${outsideIds.size} live books in Mongo; ${withWd} rows carry a Wikidata edition id`);
+
+  const csv = buildCsv(books, outsideIds);
   console.log(`[catalog-csv] CSV generated: ${csv.length} bytes, ${books.length} rows`);
 
   // Upload to stable path (always overwritten)
@@ -138,6 +205,10 @@ async function main() {
   const date = new Date().toISOString().slice(0, 10);
   const snapshotUrl = await uploadToR2(csv, `exports/catalog-${date}.csv`);
   console.log(`[catalog-csv] Snapshot: ${snapshotUrl}`);
+
+  const tsv = buildMixnmatch(books);
+  const mnmUrl = await uploadToR2(tsv, 'exports/mixnmatch.tsv', { contentType: 'text/tab-separated-values; charset=utf-8', filename: 'sourcelibrary-mixnmatch.tsv' });
+  console.log(`[catalog-csv] Mix'n'match file: ${mnmUrl} (${tsv.split('\n').length - 1} rows)`);
 
   console.log('[catalog-csv] Done');
 }

@@ -13,7 +13,7 @@
 //      (+ `contained` when kind = 'containment'), with the evidence links, the STOP path and the release command;
 //   3. comments on the lane's own issue, linking the ticket;
 //   4. upserts a row in the box registry (REGISTRY_PATH), which checkStops() reads daily to page ntfy
-//      `sourcelibrary-uptime` once a day per standing STOP, and work-board-push.mjs shows on /admin/work.
+//      the ntfy alarm topic once a day per standing STOP, and work-board-push.mjs shows on /admin/work.
 // Releasing a STOP stays a human or measured-test decision (containment-on-finding.md): nothing here removes one.
 //
 // dryRun: no file, no GitHub, no ntfy, no registry write — everything is computed and returned.
@@ -22,11 +22,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { ntfyPost } from './ntfy-send.mjs';
+import { ntfyPost, ntfyUrl } from './ntfy-send.mjs';
 
 export const REPO = 'Embassy-of-the-Free-Mind/sourcelibrary-v2';
 export const REGISTRY_PATH = process.env.LANE_STOP_REGISTRY || '/var/lib/sourcelibrary/lane-stops.json';
-export const NTFY_URL = 'https://ntfy.sh/sourcelibrary-uptime';
 export const KINDS = Object.freeze(['containment', 'quality', 'ops']);
 const DAY_MS = 86400_000;
 
@@ -72,7 +71,7 @@ export function issueBody(o) {
     o.kind === 'containment'
       ? '`contained`: the pages named above are withheld and their books held (`.claude/docs/invariants/containment-on-finding.md`); the repair is still owed.'
       : null,
-    `While the STOP stands, ntfy \`sourcelibrary-uptime\` gets one page a day with its age (\`scripts/maintenance/lane-stops.mjs check\`). Registry: \`${o.registry}\` on \`${o.box}\`. Close this when the lane is released or retired (#7912).`,
+    `While the STOP stands, the ntfy alarm topic gets one page a day with its age (\`scripts/maintenance/lane-stops.mjs check\`). Registry: \`${o.registry}\` on \`${o.box}\`. Close this when the lane is released or retired (#7912).`,
   ].filter((l) => l != null).join('\n');
 }
 
@@ -82,7 +81,7 @@ export function pagePayload(row, now = new Date()) {
   const age = days >= 1 ? `${days} d` : `${Math.max(0, Math.round((now.getTime() - Date.parse(row.stopped_at)) / 3600_000))} h`;
   const ticket = row.ticket?.url ?? (row.ticket?.number ? `#${row.ticket.number}` : 'no ticket');
   return {
-    url: NTFY_URL,
+    url: ntfyUrl(),
     headers: { Title: `Lane STOP standing ${age}: ${row.lane}`, Priority: 'default', Tags: 'octagonal_sign' },
     body: [
       `${row.lane} has been stopped ${age} (since ${row.stopped_at}): ${row.reason}`,

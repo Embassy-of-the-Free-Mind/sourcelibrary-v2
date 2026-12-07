@@ -1,0 +1,19 @@
+<scan-quality>good</scan-quality>
+<language>Literary Chinese (hanmun)</language>
+<script>printed</script>
+<page-type>text</page-type>
+<warning>The page has kugyŏl reading marks written beside the characters. They are not transcribed.</warning>
+
+若日用應緣不失故步雖未得因地一下臘月三十
+日閻家老子亦須拱手歸降況一念相應耶妙喜老
+漢雖未目擊觀其行事小大折中無過不及只此便
+是道所合處到遮裏不用作塵勞想亦不用作佛法
+想佛法塵勞都是外事然亦不得作外事想但回光
+返照作如是想者從甚麼處得來所作所爲時有何
+形段所作旣辦隨我心意無不周旋無有少剩正當
+恁麼時承誰恩力如此做工夫日久月深如人學射
+自然中的矣衆生顚倒迷己逐物耽少欲味甘心受
+無量苦逐日未開眼時未下牀時半惺半覺時心識
+已紛飛隨妄想流蕩矣作善作惡雖未發露未下牀
+
+<vocab>妙喜, 閻家老子, 臘月三十日, 塵勞, 佛法, 回光返照, 做工夫, 顚倒, 迷己逐物, 妄想, 心識, 作善作惡</vocab>

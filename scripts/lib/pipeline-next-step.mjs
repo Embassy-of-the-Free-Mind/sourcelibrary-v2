@@ -20,7 +20,7 @@ import { isHeld } from './pipeline-hold.mjs';
 import { TRANSLATION_RUNGS } from './page-counts.mjs';
 
 /** Rule version for `books.pipeline_next`. Bump when the rule changes: sync-worker re-stamps every book. */
-export const PIPELINE_NEXT_VERSION = 1;
+export const PIPELINE_NEXT_VERSION = 2; // 2: the catalogue check (enrich/catalogue), 2026-11-18
 
 export const STEPS = ['archive', 'ocr', 'translate', 'enrich', 'images', 'done', 'blocked'];
 
@@ -81,11 +81,14 @@ export const NEXT_STEP_PROJECTION = {
   'pipeline_auto.archive_confirm.verdict': 1, 'pipeline_auto.attempts': 1,
   'pipeline_auto.summary_skipped_reason': 1, 'pipeline_auto.chapters_skipped_reason': 1,
   'pipeline_auto.images_done_at': 1, 'pipeline_auto.images_skipped_reason': 1,
+  'pipeline_auto.catalogue_skipped_reason': 1,
+  _catalogued: { $ne: [{ $ifNull: ['$ai_metadata.enriched_at', null] }, null] },
   _has_summary: { $and: [{ $ne: [{ $ifNull: ['$summary', ''] }, ''] }, { $ne: ['$summary', false] }] },
   _chapters_n: { $cond: [{ $isArray: '$chapters' }, { $size: '$chapters' }, 0] },
 };
 
 const hasSummary = (b) => ('_has_summary' in b ? !!b._has_summary : !!b.summary);
+const isCatalogued = (b) => ('_catalogued' in b ? !!b._catalogued : !!b.ai_metadata?.enriched_at);
 const hasChapters = (b) => ('_chapters_n' in b ? b._chapters_n > 0 : Array.isArray(b.chapters) && b.chapters.length > 0);
 
 function blocked(reason, now, extra = {}) {
@@ -139,6 +142,12 @@ function derive(book, rung, { now, ocrPolicyBlocked }) {
   // The tail counts: in #4685 ~60% of the pages missing from 90–99% books were real text. Ranked after body.
   if (!english && rung === 'readable') return open('translate', 'tail');
 
+  // 8.5 Catalogue details (language, English title, subjects, description, dates): `ai_metadata.enriched_at`, or a
+  //     recorded skip. Written by orchestrator Phase 1.6 (paid, archive_complete only) or catalogue-agy-lane.mjs (any
+  //     status). Before 2026-11-18 nothing here asked for it, and ~17.5K live non-English books read as nearly done
+  //     with their original-language title shown as the English one.
+  if (!isCatalogued(book) && !pa.catalogue_skipped_reason) return open('enrich', 'catalogue');
+
   // 9. Distill output: output OR a recorded skip satisfies it (pipeline-status-truth.md).
   const needSummary = !hasSummary(book) && !pa.summary_skipped_reason;
   const needChapters = !hasChapters(book) && !pa.chapters_skipped_reason;
@@ -148,6 +157,8 @@ function derive(book, rung, { now, ocrPolicyBlocked }) {
   if (!pa.images_done_at && !pa.images_skipped_reason) return open('images', 'not_extracted');
 
   // 11. Finalize is bookkeeping inside `done`, recomputed every pass, so it cannot run ahead of the OCR.
+  // `done` is the pipeline's last step, pictures included. It is NOT what a reader calls finished (v3#461): that is the
+  // reader state Complete (scripts/lib/reader-state.mjs), which needs no pictures. Do not count `done` as books finished.
   return open('done', 'finished');
 }
 

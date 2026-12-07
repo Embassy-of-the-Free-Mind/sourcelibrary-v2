@@ -23,11 +23,16 @@
  *   mixed           both kinds of match in one book: two mappings, a seam somewhere                      → not read
  *   unknown         no sampled page could be decided (source unreachable, uniform layout). Read, and recorded as
  *                   unverified: a gate that stopped on every unreachable source would stop the lane with the provider.
+ *   stopped         the source's own stop is latched (e-rara answered 403/429 twice in a row; scripts/lib/erara-fetch.mjs)
+ *                   and no sample decided. NOT read, and not kept either: the book waits for a run after the stop
+ *                   lifts. A single failed fetch is still `unknown`; a source that has told us to stop is not
+ *                   "unreachable", and reading on unchecked would be reading on because we were told to go away.
  *
  * The vote rule is repair-bulk-jp2-offset.mjs's ("some samples say shifted and none say aligned"), not checkAlignment's
  * unanimous verdict: dHash abstains on pages of one uniform layout, and one abstention must not turn a good book away.
  */
 import { checkAlignment, hashBuffer } from './page-alignment.mjs';
+import { fetchMindingErara, isEraraStopped, eraraStop } from './erara-fetch.mjs';
 
 /**
  * The writers that have stored images off their rows, and how each page's own source leaf is addressed at a small
@@ -36,7 +41,8 @@ import { checkAlignment, hashBuffer } from './page-alignment.mjs';
  */
 export const SHIFT_PRONE_WRITERS = Object.freeze({
   bulk_jp2: Object.freeze({ re: /\/page\/n\d+/, small: (u) => String(u).replace(/\/full\/pct:\d+\//, '/full/pct:12/') }),
-  erara_pdf: Object.freeze({ re: /e-rara\.ch\/i3f\/v21\/\d+\/full\//, small: (u) => String(u).replace(/\/full\/[^/]+\/0\//, '/full/400,/0/') }),
+  // `stopped`: the source's latched stop (v3#466). While it holds, this writer's books are not sampled at all.
+  erara_pdf: Object.freeze({ re: /e-rara\.ch\/i3f\/v21\/\d+\/full\//, small: (u) => String(u).replace(/\/full\/[^/]+\/0\//, '/full/400,/0/'), stopped: () => !!eraraStop() }),
 });
 
 export const IMAGE_SET_SAMPLES = 5;
@@ -62,14 +68,15 @@ export function verdictOfVotes(votes) {
 
 /** Pure: the book's verdict from its writers' verdicts. The worst one decides. */
 export function combineVerdicts(verdicts) {
-  for (const v of ['shifted', 'mixed', 'unknown', 'aligned']) if (verdicts.includes(v)) return v;
+  for (const v of ['shifted', 'mixed', 'stopped', 'unknown', 'aligned']) if (verdicts.includes(v)) return v;
   return 'not_applicable';
 }
 
 // 20 s a fetch: a sample whose source does not answer is dropped (checkAlignment), so a provider that hangs costs a book
 // at most samples × 20 s before it is read as `unknown`, not the lane's hour.
+// An e-rara source leaf goes through erara-fetch.mjs (paced box-wide, named, never retried, refused while its stop holds).
 const defaultHashUrl = async (url) => {
-  const r = await fetch(url, { signal: AbortSignal.timeout(20_000), headers: { 'user-agent': 'sourcelibrary-image-set-gate' } });
+  const r = await fetchMindingErara(url, { signal: AbortSignal.timeout(20_000), headers: { 'user-agent': 'sourcelibrary-image-set-gate' } }, { caller: 'image-set-gate' });
   if (!r.ok) throw new Error(`http ${r.status}`);
   return hashBuffer(Buffer.from(await r.arrayBuffer()));
 };
@@ -77,26 +84,35 @@ const defaultHashUrl = async (url) => {
 /**
  * The verdict for one book. `pages`: every page of the book (IMAGE_SET_PAGE_PROJECTION), any order. `book`:
  * IMAGE_SET_BOOK_PROJECTION, or null. Makes at most 3 × `samples` image fetches a writer, each URL once.
+ * `tiesAbstain`: passed to checkAlignment (a sample that matches both leaves casts no vote); off for the lane.
  * @returns {Promise<{ verdict: string, writers: Record<string, { verdict: string, pages: number, votes: object }>, method: string, checked_at: string }>}
  */
-export async function imageSetVerdict(pages, book = null, { hashUrl = defaultHashUrl, samples = IMAGE_SET_SAMPLES, now = () => new Date() } = {}) {
+export async function imageSetVerdict(pages, book = null, { hashUrl = defaultHashUrl, samples = IMAGE_SET_SAMPLES, now = () => new Date(), writerStopped = (w) => !!w.stopped?.(), tiesAbstain = false } = {}) {
   const sorted = [...pages].sort((a, b) => a.page_number - b.page_number);
   const cache = new Map();
-  const hashOnce = (url) => { if (!cache.has(url)) cache.set(url, hashUrl(url)); return cache.get(url); };
+  let stoppedSeen = false;   // a sample refused by a source's latched stop (it may latch part-way through a book)
+  const hashOnce = (url) => {
+    if (!cache.has(url)) cache.set(url, Promise.resolve().then(() => hashUrl(url)).catch((e) => { if (isEraraStopped(e)) stoppedSeen = true; throw e; }));
+    return cache.get(url);
+  };
   const repaired = imageSetRepaired(book);
   const writers = {};
   for (const [name, w] of Object.entries(SHIFT_PRONE_WRITERS)) {
     const mine = sorted.filter((p) => p.archive_metadata?.source === name && !hasVerifiedMapping(p));
     if (mine.length < MIN_WRITER_PAGES) continue;
     if (repaired) { writers[name] = { verdict: 'aligned', pages: mine.length, votes: null, by: 'jp2_offset_repaired' }; continue; }
+    if (writerStopped(w)) { writers[name] = { verdict: 'stopped', pages: mine.length, votes: null, by: 'source-stop' }; continue; }
+    stoppedSeen = false;
     const a = await checkAlignment(sorted, {
       hashUrl: hashOnce,
       sourceUrlFor: (p) => w.small(p.photo_original || p.photo),
       isUsableSource: (p) => w.re.test(String(p.photo_original || p.photo)),
       candidates: mine,
       samples,
+      tiesAbstain,
     });
-    writers[name] = { verdict: verdictOfVotes(a.votes), pages: mine.length, votes: a.votes };
+    const voted = verdictOfVotes(a.votes);
+    writers[name] = { verdict: voted === 'unknown' && stoppedSeen ? 'stopped' : voted, pages: mine.length, votes: a.votes };
   }
   return { verdict: combineVerdicts(Object.values(writers).map((x) => x.verdict)), writers, method: `dhash-vs-source/${samples}`, checked_at: now().toISOString() };
 }
@@ -108,7 +124,8 @@ export async function imageSetVerdict(pages, book = null, { hashUrl = defaultHas
 export async function bookImageSet(db, bookId, cache = new Map(), opts = {}) {
   const get = (k) => (cache instanceof Map ? cache.get(k) : cache[k]);
   const set = (k, v) => (cache instanceof Map ? cache.set(k, v) : (cache[k] = v));
-  if (get(bookId)) return get(bookId);
+  // A kept `stopped` is never trusted: it says only that the source could not be asked then.
+  if (get(bookId) && get(bookId).verdict !== 'stopped') return get(bookId);
   const book = await db.collection('books').findOne({ id: bookId }, { projection: IMAGE_SET_BOOK_PROJECTION });
   const pages = await db.collection('pages').find({ book_id: bookId, page_number: { $gte: 0 } }, { projection: { _id: 0, ...IMAGE_SET_PAGE_PROJECTION } }).toArray();
   const v = await imageSetVerdict(pages, book, opts);
@@ -120,6 +137,15 @@ export async function bookImageSet(db, bookId, cache = new Map(), opts = {}) {
 export function imageSetReadRefusal(v) {
   if (v?.verdict === 'shifted') return 'the stored page images sit one leaf off their page rows (image-set gate, v3#466): re-archive the book from its source before it is read';
   if (v?.verdict === 'mixed') return 'the stored page images follow two mappings in one book (image-set gate, v3#466): re-archive the book from its source before it is read';
+  return null;
+}
+
+/**
+ * Why a book with this verdict is not read NOW (a sentence), or null: the check it needs cannot be made while the
+ * source's stop is latched. Unlike a refusal, it is not kept and costs the book nothing: it waits for a later run.
+ */
+export function imageSetWaitReason(v) {
+  if (v?.verdict === 'stopped') return 'the image-set check needs its source, and e-rara\'s stop is latched (scripts/lib/erara-fetch.mjs, v3#466): the book waits for a run after the stop lifts';
   return null;
 }
 
@@ -143,10 +169,13 @@ export const IMAGE_SET_RECHECK_DAYS = 7;
  * writer with no count-checked mapping (`hasVerifiedMapping`). Three early rows stand for the book, so the query stays
  * on pages_book_pagenum_idx; a book it misses is still refused by the reader, as before.
  */
-export const shiftPronePageMatch = (bookIds) => ({
+export const shiftPronePageMatch = (bookIds, writers = Object.keys(SHIFT_PRONE_WRITERS)) => ({
   book_id: { $in: bookIds }, page_number: { $in: [2, 3, 4] },
-  'archive_metadata.source': { $in: Object.keys(SHIFT_PRONE_WRITERS) }, 'archive_metadata.pdf_leaf_offset': null,
+  'archive_metadata.source': { $in: writers }, 'archive_metadata.pdf_leaf_offset': null,
 });
+
+/** The writers whose source's stop is latched now (v3#466): their books wait instead of being checked. */
+export const stoppedWriters = () => Object.entries(SHIFT_PRONE_WRITERS).filter(([, w]) => w.stopped?.()).map(([k]) => k);
 
 /** Pure: a verdict that decides for IMAGE_SET_RECHECK_DAYS. `unknown` is kept too, but only for a day (imageSetLaneStep). */
 export const isSettledVerdict = (verdict) => ['shifted', 'mixed', 'aligned', 'not_applicable'].includes(verdict);
@@ -156,17 +185,21 @@ export const isSettledVerdict = (verdict) => ['shifted', 'mixed', 'aligned', 'no
  *   read   the gate has nothing to sample, the book is repaired, or a recent check found it aligned
  *   wait   a recent check refused it: not drawn, nothing fetched, nothing charged
  *   check  ask the gate now (`checksLeft` > 0)
- *   later  the run has made its checks: the book waits for a later run, unread and unledgered
+ *   later  the run has made its checks, or the check needs a source whose stop is latched (`stopped`): the book waits
+ *          for a later run, unread and unledgered
+ * `stopped`: the book's shift-prone writer reads from a source whose stop is latched (stoppedWriters). Then a book that
+ * would be checked, or read on an `unknown`, waits; one with a settled verdict still reads or waits on it, as before.
  * `known`: the last kept verdict `{ verdict, at }`, or null. The cap on checks is what keeps a lane with ten thousand
  * unchecked books from fetching fifteen sample images for each of them from the source in one hour.
  */
-export function imageSetLaneStep({ shiftProne, book = null, known = null, checksLeft = 0, now = Date.now(), days = IMAGE_SET_RECHECK_DAYS }) {
+export function imageSetLaneStep({ shiftProne, book = null, known = null, checksLeft = 0, now = Date.now(), days = IMAGE_SET_RECHECK_DAYS, stopped = false }) {
   if (!shiftProne || imageSetRepaired(book)) return 'read';
   const age = known?.at ? now - Date.parse(known.at) : Infinity;
   if (age < days * 86_400_000 && imageSetReadRefusal(known)) return 'wait';
   if (age < days * 86_400_000 && isSettledVerdict(known.verdict)) return 'read';
   // `unknown` (source unreachable, or pages too alike to tell): the reader reads the book as unverified, as it always
   // has. Asked again after a day, not every run, or forty such books at the head of the order would take every check.
+  if (stopped) return 'later';
   if (age < 86_400_000 && known.verdict === 'unknown') return 'read';
   return checksLeft > 0 ? 'check' : 'later';
 }

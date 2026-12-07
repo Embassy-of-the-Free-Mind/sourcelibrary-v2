@@ -1,0 +1,143 @@
+{
+ "book_id": "6a50459878825bd7fdd7acb7",
+ "page_id": "6a50459878825bd7fdd7ad7d",
+ "title": "Aristotelis Stragyrite Dialectica : cu[m] qui[n]q[ue] vocibus Porphyrii Phenicis: Argyropilo traductore: a Joanne Eckio Theologo facili explanatione declarata: adnotationibus compendiarijs illustrata: ac scholastico exercitio explicata ...",
+ "author": "Aristoteles, v384-v322",
+ "year": 1517,
+ "model": "gemini-4-hydrogen-low",
+ "built_from": {
+  "hydrogen_reads": 4,
+  "stored_pages": 0,
+  "chars": 17635,
+  "judged_page_excluded": true
+ },
+ "concept_alias_hits": [
+  {
+   "la": "virtute",
+   "concept": "virtue"
+  },
+  {
+   "la": "consonantia",
+   "concept": "consonance"
+  }
+ ],
+ "terms": [
+  {
+   "la": "scientia",
+   "en": "scientific knowledge"
+  },
+  {
+   "la": "opinio",
+   "en": "opinion"
+  },
+  {
+   "la": "formido",
+   "en": "apprehension"
+  },
+  {
+   "la": "demonstratio",
+   "en": "demonstration"
+  },
+  {
+   "la": "medium",
+   "en": "middle term"
+  },
+  {
+   "la": "fides",
+   "en": "faith"
+  },
+  {
+   "la": "quaestio",
+   "en": "question"
+  },
+  {
+   "la": "principium",
+   "en": "principle"
+  },
+  {
+   "la": "conclusio",
+   "en": "conclusion"
+  },
+  {
+   "la": "propositio",
+   "en": "proposition"
+  },
+  {
+   "la": "subiectum",
+   "en": "subject"
+  },
+  {
+   "la": "passio",
+   "en": "attribute"
+  },
+  {
+   "la": "syllogismus",
+   "en": "syllogism"
+  },
+  {
+   "la": "habitus",
+   "en": "disposition"
+  },
+  {
+   "la": "assensus",
+   "en": "assent"
+  },
+  {
+   "la": "essentia",
+   "en": "essence"
+  },
+  {
+   "la": "causa",
+   "en": "cause"
+  },
+  {
+   "la": "ratio",
+   "en": "reason"
+  },
+  {
+   "la": "diffinitio",
+   "en": "definition"
+  },
+  {
+   "la": "praecognitio",
+   "en": "prior knowledge"
+  },
+  {
+   "la": "universale",
+   "en": "universal"
+  },
+  {
+   "la": "contingens",
+   "en": "contingent"
+  },
+  {
+   "la": "necessarius",
+   "en": "necessary"
+  },
+  {
+   "la": "probabilis",
+   "en": "probable"
+  },
+  {
+   "la": "evidens",
+   "en": "evident"
+  },
+  {
+   "la": "praedicatio",
+   "en": "predication"
+  },
+  {
+   "la": "consequentia",
+   "en": "consequence"
+  },
+  {
+   "la": "suspicio",
+   "en": "suspicion"
+  },
+  {
+   "la": "consonantia",
+   "en": "consonance"
+  }
+ ],
+ "at": "2026-12-04T02:04:30.266Z"
+}

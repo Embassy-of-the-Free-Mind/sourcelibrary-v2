@@ -1,0 +1,1889 @@
+{
+ "seed": 624,
+ "log": {
+  "de-print": {
+   "tried": 20,
+   "no_read": 0,
+   "short": 1,
+   "no_near": 1,
+   "no_far": 0,
+   "taken": 18,
+   "with_transplant": 5,
+   "transplant_skips": {
+    "not_siteable": 21,
+    "not_a_word": 29,
+    "orthographic": 8,
+    "abbreviation": 10
+   }
+  },
+  "la-print": {
+   "tried": 20,
+   "no_read": 0,
+   "short": 1,
+   "no_near": 1,
+   "no_far": 0,
+   "taken": 18,
+   "with_transplant": 3,
+   "transplant_skips": {
+    "abbreviation": 67,
+    "not_siteable": 8,
+    "not_a_word": 3,
+    "orthographic": 4
+   }
+  },
+  "en-print": {
+   "tried": 20,
+   "no_read": 0,
+   "short": 0,
+   "no_near": 0,
+   "no_far": 0,
+   "taken": 20,
+   "with_transplant": 2,
+   "transplant_skips": {
+    "not_a_word": 5,
+    "abbreviation": 2,
+    "not_siteable": 4
+   }
+  },
+  "fr-print": {
+   "tried": 20,
+   "no_read": 0,
+   "short": 1,
+   "no_near": 1,
+   "no_far": 0,
+   "taken": 18,
+   "with_transplant": 2,
+   "transplant_skips": {
+    "not_a_word": 39,
+    "abbreviation": 22,
+    "orthographic": 3,
+    "not_siteable": 12
+   }
+  }
+ },
+ "pages": [
+  {
+   "page": "ahisto/103_84",
+   "stratum": "de-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [
+    "transplant:planted_is_printed"
+   ],
+   "plants": {
+    "far": {
+     "ed": 4,
+     "len": 5,
+     "pool": 2
+    },
+    "near": {
+     "ed": 2,
+     "len": 4,
+     "pairs": [
+      "b|u",
+      "a|n"
+     ],
+     "check": "printed",
+     "pool": 1
+    },
+    "transplant": {
+     "ed": 1,
+     "len": 5,
+     "disagreement": "letters",
+     "writer": "gemini",
+     "check": "planted"
+    }
+   }
+  },
+  {
+   "page": "ahisto/119_118",
+   "stratum": "la-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 1
+    },
+    "near": {
+     "ed": 2,
+     "len": 5,
+     "pairs": [
+      "c|e",
+      "n|u"
+     ],
+     "check": "printed",
+     "pool": 2
+    }
+   }
+  },
+  {
+   "page": "ahisto/272_292",
+   "stratum": "de-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 4
+    },
+    "near": {
+     "ed": 1,
+     "len": 4,
+     "pairs": [
+      "a|u"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "ahisto/818_498",
+   "stratum": "la-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 5,
+     "len": 7,
+     "pool": 59
+    },
+    "near": {
+     "ed": 1,
+     "len": 7,
+     "pairs": [
+      "e|o"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "annotationdb/0003_1433243313511_1_227_Seite_1_Bild_0001",
+   "stratum": "de-print",
+   "reader": "opus",
+   "gold_verdict_7263": false,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 41
+    },
+    "near": {
+     "ed": 2,
+     "len": 4,
+     "pairs": [
+      "f|s",
+      "a|u"
+     ],
+     "check": "printed",
+     "pool": 2
+    },
+    "transplant": {
+     "ed": 2,
+     "len": 6,
+     "disagreement": "letters",
+     "writer": "opus",
+     "check": "printed"
+    }
+   }
+  },
+  {
+   "page": "bln/3206223340",
+   "stratum": "en-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 19
+    },
+    "near": {
+     "ed": 2,
+     "len": 4,
+     "pairs": [
+      "f|s",
+      "l|t"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "bln/3206321007",
+   "stratum": "en-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 24
+    },
+    "near": {
+     "ed": 2,
+     "len": 4,
+     "pairs": [
+      "e|o",
+      "f|s"
+     ],
+     "check": "printed",
+     "pool": 3
+    }
+   }
+  },
+  {
+   "page": "boccace/Inc59_011",
+   "stratum": "la-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 1
+    },
+    "near": {
+     "ed": 1,
+     "len": 5,
+     "pairs": [
+      "e|o"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "books/a024",
+   "stratum": "fr-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 70
+    },
+    "near": {
+     "ed": 2,
+     "len": 4,
+     "pairs": [
+      "u|w",
+      "l|s"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "books/g027",
+   "stratum": "en-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 8
+    },
+    "near": {
+     "ed": 1,
+     "len": 6,
+     "pairs": [
+      "e|o"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "books/i032",
+   "stratum": "en-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 4,
+     "len": 6,
+     "pool": 29
+    },
+    "near": {
+     "ed": 2,
+     "len": 5,
+     "pairs": [
+      "e|o",
+      "l|s"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "cremma-16-17-print/266_pdfsam_ocm05175663_v_0_pdf_page_1",
+   "stratum": "la-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 6,
+     "pool": 21
+    },
+    "near": {
+     "ed": 1,
+     "len": 7,
+     "pairs": [
+      "a|u"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "dahn/FRAD072_12J381_lettre0001_004",
+   "stratum": "fr-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 29
+    },
+    "near": {
+     "ed": 1,
+     "len": 4,
+     "pairs": [
+      "e|o"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "dta/523612_page_8",
+   "stratum": "la-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 141
+    },
+    "near": {
+     "ed": 1,
+     "len": 5,
+     "pairs": [
+      "a|n"
+     ],
+     "check": "printed",
+     "pool": 1
+    },
+    "transplant": {
+     "ed": 3,
+     "len": 5,
+     "disagreement": "word",
+     "writer": "gemini",
+     "check": "printed"
+    }
+   }
+  },
+  {
+   "page": "dta/bluntschli_voelkerrecht_1868_page_518",
+   "stratum": "en-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 19
+    },
+    "near": {
+     "ed": 1,
+     "len": 5,
+     "pairs": [
+      "f|s"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "dta/brockes_vergnuegen03_1730_page_172",
+   "stratum": "fr-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 11
+    },
+    "near": {
+     "ed": 1,
+     "len": 4,
+     "pairs": [
+      "n|u"
+     ],
+     "check": "printed",
+     "pool": 2
+    }
+   }
+  },
+  {
+   "page": "dta/geise_corpus_1703_page_903",
+   "stratum": "de-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 6,
+     "pool": 76
+    },
+    "near": {
+     "ed": 2,
+     "len": 6,
+     "pairs": [
+      "f|s",
+      "n|u"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "dta/herder_artundkunst_1773_page_12",
+   "stratum": "en-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 12
+    },
+    "near": {
+     "ed": 1,
+     "len": 5,
+     "pairs": [
+      "u|w"
+     ],
+     "check": "printed",
+     "pool": 1
+    },
+    "transplant": {
+     "ed": 1,
+     "len": 5,
+     "disagreement": "letters",
+     "writer": "gemini",
+     "check": "printed"
+    }
+   }
+  },
+  {
+   "page": "dta/lessing_minna_1767_page_94",
+   "stratum": "de-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [
+    "transplant:planted_is_printed"
+   ],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 64
+    },
+    "near": {
+     "ed": 1,
+     "len": 4,
+     "pairs": [
+      "e|o"
+     ],
+     "check": "printed",
+     "pool": 1
+    },
+    "transplant": {
+     "ed": 1,
+     "len": 5,
+     "disagreement": "letters",
+     "writer": "opus",
+     "check": "planted"
+    }
+   }
+  },
+  {
+   "page": "entangled/00000694",
+   "stratum": "la-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [
+    "transplant:planted_is_printed"
+   ],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 53
+    },
+    "near": {
+     "ed": 2,
+     "len": 4,
+     "pairs": [
+      "a|u",
+      "l|s"
+     ],
+     "check": "printed",
+     "pool": 1
+    },
+    "transplant": {
+     "ed": 1,
+     "len": 4,
+     "disagreement": "letters",
+     "writer": "opus",
+     "check": "planted"
+    }
+   }
+  },
+  {
+   "page": "europeana/00674898",
+   "stratum": "fr-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 28
+    },
+    "near": {
+     "ed": 1,
+     "len": 4,
+     "pairs": [
+      "n|u"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "europeana/00682601",
+   "stratum": "de-print",
+   "reader": "opus",
+   "gold_verdict_7263": false,
+   "dropped": [
+    "transplant:planted_is_printed"
+   ],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 6,
+     "pool": 33
+    },
+    "near": {
+     "ed": 1,
+     "len": 5,
+     "pairs": [
+      "m|n"
+     ],
+     "check": "printed",
+     "pool": 1
+    },
+    "transplant": {
+     "ed": 1,
+     "len": 7,
+     "disagreement": "letters",
+     "writer": "opus",
+     "check": "planted"
+    }
+   }
+  },
+  {
+   "page": "expositions/Donnees_Article_Des_differences_qui_existent_entre_la_race_le_peuple_la_nation_la_nationalité_et_l_Etat_PAUL_Des-differences_p280",
+   "stratum": "fr-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 27
+    },
+    "near": {
+     "ed": 1,
+     "len": 4,
+     "pairs": [
+      "e|o"
+     ],
+     "check": "printed",
+     "pool": 5
+    }
+   }
+  },
+  {
+   "page": "fondue-art/french_1884_lausanne_rizzello_1884_lausanne_pdf_page_12",
+   "stratum": "fr-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 2
+    },
+    "near": {
+     "ed": 1,
+     "len": 4,
+     "pairs": [
+      "b|u"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "fondue-art/german_1874_aarau_joyeux_1874_aarau_pdf_page_5",
+   "stratum": "de-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 3
+    },
+    "near": {
+     "ed": 1,
+     "len": 4,
+     "pairs": [
+      "c|e"
+     ],
+     "check": "printed",
+     "pool": 2
+    }
+   }
+  },
+  {
+   "page": "fondue-cat/IMAGO_Cat_Refuses_1863_52_fcb26_default",
+   "stratum": "fr-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 4,
+     "len": 7,
+     "pool": 1
+    },
+    "near": {
+     "ed": 1,
+     "len": 7,
+     "pairs": [
+      "n|u"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "fondue-cat/PictoCatalogs_PCP_1897_34_93db4_default",
+   "stratum": "en-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 4,
+     "len": 7,
+     "pool": 4
+    },
+    "near": {
+     "ed": 2,
+     "len": 6,
+     "pairs": [
+      "u|w",
+      "l|t"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "fondue-en-print-20/A_RES_44_192-EN_A_RES_44_192-EN_2",
+   "stratum": "en-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 1
+    },
+    "near": {
+     "ed": 1,
+     "len": 4,
+     "pairs": [
+      "n|u"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "fondue-en-print-20/A_RES_45_212-EN_A_RES_45_212-EN_1",
+   "stratum": "en-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 5
+    },
+    "near": {
+     "ed": 1,
+     "len": 5,
+     "pairs": [
+      "e|o"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "fondue-fr-print-16/Magny_1553_bpt6k8711906g_72",
+   "stratum": "fr-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 157
+    },
+    "near": {
+     "ed": 2,
+     "len": 4,
+     "pairs": [
+      "f|s",
+      "a|u"
+     ],
+     "check": "printed",
+     "pool": 3
+    }
+   }
+  },
+  {
+   "page": "fondue-fr-print-16/Marquets_1562_bpt6k1521180m_18",
+   "stratum": "la-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 20
+    },
+    "near": {
+     "ed": 2,
+     "len": 4,
+     "pairs": [
+      "e|o",
+      "e|o"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "fraktur/agtck_1834_02_00035",
+   "stratum": "de-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 6,
+     "len": 8,
+     "pool": 42
+    },
+    "near": {
+     "ed": 1,
+     "len": 7,
+     "pairs": [
+      "m|n"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "fraktur/litrdsch_1875_0146",
+   "stratum": "de-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 5,
+     "len": 6,
+     "pool": 5
+    },
+    "near": {
+     "ed": 1,
+     "len": 5,
+     "pairs": [
+      "a|u"
+     ],
+     "check": "printed",
+     "pool": 3
+    }
+   }
+  },
+  {
+   "page": "fraktur/stml_1871_01_00075",
+   "stratum": "la-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 47
+    },
+    "near": {
+     "ed": 1,
+     "len": 6,
+     "pairs": [
+      "n|u"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "ftd/Duverneuil_et_La_Tynna_1806-147",
+   "stratum": "fr-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 6
+    },
+    "near": {
+     "ed": 2,
+     "len": 4,
+     "pairs": [
+      "e|o",
+      "f|s"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "gado/Mani_0013",
+   "stratum": "en-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 1
+    },
+    "near": {
+     "ed": 1,
+     "len": 4,
+     "pairs": [
+      "e|o"
+     ],
+     "check": "printed",
+     "pool": 2
+    }
+   }
+  },
+  {
+   "page": "gado/Village Chief's Letter to NICA",
+   "stratum": "en-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 3
+    },
+    "near": {
+     "ed": 2,
+     "len": 4,
+     "pairs": [
+      "l|t",
+      "a|u"
+     ],
+     "check": "printed",
+     "pool": 2
+    }
+   }
+  },
+  {
+   "page": "hn-kovalewsky/MK_1893_2_69",
+   "stratum": "fr-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 25
+    },
+    "near": {
+     "ed": 2,
+     "len": 4,
+     "pairs": [
+      "e|o",
+      "m|n"
+     ],
+     "check": "printed",
+     "pool": 3
+    }
+   }
+  },
+  {
+   "page": "hn-pontenovu/Pontenovu_9_019d8_default",
+   "stratum": "fr-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 11
+    },
+    "near": {
+     "ed": 1,
+     "len": 4,
+     "pairs": [
+      "a|u"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "hn-stanford-print/by_yagmur_ozturk_Page1-Lettre241_Lettre241",
+   "stratum": "en-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 6,
+     "pool": 18
+    },
+    "near": {
+     "ed": 2,
+     "len": 6,
+     "pairs": [
+      "a|u",
+      "l|s"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "hn-stanford-print/by_yagmur_ozturk_Page6-Lettre246_Lettre246",
+   "stratum": "en-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 8
+    },
+    "near": {
+     "ed": 2,
+     "len": 4,
+     "pairs": [
+      "e|o",
+      "f|s"
+     ],
+     "check": "printed",
+     "pool": 3
+    }
+   }
+  },
+  {
+   "page": "impact/00316953",
+   "stratum": "en-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 29
+    },
+    "near": {
+     "ed": 1,
+     "len": 4,
+     "pairs": [
+      "a|u"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "impact/00320958",
+   "stratum": "en-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 4
+    },
+    "near": {
+     "ed": 1,
+     "len": 4,
+     "pairs": [
+      "e|o"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "impact/00435862",
+   "stratum": "la-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 6,
+     "pool": 9
+    },
+    "near": {
+     "ed": 2,
+     "len": 5,
+     "pairs": [
+      "e|o",
+      "l|t"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "impact/00465438",
+   "stratum": "en-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 74
+    },
+    "near": {
+     "ed": 1,
+     "len": 4,
+     "pairs": [
+      "e|o"
+     ],
+     "check": "printed",
+     "pool": 2
+    }
+   }
+  },
+  {
+   "page": "impact/00619173",
+   "stratum": "de-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 12
+    },
+    "near": {
+     "ed": 1,
+     "len": 4,
+     "pairs": [
+      "m|n"
+     ],
+     "check": "printed",
+     "pool": 2
+    }
+   }
+  },
+  {
+   "page": "newseye-aus/ONB_ibn_18640702_002",
+   "stratum": "de-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 4,
+     "len": 7,
+     "pool": 163
+    },
+    "near": {
+     "ed": 1,
+     "len": 6,
+     "pairs": [
+      "a|u"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "newseye-fre/P1020482",
+   "stratum": "fr-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 12
+    },
+    "near": {
+     "ed": 2,
+     "len": 4,
+     "pairs": [
+      "c|e",
+      "a|n"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "nubis/1khm_1659_1",
+   "stratum": "la-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 4
+    },
+    "near": {
+     "ed": 1,
+     "len": 6,
+     "pairs": [
+      "e|o"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "nubis/47w0_1781_2",
+   "stratum": "fr-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 15
+    },
+    "near": {
+     "ed": 2,
+     "len": 4,
+     "pairs": [
+      "e|o",
+      "n|u"
+     ],
+     "check": "printed",
+     "pool": 2
+    }
+   }
+  },
+  {
+   "page": "nzz/18540606_0_0_a1_p1_1",
+   "stratum": "de-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 4,
+     "len": 6,
+     "pool": 6
+    },
+    "near": {
+     "ed": 1,
+     "len": 6,
+     "pairs": [
+      "m|n"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "ocr-data/4zQfAAAAMAAJ_50",
+   "stratum": "de-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 4,
+     "len": 6,
+     "pool": 13
+    },
+    "near": {
+     "ed": 1,
+     "len": 6,
+     "pairs": [
+      "m|n"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "ocr-data/MzQJAAAAQAAJ_109",
+   "stratum": "en-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 113
+    },
+    "near": {
+     "ed": 2,
+     "len": 4,
+     "pairs": [
+      "e|o",
+      "n|u"
+     ],
+     "check": "printed",
+     "pool": 2
+    }
+   }
+  },
+  {
+   "page": "ocr-data/QgOAAAAQAAJ_168",
+   "stratum": "en-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 1
+    },
+    "near": {
+     "ed": 1,
+     "len": 5,
+     "pairs": [
+      "m|n"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "ocr-data/YAZXAAAAcAAJ_789",
+   "stratum": "de-print",
+   "reader": "opus",
+   "gold_verdict_7263": false,
+   "dropped": [
+    "transplant:planted_is_printed"
+   ],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 2
+    },
+    "near": {
+     "ed": 1,
+     "len": 4,
+     "pairs": [
+      "a|u"
+     ],
+     "check": "printed",
+     "pool": 2
+    },
+    "transplant": {
+     "ed": 4,
+     "len": 5,
+     "disagreement": "word",
+     "writer": "opus",
+     "check": "planted"
+    }
+   }
+  },
+  {
+   "page": "ocrd/arnimb_goethe03_1835_0029",
+   "stratum": "de-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 39
+    },
+    "near": {
+     "ed": 1,
+     "len": 4,
+     "pairs": [
+      "m|n"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "ocrd/bohse_helicon_1696_0021",
+   "stratum": "fr-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 5,
+     "len": 6,
+     "pool": 32
+    },
+    "near": {
+     "ed": 1,
+     "len": 5,
+     "pairs": [
+      "l|s"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "ocrd/heyden_paedono_1548_0014",
+   "stratum": "la-print",
+   "reader": "opus",
+   "gold_verdict_7263": false,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 1
+    },
+    "near": {
+     "ed": 2,
+     "len": 5,
+     "pairs": [
+      "r|ss"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "reichenau/6878937",
+   "stratum": "de-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 6,
+     "pool": 5
+    },
+    "near": {
+     "ed": 1,
+     "len": 5,
+     "pairs": [
+      "l|t"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "reichenau/7608326",
+   "stratum": "la-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 3
+    },
+    "near": {
+     "ed": 1,
+     "len": 6,
+     "pairs": [
+      "a|u"
+     ],
+     "check": "printed",
+     "pool": 1
+    },
+    "transplant": {
+     "ed": 1,
+     "len": 4,
+     "disagreement": "letters",
+     "writer": "gemini",
+     "check": "printed"
+    }
+   }
+  },
+  {
+   "page": "salamanca/W0019_page159",
+   "stratum": "la-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 6,
+     "pool": 46
+    },
+    "near": {
+     "ed": 2,
+     "len": 5,
+     "pairs": [
+      "l|t",
+      "a|u"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "salamanca/W0041_page002",
+   "stratum": "fr-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 6,
+     "pool": 157
+    },
+    "near": {
+     "ed": 2,
+     "len": 6,
+     "pairs": [
+      "e|o",
+      "m|n"
+     ],
+     "check": "printed",
+     "pool": 1
+    },
+    "transplant": {
+     "ed": 1,
+     "len": 4,
+     "disagreement": "letters",
+     "writer": "gemini",
+     "check": "printed"
+    }
+   }
+  },
+  {
+   "page": "salamanca/W0079_page044",
+   "stratum": "la-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 15
+    },
+    "near": {
+     "ed": 1,
+     "len": 4,
+     "pairs": [
+      "a|n"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "siecle-imprime-16/bpt6k79040t_f46",
+   "stratum": "fr-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 2
+    },
+    "near": {
+     "ed": 1,
+     "len": 5,
+     "pairs": [
+      "f|s"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "siecle-imprime-16/f15",
+   "stratum": "la-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 1
+    },
+    "near": {
+     "ed": 2,
+     "len": 5,
+     "pairs": [
+      "l|s",
+      "l|s"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "siecle-imprime-17/bpt6k1110784_f10",
+   "stratum": "la-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 5,
+     "len": 7,
+     "pool": 5
+    },
+    "near": {
+     "ed": 1,
+     "len": 7,
+     "pairs": [
+      "a|u"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "siecle-imprime-17/bpt6k72266c_f6",
+   "stratum": "la-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 19
+    },
+    "near": {
+     "ed": 1,
+     "len": 5,
+     "pairs": [
+      "a|u"
+     ],
+     "check": "printed",
+     "pool": 2
+    }
+   }
+  },
+  {
+   "page": "siecle-imprime-17/bpt6k72609n_f5",
+   "stratum": "fr-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 6
+    },
+    "near": {
+     "ed": 1,
+     "len": 5,
+     "pairs": [
+      "b|u"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "siecle-imprime-18/bpt6k70173w_f5",
+   "stratum": "en-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 2
+    },
+    "near": {
+     "ed": 1,
+     "len": 4,
+     "pairs": [
+      "l|s"
+     ],
+     "check": "printed",
+     "pool": 3
+    }
+   }
+  },
+  {
+   "page": "slovensky/2386879_0234_70958031",
+   "stratum": "de-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 35
+    },
+    "near": {
+     "ed": 1,
+     "len": 4,
+     "pairs": [
+      "l|s"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "slovensky/2386879_0382_70958171",
+   "stratum": "de-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 3
+    },
+    "near": {
+     "ed": 2,
+     "len": 5,
+     "pairs": [
+      "c|e",
+      "e|o"
+     ],
+     "check": "printed",
+     "pool": 3
+    }
+   }
+  },
+  {
+   "page": "slovensky/2386879_0402_70958209",
+   "stratum": "la-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 4,
+     "pool": 5
+    },
+    "near": {
+     "ed": 2,
+     "len": 4,
+     "pairs": [
+      "e|o",
+      "b|u"
+     ],
+     "check": "printed",
+     "pool": 1
+    }
+   }
+  },
+  {
+   "page": "stories/0004",
+   "stratum": "en-print",
+   "reader": "agy-flash-low",
+   "gold_verdict_7263": null,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 3
+    },
+    "near": {
+     "ed": 2,
+     "len": 4,
+     "pairs": [
+      "m|n",
+      "l|s"
+     ],
+     "check": "printed",
+     "pool": 1
+    },
+    "transplant": {
+     "ed": 5,
+     "len": 5,
+     "disagreement": "word",
+     "writer": "gemini",
+     "check": "printed"
+    }
+   }
+  },
+  {
+   "page": "verard/BnF_Res_Fol_BL_922_f12r_16v_Gyron_le_Courtoys_Verard_f47",
+   "stratum": "fr-print",
+   "reader": "opus",
+   "gold_verdict_7263": true,
+   "dropped": [],
+   "plants": {
+    "far": {
+     "ed": 3,
+     "len": 5,
+     "pool": 5
+    },
+    "near": {
+     "ed": 1,
+     "len": 4,
+     "pairs": [
+      "e|o"
+     ],
+     "check": "printed",
+     "pool": 1
+    },
+    "transplant": {
+     "ed": 1,
+     "len": 9,
+     "disagreement": "letters",
+     "writer": "opus",
+     "check": "printed"
+    }
+   }
+  }
+ ]
+}

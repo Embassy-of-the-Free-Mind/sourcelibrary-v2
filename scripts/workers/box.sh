@@ -18,6 +18,7 @@ BOXES="main=203.0.113.3 cloudlayer=203.0.113.4 l7a=203.0.113.2 gex45=203.0.113.5
 # address written anywhere else in the repo is published as it stands. Add a server the day it is rented.
 OFFMESH="web1=203.0.113.1"
 KEY=/root/.ssh/id_mesh; KH=/root/.ssh/known_hosts_mesh
+for NTFY_LIB in "$(dirname "$(readlink -f "$0")")/../lib/ntfy.sh" /root/sourcelibrary/scripts/lib/ntfy.sh /data/scratch/sl/sourcelibrary/scripts/lib/ntfy.sh; do [ -f "$NTFY_LIB" ] && break; done  # alarm topic + token (#444); runs from /root/bin
 ip_of() { local b; for b in $BOXES; do [ "${b%%=*}" = "$1" ] && { echo "${b#*=}"; return 0; }; done; return 1; }
 self() {
   local mine b; mine=$(hostname -I 2>/dev/null)
@@ -99,14 +100,22 @@ PY
       meshed "$b" || continue
       if call "$b" put-limits < "$paced" >/dev/null 2>&1; then
         [ -f "$st/$b.fails" ] && [ "$(cat "$st/$b.fails")" -ge 6 ] && \
-          curl -s -m 10 -H "Title: Box mesh back: main -> $b" -H "Priority: low" -d "Usage meter copies to $b again." https://ntfy.sh/sourcelibrary-uptime >/dev/null 2>&1
+          bash "$NTFY_LIB" -s -m 10 -H "Title: Box mesh back: main -> $b" -H "Priority: low" -d "Usage meter copies to $b again." >/dev/null 2>&1
         echo 0 > "$st/$b.fails"
       else
         n=$(( $(cat "$st/$b.fails" 2>/dev/null || echo 0) + 1 )); echo $n > "$st/$b.fails"
         # Page once, after 30 minutes of failures; the wrapper on $b treats a stale meter as "no check".
-        [ $n -eq 6 ] && curl -s -m 10 -H "Title: Box mesh down: main -> $b (30 min)" -H "Priority: high" \
-          -d "box.sh cannot reach $b. Jobs there start without the weekly-limit check, and capped jobs cannot move. From the laptop: read /var/log/box-rpc.log on $b; scripts/workers/mesh-setup.sh check" https://ntfy.sh/sourcelibrary-uptime >/dev/null 2>&1
+        [ $n -eq 6 ] && bash "$NTFY_LIB" -s -m 10 -H "Title: Box mesh down: main -> $b (30 min)" -H "Priority: high" \
+          -d "box.sh cannot reach $b. Jobs there start without the weekly-limit check, and capped jobs cannot move. From the laptop: read /var/log/box-rpc.log on $b; scripts/workers/mesh-setup.sh check" >/dev/null 2>&1
       fi
+    done
+    # And to Mongo (ops_reports claude-limits:latest), every 5 min, for job-where.sh, situation and the laptop (#945).
+    # spare-lane.py's push every 30 min stays; claude-limits-share.mjs never lets an older copy replace a newer one.
+    for sl in /root/sourcelibrary /data/scratch/sl/sourcelibrary; do
+      [ -s "$sl/.env.production.local" ] && [ -f "$sl/scripts/workers/claude-limits-share.mjs" ] || continue
+      (cd "$sl" && timeout 60 node --env-file=.env.production.local scripts/workers/claude-limits-share.mjs push "$paced") \
+        || echo "$(date -u +%FT%TZ) push-limits: Mongo push failed" >&2
+      break
     done ;;
   all|others)
     sel=$1; shift; rc=0  # stdin is never sent to more than one box

@@ -7,7 +7,10 @@
 import fs from 'node:fs';
 import { describe, it, expect } from 'vitest';
 // @ts-ignore -- plain .mjs
-import { imageSetVerdict, imageSetReadRefusal, imageSetRecord, verdictOfVotes, combineVerdicts, bookImageSet, SHIFT_PRONE_WRITERS, imageSetLaneStep, imageSetRepaired, gateWriteOffs, shiftPronePageMatch, isSettledVerdict, IMAGE_SET_RECHECK_DAYS } from '../../scripts/lib/image-set-gate.mjs';
+import { imageSetVerdict, imageSetReadRefusal, imageSetRecord, verdictOfVotes, combineVerdicts, bookImageSet, SHIFT_PRONE_WRITERS, imageSetLaneStep, imageSetRepaired, gateWriteOffs, shiftPronePageMatch, isSettledVerdict, IMAGE_SET_RECHECK_DAYS, imageSetWaitReason } from '../../scripts/lib/image-set-gate.mjs';
+// @ts-ignore -- plain .mjs
+import { EraraStoppedError } from '../../scripts/lib/erara-fetch.mjs';
+import { ledgerApply } from '../../scripts/batch/cli-ocr-lane.mjs';
 
 // A 64-bit hash per leaf, far apart from every other leaf's (random 64-bit values differ in ~32 bits).
 const leafHash = (n: number) => ((BigInt(n + 1) * 0x9e3779b97f4a7c15n) & 0xffffffffffffffffn).toString(16).padStart(16, '0');
@@ -218,17 +221,92 @@ describe('the first-read lane asks the gate before it charges a page', () => {
   });
   it('gives the pages back and ledgers nothing when the reader itself refuses the book', () => {
     const refund = main.indexOf('budget += take.length; tally.books--; booksTaken--;');
-    expect(main.lastIndexOf('if (imageSetReadRefusal(readerSet)) {', refund)).toBeGreaterThan(0);
+    expect(main.lastIndexOf('if (imageSetReadRefusal(readerSet) || imageSetWaitReason(readerSet)) {', refund)).toBeGreaterThan(0);
     expect(refund).toBeGreaterThan(0);
     expect(refund).toBeLessThan(main.indexOf('fs.appendFileSync(LEDGER, JSON.stringify({ page_id: p.id, book_id: book.id'));
   });
   it('a released ledger row takes its page out of the ledger', () => {
-    expect(lane).toContain("if (r.outcome === 'released') set.delete(r.page_id); else set.add(r.page_id);");
+    const set = new Set<string>(); const counts = new Map<string, number>();
+    ledgerApply(set, counts, { page_id: 'p1', outcome: 'image-set refused' });
+    expect(set.has('p1')).toBe(true);
+    ledgerApply(set, counts, { page_id: 'p1', outcome: 'released' });
+    expect(set.has('p1')).toBe(false);
   });
   it('the frame query stays on three early rows of each book', () => {
     const m = shiftPronePageMatch(['a', 'b']);
     expect(m.book_id).toEqual({ $in: ['a', 'b'] });
     expect(m.page_number).toEqual({ $in: [2, 3, 4] });
     expect([...m['archive_metadata.source'].$in].sort()).toEqual(Object.keys(SHIFT_PRONE_WRITERS).sort());
+  });
+});
+
+// e-rara's latched stop (scripts/lib/erara-fetch.mjs, v3#466). Before it, a check that could not reach e-rara answered
+// `unknown` and the book was read unchecked. A source that has told us to stop is not "unreachable": the book waits.
+describe('under a latched source stop the gate waits instead of reading unchecked', () => {
+  it('does not sample an e-rara book while the stop holds, and says stopped', async () => {
+    const b = book(40, () => 1);
+    const v = await imageSetVerdict(b.pages, null, { hashUrl: b.hashUrl, now, writerStopped: () => true });
+    expect(v.verdict).toBe('stopped');
+    expect(b.fetched).toEqual([]);
+    expect(imageSetReadRefusal(v)).toBeNull();          // not a refusal: nothing is kept against the book
+    expect(imageSetWaitReason(v)).toMatch(/stop is latched/);
+  });
+  it('a stop that latches part-way through a book turns its undecided check into stopped', async () => {
+    const b = book(40, () => 0);
+    const hashUrl = async (url: string) => { if (url.includes('e-rara')) throw new EraraStoppedError({ at: 'x', answers: [] }); return b.hashUrl(url); };
+    const v = await imageSetVerdict(b.pages, null, { hashUrl, now, writerStopped: () => false });
+    expect(v.verdict).toBe('stopped');
+  });
+  it('a single failed fetch that is not the stop is still unknown, and read as before', async () => {
+    const b = book(40, () => 0);
+    const hashUrl = async (url: string) => { if (url.includes('e-rara')) throw new Error('http 500'); return b.hashUrl(url); };
+    const v = await imageSetVerdict(b.pages, null, { hashUrl, now, writerStopped: () => false });
+    expect(v.verdict).toBe('unknown');
+    expect(imageSetWaitReason(v)).toBeNull();
+  });
+  it('votes taken before the stop still decide', async () => {
+    const b = book(40, () => 1);
+    let n = 0;
+    const hashUrl = async (url: string) => { if (url.includes('e-rara') && n++ >= 1) throw new EraraStoppedError({ at: 'x', answers: [] }); return b.hashUrl(url); };
+    const v = await imageSetVerdict(b.pages, null, { hashUrl, now, writerStopped: () => false });
+    expect(v.verdict).toBe('shifted');
+  });
+  it('bookImageSet does not trust a kept stopped verdict', async () => {
+    const b = book(12, () => 0);
+    const db = { collection: (name: string) => (name === 'books' ? { findOne: async () => ({ id: 'x' }) } : { find: () => ({ toArray: async () => b.pages }) }) };
+    const cache: Record<string, any> = { x: { verdict: 'stopped', writers: {} } };
+    const v = await bookImageSet(db, 'x', cache, { hashUrl: b.hashUrl, now, writerStopped: () => false });
+    expect(v.verdict).toBe('aligned');
+  });
+  it('a stopped writer outranks unknown and aligned, but not a refusal', () => {
+    expect(combineVerdicts(['aligned', 'stopped'])).toBe('stopped');
+    expect(combineVerdicts(['unknown', 'stopped'])).toBe('stopped');
+    expect(combineVerdicts(['stopped', 'shifted'])).toBe('shifted');
+  });
+
+  const NOW = Date.parse('2026-11-18T12:00:00Z');
+  const at = (hoursAgo: number) => new Date(NOW - hoursAgo * 3_600_000).toISOString();
+  const step = (o: any) => imageSetLaneStep({ shiftProne: true, checksLeft: 5, now: NOW, stopped: true, ...o });
+  it('lane: a book that needs a check waits for a later run instead of being checked', () => {
+    expect(step({})).toBe('later');
+    expect(step({ stopped: false })).toBe('check');
+  });
+  it('lane: a book last found unknown is not read unchecked while the stop holds', () => {
+    expect(step({ known: { verdict: 'unknown', at: at(2) } })).toBe('later');
+    expect(step({ stopped: false, known: { verdict: 'unknown', at: at(2) } })).toBe('read');
+  });
+  it('lane: settled verdicts still decide, and books with nothing to sample still read', () => {
+    expect(step({ known: { verdict: 'aligned', at: at(2) } })).toBe('read');
+    expect(step({ known: { verdict: 'shifted', at: at(2) } })).toBe('wait');
+    expect(step({ shiftProne: false })).toBe('read');
+  });
+  it('lane and reader wire it: the step gets the stop, and a waiting book is neither read nor ledgered', () => {
+    const lane = fs.readFileSync('scripts/batch/cli-ocr-lane.mjs', 'utf8');
+    expect(lane).toContain('checksLeft: GATE_CHECKS - gateChecks, stopped: sourceStopped.has(b.id) });');
+    expect(lane).toContain("if (/^image-set check waits/.test(why) || (why === 'not_read' && readerWait)) { tally.image_set_later = (tally.image_set_later ?? 0) + 1; continue; }");
+    const reader = fs.readFileSync('scripts/batch/cli-ocr.mjs', 'utf8');
+    expect(reader).toContain('!imageSetReadRefusal(imageSets[p.book_id]) && !imageSetWaitReason(imageSets[p.book_id])');
+    expect(reader).toContain("if (imageSetWaitReason(imageSet)) { skip(m, IMAGE_SET_WAIT_SKIP); continue; }");
+    expect(reader).toMatch(/IMAGE_SET_WAIT_SKIP = 'image-set check waits/);
   });
 });

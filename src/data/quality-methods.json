@@ -30,7 +30,7 @@
     {
       "id": "judge-is-instrument",
       "rule": "An AI judge is an instrument under test. It is checked on the exact task, with planted errors that look like real ones, before its verdicts are used.",
-      "source": ".claude/docs/invariants/measurement-instruments.md"
+      "source": ".claude/docs/invariants/model-as-judge.md"
     },
     {
       "id": "judge-family",

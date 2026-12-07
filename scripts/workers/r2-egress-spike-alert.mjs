@@ -36,12 +36,12 @@
  *   node scripts/workers/r2-egress-spike-alert.mjs --json --no-push   # dry run
  */
 import { MongoClient } from 'mongodb';
-import { ntfyPost } from '../lib/ntfy-send.mjs';
+import { ntfyPost, ntfyUrl } from '../lib/ntfy-send.mjs';
 
 const ACCOUNT_ID = process.env.CLOUDFLARE_ACCOUNT_ID || 'eb0562555fd5ce2a4ec0f29b6df10e7b';
 const TOKEN = process.env.CF_ANALYTICS_TOKEN;
 const BUCKET = 'sourcelibrary';
-const NTFY_TOPIC = 'https://ntfy.sh/sourcelibrary-uptime';
+const NTFY_TOPIC = ntfyUrl();
 
 const args = process.argv.slice(2);
 const JSON_OUT = args.includes('--json');

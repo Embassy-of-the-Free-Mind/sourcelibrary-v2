@@ -1,0 +1,2174 @@
+{
+ "source": "PostHog EU project 148667, HogQL query API",
+ "exported": "2026-11-23",
+ "range": {
+  "from": "2026-03-01",
+  "to_exclusive": "2026-11-24"
+ },
+ "note": "Pageviews by device type, browser, operating system and month, main site hosts. Combinations under 5 pageviews in a month are folded into browser \"(other)\".",
+ "reader_like": "device type Mobile, or a referring domain other than none and our own (the PH_READER rule in scripts/analytics/snapshot-metrics.mjs). Pageviews outside it are mostly automated desktop loads.",
+ "query": "select ym, device_type, if(pv >= 5, browser, '(other)') browser, if(pv >= 5, os, '(other)') os, sum(pv) pageviews, sum(ext) external_referrer_pageviews from ( select formatDateTime(toStartOfMonth(timestamp), '%Y-%m') ym, coalesce(properties.$device_type, '') device_type, coalesce(properties.$browser, '') browser, coalesce(properties.$os, '') os, count() pv, countIf(properties.$referring_domain not in ('$direct', 'sourcelibrary.org', 'www.sourcelibrary.org')) ext from events where event = '$pageview' and timestamp >= '2026-03-01' and timestamp < '2026-11-24' and properties.$host in ('sourcelibrary.org','www.sourcelibrary.org') group by ym, device_type, browser, os) group by ym, device_type, browser, os order by ym, pageviews desc limit 20000",
+ "row_count": 270,
+ "rows": [
+  {
+   "ym": "2026-03",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Mac OS X",
+   "pageviews": 195,
+   "external_referrer_pageviews": 42
+  },
+  {
+   "ym": "2026-03",
+   "device_type": "Mobile",
+   "browser": "Chrome iOS",
+   "os": "iOS",
+   "pageviews": 28,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-03",
+   "device_type": "Desktop",
+   "browser": "Safari",
+   "os": "Mac OS X",
+   "pageviews": 26,
+   "external_referrer_pageviews": 2
+  },
+  {
+   "ym": "2026-03",
+   "device_type": "Desktop",
+   "browser": "Microsoft Edge",
+   "os": "Windows",
+   "pageviews": 18,
+   "external_referrer_pageviews": 17
+  },
+  {
+   "ym": "2026-03",
+   "device_type": "Mobile",
+   "browser": "Mobile Safari",
+   "os": "iOS",
+   "pageviews": 8,
+   "external_referrer_pageviews": 6
+  },
+  {
+   "ym": "2026-03",
+   "device_type": "Desktop",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 3,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-03",
+   "device_type": "Mobile",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 2,
+   "external_referrer_pageviews": 2
+  },
+  {
+   "ym": "2026-04",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Mac OS X",
+   "pageviews": 1771,
+   "external_referrer_pageviews": 30
+  },
+  {
+   "ym": "2026-04",
+   "device_type": "Mobile",
+   "browser": "Chrome iOS",
+   "os": "iOS",
+   "pageviews": 161,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "device_type": "Mobile",
+   "browser": "Mobile Safari",
+   "os": "iOS",
+   "pageviews": 116,
+   "external_referrer_pageviews": 11
+  },
+  {
+   "ym": "2026-04",
+   "device_type": "Desktop",
+   "browser": "Microsoft Edge",
+   "os": "Windows",
+   "pageviews": 108,
+   "external_referrer_pageviews": 41
+  },
+  {
+   "ym": "2026-04",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Windows",
+   "pageviews": 103,
+   "external_referrer_pageviews": 8
+  },
+  {
+   "ym": "2026-04",
+   "device_type": "Desktop",
+   "browser": "Safari",
+   "os": "Mac OS X",
+   "pageviews": 87,
+   "external_referrer_pageviews": 3
+  },
+  {
+   "ym": "2026-04",
+   "device_type": "Mobile",
+   "browser": "Chrome",
+   "os": "Android",
+   "pageviews": 75,
+   "external_referrer_pageviews": 11
+  },
+  {
+   "ym": "2026-04",
+   "device_type": "Mobile",
+   "browser": "Firefox",
+   "os": "Android",
+   "pageviews": 8,
+   "external_referrer_pageviews": 7
+  },
+  {
+   "ym": "2026-04",
+   "device_type": "Tablet",
+   "browser": "Chrome iOS",
+   "os": "iOS",
+   "pageviews": 6,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "device_type": "Mobile",
+   "browser": "Facebook Mobile",
+   "os": "iOS",
+   "pageviews": 6,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-04",
+   "device_type": "Tablet",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 4,
+   "external_referrer_pageviews": 4
+  },
+  {
+   "ym": "2026-04",
+   "device_type": "Desktop",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 3,
+   "external_referrer_pageviews": 1
+  },
+  {
+   "ym": "2026-04",
+   "device_type": "Mobile",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 1,
+   "external_referrer_pageviews": 1
+  },
+  {
+   "ym": "2026-05",
+   "device_type": "Desktop",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 8,
+   "external_referrer_pageviews": 2
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Windows",
+   "pageviews": 19283,
+   "external_referrer_pageviews": 1056
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Mac OS X",
+   "pageviews": 16912,
+   "external_referrer_pageviews": 357
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Mobile",
+   "browser": "Chrome",
+   "os": "Android",
+   "pageviews": 13101,
+   "external_referrer_pageviews": 9205
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Mobile",
+   "browser": "Mobile Safari",
+   "os": "iOS",
+   "pageviews": 8835,
+   "external_referrer_pageviews": 4067
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Mobile",
+   "browser": "Chrome iOS",
+   "os": "iOS",
+   "pageviews": 2306,
+   "external_referrer_pageviews": 599
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Desktop",
+   "browser": "Microsoft Edge",
+   "os": "Windows",
+   "pageviews": 1739,
+   "external_referrer_pageviews": 885
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Desktop",
+   "browser": "Safari",
+   "os": "Mac OS X",
+   "pageviews": 1238,
+   "external_referrer_pageviews": 325
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Mobile",
+   "browser": "Samsung Internet",
+   "os": "Android",
+   "pageviews": 590,
+   "external_referrer_pageviews": 249
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Linux",
+   "pageviews": 546,
+   "external_referrer_pageviews": 161
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Mobile",
+   "browser": "Brave",
+   "os": "Android",
+   "pageviews": 387,
+   "external_referrer_pageviews": 183
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Desktop",
+   "browser": "Firefox",
+   "os": "Windows",
+   "pageviews": 270,
+   "external_referrer_pageviews": 115
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Tablet",
+   "browser": "Chrome",
+   "os": "Android",
+   "pageviews": 206,
+   "external_referrer_pageviews": 105
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Desktop",
+   "browser": "Opera",
+   "os": "Windows",
+   "pageviews": 187,
+   "external_referrer_pageviews": 39
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Desktop",
+   "browser": "Brave",
+   "os": "Windows",
+   "pageviews": 144,
+   "external_referrer_pageviews": 48
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Mobile",
+   "browser": "Firefox",
+   "os": "Android",
+   "pageviews": 137,
+   "external_referrer_pageviews": 65
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Desktop",
+   "browser": "Brave",
+   "os": "Mac OS X",
+   "pageviews": 118,
+   "external_referrer_pageviews": 16
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Tablet",
+   "browser": "Chrome iOS",
+   "os": "iOS",
+   "pageviews": 106,
+   "external_referrer_pageviews": 39
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Desktop",
+   "browser": "Yandex",
+   "os": "Windows",
+   "pageviews": 106,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Desktop",
+   "browser": "Firefox",
+   "os": "Mac OS X",
+   "pageviews": 96,
+   "external_referrer_pageviews": 37
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Mobile",
+   "browser": "Opera",
+   "os": "Android",
+   "pageviews": 85,
+   "external_referrer_pageviews": 26
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Tablet",
+   "browser": "Mobile Safari",
+   "os": "iOS",
+   "pageviews": 75,
+   "external_referrer_pageviews": 52
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Mobile",
+   "browser": "Firefox iOS",
+   "os": "iOS",
+   "pageviews": 73,
+   "external_referrer_pageviews": 27
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Desktop",
+   "browser": "Firefox",
+   "os": "Linux",
+   "pageviews": 69,
+   "external_referrer_pageviews": 29
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Mobile",
+   "browser": "Brave",
+   "os": "iOS",
+   "pageviews": 55,
+   "external_referrer_pageviews": 18
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Mobile",
+   "browser": "Facebook Mobile",
+   "os": "iOS",
+   "pageviews": 41,
+   "external_referrer_pageviews": 32
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Mobile",
+   "browser": "DuckDuckGo",
+   "os": "Android",
+   "pageviews": 34,
+   "external_referrer_pageviews": 30
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Desktop",
+   "browser": "Opera",
+   "os": "Mac OS X",
+   "pageviews": 33,
+   "external_referrer_pageviews": 7
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Chrome OS",
+   "pageviews": 26,
+   "external_referrer_pageviews": 14
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Desktop",
+   "browser": "Brave",
+   "os": "Linux",
+   "pageviews": 23,
+   "external_referrer_pageviews": 11
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Desktop",
+   "browser": "Samsung Internet",
+   "os": "Linux",
+   "pageviews": 16,
+   "external_referrer_pageviews": 6
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Tablet",
+   "browser": "Brave",
+   "os": "iOS",
+   "pageviews": 13,
+   "external_referrer_pageviews": 3
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Mobile",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 13,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Desktop",
+   "browser": "Microsoft Edge",
+   "os": "Linux",
+   "pageviews": 10,
+   "external_referrer_pageviews": 1
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Desktop",
+   "browser": "Chrome iOS",
+   "os": "Mac OS X",
+   "pageviews": 10,
+   "external_referrer_pageviews": 8
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Tablet",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 9,
+   "external_referrer_pageviews": 3
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Desktop",
+   "browser": "Microsoft Edge",
+   "os": "Mac OS X",
+   "pageviews": 7,
+   "external_referrer_pageviews": 6
+  },
+  {
+   "ym": "2026-06",
+   "device_type": "Desktop",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 7,
+   "external_referrer_pageviews": 2
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Windows",
+   "pageviews": 208477,
+   "external_referrer_pageviews": 1251
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Mac OS X",
+   "pageviews": 195901,
+   "external_referrer_pageviews": 647
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Mobile",
+   "browser": "Chrome",
+   "os": "Android",
+   "pageviews": 8597,
+   "external_referrer_pageviews": 5030
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Mobile",
+   "browser": "Mobile Safari",
+   "os": "iOS",
+   "pageviews": 6655,
+   "external_referrer_pageviews": 2165
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Tablet",
+   "browser": "Mobile Safari",
+   "os": "iOS",
+   "pageviews": 5811,
+   "external_referrer_pageviews": 164
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Desktop",
+   "browser": "Microsoft Edge",
+   "os": "Windows",
+   "pageviews": 2336,
+   "external_referrer_pageviews": 983
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Mobile",
+   "browser": "Chrome iOS",
+   "os": "iOS",
+   "pageviews": 1635,
+   "external_referrer_pageviews": 444
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Desktop",
+   "browser": "Safari",
+   "os": "Mac OS X",
+   "pageviews": 1444,
+   "external_referrer_pageviews": 290
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Linux",
+   "pageviews": 961,
+   "external_referrer_pageviews": 213
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Desktop",
+   "browser": "Firefox",
+   "os": "Windows",
+   "pageviews": 835,
+   "external_referrer_pageviews": 287
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Mobile",
+   "browser": "Brave",
+   "os": "Android",
+   "pageviews": 819,
+   "external_referrer_pageviews": 400
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Desktop",
+   "browser": "Brave",
+   "os": "Windows",
+   "pageviews": 612,
+   "external_referrer_pageviews": 213
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Tablet",
+   "browser": "Chrome",
+   "os": "Android",
+   "pageviews": 462,
+   "external_referrer_pageviews": 178
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Mobile",
+   "browser": "Firefox",
+   "os": "Android",
+   "pageviews": 455,
+   "external_referrer_pageviews": 216
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Desktop",
+   "browser": "Brave",
+   "os": "Mac OS X",
+   "pageviews": 437,
+   "external_referrer_pageviews": 106
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Mobile",
+   "browser": "Samsung Internet",
+   "os": "Android",
+   "pageviews": 428,
+   "external_referrer_pageviews": 183
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Desktop",
+   "browser": "Firefox",
+   "os": "Linux",
+   "pageviews": 425,
+   "external_referrer_pageviews": 202
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Desktop",
+   "browser": "Firefox",
+   "os": "Mac OS X",
+   "pageviews": 333,
+   "external_referrer_pageviews": 140
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Desktop",
+   "browser": "Yandex",
+   "os": "Windows",
+   "pageviews": 315,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Desktop",
+   "browser": "Opera",
+   "os": "Windows",
+   "pageviews": 314,
+   "external_referrer_pageviews": 70
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Tablet",
+   "browser": "Chrome iOS",
+   "os": "iOS",
+   "pageviews": 263,
+   "external_referrer_pageviews": 63
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Mobile",
+   "browser": "Brave",
+   "os": "iOS",
+   "pageviews": 240,
+   "external_referrer_pageviews": 54
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Desktop",
+   "browser": "Brave",
+   "os": "Linux",
+   "pageviews": 143,
+   "external_referrer_pageviews": 77
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Mobile",
+   "browser": "Firefox iOS",
+   "os": "iOS",
+   "pageviews": 100,
+   "external_referrer_pageviews": 68
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Mobile",
+   "browser": "Facebook Mobile",
+   "os": "iOS",
+   "pageviews": 81,
+   "external_referrer_pageviews": 77
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Desktop",
+   "browser": "Microsoft Edge",
+   "os": "Linux",
+   "pageviews": 75,
+   "external_referrer_pageviews": 31
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Chrome OS",
+   "pageviews": 62,
+   "external_referrer_pageviews": 21
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Mobile",
+   "browser": "Opera",
+   "os": "Android",
+   "pageviews": 48,
+   "external_referrer_pageviews": 16
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Tablet",
+   "browser": "Brave",
+   "os": "iOS",
+   "pageviews": 32,
+   "external_referrer_pageviews": 13
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Desktop",
+   "browser": "Microsoft Edge",
+   "os": "Mac OS X",
+   "pageviews": 25,
+   "external_referrer_pageviews": 20
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Tablet",
+   "browser": "Facebook Mobile",
+   "os": "iOS",
+   "pageviews": 18,
+   "external_referrer_pageviews": 17
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Tablet",
+   "browser": "Samsung Internet",
+   "os": "Android",
+   "pageviews": 15,
+   "external_referrer_pageviews": 9
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Desktop",
+   "browser": "Samsung Internet",
+   "os": "Linux",
+   "pageviews": 14,
+   "external_referrer_pageviews": 6
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Tablet",
+   "browser": "Brave",
+   "os": "Android",
+   "pageviews": 13,
+   "external_referrer_pageviews": 8
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Desktop",
+   "browser": "Opera",
+   "os": "Mac OS X",
+   "pageviews": 10,
+   "external_referrer_pageviews": 8
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Mobile",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 9,
+   "external_referrer_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Mobile",
+   "browser": "Mobile Safari",
+   "os": "Mac OS X",
+   "pageviews": 8,
+   "external_referrer_pageviews": 3
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Desktop",
+   "browser": "",
+   "os": "",
+   "pageviews": 7,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Tablet",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 4,
+   "external_referrer_pageviews": 1
+  },
+  {
+   "ym": "2026-07",
+   "device_type": "Desktop",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 4,
+   "external_referrer_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Desktop",
+   "browser": "",
+   "os": "",
+   "pageviews": 182478,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Windows",
+   "pageviews": 165408,
+   "external_referrer_pageviews": 1156
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Mac OS X",
+   "pageviews": 150684,
+   "external_referrer_pageviews": 392
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Mobile",
+   "browser": "Chrome",
+   "os": "Android",
+   "pageviews": 7210,
+   "external_referrer_pageviews": 3641
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Mobile",
+   "browser": "Mobile Safari",
+   "os": "iOS",
+   "pageviews": 6926,
+   "external_referrer_pageviews": 1948
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Desktop",
+   "browser": "Microsoft Edge",
+   "os": "Windows",
+   "pageviews": 2676,
+   "external_referrer_pageviews": 497
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Linux",
+   "pageviews": 2396,
+   "external_referrer_pageviews": 224
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Desktop",
+   "browser": "Safari",
+   "os": "Mac OS X",
+   "pageviews": 2294,
+   "external_referrer_pageviews": 417
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Desktop",
+   "browser": "Firefox",
+   "os": "Windows",
+   "pageviews": 1340,
+   "external_referrer_pageviews": 214
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Mobile",
+   "browser": "Chrome iOS",
+   "os": "iOS",
+   "pageviews": 1173,
+   "external_referrer_pageviews": 372
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Mobile",
+   "browser": "Samsung Internet",
+   "os": "Android",
+   "pageviews": 720,
+   "external_referrer_pageviews": 250
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Desktop",
+   "browser": "Firefox",
+   "os": "Mac OS X",
+   "pageviews": 471,
+   "external_referrer_pageviews": 54
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Desktop",
+   "browser": "Firefox",
+   "os": "Linux",
+   "pageviews": 446,
+   "external_referrer_pageviews": 90
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Desktop",
+   "browser": "Opera",
+   "os": "Windows",
+   "pageviews": 419,
+   "external_referrer_pageviews": 60
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Tablet",
+   "browser": "Chrome",
+   "os": "Android",
+   "pageviews": 265,
+   "external_referrer_pageviews": 108
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Tablet",
+   "browser": "Mobile Safari",
+   "os": "iOS",
+   "pageviews": 260,
+   "external_referrer_pageviews": 51
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Mobile",
+   "browser": "Firefox",
+   "os": "Android",
+   "pageviews": 256,
+   "external_referrer_pageviews": 79
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Desktop",
+   "browser": "Brave",
+   "os": "Windows",
+   "pageviews": 233,
+   "external_referrer_pageviews": 70
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Desktop",
+   "browser": "Yandex",
+   "os": "Windows",
+   "pageviews": 192,
+   "external_referrer_pageviews": 13
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Mobile",
+   "browser": "Yandex",
+   "os": "Android",
+   "pageviews": 192,
+   "external_referrer_pageviews": 9
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Mobile",
+   "browser": "Brave",
+   "os": "Android",
+   "pageviews": 187,
+   "external_referrer_pageviews": 104
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Desktop",
+   "browser": "Brave",
+   "os": "Mac OS X",
+   "pageviews": 179,
+   "external_referrer_pageviews": 56
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Tablet",
+   "browser": "Chrome iOS",
+   "os": "iOS",
+   "pageviews": 161,
+   "external_referrer_pageviews": 45
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Mobile",
+   "browser": "Opera",
+   "os": "Android",
+   "pageviews": 72,
+   "external_referrer_pageviews": 21
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Mobile",
+   "browser": "Facebook Mobile",
+   "os": "iOS",
+   "pageviews": 71,
+   "external_referrer_pageviews": 55
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Desktop",
+   "browser": "Microsoft Edge",
+   "os": "Linux",
+   "pageviews": 70,
+   "external_referrer_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Mobile",
+   "browser": "Yandex",
+   "os": "iOS",
+   "pageviews": 66,
+   "external_referrer_pageviews": 4
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Mobile",
+   "browser": "Firefox iOS",
+   "os": "iOS",
+   "pageviews": 60,
+   "external_referrer_pageviews": 14
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Desktop",
+   "browser": "Brave",
+   "os": "Linux",
+   "pageviews": 58,
+   "external_referrer_pageviews": 29
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Chrome OS",
+   "pageviews": 49,
+   "external_referrer_pageviews": 32
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Mobile",
+   "browser": "Brave",
+   "os": "iOS",
+   "pageviews": 46,
+   "external_referrer_pageviews": 18
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Tablet",
+   "browser": "Yandex",
+   "os": "iOS",
+   "pageviews": 27,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Desktop",
+   "browser": "Samsung Internet",
+   "os": "Linux",
+   "pageviews": 25,
+   "external_referrer_pageviews": 9
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Desktop",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 14,
+   "external_referrer_pageviews": 6
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Tablet",
+   "browser": "Facebook Mobile",
+   "os": "iOS",
+   "pageviews": 14,
+   "external_referrer_pageviews": 12
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Mobile",
+   "browser": "Mobile Safari",
+   "os": "Mac OS X",
+   "pageviews": 12,
+   "external_referrer_pageviews": 2
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Tablet",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 11,
+   "external_referrer_pageviews": 3
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Mobile",
+   "browser": "Microsoft Edge",
+   "os": "iOS",
+   "pageviews": 11,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Tablet",
+   "browser": "Yandex",
+   "os": "Android",
+   "pageviews": 9,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Mobile",
+   "browser": "Microsoft Edge",
+   "os": "Android",
+   "pageviews": 7,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Mobile",
+   "browser": "Chrome",
+   "os": "Linux",
+   "pageviews": 6,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Tablet",
+   "browser": "Brave",
+   "os": "iOS",
+   "pageviews": 5,
+   "external_referrer_pageviews": 1
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Desktop",
+   "browser": "Microsoft Edge",
+   "os": "Mac OS X",
+   "pageviews": 5,
+   "external_referrer_pageviews": 5
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Tablet",
+   "browser": "Opera",
+   "os": "Android",
+   "pageviews": 5,
+   "external_referrer_pageviews": 3
+  },
+  {
+   "ym": "2026-08",
+   "device_type": "Mobile",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 1,
+   "external_referrer_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Windows",
+   "pageviews": 137697,
+   "external_referrer_pageviews": 1216
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Desktop",
+   "browser": "",
+   "os": "",
+   "pageviews": 28018,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Mobile",
+   "browser": "Chrome",
+   "os": "Android",
+   "pageviews": 4940,
+   "external_referrer_pageviews": 1890
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Linux",
+   "pageviews": 4806,
+   "external_referrer_pageviews": 72
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Mobile",
+   "browser": "Mobile Safari",
+   "os": "iOS",
+   "pageviews": 3849,
+   "external_referrer_pageviews": 1330
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Mac OS X",
+   "pageviews": 2904,
+   "external_referrer_pageviews": 379
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Desktop",
+   "browser": "Microsoft Edge",
+   "os": "Windows",
+   "pageviews": 2106,
+   "external_referrer_pageviews": 491
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Desktop",
+   "browser": "Safari",
+   "os": "Mac OS X",
+   "pageviews": 1255,
+   "external_referrer_pageviews": 273
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Mobile",
+   "browser": "Chrome iOS",
+   "os": "iOS",
+   "pageviews": 1022,
+   "external_referrer_pageviews": 174
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Desktop",
+   "browser": "Firefox",
+   "os": "Windows",
+   "pageviews": 835,
+   "external_referrer_pageviews": 115
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Desktop",
+   "browser": "Yandex",
+   "os": "Windows",
+   "pageviews": 315,
+   "external_referrer_pageviews": 63
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Mobile",
+   "browser": "Samsung Internet",
+   "os": "Android",
+   "pageviews": 282,
+   "external_referrer_pageviews": 44
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Desktop",
+   "browser": "Firefox",
+   "os": "Linux",
+   "pageviews": 206,
+   "external_referrer_pageviews": 33
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Tablet",
+   "browser": "Chrome",
+   "os": "Android",
+   "pageviews": 137,
+   "external_referrer_pageviews": 41
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Mobile",
+   "browser": "Firefox",
+   "os": "Android",
+   "pageviews": 121,
+   "external_referrer_pageviews": 45
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Desktop",
+   "browser": "Firefox",
+   "os": "Mac OS X",
+   "pageviews": 110,
+   "external_referrer_pageviews": 31
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Tablet",
+   "browser": "Mobile Safari",
+   "os": "iOS",
+   "pageviews": 106,
+   "external_referrer_pageviews": 27
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Tablet",
+   "browser": "Chrome iOS",
+   "os": "iOS",
+   "pageviews": 103,
+   "external_referrer_pageviews": 24
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Mobile",
+   "browser": "Firefox iOS",
+   "os": "iOS",
+   "pageviews": 77,
+   "external_referrer_pageviews": 48
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Chrome OS",
+   "pageviews": 74,
+   "external_referrer_pageviews": 26
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Desktop",
+   "browser": "Opera",
+   "os": "Windows",
+   "pageviews": 72,
+   "external_referrer_pageviews": 20
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Desktop",
+   "browser": "Brave",
+   "os": "Mac OS X",
+   "pageviews": 48,
+   "external_referrer_pageviews": 6
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Desktop",
+   "browser": "Yandex",
+   "os": "Linux",
+   "pageviews": 34,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Mobile",
+   "browser": "Facebook Mobile",
+   "os": "iOS",
+   "pageviews": 29,
+   "external_referrer_pageviews": 12
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Mobile",
+   "browser": "Opera",
+   "os": "Android",
+   "pageviews": 24,
+   "external_referrer_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Desktop",
+   "browser": "Firefox",
+   "os": "",
+   "pageviews": 23,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Desktop",
+   "browser": "Microsoft Edge",
+   "os": "Linux",
+   "pageviews": 22,
+   "external_referrer_pageviews": 21
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Mobile",
+   "browser": "Yandex",
+   "os": "Android",
+   "pageviews": 18,
+   "external_referrer_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Desktop",
+   "browser": "Brave",
+   "os": "Linux",
+   "pageviews": 17,
+   "external_referrer_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Desktop",
+   "browser": "Microsoft Edge",
+   "os": "Mac OS X",
+   "pageviews": 14,
+   "external_referrer_pageviews": 4
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Desktop",
+   "browser": "Samsung Internet",
+   "os": "Linux",
+   "pageviews": 11,
+   "external_referrer_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Mobile",
+   "browser": "Mobile Safari",
+   "os": "Mac OS X",
+   "pageviews": 10,
+   "external_referrer_pageviews": 4
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Mobile",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 10,
+   "external_referrer_pageviews": 3
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Desktop",
+   "browser": "Claude",
+   "os": "Windows",
+   "pageviews": 9,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Mobile",
+   "browser": "Yandex",
+   "os": "iOS",
+   "pageviews": 8,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Tablet",
+   "browser": "Samsung Internet",
+   "os": "Android",
+   "pageviews": 7,
+   "external_referrer_pageviews": 5
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Desktop",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 5,
+   "external_referrer_pageviews": 2
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Tablet",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 5,
+   "external_referrer_pageviews": 1
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Desktop",
+   "browser": "Opera",
+   "os": "Mac OS X",
+   "pageviews": 5,
+   "external_referrer_pageviews": 4
+  },
+  {
+   "ym": "2026-09",
+   "device_type": "Mobile",
+   "browser": "Chrome",
+   "os": "Linux",
+   "pageviews": 5,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Windows",
+   "pageviews": 47242,
+   "external_referrer_pageviews": 1286
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Linux",
+   "pageviews": 24559,
+   "external_referrer_pageviews": 54
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Mobile",
+   "browser": "Chrome",
+   "os": "Android",
+   "pageviews": 8059,
+   "external_referrer_pageviews": 1965
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Mobile",
+   "browser": "Mobile Safari",
+   "os": "iOS",
+   "pageviews": 6505,
+   "external_referrer_pageviews": 1526
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Mac OS X",
+   "pageviews": 3485,
+   "external_referrer_pageviews": 583
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "Microsoft Edge",
+   "os": "Windows",
+   "pageviews": 3137,
+   "external_referrer_pageviews": 648
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "Firefox",
+   "os": "Windows",
+   "pageviews": 2808,
+   "external_referrer_pageviews": 74
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "Safari",
+   "os": "Mac OS X",
+   "pageviews": 2163,
+   "external_referrer_pageviews": 323
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Mobile",
+   "browser": "Chrome iOS",
+   "os": "iOS",
+   "pageviews": 1164,
+   "external_referrer_pageviews": 144
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "",
+   "os": "",
+   "pageviews": 1099,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Mobile",
+   "browser": "Samsung Internet",
+   "os": "Android",
+   "pageviews": 667,
+   "external_referrer_pageviews": 65
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "Yandex",
+   "os": "Windows",
+   "pageviews": 475,
+   "external_referrer_pageviews": 133
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Tablet",
+   "browser": "Chrome",
+   "os": "Android",
+   "pageviews": 286,
+   "external_referrer_pageviews": 50
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "Firefox",
+   "os": "Mac OS X",
+   "pageviews": 245,
+   "external_referrer_pageviews": 67
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "Firefox",
+   "os": "Linux",
+   "pageviews": 216,
+   "external_referrer_pageviews": 19
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "Claude",
+   "os": "Windows",
+   "pageviews": 166,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "Opera",
+   "os": "Windows",
+   "pageviews": 134,
+   "external_referrer_pageviews": 13
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Mobile",
+   "browser": "Firefox",
+   "os": "Android",
+   "pageviews": 123,
+   "external_referrer_pageviews": 32
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Chrome OS",
+   "pageviews": 105,
+   "external_referrer_pageviews": 31
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Tablet",
+   "browser": "Chrome iOS",
+   "os": "iOS",
+   "pageviews": 96,
+   "external_referrer_pageviews": 22
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "Firefox",
+   "os": "",
+   "pageviews": 86,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "Yandex",
+   "os": "Mac OS X",
+   "pageviews": 82,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "Claude",
+   "os": "Mac OS X",
+   "pageviews": 81,
+   "external_referrer_pageviews": 5
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Mobile",
+   "browser": "Opera",
+   "os": "Android",
+   "pageviews": 60,
+   "external_referrer_pageviews": 4
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Tablet",
+   "browser": "Mobile Safari",
+   "os": "iOS",
+   "pageviews": 57,
+   "external_referrer_pageviews": 21
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Mobile",
+   "browser": "Yandex",
+   "os": "Android",
+   "pageviews": 53,
+   "external_referrer_pageviews": 19
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "Brave",
+   "os": "Windows",
+   "pageviews": 43,
+   "external_referrer_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "Brave",
+   "os": "Mac OS X",
+   "pageviews": 32,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Mobile",
+   "browser": "Yandex",
+   "os": "iOS",
+   "pageviews": 31,
+   "external_referrer_pageviews": 10
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Mobile",
+   "browser": "Facebook Mobile",
+   "os": "iOS",
+   "pageviews": 27,
+   "external_referrer_pageviews": 22
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "Microsoft Edge",
+   "os": "Mac OS X",
+   "pageviews": 25,
+   "external_referrer_pageviews": 7
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Tablet",
+   "browser": "Samsung Internet",
+   "os": "Android",
+   "pageviews": 22,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Mobile",
+   "browser": "Firefox iOS",
+   "os": "iOS",
+   "pageviews": 21,
+   "external_referrer_pageviews": 10
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 13,
+   "external_referrer_pageviews": 4
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Mobile",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 13,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "Opera",
+   "os": "Linux",
+   "pageviews": 12,
+   "external_referrer_pageviews": 2
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "Whale",
+   "os": "Windows",
+   "pageviews": 10,
+   "external_referrer_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Tablet",
+   "browser": "Facebook Mobile",
+   "os": "iOS",
+   "pageviews": 9,
+   "external_referrer_pageviews": 1
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Tablet",
+   "browser": "Yandex",
+   "os": "Android",
+   "pageviews": 7,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Tablet",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 6,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Tablet",
+   "browser": "Opera",
+   "os": "Android",
+   "pageviews": 5,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-10",
+   "device_type": "Desktop",
+   "browser": "Opera",
+   "os": "Mac OS X",
+   "pageviews": 5,
+   "external_referrer_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Windows",
+   "pageviews": 43793,
+   "external_referrer_pageviews": 1540
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Linux",
+   "pageviews": 16464,
+   "external_referrer_pageviews": 125
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Mobile",
+   "browser": "Chrome",
+   "os": "Android",
+   "pageviews": 13186,
+   "external_referrer_pageviews": 5178
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Mobile",
+   "browser": "Mobile Safari",
+   "os": "iOS",
+   "pageviews": 13125,
+   "external_referrer_pageviews": 4708
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Mac OS X",
+   "pageviews": 5646,
+   "external_referrer_pageviews": 1044
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "Microsoft Edge",
+   "os": "Windows",
+   "pageviews": 2814,
+   "external_referrer_pageviews": 860
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "Safari",
+   "os": "Mac OS X",
+   "pageviews": 2768,
+   "external_referrer_pageviews": 453
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Mobile",
+   "browser": "Chrome iOS",
+   "os": "iOS",
+   "pageviews": 1706,
+   "external_referrer_pageviews": 403
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "Firefox",
+   "os": "Windows",
+   "pageviews": 1368,
+   "external_referrer_pageviews": 255
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Mobile",
+   "browser": "Samsung Internet",
+   "os": "Android",
+   "pageviews": 898,
+   "external_referrer_pageviews": 159
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "",
+   "os": "",
+   "pageviews": 522,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "Yandex",
+   "os": "Windows",
+   "pageviews": 433,
+   "external_referrer_pageviews": 79
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "Firefox",
+   "os": "Mac OS X",
+   "pageviews": 365,
+   "external_referrer_pageviews": 129
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Tablet",
+   "browser": "Chrome",
+   "os": "Android",
+   "pageviews": 288,
+   "external_referrer_pageviews": 72
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Mobile",
+   "browser": "Yandex",
+   "os": "iOS",
+   "pageviews": 201,
+   "external_referrer_pageviews": 67
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Mobile",
+   "browser": "Yandex",
+   "os": "Android",
+   "pageviews": 199,
+   "external_referrer_pageviews": 43
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Mobile",
+   "browser": "Firefox",
+   "os": "Android",
+   "pageviews": 189,
+   "external_referrer_pageviews": 58
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "Opera",
+   "os": "Windows",
+   "pageviews": 186,
+   "external_referrer_pageviews": 41
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "Firefox",
+   "os": "Linux",
+   "pageviews": 146,
+   "external_referrer_pageviews": 26
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Mobile",
+   "browser": "Facebook Mobile",
+   "os": "iOS",
+   "pageviews": 136,
+   "external_referrer_pageviews": 108
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Tablet",
+   "browser": "Chrome iOS",
+   "os": "iOS",
+   "pageviews": 132,
+   "external_referrer_pageviews": 26
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "Chrome",
+   "os": "Chrome OS",
+   "pageviews": 121,
+   "external_referrer_pageviews": 36
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Tablet",
+   "browser": "Mobile Safari",
+   "os": "iOS",
+   "pageviews": 103,
+   "external_referrer_pageviews": 40
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Mobile",
+   "browser": "Firefox iOS",
+   "os": "iOS",
+   "pageviews": 89,
+   "external_referrer_pageviews": 41
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "Claude",
+   "os": "Windows",
+   "pageviews": 86,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Mobile",
+   "browser": "Opera",
+   "os": "Android",
+   "pageviews": 85,
+   "external_referrer_pageviews": 25
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "Samsung Internet",
+   "os": "Linux",
+   "pageviews": 66,
+   "external_referrer_pageviews": 6
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "Opera",
+   "os": "Mac OS X",
+   "pageviews": 64,
+   "external_referrer_pageviews": 7
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "Microsoft Edge",
+   "os": "Mac OS X",
+   "pageviews": 58,
+   "external_referrer_pageviews": 16
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "Claude",
+   "os": "Mac OS X",
+   "pageviews": 51,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Tablet",
+   "browser": "Yandex",
+   "os": "iOS",
+   "pageviews": 43,
+   "external_referrer_pageviews": 11
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "Yandex",
+   "os": "Mac OS X",
+   "pageviews": 42,
+   "external_referrer_pageviews": 4
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Tablet",
+   "browser": "Samsung Internet",
+   "os": "Android",
+   "pageviews": 37,
+   "external_referrer_pageviews": 9
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "Whale",
+   "os": "Windows",
+   "pageviews": 21,
+   "external_referrer_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "Yandex",
+   "os": "Linux",
+   "pageviews": 20,
+   "external_referrer_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "Brave",
+   "os": "Windows",
+   "pageviews": 17,
+   "external_referrer_pageviews": 4
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "Microsoft Edge",
+   "os": "Linux",
+   "pageviews": 17,
+   "external_referrer_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Mobile",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 13,
+   "external_referrer_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Tablet",
+   "browser": "Opera",
+   "os": "Android",
+   "pageviews": 11,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "Chrome iOS",
+   "os": "Mac OS X",
+   "pageviews": 11,
+   "external_referrer_pageviews": 3
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Desktop",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 11,
+   "external_referrer_pageviews": 2
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Mobile",
+   "browser": "Microsoft Edge",
+   "os": "Android",
+   "pageviews": 10,
+   "external_referrer_pageviews": 0
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Tablet",
+   "browser": "(other)",
+   "os": "(other)",
+   "pageviews": 6,
+   "external_referrer_pageviews": 4
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Mobile",
+   "browser": "Mobile Safari",
+   "os": "Mac OS X",
+   "pageviews": 6,
+   "external_referrer_pageviews": 1
+  },
+  {
+   "ym": "2026-11",
+   "device_type": "Tablet",
+   "browser": "Yandex",
+   "os": "Android",
+   "pageviews": 5,
+   "external_referrer_pageviews": 0
+  }
+ ]
+}

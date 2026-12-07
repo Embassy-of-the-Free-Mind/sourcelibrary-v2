@@ -1,0 +1,369 @@
+{
+ "_about": "v3#1409 spare-route test of arabic-flash3/manuscript (job spare-route-20261201-gex45, 2026-12-01): judge.mjs score of scripts/eval/route-judge-6740/results/route-arabic-flash3-manuscript-2026-12-01 (blind Opus image judge through agy-opus). Every page was drawn from the cell arabic-flash3/manuscript (the repair queue's script type manuscript on all 30), so the draw is carried under manuscript only.",
+ "source": "scripts/eval/route-judge-6740/results/route-arabic-flash3-manuscript-2026-12-01/score.json",
+ "cells": {
+  "arabic-flash3|manuscript": {
+   "task": "ocr",
+   "lang": "Arabic",
+   "frame": {
+    "rule": "v3#1409 spare-route: the repair queue's no-route pages of router cell arabic-flash3/manuscript (ops_reports repair-queue:no-route, queue built 2026-11-30T06:00:30.393Z), queue order (most-read books first), one page a book; dropped: held/contained books, human-edited, rewritten since the queue, title-page/index, < 300 chars",
+    "rows": 120,
+    "dropped": [
+     {
+      "page_id": "69908ad8285673ff8cb80bb0",
+      "book_id": "69908ad8285673ff8cb80bac",
+      "why": "page type title-page"
+     },
+     {
+      "page_id": "69a5e660e751f06e74b89c48",
+      "book_id": "69a5e660e751f06e74b89c25",
+      "why": "book held (wrong-leaf-auto)"
+     },
+     {
+      "page_id": "6a20330018654bf8e1903fdf",
+      "book_id": "6a20330018654bf8e1903fdc",
+      "why": "book held (wrong-leaf-contain-627)"
+     }
+    ]
+   },
+   "controls": {
+    "3flash": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "3flash>opus-correct": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    },
+    "3flash>hydrogen-low": {
+     "n": 2,
+     "passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1
+      },
+      {
+       "accept": false,
+       "fidelity": 1
+      }
+     ]
+    }
+   },
+   "routes": {
+    "3flash": {
+     "served": "served (the stored draft)",
+     "n": 30,
+     "books": 30,
+     "accept": "6/30",
+     "accept_rate": 0.2,
+     "accept_ci": {
+      "ci95": [
+       0.067,
+       0.333
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "20/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.5,
+       0.833
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "16/30",
+      "O8": "4/30",
+      "O3": "1/30",
+      "O4": "1/30",
+      "O1": "1/30",
+      "O10": "1/30",
+      "O5": "1/30",
+      "I3": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "28/30",
+      "O16": "14/30",
+      "O8": "10/30",
+      "O5": "10/30",
+      "O12": "9/30",
+      "E2": "8/30",
+      "I3": "8/30",
+      "I6": "3/30",
+      "O11": "3/30",
+      "I4": "3/30",
+      "O7": "3/30",
+      "O10": "2/30",
+      "O4": "2/30",
+      "T6": "2/30",
+      "O3": "1/30",
+      "T8": "1/30",
+      "O1": "1/30",
+      "T10": "1/30"
+     },
+     "fidelity_mean": 3.23,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "69c1b7bb8522835be8448e80:57",
+       "quote": "اَكْثَرَ يَكُونُ بِنَيْلِ السَّعَادَةِ",
+       "severity": "wrong_text",
+       "what": "page reads يحكمون (they judge), not يكون (it will be)"
+      },
+      {
+       "page": "69c1b7bb8522835be8448e80:57",
+       "quote": "وَإِنْ كَانَ نَحْسًا فَيَكُونُ",
+       "severity": "wrong_text",
+       "what": "page reads فيحكمون, not فيكون; the practitioners' judgement becomes a plain prediction"
+      },
+      {
+       "page": "6a06cdd7c749b698e5b2c9a4:42",
+       "quote": "الذي هو مرمر بانواع",
+       "severity": "wrong_text",
+       "what": "The page reads something like «الى طرفه» before «بانواع». «هو مرمر» (marble) is not on the page."
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "basis": "gemini-3-flash-preview (route-costs.json)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.0171
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "0/30",
+     "skipped": 0
+    },
+    "3flash>opus-correct": {
+     "served": "this run's correction of the stored draft, not served (opus)",
+     "n": 30,
+     "books": 30,
+     "accept": "23/30",
+     "accept_rate": 0.77,
+     "accept_ci": {
+      "ci95": [
+       0.6,
+       0.9
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "2/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0.167
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "1/30",
+      "O8": "1/30",
+      "O3": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "17/30",
+      "O8": "12/30",
+      "O12": "7/30",
+      "O16": "7/30",
+      "E2": "5/30",
+      "O7": "3/30",
+      "I3": "2/30",
+      "O5": "2/30",
+      "I6": "2/30",
+      "O3": "1/30",
+      "O14": "1/30",
+      "T6": "1/30",
+      "I4": "1/30",
+      "D1": "1/30",
+      "O11": "1/30"
+     },
+     "fidelity_mean": 4.23,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6a20330b18654bf8e1904083:6",
+       "quote": "يَا أَحْمَدَ\nالنِّيرَانِ",
+       "severity": "wrong_text",
+       "what": "The leaf has an epithet like 'مخمد/حميد النيران' (quencher of fires), not the name أحمد"
+      },
+      {
+       "page": "69d5abfd4dc55b8478ddd5c2:6",
+       "quote": "شديد النفع يقع في",
+       "severity": "misleads",
+       "what": "The page reads شديدا followed by the rubric العين (the eyes), a section heading like اعضا الراس and اعضا النفض. The candidate misreads it as النفع, so the eye heading is lost."
+      },
+      {
+       "page": "6a20330b18654bf8e1904083:6",
+       "quote": "يَا أَحْمَدَ\nالنِّيرَانِ",
+       "severity": "wrong_text",
+       "what": "The leaf has an epithet like 'مخمد/حميد النيران' (quencher of fires), not the name أحمد"
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "basis": "draft + one Opus image call (route-costs claude_points_per_call (a Sonnet text call; images not metered); correct.mjs at one page a call here)"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.00446
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "1/30",
+     "skipped": 0
+    },
+    "3flash>hydrogen-low": {
+     "served": "this run's correction of the stored draft, not served (agy gemini-4-hydrogen-low)",
+     "n": 30,
+     "books": 30,
+     "accept": "9/30",
+     "accept_rate": 0.3,
+     "accept_ci": {
+      "ci95": [
+       0.133,
+       0.467
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_pages": "12/30",
+     "wrong_text_ci": {
+      "ci95": [
+       0.233,
+       0.567
+      ],
+      "unit": "book",
+      "units": 30
+     },
+     "wrong_text_classes": {
+      "O6": "10/30",
+      "O8": "2/30",
+      "O4": "1/30"
+     },
+     "classes_k_of_n": {
+      "O6": "23/30",
+      "O16": "10/30",
+      "O8": "9/30",
+      "O11": "7/30",
+      "I3": "7/30",
+      "O12": "6/30",
+      "E2": "6/30",
+      "O7": "5/30",
+      "I6": "3/30",
+      "O5": "3/30",
+      "O10": "1/30",
+      "I4": "1/30",
+      "O3": "1/30",
+      "O4": "1/30",
+      "O1": "1/30",
+      "T10": "1/30",
+      "D1": "1/30"
+     },
+     "fidelity_mean": 3.67,
+     "commonest": "O6",
+     "examples": [
+      {
+       "page": "6a06cdd7c749b698e5b2c9a4:42",
+       "quote": "الذي هو مرمر بانواع",
+       "severity": "wrong_text",
+       "what": "The page reads something like «الى طرفه» before «بانواع». «هو مرمر» (marble) is not on the page."
+      },
+      {
+       "page": "69c1b7b48522835be8448cf5:177",
+       "quote": "ثم ينقص هذا الجذر من جذر العدد",
+       "severity": "wrong_text",
+       "what": "page reads 'هذا العدد' (this number), not 'هذا الجذر' (this root); changes the procedure"
+      },
+      {
+       "page": "69c1b7bd8522835be844902a:47",
+       "quote": "يقال ان في السموأل",
+       "severity": "wrong_text",
+       "what": "The page reads 'يقال اوفى من السموأل', the proverb 'more faithful than al-Samaw'al'. The candidate's 'ان في' garbles it."
+      }
+     ],
+     "cost": {
+      "usd": 0.00342,
+      "agy_share": 2.25e-06,
+      "basis": "draft + one agy gemini-4-hydrogen-low call"
+     },
+     "cost_per_usable_page": {
+      "usd": 0.0114,
+      "agy_share": 7.5e-06
+     },
+     "counts": true,
+     "contain_answers": "0/30",
+     "contain_reasons": [],
+     "unchanged": "3/30",
+     "skipped": 0
+    }
+   },
+   "made_worse": {
+    "3flash -> 3flash>opus-correct": {
+     "pairs": 30,
+     "identical_text": 1,
+     "fidelity_diff": 1,
+     "fidelity_diff_ci": [
+      0.767,
+      1.233
+     ],
+     "worse": "0/30",
+     "better": "24/30",
+     "accept_lost": "0/30",
+     "accept_gained": "17/30",
+     "wrong_text_added": "0/30",
+     "worse_pages": []
+    },
+    "3flash -> 3flash>hydrogen-low": {
+     "pairs": 30,
+     "identical_text": 3,
+     "fidelity_diff": 0.43,
+     "fidelity_diff_ci": [
+      0.233,
+      0.633
+     ],
+     "worse": "1/30",
+     "better": "12/30",
+     "accept_lost": "0/30",
+     "accept_gained": "3/30",
+     "wrong_text_added": "1/30",
+     "worse_pages": [
+      {
+       "page": "69907c165f855ec553e71de7:186",
+       "draft": 3,
+       "after": 3,
+       "accept": "false->false",
+       "note": "The text follows the page closely line by line, but line 6 says the Brahmins advised 'without sin' where the page says they ordered him to sin."
+      }
+     ]
+    }
+   }
+  }
+ }
+}

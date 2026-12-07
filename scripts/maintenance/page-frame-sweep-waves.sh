@@ -24,7 +24,8 @@ DIR=${1:?state dir}; shift
 SIZES=("$@")
 ENVF=${ENVF:-/root/sourcelibrary/.env.production.local}
 ISSUE=${ISSUE:-5876}
-NTFY=${NTFY:-https://ntfy.sh/sourcelibrary-uptime}
+NTFY=${NTFY:-}
+for NTFY_LIB in "$(cd "$(dirname "$0")" 2>/dev/null && pwd)/../lib/ntfy.sh" /root/sourcelibrary/scripts/lib/ntfy.sh /data/scratch/sl/sourcelibrary/scripts/lib/ntfy.sh; do [ -f "$NTFY_LIB" ] && break; done  # alarm topic + token (#444)
 JOB=${JOB:-/root/bin/claude-job.sh}
 mkdir -p "$DIR"
 CK=$DIR/done.txt STOP=$DIR/STOP
@@ -35,7 +36,7 @@ note() {  # one line to the log and the issue
 }
 say() {  # ... and to Derek's phone: stops and completion only — both need him, so they buzz (#6181)
   note "$1"
-  curl -s -m 20 -H "Title: page-frame sweep" -H "Priority: high" -d "$1" "$NTFY" >/dev/null || true
+  bash "$NTFY_LIB" ${NTFY:+"--url=$NTFY"} -s -m 20 -H "Title: page-frame sweep" -H "Priority: high" -d "$1" >/dev/null || true
 }
 stop_lane() {  # $1 kind (quality|ops), $2 reason: the STOP through the lane-stop helper (#7912) — a ticket,
   # a registry row and a daily page while it stands. If the helper fails, the bare STOP is still written.

@@ -17,7 +17,11 @@
 #      including 2, UNKNOWN — refuses.
 #
 # Per PR, in order (the first refusal stops the whole run, later PRs included):
-#   - entities interlock exits 0, re-run for every PR (a sweep can start between)
+#   - only with --interlock: the entities interlock exits 0, re-run for every PR.
+#     Off by default since 2026-11-24 (#837): a merge builds nothing since #7008,
+#     and the enrichment lane's entity writes kept the check closed about 9 hours
+#     a day, so green PRs could not merge. release.yml still runs it before the
+#     build. Pass --interlock if Vercel ever builds main again.
 #   - PR is OPEN, not a draft, has no `blocked` label, and its base is main
 #   - mergeable=MERGEABLE and mergeStateStatus=CLEAN; UNKNOWN is waited out,
 #     never read as clean (GitHub recomputes lazily after every merge to main).
@@ -32,7 +36,7 @@
 #   - prints the merge sha and the command that shows THAT commit's Vercel build
 #
 # USAGE
-#   scripts/maintenance/safe-merge.sh [--allow-check NAME]... [--allow-stale] [--dry-run] <pr> [<pr>...]
+#   scripts/maintenance/safe-merge.sh [--allow-check NAME]... [--allow-stale] [--interlock] [--dry-run] <pr> [<pr>...]
 #   exit 0 = all merged · 1 = refused (nothing after it was touched) · 2 = usage
 #
 # gh is always called with --repo, which also stops `gh pr merge` from
@@ -56,6 +60,7 @@ usage() { sed -n '/^# USAGE/,/^# exit/p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2
 ALLOW=()
 DRY=0
 STALE_OK=0
+INTERLOCK_ON=0
 PRS=()
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -63,6 +68,7 @@ while [ $# -gt 0 ]; do
     --allow-check=*) ALLOW+=("${1#*=}"); shift ;;
     --dry-run) DRY=1; shift ;;
     --allow-stale) STALE_OK=1; shift ;;
+    --interlock) INTERLOCK_ON=1; shift ;;
     -h|--help) usage ;;
     -*) echo "unknown flag: $1" >&2; usage ;;
     *) [[ "$1" =~ ^[0-9]+$ ]] || { echo "not a PR number: $1" >&2; usage; }; PRS+=("$1"); shift ;;
@@ -102,7 +108,9 @@ judge() {
     const ok = `OK ${pr.headRefName} ${pr.headRefOid} ${pr.isCrossRepository ? 1 : 0}`;
     // A pass is a pass against the main it ran on. Newest `test` run decides.
     const maxAgeH = Number(process.argv[4]) || 24;
-    const tests = (pr.statusCheckRollup || []).filter((c) => c.name === "test" && c.completedAt)
+    // Only a finished run has an age. GitHub gives a queued run the zero date (0001-01-01), which read as
+    // "last ran 17758859h ago" and refused a PR whose test job was simply about to start.
+    const tests = (pr.statusCheckRollup || []).filter((c) => c.name === "test" && c.status === "COMPLETED" && c.completedAt)
       .sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt));
     if (process.argv[3] !== "1" && tests.length) {
       const ageH = (Date.now() - new Date(tests[0].completedAt)) / 36e5;
@@ -144,12 +152,14 @@ stacked_on() {
 for pr in "${PRS[@]}"; do
   echo "== #$pr"
 
-  # 1. Interlock — bare. No pipe, so $? is the interlock's own exit code.
-  "${INTERLOCK[@]}"
-  rc=$?
-  if [ "$rc" -ne 0 ]; then
-    [ -f "$ENV_FILE" ] || echo "(no .env.production.local here or in the main checkout — the interlock needs its secrets)" >&2
-    refuse "$pr" "entities interlock exited $rc (0 = clear; 1 = active sweep; 2 = UNKNOWN, which is not clear)"
+  # 1. Interlock, only with --interlock (#837) — bare. No pipe, so $? is the interlock's own exit code.
+  if [ "$INTERLOCK_ON" = 1 ]; then
+    "${INTERLOCK[@]}"
+    rc=$?
+    if [ "$rc" -ne 0 ]; then
+      [ -f "$ENV_FILE" ] || echo "(no .env.production.local here or in the main checkout — the interlock needs its secrets)" >&2
+      refuse "$pr" "entities interlock exited $rc (0 = clear; 1 = active sweep; 2 = UNKNOWN, which is not clear)"
+    fi
   fi
 
   # 2. Mergeability — wait out UNKNOWN, never treat it as clean.

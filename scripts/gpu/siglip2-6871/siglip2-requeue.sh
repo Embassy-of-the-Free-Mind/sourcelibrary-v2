@@ -15,9 +15,10 @@
 #   gex45 cron: 2,32 * * * * /root/jobs/siglip2-6871/code-full/siglip2-requeue.sh >> /var/log/sourcelibrary/siglip2-requeue.log 2>&1
 set -uo pipefail
 J=/root/jobs/siglip2-6871; Q=/root/gpu-queue; TPL=$J/code-full/full-chunk.sh
-TOPIC=${NTFY_TOPIC:-https://ntfy.sh/sourcelibrary-uptime}
+TOPIC=${NTFY_TOPIC:-}
+for NTFY_LIB in "$(cd "$(dirname "$0")" 2>/dev/null && pwd)/../../lib/ntfy.sh" /root/sourcelibrary/scripts/lib/ntfy.sh /data/scratch/sl/sourcelibrary/scripts/lib/ntfy.sh; do [ -f "$NTFY_LIB" ] && break; done  # alarm topic + token (#444)
 now() { date -u +%Y-%m-%dT%H:%M:%SZ; }
-page() { curl -fsS -m 15 -H "Title: $1" -H "Priority: high" -H "Tags: gpu" -d "$2" "$TOPIC" >/dev/null 2>&1 || true; }
+page() { bash "$NTFY_LIB" ${TOPIC:+"--url=$TOPIC"} -fsS -m 15 -H "Title: $1" -H "Priority: high" -H "Tags: gpu" -d "$2" >/dev/null 2>&1 || true; }
 exec 9>/tmp/siglip2-requeue.lock; flock -n 9 || exit 0
 [ -e "$J/full/PAUSE" ] && exit 0
 others=$(ls -1 "$Q"/pending 2>/dev/null | grep '\.sh$' | grep -vc '^zz-siglip2-full-')

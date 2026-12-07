@@ -1,0 +1,221 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "route",
+  "issue": 1039,
+  "stage": "ocr",
+  "languages": [
+   "la"
+  ],
+  "baseline": "A",
+  "arms": [
+   "A",
+   "Z1",
+   "Z2",
+   "O"
+  ],
+  "arm_notes": {
+   "A": "agy gemini-3.8-flash-low, glossed prompt (scripts/eval/glossed-layout-1005/candidate-ocr-prompt.md), whole leaf (#1032's kept read)",
+   "Z1": "as stage 1 Z1, on the glossed prompt",
+   "Z2": "as stage 1 Z2, on the glossed prompt (all 10 pages, or 4 if Z1 met the line on stage 1)",
+   "O": "Opus 5.5, glossed prompt (#1032's kept read)"
+  },
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null,
+   "judge_arms_per_call": 4
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": "#1032 stage 2 judge on the same A and O reads: those 20 verdicts enter as repeat rows here",
+   "note": "#1032 measured mean |diff| 4 errors a page, accept flips 5/24 between two judge passes"
+  },
+  "feeds": "route",
+  "router_evidence": "none — no glossed sub-cell in rules.json (#1005); within-book route test (image size, same model and prompt)",
+  "accept_rule": "main text and commentary present, no loop, invented + wrong numbers <= 9 (as #1032)",
+  "decision_line": "no more than 1.5 x Opus's invented + wrong numbers per page, main text and commentary complete, nothing invented at the seams (#1039)",
+  "waive": {
+   "R1": "within-book question by design: the same pages #1032 judged (12 Speculum, 10 Decretales), so the kept reads are re-judged beside the new arms",
+   "R3": "the brief reuses the #1004/#1032 judge unchanged (all arms in one call, blind, shuffled); no wrong-page control in that design. Instead three judge flags per arm are checked against the leaf by eye"
+  }
+ },
+ "judges": {
+  "opus": {
+   "cells": {
+    "latin-glossed-incunable": {
+     "routes": {
+      "Z2": {
+       "n": 10,
+       "books": 1,
+       "unjudged": 0,
+       "accept": "7/10",
+       "accept_wilson": [
+        0.397,
+        0.892
+       ],
+       "accept_by_book": [
+        0.4,
+        1
+       ],
+       "wrong_text_pages": "1/10",
+       "wrong_text_wilson": [
+        0.018,
+        0.404
+       ],
+       "fidelity_mean": -6.8,
+       "counts": false
+      },
+      "O": {
+       "n": 10,
+       "books": 1,
+       "unjudged": 0,
+       "accept": "9/10",
+       "accept_wilson": [
+        0.596,
+        0.982
+       ],
+       "accept_by_book": [
+        0.7,
+        1
+       ],
+       "wrong_text_pages": "0/10",
+       "wrong_text_wilson": [
+        0,
+        0.278
+       ],
+       "fidelity_mean": -4.5,
+       "counts": false
+      },
+      "Z1": {
+       "n": 10,
+       "books": 1,
+       "unjudged": 0,
+       "accept": "8/10",
+       "accept_wilson": [
+        0.49,
+        0.943
+       ],
+       "accept_by_book": [
+        0.5,
+        1
+       ],
+       "wrong_text_pages": "0/10",
+       "wrong_text_wilson": [
+        0,
+        0.278
+       ],
+       "fidelity_mean": -7.1,
+       "counts": false
+      },
+      "A": {
+       "n": 10,
+       "books": 1,
+       "unjudged": 0,
+       "accept": "1/10",
+       "accept_wilson": [
+        0.018,
+        0.404
+       ],
+       "accept_by_book": [
+        0,
+        0.3
+       ],
+       "wrong_text_pages": "2/10",
+       "wrong_text_wilson": [
+        0.057,
+        0.51
+       ],
+       "fidelity_mean": -21.3,
+       "counts": false
+      }
+     },
+     "controls": {
+      "Z2": {
+       "n": 0,
+       "passed": false
+      },
+      "O": {
+       "n": 0,
+       "passed": false
+      },
+      "Z1": {
+       "n": 0,
+       "passed": false
+      },
+      "A": {
+       "n": 0,
+       "passed": false
+      }
+     },
+     "noise_floor": {
+      "pairs": 20,
+      "accept_flips": "3/20",
+      "flip_rate": 0.15,
+      "fidelity_abs_diff": 4.45
+     },
+     "against_baseline": {
+      "A -> Z2": {
+       "shared_pages": 10,
+       "better": "10/10",
+       "worse": "0/10",
+       "accept_gained": 6,
+       "accept_lost": 0,
+       "accept_sign_test_p": 0.03,
+       "fidelity_diff": 14.5
+      },
+      "A -> O": {
+       "shared_pages": 10,
+       "better": "9/10",
+       "worse": "1/10",
+       "accept_gained": 9,
+       "accept_lost": 1,
+       "accept_sign_test_p": 0.02,
+       "fidelity_diff": 16.8
+      },
+      "A -> Z1": {
+       "shared_pages": 10,
+       "better": "9/10",
+       "worse": "1/10",
+       "accept_gained": 7,
+       "accept_lost": 0,
+       "accept_sign_test_p": 0.02,
+       "fidelity_diff": 14.2
+      }
+     }
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "WAIVED: within-book question by design: the same pages #1032 judged (12 Speculum, 10 Decretales), so the kept reads are re-judged beside the new arms (latin-glossed-incunable/Z2: 1 book(s) with more than one page (69b300cb5545150b61b4d64f×10); latin-glossed-incunable/O: 1 book(s) with more than one page (69b300cb5545150b61b4d64f×10); latin-glossed-incunable/Z1: 1 book(s) with more than one page (69b300cb5545150b61b4d64f×10); latin-glossed-incunable/A: 1 book(s) with more than one page (69b300cb5545150b61b4d64f×10))",
+   "waived": true
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque (no packet.json kept; ids only)",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "WAIVED: the brief reuses the #1004/#1032 judge unchanged (all arms in one call, blind, shuffled); no wrong-page control in that design. Instead three judge flags per arm are checked against the leaf by eye (no wrong_page control for latin-glossed-incunable/Z2, latin-glossed-incunable/O, latin-glossed-incunable/Z1, latin-glossed-incunable/A)",
+   "waived": true
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "20 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

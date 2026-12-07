@@ -124,6 +124,9 @@ export default function BookIndex({ entries, bookSlug, pageIdByNumber, totalPage
                       </span>
                     ) : (
                       <Link
+                        // Up to 320 page links once the index is open: a viewport prefetch of each
+                        // was a box render no reader clicked (#1258). A click still fetches the page.
+                        prefetch={false}
                         href={localePath(pageIdByNumber?.[p] ? `${tenantPrefix}/book/${bookSlug}/page/${pageIdByNumber[p]}` : `${tenantPrefix}/book/${bookSlug}/page-number/${p}`)}
                         className="text-accent-rust hover:text-accent-gold-dark hover:underline"
                       >

@@ -30,7 +30,7 @@
  */
 
 import { MongoClient } from 'mongodb';
-import pg from 'pg';
+import { newPgClient } from '../lib/pg-client.mjs';
 import fs from 'fs';
 
 function loadEnv() {
@@ -92,7 +92,7 @@ function canonicalWork(book) {
 
 const mongo = new MongoClient(env.MONGODB_URI); await mongo.connect();
 const db = mongo.db(env.MONGODB_DB || 'bookstore');
-const pgc = new pg.Client({ connectionString: env.SUPABASE_DB_URL });
+const pgc = newPgClient({ connectionString: env.SUPABASE_DB_URL });
 await pgc.connect();
 await pgc.query('SET statement_timeout = 30000');
 

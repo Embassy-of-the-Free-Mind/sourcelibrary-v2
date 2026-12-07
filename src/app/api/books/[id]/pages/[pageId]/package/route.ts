@@ -16,7 +16,7 @@ import { markForExport } from '@/lib/provenance';
 import { generateCitations, type Citation } from '@/lib/citation';
 import { getRequestBaseUrl } from '@/lib/shortlinks';
 import { resolveImprintPlace } from '@/lib/imprint';
-import { pageExportImageUrl, fetchAndCompressImage } from '@/lib/export-page-images';
+import { pageExportImageUrl, fetchFacsimilePdfImage, missingImageNote } from '@/lib/export-page-images';
 import type { Book, Page, TranslationEdition } from '@/lib/types';
 import { AI_TRAINING_NOTICE } from '@/lib/license-info';
 import { transcriptProvenance, transcriptProvenanceLabel, translationCorpus, textProducedAt, datedProvenanceLabel } from '@/lib/text-provenance';
@@ -285,9 +285,16 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
     (async () => {
       try {
         if (imageUrl) {
-          const imageBuffer = await fetchAndCompressImage(imageUrl);
+          // Colour, at the scan's displayed size. fetchAndCompressImage() is the
+          // e-reader variant (600 px, greyscale): a reader saving one page got a
+          // small black-and-white copy of a colour scan (José Bouman, 2026-11-18).
+          const imageBuffer = await fetchFacsimilePdfImage(imageUrl);
           if (imageBuffer) {
             archive.append(imageBuffer, { name: `page-${paddedPage}.jpg` });
+          } else {
+            // Never a package with the text and silently no picture (#1637).
+            const note = missingImageNote(page.page_number, imageUrl);
+            archive.append(note.body, { name: note.name });
           }
         }
 

@@ -3,8 +3,10 @@ name: Unit & Integration Tests
 on:
   push:
     branches: [main]
+  # Every base branch, not only main: a stacked PR (based on another PR's branch) never ran
+  # `test` or `static` at all, so its tests first ran at merge (#904 review: #908's Worker and
+  # detector tests). Pushes still run on main only.
   pull_request:
-    branches: [main]
 
 permissions:
   contents: read
@@ -156,3 +158,9 @@ jobs:
       - name: No new direct readers of translation.data
         if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
         run: node scripts/audit/translation-data-readers.mjs
+      # Static source check (#508): every pg Client/Pool under src/ and scripts/ names TLS, and a
+      # new one is built through scripts/lib/pg-client.mjs. Files still building inline are a
+      # count in scripts/lib/pg-client-tls-baseline.json that may only fall.
+      - name: Postgres clients use TLS
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: node scripts/audit/pg-client-tls.mjs
